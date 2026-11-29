@@ -1,52 +1,70 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Calculator, Clock, Dices, Pause, Play, RotateCcw, Swords } from 'lucide-react';
+import {
+  AlertTriangle,
+  Calculator,
+  Clock,
+  Dices,
+  Pause,
+  RotateCcw,
+  Swords,
+} from 'lucide-react';
 import { getFactionById } from '../../core/faction-registry.ts';
+import { KeywordPill } from '../../core/glossary-parser.tsx';
 import { calculateQuickAttack11e } from '../../core/math-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { WeaponProfile } from '../../types/schema.ts';
 
+type ToolSubTab = 'threshold' | 'dice' | 'clock';
+
+const TARGET_PRESETS = [
+  { id: 'inf', label: '步兵 T4 3+', t: 4, sv: 3, inv: undefined as number | undefined },
+  { id: 'term', label: '菁英 T5 2+/4++', t: 5, sv: 2, inv: 4 as number | undefined },
+  { id: 'ltank', label: '輕載具 T9 3+', t: 9, sv: 3, inv: undefined as number | undefined },
+  { id: 'htank', label: '重戰車 T12 2+/5++', t: 12, sv: 2, inv: 5 as number | undefined },
+];
+
 export const ToolsPage: React.FC = () => {
   const { roster, calcSeed } = useAppStore();
   const faction = useMemo(() => getFactionById(roster.factionId), [roster.factionId]);
+  const [subTab, setSubTab] = useState<ToolSubTab>('threshold');
 
-  const allWeapons: { label: string; weapon: WeaponProfile }[] = useMemo(
-    () =>
-      faction.units.flatMap((u) =>
-        [...u.rangedWeapons, ...u.meleeWeapons].map((w) => ({
+  const { rosterWeapons, otherWeapons, allWeapons } = useMemo(() => {
+    const inRosterIds = new Set(roster.units.map((u) => u.unitId));
+    const mine: { label: string; weapon: WeaponProfile }[] = [];
+    const rest: { label: string; weapon: WeaponProfile }[] = [];
+
+    for (const u of faction.units) {
+      const target = inRosterIds.has(u.id) ? mine : rest;
+      for (const w of [...u.rangedWeapons, ...u.meleeWeapons]) {
+        target.push({
           label: `${u.nameZh ?? u.nameEn} · ${w.nameZh ?? w.nameEn}`,
           weapon: w,
-        }))
-      ),
-    [faction.units]
-  );
+        });
+      }
+    }
+    return { rosterWeapons: mine, otherWeapons: rest, allWeapons: [...mine, ...rest] };
+  }, [faction.units, roster.units]);
 
-  // Quick Attack/Wound Calculator state
+  // Simplified Threshold Calculator State (NO expected damage / expected kills)
   const [selectedWeapon, setSelectedWeapon] = useState<WeaponProfile>(
     calcSeed?.weapon ?? allWeapons[0].weapon
   );
-  const [weaponCount, setWeaponCount] = useState(calcSeed?.weaponCount ?? 3);
   const [targetT, setTargetT] = useState(4);
   const [targetSv, setTargetSv] = useState(3);
   const [targetInvuln, setTargetInvuln] = useState<number | undefined>(undefined);
-  const [targetW, setTargetW] = useState(2);
-  const [targetModels, setTargetModels] = useState(5);
   const [hasCover, setHasCover] = useState(true);
   const [isGuided, setIsGuided] = useState(calcSeed?.isGuided ?? true);
   const [obsMarkerlight, setObsMarkerlight] = useState(calcSeed?.observerHasMarkerlight ?? true);
-  const [halfRange, setHalfRange] = useState(false);
-  const [moved3, setMoved3] = useState(true);
-  const [rrHits, setRrHits] = useState<'none' | 'ones' | 'all'>('none');
-  const [rrWounds, setRrWounds] = useState<'none' | 'ones' | 'all'>('none');
-  const [simRollSummary, setSimRollSummary] = useState<string | null>(null);
+  const [moved3, setMoved3] = useState(false);
 
   useEffect(() => {
     if (calcSeed) {
       setSelectedWeapon(calcSeed.weapon);
-      setWeaponCount(calcSeed.weaponCount);
       if (typeof calcSeed.isGuided === 'boolean') setIsGuided(calcSeed.isGuided);
       if (typeof calcSeed.observerHasMarkerlight === 'boolean') {
         setObsMarkerlight(calcSeed.observerHasMarkerlight);
       }
+      setSubTab('threshold');
     }
   }, [calcSeed]);
 
@@ -54,65 +72,31 @@ export const ToolsPage: React.FC = () => {
     () =>
       calculateQuickAttack11e({
         weapon: selectedWeapon,
-        weaponCount,
+        weaponCount: 1,
         targetToughness: targetT,
         targetSave: targetSv,
         targetInvuln,
-        targetWounds: targetW,
-        targetModels,
+        targetWounds: 2,
+        targetModels: 5,
         hasCover,
         isGuided,
         observerHasMarkerlight: obsMarkerlight,
-        withinHalfRange: halfRange,
+        withinHalfRange: false,
         moved3OrLess: moved3,
-        rerollHits: rrHits,
-        rerollWounds: rrWounds,
+        rerollHits: 'none',
+        rerollWounds: 'none',
       }),
-    [
-      selectedWeapon,
-      weaponCount,
-      targetT,
-      targetSv,
-      targetInvuln,
-      targetW,
-      targetModels,
-      hasCover,
-      isGuided,
-      obsMarkerlight,
-      halfRange,
-      moved3,
-      rrHits,
-      rrWounds,
-    ]
+    [selectedWeapon, targetT, targetSv, targetInvuln, hasCover, isGuided, obsMarkerlight, moved3]
   );
-
-  const runQuickSimRoll = () => {
-    const atk = Math.max(1, Math.round(calcResult.expectedAttacks));
-    const bsNum = calcResult.effectiveSkill === 'AUTO' ? 1 : parseInt(calcResult.effectiveSkill, 10);
-    let hits = 0;
-    let wounds = 0;
-    let unsaved = 0;
-    for (let i = 0; i < atk; i++) {
-      const h = bsNum === 1 ? 6 : 1 + Math.floor(Math.random() * 6);
-      if (h >= bsNum) {
-        hits++;
-        const w = 1 + Math.floor(Math.random() * 6);
-        if (w >= calcResult.woundNeeded) {
-          wounds++;
-          const sv = 1 + Math.floor(Math.random() * 6);
-          if (calcResult.effectiveSave >= 7 || sv < calcResult.effectiveSave) unsaved++;
-        }
-      }
-    }
-    setSimRollSummary(`實擲 ${atk} 發 → 命中 ${hits} → 致傷 ${wounds} → 破甲未豁免 ${unsaved} 次`);
-  };
 
   // Multi-D6 Roller
   const [diceNum, setDiceNum] = useState(12);
   const [diceNeed, setDiceNeed] = useState(3);
   const [rolls, setRolls] = useState<number[]>([]);
   const rollMultiD6 = () =>
-    setRolls(Array.from({ length: Math.min(60, Math.max(1, diceNum)) }, () => 1 + Math.floor(Math.random() * 6)));
+    setRolls(
+      Array.from({ length: Math.min(60, Math.max(1, diceNum)) }, () => 1 + Math.floor(Math.random() * 6))
+    );
 
   // Initiative Roller
   const [initRoll, setInitRoll] = useState<{ me: number; opp: number; rerolls: number } | null>(null);
@@ -128,7 +112,7 @@ export const ToolsPage: React.FC = () => {
     setInitRoll({ me, opp, rerolls });
   };
 
-  // 2-Player Chess Clock (default 90 min each for 2000pt tournament)
+  // 2-Player Chess Clock (default 90 min each)
   const [clockMySec, setClockMySec] = useState(90 * 60);
   const [clockOppSec, setClockOppSec] = useState(90 * 60);
   const [activeClock, setActiveClock] = useState<'none' | 'mine' | 'opp'>('none');
@@ -149,338 +133,358 @@ export const ToolsPage: React.FC = () => {
     return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
+  const saveAfterAp = targetSv - selectedWeapon.ap;
+  const usedInvuln = Boolean(targetInvuln && targetInvuln < saveAfterAp);
+
   return (
-    <div className="space-y-5">
-      {/* Quick Attack/Wound Calculator */}
-      <section className="tac-card tac-card-accent p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-main)] pb-2">
-          <div className="flex items-center gap-2 text-sm font-black text-[var(--accent-gold)]">
-            <Calculator className="w-4 h-4" /> 快速攻防致傷計算機（11版 掩體 -1 BS ＋ FTGG 引導）
-          </div>
-          {calcSeed && (
-            <span className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-              已帶入：{calcSeed.unitNameZh}
-            </span>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
-          <label className="sm:col-span-3 block">
-            <span className="text-[var(--text-muted)] block mb-1">選擇武器</span>
-            <select
-              value={selectedWeapon.id}
-              onChange={(e) => {
-                const hit = allWeapons.find((x) => x.weapon.id === e.target.value);
-                if (hit) setSelectedWeapon(hit.weapon);
-              }}
-              className="tac-input w-full px-2.5 py-2 text-xs font-bold"
-            >
-              {allWeapons.map((item) => (
-                <option key={item.weapon.id} value={item.weapon.id}>
-                  {item.label} (A:{item.weapon.attacks} {item.weapon.skill} S:{item.weapon.strength} AP:{item.weapon.ap} D:{item.weapon.damage})
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="text-[var(--text-muted)] block mb-1">開火模型/把數</span>
-            <input
-              type="number"
-              min={1}
-              max={30}
-              value={weaponCount}
-              onChange={(e) => setWeaponCount(Math.max(1, Number(e.target.value) || 1))}
-              className="tac-input w-full px-2.5 py-2 font-mono-hud font-bold"
-            />
-          </label>
-        </div>
-
-        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 text-xs">
-          <label className="block">
-            <span className="text-[var(--text-muted)] block">敵方韌性 T</span>
-            <input
-              type="number"
-              min={1}
-              max={16}
-              value={targetT}
-              onChange={(e) => setTargetT(Number(e.target.value) || 4)}
-              className="tac-input w-full px-2 py-1.5 font-mono-hud"
-            />
-          </label>
-          <label className="block">
-            <span className="text-[var(--text-muted)] block">護甲 Sv</span>
-            <select
-              value={targetSv}
-              onChange={(e) => setTargetSv(Number(e.target.value))}
-              className="tac-input w-full px-2 py-1.5 font-mono-hud"
-            >
-              {[2, 3, 4, 5, 6, 7].map((v) => (
-                <option key={v} value={v}>{v === 7 ? '無' : `${v}+`}</option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="text-[var(--text-muted)] block">特保 Invuln</span>
-            <select
-              value={targetInvuln ?? ''}
-              onChange={(e) => setTargetInvuln(e.target.value ? Number(e.target.value) : undefined)}
-              className="tac-input w-full px-2 py-1.5 font-mono-hud"
-            >
-              <option value="">無</option>
-              {[2, 3, 4, 5, 6].map((v) => (
-                <option key={v} value={v}>{v}++</option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="text-[var(--text-muted)] block">敵單模血 W</span>
-            <input
-              type="number"
-              min={1}
-              max={30}
-              value={targetW}
-              onChange={(e) => setTargetW(Math.max(1, Number(e.target.value) || 1))}
-              className="tac-input w-full px-2 py-1.5 font-mono-hud"
-            />
-          </label>
-          <label className="block">
-            <span className="text-[var(--text-muted)] block">敵小隊人數</span>
-            <input
-              type="number"
-              min={1}
-              max={30}
-              value={targetModels}
-              onChange={(e) => setTargetModels(Math.max(1, Number(e.target.value) || 1))}
-              className="tac-input w-full px-2 py-1.5 font-mono-hud"
-            />
-          </label>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="checkbox" checked={isGuided} onChange={(e) => setIsGuided(e.target.checked)} />
-            FTGG 引導 (BS 改善 1)
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={obsMarkerlight}
-              onChange={(e) => setObsMarkerlight(e.target.checked)}
-            />
-            觀測者具 MARKERLIGHT (無視掩體)
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="checkbox" checked={hasCover} onChange={(e) => setHasCover(e.target.checked)} />
-            敵方在掩體 (-1 BS)
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="checkbox" checked={halfRange} onChange={(e) => setHalfRange(e.target.checked)} />
-            半射程 (速射/熱熔)
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="checkbox" checked={moved3} onChange={(e) => setMoved3(e.target.checked)} />
-            移動≤3&quot; (HEAVY)
-          </label>
-          <select
-            value={rrHits}
-            onChange={(e) => setRrHits(e.target.value as typeof rrHits)}
-            className="tac-input px-2 py-1 text-xs"
-          >
-            <option value="none">命中重擲：無</option>
-            <option value="ones">重擲命中 1 (隱形戰鬥服/指揮官影陽)</option>
-            <option value="all">命中全重擲</option>
-          </select>
-          <select
-            value={rrWounds}
-            onChange={(e) => setRrWounds(e.target.value as typeof rrWounds)}
-            className="tac-input px-2 py-1 text-xs"
-          >
-            <option value="none">致傷重擲：無</option>
-            <option value="ones">重擲致傷 1 (隱形戰鬥服)</option>
-            <option value="all">致傷全重擲 (攻堅小隊/危機陽鑄)</option>
-          </select>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <div className="tac-inset p-2.5 text-center">
-            <div className="text-xs text-[var(--text-muted)]">有效命中 / 致傷</div>
-            <div className="text-lg font-black font-mono-hud text-[var(--accent-cyan)]">
-              {calcResult.effectiveSkill} / {calcResult.woundNeeded}+
-            </div>
-          </div>
-          <div className="tac-inset p-2.5 text-center">
-            <div className="text-xs text-[var(--text-muted)]">敵有效豁免</div>
-            <div className="text-lg font-black font-mono-hud">
-              {calcResult.effectiveSave >= 7 ? '無法豁免' : `${calcResult.effectiveSave}+`}
-            </div>
-          </div>
-          <div className="tac-inset p-2.5 text-center">
-            <div className="text-xs text-[var(--text-muted)]">期望命中 → 致傷</div>
-            <div className="text-base font-black font-mono-hud">
-              {calcResult.expectedHits} → {calcResult.expectedWounds}
-            </div>
-          </div>
-          <div className="tac-inset p-2.5 text-center border-[var(--accent-gold)]">
-            <div className="text-xs text-[var(--text-muted)]">期望總傷害</div>
-            <div className="text-xl font-black font-mono-hud text-[var(--accent-gold)]">
-              {calcResult.expectedDamage}
-            </div>
-          </div>
-          <div className="tac-inset p-2.5 text-center col-span-2 sm:col-span-1">
-            <div className="text-xs text-[var(--text-muted)]">期望擊殺數</div>
-            <div className="text-xl font-black font-mono-hud text-[var(--accent-emerald)]">
-              {calcResult.expectedKills}
-            </div>
-          </div>
-        </div>
-
-        {calcResult.hazardousRiskPerWeapon && (
-          <div className="rounded border border-red-500/60 bg-red-500/10 px-3 py-1.5 text-xs text-red-400 font-bold">
-            ⚠ {calcResult.hazardousRiskPerWeapon}
-          </div>
-        )}
-
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1">
-            {calcResult.activeTags.map((t) => (
-              <span
-                key={t}
-                className="text-xs font-mono-hud px-2 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={runQuickSimRoll}
-            className="touch-btn px-4 py-1.5 rounded bg-[var(--accent-gold)] text-black font-black text-xs cursor-pointer"
-          >
-            一鍵模擬擲骰
-          </button>
-        </div>
-
-        {simRollSummary && (
-          <div className="tac-inset px-3 py-2 text-xs font-mono-hud text-[var(--accent-emerald)] font-bold">
-            🎲 {simRollSummary}
-          </div>
-        )}
-      </section>
-
-      {/* Multi-D6 Roller + Initiative + 2-Player Tournament Chess Clock */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Multi-D6 Roller */}
-        <section className="tac-card p-4 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-black text-[var(--accent-cyan)]">
-            <Dices className="w-4 h-4" /> 多顆 D6 擲骰器（含重擲 1 / 全重擲失敗）
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <input
-              type="number"
-              min={1}
-              max={60}
-              value={diceNum}
-              onChange={(e) => setDiceNum(Number(e.target.value) || 1)}
-              className="tac-input w-16 px-2 py-1.5 font-mono-hud font-bold"
-            />
-            <span>顆 D6，門檻</span>
-            <select
-              value={diceNeed}
-              onChange={(e) => setDiceNeed(Number(e.target.value))}
-              className="tac-input px-2 py-1.5 font-mono-hud"
-            >
-              {[2, 3, 4, 5, 6].map((v) => (
-                <option key={v} value={v}>{v}+</option>
-              ))}
-            </select>
+    <div className="space-y-4">
+      {/* Clean Segmented Switcher */}
+      <div className="tac-card p-1.5 grid grid-cols-3 gap-1">
+        {(
+          [
+            ['threshold', '擲骰門檻速查', Calculator],
+            ['dice', 'D6 擲骰 & 先攻', Dices],
+            ['clock', '比賽棋鐘', Clock],
+          ] as const
+        ).map(([id, label, Icon]) => {
+          const active = subTab === id;
+          return (
             <button
+              key={id}
               type="button"
-              onClick={rollMultiD6}
-              className="touch-btn px-4 py-1.5 rounded bg-[var(--accent-gold)] text-black font-black cursor-pointer"
+              onClick={() => setSubTab(id)}
+              className={`min-h-[42px] rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                active
+                  ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+              }`}
             >
-              擲骰
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate">{label}</span>
             </button>
-            {rolls.length > 0 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setRolls((prev) => prev.map((r) => (r === 1 ? 1 + Math.floor(Math.random() * 6) : r)))
-                  }
-                  className="px-2.5 py-1.5 rounded border border-[var(--border-strong)] font-bold cursor-pointer"
-                >
-                  重擲 1
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setRolls((prev) =>
-                      prev.map((r) => (r < diceNeed ? 1 + Math.floor(Math.random() * 6) : r))
-                    )
-                  }
-                  className="px-2.5 py-1.5 rounded border border-[var(--border-strong)] font-bold cursor-pointer"
-                >
-                  全重擲失敗
-                </button>
-              </>
+          );
+        })}
+      </div>
+
+      {/* TAB 1: Simplified Tabletop Threshold Calculator (NO Expected Damage) */}
+      {subTab === 'threshold' && (
+        <section className="tac-card tac-card-accent p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-black text-[var(--text-main)]">
+                快速攻防門檻速查
+              </h2>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                選武器與目標防禦，立刻看命中、致傷與對方豁免要擲幾點（含 11 版掩體與 FTGG）
+              </p>
+            </div>
+            {calcSeed && (
+              <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-bold">
+                帶入：{calcSeed.unitNameZh}
+              </span>
             )}
           </div>
-          {rolls.length > 0 && (
-            <>
-              <div className="flex gap-4 text-xs font-mono-hud">
-                <span className="text-[var(--accent-emerald)] font-bold">
-                  成功 ({diceNeed}+)：{rolls.filter((r) => r >= diceNeed).length}
-                </span>
-                <span className="text-[var(--accent-gold)] font-bold">
-                  暴擊 (6)：{rolls.filter((r) => r === 6).length}
-                </span>
-                <span className="text-red-400 font-bold">
-                  1–2（危險觸發）：{rolls.filter((r) => r <= 2).length}
-                </span>
+
+          {/* 3 Hero Threshold Output Cards */}
+          <div className="grid grid-cols-3 gap-2.5">
+            <div className="tac-inset p-3.5 text-center space-y-1">
+              <div className="text-[11px] font-bold text-[var(--text-muted)]">命中需要</div>
+              <div className="text-3xl font-black font-mono-hud text-[var(--accent-cyan)] leading-none">
+                {calcResult.effectiveSkill === 'AUTO' ? '自動' : calcResult.effectiveSkill}
               </div>
-              <div className="flex flex-wrap gap-1.5">
-                {rolls.map((r, i) => (
-                  <span
-                    key={i}
-                    className={`w-8 h-8 rounded font-mono-hud font-black text-sm flex items-center justify-center border ${
-                      r === 6
+              <div className="text-[10px] font-mono-hud text-[var(--text-muted)]">
+                原 {selectedWeapon.skill === 'N/A' ? '自動' : selectedWeapon.skill}
+              </div>
+            </div>
+
+            <div className="tac-inset p-3.5 text-center space-y-1">
+              <div className="text-[11px] font-bold text-[var(--text-muted)]">致傷需要</div>
+              <div className="text-3xl font-black font-mono-hud text-[var(--accent-gold)] leading-none">
+                {calcResult.woundNeeded}+
+              </div>
+              <div className="text-[10px] font-mono-hud text-[var(--text-muted)]">
+                S{selectedWeapon.strength} vs T{targetT}
+              </div>
+            </div>
+
+            <div className="tac-inset p-3.5 text-center space-y-1">
+              <div className="text-[11px] font-bold text-[var(--text-muted)]">敵方豁免</div>
+              <div className="text-3xl font-black font-mono-hud text-[var(--text-main)] leading-none">
+                {calcResult.effectiveSave >= 7 ? '無' : `${calcResult.effectiveSave}+`}
+              </div>
+              <div className="text-[10px] font-mono-hud text-[var(--text-muted)]">
+                {usedInvuln
+                  ? `絕對豁免 ${targetInvuln}++`
+                  : `Sv${targetSv}+ / AP${selectedWeapon.ap}`}
+              </div>
+            </div>
+          </div>
+
+          {/* Weapon Selector */}
+          <div className="space-y-2">
+            <label className="block">
+              <span className="text-xs font-bold text-[var(--text-muted)] block mb-1.5">
+                選擇武器
+              </span>
+              <select
+                value={selectedWeapon.id}
+                onChange={(e) => {
+                  const hit = allWeapons.find((x) => x.weapon.id === e.target.value);
+                  if (hit) setSelectedWeapon(hit.weapon);
+                }}
+                className="tac-input w-full px-3 py-2.5 text-xs font-bold"
+              >
+                {rosterWeapons.length > 0 && (
+                  <optgroup label="★ 目前軍表武器">
+                    {rosterWeapons.map((item) => (
+                      <option key={`mine-${item.weapon.id}`} value={item.weapon.id}>
+                        {item.label}（S{item.weapon.strength} / AP{item.weapon.ap} / D{item.weapon.damage}）
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+                <optgroup label="全陣營武器庫">
+                  {otherWeapons.map((item) => (
+                    <option key={`all-${item.weapon.id}`} value={item.weapon.id}>
+                      {item.label}（S{item.weapon.strength} / AP{item.weapon.ap} / D{item.weapon.damage}）
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+            </label>
+
+            {/* Selected Weapon Quick Spec + Clickable Chinese Keywords */}
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="px-2 py-0.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-main)] font-mono-hud text-[var(--text-muted)]">
+                射程 {selectedWeapon.range === 'Melee' ? '近戰' : selectedWeapon.range} · A {selectedWeapon.attacks} · D {selectedWeapon.damage}
+              </span>
+              {selectedWeapon.keywords.map((kw) => (
+                <KeywordPill key={kw} label={kw} />
+              ))}
+            </div>
+          </div>
+
+          {/* Target Defense Quick Presets + 3 Inputs */}
+          <div className="space-y-2.5 pt-2 border-t border-[var(--border-main)]">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <span className="text-xs font-bold text-[var(--text-muted)]">目標防禦屬性</span>
+              <div className="flex flex-wrap gap-1">
+                {TARGET_PRESETS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => {
+                      setTargetT(p.t);
+                      setTargetSv(p.sv);
+                      setTargetInvuln(p.inv);
+                    }}
+                    className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                      targetT === p.t && targetSv === p.sv && targetInvuln === p.inv
                         ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                        : r >= diceNeed
-                          ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-400'
-                          : r === 1
-                            ? 'border-red-500/60 bg-red-500/15 text-red-400'
-                            : 'border-[var(--border-main)] text-[var(--text-muted)]'
+                        : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
                     }`}
                   >
-                    {r}
-                  </span>
+                    {p.label}
+                  </button>
                 ))}
               </div>
-            </>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              <label className="block">
+                <span className="text-[11px] text-[var(--text-muted)] block mb-1">韌性 T</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={16}
+                  value={targetT}
+                  onChange={(e) => setTargetT(Math.max(1, Number(e.target.value) || 4))}
+                  className="tac-input w-full px-3 py-2 font-mono-hud font-bold"
+                />
+              </label>
+              <label className="block">
+                <span className="text-[11px] text-[var(--text-muted)] block mb-1">護甲 Sv</span>
+                <select
+                  value={targetSv}
+                  onChange={(e) => setTargetSv(Number(e.target.value))}
+                  className="tac-input w-full px-2.5 py-2 font-mono-hud font-bold"
+                >
+                  {[2, 3, 4, 5, 6, 7].map((v) => (
+                    <option key={v} value={v}>
+                      {v === 7 ? '無' : `${v}+`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="text-[11px] text-[var(--text-muted)] block mb-1">絕對豁免</span>
+                <select
+                  value={targetInvuln ?? ''}
+                  onChange={(e) => setTargetInvuln(e.target.value ? Number(e.target.value) : undefined)}
+                  className="tac-input w-full px-2.5 py-2 font-mono-hud font-bold"
+                >
+                  <option value="">無</option>
+                  {[2, 3, 4, 5, 6].map((v) => (
+                    <option key={v} value={v}>
+                      {v}++
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </div>
+
+          {/* 4 Clean Toggle Chips */}
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            {(
+              [
+                [isGuided, () => setIsGuided((v) => !v), 'FTGG 引導', 'BS 改善 1'],
+                [obsMarkerlight, () => setObsMarkerlight((v) => !v), '標記光', '無視掩體'],
+                [hasCover, () => setHasCover((v) => !v), '敵方有掩體', '11版 -1 BS'],
+                [moved3, () => setMoved3((v) => !v), '移動 ≤ 3"', '重型 +1 命中'],
+              ] as const
+            ).map(([active, toggle, title, sub]) => (
+              <button
+                key={title}
+                type="button"
+                onClick={toggle}
+                className={`text-left px-3 py-2.5 rounded-xl border transition cursor-pointer ${
+                  active
+                    ? 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                    : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                }`}
+              >
+                <div className="font-bold">{title}</div>
+                <div className="text-[11px] opacity-80">{sub}</div>
+              </button>
+            ))}
+          </div>
+
+          {calcResult.hazardousRiskPerWeapon && (
+            <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400 font-semibold flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>{calcResult.hazardousRiskPerWeapon}</span>
+            </div>
           )}
         </section>
+      )}
 
-        {/* Initiative + 2-Player Chess Clock */}
+      {/* TAB 2: Multi-D6 Roller & Initiative */}
+      {subTab === 'dice' && (
         <div className="space-y-4">
-          <section className="tac-card p-4 space-y-2.5">
+          <section className="tac-card p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center gap-2 text-sm font-black text-[var(--text-main)]">
+              <Dices className="w-4 h-4 text-[var(--accent-cyan)]" /> 多顆 D6 擲骰器
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <input
+                type="number"
+                min={1}
+                max={60}
+                value={diceNum}
+                onChange={(e) => setDiceNum(Number(e.target.value) || 1)}
+                className="tac-input w-16 px-2.5 py-2 font-mono-hud font-bold"
+              />
+              <span className="text-[var(--text-muted)]">顆 D6 · 門檻</span>
+              <select
+                value={diceNeed}
+                onChange={(e) => setDiceNeed(Number(e.target.value))}
+                className="tac-input px-2.5 py-2 font-mono-hud font-bold"
+              >
+                {[2, 3, 4, 5, 6].map((v) => (
+                  <option key={v} value={v}>
+                    {v}+
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={rollMultiD6}
+                className="touch-btn px-5 py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black cursor-pointer"
+              >
+                擲骰
+              </button>
+              {rolls.length > 0 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRolls((prev) =>
+                        prev.map((r) => (r === 1 ? 1 + Math.floor(Math.random() * 6) : r))
+                      )
+                    }
+                    className="touch-btn px-3 py-1.5 rounded-xl border border-[var(--border-strong)] font-bold cursor-pointer"
+                  >
+                    重擲 1
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRolls((prev) =>
+                        prev.map((r) => (r < diceNeed ? 1 + Math.floor(Math.random() * 6) : r))
+                      )
+                    }
+                    className="touch-btn px-3 py-1.5 rounded-xl border border-[var(--border-strong)] font-bold cursor-pointer"
+                  >
+                    全重擲失敗
+                  </button>
+                </>
+              )}
+            </div>
+            {rolls.length > 0 && (
+              <>
+                <div className="flex flex-wrap gap-4 text-xs font-mono-hud">
+                  <span className="text-[var(--accent-emerald)] font-bold">
+                    成功 ({diceNeed}+)：{rolls.filter((r) => r >= diceNeed).length}
+                  </span>
+                  <span className="text-[var(--accent-gold)] font-bold">
+                    暴擊 (6)：{rolls.filter((r) => r === 6).length}
+                  </span>
+                  <span className="text-[var(--accent-danger)] font-bold">
+                    1–2（危險）：{rolls.filter((r) => r <= 2).length}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {rolls.map((r, i) => (
+                    <span
+                      key={i}
+                      className={`w-9 h-9 rounded-xl font-mono-hud font-black text-sm flex items-center justify-center border ${
+                        r === 6
+                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                          : r >= diceNeed
+                            ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400'
+                            : r === 1
+                              ? 'border-red-500/50 bg-red-500/15 text-red-400'
+                              : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                      }`}
+                    >
+                      {r}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+          </section>
+
+          <section className="tac-card p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-black text-[var(--accent-gold)]">
-                <Swords className="w-4 h-4" /> 先攻擲骰（平手自動重擲）
+              <div className="flex items-center gap-2 text-sm font-black text-[var(--text-main)]">
+                <Swords className="w-4 h-4 text-[var(--accent-gold)]" /> 先攻擲骰（平手自動重擲）
               </div>
               <button
                 type="button"
                 onClick={doInitRoll}
-                className="px-3.5 py-1.5 rounded border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold text-xs cursor-pointer"
+                className="touch-btn px-4 py-1.5 rounded-xl bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold text-xs cursor-pointer"
               >
                 決定先手
               </button>
             </div>
             {initRoll && (
-              <div className="tac-inset p-2.5 text-center font-mono-hud text-sm">
+              <div className="tac-inset p-3 text-center font-mono-hud text-sm">
                 我方 <b className="text-[var(--accent-gold)]">{initRoll.me}</b> vs 對手{' '}
                 <b className="text-[var(--accent-cyan)]">{initRoll.opp}</b> —{' '}
                 <span className="text-[var(--accent-emerald)] font-black">
-                  {initRoll.me > initRoll.opp ? '我方先攻！' : '對手先攻！'}
+                  {initRoll.me > initRoll.opp ? '我方先攻' : '對手先攻'}
                 </span>
                 {initRoll.rerolls > 0 && (
                   <span className="text-xs text-[var(--text-muted)] ml-1">
@@ -490,74 +494,76 @@ export const ToolsPage: React.FC = () => {
               </div>
             )}
           </section>
-
-          <section className="tac-card p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-black text-[var(--accent-cyan)]">
-                <Clock className="w-4 h-4" /> 雙人比賽棋鐘（預設 90 分鐘 / 人）
-              </div>
-              <div className="flex gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveClock('none')}
-                  aria-label="暫停棋鐘"
-                  className="touch-btn px-2.5 rounded border border-[var(--border-main)] inline-flex items-center justify-center gap-1 text-xs font-bold cursor-pointer"
-                  title="暫停棋鐘"
-                >
-                  <Pause className="w-4 h-4" /> 暫停
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveClock('none');
-                    setClockMySec(90 * 60);
-                    setClockOppSec(90 * 60);
-                  }}
-                  aria-label="重設棋鐘為 90 分鐘"
-                  className="touch-btn px-2.5 rounded border border-[var(--border-main)] inline-flex items-center justify-center gap-1 text-xs font-bold cursor-pointer"
-                  title="重設 90:00"
-                >
-                  <RotateCcw className="w-4 h-4" /> 重設
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveClock(activeClock === 'mine' ? 'opp' : 'mine')}
-                className={`p-3 rounded border text-center cursor-pointer transition ${
-                  activeClock === 'mine'
-                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)]'
-                    : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
-                }`}
-              >
-                <div className="text-xs font-bold text-[var(--accent-gold)]">我方棋鐘</div>
-                <div className="text-2xl font-black font-mono-hud mt-1">{fmtClock(clockMySec)}</div>
-                <div className="text-xs text-[var(--text-muted)] mt-0.5">
-                  {activeClock === 'mine' ? '● 計時中（點擊換對手）' : '點擊開始'}
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveClock(activeClock === 'opp' ? 'mine' : 'opp')}
-                className={`p-3 rounded border text-center cursor-pointer transition ${
-                  activeClock === 'opp'
-                    ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)]'
-                    : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
-                }`}
-              >
-                <div className="text-xs font-bold text-[var(--accent-cyan)]">對手棋鐘</div>
-                <div className="text-2xl font-black font-mono-hud mt-1">{fmtClock(clockOppSec)}</div>
-                <div className="text-xs text-[var(--text-muted)] mt-0.5">
-                  {activeClock === 'opp' ? '● 計時中（點擊換我方）' : '點擊開始'}
-                </div>
-              </button>
-            </div>
-          </section>
         </div>
-      </div>
+      )}
+
+      {/* TAB 3: 2-Player Tournament Chess Clock */}
+      {subTab === 'clock' && (
+        <section className="tac-card p-4 sm:p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-black text-[var(--text-main)]">雙人比賽棋鐘</h2>
+              <p className="text-xs text-[var(--text-muted)]">預設每人 90 分鐘，點擊任一側立即換手計時</p>
+            </div>
+            <div className="flex gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActiveClock('none')}
+                aria-label="暫停棋鐘"
+                className="touch-btn px-3 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] inline-flex items-center gap-1 text-xs font-bold cursor-pointer"
+              >
+                <Pause className="w-4 h-4" /> 暫停
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveClock('none');
+                  setClockMySec(90 * 60);
+                  setClockOppSec(90 * 60);
+                }}
+                aria-label="重設棋鐘為 90 分鐘"
+                className="touch-btn px-3 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] inline-flex items-center gap-1 text-xs font-bold cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" /> 重設
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setActiveClock(activeClock === 'mine' ? 'opp' : 'mine')}
+              className={`p-6 rounded-2xl border text-center cursor-pointer transition ${
+                activeClock === 'mine'
+                  ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)]'
+                  : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
+              }`}
+            >
+              <div className="text-xs font-bold text-[var(--accent-gold)]">我方時間</div>
+              <div className="text-4xl font-black font-mono-hud mt-2">{fmtClock(clockMySec)}</div>
+              <div className="text-xs text-[var(--text-muted)] mt-2">
+                {activeClock === 'mine' ? '● 計時中 — 點擊換對手' : '點擊開始計時'}
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveClock(activeClock === 'opp' ? 'mine' : 'opp')}
+              className={`p-6 rounded-2xl border text-center cursor-pointer transition ${
+                activeClock === 'opp'
+                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)]'
+                  : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
+              }`}
+            >
+              <div className="text-xs font-bold text-[var(--accent-cyan)]">對手時間</div>
+              <div className="text-4xl font-black font-mono-hud mt-2">{fmtClock(clockOppSec)}</div>
+              <div className="text-xs text-[var(--text-muted)] mt-2">
+                {activeClock === 'opp' ? '● 計時中 — 點擊換我方' : '點擊開始計時'}
+              </div>
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 };

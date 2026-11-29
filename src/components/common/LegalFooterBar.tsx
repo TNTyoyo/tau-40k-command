@@ -45,46 +45,45 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
   };
 
   return (
-    <footer className="max-w-7xl w-full mx-auto px-3 sm:px-5 pt-2 pb-6 no-print">
-      <div className="rounded-lg border border-amber-500/40 bg-[var(--bg-surface)] p-3.5 space-y-2.5">
+    <footer className="max-w-7xl w-full mx-auto px-3.5 sm:px-6 pt-2 pb-4 no-print">
+      <div className="tac-card p-3.5 space-y-2.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-2 min-w-0 flex-1">
-            <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-            <div className="text-xs leading-relaxed text-[var(--text-main)]">
-              <strong className="text-amber-300">非官方聲明：</strong>
-              本工具為玩家社群製作之非官方輔助程式，<strong>與 Games Workshop 無關</strong>
-              ；所有單位點數、規則條文與平衡勘誤一律以官方 Warhammer 40,000 App 與正式出版物為準。規則文字均為獨立整理，不複製第三方站點內容或圖片。
+            <ShieldAlert className="w-4 h-4 text-[var(--accent-gold)] shrink-0 mt-0.5" />
+            <div className="text-xs leading-relaxed text-[var(--text-muted)]">
+              <strong className="text-[var(--text-main)]">非官方聲明：</strong>
+              本工具與 Games Workshop 無關；所有單位點數與規則以官方 Warhammer 40,000 App 為準。
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <a
               href={issueUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="touch-btn px-3 py-1.5 rounded border border-red-500/60 bg-red-500/10 text-red-300 hover:bg-red-500/20 font-bold text-xs inline-flex items-center gap-1.5 transition"
+              className="touch-btn px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-2)] text-[var(--text-main)] hover:border-[var(--accent-gold)] font-bold text-xs inline-flex items-center gap-1.5 transition"
             >
-              <Bug className="w-3.5 h-3.5" />
+              <Bug className="w-3.5 h-3.5 text-[var(--accent-danger)]" />
               回報錯誤
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-3 h-3 text-[var(--text-muted)]" />
             </a>
             <button
               type="button"
               onClick={handleCopyFallback}
-              className="touch-btn px-2.5 py-1.5 rounded border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
-              title="離線時可複製回報範本"
+              className="touch-btn px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
+              title="離線複製回報範本"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              {copied ? '已複製範本' : '離線範本'}
+              {copied ? <Check className="w-3.5 h-3.5 text-[var(--accent-emerald)]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? '已複製' : '範本'}
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-main)] text-[11px] font-mono-hud text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-main)] text-[11px] font-mono-hud text-[var(--text-muted)]">
           <span>
-            規則版本：{rulesetVersion} · 陣營資料更新：{dataUpdatedAt}
+            版本 {rulesetVersion} · 更新 {dataUpdatedAt}
           </span>
-          <span>已知待核對：探路者 10 人（85 / 90 分）· 觀測後射擊（待官方確認）</span>
+          <span>待核對：探路者 10 人（85/90 分）· 觀測後射擊</span>
         </div>
       </div>
     </footer>

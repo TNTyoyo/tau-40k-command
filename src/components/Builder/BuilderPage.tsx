@@ -29,7 +29,6 @@ import {
 } from '../../core/rosz-parser.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
-import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
 
 export const BuilderPage: React.FC = () => {
@@ -61,7 +60,9 @@ export const BuilderPage: React.FC = () => {
   const [roleFilter, setRoleFilter] = useState('ALL');
   const [showLegends, setShowLegends] = useState(false);
   const [mobilePane, setMobilePane] = useState<'roster' | 'catalog'>('roster');
-  const [hqOpen, setHqOpen] = useState(true);
+  const [hqOpen, setHqOpen] = useState(false);
+  const [detOpen, setDetOpen] = useState(false);
+  const [ioOpen, setIoOpen] = useState(false);
   const [shareInput, setShareInput] = useState('');
   const [toast, setToast] = useState<string | null>(null);
 
@@ -239,9 +240,9 @@ export const BuilderPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="h-2 w-full rounded bg-[var(--bg-inset)] border border-[var(--border-main)] overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-[var(--bg-inset)] overflow-hidden">
             <div
-              className={`h-full transition-all ${
+              className={`h-full rounded-full transition-all ${
                 isOverPoints
                   ? 'bg-red-500'
                   : 'bg-gradient-to-r from-[var(--accent-gold)] to-[var(--accent-cyan)]'
@@ -249,30 +250,23 @@ export const BuilderPage: React.FC = () => {
               style={{ width: `${ptsPercent}%` }}
             />
           </div>
-          <ProvenanceBadge
-            compact
-            rulesetVersion={faction.ruleset_version ?? '11e'}
-            source={faction.sourceLabel ?? faction.dataVersion}
-            updatedAt={faction.updatedAt ?? faction.lastSyncedAt.slice(0, 10)}
-            pendingNote="探路者 10 人（85 / 90 分待核對）"
-          />
         </div>
 
-        {/* Validation Badges + Import/Export */}
+        {/* Validation Status + Compact Drawer Toggles */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {summary.issues.length === 0 && roster.units.length > 0 && (
-              <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5" /> 11 版軍表合法
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/12 text-[var(--accent-emerald)]">
+                <CheckCircle2 className="w-3.5 h-3.5" /> 11 版合法
               </span>
             )}
             {summary.issues.map((iss, idx) => (
               <span
                 key={`${iss.code}-${idx}`}
-                className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded border font-semibold ${
+                className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-lg border font-semibold ${
                   iss.severity === 'error'
-                    ? 'bg-red-500/15 border-red-500/60 text-red-400'
-                    : 'bg-amber-500/15 border-amber-500/50 text-amber-400'
+                    ? 'bg-red-500/15 border-red-500/50 text-red-400'
+                    : 'bg-amber-500/15 border-amber-500/40 text-amber-400'
                 }`}
               >
                 <AlertTriangle className="w-3 h-3 shrink-0" /> {iss.messageZh}
@@ -280,149 +274,204 @@ export const BuilderPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <div className="flex items-center gap-1.5 text-xs">
             <button
               type="button"
-              onClick={() => {
-                const code = encodeRosterShareCode(roster);
-                navigator.clipboard?.writeText(code).catch(() => {});
-                notify('已複製軍表分享碼至剪貼簿！');
-              }}
-              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer"
+              onClick={() => setDetOpen((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-xl border font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                detOpen
+                  ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                  : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
+              }`}
             >
-              <Share2 className="w-3.5 h-3.5" /> 分享碼
+              分遣隊 {summary.dpUsed}/{summary.dpLimit} DP
+              {detOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
             </button>
             <button
               type="button"
-              onClick={() => {
-                navigator.clipboard?.writeText(exportRosterMarkdown(roster, faction)).catch(() => {});
-                notify('已複製 Markdown 軍表！');
-              }}
-              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
+              onClick={() => setIoOpen((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-xl border font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                ioOpen
+                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                  : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+              }`}
             >
-              <Copy className="w-3.5 h-3.5" /> MD
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                navigator.clipboard?.writeText(exportRosterTTS(roster, faction)).catch(() => {});
-                notify('已複製 TTS (Yellowscribe) 格式！');
-              }}
-              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" /> TTS
-            </button>
-            <button
-              type="button"
-              onClick={() => openPrintableUnitCards(roster, faction, 'a4')}
-              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5" /> A4
-            </button>
-            <button
-              type="button"
-              onClick={() => openPrintableUnitCards(roster, faction, 'poker')}
-              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
-            >
-              <Printer className="w-3.5 h-3.5" /> 撲克卡
-            </button>
-            <label className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer">
-              <Upload className="w-3.5 h-3.5" /> .rosz
-              <input type="file" accept=".ros,.rosz,.zip" onChange={handleRoszImport} className="hidden" />
-            </label>
-          </div>
-        </div>
-      </section>
-
-      {/* 7 T'au Detachments Multi-DP Picker with ExclusiveTag Mutex */}
-      <section className="tac-card p-3.5 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-hud font-bold tracking-wider uppercase text-[var(--accent-gold)]">
-            鈦帝國 7 大分遣隊配額（{summary.dpUsed} / {summary.dpLimit} DP · 同標籤互斥）
-          </div>
-          <div className="flex items-center gap-1.5">
-            <input
-              type="text"
-              value={shareInput}
-              onChange={(e) => setShareInput(e.target.value)}
-              placeholder="貼上分享碼還原軍表..."
-              className="tac-input px-2 py-1 text-xs w-44 font-mono-hud"
-            />
-            <button
-              type="button"
-              onClick={() => {
-                try {
-                  const decoded = decodeRosterShareCode(shareInput);
-                  setRoster(decoded);
-                  setShareInput('');
-                  notify(`已還原軍表：${decoded.name}`);
-                } catch (err) {
-                  notify(err instanceof Error ? err.message : '分享碼無效');
-                }
-              }}
-              className="px-2.5 py-1 rounded border border-[var(--border-strong)] text-xs font-bold hover:border-[var(--accent-cyan)] cursor-pointer"
-            >
-              還原
+              <Share2 className="w-3.5 h-3.5" /> 匯入/匯出
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-          {faction.detachments.map((det) => {
-            const selected = roster.selectedDetachmentIds.includes(det.id);
-            const tagConflictOwner =
-              det.exclusiveTag &&
-              selectedTagOwners.has(det.exclusiveTag) &&
-              selectedTagOwners.get(det.exclusiveTag) !== det.id;
-
-            return (
-              <button
-                key={det.id}
-                type="button"
-                onClick={() => toggleDetachment(det.id)}
-                className={`p-2.5 rounded border text-left transition cursor-pointer ${
-                  selected
-                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)]'
-                    : tagConflictOwner
-                      ? 'border-red-500/40 bg-red-500/5 opacity-70'
-                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)]'
-                }`}
+        {/* Active Detachments Compact Strip (always visible at a glance) */}
+        {!detOpen && activeDetachments.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
+            {activeDetachments.map((d) => (
+              <span
+                key={d.id}
+                className="px-2.5 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-bold"
               >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="font-bold text-xs truncate">{det.nameZh ?? det.nameEn}</span>
-                  <span className="font-mono-hud text-xs font-black px-1.5 py-0.5 rounded bg-black/30 text-[var(--accent-cyan)] shrink-0">
-                    {det.dpCost} DP
-                  </span>
-                </div>
-                <div className="flex items-center justify-between mt-1 text-xs">
-                  <span className="text-[var(--text-muted)] truncate">{det.ruleNameZh ?? det.ruleName}</span>
-                  {det.exclusiveTag && (
-                    <span
-                      className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-mono-hud font-bold ${
-                        tagConflictOwner
-                          ? 'bg-red-600 text-white'
-                          : 'bg-black/25 text-[var(--accent-gold)]'
-                      }`}
-                    >
-                      {tagConflictOwner && <Lock className="w-2.5 h-2.5" />}[{det.exclusiveTag}]
-                    </span>
-                  )}
-                </div>
+                {d.nameZh ?? d.nameEn} · {d.dpCost} DP
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Collapsible Import/Export & Share Code Drawer */}
+        {ioOpen && (
+          <div className="pt-2.5 border-t border-[var(--border-main)] space-y-2.5">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  const code = encodeRosterShareCode(roster);
+                  navigator.clipboard?.writeText(code).catch(() => {});
+                  notify('已複製軍表分享碼至剪貼簿！');
+                }}
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+              >
+                <Share2 className="w-3.5 h-3.5" /> 複製分享碼
               </button>
-            );
-          })}
-        </div>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(exportRosterMarkdown(roster, faction)).catch(() => {});
+                  notify('已複製 Markdown 軍表！');
+                }}
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+              >
+                <Copy className="w-3.5 h-3.5" /> Markdown
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(exportRosterTTS(roster, faction)).catch(() => {});
+                  notify('已複製 TTS (Yellowscribe) 格式！');
+                }}
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+              >
+                <Download className="w-3.5 h-3.5" /> TTS
+              </button>
+              <button
+                type="button"
+                onClick={() => openPrintableUnitCards(roster, faction, 'a4')}
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+              >
+                <Printer className="w-3.5 h-3.5" /> A4 列印
+              </button>
+              <button
+                type="button"
+                onClick={() => openPrintableUnitCards(roster, faction, 'poker')}
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+              >
+                <Printer className="w-3.5 h-3.5" /> 撲克卡
+              </button>
+              <label className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer font-semibold">
+                <Upload className="w-3.5 h-3.5" /> 匯入 .rosz
+                <input type="file" accept=".ros,.rosz,.zip" onChange={handleRoszImport} className="hidden" />
+              </label>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={shareInput}
+                onChange={(e) => setShareInput(e.target.value)}
+                placeholder="貼上 TAU11E 分享碼還原軍表..."
+                className="tac-input px-3 py-1.5 text-xs flex-1 font-mono-hud"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const decoded = decodeRosterShareCode(shareInput);
+                    setRoster(decoded);
+                    setShareInput('');
+                    setIoOpen(false);
+                    notify(`已還原軍表：${decoded.name}`);
+                  } catch (err) {
+                    notify(err instanceof Error ? err.message : '分享碼無效');
+                  }
+                }}
+                className="px-3.5 py-1.5 rounded-xl bg-[var(--accent-cyan)] text-black text-xs font-black cursor-pointer"
+              >
+                還原
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* Mobile Pane Toggle */}
-      <div className="flex lg:hidden gap-2">
+      {/* Collapsible 7 T'au Detachments Multi-DP Picker */}
+      {detOpen && (
+        <section className="tac-card p-4 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-xs font-bold text-[var(--accent-gold)]">
+              選擇分遣隊（{summary.dpUsed} / {summary.dpLimit} DP · 同標籤互斥）
+            </div>
+            <button
+              type="button"
+              onClick={() => setDetOpen(false)}
+              className="text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] font-bold cursor-pointer"
+            >
+              收合
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            {faction.detachments.map((det) => {
+              const selected = roster.selectedDetachmentIds.includes(det.id);
+              const tagConflictOwner =
+                det.exclusiveTag &&
+                selectedTagOwners.has(det.exclusiveTag) &&
+                selectedTagOwners.get(det.exclusiveTag) !== det.id;
+
+              return (
+                <button
+                  key={det.id}
+                  type="button"
+                  onClick={() => toggleDetachment(det.id)}
+                  className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                    selected
+                      ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)]'
+                      : tagConflictOwner
+                        ? 'border-red-500/40 bg-red-500/5 opacity-70'
+                        : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-bold text-xs truncate">{det.nameZh ?? det.nameEn}</span>
+                    <span className="font-mono-hud text-xs font-black px-1.5 py-0.5 rounded-md bg-black/25 text-[var(--accent-cyan)] shrink-0">
+                      {det.dpCost} DP
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between mt-1 text-xs">
+                    <span className="text-[var(--text-muted)] truncate">{det.ruleNameZh ?? det.ruleName}</span>
+                    {det.exclusiveTag && (
+                      <span
+                        className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-bold ${
+                          tagConflictOwner
+                            ? 'bg-red-600 text-white'
+                            : 'bg-black/20 text-[var(--accent-gold)]'
+                        }`}
+                      >
+                        {tagConflictOwner && <Lock className="w-2.5 h-2.5" />}[{det.exclusiveTag}]
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Sleek Segmented Mobile Pane Toggle */}
+      <div className="tac-card p-1 grid grid-cols-2 gap-1 lg:hidden">
         <button
           type="button"
           onClick={() => setMobilePane('roster')}
-          className={`touch-btn flex-1 rounded border text-sm font-bold ${
+          className={`min-h-[42px] rounded-xl text-xs font-black transition cursor-pointer ${
             mobilePane === 'roster'
-              ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-              : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+              ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+              : 'text-[var(--text-muted)]'
           }`}
         >
           我的軍隊 ({roster.units.length})
@@ -430,10 +479,10 @@ export const BuilderPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setMobilePane('catalog')}
-          className={`touch-btn flex-1 rounded border text-sm font-bold ${
+          className={`min-h-[42px] rounded-xl text-xs font-black transition cursor-pointer ${
             mobilePane === 'catalog'
-              ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-              : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+              ? 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+              : 'text-[var(--text-muted)]'
           }`}
         >
           單位庫 ({filteredCatalog.length})

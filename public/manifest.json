@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "T'au Tactical Command — 戰鎚 40K 第11版新手戰場教練",
-  "short_name": "T'au 40K教練",
-  "description": "離線可用、手機優先的 Warhammer 40,000 第 11 版鈦帝國建軍與實戰引導教練 PWA",
+  "name": "T'au Tactical Command — 戰鎚 40K 第 11 版鈦帝國戰術助手",
+  "short_name": "T'au 戰術助手",
+  "description": "離線可用、手機優先的 Warhammer 40,000 第 11 版鈦帝國建軍、實戰與計分助手 PWA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0B0E14",
-  "theme_color": "#0B0E14",
+  "background_color": "#0B0D11",
+  "theme_color": "#0B0D11",
   "orientation": "any",
   "lang": "zh-Hant-TW",
   "icons": [

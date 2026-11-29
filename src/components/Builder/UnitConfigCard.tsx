@@ -147,7 +147,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
 
   return (
     <div
-      className={`tac-card p-3.5 space-y-3 ${
+      className={`tac-card p-4 space-y-3 transition-colors ${
         loadout.issues.length > 0 ? 'border-red-500/80 ring-1 ring-red-500/40' : ''
       }`}
     >
@@ -155,62 +155,65 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--accent-cyan)]">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/25 text-[var(--accent-cyan)]">
               {formatRoleZh(datasheet.role)}
             </span>
             {rosterUnit.isWarlord && (
-              <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)] text-[var(--accent-gold)]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/50 text-[var(--accent-gold)]">
                 <Crown className="w-3 h-3" /> 戰帥
               </span>
             )}
             {pricing.repetitionTax > 0 && (
-              <span className="text-xs font-mono-hud font-bold px-1.5 py-0.5 rounded bg-red-500/15 border border-red-500/50 text-red-400">
-                第 {pricing.copyIndex} 隊累進稅 +{pricing.repetitionTax}pts
+              <span className="text-[11px] font-mono-hud font-bold px-2 py-0.5 rounded-full bg-red-500/12 border border-red-500/35 text-red-400">
+                第 {pricing.copyIndex} 隊 +{pricing.repetitionTax}pts
               </span>
             )}
             {loadout.canObserveAfterAdvance && (
-              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)]">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/35 text-[var(--accent-cyan)]">
                 突進可觀測
               </span>
             )}
             {loadout.issues.length > 0 && (
-              <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-red-600 text-white">
-                <AlertTriangle className="w-3 h-3" /> 裝備違規 ({loadout.issues.length})
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-600 text-white">
+                <AlertTriangle className="w-3 h-3" /> 違規 ({loadout.issues.length})
               </span>
             )}
           </div>
-          <div className="mt-1">
-            <span className="text-base font-black">{datasheet.nameZh ?? datasheet.nameEn}</span>
-            <span className="text-xs font-mono-hud text-[var(--text-muted)] ml-2">
+          <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="text-[15px] font-bold tracking-tight">
+              {datasheet.nameZh ?? datasheet.nameEn}
+            </span>
+            <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
               {datasheet.nameEn}
             </span>
           </div>
           {datasheet.pointsPendingNoteZh && (
-            <div className="mt-1 inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/60 text-amber-300">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0" /> {datasheet.pointsPendingNoteZh}
+            <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-amber-500/12 border border-amber-400/40 text-amber-300">
+              <AlertTriangle className="w-3 h-3 shrink-0" /> {datasheet.pointsPendingNoteZh}
             </div>
           )}
           {loadout.defenseBadges.map((badge) => (
             <div
               key={badge}
-              className="mt-1 inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/50 text-emerald-400"
+              className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/12 border border-emerald-500/35 text-emerald-400"
             >
-              <ShieldAlert className="w-3.5 h-3.5" /> {badge}
+              <ShieldAlert className="w-3 h-3" /> {badge}
             </div>
           ))}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="font-mono-hud font-black text-base text-[var(--accent-emerald)]">
-            {pricing.totalPoints} pts
+          <span className="font-mono-hud font-bold text-sm px-2.5 py-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--accent-gold)]">
+            {pricing.totalPoints}
+            <span className="text-[10px] font-normal text-[var(--text-muted)] ml-0.5">pts</span>
           </span>
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className={`touch-btn px-2.5 flex items-center justify-center gap-1 rounded border text-xs font-bold cursor-pointer ${
+            className={`touch-btn px-2.5 flex items-center justify-center gap-1 rounded-xl border text-xs font-semibold cursor-pointer transition ${
               expanded
-                ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                : 'border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                ? 'border-[var(--accent-gold)]/70 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)]/60 text-[var(--text-muted)] hover:text-[var(--text-main)]'
             }`}
             title="展開武器選擇、裝備限制與無人機設定"
           >
@@ -221,7 +224,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           <button
             type="button"
             onClick={onRemove}
-            className="touch-btn flex items-center justify-center rounded border border-[var(--border-main)] hover:border-red-500 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+            className="touch-btn flex items-center justify-center rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-red-500/70 text-[var(--text-muted)] hover:text-red-400 cursor-pointer transition"
             title="移除單位"
           >
             <Trash2 className="w-4 h-4" />
@@ -230,7 +233,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
       </div>
 
       {/* 7-Stat Strip with Dynamic Wargear & Drone Synthesis */}
-      <div className="grid grid-cols-7 gap-1 text-center tac-inset p-1.5 font-mono-hud">
+      <div className="grid grid-cols-7 divide-x divide-[var(--border-main)] text-center tac-inset py-2 px-1 font-mono-hud">
         {[
           { k: 'M', v: loadout.effectiveMove, hl: loadout.effectiveMove !== datasheet.stats.m },
           { k: 'T', v: String(datasheet.stats.t), hl: false },
@@ -244,10 +247,10 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           { k: 'Ld', v: datasheet.stats.ld, hl: false },
           { k: 'OC', v: String(datasheet.stats.oc), hl: false },
         ].map((st) => (
-          <div key={st.k}>
-            <div className="text-xs text-[var(--text-muted)]">{st.k}</div>
+          <div key={st.k} className="px-0.5">
+            <div className="text-[10px] text-[var(--text-muted)] font-medium">{st.k}</div>
             <div
-              className={`text-xs font-black ${
+              className={`text-xs font-bold mt-0.5 ${
                 st.hl ? 'text-[var(--accent-gold)]' : 'text-[var(--text-main)]'
               }`}
               title={st.k === 'W' ? loadout.woundsSourceNote : undefined}

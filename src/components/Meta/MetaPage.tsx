@@ -15,40 +15,37 @@ export const MetaPage: React.FC = () => {
       <section className="tac-card tac-card-accent p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-              WEEKLY META &amp; REFERENCE LISTS // 每週環境勝率與鈦帝國參考軍表
-            </div>
-            <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
+            <h2 className="text-lg font-bold tracking-tight flex items-center gap-2">
               <BarChart3 className="w-5 h-5 text-[var(--accent-gold)]" /> 陣營勝率與賽事參考軍表
             </h2>
           </div>
-          <div className="text-xs font-mono-hud text-[var(--text-muted)]">
-            最新更新：{META_DATA.updated}
-          </div>
+          <span className="text-[11px] font-mono-hud px-2 py-0.5 rounded-full bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--text-muted)]">
+            更新：{META_DATA.updated}
+          </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-main)]">
           <button
             type="button"
             onClick={() => setSubTab('winrates')}
-            className={`touch-btn px-3 py-2 rounded border text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
+            className={`touch-btn px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
               subTab === 'winrates'
-                ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                ? 'bg-[var(--bg-surface-2)] text-[var(--accent-gold)] shadow-sm border border-[var(--border-main)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
             }`}
           >
-            <BarChart3 className="w-4 h-4" /> 每週陣營勝率 ({META_DATA.winrates.length})
+            <BarChart3 className="w-4 h-4" /> 每週勝率 ({META_DATA.winrates.length})
           </button>
           <button
             type="button"
             onClick={() => setSubTab('lists')}
-            className={`touch-btn px-3 py-2 rounded border text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
+            className={`touch-btn px-3 py-2 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
               subTab === 'lists'
-                ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                ? 'bg-[var(--bg-surface-2)] text-[var(--accent-cyan)] shadow-sm border border-[var(--border-main)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
             }`}
           >
-            <ListChecks className="w-4 h-4" /> 鈦帝國參考軍表 ({META_DATA.lists.length})
+            <ListChecks className="w-4 h-4" /> 參考軍表 ({META_DATA.lists.length})
           </button>
         </div>
       </section>
