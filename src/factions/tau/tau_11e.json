@@ -1,5 +1,8 @@
 {
   "factionId": "tau",
+  "ruleset_version": "11e",
+  "sourceLabel": "社群整理 11 版資料 / MFM v1.4（以官方 App 為準）",
+  "updatedAt": "2026-11-29",
   "nameEn": "T'au Empire",
   "isMockSample": false,
   "dataVersion": "11e-MFM-v1.4-App-v2.8.1",
@@ -3802,6 +3805,7 @@
       "role": "Other",
       "subRole": "Infantry",
       "maxCopies": 3,
+      "pointsPendingNoteZh": "點數待核對：不同來源分別為 85 分與 90 分（目前採 85 分，請以官方 App 為準）",
       "pointsTiers": [
         {
           "models": 10,

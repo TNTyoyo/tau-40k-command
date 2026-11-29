@@ -131,6 +131,9 @@ export interface UnitDatasheet {
   isLegends?: boolean;
   subRole?: string;
   preGameTags?: ('Infiltrators' | 'Scouts' | 'Deep Strike')[];
+  pointsPendingNoteZh?: string;
+  sourceLabel?: string;
+  updatedAt?: string;
 }
 
 export interface Enhancement {
@@ -187,6 +190,9 @@ export interface Detachment {
 
 export interface FactionBaselineData {
   factionId: string;
+  ruleset_version?: string;
+  sourceLabel?: string;
+  updatedAt?: string;
   nameEn: string;
   nameZh?: string;
   isMockSample: boolean;
@@ -232,6 +238,9 @@ export interface GlossaryEntry {
   is11eChanged: boolean;
   changeNote11e?: string;
   tauTip?: string;
+  sourceLabel?: string;
+  updatedAt?: string;
+  pendingConfirmation?: boolean;
 }
 
 export interface ModelWargearSelection {

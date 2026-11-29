@@ -17,6 +17,8 @@ import { ReportPage } from './components/Report/ReportPage.tsx';
 import { ScoreboardPage } from './components/Scoreboard/ScoreboardPage.tsx';
 import { ToolsPage } from './components/Tools/ToolsPage.tsx';
 import { TutorialPage } from './components/Tutorial/TutorialPage.tsx';
+import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
+import { getFactionById } from './core/faction-registry.ts';
 import { TUTORIAL_STAGES } from './data/tutorial-missions.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
@@ -194,6 +196,13 @@ export function App() {
             </button>
           </div>
         </div>
+        {/* Prominent Unofficial Legal Notice Strip */}
+        <div className="border-t border-[var(--border-main)] bg-amber-500/10 px-3 sm:px-5 py-1 text-[11px] text-amber-200/95 flex flex-wrap items-center justify-between gap-1">
+          <span>非官方工具，與 Games Workshop 無關；規則與點數以官方 App 為準</span>
+          <span className="font-mono-hud text-[var(--text-muted)]">
+            {getFactionById('tau').ruleset_version ?? '11e'} · 更新 {getFactionById('tau').updatedAt ?? '2026-11-29'}
+          </span>
+        </div>
       </header>
 
       {/* Main Content */}
@@ -230,6 +239,12 @@ export function App() {
         {activeTab === 'tools' && <ToolsPage />}
         {activeTab === 'report' && <ReportPage />}
       </main>
+
+      <LegalFooterBar
+        activeTab={activeTab}
+        rulesetVersion={getFactionById('tau').ruleset_version ?? '11e'}
+        dataUpdatedAt={getFactionById('tau').updatedAt ?? '2026-11-29'}
+      />
 
       {/* Mobile Portrait Fixed Bottom Navigation Bar (all >= 48px touch targets) */}
       <nav

@@ -29,6 +29,7 @@ import {
 } from '../../core/rosz-parser.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
+import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
 
 export const BuilderPage: React.FC = () => {
@@ -248,6 +249,13 @@ export const BuilderPage: React.FC = () => {
               style={{ width: `${ptsPercent}%` }}
             />
           </div>
+          <ProvenanceBadge
+            compact
+            rulesetVersion={faction.ruleset_version ?? '11e'}
+            source={faction.sourceLabel ?? faction.dataVersion}
+            updatedAt={faction.updatedAt ?? faction.lastSyncedAt.slice(0, 10)}
+            pendingNote="探路者 10 人（85 / 90 分待核對）"
+          />
         </div>
 
         {/* Validation Badges + Import/Export */}
@@ -635,6 +643,12 @@ export const BuilderPage: React.FC = () => {
                       {u.nameEn} · M{u.stats.m} T{u.stats.t} Sv{u.stats.sv}
                       {u.stats.invuln ? `/${u.stats.invuln}` : ''} W{u.stats.w}
                     </div>
+                    {u.pointsPendingNoteZh && (
+                      <div className="mt-1 text-[11px] font-bold text-amber-300 flex items-center gap-1">
+                        <AlertTriangle className="w-3 h-3 shrink-0" />
+                        <span>{u.pointsPendingNoteZh}</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex flex-col items-end gap-1.5 shrink-0">

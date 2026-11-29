@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, BookOpen, Search, Sparkles } from 'lucide-react';
 import { GLOSSARY_ENTRIES } from '../../core/glossary-parser.tsx';
+import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
 export const GlossaryPage: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -45,6 +46,12 @@ export const GlossaryPage: React.FC = () => {
             />
           </div>
         </div>
+
+        <ProvenanceBadge
+          rulesetVersion="11e"
+          source="社群整理 11 版核心與鈦帝國詞條（獨立撰寫，非官方出版物）"
+          updatedAt="2026-11-29"
+        />
 
         <div className="flex flex-wrap gap-1.5 text-xs">
           {(
@@ -111,6 +118,13 @@ export const GlossaryPage: React.FC = () => {
                 <span>{entry.tauTip}</span>
               </div>
             )}
+
+            <ProvenanceBadge
+              compact
+              source={entry.sourceLabel ?? '社群整理 11 版文本'}
+              updatedAt={entry.updatedAt ?? '2026-11-29'}
+              pendingNote={entry.pendingConfirmation ? '條文細節待官方確認' : undefined}
+            />
           </article>
         ))}
       </div>

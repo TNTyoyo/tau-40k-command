@@ -185,6 +185,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
               {datasheet.nameEn}
             </span>
           </div>
+          {datasheet.pointsPendingNoteZh && (
+            <div className="mt-1 inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/60 text-amber-300">
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" /> {datasheet.pointsPendingNoteZh}
+            </div>
+          )}
           {loadout.defenseBadges.map((badge) => (
             <div
               key={badge}
