@@ -127,11 +127,11 @@
       "textZh": "升級 1 把空爆破片發射器：S+3、AP+1、D+1。"
     },
     "enh-opposing-particle": {
-      "nameZh": "對立粒子發射器（升級）",
+      "nameZh": "干擾發射器（升級）",
       "textZh": "隱形戰鬥服專用升級：將自身被偵測距離縮減 3\"。"
     },
     "enh-target-acquisition": {
-      "nameZh": "索敵系統（升級）",
+      "nameZh": "解除偽裝套件（升級）",
       "textZh": "鬼船／探路者／隱形戰鬥服專用升級：射擊時選定 24\" 內敵軍使其被偵測距離 +9\"。"
     }
   },
@@ -517,10 +517,13 @@
       "nameZh": "攻堅小隊",
       "weaponsZh": {
         "w-br-blaster": "脈衝爆破槍",
-        "w-br-ccw": "近戰武器"
+        "w-br-ccw": "近戰武器",
+        "w-br-pistol": "脈衝手槍",
+        "w-br-ds8-turret": "DS8 支援砲塔（靜止部署）"
       },
       "abilitiesZh": {
-        "ab-br-clear": "射擊位於目標點範圍內之敵軍時致傷全重擲。"
+        "ab-br-clear": "射擊位於目標點範圍內之敵軍時致傷全重擲。",
+        "ab-br-ds8": "移動階段若本單位保持靜止，直到下一個我方移動階段開始前，隊長 Shas'ui 獲得裝備 DS8 支援砲塔武器（30\" A2 BS5+ S5 AP0 D1 [間接射擊, 雙聯]）。"
       }
     },
     "tau-strike-team": {
@@ -591,19 +594,20 @@
         "w-pf-carbine": "脈衝卡賓槍",
         "w-pf-rail": "磁軌步槍",
         "w-pf-ion": "離子步槍（超載）",
-        "w-pf-semi-gl": "半自動榴彈發射器（EMP/破片）",
         "w-pf-recon-burst": "偵察無人機連發砲",
-        "w-pf-ccw": "近戰武器"
+        "w-pf-ccw": "近戰武器",
+        "w-pf-semi-gl-emp": "半自動榴彈發射器（EMP）",
+        "w-pf-semi-gl-fusion": "半自動榴彈發射器（熱熔）"
       },
       "abilitiesZh": {
-        "ab-pf-upload": "同一射擊階段可擔任 2 次 FTGG 觀測單位；具斥候 7\"（配偵察無人機改滲透）。"
+        "ab-pf-upload": "本單位模型射擊自己標記的敵軍 (Spotted unit) 時，BS 改善 1 且獲得 [無視掩體]。"
       }
     },
     "tau-stealth": {
       "nameZh": "隱形戰鬥服",
       "weaponsZh": {
         "w-sb-burst": "連發砲",
-        "w-sb-fusion": "熱熔槍（隊長）",
+        "w-sb-fusion": "熱熔槍",
         "w-sb-fists": "戰鬥服鐵拳"
       },
       "abilitiesZh": {
@@ -675,7 +679,8 @@
         "w-fk-fists": "戰鬥服鐵拳"
       },
       "abilitiesZh": {
-        "ab-fk-rule": "重擲命中 1；射擊滿編敵軍時命中全重擲。"
+        "ab-fk-rule": "重擲命中 1；射擊滿編敵軍時命中全重擲。",
+        "ab-fk-wss": "本單位模型進行遠程攻擊時，可無視所有對命中擲骰的修正。"
       }
     },
     "tau-crisis-starscythe": {
@@ -811,7 +816,8 @@
         "w-rip-sms": "雙聯智慧飛彈系統",
         "w-rip-twin-plasma": "雙聯電漿步槍",
         "w-rip-twin-fusion": "雙聯熱熔槍",
-        "w-rip-fists": "戰鬥服鐵拳"
+        "w-rip-fists": "戰鬥服鐵拳",
+        "w-rip-ion-std": "離子加速器（標準）"
       },
       "abilitiesZh": {
         "ab-rip-nova": "每場限一次：射擊階段令一把武器獲得 [毀滅創傷]。",

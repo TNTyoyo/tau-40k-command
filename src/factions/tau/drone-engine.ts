@@ -88,7 +88,8 @@ export interface SynthesizedUnitProfile {
  */
 export function synthesizeUnitWithDrones(
   unit: UnitDatasheet,
-  selectedDrones: DroneType[]
+  selectedDrones: DroneType[],
+  modelCount?: number
 ): SynthesizedUnitProfile {
   const counts: Record<DroneType, number> = {
     shield: 0,
@@ -99,17 +100,29 @@ export function synthesizeUnitWithDrones(
   };
   for (const d of selectedDrones) counts[d] += 1;
 
-  const woundsBonus = counts.shield;
+  const effectiveModelCount = modelCount ?? unit.pointsTiers[0]?.models ?? 1;
+  const isSingleModelUnit = effectiveModelCount <= 1;
+
+  // Shield Drone only adds +1 W to the single Bearer model, NOT the whole squad's base W stat.
+  const woundsBonus = isSingleModelUnit ? counts.shield : 0;
   const effectiveWounds = unit.stats.w + woundsBonus;
   const woundsSourceNote =
-    woundsBonus > 0 ? `基礎 ${unit.stats.w} + ${woundsBonus}（護盾無人機）` : undefined;
+    counts.shield > 0
+      ? isSingleModelUnit
+        ? `基礎 ${unit.stats.w} + ${counts.shield}（護盾無人機）`
+        : `含護盾無人機模型 +1 W（僅持有者單一模型，共 ${counts.shield} 架；非全隊 W）`
+      : undefined;
 
   const keywordSet = new Set(unit.keywords);
   const defenseBadges: string[] = [];
   const droneSummaryTags: string[] = [];
 
   if (counts.shield > 0) {
-    droneSummaryTags.push(`護盾無人機 ×${counts.shield} (W +${counts.shield})`);
+    droneSummaryTags.push(
+      isSingleModelUnit
+        ? `護盾無人機 ×${counts.shield} (W +${counts.shield})`
+        : `護盾無人機 ×${counts.shield} (僅持有模型 +1 W)`
+    );
   }
 
   let canObserveAfterAdvance = false;
@@ -126,11 +139,8 @@ export function synthesizeUnitWithDrones(
     mergedRangedWeapons.push({
       ...baseGun,
       id: `${unit.id}-drone-gun`,
-      nameZh:
-        counts.gun > 1
-          ? `${baseGun.nameZh} ×${counts.gun}`
-          : baseGun.nameZh,
-      attacks: String(2 * counts.gun),
+      attacks: baseGun.attacks, // per-drone A 2, multiplied by equippedCount (fixedCount)
+      fixedCount: counts.gun,
     });
     droneSummaryTags.push(`槍械無人機 ×${counts.gun}`);
   }
@@ -140,11 +150,8 @@ export function synthesizeUnitWithDrones(
     mergedRangedWeapons.push({
       ...baseMissile,
       id: `${unit.id}-drone-missile`,
-      nameZh:
-        counts.missile > 1
-          ? `${baseMissile.nameZh} ×${counts.missile}`
-          : baseMissile.nameZh,
-      attacks: String(2 * counts.missile),
+      attacks: baseMissile.attacks, // per-drone A 2, multiplied by equippedCount (fixedCount)
+      fixedCount: counts.missile,
     });
     droneSummaryTags.push(`飛彈無人機 ×${counts.missile}`);
   }

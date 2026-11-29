@@ -12,7 +12,10 @@ import {
   SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
-import { isUnitEligibleForEnhancements, type ComputedUnitPricing } from '../../core/builder-engine.ts';
+import {
+  isUnitEligibleForEnhancement,
+  type ComputedUnitPricing,
+} from '../../core/builder-engine.ts';
 import { formatRoleZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { getEffectiveChoiceCap, resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
@@ -57,9 +60,10 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
 
   const countDrone = (dt: DroneType) => rosterUnit.selectedDrones.filter((d) => d === dt).length;
 
-  const eligibleEnhancements = isUnitEligibleForEnhancements(datasheet)
-    ? availableEnhancements
-    : [];
+  const eligibleEnhancements = useMemo(
+    () => availableEnhancements.filter((e) => isUnitEligibleForEnhancement(datasheet, e)),
+    [availableEnhancements, datasheet]
+  );
 
   const unitWideOpts = datasheet.wargearOptions.filter((o) => o.scope === 'unit-wide');
   const shasuiOpts = datasheet.wargearOptions.filter((o) => o.scope === 'shasui-only');
@@ -165,6 +169,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
             {pricing.repetitionTax > 0 && (
               <span className="text-[11px] font-mono-hud font-bold px-2 py-0.5 rounded-full bg-red-500/12 border border-red-500/35 text-red-400">
                 第 {pricing.copyIndex} 隊 +{pricing.repetitionTax}pts
+              </span>
+            )}
+            {pricing.wargearPoints > 0 && (
+              <span className="text-[11px] font-mono-hud font-bold px-2 py-0.5 rounded-full bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/40 text-[var(--accent-gold)]">
+                裝備 +{pricing.wargearPoints}pts
               </span>
             )}
             {loadout.canObserveAfterAdvance && (

@@ -120,7 +120,7 @@ const DEFAULT_TAU_ROSTER: ArmyRoster = {
         label: n === 1 ? "隊長 Shas'vre #1" : `隱形戰鬥服 #${n}`,
         choices: { 'opt-sb-weapon': n === 1 ? 'ch-sb-fusion' : 'ch-sb-burst' },
       })),
-      selectedDrones: ['marker', 'shield'],
+      selectedDrones: ['marker', 'gun'],
     },
     {
       instanceId: 'init-pathfinders',

@@ -1,12 +1,12 @@
 {
   "factionId": "tau",
   "ruleset_version": "11e",
-  "sourceLabel": "社群整理 11 版資料 / MFM v1.4（以官方 App 為準）",
-  "updatedAt": "2026-11-29",
+  "sourceLabel": "Warhammer 40K 11e Official (App v2.8.1 / MFM v1.4 / Wahapedia 11e)",
+  "updatedAt": "2026-10-31",
   "nameEn": "T'au Empire",
   "isMockSample": false,
-  "dataVersion": "11e-MFM-v1.4-App-v2.8.1",
-  "lastSyncedAt": "2026-11-29T08:21:59.274Z",
+  "dataVersion": "11e-mfm-v1.4-2026-10",
+  "lastSyncedAt": "2026-10-31",
   "armyRuleNameEn": "For the Greater Good",
   "armyRuleTextEn": "At the start of your Shooting phase, select eligible Observer units (not Battle-shocked, not Fortifications) to Spot visible enemy units. Guided units targeting a Spotted unit improve Ballistic Skill by 1, and if the Observer has the MARKERLIGHT keyword, their ranged weapons also gain [IGNORES COVER].",
   "droneGlobalNoteEn": "Drones are Wargear Tokens, NOT models: they do not count towards Starting Strength, Blast, coherency, or wound allocation.",
@@ -191,8 +191,12 @@
           "points": 15,
           "isUpgrade": true,
           "maxCopies": 3,
-          "restrictionEn": "BATTLESUIT unit.",
-          "textEn": "When shooting, choose [LETHAL HITS] or [SUSTAINED HITS 1] for ranged weapons."
+          "restrictionEn": "Non-Epic Hero BATTLESUIT unit (Upgrade).",
+          "textEn": "When shooting, choose [LETHAL HITS] or [SUSTAINED HITS 1] for ranged weapons.",
+          "eligibleKeywords": [
+            "BATTLESUIT"
+          ],
+          "restrictionZh": "非史詩英雄 [戰鬥服] (BATTLESUIT) 單位（升級）"
         }
       ],
       "stratagems": [
@@ -704,22 +708,32 @@
         {
           "id": "enh-opposing-particle",
           "detachmentId": "tau-advanced-acquisition",
-          "nameEn": "Opposing Particle Emitter",
+          "nameEn": "Negation Emitters",
           "points": 15,
           "isUpgrade": true,
           "maxCopies": 3,
           "restrictionEn": "Stealth Battlesuits unit (Upgrade).",
-          "textEn": "Reduces this unit’s detection range by 3\"."
+          "textEn": "Reduces this unit’s detection range by 3\".",
+          "eligibleUnitIds": [
+            "tau-stealth"
+          ],
+          "restrictionZh": "隱形戰鬥服（升級）"
         },
         {
           "id": "enh-target-acquisition",
           "detachmentId": "tau-advanced-acquisition",
-          "nameEn": "Target Acquisition System",
+          "nameEn": "Unmasking Suite",
           "points": 15,
           "isUpgrade": true,
           "maxCopies": 3,
-          "restrictionEn": "Ghostkeel, Pathfinder, or Stealth unit (Upgrade).",
-          "textEn": "When selected to shoot, pick an enemy within 24\" to increase its detection range by 9\" until shooting ends."
+          "restrictionEn": "Ghostkeel Battlesuit, Pathfinder Team, or Stealth Battlesuits unit (Upgrade).",
+          "textEn": "When selected to shoot, pick an enemy within 24\" to increase its detection range by 9\" until shooting ends.",
+          "eligibleUnitIds": [
+            "tau-ghostkeel",
+            "tau-pathfinders",
+            "tau-stealth"
+          ],
+          "restrictionZh": "鬼船戰鬥服、探路者小隊或隱形戰鬥服（升級）"
         }
       ],
       "stratagems": [
@@ -797,8 +811,7 @@
         "FLY",
         "CHARACTER",
         "EPIC HERO",
-        "BATTLESUIT",
-        "FRAME"
+        "BATTLESUIT"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -808,7 +821,7 @@
           "id": "w-fs-plasma",
           "nameEn": "High-intensity Plasma Rifle",
           "type": "ranged",
-          "range": "18\"",
+          "range": "24\"",
           "attacks": "2",
           "skill": "2+",
           "strength": 8,
@@ -1081,8 +1094,7 @@
         "FLY",
         "CHARACTER",
         "EPIC HERO",
-        "BATTLESUIT",
-        "FRAME"
+        "BATTLESUIT"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -1167,8 +1179,7 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
-        "MARKERLIGHT"
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -1183,7 +1194,7 @@
           "skill": "3+",
           "strength": 5,
           "ap": 0,
-          "damage": "1",
+          "damage": "2",
           "keywords": [
             "RAPID FIRE 1"
           ]
@@ -1353,7 +1364,7 @@
           "nameEn": "Honour Stave",
           "type": "melee",
           "range": "Melee",
-          "attacks": "3",
+          "attacks": "2",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
@@ -1841,12 +1852,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 95,
-          "repetitionTax": [
-            0,
-            15,
-            30
-          ]
+          "basePoints": 95
         }
       ],
       "stats": {
@@ -1864,8 +1870,7 @@
         "FLY",
         "CHARACTER",
         "BATTLESUIT",
-        "COMMANDER",
-        "FRAME"
+        "COMMANDER"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -2461,8 +2466,7 @@
         "FLY",
         "CHARACTER",
         "BATTLESUIT",
-        "COMMANDER",
-        "FRAME"
+        "COMMANDER"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -3027,6 +3031,36 @@
           "keywords": [
             "ASSAULT"
           ]
+        },
+        {
+          "id": "w-br-pistol",
+          "nameEn": "Pulse Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "w-br-ds8-turret",
+          "nameEn": "DS8 Support Turret",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "5+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "INDIRECT FIRE",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
@@ -3063,6 +3097,12 @@
           "nameEn": "Breach and Clear",
           "type": "datasheet",
           "textEn": "Re-roll Wound rolls against targets within range of an objective marker."
+        },
+        {
+          "id": "ab-br-ds8",
+          "nameEn": "DS8 Support Turret",
+          "type": "datasheet",
+          "textEn": "In your Movement phase, if this unit Remains Stationary, until the start of your next Movement phase, its Shas’ui model is equipped with the DS8 support turret weapon."
         }
       ]
     },
@@ -3211,7 +3251,13 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -3230,7 +3276,7 @@
         "FLY",
         "TRANSPORT",
         "DEDICATED TRANSPORT",
-        "SMOKE"
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -3254,7 +3300,7 @@
           "type": "ranged",
           "range": "30\"",
           "attacks": "6",
-          "skill": "5+",
+          "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -3849,11 +3895,15 @@
       "role": "Other",
       "subRole": "Infantry",
       "maxCopies": 3,
-      "pointsPendingNoteZh": "點數待核對：不同來源分別為 85 分與 90 分（目前採 85 分，請以官方 App 為準）",
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 85
+          "basePoints": 85,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         }
       ],
       "stats": {
@@ -3917,18 +3967,31 @@
           ]
         },
         {
-          "id": "w-pf-semi-gl",
-          "nameEn": "Semi-automatic Grenade Launcher",
+          "id": "w-pf-semi-gl-emp",
+          "nameEn": "Semi-automatic Grenade Launcher - EMP",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "w-pf-semi-gl-fusion",
+          "nameEn": "Semi-automatic Grenade Launcher - Fusion",
           "type": "ranged",
           "range": "18\"",
           "attacks": "1",
           "skill": "4+",
           "strength": 6,
           "ap": -1,
-          "damage": "D3",
-          "keywords": [
-            "ANTI-VEHICLE 4+"
-          ]
+          "damage": "3",
+          "keywords": []
         },
         {
           "id": "w-pf-recon-burst",
@@ -3987,12 +4050,13 @@
             },
             {
               "id": "ch-pf-ion",
-              "labelEn": "Ion Rifle Overcharge (Special)",
-              "labelZh": "離子步槍超載（計入 3 人上限）",
+              "labelEn": "Ion Rifle Overcharge (+5 pts, Special)",
+              "labelZh": "離子步槍超載（+5 pts，計入 3 人上限）",
               "addsWeaponIds": [
                 "w-pf-ion"
               ],
-              "maxInUnit": 3
+              "maxInUnit": 3,
+              "pointsDelta": 5
             }
           ]
         },
@@ -4016,7 +4080,8 @@
               "labelEn": "Semi-automatic Grenade Launcher (Max 1)",
               "labelZh": "半自動榴彈發射器（限 1）",
               "addsWeaponIds": [
-                "w-pf-semi-gl"
+                "w-pf-semi-gl-emp",
+                "w-pf-semi-gl-fusion"
               ],
               "maxInUnit": 1
             }
@@ -4072,7 +4137,7 @@
           "id": "ab-pf-upload",
           "nameEn": "Target Uploaded",
           "type": "datasheet",
-          "textEn": "Can act as an Observer unit TWICE in the same Shooting phase."
+          "textEn": "Each time a model in this unit makes a ranged attack that targets its Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and that attack has the [IGNORES COVER] ability."
         }
       ],
       "preGameTags": [
@@ -4089,7 +4154,12 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 100
+          "basePoints": 100,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -4107,7 +4177,8 @@
         "BATTLESUIT",
         "STEALTH",
         "MARKERLIGHT",
-        "INFILTRATORS"
+        "INFILTRATORS",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4161,7 +4232,7 @@
           "nameZh": "主武器（每 3 模限 1 把熱熔槍）",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "ruleSummaryZh": "限制條件：每滿 3 名模型限 1 人可將連發砲替換為熱熔槍（5 模小隊上限 1 把）。",
+          "ruleSummaryZh": "限制條件：5 人小隊中最多 2 名隱形戰鬥服可將連發砲替換為熱熔槍。",
           "defaultChoiceId": "ch-sb-burst",
           "choices": [
             {
@@ -4174,48 +4245,24 @@
             },
             {
               "id": "ch-sb-fusion",
-              "labelEn": "Fusion Blaster (1 per 3 models)",
-              "labelZh": "熱熔槍（每 3 模限 1）",
+              "labelEn": "Fusion Blaster (Max 2)",
+              "labelZh": "熱熔槍（全隊上限 2 把）",
               "addsWeaponIds": [
                 "w-sb-fusion"
               ],
-              "maxPerNModels": {
-                "max": 1,
-                "per": 3
-              }
+              "maxInUnit": 2
             }
-          ]
-        },
-        {
-          "id": "opt-sb-shasvre",
-          "nameEn": "Shas'vre Support System",
-          "nameZh": "隊長專屬裝備（限隊長 1 名）",
-          "kind": "wargear-toggle",
-          "scope": "shasui-only",
-          "defaultChoiceId": "ch-sb-bss-yes",
-          "choices": [
-            {
-              "id": "ch-sb-bss-yes",
-              "labelEn": "Battlesuit Support System + Homing Beacon",
-              "labelZh": "戰鬥服支援系統（撤退可射）＋ 歸航信標",
-              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後仍可射擊"
-            },
-            {
-              "id": "ch-sb-bss-no",
-              "labelEn": "Standard Only",
-              "labelZh": "僅歸航信標"
-            }
-          ]
+          ],
+          "groupMaxNonDefault": 2
         }
       ],
       "droneRule": {
         "allowedTypes": [
           "marker",
-          "shield",
           "gun"
         ],
         "maxTotalInUnit": 2,
-        "ruleSummaryZh": "隱形戰鬥服全隊最多攜帶 2 架無人機（標記／護盾／槍械）。"
+        "ruleSummaryZh": "隱形戰鬥服全隊最多攜帶 2 架無人機（僅限標記／槍械；第 11 版不可裝備護盾無人機）。"
       },
       "abilities": [
         {
@@ -4542,7 +4589,8 @@
       "keywords": [
         "VEHICLE",
         "FLY",
-        "MARKERLIGHT"
+        "MARKERLIGHT",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4687,7 +4735,8 @@
       "keywords": [
         "VEHICLE",
         "AIRCRAFT",
-        "FLY"
+        "FLY",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4776,8 +4825,8 @@
           "basePoints": 100,
           "repetitionTax": [
             0,
-            15,
-            30
+            0,
+            10
           ]
         }
       ],
@@ -4795,8 +4844,7 @@
         "WALKER",
         "FLY",
         "BATTLESUIT",
-        "CRISIS",
-        "FRAME"
+        "CRISIS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4853,11 +4901,12 @@
           "choices": [
             {
               "id": "ch-fk-missile",
-              "labelEn": "Missile Pod (30\" A2 S7 AP-1 D2)",
-              "labelZh": "飛彈莢艙",
+              "labelEn": "Missile Pod (+5 pts, 30\" A2 S7 AP-1 D2)",
+              "labelZh": "飛彈莢艙（+5 pts）",
               "addsWeaponIds": [
                 "w-fk-missile"
-              ]
+              ],
+              "pointsDelta": 5
             },
             {
               "id": "ch-fk-plasma",
@@ -4879,11 +4928,12 @@
           "choices": [
             {
               "id": "ch-fk-missile",
-              "labelEn": "Missile Pod (30\" A2 S7 AP-1 D2)",
-              "labelZh": "飛彈莢艙",
+              "labelEn": "Missile Pod (+5 pts, 30\" A2 S7 AP-1 D2)",
+              "labelZh": "飛彈莢艙（+5 pts）",
               "addsWeaponIds": [
                 "w-fk-missile"
-              ]
+              ],
+              "pointsDelta": 5
             },
             {
               "id": "ch-fk-plasma",
@@ -4916,6 +4966,12 @@
           "nameEn": "Fireknife",
           "type": "datasheet",
           "textEn": "Re-roll Hit rolls of 1 (full Hit re-rolls vs Starting Strength targets)."
+        },
+        {
+          "id": "ab-fk-wss",
+          "nameEn": "Weapon Support System",
+          "type": "datasheet",
+          "textEn": "Each time a model in this unit makes a ranged attack, you can ignore any or all modifiers to the Hit roll."
         }
       ],
       "preGameTags": [
@@ -4948,8 +5004,7 @@
         "WALKER",
         "FLY",
         "BATTLESUIT",
-        "CRISIS",
-        "FRAME"
+        "CRISIS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5110,8 +5165,7 @@
         "WALKER",
         "FLY",
         "BATTLESUIT",
-        "CRISIS",
-        "FRAME"
+        "CRISIS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5300,7 +5354,8 @@
       "keywords": [
         "VEHICLE",
         "AIRCRAFT",
-        "FLY"
+        "FLY",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5405,8 +5460,7 @@
         "VEHICLE",
         "WALKER",
         "TITANIC",
-        "TOWERING",
-        "FRAME"
+        "TOWERING"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5633,7 +5687,8 @@
       },
       "keywords": [
         "VEHICLE",
-        "FLY"
+        "FLY",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5770,8 +5825,7 @@
         "LONE OPERATIVE",
         "STEALTH",
         "INFILTRATORS",
-        "SMOKE",
-        "FRAME"
+        "SMOKE"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5976,8 +6030,7 @@
       "keywords": [
         "VEHICLE",
         "WALKER",
-        "BATTLESUIT",
-        "FRAME"
+        "BATTLESUIT"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -6308,7 +6361,8 @@
         "AIRCRAFT",
         "FLY",
         "TITANIC",
-        "TRANSPORT"
+        "TRANSPORT",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -6399,8 +6453,8 @@
           "basePoints": 190,
           "repetitionTax": [
             0,
-            20,
-            40
+            0,
+            30
           ]
         }
       ],
@@ -6421,13 +6475,24 @@
         "WALKER",
         "FLY",
         "BATTLESUIT",
-        "RIPTIDE",
-        "FRAME"
+        "RIPTIDE"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
       ],
       "rangedWeapons": [
+        {
+          "id": "w-rip-ion-std",
+          "nameEn": "Ion Accelerator - Standard",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        },
         {
           "id": "w-rip-ion-over",
           "nameEn": "Ion Accelerator - Overcharge",
@@ -6435,7 +6500,7 @@
           "range": "72\"",
           "attacks": "6",
           "skill": "4+",
-          "strength": 8,
+          "strength": 10,
           "ap": -3,
           "damage": "4",
           "keywords": [
@@ -6460,7 +6525,7 @@
           "type": "ranged",
           "range": "30\"",
           "attacks": "3",
-          "skill": "5+",
+          "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -6524,11 +6589,13 @@
           "choices": [
             {
               "id": "ch-rip-ion",
-              "labelEn": "Ion Accelerator (Overcharge)",
-              "labelZh": "離子加速器（超載）",
+              "labelEn": "Ion Accelerator (+25 pts)",
+              "labelZh": "離子加速器（標準／超載，+25 pts）",
               "addsWeaponIds": [
+                "w-rip-ion-std",
                 "w-rip-ion-over"
-              ]
+              ],
+              "pointsDelta": 25
             },
             {
               "id": "ch-rip-burst",
@@ -6626,7 +6693,8 @@
       },
       "keywords": [
         "VEHICLE",
-        "FLY"
+        "FLY",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -6944,7 +7012,8 @@
         "VEHICLE",
         "TRANSPORT",
         "FLY",
-        "TIDEWALL"
+        "TIDEWALL",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -6987,7 +7056,8 @@
         "VEHICLE",
         "TRANSPORT",
         "FLY",
-        "TIDEWALL"
+        "TIDEWALL",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -7046,7 +7116,8 @@
         "VEHICLE",
         "TRANSPORT",
         "FLY",
-        "TIDEWALL"
+        "TIDEWALL",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -7410,6 +7481,9 @@
         "tau-crisis-sunforge",
         "tau-crisis-starscythe",
         "tau-leg-crisis"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {

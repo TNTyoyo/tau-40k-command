@@ -22,7 +22,11 @@ export interface FactionUnitSynthesis {
 export interface FactionPlugin {
   factionId: string;
   rulesetVersion: string;
-  synthesizeUnitExtras?: (unit: UnitDatasheet, selectedTokens: DroneType[]) => FactionUnitSynthesis;
+  synthesizeUnitExtras?: (
+    unit: UnitDatasheet,
+    selectedTokens: DroneType[],
+    modelCount?: number
+  ) => FactionUnitSynthesis;
   getTokenLabel?: (token: DroneType) => string;
   getShootingPhaseWidget?: () => React.ComponentType | null;
 }

@@ -68,10 +68,11 @@ export const ScoreboardPage: React.FC = () => {
       {notice && (
         <div
           role="status"
-          className={`rounded-xl border px-3.5 py-2.5 text-xs font-bold flex items-center justify-between gap-2 ${
+          aria-live="polite"
+          className={`fixed top-16 right-4 z-50 max-w-sm shadow-2xl rounded-xl border px-3.5 py-2.5 text-xs font-bold flex items-center justify-between gap-2 backdrop-blur-md ${
             notice.kind === 'warn'
-              ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
-              : 'border-[var(--status-info-border)] bg-[var(--status-info-bg)] text-[var(--status-info-text)]'
+              ? 'border-[var(--status-warn-border)] bg-[var(--bg-surface)] text-[var(--status-warn-text)] ring-1 ring-[var(--status-warn-border)]'
+              : 'border-[var(--status-info-border)] bg-[var(--bg-surface)] text-[var(--status-info-text)] ring-1 ring-[var(--status-info-border)]'
           }`}
         >
           <span className="flex items-center gap-1.5">

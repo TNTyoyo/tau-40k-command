@@ -76,7 +76,7 @@ export interface GuidedUnitComparison {
 
 /**
  * Checks whether a T'au Empire datasheet carries the "For the Greater Good" army rule.
- * Auxiliaries (KROOT / VESPID), Fortifications, and solo Ethereals do not carry FTGG.
+ * Auxiliaries (KROOT / VESPID) and Fortifications do not carry FTGG; Ethereals DO have FTGG in 11e.
  */
 export function hasFtggArmyRule(ds?: UnitDatasheet): boolean {
   if (!ds) return false;
@@ -85,7 +85,6 @@ export function hasFtggArmyRule(ds?: UnitDatasheet): boolean {
   if (upperKws.includes('AUXILIARY') || upperKws.includes('KROOT') || upperKws.includes('VESPID')) {
     return false;
   }
-  if (upperKws.includes('ETHEREAL')) return false;
   return true;
 }
 
@@ -108,7 +107,7 @@ export function evaluateObserverCandidates(
     .map((lu) => {
       const ds = unitMap.get(lu.unitId);
       const ru = rosterUnitMap.get(lu.instanceId);
-      const synth = ds ? synthesizeUnitWithDrones(ds, ru?.selectedDrones ?? []) : null;
+      const synth = ds ? synthesizeUnitWithDrones(ds, ru?.selectedDrones ?? [], lu.maxModels) : null;
       const hasMarkerlight = synth?.effectiveKeywords.includes('MARKERLIGHT') ?? false;
       const isStealthForwardObserver = lu.unitId === 'tau-stealth';
       const isPathfinderTargetUploaded = lu.unitId === 'tau-pathfinders';

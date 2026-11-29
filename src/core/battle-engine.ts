@@ -27,7 +27,9 @@ export function createBattleFromRoster(
 
   const liveUnits: LiveUnitState[] = roster.units.map((ru) => {
     const ds = unitMap.get(ru.unitId);
-    const synth = ds ? synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones) : null;
+    const synth = ds
+      ? synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones, ru.modelCount)
+      : null;
     const woundsPerModel = synth?.effectiveWounds ?? ds?.stats.w ?? 1;
     const enh = ru.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
     const pricing = summary.unitPricing[ru.instanceId];
@@ -49,6 +51,7 @@ export function createBattleFromRoster(
       isBattleShocked: false,
       hasMoved: false,
       hasShot: false,
+      hasCharged: false,
       hasPerformedAction: false,
       stratagemLockedThisPhase: false,
       usedOncePerBattle: [],
@@ -250,6 +253,7 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
     ...u,
     hasMoved: false,
     hasShot: false,
+    hasCharged: false,
     hasPerformedAction: false,
   }));
 

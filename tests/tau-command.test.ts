@@ -25,7 +25,7 @@ import type { ArmyRoster, FactionZhOverlay } from '../src/types/schema.ts';
 
 const tauFaction = getFactionById('tau');
 
-test('Builder Engine enforces exclusiveTag mutex ([Battlesuit] / [AUXILIARY]), DP cap, and repetitionTax', () => {
+test('Builder Engine enforces exclusiveTag mutex ([Battlesuit] / [AUXILIARY]), DP cap, and MFM v1.4 repetitionTax', () => {
   const conflictRoster: ArmyRoster = {
     id: 'test-mutex',
     name: 'Conflict Test',
@@ -45,10 +45,37 @@ test('Builder Engine enforces exclusiveTag mutex ([Battlesuit] / [AUXILIARY]), D
       },
       {
         instanceId: 'c2',
-        unitId: 'tau-coldstar', // 2nd copy -> +15 pts repetitionTax!
+        unitId: 'tau-coldstar', // MFM v1.4: Coldstar has NO repetitionTax
         modelCount: 1,
         isWarlord: false,
         unitWideChoices: {},
+        modelSelections: [],
+        selectedDrones: [],
+      },
+      {
+        instanceId: 'r1',
+        unitId: 'tau-riptide',
+        modelCount: 1,
+        isWarlord: false,
+        unitWideChoices: { 'opt-rip-main': 'ch-rip-burst', 'opt-rip-sec': 'ch-rip-sms' },
+        modelSelections: [],
+        selectedDrones: [],
+      },
+      {
+        instanceId: 'r2',
+        unitId: 'tau-riptide',
+        modelCount: 1,
+        isWarlord: false,
+        unitWideChoices: { 'opt-rip-main': 'ch-rip-burst', 'opt-rip-sec': 'ch-rip-sms' },
+        modelSelections: [],
+        selectedDrones: [],
+      },
+      {
+        instanceId: 'r3',
+        unitId: 'tau-riptide', // 3rd Riptide -> +30 pts repetitionTax!
+        modelCount: 1,
+        isWarlord: false,
+        unitWideChoices: { 'opt-rip-main': 'ch-rip-burst', 'opt-rip-sec': 'ch-rip-sms' },
         modelSelections: [],
         selectedDrones: [],
       },
@@ -60,8 +87,11 @@ test('Builder Engine enforces exclusiveTag mutex ([Battlesuit] / [AUXILIARY]), D
   assert.equal(summary.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'), true);
   assert.equal(summary.issues.some((i) => i.code === 'DP_EXCEEDED'), true);
   assert.equal(summary.unitPricing['c1'].repetitionTax, 0);
-  assert.equal(summary.unitPricing['c2'].repetitionTax, 15);
-  assert.equal(summary.totalPoints, 95 + 95 + 15);
+  assert.equal(summary.unitPricing['c2'].repetitionTax, 0);
+  assert.equal(summary.unitPricing['r1'].repetitionTax, 0);
+  assert.equal(summary.unitPricing['r2'].repetitionTax, 0);
+  assert.equal(summary.unitPricing['r3'].repetitionTax, 30);
+  assert.equal(summary.totalPoints, 95 + 95 + 190 + 190 + 220);
 });
 
 test('Drone Engine auto-synthesizes Shield (+1W), Marker (MARKERLIGHT), Gun/Missile weapons, and Guardian badge', () => {

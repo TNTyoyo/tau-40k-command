@@ -18,6 +18,7 @@ export interface ComputedUnitPricing {
   instanceId: string;
   basePoints: number;
   repetitionTax: number;
+  wargearPoints: number;
   enhancementPoints: number;
   totalPoints: number;
   copyIndex: number; // 1-based copy count of this unitId in roster
@@ -76,7 +77,7 @@ export function getAvailableEnhancements(
 }
 
 /**
- * 11th Edition Enhancement eligibility: strictly non-Epic Hero units with the CHARACTER keyword.
+ * Standard 11th Edition Enhancement eligibility: strictly non-Epic Hero units with the CHARACTER keyword.
  */
 export function isUnitEligibleForEnhancements(ds?: UnitDatasheet): boolean {
   if (!ds) return false;
@@ -84,6 +85,33 @@ export function isUnitEligibleForEnhancements(ds?: UnitDatasheet): boolean {
   const isEpicHero =
     ds.role === 'Epic Hero' || ds.keywords.some((k) => k.toUpperCase() === 'EPIC HERO');
   return hasCharacter && !isEpicHero;
+}
+
+/**
+ * Per-Enhancement eligibility (11th Edition):
+ * - Epic Heroes can NEVER take any Enhancement (standard or [Upgrade]).
+ * - Standard Enhancements require CHARACTER keyword.
+ * - [Upgrade] Enhancements (isUpgrade: true) allow explicitly matching non-Character units
+ *   by eligibleUnitIds and/or eligibleKeywords (e.g. Ghostkeel, Pathfinders, Stealth, BATTLESUIT).
+ */
+export function isUnitEligibleForEnhancement(ds?: UnitDatasheet, enh?: Enhancement): boolean {
+  if (!ds || !enh) return false;
+  const isEpicHero =
+    ds.role === 'Epic Hero' || ds.keywords.some((k) => k.toUpperCase() === 'EPIC HERO');
+  if (isEpicHero) return false;
+
+  if (enh.isUpgrade) {
+    const hasUnitMatch = Boolean(enh.eligibleUnitIds?.includes(ds.id));
+    const upperKws = ds.keywords.map((k) => k.toUpperCase());
+    const hasKwMatch = Boolean(
+      enh.eligibleKeywords?.some((req) => upperKws.includes(req.toUpperCase()))
+    );
+    if (enh.eligibleUnitIds?.length || enh.eligibleKeywords?.length) {
+      return hasUnitMatch || hasKwMatch;
+    }
+  }
+
+  return isUnitEligibleForEnhancements(ds);
 }
 
 /**
@@ -102,7 +130,8 @@ export function canUnitDeepStrike(ds?: UnitDatasheet): boolean {
 /**
  * Generic 11th Edition Roster Evaluator & Validator.
  * Enforces points cap, DP budget, exclusiveTag mutual exclusion, progressive repetitionTax,
- * copy limits by Battle Size, Warlord presence, Epic Hero rules, Farsight/Ethereal mutex, and Enhancement rules.
+ * wargear extra points, copy limits by Battle Size, Warlord presence, Epic Hero rules,
+ * Farsight/Ethereal mutex, and Enhancement / [Upgrade] rules.
  */
 export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData): RosterSummary {
   const sizeRules = getBattleSizeRules(roster.battleSize);
@@ -154,7 +183,7 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
     }
   }
 
-  // 2. Unit pricing (with 11e progressive repetitionTax), copy counts, enhancements & warlord
+  // 2. Unit pricing (with 11e progressive repetitionTax + wargearPoints), copy counts, enhancements & warlord
   const unitCopyTracker = new Map<string, number>();
   const enhCopyTracker = new Map<string, number>();
   const unitPricing: Record<string, ComputedUnitPricing> = {};
@@ -194,6 +223,7 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
 
     let basePoints = 0;
     let repetitionTax = 0;
+    let wargearPoints = 0;
     let enhancementPoints = 0;
 
     if (ds) {
@@ -201,8 +231,9 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
       basePoints = calc.basePoints;
       repetitionTax = calc.repetitionTax;
 
-      // Enforce per-unit weapon, wargear & drone restrictions
+      // Enforce per-unit weapon, wargear & drone restrictions and accumulate MFM wargear costs
       const resolvedLoadout = resolveUnitLoadout(ds, ru);
+      wargearPoints = resolvedLoadout.wargearPoints;
       for (const wIssue of resolvedLoadout.issues) {
         issues.push(wIssue);
       }
@@ -237,11 +268,13 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
             code: 'EPIC_HERO_ENHANCEMENT',
             messageZh: `史詩英雄「${ds.nameZh ?? ds.nameEn}」不可裝備強化。`,
           });
-        } else if (ds && !isUnitEligibleForEnhancements(ds)) {
+        } else if (ds && !isUnitEligibleForEnhancement(ds, enh)) {
           issues.push({
             severity: 'error',
             code: 'ENHANCEMENT_ROLE_INVALID',
-            messageZh: `強化「${enh.nameZh ?? enh.nameEn}」僅限具備 [角色] (CHARACTER) 關鍵字之非史詩英雄單位裝配。`,
+            messageZh: enh.isUpgrade
+              ? `升級強化「${enh.nameZh ?? enh.nameEn}」不適用於「${ds.nameZh ?? ds.nameEn}」（限：${enh.restrictionZh ?? enh.restrictionEn ?? '指定單位'}）。`
+              : `強化「${enh.nameZh ?? enh.nameEn}」僅限具備 [角色] (CHARACTER) 關鍵字之非史詩英雄單位裝配。`,
           });
         }
 
@@ -269,13 +302,14 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
       }
     }
 
-    const totalUnitPts = basePoints + repetitionTax + enhancementPoints;
+    const totalUnitPts = basePoints + repetitionTax + wargearPoints + enhancementPoints;
     totalPoints += totalUnitPts;
 
     unitPricing[ru.instanceId] = {
       instanceId: ru.instanceId,
       basePoints,
       repetitionTax,
+      wargearPoints,
       enhancementPoints,
       totalPoints: totalUnitPts,
       copyIndex,

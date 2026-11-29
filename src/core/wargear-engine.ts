@@ -39,6 +39,7 @@ export interface ResolvedUnitLoadout {
   canObserveAfterAdvance: boolean;
   optionUsage: Record<string, OptionUsageInfo>;
   maxAllowedDrones: number;
+  wargearPoints: number;
   issues: ValidationIssue[];
 }
 
@@ -220,7 +221,12 @@ export function resolveUnitLoadout(
   }
 
   // 3. Resolve Effective Weapons & Equipment Modifiers
-  const droneSynth = synthesizeUnitForFaction(factionId, unit, rosterUnit.selectedDrones);
+  const droneSynth = synthesizeUnitForFaction(
+    factionId,
+    unit,
+    rosterUnit.selectedDrones,
+    rosterUnit.modelCount
+  );
   const allWeaponMap = new Map<string, WeaponProfile>(
     [...unit.rangedWeapons, ...unit.meleeWeapons].map((w) => [w.id, w])
   );
@@ -244,24 +250,28 @@ export function resolveUnitLoadout(
     else targetMap.set(weapon.id, { weapon, count });
   };
 
-  // Add baseline uncontrolled weapons (default weapons every model always keeps)
+  // Add baseline uncontrolled weapons (default weapons every model always keeps, or fixedCount=1 for unit-wide turrets)
   for (const w of unit.rangedWeapons) {
     if (!optionControlledWeaponIds.has(w.id)) {
-      addWeaponCount(w, rosterUnit.modelCount);
+      addWeaponCount(w, w.fixedCount ?? rosterUnit.modelCount);
     }
   }
   for (const w of unit.meleeWeapons) {
     if (!optionControlledWeaponIds.has(w.id)) {
-      addWeaponCount(w, rosterUnit.modelCount);
+      addWeaponCount(w, w.fixedCount ?? rosterUnit.modelCount);
     }
   }
 
   let effectiveMove = unit.stats.m;
   let effectiveInvuln = unit.stats.invuln;
+  let wargearPoints = 0;
   const keywordSet = new Set<string>(droneSynth.effectiveKeywords);
   const extraNotes: string[] = [];
 
   const applyChoiceEffects = (ch: WargearChoice, times: number) => {
+    if (ch.pointsDelta) {
+      wargearPoints += ch.pointsDelta * times;
+    }
     for (const wid of ch.addsWeaponIds ?? []) {
       const wp = allWeaponMap.get(wid);
       if (wp) addWeaponCount(wp, times);
@@ -288,10 +298,10 @@ export function resolveUnitLoadout(
     }
   }
 
-  // Merge Drone-synthesized weapons (Gun Drone / Missile Drone)
+  // Merge Drone-synthesized weapons (Gun Drone / Missile Drone) using per-drone count
   for (const dw of droneSynth.mergedRangedWeapons) {
     if (dw.sourceNote?.includes('無人機')) {
-      addWeaponCount(dw, 1);
+      addWeaponCount(dw, dw.fixedCount ?? 1);
     }
   }
 
@@ -321,6 +331,7 @@ export function resolveUnitLoadout(
     canObserveAfterAdvance: droneSynth.canObserveAfterAdvance,
     optionUsage,
     maxAllowedDrones,
+    wargearPoints,
     issues,
   };
 }

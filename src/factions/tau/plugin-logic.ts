@@ -8,6 +8,7 @@ import { TAU_DRONE_CATALOG, synthesizeUnitWithDrones } from './drone-engine.ts';
 export const TAU_LOGIC_PLUGIN: FactionPlugin = {
   factionId: 'tau',
   rulesetVersion: '11e',
-  synthesizeUnitExtras: (unit, selectedDrones) => synthesizeUnitWithDrones(unit, selectedDrones),
+  synthesizeUnitExtras: (unit, selectedDrones, modelCount) =>
+    synthesizeUnitWithDrones(unit, selectedDrones, modelCount),
   getTokenLabel: (token) => TAU_DRONE_CATALOG[token]?.nameZh ?? token,
 };

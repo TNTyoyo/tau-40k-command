@@ -230,8 +230,14 @@ export const BattleHudPage: React.FC = () => {
     return '結束我方回合 → 切換至對手回合';
   })();
 
-  const renderCheckStep = (key: string, num: number, text: string, actionNode?: React.ReactNode) => {
-    const done = Boolean(checkedSteps[key]);
+  const renderCheckStep = (
+    key: string,
+    num: number,
+    text: string,
+    actionNode?: React.ReactNode,
+    forceDone?: boolean
+  ) => {
+    const done = Boolean(forceDone || checkedSteps[key]);
     return (
       <div
         key={key}
@@ -266,8 +272,20 @@ export const BattleHudPage: React.FC = () => {
   return (
     <div className="space-y-4">
       {toast && (
-        <div className="fixed bottom-20 sm:bottom-6 right-4 z-50 tac-card tac-card-accent px-4 py-2.5 text-sm font-bold text-[var(--accent-gold)]">
-          {toast}
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-16 right-4 z-50 max-w-sm shadow-2xl tac-card tac-card-accent px-3.5 py-2.5 text-xs font-bold text-[var(--accent-gold)] flex items-center justify-between gap-2 backdrop-blur-md"
+        >
+          <span>{toast}</span>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            className="opacity-70 hover:opacity-100 cursor-pointer"
+            aria-label="關閉提示"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
 
@@ -749,137 +767,259 @@ export const BattleHudPage: React.FC = () => {
           )}
 
           {/* SHOOTING PHASE */}
-          {battle.phase === 'shooting' && (
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-black text-[var(--accent-gold)]">
-                  射擊階段待辦清單
-                </h2>
-                <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-mono-hud font-bold">
-                  已射擊 {shotDoneCount} / {activeBoardUnits.length} 隊
-                </span>
-              </div>
+          {battle.phase === 'shooting' && (() => {
+            const spotStepDone = battle.ftgg.spottedTargets.length > 0;
+            const fireStepDone =
+              battle.ftgg.guidedUnitIds.length > 0 || (spotStepDone && shotDoneCount > 0);
+            return (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base font-black text-[var(--accent-gold)]">
+                    射擊階段待辦清單
+                  </h2>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-mono-hud font-bold">
+                    已射擊 {shotDoneCount} / {activeBoardUnits.length} 隊
+                  </span>
+                </div>
 
-              <div className="space-y-2">
-                {renderCheckStep('sht-spot', 1, '在下方 FTGG 精靈選 1 隊觀測單位開標記光')}
-                {renderCheckStep('sht-fire', 2, '點選被引導單位開火（自動標記已射擊）')}
-              </div>
-
-              {/* Compact Shooting Status Chips */}
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {activeBoardUnits.map((lu) => (
-                  <button
-                    key={lu.instanceId}
-                    type="button"
-                    onClick={() =>
-                      guardTouch(() => updateLiveUnit(lu.instanceId, { hasShot: !lu.hasShot }))
-                    }
-                    className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
-                      lu.hasShot
-                        ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
-                        : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
-                    }`}
-                  >
-                    {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
-                    <span>{lu.nameZh}</span>
-                    <span className="text-[10px] font-mono-hud opacity-80">
-                      {lu.hasShot ? '已射' : '未射'}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* CHARGE PHASE (Smart Skip when no Melee Specialists!) */}
-          {battle.phase === 'charge' && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-black text-[var(--accent-gold)]">衝鋒階段</h2>
-                <span className="text-xs text-[var(--text-muted)]">
-                  {meleeSpecialists.length === 0 ? '無近戰特化單位' : `${meleeSpecialists.length} 隊近戰可用`}
-                </span>
-              </div>
-
-              {meleeSpecialists.length === 0 ? (
-                <div className="space-y-2.5">
-                  <div className="tac-inset p-3 text-xs text-[var(--text-muted)] leading-relaxed">
-                    目前場上沒有克魯特或指揮官遠見等近戰特化單位，鈦帝國此階段通常直接跳過。
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowChargeRules((v) => !v)}
-                    className="text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    {showChargeRules ? '收合衝鋒規則細節' : '仍要衝鋒？查看 11 版衝鋒細節'}
-                    {showChargeRules ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                  </button>
-                  {showChargeRules && (
-                    <div className="space-y-1.5">
-                      {renderCheckStep('chg-1', 1, '11 版先擲 2D6 距離，再選定可進入 2" 接戰範圍之敵軍')}
-                      {renderCheckStep('chg-2', 2, '載具衝鋒後可考慮發動 1 CP「坦克衝撞」造成致命傷')}
-                    </div>
+                <div className="space-y-2">
+                  {renderCheckStep(
+                    'sht-spot',
+                    1,
+                    '在下方 FTGG 精靈選 1 隊觀測單位開標記光',
+                    spotStepDone ? (
+                      <span className="px-2 py-0.5 rounded-full bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-[11px] font-mono-hud font-black">
+                        已標記 {battle.ftgg.spottedTargets.length} 目標 ✓
+                      </span>
+                    ) : undefined,
+                    spotStepDone
+                  )}
+                  {renderCheckStep(
+                    'sht-fire',
+                    2,
+                    '點選被引導單位開火（自動標記已射擊）',
+                    fireStepDone ? (
+                      <span className="px-2 py-0.5 rounded-full bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-[11px] font-mono-hud font-black">
+                        已開火 {Math.max(battle.ftgg.guidedUnitIds.length, shotDoneCount)} 隊 ✓
+                      </span>
+                    ) : undefined,
+                    fireStepDone
                   )}
                 </div>
-              ) : (
-                <div className="space-y-2">
-                  <div className="rounded-xl border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] p-2.5 text-xs font-bold text-[var(--accent-gold)]">
-                    可衝鋒近戰單位：{meleeSpecialists.map((u) => u.nameZh).join('、')}
-                  </div>
-                  {renderCheckStep('chg-1', 1, '先擲 2D6 決定衝鋒距離，再選定可達目標')}
-                  {renderCheckStep('chg-2', 2, '衝鋒移動結束須進入敵軍接戰範圍內')}
-                </div>
-              )}
-            </div>
-          )}
 
-          {/* FIGHT PHASE (3-Step Visual Stepper Bar) */}
-          {battle.phase === 'fight' && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-base font-black text-[var(--accent-gold)] flex items-center gap-1.5">
-                  <Swords className="w-4 h-4" /> 近戰階段三步驟
-                </h2>
-                <span className="text-xs text-[var(--text-muted)]">點擊步驟可勾選完成</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {(
-                  [
-                    ['fgt-1', '① 聚攏 3"', '所有接戰單位先向最近敵軍移動最多 3"'],
-                    ['fgt-2', '② 交替搏鬥', '衝鋒方先打，接著雙方輪流選單位進行近戰攻擊'],
-                    ['fgt-3', '③ 重整 3"', '打完後向最近敵軍或目標點移動最多 3" 搶點'],
-                  ] as const
-                ).map(([key, title, desc]) => {
-                  const done = Boolean(checkedSteps[key]);
-                  return (
+                {/* Compact Shooting Status Chips */}
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {activeBoardUnits.map((lu) => (
                     <button
-                      key={key}
+                      key={lu.instanceId}
                       type="button"
-                      onClick={() => toggleStep(key)}
-                      className={`p-3 rounded-xl border text-left space-y-1 transition cursor-pointer ${
-                        done
-                          ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)]'
-                          : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)]/60'
+                      onClick={() =>
+                        guardTouch(() => updateLiveUnit(lu.instanceId, { hasShot: !lu.hasShot }))
+                      }
+                      className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                        lu.hasShot
+                          ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                          : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-1 text-xs font-black">
-                        <span className={done ? 'text-[var(--status-ok-text)]' : 'text-[var(--accent-gold)]'}>
-                          {title}
-                        </span>
-                        {done ? (
-                          <CheckCircle2 className="w-4 h-4 text-[var(--status-ok-text)] shrink-0" />
-                        ) : (
-                          <Square className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
-                        )}
-                      </div>
-                      <p className="text-[11px] text-[var(--text-muted)] leading-snug">{desc}</p>
+                      {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                      <span>{lu.nameZh}</span>
+                      <span className="text-[10px] font-mono-hud opacity-80">
+                        {lu.hasShot ? '已射' : '未射'}
+                      </span>
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
+
+          {/* CHARGE PHASE (Smart Skip + Lightweight Charge Unit Chips) */}
+          {battle.phase === 'charge' && (() => {
+            const chargedCount = activeBoardUnits.filter((u) => u.hasCharged).length;
+            return (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base font-black text-[var(--accent-gold)]">衝鋒階段</h2>
+                  <span className="text-xs font-mono-hud text-[var(--text-muted)]">
+                    {chargedCount > 0
+                      ? `已標記衝鋒 ${chargedCount} 隊`
+                      : meleeSpecialists.length === 0
+                        ? '無近戰特化單位'
+                        : `${meleeSpecialists.length} 隊近戰可用`}
+                  </span>
+                </div>
+
+                {meleeSpecialists.length === 0 ? (
+                  <div className="space-y-2.5">
+                    <div className="tac-inset p-3 text-xs text-[var(--text-muted)] leading-relaxed">
+                      目前場上沒有克魯特或指揮官遠見等近戰特化單位，鈦帝國此階段通常直接跳過；若需衝鋒搶點或坦克衝撞，可直接點擊下方單位標記成功衝鋒。
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowChargeRules((v) => !v)}
+                      className="text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      {showChargeRules ? '收合衝鋒規則細節' : '仍要衝鋒？查看 11 版衝鋒細節'}
+                      {showChargeRules ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    </button>
+                    {showChargeRules && (
+                      <div className="space-y-1.5">
+                        {renderCheckStep('chg-1', 1, '11 版先擲 2D6 距離，再選定可進入 2" 接戰範圍之敵軍')}
+                        {renderCheckStep('chg-2', 2, '載具衝鋒後可考慮發動 1 CP「坦克衝撞」造成致命傷')}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="rounded-xl border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] p-2.5 text-xs font-bold text-[var(--accent-gold)]">
+                      可衝鋒近戰單位：{meleeSpecialists.map((u) => u.nameZh).join('、')}
+                    </div>
+                    {renderCheckStep('chg-1', 1, '先擲 2D6 決定衝鋒距離，再選定可達目標')}
+                    {renderCheckStep('chg-2', 2, '衝鋒移動結束須進入敵軍接戰範圍內')}
+                  </div>
+                )}
+
+                {/* Lightweight Charge Phase Unit Chips */}
+                <div className="space-y-1.5 pt-1">
+                  <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                    點擊標記「本回合成功衝鋒」（近戰階段自動高亮為先攻 Fights First）：
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeBoardUnits.map((lu) => (
+                      <button
+                        key={lu.instanceId}
+                        type="button"
+                        onClick={() =>
+                          guardTouch(() => {
+                            const next = !lu.hasCharged;
+                            updateLiveUnit(lu.instanceId, { hasCharged: next });
+                            if (next) notify(`已標記「${lu.nameZh}」本回合成功衝鋒（近戰享有先攻）`);
+                          })
+                        }
+                        className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                          lu.hasCharged
+                            ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/40'
+                            : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--accent-gold)]/60'
+                        }`}
+                      >
+                        <span>{lu.hasCharged ? '⚡' : ''} {lu.nameZh}</span>
+                        <span className="text-[10px] font-mono-hud opacity-85">
+                          {lu.hasCharged ? '成功衝鋒' : '未衝鋒'}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* FIGHT PHASE (3-Step Visual Stepper Bar + Auto Fights First Highlight) */}
+          {battle.phase === 'fight' && (() => {
+            const chargedUnits = activeBoardUnits.filter((u) => u.hasCharged);
+            return (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base font-black text-[var(--accent-gold)] flex items-center gap-1.5">
+                    <Swords className="w-4 h-4" /> 近戰階段三步驟
+                  </h2>
+                  <span className="text-xs text-[var(--text-muted)]">點擊步驟可勾選完成</span>
+                </div>
+
+                {/* Automatic Fights First Banner for Units Charged This Turn */}
+                {chargedUnits.length > 0 && (
+                  <div
+                    role="region"
+                    aria-label="本回合衝鋒先攻單位"
+                    className="rounded-xl border-2 border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] p-3 space-y-2"
+                  >
+                    <div className="text-xs font-black text-[var(--accent-gold)] flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 shrink-0" />
+                      本回合成功衝鋒・享有先攻 (Fights First)（{chargedUnits.length} 隊）
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {chargedUnits.map((lu) => (
+                        <button
+                          key={lu.instanceId}
+                          type="button"
+                          onClick={() =>
+                            guardTouch(() => updateLiveUnit(lu.instanceId, { hasCharged: false }))
+                          }
+                          title="點擊取消衝鋒標記"
+                          className="min-h-[36px] px-3 py-1 rounded-xl border border-[var(--accent-gold)] bg-black/20 text-[var(--accent-gold)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <span>⚡ {lu.nameZh}</span>
+                          <span className="text-[10px] font-mono-hud px-1.5 py-0.5 rounded bg-[var(--accent-gold)] text-black">
+                            先攻 Fights First
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {(
+                    [
+                      ['fgt-1', '① 聚攏 3"', '所有接戰單位先向最近敵軍移動最多 3"'],
+                      ['fgt-2', '② 交替搏鬥', '衝鋒方先打，接著雙方輪流選單位進行近戰攻擊'],
+                      ['fgt-3', '③ 重整 3"', '打完後向最近敵軍或目標點移動最多 3" 搶點'],
+                    ] as const
+                  ).map(([key, title, desc]) => {
+                    const done = Boolean(checkedSteps[key]);
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => toggleStep(key)}
+                        className={`p-3 rounded-xl border text-left space-y-1 transition cursor-pointer ${
+                          done
+                            ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)]'
+                            : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)]/60'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1 text-xs font-black">
+                          <span className={done ? 'text-[var(--status-ok-text)]' : 'text-[var(--accent-gold)]'}>
+                            {title}
+                          </span>
+                          {done ? (
+                            <CheckCircle2 className="w-4 h-4 text-[var(--status-ok-text)] shrink-0" />
+                          ) : (
+                            <Square className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                          )}
+                        </div>
+                        <p className="text-[11px] text-[var(--text-muted)] leading-snug">{desc}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Lightweight Fight Phase Unit Chips */}
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {activeBoardUnits.map((lu) => (
+                    <button
+                      key={lu.instanceId}
+                      type="button"
+                      onClick={() =>
+                        guardTouch(() => updateLiveUnit(lu.instanceId, { hasCharged: !lu.hasCharged }))
+                      }
+                      className={`min-h-[36px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                        lu.hasCharged
+                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                          : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                      }`}
+                    >
+                      <span>{lu.hasCharged ? '⚡' : ''} {lu.nameZh}</span>
+                      <span className="text-[10px] font-mono-hud">
+                        {lu.hasCharged ? '先攻' : '一般搏鬥'}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Primary Next Phase CTA */}
           <button

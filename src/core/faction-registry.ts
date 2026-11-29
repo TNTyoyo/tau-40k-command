@@ -140,11 +140,12 @@ export function listAvailableFactions(): FactionBaselineData[] {
 export function synthesizeUnitForFaction(
   factionId: string,
   unit: UnitDatasheet,
-  selectedTokens: DroneType[]
+  selectedTokens: DroneType[],
+  modelCount?: number
 ): FactionUnitSynthesis {
   const plugin = FACTION_PLUGIN_REGISTRY[factionId];
   if (plugin?.synthesizeUnitExtras) {
-    return plugin.synthesizeUnitExtras(unit, selectedTokens);
+    return plugin.synthesizeUnitExtras(unit, selectedTokens, modelCount);
   }
   return createNeutralUnitSynthesis(unit);
 }

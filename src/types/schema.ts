@@ -35,6 +35,7 @@ export interface WeaponProfile {
   keywords: string[];
   oneShot?: boolean;
   sourceNote?: string;
+  fixedCount?: number; // e.g., 1 for DS8 Support Turret or per-drone counts
 }
 
 export interface WargearChoice {
@@ -144,6 +145,8 @@ export interface Enhancement {
   points: number;
   isUpgrade?: boolean; // 11e Upgrade enhancement: can apply to multiple units (up to 3), counts as 1 enhancement slot
   maxCopies?: number;
+  eligibleUnitIds?: string[]; // explicit unit IDs allowed to take this [Upgrade] enhancement
+  eligibleKeywords?: string[]; // keywords (e.g., ['BATTLESUIT']) allowed to take this [Upgrade] enhancement
   restrictionEn?: string;
   restrictionZh?: string;
   textEn: string;
@@ -296,6 +299,7 @@ export interface LiveUnitState {
   isBattleShocked: boolean; // 11e: does NOT auto-clear!
   hasMoved: boolean;
   hasShot: boolean;
+  hasCharged?: boolean; // 11e: charged this turn -> Fights First highlight in Fight phase
   hasPerformedAction: boolean;
   stratagemLockedThisPhase: boolean; // 11e: 1 stratagem per unit per phase!
   usedOncePerBattle: string[]; // ability/weapon IDs already spent
