@@ -17,6 +17,7 @@ import type {
   MatchReportRecord,
   PhaseId,
   RosterUnit,
+  SpottedTargetProfile,
   Stratagem,
   UnitDatasheet,
   WeaponProfile,
@@ -200,7 +201,17 @@ interface AppStoreState {
   toggleOncePerBattle: (instanceId: string, abilityLabel: string) => void;
 
   // FTGG actions
-  addFtggSpot: (observerInstanceId: string, enemyName: string, hasMarkerlight: boolean) => void;
+  addFtggSpot: (
+    observerInstanceId: string,
+    enemyName: string,
+    hasMarkerlight: boolean,
+    opts?: {
+      grantsRerollOnes?: boolean;
+      isPathfinderSelfUpload?: boolean;
+      targetVisible?: boolean;
+      targetProfile?: SpottedTargetProfile;
+    }
+  ) => void;
   removeFtggSpot: (spotId: string) => void;
   toggleGuidedUnit: (instanceId: string) => void;
   clearFtggState: () => void;
@@ -502,7 +513,7 @@ export const useAppStore = create<AppStoreState>()(
           }),
         })),
 
-      addFtggSpot: (observerInstanceId, enemyName, hasMarkerlight) =>
+      addFtggSpot: (observerInstanceId, enemyName, hasMarkerlight, opts) =>
         get().updateBattleWithUndo((b) => {
           const obs = b.liveUnits.find((u) => u.instanceId === observerInstanceId);
           if (!obs) return b;
@@ -511,8 +522,20 @@ export const useAppStore = create<AppStoreState>()(
             enemyName: enemyName.trim() || '敵方目標',
             observerInstanceId,
             observerNameZh: obs.nameZh,
+            observerUnitId: obs.unitId,
             hasMarkerlight,
+            grantsRerollOnes: opts?.grantsRerollOnes ?? obs.unitId === 'tau-stealth',
+            isPathfinderSelfUpload: opts?.isPathfinderSelfUpload ?? obs.unitId === 'tau-pathfinders',
+            targetVisible: opts?.targetVisible ?? true,
+            targetProfile: opts?.targetProfile,
           };
+          const tags = [
+            hasMarkerlight ? '[MARKERLIGHT 無視掩體]' : '',
+            spot.grantsRerollOnes ? '[前線觀測 重擲1]' : '',
+            spot.isPathfinderSelfUpload ? '[目標已上傳]' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
           return {
             ...b,
             ftgg: {
@@ -526,7 +549,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: b.round,
                 turn: b.activeTurn,
                 phase: b.phase,
-                message: `FTGG 觀測：「${obs.nameZh}」標記「${spot.enemyName}」${hasMarkerlight ? ' [MARKERLIGHT 無視掩體]' : ''}`,
+                message: `FTGG 觀測：「${obs.nameZh}」標記「${spot.enemyName}」${tags ? ' ' + tags : ''}`,
               },
               ...b.logs.slice(0, 49),
             ],

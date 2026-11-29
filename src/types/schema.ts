@@ -303,12 +303,26 @@ export interface LiveUnitState {
   isFortification?: boolean;
 }
 
+export interface SpottedTargetProfile {
+  toughness: number;
+  save: number;
+  invuln?: number;
+  wounds: number;
+  models: number;
+  hasCover: boolean;
+}
+
 export interface FtggSpottedTarget {
   id: string;
   enemyName: string;
   observerInstanceId: string;
   observerNameZh: string;
+  observerUnitId?: string;
   hasMarkerlight: boolean;
+  grantsRerollOnes?: boolean; // Stealth Battlesuits: Forward Observers
+  isPathfinderSelfUpload?: boolean; // Pathfinders: Target Uploaded
+  targetVisible?: boolean;
+  targetProfile?: SpottedTargetProfile;
 }
 
 export interface FtggState {

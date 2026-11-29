@@ -20,6 +20,7 @@ export interface AttackCalcInput {
 
 export interface AttackCalcOutput {
   effectiveSkill: string;
+  hitRatePct: number;
   woundNeeded: number;
   effectiveSave: number;
   expectedAttacks: number;
@@ -170,6 +171,7 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
 
   return {
     effectiveSkill: isTorrent ? 'AUTO' : `${skillNum}+`,
+    hitRatePct: Number((pHit * 100).toFixed(1)),
     woundNeeded,
     effectiveSave,
     expectedAttacks: Number(expectedAttacks.toFixed(2)),
