@@ -27,6 +27,7 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   'ONE SHOT': '單發',
   'EXTRA ATTACKS': '額外攻擊',
   LANCE: '長槍',
+  BLAST: '爆炸',
   VEHICLE: '載具',
   WALKER: '步行機甲',
   FLY: '飛行',

@@ -193,6 +193,8 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
   let warlordCount = 0;
   let hasFarsight = false;
   let hasEthereal = false;
+  let hasShadowsun = false;
+  let shadowsunIsWarlord = false;
 
   const counts = {
     totalUnits: roster.units.length,
@@ -210,6 +212,11 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
     unitCopyTracker.set(ru.unitId, copyIndex);
 
     if (ru.isWarlord) warlordCount += 1;
+
+    if (ru.unitId === 'tau-shadowsun') {
+      hasShadowsun = true;
+      if (ru.isWarlord) shadowsunIsWarlord = true;
+    }
 
     if (ru.unitId === 'tau-farsight' || ds?.nameEn.toLowerCase().includes('farsight')) {
       hasFarsight = true;
@@ -375,6 +382,14 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
       severity: 'error',
       code: 'MULTIPLE_WARLORDS',
       messageZh: `全軍只能指定 1 名戰帥（目前勾選 ${warlordCount} 名）。`,
+    });
+  }
+
+  if (hasShadowsun && !shadowsunIsWarlord) {
+    issues.push({
+      severity: 'error',
+      code: 'SUPREME_COMMANDER_WARLORD',
+      messageZh: '最高指揮官 (Supreme Commander) 規則：若軍隊包含「指揮官影陽 (Commander Shadowsun)」，必須由其擔任戰帥 (Warlord)！',
     });
   }
 

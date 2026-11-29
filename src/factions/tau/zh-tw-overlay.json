@@ -370,14 +370,18 @@
     "tau-shadowsun": {
       "nameZh": "指揮官影陽",
       "weaponsZh": {
-        "w-ss-fusion": "高能熱熔槍 ×2",
+        "w-ss-fusion": "高能熱熔槍",
         "w-ss-flechette": "飛鏢發射器",
+        "w-ss-light-missile": "輕型飛彈莢艙",
         "w-ss-pulse-pistol": "脈衝手槍",
         "w-ss-fists": "戰鬥服鐵拳"
       },
       "abilitiesZh": {
-        "ab-ss-aura": "光環：6\" 內己方鈦帝國單位重擲命中 1。",
-        "ab-ss-cp": "對 6\" 內友軍施放計謀時擲 D6，5+ 獲得 1 CP。"
+        "ab-ss-agile": "撤退後於本回合依然有資格進行射擊。",
+        "ab-ss-aura": "光環：6\" 內己方鈦帝國單位遠程攻擊可重擲命中 1。",
+        "ab-ss-guardian": "進階護衛無人機：針對本模型的遠程攻擊，致傷擲骰 -1。",
+        "ab-ss-cmd-drone": "指揮鏈接無人機（光環）：對 6\" 內己方鈦帝國單位施放計謀時擲 D6，5+ 獲得 1 CP。",
+        "ab-ss-supreme": "最高指揮官：若軍隊中包含本模型，必須由其擔任戰帥 (Warlord)。"
       }
     },
     "tau-darkstrider": {
@@ -394,12 +398,21 @@
     "tau-twin-lance": {
       "nameZh": "雙槍",
       "weaponsZh": {
-        "w-tl-lance-r": "雙聯離子長矛砲",
-        "w-tl-fusion-r": "雙聯熱熔長矛砲",
-        "w-tl-blades": "雙子光刃"
+        "w-tl-fusion-elim": "熱熔殲滅砲（里蘭塔）",
+        "w-tl-ion-std": "離子散射砲（標準・里洛凱）",
+        "w-tl-ion-over": "離子散射砲（超載・里洛凱）",
+        "w-tl-shardstorm": "破片風暴連發系統",
+        "w-tl-xv-pistol": "XV 脈衝手槍",
+        "w-tl-twin-blaster": "雙聯脈衝爆破槍（MV15 槍械無人機）",
+        "w-tl-melee-fusion": "熱熔殲滅砲（近戰）",
+        "w-tl-melee-ion": "離子散射砲（近戰）",
+        "w-tl-melee-pistol": "XV 脈衝手槍（近戰）"
       },
       "abilitiesZh": {
-        "ab-tl-sync": "雙人組（Ri’Lantar + Ri’Locai）可互相觀測引導並重擲命中 1。"
+        "ab-tl-montka": "蒙特卡典範：遠程攻擊最近合法目標時獲得 [連擊 1] 與 [無視掩體]。",
+        "ab-tl-shield": "新電容護盾（11版勘誤）：對手衝鋒階段開始時，選定 12\" 內可見 1 支非怪獸／載具敵軍，強迫其做戰鬥震懾檢定且本回合衝鋒擲骰 -1。",
+        "ab-tl-retro": "逆向推進器：近戰階段結束時，若本單位本階段有資格近戰，可執行至多 6\" 正常移動或撤退移動。",
+        "ab-tl-mv15": "MV15 槍械無人機：2 名模型各配 1 門雙聯脈衝爆破槍（已計入遠程武器）；本單位具備深打與斥候 8\"。"
       }
     },
     "tau-fireblade": {
@@ -410,7 +423,7 @@
       },
       "abilitiesZh": {
         "ab-fb-volley": "領軍時，所領單位內所有模型遠程武器攻擊次數 +1。",
-        "ab-fb-crack": "火刃脈衝步槍暴擊致傷時 AP 變為 -3。"
+        "ab-fb-crack": "神射手：本模型進行任何遠程攻擊時（包含其攜帶的槍械無人機），暴擊致傷的 AP 變為 -3。"
       }
     },
     "tau-firesight": {
@@ -421,7 +434,7 @@
         "w-fs-ccw": "近戰武器"
       },
       "abilitiesZh": {
-        "ab-fs-marksman": "射擊被標記目標時命中全重擲；具孤獨特工與隱蔽。"
+        "ab-fs-marksman": "精準鎖定（11版勘誤）：本單位攻擊被標定單位 (Spotted unit) 時可重擲命中擲骰；具滲透者、孤獨特工與隱匿。"
       }
     },
     "tau-ethereal": {
@@ -441,31 +454,35 @@
         "w-kfs-blades": "雙重屠宰刃"
       },
       "abilitiesZh": {
-        "ab-kfs-sustain": "領軍時，所領單位近戰武器獲得 [連擊 1]；消滅敵軍時獲得 Feel No Pain 5+。"
+        "ab-kfs-sustain": "儀式屠宰：領軍時，所領單位近戰武器獲得 [連擊 1]。",
+        "ab-kfs-feast": "饗宴儀式：領軍時所領單位獲得無懼傷痛 6+；若於近戰階段消滅至少 1 支敵方單位，整場戰鬥改為獲得無懼傷痛 5+。"
       }
     },
     "tau-kroot-war-shaper": {
       "nameZh": "克魯特戰爭塑形者",
       "weaponsZh": {
-        "w-kws-bow": "葉刃長弓（三箭）",
+        "w-kws-bow": "鏢弓與三刃",
         "w-kws-pistol": "克魯特手槍",
-        "w-kws-blade": "克魯特刀刃",
+        "w-kws-blade": "塑形者刃",
         "w-kws-stave": "刀杖與獵鉤"
       },
       "abilitiesZh": {
-        "ab-kws-strat": "每戰輪一次，對本單位施放計謀時 CP 消耗 -1。"
+        "ab-kws-strat": "戰爭領袖：每戰輪一次，對本單位施放計謀時 CP 消耗 -1。",
+        "ab-kws-root": "榮譽之根（每場一次）：任意階段開始時，令 12\" 內 1 支陷入戰鬥震懾的友方克魯特單位解除戰鬥震懾。"
       }
     },
     "tau-kroot-lone-spear": {
       "nameZh": "克魯特獨矛",
       "weaponsZh": {
-        "w-kls-javelin": "爆裂標槍",
         "w-kls-longgun": "克魯特狙擊長槍",
-        "w-kls-kalamandra": "卡拉曼德拉利爪",
-        "w-kls-spear": "狩獵長矛"
+        "w-kls-javelin": "爆裂標槍",
+        "w-kls-ccw": "近戰武器",
+        "w-kls-kalamandra": "卡拉曼德拉撕咬",
+        "w-kls-spear": "狩獵標槍"
       },
       "abilitiesZh": {
-        "ab-kls-mark": "命中敵軍後，本階段友方克魯特對該目標命中全重擲；射擊後可移動 6\"。"
+        "ab-kls-mark": "先遣偵察：本模型遠程命中敵軍後，直到本回合結束（含近戰階段），其餘友方克魯特攻擊該敵軍皆可重擲命中！",
+        "ab-kls-fade": "打帶跑：射擊階段開火後若未處於交戰範圍內，可執行至多 6\" 正常移動（本回合不可宣告衝鋒）。"
       }
     },
     "tau-kroot-trail-shaper": {
@@ -475,7 +492,8 @@
         "w-kts-blade": "塑形者刃"
       },
       "abilitiesZh": {
-        "ab-kts-redeploy": "雙方部署後重部署至多 2 支克魯特單位；敵方結束移動於 9\" 內時所領單位可移動 D6\"。"
+        "ab-kts-redeploy": "克魯特伏擊（11版勘誤）：雙方部署完成後，可重部署本單位及另 1 支友方克魯特單位（可不受上限置入戰略預備隊）。",
+        "ab-kts-trail": "尋蹤避敵（11版勘誤）：對手移動階段敵軍於本單位 8\" 內結束移動且我方未交戰時，本單位可執行至多 D6\" 正常移動。"
       }
     },
     "tau-coldstar": {
@@ -879,48 +897,71 @@
       "nameZh": "長擊手",
       "weaponsZh": {
         "w-leg-ls-rail": "重型磁軌砲",
+        "w-leg-ls-ion-std": "離子砲（標準）",
+        "w-leg-ls-ion-over": "離子砲（超載）",
+        "w-leg-ls-carbine": "雙聯脈衝卡賓槍",
+        "w-leg-ls-accel": "加速連發砲",
+        "w-leg-ls-sms": "智慧飛彈系統",
+        "w-leg-ls-seeker": "尋標飛彈",
         "w-leg-ls-hull": "裝甲車體"
       },
       "abilitiesZh": {
-        "ab-leg-ls": "賦予 12\" 內 1 輛友方錘頭鯊砲艇 [致命命中]（傳奇單位）。"
+        "ab-leg-ls": "XV02 駕駛戰鬥服：指揮階段令 12\" 內 1 輛友方錘頭鯊砲艇遠程武器獲 [致命命中] 直到下個我方指揮階段。",
+        "ab-leg-ls-hunter": "裝甲獵手：攻擊怪獸或載具時命中擲骰 +1。",
+        "ab-leg-ls-array": "鎖定陣列：每次射擊可重擲 1 顆命中骰或 1 顆致傷骰。",
+        "ab-leg-ls-dd": "致命殉爆 D3：被摧毀時擲 D6，擲出 6 對 6\" 內各單位造成 D3 致命傷。"
       }
     },
     "tau-leg-ralai": {
       "nameZh": "夏斯奧·魯阿萊",
       "weaponsZh": {
-        "w-leg-ralai": "實驗性脈衝副磁軌步槍",
+        "w-leg-ralai-emp": "實驗性脈衝子母步槍（EMP）",
+        "w-leg-ralai-ionic": "實驗性脈衝子母步槍（離子）",
         "w-leg-ralai-f": "戰鬥服鐵拳"
       },
       "abilitiesZh": {
-        "ab-leg-ralai": "傳奇 XV9 危機指揮官。"
+        "ab-leg-ralai-eclipse": "日蝕力場產生器：領軍時（XV9 危險戰鬥服），所領單位獲得 5++ 絕對豁免。",
+        "ab-leg-ralai-assassin": "刺客：攻擊具備 [角色] 關鍵字單位時可重擲命中擲骰。",
+        "ab-leg-ralai-drones": "黑光標記無人機（每場兩次）：擔任觀測單位時，引導單位射擊該被標定目標可重擲致傷 1。"
       }
     },
     "tau-leg-aunva": {
       "nameZh": "歐恩瓦",
       "weaponsZh": {
-        "w-leg-av": "榮耀衛隊之刃"
+        "w-leg-av-ccw": "近戰武器（歐恩瓦・W5）",
+        "w-leg-av": "至高榮耀之刃（2 名以太衛士・各 W2）"
       },
       "abilitiesZh": {
-        "ab-leg-av": "最高以太光環（傳奇單位）。"
+        "ab-leg-av-shield": "二元護盾（每場一次）：受攻擊時宣告啟用，直到本階段結束全隊獲得 2++ 絕對豁免。",
+        "ab-leg-av": "二元悖論：針對本單位的攻擊，命中擲骰 -1 且致傷擲骰 -1（本隊含 1 歐恩瓦＋2 以太衛士）。",
+        "ab-leg-av-loyalty": "至高忠誠（光環）：6\" 內友方鈦帝國單位進行戰鬥震懾或領導力檢定時 +1。"
       }
     },
     "tau-leg-aunshi": {
       "nameZh": "歐恩希",
       "weaponsZh": {
-        "w-leg-as": "榮耀之刃"
+        "w-leg-as": "忠誠之刃"
       },
       "abilitiesZh": {
-        "ab-leg-as": "近戰時特保強化為 4++（傳奇單位）。"
+        "ab-leg-as-oc": "激勵抗爭：領軍時，所領單位內所有模型 OC +1。",
+        "ab-leg-as": "武道大師：每次近戰擇一架式——「直擊優雅」獲 [精準]、「剛猛強擊」獲 [毀滅創傷]、或「旋風架式」改為 [連擊 2]。"
       }
     },
     "tau-leg-cmd-crisis": {
       "nameZh": "危機戰鬥服指揮官",
       "weaponsZh": {
-        "w-leg-cc-cyc": "循環離子槍",
+        "leg-cc-w-burst": "連發砲",
+        "leg-cc-w-cyclic-std": "循環離子槍（標準）",
+        "leg-cc-w-cyclic": "循環離子槍（超載）",
+        "leg-cc-w-fusion": "熱熔槍",
+        "leg-cc-w-missile": "飛彈莢艙",
+        "leg-cc-w-plasma": "電漿步槍",
+        "leg-cc-w-flamer": "鈦帝國噴火器",
+        "leg-cc-w-airburst": "空爆破片發射器",
         "w-leg-cc-f": "戰鬥服鐵拳"
       },
       "abilitiesZh": {
-        "ab-leg-cc": "所領單位重擲命中 1（傳奇單位）。"
+        "ab-leg-cc": "危機指揮官：領軍時，所領單位進行遠程攻擊可重擲命中 1（傳奇單位）。"
       }
     },
     "tau-leg-crisis": {

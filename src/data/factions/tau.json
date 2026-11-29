@@ -878,7 +878,9 @@
       ],
       "preGameTags": [
         "Deep Strike"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-shadowsun",
@@ -908,7 +910,8 @@
         "EPIC HERO",
         "BATTLESUIT",
         "LONE OPERATIVE",
-        "STEALTH"
+        "STEALTH",
+        "INFILTRATORS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -916,17 +919,18 @@
       "rangedWeapons": [
         {
           "id": "w-ss-fusion",
-          "nameEn": "High-energy Fusion Blaster x2",
+          "nameEn": "High-energy Fusion Blaster",
           "type": "ranged",
           "range": "18\"",
-          "attacks": "2",
+          "attacks": "1",
           "skill": "2+",
           "strength": 10,
           "ap": -4,
           "damage": "D6",
           "keywords": [
             "MELTA 2"
-          ]
+          ],
+          "fixedCount": 2
         },
         {
           "id": "w-ss-flechette",
@@ -941,7 +945,7 @@
           "keywords": []
         },
         {
-          "id": "w-ss-pulse-pistol",
+          "id": "w-ss-light-missile",
           "nameEn": "Light Missile Pod",
           "type": "ranged",
           "range": "24\"",
@@ -951,6 +955,20 @@
           "ap": 0,
           "damage": "2",
           "keywords": []
+        },
+        {
+          "id": "w-ss-pulse-pistol",
+          "nameEn": "Pulse Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -961,7 +979,7 @@
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
-          "strength": 4,
+          "strength": 5,
           "ap": 0,
           "damage": "1",
           "keywords": []
@@ -970,21 +988,41 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-ss-agile",
+          "nameEn": "Agile Combatant",
+          "type": "datasheet",
+          "textEn": "This model is eligible to shoot in a turn in which it Fell Back."
+        },
+        {
           "id": "ab-ss-aura",
           "nameEn": "Hero of the Empire (Aura)",
           "type": "datasheet",
-          "textEn": "Friendly T’AU EMPIRE units within 6\" re-roll Hit rolls of 1."
+          "textEn": "While a friendly T'AU EMPIRE unit is within 6\" of this model, each time a model in that unit makes a ranged attack, re-roll a Hit roll of 1."
         },
         {
-          "id": "ab-ss-cp",
-          "nameEn": "Agile Combatant",
+          "id": "ab-ss-guardian",
+          "nameEn": "Advanced Guardian Drone",
           "type": "datasheet",
-          "textEn": "When targeting a friendly unit within 6\" with a Stratagem, on 5+ gain 1 CP."
+          "textEn": "Each time a ranged attack targets the bearer, subtract 1 from the Wound roll."
+        },
+        {
+          "id": "ab-ss-cmd-drone",
+          "nameEn": "Command-link Drone (Aura)",
+          "type": "datasheet",
+          "textEn": "While a friendly T'AU EMPIRE unit is within 6\" of the bearer, each time you select that unit as the target of a Stratagem, roll one D6: on a 5+, you gain 1CP."
+        },
+        {
+          "id": "ab-ss-supreme",
+          "nameEn": "Supreme Commander",
+          "type": "datasheet",
+          "textEn": "If this model is in your army, it must be your Warlord."
         }
       ],
       "preGameTags": [
         "Infiltrators"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-darkstrider",
@@ -1010,7 +1048,8 @@
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
-        "MARKERLIGHT"
+        "MARKERLIGHT",
+        "INFILTRATORS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -1064,8 +1103,11 @@
         "tau-pathfinders"
       ],
       "preGameTags": [
+        "Infiltrators",
         "Scouts"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-twin-lance",
@@ -1101,60 +1143,176 @@
       ],
       "rangedWeapons": [
         {
-          "id": "w-tl-lance-r",
-          "nameEn": "Twin Ion Lance",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "4",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -3,
-          "damage": "3",
-          "keywords": [
-            "HAZARDOUS"
-          ]
-        },
-        {
-          "id": "w-tl-fusion-r",
-          "nameEn": "Twin Fusion Lance",
+          "id": "w-tl-fusion-elim",
+          "nameEn": "Fusion Eliminator",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "2+",
           "strength": 10,
           "ap": -4,
-          "damage": "D6+2",
+          "damage": "D6",
           "keywords": [
             "MELTA 2"
-          ]
-        }
-      ],
-      "meleeWeapons": [
+          ],
+          "fixedCount": 1
+        },
         {
-          "id": "w-tl-blades",
-          "nameEn": "Twin-lance Blades",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "6",
+          "id": "w-tl-ion-std",
+          "nameEn": "Ion Scattercannon - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
           "skill": "2+",
           "strength": 7,
           "ap": -2,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-tl-ion-over",
+          "nameEn": "Ion Scattercannon - Overcharge",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "HAZARDOUS",
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-tl-shardstorm",
+          "nameEn": "Shardstorm Burst System",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "w-tl-xv-pistol",
+          "nameEn": "XV Pulse Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "w-tl-twin-blaster",
+          "nameEn": "Twin Pulse Blaster (MV15 Gun Drone)",
+          "type": "ranged",
+          "range": "10\"",
+          "attacks": "2",
+          "skill": "5+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-tl-melee-fusion",
+          "nameEn": "Fusion Eliminator (Melee)",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -4,
+          "damage": "D6+2",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-tl-melee-ion",
+          "nameEn": "Ion Scattercannon (Melee)",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-tl-melee-pistol",
+          "nameEn": "XV Pulse Pistol (Melee)",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 2
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-tl-sync",
-          "nameEn": "Synchronised Strike (Ri’Lantar & Ri’Locai)",
+          "id": "ab-tl-montka",
+          "nameEn": "Exemplars of Mont'ka",
           "type": "datasheet",
-          "textEn": "Both models can Spot and Guide each other; re-roll Hit rolls of 1."
+          "textEn": "Each time a model in this unit makes a ranged attack that targets the closest eligible target, that attack has the [SUSTAINED HITS 1] and [IGNORES COVER] abilities."
+        },
+        {
+          "id": "ab-tl-shield",
+          "nameEn": "Neocapacitor Shields",
+          "type": "datasheet",
+          "textEn": "At the start of your opponent's Charge phase, select one enemy unit (excluding MONSTER and VEHICLE units) within 12\" of and visible to this unit. That unit must take a Battle-shock test and, until the end of the turn, subtract 1 from Charge rolls made for that unit."
+        },
+        {
+          "id": "ab-tl-retro",
+          "nameEn": "Retro-thrusters",
+          "type": "datasheet",
+          "textEn": "At the end of the Fight phase, if this unit was eligible to fight this phase, it can make a Normal move of up to 6\" or a Fall Back move."
+        },
+        {
+          "id": "ab-tl-mv15",
+          "nameEn": "MV15 Gun Drone",
+          "type": "datasheet",
+          "textEn": "Each model in this unit is equipped with 1 Twin Pulse Blaster (included in ranged weapons)."
         }
       ],
       "preGameTags": [
-        "Deep Strike"
-      ]
+        "Deep Strike",
+        "Scouts"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-fireblade",
@@ -1235,13 +1393,15 @@
           "id": "ab-fb-crack",
           "nameEn": "Crack Shot",
           "type": "datasheet",
-          "textEn": "Critical Wounds with Fireblade Pulse Rifle have AP -3."
+          "textEn": "Each time this model makes a ranged attack, on a Critical Wound, that attack has AP -3 (applies to all ranged attacks made by this model, including Gun Drones)."
         }
       ],
       "leaderTargets": [
         "tau-breachers",
         "tau-strike-team"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-firesight",
@@ -1268,7 +1428,8 @@
         "CHARACTER",
         "MARKERLIGHT",
         "LONE OPERATIVE",
-        "STEALTH"
+        "STEALTH",
+        "INFILTRATORS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -1295,7 +1456,7 @@
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
-          "skill": "4+",
+          "skill": "3+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -1307,10 +1468,10 @@
       "meleeWeapons": [
         {
           "id": "w-fs-ccw",
-          "nameEn": "Close Combat Weapon",
+          "nameEn": "Close Combat Weapons",
           "type": "melee",
           "range": "Melee",
-          "attacks": "2",
+          "attacks": "4",
           "skill": "5+",
           "strength": 3,
           "ap": 0,
@@ -1322,11 +1483,16 @@
       "abilities": [
         {
           "id": "ab-fs-marksman",
-          "nameEn": "Marksman",
+          "nameEn": "Precise Targeting",
           "type": "datasheet",
-          "textEn": "Re-roll Hit rolls while targeting a Spotted unit."
+          "textEn": "Each time a model in this unit makes an attack that targets a Spotted unit, you can re-roll the Hit roll."
         }
-      ]
+      ],
+      "preGameTags": [
+        "Infiltrators"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-ethereal",
@@ -1426,7 +1592,9 @@
       "leaderTargets": [
         "tau-breachers",
         "tau-strike-team"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-kroot-flesh-shaper",
@@ -1453,7 +1621,9 @@
         "CHARACTER",
         "KROOT",
         "AUXILIARY",
-        "SHAPER"
+        "SHAPER",
+        "INFILTRATORS",
+        "STEALTH"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -1496,13 +1666,25 @@
           "id": "ab-kfs-sustain",
           "nameEn": "Ritual Butchery",
           "type": "datasheet",
-          "textEn": "Led unit melee weapons gain [SUSTAINED HITS 1]."
+          "textEn": "While this model is leading a unit, melee weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability."
+        },
+        {
+          "id": "ab-kfs-feast",
+          "nameEn": "Rites of Feasting",
+          "type": "datasheet",
+          "textEn": "While this model is leading a unit, models in that unit have the Feel No Pain 6+ ability. If that unit destroys one or more enemy units in the Fight phase, until the end of the battle, models in that unit have the Feel No Pain 5+ ability instead."
         }
       ],
       "leaderTargets": [
         "tau-kroot-carnivores",
         "tau-kroot-farstalkers"
-      ]
+      ],
+      "preGameTags": [
+        "Infiltrators",
+        "Scouts"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-kroot-war-shaper",
@@ -1529,7 +1711,9 @@
         "CHARACTER",
         "KROOT",
         "AUXILIARY",
-        "SHAPER"
+        "SHAPER",
+        "INFILTRATORS",
+        "STEALTH"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -1541,12 +1725,14 @@
           "type": "ranged",
           "range": "24\"",
           "attacks": "D3+1",
-          "skill": "3+",
+          "skill": "4+",
           "strength": 4,
-          "ap": -1,
+          "ap": 0,
           "damage": "2",
           "keywords": [
-            "ANTI-INFANTRY 3+"
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "HEAVY"
           ]
         },
         {
@@ -1555,7 +1741,7 @@
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
-          "skill": "3+",
+          "skill": "4+",
           "strength": 4,
           "ap": 0,
           "damage": "1",
@@ -1567,14 +1753,14 @@
       "meleeWeapons": [
         {
           "id": "w-kws-blade",
-          "nameEn": "Kroot Pistol & Bladestave",
+          "nameEn": "Shaper's Blade",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "2+",
           "strength": 5,
-          "ap": -1,
-          "damage": "2",
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
@@ -1596,26 +1782,24 @@
         {
           "id": "opt-kws-loadout",
           "nameEn": "Weapon Loadout",
-          "nameZh": "武裝配置二選一",
+          "nameZh": "主武器替換（始終保留克魯特手槍與塑形者刃）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "ch-kws-bow",
           "choices": [
             {
               "id": "ch-kws-bow",
-              "labelEn": "Dart-bow & Tri-blade",
-              "labelZh": "葉刃長弓（三箭）",
+              "labelEn": "Dart-bow and Tri-blade (Default)",
+              "labelZh": "鏢弓與三刃（預設・反步兵 3+／突擊／重型）",
               "addsWeaponIds": [
-                "w-kws-bow",
-                "w-kws-blade"
+                "w-kws-bow"
               ]
             },
             {
               "id": "ch-kws-stave",
-              "labelEn": "Kroot Pistol + Bladestave & Prey-hook",
-              "labelZh": "克魯特手槍 + 刀杖與獵鉤（致命命中）",
+              "labelEn": "Bladestave and Prey-hook",
+              "labelZh": "刀杖與獵鉤（近戰・致命命中）",
               "addsWeaponIds": [
-                "w-kws-pistol",
                 "w-kws-stave"
               ]
             }
@@ -1627,13 +1811,29 @@
           "id": "ab-kws-strat",
           "nameEn": "War Leader",
           "type": "datasheet",
-          "textEn": "Once per battle round, reduce CP cost of a Stratagem targeting this unit by 1."
+          "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1CP."
+        },
+        {
+          "id": "ab-kws-root",
+          "nameEn": "Root of Honour",
+          "type": "datasheet",
+          "textEn": "Once per battle, at the start of any phase, select one friendly KROOT unit that is Battle-shocked and within 12\" of this model; that unit is no longer Battle-shocked.",
+          "oncePerBattle": true
         }
+      ],
+      "oncePerBattleAbilities": [
+        "榮譽之根 (Root of Honour)"
       ],
       "leaderTargets": [
         "tau-kroot-carnivores",
         "tau-kroot-farstalkers"
-      ]
+      ],
+      "preGameTags": [
+        "Infiltrators",
+        "Scouts"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-kroot-lone-spear",
@@ -1668,21 +1868,6 @@
       ],
       "rangedWeapons": [
         {
-          "id": "w-kls-javelin",
-          "nameEn": "Blast Javelin",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "D6",
-          "skill": "3+",
-          "strength": 10,
-          "ap": -2,
-          "damage": "2",
-          "keywords": [
-            "ASSAULT",
-            "BLAST 1"
-          ]
-        },
-        {
           "id": "w-kls-longgun",
           "nameEn": "Kroot Long Gun",
           "type": "ranged",
@@ -1696,12 +1881,39 @@
             "HEAVY",
             "PRECISION"
           ]
+        },
+        {
+          "id": "w-kls-javelin",
+          "nameEn": "Blast Javelin",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST"
+          ]
         }
       ],
       "meleeWeapons": [
         {
+          "id": "w-kls-ccw",
+          "nameEn": "Close Combat Weapon",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
           "id": "w-kls-kalamandra",
-          "nameEn": "Kalamandra’s Bite",
+          "nameEn": "Kalamandra's Bite",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
@@ -1709,18 +1921,20 @@
           "strength": 5,
           "ap": -1,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
         },
         {
           "id": "w-kls-spear",
-          "nameEn": "Hunting Javelin (Melee)",
+          "nameEn": "Hunting Javelin",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
-          "strength": 6,
+          "strength": 4,
           "ap": -1,
-          "damage": "2",
+          "damage": "1",
           "keywords": [
             "LANCE"
           ]
@@ -1730,26 +1944,26 @@
         {
           "id": "opt-kls-main",
           "nameEn": "Primary Weapon",
-          "nameZh": "主武器二選一",
+          "nameZh": "主武器二選一（預設為克魯特狙擊長槍）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-kls-javelin",
+          "defaultChoiceId": "ch-kls-longgun",
           "choices": [
             {
-              "id": "ch-kls-javelin",
-              "labelEn": "Blast Javelin & Hunting Spear",
-              "labelZh": "爆裂標槍 + 狩獵長矛",
+              "id": "ch-kls-longgun",
+              "labelEn": "Kroot Long Gun (Default)",
+              "labelZh": "克魯特狙擊長槍（預設・重型／精準）",
               "addsWeaponIds": [
-                "w-kls-javelin",
-                "w-kls-spear"
+                "w-kls-longgun"
               ]
             },
             {
-              "id": "ch-kls-longgun",
-              "labelEn": "Kroot Long Gun (Sniper)",
-              "labelZh": "克魯特狙擊長槍（重型／精準）",
+              "id": "ch-kls-javelin",
+              "labelEn": "Blast Javelin & Hunting Javelin",
+              "labelZh": "爆裂標槍 + 狩獵標槍（長槍）",
               "addsWeaponIds": [
-                "w-kls-longgun"
+                "w-kls-javelin",
+                "w-kls-spear"
               ]
             }
           ]
@@ -1760,12 +1974,20 @@
           "id": "ab-kls-mark",
           "nameEn": "Advanced Scouting",
           "type": "datasheet",
-          "textEn": "After hitting an enemy, friendly KROOT re-roll Hit rolls against it this phase."
+          "textEn": "Each time this model makes a ranged attack that hits an enemy unit, until the end of the turn, each time another friendly KROOT model makes an attack that targets that enemy unit, you can re-roll the Hit roll."
+        },
+        {
+          "id": "ab-kls-fade",
+          "nameEn": "Fire and Fade",
+          "type": "datasheet",
+          "textEn": "In your Shooting phase, after this model has shot, if it is not within Engagement Range, it can make a Normal move of up to 6\" (cannot declare a charge this turn)."
         }
       ],
       "preGameTags": [
         "Scouts"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-kroot-trail-shaper",
@@ -1792,7 +2014,9 @@
         "CHARACTER",
         "KROOT",
         "AUXILIARY",
-        "SHAPER"
+        "SHAPER",
+        "INFILTRATORS",
+        "STEALTH"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -1804,7 +2028,7 @@
           "type": "ranged",
           "range": "24\"",
           "attacks": "1",
-          "skill": "3+",
+          "skill": "4+",
           "strength": 4,
           "ap": 0,
           "damage": "1",
@@ -1816,7 +2040,7 @@
       "meleeWeapons": [
         {
           "id": "w-kts-blade",
-          "nameEn": "Shaper’s Blade",
+          "nameEn": "Shaper's Blade",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
@@ -1833,7 +2057,13 @@
           "id": "ab-kts-redeploy",
           "nameEn": "Kroot Ambush",
           "type": "datasheet",
-          "textEn": "After deployment, redeploy up to 2 KROOT units."
+          "textEn": "After both players have deployed their armies, you can redeploy this model's unit and one other friendly KROOT unit (can be placed into Strategic Reserves regardless of Strategic Reserves limits)."
+        },
+        {
+          "id": "ab-kts-trail",
+          "nameEn": "Trail Finding",
+          "type": "datasheet",
+          "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and this unit is not within Engagement Range, this unit can make a Normal move of up to D6\"."
         }
       ],
       "leaderTargets": [
@@ -1841,8 +2071,11 @@
         "tau-kroot-farstalkers"
       ],
       "preGameTags": [
+        "Infiltrators",
         "Scouts"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-coldstar",
@@ -2437,7 +2670,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Wahapedia 11e / Codex: T'au Empire 核對",
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
       "updatedAt": "2026-11-29"
     },
     {
@@ -2985,7 +3218,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Wahapedia 11e / Codex: T'au Empire 核對",
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
       "updatedAt": "2026-11-29"
     },
     {
@@ -7169,7 +7402,10 @@
         "sv": "3+",
         "w": 14,
         "ld": "7+",
-        "oc": 3
+        "oc": 3,
+        "baseSize": "60mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1–5 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -7196,6 +7432,91 @@
             "DEVASTATING WOUNDS",
             "HEAVY"
           ]
+        },
+        {
+          "id": "w-leg-ls-ion-std",
+          "nameEn": "Ion Cannon - Standard",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "w-leg-ls-ion-over",
+          "nameEn": "Ion Cannon - Overcharge",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "w-leg-ls-carbine",
+          "nameEn": "Twin Pulse Carbine",
+          "type": "ranged",
+          "range": "20\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-leg-ls-accel",
+          "nameEn": "Accelerator Burst Cannon",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-ls-sms",
+          "nameEn": "Smart Missile System",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "INDIRECT FIRE"
+          ]
+        },
+        {
+          "id": "w-leg-ls-seeker",
+          "nameEn": "Seeker Missile",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
         }
       ],
       "meleeWeapons": [
@@ -7212,15 +7533,136 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-leg-ls-main",
+          "nameEn": "Main Turret",
+          "nameZh": "主砲塔（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-leg-ls-rail",
+          "choices": [
+            {
+              "id": "ch-leg-ls-rail",
+              "labelEn": "Railgun (Default)",
+              "labelZh": "重型磁軌砲（預設）",
+              "addsWeaponIds": [
+                "w-leg-ls-rail"
+              ]
+            },
+            {
+              "id": "ch-leg-ls-ion",
+              "labelEn": "Ion Cannon",
+              "labelZh": "離子砲（標準／超載）",
+              "addsWeaponIds": [
+                "w-leg-ls-ion-std",
+                "w-leg-ls-ion-over"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-leg-ls-sec",
+          "nameEn": "Secondary Weapons (Pair)",
+          "nameZh": "副武器組（三選一・一對）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-leg-ls-carbine",
+          "choices": [
+            {
+              "id": "ch-leg-ls-carbine",
+              "labelEn": "2x Twin Pulse Carbines (Default)",
+              "labelZh": "雙聯脈衝卡賓槍 ×2（預設）",
+              "addsWeaponIds": [
+                "w-leg-ls-carbine",
+                "w-leg-ls-carbine"
+              ]
+            },
+            {
+              "id": "ch-leg-ls-accel",
+              "labelEn": "2x Accelerator Burst Cannons",
+              "labelZh": "加速連發砲 ×2",
+              "addsWeaponIds": [
+                "w-leg-ls-accel",
+                "w-leg-ls-accel"
+              ]
+            },
+            {
+              "id": "ch-leg-ls-sms",
+              "labelEn": "2x Smart Missile Systems",
+              "labelZh": "智慧飛彈系統 ×2",
+              "addsWeaponIds": [
+                "w-leg-ls-sms",
+                "w-leg-ls-sms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-leg-ls-seekers",
+          "nameEn": "Seeker Missiles (Up to 2)",
+          "nameZh": "尋標飛彈（至多 2 枚）",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-leg-ls-s2",
+          "choices": [
+            {
+              "id": "ch-leg-ls-s2",
+              "labelEn": "2x Seeker Missiles",
+              "labelZh": "裝備 2 枚尋標飛彈",
+              "addsWeaponIds": [
+                "w-leg-ls-seeker",
+                "w-leg-ls-seeker"
+              ]
+            },
+            {
+              "id": "ch-leg-ls-s1",
+              "labelEn": "1x Seeker Missile",
+              "labelZh": "裝備 1 枚尋標飛彈",
+              "addsWeaponIds": [
+                "w-leg-ls-seeker"
+              ]
+            },
+            {
+              "id": "ch-leg-ls-s0",
+              "labelEn": "None",
+              "labelZh": "不裝備"
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-leg-ls",
           "nameEn": "XV02 Pilot Battlesuit",
           "type": "datasheet",
-          "textEn": "Grants [LETHAL HITS] to 1 friendly Hammerhead within 12\"."
+          "textEn": "In your Command phase, select one friendly HAMMERHEAD GUNSHIP unit within 12\"; until your next Command phase its ranged weapons have [LETHAL HITS]."
+        },
+        {
+          "id": "ab-leg-ls-hunter",
+          "nameEn": "Armour Hunter",
+          "type": "datasheet",
+          "textEn": "Each time this model makes an attack that targets a MONSTER or VEHICLE, add 1 to the Hit roll."
+        },
+        {
+          "id": "ab-leg-ls-array",
+          "nameEn": "Targeting Array",
+          "type": "datasheet",
+          "textEn": "Each time this model is selected to shoot, you can re-roll one Hit roll or one Wound roll."
+        },
+        {
+          "id": "ab-leg-ls-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When destroyed, on a 6 each unit within 6\" suffers D3 mortal wounds."
         }
-      ]
+      ],
+      "oncePerBattleAbilities": [
+        "尋標飛彈 #1",
+        "尋標飛彈 #2"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-leg-ralai",
@@ -7238,15 +7680,18 @@
         "m": "8\"",
         "t": 6,
         "sv": "3+",
+        "invuln": "4+",
         "w": 6,
         "ld": "7+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "65mm"
       },
       "keywords": [
         "VEHICLE",
         "WALKER",
         "FLY",
         "CHARACTER",
+        "MARKERLIGHT",
         "EPIC HERO",
         "BATTLESUIT",
         "LEGENDS"
@@ -7256,17 +7701,32 @@
       ],
       "rangedWeapons": [
         {
-          "id": "w-leg-ralai",
-          "nameEn": "Experimental Pulse Submunitions Rifle",
+          "id": "w-leg-ralai-emp",
+          "nameEn": "Experimental Pulse Submunitions Rifle - EMP",
           "type": "ranged",
-          "range": "30\"",
-          "attacks": "D3",
+          "range": "24\"",
+          "attacks": "1",
           "skill": "3+",
-          "strength": 8,
-          "ap": -2,
-          "damage": "2",
+          "strength": 1,
+          "ap": 0,
+          "damage": "3",
           "keywords": [
-            "BLAST 1"
+            "ANTI-VEHICLE 3+",
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "w-leg-ralai-ionic",
+          "nameEn": "Experimental Pulse Submunitions Rifle - Ionic",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
           ]
         }
       ],
@@ -7277,7 +7737,7 @@
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
-          "skill": "5+",
+          "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -7287,12 +7747,36 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-leg-ralai",
-          "nameEn": "Assassin of Kroot",
+          "id": "ab-leg-ralai-eclipse",
+          "nameEn": "Eclipse Field Generator",
           "type": "datasheet",
-          "textEn": "Legends XV9 Commander."
+          "textEn": "While this model is leading a unit, models in that unit have a 5+ invulnerable save."
+        },
+        {
+          "id": "ab-leg-ralai-assassin",
+          "nameEn": "Assassin",
+          "type": "datasheet",
+          "textEn": "Each time this model makes an attack that targets a CHARACTER unit, you can re-roll the Hit roll."
+        },
+        {
+          "id": "ab-leg-ralai-drones",
+          "nameEn": "Blacklight Marker Drones",
+          "type": "datasheet",
+          "textEn": "Twice per battle, when this unit is an Observer unit, until the end of the phase, each time a ranged attack is made by a model in their Guided unit targeting their Spotted unit, re-roll a Wound roll of 1."
         }
-      ]
+      ],
+      "oncePerBattleAbilities": [
+        "黑光標記無人機 #1",
+        "黑光標記無人機 #2"
+      ],
+      "leaderTargets": [
+        "tau-leg-xv9"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-leg-aunva",
@@ -7302,7 +7786,7 @@
       "maxCopies": 1,
       "pointsTiers": [
         {
-          "models": 1,
+          "models": 3,
           "basePoints": 65
         }
       ],
@@ -7310,16 +7794,18 @@
         "m": "6\"",
         "t": 3,
         "sv": "5+",
-        "invuln": "5+",
+        "invuln": "4+",
         "w": 5,
         "ld": "7+",
-        "oc": 1
+        "oc": 1,
+        "baseSize": "40mm / 25mm"
       },
       "keywords": [
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
         "ETHEREAL",
+        "LONE OPERATIVE",
         "LEGENDS"
       ],
       "factionKeywords": [
@@ -7328,27 +7814,59 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
-          "id": "w-leg-av",
-          "nameEn": "Honour Blade",
+          "id": "w-leg-av-ccw",
+          "nameEn": "Close Combat Weapon (Aun'Va)",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
+          "attacks": "1",
+          "skill": "6+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-leg-av",
+          "nameEn": "Supreme Honour Blade (Ethereal Guards)",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
           "skill": "3+",
           "strength": 5,
-          "ap": -1,
+          "ap": 0,
           "damage": "1",
-          "keywords": []
+          "keywords": [],
+          "fixedCount": 2
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-leg-av-shield",
+          "nameEn": "Duality Shield",
+          "type": "datasheet",
+          "textEn": "Once per battle, when an attack targets this unit, models in this unit have a 2+ invulnerable save until the end of the phase.",
+          "oncePerBattle": true
+        },
+        {
           "id": "ab-leg-av",
           "nameEn": "Paradox of Duality",
           "type": "datasheet",
-          "textEn": "Supreme Ethereal aura."
+          "textEn": "Each time an attack targets this unit, subtract 1 from the Hit roll and subtract 1 from the Wound roll."
+        },
+        {
+          "id": "ab-leg-av-loyalty",
+          "nameEn": "Supreme Loyalty (Aura)",
+          "type": "datasheet",
+          "textEn": "While a friendly T'AU EMPIRE unit is within 6\" of this unit, add 1 to Battle-shock and Leadership tests taken for that unit."
         }
-      ]
+      ],
+      "oncePerBattleAbilities": [
+        "二元護盾（2++ 特保）"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-leg-aunshi",
@@ -7369,7 +7887,8 @@
         "invuln": "5+",
         "w": 3,
         "ld": "7+",
-        "oc": 1
+        "oc": 1,
+        "baseSize": "25mm"
       },
       "keywords": [
         "INFANTRY",
@@ -7385,26 +7904,42 @@
       "meleeWeapons": [
         {
           "id": "w-leg-as",
-          "nameEn": "Honour Blade",
+          "nameEn": "Fidelity",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
-          "skill": "2+",
+          "attacks": "6",
+          "skill": "3+",
           "strength": 5,
-          "ap": -2,
+          "ap": -1,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-leg-as",
-          "nameEn": "Master of the Blade",
+          "id": "ab-leg-as-oc",
+          "nameEn": "Inspirational Defiance",
           "type": "datasheet",
-          "textEn": "4+ Invulnerable Save in melee."
+          "textEn": "While this model is leading a unit, add 1 to the Objective Control characteristic of models in that unit."
+        },
+        {
+          "id": "ab-leg-as",
+          "nameEn": "Martial Warrior",
+          "type": "datasheet",
+          "textEn": "Each time this model is selected to fight, select one stance: Direct Grace (Fidelity has [PRECISION]), Forceful Strike (Fidelity has [DEVASTATING WOUNDS]), or Whirling Stance (Fidelity has [SUSTAINED HITS 2] instead of [SUSTAINED HITS 1])."
         }
-      ]
+      ],
+      "leaderTargets": [
+        "tau-breachers",
+        "tau-strike-team",
+        "tau-kroot-carnivores",
+        "tau-kroot-farstalkers"
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-leg-cmd-crisis",
@@ -7424,7 +7959,8 @@
         "sv": "3+",
         "w": 5,
         "ld": "7+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "50mm"
       },
       "keywords": [
         "VEHICLE",
@@ -7439,8 +7975,32 @@
       ],
       "rangedWeapons": [
         {
-          "id": "w-leg-cc-cyc",
-          "nameEn": "Cyclic Ion Blaster",
+          "id": "leg-cc-w-burst",
+          "nameEn": "Burst Cannon",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "leg-cc-w-cyclic-std",
+          "nameEn": "Cyclic Ion Blaster - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "leg-cc-w-cyclic",
+          "nameEn": "Cyclic Ion Blaster - Overcharge",
           "type": "ranged",
           "range": "18\"",
           "attacks": "3",
@@ -7451,6 +8011,74 @@
           "keywords": [
             "HAZARDOUS"
           ]
+        },
+        {
+          "id": "leg-cc-w-fusion",
+          "nameEn": "Fusion Blaster",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "leg-cc-w-missile",
+          "nameEn": "Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "leg-cc-w-plasma",
+          "nameEn": "Plasma Rifle",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": []
+        },
+        {
+          "id": "leg-cc-w-flamer",
+          "nameEn": "T'au Flamer",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "leg-cc-w-airburst",
+          "nameEn": "Airbursting Fragmentation Projector",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -7459,7 +8087,7 @@
           "nameEn": "Battlesuit Fists",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
+          "attacks": "3",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
@@ -7467,13 +8095,384 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-leg-cc-hp-1",
+          "nameEn": "Hardpoint 1 (Replaces Burst Cannon)",
+          "nameZh": "掛載點 1（預設連發砲，可替換）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "ruleSummaryZh": "共 4 個掛載點；空爆破片發射器、護盾產生器、武器／戰鬥服支援系統各限 1；循環離子槍、熱熔槍等武器可重複。",
+          "defaultChoiceId": "leg-cc-burst",
+          "choices": [
+            {
+              "id": "leg-cc-burst",
+              "labelEn": "Burst Cannon",
+              "labelZh": "連發砲",
+              "addsWeaponIds": [
+                "leg-cc-w-burst"
+              ]
+            },
+            {
+              "id": "leg-cc-cyclic",
+              "labelEn": "Cyclic Ion Blaster",
+              "labelZh": "循環離子槍（傳奇危機指揮官可重複裝備）",
+              "addsWeaponIds": [
+                "leg-cc-w-cyclic-std",
+                "leg-cc-w-cyclic"
+              ]
+            },
+            {
+              "id": "leg-cc-fusion",
+              "labelEn": "Fusion Blaster",
+              "labelZh": "熱熔槍",
+              "addsWeaponIds": [
+                "leg-cc-w-fusion"
+              ]
+            },
+            {
+              "id": "leg-cc-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "leg-cc-w-missile"
+              ]
+            },
+            {
+              "id": "leg-cc-plasma",
+              "labelEn": "Plasma Rifle",
+              "labelZh": "電漿步槍",
+              "addsWeaponIds": [
+                "leg-cc-w-plasma"
+              ]
+            },
+            {
+              "id": "leg-cc-flamer",
+              "labelEn": "T'au Flamer",
+              "labelZh": "鈦帝國噴火器",
+              "addsWeaponIds": [
+                "leg-cc-w-flamer"
+              ]
+            },
+            {
+              "id": "leg-cc-airburst",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
+              "addsWeaponIds": [
+                "leg-cc-w-airburst"
+              ],
+              "maxPerModel": 1
+            },
+            {
+              "id": "leg-cc-shield-gen",
+              "labelEn": "Shield Generator (4++ Invuln, Max 1)",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "maxPerModel": 1,
+              "grantsInvuln": "4+",
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+            },
+            {
+              "id": "leg-cc-wss",
+              "labelEn": "Weapon Support System (Max 1)",
+              "labelZh": "武器支援系統（無視命中減益，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "武器支援系統：遠程攻擊無視所有命中擲骰減益"
+            },
+            {
+              "id": "leg-cc-bss",
+              "labelEn": "Battlesuit Support System (Max 1)",
+              "labelZh": "戰鬥服支援系統（撤退可射擊，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後仍可射擊"
+            }
+          ]
+        },
+        {
+          "id": "opt-leg-cc-hp-2",
+          "nameEn": "Hardpoint 2 (Additional Slot 1)",
+          "nameZh": "掛載點 2（額外掛載 1）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "leg-cc-cyclic",
+          "choices": [
+            {
+              "id": "leg-cc-burst",
+              "labelEn": "Burst Cannon",
+              "labelZh": "連發砲",
+              "addsWeaponIds": [
+                "leg-cc-w-burst"
+              ]
+            },
+            {
+              "id": "leg-cc-cyclic",
+              "labelEn": "Cyclic Ion Blaster",
+              "labelZh": "循環離子槍（傳奇危機指揮官可重複裝備）",
+              "addsWeaponIds": [
+                "leg-cc-w-cyclic-std",
+                "leg-cc-w-cyclic"
+              ]
+            },
+            {
+              "id": "leg-cc-fusion",
+              "labelEn": "Fusion Blaster",
+              "labelZh": "熱熔槍",
+              "addsWeaponIds": [
+                "leg-cc-w-fusion"
+              ]
+            },
+            {
+              "id": "leg-cc-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "leg-cc-w-missile"
+              ]
+            },
+            {
+              "id": "leg-cc-plasma",
+              "labelEn": "Plasma Rifle",
+              "labelZh": "電漿步槍",
+              "addsWeaponIds": [
+                "leg-cc-w-plasma"
+              ]
+            },
+            {
+              "id": "leg-cc-flamer",
+              "labelEn": "T'au Flamer",
+              "labelZh": "鈦帝國噴火器",
+              "addsWeaponIds": [
+                "leg-cc-w-flamer"
+              ]
+            },
+            {
+              "id": "leg-cc-airburst",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
+              "addsWeaponIds": [
+                "leg-cc-w-airburst"
+              ],
+              "maxPerModel": 1
+            },
+            {
+              "id": "leg-cc-shield-gen",
+              "labelEn": "Shield Generator (4++ Invuln, Max 1)",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "maxPerModel": 1,
+              "grantsInvuln": "4+",
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+            },
+            {
+              "id": "leg-cc-wss",
+              "labelEn": "Weapon Support System (Max 1)",
+              "labelZh": "武器支援系統（無視命中減益，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "武器支援系統：遠程攻擊無視所有命中擲骰減益"
+            },
+            {
+              "id": "leg-cc-bss",
+              "labelEn": "Battlesuit Support System (Max 1)",
+              "labelZh": "戰鬥服支援系統（撤退可射擊，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後仍可射擊"
+            }
+          ]
+        },
+        {
+          "id": "opt-leg-cc-hp-3",
+          "nameEn": "Hardpoint 3 (Additional Slot 2)",
+          "nameZh": "掛載點 3（額外掛載 2）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "leg-cc-cyclic",
+          "choices": [
+            {
+              "id": "leg-cc-burst",
+              "labelEn": "Burst Cannon",
+              "labelZh": "連發砲",
+              "addsWeaponIds": [
+                "leg-cc-w-burst"
+              ]
+            },
+            {
+              "id": "leg-cc-cyclic",
+              "labelEn": "Cyclic Ion Blaster",
+              "labelZh": "循環離子槍（傳奇危機指揮官可重複裝備）",
+              "addsWeaponIds": [
+                "leg-cc-w-cyclic-std",
+                "leg-cc-w-cyclic"
+              ]
+            },
+            {
+              "id": "leg-cc-fusion",
+              "labelEn": "Fusion Blaster",
+              "labelZh": "熱熔槍",
+              "addsWeaponIds": [
+                "leg-cc-w-fusion"
+              ]
+            },
+            {
+              "id": "leg-cc-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "leg-cc-w-missile"
+              ]
+            },
+            {
+              "id": "leg-cc-plasma",
+              "labelEn": "Plasma Rifle",
+              "labelZh": "電漿步槍",
+              "addsWeaponIds": [
+                "leg-cc-w-plasma"
+              ]
+            },
+            {
+              "id": "leg-cc-flamer",
+              "labelEn": "T'au Flamer",
+              "labelZh": "鈦帝國噴火器",
+              "addsWeaponIds": [
+                "leg-cc-w-flamer"
+              ]
+            },
+            {
+              "id": "leg-cc-airburst",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
+              "addsWeaponIds": [
+                "leg-cc-w-airburst"
+              ],
+              "maxPerModel": 1
+            },
+            {
+              "id": "leg-cc-shield-gen",
+              "labelEn": "Shield Generator (4++ Invuln, Max 1)",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "maxPerModel": 1,
+              "grantsInvuln": "4+",
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+            },
+            {
+              "id": "leg-cc-wss",
+              "labelEn": "Weapon Support System (Max 1)",
+              "labelZh": "武器支援系統（無視命中減益，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "武器支援系統：遠程攻擊無視所有命中擲骰減益"
+            },
+            {
+              "id": "leg-cc-bss",
+              "labelEn": "Battlesuit Support System (Max 1)",
+              "labelZh": "戰鬥服支援系統（撤退可射擊，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後仍可射擊"
+            }
+          ]
+        },
+        {
+          "id": "opt-leg-cc-hp-4",
+          "nameEn": "Hardpoint 4 (Additional Slot 3)",
+          "nameZh": "掛載點 4（額外掛載 3）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "leg-cc-shield-gen",
+          "choices": [
+            {
+              "id": "leg-cc-burst",
+              "labelEn": "Burst Cannon",
+              "labelZh": "連發砲",
+              "addsWeaponIds": [
+                "leg-cc-w-burst"
+              ]
+            },
+            {
+              "id": "leg-cc-cyclic",
+              "labelEn": "Cyclic Ion Blaster",
+              "labelZh": "循環離子槍（傳奇危機指揮官可重複裝備）",
+              "addsWeaponIds": [
+                "leg-cc-w-cyclic-std",
+                "leg-cc-w-cyclic"
+              ]
+            },
+            {
+              "id": "leg-cc-fusion",
+              "labelEn": "Fusion Blaster",
+              "labelZh": "熱熔槍",
+              "addsWeaponIds": [
+                "leg-cc-w-fusion"
+              ]
+            },
+            {
+              "id": "leg-cc-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "leg-cc-w-missile"
+              ]
+            },
+            {
+              "id": "leg-cc-plasma",
+              "labelEn": "Plasma Rifle",
+              "labelZh": "電漿步槍",
+              "addsWeaponIds": [
+                "leg-cc-w-plasma"
+              ]
+            },
+            {
+              "id": "leg-cc-flamer",
+              "labelEn": "T'au Flamer",
+              "labelZh": "鈦帝國噴火器",
+              "addsWeaponIds": [
+                "leg-cc-w-flamer"
+              ]
+            },
+            {
+              "id": "leg-cc-airburst",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
+              "addsWeaponIds": [
+                "leg-cc-w-airburst"
+              ],
+              "maxPerModel": 1
+            },
+            {
+              "id": "leg-cc-shield-gen",
+              "labelEn": "Shield Generator (4++ Invuln, Max 1)",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "maxPerModel": 1,
+              "grantsInvuln": "4+",
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+            },
+            {
+              "id": "leg-cc-wss",
+              "labelEn": "Weapon Support System (Max 1)",
+              "labelZh": "武器支援系統（無視命中減益，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "武器支援系統：遠程攻擊無視所有命中擲骰減益"
+            },
+            {
+              "id": "leg-cc-bss",
+              "labelEn": "Battlesuit Support System (Max 1)",
+              "labelZh": "戰鬥服支援系統（撤退可射擊，限 1）",
+              "maxPerModel": 1,
+              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後仍可射擊"
+            }
+          ]
+        }
+      ],
+      "droneRule": {
+        "allowedTypes": [
+          "shield",
+          "marker",
+          "gun"
+        ],
+        "maxPerModel": 2,
+        "ruleSummaryZh": "危機戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械，可重複）。"
+      },
       "abilities": [
         {
           "id": "ab-leg-cc",
-          "nameEn": "Tactical Acumen",
+          "nameEn": "Crisis Commander",
           "type": "datasheet",
-          "textEn": "Re-roll Hit rolls of 1 for led unit."
+          "textEn": "While this model is leading a unit, each time a model in that unit makes a ranged attack, re-roll a Hit roll of 1."
         }
       ],
       "leaderTargets": [
@@ -7484,7 +8483,9 @@
       ],
       "preGameTags": [
         "Deep Strike"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-leg-crisis",
