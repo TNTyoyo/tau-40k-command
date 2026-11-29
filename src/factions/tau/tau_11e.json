@@ -3271,7 +3271,7 @@
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
-          "skill": "3+",
+          "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -3397,7 +3397,7 @@
         },
         {
           "id": "w-st-turret",
-          "nameEn": "Support Turret Missile System",
+          "nameEn": "Support Turret",
           "type": "ranged",
           "range": "30\"",
           "attacks": "2",
@@ -3408,6 +3408,21 @@
           "keywords": [
             "INDIRECT FIRE",
             "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-st-pistol",
+          "nameEn": "Pulse Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
           ]
         }
       ],
@@ -3472,7 +3487,13 @@
           "id": "ab-st-suppress",
           "nameEn": "Suppression Volley",
           "type": "datasheet",
-          "textEn": "Enemy Infantry unit hit by this unit suffers -1 to Hit until next turn."
+          "textEn": "In your Shooting phase, after this unit has shot, select one enemy INFANTRY unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed (-1 to Hit)."
+        },
+        {
+          "id": "ab-st-ds8",
+          "nameEn": "DS8 Support Turret",
+          "type": "datasheet",
+          "textEn": "In your Movement phase, if this unit Remains Stationary, until the start of your next turn, its Shas'ui model is equipped with the support turret weapon."
         }
       ]
     },
@@ -3500,7 +3521,7 @@
         "w": 13,
         "ld": "7+",
         "oc": 2,
-        "baseSize": "Hull",
+        "baseSize": "60mm",
         "damagedThreshold": 4,
         "damagedText": "剩餘 1–4 血時命中 -1"
       },
@@ -3639,10 +3660,16 @@
       ],
       "abilities": [
         {
+          "id": "ab-df-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D3 mortal wounds."
+        },
+        {
           "id": "ab-df-rapid",
           "nameEn": "Rapid Deployment",
           "type": "datasheet",
-          "textEn": "Units can disembark after this Transport has Advanced."
+          "textEn": "Units embarked within this TRANSPORT can make a shock disembark move after it has made an Advance move. Transport capacity: 12 T'AU EMPIRE INFANTRY models (excl. BATTLESUIT, KROOT, VESPID STINGWINGS)."
         }
       ],
       "transportCapacity": 12,
@@ -3680,7 +3707,8 @@
         "INFANTRY",
         "GRENADES",
         "KROOT",
-        "AUXILIARY"
+        "AUXILIARY",
+        "STEALTH"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -3711,8 +3739,35 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "BLAST 1"
+            "BLAST"
           ]
+        },
+        {
+          "id": "w-kc-pistol",
+          "nameEn": "Kroot Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-kc-carbine",
+          "nameEn": "Kroot Carbine",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -3736,7 +3791,7 @@
           "nameZh": "主武器（每 10 模限 1 把纏結砲）",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "ruleSummaryZh": "限制條件：每滿 10 名克魯特捕食者，限 1 名將克魯特步槍換為纏結砲（10 人限 1、20 人限 2）。",
+          "ruleSummaryZh": "每滿 10 名模型最多 1 名可換裝纏網炸彈發射器（10 人隊限 1、20 人隊限 2）；長羽隊長（限 1 名）可將克魯特步槍換為克魯特卡賓槍。",
           "defaultChoiceId": "ch-kc-rifle",
           "choices": [
             {
@@ -3758,6 +3813,15 @@
                 "max": 1,
                 "per": 10
               }
+            },
+            {
+              "id": "ch-kc-carbine",
+              "labelEn": "Kroot Carbine (Long-quill, max 1)",
+              "labelZh": "克魯特卡賓槍（長羽隊長限定，全隊限 1）",
+              "addsWeaponIds": [
+                "w-kc-carbine"
+              ],
+              "maxInUnit": 1
             }
           ]
         }
@@ -3765,9 +3829,15 @@
       "abilities": [
         {
           "id": "ab-kc-sticky",
-          "nameEn": "Body of Kroot",
+          "nameEn": "Fieldcraft",
           "type": "datasheet",
-          "textEn": "Sticky objectives controlled at end of Command phase."
+          "textEn": "At the end of your Command phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent controls it."
+        },
+        {
+          "id": "ab-kc-bodyguard",
+          "nameEn": "Bodyguard",
+          "type": "datasheet",
+          "textEn": "If this unit has a Starting Strength of 20, you can attach up to two KROOT Leader units to it instead of one (provided those Leader units do not have the same name)."
         }
       ],
       "preGameTags": [
@@ -3783,7 +3853,12 @@
       "pointsTiers": [
         {
           "models": 12,
-          "basePoints": 75
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -3800,7 +3875,8 @@
         "GRENADES",
         "KROOT",
         "AUXILIARY",
-        "INFILTRATORS"
+        "INFILTRATORS",
+        "STEALTH"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -3811,25 +3887,28 @@
           "nameEn": "Farstalker Firearm",
           "type": "ranged",
           "range": "24\"",
-          "attacks": "2",
+          "attacks": "1",
           "skill": "4+",
           "strength": 4,
           "ap": 0,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
         },
         {
           "id": "w-kf-dvorgite",
           "nameEn": "Dvorgite Skinner",
           "type": "ranged",
           "range": "12\"",
-          "attacks": "1",
-          "skill": "4+",
-          "strength": 7,
-          "ap": -2,
-          "damage": "2",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
-            "MELTA 2"
+            "IGNORES COVER",
+            "TORRENT"
           ]
         },
         {
@@ -3850,15 +3929,32 @@
         },
         {
           "id": "w-kf-pulse",
-          "nameEn": "Pulse Carbine",
+          "nameEn": "T'au-tech Rifle",
           "type": "ranged",
-          "range": "20\"",
-          "attacks": "2",
+          "range": "30\"",
+          "attacks": "1",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "w-kf-pistol",
+          "nameEn": "Kroot Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 10
         }
       ],
       "meleeWeapons": [
@@ -3872,7 +3968,34 @@
           "strength": 4,
           "ap": 0,
           "damage": "1",
-          "keywords": []
+          "keywords": [],
+          "fixedCount": 9
+        },
+        {
+          "id": "w-kf-ritual",
+          "nameEn": "Ritual Blade",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-kf-fangs",
+          "nameEn": "Ripping Fangs",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 2
         }
       ],
       "wargearOptions": [
@@ -3929,8 +4052,8 @@
             },
             {
               "id": "ch-kf-broker-pulse",
-              "labelEn": "Pulse Carbine",
-              "labelZh": "脈衝卡賓槍",
+              "labelEn": "T'au-tech Rifle (30\" RF1 S5)",
+              "labelZh": "鈦族科技步槍 (30\" 速射 1 S5)",
               "addsWeaponIds": [
                 "w-kf-pulse"
               ]
@@ -3944,6 +4067,12 @@
           "nameEn": "Bounty Hunters",
           "type": "datasheet",
           "textEn": "Pick 1 enemy unit at battle start: gain [LETHAL HITS] and [PRECISION] against it."
+        },
+        {
+          "id": "ab-kf-pechra",
+          "nameEn": "Pech'ra",
+          "type": "wargear",
+          "textEn": "Ranged weapons equipped by the bearer's unit have the [IGNORES COVER] ability."
         }
       ],
       "preGameTags": [
@@ -4010,8 +4139,7 @@
           "ap": -4,
           "damage": "3",
           "keywords": [
-            "DEVASTATING WOUNDS",
-            "HEAVY"
+            "DEVASTATING WOUNDS"
           ]
         },
         {
@@ -4019,13 +4147,14 @@
           "nameEn": "Neutron Grenade Launcher",
           "type": "ranged",
           "range": "18\"",
-          "attacks": "D3",
+          "attacks": "D6",
           "skill": "4+",
           "strength": 4,
           "ap": -1,
           "damage": "2",
           "keywords": [
-            "BLAST 1"
+            "ANTI-INFANTRY 3+",
+            "BLAST"
           ]
         },
         {
@@ -4047,13 +4176,13 @@
       "meleeWeapons": [
         {
           "id": "w-vp-claws",
-          "nameEn": "Close Combat Weapon",
+          "nameEn": "Stingwing Claws",
           "type": "melee",
           "range": "Melee",
           "attacks": "1",
           "skill": "4+",
           "strength": 4,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
           "keywords": []
         }
@@ -4108,6 +4237,29 @@
               "maxInUnit": 1
             }
           ]
+        },
+        {
+          "id": "opt-vp-drone",
+          "nameEn": "Oversight Drone",
+          "nameZh": "監控無人機（10 人隊限定）",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "10 人編制時可免費攜帶 1 架監控無人機（每場一次全隊遠程獲得 [無視掩體]）。",
+          "defaultChoiceId": "ch-vp-drone-none",
+          "choices": [
+            {
+              "id": "ch-vp-drone-none",
+              "labelEn": "None",
+              "labelZh": "不攜帶"
+            },
+            {
+              "id": "ch-vp-drone-yes",
+              "labelEn": "Oversight Drone (10-model unit only)",
+              "labelZh": "監控無人機（每場一次全隊無視掩體）",
+              "minUnitModels": 10,
+              "grantsAbilityNoteZh": "監控無人機：每場戰鬥一次，射擊階段開始時可宣告啟用，本階段全隊遠程武器獲得 [無視掩體]。"
+            }
+          ]
         }
       ],
       "abilities": [
@@ -4116,6 +4268,13 @@
           "nameEn": "Airborne Agility",
           "type": "datasheet",
           "textEn": "At end of opponent turn, if not engaged, pick up into Strategic Reserves."
+        },
+        {
+          "id": "ab-vp-oversight",
+          "nameEn": "Oversight Drone",
+          "type": "wargear",
+          "oncePerBattle": true,
+          "textEn": "Once per battle, at the start of your Shooting phase, if this unit is equipped with an Oversight Drone, ranged weapons equipped by models in this unit gain [IGNORES COVER] until the end of the phase."
         }
       ],
       "preGameTags": [
@@ -4185,6 +4344,20 @@
           ]
         },
         {
+          "id": "w-pf-ion-std",
+          "nameEn": "Ion Rifle - Standard",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "3",
+          "skill": "5+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "HEAVY"
+          ]
+        },
+        {
           "id": "w-pf-ion",
           "nameEn": "Ion Rifle - Overcharge",
           "type": "ranged",
@@ -4237,6 +4410,20 @@
           "ap": 0,
           "damage": "1",
           "keywords": []
+        },
+        {
+          "id": "w-pf-pistol",
+          "nameEn": "Pulse Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -4286,6 +4473,7 @@
               "labelEn": "Ion Rifle Overcharge (+5 pts, Special)",
               "labelZh": "離子步槍超載（+5 pts，計入 3 人上限）",
               "addsWeaponIds": [
+                "w-pf-ion-std",
                 "w-pf-ion"
               ],
               "maxInUnit": 3,
@@ -4442,6 +4630,20 @@
           "keywords": [
             "MELTA 2"
           ]
+        },
+        {
+          "id": "w-sb-pistol",
+          "nameEn": "Pulse Pistol",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -4487,6 +4689,30 @@
             }
           ],
           "groupMaxNonDefault": 2
+        },
+        {
+          "id": "opt-sb-pistol",
+          "nameEn": "Shas'vre Pulse Pistol",
+          "nameZh": "隊長副武器（可選）",
+          "kind": "wargear-toggle",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "隱形戰鬥服隊長可免費額外裝備 1 把脈衝手槍。",
+          "defaultChoiceId": "ch-sb-pistol-yes",
+          "choices": [
+            {
+              "id": "ch-sb-pistol-yes",
+              "labelEn": "Pulse Pistol (12\" A1 BS4+ S5)",
+              "labelZh": "裝備脈衝手槍",
+              "addsWeaponIds": [
+                "w-sb-pistol"
+              ]
+            },
+            {
+              "id": "ch-sb-pistol-no",
+              "labelEn": "None",
+              "labelZh": "不裝備"
+            }
+          ]
         }
       ],
       "droneRule": {
@@ -4495,7 +4721,11 @@
           "gun"
         ],
         "maxTotalInUnit": 2,
-        "ruleSummaryZh": "隱形戰鬥服全隊最多攜帶 2 架無人機（僅限標記／槍械；第 11 版不可裝備護盾無人機）。"
+        "maxPerType": {
+          "marker": 1,
+          "gun": 1
+        },
+        "ruleSummaryZh": "隱形戰鬥服隊長最多攜帶 1 架標記無人機與 1 架槍械無人機（不可重複同款，且不可選護盾無人機）。"
       },
       "abilities": [
         {
@@ -4508,7 +4738,7 @@
           "id": "ab-sb-homing",
           "nameEn": "Homing Beacon",
           "type": "wargear",
-          "textEn": "Once per battle, 0 CP Rapid Ingress within 3\".",
+          "textEn": "Once per battle, you can use the Rapid Ingress Stratagem for 0CP on a unit arriving from Strategic Reserves wholly within 3\" of this unit and more than 8\" away from all enemy units.",
           "oncePerBattle": true
         }
       ],
@@ -4577,17 +4807,30 @@
           "nameEn": "Tanglecannon",
           "type": "ranged",
           "range": "36\"",
-          "attacks": "D3",
+          "attacks": "D6+1",
           "skill": "4+",
           "strength": 6,
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "BLAST 1"
+            "BLAST",
+            "HEAVY"
           ]
         }
       ],
       "meleeWeapons": [
+        {
+          "id": "w-kr-ccw",
+          "nameEn": "Close Combat Weapon",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
         {
           "id": "w-kr-fists",
           "nameEn": "Krootox Fists",
@@ -4598,7 +4841,9 @@
           "strength": 6,
           "ap": -1,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
         }
       ],
       "wargearOptions": [
@@ -4650,11 +4895,21 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 85
+          "basePoints": 85,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 6,
-          "basePoints": 170
+          "basePoints": 170,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -4678,23 +4933,24 @@
       "rangedWeapons": [
         {
           "id": "w-krp-javelin",
-          "nameEn": "Hunting Javelins",
+          "nameEn": "Kroot Pistol and Hunting Javelins",
           "type": "ranged",
           "range": "12\"",
           "attacks": "2",
           "skill": "4+",
-          "strength": 5,
+          "strength": 4,
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "ASSAULT"
+            "ASSAULT",
+            "PISTOL"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "w-krp-fists",
-          "nameEn": "Rampager Fists",
+          "nameEn": "Krootox Fists",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
@@ -4703,21 +4959,21 @@
           "ap": -1,
           "damage": "2",
           "keywords": [
+            "EXTRA ATTACKS",
             "SUSTAINED HITS 1"
           ]
         },
         {
           "id": "w-krp-blade",
-          "nameEn": "Kroot Bladestaves",
+          "nameEn": "Hunting Blades",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
           "strength": 4,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "EXTRA ATTACKS",
             "LANCE"
           ]
         }
@@ -4726,9 +4982,9 @@
       "abilities": [
         {
           "id": "ab-krp-linebreaker",
-          "nameEn": "Linebreakers",
+          "nameEn": "Kroot Linebreakers",
           "type": "datasheet",
-          "textEn": "After charging, roll D6 per model: 4–5 = D3 MW, 6 = 3 MW."
+          "textEn": "Each time this unit ends a Charge move, select one enemy unit within Engagement Range and roll one D6 for each model in this unit within Engagement Range: for each 4+, that enemy unit suffers D3 mortal wounds. If one or more enemy models are destroyed, that unit must take a Battle-shock test."
         }
       ],
       "preGameTags": [
@@ -4763,7 +5019,8 @@
       "keywords": [
         "BEAST",
         "KROOT",
-        "AUXILIARY"
+        "AUXILIARY",
+        "STEALTH"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4789,7 +5046,13 @@
           "id": "ab-kh-loping",
           "nameEn": "Loping Pounce",
           "type": "datasheet",
-          "textEn": "Eligible to charge after Advancing; OC becomes 1 within 12\" of KROOT CHARACTER."
+          "textEn": "At the start of your Command phase, if this unit is within 6\" of one or more friendly KROOT INFANTRY units, until the end of the turn this unit is eligible to declare a charge in a turn in which it Advanced."
+        },
+        {
+          "id": "ab-kh-hunting",
+          "nameEn": "Hunting Hounds",
+          "type": "datasheet",
+          "textEn": "While this unit is within 12\" of one or more friendly KROOT CHARACTER models, models in this unit have an Objective Control characteristic of 1."
         }
       ],
       "preGameTags": [
@@ -4815,7 +5078,7 @@
         "w": 14,
         "ld": "7+",
         "oc": 3,
-        "baseSize": "Hull",
+        "baseSize": "60mm",
         "damagedThreshold": 5,
         "damagedText": "剩餘 1–5 血時命中 -1"
       },
@@ -4849,7 +5112,7 @@
           "type": "ranged",
           "range": "30\"",
           "attacks": "6",
-          "skill": "5+",
+          "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -4871,7 +5134,7 @@
         },
         {
           "id": "w-sr-carbine",
-          "nameEn": "Twin Pulse Carbine",
+          "nameEn": "2x Twin Pulse Carbine",
           "type": "ranged",
           "range": "20\"",
           "attacks": "4",
@@ -4937,10 +5200,22 @@
       ],
       "abilities": [
         {
+          "id": "ab-sr-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D3 mortal wounds."
+        },
+        {
           "id": "ab-sr-vel",
           "nameEn": "Velocity Tracker",
           "type": "datasheet",
-          "textEn": "Full Hit re-rolls vs FLY targets; re-roll 1 Hit or Wound roll per shooting."
+          "textEn": "Each time this model makes a ranged attack that targets a unit that can FLY, you can re-roll the Hit roll."
+        },
+        {
+          "id": "ab-sr-targeting",
+          "nameEn": "Targeting Array",
+          "type": "datasheet",
+          "textEn": "Each time this model is selected to shoot, you can re-roll one Hit roll or you can re-roll one Wound roll when resolving those attacks."
         }
       ]
     },
@@ -4957,13 +5232,15 @@
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 9,
         "sv": "3+",
         "w": 12,
         "ld": "7+",
         "oc": 0,
-        "baseSize": "120x92mm"
+        "baseSize": "120x92mm",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘 1–4 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -4975,6 +5252,20 @@
         "T'AU EMPIRE"
       ],
       "rangedWeapons": [
+        {
+          "id": "w-ssb-ion-std",
+          "nameEn": "2x Twin Ion Rifle - Standard",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
         {
           "id": "w-ssb-ion",
           "nameEn": "2x Twin Ion Rifle (Overcharge)",
@@ -5016,6 +5307,20 @@
             "ONE SHOT"
           ],
           "oneShot": true
+        },
+        {
+          "id": "w-ssb-twin-missile",
+          "nameEn": "Twin Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -5032,13 +5337,46 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-ssb-missile",
+          "nameEn": "Missile Pod Upgrade",
+          "nameZh": "飛彈莢艙（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-ssb-twin-missile",
+          "choices": [
+            {
+              "id": "ch-ssb-twin-missile",
+              "labelEn": "Twin Missile Pod (Twin-linked)",
+              "labelZh": "雙聯飛彈莢艙（雙聯）",
+              "addsWeaponIds": [
+                "w-ssb-twin-missile"
+              ]
+            },
+            {
+              "id": "ch-ssb-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "w-ssb-missile"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
+        {
+          "id": "ab-ssb-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D3 mortal wounds."
+        },
         {
           "id": "ab-ssb-bomb",
           "nameEn": "Pulse Bombs",
           "type": "datasheet",
-          "textEn": "Once per turn after moving over an enemy unit, roll D6 per model (max 10): 5+ = 1 MW."
+          "textEn": "At the end of your opponent's Fight phase, select one enemy unit (excluding LONE OPERATIVE units) that is visible to and within 24\" of this model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
         }
       ],
       "oncePerBattleAbilities": [
@@ -5220,7 +5558,12 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 100
+          "basePoints": 100,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -5297,11 +5640,12 @@
           "choices": [
             {
               "id": "ch-st-flamer-1",
-              "labelEn": "T'au Flamer (Torrent)",
-              "labelZh": "鈦帝國噴火器（自動命中）",
+              "labelEn": "T'au Flamer (+5 pts)",
+              "labelZh": "鈦族噴火器 (+5 分)",
               "addsWeaponIds": [
                 "w-st-flamer-1"
-              ]
+              ],
+              "pointsDelta": 5
             },
             {
               "id": "ch-st-burst-1",
@@ -5323,11 +5667,12 @@
           "choices": [
             {
               "id": "ch-st-flamer-1",
-              "labelEn": "T'au Flamer (Torrent)",
-              "labelZh": "鈦帝國噴火器（自動命中）",
+              "labelEn": "T'au Flamer (+5 pts)",
+              "labelZh": "鈦族噴火器 (+5 分)",
               "addsWeaponIds": [
                 "w-st-flamer-1"
-              ]
+              ],
+              "pointsDelta": 5
             },
             {
               "id": "ch-st-burst-1",
@@ -5359,7 +5704,13 @@
           "id": "ab-st-rule",
           "nameEn": "Starscythe",
           "type": "datasheet",
-          "textEn": "+1 AP vs non-Monster/Vehicle targets; eligible to shoot after Falling Back."
+          "textEn": "Each time a model in this unit makes a ranged attack that targets a unit (excluding MONSTERS and VEHICLES), improve the Armour Penetration characteristic of that attack by 1."
+        },
+        {
+          "id": "ab-st-bss",
+          "nameEn": "Battlesuit Support System",
+          "type": "wargear",
+          "textEn": "The bearer's unit is eligible to shoot in a turn in which it Fell Back."
         }
       ],
       "preGameTags": [
@@ -5378,8 +5729,8 @@
           "basePoints": 125,
           "repetitionTax": [
             0,
-            20,
-            40
+            0,
+            10
           ]
         }
       ],
@@ -5469,24 +5820,29 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 395
+          "basePoints": 395,
+          "repetitionTax": [
+            0,
+            50
+          ]
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 11,
         "sv": "3+",
         "invuln": "5+",
         "w": 18,
         "ld": "7+",
         "oc": 0,
-        "baseSize": "160mm"
+        "baseSize": "160mm",
+        "damagedThreshold": 6,
+        "damagedText": "剩餘 1–6 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
         "AIRCRAFT",
-        "FLY",
-        "TITANIC"
+        "FLY"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5507,17 +5863,109 @@
           ]
         },
         {
+          "id": "w-ts-swiftburst",
+          "nameEn": "2x Swiftstrike Burst Cannon",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "32",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-ts-ion-std",
+          "nameEn": "2x Ion Cannon - Standard",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "2D6+6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "w-ts-ion-over",
+          "nameEn": "2x Ion Cannon - Overcharge",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "2D6+6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "w-ts-burst",
+          "nameEn": "2x Burst Cannon",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "8",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-ts-cib-std",
+          "nameEn": "2x Cyclic Ion Blaster - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-ts-cib-over",
+          "nameEn": "2x Cyclic Ion Blaster - Overcharge",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "w-ts-missile",
+          "nameEn": "2x Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
+        {
           "id": "w-ts-skyspear",
-          "nameEn": "Skyspear Missile Rack",
+          "nameEn": "2x Skyspear Missile Rack",
           "type": "ranged",
           "range": "72\"",
-          "attacks": "D6+1",
+          "attacks": "2D6+2",
           "skill": "4+",
           "strength": 6,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "BLAST 1"
+            "ANTI-FLY 3+",
+            "BLAST"
           ]
         },
         {
@@ -5544,19 +5992,134 @@
           "range": "Melee",
           "attacks": "3",
           "skill": "5+",
-          "strength": 8,
+          "strength": 6,
           "ap": 0,
           "damage": "1",
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-ts-main",
+          "nameEn": "Main Armament",
+          "nameZh": "主武器（三選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-ts-rail",
+          "choices": [
+            {
+              "id": "ch-ts-rail",
+              "labelEn": "2x Swiftstrike Railgun",
+              "labelZh": "雙疾擊磁軌砲",
+              "addsWeaponIds": [
+                "w-ts-swiftstrike"
+              ]
+            },
+            {
+              "id": "ch-ts-swiftburst",
+              "labelEn": "2x Swiftstrike Burst Cannon",
+              "labelZh": "雙疾擊連發砲",
+              "addsWeaponIds": [
+                "w-ts-swiftburst"
+              ]
+            },
+            {
+              "id": "ch-ts-ion",
+              "labelEn": "2x Ion Cannon",
+              "labelZh": "雙離子砲（標準／超載）",
+              "addsWeaponIds": [
+                "w-ts-ion-std",
+                "w-ts-ion-over"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-ts-sec",
+          "nameEn": "Wing Weapons",
+          "nameZh": "機翼副武器（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-ts-cib",
+          "choices": [
+            {
+              "id": "ch-ts-cib",
+              "labelEn": "2x Cyclic Ion Blaster",
+              "labelZh": "雙循環離子槍",
+              "addsWeaponIds": [
+                "w-ts-cib-std",
+                "w-ts-cib-over"
+              ]
+            },
+            {
+              "id": "ch-ts-burst",
+              "labelEn": "2x Burst Cannon",
+              "labelZh": "雙連發砲",
+              "addsWeaponIds": [
+                "w-ts-burst"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-ts-bay",
+          "nameEn": "Drone Bay / Skyspear Racks",
+          "nameZh": "機腹艙位（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-ts-skyspear",
+          "choices": [
+            {
+              "id": "ch-ts-skyspear",
+              "labelEn": "2x Skyspear Missile Rack",
+              "labelZh": "雙天矛飛彈架（反飛行 3+）",
+              "addsWeaponIds": [
+                "w-ts-skyspear"
+              ]
+            },
+            {
+              "id": "ch-ts-bay",
+              "labelEn": "Drone Transport Bay (12 Drones)",
+              "labelZh": "無人機運輸艙（運載 12 架戰術無人機）"
+            }
+          ]
+        },
+        {
+          "id": "opt-ts-seekers",
+          "nameEn": "Seeker Missiles",
+          "nameZh": "尋標飛彈（至多 6 枚）",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-ts-s6",
+          "choices": [
+            {
+              "id": "ch-ts-s6",
+              "labelEn": "6x Seeker Missiles",
+              "labelZh": "裝備 6 枚尋標飛彈",
+              "addsWeaponIds": [
+                "w-ts-seeker"
+              ]
+            },
+            {
+              "id": "ch-ts-s0",
+              "labelEn": "None",
+              "labelZh": "不裝備"
+            }
+          ]
+        }
+      ],
       "abilities": [
+        {
+          "id": "ab-ts-dd",
+          "nameEn": "Deadly Demise D6+2",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D6+2 mortal wounds."
+        },
         {
           "id": "ab-ts-strike",
           "nameEn": "Strafing Run",
           "type": "datasheet",
-          "textEn": "+1 to Hit against non-FLY targets."
+          "textEn": "In your Shooting phase, after this model has shot, select one enemy unit (excluding units that can FLY) hit by one or more of those attacks. That enemy unit must take a Battle-shock test."
         }
       ],
       "oncePerBattleAbilities": [
@@ -5576,13 +6139,15 @@
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 10,
         "sv": "3+",
         "w": 12,
         "ld": "7+",
         "oc": 0,
-        "baseSize": "120x92mm"
+        "baseSize": "120x92mm",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘 1–4 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5594,6 +6159,20 @@
         "T'AU EMPIRE"
       ],
       "rangedWeapons": [
+        {
+          "id": "w-rs-quad-ion-std",
+          "nameEn": "Quad Ion Turret - Standard",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "8",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
         {
           "id": "w-rs-quad-ion",
           "nameEn": "Quad Ion Turret - Overcharge",
@@ -5635,6 +6214,18 @@
             "ONE SHOT"
           ],
           "oneShot": true
+        },
+        {
+          "id": "w-rs-missile",
+          "nameEn": "Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -5651,13 +6242,46 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-rs-nose",
+          "nameEn": "Nose Weapon",
+          "nameZh": "機首武器（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-rs-accel",
+          "choices": [
+            {
+              "id": "ch-rs-accel",
+              "labelEn": "Accelerator Burst Cannon",
+              "labelZh": "加速連發砲",
+              "addsWeaponIds": [
+                "w-rs-accel"
+              ]
+            },
+            {
+              "id": "ch-rs-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "w-rs-missile"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
+          "id": "ab-rs-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D3 mortal wounds."
+        },
+        {
           "id": "ab-rs-intercept",
-          "nameEn": "Interceptor",
+          "nameEn": "Ground Strike Fighter",
           "type": "datasheet",
-          "textEn": "+1 to Hit against targets that cannot FLY."
+          "textEn": "Each time this model makes a ranged attack that targets an enemy unit that cannot FLY, add 1 to the Hit roll."
         }
       ],
       "oncePerBattleAbilities": [
@@ -5674,7 +6298,11 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 375
+          "basePoints": 375,
+          "repetitionTax": [
+            0,
+            25
+          ]
         }
       ],
       "stats": {
@@ -5685,9 +6313,9 @@
         "w": 20,
         "ld": "7+",
         "oc": 6,
-        "baseSize": "170x105mm",
-        "damagedThreshold": 7,
-        "damagedText": "剩餘 1–7 血時命中 -1"
+        "baseSize": "170x109mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1–5 血時命中 -1、OC -3"
       },
       "keywords": [
         "VEHICLE",
@@ -5714,6 +6342,20 @@
           ]
         },
         {
+          "id": "w-ssg-pulse-blast-disp",
+          "nameEn": "Pulse Blast Cannon - Dispersed",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "4",
+          "keywords": [
+            "HEAVY"
+          ]
+        },
+        {
           "id": "w-ssg-pulse-driver",
           "nameEn": "Pulse Driver Cannon",
           "type": "ranged",
@@ -5724,7 +6366,7 @@
           "ap": -3,
           "damage": "3",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
             "HEAVY"
           ]
         },
@@ -5739,7 +6381,7 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
             "HEAVY"
           ]
         },
@@ -5768,6 +6410,7 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
+            "HEAVY",
             "TWIN-LINKED"
           ]
         },
@@ -5798,7 +6441,24 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
+            "HEAVY",
+            "INDIRECT FIRE",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-ssg-sms",
+          "nameEn": "2x Twin Smart Missile System",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "HEAVY",
             "INDIRECT FIRE",
             "TWIN-LINKED"
           ]
@@ -5832,7 +6492,8 @@
               "labelEn": "Pulse Blast Cannon (24\" S24 AP-6 D12)",
               "labelZh": "脈衝爆破巨砲",
               "addsWeaponIds": [
-                "w-ssg-pulse-blast"
+                "w-ssg-pulse-blast",
+                "w-ssg-pulse-blast-disp"
               ]
             },
             {
@@ -5882,10 +6543,28 @@
       ],
       "abilities": [
         {
+          "id": "ab-ssg-dd",
+          "nameEn": "Deadly Demise D6+2",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D6+2 mortal wounds."
+        },
+        {
+          "id": "ab-ssg-walker",
+          "nameEn": "Heavy Walker",
+          "type": "datasheet",
+          "textEn": "Each time this model makes a Normal, Advance or Fall Back move, it can move over models (excluding TITANIC models) and terrain features that are 4\" or less in height."
+        },
+        {
+          "id": "ab-ssg-support",
+          "nameEn": "Support System",
+          "type": "datasheet",
+          "textEn": "Each time this model makes a ranged attack, you can ignore any or all modifiers to the Hit roll."
+        },
+        {
           "id": "ab-ssg-titan",
           "nameEn": "Titan-killer",
           "type": "datasheet",
-          "textEn": "Re-roll Hit rolls vs Titanic and Towering units."
+          "textEn": "Each time this model makes an attack that targets a TITANIC or TOWERING unit, you can re-roll the Hit roll."
         }
       ]
     },
@@ -5898,15 +6577,30 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 65
+          "basePoints": 65,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 2,
-          "basePoints": 110
+          "basePoints": 110,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 3,
-          "basePoints": 165
+          "basePoints": 165,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -5948,8 +6642,8 @@
           "range": "18\"",
           "attacks": "4",
           "skill": "4+",
-          "strength": 5,
-          "ap": 0,
+          "strength": 6,
+          "ap": -1,
           "damage": "1",
           "keywords": []
         },
@@ -5967,6 +6661,21 @@
             "ONE SHOT"
           ],
           "oneShot": true
+        },
+        {
+          "id": "w-pir-carbine",
+          "nameEn": "2x Twin Pulse Carbine",
+          "type": "ranged",
+          "range": "20\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -6013,10 +6722,16 @@
       ],
       "abilities": [
         {
+          "id": "ab-pir-dd",
+          "nameEn": "Deadly Demise 1",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers 1 mortal wound."
+        },
+        {
           "id": "ab-pir-scout",
           "nameEn": "Drone Harassment Tactics",
           "type": "datasheet",
-          "textEn": "Scouts 9\"; at end of Movement phase, pick 1 enemy within 12\" to take Battle-shock."
+          "textEn": "At the end of your Movement phase, select one enemy unit within 12\" of this unit; that enemy unit must take a Battle-shock test."
         }
       ],
       "oncePerBattleAbilities": [
@@ -6036,7 +6751,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 150
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         }
       ],
       "stats": {
@@ -6064,6 +6784,18 @@
         "T'AU EMPIRE"
       ],
       "rangedWeapons": [
+        {
+          "id": "w-gk-ion-std",
+          "nameEn": "Cyclic Ion Raker - Standard",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
         {
           "id": "w-gk-ion-over",
           "nameEn": "Cyclic Ion Raker - Overcharge",
@@ -6141,14 +6873,14 @@
       "meleeWeapons": [
         {
           "id": "w-gk-fists",
-          "nameEn": "Battlesuit Fists",
+          "nameEn": "Ghostkeel Fists",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "5+",
           "strength": 6,
           "ap": 0,
-          "damage": "1",
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -6163,11 +6895,13 @@
           "choices": [
             {
               "id": "ch-gk-ion",
-              "labelEn": "Cyclic Ion Raker (Overcharge)",
-              "labelZh": "循環離子耙（超載）",
+              "labelEn": "Cyclic Ion Raker (+15 pts)",
+              "labelZh": "循環離子掃射砲 (+15 分)",
               "addsWeaponIds": [
+                "w-gk-ion-std",
                 "w-gk-ion-over"
-              ]
+              ],
+              "pointsDelta": 15
             },
             {
               "id": "ch-gk-fusion",
@@ -6212,15 +6946,48 @@
               ]
             }
           ]
+        },
+        {
+          "id": "opt-gk-bss",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統（可選）",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "可選配戰鬥服支援系統（撤退後仍可射擊），但裝備後將失去 [煙霧] 關鍵字。",
+          "defaultChoiceId": "ch-gk-bss-none",
+          "choices": [
+            {
+              "id": "ch-gk-bss-none",
+              "labelEn": "Keep SMOKE keyword",
+              "labelZh": "保留煙霧關鍵字（不裝系統）"
+            },
+            {
+              "id": "ch-gk-bss-yes",
+              "labelEn": "Battlesuit Support System (Lose SMOKE)",
+              "labelZh": "戰鬥服支援系統（撤退後可射擊，失去煙霧）",
+              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後該回合仍可射擊（失去 [煙霧] 關鍵字）。"
+            }
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "ab-gk-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D3 mortal wounds."
+        },
+        {
           "id": "ab-gk-drones",
-          "nameEn": "Stealth Drones (x2)",
+          "nameEn": "Stealth Drones",
+          "type": "datasheet",
+          "textEn": "Twice per battle, after an attack has been allocated to this model, you can change the Damage characteristic of that attack to 0."
+        },
+        {
+          "id": "ab-gk-bss",
+          "nameEn": "Battlesuit Support System",
           "type": "wargear",
-          "textEn": "Twice per battle, change the Damage of an allocated attack to 0.",
-          "oncePerBattle": true
+          "textEn": "If equipped, the bearer's unit is eligible to shoot in a turn in which it Fell Back, but loses the SMOKE keyword."
         }
       ],
       "oncePerBattleAbilities": [
@@ -6240,15 +7007,30 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
         },
         {
           "models": 2,
-          "basePoints": 150
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
         },
         {
           "models": 3,
-          "basePoints": 255
+          "basePoints": 255,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
         }
       ],
       "stats": {
@@ -6295,7 +7077,6 @@
           "ap": -1,
           "damage": "2",
           "keywords": [
-            "HEAVY",
             "TWIN-LINKED"
           ]
         },
@@ -6333,8 +7114,8 @@
           "nameEn": "Twin Smart Missile System",
           "type": "ranged",
           "range": "30\"",
-          "attacks": "3",
-          "skill": "5+",
+          "attacks": "4",
+          "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -6347,12 +7128,12 @@
       "meleeWeapons": [
         {
           "id": "w-bs-fists",
-          "nameEn": "Battlesuit Fists",
+          "nameEn": "Crushing Bulk",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "5+",
-          "strength": 5,
+          "strength": 6,
           "ap": 0,
           "damage": "1",
           "keywords": []
@@ -6377,11 +7158,12 @@
             },
             {
               "id": "ch-bs-hymp",
-              "labelEn": "High-yield Missile Pods",
-              "labelZh": "高產能飛彈莢艙（雙聯）",
+              "labelEn": "High-yield Missile Pods (+5 pts)",
+              "labelZh": "高能飛彈莢艙 (+5 分)",
               "addsWeaponIds": [
                 "w-bs-hymp"
-              ]
+              ],
+              "pointsDelta": 5
             }
           ]
         },
@@ -6415,12 +7197,13 @@
               "labelZh": "武器支援系統（無視命中減益）",
               "grantsAbilityNoteZh": "武器支援系統：無視命中減益"
             }
-          ]
+          ],
+          "ruleSummaryZh": "每名模型最多可選 2 項不重複的副裝備（雙聯電漿步槍*、雙聯智慧飛彈*、尋標飛彈、武器支援系統；*雙聯電漿與雙聯智慧飛彈不可並存）。"
         },
         {
           "id": "opt-bs-aux",
-          "nameEn": "Auxiliary Wargear",
-          "nameZh": "輔助系統（尋標飛彈／撤退支援）",
+          "nameEn": "Secondary Support / Missile",
+          "nameZh": "副系統／飛彈（二選一，不可與副武器重複）",
           "kind": "wargear-toggle",
           "scope": "per-model",
           "defaultChoiceId": "ch-bs-seeker",
@@ -6428,34 +7211,50 @@
             {
               "id": "ch-bs-seeker",
               "labelEn": "Seeker Missile (One Shot)",
-              "labelZh": "尋標飛彈（一次性）",
+              "labelZh": "尋標飛彈（單發）",
               "addsWeaponIds": [
                 "w-bs-seeker"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
-              "id": "ch-bs-bss",
-              "labelEn": "Battlesuit Support System",
-              "labelZh": "戰鬥服支援系統（撤退可射）",
-              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退可射擊"
+              "id": "ch-bs-wss-aux",
+              "labelEn": "Weapon Support System",
+              "labelZh": "武器支援系統（無視命中減益）",
+              "grantsAbilityNoteZh": "武器支援系統：遠程攻擊無視任何命中骰修正。",
+              "maxPerModel": 1
+            },
+            {
+              "id": "ch-bs-aux-none",
+              "labelEn": "None",
+              "labelZh": "不裝備"
             }
-          ]
+          ],
+          "ruleSummaryZh": "11 版舷砲戰鬥服不可裝備戰鬥服支援系統；僅能選配尋標飛彈或武器支援系統（每模型限 1 件不重複）。"
         }
       ],
       "droneRule": {
         "allowedTypes": [
+          "gun",
+          "marker",
           "missile",
           "shield"
         ],
         "maxPerModel": 2,
-        "ruleSummaryZh": "每架舷砲戰鬥服最多攜帶 2 架無人機（僅限飛彈／護盾無人機）。"
+        "ruleSummaryZh": "每架舷砲戰鬥服最多攜帶 2 架無人機（槍械／標記／飛彈／護盾，可重複）。"
       },
       "abilities": [
         {
           "id": "ab-bs-fnp",
           "nameEn": "Advanced Armour",
           "type": "datasheet",
-          "textEn": "Feel No Pain 4+ against Mortal Wounds."
+          "textEn": "Models in this unit have the Feel No Pain 4+ ability against mortal wounds."
+        },
+        {
+          "id": "ab-bs-wss",
+          "nameEn": "Weapon Support System",
+          "type": "wargear",
+          "textEn": "Each time the bearer makes a ranged attack, you can ignore any or all modifiers to the Hit roll."
         }
       ],
       "oncePerBattleAbilities": [
@@ -6471,7 +7270,11 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 790
+          "basePoints": 790,
+          "repetitionTax": [
+            0,
+            100
+          ]
         }
       ],
       "stats": {
@@ -6484,14 +7287,13 @@
         "oc": 10,
         "baseSize": "160mm",
         "damagedThreshold": 10,
-        "damagedText": "剩餘 1–10 血時命中 -1"
+        "damagedText": "剩餘 1–10 血時命中 -1、OC -5"
       },
       "keywords": [
         "VEHICLE",
         "WALKER",
         "TITANIC",
         "TOWERING",
-        "BATTLESUIT",
         "FRAME"
       ],
       "factionKeywords": [
@@ -6514,8 +7316,62 @@
           ]
         },
         {
+          "id": "w-tn-frag",
+          "nameEn": "Fragmentation Cluster Shell Launcher",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2D6+6",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "w-tn-pulse-ord",
+          "nameEn": "3x Pulse Ordnance Driver",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "24",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "ANTI-INFANTRY 2+"
+          ]
+        },
+        {
+          "id": "w-tn-nexus",
+          "nameEn": "2x Nexus Missile Launcher",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "16",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "w-tn-tri-axis-std",
+          "nameEn": "Tri-axis Ion Cannon - Standard",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
           "id": "w-tn-tri-axis",
-          "nameEn": "Tri-axis Ion Cannon - Overcharge",
+          "nameEn": "Tri-axis Ion Cannon - Supercharge",
           "type": "ranged",
           "range": "36\"",
           "attacks": "D6+3",
@@ -6524,22 +7380,48 @@
           "ap": -3,
           "damage": "3",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
             "HAZARDOUS"
           ]
         },
         {
-          "id": "w-tn-pulse-ord",
-          "nameEn": "Pulse Ordnance Multi-driver",
+          "id": "w-tn-fusion",
+          "nameEn": "Fusion Eradicator",
           "type": "ranged",
-          "range": "72\"",
-          "attacks": "8",
+          "range": "24\"",
+          "attacks": "5",
           "skill": "4+",
-          "strength": 12,
-          "ap": -2,
-          "damage": "3",
+          "strength": 10,
+          "ap": -4,
+          "damage": "D6",
           "keywords": [
-            "BLAST 1"
+            "MELTA 3"
+          ]
+        },
+        {
+          "id": "w-tn-burst",
+          "nameEn": "4x Burst Cannon",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "16",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-tn-sms",
+          "nameEn": "4x Smart Missile System",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "12",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "INDIRECT FIRE"
           ]
         }
       ],
@@ -6557,13 +7439,115 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-tn-back",
+          "nameEn": "Dorsal Ordnance Mount",
+          "nameZh": "背部主砲陣列（三選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-tn-rail",
+          "choices": [
+            {
+              "id": "ch-tn-rail",
+              "labelEn": "Heavy Rail Cannon Array + Fragmentation Cluster Launcher",
+              "labelZh": "重型磁軌砲陣列＋破片集束發射器",
+              "addsWeaponIds": [
+                "w-tn-heavy-rail",
+                "w-tn-frag"
+              ]
+            },
+            {
+              "id": "ch-tn-pulse",
+              "labelEn": "3x Pulse Ordnance Driver (Anti-Infantry 2+)",
+              "labelZh": "3× 脈衝重砲驅動器（反步兵 2+）",
+              "addsWeaponIds": [
+                "w-tn-pulse-ord"
+              ]
+            },
+            {
+              "id": "ch-tn-nexus",
+              "labelEn": "2x Nexus Missile Launcher",
+              "labelZh": "2× 樞紐飛彈發射器",
+              "addsWeaponIds": [
+                "w-tn-nexus"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-tn-arm-1",
+          "nameEn": "Left Arm Weapon",
+          "nameZh": "左臂武器（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-tn-arm1-ion",
+          "choices": [
+            {
+              "id": "ch-tn-arm1-ion",
+              "labelEn": "Tri-axis Ion Cannon",
+              "labelZh": "三軸離子砲",
+              "addsWeaponIds": [
+                "w-tn-tri-axis-std",
+                "w-tn-tri-axis"
+              ]
+            },
+            {
+              "id": "ch-tn-arm1-fusion",
+              "labelEn": "Fusion Eradicator (Melta 3)",
+              "labelZh": "熱熔殲滅砲（熱熔 3）",
+              "addsWeaponIds": [
+                "w-tn-fusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-tn-arm-2",
+          "nameEn": "Right Arm Weapon",
+          "nameZh": "右臂武器（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-tn-arm2-fusion",
+          "choices": [
+            {
+              "id": "ch-tn-arm2-fusion",
+              "labelEn": "Fusion Eradicator (Melta 3)",
+              "labelZh": "熱熔殲滅砲（熱熔 3）",
+              "addsWeaponIds": [
+                "w-tn-fusion"
+              ]
+            },
+            {
+              "id": "ch-tn-arm2-ion",
+              "labelEn": "Tri-axis Ion Cannon",
+              "labelZh": "三軸離子砲",
+              "addsWeaponIds": [
+                "w-tn-tri-axis-std",
+                "w-tn-tri-axis"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
+          "id": "ab-tn-dd",
+          "nameEn": "Deadly Demise D6+3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D6+3 mortal wounds."
+        },
+        {
+          "id": "ab-tn-shw",
+          "nameEn": "Super-heavy Walker",
+          "type": "core",
+          "textEn": "Can move over non-TITANIC models and terrain features 4\" or less in height (11e Errata Core ability)."
+        },
+        {
           "id": "ab-tn-sup",
-          "nameEn": "Coordinated Firepower",
+          "nameEn": "Coordinated Strike",
           "type": "datasheet",
-          "textEn": "Titan-class Battlesuit with massive long-range ordnance."
+          "textEn": "While this model is a Guided unit, each time it makes an attack that targets its Spotted unit, re-roll a Hit roll of 1."
         }
       ]
     },
@@ -6587,7 +7571,9 @@
         "w": 60,
         "ld": "7+",
         "oc": 0,
-        "baseSize": "Hull"
+        "baseSize": "Hull",
+        "damagedThreshold": 20,
+        "damagedText": "剩餘 1–20 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -6595,7 +7581,8 @@
         "FLY",
         "TITANIC",
         "TRANSPORT",
-        "FRAME"
+        "FRAME",
+        "MARKERLIGHT"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -6610,25 +7597,63 @@
           "skill": "4+",
           "strength": 26,
           "ap": -5,
-          "damage": "16",
+          "damage": "12",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
         },
         {
+          "id": "w-manta-ion-std",
+          "nameEn": "6x Ion Cannon - Standard",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "6D6+18",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
           "id": "w-manta-ion",
-          "nameEn": "6x Ion Cannon (Overcharge)",
+          "nameEn": "6x Ion Cannon - Overcharge",
           "type": "ranged",
           "range": "60\"",
           "attacks": "6D6+18",
           "skill": "4+",
           "strength": 8,
           "ap": -2,
-          "damage": "2",
+          "damage": "3",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
             "HAZARDOUS"
           ]
+        },
+        {
+          "id": "w-manta-burst",
+          "nameEn": "2x Long-barrelled Burst Cannon Array",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "64",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-manta-missile",
+          "nameEn": "2x Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
         },
         {
           "id": "w-manta-seeker",
@@ -6652,9 +7677,9 @@
           "nameEn": "Armoured Hull",
           "type": "melee",
           "range": "Melee",
-          "attacks": "6",
+          "attacks": "8",
           "skill": "5+",
-          "strength": 10,
+          "strength": 6,
           "ap": 0,
           "damage": "1",
           "keywords": []
@@ -6663,10 +7688,28 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-manta-cap",
-          "nameEn": "Super-Heavy Dropship",
+          "id": "ab-manta-core",
+          "nameEn": "Deadly Demise 3D6 / Hover",
+          "type": "core",
+          "textEn": "Deadly Demise 3D6. Has the Hover core ability."
+        },
+        {
+          "id": "ab-manta-agg",
+          "nameEn": "Aggressive Deployment",
           "type": "datasheet",
-          "textEn": "Transports up to 200 Infantry + 4 Devilfish/Hammerhead + 8 Battlesuits."
+          "textEn": "In your Shooting phase, after this model has shot, select one enemy unit hit. Until end of phase, friendly models that disembarked from this TRANSPORT this turn can re-roll Wound rolls against that enemy unit."
+        },
+        {
+          "id": "ab-manta-colossus",
+          "nameEn": "Air Caste Colossus",
+          "type": "datasheet",
+          "textEn": "Each time you target this model with a Stratagem, you must spend three times that Stratagem's stated CP cost."
+        },
+        {
+          "id": "ab-manta-cap",
+          "nameEn": "Transport Capacity",
+          "type": "datasheet",
+          "textEn": "200 T'AU EMPIRE INFANTRY or TACTICAL DRONE models + 4 DEVILFISH/SKY RAY/HAMMERHEAD models + 8 BATTLESUIT models (W ≤ 9)."
         }
       ],
       "transportCapacity": 200,
@@ -6800,7 +7843,7 @@
       "meleeWeapons": [
         {
           "id": "w-rip-fists",
-          "nameEn": "Battlesuit Fists",
+          "nameEn": "Riptide Fists",
           "type": "melee",
           "range": "Melee",
           "attacks": "6",
@@ -6884,17 +7927,29 @@
       },
       "abilities": [
         {
+          "id": "ab-rip-dd",
+          "nameEn": "Deadly Demise D6",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D6 mortal wounds."
+        },
+        {
           "id": "ab-rip-nova",
           "nameEn": "Nova Charge",
           "type": "datasheet",
-          "textEn": "Once per battle in Shooting phase, one weapon gains [DEVASTATING WOUNDS].",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "textEn": "Once per battle, when this unit is selected to shoot, one ranged weapon equipped by this model gains [DEVASTATING WOUNDS] until the end of the phase."
         },
         {
           "id": "ab-rip-support",
           "nameEn": "Battlesuit Support System",
           "type": "wargear",
-          "textEn": "Eligible to shoot after Falling Back."
+          "textEn": "The bearer's unit is eligible to shoot in a turn in which it Fell Back."
+        },
+        {
+          "id": "ab-rip-wss",
+          "nameEn": "Weapon Support System",
+          "type": "wargear",
+          "textEn": "Each time the bearer makes a ranged attack, you can ignore any or all modifiers to the Hit roll."
         }
       ],
       "oncePerBattleAbilities": [
@@ -6910,7 +7965,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 150
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -6920,7 +7980,7 @@
         "w": 14,
         "ld": "7+",
         "oc": 3,
-        "baseSize": "Hull",
+        "baseSize": "60mm",
         "damagedThreshold": 5,
         "damagedText": "剩餘 1–5 血時命中 -1"
       },
@@ -6949,6 +8009,20 @@
           ]
         },
         {
+          "id": "w-hh-ion-std",
+          "nameEn": "Ion Cannon - Standard",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "D6+3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
           "id": "w-hh-ion-over",
           "nameEn": "Ion Cannon - Overcharge",
           "type": "ranged",
@@ -6959,7 +8033,7 @@
           "ap": -2,
           "damage": "3",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
             "HAZARDOUS"
           ]
         },
@@ -6996,7 +8070,7 @@
           "type": "ranged",
           "range": "30\"",
           "attacks": "6",
-          "skill": "5+",
+          "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
@@ -7006,7 +8080,7 @@
         },
         {
           "id": "w-hh-carbine",
-          "nameEn": "Twin Pulse Carbine",
+          "nameEn": "2x Twin Pulse Carbine",
           "type": "ranged",
           "range": "20\"",
           "attacks": "4",
@@ -7015,7 +8089,6 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "ASSAULT",
             "TWIN-LINKED"
           ]
         }
@@ -7053,9 +8126,10 @@
             },
             {
               "id": "ch-hh-ion",
-              "labelEn": "Ion Cannon (Overcharge)",
-              "labelZh": "離子砲（超載）",
+              "labelEn": "Ion Cannon (Standard / Overcharge)",
+              "labelZh": "離子砲（標準／超載）",
               "addsWeaponIds": [
+                "w-hh-ion-std",
                 "w-hh-ion-over"
               ]
             }
@@ -7121,10 +8195,22 @@
       ],
       "abilities": [
         {
+          "id": "ab-hh-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D3 mortal wounds."
+        },
+        {
           "id": "ab-hh-array",
           "nameEn": "Armour Hunter",
           "type": "datasheet",
-          "textEn": "+1 to Hit vs Monster/Vehicle; re-roll 1 Hit or Wound roll per shooting."
+          "textEn": "Each time this model makes an attack that targets a MONSTER or VEHICLE unit, add 1 to the Hit roll."
+        },
+        {
+          "id": "ab-hh-targeting",
+          "nameEn": "Targeting Array",
+          "type": "datasheet",
+          "textEn": "Each time this model is selected to shoot, you can re-roll one Hit roll or you can re-roll one Wound roll when resolving those attacks."
         }
       ],
       "oncePerBattleAbilities": [
@@ -7141,24 +8227,29 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 315
+          "basePoints": 315,
+          "repetitionTax": [
+            0,
+            60
+          ]
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 11,
         "sv": "3+",
         "invuln": "5+",
         "w": 18,
         "ld": "7+",
         "oc": 0,
-        "baseSize": "160mm"
+        "baseSize": "160mm",
+        "damagedThreshold": 6,
+        "damagedText": "剩餘 1–6 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
         "AIRCRAFT",
-        "FLY",
-        "TITANIC"
+        "FLY"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -7166,16 +8257,17 @@
       "rangedWeapons": [
         {
           "id": "w-ax-rail",
-          "nameEn": "2x Heavy Rail Cannon",
+          "nameEn": "Twin Heavy Rail Cannon",
           "type": "ranged",
           "range": "120\"",
-          "attacks": "2",
+          "attacks": "1",
           "skill": "4+",
           "strength": 26,
           "ap": -5,
-          "damage": "16",
+          "damage": "12",
           "keywords": [
-            "DEVASTATING WOUNDS"
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
           ]
         },
         {
@@ -7189,6 +8281,59 @@
           "ap": -1,
           "damage": "2",
           "keywords": []
+        },
+        {
+          "id": "w-ax-burst",
+          "nameEn": "2x Burst Cannon",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "8",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-ax-cib-std",
+          "nameEn": "2x Cyclic Ion Blaster - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-ax-cib-over",
+          "nameEn": "2x Cyclic Ion Blaster - Overcharge",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "w-ax-seeker",
+          "nameEn": "6x Seeker Missile",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
         }
       ],
       "meleeWeapons": [
@@ -7199,20 +8344,80 @@
           "range": "Melee",
           "attacks": "3",
           "skill": "5+",
-          "strength": 8,
+          "strength": 6,
           "ap": 0,
           "damage": "1",
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-ax-sec",
+          "nameEn": "Wing Weapons",
+          "nameZh": "機翼副武器（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-ax-cib",
+          "choices": [
+            {
+              "id": "ch-ax-cib",
+              "labelEn": "2x Cyclic Ion Blaster",
+              "labelZh": "雙循環離子槍",
+              "addsWeaponIds": [
+                "w-ax-cib-std",
+                "w-ax-cib-over"
+              ]
+            },
+            {
+              "id": "ch-ax-burst",
+              "labelEn": "2x Burst Cannon",
+              "labelZh": "雙連發砲",
+              "addsWeaponIds": [
+                "w-ax-burst"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-ax-seekers",
+          "nameEn": "Seeker Missiles",
+          "nameZh": "尋標飛彈（至多 6 枚）",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-ax-s6",
+          "choices": [
+            {
+              "id": "ch-ax-s6",
+              "labelEn": "6x Seeker Missiles",
+              "labelZh": "裝備 6 枚尋標飛彈",
+              "addsWeaponIds": [
+                "w-ax-seeker"
+              ]
+            },
+            {
+              "id": "ch-ax-s0",
+              "labelEn": "None",
+              "labelZh": "不裝備"
+            }
+          ]
+        }
+      ],
       "abilities": [
+        {
+          "id": "ab-ax-dd",
+          "nameEn": "Deadly Demise D6+2",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D6+2 mortal wounds."
+        },
         {
           "id": "ab-ax-titan",
           "nameEn": "Titan Hunter",
           "type": "datasheet",
-          "textEn": "Re-roll Wound rolls against Titanic units."
+          "textEn": "This model's twin heavy rail cannon and seeker missiles have the [ANTI-TITANIC 3+] ability while targeting a unit within half range."
         }
+      ],
+      "oncePerBattleAbilities": [
+        "尋標飛彈齊射 (6x Seeker Missile)"
       ]
     },
     {
@@ -7256,10 +8461,22 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-tw-sh-core",
+          "nameEn": "Deadly Demise D3 / Firing Deck 20",
+          "type": "core",
+          "textEn": "Deadly Demise D3. Firing Deck 20."
+        },
+        {
           "id": "ab-tw-shield",
-          "nameEn": "Tidewall Cover / Firing Deck 11",
+          "nameEn": "Tidewall Cover & Defence Platform",
           "type": "datasheet",
-          "textEn": "Transports 11 Infantry with Firing Deck 11 and grants Cover."
+          "textEn": "Grants Benefit of Cover to models obscured by this Fortification. Transports 11 T'AU EMPIRE INFANTRY (excl. Battlesuit/Kroot/Vespid). If equipped with Tidewall Defence Platform (2 models, 105 pts): Wounds becomes 15 and Transport capacity becomes 22."
+        },
+        {
+          "id": "ab-tw-sh-fort",
+          "nameEn": "Fortification",
+          "type": "datasheet",
+          "textEn": "Enemy units only engaged with Fortifications can still be targeted by ranged attacks (-1 Hit unless Pistol) and skip Battle-shocked Desperate Escape tests when Falling Back (unless moving over enemy models)."
         }
       ],
       "transportCapacity": 11
@@ -7316,10 +8533,22 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-tw-gr-core",
+          "nameEn": "Deadly Demise D3 / Firing Deck 11",
+          "type": "core",
+          "textEn": "Deadly Demise D3. Firing Deck 11."
+        },
+        {
           "id": "ab-tw-gunrig",
-          "nameEn": "Fortified Position",
+          "nameEn": "Tidewall Cover & Transport",
           "type": "datasheet",
-          "textEn": "Transports 11 Infantry; while embarked, BS improves to 4+."
+          "textEn": "Grants Benefit of Cover to obscured models. Transports 11 T'AU EMPIRE INFANTRY models (excl. Battlesuit/Kroot/Vespid)."
+        },
+        {
+          "id": "ab-tw-gr-fort",
+          "nameEn": "Fortification",
+          "type": "datasheet",
+          "textEn": "Standard Fortification engagement and Fall Back rules."
         }
       ],
       "transportCapacity": 11
@@ -7376,10 +8605,16 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-tw-dp-core",
+          "nameEn": "Deadly Demise D3 / Firing Deck 11",
+          "type": "core",
+          "textEn": "Deadly Demise D3. Firing Deck 11."
+        },
+        {
           "id": "ab-tw-dp",
-          "nameEn": "Drone Defenders",
+          "nameEn": "Droneport",
           "type": "datasheet",
-          "textEn": "Can shoot all eligible enemy units within 20\" simultaneously."
+          "textEn": "Each time this FORTIFICATION is selected to shoot, its Drone Defenders weapon targets and resolves attacks against every eligible enemy unit within range. Grants Tidewall Cover; transports 11 T'AU EMPIRE INFANTRY."
         }
       ],
       "transportCapacity": 11
@@ -8491,7 +9726,7 @@
       "id": "tau-leg-crisis",
       "nameEn": "Crisis Battlesuits",
       "role": "Other",
-      "subRole": "Infantry",
+      "subRole": "Walker",
       "isLegends": true,
       "maxCopies": 3,
       "pointsTiers": [
@@ -8510,7 +9745,8 @@
         "sv": "3+",
         "w": 4,
         "ld": "7+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "50mm"
       },
       "keywords": [
         "VEHICLE",
@@ -8525,17 +9761,109 @@
       ],
       "rangedWeapons": [
         {
-          "id": "w-leg-cr-cyc",
-          "nameEn": "3x Cyclic Ion Blaster",
+          "id": "w-leg-cr-burst",
+          "nameEn": "Burst Cannon",
           "type": "ranged",
           "range": "18\"",
-          "attacks": "9",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-cr-cyc-std",
+          "nameEn": "Cyclic Ion Blaster - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-cr-cyc",
+          "nameEn": "Cyclic Ion Blaster - Overcharge",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
           "skill": "4+",
           "strength": 8,
           "ap": -2,
           "damage": "2",
           "keywords": [
             "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "w-leg-cr-fusion",
+          "nameEn": "Fusion Blaster",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "w-leg-cr-missile",
+          "nameEn": "Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-cr-plasma",
+          "nameEn": "Plasma Rifle",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-cr-flamer",
+          "nameEn": "T'au Flamer",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "w-leg-cr-afp",
+          "nameEn": "Airbursting Fragmentation Projector",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
           ]
         }
       ],
@@ -8553,18 +9881,270 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-lcr-hp-1",
+          "nameEn": "Weapon Slot 1",
+          "nameZh": "硬點 1（武器）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ch-lcr-cyc",
+          "choices": [
+            {
+              "id": "ch-lcr-cyc",
+              "labelEn": "Cyclic Ion Blaster",
+              "labelZh": "循環離子槍",
+              "addsWeaponIds": [
+                "w-leg-cr-cyc-std",
+                "w-leg-cr-cyc"
+              ]
+            },
+            {
+              "id": "ch-lcr-burst",
+              "labelEn": "Burst Cannon",
+              "labelZh": "連發砲",
+              "addsWeaponIds": [
+                "w-leg-cr-burst"
+              ]
+            },
+            {
+              "id": "ch-lcr-fusion",
+              "labelEn": "Fusion Blaster",
+              "labelZh": "熱熔槍",
+              "addsWeaponIds": [
+                "w-leg-cr-fusion"
+              ]
+            },
+            {
+              "id": "ch-lcr-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "w-leg-cr-missile"
+              ]
+            },
+            {
+              "id": "ch-lcr-plasma",
+              "labelEn": "Plasma Rifle (24\")",
+              "labelZh": "電漿步槍 (24\")",
+              "addsWeaponIds": [
+                "w-leg-cr-plasma"
+              ]
+            },
+            {
+              "id": "ch-lcr-flamer",
+              "labelEn": "T'au Flamer",
+              "labelZh": "鈦族噴火器",
+              "addsWeaponIds": [
+                "w-leg-cr-flamer"
+              ]
+            },
+            {
+              "id": "ch-lcr-afp",
+              "labelEn": "Airbursting Fragmentation Projector (max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
+              "addsWeaponIds": [
+                "w-leg-cr-afp"
+              ],
+              "maxPerModel": 1
+            }
+          ]
+        },
+        {
+          "id": "opt-lcr-hp-2",
+          "nameEn": "Weapon Slot 2",
+          "nameZh": "硬點 2（武器）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ch-lcr-cyc",
+          "choices": [
+            {
+              "id": "ch-lcr-cyc",
+              "labelEn": "Cyclic Ion Blaster",
+              "labelZh": "循環離子槍",
+              "addsWeaponIds": [
+                "w-leg-cr-cyc-std",
+                "w-leg-cr-cyc"
+              ]
+            },
+            {
+              "id": "ch-lcr-burst",
+              "labelEn": "Burst Cannon",
+              "labelZh": "連發砲",
+              "addsWeaponIds": [
+                "w-leg-cr-burst"
+              ]
+            },
+            {
+              "id": "ch-lcr-fusion",
+              "labelEn": "Fusion Blaster",
+              "labelZh": "熱熔槍",
+              "addsWeaponIds": [
+                "w-leg-cr-fusion"
+              ]
+            },
+            {
+              "id": "ch-lcr-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "w-leg-cr-missile"
+              ]
+            },
+            {
+              "id": "ch-lcr-plasma",
+              "labelEn": "Plasma Rifle (24\")",
+              "labelZh": "電漿步槍 (24\")",
+              "addsWeaponIds": [
+                "w-leg-cr-plasma"
+              ]
+            },
+            {
+              "id": "ch-lcr-flamer",
+              "labelEn": "T'au Flamer",
+              "labelZh": "鈦族噴火器",
+              "addsWeaponIds": [
+                "w-leg-cr-flamer"
+              ]
+            },
+            {
+              "id": "ch-lcr-afp",
+              "labelEn": "Airbursting Fragmentation Projector (max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
+              "addsWeaponIds": [
+                "w-leg-cr-afp"
+              ],
+              "maxPerModel": 1
+            }
+          ]
+        },
+        {
+          "id": "opt-lcr-hp-3",
+          "nameEn": "Weapon Slot 3",
+          "nameZh": "硬點 3（武器）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ch-lcr-cyc",
+          "choices": [
+            {
+              "id": "ch-lcr-cyc",
+              "labelEn": "Cyclic Ion Blaster",
+              "labelZh": "循環離子槍",
+              "addsWeaponIds": [
+                "w-leg-cr-cyc-std",
+                "w-leg-cr-cyc"
+              ]
+            },
+            {
+              "id": "ch-lcr-burst",
+              "labelEn": "Burst Cannon",
+              "labelZh": "連發砲",
+              "addsWeaponIds": [
+                "w-leg-cr-burst"
+              ]
+            },
+            {
+              "id": "ch-lcr-fusion",
+              "labelEn": "Fusion Blaster",
+              "labelZh": "熱熔槍",
+              "addsWeaponIds": [
+                "w-leg-cr-fusion"
+              ]
+            },
+            {
+              "id": "ch-lcr-missile",
+              "labelEn": "Missile Pod",
+              "labelZh": "飛彈莢艙",
+              "addsWeaponIds": [
+                "w-leg-cr-missile"
+              ]
+            },
+            {
+              "id": "ch-lcr-plasma",
+              "labelEn": "Plasma Rifle (24\")",
+              "labelZh": "電漿步槍 (24\")",
+              "addsWeaponIds": [
+                "w-leg-cr-plasma"
+              ]
+            },
+            {
+              "id": "ch-lcr-flamer",
+              "labelEn": "T'au Flamer",
+              "labelZh": "鈦族噴火器",
+              "addsWeaponIds": [
+                "w-leg-cr-flamer"
+              ]
+            },
+            {
+              "id": "ch-lcr-afp",
+              "labelEn": "Airbursting Fragmentation Projector (max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
+              "addsWeaponIds": [
+                "w-leg-cr-afp"
+              ],
+              "maxPerModel": 1
+            }
+          ]
+        },
+        {
+          "id": "opt-lcr-sys",
+          "nameEn": "Support System (Slot 4)",
+          "nameZh": "硬點 4（支援系統，不可重複）",
+          "kind": "wargear-toggle",
+          "scope": "per-model",
+          "ruleSummaryZh": "每架模型最多 3 把遠程武器＋1 項不重複支援系統（護盾產生器／戰鬥服支援系統／武器支援系統）。",
+          "defaultChoiceId": "ch-lcr-sg",
+          "choices": [
+            {
+              "id": "ch-lcr-sg",
+              "labelEn": "Shield Generator (4++)",
+              "labelZh": "護盾產生器 (4++)",
+              "grantsInvuln": "4+",
+              "maxPerModel": 1
+            },
+            {
+              "id": "ch-lcr-bss",
+              "labelEn": "Battlesuit Support System",
+              "labelZh": "戰鬥服支援系統（撤退後可射擊）",
+              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後仍可射擊。",
+              "maxPerModel": 1
+            },
+            {
+              "id": "ch-lcr-wss",
+              "labelEn": "Weapon Support System",
+              "labelZh": "武器支援系統（無視命中減益）",
+              "grantsAbilityNoteZh": "武器支援系統：遠程攻擊無視命中修正。",
+              "maxPerModel": 1
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-leg-cr",
           "nameEn": "Turbo-jets",
           "type": "datasheet",
-          "textEn": "Auto-Advance 6\"."
+          "textEn": "Each time this unit Advances, do not make an Advance roll. Instead, add 6\" to the Move characteristic of models in this unit."
+        },
+        {
+          "id": "ab-leg-cr-sys",
+          "nameEn": "Support Systems",
+          "type": "wargear",
+          "textEn": "Shield Generator (4++), Battlesuit Support System (Shoot after Fall Back), Weapon Support System (ignore Hit modifiers)."
         }
       ],
       "preGameTags": [
         "Deep Strike"
-      ]
+      ],
+      "droneRule": {
+        "allowedTypes": [
+          "gun",
+          "marker",
+          "shield"
+        ],
+        "maxPerModel": 2,
+        "ruleSummaryZh": "每架危機戰鬥服（傳奇）最多攜帶 2 架無人機（槍械／標記／護盾，可重複）。"
+      }
     },
     {
       "id": "tau-leg-knarloc-riders",
@@ -8585,13 +10165,15 @@
         "sv": "5+",
         "w": 4,
         "ld": "7+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "65mm"
       },
       "keywords": [
         "MOUNTED",
         "KROOT",
         "AUXILIARY",
-        "LEGENDS"
+        "LEGENDS",
+        "STEALTH"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -8607,10 +10189,24 @@
           "strength": 4,
           "ap": 0,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
         }
       ],
       "meleeWeapons": [
+        {
+          "id": "w-leg-knr-rifle-m",
+          "nameEn": "Kroot Rifle",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
         {
           "id": "w-leg-knr-m",
           "nameEn": "Knarloc Beak and Talons",
@@ -8620,17 +10216,19 @@
           "skill": "3+",
           "strength": 6,
           "ap": -1,
-          "damage": "2",
-          "keywords": []
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
           "id": "ab-leg-knr",
-          "nameEn": "Bounding Lope",
+          "nameEn": "Thunderous Pounce",
           "type": "datasheet",
-          "textEn": "Scouts 7\"."
+          "textEn": "Each time this unit ends a Charge move, until the end of the turn, Knarloc beak and talons equipped by models in this unit have the [LANCE] ability."
         }
       ],
       "preGameTags": [
@@ -8656,13 +10254,15 @@
         "sv": "4+",
         "w": 10,
         "ld": "7+",
-        "oc": 3
+        "oc": 3,
+        "baseSize": "65mm"
       },
       "keywords": [
         "MONSTER",
         "KROOT",
         "AUXILIARY",
-        "LEGENDS"
+        "LEGENDS",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -8672,37 +10272,125 @@
           "id": "w-leg-gk-bolt",
           "nameEn": "Kroot Bolt Thrower",
           "type": "ranged",
-          "range": "36\"",
+          "range": "12\"",
           "attacks": "1",
           "skill": "4+",
-          "strength": 10,
+          "strength": 12,
           "ap": -2,
-          "damage": "D6",
-          "keywords": []
+          "damage": "3",
+          "keywords": [
+            "HOOKED"
+          ]
+        },
+        {
+          "id": "w-leg-gk-rifle",
+          "nameEn": "Kroot Rifle",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "w-leg-gk-twin",
+          "nameEn": "Twin Kroot Gun",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
         {
-          "id": "w-leg-gk-beak",
-          "nameEn": "Crushing Beak",
+          "id": "w-leg-gk-rifle-m",
+          "nameEn": "Kroot Rifle",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "2",
           "skill": "3+",
-          "strength": 9,
-          "ap": -2,
-          "damage": "3",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
+        },
+        {
+          "id": "w-leg-gk-beak",
+          "nameEn": "Great Knarloc Beak and Talons",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-leg-gk-mount",
+          "nameEn": "Howdah Equipment",
+          "nameZh": "鞍座裝備（三選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-leg-gk-bolt",
+          "choices": [
+            {
+              "id": "ch-leg-gk-bolt",
+              "labelEn": "Kroot Bolt Thrower + Kroot Rifle",
+              "labelZh": "克魯特巨弩（鉤索）＋克魯特步槍",
+              "addsWeaponIds": [
+                "w-leg-gk-bolt",
+                "w-leg-gk-rifle",
+                "w-leg-gk-rifle-m"
+              ]
+            },
+            {
+              "id": "ch-leg-gk-twin",
+              "labelEn": "Twin Kroot Gun",
+              "labelZh": "雙聯克魯特火砲",
+              "addsWeaponIds": [
+                "w-leg-gk-twin"
+              ]
+            },
+            {
+              "id": "ch-leg-gk-baggage",
+              "labelEn": "Baggage Harness (Aura: 3\" KROOT Sustained Hits 1)",
+              "labelZh": "輜重背鞍（光環：3\" 友軍克魯特遠程獲得 [連擊 1]）",
+              "grantsAbilityNoteZh": "輜重背鞍（光環）：3\" 內友軍克魯特單位遠程武器獲得 [連擊 1]。"
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-leg-gk",
-          "nameEn": "Trampling Charge",
+          "nameEn": "Loping Stride",
           "type": "datasheet",
-          "textEn": "Mortal wounds on Charge."
+          "textEn": "Each time this model Advances, do not make an Advance roll. Instead, add 6\" to its Move characteristic."
+        },
+        {
+          "id": "ab-leg-gk-baggage",
+          "nameEn": "Baggage Harness (Aura)",
+          "type": "wargear",
+          "textEn": "While a friendly KROOT unit is within 3\" of the bearer, ranged weapons equipped by models in that unit have [SUSTAINED HITS 1]."
         }
+      ],
+      "preGameTags": [
+        "Scouts"
       ]
     },
     {
@@ -8725,7 +10413,10 @@
         "invuln": "5+",
         "w": 15,
         "ld": "7+",
-        "oc": 4
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1–5 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -8743,25 +10434,55 @@
           "nameEn": "Phased Plasma-flamer",
           "type": "ranged",
           "range": "12\"",
-          "attacks": "3D6",
+          "attacks": "10",
           "skill": "N/A",
           "strength": 6,
           "ap": -1,
           "damage": "1",
           "keywords": [
+            "IGNORES COVER",
             "TORRENT"
           ]
         },
         {
-          "id": "w-leg-yv-ion",
-          "nameEn": "Ionic Discharge Cannon",
+          "id": "w-leg-yv-ion-std",
+          "nameEn": "Ionic Discharge Cannon - Standard",
           "type": "ranged",
           "range": "18\"",
-          "attacks": "3",
+          "attacks": "D6+1",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "w-leg-yv-ion",
+          "nameEn": "Ionic Discharge Cannon - Overcharge",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+1",
           "skill": "4+",
           "strength": 8,
           "ap": -2,
           "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "w-leg-yv-flechette",
+          "nameEn": "Flechette Pod",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -8771,7 +10492,7 @@
           "nameEn": "Battlesuit Fists",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "6",
           "skill": "5+",
           "strength": 6,
           "ap": 0,
@@ -8782,11 +10503,34 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-leg-yv-dd",
+          "nameEn": "Deadly Demise D6",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D6 mortal wounds."
+        },
+        {
           "id": "ab-leg-yv",
-          "nameEn": "Nova Boost",
+          "nameEn": "Nova Burst",
           "type": "datasheet",
-          "textEn": "Once per battle 6\" re-move after shooting."
+          "oncePerBattle": true,
+          "textEn": "Once per battle, before this model makes a Normal, Advance or Fall Back move, its Move characteristic becomes 18\" until the end of the phase."
+        },
+        {
+          "id": "ab-leg-yv-sys",
+          "nameEn": "Battlesuit & Weapon Support Systems",
+          "type": "wargear",
+          "textEn": "Eligible to shoot after Falling Back; ignore any or all modifiers to Hit rolls on ranged attacks."
         }
+      ],
+      "droneRule": {
+        "allowedTypes": [
+          "missile"
+        ],
+        "maxTotalInUnit": 2,
+        "ruleSummaryZh": "伊瓦拉戰鬥服最多攜帶 2 架飛彈無人機。"
+      },
+      "oncePerBattleAbilities": [
+        "新星爆發 (Nova Burst)"
       ]
     },
     {
@@ -8803,19 +10547,23 @@
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "20\"",
         "t": 12,
         "sv": "3+",
         "w": 28,
         "ld": "7+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "Hull",
+        "damagedThreshold": 9,
+        "damagedText": "剩餘 1–9 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
         "AIRCRAFT",
         "FLY",
         "TRANSPORT",
-        "LEGENDS"
+        "LEGENDS",
+        "TITANIC"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -8823,14 +10571,26 @@
       "rangedWeapons": [
         {
           "id": "w-leg-orca-burst",
-          "nameEn": "Long-barrelled Burst Cannon",
+          "nameEn": "2x Long-barrelled Burst Cannon",
           "type": "ranged",
-          "range": "24\"",
+          "range": "36\"",
           "attacks": "8",
           "skill": "4+",
-          "strength": 6,
-          "ap": -1,
+          "strength": 5,
+          "ap": 0,
           "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-orca-missile",
+          "nameEn": "Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -8840,7 +10600,7 @@
           "nameEn": "Armoured Hull",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
+          "attacks": "3",
           "skill": "5+",
           "strength": 8,
           "ap": 0,
@@ -8851,10 +10611,16 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-leg-orca-core",
+          "nameEn": "Deadly Demise D6+2 / Hover",
+          "type": "core",
+          "textEn": "Deadly Demise D6+2. Has the Hover core ability."
+        },
+        {
           "id": "ab-leg-orca",
-          "nameEn": "Dropship Transport",
+          "nameEn": "Jet Pack Insertion",
           "type": "datasheet",
-          "textEn": "Transports 48 models."
+          "textEn": "At the end of your opponent's Movement phase, embarked units whose models all have Deep Strike can disembark. Transports 48 T'AU EMPIRE INFANTRY + up to 6 BATTLESUITS (excl. Kroot/Vespid)."
         }
       ],
       "transportCapacity": 48
@@ -8878,13 +10644,15 @@
         "sv": "4+",
         "w": 2,
         "ld": "8+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "32mm"
       },
       "keywords": [
         "VEHICLE",
         "FLY",
         "DRONE",
-        "LEGENDS"
+        "LEGENDS",
+        "MARKERLIGHT"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -8892,15 +10660,29 @@
       "rangedWeapons": [
         {
           "id": "w-leg-hgd",
-          "nameEn": "2x Burst Cannon",
+          "nameEn": "Burst Cannon",
           "type": "ranged",
           "range": "18\"",
-          "attacks": "8",
+          "attacks": "4",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
           "keywords": []
+        },
+        {
+          "id": "w-leg-hgd-twin",
+          "nameEn": "Twin Burst Cannon",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
+          "skill": "5+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -8910,20 +10692,54 @@
           "type": "melee",
           "range": "Melee",
           "attacks": "1",
-          "skill": "5+",
+          "skill": "6+",
           "strength": 3,
           "ap": 0,
           "damage": "1",
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-leg-hgd-w",
+          "nameEn": "Drone Weapon",
+          "nameZh": "逐模型武裝（二選一）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "ruleSummaryZh": "預設為連發砲＋標記光；換裝雙聯連發砲將失去該模型的標記光。",
+          "defaultChoiceId": "ch-leg-hgd-std",
+          "choices": [
+            {
+              "id": "ch-leg-hgd-std",
+              "labelEn": "Burst Cannon + Markerlight",
+              "labelZh": "連發砲＋標記光",
+              "addsWeaponIds": [
+                "w-leg-hgd"
+              ]
+            },
+            {
+              "id": "ch-leg-hgd-twin",
+              "labelEn": "Twin Burst Cannon (replaces Markerlight)",
+              "labelZh": "雙聯連發砲（取代標記光）",
+              "addsWeaponIds": [
+                "w-leg-hgd-twin"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-leg-hgd",
-          "nameEn": "Automated Fire",
+          "nameEn": "Drone Escort",
           "type": "datasheet",
-          "textEn": "Legends heavy drone unit."
+          "textEn": "Once per turn, in your opponent's Shooting phase, when a friendly T'AU EMPIRE unit within 6\" is targeted, this unit can shoot back at that attacking enemy unit after its attacks resolve."
+        },
+        {
+          "id": "ab-leg-hgd-ml",
+          "nameEn": "Markerlight",
+          "type": "wargear",
+          "textEn": "The bearer has the MARKERLIGHT keyword (unless replaced with Twin Burst Cannon)."
         }
       ]
     },
@@ -8950,13 +10766,15 @@
         "sv": "4+",
         "w": 7,
         "ld": "7+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "60mm"
       },
       "keywords": [
         "VEHICLE",
         "FLY",
         "MARKERLIGHT",
-        "LEGENDS"
+        "LEGENDS",
+        "INFILTRATORS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -8964,7 +10782,7 @@
       "rangedWeapons": [
         {
           "id": "w-leg-tet-r",
-          "nameEn": "Twin Pulse Rifle",
+          "nameEn": "2x Pulse Rifle",
           "type": "ranged",
           "range": "30\"",
           "attacks": "2",
@@ -8973,19 +10791,19 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "TWIN-LINKED"
+            "RAPID FIRE 1"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "w-leg-tet-h",
-          "nameEn": "Armoured Hull",
+          "nameEn": "Close Combat Weapons",
           "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "5+",
-          "strength": 4,
+          "strength": 3,
           "ap": 0,
           "damage": "1",
           "keywords": []
@@ -8994,14 +10812,20 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-leg-tet-dd",
+          "nameEn": "Deadly Demise 1",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers 1 mortal wound."
+        },
+        {
           "id": "ab-leg-tet",
           "nameEn": "High-intensity Markerlights",
           "type": "datasheet",
-          "textEn": "While Observer, Guided unit gets full Hit re-rolls!"
+          "textEn": "Each time this unit is an Observer unit, until the end of the phase, models in its Guided unit can re-roll Hit rolls against their Spotted unit."
         }
       ],
       "preGameTags": [
-        "Scouts"
+        "Infiltrators"
       ]
     },
     {
@@ -9018,12 +10842,16 @@
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "20\"",
         "t": 10,
         "sv": "3+",
         "w": 14,
         "ld": "7+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "120x92mm",
+        "invuln": "5+",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1–5 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -9036,8 +10864,34 @@
       ],
       "rangedWeapons": [
         {
+          "id": "w-leg-bar-swiftburst",
+          "nameEn": "Swiftstrike Burst Cannon",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "16",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-bar-ion-std",
+          "nameEn": "Ion Cannon - Standard",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "D6+3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
           "id": "w-leg-bar-ion",
-          "nameEn": "Ion Cannon",
+          "nameEn": "Ion Cannon - Overcharge",
           "type": "ranged",
           "range": "60\"",
           "attacks": "D6+3",
@@ -9046,8 +10900,88 @@
           "ap": -2,
           "damage": "3",
           "keywords": [
-            "BLAST 1"
+            "BLAST",
+            "HAZARDOUS"
           ]
+        },
+        {
+          "id": "w-leg-bar-rail",
+          "nameEn": "Swiftstrike Railgun",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 20,
+          "ap": -5,
+          "damage": "D6+6",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "w-leg-bar-lbbc",
+          "nameEn": "2x Long-barrelled Burst Cannon",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "16",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-bar-cib-std",
+          "nameEn": "2x Cyclic Ion Blaster - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-bar-cib-over",
+          "nameEn": "2x Cyclic Ion Blaster - Overcharge",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "w-leg-bar-missile",
+          "nameEn": "2x Missile Pod",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-bar-seeker",
+          "nameEn": "4x Seeker Missile",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
         }
       ],
       "meleeWeapons": [
@@ -9064,21 +10998,116 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-leg-bar-main",
+          "nameEn": "Nose Weapon",
+          "nameZh": "機首主砲（三選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-bar-burst",
+          "choices": [
+            {
+              "id": "ch-bar-burst",
+              "labelEn": "Swiftstrike Burst Cannon",
+              "labelZh": "疾擊連發砲",
+              "addsWeaponIds": [
+                "w-leg-bar-swiftburst"
+              ]
+            },
+            {
+              "id": "ch-bar-ion",
+              "labelEn": "Ion Cannon",
+              "labelZh": "離子砲（標準／超載）",
+              "addsWeaponIds": [
+                "w-leg-bar-ion-std",
+                "w-leg-bar-ion"
+              ]
+            },
+            {
+              "id": "ch-bar-rail",
+              "labelEn": "Swiftstrike Railgun",
+              "labelZh": "疾擊磁軌砲",
+              "addsWeaponIds": [
+                "w-leg-bar-rail"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-leg-bar-sec",
+          "nameEn": "Wing Weapons",
+          "nameZh": "機翼副武器（二選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-bar-lbbc",
+          "choices": [
+            {
+              "id": "ch-bar-lbbc",
+              "labelEn": "2x Long-barrelled Burst Cannon",
+              "labelZh": "2× 長管連發砲",
+              "addsWeaponIds": [
+                "w-leg-bar-lbbc"
+              ]
+            },
+            {
+              "id": "ch-bar-cib",
+              "labelEn": "2x Cyclic Ion Blaster",
+              "labelZh": "2× 循環離子槍",
+              "addsWeaponIds": [
+                "w-leg-bar-cib-std",
+                "w-leg-bar-cib-over"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-leg-bar-seekers",
+          "nameEn": "Seeker Missiles",
+          "nameZh": "尋標飛彈（至多 4 枚）",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-bar-s4",
+          "choices": [
+            {
+              "id": "ch-bar-s4",
+              "labelEn": "4x Seeker Missiles",
+              "labelZh": "裝備 4 枚尋標飛彈",
+              "addsWeaponIds": [
+                "w-leg-bar-seeker"
+              ]
+            },
+            {
+              "id": "ch-bar-s0",
+              "labelEn": "None",
+              "labelZh": "不裝備"
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
+          "id": "ab-leg-bar-dd",
+          "nameEn": "Deadly Demise D3",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D3 mortal wounds."
+        },
+        {
           "id": "ab-leg-bar",
-          "nameEn": "Air Superiority",
+          "nameEn": "Agile Dogfighter",
           "type": "datasheet",
-          "textEn": "Legends fighter aircraft."
+          "textEn": "Each time an attack targets this model, subtract 1 from the Hit roll."
         }
+      ],
+      "oncePerBattleAbilities": [
+        "尋標飛彈齊射 (4x Seeker Missile)"
       ]
     },
     {
       "id": "tau-leg-remora",
       "nameEn": "Remora Stealth Drones",
       "role": "Other",
-      "subRole": "Aircraft",
+      "subRole": "Vehicle",
       "isLegends": true,
       "maxCopies": 3,
       "pointsTiers": [
@@ -9093,14 +11122,16 @@
         "sv": "3+",
         "w": 5,
         "ld": "7+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "60mm"
       },
       "keywords": [
         "VEHICLE",
-        "AIRCRAFT",
         "FLY",
         "STEALTH",
-        "LEGENDS"
+        "LEGENDS",
+        "MARKERLIGHT",
+        "INFILTRATORS"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -9108,7 +11139,7 @@
       "rangedWeapons": [
         {
           "id": "w-leg-rem-burst",
-          "nameEn": "Long-barrelled Burst Cannon",
+          "nameEn": "Twin Long-barrelled Burst Cannon",
           "type": "ranged",
           "range": "24\"",
           "attacks": "4",
@@ -9116,13 +11147,30 @@
           "strength": 6,
           "ap": -1,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-leg-rem-seeker",
+          "nameEn": "2x Remora Seeker Missile",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
         }
       ],
       "meleeWeapons": [
         {
           "id": "w-leg-rem-h",
-          "nameEn": "Armoured Hull",
+          "nameEn": "Close Combat Weapon",
           "type": "melee",
           "range": "Melee",
           "attacks": "1",
@@ -9137,10 +11185,13 @@
       "abilities": [
         {
           "id": "ab-leg-rem",
-          "nameEn": "Stealth Recon",
+          "nameEn": "Aerial Disengagement",
           "type": "datasheet",
-          "textEn": "Stealth aircraft drones."
+          "textEn": "In your opponent's Movement phase, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if not engaged, this unit can make a Normal move of up to 6\"."
         }
+      ],
+      "preGameTags": [
+        "Infiltrators"
       ]
     },
     {
@@ -9163,13 +11214,17 @@
         "invuln": "5+",
         "w": 15,
         "ld": "7+",
-        "oc": 4
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1–5 血時命中 -1"
       },
       "keywords": [
         "VEHICLE",
         "WALKER",
         "BATTLESUIT",
-        "LEGENDS"
+        "LEGENDS",
+        "FLY"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -9180,13 +11235,13 @@
           "nameEn": "2x Pulse Submunitions Cannon",
           "type": "ranged",
           "range": "60\"",
-          "attacks": "2D6+6",
+          "attacks": "2D6+4",
           "skill": "4+",
-          "strength": 6,
+          "strength": 8,
           "ap": -1,
           "damage": "2",
           "keywords": [
-            "BLAST 1"
+            "BLAST"
           ]
         }
       ],
@@ -9196,7 +11251,7 @@
           "nameEn": "Battlesuit Fists",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "6",
           "skill": "5+",
           "strength": 6,
           "ap": 0,
@@ -9207,11 +11262,34 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ab-leg-rv-dd",
+          "nameEn": "Deadly Demise D6",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers D6 mortal wounds."
+        },
+        {
           "id": "ab-leg-rv",
-          "nameEn": "Heavy Artillery Suit",
+          "nameEn": "Nova Shielding",
           "type": "datasheet",
-          "textEn": "Heavy siege Battlesuit."
+          "oncePerBattle": true,
+          "textEn": "Once per battle, when targeted by a ranged attack, until end of phase subtract 1 from Wound rolls of attacks with S > T targeting this model."
+        },
+        {
+          "id": "ab-leg-rv-sys",
+          "nameEn": "Battlesuit & Weapon Support Systems",
+          "type": "wargear",
+          "textEn": "Eligible to shoot after Falling Back; ignore any or all modifiers to Hit rolls on ranged attacks."
         }
+      ],
+      "droneRule": {
+        "allowedTypes": [
+          "missile"
+        ],
+        "maxTotalInUnit": 2,
+        "ruleSummaryZh": "拉瓦納戰鬥服最多攜帶 2 架飛彈無人機。"
+      },
+      "oncePerBattleAbilities": [
+        "新星護盾 (Nova Shielding)"
       ]
     },
     {
@@ -9233,7 +11311,8 @@
         "sv": "4+",
         "w": 7,
         "ld": "7+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "60mm"
       },
       "keywords": [
         "VEHICLE",
@@ -9245,17 +11324,55 @@
       ],
       "rangedWeapons": [
         {
+          "id": "w-leg-tx42-plasma",
+          "nameEn": "2x Plasma Rifle",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-tx42-fusion",
+          "nameEn": "2x Fusion Blaster",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
           "id": "w-leg-tx42",
-          "nameEn": "Twin Missile Pod",
+          "nameEn": "2x Missile Pod",
           "type": "ranged",
           "range": "30\"",
-          "attacks": "2",
+          "attacks": "4",
           "skill": "4+",
           "strength": 7,
           "ap": -1,
           "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "w-leg-tx42-rail",
+          "nameEn": "2x Rail Rifle",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -4,
+          "damage": "3",
           "keywords": [
-            "TWIN-LINKED"
+            "DEVASTATING WOUNDS"
           ]
         }
       ],
@@ -9273,13 +11390,62 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-leg-tx42-main",
+          "nameEn": "Main Armament",
+          "nameZh": "主武器（四選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-tx42-plasma",
+          "choices": [
+            {
+              "id": "ch-tx42-plasma",
+              "labelEn": "2x Plasma Rifle",
+              "labelZh": "2× 電漿步槍",
+              "addsWeaponIds": [
+                "w-leg-tx42-plasma"
+              ]
+            },
+            {
+              "id": "ch-tx42-fusion",
+              "labelEn": "2x Fusion Blaster",
+              "labelZh": "2× 熱熔槍",
+              "addsWeaponIds": [
+                "w-leg-tx42-fusion"
+              ]
+            },
+            {
+              "id": "ch-tx42-missile",
+              "labelEn": "2x Missile Pod",
+              "labelZh": "2× 飛彈莢艙",
+              "addsWeaponIds": [
+                "w-leg-tx42"
+              ]
+            },
+            {
+              "id": "ch-tx42-rail",
+              "labelEn": "2x Rail Rifle",
+              "labelZh": "2× 磁軌步槍",
+              "addsWeaponIds": [
+                "w-leg-tx42-rail"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
+          "id": "ab-leg-tx42-dd",
+          "nameEn": "Deadly Demise 1",
+          "type": "core",
+          "textEn": "When this model is destroyed, roll one D6: on a 6, each unit within 6\" suffers 1 mortal wound."
+        },
+        {
           "id": "ab-leg-tx42",
-          "nameEn": "Scout Skimmer",
+          "nameEn": "Outflank",
           "type": "datasheet",
-          "textEn": "Scouts 9\"."
+          "textEn": "When this unit arrives from Strategic Reserves, it can be set up within your opponent's deployment zone (all other restrictions still apply). Has Scouts 9\"."
         }
       ],
       "preGameTags": [
@@ -9309,7 +11475,8 @@
         "sv": "3+",
         "w": 4,
         "ld": "7+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "60mm"
       },
       "keywords": [
         "VEHICLE",
@@ -9323,11 +11490,25 @@
       ],
       "rangedWeapons": [
         {
-          "id": "w-leg-xv9",
-          "nameEn": "2x Twin Hazard Burst Cannon",
+          "id": "w-leg-xv9-fusion",
+          "nameEn": "Fusion Cascade",
           "type": "ranged",
-          "range": "18\"",
-          "attacks": "16",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 4"
+          ]
+        },
+        {
+          "id": "w-leg-xv9",
+          "nameEn": "Twin Hazard Burst Cannon",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "4",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
@@ -9335,6 +11516,18 @@
           "keywords": [
             "TWIN-LINKED"
           ]
+        },
+        {
+          "id": "w-leg-xv9-ion",
+          "nameEn": "Phased Ion Gun",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -9351,18 +11544,124 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-xv9-hp-1",
+          "nameEn": "Arm Weapon 1",
+          "nameZh": "左臂武器（三選一）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ch-xv9-fusion",
+          "choices": [
+            {
+              "id": "ch-xv9-fusion",
+              "labelEn": "Fusion Cascade (Melta 4)",
+              "labelZh": "熱熔傾瀉砲（熱熔 4）",
+              "addsWeaponIds": [
+                "w-leg-xv9-fusion"
+              ]
+            },
+            {
+              "id": "ch-xv9-burst",
+              "labelEn": "Twin Hazard Burst Cannon",
+              "labelZh": "雙聯危機連發砲",
+              "addsWeaponIds": [
+                "w-leg-xv9"
+              ]
+            },
+            {
+              "id": "ch-xv9-ion",
+              "labelEn": "Phased Ion Gun",
+              "labelZh": "相位離子槍",
+              "addsWeaponIds": [
+                "w-leg-xv9-ion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-xv9-hp-2",
+          "nameEn": "Arm Weapon 2",
+          "nameZh": "右臂武器（三選一）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ch-xv9-burst",
+          "choices": [
+            {
+              "id": "ch-xv9-fusion",
+              "labelEn": "Fusion Cascade (Melta 4)",
+              "labelZh": "熱熔傾瀉砲（熱熔 4）",
+              "addsWeaponIds": [
+                "w-leg-xv9-fusion"
+              ]
+            },
+            {
+              "id": "ch-xv9-burst",
+              "labelEn": "Twin Hazard Burst Cannon",
+              "labelZh": "雙聯危機連發砲",
+              "addsWeaponIds": [
+                "w-leg-xv9"
+              ]
+            },
+            {
+              "id": "ch-xv9-ion",
+              "labelEn": "Phased Ion Gun",
+              "labelZh": "相位離子槍",
+              "addsWeaponIds": [
+                "w-leg-xv9-ion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-xv9-sys",
+          "nameEn": "Support System",
+          "nameZh": "支援系統（選配 1 項）",
+          "kind": "wargear-toggle",
+          "scope": "per-model",
+          "defaultChoiceId": "ch-xv9-sg",
+          "choices": [
+            {
+              "id": "ch-xv9-sg",
+              "labelEn": "Shield Generator (4++)",
+              "labelZh": "護盾產生器 (4++)",
+              "grantsInvuln": "4+"
+            },
+            {
+              "id": "ch-xv9-bss",
+              "labelEn": "Battlesuit Support System",
+              "labelZh": "戰鬥服支援系統（撤退後可射）",
+              "grantsAbilityNoteZh": "戰鬥服支援系統：撤退後仍可射擊。"
+            },
+            {
+              "id": "ch-xv9-wss",
+              "labelEn": "Weapon Support System",
+              "labelZh": "武器支援系統（無視命中修正）",
+              "grantsAbilityNoteZh": "武器支援系統：遠程攻擊無視命中修正。"
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-leg-xv9",
           "nameEn": "Photon Casters",
           "type": "datasheet",
-          "textEn": "-2 to enemy Charge rolls against this unit."
+          "textEn": "In your Shooting phase, after this unit has shot, if an enemy INFANTRY unit was hit, until the end of your opponent's next turn that enemy unit is stunned (-2\" Move, -2 to Advance and Charge rolls)."
         }
       ],
       "preGameTags": [
         "Deep Strike"
-      ]
+      ],
+      "droneRule": {
+        "allowedTypes": [
+          "gun",
+          "marker",
+          "shield"
+        ],
+        "maxPerModel": 2,
+        "ruleSummaryZh": "每架 XV9 危境戰鬥服最多攜帶 2 架無人機（槍械／標記／護盾，可重複）。"
+      }
     },
     {
       "id": "tau-leg-sentry",
@@ -9388,12 +11687,56 @@
       "keywords": [
         "FORTIFICATION",
         "VEHICLE",
-        "LEGENDS"
+        "LEGENDS",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
       ],
       "rangedWeapons": [
+        {
+          "id": "w-leg-sen-plasma",
+          "nameEn": "Twin Plasma Rifle",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "5+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-leg-sen-burst",
+          "nameEn": "Twin Burst Cannon",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
+          "skill": "5+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-leg-sen-fusion",
+          "nameEn": "Twin Fusion Blaster",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "5+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2",
+            "TWIN-LINKED"
+          ]
+        },
         {
           "id": "w-leg-sen",
           "nameEn": "Twin Missile Pod",
@@ -9410,13 +11753,62 @@
         }
       ],
       "meleeWeapons": [],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-leg-sen-w",
+          "nameEn": "Turret Weapon",
+          "nameZh": "砲塔武器（四選一）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-sen-plasma",
+          "choices": [
+            {
+              "id": "ch-sen-plasma",
+              "labelEn": "Twin Plasma Rifle",
+              "labelZh": "雙聯電漿步槍",
+              "addsWeaponIds": [
+                "w-leg-sen-plasma"
+              ]
+            },
+            {
+              "id": "ch-sen-burst",
+              "labelEn": "Twin Burst Cannon",
+              "labelZh": "雙聯連發砲",
+              "addsWeaponIds": [
+                "w-leg-sen-burst"
+              ]
+            },
+            {
+              "id": "ch-sen-fusion",
+              "labelEn": "Twin Fusion Blaster",
+              "labelZh": "雙聯熱熔槍",
+              "addsWeaponIds": [
+                "w-leg-sen-fusion"
+              ]
+            },
+            {
+              "id": "ch-sen-missile",
+              "labelEn": "Twin Missile Pod",
+              "labelZh": "雙聯飛彈莢艙",
+              "addsWeaponIds": [
+                "w-leg-sen"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-leg-sen",
-          "nameEn": "Automated Sentry",
+          "nameEn": "Sentinel Protocols",
           "type": "datasheet",
-          "textEn": "Legends automated turret."
+          "textEn": "Each time you select this FORTIFICATION for the Fire Overwatch Stratagem, hits are scored on unmodified Hit rolls of 5+."
+        },
+        {
+          "id": "ab-leg-sen-cover",
+          "nameEn": "Reinforced Cover & Fortification",
+          "type": "datasheet",
+          "textEn": "Grants Benefit of Cover to models obscured by this Fortification; standard Fortification engagement rules."
         }
       ]
     },
@@ -9443,9 +11835,8 @@
       },
       "keywords": [
         "FORTIFICATION",
-        "VEHICLE",
-        "MARKERLIGHT",
-        "LEGENDS"
+        "LEGENDS",
+        "FRAME"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -9456,9 +11847,15 @@
       "abilities": [
         {
           "id": "ab-leg-sensor",
-          "nameEn": "Long-range Telemetry",
+          "nameEn": "Orbital Comms Array (Aura)",
           "type": "datasheet",
-          "textEn": "Extends Markerlight/Observer coverage."
+          "textEn": "While a friendly T'AU EMPIRE unit is within 6\" of this FORTIFICATION, each time you target that unit with a Stratagem, roll one D6: on a 5+, you gain 1CP."
+        },
+        {
+          "id": "ab-leg-sensor-cover",
+          "nameEn": "Reinforced Cover & Fortification",
+          "type": "datasheet",
+          "textEn": "Grants Benefit of Cover to models obscured by this Fortification; standard Fortification engagement rules."
         }
       ]
     }

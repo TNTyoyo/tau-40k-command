@@ -230,6 +230,14 @@
     "is11eChanged": false
   },
   {
+    "id": "hooked",
+    "terms": ["鉤索", "HOOKED", "[HOOKED]"],
+    "category": "weapon",
+    "plainZh": "射中敵方怪獸或載具時，本回合對它衝鋒 +2 且敵方不能用火力警戒！",
+    "exactRule": "使用具 [鉤索] 的武器攻擊敵方 [怪獸] 或 [載具] 單位並造成至少 1 次命中時，直至本回合結束，持有者對該單位宣告衝鋒的衝鋒擲骰 +2，且敵方單位不可對持有者使用「火力警戒」計謀。",
+    "is11eChanged": false
+  },
+  {
     "id": "infiltrators",
     "terms": ["滲透者", "INFILTRATORS", "Infiltrators", "滲透"],
     "category": "core",

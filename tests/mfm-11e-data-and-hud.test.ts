@@ -233,7 +233,7 @@ test('MFM v1.4 Category 2: Unit weapons, abilities, keywords, and Missile Drone 
 });
 
 test('MFM v1.4 Category 3: Systematic FRAME audit, Shield Drone single-bearer W, [Upgrade] rules, and Indirect Fire glossary', () => {
-  // 1. Exact FRAME keyword audit
+  // 1. Exact FRAME keyword audit (11 regular + 3 Legends per Wahapedia 11e)
   const expectedFrame = new Set([
     'tau-devilfish',
     'tau-hammerhead',
@@ -246,6 +246,9 @@ test('MFM v1.4 Category 3: Systematic FRAME audit, Shield Drone single-bearer W,
     'tau-tidewall-shieldline',
     'tau-tidewall-gunrig',
     'tau-tidewall-droneport',
+    'tau-leg-great-knarloc',
+    'tau-leg-sentry',
+    'tau-leg-sensor',
   ]);
   const actualFrame = new Set(tau.units.filter((u) => u.keywords.includes('FRAME')).map((u) => u.id));
   assert.deepEqual(actualFrame, expectedFrame);

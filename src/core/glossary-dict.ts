@@ -28,6 +28,7 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   'EXTRA ATTACKS': '額外攻擊',
   LANCE: '長槍',
   BLAST: '爆炸',
+  HOOKED: '鉤索',
   VEHICLE: '載具',
   WALKER: '步行機甲',
   FLY: '飛行',
@@ -75,6 +76,7 @@ const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
   ['ANTI-INFANTRY ', '反步兵 '],
   ['ANTI-MONSTER ', '反怪獸 '],
   ['ANTI-FLY ', '反飛行 '],
+  ['ANTI-TITANIC ', '反泰坦 '],
   ['SCOUTS ', '斥候 '],
   ['FEEL NO PAIN ', '無懼傷痛 '],
 ];

@@ -550,10 +550,12 @@
         "w-st-rifle": "脈衝步槍",
         "w-st-carbine": "脈衝卡賓槍",
         "w-st-turret": "DS8 支援砲塔",
-        "w-st-ccw": "近戰武器"
+        "w-st-ccw": "近戰武器",
+        "w-st-pistol": "脈衝手槍"
       },
       "abilitiesZh": {
-        "ab-st-suppress": "被本隊命中的敵方步兵單位直到下回合命中擲骰 -1。"
+        "ab-st-suppress": "壓制齊射：射擊命中敵方步兵後，使該單位命中 -1 直至我方下回合開始。",
+        "ab-st-ds8": "DS8 支援砲塔：移動階段若本單位保持靜止，則至我方下回合開始前，其隊長模型視為裝備支援砲塔（30\" A2 BS5+ S5 AP0 D1 [間接射擊, 雙聯]）。"
       }
     },
     "tau-devilfish": {
@@ -566,7 +568,8 @@
         "w-df-hull": "裝甲車體"
       },
       "abilitiesZh": {
-        "ab-df-rapid": "載量 12 名步兵；突進後乘員依然可以下車射擊。"
+        "ab-df-rapid": "快速部署：本載具突進後，乘員仍可執行衝擊下車移動（運載量：12 名鈦帝國步兵，不含戰鬥服／克魯特／胡蜂）。",
+        "ab-df-dd": "致命殉爆 D3：此模型被摧毀時擲 1D6，擲出 6 則 6\" 內所有單位各受 D3 點致命傷。"
       }
     },
     "tau-kroot-carnivores": {
@@ -574,23 +577,30 @@
       "weaponsZh": {
         "w-kc-rifle": "克魯特步槍",
         "w-kc-tangle": "纏結砲",
-        "w-kc-blade": "近戰武器"
+        "w-kc-blade": "近戰武器",
+        "w-kc-pistol": "克魯特手槍（長羽隊長）",
+        "w-kc-carbine": "克魯特卡賓槍"
       },
       "abilitiesZh": {
-        "ab-kc-sticky": "指揮階段結束控制之目標點變為黏性目標（離開仍保持控制）。"
+        "ab-kc-sticky": "野外技藝（黏點）：我方指揮階段結束時控制的目標點，即便離開也持續由我方控制，直到敵方搶下為止。",
+        "ab-kc-bodyguard": "護衛編制：20 人滿編時最多可同時附掛 2 名不同名的克魯特領袖角色。"
       }
     },
     "tau-kroot-farstalkers": {
       "nameZh": "克魯特遠獵者",
       "weaponsZh": {
-        "w-kf-rifle": "遠獵者火器",
-        "w-kf-dvorgite": "德沃吉特剝皮槍",
+        "w-kf-rifle": "遠行者火槍",
+        "w-kf-dvorgite": "德沃吉特剝皮槍（洪流）",
         "w-kf-londaxi": "朗達西部落弓",
-        "w-kf-pulse": "脈衝卡賓槍（隊長）",
-        "w-kf-blade": "近戰武器"
+        "w-kf-pulse": "鈦族科技步槍",
+        "w-kf-blade": "近戰武器（9 名遠行者）",
+        "w-kf-pistol": "克魯特手槍",
+        "w-kf-ritual": "儀式利刃（獵首仲介）",
+        "w-kf-fangs": "撕裂利牙（2 隻克魯特獵犬）"
       },
       "abilitiesZh": {
-        "ab-kf-bounty": "開局指定 1 個賞金目標，對其攻擊獲 [致命命中] 與 [精準]；附 2 隻克魯特獵犬。"
+        "ab-kf-bounty": "開局指定 1 個賞金目標，對其攻擊獲 [致命命中] 與 [精準]；附 2 隻克魯特獵犬。",
+        "ab-kf-pechra": "佩克拉獵鳥：全隊遠程武器獲得 [無視掩體]。"
       }
     },
     "tau-vespid": {
@@ -600,10 +610,11 @@
         "w-vp-rail": "中子磁軌步槍",
         "w-vp-gl": "中子榴彈發射器",
         "w-vp-flamer": "胡蜂噴火器",
-        "w-vp-claws": "近戰武器"
+        "w-vp-claws": "毒刺利爪"
       },
       "abilitiesZh": {
-        "ab-vp-airborne": "對手回合結束若未接戰，可拉回預備隊於下回合深打搶分。"
+        "ab-vp-airborne": "對手回合結束若未接戰，可拉回預備隊於下回合深打搶分。",
+        "ab-vp-oversight": "監控無人機：每場一次（10 人隊選配），射擊階段開始時啟用，本階段本隊遠程武器獲得 [無視掩體]。"
       }
     },
     "tau-pathfinders": {
@@ -615,7 +626,9 @@
         "w-pf-recon-burst": "偵察無人機連發砲",
         "w-pf-ccw": "近戰武器",
         "w-pf-semi-gl-emp": "半自動榴彈發射器（EMP）",
-        "w-pf-semi-gl-fusion": "半自動榴彈發射器（熱熔）"
+        "w-pf-semi-gl-fusion": "半自動榴彈發射器（熱熔）",
+        "w-pf-pistol": "脈衝手槍",
+        "w-pf-ion-std": "離子步槍（標準）"
       },
       "abilitiesZh": {
         "ab-pf-upload": "本單位模型射擊自己標記的敵軍 (Spotted unit) 時，BS 改善 1 且獲得 [無視掩體]。"
@@ -626,11 +639,12 @@
       "weaponsZh": {
         "w-sb-burst": "連發砲",
         "w-sb-fusion": "熱熔槍",
-        "w-sb-fists": "戰鬥服鐵拳"
+        "w-sb-fists": "戰鬥服鐵拳",
+        "w-sb-pistol": "脈衝手槍"
       },
       "abilitiesZh": {
         "ab-sb-forward": "擔任觀測者時，引導單位重擲命中 1 與致傷 1。",
-        "ab-sb-homing": "每場限一次：於 3\" 內免費發動快速介入 [Rapid Ingress]。"
+        "ab-sb-homing": "歸航信標：每場一次，可讓預備隊單位 0 CP 使用「快速介入」降落於本隊 3\" 內且距所有敵軍超過 8\" 處（11 版勘誤）。"
       }
     },
     "tau-krootox-riders": {
@@ -638,7 +652,8 @@
       "weaponsZh": {
         "w-kr-repeater": "連發砲",
         "w-kr-tangle": "纏結砲",
-        "w-kr-fists": "克魯特獸巨拳"
+        "w-kr-fists": "克魯特獸巨拳",
+        "w-kr-ccw": "近戰武器"
       },
       "abilitiesZh": {
         "ab-kr-pack": "每回合一次：6\" 內友方克魯特步兵被射擊時立即反擊射擊。"
@@ -647,12 +662,12 @@
     "tau-krootox-rampagers": {
       "nameZh": "狂暴克魯特獸",
       "weaponsZh": {
-        "w-krp-javelin": "獵手標槍",
-        "w-krp-fists": "狂暴巨拳",
-        "w-krp-blade": "克魯特騎手刃"
+        "w-krp-javelin": "克魯特手槍與狩獵標槍",
+        "w-krp-fists": "克魯托克斯重拳",
+        "w-krp-blade": "狩獵利刃"
       },
       "abilitiesZh": {
-        "ab-krp-linebreaker": "衝鋒撞擊每隻擲 D6：4–5 造成 D3 致命傷，6 造成 3 點致命傷！"
+        "ab-krp-linebreaker": "克魯特破陣衝擊：衝鋒結束時，每名處於交戰範圍的狂奔獸擲 1D6，每有 1 顆 4+ 造成 D3 點致命傷；若擊殺敵方模型，目標須進行戰鬥震懾檢定。"
       }
     },
     "tau-kroot-hounds": {
@@ -661,7 +676,8 @@
         "w-kh-fangs": "撕裂利齒"
       },
       "abilitiesZh": {
-        "ab-kh-loping": "突進後可衝鋒；距克魯特角色 12\" 內時 OC 變為 1。"
+        "ab-kh-loping": "飛躍撲擊：指揮階段開始時若位於友軍克魯特步兵 6\" 內，本回合突進後仍可宣告衝鋒。",
+        "ab-kh-hunting": "狩獵犬群：位於友軍克魯特角色 12\" 內時，本單位 OC 變為 1。"
       }
     },
     "tau-sky-ray": {
@@ -670,23 +686,28 @@
         "w-sr-rack": "尋標飛彈發射架",
         "w-sr-sms": "雙智慧飛彈系統",
         "w-sr-accel": "雙加速連發砲",
-        "w-sr-carbine": "雙聯脈衝卡賓槍",
+        "w-sr-carbine": "2× 雙聯脈衝卡賓槍",
         "w-sr-hull": "裝甲車體"
       },
       "abilitiesZh": {
-        "ab-sr-vel": "對 FLY 目標命中全重擲；每次射擊另可重擲 1 顆命中或致傷骰。"
+        "ab-sr-vel": "速度追蹤儀：遠程攻擊具 [飛行] 關鍵字單位時可重擲全部命中骰。",
+        "ab-sr-dd": "致命殉爆 D3：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D3 點致命傷。",
+        "ab-sr-targeting": "鎖定陣列：每次被選為射擊時，可重擲 1 顆命中骰或 1 顆致傷骰。"
       }
     },
     "tau-sun-shark": {
       "nameZh": "太陽鯊轟炸機",
       "weaponsZh": {
-        "w-ssb-ion": "雙聯離子步槍 ×2",
+        "w-ssb-ion": "2× 雙聯離子步槍（超載）",
         "w-ssb-missile": "飛彈莢艙",
         "w-ssb-seeker": "雙尋標飛彈",
-        "w-ssb-hull": "裝甲車體"
+        "w-ssb-hull": "裝甲車體",
+        "w-ssb-ion-std": "2× 雙聯離子步槍（標準）",
+        "w-ssb-twin-missile": "雙聯飛彈莢艙"
       },
       "abilitiesZh": {
-        "ab-ssb-bomb": "飛越敵軍投擲脈衝炸彈：每模型擲 D6（最多 10 顆），5+ 造成 1 點致命傷。"
+        "ab-ssb-bomb": "脈衝炸彈（11 版勘誤）：對手近戰階段結束時，指定 24\" 內 1 支可見且非孤獨特工的敵方單位擲 6D6，每顆 4+ 造成 1 點致命傷。",
+        "ab-ssb-dd": "致命殉爆 D3：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D3 點致命傷。"
       }
     },
     "tau-crisis-fireknife": {
@@ -709,7 +730,8 @@
         "w-st-fists": "戰鬥服鐵拳"
       },
       "abilitiesZh": {
-        "ab-st-rule": "打非怪獸／載具目標 AP 強化 1；撤退後仍可射擊。"
+        "ab-st-rule": "星鐮專精：遠程射擊非怪獸／載具單位時，裝甲穿透 (AP) 改善 1 點。",
+        "ab-st-bss": "戰鬥服支援系統：本單位撤退後該回合仍可射擊。"
       }
     },
     "tau-crisis-sunforge": {
@@ -725,13 +747,21 @@
     "tau-tiger-shark": {
       "nameZh": "虎鯊戰鬥轟炸機",
       "weaponsZh": {
-        "w-ts-swiftstrike": "迅擊軌道砲 ×2",
-        "w-ts-skyspear": "天矛飛彈架",
-        "w-ts-seeker": "6x 尋標飛彈",
-        "w-ts-hull": "裝甲車體"
+        "w-ts-swiftstrike": "2× 疾擊磁軌砲",
+        "w-ts-skyspear": "2× 天矛飛彈架",
+        "w-ts-seeker": "6× 尋標飛彈",
+        "w-ts-hull": "裝甲車體",
+        "w-ts-swiftburst": "2× 疾擊連發砲",
+        "w-ts-ion-std": "2× 離子砲（標準）",
+        "w-ts-ion-over": "2× 離子砲（超載）",
+        "w-ts-burst": "2× 連發砲",
+        "w-ts-cib-std": "2× 循環離子槍（標準）",
+        "w-ts-cib-over": "2× 循環離子槍（超載）",
+        "w-ts-missile": "2× 飛彈莢艙"
       },
       "abilitiesZh": {
-        "ab-ts-strike": "射擊無 FLY 關鍵字之地面目標命中 +1。"
+        "ab-ts-strike": "低空掃射：射擊後指定 1 支被命中的非飛行敵軍單位，強制其進行戰鬥震懾檢定（11 版移除盤旋規則）。",
+        "ab-ts-dd": "致命殉爆 D6+2：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D6+2 點致命傷。"
       }
     },
     "tau-razorshark": {
@@ -740,10 +770,13 @@
         "w-rs-quad-ion": "四聯離子砲塔（超載）",
         "w-rs-accel": "加速連發砲",
         "w-rs-seeker": "雙尋標飛彈",
-        "w-rs-hull": "裝甲車體"
+        "w-rs-hull": "裝甲車體",
+        "w-rs-quad-ion-std": "四聯離子砲塔（標準）",
+        "w-rs-missile": "飛彈莢艙"
       },
       "abilitiesZh": {
-        "ab-rs-intercept": "射擊無 FLY 目標時命中 +1。"
+        "ab-rs-intercept": "對地強擊機：遠程攻擊不具 [飛行] 關鍵字的敵方單位時命中擲骰 +1。",
+        "ab-rs-dd": "致命殉爆 D3：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D3 點致命傷。"
       }
     },
     "tau-stormsurge": {
@@ -756,10 +789,15 @@
         "w-ssg-burst": "雙聯連發砲",
         "w-ssg-flamer": "雙聯鈦帝國噴火器",
         "w-ssg-airburst": "雙聯空爆破片發射器",
-        "w-ssg-feet": "雷鳴重踏"
+        "w-ssg-feet": "雷鳴重踏",
+        "w-ssg-pulse-blast-disp": "脈衝爆破巨砲（擴散）",
+        "w-ssg-sms": "2× 雙聯智慧飛彈系統"
       },
       "abilitiesZh": {
-        "ab-ssg-titan": "對泰坦與高塔目標命中全重擲；具備支援系統無視命中減益。"
+        "ab-ssg-titan": "泰坦殺手：攻擊具 [泰坦] 或 [高聳] 關鍵字的目標時可重擲全部命中骰。",
+        "ab-ssg-dd": "致命殉爆 D6+2：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D6+2 點致命傷。",
+        "ab-ssg-walker": "重型步行機甲：移動時可跨越非泰坦模型及高度 ≤ 4\" 地形。",
+        "ab-ssg-support": "支援系統：遠程攻擊可無視任何命中擲骰修正。"
       }
     },
     "tau-piranhas": {
@@ -768,24 +806,29 @@
         "w-pir-fusion": "食人魚熱熔槍",
         "w-pir-burst": "食人魚連發砲",
         "w-pir-seeker": "雙尋標飛彈",
-        "w-pir-hull": "裝甲車體"
+        "w-pir-hull": "裝甲車體",
+        "w-pir-carbine": "2× 雙聯脈衝卡賓槍"
       },
       "abilitiesZh": {
-        "ab-pir-scout": "開局斥候 9\"；移動階段結束強迫 12\" 內 1 支敵軍做戰鬥震懾檢定。"
+        "ab-pir-scout": "無人機騷擾戰術：我方移動階段結束時，指定 12\" 內 1 支敵方單位進行戰鬥震懾檢定（斥候 9\"）。",
+        "ab-pir-dd": "致命殉爆 1：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 1 點致命傷。"
       }
     },
     "tau-ghostkeel": {
       "nameZh": "鬼船戰鬥服",
       "weaponsZh": {
-        "w-gk-ion-over": "循環離子耙（超載）",
+        "w-gk-ion-over": "循環離子掃射砲（超載）",
         "w-gk-fusion-col": "熱熔對撞砲",
         "w-gk-twin-fusion": "雙聯熱熔槍",
         "w-gk-twin-burst": "雙聯連發砲",
         "w-gk-twin-flamer": "雙聯鈦帝國噴火器",
-        "w-gk-fists": "戰鬥服鐵拳"
+        "w-gk-fists": "鬼船鐵拳",
+        "w-gk-ion-std": "循環離子掃射砲（標準）"
       },
       "abilitiesZh": {
-        "ab-gk-drones": "每場兩次：將一次分配給本機甲的攻擊傷害直接歸零！"
+        "ab-gk-drones": "隱形無人機 (×2)：整場對戰至多 2 次，將分配給本模型的某次攻擊傷害改為 0。",
+        "ab-gk-dd": "致命殉爆 D3：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D3 點致命傷。",
+        "ab-gk-bss": "戰鬥服支援系統：選配後撤退當回合仍可射擊（但失去 [煙霧] 關鍵字）。"
       }
     },
     "tau-broadside": {
@@ -796,34 +839,49 @@
         "w-bs-seeker": "尋標飛彈",
         "w-bs-twin-plasma": "雙聯電漿步槍",
         "w-bs-twin-sms": "雙聯智慧飛彈系統",
-        "w-bs-fists": "戰鬥服鐵拳"
+        "w-bs-fists": "重裝碾壓"
       },
       "abilitiesZh": {
-        "ab-bs-fnp": "對致命傷擁有無懼傷痛 [Feel No Pain] 4+。"
+        "ab-bs-fnp": "強化護甲：對致命傷享有 4+ 無懼傷痛。",
+        "ab-bs-wss": "武器支援系統：選配後遠程攻擊可無視任何命中擲骰修正。"
       }
     },
     "tau-taunar": {
       "nameZh": "塔’烏納至高機甲",
       "weaponsZh": {
-        "w-tn-heavy-rail": "重型軌道砲陣列",
+        "w-tn-heavy-rail": "重型磁軌加農砲陣列",
         "w-tn-tri-axis": "三軸離子砲（超載）",
-        "w-tn-pulse-ord": "脈衝軍械多管砲",
-        "w-tn-feet": "毀滅重踏"
+        "w-tn-pulse-ord": "3× 脈衝重砲驅動器",
+        "w-tn-feet": "毀滅重踏",
+        "w-tn-frag": "破片集束彈發射器",
+        "w-tn-nexus": "2× 樞紐飛彈發射器",
+        "w-tn-tri-axis-std": "三軸離子砲（標準）",
+        "w-tn-fusion": "熱熔殲滅砲",
+        "w-tn-burst": "4× 連發砲",
+        "w-tn-sms": "4× 智慧飛彈系統"
       },
       "abilitiesZh": {
-        "ab-tn-sup": "泰坦級戰鬥服，對載具與泰坦具毀滅性超視距火力。"
+        "ab-tn-sup": "協同打擊：作為引導單位攻擊被標定目標時，可重擲命中骰的 1。",
+        "ab-tn-dd": "致命殉爆 D6+3：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D6+3 點致命傷。",
+        "ab-tn-shw": "超重型步行機甲（核心）：可跨越非泰坦模型及高度 ≤ 4\" 地形。"
       }
     },
     "tau-manta": {
       "nameZh": "蝠鱝登陸艦",
       "weaponsZh": {
-        "w-manta-rail": "雙重型軌道砲",
-        "w-manta-ion": "六聯離子砲",
-        "w-manta-seeker": "10x 尋標飛彈",
-        "w-manta-hull": "裝甲車體"
+        "w-manta-rail": "2× 重型磁軌加農砲",
+        "w-manta-ion": "6× 離子砲（超載）",
+        "w-manta-seeker": "10× 尋標飛彈",
+        "w-manta-hull": "裝甲船殼",
+        "w-manta-ion-std": "6× 離子砲（標準）",
+        "w-manta-burst": "2× 長管連發砲陣列",
+        "w-manta-missile": "2× 飛彈莢艙"
       },
       "abilitiesZh": {
-        "ab-manta-cap": "超重型登陸艦，可運載整支鈦帝國特遣隊。"
+        "ab-manta-cap": "超重型空運載量：同時運載 200 名步兵／無人機＋4 輛魔鬼魚／天魟／錘頭鯊＋8 架耐傷 ≤ 9 戰鬥服。",
+        "ab-manta-core": "致命殉爆 3D6／盤旋：被摧毀時 6+ 爆炸造成 3D6 致命傷；具備盤旋能力。",
+        "ab-manta-agg": "強襲部署：射擊後指定 1 支被命中的敵軍，本回合從本艦下船的友軍攻擊該敵軍可重擲全部致傷骰。",
+        "ab-manta-colossus": "空氏族巨獸：對本模型使用任何計謀時，須支付三倍 CP 費用。"
       }
     },
     "tau-riptide": {
@@ -834,12 +892,14 @@
         "w-rip-sms": "雙聯智慧飛彈系統",
         "w-rip-twin-plasma": "雙聯電漿步槍",
         "w-rip-twin-fusion": "雙聯熱熔槍",
-        "w-rip-fists": "戰鬥服鐵拳",
+        "w-rip-fists": "激流鐵拳",
         "w-rip-ion-std": "離子加速器（標準）"
       },
       "abilitiesZh": {
         "ab-rip-nova": "每場限一次：射擊階段令一把武器獲得 [毀滅創傷]。",
-        "ab-rip-support": "撤退後仍可正常射擊。"
+        "ab-rip-support": "撤退後仍可正常射擊。",
+        "ab-rip-dd": "致命殉爆 D6：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D6 點致命傷。",
+        "ab-rip-wss": "武器支援系統：遠程攻擊可無視任何命中擲骰修正。"
       }
     },
     "tau-hammerhead": {
@@ -850,29 +910,39 @@
         "w-hh-seeker": "雙尋標飛彈",
         "w-hh-accel": "雙加速連發砲",
         "w-hh-sms": "雙智慧飛彈系統",
-        "w-hh-carbine": "雙聯脈衝卡賓槍",
-        "w-hh-hull": "裝甲車體"
+        "w-hh-carbine": "2× 雙聯脈衝卡賓槍",
+        "w-hh-hull": "裝甲車體",
+        "w-hh-ion-std": "離子砲（標準）"
       },
       "abilitiesZh": {
-        "ab-hh-array": "射擊怪獸／載具命中 +1；每次射擊可重擲 1 顆命中或致傷骰。"
+        "ab-hh-array": "裝甲獵手：攻擊怪獸或載具目標時命中擲骰 +1。",
+        "ab-hh-dd": "致命殉爆 D3：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D3 點致命傷。",
+        "ab-hh-targeting": "鎖定陣列：每次被選為射擊時，可重擲 1 顆命中骰或 1 顆致傷骰。"
       }
     },
     "tau-ax10-tiger-shark": {
       "nameZh": "AX-1-0 虎鯊攻擊機",
       "weaponsZh": {
-        "w-ax-rail": "雙重型軌道砲",
-        "w-ax-missile": "飛彈莢艙 ×2",
-        "w-ax-hull": "裝甲車體"
+        "w-ax-rail": "雙聯重型磁軌加農砲",
+        "w-ax-missile": "2× 飛彈莢艙",
+        "w-ax-hull": "裝甲車體",
+        "w-ax-burst": "2× 連發砲",
+        "w-ax-cib-std": "2× 循環離子槍（標準）",
+        "w-ax-cib-over": "2× 循環離子槍（超載）",
+        "w-ax-seeker": "6× 尋標飛彈"
       },
       "abilitiesZh": {
-        "ab-ax-titan": "對泰坦級單位致傷全重擲。"
+        "ab-ax-titan": "泰坦獵手：半射程內攻擊時，雙聯重型磁軌加農砲與尋標飛彈獲得 [反泰坦 3+]。",
+        "ab-ax-dd": "致命殉爆 D6+2：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D6+2 點致命傷。"
       }
     },
     "tau-tidewall-shieldline": {
       "nameZh": "潮汐壁壘防線牆",
       "weaponsZh": {},
       "abilitiesZh": {
-        "ab-tw-shield": "載量 11 名步兵，具射擊甲板 11 並為友軍提供掩體優勢。"
+        "ab-tw-shield": "潮牆掩體與防禦平台：遮蔽提供掩體增益；標準運載 11 名鈦步兵，加購防禦平台（2 模型／105 分）後耐傷升至 15、運載量升至 22。",
+        "ab-tw-sh-core": "致命殉爆 D3／射擊甲板 20：最多可由 20 名乘員從甲板開火。",
+        "ab-tw-sh-fort": "防禦工事規則：僅與工事交戰的敵軍仍可被遠程射擊（非手槍命中 -1），且震懾撤退不需擲絕望逃脫。"
       }
     },
     "tau-tidewall-gunrig": {
@@ -881,7 +951,9 @@
         "w-tw-rail": "至高磁軌砲"
       },
       "abilitiesZh": {
-        "ab-tw-gunrig": "載量 11 名步兵；內部有乘員時至高磁軌砲 BS 改善為 4+。"
+        "ab-tw-gunrig": "潮牆掩體與運載：提供掩體增益並運載 11 名鈦步兵（11 版無乘員改善至 BS 4+ 條文）。",
+        "ab-tw-gr-core": "致命殉爆 D3／射擊甲板 11：最多 11 名乘員可從甲板開火。",
+        "ab-tw-gr-fort": "防禦工事規則：僅與工事交戰的敵軍仍可被遠程射擊（非手槍命中 -1）。"
       }
     },
     "tau-tidewall-droneport": {
@@ -890,7 +962,8 @@
         "w-tw-drones": "無人機防衛陣列"
       },
       "abilitiesZh": {
-        "ab-tw-dp": "無人機防衛陣列可同時射擊 20\" 內所有可見敵軍單位。"
+        "ab-tw-dp": "無人機港：每次被選為射擊時，防禦無人機同時向射程內所有合法敵方單位開火（具潮牆掩體與 11 名步兵運載量）。",
+        "ab-tw-dp-core": "致命殉爆 D3／射擊甲板 11：最多 11 名乘員可從甲板開火。"
       }
     },
     "tau-leg-longstrike": {
@@ -967,138 +1040,183 @@
     "tau-leg-crisis": {
       "nameZh": "危機戰鬥服",
       "weaponsZh": {
-        "w-leg-cr-cyc": "三循環離子槍",
-        "w-leg-cr-f": "戰鬥服鐵拳"
+        "w-leg-cr-cyc": "循環離子槍（超載）",
+        "w-leg-cr-f": "戰鬥服鐵拳",
+        "w-leg-cr-burst": "連發砲",
+        "w-leg-cr-cyc-std": "循環離子槍（標準）",
+        "w-leg-cr-fusion": "熱熔槍",
+        "w-leg-cr-missile": "飛彈莢艙",
+        "w-leg-cr-plasma": "電漿步槍",
+        "w-leg-cr-flamer": "鈦族噴火器",
+        "w-leg-cr-afp": "空爆破片發射器"
       },
       "abilitiesZh": {
-        "ab-leg-cr": "突進固定 +6\"（傳奇單位）。"
+        "ab-leg-cr": "渦輪噴射：突進免擲骰，移動距離固定 +6\"。",
+        "ab-leg-cr-sys": "支援系統：護盾產生器 (4++)／戰鬥服支援系統（撤退後可射）／武器支援系統（無視命中修正）。"
       }
     },
     "tau-leg-knarloc-riders": {
       "nameZh": "納洛克騎兵",
       "weaponsZh": {
         "w-leg-knr-r": "克魯特步槍",
-        "w-leg-knr-m": "納洛克利喙"
+        "w-leg-knr-m": "納洛克喙爪",
+        "w-leg-knr-rifle-m": "克魯特步槍（近戰）"
       },
       "abilitiesZh": {
-        "ab-leg-knr": "斥候 7\"（傳奇單位）。"
+        "ab-leg-knr": "雷霆猛撲：完成衝鋒移動後，本回合納洛克喙爪獲得 [長槍]（斥候 7\"、隱匿）。"
       }
     },
     "tau-leg-great-knarloc": {
       "nameZh": "大角拉克",
       "weaponsZh": {
         "w-leg-gk-bolt": "克魯特巨弩",
-        "w-leg-gk-beak": "巨型利喙"
+        "w-leg-gk-beak": "巨型納洛克喙爪",
+        "w-leg-gk-rifle": "克魯特步槍",
+        "w-leg-gk-twin": "雙聯克魯特火砲",
+        "w-leg-gk-rifle-m": "克魯特步槍（近戰）"
       },
       "abilitiesZh": {
-        "ab-leg-gk": "衝鋒撞擊造成致命傷（傳奇單位）。"
+        "ab-leg-gk": "大步奔襲：突進免擲骰，移動距離固定 +6\"（具斥候 7\"）。",
+        "ab-leg-gk-baggage": "輜重背鞍（光環）：選配時，3\" 內友軍克魯特單位的遠程武器獲得 [連擊 1]。"
       }
     },
     "tau-leg-yvahra": {
       "nameZh": "伊瓦拉戰鬥服",
       "weaponsZh": {
-        "w-leg-yv-flamer": "相變電漿噴射器",
-        "w-leg-yv-ion": "離子放電砲",
-        "w-leg-yv-f": "戰鬥服鐵拳"
+        "w-leg-yv-flamer": "相位電漿噴火器",
+        "w-leg-yv-ion": "離子放電砲（超載）",
+        "w-leg-yv-f": "戰鬥服鐵拳",
+        "w-leg-yv-ion-std": "離子放電砲（標準）",
+        "w-leg-yv-flechette": "箭彈莢艙"
       },
       "abilitiesZh": {
-        "ab-leg-yv": "超機動噴火巨型戰鬥服（傳奇單位）。"
+        "ab-leg-yv": "新星爆發：每場一次，移動前發動使本階段移動力變為 18\"。",
+        "ab-leg-yv-dd": "致命殉爆 D6：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D6 點致命傷。",
+        "ab-leg-yv-sys": "雙支援系統：撤退後仍可射擊，且遠程攻擊無視任何命中擲骰修正。"
       }
     },
     "tau-leg-orca": {
       "nameZh": "虎鯨突擊艇",
       "weaponsZh": {
-        "w-leg-orca-burst": "長管連發砲",
-        "w-leg-orca-h": "裝甲車體"
+        "w-leg-orca-burst": "2× 長管連發砲",
+        "w-leg-orca-h": "裝甲車體",
+        "w-leg-orca-missile": "飛彈莢艙"
       },
       "abilitiesZh": {
-        "ab-leg-orca": "重型空降突擊運輸艇，載量 48 名（傳奇單位）。"
+        "ab-leg-orca": "噴射背包空降：對手移動階段結束時，乘載之全員具 [深打] 單位可立即下船（運載 48 步兵＋至多 6 架戰鬥服）。",
+        "ab-leg-orca-core": "致命殉爆 D6+2／盤旋：具盤旋核心能力。"
       }
     },
     "tau-leg-heavy-gun-drones": {
       "nameZh": "重型砲擊無人機",
       "weaponsZh": {
-        "w-leg-hgd": "雙連發砲",
-        "w-leg-hgd-m": "近戰武器"
+        "w-leg-hgd": "連發砲",
+        "w-leg-hgd-m": "近戰武器",
+        "w-leg-hgd-twin": "雙聯連發砲"
       },
       "abilitiesZh": {
-        "ab-leg-hgd": "重型火力支援無人機編隊（傳奇單位）。"
+        "ab-leg-hgd": "無人機護航：每回合一次，對手射擊階段若 6\" 內友軍鈦單位遭射擊，敵軍開火完畢後本隊可對其反擊射擊。",
+        "ab-leg-hgd-ml": "標記光：預設裝備提供 [標記光] 關鍵字（換雙聯連發砲則失去）。"
       }
     },
     "tau-leg-tetras": {
       "nameZh": "泰特拉偵察飛艇",
       "weaponsZh": {
-        "w-leg-tet-r": "雙聯脈衝步槍",
-        "w-leg-tet-h": "裝甲車體"
+        "w-leg-tet-r": "2× 脈衝步槍",
+        "w-leg-tet-h": "近戰武器"
       },
       "abilitiesZh": {
-        "ab-leg-tet": "擔任觀測者時令引導單位命中全重擲（傳奇單位）。"
+        "ab-leg-tet": "高強度標記光：擔任觀測單位時，引導單位攻擊被標定目標可重擲全部命中骰！（具滲透者）",
+        "ab-leg-tet-dd": "致命殉爆 1：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 1 點致命傷。"
       }
     },
     "tau-leg-barracuda": {
       "nameZh": "梭子魚戰機",
       "weaponsZh": {
-        "w-leg-bar-ion": "重型離子砲",
-        "w-leg-bar-h": "裝甲車體"
+        "w-leg-bar-ion": "離子砲（超載）",
+        "w-leg-bar-h": "裝甲車體",
+        "w-leg-bar-swiftburst": "疾擊連發砲",
+        "w-leg-bar-ion-std": "離子砲（標準）",
+        "w-leg-bar-rail": "疾擊磁軌砲",
+        "w-leg-bar-lbbc": "2× 長管連發砲",
+        "w-leg-bar-cib-std": "2× 循環離子槍（標準）",
+        "w-leg-bar-cib-over": "2× 循環離子槍（超載）",
+        "w-leg-bar-missile": "2× 飛彈莢艙",
+        "w-leg-bar-seeker": "4× 尋標飛彈"
       },
       "abilitiesZh": {
-        "ab-leg-bar": "制空戰鬥機（傳奇單位）。"
+        "ab-leg-bar": "敏捷纏鬥機：任何攻擊以本模型為目標時，命中擲骰 -1。",
+        "ab-leg-bar-dd": "致命殉爆 D3：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D3 點致命傷。"
       }
     },
     "tau-leg-remora": {
       "nameZh": "雷莫拉隱形無人機",
       "weaponsZh": {
-        "w-leg-rem-burst": "長管連發砲",
-        "w-leg-rem-h": "裝甲車體"
+        "w-leg-rem-burst": "雙聯長管連發砲",
+        "w-leg-rem-h": "近戰武器",
+        "w-leg-rem-seeker": "2× 鮣魚尋標飛彈"
       },
       "abilitiesZh": {
-        "ab-leg-rem": "隱形偵察飛行無人機（傳奇單位）。"
+        "ab-leg-rem": "空中脫離：對手移動階段若有敵軍於 8\" 內結束移動且我方未交戰，本隊可進行至多 6\" 正常移動（具滲透者、隱匿、標記光）。"
       }
     },
     "tau-leg-rvarna": {
       "nameZh": "爾瓦那戰鬥服",
       "weaponsZh": {
-        "w-leg-rv-pulse": "雙脈衝副彈藥砲",
+        "w-leg-rv-pulse": "2× 脈衝子母彈加農砲",
         "w-leg-rv-f": "戰鬥服鐵拳"
       },
       "abilitiesZh": {
-        "ab-leg-rv": "重裝砲擊型激流衍生戰鬥服（傳奇單位）。"
+        "ab-leg-rv": "新星護盾：每場一次，被遠程瞄準時發動，本階段敵方 S > T 的致傷骰 -1。",
+        "ab-leg-rv-dd": "致命殉爆 D6：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 D6 點致命傷。",
+        "ab-leg-rv-sys": "雙支援系統：撤退後仍可射擊，且遠程攻擊無視任何命中擲骰修正。"
       }
     },
     "tau-leg-tx42": {
       "nameZh": "TX42 比拉魚",
       "weaponsZh": {
-        "w-leg-tx42": "雙聯飛彈莢艙",
-        "w-leg-tx42-h": "裝甲車體"
+        "w-leg-tx42": "2× 飛彈莢艙",
+        "w-leg-tx42-h": "裝甲車體",
+        "w-leg-tx42-plasma": "2× 電漿步槍",
+        "w-leg-tx42-fusion": "2× 熱熔槍",
+        "w-leg-tx42-rail": "2× 磁軌步槍"
       },
       "abilitiesZh": {
-        "ab-leg-tx42": "重武裝型食人魚偵察艇（傳奇單位）。"
+        "ab-leg-tx42": "側翼包抄：從戰略預備隊進場時可直接部署於對手部署區內（具斥候 9\"）。",
+        "ab-leg-tx42-dd": "致命殉爆 1：被摧毀時擲 1D6，6 則 6\" 內所有單位各受 1 點致命傷。"
       }
     },
     "tau-leg-xv9": {
       "nameZh": "XV9 危機戰鬥服",
       "weaponsZh": {
-        "w-leg-xv9": "雙聯連發砲 ×2",
-        "w-leg-xv9-f": "戰鬥服鐵拳"
+        "w-leg-xv9": "雙聯危機連發砲",
+        "w-leg-xv9-f": "戰鬥服鐵拳",
+        "w-leg-xv9-fusion": "熱熔傾瀉砲",
+        "w-leg-xv9-ion": "相位離子槍"
       },
       "abilitiesZh": {
-        "ab-leg-xv9": "敵軍對本單位衝鋒擲骰 -2（傳奇單位）。"
+        "ab-leg-xv9": "光子投射器：射擊命中敵方步兵時使其震撼，至對手下回合結束前移動 -2\"、突進與衝鋒擲骰 -2。"
       }
     },
     "tau-leg-sentry": {
       "nameZh": "無人哨塔砲座",
       "weaponsZh": {
-        "w-leg-sen": "雙聯飛彈莢艙"
+        "w-leg-sen": "雙聯飛彈莢艙",
+        "w-leg-sen-plasma": "雙聯電漿步槍",
+        "w-leg-sen-burst": "雙聯連發砲",
+        "w-leg-sen-fusion": "雙聯熱熔槍"
       },
       "abilitiesZh": {
-        "ab-leg-sen": "自動防衛哨塔（傳奇單位）。"
+        "ab-leg-sen": "哨兵協議：執行「火力警戒」計謀時，未修正 5+ 即命中。",
+        "ab-leg-sen-cover": "強化掩體與防禦工事：遮蔽提供掩體增益並適用標準防禦工事交戰規則。"
       }
     },
     "tau-leg-sensor": {
       "nameZh": "遠程感應塔",
       "weaponsZh": {},
       "abilitiesZh": {
-        "ab-leg-sensor": "提供長程偵察與標記支援（傳奇單位）。"
+        "ab-leg-sensor": "軌道通訊陣列（光環）：6\" 內友軍鈦帝國單位成為計謀目標時擲 1D6，5+ 回覆 1 CP。",
+        "ab-leg-sensor-cover": "強化掩體與防禦工事：遮蔽提供掩體增益並適用標準防禦工事交戰規則。"
       }
     }
   }
