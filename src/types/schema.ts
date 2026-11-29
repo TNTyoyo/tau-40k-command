@@ -390,6 +390,8 @@ export interface ActiveBattleState {
   oppCp: number;
   myPaintedBonus: boolean;
   oppPaintedBonus: boolean;
+  secondaryMode?: 'tactical' | 'fixed';
+  extraCpEarnedRounds?: number[];
   activeSecondaries: string[];
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];

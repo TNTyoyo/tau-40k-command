@@ -15,8 +15,8 @@ export function createBattleFromRoster(
   roster: ArmyRoster,
   faction: FactionBaselineData,
   opponentFaction = '星際戰士 (Space Marines)',
-  missionPack = CORE_RULES.missionPacks[0],
-  forceDisposition = '標準均衡態勢',
+  missionPack = '標準對戰規則',
+  forceDisposition = '標準規則',
   goingFirst = true
 ): ActiveBattleState {
   const summary = evaluateRoster(roster, faction);
@@ -76,6 +76,8 @@ export function createBattleFromRoster(
     oppCp: 0,
     myPaintedBonus: false,
     oppPaintedBonus: false,
+    secondaryMode: 'tactical',
+    extraCpEarnedRounds: [],
     activeSecondaries: [],
     roundScores: [1, 2, 3, 4, 5].map((round) => ({
       round,
@@ -94,7 +96,7 @@ export function createBattleFromRoster(
         round: 1,
         turn: goingFirst ? 'mine' : 'opponent',
         phase: 'command',
-        message: `建立對戰：${roster.name} vs ${opponentFaction}（${missionPack}）`,
+        message: `建立對戰：${roster.name} vs ${opponentFaction}`,
       },
     ],
     analytics: {
@@ -272,18 +274,33 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
   };
 }
 
-export function calculateScoreTotals(battle: ActiveBattleState): {
+export interface ScoreTotalsResult {
   myPrimary: number;
   mySecondary: number;
   myTotal: number;
   oppPrimary: number;
   oppSecondary: number;
   oppTotal: number;
-} {
-  const myPrimary = Math.min(50, battle.roundScores.reduce((s, r) => s + r.myPrimary, 0));
-  const mySecondary = Math.min(40, battle.roundScores.reduce((s, r) => s + r.mySecondary, 0));
-  const oppPrimary = Math.min(50, battle.roundScores.reduce((s, r) => s + r.oppPrimary, 0));
-  const oppSecondary = Math.min(40, battle.roundScores.reduce((s, r) => s + r.oppSecondary, 0));
+  myPrimaryRaw: number;
+  mySecondaryRaw: number;
+  oppPrimaryRaw: number;
+  oppSecondaryRaw: number;
+  myPrimaryOverflow: boolean;
+  mySecondaryOverflow: boolean;
+  oppPrimaryOverflow: boolean;
+  oppSecondaryOverflow: boolean;
+}
+
+export function calculateScoreTotals(battle: ActiveBattleState): ScoreTotalsResult {
+  const myPrimaryRaw = battle.roundScores.reduce((s, r) => s + r.myPrimary, 0);
+  const mySecondaryRaw = battle.roundScores.reduce((s, r) => s + r.mySecondary, 0);
+  const oppPrimaryRaw = battle.roundScores.reduce((s, r) => s + r.oppPrimary, 0);
+  const oppSecondaryRaw = battle.roundScores.reduce((s, r) => s + r.oppSecondary, 0);
+
+  const myPrimary = Math.min(50, myPrimaryRaw);
+  const mySecondary = Math.min(40, mySecondaryRaw);
+  const oppPrimary = Math.min(50, oppPrimaryRaw);
+  const oppSecondary = Math.min(40, oppSecondaryRaw);
 
   return {
     myPrimary,
@@ -292,5 +309,31 @@ export function calculateScoreTotals(battle: ActiveBattleState): {
     oppPrimary,
     oppSecondary,
     oppTotal: oppPrimary + oppSecondary + (battle.oppPaintedBonus ? 10 : 0),
+    myPrimaryRaw,
+    mySecondaryRaw,
+    oppPrimaryRaw,
+    oppSecondaryRaw,
+    myPrimaryOverflow: myPrimaryRaw > 50,
+    mySecondaryOverflow: mySecondaryRaw > 40,
+    oppPrimaryOverflow: oppPrimaryRaw > 50,
+    oppSecondaryOverflow: oppSecondaryRaw > 40,
   };
+}
+
+/**
+ * Detects surviving on-board melee-specialist units (e.g., Commander Farsight, Kroot, or high-AP/high-strength melee profiles).
+ */
+export function getMeleeSpecialistUnits(
+  battle: ActiveBattleState,
+  faction: FactionBaselineData
+): LiveUnitState[] {
+  const unitMap = new Map(faction.units.map((u) => [u.id, u]));
+  return battle.liveUnits.filter((lu) => {
+    if (lu.deploymentStatus !== 'board' || lu.embarkedInInstanceId) return false;
+    if (lu.unitId === 'tau-farsight') return true;
+    const ds = unitMap.get(lu.unitId);
+    if (!ds) return false;
+    if (ds.keywords.some((k) => k.toUpperCase() === 'KROOT')) return true;
+    return ds.meleeWeapons.some((w) => w.ap <= -2 || w.strength >= 7);
+  });
 }

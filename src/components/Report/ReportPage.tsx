@@ -45,7 +45,7 @@ function renderBattleReportPng(record: MatchReportRecord): void {
   ctx.fillStyle = '#94A3B8';
   ctx.font = '24px "Noto Sans TC", sans-serif';
   ctx.fillText(
-    `${record.missionPack} · ${new Date(record.finishedAt).toLocaleDateString('zh-TW')}`,
+    `對戰紀錄 · ${new Date(record.finishedAt).toLocaleDateString('zh-TW')}`,
     80,
     220
   );
@@ -136,7 +136,7 @@ function renderBattleReportPng(record: MatchReportRecord): void {
   ctx.fillStyle = '#F1F5F9';
   ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
   ctx.fillText(
-    `倖存部隊：${record.survivingUnitCount} / ${record.totalUnitCount} 單位 · 態勢：${record.forceDisposition}`,
+    `倖存部隊：${record.survivingUnitCount} / ${record.totalUnitCount} 單位`,
     80,
     890
   );
@@ -165,6 +165,20 @@ export const ReportPage: React.FC = () => {
     () => (activeRecord ? generatePostMatchDebrief(activeRecord) : []),
     [activeRecord]
   );
+
+  const overflowWarnings = useMemo(() => {
+    if (!activeRecord) return [];
+    const myPrimRaw = activeRecord.roundScores.reduce((s, r) => s + r.myPrimary, 0);
+    const mySecRaw = activeRecord.roundScores.reduce((s, r) => s + r.mySecondary, 0);
+    const oppPrimRaw = activeRecord.roundScores.reduce((s, r) => s + r.oppPrimary, 0);
+    const oppSecRaw = activeRecord.roundScores.reduce((s, r) => s + r.oppSecondary, 0);
+    const notes: string[] = [];
+    if (myPrimRaw > 50) notes.push(`我方主要原合計 ${myPrimRaw}（已達上限 50，溢位不計）`);
+    if (mySecRaw > 40) notes.push(`我方次要原合計 ${mySecRaw}（已達上限 40，溢位不計）`);
+    if (oppPrimRaw > 50) notes.push(`對手主要原合計 ${oppPrimRaw}（已達上限 50，溢位不計）`);
+    if (oppSecRaw > 40) notes.push(`對手次要原合計 ${oppSecRaw}（已達上限 40，溢位不計）`);
+    return notes;
+  }, [activeRecord]);
 
   return (
     <div className="space-y-4">
@@ -239,7 +253,8 @@ export const ReportPage: React.FC = () => {
                   </span>
                   <h3 className="text-lg font-black mt-1">{activeRecord.rosterName}</h3>
                   <div className="text-xs text-[var(--text-muted)]">
-                    vs {activeRecord.opponentFaction} · {activeRecord.missionPack}
+                    vs {activeRecord.opponentFaction} ·{' '}
+                    {new Date(activeRecord.finishedAt).toLocaleDateString('zh-TW')}
                   </div>
                 </div>
                 <button
@@ -250,6 +265,17 @@ export const ReportPage: React.FC = () => {
                   <Download className="w-4 h-4" /> 下載繁中 PNG 戰報圖
                 </button>
               </div>
+
+              {overflowWarnings.length > 0 && (
+                <div className="rounded-xl border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-3 py-2 text-xs text-[var(--status-warn-text)] font-bold space-y-0.5">
+                  {overflowWarnings.map((note) => (
+                    <div key={note} className="flex items-center gap-1.5">
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                      <span>{note}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="tac-inset p-3">

@@ -1,26 +1,32 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Calculator,
   CheckCircle2,
+  CheckSquare,
   ChevronDown,
   ChevronUp,
   Crosshair,
-  Eye,
   Flame,
-  GraduationCap,
   Lock,
   Minus,
   Play,
   Plus,
   Rocket,
   RotateCcw,
+  Shield,
   ShieldAlert,
   Sparkles,
+  Square,
+  Swords,
   Trophy,
+  Truck,
   Unlock,
+  X,
 } from 'lucide-react';
 import {
+  calculateScoreTotals,
+  getMeleeSpecialistUnits,
   getRelevantStratagems,
   isBelowHalfStrength,
   isDamagedVehicle,
@@ -44,8 +50,6 @@ export const BattleHudPage: React.FC = () => {
   const {
     battle,
     roster,
-    noviceMode,
-    setNoviceMode,
     battleUndoStack,
     touchLocked,
     setTouchLocked,
@@ -56,6 +60,7 @@ export const BattleHudPage: React.FC = () => {
     castStratagem,
     adjustUnitWounds,
     updateLiveUnit,
+    disembarkUnit,
     toggleOncePerBattle,
     toggleGuidedUnit,
     archiveCurrentBattle,
@@ -66,10 +71,19 @@ export const BattleHudPage: React.FC = () => {
 
   const [selectedStratTargetId, setSelectedStratTargetId] = useState('');
   const [toast, setToast] = useState<string | null>(null);
-  const [noviceShowUnits, setNoviceShowUnits] = useState(false);
-  const [noviceShowStrats, setNoviceShowStrats] = useState(false);
-  const [noviceShowLogs, setNoviceShowLogs] = useState(false);
+  const [showFullUnits, setShowFullUnits] = useState(false);
+  const [showAllStrats, setShowAllStrats] = useState(false);
+  const [showLogs, setShowLogs] = useState(false);
+  const [showChargeRules, setShowChargeRules] = useState(false);
+  const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
+  const [confirmEndOpen, setConfirmEndOpen] = useState(false);
+
+  // Reset phase mini-checklist whenever round, turn, or phase changes
+  useEffect(() => {
+    setCheckedSteps({});
+    setShowChargeRules(false);
+  }, [battle?.round, battle?.activeTurn, battle?.phase]);
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -86,20 +100,20 @@ export const BattleHudPage: React.FC = () => {
       <div className="tac-card tac-card-accent p-8 text-center space-y-4">
         <div className="text-lg font-black text-[var(--accent-gold)]">尚未啟動實戰對戰</div>
         <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto">
-          從目前軍表「{roster.name}」啟動引導式開局部署精靈，或選擇快速模式直接進入五階段實戰儀表板。
+          從目前軍表「{roster.name}」進入精簡開局設定，或直接快速開打進入五階段實戰儀表板。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={startNewBattleWizard}
-            className="touch-btn px-5 py-2.5 rounded bg-[var(--accent-gold)] text-black font-black text-sm cursor-pointer"
+            className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm cursor-pointer"
           >
-            開啟開局部署精靈
+            開局快速設定
           </button>
           <button
             type="button"
             onClick={startQuickBattle}
-            className="touch-btn px-5 py-2.5 rounded border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold text-sm cursor-pointer"
+            className="touch-btn px-5 py-2.5 rounded-xl border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold text-sm cursor-pointer"
           >
             快速直接開打
           </button>
@@ -116,21 +130,18 @@ export const BattleHudPage: React.FC = () => {
   const rosterUnitMap = new Map(roster.units.map((ru) => [ru.instanceId, ru]));
   const phaseDef = CORE_RULES.phases.find((p) => p.id === battle.phase) ?? CORE_RULES.phases[0];
   const relevantStrats = getRelevantStratagems(battle, faction);
+  const totals = calculateScoreTotals(battle);
+
+  const isOpponentTurn = battle.activeTurn === 'opponent';
 
   const unitsInReserves = battle.liveUnits.filter(
     (u) => u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
   );
   const belowHalfUnits = battle.liveUnits.filter((u) => isBelowHalfStrength(u));
-  const hiddenUnitsOnBoard = battle.liveUnits.filter(
-    (u) =>
-      u.deploymentStatus === 'board' &&
-      (u.unitId === 'tau-stealth' ||
-        u.unitId === 'tau-pathfinders' ||
-        u.unitId === 'tau-ghostkeel' ||
-        u.unitId === 'tau-shadowsun' ||
-        u.unitId === 'tau-firesight')
+  const embarkedUnits = battle.liveUnits.filter(
+    (u) => u.deploymentStatus === 'board' && Boolean(u.embarkedInInstanceId)
   );
-  const hasAdvAcq = battle.selectedDetachmentIds.includes('tau-advanced-acquisition');
+  const meleeSpecialists = getMeleeSpecialistUnits(battle, faction);
 
   // Merge attached Leaders onto Bodyguard live cards
   const attachedByBodyguard = new Map<string, typeof battle.liveUnits>();
@@ -142,6 +153,31 @@ export const BattleHudPage: React.FC = () => {
     }
   }
   const topLevelUnits = battle.liveUnits.filter((u) => !u.attachedToInstanceId);
+  const activeBoardUnits = topLevelUnits.filter(
+    (u) => u.deploymentStatus === 'board' && !u.embarkedInInstanceId
+  );
+
+  // Collect active defensive / damage-reduction reminders for Opponent Turn
+  const activeDefenseReminders: { unitName: string; note: string }[] = [];
+  for (const lu of activeBoardUnits) {
+    const ds = unitMap.get(lu.unitId);
+    const ru = rosterUnitMap.get(lu.instanceId);
+    const synth = ds && ru ? resolveUnitLoadout(ds, ru) : null;
+    if (synth?.defenseBadges.length) {
+      for (const b of synth.defenseBadges) {
+        activeDefenseReminders.push({ unitName: lu.nameZh, note: b });
+      }
+    }
+    if (ds?.keywords.includes('STEALTH')) {
+      activeDefenseReminders.push({ unitName: lu.nameZh, note: '匿蹤 [STEALTH]：敵方遠程命中 -1' });
+    }
+    if (lu.unitId === 'tau-ghostkeel') {
+      activeDefenseReminders.push({
+        unitName: lu.nameZh,
+        note: '孤狼 12"＋每場 2 次將單發傷害歸零（匿蹤無人機）',
+      });
+    }
+  }
 
   const observerIds = new Set(battle.ftgg.spottedTargets.map((s) => s.observerInstanceId));
   const anyMarkerlightSpot = battle.ftgg.spottedTargets.some((s) => s.hasMarkerlight);
@@ -156,114 +192,76 @@ export const BattleHudPage: React.FC = () => {
     fn();
   };
 
-  // Single focused Coach instruction per phase & turn (for Novice Mode)
-  const getCoachSingleAction = (): {
-    stepTitle: string;
-    detailZh: string;
-    bigButtonLabel: string;
-    onPrimaryClick: () => void;
-  } => {
-    if (battle.activeTurn === 'opponent') {
-      if (battle.phase === 'command') {
-        return {
-          stepTitle: '對手指揮階段：先幫雙方各領 +1 核心 CP',
-          detailZh: '第 11 版規則在雙方指揮階段都能各拿 1 點核心 CP。點下方按鈕幫我方 +1 CP 並前進至對手移動階段！',
-          bigButtonLabel: '領取我方 +1 CP → 進入對手移動階段',
-          onPrimaryClick: () => {
-            adjustCp('mine', 1, '對手指揮階段 +1 核心 CP');
-            adjustCp('opponent', 1, '對手 +1 CP');
-            advancePhase();
-          },
-        };
-      }
-      if (battle.phase === 'movement') {
-        return {
-          stepTitle: '對手移動階段：留意「火力警戒」與「快速介入」',
-          detailZh: '敵人走進 24" 內時可開 1 CP 火力警戒（噴火器自動命中！）；對手移動結束時可對預備隊用 1 CP 快速介入。',
-          bigButtonLabel: '對手移動完成 → 進入對手射擊階段',
-          onPrimaryClick: () => advancePhase(),
-        };
-      }
-      if (battle.phase === 'shooting') {
-        return {
-          stepTitle: '對手射擊階段：記得 11 版掩體 (-1 BS) 與 15" 隱藏！',
-          detailZh: '敵人打我方掩體內單位 BS 惡化 1；未開火步兵在地形內敵人要進到 15" 內才看得到！被打扣血可點開下方部隊活卡。',
-          bigButtonLabel: '對手射擊完成 → 進入對手衝鋒階段',
-          onPrimaryClick: () => advancePhase(),
-        };
-      }
-      if (battle.phase === 'charge') {
-        return {
-          stepTitle: '對手衝鋒階段：先看對手擲 2D6 距離，再決定是否反制',
-          detailZh: '11 版先擲 2D6 再選目標！若敵方衝進 24" 可開火力警戒，或用考雍「光子手雷」讓敵衝鋒 -2。',
-          bigButtonLabel: '對手衝鋒完成 → 進入近戰階段',
-          onPrimaryClick: () => advancePhase(),
-        };
-      }
-      return {
-        stepTitle: '對手近戰階段：全部聚攏 (Pile In) → 交替搏鬥 → 重整',
-        detailZh: '近戰結算完畢後，按下按鈕即切換回我方回合！',
-        bigButtonLabel: '結束對手回合 → 切換回我方回合',
-        onPrimaryClick: () => advancePhase(),
-      };
-    }
+  const toggleStep = (stepKey: string) =>
+    setCheckedSteps((prev) => ({ ...prev, [stepKey]: !prev[stepKey] }));
 
-    // My Turn
-    if (battle.phase === 'command') {
-      return {
-        stepTitle: '指揮階段：現在先領 +1 CP，並檢查低於半數單位',
-        detailZh:
-          belowHalfUnits.length > 0
-            ? `注意！目前有 ${belowHalfUnits.length} 支單位低於半數（${belowHalfUnits.map((u) => u.nameZh).join('、')}），記得擲 2D6 檢定戰鬥震懾（11 版震懾不會自動解除）。`
-            : '目前沒有低於半數單位需要測震懾！直接點下方大按鈕領取 +1 核心 CP 並進入移動階段。',
-        bigButtonLabel: '領取 +1 核心 CP → 進入移動階段',
-        onPrimaryClick: () => {
-          adjustCp('mine', 1, '我方指揮階段 +1 核心 CP');
-          adjustCp('opponent', 1, '對手 +1 核心 CP');
-          advancePhase();
-        },
-      };
-    }
-    if (battle.phase === 'movement') {
-      return {
-        stepTitle:
-          battle.round >= 2 && unitsInReserves.length > 0
-            ? `移動階段：記得讓預備隊 (${unitsInReserves.length} 隊) 增援降落！`
-            : '移動階段：移動部隊、搶佔掩體與下車突擊',
-        detailZh:
-          '記得魔鬼魚突進後攻堅小隊依然可以下車！若想保住探路者／隱形戰鬥服的 15" 隱藏（Hidden），移動時留在地形內並先別開火。',
-        bigButtonLabel: '全部移動完成 → 進入射擊階段 (開啟 FTGG)',
-        onPrimaryClick: () => advancePhase(),
-      };
-    }
-    if (battle.phase === 'shooting') {
-      return {
-        stepTitle: '射擊階段：先用下方 FTGG 標記敵人，再輪流引導開火！',
-        detailZh:
-          battle.ftgg.spottedTargets.length === 0
-            ? '第一步：在下方青色 FTGG 面板選 1 支帶 MARKERLIGHT 的觀測單位標記敵人，就能讓其他單位 BS 改善 1 並無視掩體！'
-            : `已標記 ${battle.ftgg.spottedTargets.length} 個目標！展開下方部隊活卡點「對標記目標開火 (Guided)」即可看到改善後的 BS。`,
-        bigButtonLabel: '全部射擊結束 → 進入衝鋒階段',
-        onPrimaryClick: () => advancePhase(),
-      };
-    }
-    if (battle.phase === 'charge') {
-      return {
-        stepTitle: '衝鋒階段：鈦帝國通常跳過（克魯特／遠見除外）',
-        detailZh: '若要衝鋒，11 版是先擲 2D6 距離再選定可達 2" 接戰範圍的目標。若不衝鋒直接按大按鈕進近戰！',
-        bigButtonLabel: '衝鋒階段完成 → 進入近戰階段',
-        onPrimaryClick: () => advancePhase(),
-      };
-    }
-    return {
-      stepTitle: '近戰階段與回合結束：結算搏鬥並記錄次要任務分數',
-      detailZh: '全部合格單位先聚攏 (Pile In) → 交替搏鬥 → 重整 3"。完成後按下方按鈕交棒給對手！',
-      bigButtonLabel: '結束我方回合 → 切換至對手回合',
-      onPrimaryClick: () => advancePhase(),
-    };
+  // Cycle unit movement chip: idle -> moved -> action -> idle
+  const cycleMovementChip = (lu: (typeof activeBoardUnits)[number]) => {
+    guardTouch(() => {
+      if (!lu.hasMoved && !lu.hasPerformedAction) {
+        updateLiveUnit(lu.instanceId, { hasMoved: true, hasPerformedAction: false });
+      } else if (lu.hasMoved && !lu.hasPerformedAction) {
+        updateLiveUnit(lu.instanceId, { hasMoved: true, hasPerformedAction: true });
+      } else {
+        updateLiveUnit(lu.instanceId, { hasMoved: false, hasPerformedAction: false });
+      }
+    });
   };
 
-  const coachAction = getCoachSingleAction();
+  const movedDoneCount = activeBoardUnits.filter((u) => u.hasMoved || u.hasPerformedAction).length;
+  const shotDoneCount = activeBoardUnits.filter((u) => u.hasShot).length;
+
+  const nextPhaseButtonLabel = (() => {
+    if (isOpponentTurn) {
+      if (battle.phase === 'command') return '對手指揮完成 → 進入對手移動階段';
+      if (battle.phase === 'movement') return '對手移動完成 → 進入對手射擊階段';
+      if (battle.phase === 'shooting') return '對手射擊完成 → 進入對手衝鋒階段';
+      if (battle.phase === 'charge') return '對手衝鋒完成 → 進入對手近戰階段';
+      return '結束對手回合 → 切換回我方回合';
+    }
+    if (battle.phase === 'command') return '指揮完成 → 進入移動階段';
+    if (battle.phase === 'movement') return '移動完成 → 進入射擊階段（開啟 FTGG）';
+    if (battle.phase === 'shooting') return '射擊完成 → 進入衝鋒階段';
+    if (battle.phase === 'charge') {
+      return meleeSpecialists.length === 0
+        ? '鈦帝國通常跳過 → 進入近戰階段'
+        : '衝鋒完成 → 進入近戰階段';
+    }
+    return '結束我方回合 → 切換至對手回合';
+  })();
+
+  const renderCheckStep = (key: string, num: number, text: string, actionNode?: React.ReactNode) => {
+    const done = Boolean(checkedSteps[key]);
+    return (
+      <div
+        key={key}
+        className={`rounded-xl border px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs transition ${
+          done
+            ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)]'
+            : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => toggleStep(key)}
+          className="flex items-center gap-2 text-left flex-1 min-w-0 cursor-pointer"
+        >
+          {done ? (
+            <CheckSquare className="w-4 h-4 text-[var(--status-ok-text)] shrink-0" />
+          ) : (
+            <Square className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+          )}
+          <span className="w-5 h-5 rounded-full bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-mono-hud font-black text-[11px] flex items-center justify-center shrink-0">
+            {num}
+          </span>
+          <span className={`font-bold leading-snug ${done ? 'line-through opacity-75' : ''}`}>
+            {text}
+          </span>
+        </button>
+        {actionNode && <div className="shrink-0">{actionNode}</div>}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -273,56 +271,75 @@ export const BattleHudPage: React.FC = () => {
         </div>
       )}
 
-      {/* Top Sticky Round / Turn / Mode / 5-Phase Control Bar */}
-      <section className="tac-card tac-card-accent p-3.5 space-y-3">
+      {/* Top Sticky Round / Turn / Bidirectional CP / 5-Phase Ribbon */}
+      <section
+        className={`tac-card p-3.5 space-y-3 transition-colors ${
+          isOpponentTurn
+            ? 'border-orange-500/80 ring-1 ring-orange-500/35 bg-orange-500/[0.04]'
+            : 'tac-card-accent'
+        }`}
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-1 rounded bg-[var(--accent-gold)] text-black font-mono-hud font-black text-xs">
-              第 {battle.round} / 5 回合
+            <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-gold)] text-black font-mono-hud font-black text-xs">
+              R{battle.round}/5
             </span>
             <span
-              className={`px-2.5 py-1 rounded border font-black text-xs ${
-                battle.activeTurn === 'mine'
-                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                  : 'border-red-500 bg-red-500/15 text-red-400'
+              className={`px-2.5 py-1 rounded-lg border font-black text-xs inline-flex items-center gap-1 ${
+                isOpponentTurn
+                  ? 'border-orange-500 bg-orange-500/20 text-orange-400'
+                  : 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
               }`}
             >
-              {battle.activeTurn === 'mine' ? '▶ 我方回合' : '⚠ 對手回合（反制模式）'}
+              {isOpponentTurn ? (
+                <>
+                  <Shield className="w-3.5 h-3.5" /> 對手回合（防禦反應模式）
+                </>
+              ) : (
+                '▶ 我方回合'
+              )}
             </span>
-            <span className="font-mono-hud text-sm font-black text-[var(--accent-gold)]">
-              我方 CP：{battle.myCp}
-            </span>
+
+            {/* Compact Bidirectional My CP + Opponent CP */}
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud">
+              <span className="text-[var(--text-muted)]">我方 CP</span>
+              <button
+                type="button"
+                aria-label="我方 CP 減 1"
+                disabled={battle.myCp <= 0}
+                onClick={() => guardTouch(() => adjustCp('mine', -1, 'HUD 手動 -1 CP'))}
+                className="w-6 h-6 rounded border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
+              >
+                <Minus className="w-3 h-3" />
+              </button>
+              <span className="font-black text-[var(--accent-gold)] px-1">{battle.myCp}</span>
+              <button
+                type="button"
+                aria-label="我方 CP 加 1"
+                onClick={() => guardTouch(() => adjustCp('mine', 1, 'HUD 手動 +1 CP'))}
+                className="w-6 h-6 rounded border border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer"
+              >
+                <Plus className="w-3 h-3" />
+              </button>
+            </div>
+
             <span className="font-mono-hud text-xs text-[var(--text-muted)]">
               對手 CP：{battle.oppCp}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {/* Novice Coach Mode Toggle */}
-            <button
-              type="button"
-              onClick={() => setNoviceMode(!noviceMode)}
-              className={`touch-btn px-3 py-1.5 rounded border text-xs font-black inline-flex items-center gap-1.5 cursor-pointer ${
-                noviceMode
-                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black'
-                  : 'border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-              }`}
-            >
-              <GraduationCap className="w-4 h-4" />
-              {noviceMode ? '新手教練模式：開' : '切換新手模式'}
-            </button>
-
             <button
               type="button"
               onClick={() => setTouchLocked(!touchLocked)}
               aria-label={touchLocked ? '解除防誤觸鎖定' : '開啟防誤觸鎖定'}
-              className={`touch-btn px-3 py-1.5 rounded border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
+              className={`touch-btn px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
                 touchLocked
                   ? 'border-red-500 bg-red-500/15 text-red-400'
                   : 'border-[var(--border-main)] text-[var(--text-muted)]'
               }`}
             >
-              {touchLocked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
+              {touchLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
               {touchLocked ? '已鎖定' : '防誤觸'}
             </button>
 
@@ -334,35 +351,22 @@ export const BattleHudPage: React.FC = () => {
                 notify('已復原上一步操作');
               }}
               aria-label="復原上一步操作"
-              className="touch-btn px-3 py-1.5 rounded border border-[var(--border-main)] text-xs font-bold inline-flex items-center gap-1 disabled:opacity-35 hover:border-[var(--accent-cyan)] cursor-pointer"
+              className="touch-btn px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] text-xs font-bold inline-flex items-center gap-1 disabled:opacity-35 hover:border-[var(--accent-cyan)] cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" /> 復原 ({battleUndoStack.length})
+              <RotateCcw className="w-3.5 h-3.5" /> 復原 ({battleUndoStack.length})
             </button>
-
-            {!noviceMode && (
-              <button
-                type="button"
-                onClick={() => guardTouch(() => advancePhase())}
-                className="touch-btn px-3.5 py-1.5 rounded bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1 hover:brightness-110 cursor-pointer"
-              >
-                <Play className="w-4 h-4" /> 下一階段
-              </button>
-            )}
 
             <button
               type="button"
-              onClick={() => {
-                archiveCurrentBattle();
-                notify('已封存戰報並切換至戰報頁面！');
-              }}
-              className="touch-btn px-3 py-1.5 rounded border border-emerald-500/60 bg-emerald-500/15 text-emerald-400 font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
+              onClick={() => setConfirmEndOpen(true)}
+              className="touch-btn px-3 py-1.5 rounded-xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
             >
-              <Trophy className="w-4 h-4" /> 結算戰報
+              <Trophy className="w-3.5 h-3.5" /> 結算戰報
             </button>
           </div>
         </div>
 
-        {/* 5-Phase Ribbon (>= 44px touch height) */}
+        {/* 5-Phase Ribbon */}
         <div className="grid grid-cols-5 gap-1.5">
           {PHASE_ORDER.map((pid) => {
             const p = CORE_RULES.phases.find((x) => x.id === pid)!;
@@ -372,9 +376,11 @@ export const BattleHudPage: React.FC = () => {
                 key={pid}
                 type="button"
                 onClick={() => guardTouch(() => setPhaseDirect(pid))}
-                className={`min-h-[44px] py-2 px-1 rounded border text-center transition cursor-pointer ${
+                className={`min-h-[42px] py-2 px-1 rounded-xl border text-center transition cursor-pointer ${
                   active
-                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black'
+                    ? isOpponentTurn
+                      ? 'border-orange-500 bg-orange-500/20 text-orange-400 font-black'
+                      : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black'
                     : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
                 }`}
               >
@@ -383,666 +389,1075 @@ export const BattleHudPage: React.FC = () => {
             );
           })}
         </div>
+      </section>
 
-        {/* NOVICE COACH MODE: "Do this 1 thing right now" Hero Card */}
-        {noviceMode ? (
-          <div className="rounded-lg border-2 border-[var(--accent-gold)] bg-[var(--bg-inset)] p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono-hud text-[var(--accent-cyan)]">
-              <GraduationCap className="w-4 h-4" />
-              <span>新手教練引導 // 現在只要做這 1 件事</span>
+      {/* =====================================================================
+          OPPONENT TURN: DEDICATED DEFENSIVE REACTION PANEL
+         ===================================================================== */}
+      {isOpponentTurn ? (
+        <section
+          aria-label="對手回合防禦反應面板"
+          className="tac-card border-2 border-orange-500/75 p-4 space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-orange-500/30 pb-3">
+            <div>
+              <div className="text-xs font-mono-hud font-bold text-orange-400">
+                對手回合 · 防禦反應模式（{phaseDef.nameZh}）
+              </div>
+              <h2 className="text-base sm:text-lg font-black mt-0.5">
+                專注幫我方扣血、發動反制計謀與確認減傷能力
+              </h2>
             </div>
-            <div className="text-lg font-black text-[var(--accent-gold)] leading-snug">
-              {coachAction.stepTitle}
-            </div>
-            <p className="text-sm leading-relaxed">{coachAction.detailZh}</p>
+            {battle.phase === 'command' && (
+              <button
+                type="button"
+                onClick={() =>
+                  guardTouch(() => {
+                    adjustCp('mine', 1, '對手指揮階段 +1 核心 CP');
+                    adjustCp('opponent', 1, '對手 +1 CP');
+                    notify('已為雙方各領取 +1 核心 CP');
+                  })
+                }
+                className="touch-btn px-3.5 py-2 rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs cursor-pointer"
+              >
+                雙方各領 +1 核心 CP
+              </button>
+            )}
+          </div>
 
-            {/* Movement Round 2/3 Reserves Quick Landing inside Novice Card */}
-            {battle.phase === 'movement' &&
-              battle.activeTurn === 'mine' &&
-              battle.round >= 2 &&
-              unitsInReserves.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {unitsInReserves.map((ru) => (
+          {/* 1. Defensive & Damage Reduction Reminders */}
+          <div className="rounded-xl border border-orange-500/35 bg-orange-500/10 p-3 space-y-1.5 text-xs">
+            <div className="font-black text-orange-400 flex items-center gap-1.5">
+              <Shield className="w-4 h-4 shrink-0" /> 我方防禦與減傷提醒
+            </div>
+            <ul className="space-y-1 text-[var(--text-main)]">
+              <li>• <b>11 版掩體增益</b>：躲在地形內時，敵方遠程命中技巧 <b>BS 惡化 1</b>（不是加護甲）。</li>
+              <li>• <b>15&quot; 隱藏偵測</b>：步兵待在地形且未開火時，敵軍須拉近至 15&quot; 內才能看見。</li>
+              {activeDefenseReminders.map((rem, idx) => (
+                <li key={`${rem.unitName}-${idx}`}>
+                  • <b>{rem.unitName}</b>：{rem.note}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* 2. Quick Wound Stepper Rows for Surviving Friendly Units */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-black text-[var(--accent-gold)]">快速幫我方單位扣血</span>
+              <span className="text-[var(--text-muted)] font-mono-hud">
+                存活 {activeBoardUnits.length} 隊
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {activeBoardUnits.map((lu) => {
+                const belowHalf = isBelowHalfStrength(lu);
+                return (
+                  <div
+                    key={lu.instanceId}
+                    className={`tac-inset p-2.5 flex items-center justify-between gap-2 text-xs ${
+                      belowHalf ? 'border-red-500/70' : ''
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold truncate">{lu.nameZh}</div>
+                      <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
+                        {lu.currentModels}/{lu.maxModels} 模 · W {lu.currentModelWounds}/{lu.woundsPerModel}
+                        {belowHalf && <span className="ml-1 text-red-400 font-bold">半血</span>}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        aria-label={`扣除 ${lu.nameZh} 2 血`}
+                        onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -2))}
+                        className="min-h-[36px] px-2 rounded-lg border border-red-500/50 bg-red-500/15 text-red-400 font-mono-hud font-black cursor-pointer"
+                      >
+                        -2
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`扣除 ${lu.nameZh} 1 血`}
+                        onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -1))}
+                        className="min-h-[36px] px-2.5 rounded-lg border border-red-500/60 bg-red-500/20 text-red-400 font-mono-hud font-black cursor-pointer"
+                      >
+                        -1
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`回復 ${lu.nameZh} 1 血`}
+                        onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, 1))}
+                        className="min-h-[36px] px-2 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] font-mono-hud font-bold cursor-pointer"
+                      >
+                        +1
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 3. Counter-Play Reaction Stratagems */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-black text-orange-400 inline-flex items-center gap-1.5">
+                <Flame className="w-4 h-4" /> 本階段可用反應計謀 ({relevantStrats.length})
+              </span>
+              <span className="font-mono-hud text-[var(--text-muted)]">
+                我方可用 {battle.myCp} CP
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {relevantStrats.slice(0, 4).map((st) => (
+                <div
+                  key={st.id}
+                  className="tac-inset p-3 space-y-1.5 text-xs border-orange-500/35"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-black text-[var(--accent-gold)]">
+                      {st.nameZh ?? st.nameEn}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-black font-mono-hud font-black">
+                      {st.cp} CP
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] leading-snug">
+                    {st.effectZh ?? st.effectEn}
+                  </div>
+                  <button
+                    type="button"
+                    disabled={battle.myCp < st.cp}
+                    onClick={() =>
+                      guardTouch(() => {
+                        const res = castStratagem(st, selectedStratTargetId || undefined);
+                        if (!res.ok) notify(res.error ?? '發動失敗');
+                        else notify(`已發動反應計謀「${st.nameZh ?? st.nameEn}」(-${st.cp} CP)`);
+                      })
+                    }
+                    className="w-full min-h-[38px] py-1.5 rounded-lg border border-orange-500/60 bg-orange-500/15 text-orange-400 font-black text-xs disabled:opacity-40 cursor-pointer"
+                  >
+                    發動反應計謀 (-{st.cp} CP)
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => guardTouch(() => advancePhase())}
+            className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-orange-500 text-black font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
+          >
+            <Play className="w-4 h-4" /> {nextPhaseButtonLabel}
+          </button>
+        </section>
+      ) : (
+        /* ===================================================================
+           MY TURN: UNIFIED 1-2-3 PLAIN CHECKLIST + UNIT CHIPS PER PHASE
+           =================================================================== */
+        <section className="tac-card tac-card-accent p-4 space-y-3.5">
+          {/* COMMAND PHASE */}
+          {battle.phase === 'command' && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-black text-[var(--accent-gold)]">
+                  指揮階段待辦清單
+                </h2>
+                <span className="text-xs font-mono-hud text-[var(--text-muted)]">步驟 1 → 2</span>
+              </div>
+
+              <div className="space-y-2">
+                {renderCheckStep(
+                  'cmd-cp',
+                  1,
+                  '領取本回合 +1 核心 CP（雙方各得 +1）',
+                  <button
+                    type="button"
+                    onClick={() =>
+                      guardTouch(() => {
+                        adjustCp('mine', 1, '我方指揮階段 +1 核心 CP');
+                        adjustCp('opponent', 1, '對手 +1 CP');
+                        setCheckedSteps((p) => ({ ...p, 'cmd-cp': true }));
+                        notify('已領取 +1 核心 CP');
+                      })
+                    }
+                    className="px-3 py-1.5 rounded-lg bg-[var(--accent-cyan)] text-black font-black text-xs cursor-pointer"
+                  >
+                    +1 核心 CP
+                  </button>
+                )}
+
+                {renderCheckStep(
+                  'cmd-shock',
+                  2,
+                  belowHalfUnits.length > 0
+                    ? `執行戰鬥震懾測試（共 ${belowHalfUnits.length} 隊低於半血，點擊標記震懾）`
+                    : '戰鬥震懾測試（目前無低於半血單位）',
+                  belowHalfUnits.length === 0 ? (
+                    <span className="px-2.5 py-1 rounded-full bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-xs font-black">
+                      本回合免測 ✓
+                    </span>
+                  ) : undefined
+                )}
+              </div>
+
+              {belowHalfUnits.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {belowHalfUnits.map((u) => (
                     <button
-                      key={ru.instanceId}
+                      key={u.instanceId}
                       type="button"
                       onClick={() =>
                         guardTouch(() =>
-                          updateLiveUnit(ru.instanceId, { deploymentStatus: 'board' })
+                          updateLiveUnit(u.instanceId, { isBattleShocked: !u.isBattleShocked })
                         )
                       }
-                      className="touch-btn px-3.5 py-2 rounded border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-black cursor-pointer"
+                      className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+                        u.isBattleShocked
+                          ? 'border-red-500 bg-red-600 text-white'
+                          : 'border-red-500/60 bg-red-500/10 text-red-400'
+                      }`}
                     >
-                      🚀 讓「{ru.nameZh}」降落進場
+                      <ShieldAlert className="w-3.5 h-3.5" />
+                      {u.nameZh}：{u.isBattleShocked ? '已震懾 (OC 0)' : '點擊測震懾'}
                     </button>
                   ))}
                 </div>
               )}
-
-            <button
-              type="button"
-              onClick={() => guardTouch(coachAction.onPrimaryClick)}
-              className="w-full min-h-[52px] px-5 py-3 rounded-lg bg-[var(--accent-gold)] text-black font-black text-base inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
-            >
-              <Play className="w-5 h-5" />
-              {coachAction.bigButtonLabel}
-            </button>
-          </div>
-        ) : (
-          /* VETERAN MODE: Full Anti-Miss Checklist */
-          <div className="tac-inset p-3 space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[var(--accent-cyan)]">
-                {phaseDef.nameZh}防漏檢查清單
-              </span>
-              {battle.phase === 'command' && (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => guardTouch(() => adjustCp('mine', 1, '指揮階段 +1 核心 CP'))}
-                    className="touch-btn px-3.5 py-1.5 rounded bg-[var(--accent-cyan)] text-black font-black text-xs cursor-pointer"
-                  >
-                    我方 +1 CP
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => guardTouch(() => adjustCp('opponent', 1, '對手 +1 CP'))}
-                    className="touch-btn px-3 py-1.5 rounded border border-[var(--border-strong)] text-xs font-bold cursor-pointer"
-                  >
-                    對手 +1 CP
-                  </button>
-                </div>
-              )}
             </div>
+          )}
 
-            <ul className="space-y-1 text-xs">
-              {(battle.activeTurn === 'mine' ? phaseDef.myChecklist : phaseDef.oppChecklist).map(
-                (line) => (
-                  <li key={line} className="flex items-start gap-1.5">
-                    <span className="text-[var(--accent-gold)]">▸</span>
-                    <RuleText text={line} />
-                  </li>
-                )
-              )}
-            </ul>
+          {/* MOVEMENT PHASE */}
+          {battle.phase === 'movement' && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-black text-[var(--accent-gold)]">
+                  移動階段待辦清單
+                </h2>
+                <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-mono-hud font-bold">
+                  已處理 {movedDoneCount} / {activeBoardUnits.length} 隊
+                </span>
+              </div>
 
-            {battle.phase === 'movement' &&
-              battle.activeTurn === 'mine' &&
-              battle.round >= 2 &&
-              unitsInReserves.length > 0 && (
-                <div
-                  className={`rounded border p-2.5 space-y-2 ${
-                    battle.round >= 3
-                      ? 'border-red-500 bg-red-500/15 text-red-300'
-                      : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 text-xs font-black">
-                    <Rocket className="w-4 h-4" />
-                    {battle.round >= 3
-                      ? `⚠ 第 3 回合最後期限！尚有 ${unitsInReserves.length} 支預備隊未進場，本回合未降落將直接全滅！`
-                      : `增援降落提醒：第 ${battle.round} 回合有 ${unitsInReserves.length} 支單位位於預備隊 / 深打`}
+              <div className="space-y-2">
+                {renderCheckStep(
+                  'mov-main',
+                  1,
+                  '移動／突進部隊搶佔掩體或目標點（載具內步兵可一鍵下車）'
+                )}
+                {renderCheckStep(
+                  'mov-chips',
+                  2,
+                  '點擊下方單位膠囊快速記錄狀態（點 1 下＝已移動，點 2 下＝執行動作）'
+                )}
+              </div>
+
+              {/* 1-Tap Disembark Buttons for Embarked Units */}
+              {embarkedUnits.length > 0 && (
+                <div className="rounded-xl border border-[var(--status-info-border)] bg-[var(--status-info-bg)] p-3 space-y-2">
+                  <div className="text-xs font-black text-[var(--status-info-text)] flex items-center gap-1.5">
+                    <Truck className="w-4 h-4" /> 運輸載具一鍵下車
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    {embarkedUnits.map((inf) => {
+                      const tr = battle.liveUnits.find((u) => u.instanceId === inf.embarkedInInstanceId);
+                      return (
+                        <button
+                          key={inf.instanceId}
+                          type="button"
+                          onClick={() =>
+                            guardTouch(() => {
+                              disembarkUnit(inf.instanceId);
+                              notify(`「${inf.nameZh}」已從「${tr?.nameZh ?? '載具'}」下車`);
+                            })
+                          }
+                          className="touch-btn px-3 py-1.5 rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Truck className="w-3.5 h-3.5" />
+                          {tr?.nameZh ?? '載具'} → {inf.nameZh} 下車
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Reserves Landing (R2+) */}
+              {battle.round >= 2 && unitsInReserves.length > 0 && (
+                <div
+                  className={`rounded-xl border p-3 space-y-2 ${
+                    battle.round >= 3
+                      ? 'border-red-500 bg-red-500/12 text-red-400'
+                      : 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-black">
+                    <Rocket className="w-4 h-4" />
+                    {battle.round >= 3
+                      ? `第 3 回合最後期限！尚有 ${unitsInReserves.length} 隊預備隊須進場`
+                      : `增援降落（尚有 ${unitsInReserves.length} 隊在預備隊 / 深打）`}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
                     {unitsInReserves.map((ru) => (
                       <button
                         key={ru.instanceId}
                         type="button"
                         onClick={() =>
-                          guardTouch(() =>
-                            updateLiveUnit(ru.instanceId, { deploymentStatus: 'board' })
-                          )
+                          guardTouch(() => {
+                            updateLiveUnit(ru.instanceId, { deploymentStatus: 'board' });
+                            notify(`「${ru.nameZh}」已降落進場`);
+                          })
                         }
-                        className="touch-btn px-3 py-1.5 rounded bg-black/35 border border-current text-xs font-bold cursor-pointer"
+                        className="touch-btn px-3 py-1.5 rounded-xl border border-current bg-black/15 text-xs font-black cursor-pointer"
                       >
-                        降落進場：{ru.nameZh}
+                        🚀 {ru.nameZh} 降落進場
                       </button>
                     ))}
                   </div>
                 </div>
               )}
-          </div>
-        )}
-      </section>
 
-      {/* 11th Edition Hidden / Detection Range Reminder in Shooting Phase */}
-      {battle.phase === 'shooting' && hiddenUnitsOnBoard.length > 0 && (
-        <section className="rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] p-3.5 text-xs sm:text-sm space-y-1">
-          <div className="font-black text-[var(--accent-cyan)] flex items-center gap-1.5">
-            <Eye className="w-4 h-4" /> 第 11 版「隱藏 (Hidden)／偵測距離」提醒
-          </div>
-          <p className="leading-relaxed">
-            場上潛行相關單位（<b>{hiddenUnitsOnBoard.map((u) => u.nameZh).join('、')}</b>）：留在輕型／密集地形且未開火可維持 <b>15&quot; 偵測距離</b>（隔密集地形臥倒 <b>12&quot;</b>）。
-            {hasAdvAcq ? (
-              <span className="text-[var(--accent-gold)] font-bold">
-                {' '}★ 已啟用先進偵察核心隊 (Advanced Acquisition Cadre)：探路者與隱形戰鬥服射擊不破隱！
-              </span>
-            ) : (
-              <span> 若這階段選擇開火，記得會暫時解除隱藏狀態！</span>
-            )}
-          </p>
+              {/* Unit Status Chips */}
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {activeBoardUnits.map((lu) => {
+                  const statusLabel = lu.hasPerformedAction
+                    ? '動作 ✓'
+                    : lu.hasMoved
+                      ? '已移 ✓'
+                      : '待移動';
+                  return (
+                    <button
+                      key={lu.instanceId}
+                      type="button"
+                      onClick={() => cycleMovementChip(lu)}
+                      className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                        lu.hasPerformedAction
+                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                          : lu.hasMoved
+                            ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                            : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
+                      }`}
+                    >
+                      <span>{lu.nameZh}</span>
+                      <span className="text-[10px] font-mono-hud opacity-85">{statusLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* SHOOTING PHASE */}
+          {battle.phase === 'shooting' && (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-black text-[var(--accent-gold)]">
+                  射擊階段待辦清單
+                </h2>
+                <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-mono-hud font-bold">
+                  已射擊 {shotDoneCount} / {activeBoardUnits.length} 隊
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {renderCheckStep('sht-spot', 1, '在下方 FTGG 精靈選 1 隊觀測單位開標記光')}
+                {renderCheckStep('sht-fire', 2, '點選被引導單位開火（自動標記已射擊）')}
+              </div>
+
+              {/* Compact Shooting Status Chips */}
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {activeBoardUnits.map((lu) => (
+                  <button
+                    key={lu.instanceId}
+                    type="button"
+                    onClick={() =>
+                      guardTouch(() => updateLiveUnit(lu.instanceId, { hasShot: !lu.hasShot }))
+                    }
+                    className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                      lu.hasShot
+                        ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                        : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
+                    }`}
+                  >
+                    {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                    <span>{lu.nameZh}</span>
+                    <span className="text-[10px] font-mono-hud opacity-80">
+                      {lu.hasShot ? '已射' : '未射'}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* CHARGE PHASE (Smart Skip when no Melee Specialists!) */}
+          {battle.phase === 'charge' && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-black text-[var(--accent-gold)]">衝鋒階段</h2>
+                <span className="text-xs text-[var(--text-muted)]">
+                  {meleeSpecialists.length === 0 ? '無近戰特化單位' : `${meleeSpecialists.length} 隊近戰可用`}
+                </span>
+              </div>
+
+              {meleeSpecialists.length === 0 ? (
+                <div className="space-y-2.5">
+                  <div className="tac-inset p-3 text-xs text-[var(--text-muted)] leading-relaxed">
+                    目前場上沒有克魯特或指揮官遠見等近戰特化單位，鈦帝國此階段通常直接跳過。
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowChargeRules((v) => !v)}
+                    className="text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    {showChargeRules ? '收合衝鋒規則細節' : '仍要衝鋒？查看 11 版衝鋒細節'}
+                    {showChargeRules ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  </button>
+                  {showChargeRules && (
+                    <div className="space-y-1.5">
+                      {renderCheckStep('chg-1', 1, '11 版先擲 2D6 距離，再選定可進入 2" 接戰範圍之敵軍')}
+                      {renderCheckStep('chg-2', 2, '載具衝鋒後可考慮發動 1 CP「坦克衝撞」造成致命傷')}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <div className="rounded-xl border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] p-2.5 text-xs font-bold text-[var(--accent-gold)]">
+                    可衝鋒近戰單位：{meleeSpecialists.map((u) => u.nameZh).join('、')}
+                  </div>
+                  {renderCheckStep('chg-1', 1, '先擲 2D6 決定衝鋒距離，再選定可達目標')}
+                  {renderCheckStep('chg-2', 2, '衝鋒移動結束須進入敵軍接戰範圍內')}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* FIGHT PHASE (3-Step Visual Stepper Bar) */}
+          {battle.phase === 'fight' && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-black text-[var(--accent-gold)] flex items-center gap-1.5">
+                  <Swords className="w-4 h-4" /> 近戰階段三步驟
+                </h2>
+                <span className="text-xs text-[var(--text-muted)]">點擊步驟可勾選完成</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {(
+                  [
+                    ['fgt-1', '① 聚攏 3"', '所有接戰單位先向最近敵軍移動最多 3"'],
+                    ['fgt-2', '② 交替搏鬥', '衝鋒方先打，接著雙方輪流選單位進行近戰攻擊'],
+                    ['fgt-3', '③ 重整 3"', '打完後向最近敵軍或目標點移動最多 3" 搶點'],
+                  ] as const
+                ).map(([key, title, desc]) => {
+                  const done = Boolean(checkedSteps[key]);
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => toggleStep(key)}
+                      className={`p-3 rounded-xl border text-left space-y-1 transition cursor-pointer ${
+                        done
+                          ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)]'
+                          : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)]/60'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1 text-xs font-black">
+                        <span className={done ? 'text-[var(--status-ok-text)]' : 'text-[var(--accent-gold)]'}>
+                          {title}
+                        </span>
+                        {done ? (
+                          <CheckCircle2 className="w-4 h-4 text-[var(--status-ok-text)] shrink-0" />
+                        ) : (
+                          <Square className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                        )}
+                      </div>
+                      <p className="text-[11px] text-[var(--text-muted)] leading-snug">{desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Primary Next Phase CTA */}
+          <button
+            type="button"
+            onClick={() => guardTouch(() => advancePhase())}
+            className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
+          >
+            <Play className="w-4 h-4" />
+            {nextPhaseButtonLabel}
+          </button>
         </section>
       )}
 
-      {/* Auto-Expanding Faction Exclusive Shooting Phase Plugin Widget (e.g. T'au FTGG Wizard) */}
+      {/* Dual-Layer Faction Shooting Plugin Widget (My Turn Shooting Phase) */}
       {battle.phase === 'shooting' &&
-        battle.activeTurn === 'mine' &&
+        !isOpponentTurn &&
         (() => {
           const ShootingPluginWidget = getFactionShootingWidget(battle.factionId);
           return ShootingPluginWidget ? <ShootingPluginWidget /> : null;
         })()}
 
-      {/* Novice Mode Collapsible Toggles for Secondary Info */}
-      {noviceMode && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button
-            type="button"
-            onClick={() => setNoviceShowUnits((v) => !v)}
-            className="touch-btn tac-card px-4 py-2.5 flex items-center justify-between text-xs font-black cursor-pointer"
-          >
-            <span>部隊活卡與扣血 ({topLevelUnits.length})</span>
-            {noviceShowUnits ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setNoviceShowStrats((v) => !v)}
-            className="touch-btn tac-card px-4 py-2.5 flex items-center justify-between text-xs font-black cursor-pointer"
-          >
-            <span>本階段可用計謀 ({relevantStrats.length})</span>
-            {noviceShowStrats ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setNoviceShowLogs((v) => !v)}
-            className="touch-btn tac-card px-4 py-2.5 flex items-center justify-between text-xs font-black cursor-pointer"
-          >
-            <span>實戰事件流 ({battle.logs.length})</span>
-            {noviceShowLogs ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-        </div>
-      )}
+      {/* Secondary Collapsible Drawers (Full Unit Cards / Full Stratagems / Battle Logs) */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button
+          type="button"
+          onClick={() => setShowFullUnits((v) => !v)}
+          className="touch-btn tac-card px-4 py-2.5 flex items-center justify-between text-xs font-black cursor-pointer"
+        >
+          <span>完整部隊活卡與武器 ({topLevelUnits.length})</span>
+          {showFullUnits ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowAllStrats((v) => !v)}
+          className="touch-btn tac-card px-4 py-2.5 flex items-center justify-between text-xs font-black cursor-pointer"
+        >
+          <span>本階段完整計謀庫 ({relevantStrats.length})</span>
+          {showAllStrats ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowLogs((v) => !v)}
+          className="touch-btn tac-card px-4 py-2.5 flex items-center justify-between text-xs font-black cursor-pointer"
+        >
+          <span>實戰事件流 ({battle.logs.length})</span>
+          {showLogs ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </button>
+      </div>
 
-      {/* Main 2-Column Battle Workspace (or collapsed sections in Novice Mode) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* LEFT COLUMN: Live Unit Cards (Merged Leader + Bodyguard) */}
-        {(!noviceMode || noviceShowUnits) && (
-          <div className={noviceMode && !noviceShowStrats && !noviceShowLogs ? 'lg:col-span-12 space-y-3' : 'lg:col-span-7 space-y-3'}>
-            {topLevelUnits.map((lu) => {
-              const ds = unitMap.get(lu.unitId);
-              const ru = rosterUnitMap.get(lu.instanceId);
-              const synth = ds && ru ? resolveUnitLoadout(ds, ru) : null;
-              const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
-              const belowHalf = isBelowHalfStrength(lu);
-              const damaged = isDamagedVehicle(lu, ds?.stats.damagedThreshold);
-              const destroyed = lu.deploymentStatus === 'destroyed';
-              const isObserver = observerIds.has(lu.instanceId);
-              const isGuided = battle.ftgg.guidedUnitIds.includes(lu.instanceId);
-              const canToggleGuided =
-                battle.phase === 'shooting' &&
-                battle.activeTurn === 'mine' &&
-                battle.ftgg.spottedTargets.length > 0 &&
-                !isObserver &&
-                !destroyed;
+      {/* Collapsible Full Details Workspace */}
+      {(showFullUnits || showAllStrats || showLogs) && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          {/* LEFT COLUMN: Full Live Unit Cards */}
+          {showFullUnits && (
+            <div className={!showAllStrats && !showLogs ? 'lg:col-span-12 space-y-3' : 'lg:col-span-7 space-y-3'}>
+              {topLevelUnits.map((lu) => {
+                const ds = unitMap.get(lu.unitId);
+                const ru = rosterUnitMap.get(lu.instanceId);
+                const synth = ds && ru ? resolveUnitLoadout(ds, ru) : null;
+                const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
+                const belowHalf = isBelowHalfStrength(lu);
+                const damaged = isDamagedVehicle(lu, ds?.stats.damagedThreshold);
+                const destroyed = lu.deploymentStatus === 'destroyed';
+                const isObserver = observerIds.has(lu.instanceId);
+                const isGuided = battle.ftgg.guidedUnitIds.includes(lu.instanceId);
+                const canToggleGuided =
+                  battle.phase === 'shooting' &&
+                  !isOpponentTurn &&
+                  battle.ftgg.spottedTargets.length > 0 &&
+                  !isObserver &&
+                  !destroyed;
 
-              const extraDetKeywords: string[] = [];
-              if (montkaOn) {
-                extraDetKeywords.push('ASSAULT');
-                if (isGuided) extraDetKeywords.push('LETHAL HITS');
-              }
-              if (kauyonOn) {
-                extraDetKeywords.push('SUSTAINED HITS 1');
-              }
+                const extraDetKeywords: string[] = [];
+                if (montkaOn) {
+                  extraDetKeywords.push('ASSAULT');
+                  if (isGuided) extraDetKeywords.push('LETHAL HITS');
+                }
+                if (kauyonOn) {
+                  extraDetKeywords.push('SUSTAINED HITS 1');
+                }
 
-              const onceAbilities = [
-                ...(ds?.oncePerBattleAbilities ?? []),
-                ...attachedLeaders.flatMap((al) => unitMap.get(al.unitId)?.oncePerBattleAbilities ?? []),
-              ];
-              const showMoreWeapons = Boolean(expandedMoreWeapons[lu.instanceId]);
+                const onceAbilities = [
+                  ...(ds?.oncePerBattleAbilities ?? []),
+                  ...attachedLeaders.flatMap((al) => unitMap.get(al.unitId)?.oncePerBattleAbilities ?? []),
+                ];
+                const showMoreWeapons = Boolean(expandedMoreWeapons[lu.instanceId]);
 
-              return (
-                <div
-                  key={lu.instanceId}
-                  className={`tac-card p-3.5 space-y-3 transition ${
-                    destroyed
-                      ? 'opacity-45 grayscale'
-                      : belowHalf || damaged
-                        ? 'border-red-500 ring-1 ring-red-500/60'
-                        : isGuided
-                          ? 'border-[var(--accent-cyan)] ring-1 ring-[var(--accent-cyan)]/50'
-                          : ''
-                  }`}
-                >
-                  {/* Merged Leader Buff Banner */}
-                  {attachedLeaders.map((ldr) => {
-                    const ldrDs = unitMap.get(ldr.unitId);
-                    return (
-                      <div
-                        key={ldr.instanceId}
-                        className="rounded border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] px-2.5 py-2 text-xs space-y-1"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-black text-[var(--accent-gold)]">
-                            ★ 附掛領袖：{ldr.nameZh} ({ldr.currentModelWounds}/{ldr.woundsPerModel} W)
-                          </span>
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              aria-label={`扣除領袖 ${ldr.nameZh} 1 點生命`}
-                              onClick={() => guardTouch(() => adjustUnitWounds(ldr.instanceId, -1))}
-                              className="touch-btn rounded bg-black/30 flex items-center justify-center cursor-pointer"
-                            >
-                              <Minus className="w-4 h-4" />
-                            </button>
-                            <button
-                              type="button"
-                              aria-label={`回復領袖 ${ldr.nameZh} 1 點生命`}
-                              onClick={() => guardTouch(() => adjustUnitWounds(ldr.instanceId, 1))}
-                              className="touch-btn rounded bg-black/30 flex items-center justify-center cursor-pointer"
-                            >
-                              <Plus className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </div>
-                        {ldrDs?.abilities[0] && (
-                          <div className="text-xs">
-                            <RuleText text={ldrDs.abilities[0].textZh ?? ldrDs.abilities[0].textEn} />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-
-                  {/* Unit Title + Wound/Model Stepper */}
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                        {lu.deploymentStatus !== 'board' && (
-                          <span className="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-400 text-purple-300 font-bold">
-                            {lu.deploymentStatus === 'destroyed'
-                              ? '已全滅'
-                              : lu.deploymentStatus === 'deep-strike'
-                                ? '深打待命'
-                                : '戰略預備隊'}
-                          </span>
-                        )}
-                        {lu.embarkedInInstanceId && (
-                          <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold">
-                            乘車中
-                          </span>
-                        )}
-                        {belowHalf && (
-                          <span className="px-2 py-0.5 rounded bg-red-600 text-white font-black">
-                            低於半數（需震懾檢定）
-                          </span>
-                        )}
-                        {damaged && (
-                          <span className="px-2 py-0.5 rounded bg-red-600 text-white font-black">
-                            受損降檔：{ds?.stats.damagedText}
-                          </span>
-                        )}
-                        {lu.stratagemLockedThisPhase && (
-                          <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400 text-amber-300 font-bold">
-                            🔒 本階段已受計謀影響
-                          </span>
-                        )}
-                        {isObserver && (
-                          <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan)] text-black font-black">
-                            FTGG 觀測者
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="font-black text-base mt-1">
-                        {lu.nameZh}{' '}
-                        <span className="text-xs font-mono-hud font-normal text-[var(--text-muted)]">
-                          {lu.nameEn}
-                        </span>
-                      </div>
-
-                      {synth?.defenseBadges.map((b) => (
-                        <div key={b} className="text-xs font-bold text-emerald-400 mt-0.5">
-                          🛡 {b}
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Single-hand >= 44px Wound / Model Steppers */}
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -1))}
-                        className="touch-btn rounded border border-red-500/60 bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center font-black cursor-pointer"
-                        aria-label={`扣除 ${lu.nameZh} 1 血`}
-                      >
-                        <Minus className="w-5 h-5" />
-                      </button>
-                      <div className="text-center min-w-[78px] font-mono-hud">
-                        <div className="text-sm font-black">
-                          {lu.currentModels}/{lu.maxModels} 模
-                        </div>
-                        <div className="text-xs text-[var(--accent-gold)] font-bold">
-                          W {lu.currentModelWounds}/{lu.woundsPerModel}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, 1))}
-                        className="touch-btn rounded border border-emerald-500/60 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-black flex items-center justify-center font-black cursor-pointer"
-                        aria-label={`回復 ${lu.nameZh} 1 血`}
-                      >
-                        <Plus className="w-5 h-5" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Action & Status Switches (ALL >= 44px touch targets!) */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        guardTouch(() =>
-                          updateLiveUnit(lu.instanceId, { isBattleShocked: !lu.isBattleShocked })
-                        )
-                      }
-                      className={`min-h-[44px] px-3 py-2 rounded border font-bold cursor-pointer ${
-                        lu.isBattleShocked
-                          ? 'border-red-500 bg-red-600 text-white'
-                          : 'border-[var(--border-main)] text-[var(--text-muted)]'
-                      }`}
-                    >
-                      <ShieldAlert className="w-4 h-4 inline mr-1" />
-                      {lu.isBattleShocked ? '震懾中 (OC 0 · 手動解除)' : '戰鬥震懾'}
-                    </button>
-
-                    {(
-                      [
-                        ['hasMoved', '已移動'],
-                        ['hasShot', '已射擊'],
-                        ['hasPerformedAction', '執行動作'],
-                      ] as const
-                    ).map(([field, lbl]) => (
-                      <button
-                        key={field}
-                        type="button"
-                        onClick={() =>
-                          guardTouch(() => updateLiveUnit(lu.instanceId, { [field]: !lu[field] }))
-                        }
-                        className={`min-h-[44px] px-3 py-2 rounded border font-bold cursor-pointer ${
-                          lu[field]
-                            ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-400'
-                            : 'border-[var(--border-main)] text-[var(--text-muted)]'
-                        }`}
-                      >
-                        {lu[field] && <CheckCircle2 className="w-4 h-4 inline mr-1" />}
-                        {lbl}
-                      </button>
-                    ))}
-
-                    {canToggleGuided && (
-                      <button
-                        type="button"
-                        onClick={() => toggleGuidedUnit(lu.instanceId)}
-                        className={`ml-auto min-h-[44px] px-3.5 py-2 rounded border font-black cursor-pointer inline-flex items-center gap-1.5 ${
-                          isGuided
-                            ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black'
-                            : 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                        }`}
-                      >
-                        <Crosshair className="w-4 h-4" />
-                        {isGuided ? '引導開火中 (BS改善1)' : '對標記目標開火 (Guided)'}
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Once-Per-Battle Abilities Strikethrough Switches */}
-                  {onceAbilities.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--border-main)]">
-                      <span className="text-xs text-[var(--text-muted)]">每場限一次：</span>
-                      {onceAbilities.map((ab) => {
-                        const spent = lu.usedOncePerBattle.includes(ab);
-                        return (
-                          <button
-                            key={ab}
-                            type="button"
-                            onClick={() => guardTouch(() => toggleOncePerBattle(lu.instanceId, ab))}
-                            className={`min-h-[44px] px-3 py-1.5 rounded border text-xs font-bold cursor-pointer ${
-                              spent
-                                ? 'border-[var(--border-main)] text-[var(--text-muted)] line-through opacity-60'
-                                : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                            }`}
-                          >
-                            {ab}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {/* Shooting Phase Live Weapon Strip: EQUIPPED ONLY + Collapsible "More" */}
-                  {battle.phase === 'shooting' && synth && !destroyed && (
-                    <div className="tac-inset p-3 space-y-2">
-                      {isGuided && (
-                        <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--accent-cyan)]">
-                          <Sparkles className="w-4 h-4" />
-                          <span>FTGG 引導生效：BS 改善 1</span>
-                          {anyMarkerlightSpot && <KeywordPill label="IGNORES COVER" highlight="cyan" />}
-                          {extraDetKeywords.map((kw) => (
-                            <KeywordPill key={kw} label={kw} highlight="gold" />
-                          ))}
-                        </div>
-                      )}
-                      <div className="text-xs font-bold text-[var(--text-muted)]">實際配備遠程武器：</div>
-                      <div className="space-y-1.5">
-                        {synth.rangedWeapons.map(({ weapon: w, equippedCount }) => {
-                          const displayBs = isGuided ? improveSkillDisplay(w.skill) : w.skill;
-                          return (
-                            <div
-                              key={w.id}
-                              className="flex flex-wrap items-center justify-between gap-2 text-xs py-1.5 border-b border-[var(--border-main)]/60 last:border-b-0"
-                            >
-                              <div className="min-w-0">
-                                <span className="font-bold text-sm">
-                                  {w.nameZh ?? w.nameEn}{' '}
-                                  <span className="font-mono-hud text-[var(--accent-cyan)]">
-                                    ×{equippedCount}
-                                  </span>
-                                </span>
-                                <div className="flex flex-wrap gap-1 mt-1">
-                                  {w.keywords.map((kw) => (
-                                    <KeywordPill key={kw} label={kw} />
-                                  ))}
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-2 font-mono-hud shrink-0">
-                                <span>{w.range}</span>
-                                <span className="text-[var(--accent-gold)] font-bold">A{w.attacks}</span>
-                                <span
-                                  className={
-                                    isGuided && displayBs !== w.skill
-                                      ? 'text-[var(--accent-cyan)] font-black'
-                                      : ''
-                                  }
-                                >
-                                  {isGuided && displayBs !== w.skill
-                                    ? `${w.skill}→${displayBs}`
-                                    : displayBs}
-                                </span>
-                                <span>S{w.strength}</span>
-                                <span>AP{w.ap}</span>
-                                <span className="font-bold">D{w.damage}</span>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    openCalculatorWithWeapon({
-                                      weapon: w,
-                                      weaponCount: equippedCount,
-                                      unitNameZh: lu.nameZh,
-                                      isGuided,
-                                      observerHasMarkerlight: anyMarkerlightSpot,
-                                    })
-                                  }
-                                  aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
-                                  className="touch-btn px-2.5 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
-                                >
-                                  <Calculator className="w-4 h-4" />
-                                  <span>試算</span>
-                                </button>
-                              </div>
+                return (
+                  <div
+                    key={lu.instanceId}
+                    className={`tac-card p-3.5 space-y-3 transition ${
+                      destroyed
+                        ? 'opacity-45 grayscale'
+                        : belowHalf || damaged
+                          ? 'border-red-500 ring-1 ring-red-500/60'
+                          : isGuided
+                            ? 'border-[var(--accent-cyan)] ring-1 ring-[var(--accent-cyan)]/50'
+                            : ''
+                    }`}
+                  >
+                    {/* Merged Leader Buff Banner */}
+                    {attachedLeaders.map((ldr) => {
+                      const ldrDs = unitMap.get(ldr.unitId);
+                      return (
+                        <div
+                          key={ldr.instanceId}
+                          className="rounded-xl border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] px-2.5 py-2 text-xs space-y-1"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-black text-[var(--accent-gold)]">
+                              ★ 附掛領袖：{ldr.nameZh} ({ldr.currentModelWounds}/{ldr.woundsPerModel} W)
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                aria-label={`扣除領袖 ${ldr.nameZh} 1 點生命`}
+                                onClick={() => guardTouch(() => adjustUnitWounds(ldr.instanceId, -1))}
+                                className="touch-btn rounded bg-black/30 flex items-center justify-center cursor-pointer"
+                              >
+                                <Minus className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`回復領袖 ${ldr.nameZh} 1 點生命`}
+                                onClick={() => guardTouch(() => adjustUnitWounds(ldr.instanceId, 1))}
+                                className="touch-btn rounded bg-black/30 flex items-center justify-center cursor-pointer"
+                              >
+                                <Plus className="w-4 h-4" />
+                              </button>
                             </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Collapsible "More" for unequipped optional weapons */}
-                      {synth.unequippedRangedWeapons.length > 0 && (
-                        <div className="pt-1 border-t border-[var(--border-main)]/60">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedMoreWeapons((prev) => ({
-                                ...prev,
-                                [lu.instanceId]: !prev[lu.instanceId],
-                              }))
-                            }
-                            className="min-h-[40px] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
-                          >
-                            {showMoreWeapons ? (
-                              <ChevronUp className="w-4 h-4" />
-                            ) : (
-                              <ChevronDown className="w-4 h-4" />
-                            )}
-                            更多未配備武器 ({synth.unequippedRangedWeapons.length})
-                          </button>
-                          {showMoreWeapons && (
-                            <div className="mt-1.5 space-y-1 text-xs text-[var(--text-muted)]">
-                              {synth.unequippedRangedWeapons.map((uw) => (
-                                <div key={uw.id} className="flex justify-between font-mono-hud">
-                                  <span>{uw.nameZh ?? uw.nameEn}</span>
-                                  <span>
-                                    {uw.range} A{uw.attacks} {uw.skill} S{uw.strength} AP{uw.ap} D{uw.damage}
-                                  </span>
-                                </div>
-                              ))}
+                          </div>
+                          {ldrDs?.abilities[0] && (
+                            <div className="text-xs">
+                              <RuleText text={ldrDs.abilities[0].textZh ?? ldrDs.abilities[0].textEn} />
                             </div>
                           )}
                         </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
+                      );
+                    })}
 
-        {/* RIGHT COLUMN: Phase-Aware Stratagems + Battle Log */}
-        {(!noviceMode || noviceShowStrats || noviceShowLogs) && (
-          <div className={noviceMode && !noviceShowUnits ? 'lg:col-span-12 space-y-4' : 'lg:col-span-5 space-y-4'}>
-            {(!noviceMode || noviceShowStrats) && (
-              <div className="tac-card p-4 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-hud font-black uppercase tracking-wider text-[var(--accent-gold)]">
-                    <Flame className="w-4 h-4" />
-                    {battle.activeTurn === 'opponent'
-                      ? `反制模式：${phaseDef.nameZh}可用計謀 (${relevantStrats.length})`
-                      : `${phaseDef.nameZh}合法計謀 (${relevantStrats.length})`}
-                  </div>
-                  <span className="text-xs font-mono-hud text-[var(--text-muted)]">
-                    11版：單階段 1 單位限 1 次
-                  </span>
-                </div>
+                    {/* Unit Title + Wound/Model Stepper */}
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                          {lu.deploymentStatus !== 'board' && (
+                            <span className="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-400 text-purple-300 font-bold">
+                              {lu.deploymentStatus === 'destroyed'
+                                ? '已全滅'
+                                : lu.deploymentStatus === 'deep-strike'
+                                  ? '深打待命'
+                                  : '戰略預備隊'}
+                            </span>
+                          )}
+                          {lu.embarkedInInstanceId && (
+                            <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold">
+                              乘車中
+                            </span>
+                          )}
+                          {belowHalf && (
+                            <span className="px-2 py-0.5 rounded bg-red-600 text-white font-black">
+                              低於半數（需震懾檢定）
+                            </span>
+                          )}
+                          {damaged && (
+                            <span className="px-2 py-0.5 rounded bg-red-600 text-white font-black">
+                              受損降檔：{ds?.stats.damagedText}
+                            </span>
+                          )}
+                          {lu.stratagemLockedThisPhase && (
+                            <span className="px-2 py-0.5 rounded border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)] font-bold">
+                              🔒 本階段已受計謀影響
+                            </span>
+                          )}
+                          {isObserver && (
+                            <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan)] text-black font-black">
+                              FTGG 觀測者
+                            </span>
+                          )}
+                        </div>
 
-                <select
-                  value={selectedStratTargetId}
-                  onChange={(e) => setSelectedStratTargetId(e.target.value)}
-                  aria-label="選擇計謀目標單位"
-                  className="tac-input w-full min-h-[44px] px-3 py-2 text-xs font-bold"
-                >
-                  <option value="">選擇指定目標單位（檢查防疊加鎖定）...</option>
-                  {battle.liveUnits
-                    .filter((u) => u.deploymentStatus !== 'destroyed')
-                    .map((u) => (
-                      <option key={u.instanceId} value={u.instanceId} disabled={u.stratagemLockedThisPhase}>
-                        {u.stratagemLockedThisPhase ? '🔒 [本階段已鎖定] ' : ''}
-                        {u.nameZh} {u.isBattleShocked ? '(震懾不可受計謀)' : ''}
-                      </option>
-                    ))}
-                </select>
-
-                <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
-                  {relevantStrats.map((st) => (
-                    <div
-                      key={st.id}
-                      className={`tac-inset p-3 space-y-2 text-xs ${
-                        st.isCounterPlay && battle.activeTurn === 'opponent'
-                          ? 'border-red-500/50'
-                          : ''
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div>
-                          <span className="font-black text-sm text-[var(--accent-gold)]">
-                            {st.nameZh ?? st.nameEn}
-                          </span>
-                          <span className="ml-1.5 text-xs font-mono-hud text-[var(--text-muted)]">
-                            {st.nameEn}
+                        <div className="font-black text-base mt-1">
+                          {lu.nameZh}{' '}
+                          <span className="text-xs font-mono-hud font-normal text-[var(--text-muted)]">
+                            {lu.nameEn}
                           </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-black font-mono-hud font-black shrink-0">
-                          {st.cp} CP
-                        </span>
+
+                        {synth?.defenseBadges.map((b) => (
+                          <div key={b} className="text-xs font-bold text-[var(--status-ok-text)] mt-0.5">
+                            🛡 {b}
+                          </div>
+                        ))}
                       </div>
-                      <div className="text-xs text-[var(--text-muted)]">
-                        時機：{st.whenZh ?? st.whenEn}
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -1))}
+                          className="touch-btn rounded-xl border border-red-500/60 bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center font-black cursor-pointer"
+                          aria-label={`扣除 ${lu.nameZh} 1 血`}
+                        >
+                          <Minus className="w-5 h-5" />
+                        </button>
+                        <div className="text-center min-w-[78px] font-mono-hud">
+                          <div className="text-sm font-black">
+                            {lu.currentModels}/{lu.maxModels} 模
+                          </div>
+                          <div className="text-xs text-[var(--accent-gold)] font-bold">
+                            W {lu.currentModelWounds}/{lu.woundsPerModel}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, 1))}
+                          className="touch-btn rounded-xl border border-emerald-500/60 bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-black flex items-center justify-center font-black cursor-pointer"
+                          aria-label={`回復 ${lu.nameZh} 1 血`}
+                        >
+                          <Plus className="w-5 h-5" />
+                        </button>
                       </div>
-                      <div className="leading-relaxed text-xs">
-                        <RuleText text={st.effectZh ?? st.effectEn} />
-                      </div>
+                    </div>
+
+                    {/* Action & Status Switches */}
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() =>
-                          guardTouch(() => {
-                            const res = castStratagem(st, selectedStratTargetId || undefined);
-                            if (!res.ok) notify(res.error ?? '發動失敗');
-                            else {
-                              notify(`已發動「${st.nameZh ?? st.nameEn}」(-${st.cp} CP)`);
-                              setSelectedStratTargetId('');
-                            }
-                          })
+                          guardTouch(() =>
+                            updateLiveUnit(lu.instanceId, { isBattleShocked: !lu.isBattleShocked })
+                          )
                         }
-                        className="w-full min-h-[44px] py-2 rounded border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-black text-xs transition cursor-pointer"
+                        className={`min-h-[42px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${
+                          lu.isBattleShocked
+                            ? 'border-red-500 bg-red-600 text-white'
+                            : 'border-[var(--border-main)] text-[var(--text-muted)]'
+                        }`}
                       >
-                        發動計謀（-{st.cp} CP 並鎖定目標單位）
+                        <ShieldAlert className="w-4 h-4 inline mr-1" />
+                        {lu.isBattleShocked ? '震懾中 (OC 0)' : '戰鬥震懾'}
                       </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
 
-            {(!noviceMode || noviceShowLogs) && (
-              <div className="tac-card p-3.5 space-y-2">
-                <div className="text-xs font-hud font-bold uppercase text-[var(--accent-cyan)] flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4" /> 實戰事件流 ({battle.logs.length})
-                </div>
-                <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs">
-                  {battle.logs.map((l) => (
-                    <div key={l.id} className="tac-inset px-2.5 py-2">
-                      <div className="text-xs font-mono-hud text-[var(--text-muted)] flex justify-between">
-                        <span>
-                          R{l.round} · {l.turn === 'mine' ? '我方' : '對手'} · {l.phase}
-                        </span>
-                        <span>{l.timestamp}</span>
-                      </div>
-                      <div className="mt-0.5">{l.message}</div>
+                      {(
+                        [
+                          ['hasMoved', '已移動'],
+                          ['hasShot', '已射擊'],
+                          ['hasPerformedAction', '執行動作'],
+                        ] as const
+                      ).map(([field, lbl]) => (
+                        <button
+                          key={field}
+                          type="button"
+                          onClick={() =>
+                            guardTouch(() => updateLiveUnit(lu.instanceId, { [field]: !lu[field] }))
+                          }
+                          className={`min-h-[42px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${
+                            lu[field]
+                              ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                              : 'border-[var(--border-main)] text-[var(--text-muted)]'
+                          }`}
+                        >
+                          {lu[field] && <CheckCircle2 className="w-4 h-4 inline mr-1" />}
+                          {lbl}
+                        </button>
+                      ))}
+
+                      {canToggleGuided && (
+                        <button
+                          type="button"
+                          onClick={() => toggleGuidedUnit(lu.instanceId)}
+                          className={`ml-auto min-h-[42px] px-3 py-1.5 rounded-xl border font-black cursor-pointer inline-flex items-center gap-1.5 ${
+                            isGuided
+                              ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black'
+                              : 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                          }`}
+                        >
+                          <Crosshair className="w-4 h-4" />
+                          {isGuided ? '引導開火中 (BS+1)' : '引導開火'}
+                        </button>
+                      )}
                     </div>
-                  ))}
+
+                    {/* Once-Per-Battle Abilities */}
+                    {onceAbilities.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--border-main)]">
+                        <span className="text-xs text-[var(--text-muted)]">每場限一次：</span>
+                        {onceAbilities.map((ab) => {
+                          const spent = lu.usedOncePerBattle.includes(ab);
+                          return (
+                            <button
+                              key={ab}
+                              type="button"
+                              onClick={() => guardTouch(() => toggleOncePerBattle(lu.instanceId, ab))}
+                              className={`min-h-[40px] px-3 py-1 rounded-xl border text-xs font-bold cursor-pointer ${
+                                spent
+                                  ? 'border-[var(--border-main)] text-[var(--text-muted)] line-through opacity-60'
+                                  : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                              }`}
+                            >
+                              {ab}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {/* Equipped Weapons Strip */}
+                    {battle.phase === 'shooting' && synth && !destroyed && (
+                      <div className="tac-inset p-3 space-y-2">
+                        {isGuided && (
+                          <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--accent-cyan)]">
+                            <Sparkles className="w-4 h-4" />
+                            <span>FTGG 引導生效：BS 改善 1</span>
+                            {anyMarkerlightSpot && <KeywordPill label="IGNORES COVER" highlight="cyan" />}
+                            {extraDetKeywords.map((kw) => (
+                              <KeywordPill key={kw} label={kw} highlight="gold" />
+                            ))}
+                          </div>
+                        )}
+                        <div className="text-xs font-bold text-[var(--text-muted)]">實際配備遠程武器：</div>
+                        <div className="space-y-1.5">
+                          {synth.rangedWeapons.map(({ weapon: w, equippedCount }) => {
+                            const displayBs = isGuided ? improveSkillDisplay(w.skill) : w.skill;
+                            return (
+                              <div
+                                key={w.id}
+                                className="flex flex-wrap items-center justify-between gap-2 text-xs py-1.5 border-b border-[var(--border-main)]/60 last:border-b-0"
+                              >
+                                <div className="min-w-0">
+                                  <span className="font-bold text-sm">
+                                    {w.nameZh ?? w.nameEn}{' '}
+                                    <span className="font-mono-hud text-[var(--accent-cyan)]">
+                                      ×{equippedCount}
+                                    </span>
+                                  </span>
+                                  <div className="flex flex-wrap gap-1 mt-1">
+                                    {w.keywords.map((kw) => (
+                                      <KeywordPill key={kw} label={kw} />
+                                    ))}
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-2 font-mono-hud shrink-0">
+                                  <span>{w.range}</span>
+                                  <span className="text-[var(--accent-gold)] font-bold">A{w.attacks}</span>
+                                  <span
+                                    className={
+                                      isGuided && displayBs !== w.skill
+                                        ? 'text-[var(--accent-cyan)] font-black'
+                                        : ''
+                                    }
+                                  >
+                                    {isGuided && displayBs !== w.skill
+                                      ? `${w.skill}→${displayBs}`
+                                      : displayBs}
+                                  </span>
+                                  <span>S{w.strength}</span>
+                                  <span>AP{w.ap}</span>
+                                  <span className="font-bold">D{w.damage}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      openCalculatorWithWeapon({
+                                        weapon: w,
+                                        weaponCount: equippedCount,
+                                        unitNameZh: lu.nameZh,
+                                        isGuided,
+                                        observerHasMarkerlight: anyMarkerlightSpot,
+                                      })
+                                    }
+                                    aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
+                                    className="touch-btn px-2.5 rounded-xl border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
+                                  >
+                                    <Calculator className="w-4 h-4" />
+                                    <span>試算</span>
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {synth.unequippedRangedWeapons.length > 0 && (
+                          <div className="pt-1 border-t border-[var(--border-main)]/60">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedMoreWeapons((prev) => ({
+                                  ...prev,
+                                  [lu.instanceId]: !prev[lu.instanceId],
+                                }))
+                              }
+                              className="min-h-[38px] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+                            >
+                              {showMoreWeapons ? (
+                                <ChevronUp className="w-4 h-4" />
+                              ) : (
+                                <ChevronDown className="w-4 h-4" />
+                              )}
+                              更多未配備武器 ({synth.unequippedRangedWeapons.length})
+                            </button>
+                            {showMoreWeapons && (
+                              <div className="mt-1.5 space-y-1 text-xs text-[var(--text-muted)]">
+                                {synth.unequippedRangedWeapons.map((uw) => (
+                                  <div key={uw.id} className="flex justify-between font-mono-hud">
+                                    <span>{uw.nameZh ?? uw.nameEn}</span>
+                                    <span>
+                                      {uw.range} A{uw.attacks} {uw.skill} S{uw.strength} AP{uw.ap} D{uw.damage}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* RIGHT COLUMN: Full Stratagems + Battle Log */}
+          {(showAllStrats || showLogs) && (
+            <div className={!showFullUnits ? 'lg:col-span-12 space-y-4' : 'lg:col-span-5 space-y-4'}>
+              {showAllStrats && (
+                <div className="tac-card p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-hud font-black uppercase tracking-wider text-[var(--accent-gold)]">
+                      <Flame className="w-4 h-4" />
+                      {phaseDef.nameZh}合法計謀 ({relevantStrats.length})
+                    </div>
+                    <span className="text-xs font-mono-hud text-[var(--text-muted)]">
+                      11版：單階段 1 單位限 1 次
+                    </span>
+                  </div>
+
+                  <select
+                    value={selectedStratTargetId}
+                    onChange={(e) => setSelectedStratTargetId(e.target.value)}
+                    aria-label="選擇計謀目標單位"
+                    className="tac-input w-full min-h-[44px] px-3 py-2 text-xs font-bold"
+                  >
+                    <option value="">選擇指定目標單位（檢查防疊加鎖定）...</option>
+                    {battle.liveUnits
+                      .filter((u) => u.deploymentStatus !== 'destroyed')
+                      .map((u) => (
+                        <option key={u.instanceId} value={u.instanceId} disabled={u.stratagemLockedThisPhase}>
+                          {u.stratagemLockedThisPhase ? '🔒 [本階段已鎖定] ' : ''}
+                          {u.nameZh} {u.isBattleShocked ? '(震懾不可受計謀)' : ''}
+                        </option>
+                      ))}
+                  </select>
+
+                  <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
+                    {relevantStrats.map((st) => (
+                      <div key={st.id} className="tac-inset p-3 space-y-2 text-xs">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <span className="font-black text-sm text-[var(--accent-gold)]">
+                              {st.nameZh ?? st.nameEn}
+                            </span>
+                            <span className="ml-1.5 text-xs font-mono-hud text-[var(--text-muted)]">
+                              {st.nameEn}
+                            </span>
+                          </div>
+                          <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-black font-mono-hud font-black shrink-0">
+                            {st.cp} CP
+                          </span>
+                        </div>
+                        <div className="text-xs text-[var(--text-muted)]">
+                          時機：{st.whenZh ?? st.whenEn}
+                        </div>
+                        <div className="leading-relaxed text-xs">
+                          <RuleText text={st.effectZh ?? st.effectEn} />
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            guardTouch(() => {
+                              const res = castStratagem(st, selectedStratTargetId || undefined);
+                              if (!res.ok) notify(res.error ?? '發動失敗');
+                              else {
+                                notify(`已發動「${st.nameZh ?? st.nameEn}」(-${st.cp} CP)`);
+                                setSelectedStratTargetId('');
+                              }
+                            })
+                          }
+                          className="w-full min-h-[42px] py-2 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-black text-xs transition cursor-pointer"
+                        >
+                          發動計謀（-{st.cp} CP）
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
+              )}
+
+              {showLogs && (
+                <div className="tac-card p-3.5 space-y-2">
+                  <div className="text-xs font-hud font-bold uppercase text-[var(--accent-cyan)] flex items-center gap-1.5">
+                    <AlertTriangle className="w-4 h-4" /> 實戰事件流 ({battle.logs.length})
+                  </div>
+                  <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1 text-xs">
+                    {battle.logs.map((l) => (
+                      <div key={l.id} className="tac-inset px-2.5 py-2">
+                        <div className="text-xs font-mono-hud text-[var(--text-muted)] flex justify-between">
+                          <span>
+                            R{l.round} · {l.turn === 'mine' ? '我方' : '對手'} · {l.phase}
+                          </span>
+                          <span>{l.timestamp}</span>
+                        </div>
+                        <div className="mt-0.5">{l.message}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* End Battle Confirmation Modal */}
+      {confirmEndOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="確認結算戰報"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div className="tac-card w-full max-w-md p-5 space-y-4 border-[var(--accent-gold)]">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Trophy className="w-5 h-5 text-[var(--accent-gold)] shrink-0" />
+                <h3 className="text-base font-black">確認結束對戰並產出戰報？</h3>
               </div>
-            )}
+              <button
+                type="button"
+                onClick={() => setConfirmEndOpen(false)}
+                aria-label="關閉確認視窗"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="tac-inset p-3.5 space-y-1 text-center">
+              <div className="text-xs font-mono-hud text-[var(--text-muted)]">
+                目前進度：第 {battle.round} / 5 戰輪
+              </div>
+              <div className="text-2xl font-black font-mono-hud">
+                <span className="text-[var(--accent-gold)]">我方 {totals.myTotal}</span>
+                <span className="mx-2 text-sm text-[var(--text-muted)]">VS</span>
+                <span>對手 {totals.oppTotal}</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmEndOpen(false)}
+                className="touch-btn py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold cursor-pointer"
+              >
+                繼續對局
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmEndOpen(false);
+                  archiveCurrentBattle();
+                  notify('已封存戰報並切換至戰報頁面！');
+                }}
+                className="touch-btn py-2.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+              >
+                確認結算並產戰報
+              </button>
+            </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
