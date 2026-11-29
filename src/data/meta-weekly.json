@@ -5,19 +5,39 @@
   "isManualCuratedSample": true,
   "sources": [
     {
-      "name": "Listhammer",
-      "url": "https://www.list-hammer.com/",
-      "noteZh": "錦標賽軍表歸檔與陣營構築參考（人工檢視整理，無自動爬蟲）"
+      "name": "Warhammer Community 40K Downloads",
+      "url": "https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/?hl=zh-TW",
+      "noteZh": "Games Workshop 官方核心規則、軍需手冊點數 (MFM)、平衡更新與 FAQ 下載基準"
     },
     {
-      "name": "Goonhammer 40K Stats",
-      "url": "https://40kstats.goonhammer.com/",
-      "noteZh": "全球 GT 賽事勝率與分遣隊統計（偏向競技老手樣本）"
+      "name": "Wahapedia",
+      "url": "https://wahapedia.ru/?hl=zh-TW",
+      "noteZh": "第 11 版完整資料表、武器屬性、分遣隊、計謀、裝備限制與關鍵字核對來源"
     },
     {
-      "name": "Warhammer Community Metawatch",
-      "url": "https://www.warhammer-community.com/en-gb/topics/metawatch/",
-      "noteZh": "Games Workshop 官方 Metawatch 平衡區間（45%–55%）與更新基準"
+      "name": "AIinPocket 40K (T'au Empire)",
+      "url": "https://40k.aiinpocket.com/faction/tau-empire/units?hl=zh-TW",
+      "noteZh": "鈦帝國全單位數值、武器與能力速查參考"
+    },
+    {
+      "name": "40kStats (Tabletop Battles)",
+      "url": "https://40kstats.tabletopbattles.com/?hl=zh-TW#t4",
+      "noteZh": "全球對戰與賽事勝率統計（偏向競技老手樣本，人工檢視整理）"
+    },
+    {
+      "name": "Tabletop Battles",
+      "url": "https://www.tabletopbattles.com/?hl=zh-TW",
+      "noteZh": "戰鎚 40K 實戰計分板與任務流程工具參考"
+    },
+    {
+      "name": "MiniCompare",
+      "url": "https://minicompare.info/?hl=zh-TW",
+      "noteZh": "模型高度、比例與官方底盤尺寸 (Base Size) 核對來源"
+    },
+    {
+      "name": "Build Instructions",
+      "url": "https://buildinstructions.com/?hl=zh-TW",
+      "noteZh": "官方模型組裝說明書與板件武裝配件（硬點／無人機）核對來源"
     }
   ],
   "winrates": [

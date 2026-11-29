@@ -7,6 +7,7 @@ import {
   Info,
   Minus,
 } from 'lucide-react';
+import { sanitizeExternalUrl } from '../../core/security.ts';
 import type { MetaWeeklyData } from '../../types/schema.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
@@ -257,24 +258,28 @@ export const WinrateSection: React.FC<WinrateSectionProps> = ({ data }) => {
           <div className="text-xs font-black text-[var(--accent-cyan)]">
             資料參考來源與出處（人工檢視維護，不自動爬取）
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {data.sources.map((src) => (
-              <a
-                key={src.name}
-                href={src.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tac-inset p-2.5 hover:border-[var(--accent-cyan)] transition block space-y-1"
-              >
-                <div className="text-xs font-black text-[var(--accent-gold)] flex items-center gap-1">
-                  <span>{src.name}</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" />
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                  {src.noteZh}
-                </div>
-              </a>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {data.sources.map((src) => {
+              const safeUrl = sanitizeExternalUrl(src.url);
+              if (!safeUrl) return null;
+              return (
+                <a
+                  key={src.name}
+                  href={safeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tac-inset p-2.5 hover:border-[var(--accent-cyan)] transition block space-y-1"
+                >
+                  <div className="text-xs font-black text-[var(--accent-gold)] flex items-center gap-1">
+                    <span>{src.name}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    {src.noteZh}
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
       )}

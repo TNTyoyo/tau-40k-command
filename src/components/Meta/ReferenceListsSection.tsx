@@ -17,6 +17,7 @@ import {
   type RosterComparisonResult,
 } from '../../core/roster-role-classifier.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
+import { sanitizeExternalUrl } from '../../core/security.ts';
 import { formatDetachmentIds } from '../../data/tau-terminology.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ArmyRoster, MetaWeeklyData } from '../../types/schema.ts';
@@ -204,15 +205,22 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
-                <a
-                  href={entry.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[var(--accent-cyan)] hover:underline font-semibold"
-                >
-                  來源：{entry.sourceName ?? '參考出處'}
-                  <ExternalLink className="w-3 h-3" />
-                </a>
+                {(() => {
+                  const safeUrl = sanitizeExternalUrl(entry.sourceUrl);
+                  return safeUrl ? (
+                    <a
+                      href={safeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--accent-cyan)] hover:underline font-semibold"
+                    >
+                      來源：{entry.sourceName ?? '參考出處'}
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <span className="font-semibold">來源：{entry.sourceName ?? '參考出處'}</span>
+                  );
+                })()}
                 <button
                   type="button"
                   onClick={() => handleCopyShareCode(entry.id, entry.shareCode)}

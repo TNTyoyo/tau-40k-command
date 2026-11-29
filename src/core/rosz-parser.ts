@@ -3,11 +3,22 @@ import { strFromU8, unzipSync } from 'fflate';
 import type { ArmyRoster, FactionBaselineData, RosterUnit, UnitDatasheet } from '../types/schema.ts';
 import { createDefaultRosterUnit, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
 import { synthesizeUnitForFaction } from './faction-registry.ts';
+import {
+  escapeHtml,
+  MAX_IMPORTED_UNITS,
+  MAX_ROSZ_FILE_BYTES,
+  MAX_SHARE_CODE_CHARS,
+  MAX_XML_BYTES,
+  safeJsonParseNoProto,
+  sanitizeImportedRoster,
+} from './security.ts';
 
 const xmlParser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '@_',
   textNodeName: '#text',
+  processEntities: false, // Block XML entity expansion (Billion Laughs / XXE)
+  allowBooleanAttributes: true,
 });
 
 function asArray<T>(v: T | T[] | undefined): T[] {
@@ -17,19 +28,51 @@ function asArray<T>(v: T | T[] | undefined): T[] {
 
 /**
  * Parses a BattleScribe / NewRecruit .ros or .rosz file and matches units against the latest faction schema.
+ * Enforces file size, decompressed XML size (anti-ZIP-bomb), entity expansion disablement, and unit caps.
  */
 export function importRoszRoster(
   fileName: string,
   buffer: ArrayBuffer,
   faction: FactionBaselineData
 ): { roster: ArmyRoster; matchedCount: number; unmatchedNames: string[] } {
+  if (buffer.byteLength === 0) {
+    throw new Error('匯入檔案為空');
+  }
+  if (buffer.byteLength > MAX_ROSZ_FILE_BYTES) {
+    throw new Error('檔案過大（上限 5 MB），已中止解析以保護瀏覽器安全');
+  }
+
   let xmlText = '';
   if (fileName.toLowerCase().endsWith('.rosz') || fileName.toLowerCase().endsWith('.zip')) {
-    const files = unzipSync(new Uint8Array(buffer));
+    let oversizedEntry = false;
+    let totalExtractedBytes = 0;
+    const files = unzipSync(new Uint8Array(buffer), {
+      filter: (file) => {
+        if (file.originalSize > MAX_XML_BYTES) {
+          oversizedEntry = true;
+          return false;
+        }
+        totalExtractedBytes += file.originalSize;
+        if (totalExtractedBytes > MAX_XML_BYTES) {
+          oversizedEntry = true;
+          return false;
+        }
+        return true;
+      },
+    });
+    if (oversizedEntry) {
+      throw new Error('壓縮檔解壓後超過 10 MB 安全上限，已攔截（防禦 ZIP 炸彈）');
+    }
     const entry = Object.keys(files).find((k) => k.toLowerCase().endsWith('.ros')) ?? Object.keys(files)[0];
     if (!entry) throw new Error('.rosz 檔案中找不到 .ros 軍表 XML');
+    if (files[entry].byteLength > MAX_XML_BYTES) {
+      throw new Error('.ros XML 內容超過 10 MB 安全上限');
+    }
     xmlText = strFromU8(files[entry]);
   } else {
+    if (buffer.byteLength > MAX_XML_BYTES) {
+      throw new Error('.ros 檔案超過安全上限');
+    }
     xmlText = new TextDecoder().decode(buffer);
   }
 
@@ -37,7 +80,9 @@ export function importRoszRoster(
   const root = doc.roster;
   if (!root) throw new Error('無效的 .ros XML：缺少 <roster> 節點');
 
-  const rosterName = String(root['@_name'] ?? fileName.replace(/\.(rosz|ros)$/i, ''));
+  const rosterName = String(root['@_name'] ?? fileName.replace(/\.(rosz|ros)$/i, ''))
+    .trim()
+    .slice(0, 100);
   const forces = asArray<Record<string, unknown>>(
     (root.forces as { force?: unknown })?.force as Record<string, unknown>[]
   );
@@ -50,10 +95,11 @@ export function importRoszRoster(
       (force.selections as { selection?: unknown })?.selection as Record<string, unknown>[]
     );
     for (const sel of selections) {
+      if (importedUnits.length >= MAX_IMPORTED_UNITS) break;
       const selType = String(sel['@_type'] ?? '').toLowerCase();
       if (selType !== 'unit' && selType !== 'model') continue;
 
-      const rawName = String(sel['@_name'] ?? '').trim();
+      const rawName = String(sel['@_name'] ?? '').trim().slice(0, 120);
       const lower = rawName.toLowerCase();
       const matched = faction.units.find(
         (u) =>
@@ -79,7 +125,7 @@ export function importRoszRoster(
 
   const roster: ArmyRoster = {
     id: `roster-rosz-${Date.now()}`,
-    name: rosterName,
+    name: rosterName || '匯入軍表',
     factionId: faction.factionId,
     battleSize: 'strike-force',
     selectedDetachmentIds: faction.detachments[0] ? [faction.detachments[0].id] : [],
@@ -99,15 +145,16 @@ export function encodeRosterShareCode(roster: ArmyRoster): string {
 }
 
 export function decodeRosterShareCode(code: string): ArmyRoster {
-  const clean = code.trim().replace(/^TAU11E:/i, '');
+  const trimmed = code.trim();
+  if (!trimmed || trimmed.length > MAX_SHARE_CODE_CHARS) {
+    throw new Error('軍表分享碼無效或超過安全長度上限（256 KB）');
+  }
+  const clean = trimmed.replace(/^TAU11E:/i, '');
   const bin = atob(clean);
   const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
   const json = new TextDecoder().decode(bytes);
-  const parsed = JSON.parse(json) as ArmyRoster;
-  if (!parsed || !Array.isArray(parsed.units)) {
-    throw new Error('無效的軍表分享碼格式');
-  }
-  return parsed;
+  const parsed = safeJsonParseNoProto(json);
+  return sanitizeImportedRoster(parsed);
 }
 
 export function exportRosterMarkdown(roster: ArmyRoster, faction: FactionBaselineData): string {
@@ -134,11 +181,12 @@ export function exportRosterMarkdown(roster: ArmyRoster, faction: FactionBaselin
     if (!ds) continue;
     const p = summary.unitPricing[ru.instanceId];
     const enh = ru.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
-    const synth = synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones);
+    const synth = synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones, ru.modelCount);
     const extras = [
       ru.isWarlord ? '♛ 戰帥' : '',
       enh ? `強化：${enh.nameZh ?? enh.nameEn} (+${enh.points})` : '',
       p && p.repetitionTax > 0 ? `累進稅 +${p.repetitionTax}` : '',
+      p && p.wargearPoints > 0 ? `裝備 +${p.wargearPoints}` : '',
     ]
       .filter(Boolean)
       .join(' | ');
@@ -184,11 +232,14 @@ export function exportRosterTTS(roster: ArmyRoster, faction: FactionBaselineData
   return lines.join('\n');
 }
 
-export function openPrintableUnitCards(
+/**
+ * Generates strictly HTML-escaped, CSP-locked (script-src 'none') printable unit card HTML.
+ */
+export function buildPrintableUnitCardsHtml(
   roster: ArmyRoster,
   faction: FactionBaselineData,
   layout: 'a4' | 'poker'
-): void {
+): string {
   const summary = evaluateRoster(roster, faction);
   const unitMap = new Map<string, UnitDatasheet>(faction.units.map((u) => [u.id, u]));
   const cardWidth = layout === 'poker' ? '63mm' : '185mm';
@@ -197,48 +248,55 @@ export function openPrintableUnitCards(
     .map((ru) => {
       const u = unitMap.get(ru.unitId);
       if (!u) return '';
-      const synth = synthesizeUnitForFaction(faction.factionId, u, ru.selectedDrones);
+      const synth = synthesizeUnitForFaction(faction.factionId, u, ru.selectedDrones, ru.modelCount);
       const pts = summary.unitPricing[ru.instanceId]?.totalPoints ?? 0;
       return `
         <div class="card">
           <div class="head">
             <div>
-              <div class="zh">${u.nameZh ?? u.nameEn} ${ru.isWarlord ? '♛' : ''}</div>
-              <div class="en">${u.nameEn} · ×${ru.modelCount}</div>
+              <div class="zh">${escapeHtml(u.nameZh ?? u.nameEn)} ${ru.isWarlord ? '♛' : ''}</div>
+              <div class="en">${escapeHtml(u.nameEn)} · ×${escapeHtml(ru.modelCount)}</div>
             </div>
-            <div class="pts">${pts} PTS</div>
+            <div class="pts">${escapeHtml(pts)} PTS</div>
           </div>
           <div class="stats">
-            <div><span>M</span><b>${u.stats.m}</b></div>
-            <div><span>T</span><b>${u.stats.t}</b></div>
-            <div><span>Sv</span><b>${u.stats.sv}</b></div>
-            <div><span>InSv</span><b>${u.stats.invuln ?? '-'}</b></div>
-            <div><span>W</span><b>${synth.effectiveWounds}</b></div>
-            <div><span>Ld</span><b>${u.stats.ld}</b></div>
-            <div><span>OC</span><b>${u.stats.oc}</b></div>
+            <div><span>M</span><b>${escapeHtml(u.stats.m)}</b></div>
+            <div><span>T</span><b>${escapeHtml(u.stats.t)}</b></div>
+            <div><span>Sv</span><b>${escapeHtml(u.stats.sv)}</b></div>
+            <div><span>InSv</span><b>${escapeHtml(u.stats.invuln ?? '-')}</b></div>
+            <div><span>W</span><b>${escapeHtml(synth.effectiveWounds)}</b></div>
+            <div><span>Ld</span><b>${escapeHtml(u.stats.ld)}</b></div>
+            <div><span>OC</span><b>${escapeHtml(u.stats.oc)}</b></div>
           </div>
-          ${synth.droneSummaryTags.length ? `<div class="drone">無人機：${synth.droneSummaryTags.join(' / ')}</div>` : ''}
+          ${synth.droneSummaryTags.length ? `<div class="drone">無人機：${escapeHtml(synth.droneSummaryTags.join(' / '))}</div>` : ''}
           <table>
             <thead><tr><th>武器</th><th>射程</th><th>A</th><th>BS/WS</th><th>S</th><th>AP</th><th>D</th></tr></thead>
             <tbody>
               ${[...synth.mergedRangedWeapons, ...u.meleeWeapons]
                 .map(
                   (w) =>
-                    `<tr><td><b>${w.nameZh ?? w.nameEn}</b>${w.keywords.length ? `<br/><small>[${w.keywords.join(', ')}]</small>` : ''}</td><td>${w.range}</td><td>${w.attacks}</td><td>${w.skill}</td><td>${w.strength}</td><td>${w.ap}</td><td>${w.damage}</td></tr>`
+                    `<tr><td><b>${escapeHtml(w.nameZh ?? w.nameEn)}</b>${
+                      w.fixedCount && w.fixedCount > 1 ? ` ×${escapeHtml(w.fixedCount)}` : ''
+                    }${
+                      w.keywords.length ? `<br/><small>[${escapeHtml(w.keywords.join(', '))}]</small>` : ''
+                    }</td><td>${escapeHtml(w.range)}</td><td>${escapeHtml(w.attacks)}</td><td>${escapeHtml(w.skill)}</td><td>${escapeHtml(w.strength)}</td><td>${escapeHtml(w.ap)}</td><td>${escapeHtml(w.damage)}</td></tr>`
                 )
                 .join('')}
             </tbody>
           </table>
-          <div class="abs">${u.abilities.map((a) => `<div><b>${a.nameEn}：</b>${a.textZh ?? a.textEn}</div>`).join('')}</div>
-          <div class="kw">${synth.effectiveKeywords.join(' · ')}</div>
+          <div class="abs">${u.abilities.map((a) => `<div><b>${escapeHtml(a.nameEn)}：</b>${escapeHtml(a.textZh ?? a.textEn)}</div>`).join('')}</div>
+          <div class="kw">${escapeHtml(synth.effectiveKeywords.join(' · '))}</div>
         </div>`;
     })
     .join('');
 
-  const win = window.open('', '_blank', 'width=960,height=800');
-  if (!win) return;
-  win.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8" />
-    <title>${roster.name} - 單位卡列印 (${layout === 'poker' ? '撲克尺寸 63×88mm' : 'A4'})</title>
+  const safeTitle = escapeHtml(roster.name);
+  const layoutLabel = layout === 'poker' ? '撲克尺寸 63×88mm' : 'A4';
+
+  return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none';" />
+    <meta name="referrer" content="no-referrer" />
+    <title>${safeTitle} - 單位卡列印 (${layoutLabel})</title>
     <style>
       body { font-family: "Noto Sans TC", sans-serif; margin: 10mm; color: #111; }
       .grid { display: flex; flex-wrap: wrap; gap: 6mm; }
@@ -256,9 +314,29 @@ export function openPrintableUnitCards(
       th:first-child, td:first-child { text-align: left; }
       .abs { line-height: 1.3; margin-bottom: 4px; }
       .kw { border-top: 1px solid #333; padding-top: 2px; font-weight: 700; font-size: 8px; }
+      .print-bar { margin-bottom: 10px; }
       @media print { .no-print { display: none; } }
     </style></head><body>
-    <div class="no-print" style="margin-bottom:10px;"><button onclick="window.print()">列印 / 另存 PDF</button></div>
-    <div class="grid">${htmlCards}</div></body></html>`);
+    <div class="no-print print-bar"><button id="tau-print-btn" type="button">列印 / 另存 PDF</button></div>
+    <div class="grid">${htmlCards}</div></body></html>`;
+}
+
+export function openPrintableUnitCards(
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  layout: 'a4' | 'poker'
+): void {
+  const html = buildPrintableUnitCardsHtml(roster, faction, layout);
+  const win = window.open('', '_blank', 'width=960,height=800');
+  if (!win) return;
+  // Prevent reverse tabnabbing
+  win.opener = null;
+  win.document.open();
+  win.document.write(html);
   win.document.close();
+  // Bind print trigger from parent script instead of inline onclick (compatible with script-src 'none')
+  const printBtn = win.document.getElementById('tau-print-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => win.print());
+  }
 }

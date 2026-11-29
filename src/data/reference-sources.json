@@ -1,0 +1,58 @@
+[
+  {
+    "id": "warhammer-community-downloads",
+    "name": "Warhammer Community 40K Downloads",
+    "nameZh": "Warhammer Community 官方下載頁",
+    "url": "https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/?hl=zh-TW",
+    "category": "official",
+    "noteZh": "Games Workshop 官方核心規則、軍需手冊點數表 (MFM)、平衡更新 (Balance Dataslate) 與 FAQ 下載基準。"
+  },
+  {
+    "id": "wahapedia",
+    "name": "Wahapedia",
+    "nameZh": "Wahapedia 規則資料庫",
+    "url": "https://wahapedia.ru/?hl=zh-TW",
+    "category": "rules",
+    "noteZh": "完整的第 11 版資料表、武器屬性、分遣隊、計謀、裝備限制與關鍵字條文核對來源。"
+  },
+  {
+    "id": "aiinpocket-tau",
+    "name": "AIinPocket 40K (T'au Empire)",
+    "nameZh": "AIinPocket 鈦帝國單位資料",
+    "url": "https://40k.aiinpocket.com/faction/tau-empire/units?hl=zh-TW",
+    "category": "rules",
+    "noteZh": "鈦帝國全單位數值、武器配置與規則速查參考。"
+  },
+  {
+    "id": "tabletopbattles-stats",
+    "name": "40kStats (Tabletop Battles)",
+    "nameZh": "40kStats 賽事勝率統計",
+    "url": "https://40kstats.tabletopbattles.com/?hl=zh-TW#t4",
+    "category": "stats",
+    "noteZh": "全球對戰統計、陣營勝率與賽事環境追蹤參考。"
+  },
+  {
+    "id": "tabletopbattles",
+    "name": "Tabletop Battles",
+    "nameZh": "Tabletop Battles 對戰計分工具",
+    "url": "https://www.tabletopbattles.com/?hl=zh-TW",
+    "category": "gameplay",
+    "noteZh": "實戰計分板、任務流程與 UX 設計參考。"
+  },
+  {
+    "id": "minicompare",
+    "name": "MiniCompare",
+    "nameZh": "MiniCompare 模型尺寸與底盤對比",
+    "url": "https://minicompare.info/?hl=zh-TW",
+    "category": "models",
+    "noteZh": "模型高度、比例與底盤尺寸 (Base Size) 對照核對來源。"
+  },
+  {
+    "id": "buildinstructions",
+    "name": "Build Instructions",
+    "nameZh": "Build Instructions 組裝說明書",
+    "url": "https://buildinstructions.com/?hl=zh-TW",
+    "category": "assembly",
+    "noteZh": "官方模型組裝說明書與板件武裝配件（硬點／無人機／雙武器）核對來源。"
+  }
+]

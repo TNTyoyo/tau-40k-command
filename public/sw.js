@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tau-tactical-command-v2';
+const CACHE_VERSION = 'tau-tactical-command-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && res.type === 'basic') {
             const copy = res.clone();
             caches.open(CACHE_VERSION).then((c) => c.put('./index.html', copy));
           }
@@ -57,7 +57,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && res.type === 'basic') {
             const copy = res.clone();
             caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
           }
