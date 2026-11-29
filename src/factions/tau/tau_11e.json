@@ -1884,6 +1884,18 @@
           "keywords": []
         },
         {
+          "id": "cs-w-cyclic-std",
+          "nameEn": "Cyclic Ion Blaster - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
           "id": "cs-w-cyclic",
           "nameEn": "Cyclic Ion Blaster - Overcharge",
           "type": "ranged",
@@ -1984,7 +1996,7 @@
           "nameEn": "Battlesuit Fists",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
+          "attacks": "3",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
@@ -1999,7 +2011,7 @@
           "nameZh": "硬點槽位 #1",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "ruleSummaryZh": "共 4 個硬點可自由混搭；循環離子槍、高輸出連發砲、護盾產生器與各支援系統每名指揮官限裝 1 件。",
+          "ruleSummaryZh": "依第 11 版資料表（Wahapedia 核對）：共 4 個硬點；熱熔槍／電漿步槍／飛彈莢艙／連發砲／噴火器可重複（最多 4 把）；循環離子槍、空爆破片發射器、高輸出連發砲、護盾產生器、戰鬥服支援系統與武器支援系統各限裝 1 件（護盾與兩款支援系統可同時裝）。",
           "defaultChoiceId": "cs-ho-burst",
           "choices": [
             {
@@ -2014,8 +2026,9 @@
             {
               "id": "cs-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "cs-w-cyclic-std",
                 "cs-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2062,19 +2075,20 @@
             },
             {
               "id": "cs-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "cs-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "cs-wss",
@@ -2112,8 +2126,9 @@
             {
               "id": "cs-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "cs-w-cyclic-std",
                 "cs-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2160,19 +2175,20 @@
             },
             {
               "id": "cs-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "cs-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "cs-wss",
@@ -2210,8 +2226,9 @@
             {
               "id": "cs-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "cs-w-cyclic-std",
                 "cs-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2258,19 +2275,20 @@
             },
             {
               "id": "cs-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "cs-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "cs-wss",
@@ -2308,8 +2326,9 @@
             {
               "id": "cs-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "cs-w-cyclic-std",
                 "cs-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2356,19 +2375,20 @@
             },
             {
               "id": "cs-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "cs-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "cs-wss",
@@ -2394,7 +2414,7 @@
           "gun"
         ],
         "maxPerModel": 2,
-        "ruleSummaryZh": "冷星戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械）。"
+        "ruleSummaryZh": "冷星戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械，可重複）。"
       },
       "abilities": [
         {
@@ -2411,7 +2431,9 @@
       ],
       "preGameTags": [
         "Deep Strike"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / Codex: T'au Empire 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-enforcer",
@@ -2446,6 +2468,18 @@
         "T'AU EMPIRE"
       ],
       "rangedWeapons": [
+        {
+          "id": "enf-w-cyclic-std",
+          "nameEn": "Cyclic Ion Blaster - Standard",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
         {
           "id": "enf-w-cyclic",
           "nameEn": "Cyclic Ion Blaster - Overcharge",
@@ -2547,7 +2581,7 @@
           "nameEn": "Battlesuit Fists",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
+          "attacks": "3",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
@@ -2562,14 +2596,15 @@
           "nameZh": "硬點槽位 #1",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "ruleSummaryZh": "共 4 個硬點可自由混搭；循環離子槍、高輸出連發砲、護盾產生器與各支援系統每名指揮官限裝 1 件。",
+          "ruleSummaryZh": "依第 11 版資料表（Wahapedia 核對）：共 4 個硬點；熱熔槍／電漿步槍／飛彈莢艙／連發砲／噴火器可重複（最多 4 把）；循環離子槍、空爆破片發射器、高輸出連發砲、護盾產生器、戰鬥服支援系統與武器支援系統各限裝 1 件（護盾與兩款支援系統可同時裝）。",
           "defaultChoiceId": "enf-cyclic",
           "choices": [
             {
               "id": "enf-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "enf-w-cyclic-std",
                 "enf-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2616,19 +2651,20 @@
             },
             {
               "id": "enf-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "enf-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "enf-wss",
@@ -2657,8 +2693,9 @@
             {
               "id": "enf-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "enf-w-cyclic-std",
                 "enf-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2705,19 +2742,20 @@
             },
             {
               "id": "enf-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "enf-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "enf-wss",
@@ -2746,8 +2784,9 @@
             {
               "id": "enf-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "enf-w-cyclic-std",
                 "enf-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2794,19 +2833,20 @@
             },
             {
               "id": "enf-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "enf-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "enf-wss",
@@ -2835,8 +2875,9 @@
             {
               "id": "enf-cyclic",
               "labelEn": "Cyclic Ion Blaster (Max 1)",
-              "labelZh": "循環離子槍・超載（限 1）",
+              "labelZh": "循環離子槍（標準／超載，限 1）",
               "addsWeaponIds": [
+                "enf-w-cyclic-std",
                 "enf-w-cyclic"
               ],
               "maxPerModel": 1
@@ -2883,19 +2924,20 @@
             },
             {
               "id": "enf-airburst",
-              "labelEn": "Airbursting Fragmentation Projector",
-              "labelZh": "空爆破片發射器",
+              "labelEn": "Airbursting Fragmentation Projector (Max 1)",
+              "labelZh": "空爆破片發射器（限 1）",
               "addsWeaponIds": [
                 "enf-w-airburst"
-              ]
+              ],
+              "maxPerModel": 1
             },
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 特保，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
             },
             {
               "id": "enf-wss",
@@ -2921,7 +2963,7 @@
           "gun"
         ],
         "maxPerModel": 2,
-        "ruleSummaryZh": "執法者戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械）。"
+        "ruleSummaryZh": "執法者戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械，可重複）。"
       },
       "abilities": [
         {
@@ -2938,7 +2980,9 @@
       ],
       "preGameTags": [
         "Deep Strike"
-      ]
+      ],
+      "sourceLabel": "Wahapedia 11e / Codex: T'au Empire 核對",
+      "updatedAt": "2026-11-29"
     },
     {
       "id": "tau-breachers",

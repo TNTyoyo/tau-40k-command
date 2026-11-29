@@ -1,9 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Sparkles, X } from 'lucide-react';
-import glossaryRaw from '../data/glossary.json' with { type: 'json' };
 import type { GlossaryEntry } from '../types/schema.ts';
+import {
+  findGlossaryEntry,
+  formatKeywordZh,
+  formatRoleZh,
+  GLOSSARY_ENTRIES,
+} from './glossary-dict.ts';
 
-export const GLOSSARY_ENTRIES = glossaryRaw as unknown as GlossaryEntry[];
+export { findGlossaryEntry, formatKeywordZh, formatRoleZh, GLOSSARY_ENTRIES };
 
 interface CompiledTerm {
   term: string;
@@ -22,16 +27,6 @@ const MATCH_REGEX = new RegExp(
   `(${COMPILED_TERMS.map((t) => escapeRegex(t.term)).join('|')})`,
   'gi'
 );
-
-export function findGlossaryEntry(rawTerm: string): GlossaryEntry | undefined {
-  const lower = rawTerm.trim().toLowerCase().replace(/^\[|\]$/g, '');
-  return GLOSSARY_ENTRIES.find((entry) =>
-    entry.terms.some((t) => {
-      const tl = t.toLowerCase().replace(/^\[|\]$/g, '');
-      return lower === tl || lower.startsWith(tl);
-    })
-  );
-}
 
 interface RuleTextProps {
   text: string;
@@ -82,9 +77,7 @@ export const RuleText: React.FC<RuleTextProps> = ({ text, className }) => {
         )}
       </span>
 
-      {selected && (
-        <GlossarySheet entry={selected} onClose={() => setSelected(null)} />
-      )}
+      {selected && <GlossarySheet entry={selected} onClose={() => setSelected(null)} />}
     </>
   );
 };
@@ -95,6 +88,7 @@ export const KeywordPill: React.FC<{ label: string; highlight?: 'gold' | 'cyan' 
 }) => {
   const [open, setOpen] = useState(false);
   const entry = findGlossaryEntry(label);
+  const displayLabel = formatKeywordZh(label);
 
   const baseStyle =
     highlight === 'gold'
@@ -107,8 +101,8 @@ export const KeywordPill: React.FC<{ label: string; highlight?: 'gold' | 'cyan' 
 
   if (!entry) {
     return (
-      <span className={`inline-flex items-center px-1.5 py-0.5 rounded border text-xs font-mono-hud ${baseStyle}`}>
-        {label}
+      <span className={`inline-flex items-center px-1.5 py-0.5 rounded border text-xs font-semibold ${baseStyle}`}>
+        {displayLabel}
       </span>
     );
   }
@@ -121,22 +115,27 @@ export const KeywordPill: React.FC<{ label: string; highlight?: 'gold' | 'cyan' 
           e.stopPropagation();
           setOpen(true);
         }}
-        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-dashed text-xs font-mono-hud font-semibold cursor-pointer hover:brightness-110 transition ${baseStyle}`}
+        title={`點擊查看「${displayLabel}」規則註釋`}
+        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-dashed text-xs font-semibold cursor-pointer hover:brightness-110 transition ${baseStyle}`}
       >
-        {label}
+        <span>{displayLabel}</span>
         {entry.is11eChanged && (
-          <span className="px-1 rounded bg-red-600 text-white text-xs font-black">11E</span>
+          <span className="px-1 rounded bg-red-600 text-white text-[10px] font-black font-mono-hud">11E</span>
         )}
       </button>
-      {open && <GlossarySheet entry={entry} onClose={() => setOpen(false)} />}
+      {open && <GlossarySheet entry={entry} rawLabel={label} onClose={() => setOpen(false)} />}
     </>
   );
 };
 
-export const GlossarySheet: React.FC<{ entry: GlossaryEntry; onClose: () => void }> = ({
-  entry,
-  onClose,
-}) => {
+export const GlossarySheet: React.FC<{
+  entry: GlossaryEntry;
+  rawLabel?: string;
+  onClose: () => void;
+}> = ({ entry, rawLabel, onClose }) => {
+  const zhTitle = rawLabel ? formatKeywordZh(rawLabel) : entry.terms[0];
+  const enRef = entry.terms.find((t) => /[A-Za-z]/.test(t));
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-[2px] p-0 sm:p-4"
@@ -155,14 +154,20 @@ export const GlossarySheet: React.FC<{ entry: GlossaryEntry; onClose: () => void
                 </span>
               )}
               <span className="text-xs font-mono-hud uppercase text-[var(--text-muted)]">
-                {entry.category}
+                {entry.category === 'weapon'
+                  ? '武器詞條'
+                  : entry.category === 'tau'
+                    ? '鈦帝國專屬'
+                    : entry.category === '11e-change'
+                      ? '11版重點改動'
+                      : '核心規則詞條'}
               </span>
             </div>
             <h3 className="text-lg font-black mt-1 text-[var(--accent-gold)]">
-              {entry.terms[0]}{' '}
-              {entry.terms[1] && (
-                <span className="text-sm font-mono-hud text-[var(--text-muted)]">
-                  / {entry.terms[1]}
+              {zhTitle}{' '}
+              {enRef && (
+                <span className="text-sm font-mono-hud text-[var(--text-muted)] font-normal">
+                  ({enRef})
                 </span>
               )}
             </h3>

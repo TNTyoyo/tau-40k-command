@@ -393,10 +393,13 @@ test('P0/P1 regression: Coldstar has zero duplicate weapons, fresh battle starts
     selectedDrones: ['shield', 'shield'],
   });
 
-  // Coldstar should have EXACTLY 3 equipped ranged weapons (no duplicate Cyclic Ion Blaster!)
-  assert.equal(loadout.rangedWeapons.length, 3);
-  const cyclicCount = loadout.rangedWeapons.filter((r) => r.weapon.nameEn.includes('Cyclic Ion')).length;
-  assert.equal(cyclicCount, 1);
+  // Coldstar default has 4 distinct ranged weapon profiles (High-output Burst + Cyclic Std & Overcharge + Missile, zero duplicate IDs)
+  assert.equal(loadout.rangedWeapons.length, 4);
+  const uniqueIds = new Set(loadout.rangedWeapons.map((r) => r.weapon.id));
+  assert.equal(uniqueIds.size, 4);
+  const cyclicProfiles = loadout.rangedWeapons.filter((r) => r.weapon.nameEn.includes('Cyclic Ion'));
+  assert.equal(cyclicProfiles.length, 2);
+  assert.ok(cyclicProfiles.every((r) => r.equippedCount === 1));
   assert.ok(loadout.unequippedRangedWeapons.length > 0);
 
   // Fresh battle starts at 0/0 VP (painted bonus unchecked by default)

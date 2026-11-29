@@ -1,0 +1,114 @@
+import glossaryRaw from '../data/glossary.json' with { type: 'json' };
+import type { GlossaryEntry } from '../types/schema.ts';
+
+export const GLOSSARY_ENTRIES = glossaryRaw as unknown as GlossaryEntry[];
+
+const ROLE_ZH_MAP: Record<string, string> = {
+  'Epic Hero': '史詩英雄',
+  Character: '角色',
+  Battleline: '戰線',
+  'Dedicated Transport': '專屬運輸載具',
+  Fortification: '防禦工事',
+  Other: '其他',
+};
+
+const KEYWORD_EXACT_ZH: Record<string, string> = {
+  ASSAULT: '突擊',
+  HEAVY: '重型',
+  'TWIN-LINKED': '雙聯',
+  'LETHAL HITS': '致命命中',
+  'DEVASTATING WOUNDS': '毀滅創傷',
+  'IGNORES COVER': '無視掩體',
+  'INDIRECT FIRE': '間接射擊',
+  HAZARDOUS: '危險',
+  PISTOL: '手槍',
+  PRECISION: '精準',
+  TORRENT: '洪流',
+  'ONE SHOT': '單發',
+  'EXTRA ATTACKS': '額外攻擊',
+  LANCE: '長槍',
+  VEHICLE: '載具',
+  WALKER: '步行機甲',
+  FLY: '飛行',
+  CHARACTER: '角色',
+  'EPIC HERO': '史詩英雄',
+  INFANTRY: '步兵',
+  BATTLELINE: '戰線',
+  'DEDICATED TRANSPORT': '專屬運輸載具',
+  TRANSPORT: '運輸載具',
+  GRENADES: '手榴彈',
+  SMOKE: '煙霧',
+  FORTIFICATION: '防禦工事',
+  AIRCRAFT: '飛行器',
+  TITANIC: '泰坦',
+  TOWERING: '高聳',
+  BEAST: '野獸',
+  MOUNTED: '騎乘',
+  MONSTER: '怪獸',
+  FRAME: '框架',
+  BATTLESUIT: '戰鬥服',
+  COMMANDER: '指揮官',
+  CRISIS: '危機',
+  RIPTIDE: '激流',
+  MARKERLIGHT: '標記光',
+  'LONE OPERATIVE': '孤獨特工',
+  STEALTH: '隱匿',
+  INFILTRATORS: '滲透者',
+  'DEEP STRIKE': '深打',
+  AUXILIARY: '盟軍',
+  KROOT: '克魯特',
+  VESPID: '胡蜂',
+  ETHEREAL: '以太',
+  SHAPER: '塑形者',
+  TIDEWALL: '潮牆',
+  DRONE: '無人機',
+  LEGENDS: '傳奇',
+};
+
+const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
+  ['RAPID FIRE ', '速射 '],
+  ['SUSTAINED HITS ', '連擊 '],
+  ['MELTA ', '熱熔 '],
+  ['BLAST ', '爆炸 '],
+  ['ANTI-VEHICLE ', '反載具 '],
+  ['ANTI-INFANTRY ', '反步兵 '],
+  ['ANTI-MONSTER ', '反怪獸 '],
+  ['ANTI-FLY ', '反飛行 '],
+  ['SCOUTS ', '斥候 '],
+  ['FEEL NO PAIN ', '無懼傷痛 '],
+];
+
+export function formatRoleZh(role: string): string {
+  return ROLE_ZH_MAP[role] ?? role;
+}
+
+export function findGlossaryEntry(rawTerm: string): GlossaryEntry | undefined {
+  const lower = rawTerm.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  const exact = GLOSSARY_ENTRIES.find((entry) =>
+    entry.terms.some((t) => t.toLowerCase().replace(/^\[|\]$/g, '') === lower)
+  );
+  if (exact) return exact;
+
+  return GLOSSARY_ENTRIES.find((entry) =>
+    entry.terms.some((t) => {
+      const tl = t.toLowerCase().replace(/^\[|\]$/g, '');
+      return lower.startsWith(tl + ' ') || (tl.endsWith('-') && lower.startsWith(tl));
+    })
+  );
+}
+
+export function formatKeywordZh(rawLabel: string): string {
+  const clean = rawLabel.trim().replace(/^\[|\]$/g, '');
+  const upper = clean.toUpperCase();
+  if (KEYWORD_EXACT_ZH[upper]) return KEYWORD_EXACT_ZH[upper];
+
+  for (const [enPrefix, zhPrefix] of PARAMETERIZED_PREFIX_ZH) {
+    if (upper.startsWith(enPrefix)) {
+      return `${zhPrefix}${clean.slice(enPrefix.length).trim()}`;
+    }
+  }
+
+  const entry = findGlossaryEntry(clean);
+  if (entry) return entry.terms[0];
+  return clean;
+}

@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { CORE_RULES, evaluateRoster, getActiveDetachments, getAvailableEnhancements } from '../../core/builder-engine.ts';
 import { getFactionById } from '../../core/faction-registry.ts';
-import { RuleText } from '../../core/glossary-parser.tsx';
+import { formatRoleZh, RuleText } from '../../core/glossary-parser.tsx';
 import {
   decodeRosterShareCode,
   encodeRosterShareCode,
@@ -624,7 +624,7 @@ export const BuilderPage: React.FC = () => {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono-hud">
                       <span className="px-1.5 py-0.5 rounded bg-[var(--bg-inset)] text-[var(--accent-cyan)]">
-                        {u.role}{u.subRole ? ` · ${u.subRole}` : ''}
+                        {formatRoleZh(u.role)}
                       </span>
                       {u.isLegends && (
                         <span className="px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/50 text-purple-300 font-bold">

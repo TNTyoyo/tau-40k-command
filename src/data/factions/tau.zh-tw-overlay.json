@@ -489,7 +489,8 @@
         "cs-w-burst": "連發砲",
         "cs-w-flamer": "鈦帝國噴火器",
         "cs-w-airburst": "空爆破片發射器",
-        "w-cs-fists": "戰鬥服鐵拳"
+        "w-cs-fists": "戰鬥服鐵拳",
+        "cs-w-cyclic-std": "循環離子槍（標準）"
       },
       "abilitiesZh": {
         "ab-cs-lead": "帶領危機戰鬥服時，全隊移動改為 12\" 且遠程武器獲得 [突擊]。"
@@ -505,7 +506,8 @@
         "enf-w-burst": "連發砲",
         "enf-w-flamer": "鈦帝國噴火器",
         "enf-w-airburst": "空爆破片發射器",
-        "w-enf-fists": "戰鬥服鐵拳"
+        "w-enf-fists": "戰鬥服鐵拳",
+        "enf-w-cyclic-std": "循環離子槍（標準）"
       },
       "abilitiesZh": {
         "ab-enf-lead": "帶領危機戰鬥服時，針對本單位的遠程攻擊 AP 惡化 1 點。"

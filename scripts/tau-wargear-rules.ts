@@ -52,8 +52,8 @@ function buildCommanderHardpoints(prefix: string, includeHighOutput: boolean): W
     {
       id: `${prefix}-cyclic`,
       labelEn: 'Cyclic Ion Blaster (Max 1)',
-      labelZh: '循環離子槍・超載（限 1）',
-      addsWeaponIds: [`${prefix}-w-cyclic`],
+      labelZh: '循環離子槍（標準／超載，限 1）',
+      addsWeaponIds: [`${prefix}-w-cyclic-std`, `${prefix}-w-cyclic`],
       maxPerModel: 1,
     },
     {
@@ -88,17 +88,18 @@ function buildCommanderHardpoints(prefix: string, includeHighOutput: boolean): W
     },
     {
       id: `${prefix}-airburst`,
-      labelEn: 'Airbursting Fragmentation Projector',
-      labelZh: '空爆破片發射器',
+      labelEn: 'Airbursting Fragmentation Projector (Max 1)',
+      labelZh: '空爆破片發射器（限 1）',
       addsWeaponIds: [`${prefix}-w-airburst`],
+      maxPerModel: 1,
     },
     {
       id: `${prefix}-shield-gen`,
       labelEn: 'Shield Generator (4++ Invuln, Max 1)',
-      labelZh: '護盾產生器（賦予 4++ 特保，限 1）',
+      labelZh: '護盾產生器（賦予 4++ 絕對豁免，限 1）',
       maxPerModel: 1,
       grantsInvuln: '4+',
-      grantsAbilityNoteZh: '護盾產生器：模型獲得 4++ 無敵豁免',
+      grantsAbilityNoteZh: '護盾產生器：模型獲得 4++ 絕對豁免',
     },
     {
       id: `${prefix}-wss`,
@@ -128,7 +129,7 @@ function buildCommanderHardpoints(prefix: string, includeHighOutput: boolean): W
     scope: 'per-model',
     ruleSummaryZh:
       slotIdx === 0
-        ? '共 4 個硬點可自由混搭；循環離子槍、高輸出連發砲、護盾產生器與各支援系統每名指揮官限裝 1 件。'
+        ? '依第 11 版資料表（Wahapedia 核對）：共 4 個硬點；熱熔槍／電漿步槍／飛彈莢艙／連發砲／噴火器可重複（最多 4 把）；循環離子槍、空爆破片發射器、高輸出連發砲、護盾產生器、戰鬥服支援系統與武器支援系統各限裝 1 件（護盾與兩款支援系統可同時裝）。'
         : undefined,
     defaultChoiceId: defaults[slotIdx],
     choices: baseChoices,
@@ -140,6 +141,7 @@ export const TAU_WARGEAR_ENRICHMENTS: Record<string, UnitWargearEnrichment> = {
     replaceBaseRanged: true,
     extraRanged: [
       mkW('w-cs-ho-burst', '高輸出連發砲', 'High-output Burst Cannon', 'ranged', '18"', '8', '3+', 5, 0, '1'),
+      mkW('cs-w-cyclic-std', '循環離子槍（標準）', 'Cyclic Ion Blaster - Standard', 'ranged', '18"', '3', '3+', 7, -1, '1'),
       mkW('cs-w-cyclic', '循環離子槍（超載）', 'Cyclic Ion Blaster - Overcharge', 'ranged', '18"', '3', '3+', 8, -2, '2', ['HAZARDOUS']),
       mkW('cs-w-fusion', '熱熔槍', 'Fusion Blaster', 'ranged', '12"', '1', '3+', 9, -4, 'D6', ['MELTA 2']),
       mkW('cs-w-plasma', '電漿步槍', 'Plasma Rifle', 'ranged', '18"', '1', '3+', 8, -3, '3'),
@@ -152,13 +154,14 @@ export const TAU_WARGEAR_ENRICHMENTS: Record<string, UnitWargearEnrichment> = {
     droneRule: {
       allowedTypes: ['shield', 'marker', 'gun'],
       maxPerModel: 2,
-      ruleSummaryZh: '冷星戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械）。',
+      ruleSummaryZh: '冷星戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械，可重複）。',
     },
   },
 
   'tau-enforcer': {
     replaceBaseRanged: true,
     extraRanged: [
+      mkW('enf-w-cyclic-std', '循環離子槍（標準）', 'Cyclic Ion Blaster - Standard', 'ranged', '18"', '3', '3+', 7, -1, '1'),
       mkW('enf-w-cyclic', '循環離子槍（超載）', 'Cyclic Ion Blaster - Overcharge', 'ranged', '18"', '3', '3+', 8, -2, '2', ['HAZARDOUS']),
       mkW('enf-w-fusion', '熱熔槍', 'Fusion Blaster', 'ranged', '12"', '1', '3+', 9, -4, 'D6', ['MELTA 2']),
       mkW('enf-w-plasma', '電漿步槍', 'Plasma Rifle', 'ranged', '18"', '1', '3+', 8, -3, '3'),
@@ -171,7 +174,7 @@ export const TAU_WARGEAR_ENRICHMENTS: Record<string, UnitWargearEnrichment> = {
     droneRule: {
       allowedTypes: ['shield', 'marker', 'gun'],
       maxPerModel: 2,
-      ruleSummaryZh: '執法者戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械）。',
+      ruleSummaryZh: '執法者戰鬥服指揮官最多攜帶 2 架無人機（護盾／標記／槍械，可重複）。',
     },
   },
 

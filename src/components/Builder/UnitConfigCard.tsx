@@ -13,7 +13,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { ComputedUnitPricing } from '../../core/builder-engine.ts';
-import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
+import { formatRoleZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { getEffectiveChoiceCap, resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
 import type {
@@ -155,8 +155,8 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-mono-hud px-1.5 py-0.5 rounded bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--accent-cyan)]">
-              {datasheet.role}
+            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--accent-cyan)]">
+              {formatRoleZh(datasheet.role)}
             </span>
             {rosterUnit.isWarlord && (
               <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)] text-[var(--accent-gold)]">
@@ -710,11 +710,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                     <td className="p-2 text-center font-mono-hud font-black text-[var(--accent-cyan)]">
                       ×{equippedCount}
                     </td>
-                    <td className="p-2 text-center font-mono-hud">{w.range}</td>
+                    <td className="p-2 text-center font-mono-hud">{w.range === 'Melee' ? '近戰' : w.range}</td>
                     <td className="p-2 text-center font-mono-hud text-[var(--accent-gold)] font-bold">
                       {w.attacks}
                     </td>
-                    <td className="p-2 text-center font-mono-hud">{w.skill}</td>
+                    <td className="p-2 text-center font-mono-hud">{w.skill === 'N/A' ? '自動' : w.skill}</td>
                     <td className="p-2 text-center font-mono-hud">{w.strength}</td>
                     <td className="p-2 text-center font-mono-hud text-[var(--accent-cyan)]">{w.ap}</td>
                     <td className="p-2 text-center font-mono-hud font-bold">{w.damage}</td>
