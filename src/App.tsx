@@ -22,7 +22,10 @@ import { TutorialPage } from './components/Tutorial/TutorialPage.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionById } from './core/faction-registry.ts';
 import { TUTORIAL_STAGES } from './data/tutorial-missions.ts';
+import { registerTauUiPlugin } from './factions/tau/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
+
+registerTauUiPlugin();
 
 const DESKTOP_NAV: {
   id: AppNavTab;

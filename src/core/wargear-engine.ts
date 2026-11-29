@@ -1,4 +1,4 @@
-import { TAU_DRONE_CATALOG, synthesizeUnitWithDrones } from '../factions/tau/drone-engine.ts';
+import { getTokenLabelForFaction, synthesizeUnitForFaction } from './faction-registry.ts';
 import type {
   DroneType,
   RosterUnit,
@@ -71,7 +71,8 @@ export function getMaxDronesForUnit(unit: UnitDatasheet, modelCount: number): nu
  */
 export function resolveUnitLoadout(
   unit: UnitDatasheet,
-  rosterUnit: RosterUnit
+  rosterUnit: RosterUnit,
+  factionId = 'tau'
 ): ResolvedUnitLoadout {
   const issues: ValidationIssue[] = [];
   const unitName = unit.nameZh ?? unit.nameEn;
@@ -198,7 +199,7 @@ export function resolveUnitLoadout(
           issues.push({
             severity: 'error',
             code: 'DRONE_TYPE_FORBIDDEN',
-            messageZh: `「${unitName}」不可攜帶「${TAU_DRONE_CATALOG[dt].nameZh}」。`,
+            messageZh: `「${unitName}」不可攜帶「${getTokenLabelForFaction(factionId, dt)}」。`,
           });
         }
       }
@@ -210,7 +211,7 @@ export function resolveUnitLoadout(
             issues.push({
               severity: 'error',
               code: 'DRONE_TYPE_CAP',
-              messageZh: `「${unitName}」的「${TAU_DRONE_CATALOG[dt].nameZh}」限帶 ${cap} 架（目前 ${used} 架）！`,
+              messageZh: `「${unitName}」的「${getTokenLabelForFaction(factionId, dt)}」限帶 ${cap} 架（目前 ${used} 架）！`,
             });
           }
         }
@@ -219,7 +220,7 @@ export function resolveUnitLoadout(
   }
 
   // 3. Resolve Effective Weapons & Equipment Modifiers
-  const droneSynth = synthesizeUnitWithDrones(unit, rosterUnit.selectedDrones);
+  const droneSynth = synthesizeUnitForFaction(factionId, unit, rosterUnit.selectedDrones);
   const allWeaponMap = new Map<string, WeaponProfile>(
     [...unit.rangedWeapons, ...unit.meleeWeapons].map((w) => [w.id, w])
   );

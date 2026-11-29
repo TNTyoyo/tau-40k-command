@@ -1,8 +1,8 @@
 import { XMLParser } from 'fast-xml-parser';
 import { strFromU8, unzipSync } from 'fflate';
-import { synthesizeUnitWithDrones } from '../factions/tau/drone-engine.ts';
 import type { ArmyRoster, FactionBaselineData, RosterUnit, UnitDatasheet } from '../types/schema.ts';
 import { createDefaultRosterUnit, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
+import { synthesizeUnitForFaction } from './faction-registry.ts';
 
 const xmlParser = new XMLParser({
   ignoreAttributes: false,
@@ -134,7 +134,7 @@ export function exportRosterMarkdown(roster: ArmyRoster, faction: FactionBaselin
     if (!ds) continue;
     const p = summary.unitPricing[ru.instanceId];
     const enh = ru.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
-    const synth = synthesizeUnitWithDrones(ds, ru.selectedDrones);
+    const synth = synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones);
     const extras = [
       ru.isWarlord ? '♛ 戰帥' : '',
       enh ? `強化：${enh.nameZh ?? enh.nameEn} (+${enh.points})` : '',
@@ -197,7 +197,7 @@ export function openPrintableUnitCards(
     .map((ru) => {
       const u = unitMap.get(ru.unitId);
       if (!u) return '';
-      const synth = synthesizeUnitWithDrones(u, ru.selectedDrones);
+      const synth = synthesizeUnitForFaction(faction.factionId, u, ru.selectedDrones);
       const pts = summary.unitPricing[ru.instanceId]?.totalPoints ?? 0;
       return `
         <div class="card">

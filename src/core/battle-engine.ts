@@ -1,4 +1,3 @@
-import { synthesizeUnitWithDrones } from '../factions/tau/drone-engine.ts';
 import type {
   ActiveBattleState,
   ArmyRoster,
@@ -8,6 +7,7 @@ import type {
   Stratagem,
 } from '../types/schema.ts';
 import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
+import { synthesizeUnitForFaction } from './faction-registry.ts';
 
 export const PHASE_ORDER: PhaseId[] = ['command', 'movement', 'shooting', 'charge', 'fight'];
 
@@ -27,7 +27,7 @@ export function createBattleFromRoster(
 
   const liveUnits: LiveUnitState[] = roster.units.map((ru) => {
     const ds = unitMap.get(ru.unitId);
-    const synth = ds ? synthesizeUnitWithDrones(ds, ru.selectedDrones) : null;
+    const synth = ds ? synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones) : null;
     const woundsPerModel = synth?.effectiveWounds ?? ds?.stats.w ?? 1;
     const enh = ru.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
     const pricing = summary.unitPricing[ru.instanceId];

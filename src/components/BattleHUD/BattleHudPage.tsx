@@ -27,10 +27,9 @@ import {
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
-import { getFactionById } from '../../core/faction-registry.ts';
+import { getFactionById, getFactionShootingWidget } from '../../core/faction-registry.ts';
 import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
-import { FtggWidget } from '../../factions/tau/FtggWidget.tsx';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { SetupWizardPage } from '../SetupWizard/SetupWizardPage.tsx';
 
@@ -525,8 +524,13 @@ export const BattleHudPage: React.FC = () => {
         </section>
       )}
 
-      {/* Auto-Expanding T'au FTGG Widget in Shooting Phase */}
-      {battle.phase === 'shooting' && battle.activeTurn === 'mine' && <FtggWidget />}
+      {/* Auto-Expanding Faction Exclusive Shooting Phase Plugin Widget (e.g. T'au FTGG Wizard) */}
+      {battle.phase === 'shooting' &&
+        battle.activeTurn === 'mine' &&
+        (() => {
+          const ShootingPluginWidget = getFactionShootingWidget(battle.factionId);
+          return ShootingPluginWidget ? <ShootingPluginWidget /> : null;
+        })()}
 
       {/* Novice Mode Collapsible Toggles for Secondary Info */}
       {noviceMode && (
