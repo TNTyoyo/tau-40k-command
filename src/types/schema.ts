@@ -1,0 +1,394 @@
+export type BattleSizeId = 'incursion' | 'strike-force' | 'onslaught';
+
+export interface BattleSizeRules {
+  id: BattleSizeId;
+  nameZh: string;
+  nameEn: string;
+  pointsLimit: number;
+  dpLimit: number;
+  maxEnhancements: number;
+  maxUnitCopies: number;
+  maxBattlelineCopies: number;
+  strategicReservesCapRatio: number; // 0.25 (25%)
+  totalReservesCapRatio: number; // 0.50 (50%)
+}
+
+export type UnitRole =
+  | 'Epic Hero'
+  | 'Character'
+  | 'Battleline'
+  | 'Dedicated Transport'
+  | 'Other'
+  | 'Fortification';
+
+export interface WeaponProfile {
+  id: string;
+  nameEn: string;
+  nameZh?: string;
+  type: 'ranged' | 'melee';
+  range: string;
+  attacks: string;
+  skill: string; // BS or WS
+  strength: number;
+  ap: number;
+  damage: string;
+  keywords: string[];
+  oneShot?: boolean;
+  sourceNote?: string;
+}
+
+export interface WargearChoice {
+  id: string;
+  labelEn: string;
+  labelZh?: string;
+  replacesWeaponIds?: string[];
+  addsWeaponIds?: string[];
+  droneType?: DroneType;
+  pointsDelta?: number;
+  // Restriction fields
+  maxInUnit?: number; // e.g., max 1 grenade launcher in unit
+  maxPerNModels?: { max: number; per: number }; // e.g., 1 per 10 models (Kroot), 1 per 3 models (Stealth)
+  minUnitModels?: number; // e.g., requires 10 models (Vespid special weapons)
+  maxPerModel?: number; // e.g., max 1 Cyclic Ion Blaster / Shield Generator across a Commander's 4 hardpoints
+  // Stat / Keyword modifiers granted by wargear
+  grantsInvuln?: string; // e.g., '4+' from Shield Generator
+  grantsMove?: string; // e.g., '10"' from Hover Drone
+  grantsKeywords?: string[]; // e.g., ['FLY'] or ['MARKERLIGHT']
+  grantsAbilityNoteZh?: string; // e.g., '武器支援系統：無視命中減益'
+}
+
+export type DroneType = 'shield' | 'marker' | 'gun' | 'missile' | 'guardian';
+
+export interface WargearOption {
+  id: string;
+  nameEn: string;
+  nameZh?: string;
+  kind: 'weapon-swap' | 'drone-slot' | 'wargear-toggle';
+  scope: 'per-model' | 'unit-wide' | 'shasui-only';
+  maxPerUnit?: number;
+  groupMaxNonDefault?: number; // e.g., up to 3 models in unit may pick a non-default special weapon
+  ruleSummaryZh?: string; // Human-readable official restriction summary shown in UI
+  defaultChoiceId: string;
+  choices: WargearChoice[];
+}
+
+export interface UnitDroneRule {
+  allowedTypes: DroneType[];
+  maxPerModel?: number; // e.g., 2 per model for Crisis/Broadside/Commanders
+  maxTotalInUnit?: number; // e.g., 2 total for Breacher/Strike/Pathfinder/Stealth
+  maxPerType?: Partial<Record<DroneType, number>>; // e.g., { guardian: 1, shield: 1 }
+  ruleSummaryZh: string;
+}
+
+export interface Ability {
+  id: string;
+  nameEn: string;
+  nameZh?: string;
+  type: 'core' | 'faction' | 'datasheet' | 'wargear';
+  textEn: string;
+  textZh?: string;
+  oncePerBattle?: boolean;
+}
+
+export interface PointsTier {
+  models: number;
+  basePoints: number;
+  repetitionTax?: number[]; // 11th Edition progressive points tax for 2nd/3rd copy e.g. [0, 15, 30]
+}
+
+export interface UnitStats {
+  m: string;
+  t: number;
+  sv: string;
+  invuln?: string;
+  w: number;
+  ld: string;
+  oc: number;
+  baseSize?: string;
+  damagedThreshold?: number; // e.g., 5 wounds remaining for vehicles/monsters
+  damagedText?: string;
+}
+
+export interface UnitDatasheet {
+  id: string;
+  nameEn: string;
+  nameZh?: string;
+  role: UnitRole;
+  maxCopies: number;
+  pointsTiers: PointsTier[];
+  stats: UnitStats;
+  keywords: string[];
+  factionKeywords: string[];
+  rangedWeapons: WeaponProfile[];
+  meleeWeapons: WeaponProfile[];
+  wargearOptions: WargearOption[];
+  droneRule?: UnitDroneRule;
+  abilities: Ability[];
+  leaderTargets?: string[];
+  transportCapacity?: number;
+  oncePerBattleAbilities?: string[];
+  isFortification?: boolean;
+  isLegends?: boolean;
+  subRole?: string;
+  preGameTags?: ('Infiltrators' | 'Scouts' | 'Deep Strike')[];
+}
+
+export interface Enhancement {
+  id: string;
+  detachmentId: string;
+  nameEn: string;
+  nameZh?: string;
+  points: number;
+  isUpgrade?: boolean; // 11e Upgrade enhancement: can apply to multiple units (up to 3), counts as 1 enhancement slot
+  maxCopies?: number;
+  restrictionEn?: string;
+  restrictionZh?: string;
+  textEn: string;
+  textZh?: string;
+  triggersRedeploy?: boolean;
+  earlyKauyonTurn?: number;
+}
+
+export type PhaseId = 'command' | 'movement' | 'shooting' | 'charge' | 'fight';
+
+export interface Stratagem {
+  id: string;
+  detachmentId?: string; // undefined = Core Stratagem
+  nameEn: string;
+  nameZh?: string;
+  cp: number;
+  turn: 'your' | 'opponent' | 'either';
+  phases: PhaseId[];
+  categoryEn: string;
+  categoryZh?: string;
+  whenEn: string;
+  whenZh?: string;
+  targetEn: string;
+  targetZh?: string;
+  effectEn: string;
+  effectZh?: string;
+  isCounterPlay?: boolean;
+}
+
+export interface Detachment {
+  id: string;
+  nameEn: string;
+  nameZh?: string;
+  dpCost: number; // 1~3 DP
+  exclusiveTag?: 'Battlesuit' | 'AUXILIARY' | string;
+  ruleName: string;
+  ruleNameZh?: string;
+  ruleText: string;
+  ruleTextZh?: string;
+  unlockedDispositions: string[];
+  enhancements: Enhancement[];
+  stratagems: Stratagem[];
+}
+
+export interface FactionBaselineData {
+  factionId: string;
+  nameEn: string;
+  nameZh?: string;
+  isMockSample: boolean;
+  dataVersion: string;
+  lastSyncedAt: string;
+  armyRuleNameEn: string;
+  armyRuleNameZh?: string;
+  armyRuleTextEn: string;
+  armyRuleTextZh?: string;
+  droneGlobalNoteEn?: string;
+  droneGlobalNoteZh?: string;
+  detachments: Detachment[];
+  units: UnitDatasheet[];
+}
+
+export interface OverlayTextEntry {
+  nameZh?: string;
+  textZh?: string;
+  ruleNameZh?: string;
+  ruleTextZh?: string;
+  plainTipZh?: string;
+  sourceHash?: string;
+}
+
+export interface FactionZhOverlay {
+  factionId: string;
+  factionNameZh: string;
+  armyRuleNameZh: string;
+  armyRuleTextZh: string;
+  droneGlobalNoteZh: string;
+  detachments: Record<string, OverlayTextEntry>;
+  enhancements: Record<string, OverlayTextEntry>;
+  stratagems: Record<string, { nameZh: string; categoryZh?: string; whenZh?: string; targetZh?: string; effectZh?: string; sourceHash?: string }>;
+  units: Record<string, { nameZh: string; abilitiesZh?: Record<string, string>; weaponsZh?: Record<string, string>; sourceHash?: string }>;
+}
+
+export interface GlossaryEntry {
+  id: string;
+  terms: string[];
+  category: 'weapon' | 'core' | 'tau' | '11e-change';
+  plainZh: string;
+  exactRule: string;
+  is11eChanged: boolean;
+  changeNote11e?: string;
+  tauTip?: string;
+}
+
+export interface ModelWargearSelection {
+  modelIndex: number; // 1-based
+  label: string;
+  choices: Record<string, string>; // optionId -> choiceId
+}
+
+export interface RosterUnit {
+  instanceId: string;
+  unitId: string;
+  modelCount: number;
+  isWarlord: boolean;
+  enhancementId?: string;
+  unitWideChoices: Record<string, string>; // unit-wide optionId -> choiceId
+  modelSelections: ModelWargearSelection[];
+  selectedDrones: DroneType[]; // explicit drones attached to this unit/models
+  notes?: string;
+}
+
+export interface ArmyRoster {
+  id: string;
+  name: string;
+  factionId: string;
+  battleSize: BattleSizeId;
+  selectedDetachmentIds: string[];
+  units: RosterUnit[];
+  updatedAt: string;
+}
+
+export interface ValidationIssue {
+  severity: 'error' | 'warning';
+  code: string;
+  messageZh: string;
+}
+
+export interface LiveUnitState {
+  instanceId: string;
+  unitId: string;
+  nameZh: string;
+  nameEn: string;
+  role: UnitRole;
+  maxModels: number;
+  currentModels: number;
+  woundsPerModel: number;
+  currentModelWounds: number; // wounds remaining on active damaged model
+  totalMaxWounds: number;
+  isWarlord: boolean;
+  enhancementNameZh?: string;
+  attachedToInstanceId?: string; // Leader attached to Bodyguard
+  embarkedInInstanceId?: string; // Infantry inside Transport
+  deploymentStatus: 'board' | 'strategic-reserves' | 'deep-strike' | 'destroyed';
+  isBattleShocked: boolean; // 11e: does NOT auto-clear!
+  hasMoved: boolean;
+  hasShot: boolean;
+  hasPerformedAction: boolean;
+  stratagemLockedThisPhase: boolean; // 11e: 1 stratagem per unit per phase!
+  usedOncePerBattle: string[]; // ability/weapon IDs already spent
+  points: number;
+  isFortification?: boolean;
+}
+
+export interface FtggSpottedTarget {
+  id: string;
+  enemyName: string;
+  observerInstanceId: string;
+  observerNameZh: string;
+  hasMarkerlight: boolean;
+}
+
+export interface FtggState {
+  spottedTargets: FtggSpottedTarget[];
+  guidedUnitIds: string[]; // units toggled to preview/fire Guided
+}
+
+export interface RoundScore {
+  round: number;
+  myPrimary: number;
+  mySecondary: number;
+  oppPrimary: number;
+  oppSecondary: number;
+}
+
+export interface CpLedgerEntry {
+  id: string;
+  timestamp: string;
+  round: number;
+  phase: PhaseId;
+  delta: number;
+  reason: string;
+  balanceAfter: number;
+}
+
+export interface BattleLogEntry {
+  id: string;
+  timestamp: string;
+  round: number;
+  turn: 'mine' | 'opponent';
+  phase: PhaseId;
+  message: string;
+}
+
+export interface ActiveBattleState {
+  id: string;
+  rosterId: string;
+  rosterName: string;
+  factionId: string;
+  selectedDetachmentIds: string[];
+  opponentFaction: string;
+  missionPack: string;
+  forceDisposition: string;
+  goingFirst: boolean;
+  setupCompleted: boolean;
+  preGameCheckedIds: string[];
+  round: number; // 1..5
+  activeTurn: 'mine' | 'opponent';
+  phase: PhaseId;
+  myCp: number;
+  oppCp: number;
+  myPaintedBonus: boolean;
+  oppPaintedBonus: boolean;
+  activeSecondaries: string[];
+  roundScores: RoundScore[];
+  liveUnits: LiveUnitState[];
+  ftgg: FtggState;
+  cpLedger: CpLedgerEntry[];
+  logs: BattleLogEntry[];
+  startedAt: string;
+}
+
+export interface MatchReportRecord {
+  id: string;
+  finishedAt: string;
+  rosterName: string;
+  factionName: string;
+  opponentFaction: string;
+  missionPack: string;
+  forceDisposition: string;
+  myTotalVp: number;
+  oppTotalVp: number;
+  result: 'WIN' | 'LOSS' | 'DRAW';
+  roundScores: RoundScore[];
+  survivingUnitCount: number;
+  totalUnitCount: number;
+  keyLogs: string[];
+}
+
+export interface CoreRulesData {
+  battleSizes: Record<BattleSizeId, BattleSizeRules>;
+  phases: {
+    id: PhaseId;
+    nameZh: string;
+    nameEn: string;
+    myChecklist: string[];
+    oppChecklist: string[];
+  }[];
+  missionPacks: string[];
+  secondaryDeck: string[];
+  coreStratagems: Stratagem[];
+}

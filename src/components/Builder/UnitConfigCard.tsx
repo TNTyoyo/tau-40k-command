@@ -1,0 +1,756 @@
+import React, { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Calculator,
+  ChevronDown,
+  ChevronUp,
+  Cpu,
+  Crown,
+  Minus,
+  Plus,
+  ShieldAlert,
+  SlidersHorizontal,
+  Trash2,
+} from 'lucide-react';
+import type { ComputedUnitPricing } from '../../core/builder-engine.ts';
+import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
+import { getEffectiveChoiceCap, resolveUnitLoadout } from '../../core/wargear-engine.ts';
+import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
+import type {
+  DroneType,
+  Enhancement,
+  RosterUnit,
+  UnitDatasheet,
+  WargearOption,
+  WeaponProfile,
+} from '../../types/schema.ts';
+
+interface UnitConfigCardProps {
+  rosterUnit: RosterUnit;
+  datasheet: UnitDatasheet;
+  pricing: ComputedUnitPricing;
+  availableEnhancements: Enhancement[];
+  onUpdateUnit: (updater: (ru: RosterUnit) => RosterUnit) => void;
+  onSetWarlord: () => void;
+  onToggleDrone: (drone: DroneType, action: 'add' | 'remove') => void;
+  onRemove: () => void;
+  onOpenCalculator: (weapon: WeaponProfile, count: number, unitNameZh: string) => void;
+}
+
+export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
+  rosterUnit,
+  datasheet,
+  pricing,
+  availableEnhancements,
+  onUpdateUnit,
+  onSetWarlord,
+  onToggleDrone,
+  onRemove,
+  onOpenCalculator,
+}) => {
+  const [expanded, setExpanded] = useState(false);
+
+  const loadout = useMemo(
+    () => resolveUnitLoadout(datasheet, rosterUnit),
+    [datasheet, rosterUnit]
+  );
+
+  const countDrone = (dt: DroneType) => rosterUnit.selectedDrones.filter((d) => d === dt).length;
+
+  const eligibleEnhancements = availableEnhancements.filter((e) => {
+    if (datasheet.role === 'Epic Hero') return false;
+    return datasheet.role === 'Character' || Boolean(e.isUpgrade);
+  });
+
+  const unitWideOpts = datasheet.wargearOptions.filter((o) => o.scope === 'unit-wide');
+  const shasuiOpts = datasheet.wargearOptions.filter((o) => o.scope === 'shasui-only');
+  const perModelOpts = datasheet.wargearOptions.filter((o) => o.scope === 'per-model');
+
+  // Normalize models array for editing
+  const normalizedModels = useMemo(
+    () =>
+      Array.from({ length: rosterUnit.modelCount }, (_, idx) => {
+        const existing = rosterUnit.modelSelections[idx];
+        return (
+          existing ?? {
+            modelIndex: idx + 1,
+            label: idx === 0 && rosterUnit.modelCount > 1 ? "隊長 Shas'ui #1" : `模型 #${idx + 1}`,
+            choices: {},
+          }
+        );
+      }),
+    [rosterUnit.modelCount, rosterUnit.modelSelections]
+  );
+
+  const updateModelChoice = (modelIndex: number, optionId: string, choiceId: string) => {
+    onUpdateUnit((ru) => {
+      const nextModels = Array.from({ length: ru.modelCount }, (_, idx) => {
+        const cur = ru.modelSelections[idx] ?? {
+          modelIndex: idx + 1,
+          label: idx === 0 && ru.modelCount > 1 ? "隊長 Shas'ui #1" : `模型 #${idx + 1}`,
+          choices: {},
+        };
+        if (cur.modelIndex !== modelIndex) return cur;
+        return { ...cur, choices: { ...cur.choices, [optionId]: choiceId } };
+      });
+      return { ...ru, modelSelections: nextModels };
+    });
+  };
+
+  const getOptionDisabledReason = (
+    opt: WargearOption,
+    choiceId: string,
+    currentVal: string,
+    modelIdx: number
+  ): string | null => {
+    if (choiceId === currentVal) return null; // keep current selection selectable
+    const ch = opt.choices.find((c) => c.id === choiceId);
+    if (!ch) return null;
+
+    // 1. Check minUnitModels & choice unit cap
+    const { cap, blockedByMinModels } = getEffectiveChoiceCap(ch, rosterUnit.modelCount);
+    if (blockedByMinModels) return `需 ${blockedByMinModels} 模解鎖`;
+
+    const usage = loadout.optionUsage[opt.id];
+    if (usage) {
+      if (cap !== undefined && (usage.choiceCounts[choiceId] ?? 0) >= cap) {
+        return `已達上限 ${cap}/${cap}`;
+      }
+      if (
+        opt.groupMaxNonDefault !== undefined &&
+        choiceId !== opt.defaultChoiceId &&
+        currentVal === opt.defaultChoiceId &&
+        usage.nonDefaultUsed >= opt.groupMaxNonDefault
+      ) {
+        return `特殊上限 ${opt.groupMaxNonDefault}/${opt.groupMaxNonDefault}`;
+      }
+    }
+
+    // 2. Check maxPerModel across multiple hardpoint slots on the same model
+    if (ch.maxPerModel !== undefined) {
+      const m = normalizedModels[modelIdx];
+      let sameOnModel = 0;
+      for (const otherOpt of perModelOpts) {
+        const val = m.choices[otherOpt.id] ?? otherOpt.defaultChoiceId;
+        if (val === choiceId) sameOnModel += 1;
+      }
+      if (sameOnModel >= ch.maxPerModel) {
+        return `每模限 ${ch.maxPerModel}`;
+      }
+    }
+
+    return null;
+  };
+
+  const hasWargearControls =
+    datasheet.wargearOptions.length > 0 || (datasheet.droneRule?.allowedTypes.length ?? 0) > 0;
+
+  return (
+    <div
+      className={`tac-card p-3.5 space-y-3 ${
+        loadout.issues.length > 0 ? 'border-red-500/80 ring-1 ring-red-500/40' : ''
+      }`}
+    >
+      {/* Header */}
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-mono-hud px-1.5 py-0.5 rounded bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--accent-cyan)]">
+              {datasheet.role}
+            </span>
+            {rosterUnit.isWarlord && (
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)] text-[var(--accent-gold)]">
+                <Crown className="w-3 h-3" /> 戰帥
+              </span>
+            )}
+            {pricing.repetitionTax > 0 && (
+              <span className="text-xs font-mono-hud font-bold px-1.5 py-0.5 rounded bg-red-500/15 border border-red-500/50 text-red-400">
+                第 {pricing.copyIndex} 隊累進稅 +{pricing.repetitionTax}pts
+              </span>
+            )}
+            {loadout.canObserveAfterAdvance && (
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)]">
+                突進可觀測
+              </span>
+            )}
+            {loadout.issues.length > 0 && (
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-red-600 text-white">
+                <AlertTriangle className="w-3 h-3" /> 裝備違規 ({loadout.issues.length})
+              </span>
+            )}
+          </div>
+          <div className="mt-1">
+            <span className="text-base font-black">{datasheet.nameZh ?? datasheet.nameEn}</span>
+            <span className="text-xs font-mono-hud text-[var(--text-muted)] ml-2">
+              {datasheet.nameEn}
+            </span>
+          </div>
+          {loadout.defenseBadges.map((badge) => (
+            <div
+              key={badge}
+              className="mt-1 inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/50 text-emerald-400"
+            >
+              <ShieldAlert className="w-3.5 h-3.5" /> {badge}
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="font-mono-hud font-black text-base text-[var(--accent-emerald)]">
+            {pricing.totalPoints} pts
+          </span>
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className={`touch-btn px-2.5 flex items-center justify-center gap-1 rounded border text-xs font-bold cursor-pointer ${
+              expanded
+                ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                : 'border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+            }`}
+            title="展開武器選擇、裝備限制與無人機設定"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{hasWargearControls ? '裝備' : '詳情'}</span>
+            {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={onRemove}
+            className="touch-btn flex items-center justify-center rounded border border-[var(--border-main)] hover:border-red-500 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+            title="移除單位"
+          >
+            <Trash2 className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* 7-Stat Strip with Dynamic Wargear & Drone Synthesis */}
+      <div className="grid grid-cols-7 gap-1 text-center tac-inset p-1.5 font-mono-hud">
+        {[
+          { k: 'M', v: loadout.effectiveMove, hl: loadout.effectiveMove !== datasheet.stats.m },
+          { k: 'T', v: String(datasheet.stats.t), hl: false },
+          { k: 'Sv', v: datasheet.stats.sv, hl: false },
+          {
+            k: 'InSv',
+            v: loadout.effectiveInvuln ?? '—',
+            hl: Boolean(loadout.effectiveInvuln && loadout.effectiveInvuln !== datasheet.stats.invuln),
+          },
+          { k: 'W', v: String(loadout.effectiveWounds), hl: loadout.woundsBonus > 0 },
+          { k: 'Ld', v: datasheet.stats.ld, hl: false },
+          { k: 'OC', v: String(datasheet.stats.oc), hl: false },
+        ].map((st) => (
+          <div key={st.k}>
+            <div className="text-xs text-[var(--text-muted)]">{st.k}</div>
+            <div
+              className={`text-xs font-black ${
+                st.hl ? 'text-[var(--accent-gold)]' : 'text-[var(--text-main)]'
+              }`}
+              title={st.k === 'W' ? loadout.woundsSourceNote : undefined}
+            >
+              {st.v}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Equipment Synthesis Notes */}
+      {(loadout.woundsSourceNote || loadout.extraNotes.length > 0) && (
+        <div className="flex flex-wrap gap-1.5 text-xs">
+          {loadout.woundsSourceNote && (
+            <span className="font-mono-hud text-[var(--accent-gold)]">
+              ★ 血量：{loadout.woundsSourceNote}
+            </span>
+          )}
+          {loadout.extraNotes.map((n) => (
+            <span
+              key={n}
+              className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-semibold"
+            >
+              {n}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Inline Wargear / Drone Restriction Errors */}
+      {loadout.issues.length > 0 && (
+        <div className="rounded border border-red-500/60 bg-red-500/12 p-2.5 space-y-1 text-xs text-red-400 font-bold">
+          {loadout.issues.map((iss, i) => (
+            <div key={i} className="flex items-center gap-1.5">
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+              <span>{iss.messageZh}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Quick Row: Model Tier, Warlord, Enhancement */}
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        {datasheet.pointsTiers.length > 1 && (
+          <select
+            value={rosterUnit.modelCount}
+            onChange={(e) => {
+              const count = Number(e.target.value);
+              onUpdateUnit((ru) => ({
+                ...ru,
+                modelCount: count,
+                modelSelections: Array.from({ length: count }, (_, idx) => {
+                  const prev = ru.modelSelections[idx];
+                  return (
+                    prev ?? {
+                      modelIndex: idx + 1,
+                      label: idx === 0 && count > 1 ? "隊長 Shas'ui #1" : `模型 #${idx + 1}`,
+                      choices: {},
+                    }
+                  );
+                }),
+              }));
+            }}
+            className="tac-input px-2 py-1.5 text-xs font-bold"
+          >
+            {datasheet.pointsTiers.map((t) => (
+              <option key={t.models} value={t.models}>
+                {t.models} 模型 ({t.basePoints} pts)
+              </option>
+            ))}
+          </select>
+        )}
+
+        {(datasheet.role === 'Character' || datasheet.role === 'Epic Hero') && (
+          <button
+            type="button"
+            onClick={onSetWarlord}
+            className={`px-2.5 py-1.5 rounded border font-bold cursor-pointer ${
+              rosterUnit.isWarlord
+                ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                : 'border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+            }`}
+          >
+            ♛ 設為戰帥
+          </button>
+        )}
+
+        {eligibleEnhancements.length > 0 && (
+          <select
+            value={rosterUnit.enhancementId ?? ''}
+            onChange={(e) =>
+              onUpdateUnit((ru) => ({ ...ru, enhancementId: e.target.value || undefined }))
+            }
+            className="tac-input px-2 py-1.5 text-xs max-w-[240px]"
+          >
+            <option value="">強化：無</option>
+            {eligibleEnhancements.map((enh) => (
+              <option key={enh.id} value={enh.id}>
+                {enh.isUpgrade ? '[Upgrade] ' : ''}
+                {enh.nameZh ?? enh.nameEn} (+{enh.points}pts)
+              </option>
+            ))}
+          </select>
+        )}
+
+        {loadout.droneSummaryTags.length > 0 && (
+          <span className="text-xs text-[var(--accent-cyan)] font-mono-hud">
+            無人機：{loadout.droneSummaryTags.join(' · ')}
+          </span>
+        )}
+      </div>
+
+      {/* Expanded Drawer: Wargear Options with Restrictions + Drones + Dynamic Weapons Table */}
+      {expanded && (
+        <div className="border-t border-[var(--border-main)] pt-3 space-y-4">
+          {/* 1. Unit-Wide & Shas'ui-Only Wargear Options */}
+          {(unitWideOpts.length > 0 || shasuiOpts.length > 0) && (
+            <div className="tac-inset p-3 space-y-2.5">
+              <div className="text-xs font-bold text-[var(--accent-gold)]">
+                全隊武裝／載具與隊長專屬裝備
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {unitWideOpts.map((opt) => (
+                  <label key={opt.id} className="block space-y-1">
+                    <span className="text-xs font-bold block">{opt.nameZh ?? opt.nameEn}</span>
+                    {opt.ruleSummaryZh && (
+                      <span className="text-xs text-[var(--text-muted)] block">
+                        {opt.ruleSummaryZh}
+                      </span>
+                    )}
+                    <select
+                      value={rosterUnit.unitWideChoices[opt.id] ?? opt.defaultChoiceId}
+                      onChange={(e) =>
+                        onUpdateUnit((ru) => ({
+                          ...ru,
+                          unitWideChoices: { ...ru.unitWideChoices, [opt.id]: e.target.value },
+                        }))
+                      }
+                      className="tac-input w-full px-2.5 py-1.5 text-xs font-semibold"
+                    >
+                      {opt.choices.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          {ch.labelZh ?? ch.labelEn}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+
+                {shasuiOpts.map((opt) => (
+                  <label key={opt.id} className="block space-y-1">
+                    <span className="text-xs font-bold block text-[var(--accent-cyan)]">
+                      {opt.nameZh ?? opt.nameEn}
+                    </span>
+                    <select
+                      value={normalizedModels[0]?.choices[opt.id] ?? opt.defaultChoiceId}
+                      onChange={(e) => updateModelChoice(1, opt.id, e.target.value)}
+                      className="tac-input w-full px-2.5 py-1.5 text-xs font-semibold"
+                    >
+                      {opt.choices.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          {ch.labelZh ?? ch.labelEn}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 2. Per-Model Weapon / Hardpoint Configurator with Live Restriction Counters */}
+          {perModelOpts.length > 0 && (
+            <div className="tac-inset p-3 space-y-3">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[var(--accent-gold)]">
+                    逐模型武器與硬點配置（自動套用上限與人數限制）
+                  </span>
+                  {/* Batch Apply for unrestricted options only */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {perModelOpts
+                      .filter(
+                        (opt) =>
+                          opt.groupMaxNonDefault === undefined &&
+                          !opt.choices.some(
+                            (c) =>
+                              c.maxInUnit !== undefined ||
+                              c.maxPerNModels !== undefined ||
+                              c.maxPerModel !== undefined
+                          )
+                      )
+                      .map((opt) => (
+                        <select
+                          key={`batch-${opt.id}`}
+                          defaultValue=""
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (!val) return;
+                            onUpdateUnit((ru) => ({
+                              ...ru,
+                              modelSelections: normalizedModels.map((m) => ({
+                                ...m,
+                                choices: { ...m.choices, [opt.id]: val },
+                              })),
+                            }));
+                            e.target.value = '';
+                          }}
+                          className="tac-input px-2 py-1 text-xs"
+                        >
+                          <option value="">批次套用全部：{opt.nameZh ?? opt.nameEn}...</option>
+                          {opt.choices.map((ch) => (
+                            <option key={ch.id} value={ch.id}>
+                              {ch.labelZh ?? ch.labelEn}
+                            </option>
+                          ))}
+                        </select>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Official Restriction Summaries + Live Counters */}
+                {perModelOpts.map((opt) => {
+                  const usage = loadout.optionUsage[opt.id];
+                  const hasCapBadges =
+                    opt.groupMaxNonDefault !== undefined ||
+                    opt.choices.some((c) => c.maxInUnit || c.maxPerNModels || c.minUnitModels);
+                  if (!opt.ruleSummaryZh && !hasCapBadges) return null;
+                  return (
+                    <div
+                      key={`rule-${opt.id}`}
+                      className="rounded border border-[var(--border-main)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs space-y-1"
+                    >
+                      {opt.ruleSummaryZh && (
+                        <div className="text-[var(--text-muted)]">📌 {opt.ruleSummaryZh}</div>
+                      )}
+                      {usage && hasCapBadges && (
+                        <div className="flex flex-wrap gap-1.5 font-mono-hud">
+                          {opt.groupMaxNonDefault !== undefined && (
+                            <span
+                              className={`px-1.5 py-0.5 rounded font-bold ${
+                                usage.nonDefaultUsed > opt.groupMaxNonDefault
+                                  ? 'bg-red-600 text-white'
+                                  : usage.nonDefaultUsed === opt.groupMaxNonDefault
+                                    ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                                    : 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                              }`}
+                            >
+                              {opt.nameZh ?? opt.nameEn} 額度：{usage.nonDefaultUsed} /{' '}
+                              {opt.groupMaxNonDefault}
+                            </span>
+                          )}
+                          {opt.choices
+                            .filter((c) => c.id !== opt.defaultChoiceId)
+                            .map((ch) => {
+                              const used = usage.choiceCounts[ch.id] ?? 0;
+                              const { cap, blockedByMinModels } = getEffectiveChoiceCap(
+                                ch,
+                                rosterUnit.modelCount
+                              );
+                              return (
+                                <span
+                                  key={ch.id}
+                                  className={`px-1.5 py-0.5 rounded border ${
+                                    blockedByMinModels
+                                      ? 'border-[var(--border-main)] text-[var(--text-muted)]'
+                                      : cap !== undefined && used > cap
+                                        ? 'border-red-500 bg-red-500/20 text-red-400 font-bold'
+                                        : 'border-[var(--border-main)] text-[var(--text-main)]'
+                                  }`}
+                                >
+                                  {ch.labelZh ?? ch.labelEn}：
+                                  {blockedByMinModels
+                                    ? `需 ${blockedByMinModels} 模解鎖`
+                                    : `${used}${cap !== undefined ? `/${cap}` : ''}`}
+                                </span>
+                              );
+                            })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Model-by-Model Selector Rows */}
+              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                {normalizedModels.map((ms, mIdx) => (
+                  <div
+                    key={ms.modelIndex}
+                    className="flex flex-wrap items-center gap-2 text-xs bg-[var(--bg-surface)] border border-[var(--border-main)] rounded px-2.5 py-2"
+                  >
+                    <span className="font-mono-hud font-bold text-[var(--accent-gold)] w-32 shrink-0">
+                      {ms.label}
+                    </span>
+                    <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-w-[200px]">
+                      {perModelOpts.map((opt) => {
+                        const currentVal = ms.choices[opt.id] ?? opt.defaultChoiceId;
+                        return (
+                          <div key={opt.id} className="flex flex-col gap-0.5">
+                            {perModelOpts.length > 1 && (
+                              <span className="text-xs text-[var(--text-muted)]">
+                                {opt.nameZh ?? opt.nameEn}
+                              </span>
+                            )}
+                            <select
+                              value={currentVal}
+                              onChange={(e) =>
+                                updateModelChoice(ms.modelIndex, opt.id, e.target.value)
+                              }
+                              className="tac-input px-2 py-1 text-xs"
+                            >
+                              {opt.choices.map((ch) => {
+                                const reason = getOptionDisabledReason(
+                                  opt,
+                                  ch.id,
+                                  currentVal,
+                                  mIdx
+                                );
+                                return (
+                                  <option key={ch.id} value={ch.id} disabled={Boolean(reason)}>
+                                    {ch.labelZh ?? ch.labelEn}
+                                    {reason ? ` [${reason}]` : ''}
+                                  </option>
+                                );
+                              })}
+                            </select>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 3. Drone Auto-Synthesis Panel (Strictly Enforcing Unit Drone Rules!) */}
+          <div className="tac-inset p-3 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-cyan)]">
+                <Cpu className="w-4 h-4" /> 無人機配置
+                {loadout.maxAllowedDrones > 0 && (
+                  <span className="font-mono-hud px-1.5 py-0.5 rounded bg-black/25 text-[var(--accent-gold)]">
+                    已選 {rosterUnit.selectedDrones.length} / {loadout.maxAllowedDrones} 架
+                  </span>
+                )}
+              </span>
+              {loadout.tokenNotice && (
+                <span className="text-xs text-[var(--accent-gold)]">{loadout.tokenNotice}</span>
+              )}
+            </div>
+
+            {!datasheet.droneRule || loadout.maxAllowedDrones === 0 ? (
+              <div className="text-xs text-[var(--text-muted)]">
+                此單位依第 11 版規則不可額外配置戰術無人機。
+              </div>
+            ) : (
+              <>
+                <div className="text-xs text-[var(--text-muted)]">
+                  📌 {datasheet.droneRule.ruleSummaryZh}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {datasheet.droneRule.allowedTypes.map((dt) => {
+                    const def = TAU_DRONE_CATALOG[dt];
+                    const cnt = countDrone(dt);
+                    const typeCap = datasheet.droneRule?.maxPerType?.[dt];
+                    const atTotalCap = rosterUnit.selectedDrones.length >= loadout.maxAllowedDrones;
+                    const atTypeCap = typeCap !== undefined && cnt >= typeCap;
+                    return (
+                      <div
+                        key={dt}
+                        className={`rounded border p-2 flex items-center justify-between gap-2 ${
+                          cnt > 0
+                            ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)]'
+                            : 'border-[var(--border-main)] bg-[var(--bg-surface)]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold truncate">
+                            {def.nameZh}
+                            {typeCap !== undefined && (
+                              <span className="ml-1 text-xs font-mono-hud text-[var(--accent-gold)]">
+                                ({cnt}/{typeCap})
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs text-[var(--text-muted)] line-clamp-1">
+                            {def.shortEffectZh}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => onToggleDrone(dt, 'remove')}
+                            disabled={cnt === 0}
+                            aria-label={`減少 ${def.nameZh}`}
+                            className="touch-btn rounded border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                          >
+                            <Minus className="w-4 h-4" />
+                          </button>
+                          <span className="w-6 text-center font-mono-hud text-sm font-black">
+                            {cnt}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onToggleDrone(dt, 'add')}
+                            disabled={atTotalCap || atTypeCap}
+                            aria-label={`新增 ${def.nameZh}`}
+                            className="touch-btn rounded border border-[var(--accent-cyan)] text-[var(--accent-cyan)] flex items-center justify-center disabled:opacity-25 cursor-pointer"
+                          >
+                            <Plus className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* 4. Dynamically Resolved Weapons Table (exact equipped counts!) */}
+          <div className="overflow-x-auto border border-[var(--border-main)] rounded">
+            <table className="w-full text-xs">
+              <thead className="bg-[var(--bg-inset)] font-mono-hud text-[var(--text-muted)]">
+                <tr>
+                  <th className="text-left p-2">已裝備武器清單（隨選擇即時更新）</th>
+                  <th className="p-2">數量</th>
+                  <th className="p-2">射程</th>
+                  <th className="p-2">A</th>
+                  <th className="p-2">BS/WS</th>
+                  <th className="p-2">S</th>
+                  <th className="p-2">AP</th>
+                  <th className="p-2">D</th>
+                  <th className="p-2">試算</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-main)]">
+                {[...loadout.rangedWeapons, ...loadout.meleeWeapons].map(({ weapon: w, equippedCount }) => (
+                  <tr key={w.id}>
+                    <td className="p-2">
+                      <div className="font-bold">
+                        {w.nameZh ?? w.nameEn}
+                        {w.sourceNote && (
+                          <span className="ml-1.5 text-xs px-1 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]">
+                            無人機
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-xs font-mono-hud text-[var(--text-muted)]">{w.nameEn}</div>
+                      {w.keywords.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {w.keywords.map((kw) => (
+                            <KeywordPill key={kw} label={kw} />
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                    <td className="p-2 text-center font-mono-hud font-black text-[var(--accent-cyan)]">
+                      ×{equippedCount}
+                    </td>
+                    <td className="p-2 text-center font-mono-hud">{w.range}</td>
+                    <td className="p-2 text-center font-mono-hud text-[var(--accent-gold)] font-bold">
+                      {w.attacks}
+                    </td>
+                    <td className="p-2 text-center font-mono-hud">{w.skill}</td>
+                    <td className="p-2 text-center font-mono-hud">{w.strength}</td>
+                    <td className="p-2 text-center font-mono-hud text-[var(--accent-cyan)]">{w.ap}</td>
+                    <td className="p-2 text-center font-mono-hud font-bold">{w.damage}</td>
+                    <td className="p-2 text-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenCalculator(w, equippedCount, datasheet.nameZh ?? datasheet.nameEn)
+                        }
+                        aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
+                        className="touch-btn px-2 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center justify-center gap-1 cursor-pointer"
+                        title="帶入快速攻防致傷計算機"
+                      >
+                        <Calculator className="w-4 h-4" />
+                        <span className="text-xs font-bold">試算</span>
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Abilities with <RuleText> */}
+          <div className="space-y-1.5">
+            {datasheet.abilities.map((ab) => (
+              <div key={ab.id} className="tac-inset p-2.5 text-xs">
+                <span className="font-bold text-[var(--accent-gold)]">{ab.nameEn}：</span>
+                <RuleText text={ab.textZh ?? ab.textEn} />
+              </div>
+            ))}
+          </div>
+
+          {/* Effective Keywords */}
+          <div className="flex flex-wrap gap-1">
+            {loadout.effectiveKeywords.map((kw) => (
+              <KeywordPill key={kw} label={kw} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

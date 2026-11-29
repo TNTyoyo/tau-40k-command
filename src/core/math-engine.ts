@@ -1,0 +1,185 @@
+import type { WeaponProfile } from '../types/schema.ts';
+
+export interface AttackCalcInput {
+  weapon: WeaponProfile;
+  weaponCount: number;
+  targetToughness: number;
+  targetSave: number; // 2..7
+  targetInvuln?: number;
+  targetWounds: number;
+  targetModels: number;
+  hasCover: boolean; // 11e: -1 BS unless IGNORES COVER!
+  isGuided: boolean; // FTGG: improves BS by 1
+  observerHasMarkerlight: boolean; // FTGG: grants IGNORES COVER
+  withinHalfRange: boolean;
+  moved3OrLess: boolean; // 11e HEAVY
+  rerollHits: 'none' | 'ones' | 'all';
+  rerollWounds: 'none' | 'ones' | 'all';
+  extraKeywords?: string[]; // e.g., Mont'ka LETHAL HITS or Kauyon SUSTAINED HITS 2
+}
+
+export interface AttackCalcOutput {
+  effectiveSkill: string;
+  woundNeeded: number;
+  effectiveSave: number;
+  expectedAttacks: number;
+  expectedHits: number;
+  expectedWounds: number;
+  expectedDamage: number;
+  expectedKills: number;
+  hazardousRiskPerWeapon: string | null;
+  activeTags: string[];
+}
+
+export function expectedDiceValue(expr: string): number {
+  const clean = expr.trim().toUpperCase().replace(/\s+/g, '');
+  if (/^\d+$/.test(clean)) return parseInt(clean, 10);
+  const m = clean.match(/^(\d*)D(\d+)([+-]\d+)?$/);
+  if (!m) return 1;
+  const count = m[1] ? parseInt(m[1], 10) : 1;
+  const sides = parseInt(m[2], 10);
+  const bonus = m[3] ? parseInt(m[3], 10) : 0;
+  return count * ((sides + 1) / 2) + bonus;
+}
+
+export function getWoundRollNeeded(strength: number, toughness: number): number {
+  if (strength >= toughness * 2) return 2;
+  if (strength > toughness) return 3;
+  if (strength === toughness) return 4;
+  if (strength * 2 <= toughness) return 6;
+  return 5;
+}
+
+function hasKw(kws: string[], target: string): boolean {
+  const u = target.toUpperCase();
+  return kws.some((k) => k.toUpperCase() === u || k.toUpperCase().startsWith(u + ' '));
+}
+
+function getKwNum(kws: string[], prefix: string): number {
+  const u = prefix.toUpperCase();
+  for (const k of kws) {
+    const n = k.toUpperCase();
+    if (n === u) return 1;
+    if (n.startsWith(u + ' ')) {
+      const parsed = parseInt(n.slice(u.length).trim(), 10);
+      return Number.isFinite(parsed) ? parsed : 1;
+    }
+  }
+  return 0;
+}
+
+export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutput {
+  const kws = [...input.weapon.keywords, ...(input.extraKeywords ?? [])];
+  const activeTags: string[] = [];
+
+  const isTorrent = hasKw(kws, 'TORRENT');
+  const isLethal = hasKw(kws, 'LETHAL HITS');
+  const isDevastating = hasKw(kws, 'DEVASTATING WOUNDS');
+  const isTwinLinked = hasKw(kws, 'TWIN-LINKED');
+  const isHeavy = hasKw(kws, 'HEAVY');
+  const isHazardous = hasKw(kws, 'HAZARDOUS');
+  const ignoresCover = hasKw(kws, 'IGNORES COVER') || (input.isGuided && input.observerHasMarkerlight);
+  const sustainedX = getKwNum(kws, 'SUSTAINED HITS');
+  const rapidFireX = getKwNum(kws, 'RAPID FIRE');
+  const meltaX = getKwNum(kws, 'MELTA');
+  const blastX = getKwNum(kws, 'BLAST');
+
+  const rawSkillMatch = input.weapon.skill.match(/(\d)/);
+  let skillNum = rawSkillMatch ? parseInt(rawSkillMatch[1], 10) : 4;
+
+  if (!isTorrent) {
+    if (input.weapon.type === 'ranged' && input.isGuided) {
+      skillNum = Math.max(2, skillNum - 1);
+      activeTags.push('FTGG 引導 (BS 改善 1)');
+    }
+    if (input.weapon.type === 'ranged' && input.hasCover && !ignoresCover) {
+      skillNum = Math.min(6, skillNum + 1);
+      activeTags.push('11版掩體 (-1 BS)');
+    } else if (input.hasCover && ignoresCover) {
+      activeTags.push('無視掩體 [IGNORES COVER]');
+    }
+    if (input.weapon.type === 'ranged' && isHeavy && input.moved3OrLess) {
+      skillNum = Math.max(2, skillNum - 1);
+      activeTags.push('HEAVY (移動≤3" +1命中)');
+    }
+  } else {
+    activeTags.push('TORRENT (自動命中)');
+  }
+
+  let bonusAtk = 0;
+  if (rapidFireX > 0 && input.withinHalfRange) {
+    bonusAtk += rapidFireX;
+    activeTags.push(`RAPID FIRE +${rapidFireX}`);
+  }
+  if (blastX > 0 && input.targetModels >= 5) {
+    const b = Math.floor(input.targetModels / 5) * blastX;
+    bonusAtk += b;
+    activeTags.push(`BLAST +${b}`);
+  }
+
+  const bonusDmg = meltaX > 0 && input.withinHalfRange ? meltaX : 0;
+  if (bonusDmg > 0) activeTags.push(`MELTA +${bonusDmg}傷`);
+  if (isLethal) activeTags.push('LETHAL HITS');
+  if (sustainedX > 0) activeTags.push(`SUSTAINED HITS ${sustainedX}`);
+  if (isDevastating) activeTags.push('DEVASTATING WOUNDS');
+  if (isTwinLinked) activeTags.push('TWIN-LINKED');
+
+  const expectedAttacks = (expectedDiceValue(input.weapon.attacks) + bonusAtk) * Math.max(1, input.weaponCount);
+  const woundNeeded = getWoundRollNeeded(input.weapon.strength, input.targetToughness);
+  const saveAfterAp = input.targetSave - input.weapon.ap;
+  const effectiveSave = Math.min(saveAfterAp, input.targetInvuln ?? 7);
+
+  let pHit = 1;
+  let pCritHit = 0;
+  if (!isTorrent) {
+    const base = Math.max(0, (7 - skillNum) / 6);
+    const crit = 1 / 6;
+    if (input.rerollHits === 'ones') {
+      pHit = base + (1 / 6) * base;
+      pCritHit = crit + (1 / 6) * crit;
+    } else if (input.rerollHits === 'all') {
+      pHit = base + (1 - base) * base;
+      pCritHit = crit + (1 - base) * crit;
+    } else {
+      pHit = base;
+      pCritHit = crit;
+    }
+  }
+
+  const expectedHits = expectedAttacks * (pHit + pCritHit * sustainedX);
+  const rrWound = isTwinLinked ? 'all' : input.rerollWounds;
+  const baseW = Math.max(0, (7 - woundNeeded) / 6);
+  const pWound =
+    rrWound === 'all' ? baseW + (1 - baseW) * baseW : rrWound === 'ones' ? baseW + (1 / 6) * baseW : baseW;
+  const pCritW = rrWound === 'all' ? (1 / 6) * (2 - baseW) : rrWound === 'ones' ? (1 / 6) * (7 / 6) : 1 / 6;
+
+  const autoWounds = isLethal ? expectedAttacks * pCritHit : 0;
+  const hitsRollingWound = Math.max(0, expectedHits - autoWounds);
+  const devWounds = isDevastating ? hitsRollingWound * pCritW : 0;
+  const normalWounds = autoWounds + hitsRollingWound * (isDevastating ? Math.max(0, pWound - pCritW) : pWound);
+  const expectedWounds = normalWounds + devWounds;
+
+  const pFailSave = effectiveSave >= 7 ? 1 : (effectiveSave - 1) / 6;
+  const dmgEach = expectedDiceValue(input.weapon.damage) + bonusDmg;
+  const expectedDamage = (normalWounds * pFailSave + devWounds) * dmgEach;
+  const effectiveDmgPerModel = Math.min(dmgEach, input.targetWounds);
+  const expectedKills = Math.min(
+    input.targetModels,
+    ((normalWounds * pFailSave + devWounds) * effectiveDmgPerModel) / Math.max(1, input.targetWounds)
+  );
+
+  return {
+    effectiveSkill: isTorrent ? 'AUTO' : `${skillNum}+`,
+    woundNeeded,
+    effectiveSave,
+    expectedAttacks: Number(expectedAttacks.toFixed(2)),
+    expectedHits: Number(expectedHits.toFixed(2)),
+    expectedWounds: Number(expectedWounds.toFixed(2)),
+    expectedDamage: Number(expectedDamage.toFixed(2)),
+    expectedKills: Number(expectedKills.toFixed(2)),
+    hazardousRiskPerWeapon: isHazardous
+      ? '11版危險檢定 (1–2 觸發，機率 33.3% / 把)：普模 1 傷，載具/怪獸/角色 3 傷'
+      : null,
+    activeTags,
+  };
+}

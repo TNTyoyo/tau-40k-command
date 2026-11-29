@@ -1,0 +1,663 @@
+import React, { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Download,
+  Lock,
+  Play,
+  Plus,
+  Printer,
+  Search,
+  Share2,
+  Shield,
+  Upload,
+  Zap,
+} from 'lucide-react';
+import { CORE_RULES, evaluateRoster, getActiveDetachments, getAvailableEnhancements } from '../../core/builder-engine.ts';
+import { getFactionById } from '../../core/faction-registry.ts';
+import { RuleText } from '../../core/glossary-parser.tsx';
+import {
+  decodeRosterShareCode,
+  encodeRosterShareCode,
+  exportRosterMarkdown,
+  exportRosterTTS,
+  importRoszRoster,
+  openPrintableUnitCards,
+} from '../../core/rosz-parser.ts';
+import { useAppStore } from '../../store/useAppStore.ts';
+import type { BattleSizeId } from '../../types/schema.ts';
+import { UnitConfigCard } from './UnitConfigCard.tsx';
+
+export const BuilderPage: React.FC = () => {
+  const {
+    roster,
+    setRoster,
+    updateRosterMeta,
+    toggleDetachment,
+    addUnitToRoster,
+    removeUnitFromRoster,
+    updateRosterUnit,
+    setWarlord,
+    toggleUnitDrone,
+    clearRoster,
+    startNewBattleWizard,
+    startQuickBattle,
+    openCalculatorWithWeapon,
+  } = useAppStore();
+
+  const faction = useMemo(() => getFactionById(roster.factionId), [roster.factionId]);
+  const summary = useMemo(() => evaluateRoster(roster, faction), [roster, faction]);
+  const activeDetachments = useMemo(() => getActiveDetachments(roster, faction), [roster, faction]);
+  const availableEnhancements = useMemo(
+    () => getAvailableEnhancements(roster, faction),
+    [roster, faction]
+  );
+
+  const [search, setSearch] = useState('');
+  const [roleFilter, setRoleFilter] = useState('ALL');
+  const [showLegends, setShowLegends] = useState(false);
+  const [mobilePane, setMobilePane] = useState<'roster' | 'catalog'>('roster');
+  const [hqOpen, setHqOpen] = useState(true);
+  const [shareInput, setShareInput] = useState('');
+  const [toast, setToast] = useState<string | null>(null);
+
+  const notify = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 3200);
+  };
+
+  const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
+
+  // Detect active exclusiveTags to visually indicate mutex lock
+  const selectedTagOwners = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const d of activeDetachments) {
+      if (d.exclusiveTag) map.set(d.exclusiveTag, d.id);
+    }
+    return map;
+  }, [activeDetachments]);
+
+  const copyCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const u of roster.units) map.set(u.unitId, (map.get(u.unitId) ?? 0) + 1);
+    return map;
+  }, [roster.units]);
+
+  const filteredCatalog = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return faction.units.filter((u) => {
+      if (!showLegends && u.isLegends) return false;
+      if (roleFilter !== 'ALL' && u.role !== roleFilter) return false;
+      if (!q) return true;
+      return (
+        (u.nameZh ?? '').toLowerCase().includes(q) ||
+        u.nameEn.toLowerCase().includes(q) ||
+        u.keywords.some((k) => k.toLowerCase().includes(q))
+      );
+    });
+  }, [faction.units, search, roleFilter, showLegends]);
+
+  const standardUnitCount = useMemo(() => faction.units.filter((u) => !u.isLegends).length, [faction.units]);
+  const legendsUnitCount = useMemo(() => faction.units.filter((u) => u.isLegends).length, [faction.units]);
+
+  const handleRoszImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const buf = await file.arrayBuffer();
+      const { roster: imported, matchedCount, unmatchedNames } = importRoszRoster(
+        file.name,
+        buf,
+        faction
+      );
+      setRoster(imported);
+      notify(
+        `匯入 ${file.name} 完成：成功匹配 ${matchedCount} 個單位${
+          unmatchedNames.length ? `（${unmatchedNames.length} 個未匹配）` : ''
+        }`
+      );
+    } catch (err) {
+      notify(`匯入失敗：${err instanceof Error ? err.message : '未知格式'}`);
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const ptsPercent = Math.min(
+    100,
+    Math.round((summary.totalPoints / Math.max(1, summary.sizeRules.pointsLimit)) * 100)
+  );
+  const isOverPoints = summary.remainingPoints < 0;
+
+  return (
+    <div className="space-y-4">
+      {toast && (
+        <div className="fixed bottom-20 sm:bottom-6 right-4 z-50 tac-card tac-card-accent px-4 py-2.5 text-sm font-bold text-[var(--accent-gold)]">
+          {toast}
+        </div>
+      )}
+
+      {/* Mock Sample Data Pipeline Notice */}
+      {faction.isMockSample && (
+        <div className="rounded-lg border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)] px-3.5 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+          <span>
+            <b>資料狀態 [{faction.dataVersion}]：</b>目前使用標準 Schema 鈦帝國完整範例集（`MOCK_SAMPLE`），執行{' '}
+            <code className="font-mono-hud px-1 py-0.5 rounded bg-black/25">npm run sync:tau</code>{' '}
+            即可自動拉取最新 BSData 11e 資料並保留 `zh-tw-overlay.json` 中文翻譯。
+          </span>
+        </div>
+      )}
+
+      {/* Sticky Top Roster Status Bar */}
+      <section className="lg:sticky lg:top-14 z-30 tac-card tac-card-accent p-3.5 space-y-3 bg-[var(--bg-surface)]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+          <input
+            type="text"
+            value={roster.name}
+            onChange={(e) => updateRosterMeta({ name: e.target.value })}
+            aria-label="軍隊名稱"
+            className="md:col-span-5 tac-input px-3 py-2 text-sm font-black"
+            placeholder="輸入軍隊名稱..."
+          />
+
+          <select
+            value={roster.battleSize}
+            onChange={(e) => updateRosterMeta({ battleSize: e.target.value as BattleSizeId })}
+            aria-label="戰鬥規模"
+            className="md:col-span-3 tac-input px-2.5 py-2 text-xs font-bold"
+          >
+            {Object.values(CORE_RULES.battleSizes).map((bs) => (
+              <option key={bs.id} value={bs.id}>
+                {bs.nameZh} · {bs.pointsLimit}pts · {bs.dpLimit} DP
+              </option>
+            ))}
+          </select>
+
+          <div className="md:col-span-4 flex items-center gap-2 justify-end">
+            <button
+              type="button"
+              onClick={startNewBattleWizard}
+              className="touch-btn flex-1 md:flex-none px-3.5 py-2 rounded font-black text-xs bg-[var(--accent-gold)] text-black hover:brightness-110 transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Play className="w-4 h-4" /> 開始對戰精靈
+            </button>
+            <button
+              type="button"
+              onClick={startQuickBattle}
+              className="touch-btn px-3 py-2 rounded font-bold text-xs border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 inline-flex items-center gap-1 cursor-pointer"
+              title="跳過開局精靈直接進五階段 HUD"
+            >
+              <Zap className="w-4 h-4" /> 快速開打
+            </button>
+          </div>
+        </div>
+
+        {/* Points Progress Bar */}
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-hud">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                className={`text-base font-black ${
+                  isOverPoints ? 'text-red-500' : 'text-[var(--accent-emerald)]'
+                }`}
+              >
+                {summary.totalPoints} / {summary.sizeRules.pointsLimit} pts
+              </span>
+              <span className={isOverPoints ? 'text-red-400 font-bold' : 'text-[var(--text-muted)]'}>
+                {isOverPoints
+                  ? `超分 ${Math.abs(summary.remainingPoints)} pts！`
+                  : `剩餘 ${summary.remainingPoints} pts`}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+              <span>單位 {summary.counts.totalUnits}</span>
+              <span>| 角色 {summary.counts.characters}</span>
+              <span>| 戰線 {summary.counts.battleline}</span>
+              <span>| 其他 {summary.counts.other}</span>
+              <span>| 運輸 {summary.counts.transports}</span>
+              <span
+                className={
+                  summary.enhancementSlotsUsed > summary.maxEnhancements
+                    ? 'text-red-400 font-bold'
+                    : 'text-[var(--text-main)]'
+                }
+              >
+                | 強化 {summary.enhancementSlotsUsed}/{summary.maxEnhancements}
+              </span>
+              <span
+                className={`font-bold ${
+                  summary.dpUsed > summary.dpLimit ? 'text-red-400' : 'text-[var(--accent-gold)]'
+                }`}
+              >
+                | 分遣隊 {summary.dpUsed}/{summary.dpLimit} DP
+              </span>
+            </div>
+          </div>
+
+          <div className="h-2 w-full rounded bg-[var(--bg-inset)] border border-[var(--border-main)] overflow-hidden">
+            <div
+              className={`h-full transition-all ${
+                isOverPoints
+                  ? 'bg-red-500'
+                  : 'bg-gradient-to-r from-[var(--accent-gold)] to-[var(--accent-cyan)]'
+              }`}
+              style={{ width: `${ptsPercent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Validation Badges + Import/Export */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {summary.issues.length === 0 && roster.units.length > 0 && (
+              <span className="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
+                <CheckCircle2 className="w-3.5 h-3.5" /> 11 版軍表合法
+              </span>
+            )}
+            {summary.issues.map((iss, idx) => (
+              <span
+                key={`${iss.code}-${idx}`}
+                className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded border font-semibold ${
+                  iss.severity === 'error'
+                    ? 'bg-red-500/15 border-red-500/60 text-red-400'
+                    : 'bg-amber-500/15 border-amber-500/50 text-amber-400'
+                }`}
+              >
+                <AlertTriangle className="w-3 h-3 shrink-0" /> {iss.messageZh}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                const code = encodeRosterShareCode(roster);
+                navigator.clipboard?.writeText(code).catch(() => {});
+                notify('已複製軍表分享碼至剪貼簿！');
+              }}
+              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Share2 className="w-3.5 h-3.5" /> 分享碼
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(exportRosterMarkdown(roster, faction)).catch(() => {});
+                notify('已複製 Markdown 軍表！');
+              }}
+              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Copy className="w-3.5 h-3.5" /> MD
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(exportRosterTTS(roster, faction)).catch(() => {});
+                notify('已複製 TTS (Yellowscribe) 格式！');
+              }}
+              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" /> TTS
+            </button>
+            <button
+              type="button"
+              onClick={() => openPrintableUnitCards(roster, faction, 'a4')}
+              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5" /> A4
+            </button>
+            <button
+              type="button"
+              onClick={() => openPrintableUnitCards(roster, faction, 'poker')}
+              className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Printer className="w-3.5 h-3.5" /> 撲克卡
+            </button>
+            <label className="px-2 py-1 rounded border border-[var(--border-main)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer">
+              <Upload className="w-3.5 h-3.5" /> .rosz
+              <input type="file" accept=".ros,.rosz,.zip" onChange={handleRoszImport} className="hidden" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      {/* 7 T'au Detachments Multi-DP Picker with ExclusiveTag Mutex */}
+      <section className="tac-card p-3.5 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-hud font-bold tracking-wider uppercase text-[var(--accent-gold)]">
+            鈦帝國 7 大分遣隊配額（{summary.dpUsed} / {summary.dpLimit} DP · 同標籤互斥）
+          </div>
+          <div className="flex items-center gap-1.5">
+            <input
+              type="text"
+              value={shareInput}
+              onChange={(e) => setShareInput(e.target.value)}
+              placeholder="貼上分享碼還原軍表..."
+              className="tac-input px-2 py-1 text-xs w-44 font-mono-hud"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                try {
+                  const decoded = decodeRosterShareCode(shareInput);
+                  setRoster(decoded);
+                  setShareInput('');
+                  notify(`已還原軍表：${decoded.name}`);
+                } catch (err) {
+                  notify(err instanceof Error ? err.message : '分享碼無效');
+                }
+              }}
+              className="px-2.5 py-1 rounded border border-[var(--border-strong)] text-xs font-bold hover:border-[var(--accent-cyan)] cursor-pointer"
+            >
+              還原
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          {faction.detachments.map((det) => {
+            const selected = roster.selectedDetachmentIds.includes(det.id);
+            const tagConflictOwner =
+              det.exclusiveTag &&
+              selectedTagOwners.has(det.exclusiveTag) &&
+              selectedTagOwners.get(det.exclusiveTag) !== det.id;
+
+            return (
+              <button
+                key={det.id}
+                type="button"
+                onClick={() => toggleDetachment(det.id)}
+                className={`p-2.5 rounded border text-left transition cursor-pointer ${
+                  selected
+                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)]'
+                    : tagConflictOwner
+                      ? 'border-red-500/40 bg-red-500/5 opacity-70'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-bold text-xs truncate">{det.nameZh ?? det.nameEn}</span>
+                  <span className="font-mono-hud text-xs font-black px-1.5 py-0.5 rounded bg-black/30 text-[var(--accent-cyan)] shrink-0">
+                    {det.dpCost} DP
+                  </span>
+                </div>
+                <div className="flex items-center justify-between mt-1 text-xs">
+                  <span className="text-[var(--text-muted)] truncate">{det.ruleNameZh ?? det.ruleName}</span>
+                  {det.exclusiveTag && (
+                    <span
+                      className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-mono-hud font-bold ${
+                        tagConflictOwner
+                          ? 'bg-red-600 text-white'
+                          : 'bg-black/25 text-[var(--accent-gold)]'
+                      }`}
+                    >
+                      {tagConflictOwner && <Lock className="w-2.5 h-2.5" />}[{det.exclusiveTag}]
+                    </span>
+                  )}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Mobile Pane Toggle */}
+      <div className="flex lg:hidden gap-2">
+        <button
+          type="button"
+          onClick={() => setMobilePane('roster')}
+          className={`touch-btn flex-1 rounded border text-sm font-bold ${
+            mobilePane === 'roster'
+              ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+              : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+          }`}
+        >
+          我的軍隊 ({roster.units.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobilePane('catalog')}
+          className={`touch-btn flex-1 rounded border text-sm font-bold ${
+            mobilePane === 'catalog'
+              ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+              : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+          }`}
+        >
+          單位庫 ({filteredCatalog.length})
+        </button>
+      </div>
+
+      {/* Desktop 2-Column Split: Left (Command HQ + My Army) / Right (Unit Catalog) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className={`lg:col-span-7 space-y-3 ${mobilePane === 'catalog' ? 'hidden lg:block' : ''}`}>
+          {/* Collapsible Command HQ */}
+          <div className="tac-card p-3.5 space-y-3">
+            <button
+              type="button"
+              onClick={() => setHqOpen((v) => !v)}
+              className="w-full flex items-center justify-between text-left cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2 text-xs font-hud font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
+                <Shield className="w-4 h-4" /> 指揮總部（軍團規則 FTGG · 無人機 · 已選分遣隊與態勢）
+              </span>
+              {hqOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+
+            {hqOpen && (
+              <div className="space-y-2.5 text-xs pt-1 border-t border-[var(--border-main)]">
+                <div className="tac-inset p-2.5">
+                  <div className="font-bold text-[var(--accent-gold)] mb-0.5">
+                    軍團規則：{faction.armyRuleNameZh ?? faction.armyRuleNameEn}
+                  </div>
+                  <RuleText text={faction.armyRuleTextZh ?? faction.armyRuleTextEn} />
+                </div>
+
+                {faction.droneGlobalNoteZh && (
+                  <div className="tac-inset p-2.5">
+                    <div className="font-bold text-[var(--accent-cyan)] mb-0.5">無人機通用規範</div>
+                    <RuleText text={faction.droneGlobalNoteZh} />
+                  </div>
+                )}
+
+                {activeDetachments.map((det) => (
+                  <div key={det.id} className="tac-inset p-2.5 space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-[var(--accent-gold)]">
+                        {det.nameZh ?? det.nameEn} — {det.ruleNameZh ?? det.ruleName}
+                      </span>
+                      <span className="font-mono-hud text-xs text-[var(--accent-cyan)]">
+                        {det.dpCost} DP
+                      </span>
+                    </div>
+                    <RuleText text={det.ruleTextZh ?? det.ruleText} />
+                    <div className="text-xs text-[var(--text-muted)]">
+                      解鎖部隊態勢：{det.unlockedDispositions.join('、')}
+                    </div>
+                    {det.stratagems.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {det.stratagems.map((st) => (
+                          <span
+                            key={st.id}
+                            className="px-2 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-main)] text-xs"
+                            title={st.effectZh ?? st.effectEn}
+                          >
+                            {st.nameZh ?? st.nameEn} ({st.cp} CP)
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Active Roster Units */}
+          <div className="flex items-center justify-between">
+            <h2 className="font-hud text-sm font-bold tracking-wider uppercase text-[var(--accent-gold)]">
+              我的軍隊 ({roster.units.length} 單位)
+            </h2>
+            {roster.units.length > 0 && (
+              <button
+                type="button"
+                onClick={clearRoster}
+                className="text-xs text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+              >
+                清空軍表
+              </button>
+            )}
+          </div>
+
+          {roster.units.length === 0 ? (
+            <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)]">
+              尚未加入任何單位，請從右側單位庫點擊「加入」，或上傳 `.rosz` 檔案。
+            </div>
+          ) : (
+            roster.units.map((ru) => {
+              const ds = unitMap.get(ru.unitId);
+              if (!ds) return null;
+              return (
+                <UnitConfigCard
+                  key={ru.instanceId}
+                  rosterUnit={ru}
+                  datasheet={ds}
+                  pricing={summary.unitPricing[ru.instanceId]}
+                  availableEnhancements={availableEnhancements}
+                  onUpdateUnit={(updater) => updateRosterUnit(ru.instanceId, updater)}
+                  onSetWarlord={() => setWarlord(ru.instanceId)}
+                  onToggleDrone={(dt, act) => toggleUnitDrone(ru.instanceId, dt, act)}
+                  onRemove={() => removeUnitFromRoster(ru.instanceId)}
+                  onOpenCalculator={(weapon, count, unitNameZh) =>
+                    openCalculatorWithWeapon({ weapon, weaponCount: count, unitNameZh })
+                  }
+                />
+              );
+            })
+          )}
+        </div>
+
+        {/* Right Column: Unit Catalog */}
+        <div className={`lg:col-span-5 space-y-3 ${mobilePane === 'roster' ? 'hidden lg:block' : ''}`}>
+          <div className="tac-card p-3 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
+                鈦帝國單位庫 ({filteredCatalog.length} / {showLegends ? standardUnitCount + legendsUnitCount : standardUnitCount})
+              </div>
+              <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer text-[var(--text-muted)] hover:text-[var(--accent-gold)]">
+                <input
+                  type="checkbox"
+                  checked={showLegends}
+                  onChange={(e) => setShowLegends(e.target.checked)}
+                />
+                顯示傳奇 Legends ({legendsUnitCount})
+              </label>
+            </div>
+            <div className="relative">
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-2.5 top-2.5" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="搜尋中/英文單位或關鍵字 (如 舷砲、鬼船、BATTLESUIT)..."
+                className="tac-input w-full pl-8 pr-3 py-1.5 text-sm"
+              />
+            </div>
+            <div className="flex flex-wrap gap-1">
+              {[
+                ['ALL', '全部'],
+                ['Epic Hero', '史詩英雄'],
+                ['Character', '角色'],
+                ['Battleline', '戰線'],
+                ['Dedicated Transport', '運輸'],
+                ['Other', '其他'],
+                ['Fortification', '防禦工事'],
+              ].map(([r, lbl]) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRoleFilter(r)}
+                  className={`px-2 py-1 rounded text-xs font-bold border cursor-pointer ${
+                    roleFilter === r
+                      ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                      : 'border-[var(--border-main)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2 max-h-[72vh] overflow-y-auto pr-1">
+            {filteredCatalog.map((u) => {
+              const count = copyCounts.get(u.id) ?? 0;
+              const hasKrootPack = roster.selectedDetachmentIds.includes('tau-kroot-hunting-pack');
+              const isEffectiveBattleline =
+                u.role === 'Battleline' || (hasKrootPack && u.id === 'tau-kroot-carnivores');
+              const limit =
+                u.role === 'Epic Hero'
+                  ? 1
+                  : isEffectiveBattleline || u.role === 'Dedicated Transport'
+                    ? summary.sizeRules.maxBattlelineCopies
+                    : summary.sizeRules.maxUnitCopies;
+              const firstTier = u.pointsTiers[0];
+              const nextTax = firstTier?.repetitionTax?.[Math.min(count, (firstTier.repetitionTax.length ?? 1) - 1)] ?? 0;
+
+              return (
+                <div
+                  key={u.id}
+                  className="tac-card p-3 flex items-center justify-between gap-2 hover:border-[var(--accent-gold)] transition"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono-hud">
+                      <span className="px-1.5 py-0.5 rounded bg-[var(--bg-inset)] text-[var(--accent-cyan)]">
+                        {u.role}{u.subRole ? ` · ${u.subRole}` : ''}
+                      </span>
+                      {u.isLegends && (
+                        <span className="px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/50 text-purple-300 font-bold">
+                          Legends
+                        </span>
+                      )}
+                      <span className={count >= limit ? 'text-red-400 font-bold' : 'text-[var(--text-muted)]'}>
+                        {count}/{limit}
+                      </span>
+                      {nextTax > 0 && (
+                        <span className="text-amber-400 font-bold">下次累進稅 +{nextTax}</span>
+                      )}
+                    </div>
+                    <div className="font-bold text-sm mt-1 truncate">{u.nameZh ?? u.nameEn}</div>
+                    <div className="text-xs font-mono-hud text-[var(--text-muted)] truncate">
+                      {u.nameEn} · M{u.stats.m} T{u.stats.t} Sv{u.stats.sv}
+                      {u.stats.invuln ? `/${u.stats.invuln}` : ''} W{u.stats.w}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                    <span className="font-mono-hud font-black text-sm text-[var(--accent-emerald)]">
+                      {firstTier?.basePoints ?? 0} pts
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addUnitToRoster(u);
+                        notify(`已加入「${u.nameZh ?? u.nameEn}」`);
+                      }}
+                      className="touch-btn px-3 py-1 rounded border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-black text-xs inline-flex items-center gap-1 transition cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> 加入
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

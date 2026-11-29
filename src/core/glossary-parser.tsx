@@ -1,0 +1,212 @@
+import React, { useMemo, useState } from 'react';
+import { AlertTriangle, Sparkles, X } from 'lucide-react';
+import glossaryRaw from '../data/glossary.json' with { type: 'json' };
+import type { GlossaryEntry } from '../types/schema.ts';
+
+export const GLOSSARY_ENTRIES = glossaryRaw as unknown as GlossaryEntry[];
+
+interface CompiledTerm {
+  term: string;
+  entry: GlossaryEntry;
+}
+
+const COMPILED_TERMS: CompiledTerm[] = GLOSSARY_ENTRIES.flatMap((entry) =>
+  entry.terms.map((term) => ({ term, entry }))
+).sort((a, b) => b.term.length - a.term.length);
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const MATCH_REGEX = new RegExp(
+  `(${COMPILED_TERMS.map((t) => escapeRegex(t.term)).join('|')})`,
+  'gi'
+);
+
+export function findGlossaryEntry(rawTerm: string): GlossaryEntry | undefined {
+  const lower = rawTerm.trim().toLowerCase().replace(/^\[|\]$/g, '');
+  return GLOSSARY_ENTRIES.find((entry) =>
+    entry.terms.some((t) => {
+      const tl = t.toLowerCase().replace(/^\[|\]$/g, '');
+      return lower === tl || lower.startsWith(tl);
+    })
+  );
+}
+
+interface RuleTextProps {
+  text: string;
+  className?: string;
+}
+
+/**
+ * <RuleText text={...} />
+ * Automatically scans bilingual rule text against glossary.json and converts matches into
+ * interactive clickable dotted-underline terms opening a Popover (Desktop) / Bottom Sheet (Mobile).
+ */
+export const RuleText: React.FC<RuleTextProps> = ({ text, className }) => {
+  const [selected, setSelected] = useState<GlossaryEntry | null>(null);
+
+  const tokens = useMemo(() => {
+    if (!text) return [];
+    const parts = text.split(MATCH_REGEX);
+    return parts.map((part, index) => {
+      const hit = findGlossaryEntry(part);
+      return { key: `${index}-${part}`, part, hit };
+    });
+  }, [text]);
+
+  return (
+    <>
+      <span className={className}>
+        {tokens.map(({ key, part, hit }) =>
+          hit ? (
+            <button
+              key={key}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelected(hit);
+              }}
+              className={`inline font-semibold underline decoration-dotted underline-offset-4 cursor-pointer transition px-0.5 rounded ${
+                hit.is11eChanged
+                  ? 'text-[var(--accent-danger)] decoration-[var(--accent-danger)] hover:bg-red-500/15'
+                  : 'text-[var(--accent-cyan)] decoration-[var(--accent-cyan)] hover:bg-sky-500/15'
+              }`}
+              title={`點擊查看規則：${hit.plainZh}`}
+            >
+              {part}
+            </button>
+          ) : (
+            <React.Fragment key={key}>{part}</React.Fragment>
+          )
+        )}
+      </span>
+
+      {selected && (
+        <GlossarySheet entry={selected} onClose={() => setSelected(null)} />
+      )}
+    </>
+  );
+};
+
+export const KeywordPill: React.FC<{ label: string; highlight?: 'gold' | 'cyan' | 'danger' }> = ({
+  label,
+  highlight,
+}) => {
+  const [open, setOpen] = useState(false);
+  const entry = findGlossaryEntry(label);
+
+  const baseStyle =
+    highlight === 'gold'
+      ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+      : highlight === 'danger' || entry?.is11eChanged
+        ? 'border-red-500/60 bg-red-500/15 text-red-400'
+        : entry
+          ? 'border-[var(--accent-cyan)]/50 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+          : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]';
+
+  if (!entry) {
+    return (
+      <span className={`inline-flex items-center px-1.5 py-0.5 rounded border text-xs font-mono-hud ${baseStyle}`}>
+        {label}
+      </span>
+    );
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen(true);
+        }}
+        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-dashed text-xs font-mono-hud font-semibold cursor-pointer hover:brightness-110 transition ${baseStyle}`}
+      >
+        {label}
+        {entry.is11eChanged && (
+          <span className="px-1 rounded bg-red-600 text-white text-xs font-black">11E</span>
+        )}
+      </button>
+      {open && <GlossarySheet entry={entry} onClose={() => setOpen(false)} />}
+    </>
+  );
+};
+
+export const GlossarySheet: React.FC<{ entry: GlossaryEntry; onClose: () => void }> = ({
+  entry,
+  onClose,
+}) => {
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-[2px] p-0 sm:p-4"
+      onClick={onClose}
+    >
+      <div
+        className="tac-card tac-card-accent w-full sm:max-w-lg rounded-t-2xl sm:rounded-lg p-5 space-y-3 max-h-[85vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--border-main)] pb-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              {entry.is11eChanged && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-600 text-white text-xs font-black">
+                  <AlertTriangle className="w-3 h-3" /> 11E NEW 重點改動
+                </span>
+              )}
+              <span className="text-xs font-mono-hud uppercase text-[var(--text-muted)]">
+                {entry.category}
+              </span>
+            </div>
+            <h3 className="text-lg font-black mt-1 text-[var(--accent-gold)]">
+              {entry.terms[0]}{' '}
+              {entry.terms[1] && (
+                <span className="text-sm font-mono-hud text-[var(--text-muted)]">
+                  / {entry.terms[1]}
+                </span>
+              )}
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="touch-btn flex items-center justify-center rounded border border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+            aria-label="關閉規則視窗"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* 1. Plain 2-second explanation */}
+        <div className="tac-inset p-3">
+          <div className="text-xs font-bold text-[var(--accent-cyan)] mb-1">一句話白話（2秒速懂）</div>
+          <p className="text-sm font-semibold leading-relaxed">{entry.plainZh}</p>
+        </div>
+
+        {/* 2. Exact rule */}
+        <div>
+          <div className="text-xs font-bold text-[var(--text-muted)] mb-1">精確規則條件</div>
+          <p className="text-xs leading-relaxed text-[var(--text-main)]">{entry.exactRule}</p>
+        </div>
+
+        {/* 3. 11e change red warning */}
+        {entry.is11eChanged && entry.changeNote11e && (
+          <div className="rounded border border-red-500/60 bg-red-500/12 p-3">
+            <div className="text-xs font-black text-red-400 mb-0.5">10版 → 11版差異警示</div>
+            <p className="text-xs leading-relaxed text-red-300">{entry.changeNote11e}</p>
+          </div>
+        )}
+
+        {/* 4. T'au practical tip */}
+        {entry.tauTip && (
+          <div className="rounded border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] p-3">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent-gold)] mb-0.5">
+              <Sparkles className="w-3.5 h-3.5" /> 鈦帝國實戰備註
+            </div>
+            <p className="text-xs leading-relaxed">{entry.tauTip}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

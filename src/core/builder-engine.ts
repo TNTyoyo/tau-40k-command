@@ -1,0 +1,342 @@
+import coreRulesRaw from '../data/core-rules-11e.json' with { type: 'json' };
+import { resolveUnitLoadout } from './wargear-engine.ts';
+import type {
+  ArmyRoster,
+  BattleSizeRules,
+  CoreRulesData,
+  Detachment,
+  Enhancement,
+  FactionBaselineData,
+  RosterUnit,
+  UnitDatasheet,
+  ValidationIssue,
+} from '../types/schema.ts';
+
+export const CORE_RULES = coreRulesRaw as unknown as CoreRulesData;
+
+export interface ComputedUnitPricing {
+  instanceId: string;
+  basePoints: number;
+  repetitionTax: number;
+  enhancementPoints: number;
+  totalPoints: number;
+  copyIndex: number; // 1-based copy count of this unitId in roster
+}
+
+export interface RosterSummary {
+  sizeRules: BattleSizeRules;
+  totalPoints: number;
+  remainingPoints: number;
+  dpUsed: number;
+  dpLimit: number;
+  enhancementSlotsUsed: number;
+  maxEnhancements: number;
+  unitPricing: Record<string, ComputedUnitPricing>;
+  counts: {
+    totalUnits: number;
+    characters: number;
+    battleline: number;
+    transports: number;
+    other: number;
+  };
+  issues: ValidationIssue[];
+  isValid: boolean;
+}
+
+export function getBattleSizeRules(sizeId: ArmyRoster['battleSize']): BattleSizeRules {
+  return CORE_RULES.battleSizes[sizeId] ?? CORE_RULES.battleSizes['strike-force'];
+}
+
+export function calculateUnitBaseAndTax(
+  unit: UnitDatasheet,
+  modelCount: number,
+  copyIndex: number // 1-based
+): { basePoints: number; repetitionTax: number } {
+  const tier =
+    unit.pointsTiers.find((t) => t.models === modelCount) ??
+    unit.pointsTiers[0] ?? { models: 1, basePoints: 0 };
+  const taxArr = tier.repetitionTax ?? [];
+  const repetitionTax =
+    taxArr.length > 0 ? (taxArr[Math.min(copyIndex - 1, taxArr.length - 1)] ?? 0) : 0;
+  return { basePoints: tier.basePoints, repetitionTax };
+}
+
+export function getActiveDetachments(
+  roster: ArmyRoster,
+  faction: FactionBaselineData
+): Detachment[] {
+  return faction.detachments.filter((d) => roster.selectedDetachmentIds.includes(d.id));
+}
+
+export function getAvailableEnhancements(
+  roster: ArmyRoster,
+  faction: FactionBaselineData
+): Enhancement[] {
+  return getActiveDetachments(roster, faction).flatMap((d) => d.enhancements);
+}
+
+/**
+ * Generic 11th Edition Roster Evaluator & Validator.
+ * Enforces points cap, DP budget, exclusiveTag mutual exclusion, progressive repetitionTax,
+ * copy limits by Battle Size, Warlord presence, Epic Hero rules, and Upgrade Enhancement slots.
+ */
+export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData): RosterSummary {
+  const sizeRules = getBattleSizeRules(roster.battleSize);
+  const unitMap = new Map<string, UnitDatasheet>(faction.units.map((u) => [u.id, u]));
+  const selectedDetachments = getActiveDetachments(roster, faction);
+  const enhMap = new Map<string, Enhancement>(
+    faction.detachments.flatMap((d) => d.enhancements.map((e) => [e.id, e] as const))
+  );
+
+  const dpUsed = selectedDetachments.reduce((sum, d) => sum + d.dpCost, 0);
+  const issues: ValidationIssue[] = [];
+
+  // 1. Detachment Points & ExclusiveTag mutual exclusion check
+  if (selectedDetachments.length === 0) {
+    issues.push({
+      severity: 'warning',
+      code: 'NO_DETACHMENT',
+      messageZh: '尚未選擇任何分遣隊，請點選分遣隊分配 DP。',
+    });
+  }
+
+  const incursionSingle3DpOk =
+    roster.battleSize === 'incursion' &&
+    selectedDetachments.length === 1 &&
+    selectedDetachments[0].dpCost === 3;
+
+  if (dpUsed > sizeRules.dpLimit && !incursionSingle3DpOk) {
+    issues.push({
+      severity: 'error',
+      code: 'DP_EXCEEDED',
+      messageZh: `分遣隊點數超標 (${dpUsed}/${sizeRules.dpLimit} DP)！`,
+    });
+  }
+
+  const tagCounts = new Map<string, string[]>();
+  for (const det of selectedDetachments) {
+    if (!det.exclusiveTag) continue;
+    const arr = tagCounts.get(det.exclusiveTag) ?? [];
+    arr.push(det.nameZh ?? det.nameEn);
+    tagCounts.set(det.exclusiveTag, arr);
+  }
+  for (const [tag, names] of tagCounts.entries()) {
+    if (names.length > 1) {
+      issues.push({
+        severity: 'error',
+        code: 'DETACHMENT_TAG_CONFLICT',
+        messageZh: `分遣隊互斥標籤 [${tag}] 衝突：不可同時選擇 ${names.join(' 與 ')}！`,
+      });
+    }
+  }
+
+  // 2. Unit pricing (with 11e progressive repetitionTax), copy counts, enhancements & warlord
+  const unitCopyTracker = new Map<string, number>();
+  const enhCopyTracker = new Map<string, number>();
+  const unitPricing: Record<string, ComputedUnitPricing> = {};
+
+  let totalPoints = 0;
+  let enhancementSlotsUsed = 0;
+  let warlordCount = 0;
+
+  const counts = {
+    totalUnits: roster.units.length,
+    characters: 0,
+    battleline: 0,
+    transports: 0,
+    other: 0,
+  };
+
+  const activeEnhIds = new Set(selectedDetachments.flatMap((d) => d.enhancements.map((e) => e.id)));
+
+  for (const ru of roster.units) {
+    const ds = unitMap.get(ru.unitId);
+    const copyIndex = (unitCopyTracker.get(ru.unitId) ?? 0) + 1;
+    unitCopyTracker.set(ru.unitId, copyIndex);
+
+    if (ru.isWarlord) warlordCount += 1;
+
+    let basePoints = 0;
+    let repetitionTax = 0;
+    let enhancementPoints = 0;
+
+    if (ds) {
+      const calc = calculateUnitBaseAndTax(ds, ru.modelCount, copyIndex);
+      basePoints = calc.basePoints;
+      repetitionTax = calc.repetitionTax;
+
+      // Enforce per-unit weapon, wargear & drone restrictions
+      const resolvedLoadout = resolveUnitLoadout(ds, ru);
+      for (const wIssue of resolvedLoadout.issues) {
+        issues.push(wIssue);
+      }
+
+      if (ds.role === 'Character' || ds.role === 'Epic Hero') counts.characters += 1;
+      else if (ds.role === 'Battleline') counts.battleline += 1;
+      else if (ds.role === 'Dedicated Transport') counts.transports += 1;
+      else counts.other += 1;
+    }
+
+    if (ru.enhancementId) {
+      const enh = enhMap.get(ru.enhancementId);
+      if (enh) {
+        enhancementPoints = enh.points;
+        const nextCount = (enhCopyTracker.get(enh.id) ?? 0) + 1;
+        enhCopyTracker.set(enh.id, nextCount);
+
+        if (!activeEnhIds.has(enh.id)) {
+          issues.push({
+            severity: 'error',
+            code: 'ENHANCEMENT_INACTIVE_DETACHMENT',
+            messageZh: `強化「${enh.nameZh ?? enh.nameEn}」所屬分遣隊未啟用。`,
+          });
+        }
+
+        if (ds?.role === 'Epic Hero') {
+          issues.push({
+            severity: 'error',
+            code: 'EPIC_HERO_ENHANCEMENT',
+            messageZh: `史詩英雄「${ds.nameZh ?? ds.nameEn}」不可裝備強化。`,
+          });
+        }
+
+        if (enh.isUpgrade) {
+          // 11e Upgrade Enhancement: counts as 1 Enhancement slot even when applied to multiple units (up to maxCopies)
+          if (nextCount === 1) enhancementSlotsUsed += 1;
+          const cap = enh.maxCopies ?? 3;
+          if (nextCount > cap) {
+            issues.push({
+              severity: 'error',
+              code: 'UPGRADE_CAP_EXCEEDED',
+              messageZh: `Upgrade 強化「${enh.nameZh ?? enh.nameEn}」超過上限 ${cap} 隊。`,
+            });
+          }
+        } else {
+          enhancementSlotsUsed += 1;
+          if (nextCount > 1) {
+            issues.push({
+              severity: 'error',
+              code: 'ENHANCEMENT_DUPLICATE',
+              messageZh: `強化「${enh.nameZh ?? enh.nameEn}」不可重複裝配。`,
+            });
+          }
+          if (ds && ds.role !== 'Character') {
+            issues.push({
+              severity: 'error',
+              code: 'ENHANCEMENT_ROLE_INVALID',
+              messageZh: `強化「${enh.nameZh ?? enh.nameEn}」僅限角色 (Character) 裝配。`,
+            });
+          }
+        }
+      }
+    }
+
+    const totalUnitPts = basePoints + repetitionTax + enhancementPoints;
+    totalPoints += totalUnitPts;
+
+    unitPricing[ru.instanceId] = {
+      instanceId: ru.instanceId,
+      basePoints,
+      repetitionTax,
+      enhancementPoints,
+      totalPoints: totalUnitPts,
+      copyIndex,
+    };
+  }
+
+  const hasKrootPack = roster.selectedDetachmentIds.includes('tau-kroot-hunting-pack');
+
+  // 3. Copy limit enforcement
+  for (const [unitId, count] of unitCopyTracker.entries()) {
+    const ds = unitMap.get(unitId);
+    if (!ds) continue;
+    const isEffectiveBattleline =
+      ds.role === 'Battleline' || (hasKrootPack && ds.id === 'tau-kroot-carnivores');
+    const limit =
+      ds.role === 'Epic Hero'
+        ? 1
+        : isEffectiveBattleline || ds.role === 'Dedicated Transport'
+          ? sizeRules.maxBattlelineCopies
+          : sizeRules.maxUnitCopies;
+    if (count > limit) {
+      issues.push({
+        severity: 'error',
+        code: 'UNIT_COPY_EXCEEDED',
+        messageZh: `「${ds.nameZh ?? ds.nameEn}」編入 ${count} 隊，超過 ${sizeRules.nameZh} 上限 (${limit} 隊)！`,
+      });
+    }
+  }
+
+  if (totalPoints > sizeRules.pointsLimit) {
+    issues.push({
+      severity: 'error',
+      code: 'OVER_POINTS',
+      messageZh: `總分超標 (${totalPoints}/${sizeRules.pointsLimit} pts)，超出 ${totalPoints - sizeRules.pointsLimit} pts！`,
+    });
+  }
+
+  if (enhancementSlotsUsed > sizeRules.maxEnhancements) {
+    issues.push({
+      severity: 'error',
+      code: 'ENHANCEMENT_SLOTS_EXCEEDED',
+      messageZh: `強化名額超限 (${enhancementSlotsUsed}/${sizeRules.maxEnhancements})！`,
+    });
+  }
+
+  if (roster.units.length > 0 && warlordCount === 0) {
+    issues.push({
+      severity: 'warning',
+      code: 'NO_WARLORD',
+      messageZh: '尚未指定戰帥 (Warlord)，請為一名角色勾選戰帥。',
+    });
+  } else if (warlordCount > 1) {
+    issues.push({
+      severity: 'error',
+      code: 'MULTIPLE_WARLORDS',
+      messageZh: `全軍只能指定 1 名戰帥（目前勾選 ${warlordCount} 名）。`,
+    });
+  }
+
+  return {
+    sizeRules,
+    totalPoints,
+    remainingPoints: sizeRules.pointsLimit - totalPoints,
+    dpUsed,
+    dpLimit: sizeRules.dpLimit,
+    enhancementSlotsUsed,
+    maxEnhancements: sizeRules.maxEnhancements,
+    unitPricing,
+    counts,
+    issues,
+    isValid: !issues.some((i) => i.severity === 'error'),
+  };
+}
+
+export function createDefaultRosterUnit(unit: UnitDatasheet): RosterUnit {
+  const firstTier = unit.pointsTiers[0] ?? { models: 1, basePoints: 0 };
+  const perModelOpts = unit.wargearOptions.filter((o) => o.scope === 'per-model');
+  const unitWideOpts = unit.wargearOptions.filter((o) => o.scope !== 'per-model');
+
+  const unitWideChoices: Record<string, string> = {};
+  for (const opt of unitWideOpts) unitWideChoices[opt.id] = opt.defaultChoiceId;
+
+  const modelSelections = Array.from({ length: firstTier.models }, (_, idx) => {
+    const choices: Record<string, string> = {};
+    for (const opt of perModelOpts) choices[opt.id] = opt.defaultChoiceId;
+    return {
+      modelIndex: idx + 1,
+      label: idx === 0 && firstTier.models > 1 ? `隊長 Shas'ui #1` : `模型 #${idx + 1}`,
+      choices,
+    };
+  });
+
+  return {
+    instanceId: `ru-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    unitId: unit.id,
+    modelCount: firstTier.models,
+    isWarlord: false,
+    unitWideChoices,
+    modelSelections,
+    selectedDrones: [],
+  };
+}

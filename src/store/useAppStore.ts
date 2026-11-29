@@ -1,0 +1,654 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import {
+  advanceBattlePhase,
+  applyWoundDelta,
+  calculateScoreTotals,
+  createBattleFromRoster,
+} from '../core/battle-engine.ts';
+import { createDefaultRosterUnit } from '../core/builder-engine.ts';
+import { getFactionById } from '../core/faction-registry.ts';
+import type {
+  ActiveBattleState,
+  ArmyRoster,
+  BattleSizeId,
+  DroneType,
+  LiveUnitState,
+  MatchReportRecord,
+  PhaseId,
+  RosterUnit,
+  Stratagem,
+  UnitDatasheet,
+  WeaponProfile,
+} from '../types/schema.ts';
+
+export type ThemeMode = 'dark' | 'parchment';
+export type FontSizeMode = 'normal' | 'large' | 'xlarge';
+export type AppNavTab = 'tutorial' | 'builder' | 'battle' | 'score' | 'glossary' | 'tools' | 'report';
+
+export interface CalcWeaponSeed {
+  weapon: WeaponProfile;
+  weaponCount: number;
+  unitNameZh: string;
+  isGuided?: boolean;
+  observerHasMarkerlight?: boolean;
+}
+
+const DEFAULT_TAU_ROSTER: ArmyRoster = {
+  id: 'tau-starter-2000',
+  name: '鈦帝國・考雍聯合特遣隊',
+  factionId: 'tau',
+  battleSize: 'strike-force',
+  selectedDetachmentIds: ['tau-kauyon', 'tau-advanced-acquisition'],
+  units: [
+    {
+      instanceId: 'init-coldstar',
+      unitId: 'tau-coldstar',
+      modelCount: 1,
+      isWarlord: true,
+      enhancementId: 'enh-exemplar-kauyon',
+      unitWideChoices: {},
+      modelSelections: [
+        {
+          modelIndex: 1,
+          label: '冷星戰鬥服指揮官 #1',
+          choices: {
+            'opt-cs-hp-1': 'cs-ho-burst',
+            'opt-cs-hp-2': 'cs-cyclic',
+            'opt-cs-hp-3': 'cs-missile',
+            'opt-cs-hp-4': 'cs-shield-gen',
+          },
+        },
+      ],
+      selectedDrones: ['shield', 'shield'],
+    },
+    {
+      instanceId: 'init-fireblade',
+      unitId: 'tau-fireblade',
+      modelCount: 1,
+      isWarlord: false,
+      enhancementId: 'enh-solid-image',
+      unitWideChoices: {},
+      modelSelections: [{ modelIndex: 1, label: '火刃首領 #1', choices: {} }],
+      selectedDrones: ['gun', 'gun'],
+    },
+    {
+      instanceId: 'init-breachers',
+      unitId: 'tau-breachers',
+      modelCount: 10,
+      isWarlord: false,
+      unitWideChoices: {},
+      modelSelections: Array.from({ length: 10 }, (_, i) => ({
+        modelIndex: i + 1,
+        label: i === 0 ? "隊長 Shas'ui #1" : `攻堅小隊 #${i + 1}`,
+        choices: {},
+      })),
+      selectedDrones: ['guardian', 'gun'],
+    },
+    {
+      instanceId: 'init-devilfish',
+      unitId: 'tau-devilfish',
+      modelCount: 1,
+      isWarlord: false,
+      unitWideChoices: {},
+      modelSelections: [{ modelIndex: 1, label: '魔鬼魚運輸艇 #1', choices: {} }],
+      selectedDrones: [],
+    },
+    {
+      instanceId: 'init-fireknife',
+      unitId: 'tau-crisis-fireknife',
+      modelCount: 3,
+      isWarlord: false,
+      unitWideChoices: {},
+      modelSelections: [1, 2, 3].map((n) => ({
+        modelIndex: n,
+        label: n === 1 ? "隊長 Shas'vre #1" : `危機炎刃戰鬥服 #${n}`,
+        choices: { 'opt-fk-hp-1': 'ch-fk-missile', 'opt-fk-hp-2': 'ch-fk-missile' },
+      })),
+      selectedDrones: ['shield', 'marker', 'gun'],
+    },
+    {
+      instanceId: 'init-stealth',
+      unitId: 'tau-stealth',
+      modelCount: 5,
+      isWarlord: false,
+      unitWideChoices: {},
+      modelSelections: [1, 2, 3, 4, 5].map((n) => ({
+        modelIndex: n,
+        label: n === 1 ? "隊長 Shas'vre #1" : `隱形戰鬥服 #${n}`,
+        choices: { 'opt-sb-weapon': n === 1 ? 'ch-sb-fusion' : 'ch-sb-burst' },
+      })),
+      selectedDrones: ['marker', 'shield'],
+    },
+    {
+      instanceId: 'init-pathfinders',
+      unitId: 'tau-pathfinders',
+      modelCount: 10,
+      isWarlord: false,
+      unitWideChoices: { 'opt-pf-spec-drone': 'ch-pf-recon' },
+      modelSelections: Array.from({ length: 10 }, (_, i) => ({
+        modelIndex: i + 1,
+        label: i === 0 ? "隊長 Shas'ui #1" : `探路者 #${i + 1}`,
+        choices: {
+          'opt-pf-special': i >= 7 ? 'ch-pf-rail' : 'ch-pf-carbine',
+          'opt-pf-gl': i === 1 ? 'ch-pf-gl-yes' : 'ch-pf-gl-none',
+        },
+      })),
+      selectedDrones: ['gun', 'shield'],
+    },
+    {
+      instanceId: 'init-riptide',
+      unitId: 'tau-riptide',
+      modelCount: 1,
+      isWarlord: false,
+      unitWideChoices: { 'opt-rip-main': 'ch-rip-ion', 'opt-rip-sec': 'ch-rip-sms' },
+      modelSelections: [{ modelIndex: 1, label: '激流戰鬥服 #1', choices: {} }],
+      selectedDrones: ['missile', 'missile'],
+    },
+  ],
+  updatedAt: new Date().toISOString(),
+};
+
+interface AppStoreState {
+  theme: ThemeMode;
+  fontSize: FontSizeMode;
+  activeTab: AppNavTab;
+  noviceMode: boolean;
+  completedTutorialIds: string[];
+  roster: ArmyRoster;
+  battle: ActiveBattleState | null;
+  battleUndoStack: ActiveBattleState[];
+  touchLocked: boolean;
+  matchHistory: MatchReportRecord[];
+  calcSeed: CalcWeaponSeed | null;
+
+  // UI & Preferences
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
+  setFontSize: (fs: FontSizeMode) => void;
+  setActiveTab: (tab: AppNavTab) => void;
+  setNoviceMode: (enabled: boolean) => void;
+  markTutorialStageDone: (stageId: string) => void;
+  resetTutorialProgress: () => void;
+  launchCoachMatch: () => void;
+  setTouchLocked: (locked: boolean) => void;
+  openCalculatorWithWeapon: (seed: CalcWeaponSeed) => void;
+
+  // Roster actions
+  setRoster: (roster: ArmyRoster) => void;
+  updateRosterMeta: (patch: Partial<Pick<ArmyRoster, 'name' | 'battleSize'>>) => void;
+  toggleDetachment: (detachmentId: string) => void;
+  addUnitToRoster: (unit: UnitDatasheet) => void;
+  removeUnitFromRoster: (instanceId: string) => void;
+  updateRosterUnit: (instanceId: string, updater: (ru: RosterUnit) => RosterUnit) => void;
+  setWarlord: (instanceId: string) => void;
+  toggleUnitDrone: (instanceId: string, drone: DroneType, action: 'add' | 'remove') => void;
+  clearRoster: () => void;
+
+  // Battle & Setup actions
+  startNewBattleWizard: () => void;
+  startQuickBattle: () => void;
+  updateBattleWithUndo: (updater: (b: ActiveBattleState) => ActiveBattleState) => void;
+  undoBattleStep: () => void;
+  completeSetupWizard: () => void;
+  advancePhase: () => void;
+  setPhaseDirect: (phase: PhaseId) => void;
+  adjustCp: (who: 'mine' | 'opponent', delta: number, reason: string) => void;
+  castStratagem: (strat: Stratagem, targetInstanceId?: string) => { ok: boolean; error?: string };
+  adjustUnitWounds: (instanceId: string, delta: number) => void;
+  updateLiveUnit: (instanceId: string, patch: Partial<LiveUnitState>) => void;
+  toggleOncePerBattle: (instanceId: string, abilityLabel: string) => void;
+
+  // FTGG actions
+  addFtggSpot: (observerInstanceId: string, enemyName: string, hasMarkerlight: boolean) => void;
+  removeFtggSpot: (spotId: string) => void;
+  toggleGuidedUnit: (instanceId: string) => void;
+  clearFtggState: () => void;
+
+  // Scoring & Report
+  updateRoundScore: (
+    round: number,
+    field: 'myPrimary' | 'mySecondary' | 'oppPrimary' | 'oppSecondary',
+    value: number
+  ) => void;
+  drawRandomSecondary: (deck: string[]) => void;
+  discardSecondaryForCp: (secName: string) => void;
+  archiveCurrentBattle: () => MatchReportRecord | null;
+  deleteHistoryRecord: (id: string) => void;
+}
+
+export const useAppStore = create<AppStoreState>()(
+  persist(
+    (set, get) => ({
+      theme: 'dark',
+      fontSize: 'normal',
+      activeTab: 'builder',
+      noviceMode: true,
+      completedTutorialIds: [],
+      roster: DEFAULT_TAU_ROSTER,
+      battle: null,
+      battleUndoStack: [],
+      touchLocked: false,
+      matchHistory: [],
+      calcSeed: null,
+
+      setTheme: (theme) => set({ theme }),
+      toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'parchment' : 'dark' })),
+      setFontSize: (fontSize) => set({ fontSize }),
+      setActiveTab: (activeTab) => set({ activeTab }),
+      setNoviceMode: (noviceMode) => set({ noviceMode }),
+      markTutorialStageDone: (stageId) =>
+        set((s) => ({
+          completedTutorialIds: s.completedTutorialIds.includes(stageId)
+            ? s.completedTutorialIds
+            : [...s.completedTutorialIds, stageId],
+        })),
+      resetTutorialProgress: () => set({ completedTutorialIds: [] }),
+      launchCoachMatch: () => {
+        const { roster } = get();
+        const faction = getFactionById(roster.factionId);
+        const fresh = createBattleFromRoster(roster, faction);
+        fresh.setupCompleted = true;
+        set({
+          noviceMode: true,
+          battle: fresh,
+          battleUndoStack: [],
+          activeTab: 'battle',
+        });
+      },
+      setTouchLocked: (touchLocked) => set({ touchLocked }),
+      openCalculatorWithWeapon: (calcSeed) => set({ calcSeed, activeTab: 'tools' }),
+
+      setRoster: (roster) => set({ roster: { ...roster, updatedAt: new Date().toISOString() } }),
+      updateRosterMeta: (patch) =>
+        set((s) => ({
+          roster: { ...s.roster, ...patch, updatedAt: new Date().toISOString() },
+        })),
+      toggleDetachment: (detachmentId) =>
+        set((s) => {
+          const exists = s.roster.selectedDetachmentIds.includes(detachmentId);
+          const nextIds = exists
+            ? s.roster.selectedDetachmentIds.filter((id) => id !== detachmentId)
+            : [...s.roster.selectedDetachmentIds, detachmentId];
+          return {
+            roster: { ...s.roster, selectedDetachmentIds: nextIds, updatedAt: new Date().toISOString() },
+          };
+        }),
+      addUnitToRoster: (unit) =>
+        set((s) => {
+          const ru = createDefaultRosterUnit(unit);
+          if ((unit.role === 'Character' || unit.role === 'Epic Hero') && !s.roster.units.some((u) => u.isWarlord)) {
+            ru.isWarlord = true;
+          }
+          return {
+            roster: {
+              ...s.roster,
+              units: [...s.roster.units, ru],
+              updatedAt: new Date().toISOString(),
+            },
+          };
+        }),
+      removeUnitFromRoster: (instanceId) =>
+        set((s) => ({
+          roster: {
+            ...s.roster,
+            units: s.roster.units.filter((u) => u.instanceId !== instanceId),
+            updatedAt: new Date().toISOString(),
+          },
+        })),
+      updateRosterUnit: (instanceId, updater) =>
+        set((s) => ({
+          roster: {
+            ...s.roster,
+            units: s.roster.units.map((u) => (u.instanceId === instanceId ? updater(u) : u)),
+            updatedAt: new Date().toISOString(),
+          },
+        })),
+      setWarlord: (instanceId) =>
+        set((s) => ({
+          roster: {
+            ...s.roster,
+            units: s.roster.units.map((u) => ({ ...u, isWarlord: u.instanceId === instanceId })),
+            updatedAt: new Date().toISOString(),
+          },
+        })),
+      toggleUnitDrone: (instanceId, drone, action) =>
+        set((s) => ({
+          roster: {
+            ...s.roster,
+            units: s.roster.units.map((u) => {
+              if (u.instanceId !== instanceId) return u;
+              if (action === 'add') {
+                return { ...u, selectedDrones: [...u.selectedDrones, drone] };
+              }
+              const idx = u.selectedDrones.lastIndexOf(drone);
+              if (idx === -1) return u;
+              const copy = [...u.selectedDrones];
+              copy.splice(idx, 1);
+              return { ...u, selectedDrones: copy };
+            }),
+            updatedAt: new Date().toISOString(),
+          },
+        })),
+      clearRoster: () =>
+        set((s) => ({
+          roster: { ...s.roster, units: [], updatedAt: new Date().toISOString() },
+        })),
+
+      startNewBattleWizard: () => {
+        const { roster } = get();
+        const faction = getFactionById(roster.factionId);
+        const fresh = createBattleFromRoster(roster, faction);
+        set({ battle: fresh, battleUndoStack: [], activeTab: 'battle' });
+      },
+
+      startQuickBattle: () => {
+        const { roster } = get();
+        const faction = getFactionById(roster.factionId);
+        const fresh = createBattleFromRoster(roster, faction);
+        fresh.setupCompleted = true;
+        set({ battle: fresh, battleUndoStack: [], activeTab: 'battle' });
+      },
+
+      updateBattleWithUndo: (updater) =>
+        set((s) => {
+          if (!s.battle) return s;
+          const prevSnapshot = structuredClone(s.battle);
+          const nextBattle = updater(s.battle);
+          return {
+            battle: nextBattle,
+            battleUndoStack: [prevSnapshot, ...s.battleUndoStack].slice(0, 10),
+          };
+        }),
+
+      undoBattleStep: () =>
+        set((s) => {
+          if (s.battleUndoStack.length === 0) return s;
+          const [latest, ...rest] = s.battleUndoStack;
+          return { battle: latest, battleUndoStack: rest };
+        }),
+
+      completeSetupWizard: () =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          setupCompleted: true,
+          logs: [
+            {
+              id: `log-start-${Date.now()}`,
+              timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+              round: 1,
+              turn: b.goingFirst ? 'mine' : 'opponent',
+              phase: 'command',
+              message: `部署完成！${b.goingFirst ? '我方先攻' : '對手先攻'}，進入第 1 回合指揮階段。`,
+            },
+            ...b.logs,
+          ],
+        })),
+
+      advancePhase: () => get().updateBattleWithUndo((b) => advanceBattlePhase(b)),
+
+      setPhaseDirect: (phase) =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          phase,
+          liveUnits: b.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
+        })),
+
+      adjustCp: (who, delta, reason) =>
+        get().updateBattleWithUndo((b) => {
+          if (who === 'opponent') {
+            return { ...b, oppCp: Math.max(0, b.oppCp + delta) };
+          }
+          const nextCp = Math.max(0, b.myCp + delta);
+          return {
+            ...b,
+            myCp: nextCp,
+            cpLedger: [
+              {
+                id: `cp-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                phase: b.phase,
+                delta,
+                reason,
+                balanceAfter: nextCp,
+              },
+              ...b.cpLedger,
+            ],
+          };
+        }),
+
+      castStratagem: (strat, targetInstanceId) => {
+        const b = get().battle;
+        if (!b) return { ok: false, error: '尚未開始對戰' };
+        if (b.myCp < strat.cp) {
+          return { ok: false, error: `CP 不足（需要 ${strat.cp} CP，目前僅有 ${b.myCp} CP）` };
+        }
+        if (targetInstanceId) {
+          const target = b.liveUnits.find((u) => u.instanceId === targetInstanceId);
+          if (target?.stratagemLockedThisPhase) {
+            return {
+              ok: false,
+              error: `11 版防疊加規則：「${target.nameZh}」本階段已受計謀影響，無法重複指定！`,
+            };
+          }
+        }
+
+        get().updateBattleWithUndo((cur) => {
+          const nextCp = cur.myCp - strat.cp;
+          const targetUnit = targetInstanceId
+            ? cur.liveUnits.find((u) => u.instanceId === targetInstanceId)
+            : undefined;
+          const reason = `發動「${strat.nameZh ?? strat.nameEn}」${targetUnit ? ` → ${targetUnit.nameZh}` : ''}`;
+
+          return {
+            ...cur,
+            myCp: nextCp,
+            liveUnits: cur.liveUnits.map((u) =>
+              u.instanceId === targetInstanceId ? { ...u, stratagemLockedThisPhase: true } : u
+            ),
+            cpLedger: [
+              {
+                id: `cp-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: cur.round,
+                phase: cur.phase,
+                delta: -strat.cp,
+                reason,
+                balanceAfter: nextCp,
+              },
+              ...cur.cpLedger,
+            ],
+            logs: [
+              {
+                id: `log-st-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: cur.round,
+                turn: cur.activeTurn,
+                phase: cur.phase,
+                message: `${reason} (-${strat.cp} CP)`,
+              },
+              ...cur.logs.slice(0, 49),
+            ],
+          };
+        });
+        return { ok: true };
+      },
+
+      adjustUnitWounds: (instanceId, delta) =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          liveUnits: b.liveUnits.map((u) => (u.instanceId === instanceId ? applyWoundDelta(u, delta) : u)),
+        })),
+
+      updateLiveUnit: (instanceId, patch) =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          liveUnits: b.liveUnits.map((u) => (u.instanceId === instanceId ? { ...u, ...patch } : u)),
+        })),
+
+      toggleOncePerBattle: (instanceId, abilityLabel) =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          liveUnits: b.liveUnits.map((u) => {
+            if (u.instanceId !== instanceId) return u;
+            const used = u.usedOncePerBattle.includes(abilityLabel);
+            return {
+              ...u,
+              usedOncePerBattle: used
+                ? u.usedOncePerBattle.filter((x) => x !== abilityLabel)
+                : [...u.usedOncePerBattle, abilityLabel],
+            };
+          }),
+        })),
+
+      addFtggSpot: (observerInstanceId, enemyName, hasMarkerlight) =>
+        get().updateBattleWithUndo((b) => {
+          const obs = b.liveUnits.find((u) => u.instanceId === observerInstanceId);
+          if (!obs) return b;
+          const spot = {
+            id: `spot-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+            enemyName: enemyName.trim() || '敵方目標',
+            observerInstanceId,
+            observerNameZh: obs.nameZh,
+            hasMarkerlight,
+          };
+          return {
+            ...b,
+            ftgg: {
+              ...b.ftgg,
+              spottedTargets: [...b.ftgg.spottedTargets, spot],
+            },
+            logs: [
+              {
+                id: `log-ftgg-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                turn: b.activeTurn,
+                phase: b.phase,
+                message: `FTGG 觀測：「${obs.nameZh}」標記「${spot.enemyName}」${hasMarkerlight ? ' [MARKERLIGHT 無視掩體]' : ''}`,
+              },
+              ...b.logs.slice(0, 49),
+            ],
+          };
+        }),
+
+      removeFtggSpot: (spotId) =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          ftgg: {
+            ...b.ftgg,
+            spottedTargets: b.ftgg.spottedTargets.filter((s) => s.id !== spotId),
+          },
+        })),
+
+      toggleGuidedUnit: (instanceId) =>
+        get().updateBattleWithUndo((b) => {
+          const has = b.ftgg.guidedUnitIds.includes(instanceId);
+          return {
+            ...b,
+            ftgg: {
+              ...b.ftgg,
+              guidedUnitIds: has
+                ? b.ftgg.guidedUnitIds.filter((id) => id !== instanceId)
+                : [...b.ftgg.guidedUnitIds, instanceId],
+            },
+          };
+        }),
+
+      clearFtggState: () =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          ftgg: { spottedTargets: [], guidedUnitIds: [] },
+        })),
+
+      updateRoundScore: (round, field, value) =>
+        get().updateBattleWithUndo((b) => {
+          const maxCap = field.includes('Secondary') ? 15 : 15;
+          const clamped = Math.max(0, Math.min(maxCap, value));
+          return {
+            ...b,
+            roundScores: b.roundScores.map((rs) =>
+              rs.round === round ? { ...rs, [field]: clamped } : rs
+            ),
+          };
+        }),
+
+      drawRandomSecondary: (deck) =>
+        get().updateBattleWithUndo((b) => {
+          const remaining = deck.filter((d) => !b.activeSecondaries.includes(d));
+          if (remaining.length === 0) return b;
+          const picked = remaining[Math.floor(Math.random() * remaining.length)];
+          return {
+            ...b,
+            activeSecondaries: [...b.activeSecondaries, picked].slice(-2),
+          };
+        }),
+
+      discardSecondaryForCp: (secName) =>
+        get().updateBattleWithUndo((b) => {
+          const nextCp = b.myCp + 1;
+          return {
+            ...b,
+            myCp: nextCp,
+            activeSecondaries: b.activeSecondaries.filter((s) => s !== secName),
+            cpLedger: [
+              {
+                id: `cp-sec-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                phase: b.phase,
+                delta: 1,
+                reason: `棄置次要任務「${secName}」換取 +1 CP`,
+                balanceAfter: nextCp,
+              },
+              ...b.cpLedger,
+            ],
+          };
+        }),
+
+      archiveCurrentBattle: () => {
+        const b = get().battle;
+        if (!b) return null;
+        const totals = calculateScoreTotals(b);
+        const faction = getFactionById(b.factionId);
+        const record: MatchReportRecord = {
+          id: `rep-${Date.now()}`,
+          finishedAt: new Date().toISOString(),
+          rosterName: b.rosterName,
+          factionName: faction.nameZh ?? faction.nameEn,
+          opponentFaction: b.opponentFaction,
+          missionPack: b.missionPack,
+          forceDisposition: b.forceDisposition,
+          myTotalVp: totals.myTotal,
+          oppTotalVp: totals.oppTotal,
+          result: totals.myTotal > totals.oppTotal ? 'WIN' : totals.myTotal < totals.oppTotal ? 'LOSS' : 'DRAW',
+          roundScores: structuredClone(b.roundScores),
+          survivingUnitCount: b.liveUnits.filter((u) => u.deploymentStatus !== 'destroyed').length,
+          totalUnitCount: b.liveUnits.length,
+          keyLogs: b.logs.slice(0, 8).map((l) => `[R${l.round}] ${l.message}`),
+        };
+        set((s) => ({
+          matchHistory: [record, ...s.matchHistory].slice(0, 30),
+          activeTab: 'report',
+        }));
+        return record;
+      },
+
+      deleteHistoryRecord: (id) =>
+        set((s) => ({ matchHistory: s.matchHistory.filter((r) => r.id !== id) })),
+    }),
+    {
+      name: 'tau-tactical-command-store-v4',
+      partialize: (state) => ({
+        theme: state.theme,
+        fontSize: state.fontSize,
+        noviceMode: state.noviceMode,
+        completedTutorialIds: state.completedTutorialIds,
+        roster: state.roster,
+        battle: state.battle,
+        matchHistory: state.matchHistory,
+      }),
+    }
+  )
+);

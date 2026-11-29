@@ -1,0 +1,297 @@
+{
+  "battleSizes": {
+    "incursion": {
+      "id": "incursion",
+      "nameZh": "突襲規模 (Incursion)",
+      "nameEn": "Incursion",
+      "pointsLimit": 1000,
+      "dpLimit": 2,
+      "maxEnhancements": 2,
+      "maxUnitCopies": 2,
+      "maxBattlelineCopies": 4,
+      "strategicReservesCapRatio": 0.25,
+      "totalReservesCapRatio": 0.5
+    },
+    "strike-force": {
+      "id": "strike-force",
+      "nameZh": "打擊部隊 (Strike Force)",
+      "nameEn": "Strike Force",
+      "pointsLimit": 2000,
+      "dpLimit": 3,
+      "maxEnhancements": 4,
+      "maxUnitCopies": 3,
+      "maxBattlelineCopies": 6,
+      "strategicReservesCapRatio": 0.25,
+      "totalReservesCapRatio": 0.5
+    },
+    "onslaught": {
+      "id": "onslaught",
+      "nameZh": "猛攻規模 (Onslaught)",
+      "nameEn": "Onslaught",
+      "pointsLimit": 3000,
+      "dpLimit": 4,
+      "maxEnhancements": 6,
+      "maxUnitCopies": 4,
+      "maxBattlelineCopies": 8,
+      "strategicReservesCapRatio": 0.25,
+      "totalReservesCapRatio": 0.5
+    }
+  },
+  "phases": [
+    {
+      "id": "command",
+      "nameZh": "指揮階段",
+      "nameEn": "Command",
+      "myChecklist": [
+        "點擊「+1 CP」領取本回合指揮點",
+        "檢查紅框標示「低於半數（Below Half-strength）」單位，執行戰鬥震懾測試（11版不自動解除！）",
+        "結算主要任務分數（第 2–5 回合）與抽取次要任務牌"
+      ],
+      "oppChecklist": [
+        "對手指揮階段：確認雙方各得 +1 核心 CP",
+        "留意可於指揮階段觸發的派系或核心計謀"
+      ]
+    },
+    {
+      "id": "movement",
+      "nameZh": "移動階段",
+      "nameEn": "Movement",
+      "myChecklist": [
+        "決定一般移動 / 突進 / 撤退 / 運輸艇下車（魔鬼魚運輸艇載運攻堅小隊！）",
+        "第 2、3 回合：確認預備隊與深打單位（Deep Strike > 8\"）增援降落",
+        "確認有單位啟動任務動作（Action）或進入掩體"
+      ],
+      "oppChecklist": [
+        "反制模式：敵軍移動進入 24\" 時可考慮「火力警戒 Overwatch」",
+        "敵軍移動階段結束時：預備隊單位可宣告「快速介入 Rapid Ingress」"
+      ]
+    },
+    {
+      "id": "shooting",
+      "nameZh": "射擊階段",
+      "nameEn": "Shooting",
+      "myChecklist": [
+        "優先開啟「為了上上善道 FTGG」指派觀測者與標記敵軍目標",
+        "引導單位對標記目標開火（BS 改善 1；觀測者具 MARKERLIGHT 則無視掩體）",
+        "檢查一次性武器（尋標飛彈 Seeker Missile）與危險 [HAZARDOUS] 1-2 檢定"
+      ],
+      "oppChecklist": [
+        "反制模式：被選為目標時可開啟「煙霧彈 Smokescreen (-1 BS 掩體優勢)」或分遣隊防禦計謀",
+        "留意 11 版單階段 1 單位限受 1 次計謀影響"
+      ]
+    },
+    {
+      "id": "charge",
+      "nameZh": "衝鋒階段",
+      "nameEn": "Charge",
+      "myChecklist": [
+        "11 版衝鋒：先擲 2D6 距離，再選定可達接戰範圍的目標單位",
+        "載具 / 怪獸衝鋒後可考慮「坦克衝撞 / 猛烈衝擊」"
+      ],
+      "oppChecklist": [
+        "反制模式：敵方宣告衝鋒時可開「火力警戒 Overwatch」",
+        "敵方衝鋒完成後：6\" 內單位可發動「英勇干預 Heroic Intervention」"
+      ]
+    },
+    {
+      "id": "fight",
+      "nameZh": "近戰階段",
+      "nameEn": "Fight",
+      "myChecklist": [
+        "11 版順序：先全部合格單位聚攏（Pile In）→ 交替搏鬥（Fight）→ 重整（Consolidate）",
+        "回合結束前結算所有已完成之次要任務分數"
+      ],
+      "oppChecklist": [
+        "反制模式：敵軍打完一隊後，可用 2 CP「反擊攻勢 Counter-Offensive」插隊反打",
+        "敵方角色在場時可用 1 CP「史詩決鬥 Epic Challenge」賦予精準 [PRECISION]"
+      ]
+    }
+  ],
+  "missionPacks": [
+    "2026–27 錦標賽任務包：焦土戰線 (Scorched Earth)",
+    "2026–27 錦標賽任務包：奪取並固守 (Take and Hold)",
+    "2026–27 錦標賽任務包：林奇針點 (Linchpin)",
+    "2026–27 錦標賽任務包：補給空投 (Supply Drop)",
+    "2026–27 錦標賽任務包：清除異端 (Purge the Foe)"
+  ],
+  "secondaryDeck": [
+    "後方陣線 (Behind Enemy Lines)",
+    "區域封鎖 (Area Denial)",
+    "肅清目標 (Cleanse)",
+    "暗殺行動 (Assassination)",
+    "擊毀載具 (Bring It Down)",
+    "搶佔戰線 (Engage on All Fronts)",
+    "回收資產 (Recover Assets)",
+    "無人地帶 (Secure No Man's Land)",
+    "破壞訊號 (Sabotage)",
+    "正面壓制 (Storm Hostile Objective)"
+  ],
+  "coreStratagems": [
+    {
+      "id": "core-command-reroll",
+      "nameEn": "COMMAND RE-ROLL",
+      "nameZh": "指揮重擲",
+      "cp": 1,
+      "turn": "either",
+      "phases": ["command", "movement", "shooting", "charge", "fight"],
+      "categoryEn": "Battle Tactic",
+      "categoryZh": "戰鬥策略",
+      "whenEn": "Any phase, right after rolling.",
+      "whenZh": "任意階段，擲骰結算當下。",
+      "targetEn": "The unit/model that made the roll.",
+      "targetZh": "剛進行擲骰的己方單位或模型。",
+      "effectEn": "Re-roll a Hit, Wound, Damage, Save, Advance, Charge, Hazardous, or Battle-shock roll.",
+      "effectZh": "重擲一次命中、致傷、傷害、豁免、突進、衝鋒、危險 [HAZARDOUS] 或戰鬥震懾 [Battle-shock] 擲骰。",
+      "isCounterPlay": true
+    },
+    {
+      "id": "core-overwatch",
+      "nameEn": "FIRE OVERWATCH",
+      "nameZh": "火力警戒",
+      "cp": 1,
+      "turn": "opponent",
+      "phases": ["movement", "charge"],
+      "categoryEn": "Strategic Ploy",
+      "categoryZh": "戰略詭計",
+      "whenEn": "Opponent's Movement or Charge phase, when an enemy unit moves, sets up, or declares a charge within 24\".",
+      "whenZh": "對手移動或衝鋒階段，敵方單位於 24\" 內開始/結束移動、部署或宣告衝鋒時。",
+      "targetEn": "One eligible unit within 24\".",
+      "targetZh": "24\" 內一個可射擊的己方單位。",
+      "effectEn": "Shoot that enemy unit immediately; hits only on unmodified 6s (Torrent auto-hits!).",
+      "effectZh": "立即射擊該敵方單位，僅未修正 6 命中（激流 [TORRENT] 武器自動命中！每回合限一次）。",
+      "isCounterPlay": true
+    },
+    {
+      "id": "core-rapid-ingress",
+      "nameEn": "RAPID INGRESS",
+      "nameZh": "快速介入",
+      "cp": 1,
+      "turn": "opponent",
+      "phases": ["movement"],
+      "categoryEn": "Strategic Ploy",
+      "categoryZh": "戰略詭計",
+      "whenEn": "End of opponent's Movement phase.",
+      "whenZh": "對手移動階段結束時。",
+      "targetEn": "One unit in Reserves.",
+      "targetZh": "一個位於預備隊或深打 [Deep Strike] 中的己方單位。",
+      "effectEn": "Arrive on the battlefield following Reserves/Deep Strike rules.",
+      "effectZh": "立即依深打或戰略預備隊規則進場部署，於己方下回合可正常移動與搶角度。",
+      "isCounterPlay": true
+    },
+    {
+      "id": "core-smokescreen",
+      "nameEn": "SMOKESCREEN",
+      "nameZh": "煙霧彈",
+      "cp": 1,
+      "turn": "opponent",
+      "phases": ["shooting"],
+      "categoryEn": "Wargear",
+      "categoryZh": "裝備策略",
+      "whenEn": "Opponent's Shooting phase, when a SMOKE unit is selected as target.",
+      "whenZh": "對手射擊階段，擁有 SMOKE 關鍵字的己方單位被選為射擊目標時。",
+      "targetEn": "That SMOKE unit.",
+      "targetZh": "該 SMOKE 單位。",
+      "effectEn": "Unit gains Benefit of Cover (-1 BS to attacker) until end of phase.",
+      "effectZh": "直到階段結束，獲得掩體 [Cover] 優勢（11版令攻擊方 BS 惡化 1 點）。",
+      "isCounterPlay": true
+    },
+    {
+      "id": "core-grenades",
+      "nameEn": "GRENADES / EXPLOSIVES",
+      "nameZh": "手榴彈 / 爆裂物",
+      "cp": 1,
+      "turn": "your",
+      "phases": ["shooting"],
+      "categoryEn": "Wargear",
+      "categoryZh": "裝備策略",
+      "whenEn": "Your Shooting phase.",
+      "whenZh": "你的射擊階段。",
+      "targetEn": "One GRENADES unit within 8\" of a visible enemy.",
+      "targetZh": "擁有 GRENADES 關鍵字且距可見敵軍 8\" 內的己方單位。",
+      "effectEn": "Roll 6D6; each 4+ inflicts 1 Mortal Wound.",
+      "effectZh": "擲 6 顆 D6，每個 4+ 對目標造成 1 點致命傷 [Mortal Wounds]。"
+    },
+    {
+      "id": "core-tank-shock",
+      "nameEn": "TANK SHOCK / CRUSHING IMPACT",
+      "nameZh": "坦克衝撞 / 猛烈衝擊",
+      "cp": 1,
+      "turn": "your",
+      "phases": ["charge"],
+      "categoryEn": "Strategic Ploy",
+      "categoryZh": "戰略詭計",
+      "whenEn": "Your Charge phase after a VEHICLE/MONSTER ends a Charge move.",
+      "whenZh": "你的衝鋒階段，載具或怪獸完成衝鋒 [Charge] 移動後。",
+      "targetEn": "That VEHICLE/MONSTER.",
+      "targetZh": "該己方載具或怪獸。",
+      "effectEn": "Roll D6 equal to Toughness; 5+ inflicts Mortal Wounds (max 6).",
+      "effectZh": "擲等同於韌性 T 顆數的 D6，每個 5+ 造成 1 點致命傷 [Mortal Wounds]（最多 6 點）。"
+    },
+    {
+      "id": "core-heroic-intervention",
+      "nameEn": "HEROIC INTERVENTION",
+      "nameZh": "英勇干預",
+      "cp": 1,
+      "turn": "opponent",
+      "phases": ["charge"],
+      "categoryEn": "Strategic Ploy",
+      "categoryZh": "戰略詭計",
+      "whenEn": "Opponent's Charge phase after an enemy finishes a Charge move.",
+      "whenZh": "對手衝鋒階段，敵方單位完成衝鋒移動後。",
+      "targetEn": "One unit within 6\" of that enemy.",
+      "targetZh": "6\" 內的己方單位。",
+      "effectEn": "Intervene / counter-charge (+1CP option for Into the Fray).",
+      "effectZh": "立即反衝鋒介入戰團（可加付 +1 CP 強化切入接戰）。",
+      "isCounterPlay": true
+    },
+    {
+      "id": "core-counter-offensive",
+      "nameEn": "COUNTER-OFFENSIVE",
+      "nameZh": "反擊攻勢",
+      "cp": 2,
+      "turn": "either",
+      "phases": ["fight"],
+      "categoryEn": "Strategic Ploy",
+      "categoryZh": "戰略詭計",
+      "whenEn": "Fight phase, right after an enemy unit has fought.",
+      "whenZh": "近戰階段，敵方單位剛完成搏鬥後。",
+      "targetEn": "One eligible unit that has not fought this phase.",
+      "targetZh": "一個尚未搏鬥的己方單位。",
+      "effectEn": "Your unit fights next immediately.",
+      "effectZh": "該單位立即插隊成為下一個進行近戰攻擊的單位。",
+      "isCounterPlay": true
+    },
+    {
+      "id": "core-insane-bravery",
+      "nameEn": "INSANE BRAVERY",
+      "nameZh": "無畏英勇",
+      "cp": 1,
+      "turn": "your",
+      "phases": ["command"],
+      "categoryEn": "Epic Deed",
+      "categoryZh": "史詩壯舉",
+      "whenEn": "Battle-shock step of your Command phase (once per battle).",
+      "whenZh": "你的指揮階段戰鬥震懾步驟（整場限用一次）。",
+      "targetEn": "One unit failing Battle-shock.",
+      "targetZh": "即將失敗戰鬥震懾 [Battle-shock] 的單位。",
+      "effectEn": "Automatically pass the Battle-shock test.",
+      "effectZh": "直接自動通過本次戰鬥震懾測試，避免喪失 OC 與 FTGG 觀測資格。"
+    },
+    {
+      "id": "core-epic-challenge",
+      "nameEn": "EPIC CHALLENGE",
+      "nameZh": "史詩決鬥",
+      "cp": 1,
+      "turn": "either",
+      "phases": ["fight"],
+      "categoryEn": "Epic Deed",
+      "categoryZh": "史詩壯舉",
+      "whenEn": "Fight phase when a CHARACTER unit is selected to fight.",
+      "whenZh": "近戰階段，己方角色被選中進行搏鬥時。",
+      "targetEn": "One CHARACTER model in that unit.",
+      "targetZh": "該單位內一名角色模型。",
+      "effectEn": "Melee weapons gain [PRECISION] until end of phase.",
+      "effectZh": "近戰武器獲得精準 [PRECISION]，可直接針對敵方附掛領袖 [Leader]。"
+    }
+  ]
+}

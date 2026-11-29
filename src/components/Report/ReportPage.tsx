@@ -1,0 +1,306 @@
+import React, { useState } from 'react';
+import { Download, History, Trash2, Trophy } from 'lucide-react';
+import { useAppStore } from '../../store/useAppStore.ts';
+import type { MatchReportRecord } from '../../types/schema.ts';
+
+function renderBattleReportPng(record: MatchReportRecord): void {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  // Dark Gothic Gold + T'au Cyan tactical poster background
+  ctx.fillStyle = '#0B0E14';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = '#D4AF37';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+
+  ctx.strokeStyle = '#38BDF8';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+  // Title Header
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = 'bold 24px monospace';
+  ctx.fillText("T'AU TACTICAL COMMAND // 11TH EDITION BATTLE REPORT", 80, 110);
+
+  ctx.fillStyle = '#F1F5F9';
+  ctx.font = '900 44px "Noto Sans TC", sans-serif';
+  ctx.fillText(record.rosterName, 80, 175);
+
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '24px "Noto Sans TC", sans-serif';
+  ctx.fillText(
+    `${record.missionPack} · ${new Date(record.finishedAt).toLocaleDateString('zh-TW')}`,
+    80,
+    220
+  );
+
+  // Score Hero Box
+  ctx.fillStyle = '#121722';
+  ctx.fillRect(80, 260, 920, 200);
+  ctx.strokeStyle = '#273145';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(80, 260, 920, 200);
+
+  ctx.fillStyle = '#D4AF37';
+  ctx.font = '900 92px monospace';
+  ctx.fillText(String(record.myTotalVp), 150, 390);
+
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '700 44px monospace';
+  ctx.fillText('VS', 505, 378);
+
+  ctx.fillStyle = '#F1F5F9';
+  ctx.font = '900 92px monospace';
+  ctx.fillText(String(record.oppTotalVp), 760, 390);
+
+  ctx.fillStyle = '#38BDF8';
+  ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
+  ctx.fillText(record.factionName, 150, 305);
+  ctx.fillStyle = '#F87171';
+  ctx.fillText(record.opponentFaction, 740, 305);
+
+  const badgeColor =
+    record.result === 'WIN' ? '#10B981' : record.result === 'LOSS' ? '#EF4444' : '#D4AF37';
+  ctx.fillStyle = badgeColor;
+  ctx.font = '900 28px monospace';
+  ctx.fillText(
+    record.result === 'WIN' ? 'VICTORY // 勝利' : record.result === 'LOSS' ? 'DEFEAT // 敗北' : 'DRAW // 平手',
+    420,
+    438
+  );
+
+  // Cumulative Score Curve Chart
+  ctx.fillStyle = '#D4AF37';
+  ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+  ctx.fillText('五回合累積得分曲線', 80, 520);
+
+  const chartX = 100;
+  const chartY = 550;
+  const chartW = 880;
+  const chartH = 260;
+  ctx.fillStyle = '#090C11';
+  ctx.fillRect(chartX, chartY, chartW, chartH);
+  ctx.strokeStyle = '#273145';
+  ctx.strokeRect(chartX, chartY, chartW, chartH);
+
+  let myAcc = 0;
+  let oppAcc = 0;
+  const myPts: { x: number; y: number }[] = [];
+  const oppPts: { x: number; y: number }[] = [];
+
+  record.roundScores.forEach((rs, idx) => {
+    myAcc += rs.myPrimary + rs.mySecondary;
+    oppAcc += rs.oppPrimary + rs.oppSecondary;
+    const x = chartX + 70 + idx * ((chartW - 140) / 4);
+    myPts.push({ x, y: chartY + chartH - Math.min(1, myAcc / 90) * (chartH - 40) - 20 });
+    oppPts.push({ x, y: chartY + chartH - Math.min(1, oppAcc / 90) * (chartH - 40) - 20 });
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '18px monospace';
+    ctx.fillText(`R${rs.round}`, x - 12, chartY + chartH + 26);
+  });
+
+  const drawLine = (pts: { x: number; y: number }[], color: string) => {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
+    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+    ctx.stroke();
+    for (const p of pts) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  drawLine(myPts, '#38BDF8');
+  drawLine(oppPts, '#F87171');
+
+  // Surviving units & Key Logs
+  ctx.fillStyle = '#F1F5F9';
+  ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+  ctx.fillText(
+    `倖存部隊：${record.survivingUnitCount} / ${record.totalUnitCount} 單位 · 態勢：${record.forceDisposition}`,
+    80,
+    890
+  );
+
+  ctx.fillStyle = '#D4AF37';
+  ctx.fillText('關鍵戰報紀錄', 80, 950);
+  ctx.fillStyle = '#CBD5E1';
+  ctx.font = '21px "Noto Sans TC", sans-serif';
+  record.keyLogs.slice(0, 8).forEach((line, idx) => {
+    ctx.fillText(`▸ ${line.slice(0, 44)}`, 90, 995 + idx * 36);
+  });
+
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = `tau-battle-report-${record.id}.png`;
+  a.click();
+}
+
+export const ReportPage: React.FC = () => {
+  const { matchHistory, deleteHistoryRecord, battle, archiveCurrentBattle } = useAppStore();
+  const [selectedId, setSelectedId] = useState<string>(matchHistory[0]?.id ?? '');
+  const activeRecord = matchHistory.find((r) => r.id === selectedId) ?? matchHistory[0];
+
+  return (
+    <div className="space-y-4">
+      <section className="tac-card tac-card-accent p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
+            BATTLE REPORT &amp; ARCHIVE // 繁體中文 PNG 戰報產生器
+          </div>
+          <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
+            <Trophy className="w-5 h-5 text-[var(--accent-gold)]" /> 歷史戰績庫與戰報輸出
+          </h2>
+        </div>
+        {battle && (
+          <button
+            type="button"
+            onClick={() => {
+              const rec = archiveCurrentBattle();
+              if (rec) setSelectedId(rec.id);
+            }}
+            className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs cursor-pointer"
+          >
+            將目前對戰封存為新戰報
+          </button>
+        )}
+      </section>
+
+      {matchHistory.length === 0 ? (
+        <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)]">
+          尚未封存任何戰報。完成對戰後在實戰 HUD 或計分板點擊「結算戰報」，即可在此一鍵生成繁體中文 PNG 圖片！
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          {/* Selected Report Detail + SVG Curve + Canvas PNG Export */}
+          {activeRecord && (
+            <div className="lg:col-span-7 tac-card p-4 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-main)] pb-3">
+                <div>
+                  <span
+                    className={`px-2 py-0.5 rounded text-xs font-mono-hud font-black ${
+                      activeRecord.result === 'WIN'
+                        ? 'bg-emerald-500/20 text-emerald-400'
+                        : activeRecord.result === 'LOSS'
+                          ? 'bg-red-500/20 text-red-400'
+                          : 'bg-amber-500/20 text-amber-400'
+                    }`}
+                  >
+                    {activeRecord.result}
+                  </span>
+                  <h3 className="text-lg font-black mt-1">{activeRecord.rosterName}</h3>
+                  <div className="text-xs text-[var(--text-muted)]">
+                    vs {activeRecord.opponentFaction} · {activeRecord.missionPack}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => renderBattleReportPng(activeRecord)}
+                  className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Download className="w-4 h-4" /> 下載繁中 PNG 戰報圖
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="tac-inset p-3">
+                  <div className="text-xs text-[var(--accent-cyan)]">我方總分</div>
+                  <div className="text-3xl font-black font-mono-hud text-[var(--accent-gold)]">
+                    {activeRecord.myTotalVp}
+                  </div>
+                </div>
+                <div className="tac-inset p-3">
+                  <div className="text-xs text-[var(--text-muted)]">倖存部隊</div>
+                  <div className="text-2xl font-black font-mono-hud">
+                    {activeRecord.survivingUnitCount}/{activeRecord.totalUnitCount}
+                  </div>
+                </div>
+                <div className="tac-inset p-3">
+                  <div className="text-xs text-red-400">對手總分</div>
+                  <div className="text-3xl font-black font-mono-hud">{activeRecord.oppTotalVp}</div>
+                </div>
+              </div>
+
+              {/* Round VP Breakdown Bars */}
+              <div className="space-y-1.5">
+                <div className="text-xs font-bold text-[var(--accent-cyan)]">逐回合得分走勢</div>
+                <div className="grid grid-cols-5 gap-2 text-center text-xs font-mono-hud">
+                  {activeRecord.roundScores.map((rs) => (
+                    <div key={rs.round} className="tac-inset p-2">
+                      <div className="text-xs text-[var(--text-muted)]">R{rs.round}</div>
+                      <div className="text-[var(--accent-gold)] font-black">
+                        +{rs.myPrimary + rs.mySecondary}
+                      </div>
+                      <div className="text-red-400">+{rs.oppPrimary + rs.oppSecondary}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Key Events */}
+              <div className="space-y-1">
+                <div className="text-xs font-bold text-[var(--accent-gold)]">關鍵事件摘要</div>
+                {activeRecord.keyLogs.map((l, i) => (
+                  <div key={i} className="text-xs text-[var(--text-muted)]">
+                    ▸ {l}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* History List */}
+          <div className="lg:col-span-5 tac-card p-4 space-y-2.5">
+            <div className="flex items-center gap-2 text-xs font-hud font-bold uppercase text-[var(--accent-cyan)]">
+              <History className="w-4 h-4" /> 本機歷史戰績 ({matchHistory.length})
+            </div>
+            <div className="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
+              {matchHistory.map((rec) => (
+                <div
+                  key={rec.id}
+                  onClick={() => setSelectedId(rec.id)}
+                  className={`tac-inset p-3 flex items-center justify-between gap-2 cursor-pointer transition ${
+                    activeRecord?.id === rec.id ? 'border-[var(--accent-gold)]' : ''
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="font-bold text-xs truncate">
+                      {rec.rosterName} vs {rec.opponentFaction}
+                    </div>
+                    <div className="text-xs text-[var(--text-muted)]">
+                      {new Date(rec.finishedAt).toLocaleDateString('zh-TW')} · {rec.result}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-mono-hud font-black text-sm text-[var(--accent-gold)]">
+                      {rec.myTotalVp}:{rec.oppTotalVp}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteHistoryRecord(rec.id);
+                      }}
+                      aria-label={`刪除戰報 ${rec.rosterName}`}
+                      className="touch-btn flex items-center justify-center rounded text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

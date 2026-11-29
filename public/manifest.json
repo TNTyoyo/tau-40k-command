@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "T'au Tactical Command — 戰鎚 40K 第11版新手戰場教練",
+  "short_name": "T'au 40K教練",
+  "description": "離線可用、手機優先的 Warhammer 40,000 第 11 版鈦帝國建軍與實戰引導教練 PWA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "orientation": "any",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
