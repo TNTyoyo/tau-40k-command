@@ -25,7 +25,7 @@ import type {
 
 export type ThemeMode = 'dark' | 'parchment';
 export type FontSizeMode = 'normal' | 'large' | 'xlarge';
-export type AppNavTab = 'tutorial' | 'builder' | 'battle' | 'score' | 'glossary' | 'tools' | 'report';
+export type AppNavTab = 'tutorial' | 'builder' | 'battle' | 'meta' | 'score' | 'glossary' | 'tools' | 'report';
 
 export interface CalcWeaponSeed {
   weapon: WeaponProfile;

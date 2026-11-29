@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import {
+  BarChart3,
   BookOpen,
   ClipboardList,
   GraduationCap,
@@ -13,6 +14,7 @@ import {
 import { BattleHudPage } from './components/BattleHUD/BattleHudPage.tsx';
 import { BuilderPage } from './components/Builder/BuilderPage.tsx';
 import { GlossaryPage } from './components/Glossary/GlossaryPage.tsx';
+import { MetaPage } from './components/Meta/MetaPage.tsx';
 import { ReportPage } from './components/Report/ReportPage.tsx';
 import { ScoreboardPage } from './components/Scoreboard/ScoreboardPage.tsx';
 import { ToolsPage } from './components/Tools/ToolsPage.tsx';
@@ -30,6 +32,7 @@ const DESKTOP_NAV: {
   { id: 'tutorial', label: '新手教學', icon: GraduationCap },
   { id: 'builder', label: '軍表建構', icon: Shield },
   { id: 'battle', label: '實戰 HUD', icon: Swords },
+  { id: 'meta', label: '勝率/軍表', icon: BarChart3 },
   { id: 'score', label: '計分矩陣', icon: ClipboardList },
   { id: 'glossary', label: '規則詞典', icon: BookOpen },
   { id: 'tools', label: '工具箱', icon: Wrench },
@@ -43,7 +46,7 @@ const MOBILE_BOTTOM_NAV: {
   { id: 'tutorial', label: '教學', icon: GraduationCap },
   { id: 'builder', label: '建軍', icon: Shield },
   { id: 'battle', label: '實戰', icon: Swords },
-  { id: 'score', label: '計分', icon: ClipboardList },
+  { id: 'meta', label: '環境', icon: BarChart3 },
   { id: 'tools', label: '工具', icon: Wrench },
 ];
 
@@ -124,6 +127,20 @@ export function App() {
 
           {/* Controls: Mobile Glossary/Report + Font Size + Dual Theme */}
           <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab('score')}
+              aria-label="開啟計分矩陣"
+              className={`lg:hidden touch-btn px-2 rounded border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
+                activeTab === 'score'
+                  ? 'border-[var(--accent-gold)] text-[var(--accent-gold)]'
+                  : 'border-[var(--border-main)] text-[var(--text-muted)]'
+              }`}
+            >
+              <ClipboardList className="w-4 h-4" />
+              <span className="hidden sm:inline">計分</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setActiveTab('glossary')}
@@ -234,6 +251,7 @@ export function App() {
         {activeTab === 'tutorial' && <TutorialPage />}
         {activeTab === 'builder' && <BuilderPage />}
         {activeTab === 'battle' && <BattleHudPage />}
+        {activeTab === 'meta' && <MetaPage />}
         {activeTab === 'score' && <ScoreboardPage />}
         {activeTab === 'glossary' && <GlossaryPage />}
         {activeTab === 'tools' && <ToolsPage />}
