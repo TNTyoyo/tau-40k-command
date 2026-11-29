@@ -97,6 +97,13 @@ export function createBattleFromRoster(
         message: `建立對戰：${roster.name} vs ${opponentFaction}（${missionPack}）`,
       },
     ],
+    analytics: {
+      roundsPlayed: 1,
+      cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      observerCasualties: [],
+      finalMyCp: 0,
+    },
     startedAt: new Date().toISOString(),
   };
 }

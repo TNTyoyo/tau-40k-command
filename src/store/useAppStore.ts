@@ -7,6 +7,7 @@ import {
   createBattleFromRoster,
 } from '../core/battle-engine.ts';
 import { createDefaultRosterUnit } from '../core/builder-engine.ts';
+import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
 import { getFactionById } from '../core/faction-registry.ts';
 import type {
   ActiveBattleState,
@@ -225,6 +226,7 @@ interface AppStoreState {
   drawRandomSecondary: (deck: string[]) => void;
   discardSecondaryForCp: (secName: string) => void;
   archiveCurrentBattle: () => MatchReportRecord | null;
+  addSampleReport: () => MatchReportRecord;
   deleteHistoryRecord: (id: string) => void;
 }
 
@@ -411,9 +413,26 @@ export const useAppStore = create<AppStoreState>()(
             return { ...b, oppCp: Math.max(0, b.oppCp + delta) };
           }
           const nextCp = Math.max(0, b.myCp + delta);
+          const curAnalytics = b.analytics ?? {
+            roundsPlayed: b.round,
+            cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            observerCasualties: [],
+            finalMyCp: nextCp,
+          };
+          const spentInc = delta < 0 ? Math.abs(delta) : 0;
           return {
             ...b,
             myCp: nextCp,
+            analytics: {
+              ...curAnalytics,
+              roundsPlayed: Math.max(curAnalytics.roundsPlayed, b.round),
+              cpSpentByRound: {
+                ...curAnalytics.cpSpentByRound,
+                [b.round]: (curAnalytics.cpSpentByRound[b.round] ?? 0) + spentInc,
+              },
+              finalMyCp: nextCp,
+            },
             cpLedger: [
               {
                 id: `cp-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
@@ -451,10 +470,26 @@ export const useAppStore = create<AppStoreState>()(
             ? cur.liveUnits.find((u) => u.instanceId === targetInstanceId)
             : undefined;
           const reason = `發動「${strat.nameZh ?? strat.nameEn}」${targetUnit ? ` → ${targetUnit.nameZh}` : ''}`;
+          const curAnalytics = cur.analytics ?? {
+            roundsPlayed: cur.round,
+            cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            observerCasualties: [],
+            finalMyCp: nextCp,
+          };
 
           return {
             ...cur,
             myCp: nextCp,
+            analytics: {
+              ...curAnalytics,
+              roundsPlayed: Math.max(curAnalytics.roundsPlayed, cur.round),
+              cpSpentByRound: {
+                ...curAnalytics.cpSpentByRound,
+                [cur.round]: (curAnalytics.cpSpentByRound[cur.round] ?? 0) + strat.cp,
+              },
+              finalMyCp: nextCp,
+            },
             liveUnits: cur.liveUnits.map((u) =>
               u.instanceId === targetInstanceId ? { ...u, stratagemLockedThisPhase: true } : u
             ),
@@ -487,10 +522,66 @@ export const useAppStore = create<AppStoreState>()(
       },
 
       adjustUnitWounds: (instanceId, delta) =>
-        get().updateBattleWithUndo((b) => ({
-          ...b,
-          liveUnits: b.liveUnits.map((u) => (u.instanceId === instanceId ? applyWoundDelta(u, delta) : u)),
-        })),
+        get().updateBattleWithUndo((b) => {
+          const prevUnit = b.liveUnits.find((u) => u.instanceId === instanceId);
+          const nextUnits = b.liveUnits.map((u) =>
+            u.instanceId === instanceId ? applyWoundDelta(u, delta) : u
+          );
+          const nextUnit = nextUnits.find((u) => u.instanceId === instanceId);
+          const justDestroyed =
+            prevUnit &&
+            nextUnit &&
+            prevUnit.deploymentStatus !== 'destroyed' &&
+            nextUnit.deploymentStatus === 'destroyed';
+
+          if (!justDestroyed || !nextUnit) {
+            return { ...b, liveUnits: nextUnits };
+          }
+
+          const isKeyObserver =
+            OBSERVER_KEY_UNIT_IDS.has(nextUnit.unitId) ||
+            b.ftgg.spottedTargets.some((s) => s.observerInstanceId === nextUnit.instanceId);
+
+          const curAnalytics = b.analytics ?? {
+            roundsPlayed: b.round,
+            cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            observerCasualties: [],
+            finalMyCp: b.myCp,
+          };
+
+          const nextCasualties = isKeyObserver
+            ? [
+                ...curAnalytics.observerCasualties,
+                {
+                  unitId: nextUnit.unitId,
+                  nameZh: nextUnit.nameZh,
+                  roundDestroyed: b.round,
+                },
+              ]
+            : curAnalytics.observerCasualties;
+
+          return {
+            ...b,
+            liveUnits: nextUnits,
+            analytics: {
+              ...curAnalytics,
+              roundsPlayed: Math.max(curAnalytics.roundsPlayed, b.round),
+              observerCasualties: nextCasualties,
+            },
+            logs: [
+              {
+                id: `log-ko-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                turn: b.activeTurn,
+                phase: b.phase,
+                message: `${isKeyObserver ? '觀測單位' : '部隊'}「${nextUnit.nameZh}」於第 ${b.round} 回合被消滅`,
+              },
+              ...b.logs.slice(0, 49),
+            ],
+          };
+        }),
 
       updateLiveUnit: (instanceId, patch) =>
         get().updateBattleWithUndo((b) => ({
@@ -536,8 +627,23 @@ export const useAppStore = create<AppStoreState>()(
           ]
             .filter(Boolean)
             .join(' ');
+          const curAnalytics = b.analytics ?? {
+            roundsPlayed: b.round,
+            cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+            observerCasualties: [],
+            finalMyCp: b.myCp,
+          };
           return {
             ...b,
+            analytics: {
+              ...curAnalytics,
+              roundsPlayed: Math.max(curAnalytics.roundsPlayed, b.round),
+              ftggSpotsByRound: {
+                ...curAnalytics.ftggSpotsByRound,
+                [b.round]: (curAnalytics.ftggSpotsByRound[b.round] ?? 0) + 1,
+              },
+            },
             ftgg: {
               ...b.ftgg,
               spottedTargets: [...b.ftgg.spottedTargets, spot],
@@ -635,10 +741,18 @@ export const useAppStore = create<AppStoreState>()(
         if (!b) return null;
         const totals = calculateScoreTotals(b);
         const faction = getFactionById(b.factionId);
+        const analytics = b.analytics
+          ? {
+              ...structuredClone(b.analytics),
+              roundsPlayed: Math.max(b.analytics.roundsPlayed, b.round),
+              finalMyCp: b.myCp,
+            }
+          : undefined;
         const record: MatchReportRecord = {
           id: `rep-${Date.now()}`,
           finishedAt: new Date().toISOString(),
           rosterName: b.rosterName,
+          factionId: b.factionId,
           factionName: faction.nameZh ?? faction.nameEn,
           opponentFaction: b.opponentFaction,
           missionPack: b.missionPack,
@@ -649,13 +763,22 @@ export const useAppStore = create<AppStoreState>()(
           roundScores: structuredClone(b.roundScores),
           survivingUnitCount: b.liveUnits.filter((u) => u.deploymentStatus !== 'destroyed').length,
           totalUnitCount: b.liveUnits.length,
-          keyLogs: b.logs.slice(0, 8).map((l) => `[R${l.round}] ${l.message}`),
+          keyLogs: b.logs.slice(0, 12).map((l) => `[R${l.round}] ${l.message}`),
+          analytics,
         };
         set((s) => ({
           matchHistory: [record, ...s.matchHistory].slice(0, 30),
           activeTab: 'report',
         }));
         return record;
+      },
+
+      addSampleReport: () => {
+        const sample = createSampleDebriefReport();
+        set((s) => ({
+          matchHistory: [sample, ...s.matchHistory].slice(0, 30),
+        }));
+        return sample;
       },
 
       deleteHistoryRecord: (id) =>

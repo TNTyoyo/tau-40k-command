@@ -1,5 +1,16 @@
-import React, { useState } from 'react';
-import { Download, History, Trash2, Trophy } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ClipboardCheck,
+  Download,
+  History,
+  Lightbulb,
+  Sparkles,
+  Trash2,
+  Trophy,
+} from 'lucide-react';
+import { generatePostMatchDebrief } from '../../core/debrief-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { MatchReportRecord } from '../../types/schema.ts';
 
@@ -145,42 +156,72 @@ function renderBattleReportPng(record: MatchReportRecord): void {
 }
 
 export const ReportPage: React.FC = () => {
-  const { matchHistory, deleteHistoryRecord, battle, archiveCurrentBattle } = useAppStore();
+  const { matchHistory, deleteHistoryRecord, battle, archiveCurrentBattle, addSampleReport } =
+    useAppStore();
   const [selectedId, setSelectedId] = useState<string>(matchHistory[0]?.id ?? '');
   const activeRecord = matchHistory.find((r) => r.id === selectedId) ?? matchHistory[0];
+
+  const debriefAdvice = useMemo(
+    () => (activeRecord ? generatePostMatchDebrief(activeRecord) : []),
+    [activeRecord]
+  );
 
   return (
     <div className="space-y-4">
       <section className="tac-card tac-card-accent p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-            BATTLE REPORT &amp; ARCHIVE // 繁體中文 PNG 戰報產生器
+            BATTLE REPORT &amp; POST-MATCH DEBRIEF // 戰後復盤與繁中 PNG 戰報
           </div>
           <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-[var(--accent-gold)]" /> 歷史戰績庫與戰報輸出
+            <Trophy className="w-5 h-5 text-[var(--accent-gold)]" /> 歷史戰績庫與戰後復盤建議
           </h2>
         </div>
-        {battle && (
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => {
-              const rec = archiveCurrentBattle();
-              if (rec) setSelectedId(rec.id);
+              const sample = addSampleReport();
+              setSelectedId(sample.id);
             }}
-            className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs cursor-pointer"
+            className="touch-btn px-3 py-2 rounded border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
-            將目前對戰封存為新戰報
+            <Sparkles className="w-3.5 h-3.5" /> 載入示範戰報體驗復盤
           </button>
-        )}
+          {battle && (
+            <button
+              type="button"
+              onClick={() => {
+                const rec = archiveCurrentBattle();
+                if (rec) setSelectedId(rec.id);
+              }}
+              className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs cursor-pointer"
+            >
+              將目前對戰封存為新戰報
+            </button>
+          )}
+        </div>
       </section>
 
       {matchHistory.length === 0 ? (
-        <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)]">
-          尚未封存任何戰報。完成對戰後在實戰 HUD 或計分板點擊「結算戰報」，即可在此一鍵生成繁體中文 PNG 圖片！
+        <div className="tac-card p-8 text-center space-y-3 text-sm text-[var(--text-muted)]">
+          <div>
+            尚未封存任何戰報。完成對戰後在實戰 HUD 或計分板點擊「結算戰報」，即可自動分析戰後復盤建議並輸出繁體中文 PNG 戰報圖！
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              const sample = addSampleReport();
+              setSelectedId(sample.id);
+            }}
+            className="touch-btn px-4 py-2 rounded bg-[var(--accent-cyan)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4" /> 先載入一份 4 回合示範戰報看看復盤效果
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* Selected Report Detail + SVG Curve + Canvas PNG Export */}
+          {/* Selected Report Detail + Post-Match Debrief + Canvas PNG Export */}
           {activeRecord && (
             <div className="lg:col-span-7 tac-card p-4 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-main)] pb-3">
@@ -226,6 +267,58 @@ export const ReportPage: React.FC = () => {
                 <div className="tac-inset p-3">
                   <div className="text-xs text-red-400">對手總分</div>
                   <div className="text-3xl font-black font-mono-hud">{activeRecord.oppTotalVp}</div>
+                </div>
+              </div>
+
+              {/* P4 Automatic Post-Match Debrief Panel */}
+              <div className="rounded-lg border border-[var(--accent-cyan)]/50 bg-[var(--bg-inset)] p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-sm font-black text-[var(--accent-cyan)]">
+                    <ClipboardCheck className="w-4 h-4 shrink-0" />
+                    <span>戰後自動復盤建議（依本場紀錄分析）</span>
+                  </div>
+                  <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
+                    {debriefAdvice.length} 項診斷
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  {debriefAdvice.map((item) => {
+                    const isWarn = item.severity === 'warning';
+                    const isTip = item.severity === 'tip';
+                    return (
+                      <div
+                        key={item.id}
+                        className={`rounded-lg border p-2.5 space-y-1 text-xs ${
+                          isWarn
+                            ? 'border-amber-400/60 bg-amber-500/10'
+                            : isTip
+                              ? 'border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)]'
+                              : 'border-emerald-500/50 bg-emerald-500/10'
+                        }`}
+                      >
+                        <div
+                          className={`font-black flex items-center gap-1.5 ${
+                            isWarn
+                              ? 'text-amber-300'
+                              : isTip
+                                ? 'text-[var(--accent-cyan)]'
+                                : 'text-emerald-300'
+                          }`}
+                        >
+                          {isWarn ? (
+                            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                          ) : isTip ? (
+                            <Lightbulb className="w-3.5 h-3.5 shrink-0" />
+                          ) : (
+                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          )}
+                          <span>{item.titleZh}</span>
+                        </div>
+                        <p className="text-[var(--text-main)] leading-relaxed">{item.detailZh}</p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 

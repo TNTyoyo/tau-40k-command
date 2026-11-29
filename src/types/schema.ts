@@ -357,6 +357,20 @@ export interface BattleLogEntry {
   message: string;
 }
 
+export interface ObserverCasualtyRecord {
+  unitId: string;
+  nameZh: string;
+  roundDestroyed: number;
+}
+
+export interface BattleAnalytics {
+  roundsPlayed: number;
+  cpSpentByRound: Record<number, number>;
+  ftggSpotsByRound: Record<number, number>;
+  observerCasualties: ObserverCasualtyRecord[];
+  finalMyCp: number;
+}
+
 export interface ActiveBattleState {
   id: string;
   rosterId: string;
@@ -382,6 +396,7 @@ export interface ActiveBattleState {
   ftgg: FtggState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
+  analytics?: BattleAnalytics;
   startedAt: string;
 }
 
@@ -389,6 +404,7 @@ export interface MatchReportRecord {
   id: string;
   finishedAt: string;
   rosterName: string;
+  factionId?: string;
   factionName: string;
   opponentFaction: string;
   missionPack: string;
@@ -400,6 +416,7 @@ export interface MatchReportRecord {
   survivingUnitCount: number;
   totalUnitCount: number;
   keyLogs: string[];
+  analytics?: BattleAnalytics;
 }
 
 export interface CoreRulesData {
