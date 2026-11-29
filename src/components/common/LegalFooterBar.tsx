@@ -80,10 +80,8 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-main)] text-[11px] font-mono-hud text-[var(--text-muted)]">
-          <span>
-            版本 {rulesetVersion} · 更新 {dataUpdatedAt}
-          </span>
-          <span>待核對：探路者 10 人（85/90 分）· 觀測後射擊</span>
+          <span>資料版本：{rulesetVersion}</span>
+          <span>最後更新：{dataUpdatedAt}</span>
         </div>
       </div>
     </footer>

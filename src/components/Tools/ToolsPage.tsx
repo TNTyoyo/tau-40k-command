@@ -57,9 +57,16 @@ export const ToolsPage: React.FC = () => {
   const [obsMarkerlight, setObsMarkerlight] = useState(calcSeed?.observerHasMarkerlight ?? true);
   const [moved3, setMoved3] = useState(false);
 
+  const weaponHasHeavy = useMemo(
+    () => selectedWeapon.keywords.some((k) => k.toUpperCase().startsWith('HEAVY')),
+    [selectedWeapon]
+  );
+
   useEffect(() => {
     if (calcSeed) {
       setSelectedWeapon(calcSeed.weapon);
+      const hasHeavy = calcSeed.weapon.keywords.some((k) => k.toUpperCase().startsWith('HEAVY'));
+      if (!hasHeavy) setMoved3(false);
       if (typeof calcSeed.isGuided === 'boolean') setIsGuided(calcSeed.isGuided);
       if (typeof calcSeed.observerHasMarkerlight === 'boolean') {
         setObsMarkerlight(calcSeed.observerHasMarkerlight);
@@ -67,6 +74,12 @@ export const ToolsPage: React.FC = () => {
       setSubTab('threshold');
     }
   }, [calcSeed]);
+
+  useEffect(() => {
+    if (!weaponHasHeavy && moved3) {
+      setMoved3(false);
+    }
+  }, [weaponHasHeavy, moved3]);
 
   const calcResult = useMemo(
     () =>
@@ -82,11 +95,11 @@ export const ToolsPage: React.FC = () => {
         isGuided,
         observerHasMarkerlight: obsMarkerlight,
         withinHalfRange: false,
-        moved3OrLess: moved3,
+        moved3OrLess: weaponHasHeavy && moved3,
         rerollHits: 'none',
         rerollWounds: 'none',
       }),
-    [selectedWeapon, targetT, targetSv, targetInvuln, hasCover, isGuided, obsMarkerlight, moved3]
+    [selectedWeapon, targetT, targetSv, targetInvuln, hasCover, isGuided, obsMarkerlight, weaponHasHeavy, moved3]
   );
 
   // Multi-D6 Roller
@@ -112,10 +125,21 @@ export const ToolsPage: React.FC = () => {
     setInitRoll({ me, opp, rerolls });
   };
 
-  // 2-Player Chess Clock (default 90 min each)
+  // 2-Player Chess Clock (supports 60 / 75 / 90 min presets + custom minutes)
+  const [clockMinutes, setClockMinutes] = useState(90);
+  const [customMinutesInput, setCustomMinutesInput] = useState('90');
   const [clockMySec, setClockMySec] = useState(90 * 60);
   const [clockOppSec, setClockOppSec] = useState(90 * 60);
   const [activeClock, setActiveClock] = useState<'none' | 'mine' | 'opp'>('none');
+
+  const applyClockMinutes = (mins: number) => {
+    const clamped = Math.min(240, Math.max(1, Math.round(mins)));
+    setActiveClock('none');
+    setClockMinutes(clamped);
+    setCustomMinutesInput(String(clamped));
+    setClockMySec(clamped * 60);
+    setClockOppSec(clamped * 60);
+  };
 
   useEffect(() => {
     if (activeClock === 'none') return;
@@ -338,20 +362,29 @@ export const ToolsPage: React.FC = () => {
           <div className="grid grid-cols-2 gap-2 text-xs">
             {(
               [
-                [isGuided, () => setIsGuided((v) => !v), 'FTGG 引導', 'BS 改善 1'],
-                [obsMarkerlight, () => setObsMarkerlight((v) => !v), '標記光', '無視掩體'],
-                [hasCover, () => setHasCover((v) => !v), '敵方有掩體', '11版 -1 BS'],
-                [moved3, () => setMoved3((v) => !v), '移動 ≤ 3"', '重型 +1 命中'],
+                [isGuided, () => setIsGuided((v) => !v), 'FTGG 引導', 'BS 改善 1', false],
+                [obsMarkerlight, () => setObsMarkerlight((v) => !v), '標記光', '無視掩體', false],
+                [hasCover, () => setHasCover((v) => !v), '敵方有掩體', '11版 -1 BS', false],
+                [
+                  weaponHasHeavy && moved3,
+                  () => weaponHasHeavy && setMoved3((v) => !v),
+                  '移動 ≤ 3"',
+                  weaponHasHeavy ? '重型 +1 命中' : '此武器無 [重型]',
+                  !weaponHasHeavy,
+                ],
               ] as const
-            ).map(([active, toggle, title, sub]) => (
+            ).map(([active, toggle, title, sub, isDisabled]) => (
               <button
                 key={title}
                 type="button"
+                disabled={isDisabled}
                 onClick={toggle}
-                className={`text-left px-3 py-2.5 rounded-xl border transition cursor-pointer ${
-                  active
-                    ? 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                    : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                className={`text-left px-3 py-2.5 rounded-xl border transition ${
+                  isDisabled
+                    ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-45 cursor-not-allowed'
+                    : active
+                      ? 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] cursor-pointer'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] cursor-pointer'
                 }`}
               >
                 <div className="font-bold">{title}</div>
@@ -500,10 +533,12 @@ export const ToolsPage: React.FC = () => {
       {/* TAB 3: 2-Player Tournament Chess Clock */}
       {subTab === 'clock' && (
         <section className="tac-card p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-black text-[var(--text-main)]">雙人比賽棋鐘</h2>
-              <p className="text-xs text-[var(--text-muted)]">預設每人 90 分鐘，點擊任一側立即換手計時</p>
+              <p className="text-xs text-[var(--text-muted)]">
+                目前設定每人 {clockMinutes} 分鐘，點擊任一側立即換手計時
+              </p>
             </div>
             <div className="flex gap-1.5">
               <button
@@ -516,17 +551,65 @@ export const ToolsPage: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setActiveClock('none');
-                  setClockMySec(90 * 60);
-                  setClockOppSec(90 * 60);
-                }}
-                aria-label="重設棋鐘為 90 分鐘"
+                onClick={() => applyClockMinutes(clockMinutes)}
+                aria-label={`重設棋鐘為 ${clockMinutes} 分鐘`}
                 className="touch-btn px-3 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] inline-flex items-center gap-1 text-xs font-bold cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" /> 重設
               </button>
             </div>
+          </div>
+
+          {/* Time Presets (60 / 75 / 90 min) + Custom Minutes Input */}
+          <div className="tac-inset p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-bold text-[var(--text-muted)] mr-1">賽制時間</span>
+              {[60, 75, 90].map((mins) => (
+                <button
+                  key={mins}
+                  type="button"
+                  onClick={() => applyClockMinutes(mins)}
+                  className={`px-2.5 py-1.5 rounded-lg border font-mono-hud font-bold transition cursor-pointer ${
+                    clockMinutes === mins
+                      ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                      : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                  }`}
+                >
+                  {mins} 分
+                </button>
+              ))}
+            </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const parsed = Number(customMinutesInput);
+                if (Number.isFinite(parsed) && parsed >= 1) {
+                  applyClockMinutes(parsed);
+                }
+              }}
+              className="flex items-center gap-1.5"
+            >
+              <label htmlFor="chess-clock-custom-min" className="text-[var(--text-muted)] font-bold">
+                自訂
+              </label>
+              <input
+                id="chess-clock-custom-min"
+                type="number"
+                min={1}
+                max={240}
+                value={customMinutesInput}
+                onChange={(e) => setCustomMinutesInput(e.target.value)}
+                aria-label="自訂棋鐘分鐘數"
+                className="tac-input w-16 px-2 py-1.5 text-center font-mono-hud font-bold"
+              />
+              <span className="text-[var(--text-muted)]">分</span>
+              <button
+                type="submit"
+                className="px-2.5 py-1.5 rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold cursor-pointer"
+              >
+                套用
+              </button>
+            </form>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

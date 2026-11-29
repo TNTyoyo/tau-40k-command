@@ -35,10 +35,10 @@ export const FtggWidget: React.FC = () => {
 
   // Strictly manual selection — never auto-select an observer
   const [selectedObserverId, setSelectedObserverId] = useState<string>('');
-  const [enemyName, setEnemyName] = useState<string>('');
+  const [activePresetId, setActivePresetId] = useState<string>(FTGG_TARGET_PRESETS[0].id);
+  const [enemyName, setEnemyName] = useState<string>(FTGG_TARGET_PRESETS[0].defaultName);
   const [targetVisible, setTargetVisible] = useState<boolean>(true);
   const [targetProfile, setTargetProfile] = useState<SpottedTargetProfile>(DEFAULT_TARGET_PROFILE);
-  const [activePresetId, setActivePresetId] = useState<string>(FTGG_TARGET_PRESETS[0].id);
   const [activeSpotId, setActiveSpotId] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -81,22 +81,27 @@ export const FtggWidget: React.FC = () => {
     if (!preset) return;
     setActivePresetId(preset.id);
     setTargetProfile({ ...preset.profile });
-    if (!enemyName.trim()) {
-      setEnemyName(preset.defaultName);
-    }
+    setEnemyName(preset.defaultName);
     setErrorMsg(null);
   };
 
   const handleConfirmSpot = (e: React.FormEvent) => {
     e.preventDefault();
-    const check = validateSpottedTargetInput(battle, selectedCandidate, enemyName, targetVisible);
+    const activePreset = FTGG_TARGET_PRESETS.find((p) => p.id === activePresetId);
+    const resolvedEnemyName = enemyName.trim() || activePreset?.defaultName || '';
+    const check = validateSpottedTargetInput(
+      battle,
+      selectedCandidate,
+      resolvedEnemyName,
+      targetVisible
+    );
     if (!check.ok) {
       setErrorMsg(check.error);
       return;
     }
     if (!selectedCandidate) return;
 
-    addFtggSpot(selectedCandidate.unit.instanceId, enemyName.trim(), selectedCandidate.hasMarkerlight, {
+    addFtggSpot(selectedCandidate.unit.instanceId, resolvedEnemyName, selectedCandidate.hasMarkerlight, {
       grantsRerollOnes: selectedCandidate.isStealthForwardObserver,
       isPathfinderSelfUpload: selectedCandidate.isPathfinderTargetUploaded,
       targetVisible,
@@ -120,7 +125,7 @@ export const FtggWidget: React.FC = () => {
           <div className="flex items-center gap-2">
             <Crosshair className="w-5 h-5 text-[var(--accent-cyan)] shrink-0" />
             <h3 className="font-hud text-sm sm:text-base font-black tracking-wide text-[var(--accent-cyan)]">
-              鈦帝國射擊精靈 // 為了更偉大的福祉（第 {battle.round} 回合）
+              鈦帝國射擊精靈 // 為了上上善道（第 {battle.round} 回合）
             </h3>
           </div>
           <ProvenanceBadge
@@ -481,7 +486,7 @@ export const FtggWidget: React.FC = () => {
 
                 {guidedComparisons.length === 0 ? (
                   <div className="tac-inset p-3 text-xs text-[var(--text-muted)]">
-                    場上目前沒有具遠程武器與「為了更偉大的福祉」規則的可引導友軍單位。
+                    場上目前沒有具遠程武器與「為了上上善道」規則的可引導友軍單位。
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2">

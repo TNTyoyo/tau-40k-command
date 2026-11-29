@@ -271,9 +271,9 @@ export const ReportPage: React.FC = () => {
               </div>
 
               {/* P4 Automatic Post-Match Debrief Panel */}
-              <div className="rounded-lg border border-[var(--accent-cyan)]/50 bg-[var(--bg-inset)] p-3.5 space-y-2.5">
+              <div className="rounded-xl border border-[var(--status-info-border)] bg-[var(--bg-inset)] p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-sm font-black text-[var(--accent-cyan)]">
+                  <div className="flex items-center gap-1.5 text-sm font-black text-[var(--status-info-text)]">
                     <ClipboardCheck className="w-4 h-4 shrink-0" />
                     <span>戰後自動復盤建議（依本場紀錄分析）</span>
                   </div>
@@ -289,21 +289,21 @@ export const ReportPage: React.FC = () => {
                     return (
                       <div
                         key={item.id}
-                        className={`rounded-lg border p-2.5 space-y-1 text-xs ${
+                        className={`rounded-xl border p-3 space-y-1 text-xs ${
                           isWarn
-                            ? 'border-amber-400/60 bg-amber-500/10'
+                            ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)]'
                             : isTip
-                              ? 'border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)]'
-                              : 'border-emerald-500/50 bg-emerald-500/10'
+                              ? 'border-[var(--status-info-border)] bg-[var(--status-info-bg)]'
+                              : 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)]'
                         }`}
                       >
                         <div
                           className={`font-black flex items-center gap-1.5 ${
                             isWarn
-                              ? 'text-amber-300'
+                              ? 'text-[var(--status-warn-text)]'
                               : isTip
-                                ? 'text-[var(--accent-cyan)]'
-                                : 'text-emerald-300'
+                                ? 'text-[var(--status-info-text)]'
+                                : 'text-[var(--status-ok-text)]'
                           }`}
                         >
                           {isWarn ? (

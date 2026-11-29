@@ -7,7 +7,7 @@
     "exactRule": "位於輕型或密集地形內且本回合與上回合皆未遠程射擊的步兵／野獸／蟲群單位進入隱藏 (Hidden) 狀態，僅於 15\" 偵測距離內可見（中間隔著密集地形臥倒時為 12\"）。",
     "is11eChanged": true,
     "changeNote11e": "11版全新核心潛行機制！開局與射擊階段務必確認哪些單位仍維持隱藏。",
-    "tauTip": "隱形戰鬥服與探路者小隊搭配「先攻搶佔核心隊」甚至可以『射擊不破隱』，安全白嫖 FTGG 觀測！"
+    "tauTip": "隱形戰鬥服與探路者小隊搭配「先進偵察核心隊 (Advanced Acquisition Cadre)」甚至可以『射擊不破隱』，安全白嫖 FTGG 觀測！"
   },
   {
     "id": "cover",
@@ -461,10 +461,10 @@
     "id": "battlesuit",
     "terms": ["戰鬥服", "BATTLESUIT"],
     "category": "tau",
-    "plainZh": "鈦帝國招牌機甲關鍵字！可觸發報復特遣隊、實驗原型與各式戰鬥服專屬計謀。",
-    "exactRule": "具 [戰鬥服] 關鍵字的鈦帝國單位可受「報復特遣隊」、「火炬星戰術」等戰鬥服專屬分遣隊規則與計謀增益。",
+    "plainZh": "鈦帝國招牌機甲關鍵字！可觸發報復核心隊 (Retaliation Cadre)、實驗原型核心隊 (Experimental Prototype Cadre) 與各式戰鬥服專屬計謀。",
+    "exactRule": "具 [戰鬥服] 關鍵字的鈦帝國單位可受「報復核心隊 (Retaliation Cadre)」、「實驗原型核心隊 (Experimental Prototype Cadre)」等戰鬥服專屬分遣隊規則與計謀增益。",
     "is11eChanged": false,
-    "tauTip": "注意：報復特遣隊與實驗原型皆帶有 [戰鬥服] 互斥標籤，同一軍表不可同時選取這兩個分遣隊！"
+    "tauTip": "注意：報復核心隊 (Retaliation Cadre) 與實驗原型核心隊 (Experimental Prototype Cadre) 皆帶有 [戰鬥服] 互斥標籤，同一軍表不可同時選取這兩個分遣隊！"
   },
   {
     "id": "commander",
@@ -494,8 +494,8 @@
     "id": "auxiliary",
     "terms": ["盟軍", "AUXILIARY"],
     "category": "tau",
-    "plainZh": "克魯特與胡蜂等外星附屬兵種：沒有「為了更偉大的福祉」，但能觸發盟軍特遣隊聯動！",
-    "exactRule": "具 [盟軍] 關鍵字的單位通常不具備 FTGG 觀測／引導資格，但在「盟軍特遣隊」與「克魯特狩獵群」中可提供強力光環與控場效果。",
+    "plainZh": "克魯特與胡蜂等外星附屬兵種：沒有「為了上上善道」，但能觸發盟軍核心隊 (Auxiliary Cadre) 聯動！",
+    "exactRule": "具 [盟軍] 關鍵字的單位通常不具備 FTGG 觀測／引導資格，但在「盟軍核心隊 (Auxiliary Cadre)」與「克魯特狩獵群 (Kroot Hunting Pack)」中可提供強力光環與控場效果。",
     "is11eChanged": false
   },
   {
@@ -503,7 +503,7 @@
     "terms": ["克魯特", "KROOT"],
     "category": "tau",
     "plainZh": "擅長前推卡位、斥候佔點與近戰纏鬥的鈦帝國盟友種族。",
-    "exactRule": "具 [克魯特] 關鍵字的單位可受克魯特狩獵群分遣隊規則、塑形者領袖與克魯特專屬計謀加成。",
+    "exactRule": "具 [克魯特] 關鍵字的單位可受克魯特狩獵群 (Kroot Hunting Pack) 分遣隊規則、塑形者領袖與克魯特專屬計謀加成。",
     "is11eChanged": false
   },
   {
@@ -548,7 +548,7 @@
   },
   {
     "id": "ftgg",
-    "terms": ["為了更偉大的福祉", "FTGG", "For the Greater Good", "為了上上善道", "觀測單位", "引導單位"],
+    "terms": ["為了上上善道", "FTGG", "For the Greater Good", "觀測單位", "引導單位"],
     "category": "tau",
     "plainZh": "鈦帝國靈魂規則：觀測隊標記敵人後，其他引導隊射該目標 BS 改善 1（有標記光再無視掩體）！",
     "exactRule": "射擊階段開始時指定尚未射擊且未戰慄的觀測單位標記可見敵軍（每敵軍每階段限 1 次）；其餘非觀測之引導單位射擊被標定目標時 BS 改善 1，若觀測者具 [標記光] 則額外獲得 [無視掩體]。",

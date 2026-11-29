@@ -12,7 +12,7 @@ import {
   SlidersHorizontal,
   Trash2,
 } from 'lucide-react';
-import type { ComputedUnitPricing } from '../../core/builder-engine.ts';
+import { isUnitEligibleForEnhancements, type ComputedUnitPricing } from '../../core/builder-engine.ts';
 import { formatRoleZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { getEffectiveChoiceCap, resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
@@ -57,10 +57,9 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
 
   const countDrone = (dt: DroneType) => rosterUnit.selectedDrones.filter((d) => d === dt).length;
 
-  const eligibleEnhancements = availableEnhancements.filter((e) => {
-    if (datasheet.role === 'Epic Hero') return false;
-    return datasheet.role === 'Character' || Boolean(e.isUpgrade);
-  });
+  const eligibleEnhancements = isUnitEligibleForEnhancements(datasheet)
+    ? availableEnhancements
+    : [];
 
   const unitWideOpts = datasheet.wargearOptions.filter((o) => o.scope === 'unit-wide');
   const shasuiOpts = datasheet.wargearOptions.filter((o) => o.scope === 'shasui-only');
@@ -187,11 +186,6 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
               {datasheet.nameEn}
             </span>
           </div>
-          {datasheet.pointsPendingNoteZh && (
-            <div className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-amber-500/12 border border-amber-400/40 text-amber-300">
-              <AlertTriangle className="w-3 h-3 shrink-0" /> {datasheet.pointsPendingNoteZh}
-            </div>
-          )}
           {loadout.defenseBadges.map((badge) => (
             <div
               key={badge}
@@ -613,7 +607,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                 <div className="text-xs text-[var(--text-muted)]">
                   📌 {datasheet.droneRule.ruleSummaryZh}
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {datasheet.droneRule.allowedTypes.map((dt) => {
                     const def = TAU_DRONE_CATALOG[dt];
                     const cnt = countDrone(dt);
@@ -623,14 +617,15 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                     return (
                       <div
                         key={dt}
-                        className={`rounded border p-2 flex items-center justify-between gap-2 ${
+                        title={`${def.nameZh} (${def.nameEn})：${def.shortEffectZh}`}
+                        className={`rounded-xl border p-2.5 flex items-start justify-between gap-2.5 ${
                           cnt > 0
                             ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)]'
                             : 'border-[var(--border-main)] bg-[var(--bg-surface)]'
                         }`}
                       >
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold truncate">
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="text-xs font-bold leading-snug">
                             {def.nameZh}
                             {typeCap !== undefined && (
                               <span className="ml-1 text-xs font-mono-hud text-[var(--accent-gold)]">
@@ -638,11 +633,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-[var(--text-muted)] line-clamp-1">
+                          <div className="text-xs text-[var(--text-muted)] leading-relaxed break-words">
                             {def.shortEffectZh}
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 shrink-0">
+                        <div className="flex items-center gap-1 shrink-0 pt-0.5">
                           <button
                             type="button"
                             onClick={() => onToggleDrone(dt, 'remove')}

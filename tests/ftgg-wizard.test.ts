@@ -85,7 +85,7 @@ test('FTGG Observer validation blocks Battle-shocked, hasShot, Fortification, an
   assert.ok(breachers.blockedReasons.some((r) => r.includes('要塞')));
 
   assert.equal(kroot.eligible, false);
-  assert.ok(kroot.blockedReasons.some((r) => r.includes('為了更偉大的福祉')));
+  assert.ok(kroot.blockedReasons.some((r) => r.includes('為了上上善道')));
 });
 
 test('FTGG Target validation rejects invisible targets, missing manual observer, and duplicate enemy spots', () => {

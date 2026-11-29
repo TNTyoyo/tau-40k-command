@@ -229,8 +229,12 @@ export function compareRosters(
     refPoints: refRoles.totalPoints,
     myPoints: myRoles.totalPoints,
     pointsDelta: refRoles.totalPoints - myRoles.totalPoints,
-    refDetachments: getActiveDetachments(refRoster, faction).map((d) => d.nameZh ?? d.nameEn),
-    myDetachments: getActiveDetachments(myRoster, faction).map((d) => d.nameZh ?? d.nameEn),
+    refDetachments: getActiveDetachments(refRoster, faction).map((d) =>
+      d.nameZh && d.nameZh !== d.nameEn ? `${d.nameZh} (${d.nameEn})` : d.nameEn
+    ),
+    myDetachments: getActiveDetachments(myRoster, faction).map((d) =>
+      d.nameZh && d.nameZh !== d.nameEn ? `${d.nameZh} (${d.nameEn})` : d.nameEn
+    ),
     refRoles,
     myRoles,
     sharedUnits,

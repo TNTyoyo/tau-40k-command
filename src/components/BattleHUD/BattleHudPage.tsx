@@ -515,7 +515,7 @@ export const BattleHudPage: React.FC = () => {
             場上潛行相關單位（<b>{hiddenUnitsOnBoard.map((u) => u.nameZh).join('、')}</b>）：留在輕型／密集地形且未開火可維持 <b>15&quot; 偵測距離</b>（隔密集地形臥倒 <b>12&quot;</b>）。
             {hasAdvAcq ? (
               <span className="text-[var(--accent-gold)] font-bold">
-                {' '}★ 已啟用先攻搶佔核心隊：探路者與隱形戰鬥服射擊不破隱！
+                {' '}★ 已啟用先進偵察核心隊 (Advanced Acquisition Cadre)：探路者與隱形戰鬥服射擊不破隱！
               </span>
             ) : (
               <span> 若這階段選擇開火，記得會暫時解除隱藏狀態！</span>

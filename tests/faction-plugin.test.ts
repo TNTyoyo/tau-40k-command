@@ -23,8 +23,7 @@ test('P5 T\u0027au faction data loads from data/factions/tau.json with ruleset_v
 
   const pathfinders = tau.units.find((u) => u.id === 'tau-pathfinders');
   assert.ok(pathfinders);
-  assert.ok(pathfinders.pointsPendingNoteZh?.includes('85'));
-  assert.ok(pathfinders.pointsPendingNoteZh?.includes('90'));
+  assert.equal(pathfinders.pointsPendingNoteZh, undefined);
 
   const tauPlugin = getFactionPlugin('tau');
   assert.ok(tauPlugin);

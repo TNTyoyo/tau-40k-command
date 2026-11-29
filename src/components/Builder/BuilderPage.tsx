@@ -27,6 +27,7 @@ import {
   importRoszRoster,
   openPrintableUnitCards,
 } from '../../core/rosz-parser.ts';
+import { formatDetachmentDisplay } from '../../data/tau-terminology.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
@@ -309,7 +310,7 @@ export const BuilderPage: React.FC = () => {
                 key={d.id}
                 className="px-2.5 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-bold"
               >
-                {d.nameZh ?? d.nameEn} · {d.dpCost} DP
+                {formatDetachmentDisplay(d)} · {d.dpCost} DP
               </span>
             ))}
           </div>
@@ -436,13 +437,18 @@ export const BuilderPage: React.FC = () => {
                         : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="font-bold text-xs truncate">{det.nameZh ?? det.nameEn}</span>
+                  <div className="flex items-start justify-between gap-1">
+                    <div className="min-w-0">
+                      <div className="font-bold text-xs leading-snug">{det.nameZh ?? det.nameEn}</div>
+                      <div className="text-[10px] font-mono-hud text-[var(--text-muted)] truncate">
+                        {det.nameEn}
+                      </div>
+                    </div>
                     <span className="font-mono-hud text-xs font-black px-1.5 py-0.5 rounded-md bg-black/25 text-[var(--accent-cyan)] shrink-0">
                       {det.dpCost} DP
                     </span>
                   </div>
-                  <div className="flex items-center justify-between mt-1 text-xs">
+                  <div className="flex items-center justify-between mt-1.5 text-xs">
                     <span className="text-[var(--text-muted)] truncate">{det.ruleNameZh ?? det.ruleName}</span>
                     {det.exclusiveTag && (
                       <span
@@ -523,11 +529,11 @@ export const BuilderPage: React.FC = () => {
 
                 {activeDetachments.map((det) => (
                   <div key={det.id} className="tac-inset p-2.5 space-y-1.5">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-[var(--accent-gold)]">
-                        {det.nameZh ?? det.nameEn} — {det.ruleNameZh ?? det.ruleName}
+                        {formatDetachmentDisplay(det)} — {det.ruleNameZh ?? det.ruleName}
                       </span>
-                      <span className="font-mono-hud text-xs text-[var(--accent-cyan)]">
+                      <span className="font-mono-hud text-xs text-[var(--accent-cyan)] shrink-0">
                         {det.dpCost} DP
                       </span>
                     </div>
@@ -662,6 +668,7 @@ export const BuilderPage: React.FC = () => {
                   : isEffectiveBattleline || u.role === 'Dedicated Transport'
                     ? summary.sizeRules.maxBattlelineCopies
                     : summary.sizeRules.maxUnitCopies;
+              const isEpicHeroAtLimit = u.role === 'Epic Hero' && count >= limit;
               const firstTier = u.pointsTiers[0];
               const nextTax = firstTier?.repetitionTax?.[Math.min(count, (firstTier.repetitionTax.length ?? 1) - 1)] ?? 0;
 
@@ -692,12 +699,6 @@ export const BuilderPage: React.FC = () => {
                       {u.nameEn} · M{u.stats.m} T{u.stats.t} Sv{u.stats.sv}
                       {u.stats.invuln ? `/${u.stats.invuln}` : ''} W{u.stats.w}
                     </div>
-                    {u.pointsPendingNoteZh && (
-                      <div className="mt-1 text-[11px] font-bold text-amber-300 flex items-center gap-1">
-                        <AlertTriangle className="w-3 h-3 shrink-0" />
-                        <span>{u.pointsPendingNoteZh}</span>
-                      </div>
-                    )}
                   </div>
 
                   <div className="flex flex-col items-end gap-1.5 shrink-0">
@@ -706,13 +707,25 @@ export const BuilderPage: React.FC = () => {
                     </span>
                     <button
                       type="button"
+                      disabled={isEpicHeroAtLimit}
                       onClick={() => {
+                        if (isEpicHeroAtLimit) return;
                         addUnitToRoster(u);
                         notify(`已加入「${u.nameZh ?? u.nameEn}」`);
                       }}
-                      className="touch-btn px-3 py-1 rounded border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-black text-xs inline-flex items-center gap-1 transition cursor-pointer"
+                      className={`touch-btn px-3 py-1 rounded border font-black text-xs inline-flex items-center gap-1 transition ${
+                        isEpicHeroAtLimit
+                          ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-60 cursor-not-allowed'
+                          : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black cursor-pointer'
+                      }`}
                     >
-                      <Plus className="w-3.5 h-3.5" /> 加入
+                      {isEpicHeroAtLimit ? (
+                        '已達上限'
+                      ) : (
+                        <>
+                          <Plus className="w-3.5 h-3.5" /> 加入
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>

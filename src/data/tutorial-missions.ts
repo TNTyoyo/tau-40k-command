@@ -286,7 +286,7 @@ export const TUTORIAL_STAGES: TutorialStage[] = [
             id: 'a',
             labelZh: '15"（若中間隔著密集地形臥倒 Gone to Ground 更縮減為 12"）',
             isCorrect: true,
-            feedbackZh: '答對了！善用 15"/12" 偵測距離卡住敵方長射程火力，如果選「先攻搶佔核心隊」甚至射擊也不會破隱！',
+            feedbackZh: '答對了！善用 15"/12" 偵測距離卡住敵方長射程火力，如果選「先進偵察核心隊 (Advanced Acquisition Cadre)」甚至射擊也不會破隱！',
           },
           {
             id: 'b',

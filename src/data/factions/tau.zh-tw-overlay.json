@@ -11,7 +11,7 @@
       "ruleTextZh": "第 1–3 回合，鈦帝國遠程武器獲得 [突擊]；引導單位射擊被標記目標時獲得 [致命命中]。"
     },
     "tau-retaliation-cadre": {
-      "nameZh": "反擊核心隊",
+      "nameZh": "報復核心隊",
       "ruleNameZh": "團結英雄",
       "ruleTextZh": "鈦帝國戰鬥服於 12\" 內進行遠程攻擊力量 S +1；進入 8\" 內時額外 AP 強化 1（專屬標籤：[Battlesuit]）。"
     },
@@ -21,22 +21,22 @@
       "ruleTextZh": "第 3–5 回合，鈦帝國遠程武器獲得 [連擊 1]，且引導單位對被標記目標無視所有 BS 與命中擲骰修正。"
     },
     "tau-kroot-hunting-pack": {
-      "nameZh": "克魯特獵群",
+      "nameZh": "克魯特狩獵群",
       "ruleNameZh": "獵手直覺",
       "ruleTextZh": "克魯特對未滿編敵軍命中 +1、對低於半數敵軍致傷 +1；獲遠程 5++ / 近戰 6++ 特保；克魯特捕食者獲得戰線關鍵字（標籤：[AUXILIARY]）。"
     },
     "tau-auxiliary-cadre": {
-      "nameZh": "輔助核心隊",
+      "nameZh": "盟軍核心隊",
       "ruleNameZh": "綜合指揮體系",
       "ruleTextZh": "克魯特／胡蜂尖翼戰士可於 12\" 內標記敵人提升 3\" 偵測距離；鬼船與隱形戰鬥服提供 6\" 光環令附屬軍射擊時不失去隱藏狀態（標籤：[AUXILIARY]）。"
     },
     "tau-experimental-prototype": {
-      "nameZh": "原型系統測試核心隊",
+      "nameZh": "實驗原型核心隊",
       "ruleNameZh": "尖端工藝",
       "ruleTextZh": "戰鬥服角色單位的遠程武器最大射程 +6\"（專屬標籤：[Battlesuit]）。"
     },
     "tau-advanced-acquisition": {
-      "nameZh": "先攻搶佔核心隊",
+      "nameZh": "先進偵察核心隊",
       "ruleNameZh": "專家戰技",
       "ruleTextZh": "你的射擊階段中，探路者小隊或隱形戰鬥服射擊時不會使其失去隱藏（Hidden）狀態。"
     }

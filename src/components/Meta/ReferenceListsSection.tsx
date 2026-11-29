@@ -17,6 +17,7 @@ import {
   type RosterComparisonResult,
 } from '../../core/roster-role-classifier.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
+import { formatDetachmentIds } from '../../data/tau-terminology.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ArmyRoster, MetaWeeklyData } from '../../types/schema.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
@@ -39,13 +40,20 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
     return data.lists.map((entry) => {
       let decoded: ArmyRoster | null = null;
       try {
-        decoded = decodeRosterShareCode(entry.shareCode);
+        const raw = decodeRosterShareCode(entry.shareCode);
+        decoded = {
+          ...raw,
+          name: entry.title ?? raw.name,
+        };
       } catch {
         decoded = null;
       }
       const roles = decoded ? analyzeRosterRoles(decoded, faction) : null;
       const outdated = isPointsVersionOutdated(entry.pointsVersion, data.latestPointsVersion);
-      return { entry, decoded, roles, outdated };
+      const displayDetachment = decoded
+        ? formatDetachmentIds(decoded.selectedDetachmentIds)
+        : entry.detachment;
+      return { entry, decoded, roles, outdated, displayDetachment };
     });
   }, [data.lists, data.latestPointsVersion, faction]);
 
@@ -85,7 +93,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-        {decodedEntries.map(({ entry, decoded, roles, outdated }) => (
+        {decodedEntries.map(({ entry, decoded, roles, outdated, displayDetachment }) => (
           <article key={entry.id} className="tac-card p-4 space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
               {/* Header: Event, Record, Points */}
@@ -96,7 +104,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
                       <Trophy className="w-3 h-3" /> {entry.record}
                     </span>
                     <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold">
-                      {entry.detachment}
+                      {displayDetachment}
                     </span>
                   </div>
                   <h3 className="text-base font-black mt-1 text-[var(--text-main)]">

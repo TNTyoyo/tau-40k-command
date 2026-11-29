@@ -125,7 +125,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
         category: 'ftgg',
         titleZh: `有 ${missedSpotRounds.length} 回合沒做標記（第 ${missedSpotRounds.join('、')} 回合）`,
         detailZh:
-          '鈦帝國核心輸出極度依賴「為了更偉大的福祉」提供的 BS 改善 1 與 [無視掩體]。下次進入射擊階段時，記得先透過三步驟射擊精靈完成觀測配對再開火！',
+          '鈦帝國核心輸出極度依賴「為了上上善道」提供的 BS 改善 1 與 [無視掩體]。下次進入射擊階段時，記得先透過三步驟射擊精靈完成觀測配對再開火！',
       });
     } else if (rounds >= 2) {
       advice.push({

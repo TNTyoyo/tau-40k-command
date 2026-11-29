@@ -136,7 +136,7 @@ export function evaluateObserverCandidates(
         blockedReasons.push('本階段已執行動作，無射擊資格');
       }
       if (!hasFtggArmyRule(ds)) {
-        blockedReasons.push('無「為了更偉大的福祉」規則（例：克魯特／胡蜂盟軍）');
+        blockedReasons.push('無「為了上上善道」規則（例：克魯特／胡蜂盟軍）');
       }
       if (alreadyObservedThisPhase) {
         blockedReasons.push('本階段已標記過目標');

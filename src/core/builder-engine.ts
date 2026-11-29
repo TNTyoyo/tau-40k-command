@@ -76,9 +76,33 @@ export function getAvailableEnhancements(
 }
 
 /**
+ * 11th Edition Enhancement eligibility: strictly non-Epic Hero units with the CHARACTER keyword.
+ */
+export function isUnitEligibleForEnhancements(ds?: UnitDatasheet): boolean {
+  if (!ds) return false;
+  const hasCharacter = ds.keywords.some((k) => k.toUpperCase() === 'CHARACTER');
+  const isEpicHero =
+    ds.role === 'Epic Hero' || ds.keywords.some((k) => k.toUpperCase() === 'EPIC HERO');
+  return hasCharacter && !isEpicHero;
+}
+
+/**
+ * Checks whether a unit datasheet is eligible to deploy via Deep Strike.
+ */
+export function canUnitDeepStrike(ds?: UnitDatasheet): boolean {
+  if (!ds) return false;
+  if (ds.preGameTags?.some((t) => t.toLowerCase() === 'deep strike')) return true;
+  if (ds.keywords.some((k) => k.toUpperCase() === 'DEEP STRIKE' || k.toUpperCase() === 'CRISIS')) {
+    return true;
+  }
+  if (ds.abilities.some((a) => a.nameEn.toLowerCase().includes('deep strike'))) return true;
+  return false;
+}
+
+/**
  * Generic 11th Edition Roster Evaluator & Validator.
  * Enforces points cap, DP budget, exclusiveTag mutual exclusion, progressive repetitionTax,
- * copy limits by Battle Size, Warlord presence, Epic Hero rules, and Upgrade Enhancement slots.
+ * copy limits by Battle Size, Warlord presence, Epic Hero rules, Farsight/Ethereal mutex, and Enhancement rules.
  */
 export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData): RosterSummary {
   const sizeRules = getBattleSizeRules(roster.battleSize);
@@ -138,6 +162,8 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
   let totalPoints = 0;
   let enhancementSlotsUsed = 0;
   let warlordCount = 0;
+  let hasFarsight = false;
+  let hasEthereal = false;
 
   const counts = {
     totalUnits: roster.units.length,
@@ -155,6 +181,16 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
     unitCopyTracker.set(ru.unitId, copyIndex);
 
     if (ru.isWarlord) warlordCount += 1;
+
+    if (ru.unitId === 'tau-farsight' || ds?.nameEn.toLowerCase().includes('farsight')) {
+      hasFarsight = true;
+    }
+    if (
+      ru.unitId === 'tau-ethereal' ||
+      ds?.keywords.some((k) => k.toUpperCase() === 'ETHEREAL')
+    ) {
+      hasEthereal = true;
+    }
 
     let basePoints = 0;
     let repetitionTax = 0;
@@ -192,11 +228,20 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
           });
         }
 
-        if (ds?.role === 'Epic Hero') {
+        const isEpic =
+          ds?.role === 'Epic Hero' ||
+          Boolean(ds?.keywords.some((k) => k.toUpperCase() === 'EPIC HERO'));
+        if (isEpic && ds) {
           issues.push({
             severity: 'error',
             code: 'EPIC_HERO_ENHANCEMENT',
             messageZh: `史詩英雄「${ds.nameZh ?? ds.nameEn}」不可裝備強化。`,
+          });
+        } else if (ds && !isUnitEligibleForEnhancements(ds)) {
+          issues.push({
+            severity: 'error',
+            code: 'ENHANCEMENT_ROLE_INVALID',
+            messageZh: `強化「${enh.nameZh ?? enh.nameEn}」僅限具備 [角色] (CHARACTER) 關鍵字之非史詩英雄單位裝配。`,
           });
         }
 
@@ -220,13 +265,6 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
               messageZh: `強化「${enh.nameZh ?? enh.nameEn}」不可重複裝配。`,
             });
           }
-          if (ds && ds.role !== 'Character') {
-            issues.push({
-              severity: 'error',
-              code: 'ENHANCEMENT_ROLE_INVALID',
-              messageZh: `強化「${enh.nameZh ?? enh.nameEn}」僅限角色 (Character) 裝配。`,
-            });
-          }
         }
       }
     }
@@ -242,6 +280,15 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
       totalPoints: totalUnitPts,
       copyIndex,
     };
+  }
+
+  // T'au Empire Faction Rule: Commander Farsight and Ethereal units cannot be in the same army
+  if (hasFarsight && hasEthereal) {
+    issues.push({
+      severity: 'error',
+      code: 'FARSIGHT_ETHEREAL_CONFLICT',
+      messageZh: '陣營編制衝突：不可同時包含「指揮官遠見 (Commander Farsight)」與「以太 (Ethereal)」單位！',
+    });
   }
 
   const hasKrootPack = roster.selectedDetachmentIds.includes('tau-kroot-hunting-pack');

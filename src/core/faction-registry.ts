@@ -8,6 +8,7 @@ import type {
   FactionZhOverlay,
   UnitDatasheet,
 } from '../types/schema.ts';
+import { TAU_ARMY_RULE_DISPLAY, getDetachmentTerm } from '../data/tau-terminology.ts';
 import {
   createNeutralUnitSynthesis,
   type FactionPlugin,
@@ -27,14 +28,15 @@ export function applyZhOverlay(
     ...baseline,
     ruleset_version: baseline.ruleset_version ?? '11e',
     nameZh: overlay.factionNameZh,
-    armyRuleNameZh: overlay.armyRuleNameZh,
+    armyRuleNameZh: baseline.factionId === 'tau' ? TAU_ARMY_RULE_DISPLAY : overlay.armyRuleNameZh,
     armyRuleTextZh: overlay.armyRuleTextZh,
     droneGlobalNoteZh: overlay.droneGlobalNoteZh,
     detachments: baseline.detachments.map((det) => {
       const detOv = overlay.detachments[det.id];
+      const canonical = getDetachmentTerm(det.id);
       return {
         ...det,
-        nameZh: detOv?.nameZh ?? det.nameEn,
+        nameZh: canonical?.nameZh ?? detOv?.nameZh ?? det.nameEn,
         ruleNameZh: detOv?.ruleNameZh ?? det.ruleName,
         ruleTextZh: detOv?.ruleTextZh ?? det.ruleText,
         enhancements: det.enhancements.map((enh) => {

@@ -61,11 +61,11 @@ export const WinrateSection: React.FC<WinrateSectionProps> = ({ data }) => {
   return (
     <div className="space-y-4">
       {/* Mandatory Beginner & Statistical Caveat Banner */}
-      <div className="rounded-lg border border-amber-400/50 bg-amber-500/10 p-3.5 space-y-2 text-xs">
+      <div className="rounded-xl border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] p-3.5 space-y-2 text-xs">
         <div className="flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-4 h-4 text-[var(--status-warn-text)] shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <div className="font-black text-amber-300">解讀勝率前必讀提醒</div>
+            <div className="font-black text-[var(--status-warn-text)]">解讀勝率前必讀提醒</div>
             <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-main)]">
               <li>
                 <strong>勝率樣本來自賽事老手</strong>：多數場次出自 GT／大型錦標賽競技玩家，對新手的實際操作難度與體感可能差異很大。

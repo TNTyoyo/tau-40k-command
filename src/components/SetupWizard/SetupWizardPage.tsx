@@ -12,8 +12,14 @@ import {
   Zap,
 } from 'lucide-react';
 import { calculateReservesStatus } from '../../core/battle-engine.ts';
-import { CORE_RULES, getActiveDetachments, getBattleSizeRules } from '../../core/builder-engine.ts';
+import {
+  canUnitDeepStrike,
+  CORE_RULES,
+  getActiveDetachments,
+  getBattleSizeRules,
+} from '../../core/builder-engine.ts';
 import { getFactionById } from '../../core/faction-registry.ts';
+import { formatDetachmentDisplay } from '../../data/tau-terminology.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { LiveUnitState } from '../../types/schema.ts';
 
@@ -146,7 +152,7 @@ export const SetupWizardPage: React.FC = () => {
         <div className="flex items-center gap-2 text-sm font-black text-[var(--accent-gold)]">
           <Compass className="w-4 h-4" /> 步驟 1：任務包、11 版部隊態勢與先後攻
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
           <label className="block">
             <span className="text-[var(--text-muted)] block mb-1">對手陣營</span>
             <input
@@ -162,10 +168,11 @@ export const SetupWizardPage: React.FC = () => {
             <span className="text-[var(--text-muted)] block mb-1">任務包 Mission Pack</span>
             <select
               value={battle.missionPack}
+              title={battle.missionPack}
               onChange={(e) =>
                 updateBattleWithUndo((b) => ({ ...b, missionPack: e.target.value }))
               }
-              className="tac-input w-full px-2.5 py-2 text-sm"
+              className="tac-input w-full px-2.5 py-2 text-xs sm:text-sm"
             >
               {CORE_RULES.missionPacks.map((m) => (
                 <option key={m} value={m}>
@@ -346,7 +353,7 @@ export const SetupWizardPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {battle.liveUnits.map((lu) => {
               const ds = unitMap.get(lu.unitId);
-              const canDeepStrike = ds?.preGameTags?.includes('Deep Strike');
+              const canDeepStrike = canUnitDeepStrike(ds);
               return (
                 <div key={lu.instanceId} className="tac-inset p-2.5 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
@@ -373,7 +380,7 @@ export const SetupWizardPage: React.FC = () => {
                             ),
                           }))
                         }
-                        className={`py-1 rounded border text-xs font-bold disabled:opacity-25 cursor-pointer ${
+                        className={`py-1 rounded border text-xs font-bold disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer ${
                           lu.deploymentStatus === status
                             ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
                             : 'border-[var(--border-main)] text-[var(--text-muted)]'
@@ -407,7 +414,7 @@ export const SetupWizardPage: React.FC = () => {
           {hiddenRelevantUnits.length > 0 && (
             <div className="text-xs font-bold text-[var(--accent-gold)]">
               本軍表重點單位：{hiddenRelevantUnits.map((u) => u.nameZh).join('、')}
-              {hasAdvAcq && '（已啟用先攻搶佔核心隊：探路者與隱形戰鬥服射擊不破隱！）'}
+              {hasAdvAcq && `（已啟用${formatDetachmentDisplay('tau-advanced-acquisition')}：探路者與隱形戰鬥服射擊不破隱！）`}
             </div>
           )}
         </div>
