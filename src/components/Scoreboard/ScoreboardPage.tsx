@@ -23,7 +23,8 @@ import { useAppStore } from '../../store/useAppStore.ts';
 
 export const ScoreboardPage: React.FC = () => {
   const {
-    battle,
+    activeFactionId,
+    battle: storeBattle,
     roster,
     updateRoundScore,
     updateBattleWithUndo,
@@ -40,9 +41,12 @@ export const ScoreboardPage: React.FC = () => {
 
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
 
+  // Strictly isolate Scoreboard to the active faction
+  const battle = storeBattle && storeBattle.factionId === activeFactionId ? storeBattle : null;
+
   const factionConfig = useMemo(
-    () => getFactionConfig(battle?.factionId ?? roster.factionId),
-    [battle?.factionId, roster.factionId]
+    () => getFactionConfig(activeFactionId),
+    [activeFactionId]
   );
 
   const showNotice = (text: string, kind: 'info' | 'warn' = 'info') => {
@@ -51,14 +55,22 @@ export const ScoreboardPage: React.FC = () => {
 
   if (!battle) {
     return (
-      <div className="tac-card p-8 text-center space-y-3">
-        <div className="text-base font-bold">目前無進行中的對戰</div>
+      <div className="tac-card tac-card-accent p-8 text-center space-y-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] text-xs font-mono-hud font-bold text-[var(--accent-gold)]">
+          {factionConfig.nameZh} · {factionConfig.nameEn}
+        </div>
+        <div className="text-base font-black text-[var(--accent-gold)]">
+          目前無進行中的【{factionConfig.nameZh}】計分對戰
+        </div>
+        <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto">
+          將依據目前【{factionConfig.nameZh}】軍表「{roster.name}」建立獨立計分板與 CP 流水紀錄，不會影響其他陣營的進行中對戰。
+        </p>
         <button
           type="button"
           onClick={startQuickBattle}
-          className="touch-btn px-4 py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm cursor-pointer"
+          className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm cursor-pointer"
         >
-          快速啟動計分板
+          快速啟動【{factionConfig.nameZh}】計分板
         </button>
       </div>
     );

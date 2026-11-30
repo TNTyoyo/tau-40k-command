@@ -35,6 +35,7 @@ interface UnitConfigCardProps {
   datasheet: UnitDatasheet;
   pricing: ComputedUnitPricing;
   availableEnhancements: Enhancement[];
+  allFactionEnhancements?: Enhancement[];
   onUpdateUnit: (updater: (ru: RosterUnit) => RosterUnit) => void;
   onSetWarlord: () => void;
   onToggleDrone: (drone: DroneType, action: 'add' | 'remove') => void;
@@ -49,6 +50,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   datasheet,
   pricing,
   availableEnhancements,
+  allFactionEnhancements,
   onUpdateUnit,
   onSetWarlord,
   onToggleDrone,
@@ -68,6 +70,17 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   const eligibleEnhancements = useMemo(
     () => availableEnhancements.filter((e) => isUnitEligibleForEnhancement(datasheet, e)),
     [availableEnhancements, datasheet]
+  );
+
+  const assignedEnhancement = useMemo(() => {
+    if (!rosterUnit.enhancementId) return undefined;
+    return (allFactionEnhancements ?? availableEnhancements).find(
+      (e) => e.id === rosterUnit.enhancementId
+    );
+  }, [rosterUnit.enhancementId, allFactionEnhancements, availableEnhancements]);
+
+  const isAssignedEnhancementInactive = Boolean(
+    assignedEnhancement && !eligibleEnhancements.some((e) => e.id === assignedEnhancement.id)
   );
 
   const unitWideOpts = datasheet.wargearOptions.filter((o) => o.scope === 'unit-wide');
@@ -357,22 +370,44 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           </button>
         )}
 
-        {eligibleEnhancements.length > 0 && (
-          <select
-            value={rosterUnit.enhancementId ?? ''}
-            onChange={(e) =>
-              onUpdateUnit((ru) => ({ ...ru, enhancementId: e.target.value || undefined }))
-            }
-            className="tac-input px-2 py-1.5 text-xs max-w-[240px]"
-          >
-            <option value="">強化：無</option>
-            {eligibleEnhancements.map((enh) => (
-              <option key={enh.id} value={enh.id}>
-                {enh.isUpgrade ? '[Upgrade] ' : ''}
-                {enh.nameZh ?? enh.nameEn} (+{enh.points}pts)
-              </option>
-            ))}
-          </select>
+        {(eligibleEnhancements.length > 0 || Boolean(assignedEnhancement)) && (
+          <div className="inline-flex flex-wrap items-center gap-1.5">
+            <select
+              value={rosterUnit.enhancementId ?? ''}
+              onChange={(e) =>
+                onUpdateUnit((ru) => ({ ...ru, enhancementId: e.target.value || undefined }))
+              }
+              aria-label="分遣隊強化選擇"
+              className={`tac-input px-2 py-1.5 text-xs max-w-[280px] ${
+                isAssignedEnhancementInactive
+                  ? 'border-red-500/75 bg-red-500/12 text-red-400 font-bold'
+                  : ''
+              }`}
+            >
+              <option value="">{isAssignedEnhancementInactive ? '強化：無（清除失效強化）' : '強化：無'}</option>
+              {isAssignedEnhancementInactive && assignedEnhancement && (
+                <option value={assignedEnhancement.id}>
+                  ⚠ {assignedEnhancement.nameZh ?? assignedEnhancement.nameEn} (+{assignedEnhancement.points}pts・分遣隊未啟用)
+                </option>
+              )}
+              {eligibleEnhancements.map((enh) => (
+                <option key={enh.id} value={enh.id}>
+                  {enh.isUpgrade ? '[Upgrade] ' : ''}
+                  {enh.nameZh ?? enh.nameEn} (+{enh.points}pts)
+                </option>
+              ))}
+            </select>
+            {isAssignedEnhancementInactive && (
+              <button
+                type="button"
+                onClick={() => onUpdateUnit((ru) => ({ ...ru, enhancementId: undefined }))}
+                className="px-2 py-1 rounded-lg border border-red-500/60 bg-red-500/15 text-red-400 hover:bg-red-600 hover:text-white text-[11px] font-bold cursor-pointer transition whitespace-nowrap"
+                title="移除此失效強化"
+              >
+                清除失效強化
+              </button>
+            )}
+          </div>
         )}
 
         {loadout.droneSummaryTags.length > 0 && (

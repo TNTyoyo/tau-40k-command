@@ -12,7 +12,7 @@ export const CUSTODES_LOGIC_PLUGIN: FactionPlugin = {
   rulesetVersion: '11e',
   synthesizeUnitExtras: (unit) => {
     const base = createNeutralUnitSynthesis(unit);
-    const upperKws = unit.keywords.map((k) => k.toUpperCase());
+    const upperKws = [...unit.keywords, ...unit.factionKeywords].map((k) => k.toUpperCase());
     const defenseBadges: string[] = [];
     if (upperKws.includes('ADEPTUS CUSTODES') && !upperKws.includes('ANATHEMA PSYKANA')) {
       defenseBadges.push('帝皇之盾：致命傷 FNP 5+');

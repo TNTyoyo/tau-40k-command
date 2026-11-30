@@ -50,7 +50,8 @@ function improveSkillDisplay(skill: string): string {
 
 export const BattleHudPage: React.FC = () => {
   const {
-    battle,
+    activeFactionId,
+    battle: storeBattle,
     roster,
     battleUndoStack,
     touchLocked,
@@ -73,6 +74,9 @@ export const BattleHudPage: React.FC = () => {
     showToast,
   } = useAppStore();
 
+  // Strictly isolate Battle HUD to the active faction
+  const battle = storeBattle && storeBattle.factionId === activeFactionId ? storeBattle : null;
+
   const [selectedStratTargetId, setSelectedStratTargetId] = useState('');
   const [showFullUnits, setShowFullUnits] = useState(false);
   const [showAllStrats, setShowAllStrats] = useState(false);
@@ -82,28 +86,33 @@ export const BattleHudPage: React.FC = () => {
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
 
-  // Reset phase mini-checklist whenever round, turn, or phase changes
+  // Reset phase mini-checklist whenever round, turn, phase, or active faction changes
   useEffect(() => {
     setCheckedSteps({});
     setShowChargeRules(false);
-  }, [battle?.round, battle?.activeTurn, battle?.phase]);
+  }, [activeFactionId, battle?.round, battle?.activeTurn, battle?.phase]);
 
   const notify = (msg: string, kind: 'info' | 'success' | 'warn' | 'error' = 'info') => {
     showToast(msg, kind);
   };
 
   const factionConfig = useMemo(
-    () => getFactionConfig(battle?.factionId ?? roster.factionId),
-    [battle?.factionId, roster.factionId]
+    () => getFactionConfig(activeFactionId),
+    [activeFactionId]
   );
   const faction = factionConfig.baseline;
 
   if (!battle) {
     return (
       <div className="tac-card tac-card-accent p-8 text-center space-y-4">
-        <div className="text-lg font-black text-[var(--accent-gold)]">尚未啟動實戰對戰</div>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] text-xs font-mono-hud font-bold text-[var(--accent-gold)]">
+          {factionConfig.nameZh} · {factionConfig.nameEn}
+        </div>
+        <div className="text-lg font-black text-[var(--accent-gold)]">
+          尚未啟動【{factionConfig.nameZh}】實戰對戰
+        </div>
         <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto">
-          從目前軍表「{roster.name}」進入精簡開局設定，或直接快速開打進入五階段實戰儀表板。
+          各陣營實戰儀表板與計分狀態已完全隔離。從目前【{factionConfig.nameZh}】軍表「{roster.name}」進入精簡開局設定，或直接快速開打進入五階段實戰儀表板。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button

@@ -47,7 +47,9 @@ export const CUSTODES_FACTION_CONFIG: FactionConfig = {
       let hasCustodes = false;
       for (const lu of activeUnits) {
         const ds = unitMap.get(lu.unitId);
-        if (ds?.keywords.some((k) => k.toUpperCase() === 'ADEPTUS CUSTODES')) {
+        if (!ds) continue;
+        const kws = [...ds.keywords, ...ds.factionKeywords].map((k) => k.toUpperCase());
+        if (kws.includes('ADEPTUS CUSTODES') && !kws.includes('ANATHEMA PSYKANA')) {
           hasCustodes = true;
         }
       }
@@ -61,7 +63,8 @@ export const CUSTODES_FACTION_CONFIG: FactionConfig = {
     },
     isMeleeSpecialist: (_lu, ds) => {
       if (!ds) return false;
-      return ds.keywords.some((k) => k.toUpperCase() === 'ADEPTUS CUSTODES');
+      const kws = [...ds.keywords, ...ds.factionKeywords].map((k) => k.toUpperCase());
+      return kws.includes('ADEPTUS CUSTODES') && !kws.includes('ANATHEMA PSYKANA');
     },
     calculatorBonusLabelZh: '武藝／分遣隊增益',
     calculatorBonusSubZh: 'BS 改善 1',

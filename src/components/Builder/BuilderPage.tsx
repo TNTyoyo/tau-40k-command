@@ -5,11 +5,13 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  Crown,
   Download,
   Lock,
   Play,
   Plus,
   Printer,
+  RotateCcw,
   Search,
   Share2,
   Shield,
@@ -40,6 +42,7 @@ export const BuilderPage: React.FC = () => {
   const {
     roster,
     setRoster,
+    loadDefaultFactionRoster,
     updateRosterMeta,
     toggleDetachment,
     addUnitToRoster,
@@ -95,6 +98,23 @@ export const BuilderPage: React.FC = () => {
   };
 
   const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
+
+  // Identify Supreme Commander unit when SUPREME_COMMANDER_WARLORD validation error is active
+  const supremeCommanderFixTarget = useMemo(() => {
+    if (!summary.issues.some((iss) => iss.code === 'SUPREME_COMMANDER_WARLORD')) return null;
+    for (const ru of roster.units) {
+      const ds = unitMap.get(ru.unitId);
+      if (!ds) continue;
+      if (
+        ru.unitId === 'cust-trajann-valoris' ||
+        ru.unitId === 'tau-shadowsun' ||
+        ds.keywords.some((k) => k.toUpperCase() === 'SUPREME COMMANDER')
+      ) {
+        return { instanceId: ru.instanceId, nameZh: ds.nameZh ?? ds.nameEn };
+      }
+    }
+    return null;
+  }, [summary.issues, roster.units, unitMap]);
 
   // Detect active exclusiveTags to visually indicate mutex lock
   const selectedTagOwners = useMemo(() => {
@@ -296,6 +316,18 @@ export const BuilderPage: React.FC = () => {
                 <AlertTriangle className="w-3 h-3 shrink-0" /> {iss.messageZh}
               </span>
             ))}
+            {supremeCommanderFixTarget && (
+              <button
+                type="button"
+                onClick={() => {
+                  setWarlord(supremeCommanderFixTarget.instanceId);
+                  notify(`已一鍵將「${supremeCommanderFixTarget.nameZh}」設為戰帥 (Warlord)`, 'success');
+                }}
+                className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-[var(--accent-gold)] text-black hover:brightness-110 font-black cursor-pointer transition shadow-sm"
+              >
+                <Crown className="w-3.5 h-3.5 shrink-0" /> 一鍵設「{supremeCommanderFixTarget.nameZh}」為戰帥
+              </button>
+            )}
             {hasWargearErrors && (
               <button
                 type="button"
@@ -480,17 +512,19 @@ export const BuilderPage: React.FC = () => {
                       {det.dpCost} DP
                     </span>
                   </div>
-                  <div className="flex items-center justify-between mt-1.5 text-xs">
-                    <span className="text-[var(--text-muted)] truncate">{det.ruleNameZh ?? det.ruleName}</span>
+                  <div className="flex items-start justify-between gap-2 mt-2 text-xs">
+                    <span className="text-[var(--text-muted)] leading-snug line-clamp-2 min-w-0">
+                      {det.ruleNameZh ?? det.ruleName}
+                    </span>
                     {det.exclusiveTag && (
                       <span
-                        className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-bold ${
+                        className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-bold whitespace-nowrap shrink-0 ${
                           tagConflictOwner
                             ? 'bg-red-600 text-white'
                             : 'bg-black/20 text-[var(--accent-gold)]'
                         }`}
                       >
-                        {tagConflictOwner && <Lock className="w-2.5 h-2.5" />}[{det.exclusiveTag}]
+                        {tagConflictOwner && <Lock className="w-2.5 h-2.5 shrink-0" />}[{det.exclusiveTag}]
                       </span>
                     )}
                   </div>
@@ -609,24 +643,37 @@ export const BuilderPage: React.FC = () => {
           </div>
 
           {/* Active Roster Units */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-hud text-sm font-bold tracking-wider uppercase text-[var(--accent-gold)]">
               我的軍隊 ({roster.units.length} 單位)
             </h2>
-            {roster.units.length > 0 && (
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={clearRoster}
-                className="text-xs text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                onClick={() => {
+                  loadDefaultFactionRoster();
+                  notify(`已載入「${factionConfig.nameZh}」2,000 分推薦範本軍表`, 'success');
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--accent-gold)]/55 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:brightness-110 text-xs font-bold cursor-pointer transition"
+                title="還原並載入本陣營 2,000 分推薦範本軍表"
               >
-                清空軍表
+                <RotateCcw className="w-3.5 h-3.5" /> 載入推薦範本
               </button>
-            )}
+              {roster.units.length > 0 && (
+                <button
+                  type="button"
+                  onClick={clearRoster}
+                  className="text-xs text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                >
+                  清空軍表
+                </button>
+              )}
+            </div>
           </div>
 
           {roster.units.length === 0 ? (
-            <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)]">
-              尚未加入任何單位，請從右側單位庫點擊「加入」，或上傳 `.rosz` 檔案。
+            <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)] space-y-3">
+              <div>尚未加入任何單位，請從右側單位庫點擊「加入」、載入推薦範本，或上傳 `.rosz` 檔案。</div>
             </div>
           ) : (
             roster.units.map((ru) => {
@@ -640,6 +687,7 @@ export const BuilderPage: React.FC = () => {
                   datasheet={ds}
                   pricing={summary.unitPricing[ru.instanceId]}
                   availableEnhancements={availableEnhancements}
+                  allFactionEnhancements={factionConfig.enhancements}
                   onUpdateUnit={(updater) => updateRosterUnit(ru.instanceId, updater)}
                   onSetWarlord={() => setWarlord(ru.instanceId)}
                   onToggleDrone={(dt, act) => toggleUnitDrone(ru.instanceId, dt, act)}

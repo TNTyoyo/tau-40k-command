@@ -285,8 +285,7 @@
     "terms": [
       "手槍",
       "PISTOL",
-      "[PISTOL]",
-      "CLOSE-QUARTERS"
+      "[PISTOL]"
     ],
     "category": "weapon",
     "plainZh": "就算被敵人近戰黏住，在交戰範圍內依然能舉槍對著交戰敵人開火。",
@@ -1124,6 +1123,59 @@
     "changeNote11e": "11 版新增禁軍子關鍵字，用來限定特定反應移動與護衛計謀的適用對象。",
     "factionTips": {
       "adeptus-custodes": "對手移動結束於 [信賴衛士] 單位 8\" 內時，可用 1 CP「迅如雄鷹」立即拉開或搶點移動至多 D3+3\"。"
+    },
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "close-quarters",
+    "terms": [
+      "近距激戰",
+      "CLOSE-QUARTERS",
+      "Close-Quarters"
+    ],
+    "category": "weapon",
+    "plainZh": "11 版近距射擊武器特性：即使處於接戰範圍內，依然可向接戰敵軍開火（類似手槍但可與其他武器並用或依 11 版近距規則射擊）！",
+    "coreRule": "具 [近距激戰] (CLOSE-QUARTERS) 關鍵字的遠程武器，即使攜帶單位處於敵軍接戰範圍內，仍可於射擊階段選定該接戰敵軍作為目標開火。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版新增武器能力，取代部分原本的近戰射擊特例，讓前線衝陣單位（如哨兵衛隊）在貼身搏鬥中依然能傾瀉火力。",
+    "factionTips": {
+      "adeptus-custodes": "哨兵衛隊的哨兵刃 (Sentinel Blade) 具備 12\" A4 S5 AP-1 D2 [突擊、近距激戰]，貼臉交戰中依舊能猛烈開火清場。"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則／禁軍聖典（App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "supreme-commander",
+    "terms": [
+      "最高指揮官",
+      "SUPREME COMMANDER",
+      "Supreme Commander"
+    ],
+    "category": "core",
+    "plainZh": "陣營最高統帥關鍵字：只要編入軍表，就「必須」由他擔任全軍戰帥 (Warlord)！",
+    "coreRule": "若你的軍隊包含具備 [最高指揮官] (SUPREME COMMANDER) 關鍵字的模型（例如禁軍總長圖拉真・瓦洛里斯或影陽指揮官），該模型必須被指定為你的戰帥 (Warlord)。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "圖拉真・瓦洛里斯 (Trajann Valoris) 具備 [最高指揮官]，只要編入軍表就必須設為戰帥，並同時觸發天鷹指揮官每戰輪 +1 CP！"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "shield-captain",
+    "terms": [
+      "盾牌連長",
+      "SHIELD-CAPTAIN",
+      "Shield-Captain"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "帝皇禁軍指揮官階級關鍵字（徒步／終結者／晨鷹連長），可觸發「武藝大師」與連長專屬強化／計謀。",
+    "coreRule": "具 [盾牌連長] (SHIELD-CAPTAIN) 關鍵字的模型為禁軍戰場指揮官，適用「武藝大師 (Master of Ka'tahs)」每戰輪免費重複發動武藝型態，以及特定限定連長的強化與計謀。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "每戰輪限 1 名友軍 [盾牌連長] 單位觸發「武藝大師」，讓該單位發動武藝型態時不消耗就緒狀態。"
     },
     "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
     "updatedAt": "2026-11-30"

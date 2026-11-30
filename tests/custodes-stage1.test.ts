@@ -148,7 +148,7 @@ test('Custodes Stage 1 #2: All 5 detachments, 12 enhancements, and 18 stratagems
 
 test('Custodes Stage 1 #3: Validators enforce Unique: Shield Host mutex & Anathema Psykana Warlord restriction', () => {
   const scDs = custodes.units.find((u) => u.id === 'cust-shield-captain')!;
-  const kcDs = custodes.units.find((u) => u.id === 'cust-knight-centura')!;
+  const prosDs = custodes.units.find((u) => u.id === 'cust-prosecutors')!;
 
   // Default starter roster is 100% legal
   const starterEval = evaluateRoster(custodesConfig.defaultRoster, custodes);
@@ -183,7 +183,7 @@ test('Custodes Stage 1 #3: Validators enforce Unique: Shield Host mutex & Anathe
     factionId: 'adeptus-custodes',
     battleSize: 'strike-force',
     selectedDetachmentIds: ['cust-guardians-of-the-throne'],
-    units: [{ ...createDefaultRosterUnit(kcDs), isWarlord: true }],
+    units: [{ ...createDefaultRosterUnit(prosDs), isWarlord: true }],
     updatedAt: '',
   };
   const anEval = evaluateRoster(anathemaWarlord, custodes);
@@ -232,13 +232,16 @@ test('Custodes Stage 1 #4: Martial Ka\u0027tah engine tracks Readied, phase stan
   assert.equal(getFavouredKatahForDetachments(['cust-emissaries-imperatus'])[0]?.stanceId, 'conservai');
 
   // Create battle with 2 Custodes units + 1 Anathema Psykana unit
-  const kcDs = custodes.units.find((u) => u.id === 'cust-knight-centura')!;
+  const scDs = custodes.units.find((u) => u.id === 'cust-shield-captain')!;
+  const cgDs = custodes.units.find((u) => u.id === 'cust-custodian-guard')!;
+  const prosDs = custodes.units.find((u) => u.id === 'cust-prosecutors')!;
   const mixedRoster: ArmyRoster = {
     ...custodesConfig.defaultRoster,
     selectedDetachmentIds: ['cust-aquilan-shield'],
     units: [
-      ...custodesConfig.defaultRoster.units.slice(0, 2),
-      { ...createDefaultRosterUnit(kcDs), instanceId: 'cust-kc-1' },
+      { ...createDefaultRosterUnit(scDs), instanceId: 'cust-sc-1', isWarlord: true },
+      { ...createDefaultRosterUnit(cgDs), instanceId: 'cust-cg-1' },
+      { ...createDefaultRosterUnit(prosDs), instanceId: 'cust-pros-1' },
     ],
   };
 
@@ -248,7 +251,7 @@ test('Custodes Stage 1 #4: Martial Ka\u0027tah engine tracks Readied, phase stan
   // Only the 2 ADEPTUS CUSTODES units start Readied; Anathema Psykana does NOT
   assert.ok(battle.katah);
   assert.equal(battle.katah.readiedUnitIds.length, 2);
-  assert.equal(battle.katah.readiedUnitIds.includes('cust-kc-1'), false);
+  assert.equal(battle.katah.readiedUnitIds.includes('cust-pros-1'), false);
 
   // Activate Salvus (Favoured Ka'tah for Aquilan Shield) on unit 0
   const targetId = battle.liveUnits[0].instanceId;

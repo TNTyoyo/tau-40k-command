@@ -6,7 +6,6 @@
   "nameEn": "Adeptus Custodes",
   "nameZh": "帝皇禁軍",
   "isMockSample": false,
-  "unitRosterPreviewNoteZh": "目前為【階段 1：陣營骨架＋5 條軍團規則＋首批 5 個完整分遣隊＋Martial Ka'tah 實戰面板】，單位庫先內建 3 支體驗測試單位（盾衛隊長／禁軍衛隊／百夫長騎士），完整禁軍主力單位庫將於階段 2 補齊。",
   "dataVersion": "11e-codex-2026.10",
   "lastSyncedAt": "2026-11-30T00:00:00Z",
   "armyRuleNameEn": "Martial Ka'tah & Custodes Army Rules",
@@ -580,28 +579,282 @@
   ],
   "units": [
     {
-      "id": "cust-shield-captain",
-      "nameEn": "Shield-Captain",
-      "nameZh": "盾衛隊長（階段 1 測試單位）",
-      "role": "Character",
-      "maxCopies": 3,
+      "id": "cust-trajann-valoris",
+      "nameEn": "Trajann Valoris",
+      "nameZh": "圖拉真・瓦洛里斯",
+      "role": "Epic Hero",
+      "maxCopies": 1,
       "pointsTiers": [
-        { "models": 1, "basePoints": 130 }
+        { "models": 1, "basePoints": 265 }
       ],
       "stats": {
-        "m": "6\"",
-        "t": 6,
+        "m": "8\"",
+        "t": 7,
         "sv": "2+",
         "invuln": "4+",
-        "w": 6,
-        "ld": "6+",
+        "w": 10,
+        "ld": "5+",
         "oc": 2,
         "baseSize": "40mm"
       },
-      "keywords": ["INFANTRY", "CHARACTER", "IMPERIUM", "ADEPTUS CUSTODES", "DEEP STRIKE"],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "SUPREME COMMANDER",
+        "DEEP STRIKE"
+      ],
       "factionKeywords": ["ADEPTUS CUSTODES"],
       "preGameTags": ["Deep Strike"],
-      "leaderTargets": ["cust-custodian-guard"],
+      "leaderTargets": [
+        "cust-custodian-guard",
+        "cust-sentinel-guard",
+        "cust-wardens",
+        "cust-allarus"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-trajann-eagles-scream",
+          "nameEn": "Eagle's Scream",
+          "nameZh": "鷹之怒嚎",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-trajann-watchers-axe",
+          "nameEn": "Watcher's Axe",
+          "nameZh": "守望者戰斧",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "4",
+          "keywords": ["CLEAVE 1"]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-trajann-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-trajann-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-trajann-aquila",
+          "nameEn": "Aquila Commander",
+          "nameZh": "天鷹指揮官",
+          "type": "faction",
+          "textEn": "If this model is your Warlord, gain +1 CP at the start of each battle round.",
+          "textZh": "若本模型擔任戰帥 (Warlord)，每個戰輪開始時額外獲得 +1 CP。"
+        },
+        {
+          "id": "ab-cust-trajann-supreme",
+          "nameEn": "Supreme Commander",
+          "nameZh": "最高指揮官",
+          "type": "core",
+          "textEn": "If this model is in your army, it must be your Warlord.",
+          "textZh": "若軍隊包含此模型，必須由其擔任全軍戰帥 (Warlord)。"
+        },
+        {
+          "id": "ab-cust-trajann-captain-general",
+          "nameEn": "Captain-General (Aura)",
+          "nameZh": "禁軍總長（光環）",
+          "type": "datasheet",
+          "textEn": "While a friendly ADEPTUS CUSTODES unit is within 6\" of this model, models in that unit can ignore any or all modifiers to their characteristics and to any roll or test made for them (excluding modifiers to saving throws).",
+          "textZh": "6\" 光環內友軍 [帝皇禁軍] 單位可無視對其屬性與各項擲骰／檢定之修正（不含豁免修正）。"
+        },
+        {
+          "id": "ab-cust-trajann-moment-shackle",
+          "nameEn": "Moment Shackle",
+          "nameZh": "時光枷鎖",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle, at the start of the Fight phase, select one: this model's Watcher's Axe has Attacks 12 until the end of the phase, OR this model has a 2+ invulnerable save until the end of the phase.",
+          "textZh": "每場戰鬥限一次，近戰階段開始時擇一發動：守望者戰斧本階段攻擊次數改為 A12，或本模型本階段獲得 2+ 絕對豁免。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-blade-champion",
+      "nameEn": "Blade Champion",
+      "nameZh": "劍刃冠軍",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 1, "basePoints": 175, "repetitionTax": [0, 0, 20] }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 7,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "DEEP STRIKE"
+      ],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
+      "leaderTargets": [
+        "cust-custodian-guard",
+        "cust-sentinel-guard",
+        "cust-wardens"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-bc-behemor",
+          "nameEn": "Vaultswords – Behemor",
+          "nameZh": "寶庫雙劍・巨獸式",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": ["DEVASTATING WOUNDS"]
+        },
+        {
+          "id": "w-cust-bc-hurricanis",
+          "nameEn": "Vaultswords – Hurricanis",
+          "nameZh": "寶庫雙劍・颶風式",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": ["CLEAVE 1", "SUSTAINED HITS 1"]
+        },
+        {
+          "id": "w-cust-bc-victus",
+          "nameEn": "Vaultswords – Victus",
+          "nameZh": "寶庫雙劍・勝利式",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": ["PRECISION"]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-bc-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-bc-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-bc-aquila",
+          "nameEn": "Aquila Commander",
+          "nameZh": "天鷹指揮官",
+          "type": "faction",
+          "textEn": "If this model is your Warlord, gain +1 CP at the start of each battle round.",
+          "textZh": "若本模型擔任戰帥 (Warlord)，每個戰輪開始時額外獲得 +1 CP。"
+        },
+        {
+          "id": "ab-cust-bc-swift-onslaught",
+          "nameEn": "Swift Onslaught",
+          "nameZh": "迅捷猛攻",
+          "type": "datasheet",
+          "textEn": "While this model is leading a unit, you can re-roll Charge rolls made for that unit.",
+          "textZh": "率領單位時，該單位可重擲衝鋒擲骰。"
+        },
+        {
+          "id": "ab-cust-bc-sword-throne",
+          "nameEn": "Sword of the Throne",
+          "nameZh": "王座之劍",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle, in your Charge phase, this model's unit is eligible to declare a charge in a turn in which it Advanced.",
+          "textZh": "每場戰鬥限一次，我方衝鋒階段中，本模型所率領單位即使本回合執行過突進，依然可宣告衝鋒。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-shield-captain",
+      "nameEn": "Shield-Captain",
+      "nameZh": "盾牌連長",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 1, "basePoints": 180, "repetitionTax": [0, 20] }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 8,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "SHIELD-CAPTAIN",
+        "DEEP STRIKE"
+      ],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
+      "leaderTargets": [
+        "cust-custodian-guard",
+        "cust-sentinel-guard",
+        "cust-wardens"
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-sc-spear-ranged",
@@ -611,10 +864,36 @@
           "range": "24\"",
           "attacks": "2",
           "skill": "2+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT"]
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        },
+        {
+          "id": "w-cust-sc-axe-ranged",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        },
+        {
+          "id": "w-cust-sc-pyrithite-ranged",
+          "nameEn": "Pyrithite spear",
+          "nameZh": "炎晶熱熔長矛（射擊）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": ["ASSAULT", "MELTA 2"]
         }
       ],
       "meleeWeapons": [
@@ -624,15 +903,93 @@
           "nameZh": "守護者長矛（近戰）",
           "type": "melee",
           "range": "Melee",
-          "attacks": "7",
+          "attacks": "8",
           "skill": "2+",
-          "strength": 7,
+          "strength": 8,
           "ap": -2,
           "damage": "2",
+          "keywords": ["CLEAVE 1"]
+        },
+        {
+          "id": "w-cust-sc-axe-melee",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "4",
           "keywords": []
+        },
+        {
+          "id": "w-cust-sc-pyrithite-melee",
+          "nameEn": "Pyrithite spear",
+          "nameZh": "炎晶熱熔長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": ["CLEAVE 1"]
+        },
+        {
+          "id": "w-cust-sc-paragon-melee",
+          "nameEn": "Eternity-pattern paragon blade",
+          "nameZh": "永恆型典範巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": ["PRECISION"]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-sc-loadout",
+          "nameEn": "Weapon & Shield Loadout",
+          "nameZh": "連長武裝配置（執政盾 +25 pts）",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "長矛／戰斧免費互換；改配炎晶矛或典範劍搭「執政盾 (Praesidium Shield)」需 +25 pts（自身承受傷害 -1）。",
+          "defaultChoiceId": "ch-sc-spear",
+          "choices": [
+            {
+              "id": "ch-sc-spear",
+              "labelEn": "Guardian spear (+0 pts)",
+              "labelZh": "守護者長矛 (+0 pts)",
+              "addsWeaponIds": ["w-cust-sc-spear-ranged", "w-cust-sc-spear-melee"]
+            },
+            {
+              "id": "ch-sc-axe",
+              "labelEn": "Castellan axe (+0 pts)",
+              "labelZh": "城主戰斧 (+0 pts)",
+              "addsWeaponIds": ["w-cust-sc-axe-ranged", "w-cust-sc-axe-melee"]
+            },
+            {
+              "id": "ch-sc-pyrithite-shield",
+              "labelEn": "Pyrithite spear + Praesidium shield (+25 pts)",
+              "labelZh": "炎晶熱熔長矛 ＋ 執政盾 (+25 pts)",
+              "pointsDelta": 25,
+              "addsWeaponIds": ["w-cust-sc-pyrithite-ranged", "w-cust-sc-pyrithite-melee"],
+              "grantsAbilityNoteZh": "執政盾 (Praesidium Shield)：本模型承受傷害 -1（最低為 1）"
+            },
+            {
+              "id": "ch-sc-paragon-shield",
+              "labelEn": "Eternity-pattern paragon blade + Praesidium shield (+25 pts)",
+              "labelZh": "永恆型典範巨劍 ＋ 執政盾 (+25 pts)",
+              "pointsDelta": 25,
+              "addsWeaponIds": ["w-cust-sc-paragon-melee"],
+              "grantsAbilityNoteZh": "執政盾 (Praesidium Shield)：本模型承受傷害 -1（最低為 1）"
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-cust-sc-katah",
@@ -643,38 +1000,389 @@
           "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
         },
         {
+          "id": "ab-cust-sc-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
           "id": "ab-cust-sc-aquila",
           "nameEn": "Aquila Commander",
           "nameZh": "天鷹指揮官",
           "type": "faction",
           "textEn": "If this model is your Warlord, gain +1 CP at the start of each battle round.",
           "textZh": "若本模型擔任戰帥 (Warlord)，每個戰輪開始時額外獲得 +1 CP。"
+        },
+        {
+          "id": "ab-cust-sc-master-katah",
+          "nameEn": "Master of Ka'tahs",
+          "nameZh": "武藝大師",
+          "type": "datasheet",
+          "textEn": "Once per battle round, one friendly unit with this ability can trigger a Martial Ka'tah stance without ceasing to be Readied.",
+          "textZh": "每戰輪限 1 支具此能力之友軍連長單位，發動武藝型態時不消耗就緒狀態。"
+        },
+        {
+          "id": "ab-cust-sc-vengeful-surge",
+          "nameEn": "Vengeful Surge",
+          "nameZh": "復仇湧動",
+          "type": "datasheet",
+          "textEn": "Each time this model's unit is targeted by a Stratagem or suffers casualties in combat, it may surge forward or strike back with increased ferocity.",
+          "textZh": "所率領單位承受敵軍攻擊或進入反擊時，可觸發連長反撲增益。"
+        },
+        {
+          "id": "ab-cust-sc-praesidium",
+          "nameEn": "Praesidium Shield",
+          "nameZh": "執政盾（選配 +25 pts）",
+          "type": "wargear",
+          "textEn": "If equipped with a Praesidium shield, subtract 1 from the Damage characteristic of attacks allocated to this model (to a minimum of 1).",
+          "textZh": "若選配執政盾 (+25 pts)，分配給本模型的攻擊傷害 -1（最低為 1）。"
         }
       ],
-      "sourceLabel": "階段 1 測試單位（完整禁軍單位庫將於階段 2 補齊）",
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-shield-captain-allarus",
+      "nameEn": "Shield-Captain in Allarus Terminator Armour",
+      "nameZh": "阿拉魯斯終結者盾牌連長",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 1, "basePoints": 185, "repetitionTax": [0, 20] }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 8,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 9,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "TERMINATOR",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "SHIELD-CAPTAIN",
+        "DEEP STRIKE"
+      ],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
+      "leaderTargets": ["cust-allarus"],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-sca-balistus",
+          "nameEn": "Balistus grenade launcher",
+          "nameZh": "弩砲榴彈發射器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": ["ASSAULT", "BLAST 1"]
+        },
+        {
+          "id": "w-cust-sca-spear-ranged",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        },
+        {
+          "id": "w-cust-sca-axe-ranged",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-sca-spear-melee",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": ["CLEAVE 1"]
+        },
+        {
+          "id": "w-cust-sca-axe-melee",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "4",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-sca-weapon",
+          "nameEn": "Primary Weapon",
+          "nameZh": "主武器（免費互換）",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "常駐配載弩砲榴彈發射器；主武器可免費於守護者長矛與城主戰斧間切換。",
+          "defaultChoiceId": "ch-sca-spear",
+          "choices": [
+            {
+              "id": "ch-sca-spear",
+              "labelEn": "Guardian spear (+0 pts)",
+              "labelZh": "守護者長矛 (A8 S8 AP-2 D2 [劈斬 1])",
+              "addsWeaponIds": ["w-cust-sca-spear-ranged", "w-cust-sca-spear-melee"]
+            },
+            {
+              "id": "ch-sca-axe",
+              "labelEn": "Castellan axe (+0 pts)",
+              "labelZh": "城主戰斧 (A5 S10 AP-2 D4)",
+              "addsWeaponIds": ["w-cust-sca-axe-ranged", "w-cust-sca-axe-melee"]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-sca-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-sca-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-sca-aquila",
+          "nameEn": "Aquila Commander",
+          "nameZh": "天鷹指揮官",
+          "type": "faction",
+          "textEn": "If this model is your Warlord, gain +1 CP at the start of each battle round.",
+          "textZh": "若本模型擔任戰帥 (Warlord)，每個戰輪開始時額外獲得 +1 CP。"
+        },
+        {
+          "id": "ab-cust-sca-master-katah",
+          "nameEn": "Master of Ka'tahs",
+          "nameZh": "武藝大師",
+          "type": "datasheet",
+          "textEn": "Once per battle round, one friendly unit with this ability can trigger a Martial Ka'tah stance without ceasing to be Readied.",
+          "textZh": "每戰輪限 1 支具此能力之友軍連長單位，發動武藝型態時不消耗就緒狀態。"
+        },
+        {
+          "id": "ab-cust-sca-teleport",
+          "nameEn": "Archeotech Teleport-shunter",
+          "nameZh": "考古傳送移位器",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle, at the end of your opponent's turn, if this model's unit is not within Engagement Range of any enemy units, remove it from the battlefield and place it into Strategic Reserves.",
+          "textZh": "每場戰鬥限一次，對手回合結束時若未與敵軍接戰，可將本模型與所率領終結者小隊收起置入預備隊，下回合重新深打降落。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-shield-captain-dawneagle",
+      "nameEn": "Shield-Captain on Dawneagle Jetbike",
+      "nameZh": "晨鷹噴射摩托盾牌連長",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 1, "basePoints": 205, "repetitionTax": [0, 20] }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 8,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 10,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "75x42mm"
+      },
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "FLY",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "SHIELD-CAPTAIN"
+      ],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": [],
+      "leaderTargets": ["cust-vertus-praetors"],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-scd-salvo",
+          "nameEn": "Salvo launcher",
+          "nameZh": "齊射飛彈發射器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D3+2",
+          "keywords": []
+        },
+        {
+          "id": "w-cust-scd-bolter",
+          "nameEn": "Vertus hurricane bolter",
+          "nameZh": "維圖斯颶風爆彈槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["RAPID FIRE 3", "TWIN-LINKED"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-scd-lance",
+          "nameEn": "Interceptor lance",
+          "nameZh": "攔截騎槍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": ["LANCE"]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-scd-ranged",
+          "nameEn": "Jetbike Ranged Weapon",
+          "nameZh": "摩托車載遠程武器（免費互換）",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "齊射飛彈（反重甲）或颶風爆彈槍（近距清步兵）免費任選。",
+          "defaultChoiceId": "ch-scd-salvo",
+          "choices": [
+            {
+              "id": "ch-scd-salvo",
+              "labelEn": "Salvo launcher (+0 pts)",
+              "labelZh": "齊射飛彈發射器 (24\" A2 S10 AP-2 D D3+2)",
+              "addsWeaponIds": ["w-cust-scd-salvo"]
+            },
+            {
+              "id": "ch-scd-bolter",
+              "labelEn": "Vertus hurricane bolter (+0 pts)",
+              "labelZh": "維圖斯颶風爆彈槍 (18\" A3 S5 AP-1 D2 [速射 3、雙聯])",
+              "addsWeaponIds": ["w-cust-scd-bolter"]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-scd-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-scd-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-scd-aquila",
+          "nameEn": "Aquila Commander",
+          "nameZh": "天鷹指揮官",
+          "type": "faction",
+          "textEn": "If this model is your Warlord, gain +1 CP at the start of each battle round.",
+          "textZh": "若本模型擔任戰帥 (Warlord)，每個戰輪開始時額外獲得 +1 CP。"
+        },
+        {
+          "id": "ab-cust-scd-master-katah",
+          "nameEn": "Master of Ka'tahs",
+          "nameZh": "武藝大師",
+          "type": "datasheet",
+          "textEn": "Once per battle round, one friendly unit with this ability can trigger a Martial Ka'tah stance without ceasing to be Readied.",
+          "textZh": "每戰輪限 1 支具此能力之友軍連長單位，發動武藝型態時不消耗就緒狀態。"
+        },
+        {
+          "id": "ab-cust-scd-sweeping-advance",
+          "nameEn": "Sweeping Advance",
+          "nameZh": "橫掃突擊",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle, at the end of the Fight phase, if this model's unit is not within Engagement Range of enemy units, it can make a Normal move of up to 12\" (or Consolidate up to 6\").",
+          "textZh": "每場戰鬥限一次，近戰階段結束時可執行額外高速移動拉開距離或搶佔戰略點。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
       "updatedAt": "2026-11-30"
     },
     {
       "id": "cust-custodian-guard",
       "nameEn": "Custodian Guard",
-      "nameZh": "禁軍衛隊（階段 1 測試單位）",
+      "nameZh": "禁軍衛隊",
       "role": "Battleline",
       "maxCopies": 6,
       "pointsTiers": [
-        { "models": 4, "basePoints": 170 },
-        { "models": 5, "basePoints": 215 }
+        { "models": 3, "basePoints": 240, "repetitionTax": [0, 0, 0, 30] }
       ],
       "stats": {
-        "m": "6\"",
-        "t": 6,
+        "m": "8\"",
+        "t": 7,
         "sv": "2+",
         "invuln": "4+",
-        "w": 3,
-        "ld": "6+",
-        "oc": 2,
+        "w": 5,
+        "ld": "5+",
+        "oc": 3,
         "baseSize": "40mm"
       },
-      "keywords": ["INFANTRY", "BATTLELINE", "IMPERIUM", "ADEPTUS CUSTODES", "TRUSTED SENTINEL", "DEEP STRIKE"],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "TRUSTED SENTINEL",
+        "DEEP STRIKE"
+      ],
       "factionKeywords": ["ADEPTUS CUSTODES"],
       "preGameTags": ["Deep Strike"],
       "rangedWeapons": [
@@ -686,10 +1394,10 @@
           "range": "24\"",
           "attacks": "2",
           "skill": "2+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT"]
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
         }
       ],
       "meleeWeapons": [
@@ -699,15 +1407,37 @@
           "nameZh": "守護者長矛（近戰）",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "6",
           "skill": "2+",
-          "strength": 7,
+          "strength": 8,
           "ap": -2,
           "damage": "2",
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-cg-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗 (Vexilla・免費)",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "11 版隊中 1 名模型可免費加掛軍旗，不影響原本長矛攻擊，全隊 OC +1。",
+          "defaultChoiceId": "ch-cg-vex-yes",
+          "choices": [
+            {
+              "id": "ch-cg-vex-yes",
+              "labelEn": "Equipped with Vexilla (+0 pts)",
+              "labelZh": "配載帝皇軍旗 (OC +1・免費)",
+              "grantsAbilityNoteZh": "軍旗 (Vexilla)：隊中模型 OC +1"
+            },
+            {
+              "id": "ch-cg-vex-no",
+              "labelEn": "No Vexilla (+0 pts)",
+              "labelZh": "不配載軍旗"
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ab-cust-cg-katah",
@@ -724,65 +1454,689 @@
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
           "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-cg-impenetrable",
+          "nameEn": "Impenetrable Defence",
+          "nameZh": "固若金湯防禦",
+          "type": "datasheet",
+          "textEn": "While this unit is within range of an objective marker you control, it receives enhanced defensive resilience and re-rolls Wound rolls of 1 (or full Wound re-rolls on controlled objectives).",
+          "textZh": "堅守目標點時強化防線並重擲致傷擲骰（未控點重擲 1，已控點可全重擲）。"
+        },
+        {
+          "id": "ab-cust-cg-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗",
+          "type": "wargear",
+          "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
+          "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
         }
       ],
-      "sourceLabel": "階段 1 測試單位（完整禁軍單位庫將於階段 2 補齊）",
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
       "updatedAt": "2026-11-30"
     },
     {
-      "id": "cust-knight-centura",
-      "nameEn": "Knight-Centura",
-      "nameZh": "百夫長騎士（靜默修女・階段 1 測試單位）",
-      "role": "Character",
-      "maxCopies": 3,
+      "id": "cust-sentinel-guard",
+      "nameEn": "Sentinel Guard",
+      "nameZh": "哨兵衛隊",
+      "role": "Battleline",
+      "maxCopies": 6,
       "pointsTiers": [
-        { "models": 1, "basePoints": 55 }
+        { "models": 3, "basePoints": 240, "repetitionTax": [0, 0, 0, 30] }
       ],
       "stats": {
-        "m": "6\"",
-        "t": 3,
-        "sv": "3+",
-        "w": 4,
-        "ld": "6+",
-        "oc": 1,
-        "baseSize": "32mm"
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "5+",
+        "oc": 3,
+        "baseSize": "40mm"
       },
-      "keywords": ["INFANTRY", "CHARACTER", "IMPERIUM", "ANATHEMA PSYKANA"],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "TRUSTED SENTINEL",
+        "DEEP STRIKE"
+      ],
       "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
       "rangedWeapons": [
         {
-          "id": "w-cust-kc-bolter",
-          "nameEn": "Master-crafted boltgun",
-          "nameZh": "精工爆彈槍",
+          "id": "w-cust-sg-blade-ranged",
+          "nameEn": "Sentinel blade",
+          "nameZh": "哨兵刃（射擊）",
           "type": "ranged",
-          "range": "24\"",
-          "attacks": "2",
+          "range": "12\"",
+          "attacks": "4",
           "skill": "2+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "2",
-          "keywords": ["RAPID FIRE 1"]
+          "keywords": ["ASSAULT", "CLOSE-QUARTERS"]
         }
       ],
       "meleeWeapons": [
         {
-          "id": "w-cust-kc-greatblade",
-          "nameEn": "Executioner greatblade",
-          "nameZh": "處決者巨劍",
+          "id": "w-cust-sg-blade-melee",
+          "nameEn": "Sentinel blade",
+          "nameZh": "哨兵刃（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-sg-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗 (Vexilla・免費)",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "全隊標配執政盾（高強襲致傷 -1）；隊中 1 人可免費加掛軍旗令全隊 OC +1。",
+          "defaultChoiceId": "ch-sg-vex-yes",
+          "choices": [
+            {
+              "id": "ch-sg-vex-yes",
+              "labelEn": "Equipped with Vexilla (+0 pts)",
+              "labelZh": "配載帝皇軍旗 (OC +1・免費)",
+              "grantsAbilityNoteZh": "軍旗 (Vexilla)：隊中模型 OC +1；執政盾：承受 S > T 攻擊致傷 -1"
+            },
+            {
+              "id": "ch-sg-vex-no",
+              "labelEn": "No Vexilla (+0 pts)",
+              "labelZh": "不配載軍旗",
+              "grantsAbilityNoteZh": "執政盾：承受 S > T 攻擊致傷 -1"
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-sg-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-sg-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-sg-stand-vigil",
+          "nameEn": "Stand Vigil",
+          "nameZh": "堅守警戒",
+          "type": "datasheet",
+          "textEn": "Each time a model in this unit makes an attack, re-roll a Wound roll of 1; while within range of an objective marker you control, re-roll the Wound roll instead.",
+          "textZh": "攻擊時重擲致傷擲骰 1；若位於我方控制之目標點範圍內，改為全重擲致傷擲骰。"
+        },
+        {
+          "id": "ab-cust-sg-praesidium",
+          "nameEn": "Praesidium Shield",
+          "nameZh": "執政盾",
+          "type": "wargear",
+          "textEn": "Each time an attack targets this unit, if the Strength characteristic of that attack is greater than this unit's Toughness characteristic, subtract 1 from the Wound roll.",
+          "textZh": "以本單位為目標的攻擊若力量 S > 韌性 T (T7)，敵方致傷擲骰 -1。"
+        },
+        {
+          "id": "ab-cust-sg-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗",
+          "type": "wargear",
+          "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
+          "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-wardens",
+      "nameEn": "Custodian Wardens",
+      "nameZh": "禁軍看守者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 2, "basePoints": 200, "repetitionTax": [0, 30] },
+        { "models": 3, "basePoints": 295, "repetitionTax": [0, 30] }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "TRUSTED SENTINEL",
+        "DEEP STRIKE"
+      ],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-wd-spear-ranged",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        },
+        {
+          "id": "w-cust-wd-axe-ranged",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-wd-spear-melee",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "w-cust-wd-axe-melee",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（近戰）",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "4",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-wd-weapon",
+          "nameEn": "Warden Weapon",
+          "nameZh": "看守者主武器（免費互換）",
+          "scope": "per-model",
+          "ruleSummaryZh": "每名模型可免費選擇守護者長矛 (A6 S8 D2) 或城主戰斧 (A3 S10 D4)。",
+          "defaultChoiceId": "ch-wd-spear",
+          "choices": [
+            {
+              "id": "ch-wd-spear",
+              "labelEn": "Guardian spear (+0 pts)",
+              "labelZh": "守護者長矛 (A6 S8 AP-2 D2)",
+              "addsWeaponIds": ["w-cust-wd-spear-ranged", "w-cust-wd-spear-melee"]
+            },
+            {
+              "id": "ch-wd-axe",
+              "labelEn": "Castellan axe (+0 pts)",
+              "labelZh": "城主戰斧 (A3 S10 AP-2 D4)",
+              "addsWeaponIds": ["w-cust-wd-axe-ranged", "w-cust-wd-axe-melee"]
+            }
+          ]
+        },
+        {
+          "id": "opt-cust-wd-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗 (Vexilla・免費)",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "隊中 1 名模型可免費加掛軍旗，全隊 OC +1。",
+          "defaultChoiceId": "ch-wd-vex-yes",
+          "choices": [
+            {
+              "id": "ch-wd-vex-yes",
+              "labelEn": "Equipped with Vexilla (+0 pts)",
+              "labelZh": "配載帝皇軍旗 (OC +1・免費)",
+              "grantsAbilityNoteZh": "軍旗 (Vexilla)：隊中模型 OC +1；活體堡壘：承受攻擊 AP 惡化 1 (-1 AP)"
+            },
+            {
+              "id": "ch-wd-vex-no",
+              "labelEn": "No Vexilla (+0 pts)",
+              "labelZh": "不配載軍旗",
+              "grantsAbilityNoteZh": "活體堡壘：承受攻擊 AP 惡化 1 (-1 AP)"
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-wd-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-wd-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-wd-living-fortress",
+          "nameEn": "Living Fortress",
+          "nameZh": "活體堡壘",
+          "type": "datasheet",
+          "textEn": "Each time an attack targets this unit, worsen the Armour Penetration characteristic of that attack by 1.",
+          "textZh": "以本單位為目標的所有攻擊，武器穿甲 AP 惡化 1（減輕 1 點穿甲，2+ 裝甲極難擊穿）。"
+        },
+        {
+          "id": "ab-cust-wd-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗",
+          "type": "wargear",
+          "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
+          "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-allarus",
+      "nameEn": "Allarus Custodians",
+      "nameZh": "阿拉魯斯終結者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 2, "basePoints": 180, "repetitionTax": [0, 0, 30] },
+        { "models": 3, "basePoints": 270, "repetitionTax": [0, 0, 30] }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 8,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "TERMINATOR",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES",
+        "DEEP STRIKE"
+      ],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-al-balistus",
+          "nameEn": "Balistus grenade launcher",
+          "nameZh": "弩砲榴彈發射器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
           "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": ["ASSAULT", "BLAST 1"]
+        },
+        {
+          "id": "w-cust-al-spear-ranged",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        },
+        {
+          "id": "w-cust-al-axe-ranged",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-al-spear-melee",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
           "ap": -2,
           "damage": "2",
-          "keywords": ["ANTI-PSYKER 5+", "DEVASTATING WOUNDS"]
+          "keywords": []
+        },
+        {
+          "id": "w-cust-al-axe-melee",
+          "nameEn": "Castellan axe",
+          "nameZh": "城主戰斧（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "4",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-al-weapon",
+          "nameEn": "Terminator Weapon",
+          "nameZh": "終結者主武器（免費互換）",
+          "scope": "per-model",
+          "ruleSummaryZh": "每名模型常駐弩砲榴彈發射器，並可免費選配守護者長矛或城主戰斧。",
+          "defaultChoiceId": "ch-al-spear",
+          "choices": [
+            {
+              "id": "ch-al-spear",
+              "labelEn": "Guardian spear (+0 pts)",
+              "labelZh": "守護者長矛 (A6 S8 AP-2 D2)",
+              "addsWeaponIds": ["w-cust-al-spear-ranged", "w-cust-al-spear-melee"]
+            },
+            {
+              "id": "ch-al-axe",
+              "labelEn": "Castellan axe (+0 pts)",
+              "labelZh": "城主戰斧 (A3 S10 AP-2 D4)",
+              "addsWeaponIds": ["w-cust-al-axe-ranged", "w-cust-al-axe-melee"]
+            }
+          ]
+        },
+        {
+          "id": "opt-cust-al-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗 (Vexilla・免費)",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "隊中 1 名模型可免費加掛軍旗，全隊 OC +1。",
+          "defaultChoiceId": "ch-al-vex-yes",
+          "choices": [
+            {
+              "id": "ch-al-vex-yes",
+              "labelEn": "Equipped with Vexilla (+0 pts)",
+              "labelZh": "配載帝皇軍旗 (OC +1・免費)",
+              "grantsAbilityNoteZh": "軍旗 (Vexilla)：隊中模型 OC +1"
+            },
+            {
+              "id": "ch-al-vex-no",
+              "labelEn": "No Vexilla (+0 pts)",
+              "labelZh": "不配載軍旗"
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-al-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-al-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-al-slayer",
+          "nameEn": "Slayer of Tyrants",
+          "nameZh": "暴君屠戮者",
+          "type": "datasheet",
+          "textEn": "Each time a model in this unit makes an attack that targets a CHARACTER, MONSTER or VEHICLE unit, you can re-roll the Wound roll.",
+          "textZh": "攻擊敵方 [角色] / [怪獸] / [載具] 單位時，可全重擲致傷擲骰。"
+        },
+        {
+          "id": "ab-cust-al-vexilla",
+          "nameEn": "Vexilla",
+          "nameZh": "帝皇軍旗",
+          "type": "wargear",
+          "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
+          "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-vertus-praetors",
+      "nameEn": "Vertus Praetors",
+      "nameZh": "維圖斯禁衛騎士",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 2, "basePoints": 220, "repetitionTax": [0, 20] },
+        { "models": 3, "basePoints": 330, "repetitionTax": [0, 20] }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 8,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 7,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "75x42mm"
+      },
+      "keywords": [
+        "MOUNTED",
+        "FLY",
+        "IMPERIUM",
+        "ADEPTUS CUSTODES"
+      ],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": [],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-vp-salvo",
+          "nameEn": "Salvo launcher",
+          "nameZh": "齊射飛彈發射器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D3+2",
+          "keywords": []
+        },
+        {
+          "id": "w-cust-vp-bolter",
+          "nameEn": "Vertus hurricane bolter",
+          "nameZh": "維圖斯颶風爆彈槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["RAPID FIRE 3", "TWIN-LINKED"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-vp-lance",
+          "nameEn": "Interceptor lance",
+          "nameZh": "攔截騎槍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": ["LANCE"]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-vp-ranged",
+          "nameEn": "Jetbike Ranged Weapon",
+          "nameZh": "摩托車載遠程武器（免費互換）",
+          "scope": "per-model",
+          "ruleSummaryZh": "每台摩托可免費選配齊射飛彈發射器（反載具）或維圖斯颶風爆彈槍（清場）。",
+          "defaultChoiceId": "ch-vp-salvo",
+          "choices": [
+            {
+              "id": "ch-vp-salvo",
+              "labelEn": "Salvo launcher (+0 pts)",
+              "labelZh": "齊射飛彈發射器 (24\" A2 S10 AP-2 D D3+2)",
+              "addsWeaponIds": ["w-cust-vp-salvo"]
+            },
+            {
+              "id": "ch-vp-bolter",
+              "labelEn": "Vertus hurricane bolter (+0 pts)",
+              "labelZh": "維圖斯颶風爆彈槍 (18\" A3 S5 AP-1 D2 [速射 3、雙聯])",
+              "addsWeaponIds": ["w-cust-vp-bolter"]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-vp-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-vp-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "ab-cust-vp-quicksilver",
+          "nameEn": "Quicksilver Execution",
+          "nameZh": "水銀處決",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle, after this unit ends a Normal move or Advance, select one enemy unit it moved over and roll one D6 for each model in this unit: for each 2+, that enemy unit suffers 2 mortal wounds.",
+          "textZh": "每場戰鬥限一次，一般移動或突進飛越敵軍單位後，每台摩托擲 1 顆 D6，每擲出 2+ 造成 2 點致命傷。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-prosecutors",
+      "nameEn": "Prosecutor Squad",
+      "nameZh": "檢察官小隊（靜默修女）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 4, "basePoints": 45 },
+        { "models": 5, "basePoints": 50 },
+        { "models": 9, "basePoints": 80 },
+        { "models": 10, "basePoints": 90 }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 1,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM"
+      ],
+      "factionKeywords": ["ANATHEMA PSYKANA"],
+      "preGameTags": [],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-pros-boltgun",
+          "nameEn": "Boltgun",
+          "nameZh": "爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": ["ANTI-PSYKER 4+", "ASSAULT", "RAPID FIRE 1"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-pros-gun-stock",
+          "nameEn": "Gun stock",
+          "nameZh": "槍托",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-kc-daughters",
+          "id": "ab-cust-pros-daughters",
           "nameEn": "Daughters of the Abyss",
           "nameZh": "深淵之女",
           "type": "faction",
@@ -790,15 +2144,119 @@
           "textZh": "對靈能攻擊享有 [無懼傷痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+]。"
         },
         {
-          "id": "ab-cust-kc-anathema",
+          "id": "ab-cust-pros-anathema",
           "nameEn": "Anathema Psykana",
           "nameZh": "靜默修女編組",
           "type": "faction",
-          "textEn": "Cannot be your Warlord unless using the Null Maiden Vigil detachment.",
-          "textZh": "不可擔任戰帥 (Warlord)，除非選用「靜默守望 (Null Maiden Vigil)」分遣隊。"
+          "textEn": "ANATHEMA PSYKANA unit (does not have Martial Ka'tah). Ideal for low-cost home objective holding, actions, and anti-Psyker screening.",
+          "textZh": "屬於 [靜默修女] 編組，不具武藝型態 (Martial Ka'tah)；極低點數 OC 2，專司守家、做動作與反靈能掩護。"
+        },
+        {
+          "id": "ab-cust-pros-purity",
+          "nameEn": "Purity of Execution",
+          "nameZh": "純淨處決",
+          "type": "datasheet",
+          "textEn": "Each time a model in this unit makes a ranged attack that targets a PSYKER unit, that attack has the [PRECISION] and [DEVASTATING WOUNDS] abilities.",
+          "textZh": "遠程射擊敵方 [靈能者] (PSYKER) 單位時，武器獲得 [精準] 與 [毀滅創傷]。"
         }
       ],
-      "sourceLabel": "階段 1 測試單位（用於測試靜默修女戰帥限制驗證器）",
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-witchseekers",
+      "nameEn": "Witchseeker Squad",
+      "nameZh": "獵巫者小隊（靜默修女）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 4, "basePoints": 55 },
+        { "models": 5, "basePoints": 60 },
+        { "models": 9, "basePoints": 100 },
+        { "models": 10, "basePoints": 110 }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 1,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "SCOUTS 7\""
+      ],
+      "factionKeywords": ["ANATHEMA PSYKANA"],
+      "preGameTags": ["Scouts 7\""],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-ws-flamer",
+          "nameEn": "Witchseeker flamer",
+          "nameZh": "獵巫火焰噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": ["ANTI-PSYKER 4+", "ASSAULT", "BLAST 1", "TORRENT"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-ws-gun-stock",
+          "nameEn": "Gun stock",
+          "nameZh": "槍托",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-ws-scouts",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "Before the first turn begins, this unit can make a Normal move of up to 7\" (ending >9\" horizontally from all enemy models).",
+          "textZh": "開局前可搶先推進至多 7\"，用來卡位、搶點與前推警戒。"
+        },
+        {
+          "id": "ab-cust-ws-daughters",
+          "nameEn": "Daughters of the Abyss",
+          "nameZh": "深淵之女",
+          "type": "faction",
+          "textEn": "Feel No Pain 3+ vs Psychic Attacks; 6\" aura grants friendly ADEPTUS CUSTODES Feel No Pain 5+ vs Psychic Attacks.",
+          "textZh": "對靈能攻擊享有 [無懼傷痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+]。"
+        },
+        {
+          "id": "ab-cust-ws-anathema",
+          "nameEn": "Anathema Psykana",
+          "nameZh": "靜默修女編組",
+          "type": "faction",
+          "textEn": "ANATHEMA PSYKANA unit (does not have Martial Ka'tah). Excels at early board control, Overwatch threats, and forcing Battle-shock.",
+          "textZh": "屬於 [靜默修女] 編組，不具武藝型態 (Martial Ka'tah)；憑藉斥候 7\" 與自動命中噴火器壓制敵方先鋒。"
+        },
+        {
+          "id": "ab-cust-ws-sanctified",
+          "nameEn": "Sanctified Flames",
+          "nameZh": "聖化烈焰",
+          "type": "datasheet",
+          "textEn": "In your Shooting phase, after this unit has shot, select one enemy unit hit by one or more of those attacks. That enemy unit must take a Battle-shock test.",
+          "textZh": "我方射擊階段開火後，指定 1 支被本單位命中的敵軍單位，立即強制進行一次戰鬥震懾檢定。"
+        }
+      ],
+      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
       "updatedAt": "2026-11-30"
     }
   ]

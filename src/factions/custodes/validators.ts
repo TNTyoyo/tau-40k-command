@@ -24,7 +24,7 @@ export const validateUniqueShieldHost: FactionRosterValidator = ({ selectedDetac
 
 /**
  * Adeptus Custodes Rule: Anathema Psykana Warlord Restriction
- * Models with the ANATHEMA PSYKANA keyword cannot be selected as Warlord
+ * Models with the ANATHEMA PSYKANA keyword (in keywords or factionKeywords) cannot be selected as Warlord
  * unless the Null Maiden Vigil detachment is active in the roster.
  */
 export const validateAnathemaPsykanaWarlord: FactionRosterValidator = ({ roster, unitMap }) => {
@@ -36,8 +36,8 @@ export const validateAnathemaPsykanaWarlord: FactionRosterValidator = ({ roster,
     if (!ru.isWarlord) continue;
     const ds = unitMap.get(ru.unitId);
     if (!ds) continue;
-    const isAnathema = ds.keywords.some((k) => k.toUpperCase() === 'ANATHEMA PSYKANA');
-    if (isAnathema) {
+    const allKws = [...ds.keywords, ...ds.factionKeywords].map((k) => k.toUpperCase());
+    if (allKws.includes('ANATHEMA PSYKANA')) {
       issues.push({
         severity: 'error',
         code: 'ANATHEMA_PSYKANA_WARLORD_FORBIDDEN',
@@ -48,7 +48,39 @@ export const validateAnathemaPsykanaWarlord: FactionRosterValidator = ({ roster,
   return issues;
 };
 
+/**
+ * Adeptus Custodes Supreme Commander Rule:
+ * If Trajann Valoris (or any unit with SUPREME COMMANDER) is included in the army, he must be the Warlord.
+ */
+export const validateTrajannSupremeCommander: FactionRosterValidator = ({ roster, unitMap }) => {
+  let supremeName: string | null = null;
+  let supremeIsWarlord = false;
+
+  for (const ru of roster.units) {
+    const ds = unitMap.get(ru.unitId);
+    const isSupreme =
+      ru.unitId === 'cust-trajann-valoris' ||
+      Boolean(ds?.keywords.some((k) => k.toUpperCase() === 'SUPREME COMMANDER'));
+    if (isSupreme) {
+      supremeName = ds?.nameZh ?? ds?.nameEn ?? '圖拉真・瓦洛里斯 (Trajann Valoris)';
+      if (ru.isWarlord) supremeIsWarlord = true;
+    }
+  }
+
+  if (supremeName && !supremeIsWarlord) {
+    return [
+      {
+        severity: 'error',
+        code: 'SUPREME_COMMANDER_WARLORD',
+        messageZh: `最高指揮官 (Supreme Commander) 規則：若軍隊包含「${supremeName}」，必須由其擔任戰帥 (Warlord)！`,
+      },
+    ];
+  }
+  return [];
+};
+
 export const CUSTODES_ROSTER_VALIDATORS: FactionRosterValidator[] = [
   validateUniqueShieldHost,
   validateAnathemaPsykanaWarlord,
+  validateTrajannSupremeCommander,
 ];

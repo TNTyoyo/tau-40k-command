@@ -137,12 +137,12 @@ export function getFavouredKatahForDetachments(
 }
 
 /**
- * Checks whether a live unit has the Martial Ka'tah ability (ADEPTUS CUSTODES, not Anathema Psykana only).
+ * Checks whether a live unit has the Martial Ka'tah ability (ADEPTUS CUSTODES, strictly excluding ANATHEMA PSYKANA).
  */
 export function isKatahEligibleUnit(lu: LiveUnitState, ds?: UnitDatasheet): boolean {
   if (lu.deploymentStatus === 'destroyed') return false;
   if (!ds) return true;
-  const upperKws = ds.keywords.map((k) => k.toUpperCase());
+  const upperKws = [...ds.keywords, ...ds.factionKeywords].map((k) => k.toUpperCase());
   return upperKws.includes('ADEPTUS CUSTODES') && !upperKws.includes('ANATHEMA PSYKANA');
 }
 
