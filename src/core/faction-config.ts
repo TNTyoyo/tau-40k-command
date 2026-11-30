@@ -62,6 +62,11 @@ export interface FactionPhaseCoachHints {
  */
 export interface FactionConfig {
   id: string;
+  extends?: string; // Parent faction ID to inherit shared units/detachments/enhancements/stratagems (e.g. 'space-marines')
+  excludedUnitIds?: string[]; // Parent unit IDs prohibited for this sub-faction (e.g. Black Templars excluding Librarians)
+  excludedDetachmentIds?: string[];
+  excludedEnhancementIds?: string[];
+  excludedStratagemIds?: string[];
   rulesetVersion: string;
   nameZh: string;
   nameEn: string;

@@ -3,11 +3,23 @@ import { TAU_FACTION_CONFIG } from '../factions/tau/config.ts';
 import type {
   Detachment,
   DroneType,
+  Enhancement,
   FactionBaselineData,
   FactionZhOverlay,
   PhaseId,
+  Stratagem,
   UnitDatasheet,
 } from '../types/schema.ts';
+import {
+  FACTION_CATALOG,
+  FACTION_GROUPS,
+  getFactionCatalogByGroup,
+  getFactionCatalogEntry,
+  type FactionCatalogEntry,
+  type FactionGroupId,
+  type FactionGroupMeta,
+  type FactionStatus,
+} from './faction-catalog.ts';
 import type {
   ArmyRuleWidgetRegistration,
   FactionConfig,
@@ -18,6 +30,17 @@ import {
   type FactionPlugin,
   type FactionUnitSynthesis,
 } from './faction-plugin.ts';
+
+export {
+  FACTION_CATALOG,
+  FACTION_GROUPS,
+  getFactionCatalogByGroup,
+  getFactionCatalogEntry,
+  type FactionCatalogEntry,
+  type FactionGroupId,
+  type FactionGroupMeta,
+  type FactionStatus,
+};
 
 /**
  * Merges a language-neutral faction baseline JSON with its non-destructive zh-tw overlay.
@@ -101,12 +124,210 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   tau: [...TAU_FACTION_CONFIG.armyRuleWidgets],
 };
 
+function mergeById<T extends { id: string }>(
+  parentItems: T[],
+  childItems: T[],
+  excludedIds?: string[]
+): T[] {
+  const excluded = new Set(excludedIds ?? []);
+  const resultMap = new Map<string, T>();
+  for (const item of parentItems) {
+    if (!excluded.has(item.id)) {
+      resultMap.set(item.id, item);
+    }
+  }
+  for (const item of childItems) {
+    resultMap.set(item.id, item);
+  }
+  return Array.from(resultMap.values());
+}
+
+function mergeDetachments(
+  parentDetachments: Detachment[],
+  childDetachments: Detachment[],
+  excludedDetachmentIds?: string[],
+  excludedEnhancementIds?: string[],
+  excludedStratagemIds?: string[]
+): Detachment[] {
+  const excludedDet = new Set(excludedDetachmentIds ?? []);
+  const excludedEnh = new Set(excludedEnhancementIds ?? []);
+  const excludedStrat = new Set(excludedStratagemIds ?? []);
+  const map = new Map<string, Detachment>();
+
+  for (const det of parentDetachments) {
+    if (excludedDet.has(det.id)) continue;
+    map.set(det.id, {
+      ...det,
+      enhancements: det.enhancements.filter((e) => !excludedEnh.has(e.id)),
+      stratagems: det.stratagems.filter((s) => !excludedStrat.has(s.id)),
+    });
+  }
+
+  for (const childDet of childDetachments) {
+    const existing = map.get(childDet.id);
+    if (!existing) {
+      map.set(childDet.id, childDet);
+    } else {
+      map.set(childDet.id, {
+        ...existing,
+        ...childDet,
+        enhancements: mergeById<Enhancement>(
+          existing.enhancements,
+          childDet.enhancements,
+          excludedEnhancementIds
+        ),
+        stratagems: mergeById<Stratagem>(
+          existing.stratagems,
+          childDet.stratagems,
+          excludedStratagemIds
+        ),
+      });
+    }
+  }
+
+  return Array.from(map.values());
+}
+
+/**
+ * Resolves a FactionConfig with full `extends` parent inheritance support (e.g. Blood Angels -> Space Marines).
+ * Automatically merges parent shared units, detachments, enhancements, stratagems, glossaryTips,
+ * armyRuleWidgets, phaseCoach, and validators, while enforcing child `excludedUnitIds` prohibitions.
+ */
+export function resolveFactionConfig(
+  factionId: string,
+  visited = new Set<string>()
+): FactionConfig {
+  const raw = FACTION_CONFIG_REGISTRY[factionId];
+  if (!raw) {
+    return TAU_FACTION_CONFIG;
+  }
+
+  const catalogEntry = getFactionCatalogEntry(raw.id);
+  const parentId = raw.extends ?? catalogEntry?.extends;
+  const ownWidgets = ARMY_RULE_WIDGET_REGISTRY[raw.id] ?? raw.armyRuleWidgets ?? [];
+
+  if (!parentId || parentId === raw.id || visited.has(parentId)) {
+    return {
+      ...raw,
+      armyRuleWidgets: ownWidgets,
+    };
+  }
+
+  const parentRaw = FACTION_CONFIG_REGISTRY[parentId];
+  if (!parentRaw) {
+    return {
+      ...raw,
+      armyRuleWidgets: ownWidgets,
+    };
+  }
+
+  const nextVisited = new Set(visited);
+  nextVisited.add(raw.id);
+  const parent = resolveFactionConfig(parentId, nextVisited);
+
+  const mergedUnits = mergeById<UnitDatasheet>(
+    parent.units,
+    raw.units,
+    raw.excludedUnitIds
+  );
+
+  const mergedDetachments = mergeDetachments(
+    parent.detachments,
+    raw.detachments,
+    raw.excludedDetachmentIds,
+    raw.excludedEnhancementIds,
+    raw.excludedStratagemIds
+  );
+
+  const mergedEnhancements = mergedDetachments.flatMap((d) => d.enhancements);
+  const mergedStratagems = mergedDetachments.flatMap((d) => d.stratagems);
+  const mergedGlossaryTips = {
+    ...parent.glossaryTips,
+    ...raw.glossaryTips,
+  };
+  const mergedWidgets = mergeById<ArmyRuleWidgetRegistration>(
+    parent.armyRuleWidgets,
+    ownWidgets
+  );
+  const mergedMetaLists =
+    raw.metaLists.length > 0 ? raw.metaLists : parent.metaLists;
+
+  const excludedUnitIds = raw.excludedUnitIds ?? [];
+  const excludedUnitSet = new Set(excludedUnitIds);
+  const exclusionValidator: FactionRosterValidator[] =
+    excludedUnitIds.length > 0
+      ? [
+          ({ roster }) => {
+            const parentUnitMap = new Map(parent.units.map((u) => [u.id, u]));
+            return roster.units
+              .filter((ru) => excludedUnitSet.has(ru.unitId))
+              .map((ru) => {
+                const blockedUnit = parentUnitMap.get(ru.unitId);
+                const label = blockedUnit?.nameZh ?? blockedUnit?.nameEn ?? ru.unitId;
+                return {
+                  severity: 'error' as const,
+                  code: 'FACTION_EXCLUDED_UNIT',
+                  messageZh: `子陣營禁帶規則：「${raw.nameZh}」不可編入「${label}」！`,
+                };
+              });
+          },
+        ]
+      : [];
+
+  const mergedValidators: FactionRosterValidator[] = [
+    ...parent.validators,
+    ...raw.validators,
+    ...exclusionValidator,
+  ];
+
+  const mergedPhaseCoach =
+    parent.phaseCoach || raw.phaseCoach
+      ? {
+          ...parent.phaseCoach,
+          ...raw.phaseCoach,
+        }
+      : undefined;
+
+  const mergedBaseline: FactionBaselineData = {
+    ...parent.baseline,
+    ...raw.baseline,
+    factionId: raw.id,
+    nameEn: raw.nameEn,
+    nameZh: raw.nameZh,
+    units: mergedUnits,
+    detachments: mergedDetachments,
+  };
+
+  return {
+    ...parent,
+    ...raw,
+    extends: parentId,
+    baseline: mergedBaseline,
+    units: mergedUnits,
+    detachments: mergedDetachments,
+    enhancements: mergedEnhancements,
+    stratagems: mergedStratagems,
+    metaLists: mergedMetaLists,
+    glossaryTips: mergedGlossaryTips,
+    validators: mergedValidators,
+    armyRuleWidgets: mergedWidgets,
+    phaseCoach: mergedPhaseCoach,
+  };
+}
+
+export function isFactionReady(factionId: string): boolean {
+  if (FACTION_CONFIG_REGISTRY[factionId]) return true;
+  const entry = getFactionCatalogEntry(factionId);
+  return entry?.status === 'ready';
+}
+
 export function registerFactionConfig(config: FactionConfig): FactionConfig {
   FACTION_CONFIG_REGISTRY[config.id] = config;
-  FACTION_REGISTRY[config.id] = config.baseline;
-  FACTION_PLUGIN_REGISTRY[config.id] = config.plugin;
   ARMY_RULE_WIDGET_REGISTRY[config.id] = [...config.armyRuleWidgets];
-  return config;
+  FACTION_PLUGIN_REGISTRY[config.id] = config.plugin;
+  const resolved = resolveFactionConfig(config.id);
+  FACTION_REGISTRY[config.id] = resolved.baseline;
+  return resolved;
 }
 
 export function registerFaction(
@@ -150,8 +371,7 @@ export function registerFaction(
     plugin: effectivePlugin,
     armyRuleWidgets: [],
   };
-  registerFactionConfig(config);
-  return resolved;
+  return registerFactionConfig(config).baseline;
 }
 
 export function registerFactionPlugin(plugin: FactionPlugin): void {
@@ -192,37 +412,42 @@ export function getFactionArmyRuleWidgets(
   phase: PhaseId,
   turn: 'mine' | 'opponent'
 ): ArmyRuleWidgetRegistration[] {
-  const list = ARMY_RULE_WIDGET_REGISTRY[factionId] ?? [];
+  const list = FACTION_CONFIG_REGISTRY[factionId]
+    ? resolveFactionConfig(factionId).armyRuleWidgets
+    : ARMY_RULE_WIDGET_REGISTRY[factionId] ?? [];
   return list.filter(
     (w) => w.phases.includes(phase) && (w.turn === 'either' || w.turn === turn)
   );
 }
 
 export function findFactionConfig(factionId: string): FactionConfig | undefined {
-  return FACTION_CONFIG_REGISTRY[factionId];
+  if (!FACTION_CONFIG_REGISTRY[factionId]) return undefined;
+  return resolveFactionConfig(factionId);
 }
 
 export function getFactionConfig(factionId: string): FactionConfig {
-  return FACTION_CONFIG_REGISTRY[factionId] ?? TAU_FACTION_CONFIG;
+  return resolveFactionConfig(factionId);
 }
 
 export function listFactionConfigs(): FactionConfig[] {
-  return Object.values(FACTION_CONFIG_REGISTRY);
+  return Object.keys(FACTION_CONFIG_REGISTRY).map((id) => resolveFactionConfig(id));
 }
 
 export function getFactionValidators(factionId: string): FactionRosterValidator[] {
-  return FACTION_CONFIG_REGISTRY[factionId]?.validators ?? [];
+  if (!FACTION_CONFIG_REGISTRY[factionId]) return [];
+  return resolveFactionConfig(factionId).validators;
 }
 
 export function getFactionGlossaryTip(entryId: string, factionId: string): string | undefined {
-  return FACTION_CONFIG_REGISTRY[factionId]?.glossaryTips[entryId];
+  if (!FACTION_CONFIG_REGISTRY[factionId]) return undefined;
+  return resolveFactionConfig(factionId).glossaryTips[entryId];
 }
 
 export function formatDetachmentDisplayForFaction(
   detachment: Detachment,
   factionId: string
 ): string {
-  const cfg = FACTION_CONFIG_REGISTRY[factionId];
+  const cfg = findFactionConfig(factionId);
   if (cfg?.phaseCoach?.formatDetachmentDisplay) {
     return cfg.phaseCoach.formatDetachmentDisplay(detachment);
   }
@@ -233,7 +458,7 @@ export function formatDetachmentIdsForFaction(
   detachmentIds: string[],
   factionId: string
 ): string {
-  const cfg = FACTION_CONFIG_REGISTRY[factionId];
+  const cfg = findFactionConfig(factionId);
   if (cfg?.phaseCoach?.formatDetachmentIds) {
     return cfg.phaseCoach.formatDetachmentIds(detachmentIds, cfg.detachments);
   }
@@ -247,7 +472,10 @@ export function formatDetachmentIdsForFaction(
 }
 
 export function getFactionById(factionId: string): FactionBaselineData {
-  return FACTION_REGISTRY[factionId] ?? TAU_FACTION_CONFIG.baseline;
+  if (!FACTION_CONFIG_REGISTRY[factionId]) {
+    return TAU_FACTION_CONFIG.baseline;
+  }
+  return resolveFactionConfig(factionId).baseline;
 }
 
 export function getFactionPlugin(factionId: string): FactionPlugin | undefined {
@@ -255,7 +483,7 @@ export function getFactionPlugin(factionId: string): FactionPlugin | undefined {
 }
 
 export function listAvailableFactions(): FactionBaselineData[] {
-  return Object.values(FACTION_REGISTRY);
+  return Object.keys(FACTION_CONFIG_REGISTRY).map((id) => resolveFactionConfig(id).baseline);
 }
 
 export function synthesizeUnitForFaction(

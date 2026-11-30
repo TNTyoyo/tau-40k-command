@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
@@ -17,9 +17,13 @@ import { MetaPage } from './components/Meta/MetaPage.tsx';
 import { ReportPage } from './components/Report/ReportPage.tsx';
 import { ScoreboardPage } from './components/Scoreboard/ScoreboardPage.tsx';
 import { ToolsPage } from './components/Tools/ToolsPage.tsx';
+import {
+  FactionPickerModal,
+  FactionTriggerButton,
+} from './components/common/FactionPickerModal.tsx';
 import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
-import { getFactionConfig, listFactionConfigs } from './core/faction-registry.ts';
+import { getFactionConfig } from './core/faction-registry.ts';
 import { registerTauUiPlugin } from './factions/tau/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
@@ -93,10 +97,10 @@ export function App() {
     activeTab,
     setActiveTab,
     activeFactionId,
-    setActiveFactionId,
-    showToast,
     matchHistory,
   } = useAppStore();
+
+  const [factionPickerOpen, setFactionPickerOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -116,7 +120,6 @@ export function App() {
   }, [activeTab, setActiveTab]);
 
   const currentTab: AppNavTab = activeTab === 'tutorial' ? 'builder' : activeTab;
-  const availableFactions = listFactionConfigs();
   const activeFaction = getFactionConfig(activeFactionId);
 
   return (
@@ -124,10 +127,16 @@ export function App() {
       {/* Global Floating Toast (outside main layout flow -> zero layout shift) */}
       <GlobalToast />
 
+      {/* 4-Grand-Alliance Faction Picker Modal */}
+      <FactionPickerModal
+        isOpen={factionPickerOpen}
+        onClose={() => setFactionPickerOpen(false)}
+      />
+
       {/* Sleek Single-Row Top Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/85 backdrop-blur-xl no-print">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
-          {/* Generic Brand + Faction Selector */}
+          {/* Generic Brand + Faction Picker Trigger */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
@@ -150,26 +159,11 @@ export function App() {
               </div>
             </button>
 
-            {/* Faction Switcher (extensible entry point for multi-faction configs) */}
-            <select
-              aria-label="切換陣營"
-              value={activeFaction.id}
-              onChange={(e) => {
-                const nextId = e.target.value;
-                if (nextId === activeFaction.id) return;
-                const nextCfg = getFactionConfig(nextId);
-                setActiveFactionId(nextId);
-                showToast(`已切換陣營：${nextCfg.nameZh} (${nextCfg.nameEn})`, 'info');
-              }}
-              className="tac-input px-2 py-1 text-xs font-bold text-[var(--accent-gold)] max-w-[148px] sm:max-w-[195px] cursor-pointer"
-              title="切換操作陣營（預留多陣營擴充入口）"
-            >
-              {availableFactions.map((fac) => (
-                <option key={fac.id} value={fac.id}>
-                  {fac.nameZh} ({fac.nameEn})
-                </option>
-              ))}
-            </select>
+            <FactionTriggerButton
+              factionId={activeFaction.id}
+              fallbackNameZh={activeFaction.nameZh}
+              onClick={() => setFactionPickerOpen(true)}
+            />
           </div>
 
           {/* Desktop Navigation */}

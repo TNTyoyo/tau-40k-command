@@ -3,12 +3,18 @@ import test from 'node:test';
 import { createBattleFromRoster, switchToMyTurn } from '../src/core/battle-engine.ts';
 import { createDefaultRosterUnit, evaluateRoster } from '../src/core/builder-engine.ts';
 import {
+  FACTION_CATALOG,
+  FACTION_GROUPS,
   getFactionArmyRuleWidgets,
+  getFactionCatalogByGroup,
+  getFactionCatalogEntry,
   getFactionConfig,
   getFactionValidators,
+  isFactionReady,
   listFactionConfigs,
   registerFactionArmyRuleWidget,
   registerFactionConfig,
+  resolveFactionConfig,
 } from '../src/core/faction-registry.ts';
 import {
   findGlossaryEntry,
@@ -306,4 +312,242 @@ test('Multi-Faction Architecture #4: Faction validators[] are decoupled from sha
     orkConfig.baseline
   );
   assert.equal(validOrkEval.isValid, true);
+});
+
+test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027au ready, and 6 Space Marine chapters extend space-marines', () => {
+  assert.deepEqual(
+    FACTION_GROUPS.map((g) => g.id),
+    ['imperium', 'space-marines', 'chaos', 'xenos']
+  );
+
+  assert.equal(getFactionCatalogByGroup('imperium').length, 7);
+  assert.equal(getFactionCatalogByGroup('space-marines').length, 7);
+  assert.equal(getFactionCatalogByGroup('chaos').length, 7);
+  assert.equal(getFactionCatalogByGroup('xenos').length, 8);
+  assert.equal(FACTION_CATALOG.length, 29);
+
+  // Only T'au is marked ready in FACTION_CATALOG
+  const readyEntries = FACTION_CATALOG.filter((e) => e.status === 'ready');
+  assert.equal(readyEntries.length, 1);
+  assert.equal(readyEntries[0].id, 'tau');
+  assert.equal(isFactionReady('tau'), true);
+  assert.equal(isFactionReady('blood-angels'), false);
+
+  // All 6 Space Marine chapters declare extends: 'space-marines'
+  for (const chapterId of [
+    'ultramarines',
+    'blood-angels',
+    'dark-angels',
+    'space-wolves',
+    'black-templars',
+    'deathwatch',
+  ]) {
+    const entry = getFactionCatalogEntry(chapterId);
+    assert.ok(entry, `Missing chapter ${chapterId}`);
+    assert.equal(entry.extends, 'space-marines');
+  }
+  assert.equal(getFactionCatalogEntry('space-marines')?.extends, undefined);
+
+  // Every catalog entry has valid accentColor, SVG markup, and structured elements
+  for (const entry of FACTION_CATALOG) {
+    assert.match(entry.accentColor, /^#[0-9A-Fa-f]{6}$/);
+    assert.ok(entry.iconSvg.startsWith('<svg ') && entry.iconSvg.endsWith('</svg>'));
+    assert.ok(entry.iconElements.length > 0);
+  }
+});
+
+test('resolveFactionConfig(factionId): merges parent Space Marines units/detachments/widgets/tips with child chapter overrides & exclusions', () => {
+  const parentSmBaseline: FactionBaselineData = {
+    factionId: 'mock-sm-parent',
+    ruleset_version: '11e',
+    nameEn: 'Space Marines',
+    nameZh: '星際戰士（通用）',
+    isMockSample: true,
+    dataVersion: '11e-test',
+    lastSyncedAt: '2026-11-29T00:00:00Z',
+    armyRuleNameEn: 'Oath of Moment',
+    armyRuleNameZh: '時刻誓言',
+    armyRuleTextEn: 'Select one enemy unit in Command phase.',
+    armyRuleTextZh: '指揮階段指定一個敵方目標。',
+    detachments: [
+      {
+        id: 'sm-gladius',
+        nameEn: 'Gladius Task Force',
+        nameZh: '短劍特遣隊',
+        dpCost: 2,
+        ruleName: 'Combat Doctrines',
+        ruleText: 'Select a doctrine.',
+        unlockedDispositions: ['標準規則'],
+        enhancements: [
+          {
+            id: 'enh-sm-fire-disc',
+            detachmentId: 'sm-gladius',
+            nameEn: 'Fire Discipline',
+            nameZh: '射擊紀律',
+            points: 25,
+            textEn: 'Sustained Hits 1.',
+          },
+        ],
+        stratagems: [
+          {
+            id: 'st-sm-armour',
+            detachmentId: 'sm-gladius',
+            nameEn: 'Armour of Contempt',
+            nameZh: '輕蔑護甲',
+            cp: 1,
+            turn: 'either',
+            phases: ['shooting', 'fight'],
+            categoryEn: 'Battle Tactic',
+            whenEn: 'When targeted',
+            targetEn: 'One unit',
+            effectEn: 'Worsen AP by 1.',
+          },
+        ],
+      },
+    ],
+    units: [
+      {
+        id: 'sm-intercessors',
+        nameEn: 'Intercessor Squad',
+        nameZh: '仲裁者小隊',
+        role: 'Battleline',
+        maxCopies: 6,
+        pointsTiers: [{ models: 5, basePoints: 80 }],
+        stats: { m: '6"', t: 4, sv: '3+', w: 2, ld: '6+', oc: 2 },
+        keywords: ['INFANTRY', 'BATTLELINE'],
+        factionKeywords: ['ADEPTUS ASTARTES'],
+        rangedWeapons: [],
+        meleeWeapons: [],
+        wargearOptions: [],
+        abilities: [],
+      },
+      {
+        id: 'sm-librarian',
+        nameEn: 'Librarian',
+        nameZh: '智庫館長',
+        role: 'Character',
+        maxCopies: 3,
+        pointsTiers: [{ models: 1, basePoints: 65 }],
+        stats: { m: '6"', t: 4, sv: '3+', w: 4, ld: '6+', oc: 1 },
+        keywords: ['INFANTRY', 'CHARACTER', 'PSYKER'],
+        factionKeywords: ['ADEPTUS ASTARTES'],
+        rangedWeapons: [],
+        meleeWeapons: [],
+        wargearOptions: [],
+        abilities: [],
+      },
+    ],
+  };
+
+  const parentConfig = createFactionConfigSkeleton({
+    baseline: parentSmBaseline,
+    shortLabel: 'SM',
+    searchPlaceholder: '搜尋星際戰士...',
+    glossaryTips: {
+      cover: '星際戰士可用輕蔑護甲搭配掩體抵消高穿甲火力。',
+    },
+  });
+  registerFactionConfig(parentConfig);
+  registerFactionArmyRuleWidget('mock-sm-parent', {
+    id: 'sm-oath-widget',
+    nameZh: '時刻誓言',
+    nameEn: 'Oath of Moment',
+    phases: ['command'],
+    turn: 'mine',
+    component: () => null,
+  });
+
+  const childBtBaseline: FactionBaselineData = {
+    factionId: 'mock-bt-child',
+    ruleset_version: '11e',
+    nameEn: 'Black Templars',
+    nameZh: '黑色聖堂',
+    isMockSample: true,
+    dataVersion: '11e-test',
+    lastSyncedAt: '2026-11-29T00:00:00Z',
+    armyRuleNameEn: 'Oath of Moment',
+    armyRuleNameZh: '時刻誓言',
+    armyRuleTextEn: 'Select one enemy unit in Command phase.',
+    armyRuleTextZh: '指揮階段指定一個敵方目標。',
+    detachments: [
+      {
+        id: 'bt-righteous',
+        nameEn: 'Righteous Crusaders',
+        nameZh: '正義遠征軍',
+        dpCost: 2,
+        ruleName: 'Templar Vows',
+        ruleText: 'Pick a Templar Vow.',
+        unlockedDispositions: ['標準規則'],
+        enhancements: [],
+        stratagems: [],
+      },
+    ],
+    units: [
+      {
+        id: 'bt-sword-brethren',
+        nameEn: 'Primaris Sword Brethren',
+        nameZh: '劍衛兄弟會',
+        role: 'Other',
+        maxCopies: 3,
+        pointsTiers: [{ models: 5, basePoints: 150 }],
+        stats: { m: '6"', t: 4, sv: '3+', w: 3, ld: '6+', oc: 1 },
+        keywords: ['INFANTRY'],
+        factionKeywords: ['ADEPTUS ASTARTES', 'BLACK TEMPLARS'],
+        rangedWeapons: [],
+        meleeWeapons: [],
+        wargearOptions: [],
+        abilities: [],
+      },
+    ],
+  };
+
+  const childConfig = {
+    ...createFactionConfigSkeleton({
+      baseline: childBtBaseline,
+      shortLabel: 'BT',
+      searchPlaceholder: '搜尋黑色聖堂...',
+      glossaryTips: {
+        charge: '黑色聖堂搭配正義遠征誓言可強化近戰衝鋒收割。',
+      },
+    }),
+    extends: 'mock-sm-parent',
+    excludedUnitIds: ['sm-librarian'],
+  };
+  registerFactionConfig(childConfig);
+
+  const resolvedBt = resolveFactionConfig('mock-bt-child');
+  assert.equal(resolvedBt.extends, 'mock-sm-parent');
+  // Inherits Intercessors, excludes Librarian, appends Sword Brethren
+  assert.deepEqual(
+    resolvedBt.units.map((u) => u.id),
+    ['sm-intercessors', 'bt-sword-brethren']
+  );
+  // Merges parent Gladius + child Righteous Crusaders + parent enhancements/stratagems
+  assert.deepEqual(
+    resolvedBt.detachments.map((d) => d.id),
+    ['sm-gladius', 'bt-righteous']
+  );
+  assert.ok(resolvedBt.enhancements.some((e) => e.id === 'enh-sm-fire-disc'));
+  assert.ok(resolvedBt.stratagems.some((s) => s.id === 'st-sm-armour'));
+  // Inherits parent glossaryTip + keeps child glossaryTip
+  assert.ok(resolvedBt.glossaryTips.cover?.includes('輕蔑護甲'));
+  assert.ok(resolvedBt.glossaryTips.charge?.includes('黑色聖堂'));
+  // Inherits parent ArmyRuleWidget
+  assert.equal(getFactionArmyRuleWidgets('mock-bt-child', 'command', 'mine').length, 1);
+
+  // Automatic exclusion validator blocks bringing excluded Librarian into Black Templars
+  const illegalBtRoster: ArmyRoster = {
+    id: 'r-bt-illegal',
+    name: 'Illegal BT with Librarian',
+    factionId: 'mock-bt-child',
+    battleSize: 'incursion',
+    selectedDetachmentIds: ['bt-righteous'],
+    units: [
+      { ...createDefaultRosterUnit(parentSmBaseline.units[1]), isWarlord: true }, // sm-librarian!
+    ],
+    updatedAt: '',
+  };
+  const btEval = evaluateRoster(illegalBtRoster, resolvedBt.baseline);
+  assert.equal(btEval.isValid, false);
+  assert.ok(btEval.issues.some((i) => i.code === 'FACTION_EXCLUDED_UNIT'));
 });
