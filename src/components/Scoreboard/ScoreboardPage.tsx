@@ -26,9 +26,14 @@ import {
 } from '../../data/battle-presets.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 
-export const ScoreboardPage: React.FC = () => {
+interface ScoreboardPageProps {
+  embedded?: boolean;
+}
+
+export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false }) => {
   const {
     activeFactionId,
+    noviceMode,
     battle: storeBattle,
     roster,
     updateRoundScore,
@@ -64,6 +69,7 @@ export const ScoreboardPage: React.FC = () => {
   };
 
   if (!battle) {
+    if (embedded) return null;
     return (
       <div className="tac-card tac-card-accent p-8 text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] text-xs font-mono-hud font-bold text-[var(--accent-gold)]">
@@ -94,10 +100,88 @@ export const ScoreboardPage: React.FC = () => {
   const isKnownOpponent = ALL_OPPONENT_OPTIONS.some((o) => o.value === battle.opponentFaction);
   const opponentSelectValue = isKnownOpponent ? battle.opponentFaction : CUSTOM_OPPONENT_VALUE;
 
+  const opponentEditorNode = !editingOpponent ? (
+    <button
+      type="button"
+      onClick={() => {
+        setCustomOppDraft(isKnownOpponent ? '' : battle.opponentFaction);
+        setEditingOpponent(true);
+      }}
+      title="點擊直接更換對手陣營（無須退回開局精靈）"
+      className="inline-flex items-center gap-1.5 text-xs font-mono-hud text-red-400 hover:text-red-300 px-2 py-0.5 rounded-lg border border-transparent hover:border-red-400/40 hover:bg-red-500/10 transition cursor-pointer"
+    >
+      <span>對手：{battle.opponentFaction || '未指定對手'}</span>
+      <Pencil className="w-3 h-3 shrink-0" />
+    </button>
+  ) : (
+    <div className="space-y-1.5 text-left md:text-right">
+      <div className="inline-flex items-center gap-1 w-full md:justify-end">
+        <select
+          aria-label="更換對手陣營"
+          value={opponentSelectValue}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === CUSTOM_OPPONENT_VALUE) {
+              setCustomOppDraft(isKnownOpponent ? '' : battle.opponentFaction);
+            } else {
+              updateBattleWithUndo((b) => ({ ...b, opponentFaction: val }));
+              setEditingOpponent(false);
+              showNotice(`已更換對手陣營為「${val}」`, 'info');
+            }
+          }}
+          className="tac-input px-2 py-1 text-xs font-bold max-w-[220px]"
+        >
+          {OPPONENT_FACTION_GROUPS.map((grp) => (
+            <optgroup key={grp.groupId} label={grp.labelZh}>
+              {grp.options.map((opt) => (
+                <option key={opt.id} value={opt.value}>
+                  {opt.labelZh} ({opt.labelEn})
+                </option>
+              ))}
+            </optgroup>
+          ))}
+          <option value={CUSTOM_OPPONENT_VALUE}>其他（自訂輸入）</option>
+        </select>
+        <button
+          type="button"
+          onClick={() => setEditingOpponent(false)}
+          aria-label="關閉更換對手陣營"
+          className="p-1 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
+      </div>
+      {opponentSelectValue === CUSTOM_OPPONENT_VALUE && (
+        <div className="flex items-center gap-1 md:justify-end">
+          <input
+            type="text"
+            value={customOppDraft}
+            onChange={(e) => setCustomOppDraft(e.target.value)}
+            placeholder="輸入自訂對手陣營..."
+            className="tac-input px-2 py-1 text-xs w-40"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              const clean = customOppDraft.trim();
+              if (!clean) return;
+              updateBattleWithUndo((b) => ({ ...b, opponentFaction: clean }));
+              setEditingOpponent(false);
+              showNotice(`已更新對手陣營為「${clean}」`, 'info');
+            }}
+            className="px-2 py-1 rounded-lg bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+          >
+            套用
+          </button>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="space-y-4">
-      {/* Sample Battle Notice Banner (when viewing a demo/coach battle) */}
-      {battle.isSample && (
+      {/* Standalone-only Sample Banner & 100-Point Header (omitted when embedded inside Battle HUD to avoid duplicate controls) */}
+      {!embedded && battle.isSample && (
         <div className="rounded-xl border border-amber-400/60 bg-amber-500/12 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 font-bold text-amber-300">
             <span className="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[10px] font-black">
@@ -115,223 +199,195 @@ export const ScoreboardPage: React.FC = () => {
         </div>
       )}
 
-      {/* 100-Point Summary Banner + Bidirectional CP Controls for Both Sides */}
-      <section className="tac-card tac-card-accent p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-        <div className="text-center md:text-left space-y-1">
-          <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-            我方 {factionConfig.nameZh} ({factionConfig.nameEn.toUpperCase()})
-          </div>
-          <div className="text-4xl font-black font-mono-hud text-[var(--accent-gold)]">
-            {totals.myTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
-          </div>
-          <div className="text-xs text-[var(--text-muted)]">
-            主要 {totals.myPrimary}/50 · 次要 {totals.mySecondary}/40 · 塗裝 {battle.myPaintedBonus ? 10 : 0}
-          </div>
-          {(totals.myPrimaryOverflow || totals.mySecondaryOverflow) && (
-            <div className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]">
-              <AlertTriangle className="w-3 h-3 shrink-0" />
-              {totals.myPrimaryOverflow && `主要原 ${totals.myPrimaryRaw}（已達上限，溢位不計）`}
-              {totals.myPrimaryOverflow && totals.mySecondaryOverflow && ' · '}
-              {totals.mySecondaryOverflow && `次要原 ${totals.mySecondaryRaw}（已達上限，溢位不計）`}
-            </div>
-          )}
-        </div>
-
-        {/* Center: Battle Round Badge + Bidirectional CP Controls + Actions */}
-        <div className="flex flex-col items-center gap-2.5">
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            {battle.isSample && (
-              <span className="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-black">
-                [範例]
+      {embedded ? (
+        /* Embedded Compact Breakdown + Opponent Switcher Strip */
+        <div className="tac-card p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="space-y-1">
+            <div className="font-mono-hud">
+              <span className="font-black text-[var(--accent-gold)]">
+                我方 {totals.myTotal}/100 VP
               </span>
+              <span className="text-[var(--text-muted)] ml-2">
+                主要 {totals.myPrimary}/50 · 次要 {totals.mySecondary}/40 · 塗裝{' '}
+                {battle.myPaintedBonus ? 10 : 0}
+              </span>
+            </div>
+            <div className="font-mono-hud">
+              <span className="font-black text-[var(--text-main)]">
+                對手 {totals.oppTotal}/100 VP
+              </span>
+              <span className="text-[var(--text-muted)] ml-2">
+                主要 {totals.oppPrimary}/50 · 次要 {totals.oppSecondary}/40 · 塗裝{' '}
+                {battle.oppPaintedBonus ? 10 : 0}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {opponentEditorNode}
+            {!noviceMode && (
+              <button
+                type="button"
+                onClick={() => {
+                  const res = discardOppSecondaryForCp();
+                  showNotice(res.message, res.cpGranted ? 'info' : 'warn');
+                }}
+                className={`min-h-[32px] px-2.5 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                  oppExtraCpUsedThisRound
+                    ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
+                    : 'border-red-400/50 bg-red-500/10 text-red-400 hover:bg-red-500/20'
+                }`}
+                title="記錄對手棄置次要任務換取本戰輪 +1 CP（每戰輪限 1 次）"
+              >
+                <RefreshCw className="w-3 h-3" />
+                {oppExtraCpUsedThisRound ? '對手棄牌 CP 已滿 (1/1)' : '對手棄牌換 +1 CP'}
+              </button>
             )}
-            <span className="px-3 py-1 rounded-full bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud font-bold text-[var(--text-main)]">
-              第 {battle.round} / 5 戰輪 · {battle.activeTurn === 'mine' ? '我方回合' : '對手回合'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 w-full max-w-xs">
-            {/* My CP -1 / +1 */}
-            <div className="tac-inset px-2 py-1.5 flex items-center justify-between gap-1">
-              <button
-                type="button"
-                aria-label="我方 CP 減 1"
-                disabled={battle.myCp <= 0}
-                onClick={() => adjustCp('mine', -1, '計分板手動調整 -1 CP')}
-                className="w-7 h-7 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
-              >
-                <Minus className="w-3.5 h-3.5" />
-              </button>
-              <div className="text-center leading-tight">
-                <div className="text-[10px] text-[var(--accent-cyan)] font-bold">我方 CP</div>
-                <div className="font-mono-hud text-sm font-black">{battle.myCp}</div>
-              </div>
-              <button
-                type="button"
-                aria-label="我方 CP 加 1"
-                onClick={() => adjustCp('mine', 1, '計分板手動調整 +1 CP')}
-                className="w-7 h-7 rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Opponent CP -1 / +1 */}
-            <div className="tac-inset px-2 py-1.5 flex items-center justify-between gap-1">
-              <button
-                type="button"
-                aria-label="對手 CP 減 1"
-                disabled={battle.oppCp <= 0}
-                onClick={() => adjustCp('opponent', -1, '對手 CP -1')}
-                className="w-7 h-7 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
-              >
-                <Minus className="w-3.5 h-3.5" />
-              </button>
-              <div className="text-center leading-tight">
-                <div className="text-[10px] text-red-400 font-bold">對手 CP</div>
-                <div className="font-mono-hud text-sm font-black">{battle.oppCp}</div>
-              </div>
-              <button
-                type="button"
-                aria-label="對手 CP 加 1"
-                onClick={() => adjustCp('opponent', 1, '對手 CP +1')}
-                className="w-7 h-7 rounded-lg border border-red-400/50 bg-red-500/10 text-red-400 flex items-center justify-center cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                const res = discardOppSecondaryForCp();
-                showNotice(res.message, res.cpGranted ? 'info' : 'warn');
-              }}
-              className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition ${
-                oppExtraCpUsedThisRound
-                  ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
-                  : 'border-red-400/50 bg-red-500/10 text-red-400 hover:bg-red-500/20'
-              }`}
-              title="記錄對手棄置次要任務換取本戰輪 +1 CP（每戰輪限 1 次）"
-            >
-              <RefreshCw className="w-3 h-3" />
-              {oppExtraCpUsedThisRound ? '對手棄牌 CP 已滿 (1/1)' : '對手棄牌換 +1 CP'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirmResetOpen(true)}
-              className="min-h-[34px] px-2.5 py-1 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-red-400 hover:border-red-500/50 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition"
-            >
-              <RotateCcw className="w-3 h-3" /> {battle.isSample ? '清空範例' : '重開對戰'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirmEndOpen(true)}
-              className="min-h-[34px] px-3.5 py-1 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Trophy className="w-3.5 h-3.5" /> 結束並產戰報
-            </button>
           </div>
         </div>
+      ) : (
+        /* Standalone 100-Point Summary Banner + Bidirectional CP Controls for Both Sides */
+        <section className="tac-card tac-card-accent p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div className="text-center md:text-left space-y-1">
+            <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
+              我方 {factionConfig.nameZh} ({factionConfig.nameEn.toUpperCase()})
+            </div>
+            <div className="text-4xl font-black font-mono-hud text-[var(--accent-gold)]">
+              {totals.myTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
+            </div>
+            <div className="text-xs text-[var(--text-muted)]">
+              主要 {totals.myPrimary}/50 · 次要 {totals.mySecondary}/40 · 塗裝 {battle.myPaintedBonus ? 10 : 0}
+            </div>
+            {(totals.myPrimaryOverflow || totals.mySecondaryOverflow) && (
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]">
+                <AlertTriangle className="w-3 h-3 shrink-0" />
+                {totals.myPrimaryOverflow && `主要原 ${totals.myPrimaryRaw}（已達上限，溢位不計）`}
+                {totals.myPrimaryOverflow && totals.mySecondaryOverflow && ' · '}
+                {totals.mySecondaryOverflow && `次要原 ${totals.mySecondaryRaw}（已達上限，溢位不計）`}
+              </div>
+            )}
+          </div>
 
-        {/* Right: Clickable Opponent Faction + Score */}
-        <div className="text-center md:text-right space-y-1">
-          {!editingOpponent ? (
-            <button
-              type="button"
-              onClick={() => {
-                setCustomOppDraft(isKnownOpponent ? '' : battle.opponentFaction);
-                setEditingOpponent(true);
-              }}
-              title="點擊直接更換對手陣營（無須退回開局精靈）"
-              className="inline-flex items-center gap-1.5 text-xs font-mono-hud text-red-400 hover:text-red-300 px-2 py-0.5 rounded-lg border border-transparent hover:border-red-400/40 hover:bg-red-500/10 transition cursor-pointer"
-            >
-              <span>對手 {battle.opponentFaction || '未指定對手'}</span>
-              <Pencil className="w-3 h-3 shrink-0" />
-            </button>
-          ) : (
-            <div className="space-y-1.5 text-left md:text-right">
-              <div className="inline-flex items-center gap-1 w-full md:justify-end">
-                <select
-                  aria-label="更換對手陣營"
-                  value={opponentSelectValue}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (val === CUSTOM_OPPONENT_VALUE) {
-                      setCustomOppDraft(isKnownOpponent ? '' : battle.opponentFaction);
-                    } else {
-                      updateBattleWithUndo((b) => ({ ...b, opponentFaction: val }));
-                      setEditingOpponent(false);
-                      showNotice(`已更換對手陣營為「${val}」`, 'info');
-                    }
-                  }}
-                  className="tac-input px-2 py-1 text-xs font-bold max-w-[220px]"
-                >
-                  {OPPONENT_FACTION_GROUPS.map((grp) => (
-                    <optgroup key={grp.groupId} label={grp.labelZh}>
-                      {grp.options.map((opt) => (
-                        <option key={opt.id} value={opt.value}>
-                          {opt.labelZh} ({opt.labelEn})
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                  <option value={CUSTOM_OPPONENT_VALUE}>其他（自訂輸入）</option>
-                </select>
+          {/* Center: Battle Round Badge + Bidirectional CP Controls + Actions */}
+          <div className="flex flex-col items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              {battle.isSample && (
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-black">
+                  [範例]
+                </span>
+              )}
+              <span className="px-3 py-1 rounded-full bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud font-bold text-[var(--text-main)]">
+                第 {battle.round} / 5 戰輪 · {battle.activeTurn === 'mine' ? '我方回合' : '對手回合'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 w-full max-w-xs">
+              <div className="tac-inset px-2 py-1.5 flex items-center justify-between gap-1">
                 <button
                   type="button"
-                  onClick={() => setEditingOpponent(false)}
-                  aria-label="關閉更換對手陣營"
-                  className="p-1 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                  aria-label="我方 CP 減 1"
+                  disabled={battle.myCp <= 0}
+                  onClick={() => adjustCp('mine', -1, '計分板手動調整 -1 CP')}
+                  className="w-7 h-7 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <Minus className="w-3.5 h-3.5" />
+                </button>
+                <div className="text-center leading-tight">
+                  <div className="text-[10px] text-[var(--accent-cyan)] font-bold">我方 CP</div>
+                  <div className="font-mono-hud text-sm font-black">{battle.myCp}</div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="我方 CP 加 1"
+                  onClick={() => adjustCp('mine', 1, '計分板手動調整 +1 CP')}
+                  className="w-7 h-7 rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
-              {opponentSelectValue === CUSTOM_OPPONENT_VALUE && (
-                <div className="flex items-center gap-1 md:justify-end">
-                  <input
-                    type="text"
-                    value={customOppDraft}
-                    onChange={(e) => setCustomOppDraft(e.target.value)}
-                    placeholder="輸入自訂對手陣營..."
-                    className="tac-input px-2 py-1 text-xs w-40"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const clean = customOppDraft.trim();
-                      if (!clean) return;
-                      updateBattleWithUndo((b) => ({ ...b, opponentFaction: clean }));
-                      setEditingOpponent(false);
-                      showNotice(`已更新對手陣營為「${clean}」`, 'info');
-                    }}
-                    className="px-2 py-1 rounded-lg bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
-                  >
-                    套用
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
 
-          <div className="text-4xl font-black font-mono-hud text-[var(--text-main)]">
-            {totals.oppTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
-          </div>
-          <div className="text-xs text-[var(--text-muted)]">
-            主要 {totals.oppPrimary}/50 · 次要 {totals.oppSecondary}/40 · 塗裝 {battle.oppPaintedBonus ? 10 : 0}
-          </div>
-          {(totals.oppPrimaryOverflow || totals.oppSecondaryOverflow) && (
-            <div className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]">
-              <AlertTriangle className="w-3 h-3 shrink-0" />
-              {totals.oppPrimaryOverflow && `主要原 ${totals.oppPrimaryRaw}（已達上限，溢位不計）`}
-              {totals.oppPrimaryOverflow && totals.oppSecondaryOverflow && ' · '}
-              {totals.oppSecondaryOverflow && `次要原 ${totals.oppSecondaryRaw}（已達上限，溢位不計）`}
+              <div className="tac-inset px-2 py-1.5 flex items-center justify-between gap-1">
+                <button
+                  type="button"
+                  aria-label="對手 CP 減 1"
+                  disabled={battle.oppCp <= 0}
+                  onClick={() => adjustCp('opponent', -1, '對手 CP -1')}
+                  className="w-7 h-7 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                >
+                  <Minus className="w-3.5 h-3.5" />
+                </button>
+                <div className="text-center leading-tight">
+                  <div className="text-[10px] text-red-400 font-bold">對手 CP</div>
+                  <div className="font-mono-hud text-sm font-black">{battle.oppCp}</div>
+                </div>
+                <button
+                  type="button"
+                  aria-label="對手 CP 加 1"
+                  onClick={() => adjustCp('opponent', 1, '對手 CP +1')}
+                  className="w-7 h-7 rounded-lg border border-red-400/50 bg-red-500/10 text-red-400 flex items-center justify-center cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
-          )}
-        </div>
-      </section>
+
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              {!noviceMode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const res = discardOppSecondaryForCp();
+                    showNotice(res.message, res.cpGranted ? 'info' : 'warn');
+                  }}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                    oppExtraCpUsedThisRound
+                      ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
+                      : 'border-red-400/50 bg-red-500/10 text-red-400 hover:bg-red-500/20'
+                  }`}
+                  title="記錄對手棄置次要任務換取本戰輪 +1 CP（每戰輪限 1 次）"
+                >
+                  <RefreshCw className="w-3 h-3" />
+                  {oppExtraCpUsedThisRound ? '對手棄牌 CP 已滿 (1/1)' : '對手棄牌換 +1 CP'}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(true)}
+                className="min-h-[34px] px-2.5 py-1 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-red-400 hover:border-red-500/50 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition"
+              >
+                <RotateCcw className="w-3 h-3" /> {battle.isSample ? '清空範例' : '重開對戰'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmEndOpen(true)}
+                className="min-h-[34px] px-3.5 py-1 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Trophy className="w-3.5 h-3.5" /> 結束並產戰報
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Clickable Opponent Faction + Score */}
+          <div className="text-center md:text-right space-y-1">
+            {opponentEditorNode}
+
+            <div className="text-4xl font-black font-mono-hud text-[var(--text-main)]">
+              {totals.oppTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
+            </div>
+            <div className="text-xs text-[var(--text-muted)]">
+              主要 {totals.oppPrimary}/50 · 次要 {totals.oppSecondary}/40 · 塗裝 {battle.oppPaintedBonus ? 10 : 0}
+            </div>
+            {(totals.oppPrimaryOverflow || totals.oppSecondaryOverflow) && (
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]">
+                <AlertTriangle className="w-3 h-3 shrink-0" />
+                {totals.oppPrimaryOverflow && `主要原 ${totals.oppPrimaryRaw}（已達上限，溢位不計）`}
+                {totals.oppPrimaryOverflow && totals.oppSecondaryOverflow && ' · '}
+                {totals.oppSecondaryOverflow && `次要原 ${totals.oppSecondaryRaw}（已達上限，溢位不計）`}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Secondary Objectives: Tactical / Fixed Switcher + Conditions + Quick Score + Guardrails */}
       <section className="tac-card p-4 space-y-3">
@@ -341,7 +397,9 @@ export const ScoreboardPage: React.FC = () => {
               次要任務（單回合上限 15 VP · 總上限 40 VP）
             </div>
             <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
-              手牌上限 2 張；每戰輪透過棄牌獲得額外 CP 上限 +1（本戰輪：{extraCpUsedThisRound ? '1/1 已達上限' : '0/1 可領取'}）
+              {noviceMode
+                ? '手牌上限 2 張；完成條件後點擊下方按鈕直接計入當前回合分數。'
+                : `手牌上限 2 張；每戰輪透過棄牌獲得額外 CP 上限 +1（本戰輪：${extraCpUsedThisRound ? '1/1 已達上限' : '0/1 可領取'}）`}
             </div>
           </div>
 
@@ -451,21 +509,23 @@ export const ScoreboardPage: React.FC = () => {
                             </button>
                           ))}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const res = discardSecondaryForCp(sec);
-                            showNotice(res.message, res.cpGranted ? 'info' : 'warn');
-                          }}
-                          className={`min-h-[36px] px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
-                            extraCpUsedThisRound
-                              ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
-                              : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                          }`}
-                        >
-                          <RefreshCw className="w-3.5 h-3.5" />
-                          {extraCpUsedThisRound ? '棄牌（本輪 CP 已滿）' : '棄牌換 +1 CP'}
-                        </button>
+                        {!noviceMode && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const res = discardSecondaryForCp(sec);
+                              showNotice(res.message, res.cpGranted ? 'info' : 'warn');
+                            }}
+                            className={`min-h-[36px] px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
+                              extraCpUsedThisRound
+                                ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
+                                : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                            }`}
+                          >
+                            <RefreshCw className="w-3.5 h-3.5" />
+                            {extraCpUsedThisRound ? '棄牌（本輪 CP 已滿）' : '棄牌換 +1 CP'}
+                          </button>
+                        )}
                       </div>
                     </div>
                   );

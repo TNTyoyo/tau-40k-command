@@ -96,7 +96,7 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
     if (input.weapon.type === 'ranged' && input.hasCover && !ignoresCover) {
       skillNum = Math.min(6, skillNum + 1);
       activeTags.push('11版掩體 (-1 BS)');
-    } else if (input.hasCover && ignoresCover) {
+    } else if (input.weapon.type === 'ranged' && input.hasCover && ignoresCover) {
       activeTags.push('無視掩體 [IGNORES COVER]');
     }
     if (input.weapon.type === 'ranged' && isHeavy && input.moved3OrLess) {

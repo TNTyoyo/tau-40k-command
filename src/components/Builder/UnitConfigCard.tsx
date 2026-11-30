@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Calculator,
@@ -32,6 +32,7 @@ import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
 
 interface UnitConfigCardProps {
   factionId?: string;
+  noviceMode?: boolean;
   rosterUnit: RosterUnit;
   datasheet: UnitDatasheet;
   pricing: ComputedUnitPricing;
@@ -48,6 +49,7 @@ interface UnitConfigCardProps {
 
 export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   factionId = 'tau',
+  noviceMode = false,
   rosterUnit,
   datasheet,
   pricing,
@@ -62,6 +64,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   onOpenCalculator,
 }) => {
   const [expanded, setExpanded] = useState(false);
+  const [showPerModelDetails, setShowPerModelDetails] = useState(!noviceMode);
+
+  useEffect(() => {
+    setShowPerModelDetails(!noviceMode);
+  }, [noviceMode]);
 
   const loadout = useMemo(
     () => resolveUnitLoadout(datasheet, rosterUnit, factionId),
@@ -618,7 +625,29 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                 })}
               </div>
 
-              {/* Model-by-Model Selector Rows */}
+              {/* Model-by-Model Selector Rows (collapsed behind toggle for multi-model squads in Novice mode) */}
+              {rosterUnit.modelCount > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setShowPerModelDetails((v) => !v)}
+                  aria-expanded={showPerModelDetails}
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] hover:border-[var(--accent-gold)]/60 flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] transition cursor-pointer"
+                >
+                  <span>
+                    進階逐模型微調（#1～#{rosterUnit.modelCount}）
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--accent-gold)]">
+                    {showPerModelDetails ? '收合' : '展開微調'}
+                    {showPerModelDetails ? (
+                      <ChevronUp className="w-3.5 h-3.5" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    )}
+                  </span>
+                </button>
+              )}
+
+              {(rosterUnit.modelCount <= 1 || showPerModelDetails) && (
               <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
                 {normalizedModels.map((ms, mIdx) => {
                   const rowOpts = perModelOpts.filter(
@@ -687,6 +716,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                   );
                 })}
               </div>
+              )}
             </div>
           )}
 

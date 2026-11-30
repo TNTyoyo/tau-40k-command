@@ -74,6 +74,12 @@ export const ToolsPage: React.FC = () => {
   );
   const [moved3, setMoved3] = useState(false);
 
+  const isMeleeWeapon = useMemo(
+    () =>
+      selectedWeapon.type === 'melee' ||
+      selectedWeapon.range.trim().toLowerCase() === 'melee',
+    [selectedWeapon]
+  );
   const weaponHasHeavy = useMemo(
     () => selectedWeapon.keywords.some((k) => k.toUpperCase().startsWith('HEAVY')),
     [selectedWeapon]
@@ -82,7 +88,9 @@ export const ToolsPage: React.FC = () => {
     () => selectedWeapon.keywords.some((k) => k.toUpperCase() === 'IGNORES COVER'),
     [selectedWeapon]
   );
-  const coverNegatedByMarkerlight = hasCover && (obsMarkerlight || weaponHasIgnoresCover);
+  const effectiveHasCover = !isMeleeWeapon && hasCover;
+  const coverNegatedByMarkerlight =
+    effectiveHasCover && (obsMarkerlight || weaponHasIgnoresCover);
 
   // When switching factions, reset calculator weapon to first weapon of the active faction
   useEffect(() => {
@@ -98,6 +106,12 @@ export const ToolsPage: React.FC = () => {
       setSelectedWeapon(calcSeed.weapon);
       const hasHeavy = calcSeed.weapon.keywords.some((k) => k.toUpperCase().startsWith('HEAVY'));
       if (!hasHeavy) setMoved3(false);
+      if (
+        calcSeed.weapon.type === 'melee' ||
+        calcSeed.weapon.range.trim().toLowerCase() === 'melee'
+      ) {
+        setHasCover(false);
+      }
       if (typeof calcSeed.isGuided === 'boolean') setIsGuided(calcSeed.isGuided);
       if (typeof calcSeed.observerHasMarkerlight === 'boolean') {
         setObsMarkerlight(calcSeed.observerHasMarkerlight);
@@ -105,6 +119,12 @@ export const ToolsPage: React.FC = () => {
       setSubTab('threshold');
     }
   }, [calcSeed]);
+
+  useEffect(() => {
+    if (isMeleeWeapon && hasCover) {
+      setHasCover(false);
+    }
+  }, [isMeleeWeapon, hasCover]);
 
   useEffect(() => {
     if (!weaponHasHeavy && moved3) {
@@ -122,7 +142,7 @@ export const ToolsPage: React.FC = () => {
         targetInvuln,
         targetWounds: 2,
         targetModels: 5,
-        hasCover,
+        hasCover: effectiveHasCover,
         isGuided,
         observerHasMarkerlight: obsMarkerlight,
         withinHalfRange: false,
@@ -131,7 +151,7 @@ export const ToolsPage: React.FC = () => {
         rerollWounds: 'none',
         extraKeywords: obsMarkerlight ? ['IGNORES COVER'] : undefined,
       }),
-    [selectedWeapon, targetT, targetSv, targetInvuln, hasCover, isGuided, obsMarkerlight, weaponHasHeavy, moved3]
+    [selectedWeapon, targetT, targetSv, targetInvuln, effectiveHasCover, isGuided, obsMarkerlight, weaponHasHeavy, moved3]
   );
 
   // Multi-D6 Roller
@@ -416,11 +436,11 @@ export const ToolsPage: React.FC = () => {
                 },
                 {
                   id: 'cover',
-                  active: hasCover,
-                  toggle: () => setHasCover((v) => !v),
+                  active: effectiveHasCover,
+                  toggle: () => !isMeleeWeapon && setHasCover((v) => !v),
                   title: '敵方有掩體',
-                  sub: '11版 -1 BS',
-                  disabled: false,
+                  sub: isMeleeWeapon ? '近戰攻擊不受掩體影響' : '11版 -1 BS',
+                  disabled: isMeleeWeapon,
                   negated: coverNegatedByMarkerlight,
                   negatedNote:
                     factionConfig.id === 'tau' && obsMarkerlight
@@ -451,7 +471,7 @@ export const ToolsPage: React.FC = () => {
                   onClick={chip.toggle}
                   className={`text-left px-3 py-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
                     chip.disabled
-                      ? 'border-dashed border-[var(--border-main)] bg-transparent text-[var(--text-muted)] opacity-40 cursor-not-allowed'
+                      ? 'border-dashed border-[var(--border-main)] bg-[var(--bg-inset)]/40 text-[var(--text-muted)] opacity-55 cursor-not-allowed'
                       : chip.negated
                         ? 'border-dashed border-[var(--border-strong)] bg-[var(--bg-inset)]/60 text-[var(--text-muted)] opacity-75 cursor-pointer'
                         : isSolidActive

@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   BarChart3,
   BookOpen,
-  ClipboardList,
+  ChevronDown,
   Moon,
   Shield,
+  SlidersHorizontal,
+  Sparkles,
   Sun,
   Swords,
   Trophy,
@@ -15,7 +17,6 @@ import { BuilderPage } from './components/Builder/BuilderPage.tsx';
 import { GlossaryPage } from './components/Glossary/GlossaryPage.tsx';
 import { MetaPage } from './components/Meta/MetaPage.tsx';
 import { ReportPage } from './components/Report/ReportPage.tsx';
-import { ScoreboardPage } from './components/Scoreboard/ScoreboardPage.tsx';
 import { ToolsPage } from './components/Tools/ToolsPage.tsx';
 import {
   FactionPickerModal,
@@ -33,29 +34,16 @@ registerTauUiPlugin();
 registerCustodesUiPlugin();
 registerOrksUiPlugin();
 
-const DESKTOP_NAV: {
+const PRIMARY_NAV: {
   id: AppNavTab;
   label: string;
+  mobileLabel: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'builder', label: '軍表建構', icon: Shield },
-  { id: 'battle', label: '實戰 HUD', icon: Swords },
-  { id: 'score', label: '計分板', icon: ClipboardList },
-  { id: 'meta', label: '環境/軍表', icon: BarChart3 },
-  { id: 'glossary', label: '規則詞典', icon: BookOpen },
-  { id: 'tools', label: '工具箱', icon: Wrench },
-];
-
-const MOBILE_BOTTOM_NAV: {
-  id: AppNavTab;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: 'builder', label: '建軍', icon: Shield },
-  { id: 'battle', label: '實戰', icon: Swords },
-  { id: 'score', label: '計分', icon: ClipboardList },
-  { id: 'meta', label: '環境', icon: BarChart3 },
-  { id: 'tools', label: '工具', icon: Wrench },
+  { id: 'builder', label: '軍表建構', mobileLabel: '軍表建構', icon: Shield },
+  { id: 'battle', label: '實戰中', mobileLabel: '實戰中', icon: Swords },
+  { id: 'meta', label: '環境／參考軍表', mobileLabel: '參考軍表', icon: BarChart3 },
+  { id: 'glossary', label: '規則詞典', mobileLabel: '規則詞典', icon: BookOpen },
 ];
 
 const CommandEmblem: React.FC = () => (
@@ -98,13 +86,18 @@ export function App() {
     toggleTheme,
     fontSize,
     setFontSize,
+    noviceMode,
+    setNoviceMode,
     activeTab,
     setActiveTab,
     activeFactionId,
     matchHistory,
+    showToast,
   } = useAppStore();
 
   const [factionPickerOpen, setFactionPickerOpen] = useState(false);
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const moreMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -116,22 +109,56 @@ export function App() {
     document.documentElement.setAttribute('data-font-size', fontSize);
   }, [fontSize]);
 
-  // Redirect any persisted legacy 'tutorial' tab cleanly to 'builder'
+  // Redirect persisted legacy 'tutorial' -> 'builder' and merged 'score' -> 'battle'
   useEffect(() => {
     if (activeTab === 'tutorial') {
       setActiveTab('builder');
+    } else if (activeTab === 'score') {
+      setActiveTab('battle');
     }
   }, [activeTab, setActiveTab]);
 
-  const currentTab: AppNavTab = activeTab === 'tutorial' ? 'builder' : activeTab;
+  // Close More Tools dropdown on outside click or Escape
+  useEffect(() => {
+    if (!moreMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target as Node)) {
+        setMoreMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [moreMenuOpen]);
+
+  const currentTab: AppNavTab =
+    activeTab === 'tutorial' ? 'builder' : activeTab === 'score' ? 'battle' : activeTab;
   const activeFaction = getFactionConfig(activeFactionId);
+  const isMoreTabActive = currentTab === 'tools' || currentTab === 'report';
+
+  const handleSwitchMode = (nextNovice: boolean) => {
+    if (nextNovice === noviceMode) return;
+    setNoviceMode(nextNovice);
+    showToast(
+      nextNovice
+        ? '已切換為「新手精簡」模式：隱藏進階干擾項，聚焦組軍與實戰流程'
+        : '已切換為「完整進階」模式：顯示 10→11 版差異、逐模型微調與完整計分矩陣',
+      'info'
+    );
+  };
 
   return (
     <div className="min-h-screen flex flex-col pb-24 lg:pb-6">
       {/* Global Floating Toast (outside main layout flow -> zero layout shift) */}
       <GlobalToast />
 
-      {/* 4-Grand-Alliance Faction Picker Modal */}
+      {/* Streamlined Faction Picker Modal */}
       <FactionPickerModal
         isOpen={factionPickerOpen}
         onClose={() => setFactionPickerOpen(false)}
@@ -139,16 +166,16 @@ export function App() {
 
       {/* Sleek Single-Row Top Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/85 backdrop-blur-xl no-print">
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
-          {/* Generic Brand + Faction Picker Trigger */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+          {/* Brand + Faction Picker Trigger */}
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setActiveTab('builder')}
               className="flex items-center gap-2 min-w-0 cursor-pointer text-left shrink-0"
             >
               <CommandEmblem />
-              <div className="min-w-0">
+              <div className="min-w-0 hidden xs:block sm:block">
                 <div className="flex items-center gap-1.5">
                   <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
                     40K COMMAND
@@ -157,7 +184,7 @@ export function App() {
                     11E
                   </span>
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)] truncate leading-none mt-0.5 hidden sm:block">
+                <div className="text-[11px] text-[var(--text-muted)] truncate leading-none mt-0.5 hidden md:block">
                   第 11 版戰術助手 · 非官方
                 </div>
               </div>
@@ -170,68 +197,207 @@ export function App() {
             />
           </div>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="主導覽列" className="hidden lg:flex items-center gap-1 bg-[var(--bg-surface)] p-1 rounded-xl border border-[var(--border-main)]">
-            {DESKTOP_NAV.map(({ id, label, icon: Icon }) => (
+          {/* Streamlined Desktop Primary Navigation (4 Core Tabs) */}
+          <nav
+            aria-label="主導覽列"
+            className="hidden lg:flex items-center gap-1 bg-[var(--bg-surface)] p-1 rounded-xl border border-[var(--border-main)]"
+          >
+            {PRIMARY_NAV.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
                   currentTab === id
                     ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-2)]/60'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="w-4 h-4 shrink-0" />
                 {label}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => setActiveTab('report')}
-              className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                currentTab === 'report'
-                  ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-2)]/60'
-              }`}
-            >
-              <Trophy className="w-4 h-4" />
-              戰報{matchHistory.length > 0 ? ` (${matchHistory.length})` : ''}
-            </button>
           </nav>
 
-          {/* Right Quick Actions (Clean Ghost Controls) */}
-          <div className="flex items-center gap-1 shrink-0">
+          {/* Right Controls: More Tools Dropdown + Global Novice/Advanced Toggle + Font Size + Theme */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {/* More Tools Dropdown (Tools + Match Reports + Mobile Font Size) */}
+            <div ref={moreMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setMoreMenuOpen((v) => !v)}
+                aria-expanded={moreMenuOpen}
+                aria-haspopup="menu"
+                aria-label="開啟更多工具選單"
+                className={`min-h-[36px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                  isMoreTabActive || moreMenuOpen
+                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                    : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]'
+                }`}
+              >
+                <Wrench className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">
+                  {currentTab === 'tools'
+                    ? '工具箱'
+                    : currentTab === 'report'
+                      ? '戰報'
+                      : '更多工具'}
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                    moreMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {moreMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="更多輔助工具"
+                  className="absolute right-0 mt-1.5 w-60 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setActiveTab('tools');
+                      setMoreMenuOpen(false);
+                    }}
+                    className={`w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer ${
+                      currentTab === 'tools'
+                        ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                        : 'hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]'
+                    }`}
+                  >
+                    <Wrench className="w-4 h-4 mt-0.5 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-black">工具箱</div>
+                      <div className="text-[11px] text-[var(--text-muted)]">
+                        擲骰門檻速查 · D6 擲骰 · 比賽棋鐘
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setActiveTab('report');
+                      setMoreMenuOpen(false);
+                    }}
+                    className={`w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer ${
+                      currentTab === 'report'
+                        ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                        : 'hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]'
+                    }`}
+                  >
+                    <Trophy className="w-4 h-4 mt-0.5 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-black flex items-center justify-between gap-2">
+                        <span>戰報紀錄</span>
+                        {matchHistory.length > 0 && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-inset)] font-mono-hud text-[10px] text-[var(--accent-cyan)]">
+                            {matchHistory.length} 場
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[11px] text-[var(--text-muted)]">
+                        歷史對戰封存與戰後復盤建議
+                      </div>
+                    </div>
+                  </button>
+
+                  {/* Font size quick picker inside menu for smaller screens */}
+                  <div className="xl:hidden pt-1.5 mt-1 border-t border-[var(--border-main)] px-2 pb-1 space-y-1.5">
+                    <div className="text-[10px] font-bold text-[var(--text-muted)]">字體大小</div>
+                    <div className="grid grid-cols-3 gap-1 bg-[var(--bg-inset)] p-0.5 rounded-lg">
+                      {(
+                        [
+                          ['normal', '標準'],
+                          ['large', '大'],
+                          ['xlarge', '特大'],
+                        ] as [FontSizeMode, string][]
+                      ).map(([fs, lbl]) => (
+                        <button
+                          key={fs}
+                          type="button"
+                          onClick={() => setFontSize(fs)}
+                          className={`py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
+                            fontSize === fs
+                              ? 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                              : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                          }`}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Global Novice / Advanced Mode Switch (persisted in localStorage) */}
+            <div
+              role="group"
+              aria-label="介面模式切換"
+              className="hidden md:flex items-center bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-xl p-0.5 text-[11px]"
+              title="新手精簡模式會隱藏 10→11 版差異、逐模型微調與 100 分矩陣等進階資訊"
+            >
+              <button
+                type="button"
+                aria-pressed={noviceMode}
+                onClick={() => handleSwitchMode(true)}
+                className={`min-h-[32px] px-2 py-0.5 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition whitespace-nowrap ${
+                  noviceMode
+                    ? 'bg-emerald-500/20 text-emerald-400'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                }`}
+              >
+                <Sparkles className="w-3 h-3 shrink-0" />
+                新手精簡
+              </button>
+              <button
+                type="button"
+                aria-pressed={!noviceMode}
+                onClick={() => handleSwitchMode(false)}
+                className={`min-h-[32px] px-2 py-0.5 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition whitespace-nowrap ${
+                  !noviceMode
+                    ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                }`}
+              >
+                <SlidersHorizontal className="w-3 h-3 shrink-0" />
+                完整進階
+              </button>
+            </div>
+
+            {/* Compact Single-Tap Novice/Advanced Toggle for Mobile (< md) */}
             <button
               type="button"
-              onClick={() => setActiveTab('glossary')}
-              aria-label="開啟規則詞典"
-              className={`lg:hidden touch-btn px-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
-                currentTab === 'glossary'
-                  ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-surface)]'
+              onClick={() => handleSwitchMode(!noviceMode)}
+              aria-label={noviceMode ? '目前為新手精簡模式，點擊切至完整進階' : '目前為完整進階模式，點擊切至新手精簡'}
+              className={`md:hidden min-h-[36px] px-2 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                noviceMode
+                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400'
+                  : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
               }`}
             >
-              <BookOpen className="w-4 h-4" />
-              <span className="hidden sm:inline">詞典</span>
+              {noviceMode ? (
+                <>
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>新手</span>
+                </>
+              ) : (
+                <>
+                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                  <span>進階</span>
+                </>
+              )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('report')}
-              aria-label="開啟歷史戰報"
-              className={`lg:hidden touch-btn px-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
-                currentTab === 'report'
-                  ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-surface)]'
-              }`}
-            >
-              <Trophy className="w-4 h-4" />
-              <span className="hidden sm:inline">戰報</span>
-            </button>
-
-            <div className="hidden sm:flex items-center bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-xl p-0.5 text-xs">
+            {/* Desktop Font Size Picker */}
+            <div className="hidden xl:flex items-center bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-xl p-0.5 text-xs">
               {(
                 [
                   ['normal', '標準'],
@@ -255,21 +421,22 @@ export function App() {
               ))}
             </div>
 
+            {/* Theme Switch */}
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? '切換為陶瓷淺色主題' : '切換為曜石暗黑主題'}
-              className="touch-btn px-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[36px] px-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               {theme === 'dark' ? (
                 <>
                   <Sun className="w-4 h-4 text-[var(--accent-gold)]" />
-                  <span className="hidden sm:inline">陶瓷淺色</span>
+                  <span className="hidden xl:inline">淺色</span>
                 </>
               ) : (
                 <>
                   <Moon className="w-4 h-4 text-[var(--accent-cyan)]" />
-                  <span className="hidden sm:inline">曜石暗黑</span>
+                  <span className="hidden xl:inline">暗黑</span>
                 </>
               )}
             </button>
@@ -282,7 +449,6 @@ export function App() {
         {currentTab === 'builder' && <BuilderPage />}
         {currentTab === 'battle' && <BattleHudPage />}
         {currentTab === 'meta' && <MetaPage />}
-        {currentTab === 'score' && <ScoreboardPage />}
         {currentTab === 'glossary' && <GlossaryPage />}
         {currentTab === 'tools' && <ToolsPage />}
         {currentTab === 'report' && <ReportPage />}
@@ -294,7 +460,7 @@ export function App() {
         dataUpdatedAt={activeFaction.baseline.updatedAt ?? '2026-11-29'}
       />
 
-      {/* Mobile Floating Glassmorphic Bottom Navigation Dock */}
+      {/* Mobile Floating Glassmorphic Bottom Navigation Dock (4 Core Tabs) */}
       <div
         className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-2.5 pt-1 pointer-events-none no-print"
         style={{ paddingBottom: 'max(0.65rem, env(safe-area-inset-bottom))' }}
@@ -303,8 +469,8 @@ export function App() {
           aria-label="行動版底部導覽列"
           className="floating-dock rounded-2xl p-1 pointer-events-auto"
         >
-          <div className="grid grid-cols-5 gap-0.5">
-            {MOBILE_BOTTOM_NAV.map(({ id, label, icon: Icon }) => {
+          <div className="grid grid-cols-4 gap-0.5">
+            {PRIMARY_NAV.map(({ id, mobileLabel, icon: Icon }) => {
               const active = currentTab === id;
               return (
                 <button
@@ -318,7 +484,7 @@ export function App() {
                   }`}
                 >
                   <Icon className={`w-4 h-4 mb-0.5 ${active ? 'scale-105' : ''}`} />
-                  <span>{label}</span>
+                  <span>{mobileLabel}</span>
                 </button>
               );
             })}

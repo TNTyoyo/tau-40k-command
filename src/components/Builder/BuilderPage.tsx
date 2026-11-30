@@ -59,6 +59,7 @@ export const BuilderPage: React.FC = () => {
     startQuickBattle,
     openCalculatorWithWeapon,
     showToast,
+    noviceMode,
   } = useAppStore();
 
   const factionConfig = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
@@ -73,6 +74,7 @@ export const BuilderPage: React.FC = () => {
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('ALL');
   const [showLegends, setShowLegends] = useState(false);
+  const effectiveShowLegends = !noviceMode && showLegends;
   const [mobilePane, setMobilePane] = useState<'roster' | 'catalog'>('roster');
   const [hqOpen, setHqOpen] = useState(false);
   const [detOpen, setDetOpen] = useState(false);
@@ -149,7 +151,7 @@ export const BuilderPage: React.FC = () => {
   const filteredCatalog = useMemo(() => {
     const q = search.trim().toLowerCase();
     return faction.units.filter((u) => {
-      if (!showLegends && u.isLegends) return false;
+      if (!effectiveShowLegends && u.isLegends) return false;
       if (roleFilter !== 'ALL' && u.role !== roleFilter) return false;
       if (!q) return true;
       return (
@@ -158,7 +160,7 @@ export const BuilderPage: React.FC = () => {
         u.keywords.some((k) => k.toLowerCase().includes(q))
       );
     });
-  }, [faction.units, search, roleFilter, showLegends]);
+  }, [faction.units, search, roleFilter, effectiveShowLegends]);
 
   const standardUnitCount = useMemo(() => faction.units.filter((u) => !u.isLegends).length, [faction.units]);
   const legendsUnitCount = useMemo(() => faction.units.filter((u) => u.isLegends).length, [faction.units]);
@@ -717,7 +719,7 @@ export const BuilderPage: React.FC = () => {
                   <Sparkles className="w-3.5 h-3.5" /> 1,000 分新手開局
                 </button>
               )}
-              {factionConfig.validationDemoRoster && (
+              {!noviceMode && factionConfig.validationDemoRoster && (
                 <button
                   type="button"
                   onClick={() => {
@@ -755,6 +757,7 @@ export const BuilderPage: React.FC = () => {
                 <UnitConfigCard
                   key={ru.instanceId}
                   factionId={factionConfig.id}
+                  noviceMode={noviceMode}
                   rosterUnit={ru}
                   datasheet={ds}
                   pricing={summary.unitPricing[ru.instanceId]}
@@ -780,16 +783,18 @@ export const BuilderPage: React.FC = () => {
           <div className="tac-card p-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
-                {factionConfig.nameZh}單位庫 ({filteredCatalog.length} / {showLegends ? standardUnitCount + legendsUnitCount : standardUnitCount})
+                {factionConfig.nameZh}單位庫 ({filteredCatalog.length} / {effectiveShowLegends ? standardUnitCount + legendsUnitCount : standardUnitCount})
               </div>
-              <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer text-[var(--text-muted)] hover:text-[var(--accent-gold)]">
-                <input
-                  type="checkbox"
-                  checked={showLegends}
-                  onChange={(e) => setShowLegends(e.target.checked)}
-                />
-                顯示傳奇 Legends ({legendsUnitCount})
-              </label>
+              {!noviceMode && legendsUnitCount > 0 && (
+                <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer text-[var(--text-muted)] hover:text-[var(--accent-gold)]">
+                  <input
+                    type="checkbox"
+                    checked={showLegends}
+                    onChange={(e) => setShowLegends(e.target.checked)}
+                  />
+                  顯示傳奇 Legends ({legendsUnitCount})
+                </label>
+              )}
             </div>
             {faction.unitRosterPreviewNoteZh && (
               <div className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] px-3 py-2 text-xs text-[var(--text-main)] leading-relaxed">

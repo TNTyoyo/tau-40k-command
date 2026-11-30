@@ -7,6 +7,7 @@ import {
   CheckSquare,
   ChevronDown,
   ChevronUp,
+  ClipboardList,
   Crosshair,
   Flame,
   Lock,
@@ -38,6 +39,7 @@ import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
+import { ScoreboardPage } from '../Scoreboard/ScoreboardPage.tsx';
 import { SetupWizardPage } from '../SetupWizard/SetupWizardPage.tsx';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 
@@ -51,6 +53,7 @@ function improveSkillDisplay(skill: string): string {
 export const BattleHudPage: React.FC = () => {
   const {
     activeFactionId,
+    noviceMode,
     battle: storeBattle,
     roster,
     battleUndoStack,
@@ -62,6 +65,7 @@ export const BattleHudPage: React.FC = () => {
     switchToOpponentTurn,
     setPhaseDirect,
     adjustCp,
+    updateRoundScore,
     castStratagem,
     adjustUnitWounds,
     updateLiveUnit,
@@ -84,10 +88,15 @@ export const BattleHudPage: React.FC = () => {
   const [showAllStrats, setShowAllStrats] = useState(false);
   const [showLogs, setShowLogs] = useState(false);
   const [showChargeRules, setShowChargeRules] = useState(false);
+  const [scoreboardOpen, setScoreboardOpen] = useState(!noviceMode);
   const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+
+  useEffect(() => {
+    setScoreboardOpen(!noviceMode);
+  }, [noviceMode]);
 
   // Reset phase mini-checklist whenever round, turn, phase, or active faction changes
   useEffect(() => {
@@ -219,6 +228,64 @@ export const BattleHudPage: React.FC = () => {
       const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
       switchToOpponentTurn();
       notify(`已一鍵切至對手回合（R${nextRound} 防禦反應模式）`, 'info');
+    });
+  };
+
+  const adjustQuickVp = (side: 'mine' | 'opponent', delta: number) => {
+    guardTouch(() => {
+      const rs = battle.roundScores.find((r) => r.round === battle.round);
+      if (!rs) return;
+      const primaryKey = side === 'mine' ? 'myPrimary' : 'oppPrimary';
+      const secondaryKey = side === 'mine' ? 'mySecondary' : 'oppSecondary';
+      const sideLabel = side === 'mine' ? '我方' : '對手';
+
+      // Round 1 locks Primary to 0 per 11e rules -> apply quick VP directly to Secondary
+      if (battle.round === 1) {
+        const curSec = rs[secondaryKey];
+        const nextSec = Math.max(0, Math.min(15, curSec + delta));
+        if (nextSec === curSec) {
+          notify(
+            delta > 0
+              ? `R1 不計主線，${sideLabel} R1 次要已達單回合上限 15 VP`
+              : `${sideLabel} R1 分數已為 0 VP`,
+            'warn'
+          );
+          return;
+        }
+        updateRoundScore(1, secondaryKey, nextSec);
+        return;
+      }
+
+      const curPri = rs[primaryKey];
+      const curSec = rs[secondaryKey];
+      if (delta > 0) {
+        if (curPri < 15) {
+          const addedPri = Math.min(15 - curPri, delta);
+          updateRoundScore(battle.round, primaryKey, curPri + addedPri);
+          const overflow = delta - addedPri;
+          if (overflow > 0 && curSec < 15) {
+            updateRoundScore(battle.round, secondaryKey, Math.min(15, curSec + overflow));
+          }
+        } else if (curSec < 15) {
+          updateRoundScore(battle.round, secondaryKey, Math.min(15, curSec + delta));
+        } else {
+          notify(`${sideLabel} R${battle.round} 主／次要皆已達單回合上限（各 15 VP）`, 'warn');
+        }
+      } else {
+        const dec = Math.abs(delta);
+        if (curPri > 0) {
+          const subPri = Math.min(curPri, dec);
+          updateRoundScore(battle.round, primaryKey, curPri - subPri);
+          const rem = dec - subPri;
+          if (rem > 0 && curSec > 0) {
+            updateRoundScore(battle.round, secondaryKey, Math.max(0, curSec - rem));
+          }
+        } else if (curSec > 0) {
+          updateRoundScore(battle.round, secondaryKey, Math.max(0, curSec - dec));
+        } else {
+          notify(`${sideLabel} R${battle.round} 分數已為 0 VP（若需調整前幾回合請展開完整計分板）`, 'info');
+        }
+      }
     });
   };
 
@@ -471,6 +538,98 @@ export const BattleHudPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Integrated Compact VP Stepper Strip + 1-Click Full Scoreboard Toggle */}
+          <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] px-2.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              {/* My VP Stepper */}
+              <div className="inline-flex items-center gap-1 font-mono-hud">
+                <span className="text-[var(--accent-gold)] font-black">我方 VP</span>
+                <button
+                  type="button"
+                  aria-label="我方 VP 減 1"
+                  onClick={() => adjustQuickVp('mine', -1)}
+                  className="w-7 h-7 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-center hover:border-[var(--border-strong)] cursor-pointer"
+                >
+                  <Minus className="w-3 h-3" />
+                </button>
+                <span className="min-w-[2.2rem] text-center text-sm font-black text-[var(--accent-gold)]">
+                  {totals.myTotal}
+                </span>
+                <button
+                  type="button"
+                  aria-label="我方 VP 加 1"
+                  onClick={() => adjustQuickVp('mine', 1)}
+                  className="w-7 h-7 rounded-lg border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] flex items-center justify-center cursor-pointer"
+                >
+                  <Plus className="w-3 h-3" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="我方 VP 加 5"
+                  onClick={() => adjustQuickVp('mine', 5)}
+                  className="h-7 px-2 rounded-lg border border-[var(--accent-gold)]/55 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black text-[11px] cursor-pointer hover:brightness-110"
+                >
+                  +5
+                </button>
+              </div>
+
+              <span className="text-[var(--text-muted)] font-mono-hud text-[11px] hidden sm:inline">
+                VS
+              </span>
+
+              {/* Opponent VP Stepper */}
+              <div className="inline-flex items-center gap-1 font-mono-hud">
+                <span className="text-red-400 font-black">對手 VP</span>
+                <button
+                  type="button"
+                  aria-label="對手 VP 減 1"
+                  onClick={() => adjustQuickVp('opponent', -1)}
+                  className="w-7 h-7 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-center hover:border-[var(--border-strong)] cursor-pointer"
+                >
+                  <Minus className="w-3 h-3" />
+                </button>
+                <span className="min-w-[2.2rem] text-center text-sm font-black text-[var(--text-main)]">
+                  {totals.oppTotal}
+                </span>
+                <button
+                  type="button"
+                  aria-label="對手 VP 加 1"
+                  onClick={() => adjustQuickVp('opponent', 1)}
+                  className="w-7 h-7 rounded-lg border border-red-400/45 bg-red-500/10 text-red-400 flex items-center justify-center cursor-pointer"
+                >
+                  <Plus className="w-3 h-3" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="對手 VP 加 5"
+                  onClick={() => adjustQuickVp('opponent', 5)}
+                  className="h-7 px-2 rounded-lg border border-red-400/55 bg-red-500/10 text-red-400 font-black text-[11px] cursor-pointer hover:brightness-110"
+                >
+                  +5
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setScoreboardOpen((v) => !v)}
+              aria-expanded={scoreboardOpen}
+              className={`min-h-[32px] px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                scoreboardOpen
+                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+              }`}
+            >
+              <ClipboardList className="w-3.5 h-3.5 shrink-0" />
+              <span>{scoreboardOpen ? '收合完整計分板' : '展開完整計分板（矩陣／次要抽牌）'}</span>
+              {scoreboardOpen ? (
+                <ChevronUp className="w-3.5 h-3.5 shrink-0" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 shrink-0" />
+              )}
+            </button>
+          </div>
+
           {/* 5-Phase Ribbon */}
           <div className="grid grid-cols-5 gap-1.5">
             {PHASE_ORDER.map((pid) => {
@@ -496,6 +655,13 @@ export const BattleHudPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Collapsible Full 100-Pt Scoreboard & Secondary Objectives Panel (Default collapsed in Novice mode) */}
+      {scoreboardOpen && (
+        <section aria-label="完整 100 分制計分板與次要任務" className="space-y-4">
+          <ScoreboardPage embedded />
+        </section>
+      )}
 
       {/* =====================================================================
           OPPONENT TURN: DEDICATED DEFENSIVE REACTION PANEL

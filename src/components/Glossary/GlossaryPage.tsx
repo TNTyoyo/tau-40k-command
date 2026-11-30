@@ -10,6 +10,8 @@ import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
 export const GlossaryPage: React.FC = () => {
   const activeFactionId = useAppStore((s) => s.activeFactionId);
+  const noviceMode = useAppStore((s) => s.noviceMode);
+  const setNoviceMode = useAppStore((s) => s.setNoviceMode);
   const glossarySearchQuery = useAppStore((s) => s.glossarySearchQuery);
   const setGlossarySearchQuery = useAppStore((s) => s.setGlossarySearchQuery);
   const factionConfig = useMemo(() => getFactionConfig(activeFactionId), [activeFactionId]);
@@ -22,13 +24,19 @@ export const GlossaryPage: React.FC = () => {
   const [prioritizeFaction, setPrioritizeFaction] = useState(true);
   const query = glossarySearchQuery;
   const setQuery = setGlossarySearchQuery;
+  const effectiveCat = noviceMode && cat === '11e-change' ? 'all' : cat;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = factionEntries.filter((entry) => {
-      if (cat === '11e-change' && !entry.is11eChanged) return false;
-      if (cat === 'faction' && entry.category !== 'tau' && entry.category !== 'faction') return false;
-      if (cat !== 'all' && cat !== '11e-change' && cat !== 'faction' && entry.category !== cat) {
+      if (effectiveCat === '11e-change' && !entry.is11eChanged) return false;
+      if (effectiveCat === 'faction' && entry.category !== 'tau' && entry.category !== 'faction') return false;
+      if (
+        effectiveCat !== 'all' &&
+        effectiveCat !== '11e-change' &&
+        effectiveCat !== 'faction' &&
+        entry.category !== effectiveCat
+      ) {
         return false;
       }
       if (!q) return true;
@@ -51,7 +59,24 @@ export const GlossaryPage: React.FC = () => {
       };
       return rank(b) - rank(a);
     });
-  }, [factionEntries, query, cat, activeFactionId, prioritizeFaction]);
+  }, [factionEntries, query, effectiveCat, activeFactionId, prioritizeFaction]);
+
+  const categoryButtons = (
+    noviceMode
+      ? ([
+          ['all', `全部詞條 (${factionEntries.length})`],
+          ['weapon', '武器屬性'],
+          ['core', '單位核心規則'],
+          ['faction', `${factionConfig.nameZh}專屬`],
+        ] as const)
+      : ([
+          ['all', `全部詞條 (${factionEntries.length})`],
+          ['11e-change', '🔴 11版必看改動'],
+          ['weapon', '武器屬性'],
+          ['core', '單位核心規則'],
+          ['faction', `${factionConfig.nameZh}專屬`],
+        ] as const)
+  );
 
   return (
     <div className="space-y-4">
@@ -62,7 +87,8 @@ export const GlossaryPage: React.FC = () => {
               11TH EDITION INTERACTIVE GLOSSARY // 2秒速懂規則辭典（目前陣營：{factionConfig.nameZh}）
             </div>
             <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[var(--accent-gold)]" /> 中英規則詞條與 11 版重點改動庫
+              <BookOpen className="w-5 h-5 text-[var(--accent-gold)]" />
+              {noviceMode ? '11 版新手速懂規則詞典' : '中英規則詞條與 11 版重點改動庫'}
             </h2>
           </div>
 
@@ -78,29 +104,36 @@ export const GlossaryPage: React.FC = () => {
           </div>
         </div>
 
-        <ProvenanceBadge
-          rulesetVersion="11e"
-          source={`社群整理 11 版通用核心規則＋${factionConfig.nameZh}專屬戰術提示（獨立撰寫，非官方出版物）`}
-          updatedAt={factionConfig.baseline.updatedAt ?? '2026-11-29'}
-        />
+        {noviceMode ? (
+          <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] px-3 py-2 text-xs text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
+            <span>
+              新手精簡模式：聚焦「一句話白話 ＋ 11 版現行規則 ＋ {factionConfig.nameZh}實戰提示」，已隱藏 10→11 版差異警示。
+            </span>
+            <button
+              type="button"
+              onClick={() => setNoviceMode(false)}
+              className="text-[var(--accent-gold)] font-bold hover:underline cursor-pointer shrink-0"
+            >
+              想看 10→11 版差異？切至完整進階 →
+            </button>
+          </div>
+        ) : (
+          <ProvenanceBadge
+            rulesetVersion="11e"
+            source={`社群整理 11 版通用核心規則＋${factionConfig.nameZh}專屬戰術提示（獨立撰寫，非官方出版物）`}
+            updatedAt={factionConfig.baseline.updatedAt ?? '2026-11-29'}
+          />
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap gap-1.5">
-            {(
-              [
-                ['all', `全部詞條 (${factionEntries.length})`],
-                ['11e-change', '🔴 11版必看改動'],
-                ['weapon', '武器屬性'],
-                ['core', '單位核心規則'],
-                ['faction', `${factionConfig.nameZh}專屬`],
-              ] as const
-            ).map(([id, lbl]) => (
+            {categoryButtons.map(([id, lbl]) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setCat(id)}
                 className={`px-3 py-1.5 rounded border font-bold cursor-pointer ${
-                  cat === id
+                  effectiveCat === id
                     ? id === '11e-change'
                       ? 'border-red-500 bg-red-600 text-white'
                       : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
@@ -141,7 +174,7 @@ export const GlossaryPage: React.FC = () => {
                     </span>
                   )}
                 </div>
-                {entry.is11eChanged && (
+                {!noviceMode && entry.is11eChanged && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-600 text-white text-xs font-black">
                     <AlertTriangle className="w-3 h-3" /> 11E NEW
                   </span>
@@ -153,13 +186,13 @@ export const GlossaryPage: React.FC = () => {
               </div>
 
               <div className="space-y-0.5">
-                <div className="text-[11px] font-bold text-[var(--text-muted)]">11 版通用核心規則</div>
+                <div className="text-[11px] font-bold text-[var(--text-muted)]">11 版現行規則</div>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                   {entry.coreRule || entry.exactRule}
                 </p>
               </div>
 
-              {entry.is11eChanged && entry.changeNote11e && (
+              {!noviceMode && entry.is11eChanged && entry.changeNote11e && (
                 <div className="rounded border border-red-500/60 bg-red-500/10 p-2.5 text-xs text-red-400 font-semibold">
                   10→11版差異：{entry.changeNote11e}
                 </div>
@@ -175,12 +208,14 @@ export const GlossaryPage: React.FC = () => {
                 </div>
               )}
 
-              <ProvenanceBadge
-                compact
-                source={entry.sourceLabel ?? '社群整理 11 版文本'}
-                updatedAt={entry.updatedAt ?? '2026-11-29'}
-                pendingNote={entry.pendingConfirmation ? '條文細節待官方確認' : undefined}
-              />
+              {!noviceMode && (
+                <ProvenanceBadge
+                  compact
+                  source={entry.sourceLabel ?? '社群整理 11 版文本'}
+                  updatedAt={entry.updatedAt ?? '2026-11-29'}
+                  pendingNote={entry.pendingConfirmation ? '條文細節待官方確認' : undefined}
+                />
+              )}
             </article>
           );
         })}

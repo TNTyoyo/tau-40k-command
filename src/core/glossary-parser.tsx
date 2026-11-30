@@ -98,13 +98,15 @@ export const KeywordPill: React.FC<{ label: string; highlight?: 'gold' | 'cyan' 
   highlight,
 }) => {
   const [open, setOpen] = useState(false);
+  const noviceMode = useAppStore((s) => s.noviceMode);
   const entry = findGlossaryEntry(label);
   const displayLabel = formatKeywordZh(label);
+  const show11eDiffBadge = !noviceMode && Boolean(entry?.is11eChanged);
 
   const baseStyle =
     highlight === 'gold'
       ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-      : highlight === 'danger' || entry?.is11eChanged
+      : highlight === 'danger' || show11eDiffBadge
         ? 'border-red-500/60 bg-red-500/15 text-red-400'
         : entry
           ? 'border-[var(--accent-cyan)]/50 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
@@ -130,7 +132,7 @@ export const KeywordPill: React.FC<{ label: string; highlight?: 'gold' | 'cyan' 
         className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-dashed text-xs font-semibold cursor-pointer hover:brightness-110 transition ${baseStyle}`}
       >
         <span>{displayLabel}</span>
-        {entry.is11eChanged && (
+        {show11eDiffBadge && (
           <span className="px-1 rounded bg-red-600 text-white text-[10px] font-black font-mono-hud">11E</span>
         )}
       </button>
@@ -145,6 +147,7 @@ export const GlossarySheet: React.FC<{
   onClose: () => void;
 }> = ({ entry, rawLabel, onClose }) => {
   const activeFactionId = useAppStore((s) => s.activeFactionId);
+  const noviceMode = useAppStore((s) => s.noviceMode);
   const factionConfig = getFactionConfig(activeFactionId);
   const factionTip = getGlossaryTipForFaction(entry, activeFactionId);
   const zhTitle = rawLabel ? formatKeywordZh(rawLabel) : entry.terms[0];
@@ -162,7 +165,7 @@ export const GlossarySheet: React.FC<{
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border-main)] pb-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              {entry.is11eChanged && (
+              {!noviceMode && entry.is11eChanged && (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-600 text-white text-xs font-black">
                   <AlertTriangle className="w-3 h-3" /> 11E NEW 重點改動
                 </span>
@@ -173,7 +176,9 @@ export const GlossarySheet: React.FC<{
                   : entry.category === 'tau' || entry.category === 'faction'
                     ? `${factionConfig.nameZh}專屬`
                     : entry.category === '11e-change'
-                      ? '11版重點改動'
+                      ? noviceMode
+                        ? '11版現行規則'
+                        : '11版重點改動'
                       : '核心規則詞條'}
               </span>
             </div>
@@ -210,8 +215,8 @@ export const GlossarySheet: React.FC<{
           </p>
         </div>
 
-        {/* 3. 11e change red warning */}
-        {entry.is11eChanged && entry.changeNote11e && (
+        {/* 3. 11e change red warning (Advanced mode only) */}
+        {!noviceMode && entry.is11eChanged && entry.changeNote11e && (
           <div className="rounded border border-red-500/60 bg-red-500/12 p-3">
             <div className="text-xs font-black text-red-400 mb-0.5">10版 → 11版差異警示</div>
             <p className="text-xs leading-relaxed text-red-300">{entry.changeNote11e}</p>

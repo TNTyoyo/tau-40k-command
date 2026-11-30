@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
-import { Check, ChevronDown, Sparkles, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, ChevronDown, ChevronUp, Sparkles, X } from 'lucide-react';
 import {
   FACTION_CATALOG,
   FACTION_GROUPS,
   getFactionCatalogByGroup,
   getFactionCatalogEntry,
+  getFactionConfig,
   isFactionReady,
   type FactionCatalogEntry,
 } from '../../core/faction-registry.ts';
@@ -93,7 +94,7 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
       aria-label="開啟陣營選擇面板"
       aria-haspopup="dialog"
       className="min-h-[36px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-gold)] transition inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0 max-w-[155px] sm:max-w-[200px]"
-      title="切換操作陣營（四大分類總覽）"
+      title="切換操作陣營（已上線與籌備中陣營總覽）"
     >
       <span
         className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border"
@@ -120,9 +121,11 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
   onClose,
 }) => {
   const { activeFactionId, setActiveFactionId, showToast, theme } = useAppStore();
+  const [showPlanned, setShowPlanned] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
+    setShowPlanned(false);
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -134,7 +137,9 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
 
   if (!isOpen) return null;
 
-  const readyCount = FACTION_CATALOG.filter((e) => isFactionReady(e.id)).length;
+  const readyEntries = FACTION_CATALOG.filter((e) => isFactionReady(e.id));
+  const plannedCount = FACTION_CATALOG.length - readyEntries.length;
+  const groupNameMap = new Map(FACTION_GROUPS.map((g) => [g.id, g.nameZh]));
 
   const handleCardClick = (entry: FactionCatalogEntry) => {
     const ready = isFactionReady(entry.id);
@@ -170,11 +175,11 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
                 選擇操作陣營
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[11px] font-mono-hud font-bold bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] border border-[var(--accent-gold)]/35">
-                已上線 {readyCount} / {FACTION_CATALOG.length}
+                已上線 {readyEntries.length} / {FACTION_CATALOG.length}
               </span>
             </div>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5">
-              支援四大陣營體系與星際戰士子戰團繼承架構，點擊「已上線」陣營立即切換。
+              優先顯示目前已開放完整 11 版資料的陣營，點擊立即切換並自動隔離軍表與實戰進度。
             </p>
           </div>
           <button
@@ -187,104 +192,175 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
           </button>
         </div>
 
-        {/* Scrollable 4-Group Faction Grid */}
-        <div className="p-4 sm:p-5 overflow-y-auto space-y-5">
-          {FACTION_GROUPS.map((group) => {
-            const entries = getFactionCatalogByGroup(group.id);
-            return (
-              <section key={group.id} aria-label={`${group.nameZh}陣營分類`} className="space-y-2.5">
-                {/* Group Header + Divider Line */}
-                <div className="flex items-center gap-2.5">
-                  <div className="flex items-baseline gap-1.5 shrink-0">
-                    <h3 className="text-xs sm:text-sm font-black tracking-wide text-[var(--text-main)]">
-                      {group.nameZh}
-                    </h3>
-                    <span className="text-[10px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
-                      {group.nameEn}
-                    </span>
-                  </div>
-                  <div className="flex-1 h-px bg-[var(--border-strong)]" />
-                </div>
+        {/* Scrollable Content: Ready Factions Hero Cards + Collapsible Coming Soon */}
+        <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
+          {/* 1. Ready Factions — Large Hero Cards */}
+          <section aria-label="已上線可用陣營" className="space-y-2.5">
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-baseline gap-1.5 shrink-0">
+                <h3 className="text-xs sm:text-sm font-black tracking-wide text-[var(--accent-gold)]">
+                  已上線完整陣營 ({readyEntries.length})
+                </h3>
+                <span className="text-[10px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
+                  READY TO PLAY · 11E
+                </span>
+              </div>
+              <div className="flex-1 h-px bg-[var(--border-strong)]" />
+            </div>
 
-                {/* Responsive Card Grid (2 cols on mobile, 3 cols on desktop) */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {entries.map((entry) => {
-                    const ready = isFactionReady(entry.id);
-                    const isSelected = ready && activeFactionId === entry.id;
-                    const isVeryLightAccent =
-                      entry.accentColor.toUpperCase() === '#E2E8F0' ||
-                      entry.accentColor.toUpperCase() === '#CBD5E1';
-                    const chipBg =
-                      theme === 'parchment' && isVeryLightAccent
-                        ? 'rgba(51, 65, 85, 0.10)'
-                        : `color-mix(in srgb, ${entry.accentColor} 15%, transparent)`;
-                    const chipBorder =
-                      theme === 'parchment' && isVeryLightAccent
-                        ? 'rgba(51, 65, 85, 0.28)'
-                        : `color-mix(in srgb, ${entry.accentColor} 45%, transparent)`;
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {readyEntries.map((entry) => {
+                const isSelected = activeFactionId === entry.id;
+                const cfg = getFactionConfig(entry.id);
+                const chipBg = `color-mix(in srgb, ${entry.accentColor} 16%, transparent)`;
+                const chipBorder = `color-mix(in srgb, ${entry.accentColor} 48%, transparent)`;
+                const standardUnits = cfg.units.filter((u) => !u.isLegends).length;
 
-                    return (
-                      <button
-                        key={entry.id}
-                        type="button"
-                        onClick={() => handleCardClick(entry)}
-                        aria-pressed={isSelected}
-                        className={`group relative rounded-xl border p-2.5 text-left flex items-center gap-2.5 transition cursor-pointer min-h-[58px] ${
-                          isSelected
-                            ? 'bg-[var(--accent-gold-bg)] border-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/45 shadow-sm'
-                            : ready
-                              ? 'bg-[var(--bg-surface)] border-[var(--border-strong)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-surface-2)]/70'
-                              : 'bg-[var(--bg-inset)] border-[var(--border-main)] opacity-65 hover:opacity-85 hover:border-[var(--border-strong)]'
+                return (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    onClick={() => handleCardClick(entry)}
+                    aria-pressed={isSelected}
+                    className={`group relative rounded-2xl border p-3.5 text-left flex flex-col gap-2.5 transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-[var(--accent-gold-bg)] border-[var(--accent-gold)] ring-2 ring-[var(--accent-gold)]/40 shadow-sm'
+                        : 'bg-[var(--bg-surface)] border-[var(--border-strong)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-surface-2)]/70'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+                        style={{
+                          backgroundColor: chipBg,
+                          borderColor: chipBorder,
+                        }}
+                      >
+                        <FactionEmblem entry={entry} size={24} />
+                      </span>
+                      {isSelected ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-gold)] text-black text-[11px] font-black shrink-0">
+                          <Check className="w-3 h-3" /> 使用中
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-[11px] font-bold shrink-0">
+                          <Sparkles className="w-3 h-3" /> 立即切換
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="space-y-0.5">
+                      <div
+                        className={`text-base font-black leading-tight ${
+                          isSelected ? 'text-[var(--accent-gold)]' : 'text-[var(--text-main)]'
                         }`}
                       >
-                        {/* Left Minimal SVG Emblem */}
-                        <span
-                          className="w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
-                          style={{
-                            backgroundColor: chipBg,
-                            borderColor: chipBorder,
-                          }}
-                        >
-                          <FactionEmblem entry={entry} size={20} />
-                        </span>
+                        {entry.nameZh}
+                      </div>
+                      <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
+                        {entry.nameEn} · {groupNameMap.get(entry.group) ?? ''}
+                      </div>
+                    </div>
 
-                        {/* Center Faction Names */}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span
-                              className={`text-xs sm:text-[13px] font-bold leading-tight truncate ${
-                                isSelected
-                                  ? 'text-[var(--accent-gold)] font-black'
-                                  : 'text-[var(--text-main)]'
-                              }`}
-                            >
-                              {entry.nameZh}
-                            </span>
-                            {isSelected ? (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[var(--accent-gold)] text-black text-[10px] font-black shrink-0">
-                                <Check className="w-2.5 h-2.5" /> 使用中
-                              </span>
-                            ) : !ready ? (
-                              <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-surface-2)] border border-[var(--border-main)] text-[var(--text-muted)] text-[10px] font-semibold shrink-0">
-                                籌備中
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-[10px] font-bold shrink-0">
-                                <Sparkles className="w-2.5 h-2.5" /> 可切換
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-[10px] font-mono-hud text-[var(--text-muted)] truncate mt-0.5">
-                            {entry.nameEn}
-                          </div>
+                    <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-main)] font-mono-hud">
+                      {standardUnits} 現行單位 · {cfg.detachments.length} 分遣隊 · 含 1,000/2,000 分範本
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 2. Collapsible Coming Soon Factions (26) */}
+          <div className="border-t border-[var(--border-main)] pt-3 space-y-3">
+            <button
+              type="button"
+              onClick={() => setShowPlanned((v) => !v)}
+              aria-expanded={showPlanned}
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)] flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] transition cursor-pointer"
+            >
+              <span>查看籌備中陣營 ({plannedCount})</span>
+              {showPlanned ? (
+                <ChevronUp className="w-4 h-4 shrink-0" />
+              ) : (
+                <ChevronDown className="w-4 h-4 shrink-0" />
+              )}
+            </button>
+
+            {showPlanned && (
+              <div className="space-y-4 pt-1">
+                {FACTION_GROUPS.map((group) => {
+                  const entries = getFactionCatalogByGroup(group.id).filter(
+                    (e) => !isFactionReady(e.id)
+                  );
+                  if (entries.length === 0) return null;
+                  return (
+                    <section key={group.id} aria-label={`${group.nameZh}籌備中陣營`} className="space-y-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex items-baseline gap-1.5 shrink-0">
+                          <h3 className="text-xs font-black tracking-wide text-[var(--text-muted)]">
+                            {group.nameZh}
+                          </h3>
+                          <span className="text-[10px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
+                            {group.nameEn}
+                          </span>
                         </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
+                        <div className="flex-1 h-px bg-[var(--border-main)]" />
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {entries.map((entry) => {
+                          const isVeryLightAccent =
+                            entry.accentColor.toUpperCase() === '#E2E8F0' ||
+                            entry.accentColor.toUpperCase() === '#CBD5E1';
+                          const chipBg =
+                            theme === 'parchment' && isVeryLightAccent
+                              ? 'rgba(51, 65, 85, 0.10)'
+                              : `color-mix(in srgb, ${entry.accentColor} 15%, transparent)`;
+                          const chipBorder =
+                            theme === 'parchment' && isVeryLightAccent
+                              ? 'rgba(51, 65, 85, 0.28)'
+                              : `color-mix(in srgb, ${entry.accentColor} 45%, transparent)`;
+
+                          return (
+                            <button
+                              key={entry.id}
+                              type="button"
+                              onClick={() => handleCardClick(entry)}
+                              className="group relative rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-2.5 text-left flex items-center gap-2.5 opacity-70 hover:opacity-90 hover:border-[var(--border-strong)] transition cursor-pointer min-h-[54px]"
+                            >
+                              <span
+                                className="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0"
+                                style={{
+                                  backgroundColor: chipBg,
+                                  borderColor: chipBorder,
+                                }}
+                              >
+                                <FactionEmblem entry={entry} size={18} />
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-1">
+                                  <span className="text-xs font-bold leading-tight truncate text-[var(--text-main)]">
+                                    {entry.nameZh}
+                                  </span>
+                                  <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-surface-2)] border border-[var(--border-main)] text-[var(--text-muted)] text-[10px] font-semibold shrink-0">
+                                    籌備中
+                                  </span>
+                                </div>
+                                <div className="text-[10px] font-mono-hud text-[var(--text-muted)] truncate mt-0.5">
+                                  {entry.nameEn}
+                                </div>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
