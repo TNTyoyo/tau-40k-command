@@ -432,6 +432,8 @@ export interface ActiveBattleState {
   oppPaintedBonus: boolean;
   secondaryMode?: 'tactical' | 'fixed';
   extraCpEarnedRounds?: number[];
+  oppExtraCpEarnedRounds?: number[];
+  isSample?: boolean;
   activeSecondaries: string[];
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];
@@ -460,6 +462,7 @@ export interface MatchReportRecord {
   totalUnitCount: number;
   keyLogs: string[];
   analytics?: BattleAnalytics;
+  isSample?: boolean;
 }
 
 export interface CoreRulesData {

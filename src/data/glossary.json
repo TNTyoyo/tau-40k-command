@@ -1179,5 +1179,62 @@
     },
     "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
     "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "detachment-points",
+    "terms": [
+      "分遣隊點數 (DP)",
+      "DP",
+      "Detachment Points"
+    ],
+    "category": "core",
+    "plainZh": "11 版全新組軍預算：可把多個不同分遣隊混搭組隊，只要總 DP 不超過戰鬥規模上限（1,000 分 2 DP、2,000 分 3 DP、3,000 分 4 DP）且不重複同互斥標籤！",
+    "coreRule": "第 11 版允許在同一軍表中同時啟用多個分遣隊並共享其分遣隊規則、強化與計謀；每個分遣隊消耗 1–3 DP，總消耗不得超過規模上限（突襲 2 DP／打擊部隊 3 DP／猛攻 4 DP），且帶有相同互斥標籤（如 [Battlesuit] 或 [Shield Host]）的分遣隊最多只能擇一。",
+    "is11eChanged": true,
+    "changeNote11e": "10 版只能單選 1 個分遣隊；11 版改採 DP 點數制，讓玩家能自由混搭 2 DP＋1 DP 或單選強力 3 DP 分遣隊。",
+    "factionTips": {
+      "tau": "鈦帝國常見 2,000 分組法為「考雍 (2 DP) ＋ 先進偵察核心隊 (1 DP)」或單選「蒙特卡 (3 DP)」。",
+      "adeptus-custodes": "帝皇禁軍新手推薦單選「王座守護者 (3 DP)」，或於 1,000 分突襲規模改選 1 DP 的 [Shield Host] 分遣隊（如帝皇選民）。"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心組軍規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "repetition-tax",
+    "terms": [
+      "累進稅",
+      "Repetition Tax",
+      "重複單位加價"
+    ],
+    "category": "core",
+    "plainZh": "11 版防洗榜機制：同名強力單位帶超過門檻數量時（例如第 2 或第 3 隊起），後續每一隊都要多付額外點數！",
+    "coreRule": "依第 11 版 Munitorum Field Manual (MFM) 規範，部分核心或高強度資料表設有重複編制累進稅：前 N 隊維持基礎分值，超過門檻後的每一額外隊伍自動加上指定懲罰點數（例如 +10 / +20 / +30 pts）。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版新導入的漸進式點數平衡設計，鼓勵多元化編制並抑制單一強勢單位無腦滿編。",
+    "factionTips": {
+      "tau": "例：激流戰鬥服第 3 台起 +30 pts、危機炎刃第 3 隊起 +10 pts、探路者第 3 隊起 +15 pts、魔鬼魚第 4 台起 +10 pts。",
+      "adeptus-custodes": "例：盾牌連長／看守者／維圖斯騎士第 2 隊起即收累進稅 (+20/+30 pts)，衛隊則是第 4 隊起 +30 pts。"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版 MFM v1.4",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "enhancement-cap",
+    "terms": [
+      "強化上限",
+      "Enhancements",
+      "強化名額"
+    ],
+    "category": "core",
+    "plainZh": "只有非史詩英雄的 [角色] 才能裝分遣隊強化，且全軍名額有上限（1,000 分 2 個、2,000 分 4 個），每個強化不可重複選！",
+    "coreRule": "每名具 [角色] (CHARACTER) 且非 [史詩英雄] (EPIC HERO) 關鍵字的單位至多裝備 1 項所屬已啟用分遣隊之強化；全軍總強化名額上限依規模決定（突襲 2／打擊部隊 4／猛攻 6），同名強化限帶 1 份（具 [Upgrade] 標籤者除外）。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版依戰鬥規模調整強化上限（2,000 分提高至 4 個），並允許跨多個已啟用分遣隊選配強化。",
+    "factionTips": {
+      "tau": "冷星／執法者指揮官與火刃首領皆可裝備強化；指揮官遠見與影陽為史詩英雄，不可裝備強化。",
+      "adeptus-custodes": "劍刃冠軍與各式盾牌連長皆可裝備強化；圖拉真・瓦洛里斯為史詩英雄不可裝強化。"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心組軍規則",
+    "updatedAt": "2026-11-30"
   }
 ]

@@ -64,10 +64,15 @@ interface AppStoreState {
   matchHistory: MatchReportRecord[];
   calcSeed: CalcWeaponSeed | null;
   toast: GlobalToastMessage | null;
+  glossarySearchQuery: string;
 
   // Global Toast
   showToast: (message: string, kind?: ToastKind, durationMs?: number) => void;
   dismissToast: () => void;
+
+  // Glossary Quick Jump
+  setGlossarySearchQuery: (q: string) => void;
+  openGlossaryTerm: (term: string) => void;
 
   // Faction Switching
   setActiveFactionId: (factionId: string) => void;
@@ -87,6 +92,8 @@ interface AppStoreState {
   // Roster actions
   setRoster: (roster: ArmyRoster) => void;
   loadDefaultFactionRoster: () => void;
+  loadStarter1000Roster: () => boolean;
+  loadValidationDemoRoster: () => boolean;
   updateRosterMeta: (patch: Partial<Pick<ArmyRoster, 'name' | 'battleSize'>>) => void;
   toggleDetachment: (detachmentId: string) => void;
   addUnitToRoster: (unit: UnitDatasheet) => void;
@@ -100,6 +107,7 @@ interface AppStoreState {
   // Battle & Setup actions
   startNewBattleWizard: () => void;
   startQuickBattle: () => void;
+  resetCurrentBattle: (mode: 'empty' | 'wizard' | 'quick') => void;
   updateBattleWithUndo: (updater: (b: ActiveBattleState) => ActiveBattleState) => void;
   undoBattleStep: () => void;
   completeSetupWizard: () => void;
@@ -118,6 +126,7 @@ interface AppStoreState {
     enemyName: string,
     hasMarkerlight: boolean,
     opts?: {
+      observerDisplayNameZh?: string;
       grantsRerollOnes?: boolean;
       isPathfinderSelfUpload?: boolean;
       targetVisible?: boolean;
@@ -139,6 +148,7 @@ interface AppStoreState {
   toggleFixedSecondary: (secName: string) => { ok: boolean; error?: string };
   drawRandomSecondary: (deck: string[]) => { ok: boolean; error?: string };
   discardSecondaryForCp: (secName: string) => { cpGranted: boolean; message: string };
+  discardOppSecondaryForCp: () => { cpGranted: boolean; message: string };
   scoreSecondaryCard: (secName: string, vp: number, removeAfterScore?: boolean) => void;
   archiveCurrentBattle: () => MatchReportRecord | null;
   addSampleReport: () => MatchReportRecord;
@@ -166,6 +176,7 @@ export const useAppStore = create<AppStoreState>()(
       matchHistory: [],
       calcSeed: null,
       toast: null,
+      glossarySearchQuery: '',
 
       showToast: (message, kind = 'info', durationMs = 3200) => {
         if (toastTimer) {
@@ -187,6 +198,9 @@ export const useAppStore = create<AppStoreState>()(
         }
         set({ toast: null });
       },
+
+      setGlossarySearchQuery: (glossarySearchQuery) => set({ glossarySearchQuery }),
+      openGlossaryTerm: (term) => set({ glossarySearchQuery: term, activeTab: 'glossary' }),
 
       setActiveFactionId: (factionId) => {
         const cur = get();
@@ -246,6 +260,7 @@ export const useAppStore = create<AppStoreState>()(
         const faction = getFactionById(cur.roster.factionId);
         const fresh = createBattleFromRoster(cur.roster, faction);
         fresh.setupCompleted = true;
+        fresh.isSample = true;
         set((s) => ({
           noviceMode: true,
           battle: fresh,
@@ -306,6 +321,40 @@ export const useAppStore = create<AppStoreState>()(
             [cfg.id]: fresh,
           },
         }));
+      },
+      loadStarter1000Roster: () => {
+        const cur = get();
+        const cfg = getFactionConfig(cur.activeFactionId);
+        if (!cfg.starter1000Roster) return false;
+        const fresh = {
+          ...structuredClone(cfg.starter1000Roster),
+          updatedAt: new Date().toISOString(),
+        };
+        set((s) => ({
+          roster: fresh,
+          rostersByFaction: {
+            ...s.rostersByFaction,
+            [cfg.id]: fresh,
+          },
+        }));
+        return true;
+      },
+      loadValidationDemoRoster: () => {
+        const cur = get();
+        const cfg = getFactionConfig(cur.activeFactionId);
+        if (!cfg.validationDemoRoster) return false;
+        const fresh = {
+          ...structuredClone(cfg.validationDemoRoster),
+          updatedAt: new Date().toISOString(),
+        };
+        set((s) => ({
+          roster: fresh,
+          rostersByFaction: {
+            ...s.rostersByFaction,
+            [cfg.id]: fresh,
+          },
+        }));
+        return true;
       },
       updateRosterMeta: (patch) =>
         set((s) => ({
@@ -421,6 +470,31 @@ export const useAppStore = create<AppStoreState>()(
           battleUndoStack: [],
           battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [fresh.factionId]: [] },
           activeTab: 'battle',
+        }));
+      },
+
+      resetCurrentBattle: (mode) => {
+        const cur = get();
+        const fid = cur.activeFactionId;
+        if (mode === 'empty') {
+          set((s) => ({
+            battle: null,
+            battlesByFaction: { ...s.battlesByFaction, [fid]: null },
+            battleUndoStack: [],
+            battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [fid]: [] },
+          }));
+          return;
+        }
+        const faction = getFactionById(cur.roster.factionId);
+        const fresh = createBattleFromRoster(cur.roster, faction);
+        fresh.setupCompleted = mode === 'quick';
+        fresh.isSample = false;
+        set((s) => ({
+          battle: fresh,
+          battlesByFaction: { ...s.battlesByFaction, [fresh.factionId]: fresh },
+          battleUndoStack: [],
+          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [fresh.factionId]: [] },
+          activeTab: mode === 'wizard' ? 'battle' : s.activeTab,
         }));
       },
 
@@ -685,11 +759,12 @@ export const useAppStore = create<AppStoreState>()(
         get().updateBattleWithUndo((b) => {
           const obs = b.liveUnits.find((u) => u.instanceId === observerInstanceId);
           if (!obs) return b;
+          const displayObsName = opts?.observerDisplayNameZh ?? obs.nameZh;
           const spot = {
             id: `spot-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
             enemyName: enemyName.trim() || '敵方目標',
             observerInstanceId,
-            observerNameZh: obs.nameZh,
+            observerNameZh: displayObsName,
             observerUnitId: obs.unitId,
             hasMarkerlight,
             grantsRerollOnes: opts?.grantsRerollOnes ?? obs.unitId === 'tau-stealth',
@@ -732,7 +807,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: b.round,
                 turn: b.activeTurn,
                 phase: b.phase,
-                message: `FTGG 觀測：「${obs.nameZh}」標記「${spot.enemyName}」${tags ? ' ' + tags : ''}`,
+                message: `FTGG 觀測：「${displayObsName}」標記「${spot.enemyName}」${tags ? ' ' + tags : ''}`,
               },
               ...b.logs.slice(0, 49),
             ],
@@ -912,6 +987,56 @@ export const useAppStore = create<AppStoreState>()(
         };
       },
 
+      discardOppSecondaryForCp: () => {
+        const cur = get().battle;
+        if (!cur) return { cpGranted: false, message: '尚未開始對戰' };
+        const oppEarned = cur.oppExtraCpEarnedRounds ?? [];
+        if (oppEarned.includes(cur.round)) {
+          return {
+            cpGranted: false,
+            message: `對手第 ${cur.round} 戰輪棄牌額外 CP 已達上限 (+1)`,
+          };
+        }
+        get().updateBattleWithUndo((b) => {
+          const nextOppCp = b.oppCp + 1;
+          const prevEarned = b.oppExtraCpEarnedRounds ?? [];
+          return {
+            ...b,
+            oppCp: nextOppCp,
+            oppExtraCpEarnedRounds: prevEarned.includes(b.round)
+              ? prevEarned
+              : [...prevEarned, b.round],
+            cpLedger: [
+              {
+                id: `cp-opp-sec-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                phase: b.phase,
+                delta: 1,
+                reason: `對手棄置次要任務換取 +1 CP（對手餘 ${nextOppCp} CP）`,
+                balanceAfter: b.myCp,
+              },
+              ...b.cpLedger,
+            ],
+            logs: [
+              {
+                id: `log-opp-sec-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                turn: b.activeTurn,
+                phase: b.phase,
+                message: `對手棄置次要任務換取 +1 CP（目前對手 CP：${nextOppCp}）`,
+              },
+              ...b.logs.slice(0, 49),
+            ],
+          };
+        });
+        return {
+          cpGranted: true,
+          message: `已為對手記錄棄牌換 +1 CP（第 ${cur.round} 戰輪額外 CP 1/1）`,
+        };
+      },
+
       scoreSecondaryCard: (secName, vp, removeAfterScore = false) =>
         get().updateBattleWithUndo((b) => {
           const targetRound = b.round;
@@ -953,6 +1078,7 @@ export const useAppStore = create<AppStoreState>()(
           : undefined;
         const record: MatchReportRecord = {
           id: `rep-${Date.now()}`,
+          isSample: b.isSample,
           finishedAt: new Date().toISOString(),
           rosterName: b.rosterName,
           factionId: b.factionId,
@@ -1005,6 +1131,33 @@ export const useAppStore = create<AppStoreState>()(
         const persisted = (persistedState ?? {}) as Partial<AppStoreState>;
         const activeFactionId =
           persisted.activeFactionId ?? persisted.roster?.factionId ?? currentState.activeFactionId;
+
+        // Safely migrate outdated Stage-1 starter rosters without touching custom user rosters
+        const healStarterRoster = (r?: ArmyRoster): ArmyRoster | undefined => {
+          if (!r) return undefined;
+          if (r.id === 'custodes-starter-2000') {
+            const hasStaleStage1Unit = r.units.some(
+              (u) =>
+                u.unitId === 'cust-knight-centura' ||
+                (u.unitId === 'cust-custodian-guard' && u.modelCount > 3)
+            );
+            if (hasStaleStage1Unit) {
+              return structuredClone(getFactionConfig('adeptus-custodes').defaultRoster);
+            }
+          }
+          return r;
+        };
+
+        const healedRostersByFaction: Record<string, ArmyRoster> = {};
+        for (const [fid, r] of Object.entries(persisted.rostersByFaction ?? {})) {
+          const healed = healStarterRoster(r);
+          if (healed) healedRostersByFaction[fid] = healed;
+        }
+        const healedActiveRoster =
+          healStarterRoster(persisted.roster) ??
+          healedRostersByFaction[activeFactionId] ??
+          currentState.roster;
+
         const battlesByFaction: Record<string, ActiveBattleState | null> = {
           ...(persisted.battlesByFaction ?? {}),
         };
@@ -1019,6 +1172,8 @@ export const useAppStore = create<AppStoreState>()(
           ...currentState,
           ...persisted,
           activeFactionId,
+          rostersByFaction: healedRostersByFaction,
+          roster: healedActiveRoster,
           battlesByFaction,
           battle: activeBattle,
         };

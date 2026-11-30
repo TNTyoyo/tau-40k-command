@@ -240,17 +240,26 @@ export const ReportPage: React.FC = () => {
             <div className="lg:col-span-7 tac-card p-4 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-main)] pb-3">
                 <div>
-                  <span
-                    className={`px-2 py-0.5 rounded text-xs font-mono-hud font-black ${
-                      activeRecord.result === 'WIN'
-                        ? 'bg-emerald-500/20 text-emerald-400'
-                        : activeRecord.result === 'LOSS'
-                          ? 'bg-red-500/20 text-red-400'
-                          : 'bg-amber-500/20 text-amber-400'
-                    }`}
-                  >
-                    {activeRecord.result}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`px-2 py-0.5 rounded text-xs font-mono-hud font-black ${
+                        activeRecord.result === 'WIN'
+                          ? 'bg-emerald-500/20 text-emerald-400'
+                          : activeRecord.result === 'LOSS'
+                            ? 'bg-red-500/20 text-red-400'
+                            : 'bg-amber-500/20 text-amber-400'
+                      }`}
+                    >
+                      {activeRecord.result}
+                    </span>
+                    {(activeRecord.isSample ||
+                      activeRecord.id.startsWith('sample-') ||
+                      activeRecord.rosterName.includes('示範')) && (
+                      <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-black">
+                        [範例] 示範戰報（非正式對局）
+                      </span>
+                    )}
+                  </div>
                   <h3 className="text-lg font-black mt-1">{activeRecord.rosterName}</h3>
                   <div className="text-xs text-[var(--text-muted)]">
                     vs {activeRecord.opponentFaction} ·{' '}
@@ -382,40 +391,52 @@ export const ReportPage: React.FC = () => {
               <History className="w-4 h-4" /> 本機歷史戰績 ({matchHistory.length})
             </div>
             <div className="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
-              {matchHistory.map((rec) => (
-                <div
-                  key={rec.id}
-                  onClick={() => setSelectedId(rec.id)}
-                  className={`tac-inset p-3 flex items-center justify-between gap-2 cursor-pointer transition ${
-                    activeRecord?.id === rec.id ? 'border-[var(--accent-gold)]' : ''
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="font-bold text-xs truncate">
-                      {rec.rosterName} vs {rec.opponentFaction}
+              {matchHistory.map((rec) => {
+                const isSampleRec = Boolean(
+                  rec.isSample || rec.id.startsWith('sample-') || rec.rosterName.includes('示範')
+                );
+                return (
+                  <div
+                    key={rec.id}
+                    onClick={() => setSelectedId(rec.id)}
+                    className={`tac-inset p-3 flex items-center justify-between gap-2 cursor-pointer transition ${
+                      activeRecord?.id === rec.id ? 'border-[var(--accent-gold)]' : ''
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="font-bold text-xs truncate flex items-center gap-1.5">
+                        {isSampleRec && (
+                          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-black shrink-0">
+                            [範例]
+                          </span>
+                        )}
+                        <span className="truncate">
+                          {rec.rosterName} vs {rec.opponentFaction}
+                        </span>
+                      </div>
+                      <div className="text-xs text-[var(--text-muted)]">
+                        {new Date(rec.finishedAt).toLocaleDateString('zh-TW')} · {rec.result}
+                      </div>
                     </div>
-                    <div className="text-xs text-[var(--text-muted)]">
-                      {new Date(rec.finishedAt).toLocaleDateString('zh-TW')} · {rec.result}
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="font-mono-hud font-black text-sm text-[var(--accent-gold)]">
+                        {rec.myTotalVp}:{rec.oppTotalVp}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          deleteHistoryRecord(rec.id);
+                        }}
+                        aria-label={`刪除戰報 ${rec.rosterName}`}
+                        className="touch-btn flex items-center justify-center rounded text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono-hud font-black text-sm text-[var(--accent-gold)]">
-                      {rec.myTotalVp}:{rec.oppTotalVp}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        deleteHistoryRecord(rec.id);
-                      }}
-                      aria-label={`刪除戰報 ${rec.rosterName}`}
-                      className="touch-btn flex items-center justify-center rounded text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

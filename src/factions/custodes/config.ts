@@ -1,7 +1,11 @@
 import type { FactionConfig } from '../../core/faction-config.ts';
 import type { FactionBaselineData } from '../../types/schema.ts';
 import custodesBaselineRaw from './custodes_11e.json' with { type: 'json' };
-import { DEFAULT_CUSTODES_ROSTER } from './default-roster.ts';
+import {
+  DEFAULT_CUSTODES_ROSTER,
+  STARTER_1000_CUSTODES_ROSTER,
+  VALIDATION_DEMO_CUSTODES_ROSTER,
+} from './default-roster.ts';
 import { CUSTODES_GLOSSARY_TIPS } from './glossary-tips.ts';
 import { CUSTODES_LOGIC_PLUGIN } from './plugin-logic.ts';
 import { CUSTODES_ROSTER_VALIDATORS } from './validators.ts';
@@ -23,7 +27,10 @@ export const CUSTODES_FACTION_CONFIG: FactionConfig = {
     secondary: '#B8860B',
   },
   hqSummaryZh: '指揮總部（5 條禁軍軍團規則 · 武藝型態 · 已選分遣隊與計謀）',
+  coverageSummaryZh: '已上線：12 核心單位＋5 分遣隊＋Martial Ka\'tah 面板＋2,000/1,000 分範本（賽事軍表擴充中）',
   defaultRoster: DEFAULT_CUSTODES_ROSTER,
+  starter1000Roster: STARTER_1000_CUSTODES_ROSTER,
+  validationDemoRoster: VALIDATION_DEMO_CUSTODES_ROSTER,
   searchPlaceholder: '搜尋中/英文單位或關鍵字 (如 禁軍衛隊、終結者、TERMINATOR)...',
   baseline: CUSTODES_BASELINE,
   units: CUSTODES_BASELINE.units,

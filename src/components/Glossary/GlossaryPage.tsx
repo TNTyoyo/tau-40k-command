@@ -10,18 +10,22 @@ import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
 export const GlossaryPage: React.FC = () => {
   const activeFactionId = useAppStore((s) => s.activeFactionId);
+  const glossarySearchQuery = useAppStore((s) => s.glossarySearchQuery);
+  const setGlossarySearchQuery = useAppStore((s) => s.setGlossarySearchQuery);
   const factionConfig = useMemo(() => getFactionConfig(activeFactionId), [activeFactionId]);
   const factionEntries = useMemo(
     () => getGlossaryEntriesForFaction(activeFactionId),
     [activeFactionId]
   );
 
-  const [query, setQuery] = useState('');
   const [cat, setCat] = useState<'all' | '11e-change' | 'weapon' | 'core' | 'faction'>('all');
+  const [prioritizeFaction, setPrioritizeFaction] = useState(true);
+  const query = glossarySearchQuery;
+  const setQuery = setGlossarySearchQuery;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return factionEntries.filter((entry) => {
+    const list = factionEntries.filter((entry) => {
       if (cat === '11e-change' && !entry.is11eChanged) return false;
       if (cat === 'faction' && entry.category !== 'tau' && entry.category !== 'faction') return false;
       if (cat !== 'all' && cat !== '11e-change' && cat !== 'faction' && entry.category !== cat) {
@@ -36,7 +40,18 @@ export const GlossaryPage: React.FC = () => {
         tip.toLowerCase().includes(q)
       );
     });
-  }, [factionEntries, query, cat, activeFactionId]);
+
+    if (!prioritizeFaction) return list;
+
+    return [...list].sort((a, b) => {
+      const rank = (entry: (typeof list)[number]) => {
+        if (entry.factionId === activeFactionId) return 2;
+        if (getGlossaryTipForFaction(entry, activeFactionId)) return 1;
+        return 0;
+      };
+      return rank(b) - rank(a);
+    });
+  }, [factionEntries, query, cat, activeFactionId, prioritizeFaction]);
 
   return (
     <div className="space-y-4">
@@ -44,7 +59,7 @@ export const GlossaryPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-              11TH EDITION INTERACTIVE GLOSSARY // 2秒速懂規則辭典
+              11TH EDITION INTERACTIVE GLOSSARY // 2秒速懂規則辭典（目前陣營：{factionConfig.nameZh}）
             </div>
             <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[var(--accent-gold)]" /> 中英規則詞條與 11 版重點改動庫
@@ -57,7 +72,7 @@ export const GlossaryPage: React.FC = () => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋中/英文詞條（如 掩體、Hazardous、深打）..."
+              placeholder="搜尋中/英文詞條（如 DP、累進稅、掩體）..."
               className="tac-input w-full pl-8 pr-3 py-1.5 text-sm"
             />
           </div>
@@ -69,31 +84,46 @@ export const GlossaryPage: React.FC = () => {
           updatedAt={factionConfig.baseline.updatedAt ?? '2026-11-29'}
         />
 
-        <div className="flex flex-wrap gap-1.5 text-xs">
-          {(
-            [
-              ['all', `全部詞條 (${factionEntries.length})`],
-              ['11e-change', '🔴 11版必看改動'],
-              ['weapon', '武器屬性'],
-              ['core', '單位核心規則'],
-              ['faction', `${factionConfig.nameZh}專屬`],
-            ] as const
-          ).map(([id, lbl]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setCat(id)}
-              className={`px-3 py-1.5 rounded border font-bold cursor-pointer ${
-                cat === id
-                  ? id === '11e-change'
-                    ? 'border-red-500 bg-red-600 text-white'
-                    : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                  : 'border-[var(--border-main)] text-[var(--text-muted)]'
-              }`}
-            >
-              {lbl}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['all', `全部詞條 (${factionEntries.length})`],
+                ['11e-change', '🔴 11版必看改動'],
+                ['weapon', '武器屬性'],
+                ['core', '單位核心規則'],
+                ['faction', `${factionConfig.nameZh}專屬`],
+              ] as const
+            ).map(([id, lbl]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setCat(id)}
+                className={`px-3 py-1.5 rounded border font-bold cursor-pointer ${
+                  cat === id
+                    ? id === '11e-change'
+                      ? 'border-red-500 bg-red-600 text-white'
+                      : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                    : 'border-[var(--border-main)] text-[var(--text-muted)]'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setPrioritizeFaction((v) => !v)}
+            className={`px-3 py-1.5 rounded-lg border font-bold inline-flex items-center gap-1.5 cursor-pointer transition ${
+              prioritizeFaction
+                ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>{factionConfig.nameZh}專屬與實戰提示置頂：{prioritizeFaction ? '開啟' : '關閉'}</span>
+          </button>
         </div>
       </section>
 

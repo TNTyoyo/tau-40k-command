@@ -36,6 +36,7 @@ import {
 import { isWargearIssue } from '../../core/wargear-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
+import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
 
 export const BuilderPage: React.FC = () => {
@@ -43,6 +44,8 @@ export const BuilderPage: React.FC = () => {
     roster,
     setRoster,
     loadDefaultFactionRoster,
+    loadStarter1000Roster,
+    loadValidationDemoRoster,
     updateRosterMeta,
     toggleDetachment,
     addUnitToRoster,
@@ -266,20 +269,32 @@ export const BuilderPage: React.FC = () => {
               <span>| 其他 {summary.counts.other}</span>
               <span>| 運輸 {summary.counts.transports}</span>
               <span
-                className={
+                className={`inline-flex items-center ${
                   summary.enhancementSlotsUsed > summary.maxEnhancements
                     ? 'text-red-400 font-bold'
                     : 'text-[var(--text-main)]'
-                }
+                }`}
               >
                 | 強化 {summary.enhancementSlotsUsed}/{summary.maxEnhancements}
+                <RuleHintPopover
+                  title="強化上限 (Enhancements)"
+                  summaryZh="僅限非史詩英雄的 [角色] 裝備，且全軍名額依規模限制（1,000 分 2 個／2,000 分 4 個），同名強化不可重複。"
+                  glossaryQuery="強化上限"
+                  align="right"
+                />
               </span>
               <span
-                className={`font-bold ${
+                className={`inline-flex items-center font-bold ${
                   summary.dpUsed > summary.dpLimit ? 'text-red-400' : 'text-[var(--accent-gold)]'
                 }`}
               >
                 | 分遣隊 {summary.dpUsed}/{summary.dpLimit} DP
+                <RuleHintPopover
+                  title="分遣隊點數 (DP)"
+                  summaryZh="11 版允許混搭多個分遣隊，總 DP 不可超過規模上限（1,000 分 2 DP／2,000 分 3 DP），同互斥標籤限擇一。"
+                  glossaryQuery="DP"
+                  align="right"
+                />
               </span>
             </div>
           </div>
@@ -647,23 +662,51 @@ export const BuilderPage: React.FC = () => {
             <h2 className="font-hud text-sm font-bold tracking-wider uppercase text-[var(--accent-gold)]">
               我的軍隊 ({roster.units.length} 單位)
             </h2>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => {
                   loadDefaultFactionRoster();
-                  notify(`已載入「${factionConfig.nameZh}」2,000 分推薦範本軍表`, 'success');
+                  notify(`已載入「${factionConfig.nameZh}」2,000 分合規範本`, 'success');
                 }}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--accent-gold)]/55 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:brightness-110 text-xs font-bold cursor-pointer transition"
-                title="還原並載入本陣營 2,000 分推薦範本軍表"
+                title="載入本陣營零紅字 2,000 分推薦範本"
               >
-                <RotateCcw className="w-3.5 h-3.5" /> 載入推薦範本
+                <RotateCcw className="w-3.5 h-3.5" /> 2,000 分範本
               </button>
+              {factionConfig.starter1000Roster && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (loadStarter1000Roster()) {
+                      notify(`已載入「${factionConfig.nameZh}」1,000 分新手快速開局範本`, 'success');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--accent-cyan)]/55 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 text-xs font-bold cursor-pointer transition"
+                  title="載入 1,000 分突襲規模新手快速開局軍表（零紅字合規）"
+                >
+                  <Sparkles className="w-3.5 h-3.5" /> 1,000 分新手開局
+                </button>
+              )}
+              {factionConfig.validationDemoRoster && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (loadValidationDemoRoster()) {
+                      notify('已載入違規測試範例（用於體驗 11 版組軍防呆警示）', 'warn');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-amber-500/45 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 text-xs font-semibold cursor-pointer transition"
+                  title="載入刻意觸發衝突的測試軍表，體驗防呆驗證功能"
+                >
+                  <AlertTriangle className="w-3 h-3" /> 載入違規測試範例
+                </button>
+              )}
               {roster.units.length > 0 && (
                 <button
                   type="button"
                   onClick={clearRoster}
-                  className="text-xs text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                  className="text-xs text-[var(--text-muted)] hover:text-red-400 cursor-pointer ml-1"
                 >
                   清空軍表
                 </button>
@@ -794,7 +837,15 @@ export const BuilderPage: React.FC = () => {
                         {count}/{limit}
                       </span>
                       {nextTax > 0 && (
-                        <span className="text-amber-400 font-bold">下次累進稅 +{nextTax}</span>
+                        <span className="inline-flex items-center text-amber-400 font-bold">
+                          下次累進稅 +{nextTax}
+                          <RuleHintPopover
+                            title="11 版累進稅 (Repetition Tax)"
+                            summaryZh="同名單位編入超過門檻後，下一隊起會自動附加額外點數（累進稅），鼓勵多元化組軍。"
+                            glossaryQuery="累進稅"
+                            align="right"
+                          />
+                        </span>
                       )}
                     </div>
                     <div className="font-bold text-sm mt-1 truncate">{u.nameZh ?? u.nameEn}</div>

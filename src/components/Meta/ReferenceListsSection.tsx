@@ -89,20 +89,84 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
     <div className="space-y-4">
       <div className="tac-card p-3.5 space-y-2">
         <div className="text-xs font-black text-[var(--accent-cyan)]">
-          {factionConfig.nameZh}參考軍表庫（共 {factionLists.length} 份・支援自動角色配點、一鍵載入與軍表比較）
+          {factionConfig.nameZh}參考軍表與新手範本（支援一鍵載入、自動角色配點與軍表比較）
         </div>
         <ProvenanceBadge
           compact
           rulesetVersion="11e"
-          source="手動整理參考軍表（附 Listhammer / Goonhammer / Metawatch 出處）"
+          source="內建 11 版零紅字新手範本＋手動整理賽事參考軍表（附 Listhammer / Goonhammer / Metawatch 出處）"
           updatedAt={data.updated}
           pendingNote={`最新點數基準日 ${data.latestPointsVersion}；舊於此日期之軍表將顯示過期警示`}
         />
       </div>
 
+      {/* Built-in Novice Starter Templates (2,000 pts + 1,000 pts Incursion) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <article className="tac-card tac-card-accent p-4 flex flex-col justify-between gap-3">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-hud">
+              <span className="px-2 py-0.5 rounded bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/50 text-[var(--accent-gold)] font-black">
+                內建範本 · 2,000 分標準局
+              </span>
+              <span className="text-emerald-400 font-bold">11 版零紅字合規</span>
+            </div>
+            <div className="text-sm font-black">{factionConfig.defaultRoster.name}</div>
+            <p className="text-xs text-[var(--text-muted)]">
+              共 {factionConfig.defaultRoster.units.length} 支單位・
+              {formatDetachmentIdsForFaction(
+                factionConfig.defaultRoster.selectedDetachmentIds,
+                factionConfig.id
+              )}
+              ，開箱即可直接進入實戰 HUD。
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleLoadRoster(structuredClone(factionConfig.defaultRoster))}
+            className="touch-btn w-full py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" /> 載入 2,000 分推薦範本
+          </button>
+        </article>
+
+        {factionConfig.starter1000Roster && (
+          <article className="tac-card p-4 border-[var(--accent-cyan)]/45 flex flex-col justify-between gap-3">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-hud">
+                <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)] font-black">
+                  新手推薦 · 1,000 分快速開局
+                </span>
+                <span className="text-emerald-400 font-bold">突襲規模 Incursion</span>
+              </div>
+              <div className="text-sm font-black">{factionConfig.starter1000Roster.name}</div>
+              <p className="text-xs text-[var(--text-muted)]">
+                共 {factionConfig.starter1000Roster.units.length} 支單位・
+                {formatDetachmentIdsForFaction(
+                  factionConfig.starter1000Roster.selectedDetachmentIds,
+                  factionConfig.id
+                )}
+                ，模型量少好上手，適合第一次桌邊練習。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleLoadRoster(structuredClone(factionConfig.starter1000Roster!))}
+              className="touch-btn w-full py-2 rounded-xl border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-black text-xs inline-flex items-center justify-center gap-1.5 hover:brightness-110 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" /> 載入 1,000 分新手快速開局
+            </button>
+          </article>
+        )}
+      </div>
+
       {decodedEntries.length === 0 ? (
-        <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)]">
-          目前尚未收錄 {factionConfig.nameZh} 的參考軍表，可於 <code className="font-mono-hud">src/factions/{factionConfig.id}/config.ts</code> 新增。
+        <div className="tac-card p-6 text-center text-xs text-[var(--text-muted)] space-y-1">
+          <div className="font-bold text-[var(--text-main)]">
+            {factionConfig.nameZh} 近期 GT 賽事參考軍表持續整理中
+          </div>
+          <div>
+            建議先點選上方「2,000 分推薦範本」或「1,000 分新手快速開局」體驗完整 11 版實戰流程。
+          </div>
         </div>
       ) : (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">

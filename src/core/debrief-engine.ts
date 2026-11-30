@@ -171,6 +171,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
 export function createSampleDebriefReport(): MatchReportRecord {
   return {
     id: `sample-${Date.now()}`,
+    isSample: true,
     finishedAt: new Date().toISOString(),
     rosterName: '鈦帝國・考雍聯合特遣隊（復盤示範）',
     factionId: 'tau',

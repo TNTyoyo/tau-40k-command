@@ -28,6 +28,7 @@ import type {
   WargearOption,
   WeaponProfile,
 } from '../../types/schema.ts';
+import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
 
 interface UnitConfigCardProps {
   factionId?: string;
@@ -185,8 +186,13 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
               </span>
             )}
             {pricing.repetitionTax > 0 && (
-              <span className="text-[11px] font-mono-hud font-bold px-2 py-0.5 rounded-full bg-red-500/12 border border-red-500/35 text-red-400">
-                第 {pricing.copyIndex} 隊 +{pricing.repetitionTax}pts
+              <span className="inline-flex items-center text-[11px] font-mono-hud font-bold px-2 py-0.5 rounded-full bg-red-500/12 border border-red-500/35 text-red-400">
+                第 {pricing.copyIndex} 隊累進稅 +{pricing.repetitionTax}pts
+                <RuleHintPopover
+                  title="11 版累進稅 (Repetition Tax)"
+                  summaryZh="重複編入同名高強度單位超過門檻數量後，後續每一隊須額外加付點數以維持軍表多樣性。"
+                  glossaryQuery="累進稅"
+                />
               </span>
             )}
             {pricing.wargearPoints > 0 && (

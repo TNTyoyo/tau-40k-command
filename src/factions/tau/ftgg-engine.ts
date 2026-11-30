@@ -50,10 +50,13 @@ export const DEFAULT_TARGET_PROFILE: SpottedTargetProfile = FTGG_TARGET_PRESETS[
 
 export interface ObserverCandidate {
   unit: LiveUnitState;
+  displayNameZh: string;
+  attachedLeaderNames: string[];
   datasheet?: UnitDatasheet;
   eligible: boolean;
   blockedReasons: string[];
   hasMarkerlight: boolean;
+  isDedicatedTransport: boolean;
   isStealthForwardObserver: boolean;
   isPathfinderTargetUploaded: boolean;
   alreadyObservedThisPhase: boolean;
@@ -61,6 +64,8 @@ export interface ObserverCandidate {
 
 export interface GuidedUnitComparison {
   unit: LiveUnitState;
+  displayNameZh: string;
+  attachedLeaderNames: string[];
   isSelfTargetUploaded: boolean;
   weaponSummary: string;
   unmarkedHitRatePct: number;
@@ -76,7 +81,8 @@ export interface GuidedUnitComparison {
 
 /**
  * Checks whether a T'au Empire datasheet carries the "For the Greater Good" army rule.
- * Auxiliaries (KROOT / VESPID) and Fortifications do not carry FTGG; Ethereals DO have FTGG in 11e.
+ * Auxiliaries (KROOT / VESPID) and Fortifications do not carry FTGG; Ethereals DO have FTGG in 11e
+ * (though a standalone Ethereal without a Gun Drone lacks ranged weapons and is blocked from observing).
  */
 export function hasFtggArmyRule(ds?: UnitDatasheet): boolean {
   if (!ds) return false;
@@ -89,9 +95,10 @@ export function hasFtggArmyRule(ds?: UnitDatasheet): boolean {
 }
 
 /**
- * Evaluates every top-level friendly unit for Observer eligibility during the Shooting phase.
- * Enforces: not yet selected to shoot, eligible to shoot (on board, not embarked, not actioned),
- * not Fortification, not Battle-shocked, has FTGG, and not already an Observer this phase.
+ * Evaluates every top-level friendly unit (with attached Leaders merged into a single entry)
+ * for Observer eligibility during the Shooting phase.
+ * Enforces: not yet selected to shoot, eligible to shoot (on board, not embarked, not actioned,
+ * has ranged weapons), not Fortification, not Battle-shocked, has FTGG, and not already an Observer.
  */
 export function evaluateObserverCandidates(
   battle: ActiveBattleState,
@@ -102,13 +109,48 @@ export function evaluateObserverCandidates(
   const rosterUnitMap = new Map(roster.units.map((ru) => [ru.instanceId, ru]));
   const alreadyObservedIds = new Set(battle.ftgg.spottedTargets.map((s) => s.observerInstanceId));
 
-  return battle.liveUnits
+  // Group attached Leaders onto their Bodyguard unit so they appear as a single merged entry
+  const attachedByBodyguard = new Map<string, LiveUnitState[]>();
+  for (const lu of battle.liveUnits) {
+    if (lu.attachedToInstanceId && lu.deploymentStatus !== 'destroyed') {
+      const list = attachedByBodyguard.get(lu.attachedToInstanceId) ?? [];
+      list.push(lu);
+      attachedByBodyguard.set(lu.attachedToInstanceId, list);
+    }
+  }
+
+  const candidates = battle.liveUnits
     .filter((lu) => !lu.attachedToInstanceId)
     .map((lu) => {
       const ds = unitMap.get(lu.unitId);
       const ru = rosterUnitMap.get(lu.instanceId);
+      const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
+      const attachedLeaderNames = attachedLeaders.map((l) => l.nameZh);
+      const displayNameZh =
+        attachedLeaderNames.length > 0
+          ? `${lu.nameZh} ＋ ${attachedLeaderNames.join('、')}`
+          : lu.nameZh;
+
       const synth = ds ? synthesizeUnitWithDrones(ds, ru?.selectedDrones ?? [], lu.maxModels) : null;
-      const hasMarkerlight = synth?.effectiveKeywords.includes('MARKERLIGHT') ?? false;
+      let hasMarkerlight = synth?.effectiveKeywords.includes('MARKERLIGHT') ?? false;
+      let hasAnyRangedWeapon = (synth?.mergedRangedWeapons.length ?? ds?.rangedWeapons.length ?? 0) > 0;
+
+      // Inherit MARKERLIGHT and ranged eligibility from attached Leaders (e.g., Coldstar/Fireblade drones)
+      for (const leader of attachedLeaders) {
+        const lDs = unitMap.get(leader.unitId);
+        const lRu = rosterUnitMap.get(leader.instanceId);
+        if (!lDs) continue;
+        const lSynth = synthesizeUnitWithDrones(lDs, lRu?.selectedDrones ?? [], leader.maxModels);
+        if (lSynth.effectiveKeywords.includes('MARKERLIGHT')) hasMarkerlight = true;
+        if (lSynth.mergedRangedWeapons.length > 0 || lDs.rangedWeapons.length > 0) {
+          hasAnyRangedWeapon = true;
+        }
+      }
+
+      const upperKws = ds?.keywords.map((k) => k.toUpperCase()) ?? [];
+      const isEthereal = upperKws.includes('ETHEREAL');
+      const isDedicatedTransport =
+        ds?.role === 'Dedicated Transport' || upperKws.includes('DEDICATED TRANSPORT');
       const isStealthForwardObserver = lu.unitId === 'tau-stealth';
       const isPathfinderTargetUploaded = lu.unitId === 'tau-pathfinders';
       const alreadyObservedThisPhase = alreadyObservedIds.has(lu.instanceId);
@@ -137,21 +179,45 @@ export function evaluateObserverCandidates(
       if (!hasFtggArmyRule(ds)) {
         blockedReasons.push('無「為了上上善道」規則（例：克魯特／胡蜂盟軍）');
       }
+      if (!hasAnyRangedWeapon && hasFtggArmyRule(ds)) {
+        blockedReasons.push(
+          isEthereal
+            ? '以太未配載遠程武器／槍機，無射擊觀測資格'
+            : '未裝備遠程武器，無射擊觀測資格'
+        );
+      }
       if (alreadyObservedThisPhase) {
         blockedReasons.push('本階段已標記過目標');
       }
 
       return {
         unit: lu,
+        displayNameZh,
+        attachedLeaderNames,
         datasheet: ds,
         eligible: blockedReasons.length === 0,
         blockedReasons,
         hasMarkerlight,
+        isDedicatedTransport,
         isStealthForwardObserver,
         isPathfinderTargetUploaded,
         alreadyObservedThisPhase,
       };
     });
+
+  // Sort recommended Observers first: Stealth/Pathfinders & Markerlight units before Dedicated Transports
+  return candidates.sort((a, b) => {
+    const score = (c: ObserverCandidate) => {
+      if (!c.eligible) return -10;
+      let s = 0;
+      if (c.isStealthForwardObserver) s += 40;
+      if (c.isPathfinderTargetUploaded) s += 35;
+      if (c.hasMarkerlight) s += 20;
+      if (c.isDedicatedTransport) s -= 15;
+      return s;
+    };
+    return score(b) - score(a);
+  });
 }
 
 /**
@@ -237,6 +303,15 @@ export function evaluateGuidedUnitComparisons(
   if (montkaActive) extraGuidedKeywords.push('LETHAL HITS');
   if (kauyonActive) extraGuidedKeywords.push('SUSTAINED HITS 1');
 
+  const attachedByBodyguard = new Map<string, LiveUnitState[]>();
+  for (const lu of battle.liveUnits) {
+    if (lu.attachedToInstanceId && lu.deploymentStatus !== 'destroyed') {
+      const list = attachedByBodyguard.get(lu.attachedToInstanceId) ?? [];
+      list.push(lu);
+      attachedByBodyguard.set(lu.attachedToInstanceId, list);
+    }
+  }
+
   const comparisons: GuidedUnitComparison[] = [];
 
   for (const lu of battle.liveUnits) {
@@ -245,6 +320,12 @@ export function evaluateGuidedUnitComparisons(
     if (lu.embarkedInInstanceId) continue;
     const ds = unitMap.get(lu.unitId);
     if (!ds || !hasFtggArmyRule(ds)) continue;
+
+    const attachedLeaderNames = (attachedByBodyguard.get(lu.instanceId) ?? []).map((l) => l.nameZh);
+    const displayNameZh =
+      attachedLeaderNames.length > 0
+        ? `${lu.nameZh} ＋ ${attachedLeaderNames.join('、')}`
+        : lu.nameZh;
 
     const isObserverSelf = lu.instanceId === spot.observerInstanceId;
     const isSelfTargetUploaded =
@@ -327,6 +408,8 @@ export function evaluateGuidedUnitComparisons(
 
     comparisons.push({
       unit: lu,
+      displayNameZh,
+      attachedLeaderNames,
       isSelfTargetUploaded,
       weaponSummary: weapons
         .slice(0, 2)

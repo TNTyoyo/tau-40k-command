@@ -48,6 +48,7 @@ export const FtggWidget: React.FC = () => {
   );
 
   const [showDetails, setShowDetails] = useState(false);
+  const [showBlockedObservers, setShowBlockedObservers] = useState(false);
   const [selectedObserverId, setSelectedObserverId] = useState<string>('');
   const [activePresetId, setActivePresetId] = useState<string>(opponentPresets[0].id);
   const [enemyName, setEnemyName] = useState<string>(opponentPresets[0].defaultName);
@@ -96,6 +97,13 @@ export const FtggWidget: React.FC = () => {
     (c) => c.unit.instanceId === selectedObserverId
   );
 
+  const activeSpotterIds = new Set(battle.ftgg.spottedTargets.map((s) => s.observerInstanceId));
+  const primaryObservers = observerCandidates.filter(
+    (c) => c.eligible || activeSpotterIds.has(c.unit.instanceId)
+  );
+  const blockedObservers = observerCandidates.filter(
+    (c) => !c.eligible && !activeSpotterIds.has(c.unit.instanceId)
+  );
   const eligibleCount = observerCandidates.filter((c) => c.eligible).length;
   const activeDetIds = battle.selectedDetachmentIds;
   const montkaActive = activeDetIds.includes('tau-montka') && battle.round <= 3;
@@ -129,6 +137,7 @@ export const FtggWidget: React.FC = () => {
     }
 
     addFtggSpot(cand.unit.instanceId, label, cand.hasMarkerlight, {
+      observerDisplayNameZh: cand.displayNameZh,
       grantsRerollOnes: cand.isStealthForwardObserver,
       isPathfinderSelfUpload: cand.isPathfinderTargetUploaded,
       targetVisible: true,
@@ -155,6 +164,7 @@ export const FtggWidget: React.FC = () => {
     if (!selectedCandidate) return;
 
     addFtggSpot(selectedCandidate.unit.instanceId, resolvedEnemyName, selectedCandidate.hasMarkerlight, {
+      observerDisplayNameZh: selectedCandidate.displayNameZh,
       grantsRerollOnes: selectedCandidate.isStealthForwardObserver,
       isPathfinderSelfUpload: selectedCandidate.isPathfinderTargetUploaded,
       targetVisible,
@@ -204,7 +214,7 @@ export const FtggWidget: React.FC = () => {
               為了上上善道（FTGG）快速射擊引導
             </h3>
             <div className="text-[11px] text-[var(--text-muted)]">
-              ① 選觀測隊開標記 → ② 點被引導單位開火（自動標記已射擊）
+              ① 選觀測隊開標記（已合併附掛領袖＋過濾無觀測資格單位）→ ② 點被引導單位開火
             </div>
           </div>
         </div>
@@ -226,77 +236,117 @@ export const FtggWidget: React.FC = () => {
         </div>
       </div>
 
-      {/* LAYER 1 — STEP ①: Compact Observer Selector Chips */}
+      {/* LAYER 1 — STEP ①: Compact Observer Selector Chips (Eligible & Active only) */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-1.5 font-black">
             <span className="w-5 h-5 rounded-full bg-[var(--accent-gold)] text-black font-mono-hud text-[11px] flex items-center justify-center shrink-0">
               1
             </span>
-            <span>點選觀測單位（開標記光）</span>
+            <span>點選觀測單位（優先顯示標記光）</span>
           </div>
           <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
-            可用 {eligibleCount}/{observerCandidates.length}
+            可用 {eligibleCount} 隊{blockedObservers.length > 0 ? ` · 已過濾 ${blockedObservers.length} 隊` : ''}
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {observerCandidates.map((cand) => {
-            const isActiveSpotter = battle.ftgg.spottedTargets.some(
-              (s) => s.observerInstanceId === cand.unit.instanceId
-            );
-            const isSelected = selectedObserverId === cand.unit.instanceId;
-            return (
-              <button
-                key={cand.unit.instanceId}
-                type="button"
-                disabled={!cand.eligible}
-                title={
-                  cand.eligible
-                    ? '點一下建立標記（開標記光）'
-                    : `不可觀測：${cand.blockedReasons.join('；')}`
-                }
-                onClick={() => handleQuickObserverTap(cand)}
-                className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-left text-xs transition inline-flex items-center gap-1.5 ${
-                  !cand.eligible
-                    ? isActiveSpotter
+        {primaryObservers.length === 0 ? (
+          <div className="tac-inset p-3 text-xs text-[var(--text-muted)] text-center">
+            目前場上沒有可擔任觀測者的單位（可能皆已射擊、戰慄、在運輸艇內或不具 FTGG 規則）。
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {primaryObservers.map((cand) => {
+              const isActiveSpotter = activeSpotterIds.has(cand.unit.instanceId);
+              const isSelected = selectedObserverId === cand.unit.instanceId;
+              return (
+                <button
+                  key={cand.unit.instanceId}
+                  type="button"
+                  disabled={!cand.eligible}
+                  title={
+                    cand.eligible
+                      ? cand.isDedicatedTransport && !cand.hasMarkerlight
+                        ? '運輸艇可提供 BS+1，但不具標記光（無法無視掩體）'
+                        : '點一下建立標記（開標記光）'
+                      : '本階段已標記過目標'
+                  }
+                  onClick={() => handleQuickObserverTap(cand)}
+                  className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-left text-xs transition inline-flex flex-wrap items-center gap-1.5 ${
+                    isActiveSpotter
                       ? 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold cursor-default'
-                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-45 cursor-not-allowed'
-                    : isSelected
-                      ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black cursor-pointer'
-                      : 'border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--accent-gold)] font-bold cursor-pointer'
-                }`}
-              >
-                {isActiveSpotter ? (
-                  <Eye className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
-                ) : !cand.eligible ? (
-                  <Ban className="w-3 h-3 text-red-400 shrink-0" />
-                ) : (
-                  <Target className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
-                )}
-                <span>{cand.unit.nameZh}</span>
-                {cand.hasMarkerlight && cand.eligible && (
-                  <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-[10px] font-bold">
-                    標記光
+                      : isSelected
+                        ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black cursor-pointer'
+                        : cand.isDedicatedTransport && !cand.hasMarkerlight
+                          ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] font-semibold cursor-pointer'
+                          : 'border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--accent-gold)] font-bold cursor-pointer'
+                  }`}
+                >
+                  {isActiveSpotter ? (
+                    <Eye className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
+                  ) : (
+                    <Target className="w-3.5 h-3.5 text-[var(--accent-gold)] shrink-0" />
+                  )}
+                  <span>{cand.displayNameZh}</span>
+                  {cand.hasMarkerlight && cand.eligible && (
+                    <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-[10px] font-bold">
+                      標記光
+                    </span>
+                  )}
+                  {cand.isDedicatedTransport && !cand.hasMarkerlight && cand.eligible && (
+                    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[10px] font-bold">
+                      運輸艇・無標記光
+                    </span>
+                  )}
+                  {cand.isStealthForwardObserver && cand.eligible && (
+                    <span className="px-1.5 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-[10px] font-bold">
+                      重擲1
+                    </span>
+                  )}
+                  {isActiveSpotter && (
+                    <span className="text-[10px] font-black">觀測中</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Collapsible Ineligible / Filtered Observers Notice */}
+        {blockedObservers.length > 0 && (
+          <div className="pt-0.5">
+            <button
+              type="button"
+              onClick={() => setShowBlockedObservers((v) => !v)}
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+            >
+              <Ban className="w-3 h-3 text-red-400 shrink-0" />
+              <span>已過濾 {blockedObservers.length} 支不可觀測單位（點此查看原因）</span>
+              {showBlockedObservers ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+            {showBlockedObservers && (
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {blockedObservers.map((cand) => (
+                  <span
+                    key={cand.unit.instanceId}
+                    title={cand.blockedReasons.join('；')}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] text-[11px] text-[var(--text-muted)] opacity-80"
+                  >
+                    <Ban className="w-3 h-3 text-red-400 shrink-0" />
+                    <span className="font-semibold">{cand.displayNameZh}</span>
+                    <span className="text-[10px] text-red-400">
+                      ({cand.blockedReasons[0] ?? '不可觀測'})
+                    </span>
                   </span>
-                )}
-                {cand.isStealthForwardObserver && cand.eligible && (
-                  <span className="px-1.5 py-0.5 rounded bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-[10px] font-bold">
-                    重擲1
-                  </span>
-                )}
-                {!cand.eligible && !isActiveSpotter && (
-                  <span className="text-[10px] text-red-400">
-                    ({cand.unit.isBattleShocked ? '戰慄' : cand.unit.hasShot ? '已射擊' : '不可觀測'})
-                  </span>
-                )}
-                {isActiveSpotter && (
-                  <span className="text-[10px] font-black">觀測中</span>
-                )}
-              </button>
-            );
-          })}
-        </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Active Spotted Targets Strip */}
@@ -388,7 +438,7 @@ export const FtggWidget: React.FC = () => {
                   ) : (
                     <Crosshair className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
                   )}
-                  <span>{item.unit.nameZh}</span>
+                  <span>{item.displayNameZh}</span>
                   {item.isSelfTargetUploaded && (
                     <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px]">
                       自標自射

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Calculator,
+  Check,
   Clock,
   Dices,
   Pause,
@@ -77,6 +78,11 @@ export const ToolsPage: React.FC = () => {
     () => selectedWeapon.keywords.some((k) => k.toUpperCase().startsWith('HEAVY')),
     [selectedWeapon]
   );
+  const weaponHasIgnoresCover = useMemo(
+    () => selectedWeapon.keywords.some((k) => k.toUpperCase() === 'IGNORES COVER'),
+    [selectedWeapon]
+  );
+  const coverNegatedByMarkerlight = hasCover && (obsMarkerlight || weaponHasIgnoresCover);
 
   // When switching factions, reset calculator weapon to first weapon of the active faction
   useEffect(() => {
@@ -123,6 +129,7 @@ export const ToolsPage: React.FC = () => {
         moved3OrLess: weaponHasHeavy && moved3,
         rerollHits: 'none',
         rerollWounds: 'none',
+        extraKeywords: obsMarkerlight ? ['IGNORES COVER'] : undefined,
       }),
     [selectedWeapon, targetT, targetSv, targetInvuln, hasCover, isGuided, obsMarkerlight, weaponHasHeavy, moved3]
   );
@@ -383,51 +390,111 @@ export const ToolsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 4 Clean Toggle Chips */}
-          <div className="grid grid-cols-2 gap-2 text-xs">
+          {/* 4 Clean Toggle Chips (Solid+Check Active vs Hollow Inactive + Markerlight×Cover Negation) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             {(
               [
-                [
-                  isGuided,
-                  () => setIsGuided((v) => !v),
-                  factionConfig.phaseCoach?.calculatorBonusLabelZh ?? '命中增益',
-                  factionConfig.phaseCoach?.calculatorBonusSubZh ?? 'BS 改善 1',
-                  false,
-                ],
-                [
-                  obsMarkerlight,
-                  () => setObsMarkerlight((v) => !v),
-                  factionConfig.id === 'tau' ? '標記光' : '無視掩體效果',
-                  '無視掩體',
-                  false,
-                ],
-                [hasCover, () => setHasCover((v) => !v), '敵方有掩體', '11版 -1 BS', false],
-                [
-                  weaponHasHeavy && moved3,
-                  () => weaponHasHeavy && setMoved3((v) => !v),
-                  '移動 ≤ 3"',
-                  weaponHasHeavy ? '重型 +1 命中' : '此武器無 [重型]',
-                  !weaponHasHeavy,
-                ],
+                {
+                  id: 'guided',
+                  active: isGuided,
+                  toggle: () => setIsGuided((v) => !v),
+                  title: factionConfig.phaseCoach?.calculatorBonusLabelZh ?? '命中增益',
+                  sub: factionConfig.phaseCoach?.calculatorBonusSubZh ?? 'BS 改善 1',
+                  disabled: false,
+                  negated: false,
+                  negatedNote: '',
+                },
+                {
+                  id: 'markerlight',
+                  active: obsMarkerlight,
+                  toggle: () => setObsMarkerlight((v) => !v),
+                  title: factionConfig.id === 'tau' ? '標記光（無視掩體）' : '無視掩體效果',
+                  sub: '無視敵方地形／隱匿掩體',
+                  disabled: false,
+                  negated: false,
+                  negatedNote: '',
+                },
+                {
+                  id: 'cover',
+                  active: hasCover,
+                  toggle: () => setHasCover((v) => !v),
+                  title: '敵方有掩體',
+                  sub: '11版 -1 BS',
+                  disabled: false,
+                  negated: coverNegatedByMarkerlight,
+                  negatedNote:
+                    factionConfig.id === 'tau' && obsMarkerlight
+                      ? '已由標記光無視掩體'
+                      : weaponHasIgnoresCover
+                        ? '武器自帶 [無視掩體]'
+                        : '已由無視掩體效果抵銷',
+                },
+                {
+                  id: 'heavy',
+                  active: weaponHasHeavy && moved3,
+                  toggle: () => weaponHasHeavy && setMoved3((v) => !v),
+                  title: '移動 ≤ 3"',
+                  sub: weaponHasHeavy ? '重型 +1 命中' : '此武器無 [重型]',
+                  disabled: !weaponHasHeavy,
+                  negated: false,
+                  negatedNote: '',
+                },
               ] as const
-            ).map(([active, toggle, title, sub, isDisabled]) => (
-              <button
-                key={title}
-                type="button"
-                disabled={isDisabled}
-                onClick={toggle}
-                className={`text-left px-3 py-2.5 rounded-xl border transition ${
-                  isDisabled
-                    ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-45 cursor-not-allowed'
-                    : active
-                      ? 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] cursor-pointer'
-                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] cursor-pointer'
-                }`}
-              >
-                <div className="font-bold">{title}</div>
-                <div className="text-[11px] opacity-80">{sub}</div>
-              </button>
-            ))}
+            ).map((chip) => {
+              const isSolidActive = chip.active && !chip.disabled && !chip.negated;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  disabled={chip.disabled}
+                  aria-pressed={chip.active}
+                  onClick={chip.toggle}
+                  className={`text-left px-3 py-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
+                    chip.disabled
+                      ? 'border-dashed border-[var(--border-main)] bg-transparent text-[var(--text-muted)] opacity-40 cursor-not-allowed'
+                      : chip.negated
+                        ? 'border-dashed border-[var(--border-strong)] bg-[var(--bg-inset)]/60 text-[var(--text-muted)] opacity-75 cursor-pointer'
+                        : isSolidActive
+                          ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black shadow-sm cursor-pointer'
+                          : 'border-dashed border-[var(--border-strong)] bg-transparent text-[var(--text-muted)] hover:border-[var(--accent-cyan)]/60 hover:text-[var(--text-main)] cursor-pointer'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className={`font-black leading-snug ${chip.negated ? 'line-through' : ''}`}>
+                      {chip.title}
+                    </div>
+                    <div
+                      className={`text-[11px] mt-0.5 ${
+                        isSolidActive
+                          ? 'text-black/80 font-semibold'
+                          : chip.negated
+                            ? 'line-through opacity-65'
+                            : 'opacity-75'
+                      }`}
+                    >
+                      {chip.sub}
+                    </div>
+                    {chip.negated && chip.negatedNote && (
+                      <div className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/40 text-[var(--accent-cyan)] text-[10px] font-black no-underline">
+                        ✓ {chip.negatedNote}
+                      </div>
+                    )}
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
+                      isSolidActive
+                        ? 'border-black/30 bg-black/15 text-black'
+                        : chip.negated
+                          ? 'border-[var(--border-strong)] bg-transparent text-[var(--text-muted)]'
+                          : 'border-[var(--border-strong)] bg-transparent text-transparent'
+                    }`}
+                  >
+                    <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {calcResult.hazardousRiskPerWeapon && (

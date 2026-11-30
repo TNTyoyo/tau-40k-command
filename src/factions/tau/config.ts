@@ -11,7 +11,11 @@ import type {
   FactionZhOverlay,
   MetaWeeklyData,
 } from '../../types/schema.ts';
-import { DEFAULT_TAU_ROSTER } from './default-roster.ts';
+import {
+  DEFAULT_TAU_ROSTER,
+  STARTER_1000_TAU_ROSTER,
+  VALIDATION_DEMO_TAU_ROSTER,
+} from './default-roster.ts';
 import { TAU_GLOSSARY_TIPS } from './glossary-tips.ts';
 import { TAU_LOGIC_PLUGIN } from './plugin-logic.ts';
 import tauBaselineRaw from './tau_11e.json' with { type: 'json' };
@@ -98,7 +102,10 @@ export const TAU_FACTION_CONFIG: FactionConfig = {
     secondary: '#2DD4BF',
   },
   hqSummaryZh: '指揮總部（軍團規則 · 專屬配件規範 · 已選分遣隊與態勢）',
+  coverageSummaryZh: '完整收錄：62 單位（含傳奇）＋7 分遣隊＋FTGG 實戰精靈＋2,000/1,000 分範本＋每週賽事軍表',
   defaultRoster: DEFAULT_TAU_ROSTER,
+  starter1000Roster: STARTER_1000_TAU_ROSTER,
+  validationDemoRoster: VALIDATION_DEMO_TAU_ROSTER,
   searchPlaceholder: '搜尋中/英文單位或關鍵字 (如 舷砲、鬼船、BATTLESUIT)...',
   baseline: TAU_BASELINE,
   units: TAU_BASELINE.units,

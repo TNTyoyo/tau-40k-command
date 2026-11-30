@@ -5,8 +5,10 @@ import {
   Coins,
   Lock,
   Minus,
+  Pencil,
   Plus,
   RefreshCw,
+  RotateCcw,
   Shuffle,
   Trash2,
   Trophy,
@@ -16,7 +18,10 @@ import { calculateScoreTotals } from '../../core/battle-engine.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import {
+  ALL_OPPONENT_OPTIONS,
+  CUSTOM_OPPONENT_VALUE,
   getSecondaryObjectiveMeta,
+  OPPONENT_FACTION_GROUPS,
   SECONDARY_OBJECTIVE_CATALOG,
 } from '../../data/battle-presets.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -32,14 +37,19 @@ export const ScoreboardPage: React.FC = () => {
     toggleFixedSecondary,
     drawRandomSecondary,
     discardSecondaryForCp,
+    discardOppSecondaryForCp,
     scoreSecondaryCard,
     adjustCp,
     archiveCurrentBattle,
     startQuickBattle,
+    resetCurrentBattle,
     showToast,
   } = useAppStore();
 
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+  const [editingOpponent, setEditingOpponent] = useState(false);
+  const [customOppDraft, setCustomOppDraft] = useState('');
 
   // Strictly isolate Scoreboard to the active faction
   const battle = storeBattle && storeBattle.factionId === activeFactionId ? storeBattle : null;
@@ -80,9 +90,31 @@ export const ScoreboardPage: React.FC = () => {
   const secondaryMode = battle.secondaryMode ?? 'tactical';
   const handFull = battle.activeSecondaries.length >= 2;
   const extraCpUsedThisRound = (battle.extraCpEarnedRounds ?? []).includes(battle.round);
+  const oppExtraCpUsedThisRound = (battle.oppExtraCpEarnedRounds ?? []).includes(battle.round);
+  const isKnownOpponent = ALL_OPPONENT_OPTIONS.some((o) => o.value === battle.opponentFaction);
+  const opponentSelectValue = isKnownOpponent ? battle.opponentFaction : CUSTOM_OPPONENT_VALUE;
 
   return (
     <div className="space-y-4">
+      {/* Sample Battle Notice Banner (when viewing a demo/coach battle) */}
+      {battle.isSample && (
+        <div className="rounded-xl border border-amber-400/60 bg-amber-500/12 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 font-bold text-amber-300">
+            <span className="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[10px] font-black">
+              [範例]
+            </span>
+            <span>目前計分板為示範對戰進度，非正式對局紀錄。</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setConfirmResetOpen(true)}
+            className="px-3 py-1.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-xs hover:brightness-110 cursor-pointer"
+          >
+            清空範例並開始全新對戰
+          </button>
+        </div>
+      )}
+
       {/* 100-Point Summary Banner + Bidirectional CP Controls for Both Sides */}
       <section className="tac-card tac-card-accent p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <div className="text-center md:text-left space-y-1">
@@ -105,11 +137,18 @@ export const ScoreboardPage: React.FC = () => {
           )}
         </div>
 
-        {/* Center: Battle Round Badge + Bidirectional CP Controls + End Battle Button */}
+        {/* Center: Battle Round Badge + Bidirectional CP Controls + Actions */}
         <div className="flex flex-col items-center gap-2.5">
-          <span className="px-3 py-1 rounded-full bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud font-bold text-[var(--text-main)]">
-            第 {battle.round} / 5 戰輪 · {battle.activeTurn === 'mine' ? '我方回合' : '對手回合'}
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {battle.isSample && (
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-black">
+                [範例]
+              </span>
+            )}
+            <span className="px-3 py-1 rounded-full bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud font-bold text-[var(--text-main)]">
+              第 {battle.round} / 5 戰輪 · {battle.activeTurn === 'mine' ? '我方回合' : '對手回合'}
+            </span>
+          </div>
 
           <div className="grid grid-cols-2 gap-2 w-full max-w-xs">
             {/* My CP -1 / +1 */}
@@ -163,19 +202,120 @@ export const ScoreboardPage: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setConfirmEndOpen(true)}
-            className="touch-btn px-4 py-1.5 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Trophy className="w-3.5 h-3.5" /> 結束並產戰報
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                const res = discardOppSecondaryForCp();
+                showNotice(res.message, res.cpGranted ? 'info' : 'warn');
+              }}
+              className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                oppExtraCpUsedThisRound
+                  ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
+                  : 'border-red-400/50 bg-red-500/10 text-red-400 hover:bg-red-500/20'
+              }`}
+              title="記錄對手棄置次要任務換取本戰輪 +1 CP（每戰輪限 1 次）"
+            >
+              <RefreshCw className="w-3 h-3" />
+              {oppExtraCpUsedThisRound ? '對手棄牌 CP 已滿 (1/1)' : '對手棄牌換 +1 CP'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmResetOpen(true)}
+              className="min-h-[34px] px-2.5 py-1 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-red-400 hover:border-red-500/50 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition"
+            >
+              <RotateCcw className="w-3 h-3" /> {battle.isSample ? '清空範例' : '重開對戰'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmEndOpen(true)}
+              className="min-h-[34px] px-3.5 py-1 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Trophy className="w-3.5 h-3.5" /> 結束並產戰報
+            </button>
+          </div>
         </div>
 
+        {/* Right: Clickable Opponent Faction + Score */}
         <div className="text-center md:text-right space-y-1">
-          <div className="text-xs font-mono-hud text-red-400">
-            對手 {battle.opponentFaction || '未指定對手'}
-          </div>
+          {!editingOpponent ? (
+            <button
+              type="button"
+              onClick={() => {
+                setCustomOppDraft(isKnownOpponent ? '' : battle.opponentFaction);
+                setEditingOpponent(true);
+              }}
+              title="點擊直接更換對手陣營（無須退回開局精靈）"
+              className="inline-flex items-center gap-1.5 text-xs font-mono-hud text-red-400 hover:text-red-300 px-2 py-0.5 rounded-lg border border-transparent hover:border-red-400/40 hover:bg-red-500/10 transition cursor-pointer"
+            >
+              <span>對手 {battle.opponentFaction || '未指定對手'}</span>
+              <Pencil className="w-3 h-3 shrink-0" />
+            </button>
+          ) : (
+            <div className="space-y-1.5 text-left md:text-right">
+              <div className="inline-flex items-center gap-1 w-full md:justify-end">
+                <select
+                  aria-label="更換對手陣營"
+                  value={opponentSelectValue}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === CUSTOM_OPPONENT_VALUE) {
+                      setCustomOppDraft(isKnownOpponent ? '' : battle.opponentFaction);
+                    } else {
+                      updateBattleWithUndo((b) => ({ ...b, opponentFaction: val }));
+                      setEditingOpponent(false);
+                      showNotice(`已更換對手陣營為「${val}」`, 'info');
+                    }
+                  }}
+                  className="tac-input px-2 py-1 text-xs font-bold max-w-[220px]"
+                >
+                  {OPPONENT_FACTION_GROUPS.map((grp) => (
+                    <optgroup key={grp.groupId} label={grp.labelZh}>
+                      {grp.options.map((opt) => (
+                        <option key={opt.id} value={opt.value}>
+                          {opt.labelZh} ({opt.labelEn})
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                  <option value={CUSTOM_OPPONENT_VALUE}>其他（自訂輸入）</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setEditingOpponent(false)}
+                  aria-label="關閉更換對手陣營"
+                  className="p-1 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              {opponentSelectValue === CUSTOM_OPPONENT_VALUE && (
+                <div className="flex items-center gap-1 md:justify-end">
+                  <input
+                    type="text"
+                    value={customOppDraft}
+                    onChange={(e) => setCustomOppDraft(e.target.value)}
+                    placeholder="輸入自訂對手陣營..."
+                    className="tac-input px-2 py-1 text-xs w-40"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const clean = customOppDraft.trim();
+                      if (!clean) return;
+                      updateBattleWithUndo((b) => ({ ...b, opponentFaction: clean }));
+                      setEditingOpponent(false);
+                      showNotice(`已更新對手陣營為「${clean}」`, 'info');
+                    }}
+                    className="px-2 py-1 rounded-lg bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+                  >
+                    套用
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
           <div className="text-4xl font-black font-mono-hud text-[var(--text-main)]">
             {totals.oppTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
           </div>
@@ -502,25 +642,47 @@ export const ScoreboardPage: React.FC = () => {
                           <span className="text-[10px] text-[var(--text-muted)]">第 1 回合不計主線</span>
                         </div>
                       ) : (
-                        <div className="inline-flex items-center gap-1">
-                          <input
-                            type="number"
-                            min={0}
-                            max={15}
-                            value={rs[field]}
-                            onChange={(e) =>
-                              updateRoundScore(rs.round, field, Number(e.target.value) || 0)
-                            }
-                            className="tac-input w-14 text-center py-1 font-mono-hud font-bold"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => updateRoundScore(rs.round, field, rs[field] + 5)}
-                            aria-label={`第 ${rs.round} 回合加 5 分`}
-                            className="min-h-[40px] px-2.5 py-1 rounded border border-[var(--border-main)] text-xs font-mono-hud hover:border-[var(--accent-gold)] cursor-pointer"
-                          >
-                            <Plus className="w-3 h-3 inline" />5
-                          </button>
+                        <div className="inline-flex flex-col items-center gap-1">
+                          <div className="inline-flex items-center gap-1">
+                            <input
+                              type="number"
+                              min={0}
+                              max={15}
+                              value={rs[field]}
+                              onChange={(e) =>
+                                updateRoundScore(rs.round, field, Number(e.target.value) || 0)
+                              }
+                              className="tac-input w-14 text-center py-1 font-mono-hud font-bold"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => updateRoundScore(rs.round, field, rs[field] + 5)}
+                              aria-label={`第 ${rs.round} 回合加 5 分`}
+                              className="min-h-[38px] px-2 py-1 rounded border border-[var(--border-main)] text-xs font-mono-hud hover:border-[var(--accent-gold)] cursor-pointer"
+                            >
+                              +5
+                            </button>
+                          </div>
+                          {(field === 'oppPrimary' || field === 'oppSecondary') && (
+                            <div className="inline-flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => updateRoundScore(rs.round, field, rs[field] + 2)}
+                                aria-label={`對手第 ${rs.round} 回合加 2 分`}
+                                className="min-h-[30px] px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
+                              >
+                                +2
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => updateRoundScore(rs.round, field, rs[field] + 3)}
+                                aria-label={`對手第 ${rs.round} 回合加 3 分`}
+                                className="min-h-[30px] px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
+                              >
+                                +3
+                              </button>
+                            </div>
+                          )}
                         </div>
                       )}
                     </td>
@@ -597,6 +759,69 @@ export const ScoreboardPage: React.FC = () => {
           </div>
         )}
       </section>
+
+      {/* Reset / Clear Sample Confirmation Modal */}
+      {confirmResetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="確認清空並重新開始對戰"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div className="tac-card w-full max-w-md p-5 space-y-4 border-red-500/60">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
+                <h3 className="text-base font-black">
+                  {battle.isSample ? '清空範例並開始全新對戰？' : '重置目前對戰並重新開局？'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(false)}
+                aria-label="關閉確認視窗"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              此操作將清空【{factionConfig.nameZh}】目前的計分板、CP 流水與單位血量進度（不會影響其他陣營的進行中對戰）。
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(false)}
+                className="touch-btn py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold cursor-pointer"
+              >
+                取消保留
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmResetOpen(false);
+                  resetCurrentBattle('wizard');
+                  showNotice('已清空舊進度，進入開局設定精靈', 'info');
+                }}
+                className="touch-btn py-2.5 rounded-xl border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-black cursor-pointer"
+              >
+                開局快速設定
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmResetOpen(false);
+                  resetCurrentBattle('quick');
+                  showNotice('已建立全新 0:0 正式計分對戰！', 'info');
+                }}
+                className="touch-btn py-2.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+              >
+                直接全新開打
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* End Battle Confirmation Modal */}
       {confirmEndOpen && (

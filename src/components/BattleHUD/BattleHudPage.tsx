@@ -71,6 +71,7 @@ export const BattleHudPage: React.FC = () => {
     openCalculatorWithWeapon,
     startNewBattleWizard,
     startQuickBattle,
+    resetCurrentBattle,
     showToast,
   } = useAppStore();
 
@@ -85,6 +86,7 @@ export const BattleHudPage: React.FC = () => {
   const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
   // Reset phase mini-checklist whenever round, turn, phase, or active faction changes
   useEffect(() => {
@@ -292,126 +294,189 @@ export const BattleHudPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {/* Sample Battle Notice Banner (when viewing a demo/coach battle) */}
+      {battle.isSample && (
+        <div className="rounded-xl border border-amber-400/60 bg-amber-500/12 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 font-bold text-amber-300">
+            <span className="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[10px] font-black">
+              [範例]
+            </span>
+            <span>目前為教學／示範對戰進度，非正式對局紀錄。</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setConfirmResetOpen(true)}
+            className="px-3 py-1.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-xs hover:brightness-110 cursor-pointer"
+          >
+            清空範例並開始全新對戰
+          </button>
+        </div>
+      )}
+
       {/* Top Sticky Round / Turn / Bidirectional CP / 5-Phase Ribbon */}
       <section
-        className={`tac-card p-3.5 space-y-3 transition-colors ${
+        className={`tac-card overflow-hidden transition-colors ${
           isOpponentTurn
-            ? 'border-orange-500/80 ring-1 ring-orange-500/35 bg-orange-500/[0.04]'
-            : 'tac-card-accent'
+            ? 'border-2 border-red-500/80 ring-2 ring-sky-500/30 bg-red-500/[0.04]'
+            : 'border-2 border-emerald-500/65 ring-2 ring-amber-400/20 bg-emerald-500/[0.03]'
         }`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-gold)] text-black font-mono-hud font-black text-xs">
-              R{battle.round}/5
-            </span>
-            {isOpponentTurn ? (
-              <button
-                type="button"
-                onClick={handleQuickSwitchToMyTurn}
-                title="點擊一鍵切回我方回合（指揮階段）"
-                className="px-2.5 py-1 rounded-lg border border-orange-500 bg-orange-500/20 hover:bg-orange-500 hover:text-black text-orange-400 font-black text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
-              >
-                <Shield className="w-3.5 h-3.5" />
-                <span>對手回合（防禦模式）</span>
-                <span className="px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-bold">
-                  點此切回我方 →
-                </span>
-              </button>
-            ) : (
-              <span className="px-2.5 py-1 rounded-lg border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-black text-xs inline-flex items-center gap-1">
-                ▶ 我方回合
-              </span>
-            )}
+        {/* High-Contrast Turn Indicator Color Bar */}
+        <div
+          aria-hidden="true"
+          className={`h-1.5 w-full bg-gradient-to-r ${
+            isOpponentTurn
+              ? 'from-red-500 via-sky-400 to-red-500'
+              : 'from-amber-400 via-emerald-400 to-amber-400'
+          }`}
+        />
 
-            {/* Compact Bidirectional My CP + Opponent CP */}
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud">
-              <span className="text-[var(--text-muted)]">我方 CP</span>
-              <button
-                type="button"
-                aria-label="我方 CP 減 1"
-                disabled={battle.myCp <= 0}
-                onClick={() => guardTouch(() => adjustCp('mine', -1, 'HUD 手動 -1 CP'))}
-                className="w-6 h-6 rounded border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
-              >
-                <Minus className="w-3 h-3" />
-              </button>
-              <span className="font-black text-[var(--accent-gold)] px-1">{battle.myCp}</span>
-              <button
-                type="button"
-                aria-label="我方 CP 加 1"
-                onClick={() => guardTouch(() => adjustCp('mine', 1, 'HUD 手動 +1 CP'))}
-                className="w-6 h-6 rounded border border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer"
-              >
-                <Plus className="w-3 h-3" />
-              </button>
+        <div className="p-3.5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {battle.isSample && (
+                <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono-hud font-black text-[11px]">
+                  [範例]
+                </span>
+              )}
+              <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-gold)] text-black font-mono-hud font-black text-xs">
+                R{battle.round}/5
+              </span>
+              {isOpponentTurn ? (
+                <button
+                  type="button"
+                  onClick={handleQuickSwitchToMyTurn}
+                  title="點擊一鍵切回我方回合（指揮階段）"
+                  className="px-2.5 py-1 rounded-lg border border-red-500 bg-red-500/20 hover:bg-red-500 hover:text-white text-red-300 font-black text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <Shield className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                  <span>對手回合（防禦模式）</span>
+                  <span className="px-1.5 py-0.5 rounded bg-black/30 text-[10px] font-bold">
+                    點此切回我方 →
+                  </span>
+                </button>
+              ) : (
+                <span className="px-2.5 py-1 rounded-lg border border-emerald-400/80 bg-emerald-500/20 text-emerald-300 font-black text-xs inline-flex items-center gap-1">
+                  ▶ 我方回合（進攻階段）
+                </span>
+              )}
+
+              {/* Compact Bidirectional My CP */}
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud">
+                <span className="text-[var(--accent-cyan)] font-bold">我方 CP</span>
+                <button
+                  type="button"
+                  aria-label="我方 CP 減 1"
+                  disabled={battle.myCp <= 0}
+                  onClick={() => guardTouch(() => adjustCp('mine', -1, 'HUD 手動 -1 CP'))}
+                  className="w-6 h-6 rounded border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                >
+                  <Minus className="w-3 h-3" />
+                </button>
+                <span className="font-black text-[var(--accent-gold)] px-1">{battle.myCp}</span>
+                <button
+                  type="button"
+                  aria-label="我方 CP 加 1"
+                  onClick={() => guardTouch(() => adjustCp('mine', 1, 'HUD 手動 +1 CP'))}
+                  className="w-6 h-6 rounded border border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer"
+                >
+                  <Plus className="w-3 h-3" />
+                </button>
+              </div>
+
+              {/* Compact Bidirectional Opponent CP */}
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud">
+                <span className="text-red-400 font-bold">對手 CP</span>
+                <button
+                  type="button"
+                  aria-label="對手 CP 減 1"
+                  disabled={battle.oppCp <= 0}
+                  onClick={() => guardTouch(() => adjustCp('opponent', -1, 'HUD 手動對手 -1 CP'))}
+                  className="w-6 h-6 rounded border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                >
+                  <Minus className="w-3 h-3" />
+                </button>
+                <span className="font-black text-[var(--text-main)] px-1">{battle.oppCp}</span>
+                <button
+                  type="button"
+                  aria-label="對手 CP 加 1"
+                  onClick={() => guardTouch(() => adjustCp('opponent', 1, 'HUD 手動對手 +1 CP'))}
+                  className="w-6 h-6 rounded border border-red-400/50 text-red-400 flex items-center justify-center cursor-pointer"
+                >
+                  <Plus className="w-3 h-3" />
+                </button>
+              </div>
             </div>
 
-            <span className="font-mono-hud text-xs text-[var(--text-muted)]">
-              對手 CP：{battle.oppCp}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setTouchLocked(!touchLocked)}
-              aria-label={touchLocked ? '解除防誤觸鎖定' : '開啟防誤觸鎖定'}
-              className={`touch-btn px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
-                touchLocked
-                  ? 'border-red-500 bg-red-500/15 text-red-400'
-                  : 'border-[var(--border-main)] text-[var(--text-muted)]'
-              }`}
-            >
-              {touchLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-              {touchLocked ? '已鎖定' : '防誤觸'}
-            </button>
-
-            <button
-              type="button"
-              disabled={battleUndoStack.length === 0}
-              onClick={() => {
-                undoBattleStep();
-                notify('已復原上一步操作');
-              }}
-              aria-label="復原上一步操作"
-              className="touch-btn px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] text-xs font-bold inline-flex items-center gap-1 disabled:opacity-35 hover:border-[var(--accent-cyan)] cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" /> 復原 ({battleUndoStack.length})
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setConfirmEndOpen(true)}
-              className="touch-btn px-3 py-1.5 rounded-xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
-            >
-              <Trophy className="w-3.5 h-3.5" /> 結算戰報
-            </button>
-          </div>
-        </div>
-
-        {/* 5-Phase Ribbon */}
-        <div className="grid grid-cols-5 gap-1.5">
-          {PHASE_ORDER.map((pid) => {
-            const p = CORE_RULES.phases.find((x) => x.id === pid)!;
-            const active = battle.phase === pid;
-            return (
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
-                key={pid}
                 type="button"
-                onClick={() => guardTouch(() => setPhaseDirect(pid))}
-                className={`min-h-[42px] py-2 px-1 rounded-xl border text-center transition cursor-pointer ${
-                  active
-                    ? isOpponentTurn
-                      ? 'border-orange-500 bg-orange-500/20 text-orange-400 font-black'
-                      : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black'
-                    : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                onClick={() => setTouchLocked(!touchLocked)}
+                aria-label={touchLocked ? '解除防誤觸鎖定' : '開啟防誤觸鎖定'}
+                className={`touch-btn px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
+                  touchLocked
+                    ? 'border-red-500 bg-red-500/15 text-red-400'
+                    : 'border-[var(--border-main)] text-[var(--text-muted)]'
                 }`}
               >
-                <div className="text-xs leading-tight">{p.nameZh}</div>
+                {touchLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                {touchLocked ? '已鎖定' : '防誤觸'}
               </button>
-            );
-          })}
+
+              <button
+                type="button"
+                disabled={battleUndoStack.length === 0}
+                onClick={() => {
+                  undoBattleStep();
+                  notify('已復原上一步操作');
+                }}
+                aria-label="復原上一步操作"
+                className="touch-btn px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] text-xs font-bold inline-flex items-center gap-1 disabled:opacity-35 hover:border-[var(--accent-cyan)] cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> 復原 ({battleUndoStack.length})
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(true)}
+                className="touch-btn px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] text-xs font-bold text-[var(--text-muted)] hover:text-red-400 hover:border-red-500/50 inline-flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> {battle.isSample ? '清空範例' : '全新對戰'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setConfirmEndOpen(true)}
+                className="touch-btn px-3 py-1.5 rounded-xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Trophy className="w-3.5 h-3.5" /> 結算戰報
+              </button>
+            </div>
+          </div>
+
+          {/* 5-Phase Ribbon */}
+          <div className="grid grid-cols-5 gap-1.5">
+            {PHASE_ORDER.map((pid) => {
+              const p = CORE_RULES.phases.find((x) => x.id === pid)!;
+              const active = battle.phase === pid;
+              return (
+                <button
+                  key={pid}
+                  type="button"
+                  onClick={() => guardTouch(() => setPhaseDirect(pid))}
+                  className={`min-h-[42px] py-2 px-1 rounded-xl border text-center transition cursor-pointer ${
+                    active
+                      ? isOpponentTurn
+                        ? 'border-red-500 bg-red-500/20 text-red-300 font-black'
+                        : 'border-emerald-400 bg-emerald-500/20 text-emerald-300 font-black'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  <div className="text-xs leading-tight">{p.nameZh}</div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -421,11 +486,11 @@ export const BattleHudPage: React.FC = () => {
       {isOpponentTurn ? (
         <section
           aria-label="對手回合防禦反應面板"
-          className="tac-card border-2 border-orange-500/75 p-4 space-y-4"
+          className="tac-card border-2 border-red-500/80 ring-1 ring-sky-500/30 p-4 space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-orange-500/30 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-500/35 pb-3">
             <div>
-              <div className="text-xs font-mono-hud font-bold text-orange-400">
+              <div className="text-xs font-mono-hud font-bold text-sky-300">
                 對手回合 · 防禦反應模式（{phaseDef.nameZh}）
               </div>
               <h2 className="text-base sm:text-lg font-black mt-0.5">
@@ -1555,6 +1620,69 @@ export const BattleHudPage: React.FC = () => {
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {/* Reset / Clear Sample Confirmation Modal */}
+      {confirmResetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="確認清空並重新開始對戰"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div className="tac-card w-full max-w-md p-5 space-y-4 border-red-500/60">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
+                <h3 className="text-base font-black">
+                  {battle.isSample ? '清空範例並開始全新對戰？' : '重置目前對戰並重新開局？'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(false)}
+                aria-label="關閉確認視窗"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              此操作將清空【{factionConfig.nameZh}】目前的回合進度、單位傷口、武藝／FTGG 標記與計分板（不會影響其他陣營的進行中對戰）。
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(false)}
+                className="touch-btn py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold cursor-pointer"
+              >
+                取消保留
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmResetOpen(false);
+                  resetCurrentBattle('wizard');
+                  notify('已清空舊進度，進入開局快速設定', 'info');
+                }}
+                className="touch-btn py-2.5 rounded-xl border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-black cursor-pointer"
+              >
+                開局快速設定
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmResetOpen(false);
+                  resetCurrentBattle('quick');
+                  notify('已開始全新 0:0 正式對戰！', 'success');
+                }}
+                className="touch-btn py-2.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+              >
+                直接全新開打
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

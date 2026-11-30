@@ -73,7 +73,10 @@ export interface FactionConfig {
   shortLabel: string;
   themeAccent?: FactionThemeAccent;
   hqSummaryZh?: string;
+  coverageSummaryZh?: string;
   defaultRoster: ArmyRoster;
+  starter1000Roster?: ArmyRoster;
+  validationDemoRoster?: ArmyRoster;
   searchPlaceholder: string;
   baseline: FactionBaselineData;
   units: UnitDatasheet[];
