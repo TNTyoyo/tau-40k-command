@@ -422,7 +422,12 @@ export function createDefaultRosterUnit(unit: UnitDatasheet): RosterUnit {
     for (const opt of perModelOpts) choices[opt.id] = opt.defaultChoiceId;
     return {
       modelIndex: idx + 1,
-      label: idx === 0 && firstTier.models > 1 ? `隊長 Shas'ui #1` : `模型 #${idx + 1}`,
+      label:
+        idx === 0 && firstTier.models > 1
+          ? unit.id.startsWith('tau-')
+            ? `隊長 Shas'ui #1`
+            : `隊長 #1`
+          : `模型 #${idx + 1}`,
       choices,
     };
   });

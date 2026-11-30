@@ -25,11 +25,13 @@ import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionConfig } from './core/faction-registry.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
+import { registerOrksUiPlugin } from './factions/orks/index.ts';
 import { registerTauUiPlugin } from './factions/tau/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
 registerTauUiPlugin();
 registerCustodesUiPlugin();
+registerOrksUiPlugin();
 
 const DESKTOP_NAV: {
   id: AppNavTab;

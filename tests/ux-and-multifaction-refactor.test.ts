@@ -326,14 +326,15 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
   assert.equal(getFactionCatalogByGroup('xenos').length, 8);
   assert.equal(FACTION_CATALOG.length, 29);
 
-  // T'au and Adeptus Custodes are marked ready in FACTION_CATALOG (2 / 29)
+  // T'au, Adeptus Custodes, and Orks are marked ready in FACTION_CATALOG (3 / 29)
   const readyEntries = FACTION_CATALOG.filter((e) => e.status === 'ready');
   assert.deepEqual(
     readyEntries.map((e) => e.id).sort(),
-    ['adeptus-custodes', 'tau']
+    ['adeptus-custodes', 'orks', 'tau']
   );
   assert.equal(isFactionReady('tau'), true);
   assert.equal(isFactionReady('adeptus-custodes'), true);
+  assert.equal(isFactionReady('orks'), true);
   assert.equal(isFactionReady('blood-angels'), false);
 
   // All 6 Space Marine chapters declare extends: 'space-marines'

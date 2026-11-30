@@ -10,6 +10,10 @@ import {
   createInitialKatahState,
   readyAllKatahUnits,
 } from '../factions/custodes/katah-engine.ts';
+import {
+  createInitialWaaaghState,
+  tickWaaaghOnTurnSwitch,
+} from '../factions/orks/waaagh-engine.ts';
 import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
 import {
   findFactionConfig,
@@ -103,6 +107,7 @@ export function createBattleFromRoster(
       roster.factionId === 'adeptus-custodes'
         ? createInitialKatahState(liveUnits, faction, goingFirst ? 'R1-mine' : 'R0-init')
         : undefined,
+    waaagh: roster.factionId === 'orks' ? createInitialWaaaghState() : undefined,
     cpLedger: [],
     logs: [
       {
@@ -289,10 +294,14 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
     ],
   };
 
-  if (nextState.factionId === 'adeptus-custodes' && nextTurn === 'mine') {
-    return readyAllKatahUnits(nextState, getFactionById(nextState.factionId), false);
+  let resolvedState = nextState;
+  if (resolvedState.factionId === 'adeptus-custodes' && nextTurn === 'mine') {
+    resolvedState = readyAllKatahUnits(resolvedState, getFactionById(resolvedState.factionId), false);
   }
-  return nextState;
+  if (resolvedState.factionId === 'orks') {
+    resolvedState = tickWaaaghOnTurnSwitch(resolvedState);
+  }
+  return resolvedState;
 }
 
 /**
@@ -314,7 +323,7 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
     hasPerformedAction: false,
   }));
 
-  const nextState: ActiveBattleState = {
+  let nextState: ActiveBattleState = {
     ...battle,
     round: nextRound,
     activeTurn: 'mine',
@@ -335,7 +344,55 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
   };
 
   if (nextState.factionId === 'adeptus-custodes') {
-    return readyAllKatahUnits(nextState, getFactionById(nextState.factionId), false);
+    nextState = readyAllKatahUnits(nextState, getFactionById(nextState.factionId), false);
+  }
+  if (nextState.factionId === 'orks') {
+    nextState = tickWaaaghOnTurnSwitch(nextState);
+  }
+  return nextState;
+}
+
+/**
+ * One-click transition from My Turn directly to Opponent Turn (Command Phase).
+ * If Opponent went first (goingFirst === false), ending My Turn advances the Battle Round by +1 (max 5).
+ * If I went first (goingFirst === true), switching to Opponent Turn stays in the same Battle Round.
+ * Preserves 11e Battle-shock state (never auto-cleared).
+ */
+export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleState {
+  if (battle.activeTurn === 'opponent') return battle;
+
+  const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
+  const nextTurnUnits = battle.liveUnits.map((u) => ({
+    ...u,
+    stratagemLockedThisPhase: false,
+    hasMoved: false,
+    hasShot: false,
+    hasCharged: false,
+    hasPerformedAction: false,
+  }));
+
+  let nextState: ActiveBattleState = {
+    ...battle,
+    round: nextRound,
+    activeTurn: 'opponent',
+    phase: 'command',
+    liveUnits: nextTurnUnits,
+    ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    logs: [
+      {
+        id: `log-switch-oppturn-${Date.now()}`,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+        round: nextRound,
+        turn: 'opponent',
+        phase: 'command',
+        message: `一鍵切至對手回合 — 第 ${nextRound} 回合對手指揮階段`,
+      },
+      ...battle.logs.slice(0, 49),
+    ],
+  };
+
+  if (nextState.factionId === 'orks') {
+    nextState = tickWaaaghOnTurnSwitch(nextState);
   }
   return nextState;
 }

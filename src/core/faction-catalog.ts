@@ -392,7 +392,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '歐克蠻人',
     nameEn: 'Orks',
     accentColor: '#22C55E',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M5 7h14v7l-2 5H7l-2-5V7z' } },
       { tag: 'path', attrs: { d: 'M8 15l1.5 3 2.5-2.5L14.5 18 16 15' } },

@@ -283,19 +283,34 @@ export const BuilderPage: React.FC = () => {
                   align="right"
                 />
               </span>
-              <span
-                className={`inline-flex items-center font-bold ${
-                  summary.dpUsed > summary.dpLimit ? 'text-red-400' : 'text-[var(--accent-gold)]'
-                }`}
-              >
-                | 分遣隊 {summary.dpUsed}/{summary.dpLimit} DP
-                <RuleHintPopover
-                  title="分遣隊點數 (DP)"
-                  summaryZh="11 版允許混搭多個分遣隊，總 DP 不可超過規模上限（1,000 分 2 DP／2,000 分 3 DP），同互斥標籤限擇一。"
-                  glossaryQuery="DP"
-                  align="right"
-                />
-              </span>
+              {(() => {
+                const dpExceeded = summary.issues.some((i) => i.code === 'DP_EXCEEDED');
+                const isIncursionSingle3Dp = summary.dpUsed > summary.dpLimit && !dpExceeded;
+                return (
+                  <span
+                    className={`inline-flex items-center font-bold ${
+                      dpExceeded
+                        ? 'text-red-400'
+                        : isIncursionSingle3Dp
+                          ? 'text-emerald-400'
+                          : 'text-[var(--accent-gold)]'
+                    }`}
+                  >
+                    | 分遣隊 {summary.dpUsed}/{summary.dpLimit} DP
+                    {isIncursionSingle3Dp && (
+                      <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-bold text-emerald-400">
+                        1000分單選3DP合法
+                      </span>
+                    )}
+                    <RuleHintPopover
+                      title="分遣隊點數 (DP)"
+                      summaryZh="11 版允許混搭多個分遣隊，總 DP 不可超過規模上限（1,000 分 2 DP／2,000 分 3 DP；1,000 分可特例單選 1 個 3 DP 分遣隊），同互斥標籤限擇一。"
+                      glossaryQuery="DP"
+                      align="right"
+                    />
+                  </span>
+                );
+              })()}
             </div>
           </div>
 

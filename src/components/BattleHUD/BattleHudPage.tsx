@@ -59,6 +59,7 @@ export const BattleHudPage: React.FC = () => {
     undoBattleStep,
     advancePhase,
     switchToMyTurn,
+    switchToOpponentTurn,
     setPhaseDirect,
     adjustCp,
     castStratagem,
@@ -213,6 +214,14 @@ export const BattleHudPage: React.FC = () => {
     });
   };
 
+  const handleQuickSwitchToOpponentTurn = () => {
+    guardTouch(() => {
+      const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
+      switchToOpponentTurn();
+      notify(`已一鍵切至對手回合（R${nextRound} 防禦反應模式）`, 'info');
+    });
+  };
+
   const toggleStep = (stepKey: string) =>
     setCheckedSteps((prev) => ({ ...prev, [stepKey]: !prev[stepKey] }));
 
@@ -356,9 +365,17 @@ export const BattleHudPage: React.FC = () => {
                   </span>
                 </button>
               ) : (
-                <span className="px-2.5 py-1 rounded-lg border border-emerald-400/80 bg-emerald-500/20 text-emerald-300 font-black text-xs inline-flex items-center gap-1">
-                  ▶ 我方回合（進攻階段）
-                </span>
+                <button
+                  type="button"
+                  onClick={handleQuickSwitchToOpponentTurn}
+                  title="點擊一鍵切至對手回合（防禦反應模式）"
+                  className="px-2.5 py-1 rounded-lg border border-emerald-400/80 bg-emerald-500/20 hover:bg-emerald-500 hover:text-black text-emerald-300 font-black text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <span>▶ 我方回合（進攻階段）</span>
+                  <span className="px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-bold">
+                    點此切至對手回合 →
+                  </span>
+                </button>
               )}
 
               {/* Compact Bidirectional My CP */}

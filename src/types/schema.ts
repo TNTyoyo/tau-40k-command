@@ -370,6 +370,15 @@ export interface MartialKatahState {
   lastResetKey?: string;
 }
 
+export interface WaaaghState {
+  called: boolean;
+  active: boolean;
+  calledRound?: number;
+  calledTurn?: 'mine' | 'opponent';
+  /** Number of half-turns remaining while Riled Up (starts at 2: calling turn + next turn). */
+  turnsRemaining: number;
+}
+
 export interface RoundScore {
   round: number;
   myPrimary: number;
@@ -439,6 +448,7 @@ export interface ActiveBattleState {
   liveUnits: LiveUnitState[];
   ftgg: FtggState;
   katah?: MartialKatahState;
+  waaagh?: WaaaghState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

@@ -103,6 +103,31 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   PSYKER: '靈能者',
   'FIGHTS FIRST': '先攻',
   'IMPERIUM': '帝國',
+  ORKS: '歐克蠻人',
+  WARBOSS: '戰爭老大',
+  'BIG MEK': '大技霸',
+  'MEGA ARMOUR': '兆甲',
+  'BEAST SNAGGA': '野獸獵手',
+  'SPEED FREEKS': '極速狂徒',
+  GROTS: '屁精',
+  WAGON: '戰車',
+  MOB: '暴民群',
+  MOBILE: '靈動',
+  'JUMP PACK': '跳躍背包',
+  RUNTHERD: '屁精牧人',
+  EXPLOSIVES: '爆裂物',
+  HUNTER: '巨獸獵殺',
+  'SUPA-HAZARDOUS': '超級危險',
+  PSYCHIC: '靈能',
+  'WAAAGH!': 'Waaagh! 狂潮',
+  'RILED UP': '激昂',
+  'DA BOSS': '老大威權',
+  'UNSTABLE ENERGIES': '不穩定靈能',
+  'SUPER-HEAVY WALKER': '超重型步行機甲',
+  'DEVASTATING WOUNDS: MONSTER/VEHICLE': '毀滅創傷：怪獸／載具',
+  'DEVASTATING WOUNDS: INFANTRY': '毀滅創傷：步兵',
+  'SUSTAINED HITS 2: MONSTER/VEHICLE': '連擊 2：怪獸／載具',
+  'LETHAL HITS: NON-MONSTER/VEHICLE': '致命命中：非怪獸／載具',
 };
 
 const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
@@ -112,7 +137,9 @@ const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
   ['BLAST ', '爆炸 '],
   ['CLEAVE ', '劈斬 '],
   ['LETHAL HITS: ', '致命命中：'],
+  ['DEVASTATING WOUNDS: ', '毀滅創傷：'],
   ['ANTI-NON-MONSTER/VEHICLE ', '反非怪獸／載具 '],
+  ['ANTI-MONSTER/VEHICLE ', '反怪獸／載具 '],
   ['ANTI-PSYKER ', '反靈能 '],
   ['ANTI-VEHICLE ', '反載具 '],
   ['ANTI-INFANTRY ', '反步兵 '],
@@ -137,7 +164,11 @@ export function findGlossaryEntry(rawTerm: string): GlossaryEntry | undefined {
   return GLOSSARY_ENTRIES.find((entry) =>
     entry.terms.some((t) => {
       const tl = t.toLowerCase().replace(/^\[|\]$/g, '');
-      return lower.startsWith(tl + ' ') || (tl.endsWith('-') && lower.startsWith(tl));
+      return (
+        lower.startsWith(tl + ' ') ||
+        lower.startsWith(tl + ':') ||
+        (tl.endsWith('-') && lower.startsWith(tl))
+      );
     })
   );
 }

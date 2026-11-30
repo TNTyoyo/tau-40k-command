@@ -1236,5 +1236,334 @@
     },
     "sourceLabel": "Warhammer 40,000 第 11 版核心組軍規則",
     "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-waaagh",
+    "terms": [
+      "Waaagh! 狂潮",
+      "WAAAGH!",
+      "War Cry",
+      "戰爭吶喊"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克蠻人全軍招牌規則：平時就能重擲突進骰；每場 1 次於指揮階段宣告「戰爭吶喊 (War Cry)」，全軍立刻進入「激昂 (Riled Up)」直到下回合結束！",
+    "coreRule": "具 [Waaagh!] 能力之友軍歐克單位常駐「可重擲突進擲骰」；每場每軍限 1 次於指揮階段開始宣告「War Cry」，使所有具 Waaagh! 的友軍單位進入「激昂 (Riled Up)」持續至下一個回合結束。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版將 Waaagh! 改版為「重擲突進＋激昂 (Riled Up) 狀態系統」，激昂期間賦予 5+ 無敵豁免、遠程武器 [突擊] 與突進後可衝鋒，不再固定為 +1 S/+1 A，讓更多單位技能與計謀也能局部觸發激昂。",
+    "factionTips": {
+      "orks": "實戰 HUD 已內建「WAAAGH! 狂潮互動面板」，開戰輪喊下去自動記錄剩餘回合數並提醒 5++ 無敵豁免！"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-riled-up",
+    "terms": [
+      "激昂",
+      "RILED UP",
+      "Riled Up"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克 11 版核心增益狀態：開啟後同時享有 5+ 無敵豁免、射擊武器獲 [突擊]、而且突進後依然可以衝鋒！",
+    "coreRule": "處於「激昂 (Riled Up)」狀態之友軍歐克單位同時獲得三項增益：① 模型擁有 5+ 無敵豁免 (InSv)；② 遠程武器獲得 [突擊] (ASSAULT)；③ 執行突進移動不阻止該單位宣告衝鋒。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版歐克新導入的統一狀態關鍵詞，可由全軍 War Cry、加茲庫爾馬卡里戰旗、強化「老大在看著呢」或鐵罐機甲團計謀觸發。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-da-boss",
+    "terms": [
+      "老大威權",
+      "DA BOSS",
+      "Da Boss"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克戰帥產 CP 規則：只要你的戰帥具備「老大威權 (Da Boss)」，每個戰輪開始穩拿 +1 CP！",
+    "coreRule": "每個戰輪開始時，若你的戰帥 (Warlord) 模型具備「Da Boss」能力，你額外獲得 1 點指揮點數 (CP)。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版新增歐克軍團規則，包含加茲庫爾、納茲德雷格、戰爭老大、兆甲戰爭老大、野獸老大、騎乘史奎格龍野獸老大與殺戮三輪戰車皆具備。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-unstable-energies",
+    "terms": [
+      "不穩定靈能",
+      "UNSTABLE ENERGIES",
+      "Unstable Energies"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克靈能者專屬機制：每戰輪可施放總等級不超過自身靈能等級 (Psyker Level) 的歐克靈能技能。",
+    "coreRule": "具「Unstable Energies」之歐克 [靈能者] 單位擁有指定靈能等級（1+），每戰輪內可施放總靈能等級不超過其上限之靈能技能（如大跳躍、戰爭之路、獸息追蹤）。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版重新導入靈能等級概念，怪小子與殺戮靈能戰車為歐克主要靈能單位，搭配「靈能怪幫 (Wurrband)」分遣隊可進一步強化。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-faction-kw",
+    "terms": [
+      "歐克蠻人",
+      "ORKS"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克蠻人陣營核心關鍵字，決定單位能否享受 Waaagh! 狂潮、戰爭部落連擊 1 與各項歐克計謀。",
+    "coreRule": "具 [歐克蠻人] (ORKS) 陣營關鍵字之單位適用 11 版 Codex: Orks 軍團規則、15 個分遣隊與專屬計謀。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-warboss-kw",
+    "terms": [
+      "戰爭老大",
+      "WARBOSS"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克最高統帥階級關鍵字：多具備「老大威權 (+1 CP)」並可解鎖蠻力老大幫與各項老大專屬強化。",
+    "coreRule": "具 [戰爭老大] (WARBOSS) 關鍵字的模型適用「蠻力老大幫 (Brute Bosses)」3+ 臨終反擊與限定戰爭老大的多項強化。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-big-mek-kw",
+    "terms": [
+      "大技霸",
+      "BIG MEK"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克天才機械工程師關鍵字，可觸發「瘋狂技霸團」與「鐵罐機甲團」強化與機甲支援。",
+    "coreRule": "具 [大技霸] (BIG MEK) 關鍵字的模型適用瘋狂技霸團、鐵罐機甲團及多項遠程／機械專屬強化。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-mega-armour-kw",
+    "terms": [
+      "兆甲",
+      "MEGA ARMOUR"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克超重型 2+ 動力裝甲關鍵字（兆甲老大／納茲德雷格／兆甲大技霸），搭運輸車時每名佔 2 格。",
+    "coreRule": "具 [兆甲] (MEGA ARMOUR) 關鍵字的模型為歐克重甲精英，搭乘運輸載具時通常每名佔用 2 格空間，並可選配「傳送門老大」等兆甲專屬強化。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-beast-snagga-kw",
+    "terms": [
+      "野獸獵手",
+      "BEAST SNAGGA"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克巨獸狩獵部落關鍵字（莫茲羅格、野獸老大、史奎格豬騎兵、殺戮戰車等），專打怪獸與載具！",
+    "coreRule": "具 [野獸獵手] (BEAST SNAGGA) 關鍵字的單位受「大狩獵 (Da Big Hunt)」分遣隊對怪獸／載具 AP 改善 1 與專屬計謀加成。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-speed-freeks-kw",
+    "terms": [
+      "極速狂徒",
+      "SPEED FREEKS"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克飆車與飛行載具關鍵字（摩托幫、越野車、卡車、死亡直升機、戰機），搭配「速度狂教派」可突進／撤退照樣射擊衝鋒！",
+    "coreRule": "具 [極速狂徒] (SPEED FREEKS) 關鍵字的單位適用「速度狂教派 (Kult of Speed)」規則與極速閃避、噠咔風暴等計謀。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-grots-kw",
+    "terms": [
+      "屁精",
+      "GROTS"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克小型綠皮助手關鍵字（屁精小隊、殺戮鐵罐、技霸砲），低分高 CP 值控點／肉盾擔當。",
+    "coreRule": "具 [屁精] (GROTS) 關鍵字的單位包含屁精步兵與屁精駕駛之機甲／火砲，受屁精大群相關規則與計謀影響。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-wagon-kw",
+    "terms": [
+      "戰車",
+      "WAGON"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克重型主力戰車關鍵字（戰鬥戰車、火砲戰車、狩獵戰車、殺戮靈能戰車），在「閃擊戰車旅」可自動突進 6\" 並重擲衝鋒！",
+    "coreRule": "具 [戰車] (WAGON) 關鍵字的單位適用「閃擊戰車旅 (Blitz Brigade)」分遣隊規則、單位升級與突擊下車計謀。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版新增整合標籤，統一涵蓋 Battlewagon、Gunwagon、Hunta Rig 與 Kill Rig。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-mob-kw",
+    "terms": [
+      "暴民群",
+      "MOB"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "歐克大型步兵人海關鍵字（歐克小子、野獸獵手小子），可編組 20 人大隊並附掛複數領袖／支援角色。",
+    "coreRule": "具 [暴民群] (MOB) 關鍵字的歐克戰線步兵可組成大規模編制，並與支援型角色協同作戰。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "orks-runtherd-kw",
+    "terms": [
+      "屁精牧人",
+      "RUNTHERD"
+    ],
+    "category": "faction",
+    "factionId": "orks",
+    "plainZh": "負責驅趕與訓練屁精的歐克專家關鍵字（佐德格羅德等）。",
+    "coreRule": "具 [屁精牧人] (RUNTHERD) 關鍵字的模型專門帶領並強化屁精單位作戰。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "explosives-kw",
+    "terms": [
+      "爆裂物",
+      "EXPLOSIVES"
+    ],
+    "category": "core",
+    "plainZh": "11 版手榴彈／爆裂物關鍵字：可於射擊階段花 1 CP 發動爆裂物／手榴彈核心計謀砸出致命傷！",
+    "coreRule": "具 [爆裂物] (EXPLOSIVES) 關鍵字的單位可發動 11 版爆裂物／手榴彈核心計謀，對近距敵軍投擲致命傷攻擊。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版將傳統 GRENADES 統一或對應整合為 EXPLOSIVES 關鍵字。",
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "mobile-kw",
+    "terms": [
+      "靈動",
+      "MOBILE"
+    ],
+    "category": "core",
+    "plainZh": "11 版高機動移動關鍵字：移動與穿行地形／模型時享有更高靈活性！",
+    "coreRule": "具 [靈動] (MOBILE) 關鍵字的模型（如史奎格豬騎兵，或受鐵罐機甲團「踐踏巨神」計謀加成的步行機甲）適用 11 版靈動移動規則。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版核心規則新增之機動類關鍵字。",
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "jump-pack-kw",
+    "terms": [
+      "跳躍背包",
+      "JUMP PACK"
+    ],
+    "category": "core",
+    "plainZh": "噴射跳躍步兵關鍵字（如風暴小子），通常具備 12\" 飛行與深打；搭乘運輸車時每名佔 2 格。",
+    "coreRule": "具 [跳躍背包] (JUMP PACK) 關鍵字的步兵具高機動飛行能力，搭乘運輸載具時通常每名佔用 2 格空間。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "cleave-weapon",
+    "terms": [
+      "劈斬",
+      "CLEAVE",
+      "Cleave"
+    ],
+    "category": "weapon",
+    "plainZh": "11 版超強近戰掃蕩特性 [劈斬 X]：武器單擊造成過量傷害擊殺模型時，可將剩餘傷害溢傷劈死同隊其他敵人（至多 X 次）！",
+    "coreRule": "具 [劈斬 X] (CLEAVE X) 的武器造成傷害擊殺目標模型後，溢出的傷害不會浪費，可依 11 版劈斬規則傳導擊殺同單位其他模型。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版全新武器關鍵字，大幅強化重型單擊武器（如加茲庫爾高克巨爪、踐踏巨神機巨神斬首刀）清理步兵人海的效率。",
+    "factionTips": {
+      "orks": "戰爭部落 1 CP「碾壓過去」還能幫非步行機甲載具加上 [劈斬 1]！"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "hunter-weapon",
+    "terms": [
+      "巨獸獵殺",
+      "HUNTER",
+      "Hunter"
+    ],
+    "category": "weapon",
+    "plainZh": "11 版巨獸／載具特化武器檔位 [巨獸獵殺]：專門針對 [怪獸] 與 [載具] 目標啟用的高力量破甲攻擊檔位！",
+    "coreRule": "具 [巨獸獵殺] (HUNTER) 標籤的武器檔位（如莫茲羅格開膛斧、反坦小子破甲火箭、爆破小子重擊大槌）專用於鎖定 [怪獸] 或 [載具] 目標時選用。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版將雙檔位反大物武器明確標記為 Standard（對一般目標）與 Hunter（專打 Monster/Vehicle）。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "psychic-weapon",
+    "terms": [
+      "靈能",
+      "PSYCHIC",
+      "Psychic"
+    ],
+    "category": "weapon",
+    "plainZh": "靈能攻擊／能力標籤：受靈能防禦（如靜默修女深淵之女 FNP 3+/5+）與靈能增幅分遣隊影響。",
+    "coreRule": "具 [靈能] (PSYCHIC) 關鍵字的武器或技能被視為靈能攻擊，適用所有針對靈能攻擊的增益（如靈能怪幫 +S）與抗性。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "supa-hazardous",
+    "terms": [
+      "超級危險",
+      "SUPA-HAZARDOUS",
+      "Supa-Hazardous"
+    ],
+    "category": "weapon",
+    "factionId": "orks",
+    "plainZh": "歐克超載版本危險檢定：每開火 1 把武器要擲 2 顆危險骰，過熱風險翻倍但火力極度殘暴！",
+    "coreRule": "具 [超級危險] (SUPA-HAZARDOUS) 的武器於射擊結束後，每把開火武器須進行 2 次危險檢定（擲出 1 即觸發過熱致命傷）。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "firing-deck",
+    "terms": [
+      "射擊甲板",
+      "FIRING DECK",
+      "Firing Deck"
+    ],
+    "category": "core",
+    "plainZh": "載具開窗射擊能力 [射擊甲板 X]：車內最多 X 名乘客可以直接把槍伸出車外，由運輸載具代為開火！",
+    "coreRule": "具 [射擊甲板 X] 的運輸載具於射擊階段可選定至多 X 名車內乘客各 1 把遠程武器，視為該載具本身裝備之武器進行射擊。",
+    "is11eChanged": false,
+    "factionTips": {
+      "orks": "歐克卡車 (Firing Deck 12) 與戰鬥戰車 (Firing Deck 11) 都能讓閃耀闊佬或反坦小子在車內安全輸出！"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
   }
 ]

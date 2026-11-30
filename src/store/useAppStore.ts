@@ -6,6 +6,7 @@ import {
   calculateScoreTotals,
   createBattleFromRoster,
   switchToMyTurn as switchBattleToMyTurn,
+  switchToOpponentTurn as switchBattleToOpponentTurn,
 } from '../core/battle-engine.ts';
 import { createDefaultRosterUnit } from '../core/builder-engine.ts';
 import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
@@ -113,6 +114,7 @@ interface AppStoreState {
   completeSetupWizard: () => void;
   advancePhase: () => void;
   switchToMyTurn: () => void;
+  switchToOpponentTurn: () => void;
   setPhaseDirect: (phase: PhaseId) => void;
   adjustCp: (who: 'mine' | 'opponent', delta: number, reason: string) => void;
   castStratagem: (strat: Stratagem, targetInstanceId?: string) => { ok: boolean; error?: string };
@@ -550,6 +552,9 @@ export const useAppStore = create<AppStoreState>()(
       advancePhase: () => get().updateBattleWithUndo((b) => advanceBattlePhase(b)),
 
       switchToMyTurn: () => get().updateBattleWithUndo((b) => switchBattleToMyTurn(b)),
+
+      switchToOpponentTurn: () =>
+        get().updateBattleWithUndo((b) => switchBattleToOpponentTurn(b)),
 
       setPhaseDirect: (phase) =>
         get().updateBattleWithUndo((b) => ({
