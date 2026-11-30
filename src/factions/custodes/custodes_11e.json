@@ -1,0 +1,805 @@
+{
+  "factionId": "adeptus-custodes",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 第 11 版官方聖典（2026 年 10 月 App v2.8.1）",
+  "updatedAt": "2026-11-30",
+  "nameEn": "Adeptus Custodes",
+  "nameZh": "帝皇禁軍",
+  "isMockSample": false,
+  "unitRosterPreviewNoteZh": "目前為【階段 1：陣營骨架＋5 條軍團規則＋首批 5 個完整分遣隊＋Martial Ka'tah 實戰面板】，單位庫先內建 3 支體驗測試單位（盾衛隊長／禁軍衛隊／百夫長騎士），完整禁軍主力單位庫將於階段 2 補齊。",
+  "dataVersion": "11e-codex-2026.10",
+  "lastSyncedAt": "2026-11-30T00:00:00Z",
+  "armyRuleNameEn": "Martial Ka'tah & Custodes Army Rules",
+  "armyRuleNameZh": "武藝型態 (Martial Ka'tah) 與禁軍軍團規則",
+  "armyRuleTextEn": "At the start of your Command phase, all friendly ADEPTUS CUSTODES units with this ability become Readied. While Readied, a unit may trigger one of the 6 Ka'tah stances at its designated phase (consuming Readied). Friendly Custodes units also benefit from Aegis of the Emperor (FNP 5+ vs Mortal Wounds), Aquila Commander (+1 CP if Warlord), Daughters of the Abyss (Anathema Psykana FNP 3+ / 6\" aura FNP 5+ vs Psychic), and Anathema Psykana detachment restrictions.",
+  "armyRuleTextZh": "我方指揮階段開始時，所有具備此能力的友軍 [帝皇禁軍] 單位進入「就緒 (Readied)」狀態；就緒期間可於對應階段發動 6 種武藝型態之一（發動後消耗就緒）。全軍另享有「帝皇之盾 (致命傷 FNP 5+)」、「天鷹指揮官 (戰帥每戰輪 +1 CP)」、「深淵之女 (靈能 FNP 3+/5+)」與「靜默修女編組」規則。",
+  "armyRules": [
+    {
+      "id": "cust-rule-katah",
+      "nameEn": "Martial Ka'tah",
+      "nameZh": "武藝型態 (Martial Ka'tah)",
+      "textEn": "At the start of your Command phase, all friendly ADEPTUS CUSTODES units with this ability become Readied. While Readied, a unit may trigger one of 6 stances at its corresponding phase (consuming Readied): Conservai (Command), Calistus (Movement), Salvus (Shooting), Dacatarai / Kaptaris / Rendax (Fight).",
+      "textZh": "我方指揮階段開始時，所有具備此能力的友軍 [帝皇禁軍] 單位進入「就緒 (Readied)」狀態；處於就緒狀態時，可於對應階段發動以下 6 種型態之一（發動後消耗就緒狀態）：① 保守型態 (Conservai)［我方指揮］接戰或震懾不阻止執行動作，且執行動作不阻止射擊；② 卡利斯圖斯 (Calistus)［我方移動］一般移動／突進／撤退可穿越所有模型；③ 薩爾武斯 (Salvus)［我方射擊］無視對 BS、命中與致傷的所有修正；④ 達卡塔萊 (Dacatarai)［近戰開始］對非怪獸／載具重擲命中 1；⑤ 卡普塔里斯 (Kaptaris)［近戰開始］以本單位為目標的近戰命中 -1；⑥ 倫達克斯 (Rendax)［近戰搏鬥］近戰武器獲 [致命命中：Monster/Vehicle]。"
+    },
+    {
+      "id": "cust-rule-aegis",
+      "nameEn": "Aegis of the Emperor",
+      "nameZh": "帝皇之盾 (Aegis of the Emperor)",
+      "textEn": "Friendly ADEPTUS CUSTODES units have the Feel No Pain 5+ ability against Mortal Wounds.",
+      "textZh": "友軍 [帝皇禁軍] 單位對致命傷 (Mortal Wounds) 享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+    },
+    {
+      "id": "cust-rule-aquila-commander",
+      "nameEn": "Aquila Commander",
+      "nameZh": "天鷹指揮官 (Aquila Commander)",
+      "textEn": "At the start of each battle round, if a model with this ability is your Warlord, you gain 1 additional Command point.",
+      "textZh": "每個戰輪開始時，若具備此能力的模型為你的戰帥 (Warlord)，額外獲得 +1 CP。"
+    },
+    {
+      "id": "cust-rule-daughters-abyss",
+      "nameEn": "Daughters of the Abyss",
+      "nameZh": "深淵之女 (Daughters of the Abyss)",
+      "textEn": "Models with this ability have Feel No Pain 3+ against Psychic Attacks, and while a friendly ADEPTUS CUSTODES unit is within 6\" of this unit, models in that unit have Feel No Pain 5+ against Psychic Attacks.",
+      "textZh": "[靜默修女] 對靈能攻擊享有 [無懼傷痛 3+] (FNP 3+)，並提供 6\" 光環令範圍內的友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+] (FNP 5+)。"
+    },
+    {
+      "id": "cust-rule-anathema-psykana",
+      "nameEn": "Anathema Psykana",
+      "nameZh": "靜默修女編組 (Anathema Psykana)",
+      "textEn": "ANATHEMA PSYKANA units can be included in an Adeptus Custodes army, but cannot be the faction core or your Warlord unless using the Null Maiden Vigil detachment.",
+      "textZh": "[靜默修女] (ANATHEMA PSYKANA) 可編入帝皇禁軍軍表，但不可作為陣營主體或擔任戰帥（除非選用「靜默守望 Null Maiden Vigil」分遣隊）。"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "cust-guardians-of-the-throne",
+      "nameEn": "Guardians of the Throne",
+      "nameZh": "王座守護者",
+      "dpCost": 3,
+      "ruleName": "Martial Mastery",
+      "ruleNameZh": "武藝精通（新手推薦）",
+      "ruleText": "Each time a friendly ADEPTUS CUSTODES unit is selected to fight in the Fight phase, select either [SUSTAINED HITS 1] or [LETHAL HITS]; until the end of the phase, melee weapons equipped by models in that unit have that ability.",
+      "ruleTextZh": "近戰階段選定友軍 [帝皇禁軍] 單位搏鬥時，為其近戰武器選擇獲得 [連擊 1] (Sustained Hits 1) 或 [致命命中] (Lethal Hits)，持續至本階段結束。",
+      "unlockedDispositions": ["標準規則"],
+      "enhancements": [
+        {
+          "id": "enh-cust-bane-abominations",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Bane of Abominations",
+          "nameZh": "憎惡剋星",
+          "points": 20,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "Each time the bearer makes an attack that targets a CHARACTER, MONSTER or VEHICLE unit, add 1 to the Wound roll.",
+          "textZh": "裝備者攻擊敵方 [角色] / [怪獸] / [載具] 目標時，致傷擲骰 +1。"
+        },
+        {
+          "id": "enh-cust-emperors-light",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Emperor's Light",
+          "nameZh": "帝皇之光",
+          "points": 15,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "The bearer is equipped with an additional melee weapon: Emperor's Light [Melee | A3 | WS2+ | S5 | AP-2 | D2 | EXTRA ATTACKS].",
+          "textZh": "裝備者獲得額外近戰武器：Melee | A3 | WS2+ | S5 | AP-2 | D2 [額外攻擊] (Extra Attacks)。"
+        },
+        {
+          "id": "enh-cust-castellans-mark",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Castellan's Mark",
+          "nameZh": "城主印記",
+          "points": 25,
+          "triggersRedeploy": true,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "After both players have deployed their armies, select up to 3 ADEPTUS CUSTODES units from your army and redeploy them. Units may be placed into Strategic Reserves regardless of how many units are already in Strategic Reserves.",
+          "textZh": "雙方部署完畢後，重部署至多 3 支 [帝皇禁軍] 單位（可無視上限置入戰略預備隊）。"
+        },
+        {
+          "id": "enh-cust-eagles-eye",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Eagle's Eye",
+          "nameZh": "鷹眼頭盔",
+          "points": 30,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "Add 1 to the bearer's Wounds characteristic. Once per battle per army, when an attack is allocated to the bearer, it has a 3+ invulnerable save until the end of the phase.",
+          "textZh": "裝備者生命值 W +1；每場每軍限一次，分配攻擊至裝備者時，該模型改為 3+ 絕對豁免 (3+ InSv)。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-cust-shield-of-honour",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Shield of Honour",
+          "nameZh": "榮耀之盾",
+          "cp": 1,
+          "turn": "either",
+          "phases": ["fight"],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Start of the Fight phase.",
+          "whenZh": "近戰階段開始時。",
+          "targetEn": "One ADEPTUS CUSTODES INFANTRY or MOUNTED unit from your army.",
+          "targetZh": "1 支友軍 [帝皇禁軍] [步兵] 或 [騎乘] 單位。",
+          "effectEn": "Until the end of the phase, each time an enemy model within Engagement Range of your unit makes a melee attack that does not target your unit with all of its attacks, subtract 1 from the Hit roll and subtract 1 from the Wound roll.",
+          "effectZh": "直到本階段結束，與本步兵／騎乘單位接戰之敵方模型若未將全部攻擊指向本單位，命中擲骰 -1 且致傷擲骰 -1。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-cust-superhuman-focus",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Superhuman Focus",
+          "nameZh": "超人專注",
+          "cp": 1,
+          "turn": "either",
+          "phases": ["command", "movement", "shooting", "charge", "fight"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "End of any phase.",
+          "whenZh": "任一階段結束時。",
+          "targetEn": "One ADEPTUS CUSTODES unit from your army that is not Readied (once per battle round per unit).",
+          "targetZh": "1 支非就緒的友軍 [帝皇禁軍] 單位（每戰輪每單位限 1 次）。",
+          "effectEn": "That unit becomes Readied again.",
+          "effectZh": "使該非就緒禁軍單位重新進入「就緒 (Readied)」狀態（每戰輪每單位限 1 次）。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-cust-in-auramite-clad",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "In Auramite Clad",
+          "nameZh": "黃金裝甲",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": ["shooting", "fight"],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent's Shooting phase or the Fight phase, when an enemy unit selects targets.",
+          "whenZh": "對手射擊階段或近戰階段，敵軍選定目標時。",
+          "targetEn": "One ADEPTUS CUSTODES unit (excluding Custodian Wardens) targeted by that enemy unit.",
+          "targetZh": "1 支成為目標的友軍 [帝皇禁軍] 單位（禁軍守望者除外）。",
+          "effectEn": "Until the end of the phase, worsen the Armour Penetration characteristic of attacks made by that enemy unit against your unit by 1.",
+          "effectZh": "承受該敵軍攻擊時，對手武器的穿甲 (AP) 減弱 1。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-cust-prime-target",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Prime Target",
+          "nameZh": "首要目標",
+          "cp": 1,
+          "turn": "your",
+          "phases": ["shooting"],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One ADEPTUS CUSTODES unit from your army that has not been selected to shoot.",
+          "targetZh": "1 支本階段尚未射擊的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "When resolving that unit's ranged attacks, you can re-roll one Hit roll, one Wound roll and one Damage roll.",
+          "effectZh": "進行遠程攻擊時，可重擲 1 次命中擲骰、1 次致傷擲骰與 1 次傷害擲骰。"
+        },
+        {
+          "id": "st-cust-unlimited-endurance",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Unlimited Endurance",
+          "nameZh": "無盡耐力",
+          "cp": 1,
+          "turn": "your",
+          "phases": ["movement"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit Advances.",
+          "whenZh": "我方移動階段，1 支禁軍單位完成突進後。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該完成突進的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Until the end of the turn, ranged weapons equipped by models in that unit have the [ASSAULT] ability, and that unit is eligible to declare a charge in a turn in which it Advanced.",
+          "effectZh": "直到回合結束，該單位遠程武器獲得 [突擊] (Assault) 關鍵字，且突進後仍可宣告衝鋒。"
+        },
+        {
+          "id": "st-cust-swift-as-the-eagle",
+          "detachmentId": "cust-guardians-of-the-throne",
+          "nameEn": "Swift as the Eagle",
+          "nameZh": "迅如雄鷹",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": ["movement"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Opponent's Movement phase, just after an enemy unit ends a move within 8\" of a TRUSTED SENTINEL unit.",
+          "whenZh": "對手移動階段，敵軍移動結束於友軍 [信賴衛士] (TRUSTED SENTINEL) 單位 8\" 內時。",
+          "targetEn": "That TRUSTED SENTINEL unit.",
+          "targetZh": "該友軍 [信賴衛士] (TRUSTED SENTINEL) 單位。",
+          "effectEn": "Your unit can make a Normal move of up to D3+3\".",
+          "effectZh": "該單位立即進行至多 D3+3\" 的一般移動。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "cust-aquilan-shield",
+      "nameEn": "Aquilan Shield",
+      "nameZh": "天鷹盾衛",
+      "dpCost": 1,
+      "exclusiveTag": "Shield Host",
+      "ruleName": "Gilded Guardians",
+      "ruleNameZh": "鍍金衛士 · 偏好武藝：薩爾武斯 (Salvus)",
+      "ruleText": "Each time a ranged attack with a Strength greater than the target's Toughness targets a friendly non-MONSTER, non-VEHICLE ADEPTUS CUSTODES unit within range of an objective marker, subtract 1 from the Wound roll. Favoured Ka'tah (Salvus): Add 6\" to the Range characteristic of ranged weapons.",
+      "ruleTextZh": "非怪獸／載具友軍禁軍單位於目標點範圍內被力量大於韌性 (S > T) 的遠程攻擊瞄準時，對手致傷擲骰 -1。偏好武藝【薩爾武斯 (Salvus)】：遠程武器射程 +6\"。",
+      "unlockedDispositions": ["標準規則"],
+      "enhancements": [
+        {
+          "id": "enh-cust-not-a-shell-wasted",
+          "detachmentId": "cust-aquilan-shield",
+          "nameEn": "Not a Shell Wasted",
+          "nameZh": "彈無虛發",
+          "points": 10,
+          "restrictionEn": "ADEPTUS CUSTODES INFANTRY CHARACTER only",
+          "restrictionZh": "限帝皇禁軍步兵角色",
+          "textEn": "Add 1 to the Attacks characteristic of ranged weapons equipped by INFANTRY models in the bearer's unit.",
+          "textZh": "裝備者所屬步兵單位的遠程武器攻擊次數 A +1。"
+        },
+        {
+          "id": "enh-cust-pareldors-caducatrix",
+          "detachmentId": "cust-aquilan-shield",
+          "nameEn": "Pareldor's Caducatrix",
+          "nameZh": "帕雷多醫藥盒",
+          "points": 30,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "Once per battle, at the start of any phase, the bearer regains up to D3+3 lost wounds.",
+          "textZh": "每場對戰限一次，任一階段開始時，裝備者回復至多 D3+3 點已損失生命值。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-cust-manoeuvre-and-fire",
+          "detachmentId": "cust-aquilan-shield",
+          "nameEn": "Manoeuvre and Fire",
+          "nameZh": "機動射擊",
+          "cp": 1,
+          "turn": "your",
+          "phases": ["movement"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit Falls Back.",
+          "whenZh": "我方移動階段，禁軍單位完成撤退後。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該完成撤退的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Until the end of the turn, that unit is eligible to shoot and declare a charge in a turn in which it Fell Back.",
+          "effectZh": "直到回合結束，該單位撤退後本回合仍可正常射擊與宣告衝鋒。"
+        },
+        {
+          "id": "st-cust-tip-of-the-talon",
+          "detachmentId": "cust-aquilan-shield",
+          "nameEn": "Tip of the Talon",
+          "nameZh": "利爪尖端",
+          "cp": 1,
+          "turn": "your",
+          "phases": ["shooting"],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One ADEPTUS CUSTODES unit from your army.",
+          "targetZh": "1 支友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Until the end of the phase, add 1 to the Strength characteristic of ranged attacks made by models in that unit that target an enemy unit within 9\".",
+          "effectZh": "直到本階段結束，該單位對 9\" 內敵軍進行的遠程攻擊力量 S +1。"
+        },
+        {
+          "id": "st-cust-rapid-reactions",
+          "detachmentId": "cust-aquilan-shield",
+          "nameEn": "Rapid Reactions",
+          "nameZh": "迅捷反應",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": ["movement"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Opponent's Movement phase, just after an enemy unit ends a Fall Back move.",
+          "whenZh": "對手移動階段，敵方單位結束撤退移動後。",
+          "targetEn": "One ADEPTUS CUSTODES unit from your army eligible to shoot that enemy unit.",
+          "targetZh": "1 支可合法射擊該撤退敵軍的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Your unit can shoot as if it were your Shooting phase, targeting only that enemy unit.",
+          "effectZh": "該友軍單位立即視同我方射擊階段，對該撤退敵軍進行一次正常射擊。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "cust-dread-host",
+      "nameEn": "Dread Host",
+      "nameZh": "恐懼軍團",
+      "dpCost": 1,
+      "exclusiveTag": "Shield Host",
+      "ruleName": "Instruments of the Emperor's Wrath",
+      "ruleNameZh": "帝皇之怒器 · 偏好武藝：達卡塔萊 (Dacatarai)",
+      "ruleText": "You can re-roll Charge rolls made for friendly ADEPTUS CUSTODES units. Favoured Ka'tah (Dacatarai): Subtract 2\" from the Pile-in and Consolidation distance of enemy units within Engagement Range.",
+      "ruleTextZh": "友軍 [帝皇禁軍] 單位進行衝鋒擲骰時可重擲。偏好武藝【達卡塔萊 (Dacatarai)】：接戰中的敵軍聚攏／重整距離 -2\"。",
+      "unlockedDispositions": ["標準規則"],
+      "enhancements": [
+        {
+          "id": "enh-cust-flawless-bladework",
+          "detachmentId": "cust-dread-host",
+          "nameEn": "Flawless Bladework",
+          "nameZh": "無瑕劍技",
+          "points": 15,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "Melee weapons equipped by the bearer have the [SUSTAINED HITS 1] ability.",
+          "textZh": "裝備者的近戰武器獲得 [連擊 1] (Sustained Hits 1)。"
+        },
+        {
+          "id": "enh-cust-auric-exemplar",
+          "detachmentId": "cust-dread-host",
+          "nameEn": "Auric Exemplar",
+          "nameZh": "金甲典範",
+          "points": 15,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "Melee weapons equipped by the bearer have the [CLEAVE 1] ability.",
+          "textZh": "裝備者的近戰武器獲得 [劈斬 1] (Cleave 1)。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-cust-lightning-wrath",
+          "detachmentId": "cust-dread-host",
+          "nameEn": "Lightning Wrath",
+          "nameZh": "雷霆之怒",
+          "cp": 1,
+          "turn": "either",
+          "phases": ["fight"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Fight phase, when an ADEPTUS CUSTODES unit is selected to Pile In.",
+          "whenZh": "近戰階段，選定友軍禁軍單位進行聚攏移動時。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該友軍 [帝皇禁軍] 單位。",
+          "effectEn": "That unit can Pile In up to D3+3\" instead of 3\".",
+          "effectZh": "該單位本次聚攏距離改為至多 D3+3\"。"
+        },
+        {
+          "id": "st-cust-golden-light-moiraides",
+          "detachmentId": "cust-dread-host",
+          "nameEn": "Golden Light of the Moiraides",
+          "nameZh": "莫伊萊德斯金光",
+          "cp": 2,
+          "turn": "your",
+          "phases": ["movement"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit arrives from Reserves.",
+          "whenZh": "我方移動階段，禁軍單位自預備隊／深打進場移動後。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該剛進場的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Until the start of your next turn, subtract 1 from Hit rolls targeting that unit, and enemy units cannot target it with the Fire Overwatch Stratagem.",
+          "effectZh": "直到你的下回合開始前，以該單位為目標的攻擊命中擲骰 -1，且不可被敵方快射（火力警戒 Overwatch）瞄準。"
+        },
+        {
+          "id": "st-cust-preternatural-rapidity",
+          "detachmentId": "cust-dread-host",
+          "nameEn": "Preternatural Rapidity",
+          "nameZh": "超自然迅捷",
+          "cp": 1,
+          "turn": "your",
+          "phases": ["movement"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit Advances.",
+          "whenZh": "我方移動階段，禁軍單位完成突進後。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該完成突進的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Until the end of the turn, that unit is eligible to declare a charge in a turn in which it Advanced.",
+          "effectZh": "直到回合結束，該單位突進後仍可宣告衝鋒。"
+        }
+      ]
+    },
+    {
+      "id": "cust-emperors-chosen",
+      "nameEn": "Emperor's Chosen",
+      "nameZh": "帝皇選民",
+      "dpCost": 1,
+      "exclusiveTag": "Shield Host",
+      "ruleName": "Magna Imperator",
+      "ruleNameZh": "至高帝皇 · 偏好武藝：倫達克斯 (Rendax)",
+      "ruleText": "Each time a friendly ADEPTUS CUSTODES unit is selected to shoot or fight, you can re-roll one Hit roll and one Wound roll. Favoured Ka'tah (Rendax): Select one enemy MONSTER or VEHICLE unit within Engagement Range and roll one D6: on a 1–2 it suffers 1 mortal wound; on a 3–5 it suffers D3 mortal wounds; on a 6 it suffers 3 mortal wounds.",
+      "ruleTextZh": "友軍 [帝皇禁軍] 單位被選定射擊或搏鬥時，可重擲 1 次命中擲骰與 1 次致傷擲骰。偏好武藝【倫達克斯 (Rendax)】：選 1 支接戰的怪獸／載具擲 1 顆 D6（1–2 受 1 點致命傷、3–5 受 D3 點、6 受 3 點）。",
+      "unlockedDispositions": ["標準規則"],
+      "enhancements": [
+        {
+          "id": "enh-cust-hall-of-armouries",
+          "detachmentId": "cust-emperors-chosen",
+          "nameEn": "From the Hall of Armouries",
+          "nameZh": "軍械庫秘寶",
+          "points": 15,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "Melee weapons equipped by the bearer have the [DEVASTATING WOUNDS] ability.",
+          "textZh": "裝備者的近戰武器獲得 [毀滅創傷] (Devastating Wounds)。"
+        },
+        {
+          "id": "enh-cust-radiant-mantle",
+          "detachmentId": "cust-emperors-chosen",
+          "nameEn": "Radiant Mantle",
+          "nameZh": "璀璨斗篷",
+          "points": 40,
+          "restrictionEn": "ADEPTUS CUSTODES INFANTRY CHARACTER only",
+          "restrictionZh": "限帝皇禁軍步兵角色",
+          "textEn": "Each time an attack targets the bearer's INFANTRY unit, subtract 1 from the Hit roll.",
+          "textZh": "以裝備者所屬步兵單位為目標的攻擊，命中擲骰 -1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-cust-ec-auramite-clad",
+          "detachmentId": "cust-emperors-chosen",
+          "nameEn": "In Auramite Clad",
+          "nameZh": "黃金裝甲",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": ["shooting", "fight"],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent's Shooting phase or the Fight phase, when an enemy unit selects targets.",
+          "whenZh": "對手射擊階段或近戰階段，敵軍選定目標時。",
+          "targetEn": "One ADEPTUS CUSTODES unit (excluding Custodian Wardens) targeted by that enemy unit.",
+          "targetZh": "1 支成為目標的友軍 [帝皇禁軍] 單位（禁軍守望者除外）。",
+          "effectEn": "Until the end of the phase, worsen the Armour Penetration characteristic of attacks made by that enemy unit against your unit by 1.",
+          "effectZh": "承受該敵軍攻擊時，對手武器的穿甲 (AP) 減弱 1。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-cust-ec-superhuman-focus",
+          "detachmentId": "cust-emperors-chosen",
+          "nameEn": "Superhuman Focus",
+          "nameZh": "超人專注",
+          "cp": 1,
+          "turn": "either",
+          "phases": ["command", "movement", "shooting", "charge", "fight"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "End of any phase.",
+          "whenZh": "任一階段結束時。",
+          "targetEn": "One ADEPTUS CUSTODES unit from your army that is not Readied (once per battle round per unit).",
+          "targetZh": "1 支非就緒的友軍 [帝皇禁軍] 單位（每戰輪每單位限 1 次）。",
+          "effectEn": "That unit becomes Readied again.",
+          "effectZh": "使該非就緒禁軍單位重新進入「就緒 (Readied)」狀態（每戰輪每單位限 1 次）。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-cust-impenetrable-bastion",
+          "detachmentId": "cust-emperors-chosen",
+          "nameEn": "Impenetrable Bastion",
+          "nameZh": "堅不可摧堡壘",
+          "cp": 1,
+          "turn": "your",
+          "phases": ["movement"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "End of your Movement phase.",
+          "whenZh": "我方移動階段結束時。",
+          "targetEn": "One ADEPTUS CUSTODES unit from your army within range of an objective marker you control.",
+          "targetZh": "1 支位於我方控制中目標點範圍內的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "That objective marker remains under your control even if you have no models within range of it, until your opponent controls it at the start or end of any turn.",
+          "effectZh": "固定鎖定該控制中的目標點，即使單位離開仍維持我方控制，直到敵軍於任一回合開始或結束奪取為止。"
+        }
+      ]
+    },
+    {
+      "id": "cust-emissaries-imperatus",
+      "nameEn": "Emissaries Imperatus",
+      "nameZh": "帝國使節",
+      "dpCost": 1,
+      "exclusiveTag": "Shield Host",
+      "ruleName": "Heralds of the Throne",
+      "ruleNameZh": "王座先驅 · 偏好武藝：保守型態 (Conservai)",
+      "ruleText": "Friendly ADEPTUS CUSTODES units have the Fights First ability. Favoured Ka'tah (Conservai): Advancing or Falling Back does not prevent the unit from performing Actions.",
+      "ruleTextZh": "友軍 [帝皇禁軍] 單位獲得 [先攻] (Fights First)。偏好武藝【保守型態 (Conservai)】：突進或撤退不阻止本單位執行動作。",
+      "unlockedDispositions": ["標準規則"],
+      "enhancements": [
+        {
+          "id": "enh-cust-edge-of-the-blade",
+          "detachmentId": "cust-emissaries-imperatus",
+          "nameEn": "Edge of the Blade",
+          "nameZh": "劍刃鋒芒",
+          "points": 15,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "If the bearer's unit made a Charge move this turn, re-roll Hit rolls of 1 and Wound rolls of 1 for melee attacks made by the bearer.",
+          "textZh": "若裝備者所屬單位本回合完成衝鋒，裝備者近戰攻擊可重擲命中 1 與致傷 1。"
+        },
+        {
+          "id": "enh-cust-auriferous-orb",
+          "detachmentId": "cust-emissaries-imperatus",
+          "nameEn": "Auriferous Orb",
+          "nameZh": "含金寶珠",
+          "points": 20,
+          "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
+          "restrictionZh": "限帝皇禁軍角色",
+          "textEn": "Bearer gains a ranged weapon [12\" | A3 | BS2+ | S1 | AP0 | D1 | ANTI-NON-MONSTER/VEHICLE 2+, DEVASTATING WOUNDS]. Enemy units hit by this weapon subtract 1 from Hit rolls until the start of your next turn.",
+          "textZh": "裝備者獲得遠程武器：12\" | A3 | BS2+ | S1 | AP0 | D1 [反非怪獸／載具 2+, 毀滅創傷]；被此武器命中的敵方單位至下回合開始前命中擲骰 -1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-cust-bearers-of-his-light",
+          "detachmentId": "cust-emissaries-imperatus",
+          "nameEn": "Bearers of His Light",
+          "nameZh": "持光者",
+          "cp": 1,
+          "turn": "either",
+          "phases": ["fight"],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase, when an ADEPTUS CUSTODES unit is selected to fight.",
+          "whenZh": "近戰階段，選定友軍禁軍單位搏鬥時。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Until the end of the phase, models in that unit ignore any or all modifiers to Hit rolls and Wound rolls for melee attacks.",
+          "effectZh": "直到本階段結束，該單位進行近戰攻擊時無視對命中擲骰與致傷擲骰的所有修正。"
+        },
+        {
+          "id": "st-cust-slayers-of-nightmares",
+          "detachmentId": "cust-emissaries-imperatus",
+          "nameEn": "Slayers of Nightmares",
+          "nameZh": "夢魘屠戮者",
+          "cp": 1,
+          "turn": "either",
+          "phases": ["fight"],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase, when an ADEPTUS CUSTODES unit is selected to fight.",
+          "whenZh": "近戰階段，選定友軍禁軍單位搏鬥時。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Until the end of the phase, each time a model in that unit makes a melee attack against a target with a higher Toughness characteristic than the attack's Strength, add 1 to the Wound roll.",
+          "effectZh": "直到本階段結束，該單位近戰攻擊韌性高於攻擊力量的目標 (T > S) 時，致傷擲骰 +1。"
+        },
+        {
+          "id": "st-cust-selfless-service",
+          "detachmentId": "cust-emissaries-imperatus",
+          "nameEn": "Selfless Service",
+          "nameZh": "無私奉獻",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": ["charge"],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "End of your opponent's Charge phase.",
+          "whenZh": "對手衝鋒階段結束時。",
+          "targetEn": "One ADEPTUS CUSTODES unit from your army within 6\" of an enemy unit.",
+          "targetZh": "1 支距敵軍 6\" 內的友軍 [帝皇禁軍] 單位。",
+          "effectEn": "Your unit can declare a Charge against enemy units within 6\", with a maximum Charge roll distance of 6\".",
+          "effectZh": "該單位可向 6\" 內敵軍發動衝鋒，且此次衝鋒擲距上限為 6\"。",
+          "isCounterPlay": true
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "cust-shield-captain",
+      "nameEn": "Shield-Captain",
+      "nameZh": "盾衛隊長（階段 1 測試單位）",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 1, "basePoints": 130 }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": ["INFANTRY", "CHARACTER", "IMPERIUM", "ADEPTUS CUSTODES", "DEEP STRIKE"],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
+      "leaderTargets": ["cust-custodian-guard"],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-sc-spear-ranged",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-sc-spear-melee",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-sc-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-sc-aquila",
+          "nameEn": "Aquila Commander",
+          "nameZh": "天鷹指揮官",
+          "type": "faction",
+          "textEn": "If this model is your Warlord, gain +1 CP at the start of each battle round.",
+          "textZh": "若本模型擔任戰帥 (Warlord)，每個戰輪開始時額外獲得 +1 CP。"
+        }
+      ],
+      "sourceLabel": "階段 1 測試單位（完整禁軍單位庫將於階段 2 補齊）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-custodian-guard",
+      "nameEn": "Custodian Guard",
+      "nameZh": "禁軍衛隊（階段 1 測試單位）",
+      "role": "Battleline",
+      "maxCopies": 6,
+      "pointsTiers": [
+        { "models": 4, "basePoints": 170 },
+        { "models": 5, "basePoints": 215 }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": ["INFANTRY", "BATTLELINE", "IMPERIUM", "ADEPTUS CUSTODES", "TRUSTED SENTINEL", "DEEP STRIKE"],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "preGameTags": ["Deep Strike"],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-cg-spear-ranged",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "2",
+          "keywords": ["ASSAULT"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-cg-spear-melee",
+          "nameEn": "Guardian spear",
+          "nameZh": "守護者長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-cg-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "Eligible to trigger Martial Ka'tah stances while Readied.",
+          "textZh": "我方指揮階段進入「就緒 (Readied)」狀態，可依階段發動 6 種武藝型態。"
+        },
+        {
+          "id": "ab-cust-cg-aegis",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "Feel No Pain 5+ against Mortal Wounds.",
+          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+        }
+      ],
+      "sourceLabel": "階段 1 測試單位（完整禁軍單位庫將於階段 2 補齊）",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-knight-centura",
+      "nameEn": "Knight-Centura",
+      "nameZh": "百夫長騎士（靜默修女・階段 1 測試單位）",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        { "models": 1, "basePoints": 55 }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": ["INFANTRY", "CHARACTER", "IMPERIUM", "ANATHEMA PSYKANA"],
+      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-kc-bolter",
+          "nameEn": "Master-crafted boltgun",
+          "nameZh": "精工爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "2",
+          "keywords": ["RAPID FIRE 1"]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-kc-greatblade",
+          "nameEn": "Executioner greatblade",
+          "nameZh": "處決者巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": ["ANTI-PSYKER 5+", "DEVASTATING WOUNDS"]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-kc-daughters",
+          "nameEn": "Daughters of the Abyss",
+          "nameZh": "深淵之女",
+          "type": "faction",
+          "textEn": "Feel No Pain 3+ vs Psychic Attacks; 6\" aura grants friendly ADEPTUS CUSTODES Feel No Pain 5+ vs Psychic Attacks.",
+          "textZh": "對靈能攻擊享有 [無懼傷痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+]。"
+        },
+        {
+          "id": "ab-cust-kc-anathema",
+          "nameEn": "Anathema Psykana",
+          "nameZh": "靜默修女編組",
+          "type": "faction",
+          "textEn": "Cannot be your Warlord unless using the Null Maiden Vigil detachment.",
+          "textZh": "不可擔任戰帥 (Warlord)，除非選用「靜默守望 (Null Maiden Vigil)」分遣隊。"
+        }
+      ],
+      "sourceLabel": "階段 1 測試單位（用於測試靜默修女戰帥限制驗證器）",
+      "updatedAt": "2026-11-30"
+    }
+  ]
+}

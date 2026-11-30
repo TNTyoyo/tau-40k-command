@@ -47,21 +47,45 @@ export const ToolsPage: React.FC = () => {
   }, [faction.units, roster.units]);
 
   // Simplified Threshold Calculator State (NO expected damage / expected kills)
+  const fallbackWeapon: WeaponProfile = allWeapons[0]?.weapon ?? {
+    id: 'generic-weapon',
+    nameEn: 'Standard Weapon',
+    nameZh: '標準武器',
+    type: 'ranged',
+    range: '24"',
+    attacks: '2',
+    skill: '3+',
+    strength: 4,
+    ap: -1,
+    damage: '1',
+    keywords: [],
+  };
   const [selectedWeapon, setSelectedWeapon] = useState<WeaponProfile>(
-    calcSeed?.weapon ?? allWeapons[0].weapon
+    calcSeed?.weapon ?? fallbackWeapon
   );
   const [targetT, setTargetT] = useState(4);
   const [targetSv, setTargetSv] = useState(3);
   const [targetInvuln, setTargetInvuln] = useState<number | undefined>(undefined);
   const [hasCover, setHasCover] = useState(true);
-  const [isGuided, setIsGuided] = useState(calcSeed?.isGuided ?? true);
-  const [obsMarkerlight, setObsMarkerlight] = useState(calcSeed?.observerHasMarkerlight ?? true);
+  const [isGuided, setIsGuided] = useState(calcSeed?.isGuided ?? (factionConfig.id === 'tau'));
+  const [obsMarkerlight, setObsMarkerlight] = useState(
+    calcSeed?.observerHasMarkerlight ?? (factionConfig.id === 'tau')
+  );
   const [moved3, setMoved3] = useState(false);
 
   const weaponHasHeavy = useMemo(
     () => selectedWeapon.keywords.some((k) => k.toUpperCase().startsWith('HEAVY')),
     [selectedWeapon]
   );
+
+  // When switching factions, reset calculator weapon to first weapon of the active faction
+  useEffect(() => {
+    if (allWeapons.length > 0 && !allWeapons.some((w) => w.weapon.id === selectedWeapon.id)) {
+      setSelectedWeapon(allWeapons[0].weapon);
+      setIsGuided(factionConfig.id === 'tau');
+      setObsMarkerlight(factionConfig.id === 'tau');
+    }
+  }, [factionConfig.id, allWeapons, selectedWeapon.id]);
 
   useEffect(() => {
     if (calcSeed) {

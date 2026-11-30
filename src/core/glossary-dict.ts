@@ -93,6 +93,13 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   TIDEWALL: '潮牆',
   DRONE: '無人機',
   LEGENDS: '傳奇',
+  'ADEPTUS CUSTODES': '帝皇禁軍',
+  'ANATHEMA PSYKANA': '靜默修女',
+  'TRUSTED SENTINEL': '信賴衛士',
+  TERMINATOR: '終結者',
+  PSYKER: '靈能者',
+  'FIGHTS FIRST': '先攻',
+  'IMPERIUM': '帝國',
 };
 
 const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
@@ -100,6 +107,10 @@ const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
   ['SUSTAINED HITS ', '連擊 '],
   ['MELTA ', '熱熔 '],
   ['BLAST ', '爆炸 '],
+  ['CLEAVE ', '劈斬 '],
+  ['LETHAL HITS: ', '致命命中：'],
+  ['ANTI-NON-MONSTER/VEHICLE ', '反非怪獸／載具 '],
+  ['ANTI-PSYKER ', '反靈能 '],
   ['ANTI-VEHICLE ', '反載具 '],
   ['ANTI-INFANTRY ', '反步兵 '],
   ['ANTI-MONSTER ', '反怪獸 '],

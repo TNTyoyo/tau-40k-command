@@ -1,4 +1,5 @@
 import type React from 'react';
+import { CUSTODES_FACTION_CONFIG } from '../factions/custodes/config.ts';
 import { TAU_FACTION_CONFIG } from '../factions/tau/config.ts';
 import type {
   Detachment,
@@ -109,19 +110,23 @@ export function applyZhOverlay(
 
 export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   tau: TAU_FACTION_CONFIG,
+  'adeptus-custodes': CUSTODES_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   tau: TAU_FACTION_CONFIG.baseline,
+  'adeptus-custodes': CUSTODES_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   tau: TAU_FACTION_CONFIG.plugin,
+  'adeptus-custodes': CUSTODES_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
 const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = {
   tau: [...TAU_FACTION_CONFIG.armyRuleWidgets],
+  'adeptus-custodes': [...CUSTODES_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

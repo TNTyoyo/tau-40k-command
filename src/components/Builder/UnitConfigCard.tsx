@@ -607,7 +607,8 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
             </div>
           )}
 
-          {/* 3. Drone Auto-Synthesis Panel (Strictly Enforcing Unit Drone Rules!) */}
+          {/* 3. Drone Auto-Synthesis Panel (T'au / Units with droneRule only) */}
+          {(factionId === 'tau' || Boolean(datasheet.droneRule)) && (
           <div className="tac-inset p-3 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-cyan)]">
@@ -692,6 +693,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
               </>
             )}
           </div>
+          )}
 
           {/* 4. Dynamically Resolved Weapons Table (exact equipped counts!) */}
           <div className="overflow-x-auto border border-[var(--border-main)] rounded">

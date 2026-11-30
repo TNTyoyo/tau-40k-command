@@ -80,7 +80,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '帝皇禁軍',
     nameEn: 'Adeptus Custodes',
     accentColor: '#D4AF37',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M12 3l3 4-3 2-3-2 3-4z' } },
       { tag: 'line', attrs: { x1: 12, y1: 9, x2: 12, y2: 21 } },

@@ -922,5 +922,210 @@
     "factionTips": {
       "tau": "本工具會自動幫你把護盾 +1 血、標記光、槍械／飛彈無人機武器直接合進單位卡裡！"
     }
+  },
+  {
+    "id": "cleave",
+    "terms": [
+      "劈斬",
+      "CLEAVE",
+      "[CLEAVE",
+      "Cleave 1"
+    ],
+    "category": "weapon",
+    "plainZh": "近戰武器進階溢出殺傷詞條：單次致命擊殺目標模型後，多餘傷害可依規則順劈溢出至同單位其他模型。",
+    "coreRule": "具備 [劈斬 X] (CLEAVE X) 的武器在近戰攻擊造成溢出傷害或觸發順劈條件時，依第 11 版武器能力條文將額外傷害延伸至同目標單位的其餘模型。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版新增／標準化近戰武器詞條，強化菁英近戰單位對多模型步兵單位的清場效率。",
+    "factionTips": {
+      "adeptus-custodes": "「恐懼軍團 (Dread Host)」強化「金甲典範 (Auric Exemplar, 15 pts)」賦予角色近戰武器 [劈斬 1] (Cleave 1)。"
+    },
+    "sourceLabel": "11 版核心與禁軍聖典詞條",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "fights-first",
+    "terms": [
+      "先攻",
+      "FIGHTS FIRST",
+      "Fights First"
+    ],
+    "category": "core",
+    "plainZh": "近戰階段最優先出手！即使沒有衝鋒，也與衝鋒單位同列「先攻」優先順位。",
+    "coreRule": "具備 [先攻] (FIGHTS FIRST) 的單位於近戰階段「先攻」步驟優先選定搏鬥（由非當前回合玩家先選第一支先攻單位，雙方交替）。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "「帝國使節 (Emissaries Imperatus)」分遣隊讓全軍友軍禁軍單位獲得 [先攻]，在對手回合能搶在敵方衝鋒單位前先手反擊！"
+    },
+    "sourceLabel": "11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "terminator",
+    "terms": [
+      "終結者",
+      "TERMINATOR"
+    ],
+    "category": "core",
+    "plainZh": "重型終結者裝甲步兵關鍵字，通常具 2+ 護甲、高血量與深打能力，並與特定運輸載具／計謀互動。",
+    "coreRule": "具 [終結者] 關鍵字的模型為重裝步兵，佔用較多運輸載具名額（常見為 2 格），並適用對應分遣隊、強化與計謀指定條件。",
+    "is11eChanged": false,
+    "sourceLabel": "11 版核心關鍵字",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "psyker",
+    "terms": [
+      "靈能者",
+      "PSYKER"
+    ],
+    "category": "core",
+    "plainZh": "可施展靈能異能／靈能攻擊的單位；會觸發對手的 [反靈能] (ANTI-PSYKER) 與抗靈能防禦。",
+    "coreRule": "具 [靈能者] 關鍵字的模型適用靈能攻擊與靈能異能規則，並會成為具備 [反靈能 X+] 武器或抗靈能能力的有效目標。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "靜默修女對靈能攻擊享 FNP 3+（6\" 內禁軍享 FNP 5+），且處決者巨劍具備 [反靈能 5+] 與 [毀滅創傷]！"
+    },
+    "sourceLabel": "11 版核心關鍵字",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "imperium",
+    "terms": [
+      "帝國",
+      "IMPERIUM"
+    ],
+    "category": "core",
+    "plainZh": "人類帝國陣營體系關鍵字（包含帝皇禁軍、星際戰士、星界軍、修女會、機械修會等）。",
+    "coreRule": "具 [帝國] 關鍵字的單位隸屬人類帝國大聯盟，作為盟軍編制與特定目標判定依據。",
+    "is11eChanged": false,
+    "sourceLabel": "11 版核心關鍵字",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "martial-katah",
+    "terms": [
+      "武藝型態",
+      "Martial Ka'tah",
+      "Ka'tah",
+      "Conservai",
+      "Calistus",
+      "Salvus",
+      "Dacatarai",
+      "Kaptaris",
+      "Rendax"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "帝皇禁軍核心軍團規則：我方指揮階段全軍進入「就緒」，於各階段消耗就緒發動 6 種戰術型態之一！",
+    "coreRule": "我方指揮階段開始時，所有具備此能力的友軍 [帝皇禁軍] 單位進入「就緒 (Readied)」狀態。單位處於就緒狀態時，可於對應階段發動以下 6 種型態之一（發動後消耗就緒）：保守型態 (Conservai，我方指揮)、卡利斯圖斯 (Calistus，我方移動)、薩爾武斯 (Salvus，我方射擊)、達卡塔萊 (Dacatarai，近戰開始)、卡普塔里斯 (Kaptaris，近戰開始)、倫達克斯 (Rendax，近戰搏鬥)。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版改為「就緒 (Readied)」消耗制並涵蓋 6 種跨階段型態，搭配 [Shield Host] 分遣隊可解鎖對應「偏好武藝 (Favoured Ka'tah)」額外效果！",
+    "factionTips": {
+      "adeptus-custodes": "搭配「超人專注 (Superhuman Focus, 1 CP)」可在任一階段結束讓 1 支非就緒禁軍重新就緒（每戰輪每單位限 1 次），一回合連發兩套武藝！"
+    },
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "aegis-of-the-emperor",
+    "terms": [
+      "帝皇之盾",
+      "Aegis of the Emperor"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "帝皇禁軍全軍常駐防禦規則：友軍禁軍單位對所有「致命傷」享有 5+ 無懼傷痛 (FNP 5+)！",
+    "coreRule": "所有友軍 [帝皇禁軍] (ADEPTUS CUSTODES) 單位對致命傷 (Mortal Wounds) 享有 [無懼傷痛 5+] (Feel No Pain 5+)。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "面對毀滅創傷、手榴彈、坦克衝撞或靈能致命傷時別忘了擲 5+ FNP 減傷。"
+    },
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "aquila-commander",
+    "terms": [
+      "天鷹指揮官",
+      "Aquila Commander"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "帝皇禁軍領袖規則：若具此能力的模型擔任戰帥，每個戰輪開始額外獲得 +1 CP！",
+    "coreRule": "每個戰輪開始時，若你的戰帥 (Warlord) 具備「天鷹指揮官 (Aquila Commander)」能力，立即額外獲得 +1 CP。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版帝皇禁軍專屬 CP 引擎，確保菁英少模的禁軍每輪都能穩定支付關鍵 1 CP 計謀。",
+    "factionTips": {
+      "adeptus-custodes": "務必優先指定具備天鷹指揮官的禁軍領袖（如盾衛隊長）擔任戰帥，以每戰輪穩定進帳 +1 CP。"
+    },
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "daughters-of-the-abyss",
+    "terms": [
+      "深淵之女",
+      "Daughters of the Abyss"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "靜默修女抗靈能規則：自身對靈能攻擊 FNP 3+，並讓 6\" 內友軍禁軍對靈能攻擊享 FNP 5+！",
+    "coreRule": "具備此能力的靜默修女模型對靈能攻擊享有 [無懼傷痛 3+] (FNP 3+)，並提供 6\" 光環令範圍內友軍 [帝皇禁軍] 單位對靈能攻擊享有 [無懼傷痛 5+] (FNP 5+)。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "對抗千子、灰騎士或靈族靈能火力時，將靜默修女站位在主力禁軍 6\" 內即可撐起抗靈能防護傘。"
+    },
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "anathema-psykana",
+    "terms": [
+      "靜默修女",
+      "ANATHEMA PSYKANA",
+      "靜默修女編組"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "帝皇禁軍盟屬靜默修女關鍵字：可編入禁軍軍表，但不可作為陣營主體或預設戰帥！",
+    "coreRule": "具 [靜默修女] (ANATHEMA PSYKANA) 關鍵字的單位可編入帝皇禁軍軍表，但不可作為陣營主體，亦不可擔任戰帥 (Warlord)（除非選用「靜默守望 Null Maiden Vigil」分遣隊）。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "軍表建構器會自動檢查靜默修女戰帥限制；靜默修女單位不具備武藝型態 (Martial Ka'tah)，適合負責低分守家、動作與反靈能光環。"
+    },
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "adeptus-custodes",
+    "terms": [
+      "帝皇禁軍",
+      "ADEPTUS CUSTODES"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "帝皇禁軍主力關鍵字：決定哪些單位能享受武藝型態、帝皇之盾與大部分禁軍分遣隊／計謀增益。",
+    "coreRule": "具 [帝皇禁軍] 關鍵字的單位為禁軍核心部隊，適用「武藝型態 (Martial Ka'tah)」、「帝皇之盾」與各項禁軍專屬分遣隊規則及計謀。",
+    "is11eChanged": false,
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "trusted-sentinel",
+    "terms": [
+      "信賴衛士",
+      "TRUSTED SENTINEL"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "禁軍衛隊等核心守衛單位關鍵字，可觸發「迅如雄鷹 (Swift as the Eagle)」等專屬計謀。",
+    "coreRule": "具 [信賴衛士] (TRUSTED SENTINEL) 關鍵字的帝皇禁軍單位可作為特定計謀（如王座守護者之「迅如雄鷹」）的指定目標。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版新增禁軍子關鍵字，用來限定特定反應移動與護衛計謀的適用對象。",
+    "factionTips": {
+      "adeptus-custodes": "對手移動結束於 [信賴衛士] 單位 8\" 內時，可用 1 CP「迅如雄鷹」立即拉開或搶點移動至多 D3+3\"。"
+    },
+    "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
+    "updatedAt": "2026-11-30"
   }
 ]

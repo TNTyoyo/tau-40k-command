@@ -191,6 +191,14 @@ export interface Detachment {
   stratagems: Stratagem[];
 }
 
+export interface ArmyRuleSection {
+  id: string;
+  nameEn: string;
+  nameZh: string;
+  textEn: string;
+  textZh: string;
+}
+
 export interface FactionBaselineData {
   factionId: string;
   ruleset_version?: string;
@@ -199,12 +207,14 @@ export interface FactionBaselineData {
   nameEn: string;
   nameZh?: string;
   isMockSample: boolean;
+  unitRosterPreviewNoteZh?: string;
   dataVersion: string;
   lastSyncedAt: string;
   armyRuleNameEn: string;
   armyRuleNameZh?: string;
   armyRuleTextEn: string;
   armyRuleTextZh?: string;
+  armyRules?: ArmyRuleSection[];
   droneGlobalNoteEn?: string;
   droneGlobalNoteZh?: string;
   detachments: Detachment[];
@@ -337,6 +347,29 @@ export interface FtggState {
   guidedUnitIds: string[]; // units toggled to preview/fire Guided
 }
 
+export type KatahStanceId =
+  | 'conservai'
+  | 'calistus'
+  | 'salvus'
+  | 'dacatarai'
+  | 'kaptaris'
+  | 'rendax';
+
+export interface KatahUnitUsage {
+  stanceId: KatahStanceId;
+  stanceNameZh: string;
+  phase: PhaseId;
+  round: number;
+  favouredActive?: boolean;
+}
+
+export interface MartialKatahState {
+  readiedUnitIds: string[];
+  usedByUnitId: Record<string, KatahUnitUsage>;
+  superhumanFocusUsedRoundByUnitId: Record<string, number>;
+  lastResetKey?: string;
+}
+
 export interface RoundScore {
   round: number;
   myPrimary: number;
@@ -403,6 +436,7 @@ export interface ActiveBattleState {
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];
   ftgg: FtggState;
+  katah?: MartialKatahState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

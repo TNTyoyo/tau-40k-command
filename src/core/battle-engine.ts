@@ -6,8 +6,16 @@ import type {
   PhaseId,
   Stratagem,
 } from '../types/schema.ts';
+import {
+  createInitialKatahState,
+  readyAllKatahUnits,
+} from '../factions/custodes/katah-engine.ts';
 import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
-import { findFactionConfig, synthesizeUnitForFaction } from './faction-registry.ts';
+import {
+  findFactionConfig,
+  getFactionById,
+  synthesizeUnitForFaction,
+} from './faction-registry.ts';
 
 export const PHASE_ORDER: PhaseId[] = ['command', 'movement', 'shooting', 'charge', 'fight'];
 
@@ -91,6 +99,10 @@ export function createBattleFromRoster(
     })),
     liveUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    katah:
+      roster.factionId === 'adeptus-custodes'
+        ? createInitialKatahState(liveUnits, faction, goingFirst ? 'R1-mine' : 'R0-init')
+        : undefined,
     cpLedger: [],
     logs: [
       {
@@ -257,7 +269,7 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
     hasPerformedAction: false,
   }));
 
-  return {
+  const nextState: ActiveBattleState = {
     ...battle,
     round: nextRound,
     activeTurn: nextTurn,
@@ -276,6 +288,11 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
       ...battle.logs.slice(0, 49),
     ],
   };
+
+  if (nextState.factionId === 'adeptus-custodes' && nextTurn === 'mine') {
+    return readyAllKatahUnits(nextState, getFactionById(nextState.factionId), false);
+  }
+  return nextState;
 }
 
 /**
@@ -297,7 +314,7 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
     hasPerformedAction: false,
   }));
 
-  return {
+  const nextState: ActiveBattleState = {
     ...battle,
     round: nextRound,
     activeTurn: 'mine',
@@ -316,6 +333,11 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
       ...battle.logs.slice(0, 49),
     ],
   };
+
+  if (nextState.factionId === 'adeptus-custodes') {
+    return readyAllKatahUnits(nextState, getFactionById(nextState.factionId), false);
+  }
+  return nextState;
 }
 
 export interface ScoreTotalsResult {

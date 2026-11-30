@@ -546,12 +546,27 @@ export const BuilderPage: React.FC = () => {
 
             {hqOpen && (
               <div className="space-y-2.5 text-xs pt-1 border-t border-[var(--border-main)]">
-                <div className="tac-inset p-2.5">
-                  <div className="font-bold text-[var(--accent-gold)] mb-0.5">
-                    軍團規則：{faction.armyRuleNameZh ?? faction.armyRuleNameEn}
+                {faction.armyRules && faction.armyRules.length > 0 ? (
+                  <div className="space-y-2">
+                    {faction.armyRules.map((rule, idx) => (
+                      <div key={rule.id} className="tac-inset p-2.5 space-y-1">
+                        <div className="font-bold text-[var(--accent-gold)]">
+                          軍團規則 {idx + 1}：{rule.nameZh}
+                        </div>
+                        <div className="leading-relaxed">
+                          <RuleText text={rule.textZh || rule.textEn} />
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <RuleText text={faction.armyRuleTextZh ?? faction.armyRuleTextEn} />
-                </div>
+                ) : (
+                  <div className="tac-inset p-2.5">
+                    <div className="font-bold text-[var(--accent-gold)] mb-0.5">
+                      軍團規則：{faction.armyRuleNameZh ?? faction.armyRuleNameEn}
+                    </div>
+                    <RuleText text={faction.armyRuleTextZh ?? faction.armyRuleTextEn} />
+                  </div>
+                )}
 
                 {faction.droneGlobalNoteZh && (
                   <div className="tac-inset p-2.5">
@@ -655,6 +670,12 @@ export const BuilderPage: React.FC = () => {
                 顯示傳奇 Legends ({legendsUnitCount})
               </label>
             </div>
+            {faction.unitRosterPreviewNoteZh && (
+              <div className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] px-3 py-2 text-xs text-[var(--text-main)] leading-relaxed">
+                <span className="font-black text-[var(--accent-gold)]">階段建置提示：</span>
+                {faction.unitRosterPreviewNoteZh}
+              </div>
+            )}
             <div className="relative">
               <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-2.5 top-2.5" />
               <input

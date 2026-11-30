@@ -366,16 +366,32 @@ export function evaluateRoster(
     });
   }
 
-  // 4. Faction-specific validators (e.g. T'au Farsight/Ethereal mutex, Shadowsun Supreme Commander)
+  // 4. Faction-specific validators (e.g. T'au Farsight/Ethereal mutex, Custodes Shield Host & Anathema Psykana)
   const validators = [
     ...getFactionValidators(faction.factionId),
     ...(extraValidators ?? []),
   ];
   if (validators.length > 0) {
     const ctx = { roster, faction, unitMap, selectedDetachments };
+    const factionIssues: ValidationIssue[] = [];
     for (const validator of validators) {
-      issues.push(...validator(ctx));
+      factionIssues.push(...validator(ctx));
     }
+    // Avoid showing duplicate red banners if a faction validator emits a dedicated Shield Host mutex error
+    const hasCustomShieldHostErr = factionIssues.some(
+      (fi) => fi.code === 'CUSTODES_SHIELD_HOST_CONFLICT'
+    );
+    if (hasCustomShieldHostErr) {
+      for (let i = issues.length - 1; i >= 0; i -= 1) {
+        if (
+          issues[i].code === 'DETACHMENT_TAG_CONFLICT' &&
+          issues[i].messageZh.includes('[Shield Host]')
+        ) {
+          issues.splice(i, 1);
+        }
+      }
+    }
+    issues.push(...factionIssues);
   }
 
   return {
