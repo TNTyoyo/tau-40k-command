@@ -1,6 +1,15 @@
 import { XMLParser } from 'fast-xml-parser';
-import { strFromU8, unzipSync } from 'fflate';
-import type { ArmyRoster, FactionBaselineData, RosterUnit, UnitDatasheet } from '../types/schema.ts';
+import { deflateSync, inflateSync, strFromU8, strToU8, unzipSync } from 'fflate';
+import type {
+  ArmyRoster,
+  BattleSizeId,
+  DroneType,
+  FactionBaselineData,
+  ForceDispositionId,
+  ModelWargearSelection,
+  RosterUnit,
+  UnitDatasheet,
+} from '../types/schema.ts';
 import { createDefaultRosterUnit, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
 import { synthesizeUnitForFaction } from './faction-registry.ts';
 import {
@@ -136,25 +145,223 @@ export function importRoszRoster(
   return { roster, matchedCount: importedUnits.length, unmatchedNames };
 }
 
-export function encodeRosterShareCode(roster: ArmyRoster): string {
-  const json = JSON.stringify(roster);
-  const bytes = new TextEncoder().encode(json);
+const SIZE_TO_SHORT: Record<BattleSizeId, string> = {
+  incursion: 'i',
+  'strike-force': 's',
+  onslaught: 'o',
+};
+const SHORT_TO_SIZE: Record<string, BattleSizeId> = {
+  i: 'incursion',
+  s: 'strike-force',
+  o: 'onslaught',
+};
+const DRONE_TO_SHORT: Record<DroneType, string> = {
+  shield: 's',
+  marker: 'm',
+  gun: 'g',
+  missile: 'x',
+  guardian: 'u',
+};
+const SHORT_TO_DRONE: Record<string, DroneType> = {
+  s: 'shield',
+  m: 'marker',
+  g: 'gun',
+  x: 'missile',
+  u: 'guardian',
+};
+const DISP_TO_SHORT: Record<ForceDispositionId, string> = {
+  'take-and-hold': 'th',
+  'purge-the-foe': 'pf',
+  disruption: 'di',
+  reconnaissance: 'rc',
+  'priority-assets': 'pa',
+};
+const SHORT_TO_DISP: Record<string, ForceDispositionId> = {
+  th: 'take-and-hold',
+  pf: 'purge-the-foe',
+  di: 'disruption',
+  rc: 'reconnaissance',
+  pa: 'priority-assets',
+};
+
+function bytesToBase64Url(bytes: Uint8Array): string {
   let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return `TAU11E:${btoa(bin)}`;
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(b64url: string): Uint8Array {
+  const std = b64url.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = std.length % 4 === 0 ? '' : '='.repeat(4 - (std.length % 4));
+  const bin = atob(std + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+interface CompactRosterPayloadV1 {
+  v: 1;
+  n: string;
+  f: string;
+  b: string;
+  d: string[];
+  p?: string;
+  l?: Record<string, string>;
+  /** [instanceId, unitId, modelCount, isWarlord(0|1), enhancementId?, unitWideChoices?, modelChoices?, dronesStr?] */
+  u: (
+    | [
+        string,
+        string,
+        number,
+        0 | 1,
+        string?,
+        Record<string, string>?,
+        [number, string, Record<string, string>][]?,
+        string?
+      ]
+  )[];
+}
+
+/**
+ * Encodes a roster into a compact pure-text 40K11E short code (deflate + base64url).
+ * Zero external dependencies beyond bundled fflate; carries faction, detachments,
+ * Force Disposition, units, wargear, enhancements, drones, and leader attachments.
+ */
+export function encodeRosterShareCode(roster: ArmyRoster): string {
+  const compact: CompactRosterPayloadV1 = {
+    v: 1,
+    n: roster.name,
+    f: roster.factionId,
+    b: SIZE_TO_SHORT[roster.battleSize] ?? 's',
+    d: roster.selectedDetachmentIds,
+    ...(roster.selectedDisposition
+      ? { p: DISP_TO_SHORT[roster.selectedDisposition] ?? roster.selectedDisposition }
+      : {}),
+    ...(roster.leaderAttachments && Object.keys(roster.leaderAttachments).length > 0
+      ? { l: roster.leaderAttachments }
+      : {}),
+    u: roster.units.map((ru) => {
+      const hasUw = Object.keys(ru.unitWideChoices ?? {}).length > 0;
+      const ms: [number, string, Record<string, string>][] = (ru.modelSelections ?? [])
+        .filter((m) => Object.keys(m.choices ?? {}).length > 0)
+        .map((m) => [m.modelIndex, m.label, m.choices]);
+      const dronesStr = (ru.selectedDrones ?? []).map((d) => DRONE_TO_SHORT[d] ?? '').join('');
+      return [
+        ru.instanceId,
+        ru.unitId,
+        ru.modelCount,
+        ru.isWarlord ? 1 : 0,
+        ru.enhancementId ?? '',
+        hasUw ? ru.unitWideChoices : undefined,
+        ms.length > 0 ? ms : undefined,
+        dronesStr || undefined,
+      ];
+    }),
+  };
+
+  const compressed = deflateSync(strToU8(JSON.stringify(compact)), { level: 9 });
+  return `40K11E:${bytesToBase64Url(compressed)}`;
+}
+
+export const encodeCompactRosterCode = encodeRosterShareCode;
+
+function expandCompactPayload(raw: Record<string, unknown>): Record<string, unknown> {
+  if (raw.v !== 1 || !Array.isArray(raw.u)) {
+    throw new Error('軍表代碼結構損毀或版本不相容，請重新向對手複製完整代碼');
+  }
+  const units: Partial<RosterUnit>[] = [];
+  for (let i = 0; i < raw.u.length; i++) {
+    const item = raw.u[i];
+    if (!Array.isArray(item) || item.length < 3) continue;
+    const [instId, unitId, modelCount, wl, enhId, uw, msRaw, dronesStr] = item;
+    const modelSelections: ModelWargearSelection[] = Array.isArray(msRaw)
+      ? msRaw
+          .filter((m): m is [number, string, Record<string, string>] => Array.isArray(m) && m.length >= 3)
+          .map(([modelIndex, label, choices]) => ({ modelIndex, label, choices }))
+      : [];
+    const selectedDrones: DroneType[] =
+      typeof dronesStr === 'string'
+        ? Array.from(dronesStr)
+            .map((ch) => SHORT_TO_DRONE[ch])
+            .filter((d): d is DroneType => Boolean(d))
+        : [];
+    units.push({
+      instanceId: typeof instId === 'string' && instId ? instId : `imp-u-${i + 1}`,
+      unitId: String(unitId ?? ''),
+      modelCount: Number(modelCount ?? 1),
+      isWarlord: Boolean(wl),
+      ...(typeof enhId === 'string' && enhId ? { enhancementId: enhId } : {}),
+      unitWideChoices:
+        uw && typeof uw === 'object' && !Array.isArray(uw)
+          ? (uw as Record<string, string>)
+          : {},
+      modelSelections,
+      selectedDrones,
+    });
+  }
+
+  const dispRaw = typeof raw.p === 'string' ? raw.p : undefined;
+  const selectedDisposition = dispRaw ? SHORT_TO_DISP[dispRaw] ?? dispRaw : undefined;
+
+  return {
+    id: `roster-code-${Date.now()}`,
+    name: typeof raw.n === 'string' ? raw.n : '匯入軍表',
+    factionId: typeof raw.f === 'string' ? raw.f : 'tau',
+    battleSize: typeof raw.b === 'string' ? SHORT_TO_SIZE[raw.b] ?? 'strike-force' : 'strike-force',
+    selectedDetachmentIds: Array.isArray(raw.d) ? raw.d : [],
+    ...(selectedDisposition ? { selectedDisposition } : {}),
+    ...(raw.l && typeof raw.l === 'object' ? { leaderAttachments: raw.l } : {}),
+    units,
+    updatedAt: new Date().toISOString(),
+  };
 }
 
 export function decodeRosterShareCode(code: string): ArmyRoster {
-  const trimmed = code.trim();
-  if (!trimmed || trimmed.length > MAX_SHARE_CODE_CHARS) {
+  const trimmed = code.trim().replace(/\s+/g, '');
+  if (!trimmed) {
+    throw new Error('請貼上軍表代碼（40K11E:... 或 TAU11E:...）');
+  }
+  if (trimmed.length > MAX_SHARE_CODE_CHARS) {
     throw new Error('軍表分享碼無效或超過安全長度上限（256 KB）');
   }
-  const clean = trimmed.replace(/^TAU11E:/i, '');
-  const bin = atob(clean);
-  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-  const json = new TextDecoder().decode(bytes);
-  const parsed = safeJsonParseNoProto(json);
-  return sanitizeImportedRoster(parsed);
+
+  // New compact 40K11E deflate+base64url format
+  if (/^40K11E:/i.test(trimmed)) {
+    const body = trimmed.replace(/^40K11E:/i, '');
+    if (!body) {
+      throw new Error('軍表代碼內容為空或遭截斷，請確認已完整複製');
+    }
+    try {
+      const compressed = base64UrlToBytes(body);
+      const inflated = inflateSync(compressed);
+      if (inflated.byteLength > MAX_XML_BYTES) {
+        throw new Error('軍表代碼解壓後超過安全大小上限');
+      }
+      const json = strFromU8(inflated);
+      const parsed = safeJsonParseNoProto<Record<string, unknown>>(json);
+      return sanitizeImportedRoster(expandCompactPayload(parsed));
+    } catch (err) {
+      if (err instanceof Error && (err.message.includes('安全') || err.message.includes('版本'))) {
+        throw err;
+      }
+      throw new Error('無法解析 40K11E 軍表代碼：代碼可能已截斷、缺少字元或格式錯誤');
+    }
+  }
+
+  // Backwards-compatible legacy TAU11E:<base64-json> format
+  try {
+    const clean = trimmed.replace(/^TAU11E:/i, '');
+    const bin = atob(clean);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const json = new TextDecoder().decode(bytes);
+    const parsed = safeJsonParseNoProto(json);
+    return sanitizeImportedRoster(parsed);
+  } catch (err) {
+    if (err instanceof Error && (err.message.includes('軍表') || err.message.includes('上限'))) {
+      throw err;
+    }
+    throw new Error('無法解析軍表代碼：請確認貼上的是完整的 40K11E 或 TAU11E 代碼');
+  }
 }
 
 export function exportRosterMarkdown(roster: ArmyRoster, faction: FactionBaselineData): string {
@@ -201,7 +408,7 @@ export function exportRosterMarkdown(roster: ArmyRoster, faction: FactionBaselin
     }
   }
 
-  lines.push('', '_Generated by T\'au Tactical Command (11th Edition PWA)_');
+  lines.push('', '_Generated by 40K對戰助手 (11th Edition PWA)_');
   return lines.join('\n');
 }
 
@@ -296,7 +503,7 @@ export function buildPrintableUnitCardsHtml(
   return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none';" />
     <meta name="referrer" content="no-referrer" />
-    <title>${safeTitle} - 單位卡列印 (${layoutLabel})</title>
+    <title>${safeTitle} - 40K對戰助手 單位卡列印 (${layoutLabel})</title>
     <style>
       body { font-family: "Noto Sans TC", sans-serif; margin: 10mm; color: #111; }
       .grid { display: flex; flex-wrap: wrap; gap: 6mm; }

@@ -56,12 +56,15 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
   const [editingOpponent, setEditingOpponent] = useState(false);
   const [customOppDraft, setCustomOppDraft] = useState('');
 
-  // Strictly isolate Scoreboard to the active faction
-  const battle = storeBattle && storeBattle.factionId === activeFactionId ? storeBattle : null;
+  // Strictly isolate Scoreboard to the active host faction (while supporting single-device A↔B perspective switching)
+  const battle =
+    storeBattle && (storeBattle.hostFactionId ?? storeBattle.factionId) === activeFactionId
+      ? storeBattle
+      : null;
 
   const factionConfig = useMemo(
-    () => getFactionConfig(activeFactionId),
-    [activeFactionId]
+    () => getFactionConfig(battle?.factionId ?? activeFactionId),
+    [battle?.factionId, activeFactionId]
   );
 
   const showNotice = (text: string, kind: 'info' | 'warn' = 'info') => {
@@ -208,7 +211,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                 我方 {totals.myTotal}/100 VP
               </span>
               <span className="text-[var(--text-muted)] ml-2">
-                主要 {totals.myPrimary}/50 · 次要 {totals.mySecondary}/40 · 塗裝{' '}
+                主要 {totals.myPrimary}/{totals.primaryCap} · 次要 {totals.mySecondary}/{totals.secondaryCap} · 塗裝{' '}
                 {battle.myPaintedBonus ? 10 : 0}
               </span>
             </div>
@@ -217,7 +220,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                 對手 {totals.oppTotal}/100 VP
               </span>
               <span className="text-[var(--text-muted)] ml-2">
-                主要 {totals.oppPrimary}/50 · 次要 {totals.oppSecondary}/40 · 塗裝{' '}
+                主要 {totals.oppPrimary}/{totals.primaryCap} · 次要 {totals.oppSecondary}/{totals.secondaryCap} · 塗裝{' '}
                 {battle.oppPaintedBonus ? 10 : 0}
               </span>
             </div>
@@ -256,7 +259,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               {totals.myTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
             </div>
             <div className="text-xs text-[var(--text-muted)]">
-              主要 {totals.myPrimary}/50 · 次要 {totals.mySecondary}/40 · 塗裝 {battle.myPaintedBonus ? 10 : 0}
+              主要 {totals.myPrimary}/{totals.primaryCap} · 次要 {totals.mySecondary}/{totals.secondaryCap} · 塗裝 {battle.myPaintedBonus ? 10 : 0}
             </div>
             {(totals.myPrimaryOverflow || totals.mySecondaryOverflow) && (
               <div className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]">
@@ -375,7 +378,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               {totals.oppTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
             </div>
             <div className="text-xs text-[var(--text-muted)]">
-              主要 {totals.oppPrimary}/50 · 次要 {totals.oppSecondary}/40 · 塗裝 {battle.oppPaintedBonus ? 10 : 0}
+              主要 {totals.oppPrimary}/{totals.primaryCap} · 次要 {totals.oppSecondary}/{totals.secondaryCap} · 塗裝 {battle.oppPaintedBonus ? 10 : 0}
             </div>
             {(totals.oppPrimaryOverflow || totals.oppSecondaryOverflow) && (
               <div className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-lg border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]">
@@ -654,7 +657,18 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
           </div>
         </div>
         <p className="text-xs text-[var(--text-muted)]">
-          規則提醒：<b>第 1 回合不計主要任務分</b>（已自動鎖定為 0）；主要總上限 50 VP、次要總上限 40 VP、戰備塗裝 +10 VP。
+          規則提醒：
+          {battle.missionSetup?.missionDeck === 'chapter-approved-2026-27' ? (
+            <>
+              <b>11E Chapter Approved 2026-27</b>：部分任務於第 1 回合結束即可計分；主要總上限{' '}
+              <b>{totals.primaryCap} VP</b>、次要總上限 <b>{totals.secondaryCap} VP</b>（單回合上限各 15 VP）、戰備塗裝 +10 VP。
+            </>
+          ) : (
+            <>
+              <b>第 1 回合不計主要任務分</b>（已自動鎖定為 0）；主要總上限 {totals.primaryCap} VP、次要總上限{' '}
+              {totals.secondaryCap} VP、戰備塗裝 +10 VP。
+            </>
+          )}
         </p>
 
         <table className="w-full text-xs min-w-[540px]">
@@ -675,7 +689,9 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                 </td>
                 {(['myPrimary', 'mySecondary', 'oppPrimary', 'oppSecondary'] as const).map((field) => {
                   const lockedR1Primary =
-                    rs.round === 1 && (field === 'myPrimary' || field === 'oppPrimary');
+                    battle.missionSetup?.missionDeck !== 'chapter-approved-2026-27' &&
+                    rs.round === 1 &&
+                    (field === 'myPrimary' || field === 'oppPrimary');
                   return (
                     <td key={field} className="p-2 text-center">
                       {lockedR1Primary ? (
@@ -756,7 +772,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               <td className="p-2 text-left text-[var(--text-muted)]">合計</td>
               <td className="p-2 text-center">
                 <span className={totals.myPrimaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
-                  {totals.myPrimary}/50
+                  {totals.myPrimary}/{totals.primaryCap}
                 </span>
                 {totals.myPrimaryOverflow && (
                   <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>
@@ -764,7 +780,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               </td>
               <td className="p-2 text-center">
                 <span className={totals.mySecondaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
-                  {totals.mySecondary}/40
+                  {totals.mySecondary}/{totals.secondaryCap}
                 </span>
                 {totals.mySecondaryOverflow && (
                   <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>
@@ -772,7 +788,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               </td>
               <td className="p-2 text-center">
                 <span className={totals.oppPrimaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
-                  {totals.oppPrimary}/50
+                  {totals.oppPrimary}/{totals.primaryCap}
                 </span>
                 {totals.oppPrimaryOverflow && (
                   <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>
@@ -780,7 +796,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               </td>
               <td className="p-2 text-center">
                 <span className={totals.oppSecondaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
-                  {totals.oppSecondary}/40
+                  {totals.oppSecondary}/{totals.secondaryCap}
                 </span>
                 {totals.oppSecondaryOverflow && (
                   <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>

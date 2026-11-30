@@ -18,8 +18,7 @@
       "ruleName": "Killing Blow",
       "ruleText": "During Battle Rounds 1–3, ranged weapons equipped by T'AU EMPIRE models have [ASSAULT], and Guided units targeting Spotted units gain [LETHAL HITS].",
       "unlockedDispositions": [
-        "Priority Assets (優先資產)",
-        "Take and Hold (奪取並固守)"
+        "Priority Assets"
       ],
       "enhancements": [
         {
@@ -156,8 +155,7 @@
       "ruleName": "Bonded Heroes",
       "ruleText": "Each time a T'AU EMPIRE BATTLESUIT model makes a ranged attack within 12\", improve Strength by 1; within 8\", also improve AP by 1.",
       "unlockedDispositions": [
-        "Purge the Foe (清除敵軍)",
-        "Reconnaissance (偵察態勢)"
+        "Purge the Foe"
       ],
       "enhancements": [
         {
@@ -301,7 +299,7 @@
       "ruleName": "Patient Hunter",
       "ruleText": "During Battle Rounds 3–5, T'AU EMPIRE ranged weapons have [SUSTAINED HITS 1], and Guided units targeting Spotted units ignore any or all modifiers to BS and/or Hit rolls.",
       "unlockedDispositions": [
-        "Reconnaissance (偵察態勢)"
+        "Reconnaissance"
       ],
       "enhancements": [
         {
@@ -437,7 +435,7 @@
       "ruleName": "Hunter's Instincts",
       "ruleText": "KROOT attacks gain +1 to Hit vs below-Starting-Strength targets and +1 to Wound vs below-Half-Strength targets; KROOT models gain 5+ Invulnerable Save vs ranged and 6+ vs melee; Kroot Carnivores gain Battleline.",
       "unlockedDispositions": [
-        "Take and Hold (奪取並固守)"
+        "Take and Hold"
       ],
       "enhancements": [
         {
@@ -576,7 +574,7 @@
       "ruleName": "Integrated Command Structure",
       "ruleText": "Kroot/Vespid gain Hunt-Mark (+3\" detection range within 12\" in Shooting phase); Ghostkeel & Stealth gain Area Stealth Projector Aura (Kroot/Vespid within 6\" stay hidden when shooting).",
       "unlockedDispositions": [
-        "Disruption (干擾態勢)"
+        "Disruption"
       ],
       "enhancements": [
         {
@@ -650,7 +648,7 @@
       "ruleName": "Superior Craftsmanship",
       "ruleText": "Add 6\" to the Range characteristic of ranged weapons equipped by BATTLESUIT CHARACTER units.",
       "unlockedDispositions": [
-        "Priority Assets (優先資產)"
+        "Priority Assets"
       ],
       "enhancements": [
         {
@@ -702,7 +700,7 @@
       "ruleName": "Expert Fieldcraft",
       "ruleText": "In your Shooting phase, when a Pathfinder Team or Stealth Battlesuits unit is selected to shoot, those ranged attacks do not prevent it from remaining Hidden.",
       "unlockedDispositions": [
-        "Reconnaissance (偵察態勢)"
+        "Reconnaissance"
       ],
       "enhancements": [
         {

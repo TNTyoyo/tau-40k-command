@@ -36,7 +36,7 @@ function renderBattleReportPng(record: MatchReportRecord): void {
   // Title Header
   ctx.fillStyle = '#38BDF8';
   ctx.font = 'bold 24px monospace';
-  ctx.fillText('40K COMMAND 11E // 11TH EDITION BATTLE REPORT', 80, 110);
+  ctx.fillText('40K對戰助手 11E // 11TH EDITION BATTLE REPORT', 80, 110);
 
   ctx.fillStyle = '#F1F5F9';
   ctx.font = '900 44px "Noto Sans TC", sans-serif';

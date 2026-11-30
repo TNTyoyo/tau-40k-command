@@ -17,6 +17,7 @@ import {
   Shield,
   Sparkles,
   Upload,
+  Users,
   Zap,
 } from 'lucide-react';
 import { CORE_RULES, evaluateRoster, getActiveDetachments, getAvailableEnhancements } from '../../core/builder-engine.ts';
@@ -34,6 +35,10 @@ import {
   openPrintableUnitCards,
 } from '../../core/rosz-parser.ts';
 import { isWargearIssue } from '../../core/wargear-engine.ts';
+import {
+  FORCE_DISPOSITION_MAP,
+  getUnlockedDispositionsForRoster,
+} from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
 import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
@@ -42,7 +47,10 @@ import { UnitConfigCard } from './UnitConfigCard.tsx';
 export const BuilderPage: React.FC = () => {
   const {
     roster,
+    opponentRoster,
     setRoster,
+    setOpponentRoster,
+    setRosterDisposition,
     loadDefaultFactionRoster,
     loadStarter1000Roster,
     loadValidationDemoRoster,
@@ -66,6 +74,14 @@ export const BuilderPage: React.FC = () => {
   const faction = factionConfig.baseline;
   const summary = useMemo(() => evaluateRoster(roster, faction), [roster, faction]);
   const activeDetachments = useMemo(() => getActiveDetachments(roster, faction), [roster, faction]);
+  const unlockedDispositions = useMemo(
+    () => getUnlockedDispositionsForRoster(roster, faction),
+    [roster, faction]
+  );
+  const selectedDisposition =
+    roster.selectedDisposition && unlockedDispositions.includes(roster.selectedDisposition)
+      ? roster.selectedDisposition
+      : unlockedDispositions[0];
   const availableEnhancements = useMemo(
     () => getAvailableEnhancements(roster, faction),
     [roster, faction]
@@ -375,7 +391,21 @@ export const BuilderPage: React.FC = () => {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                const payload = selectedDisposition
+                  ? { ...roster, selectedDisposition }
+                  : roster;
+                const code = encodeRosterShareCode(payload);
+                navigator.clipboard?.writeText(code).catch(() => {});
+                notify(`已複製軍表代碼（${code.length} 字元）！可貼給對手或用於單機雙人對戰`, 'success');
+              }}
+              className="px-2.5 py-1.5 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 font-black inline-flex items-center gap-1 cursor-pointer transition"
+            >
+              <Copy className="w-3.5 h-3.5" /> 複製軍表代碼
+            </button>
             <button
               type="button"
               onClick={() => setDetOpen((v) => !v)}
@@ -397,12 +427,12 @@ export const BuilderPage: React.FC = () => {
                   : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
               }`}
             >
-              <Share2 className="w-3.5 h-3.5" /> 匯入/匯出
+              <Share2 className="w-3.5 h-3.5" /> 匯入對手／匯出
             </button>
           </div>
         </div>
 
-        {/* Active Detachments Compact Strip (always visible at a glance) */}
+        {/* Active Detachments + Force Disposition Selector Strip */}
         {!detOpen && activeDetachments.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
             {activeDetachments.map((d) => (
@@ -413,6 +443,62 @@ export const BuilderPage: React.FC = () => {
                 {formatDetachmentDisplayForFaction(d, factionConfig.id)} · {d.dpCost} DP
               </span>
             ))}
+            {unlockedDispositions.length > 0 && (
+              <div className="inline-flex flex-wrap items-center gap-1 ml-1">
+                <span className="text-[11px] text-[var(--text-muted)]">方針：</span>
+                {unlockedDispositions.map((did) => {
+                  const meta = FORCE_DISPOSITION_MAP[did];
+                  const active = selectedDisposition === did;
+                  return (
+                    <button
+                      key={did}
+                      type="button"
+                      onClick={() => {
+                        setRosterDisposition(did);
+                        notify(`已設定部隊方針：${meta.nameZh} (${meta.nameEn})`, 'info');
+                      }}
+                      className={`px-2 py-0.5 rounded-lg border text-[11px] font-bold transition cursor-pointer ${
+                        active
+                          ? meta.activeClass
+                          : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                      }`}
+                    >
+                      {meta.nameZh}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Staged Opponent Roster Pill (if opponent code was imported) */}
+        {opponentRoster && (
+          <div className="rounded-xl border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)] px-3 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-main)] font-bold">
+              <Users className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
+              已載入對手軍表：{getFactionConfig(opponentRoster.factionId).nameZh} · {opponentRoster.name}（
+              {opponentRoster.units.length} 隊）
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={startNewBattleWizard}
+                className="px-2.5 py-1 rounded-lg bg-[var(--accent-gold)] text-black font-black text-[11px] cursor-pointer"
+              >
+                帶入開戰精靈 →
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpponentRoster(null);
+                  notify('已清除對手軍表', 'info');
+                }}
+                className="text-[11px] text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+              >
+                清除
+              </button>
+            </div>
           </div>
         )}
 
@@ -423,13 +509,16 @@ export const BuilderPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  const code = encodeRosterShareCode(roster);
+                  const payload = selectedDisposition
+                    ? { ...roster, selectedDisposition }
+                    : roster;
+                  const code = encodeRosterShareCode(payload);
                   navigator.clipboard?.writeText(code).catch(() => {});
-                  notify('已複製軍表分享碼至剪貼簿！', 'success');
+                  notify(`已複製 40K11E 軍表代碼（${code.length} 字元）！`, 'success');
                 }}
-                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+                className="px-2.5 py-1.5 rounded-xl border border-[var(--accent-cyan)]/50 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 inline-flex items-center gap-1 cursor-pointer font-bold"
               >
-                <Share2 className="w-3.5 h-3.5" /> 複製分享碼
+                <Share2 className="w-3.5 h-3.5" /> 複製軍表代碼
               </button>
               <button
                 type="button"
@@ -470,14 +559,33 @@ export const BuilderPage: React.FC = () => {
                 <input type="file" accept=".ros,.rosz,.zip" onChange={handleRoszImport} className="hidden" />
               </label>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <input
                 type="text"
                 value={shareInput}
                 onChange={(e) => setShareInput(e.target.value)}
-                placeholder="貼上軍表分享碼還原軍表..."
-                className="tac-input px-3 py-1.5 text-xs flex-1 font-mono-hud"
+                placeholder="貼上 40K11E:... 或 TAU11E:... 軍表代碼..."
+                aria-label="貼上軍表代碼"
+                className="tac-input px-3 py-1.5 text-xs flex-1 min-w-[200px] font-mono-hud"
               />
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const decoded = decodeRosterShareCode(shareInput);
+                    setOpponentRoster(decoded);
+                    setShareInput('');
+                    setIoOpen(false);
+                    const cfg = getFactionConfig(decoded.factionId);
+                    notify(`已匯入對手軍表：${cfg.nameZh}「${decoded.name}」，可點擊「開始對戰精靈」開戰！`, 'success');
+                  } catch (err) {
+                    notify(err instanceof Error ? err.message : '軍表代碼無效', 'error');
+                  }
+                }}
+                className="px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+              >
+                匯入為對手軍表
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -486,14 +594,14 @@ export const BuilderPage: React.FC = () => {
                     setRoster(decoded);
                     setShareInput('');
                     setIoOpen(false);
-                    notify(`已還原軍表：${decoded.name}`, 'success');
+                    notify(`已還原至我方軍表：${decoded.name}`, 'success');
                   } catch (err) {
-                    notify(err instanceof Error ? err.message : '分享碼無效', 'error');
+                    notify(err instanceof Error ? err.message : '軍表代碼無效', 'error');
                   }
                 }}
                 className="px-3.5 py-1.5 rounded-xl bg-[var(--accent-cyan)] text-black text-xs font-black cursor-pointer"
               >
-                還原
+                還原至我方
               </button>
             </div>
           </div>

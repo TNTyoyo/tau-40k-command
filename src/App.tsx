@@ -178,14 +178,14 @@ export function App() {
               <div className="min-w-0 hidden xs:block sm:block">
                 <div className="flex items-center gap-1.5">
                   <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
-                    40K COMMAND
+                    40K對戰助手
                   </span>
                   <span className="px-1.5 py-0.5 rounded-md bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-mono-hud text-[10px] font-bold shrink-0">
                     11E
                   </span>
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] truncate leading-none mt-0.5 hidden md:block">
-                  第 11 版戰術助手 · 非官方
+                  第 11 版建軍與對戰助手 · 非官方
                 </div>
               </div>
             </button>

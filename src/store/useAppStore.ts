@@ -2,11 +2,17 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import {
   advanceBattlePhase,
+  applyOpponentUnitWoundDelta,
   applyWoundDelta,
+  attachOpponentRosterToBattle,
   calculateScoreTotals,
   createBattleFromRoster,
+  createDualPlayerBattle,
+  switchBattleViewingPlayer,
   switchToMyTurn as switchBattleToMyTurn,
   switchToOpponentTurn as switchBattleToOpponentTurn,
+  syncTopLevelToPlayerSlots,
+  type CreateDualPlayerBattleInput,
 } from '../core/battle-engine.ts';
 import { createDefaultRosterUnit } from '../core/builder-engine.ts';
 import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
@@ -17,6 +23,7 @@ import type {
   ArmyRoster,
   BattleSizeId,
   DroneType,
+  ForceDispositionId,
   LiveUnitState,
   MatchReportRecord,
   PhaseId,
@@ -59,6 +66,7 @@ interface AppStoreState {
   noviceMode: boolean;
   completedTutorialIds: string[];
   roster: ArmyRoster;
+  opponentRoster: ArmyRoster | null;
   battle: ActiveBattleState | null;
   battleUndoStack: ActiveBattleState[];
   touchLocked: boolean;
@@ -92,6 +100,8 @@ interface AppStoreState {
 
   // Roster actions
   setRoster: (roster: ArmyRoster) => void;
+  setOpponentRoster: (roster: ArmyRoster | null) => void;
+  setRosterDisposition: (disposition: ForceDispositionId | undefined) => void;
   loadDefaultFactionRoster: () => void;
   loadStarter1000Roster: () => boolean;
   loadValidationDemoRoster: () => boolean;
@@ -108,6 +118,11 @@ interface AppStoreState {
   // Battle & Setup actions
   startNewBattleWizard: () => void;
   startQuickBattle: () => void;
+  startDualPlayerBattle: (input: CreateDualPlayerBattleInput) => void;
+  switchViewingPlayer: (target: 'A' | 'B') => void;
+  setDualViewMode: (mode: 'own-phone' | 'single-phone') => void;
+  adjustOpponentUnitWounds: (instanceId: string, delta: number) => void;
+  attachOpponentRosterMidBattle: (oppRoster: ArmyRoster) => void;
   resetCurrentBattle: (mode: 'empty' | 'wizard' | 'quick') => void;
   updateBattleWithUndo: (updater: (b: ActiveBattleState) => ActiveBattleState) => void;
   undoBattleStep: () => void;
@@ -181,6 +196,7 @@ export const useAppStore = create<AppStoreState>()(
       noviceMode: true,
       completedTutorialIds: [],
       roster: INITIAL_FACTION.defaultRoster,
+      opponentRoster: null,
       battle: null,
       battleUndoStack: [],
       touchLocked: false,
@@ -215,10 +231,11 @@ export const useAppStore = create<AppStoreState>()(
 
       setActiveFactionId: (factionId) => {
         const cur = get();
+        const curBattleHost = cur.battle?.hostFactionId ?? cur.battle?.factionId;
         if (
           cur.activeFactionId === factionId &&
           cur.roster.factionId === factionId &&
-          (!cur.battle || cur.battle.factionId === factionId)
+          (!cur.battle || curBattleHost === factionId)
         ) {
           return;
         }
@@ -229,18 +246,19 @@ export const useAppStore = create<AppStoreState>()(
         };
         const savedBattles: Record<string, ActiveBattleState | null> = {
           ...cur.battlesByFaction,
-          ...(cur.battle ? { [cur.battle.factionId]: cur.battle } : { [cur.activeFactionId]: null }),
+          ...(cur.battle ? { [curBattleHost ?? cur.activeFactionId]: cur.battle } : { [cur.activeFactionId]: null }),
         };
         const savedUndoStacks: Record<string, ActiveBattleState[]> = {
           ...cur.battleUndoStackByFaction,
-          [cur.battle?.factionId ?? cur.activeFactionId]: cur.battleUndoStack,
+          [curBattleHost ?? cur.activeFactionId]: cur.battleUndoStack,
         };
 
         const nextRoster =
           savedRosters[targetConfig.id] ?? structuredClone(targetConfig.defaultRoster);
         const candidateBattle = savedBattles[targetConfig.id] ?? null;
+        const candidateHost = candidateBattle?.hostFactionId ?? candidateBattle?.factionId;
         const nextBattle =
-          candidateBattle && candidateBattle.factionId === targetConfig.id ? candidateBattle : null;
+          candidateBattle && candidateHost === targetConfig.id ? candidateBattle : null;
         const nextUndoStack = savedUndoStacks[targetConfig.id] ?? [];
 
         set({
@@ -457,31 +475,83 @@ export const useAppStore = create<AppStoreState>()(
           roster: { ...s.roster, units: [], updatedAt: new Date().toISOString() },
         })),
 
+      setOpponentRoster: (opponentRoster) => set({ opponentRoster }),
+      setRosterDisposition: (selectedDisposition) =>
+        set((s) => {
+          const updated: ArmyRoster = {
+            ...s.roster,
+            selectedDisposition,
+            updatedAt: new Date().toISOString(),
+          };
+          return {
+            roster: updated,
+            rostersByFaction: {
+              ...s.rostersByFaction,
+              [updated.factionId]: updated,
+            },
+          };
+        }),
+
       startNewBattleWizard: () => {
         const { roster } = get();
         const faction = getFactionById(roster.factionId);
         const fresh = createBattleFromRoster(roster, faction);
+        fresh.hostFactionId = roster.factionId;
         set((s) => ({
           battle: fresh,
-          battlesByFaction: { ...s.battlesByFaction, [fresh.factionId]: fresh },
+          battlesByFaction: { ...s.battlesByFaction, [roster.factionId]: fresh },
           battleUndoStack: [],
-          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [fresh.factionId]: [] },
+          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [roster.factionId]: [] },
           activeTab: 'battle',
         }));
       },
 
       startQuickBattle: () => {
-        const { roster } = get();
+        const { roster, opponentRoster } = get();
         const faction = getFactionById(roster.factionId);
-        const fresh = createBattleFromRoster(roster, faction);
+        let fresh = createBattleFromRoster(roster, faction);
+        fresh.hostFactionId = roster.factionId;
         fresh.setupCompleted = true;
+        if (opponentRoster) {
+          fresh = attachOpponentRosterToBattle(fresh, opponentRoster, roster);
+        }
         set((s) => ({
           battle: fresh,
-          battlesByFaction: { ...s.battlesByFaction, [fresh.factionId]: fresh },
+          battlesByFaction: { ...s.battlesByFaction, [roster.factionId]: fresh },
           battleUndoStack: [],
-          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [fresh.factionId]: [] },
+          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [roster.factionId]: [] },
           activeTab: 'battle',
         }));
+      },
+
+      startDualPlayerBattle: (input) => {
+        const fresh = createDualPlayerBattle(input);
+        const hostKey = fresh.hostFactionId ?? fresh.factionId;
+        set((s) => ({
+          battle: fresh,
+          battlesByFaction: { ...s.battlesByFaction, [hostKey]: fresh },
+          battleUndoStack: [],
+          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [hostKey]: [] },
+          activeTab: 'battle',
+        }));
+      },
+
+      switchViewingPlayer: (target) =>
+        get().updateBattleWithUndo((b) => switchBattleViewingPlayer(b, target)),
+
+      setDualViewMode: (mode) =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          dualViewMode: mode,
+        })),
+
+      adjustOpponentUnitWounds: (instanceId, delta) =>
+        get().updateBattleWithUndo((b) => applyOpponentUnitWoundDelta(b, instanceId, delta)),
+
+      attachOpponentRosterMidBattle: (oppRoster) => {
+        const { roster } = get();
+        set({ opponentRoster: oppRoster });
+        get().updateBattleWithUndo((b) => attachOpponentRosterToBattle(b, oppRoster, roster));
       },
 
       resetCurrentBattle: (mode) => {
@@ -498,13 +568,14 @@ export const useAppStore = create<AppStoreState>()(
         }
         const faction = getFactionById(cur.roster.factionId);
         const fresh = createBattleFromRoster(cur.roster, faction);
+        fresh.hostFactionId = cur.roster.factionId;
         fresh.setupCompleted = mode === 'quick';
         fresh.isSample = false;
         set((s) => ({
           battle: fresh,
-          battlesByFaction: { ...s.battlesByFaction, [fresh.factionId]: fresh },
+          battlesByFaction: { ...s.battlesByFaction, [cur.roster.factionId]: fresh },
           battleUndoStack: [],
-          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [fresh.factionId]: [] },
+          battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [cur.roster.factionId]: [] },
           activeTab: mode === 'wizard' ? 'battle' : s.activeTab,
         }));
       },
@@ -513,15 +584,16 @@ export const useAppStore = create<AppStoreState>()(
         set((s) => {
           if (!s.battle) return s;
           const prevSnapshot = structuredClone(s.battle);
-          const nextBattle = updater(s.battle);
+          const nextBattle = syncTopLevelToPlayerSlots(updater(s.battle));
+          const hostKey = nextBattle.hostFactionId ?? nextBattle.factionId;
           const nextStack = [prevSnapshot, ...s.battleUndoStack].slice(0, 10);
           return {
             battle: nextBattle,
-            battlesByFaction: { ...s.battlesByFaction, [nextBattle.factionId]: nextBattle },
+            battlesByFaction: { ...s.battlesByFaction, [hostKey]: nextBattle },
             battleUndoStack: nextStack,
             battleUndoStackByFaction: {
               ...s.battleUndoStackByFaction,
-              [nextBattle.factionId]: nextStack,
+              [hostKey]: nextStack,
             },
           };
         }),
@@ -530,13 +602,14 @@ export const useAppStore = create<AppStoreState>()(
         set((s) => {
           if (s.battleUndoStack.length === 0) return s;
           const [latest, ...rest] = s.battleUndoStack;
+          const hostKey = latest.hostFactionId ?? latest.factionId;
           return {
             battle: latest,
-            battlesByFaction: { ...s.battlesByFaction, [latest.factionId]: latest },
+            battlesByFaction: { ...s.battlesByFaction, [hostKey]: latest },
             battleUndoStack: rest,
             battleUndoStackByFaction: {
               ...s.battleUndoStackByFaction,
-              [latest.factionId]: rest,
+              [hostKey]: rest,
             },
           };
         }),
@@ -1174,6 +1247,7 @@ export const useAppStore = create<AppStoreState>()(
         noviceMode: state.noviceMode,
         completedTutorialIds: state.completedTutorialIds,
         roster: state.roster,
+        opponentRoster: state.opponentRoster,
         battle: state.battle,
         matchHistory: state.matchHistory,
       }),
@@ -1233,13 +1307,17 @@ export const useAppStore = create<AppStoreState>()(
         for (const [fid, b] of Object.entries(persisted.battlesByFaction ?? {})) {
           battlesByFaction[fid] = healStaleBattle(b);
         }
-        if (persisted.battle && !battlesByFaction[persisted.battle.factionId]) {
-          battlesByFaction[persisted.battle.factionId] = healStaleBattle(persisted.battle);
+        if (persisted.battle) {
+          const pHost = persisted.battle.hostFactionId ?? persisted.battle.factionId;
+          if (!battlesByFaction[pHost]) {
+            battlesByFaction[pHost] = healStaleBattle(persisted.battle);
+          }
         }
         const rawActiveBattle =
           battlesByFaction[activeFactionId] ?? healStaleBattle(persisted.battle) ?? null;
+        const rawHost = rawActiveBattle?.hostFactionId ?? rawActiveBattle?.factionId;
         const activeBattle =
-          rawActiveBattle && rawActiveBattle.factionId === activeFactionId ? rawActiveBattle : null;
+          rawActiveBattle && rawHost === activeFactionId ? rawActiveBattle : null;
 
         return {
           ...currentState,
@@ -1247,6 +1325,7 @@ export const useAppStore = create<AppStoreState>()(
           activeFactionId,
           rostersByFaction: healedRostersByFaction,
           roster: healedActiveRoster,
+          opponentRoster: persisted.opponentRoster ?? null,
           battlesByFaction,
           battle: activeBattle,
         };

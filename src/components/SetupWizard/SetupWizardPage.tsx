@@ -1,516 +1,1384 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  CheckSquare,
-  ChevronDown,
-  ChevronUp,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
   Compass,
-  Play,
-  Rocket,
+  Dices,
+  Flame,
+  Gem,
+  Map as MapIcon,
   Shield,
-  Square,
+  Shuffle,
+  Sparkles,
+  Swords,
   Truck,
+  Upload,
   Users,
   Zap,
 } from 'lucide-react';
-import { calculateReservesStatus } from '../../core/battle-engine.ts';
-import { canUnitDeepStrike, getBattleSizeRules } from '../../core/builder-engine.ts';
-import { getFactionConfig } from '../../core/faction-registry.ts';
 import {
-  ALL_OPPONENT_OPTIONS,
-  CUSTOM_OPPONENT_VALUE,
-  OPPONENT_FACTION_GROUPS,
-} from '../../data/battle-presets.ts';
+  buildLiveUnitsFromRoster,
+  calculateReservesStatus,
+} from '../../core/battle-engine.ts';
+import { CORE_RULES, evaluateRoster } from '../../core/builder-engine.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
+import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
+import {
+  BATTLEFIELD_LAYOUTS_11E,
+  FORCE_DISPOSITIONS,
+  FORCE_DISPOSITION_MAP,
+  getPrimaryMissionForPairing,
+  getUnlockedDispositionsForRoster,
+  MIRROR_PRIMARY_MISSION_IDS,
+  PRIMARY_MISSION_BY_ID,
+  TWIST_CARDS_11E,
+} from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
-import type { LiveUnitState } from '../../types/schema.ts';
+import type {
+  ArmyRoster,
+  BattleLayoutId,
+  ForceDispositionId,
+  LiveUnitState,
+} from '../../types/schema.ts';
+import { BattlefieldLayoutSvg } from './BattlefieldLayoutSvg.tsx';
+
+const READY_FACTION_IDS = ['tau', 'adeptus-custodes', 'orks'] as const;
+
+const STEP_LABELS = [
+  { num: 1, short: '軍表與方針', title: '步驟 1｜雙方軍表與部隊方針 (Force Disposition)' },
+  { num: 2, short: '任務與地圖', title: '步驟 2｜方針配對 → 主要任務與地圖配置 (Layout A/B/C)' },
+  { num: 3, short: '攻守與次要', title: '步驟 3｜攻守方與次要任務模式' },
+  { num: 4, short: '編組與部署', title: '步驟 4｜宣告戰鬥編組與輪流部署' },
+  { num: 5, short: '先手與開戰', title: '步驟 5｜決定先後手與開局前技能 → 正式開戰' },
+] as const;
+
+function DispositionIcon({
+  iconKey,
+  className = 'w-3.5 h-3.5',
+}: {
+  iconKey: 'shield' | 'flame' | 'shuffle' | 'compass' | 'gem';
+  className?: string;
+}) {
+  if (iconKey === 'flame') return <Flame className={className} />;
+  if (iconKey === 'shuffle') return <Shuffle className={className} />;
+  if (iconKey === 'compass') return <Compass className={className} />;
+  if (iconKey === 'gem') return <Gem className={className} />;
+  return <Shield className={className} />;
+}
+
+function rollOffPair(): { a: number; b: number; winner: 'A' | 'B' } {
+  let a = 1;
+  let b = 1;
+  for (let i = 0; i < 20; i++) {
+    a = Math.floor(Math.random() * 6) + 1;
+    b = Math.floor(Math.random() * 6) + 1;
+    if (a !== b) break;
+  }
+  if (a === b) a = a === 6 ? 5 : a + 1;
+  return { a, b, winner: a > b ? 'A' : 'B' };
+}
+
+function collectPreBattleUnits(roster: ArmyRoster | null): {
+  nameZh: string;
+  tags: string[];
+}[] {
+  if (!roster) return [];
+  const cfg = getFactionConfig(roster.factionId);
+  const unitMap = new Map(cfg.baseline.units.map((u) => [u.id, u]));
+  const enhMap = new Map(
+    cfg.baseline.detachments.flatMap((d) => d.enhancements.map((e) => [e.id, e] as const))
+  );
+  const out: { nameZh: string; tags: string[] }[] = [];
+
+  for (const ru of roster.units) {
+    const ds = unitMap.get(ru.unitId);
+    if (!ds) continue;
+    const tags: string[] = [];
+    for (const ab of ds.abilities) {
+      const en = (ab.nameEn + ' ' + ab.textEn).toLowerCase();
+      if (en.includes('scout') && !tags.includes('Scouts（先遣移動）')) {
+        tags.push('Scouts（先遣移動）');
+      }
+      if (en.includes('infiltrat') && !tags.includes('Infiltrators（滲透部署）')) {
+        tags.push('Infiltrators（滲透部署）');
+      }
+      if (en.includes('redeploy') && !tags.includes('Redeploy（重部署）')) {
+        tags.push('Redeploy（重部署）');
+      }
+    }
+    if (ds.preGameTags?.includes('Scouts') && !tags.includes('Scouts（先遣移動）')) {
+      tags.push('Scouts（先遣移動）');
+    }
+    if (ds.preGameTags?.includes('Infiltrators') && !tags.includes('Infiltrators（滲透部署）')) {
+      tags.push('Infiltrators（滲透部署）');
+    }
+    if (ru.enhancementId) {
+      const enh = enhMap.get(ru.enhancementId);
+      if (enh?.triggersRedeploy && !tags.includes('強化重部署')) {
+        tags.push(`強化：${enh.nameZh ?? enh.nameEn}`);
+      }
+      if (enh && /scout|pre-battle/i.test(enh.textEn)) {
+        tags.push(`開局前：${enh.nameZh ?? enh.nameEn}`);
+      }
+    }
+    if (tags.length > 0) {
+      out.push({ nameZh: ds.nameZh ?? ds.nameEn, tags });
+    }
+  }
+  return out;
+}
 
 export const SetupWizardPage: React.FC = () => {
-  const { battle, roster, updateBattleWithUndo, completeSetupWizard, setActiveTab } = useAppStore();
-  const [showOtherReserves, setShowOtherReserves] = useState(false);
+  const {
+    roster,
+    opponentRoster,
+    setOpponentRoster,
+    setRosterDisposition,
+    noviceMode,
+    startDualPlayerBattle,
+    startQuickBattle,
+    showToast,
+  } = useAppStore();
 
-  const factionConfig = useMemo(
-    () => getFactionConfig(battle?.factionId ?? roster.factionId),
-    [battle?.factionId, roster.factionId]
+  const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
+
+  // Player A data
+  const cfgA = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
+  const summaryA = useMemo(() => evaluateRoster(roster, cfgA.baseline), [roster, cfgA]);
+  const unlockedA = useMemo(
+    () => getUnlockedDispositionsForRoster(roster, cfgA.baseline),
+    [roster, cfgA]
   );
-  const faction = factionConfig.baseline;
-
-  const isPresetOpponent = useMemo(() => {
-    if (!battle) return true;
-    return ALL_OPPONENT_OPTIONS.some((opt) => opt.value === battle.opponentFaction);
-  }, [battle]);
-
-  const [customMode, setCustomMode] = useState(!isPresetOpponent);
-
-  if (!battle) {
-    return (
-      <div className="tac-card p-8 text-center space-y-3">
-        <div className="text-base font-bold">尚未載入對戰軍表</div>
-        <button
-          type="button"
-          onClick={() => setActiveTab('builder')}
-          className="px-4 py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm cursor-pointer"
-        >
-          返回軍表建構器
-        </button>
-      </div>
-    );
-  }
-
-  const unitMap = new Map(faction.units.map((u) => [u.id, u]));
-  const rosterUnitMap = new Map(roster.units.map((ru) => [ru.instanceId, ru]));
-  const enhMap = new Map(factionConfig.enhancements.map((e) => [e.id, e]));
-  const sizeRules = getBattleSizeRules(roster.battleSize);
-  const reserves = calculateReservesStatus(battle.liveUnits, sizeRules.pointsLimit);
-
-  // Only show Leader attachments that actually have valid targets in this roster
-  const leadersWithTargets = battle.liveUnits
-    .map((ldr) => {
-      const ds = unitMap.get(ldr.unitId);
-      const validTargets = battle.liveUnits.filter(
-        (u) => ds?.leaderTargets?.includes(u.unitId) && u.instanceId !== ldr.instanceId
-      );
-      return { ldr, validTargets };
-    })
-    .filter((item) => item.validTargets.length > 0);
-
-  const transports = battle.liveUnits.filter((u) => Boolean(unitMap.get(u.unitId)?.transportCapacity));
-  const infantryEmbarkable = battle.liveUnits.filter((u) => {
-    const ds = unitMap.get(u.unitId);
-    return ds?.keywords.includes('INFANTRY') && !ds.keywords.includes('BATTLESUIT');
+  const [dispA, setDispA] = useState<ForceDispositionId>(() => {
+    if (roster.selectedDisposition && (unlockedA.length === 0 || unlockedA.includes(roster.selectedDisposition))) {
+      return roster.selectedDisposition;
+    }
+    return unlockedA[0] ?? 'take-and-hold';
   });
 
-  const deepStrikeUnits = battle.liveUnits.filter((lu) => canUnitDeepStrike(unitMap.get(lu.unitId)));
-  const nonDeepStrikeUnits = battle.liveUnits.filter((lu) => !canUnitDeepStrike(unitMap.get(lu.unitId)));
-  const hasAnyReservesAssigned = battle.liveUnits.some(
-    (u) => u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
+  // Player B data (can be imported code, quick template, or manual opponent name)
+  const [oppCodeInput, setOppCodeInput] = useState('');
+  const [oppCodeError, setOppCodeError] = useState<string | null>(null);
+  const [oppManualName, setOppManualName] = useState('對手陣營');
+
+  const cfgB = useMemo(
+    () => (opponentRoster ? getFactionConfig(opponentRoster.factionId) : null),
+    [opponentRoster]
+  );
+  const summaryB = useMemo(
+    () => (opponentRoster && cfgB ? evaluateRoster(opponentRoster, cfgB.baseline) : null),
+    [opponentRoster, cfgB]
+  );
+  const unlockedB = useMemo(
+    () => (opponentRoster && cfgB ? getUnlockedDispositionsForRoster(opponentRoster, cfgB.baseline) : []),
+    [opponentRoster, cfgB]
   );
 
-  // Detect 11th Edition Hidden / Detection Range relevant units generically
-  const hiddenRelevantUnits = battle.liveUnits.filter((lu) => {
-    const ds = unitMap.get(lu.unitId);
-    if (!ds) return false;
-    return (
-      ds.keywords.includes('STEALTH') ||
-      ds.keywords.includes('LONE OPERATIVE') ||
-      Boolean(ds.preGameTags?.includes('Infiltrators')) ||
-      Boolean(ds.preGameTags?.includes('Scouts'))
-    );
+  const [dispB, setDispB] = useState<ForceDispositionId>(() => {
+    if (opponentRoster?.selectedDisposition) return opponentRoster.selectedDisposition;
+    return unlockedB[0] ?? 'purge-the-foe';
   });
-  const hiddenSetupExtraNote = factionConfig.phaseCoach?.getHiddenSetupNoteZh?.(
-    battle.selectedDetachmentIds
+
+  // Step 2: Layout & optional Twist
+  const [layout, setLayout] = useState<BattleLayoutId>('A');
+  const [twistEnabled, setTwistEnabled] = useState<boolean>(false);
+  const [twistId, setTwistId] = useState<string>(TWIST_CARDS_11E[0].id);
+  const [mirroredMissionId, setMirroredMissionId] = useState<string>(MIRROR_PRIMARY_MISSION_IDS[0]);
+
+  // Step 3: Attacker/Defender & Secondary modes
+  const [attacker, setAttacker] = useState<'A' | 'B'>('A');
+  const [rollAttacker, setRollAttacker] = useState<{ a: number; b: number; winner: 'A' | 'B' } | null>(null);
+  const [secondaryModeA, setSecondaryModeA] = useState<'tactical' | 'fixed'>('tactical');
+  const [secondaryModeB, setSecondaryModeB] = useState<'tactical' | 'fixed'>('tactical');
+
+  // Step 4: Battle Formations (Reserves, Transports, Leader Attachments)
+  const [formationTab, setFormationTab] = useState<'A' | 'B'>('A');
+  const [liveUnitsA, setLiveUnitsA] = useState<LiveUnitState[]>(() =>
+    buildLiveUnitsFromRoster(roster, cfgA.baseline)
   );
+  const [liveUnitsB, setLiveUnitsB] = useState<LiveUnitState[]>(() =>
+    opponentRoster && cfgB ? buildLiveUnitsFromRoster(opponentRoster, cfgB.baseline) : []
+  );
+  const [deploymentChecked, setDeploymentChecked] = useState(false);
+  const [redeployChecked, setRedeployChecked] = useState(false);
 
-  // Extract Pre-Game checklist items (Infiltrators, Scouts, Redeploy enhancements)
-  const preGameItems: { id: string; label: string; tag: string }[] = [];
-  for (const lu of battle.liveUnits) {
-    const ds = unitMap.get(lu.unitId);
-    const ru = rosterUnitMap.get(lu.instanceId);
-    const enh = ru?.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
-    if (ds?.preGameTags?.includes('Infiltrators')) {
-      preGameItems.push({
-        id: `infil-${lu.instanceId}`,
-        label: `${lu.nameZh}：開局滲透部署（距敵軍與敵方部署區 > 9"）`,
-        tag: '滲透',
-      });
+  // Step 5: First Turn & Pre-battle
+  const [firstTurn, setFirstTurn] = useState<'A' | 'B'>('A');
+  const [rollFirstTurn, setRollFirstTurn] = useState<{ a: number; b: number; winner: 'A' | 'B' } | null>(null);
+  const [scoutsChecked, setScoutsChecked] = useState(false);
+  const [dualViewMode, setDualViewMode] = useState<'own-phone' | 'single-phone'>('own-phone');
+
+  // Effective dispositions (ensure valid if roster/detachments changed)
+  const effectiveDispA: ForceDispositionId =
+    unlockedA.length > 0 && !unlockedA.includes(dispA) ? unlockedA[0] : dispA;
+  const effectiveDispB: ForceDispositionId =
+    unlockedB.length > 0 && !unlockedB.includes(dispB) ? unlockedB[0] : dispB;
+
+  const rawMissionA = getPrimaryMissionForPairing(effectiveDispA, effectiveDispB);
+  const rawMissionB = getPrimaryMissionForPairing(effectiveDispB, effectiveDispA);
+  const activeTwist = twistEnabled
+    ? TWIST_CARDS_11E.find((t) => t.id === twistId) ?? TWIST_CARDS_11E[0]
+    : null;
+
+  const effectiveMissionA =
+    activeTwist?.specialEffect === 'mirror-primary'
+      ? PRIMARY_MISSION_BY_ID[mirroredMissionId] ?? rawMissionA
+      : activeTwist?.specialEffect === 'swap-primaries'
+        ? rawMissionB
+        : rawMissionA;
+
+  const effectiveMissionB =
+    activeTwist?.specialEffect === 'mirror-primary'
+      ? PRIMARY_MISSION_BY_ID[mirroredMissionId] ?? rawMissionB
+      : activeTwist?.specialEffect === 'swap-primaries'
+        ? rawMissionA
+        : rawMissionB;
+
+  const defender: 'A' | 'B' = attacker === 'A' ? 'B' : 'A';
+  const labelA = `玩家 A（${cfgA.nameZh}）`;
+  const labelB = opponentRoster && cfgB ? `玩家 B（${cfgB.nameZh}）` : `玩家 B（${oppManualName || '對手'}）`;
+
+  const applyOpponentRoster = (next: ArmyRoster) => {
+    const nextCfg = getFactionConfig(next.factionId);
+    setOpponentRoster(next);
+    setLiveUnitsB(buildLiveUnitsFromRoster(next, nextCfg.baseline));
+    const nextUnlocked = getUnlockedDispositionsForRoster(next, nextCfg.baseline);
+    if (next.selectedDisposition && (nextUnlocked.length === 0 || nextUnlocked.includes(next.selectedDisposition))) {
+      setDispB(next.selectedDisposition);
+    } else if (nextUnlocked.length > 0) {
+      setDispB(nextUnlocked[0]);
     }
-    if (ds?.preGameTags?.includes('Scouts')) {
-      preGameItems.push({
-        id: `scout-${lu.instanceId}`,
-        label: `${lu.nameZh}：第 1 回合開始前執行斥候移動`,
-        tag: '斥候',
-      });
-    }
-    if (enh?.triggersRedeploy) {
-      preGameItems.push({
-        id: `redeploy-${lu.instanceId}`,
-        label: `${lu.nameZh}（${enh.nameZh ?? enh.nameEn}）：雙方部署後執行重部署`,
-        tag: '重部署',
-      });
-    }
-  }
-
-  const hasStep2Options =
-    leadersWithTargets.length > 0 ||
-    (transports.length > 0 && infantryEmbarkable.length > 0) ||
-    deepStrikeUnits.length > 0;
-
-  const hasStep3Options = preGameItems.length > 0 || hiddenRelevantUnits.length > 0;
-
-  const togglePreGame = (id: string) => {
-    updateBattleWithUndo((b) => {
-      const has = b.preGameCheckedIds.includes(id);
-      return {
-        ...b,
-        preGameCheckedIds: has
-          ? b.preGameCheckedIds.filter((x) => x !== id)
-          : [...b.preGameCheckedIds, id],
-      };
-    });
   };
 
-  const selectValue =
-    customMode || !isPresetOpponent ? CUSTOM_OPPONENT_VALUE : battle.opponentFaction;
+  const handleImportOpponentCode = () => {
+    setOppCodeError(null);
+    try {
+      const parsed = decodeRosterShareCode(oppCodeInput);
+      applyOpponentRoster(parsed);
+      setOppCodeInput('');
+      const parsedCfg = getFactionConfig(parsed.factionId);
+      showToast(`已匯入對手軍表：${parsedCfg.nameZh}「${parsed.name}」（${parsed.units.length} 隊）`, 'success');
+    } catch (err) {
+      setOppCodeError(err instanceof Error ? err.message : '軍表代碼無效');
+    }
+  };
 
-  const renderReserveCard = (lu: LiveUnitState, canDeepStrike: boolean) => (
-    <div key={lu.instanceId} className="tac-inset p-2.5 space-y-1.5 text-xs">
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-bold truncate">{lu.nameZh}</span>
-        <span className="font-mono-hud text-[var(--accent-emerald)] shrink-0">{lu.points}pts</span>
-      </div>
-      <div className={`grid gap-1 ${canDeepStrike ? 'grid-cols-3' : 'grid-cols-2'}`}>
-        {(
-          (canDeepStrike
-            ? [
-                ['board', '戰場部署'],
-                ['strategic-reserves', '戰略預備'],
-                ['deep-strike', '深打'],
-              ]
-            : [
-                ['board', '戰場部署'],
-                ['strategic-reserves', '戰略預備'],
-              ]) as [LiveUnitState['deploymentStatus'], string][]
-        ).map(([status, lbl]) => (
-          <button
-            key={status}
-            type="button"
-            onClick={() =>
-              updateBattleWithUndo((b) => ({
-                ...b,
-                liveUnits: b.liveUnits.map((u) =>
-                  u.instanceId === lu.instanceId ? { ...u, deploymentStatus: status } : u
-                ),
-              }))
-            }
-            className={`min-h-[36px] py-1 rounded-lg border text-xs font-bold cursor-pointer transition ${
-              lu.deploymentStatus === status
-                ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                : 'border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-            }`}
-          >
-            {lbl}
-          </button>
-        ))}
-      </div>
-    </div>
+  const handleLoadQuickTemplateB = (factionId: string, size: '1000' | '2000') => {
+    const cfg = getFactionConfig(factionId);
+    const tpl = size === '1000' && cfg.starter1000Roster ? cfg.starter1000Roster : cfg.defaultRoster;
+    const cloned = structuredClone(tpl);
+    applyOpponentRoster(cloned);
+    showToast(`已為玩家 B 載入 ${cfg.nameZh} ${size} 分範本軍表`, 'success');
+  };
+
+  const handleRollLayout = () => {
+    const layouts: BattleLayoutId[] = ['A', 'B', 'C'];
+    const picked = layouts[Math.floor(Math.random() * layouts.length)];
+    setLayout(picked);
+    showToast(`已隨機抽出戰場配置：Layout ${picked}`, 'info');
+  };
+
+  const handleRollTwist = () => {
+    const picked = TWIST_CARDS_11E[Math.floor(Math.random() * TWIST_CARDS_11E.length)];
+    setTwistEnabled(true);
+    setTwistId(picked.id);
+    showToast(`抽出戰局異變：${picked.nameZh} (${picked.nameEn})`, 'info');
+  };
+
+  const handleRollAttacker = () => {
+    const res = rollOffPair();
+    setRollAttacker(res);
+    setAttacker(res.winner);
+    showToast(
+      `攻守方擲骰：玩家 A 擲出 ${res.a}、玩家 B 擲出 ${res.b} → ${res.winner === 'A' ? '玩家 A' : '玩家 B'} 勝出，可挑選進攻方或防守方`,
+      'info'
+    );
+  };
+
+  const handleRollFirstTurn = () => {
+    const res = rollOffPair();
+    setRollFirstTurn(res);
+    setFirstTurn(res.winner);
+    showToast(
+      `先手擲骰：玩家 A 擲出 ${res.a}、玩家 B 擲出 ${res.b} → ${res.winner === 'A' ? '玩家 A' : '玩家 B'} 必須擔任先手！`,
+      'success'
+    );
+  };
+
+  const updateFormationUnit = (
+    side: 'A' | 'B',
+    instanceId: string,
+    patch: Partial<LiveUnitState>
+  ) => {
+    const setter = side === 'A' ? setLiveUnitsA : setLiveUnitsB;
+    setter((prev) => prev.map((u) => (u.instanceId === instanceId ? { ...u, ...patch } : u)));
+  };
+
+  const preBattleA = useMemo(() => collectPreBattleUnits(roster), [roster]);
+  const preBattleB = useMemo(() => collectPreBattleUnits(opponentRoster), [opponentRoster]);
+
+  const handleLaunchBattle = () => {
+    setRosterDisposition(effectiveDispA);
+    startDualPlayerBattle({
+      rosterA: { ...roster, selectedDisposition: effectiveDispA },
+      rosterB: opponentRoster ? { ...opponentRoster, selectedDisposition: effectiveDispB } : null,
+      opponentNameFallback: oppManualName.trim() || '對手陣營',
+      missionSetup: {
+        missionDeck: 'chapter-approved-2026-27',
+        dispositionA: effectiveDispA,
+        dispositionB: effectiveDispB,
+        primaryMissionIdA: rawMissionA.id,
+        primaryMissionIdB: rawMissionB.id,
+        layout,
+        twistEnabled,
+        ...(twistEnabled ? { twistId } : {}),
+        ...(twistEnabled && activeTwist?.specialEffect === 'mirror-primary'
+          ? { mirroredMissionId }
+          : {}),
+        attacker,
+        defender,
+        firstTurn,
+        rollAttackerA: rollAttacker?.a,
+        rollAttackerB: rollAttacker?.b,
+        rollFirstTurnA: rollFirstTurn?.a,
+        rollFirstTurnB: rollFirstTurn?.b,
+        deploymentChecked,
+        redeployChecked,
+        scoutsChecked,
+      },
+      secondaryModeA,
+      secondaryModeB,
+      liveUnitsA,
+      liveUnitsB: opponentRoster ? liveUnitsB : undefined,
+      dualViewMode: opponentRoster ? dualViewMode : 'own-phone',
+    });
+    showToast('⚔️ 正式進入第 1 回合！上方可隨時查閱本場任務、地圖與對手部隊活卡', 'success');
+  };
+
+  // Reserves calculations for Step 4
+  const pointsLimitA = CORE_RULES.battleSizes[roster.battleSize].pointsLimit;
+  const reservesA = calculateReservesStatus(liveUnitsA, pointsLimitA);
+  const pointsLimitB = opponentRoster
+    ? CORE_RULES.battleSizes[opponentRoster.battleSize].pointsLimit
+    : pointsLimitA;
+  const reservesB = calculateReservesStatus(liveUnitsB, pointsLimitB);
+
+  const activeFormUnits = formationTab === 'A' ? liveUnitsA : liveUnitsB;
+  const activeFormFaction = formationTab === 'A' ? cfgA.baseline : cfgB?.baseline;
+  const activeFormReserves = formationTab === 'A' ? reservesA : reservesB;
+  const activeFormUnitMap = useMemo(
+    () => new Map((activeFormFaction?.units ?? []).map((u) => [u.id, u])),
+    [activeFormFaction]
+  );
+  const activeTransports = activeFormUnits.filter(
+    (u) => (activeFormUnitMap.get(u.unitId)?.transportCapacity ?? 0) > 0
+  );
+  const activeBodyguards = activeFormUnits.filter(
+    (u) => u.role !== 'Character' && u.role !== 'Epic Hero'
   );
 
   return (
     <div className="space-y-4">
-      {/* Header */}
-      <div className="tac-card tac-card-accent p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg sm:text-xl font-black tracking-tight">
-            開局快速設定 · {battle.rosterName}
-          </h2>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            預設全員直接部署於戰場（採標準比賽規則）；若無特殊安排，可直接進入第 1 回合開打！
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={completeSetupWizard}
-            className="touch-btn px-3.5 py-2 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Zap className="w-4 h-4" /> 直接開打
-          </button>
-          <button
-            type="button"
-            onClick={completeSetupWizard}
-            className="touch-btn px-4 py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Play className="w-4 h-4" /> 完成部署進入第 1 回合
-          </button>
-        </div>
-      </div>
-
-      {/* Step 1: Opponent Faction (Grouped Dropdown + Custom) & Turn Order */}
-      <section className="tac-card p-4 space-y-3">
-        <div className="flex items-center gap-2 text-sm font-black text-[var(--accent-gold)]">
-          <Compass className="w-4 h-4" /> 步驟 1：選擇對手陣營與先後攻
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div className="space-y-2">
-            <label className="block">
-              <span className="text-[var(--text-muted)] font-bold block mb-1">
-                對手陣營（將自動連動射擊階段常見敵軍體質）
-              </span>
-              <select
-                aria-label="選擇對手陣營"
-                value={selectValue}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  if (val === CUSTOM_OPPONENT_VALUE) {
-                    setCustomMode(true);
-                    updateBattleWithUndo((b) => ({ ...b, opponentFaction: '' }));
-                  } else {
-                    setCustomMode(false);
-                    updateBattleWithUndo((b) => ({ ...b, opponentFaction: val }));
-                  }
-                }}
-                className="tac-input w-full px-3 py-2.5 text-sm font-bold"
-              >
-                {OPPONENT_FACTION_GROUPS.map((group) => (
-                  <optgroup key={group.groupId} label={group.labelZh}>
-                    {group.options.map((opt) => (
-                      <option key={opt.id} value={opt.value}>
-                        {opt.labelZh} ({opt.labelEn})
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-                <option value={CUSTOM_OPPONENT_VALUE}>其他（自訂陣營名稱）</option>
-              </select>
-            </label>
-
-            {(customMode || !isPresetOpponent) && (
-              <input
-                type="text"
-                aria-label="自訂對手陣營名稱"
-                value={battle.opponentFaction}
-                onChange={(e) =>
-                  updateBattleWithUndo((b) => ({ ...b, opponentFaction: e.target.value }))
-                }
-                placeholder="請輸入自訂對手陣營名稱..."
-                className="tac-input w-full px-3 py-2 text-sm"
-              />
-            )}
-          </div>
-
+      {/* Header + 5-Step Progress Stepper */}
+      <section className="tac-card tac-card-accent p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="text-[var(--text-muted)] font-bold block mb-1">先後手順序</span>
-            <div className="grid grid-cols-2 gap-2">
-              {[
-                { val: true, lbl: '我方先攻' },
-                { val: false, lbl: '對手先攻' },
-              ].map((opt) => (
-                <button
-                  key={String(opt.val)}
-                  type="button"
-                  onClick={() =>
-                    updateBattleWithUndo((b) => ({
-                      ...b,
-                      goingFirst: opt.val,
-                      activeTurn: opt.val ? 'mine' : 'opponent',
-                    }))
-                  }
-                  className={`min-h-[44px] rounded-xl border text-sm font-bold cursor-pointer transition ${
-                    battle.goingFirst === opt.val
-                      ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
-                  }`}
-                >
-                  {opt.lbl}
-                </button>
-              ))}
+            <div className="text-[11px] font-mono-hud font-bold text-[var(--accent-cyan)]">
+              CHAPTER APPROVED 2026-27 · 11E 官方開戰流程
             </div>
+            <h1 className="text-base sm:text-lg font-black text-[var(--text-main)]">
+              {STEP_LABELS[step - 1].title}
+            </h1>
           </div>
+          <button
+            type="button"
+            onClick={startQuickBattle}
+            className="min-h-[36px] px-3 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+          >
+            <Zap className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
+            跳過直接開打
+          </button>
+        </div>
+
+        {/* 5-Step Stepper Pills */}
+        <div className="grid grid-cols-5 gap-1.5" role="tablist" aria-label="開戰流程步驟">
+          {STEP_LABELS.map((s) => {
+            const isActive = step === s.num;
+            const isDone = step > s.num;
+            return (
+              <button
+                key={s.num}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setStep(s.num)}
+                className={`min-h-[42px] px-1.5 py-1.5 rounded-xl border text-center transition cursor-pointer ${
+                  isActive
+                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black'
+                    : isDone
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-bold'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] font-semibold'
+                }`}
+              >
+                <div className="text-[10px] font-mono-hud leading-none">
+                  {isDone ? '✓' : `STEP ${s.num}`}
+                </div>
+                <div className="text-[11px] truncate mt-0.5">{s.short}</div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* Step 2: Optional Deployment Setup (Only units with actual options!) */}
-      {hasStep2Options && (
-        <section className="tac-card p-4 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2 text-sm font-black text-[var(--accent-cyan)]">
-                <Users className="w-4 h-4" /> 步驟 2：選配部署（僅顯示本軍表可用選項）
+      {/* ==================== STEP 1: ROSTERS & FORCE DISPOSITIONS ==================== */}
+      {step === 1 && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Player A Card */}
+          <div className="tac-card p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--accent-gold)] text-black text-[11px] font-black shrink-0">
+                  玩家 A（我方）
+                </span>
+                <span className="text-sm font-black text-[var(--text-main)] truncate">
+                  {cfgA.nameZh} · {roster.name}
+                </span>
               </div>
-              <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                預設全部直接放上場；僅在需要附掛領袖、裝載運輸車或留深打時再調整，無特殊安排可直接進入第 1 回合。
-              </p>
+              <span className="text-xs font-mono-hud font-bold text-[var(--accent-emerald)] shrink-0">
+                {summaryA.totalPoints} / {summaryA.sizeRules.pointsLimit} pts
+              </span>
             </div>
-            {hasAnyReservesAssigned && (
-              <div className="flex flex-wrap gap-1.5 text-xs font-mono-hud">
-                <span
-                  className={`px-2 py-1 rounded-lg border ${
-                    reserves.strategicExceeded
-                      ? 'border-red-500 bg-red-500/15 text-red-400 font-bold'
-                      : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
-                  }`}
-                >
-                  戰略預備 (25%): {reserves.strategicPoints}/{reserves.strategicCap}
-                </span>
-                <span
-                  className={`px-2 py-1 rounded-lg border ${
-                    reserves.totalExceeded
-                      ? 'border-red-500 bg-red-500/15 text-red-400 font-bold'
-                      : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
-                  }`}
-                >
-                  總預備隊 (50%): {reserves.totalReservesPoints}/{reserves.totalReservesCap}
-                </span>
+
+            <div className="text-xs text-[var(--text-muted)]">
+              已選分遣隊：
+              <b className="text-[var(--text-main)]">
+                {cfgA.baseline.detachments
+                  .filter((d) => roster.selectedDetachmentIds.includes(d.id))
+                  .map((d) => d.nameZh ?? d.nameEn)
+                  .join(' + ') || '未選擇'}
+              </b>
+              （共 {roster.units.length} 隊）
+            </div>
+
+            <div className="space-y-2 pt-1">
+              <div className="text-xs font-black text-[var(--text-main)]">
+                選擇玩家 A 部隊方針 (Force Disposition)
               </div>
-            )}
+              <p className="text-[11px] text-[var(--text-muted)]">
+                11 版由已選分遣隊解鎖可用方針；雙方選定後將配對出各自專屬的主要任務。
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {FORCE_DISPOSITIONS.map((d) => {
+                  const unlocked = unlockedA.length === 0 || unlockedA.includes(d.id);
+                  const selected = effectiveDispA === d.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      disabled={!unlocked}
+                      onClick={() => {
+                        setDispA(d.id);
+                        setRosterDisposition(d.id);
+                      }}
+                      className={`p-2.5 rounded-xl border text-left transition ${
+                        selected
+                          ? d.activeClass
+                          : unlocked
+                            ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--border-strong)] cursor-pointer'
+                            : 'border-[var(--border-main)] bg-[var(--bg-inset)]/40 text-[var(--text-muted)] opacity-40 cursor-not-allowed'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-black">
+                          <DispositionIcon iconKey={d.iconKey} />
+                          {d.nameZh}
+                        </span>
+                        <span className="text-[10px] font-mono-hud opacity-80">{d.nameEn}</span>
+                      </div>
+                      <div className="text-[11px] opacity-80 mt-0.5">{d.shortRoleZh}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          {(reserves.strategicExceeded || reserves.totalExceeded) && (
-            <div className="rounded-xl border border-red-500/60 bg-red-500/12 p-2.5 text-xs text-red-400 flex items-center gap-2 font-bold">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-              預備隊分數超過上限（戰略預備 25% / 含深打總預備 50%）！請將部分單位改回戰場部署。
-            </div>
-          )}
-
-          {/* Leader Attachments */}
-          {leadersWithTargets.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-xs font-bold text-[var(--accent-gold)] flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5" /> 領袖附掛
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                {leadersWithTargets.map(({ ldr, validTargets }) => (
-                  <div
-                    key={ldr.instanceId}
-                    className="tac-inset p-2.5 flex items-center justify-between gap-2 text-xs"
-                  >
-                    <span className="font-bold">{ldr.nameZh}</span>
-                    <select
-                      value={ldr.attachedToInstanceId ?? ''}
-                      onChange={(e) =>
-                        updateBattleWithUndo((b) => ({
-                          ...b,
-                          liveUnits: b.liveUnits.map((u) =>
-                            u.instanceId === ldr.instanceId
-                              ? { ...u, attachedToInstanceId: e.target.value || undefined }
-                              : u
-                          ),
-                        }))
-                      }
-                      className="tac-input px-2 py-1.5 text-xs"
-                    >
-                      <option value="">獨立行動（不附掛）</option>
-                      {validTargets.map((bg) => (
-                        <option key={bg.instanceId} value={bg.instanceId}>
-                          → 附掛至：{bg.nameZh} ({bg.maxModels}模)
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Transport Embarking */}
-          {transports.length > 0 && infantryEmbarkable.length > 0 && (
-            <div className="space-y-2">
-              <div className="text-xs font-bold text-[var(--accent-cyan)] flex items-center gap-1.5">
-                <Truck className="w-3.5 h-3.5" /> 運輸載具裝載（進移動階段可一鍵下車）
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                {infantryEmbarkable.map((inf) => (
-                  <div
-                    key={inf.instanceId}
-                    className="tac-inset p-2.5 flex items-center justify-between gap-2 text-xs"
-                  >
-                    <span className="font-bold">
-                      {inf.nameZh} ({inf.maxModels}模)
-                    </span>
-                    <select
-                      value={inf.embarkedInInstanceId ?? ''}
-                      onChange={(e) =>
-                        updateBattleWithUndo((b) => ({
-                          ...b,
-                          liveUnits: b.liveUnits.map((u) =>
-                            u.instanceId === inf.instanceId
-                              ? { ...u, embarkedInInstanceId: e.target.value || undefined }
-                              : u
-                          ),
-                        }))
-                      }
-                      className="tac-input px-2 py-1.5 text-xs"
-                    >
-                      <option value="">徒步部署於戰場</option>
-                      {transports.map((tr) => (
-                        <option key={tr.instanceId} value={tr.instanceId}>
-                          → 上車：{tr.nameZh} (載量 {unitMap.get(tr.unitId)?.transportCapacity})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Deep Strike Units (Only Deep Strike-capable units shown by default) */}
-          {deepStrikeUnits.length > 0 && (
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs font-bold text-[var(--accent-gold)] flex items-center gap-1.5">
-                  <Rocket className="w-3.5 h-3.5" /> 可深打單位（Deep Strike）
-                </div>
-                {nonDeepStrikeUnits.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowOtherReserves((v) => !v)}
-                    className="text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer font-semibold"
-                  >
-                    {showOtherReserves ? '收合其他單位' : `其他單位設戰略預備 (${nonDeepStrikeUnits.length})`}
-                    {showOtherReserves ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                  </button>
+          {/* Player B Card */}
+          <div className="tac-card p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--accent-cyan)] text-black text-[11px] font-black shrink-0">
+                  玩家 B（對手）
+                </span>
+                {opponentRoster && cfgB ? (
+                  <span className="text-sm font-black text-[var(--text-main)] truncate">
+                    {cfgB.nameZh} · {opponentRoster.name}
+                  </span>
+                ) : (
+                  <span className="text-sm font-bold text-[var(--text-muted)]">
+                    尚未載入對手軍表
+                  </span>
                 )}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                {deepStrikeUnits.map((lu) => renderReserveCard(lu, true))}
-              </div>
-
-              {showOtherReserves && nonDeepStrikeUnits.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2 border-t border-[var(--border-main)]">
-                  {nonDeepStrikeUnits.map((lu) => renderReserveCard(lu, false))}
+              {opponentRoster && summaryB && (
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-xs font-mono-hud font-bold text-[var(--accent-cyan)]">
+                    {summaryB.totalPoints} / {summaryB.sizeRules.pointsLimit} pts
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpponentRoster(null);
+                      setLiveUnitsB([]);
+                    }}
+                    className="text-[11px] text-red-400 hover:underline cursor-pointer"
+                  >
+                    清除
+                  </button>
                 </div>
               )}
             </div>
-          )}
-        </section>
+
+            {/* Paste Opponent Roster Code */}
+            <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3 space-y-2">
+              <div className="text-xs font-black text-[var(--accent-cyan)] flex items-center gap-1.5">
+                <Upload className="w-3.5 h-3.5" />
+                貼上對手軍表代碼（40K11E:...）
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={oppCodeInput}
+                  onChange={(e) => {
+                    setOppCodeInput(e.target.value);
+                    setOppCodeError(null);
+                  }}
+                  placeholder="貼上對手複製的 40K11E:... 代碼"
+                  aria-label="對手軍表代碼輸入框"
+                  className="flex-1 min-w-0 tac-input px-2.5 py-2 text-xs font-mono-hud"
+                />
+                <button
+                  type="button"
+                  onClick={handleImportOpponentCode}
+                  disabled={!oppCodeInput.trim()}
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--accent-cyan)] text-black font-black text-xs disabled:opacity-40 cursor-pointer shrink-0"
+                >
+                  匯入代碼
+                </button>
+              </div>
+              {oppCodeError && (
+                <div className="text-xs font-bold text-red-400">{oppCodeError}</div>
+              )}
+
+              {/* Quick Load Templates for Ready Factions */}
+              <div className="pt-1.5 border-t border-[var(--border-main)] space-y-1.5">
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  或一鍵載入已上線 3 陣營範本軍表（適合新手試打／單機雙人體驗）：
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {READY_FACTION_IDS.map((fid) => {
+                    const fc = getFactionConfig(fid);
+                    return (
+                      <React.Fragment key={fid}>
+                        <button
+                          type="button"
+                          onClick={() => handleLoadQuickTemplateB(fid, '1000')}
+                          className="min-h-[32px] px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] hover:border-[var(--accent-cyan)] text-[11px] font-bold text-[var(--text-main)] cursor-pointer"
+                        >
+                          {fc.nameZh} 1000分
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleLoadQuickTemplateB(fid, '2000')}
+                          className="min-h-[32px] px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] hover:border-[var(--accent-gold)] text-[11px] font-bold text-[var(--text-main)] cursor-pointer"
+                        >
+                          {fc.nameZh} 2000分
+                        </button>
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Optional Manual Opponent Name when no roster loaded */}
+            {!opponentRoster && (
+              <div className="flex items-center gap-2">
+                <label className="text-xs text-[var(--text-muted)] shrink-0">或手動填寫對手陣營：</label>
+                <input
+                  type="text"
+                  value={oppManualName}
+                  onChange={(e) => setOppManualName(e.target.value)}
+                  className="flex-1 tac-input px-2.5 py-1.5 text-xs"
+                  placeholder="例：星際戰士 / 歐克蠻人"
+                />
+              </div>
+            )}
+
+            {/* Player B Force Disposition */}
+            <div className="space-y-2 pt-1">
+              <div className="text-xs font-black text-[var(--text-main)]">
+                選擇玩家 B 部隊方針 (Force Disposition)
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {FORCE_DISPOSITIONS.map((d) => {
+                  const unlocked = unlockedB.length === 0 || unlockedB.includes(d.id);
+                  const selected = effectiveDispB === d.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      disabled={!unlocked}
+                      onClick={() => setDispB(d.id)}
+                      className={`p-2.5 rounded-xl border text-left transition ${
+                        selected
+                          ? d.activeClass
+                          : unlocked
+                            ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--border-strong)] cursor-pointer'
+                            : 'border-[var(--border-main)] bg-[var(--bg-inset)]/40 text-[var(--text-muted)] opacity-40 cursor-not-allowed'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-black">
+                          <DispositionIcon iconKey={d.iconKey} />
+                          {d.nameZh}
+                        </span>
+                        <span className="text-[10px] font-mono-hud opacity-80">{d.nameEn}</span>
+                      </div>
+                      <div className="text-[11px] opacity-80 mt-0.5">{d.shortRoleZh}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
-      {/* Step 3: Pre-Game Actions (Only rendered if roster has pre-game/hidden units) */}
-      {hasStep3Options && (
-        <section className="tac-card p-4 space-y-3">
-          <div className="text-sm font-black text-[var(--accent-gold)]">
-            步驟 3：開局前動作（僅列出本軍表具備之能力）
+      {/* ==================== STEP 2: PRIMARY MISSIONS & LAYOUT A/B/C ==================== */}
+      {step === 2 && (
+        <div className="space-y-4">
+          {/* Pairing Banner + Asymmetric Primary Missions */}
+          <div className="tac-card p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 flex-wrap text-xs font-black">
+                <span className={`px-2.5 py-1 rounded-lg border ${FORCE_DISPOSITION_MAP[effectiveDispA].badgeClass}`}>
+                  A：{FORCE_DISPOSITION_MAP[effectiveDispA].nameZh}
+                </span>
+                <span className="text-[var(--text-muted)]">VS</span>
+                <span className={`px-2.5 py-1 rounded-lg border ${FORCE_DISPOSITION_MAP[effectiveDispB].badgeClass}`}>
+                  B：{FORCE_DISPOSITION_MAP[effectiveDispB].nameZh}
+                </span>
+              </div>
+              <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
+                11E 主線上限 45 VP · 單回合最高 15 VP
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {[
+                { label: labelA, mission: effectiveMissionA, accent: 'text-[var(--accent-gold)]' },
+                { label: labelB, mission: effectiveMissionB, accent: 'text-[var(--accent-cyan)]' },
+              ].map((side, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3.5 space-y-2"
+                >
+                  <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                    {side.label} 專屬主要任務
+                  </div>
+                  <div className={`text-base font-black ${side.accent}`}>
+                    {side.mission.nameZh}{' '}
+                    <span className="text-xs font-mono-hud text-[var(--text-muted)]">
+                      ({side.mission.nameEn})
+                    </span>
+                  </div>
+                  <p className="text-xs text-[var(--text-muted)]">{side.mission.summaryZh}</p>
+                  <ul className="space-y-1 text-xs text-[var(--text-main)] list-disc pl-4">
+                    {side.mission.scoringBulletsZh.map((b, bi) => (
+                      <li key={bi}>{b}</li>
+                    ))}
+                  </ul>
+                  {side.mission.actionZh && (
+                    <div className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-main)] px-2.5 py-1.5 text-[11px] text-[var(--accent-cyan)]">
+                      {side.mission.actionZh}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
-          {hiddenRelevantUnits.length > 0 && (
-            <div className="rounded-xl border border-[var(--status-info-border)] bg-[var(--status-info-bg)] p-3 text-xs leading-relaxed">
-              <span className="font-black text-[var(--status-info-text)]">潛行單位提醒：</span>
-              {hiddenRelevantUnits.map((u) => u.nameZh).join('、')} 在地形內未開火時保有 15&quot; 偵測距離
-              {hiddenSetupExtraNote ?? '。'}
-            </div>
-          )}
+          {/* Battlefield Layout A / B / C + Optional Twist */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className="lg:col-span-8 tac-card p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-black text-[var(--text-main)] flex items-center gap-1.5">
+                  <MapIcon className="w-4 h-4 text-[var(--accent-gold)]" />
+                  選擇戰場佈局（Layout A / B / C）
+                </div>
+                <button
+                  type="button"
+                  onClick={handleRollLayout}
+                  className="min-h-[34px] px-3 py-1 rounded-lg border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Dices className="w-3.5 h-3.5" />
+                  隨機抽配置
+                </button>
+              </div>
 
-          {preGameItems.length > 0 && (
-            <div className="space-y-2">
-              {preGameItems.map((item) => {
-                const checked = battle.preGameCheckedIds.includes(item.id);
-                return (
+              <div className="grid grid-cols-3 gap-2">
+                {(['A', 'B', 'C'] as const).map((lid) => {
+                  const spec = BATTLEFIELD_LAYOUTS_11E[lid];
+                  const active = layout === lid;
+                  return (
+                    <button
+                      key={lid}
+                      type="button"
+                      onClick={() => setLayout(lid)}
+                      className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                        active
+                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                          : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
+                      }`}
+                    >
+                      <div className="text-xs font-black">Layout {lid}</div>
+                      <div className="text-[11px] opacity-80 truncate">{spec.deploymentStyleZh}</div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <BattlefieldLayoutSvg layout={layout} />
+              <p className="text-xs text-[var(--text-muted)]">
+                {BATTLEFIELD_LAYOUTS_11E[layout].summaryZh}
+              </p>
+            </div>
+
+            {/* Optional Twist Panel (Default OFF in Novice Mode) */}
+            <div className="lg:col-span-4 tac-card p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="text-sm font-black text-[var(--text-main)] flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  戰局異變 (Twist)
+                </div>
+                <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={twistEnabled}
+                    onChange={(e) => setTwistEnabled(e.target.checked)}
+                    className="w-4 h-4 accent-purple-500"
+                  />
+                  {twistEnabled ? '已啟用' : '關閉'}
+                </label>
+              </div>
+              <p className="text-xs text-[var(--text-muted)]">
+                {noviceMode
+                  ? '新手模式預設關閉，讓對局聚焦核心規則；若雙方想增加變化可手動開啟。'
+                  : '11 版選用規則：雙方同意後可挑選或隨機抽取 1 張異變卡改變戰場規則。'}
+              </p>
+
+              {twistEnabled && (
+                <div className="space-y-2.5">
                   <button
-                    key={item.id}
                     type="button"
-                    onClick={() => togglePreGame(item.id)}
-                    className={`w-full touch-btn p-3 rounded-xl border text-left flex items-center gap-3 text-xs transition cursor-pointer ${
-                      checked
-                        ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] line-through'
-                        : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
+                    onClick={handleRollTwist}
+                    className="w-full min-h-[36px] rounded-xl border border-purple-400/50 bg-purple-500/15 text-purple-300 text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Dices className="w-3.5 h-3.5" />
+                    隨機抽取 1 張異變卡
+                  </button>
+                  <div className="space-y-1.5">
+                    {TWIST_CARDS_11E.map((tw) => {
+                      const active = twistId === tw.id;
+                      return (
+                        <button
+                          key={tw.id}
+                          type="button"
+                          onClick={() => setTwistId(tw.id)}
+                          className={`w-full p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                            active
+                              ? 'border-purple-400 bg-purple-500/20 text-[var(--text-main)]'
+                              : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                          }`}
+                        >
+                          <div className="text-xs font-black">
+                            {tw.nameZh}{' '}
+                            <span className="text-[10px] font-mono-hud opacity-75">({tw.nameEn})</span>
+                          </div>
+                          <div className="text-[11px] mt-0.5 leading-snug">{tw.effectZh}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {activeTwist?.specialEffect === 'mirror-primary' && (
+                    <div className="pt-2 border-t border-[var(--border-main)] space-y-1.5">
+                      <label className="text-[11px] font-bold text-purple-300 block">
+                        選擇鏡像世界共用主要任務：
+                      </label>
+                      <select
+                        value={mirroredMissionId}
+                        onChange={(e) => setMirroredMissionId(e.target.value)}
+                        className="w-full tac-input px-2.5 py-2 text-xs font-bold"
+                      >
+                        {MIRROR_PRIMARY_MISSION_IDS.map((mid) => {
+                          const m = PRIMARY_MISSION_BY_ID[mid];
+                          return (
+                            <option key={mid} value={mid}>
+                              {m.nameZh} ({m.nameEn})
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== STEP 3: ATTACKER/DEFENDER & SECONDARY MODE ==================== */}
+      {step === 3 && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Attacker vs Defender */}
+          <div className="tac-card p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-black text-[var(--text-main)]">
+                決定進攻方 (Attacker) / 防守方 (Defender)
+              </h2>
+              <button
+                type="button"
+                onClick={handleRollAttacker}
+                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Dices className="w-4 h-4" />
+                一鍵擲骰拼點
+              </button>
+            </div>
+            <p className="text-xs text-[var(--text-muted)]">
+              官方 11 版規則：雙方拼 D6，<b>勝者決定誰是進攻方、誰是防守方</b>。防守方將先部署第 1 支單位，重部署技能由進攻方優先結算。
+            </p>
+
+            {rollAttacker && (
+              <div className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+                <span>
+                  擲骰結果：玩家 A 擲出 <b className="font-mono-hud text-sm">{rollAttacker.a}</b> vs 玩家 B 擲出{' '}
+                  <b className="font-mono-hud text-sm">{rollAttacker.b}</b>
+                </span>
+                <span className="font-black text-[var(--accent-gold)]">
+                  {rollAttacker.winner === 'A' ? '玩家 A 勝出挑選' : '玩家 B 勝出挑選'}
+                </span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setAttacker('A')}
+                className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                  attacker === 'A'
+                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--text-main)]'
+                    : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                }`}
+              >
+                <div className="text-xs font-black text-[var(--accent-gold)]">
+                  {labelA} ＝ 進攻方
+                </div>
+                <div className="text-[11px] mt-1">
+                  {labelB} ＝ 防守方（先部署第 1 隊）
+                </div>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAttacker('B')}
+                className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                  attacker === 'B'
+                    ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--text-main)]'
+                    : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                }`}
+              >
+                <div className="text-xs font-black text-[var(--accent-cyan)]">
+                  {labelB} ＝ 進攻方
+                </div>
+                <div className="text-[11px] mt-1">
+                  {labelA} ＝ 防守方（先部署第 1 隊）
+                </div>
+              </button>
+            </div>
+          </div>
+
+          {/* Secondary Mission Mode (Tactical vs Fixed) */}
+          <div className="tac-card p-4 space-y-3">
+            <h2 className="text-sm font-black text-[var(--text-main)]">
+              雙方選擇次要任務模式（11E 上限 45 VP · 單回合 15 VP）
+            </h2>
+            <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3 text-xs text-[var(--text-muted)] space-y-1">
+              <div>
+                <b className="text-[var(--accent-cyan)]">戰術任務 (Tactical)</b>：每回合指揮階段開始抽 2 張（11 版改動：未得分卡片可保留至下回合，回合結束可棄卡換 1 CP）。新手首推！
+              </div>
+              <div>
+                <b className="text-[var(--accent-gold)]">固定任務 (Fixed)</b>：開局固定 2 張卡片貫穿整場，不可棄卡，單張最高 20 VP。
+              </div>
+            </div>
+
+            {[
+              { side: 'A' as const, label: labelA, mode: secondaryModeA, setMode: setSecondaryModeA },
+              { side: 'B' as const, label: labelB, mode: secondaryModeB, setMode: setSecondaryModeB },
+            ].map((row) => (
+              <div
+                key={row.side}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3"
+              >
+                <span className="text-xs font-black text-[var(--text-main)]">{row.label}</span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => row.setMode('tactical')}
+                    className={`min-h-[34px] px-3 py-1 rounded-lg border text-xs font-black cursor-pointer ${
+                      row.mode === 'tactical'
+                        ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
+                        : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
                     }`}
                   >
-                    {checked ? (
-                      <CheckSquare className="w-5 h-5 shrink-0" />
-                    ) : (
-                      <Square className="w-5 h-5 shrink-0" />
-                    )}
-                    <span className="px-2 py-0.5 rounded-md bg-[var(--accent-cyan-bg)] font-bold text-[var(--accent-cyan)] shrink-0">
-                      {item.tag}
-                    </span>
-                    <span className="font-semibold">{item.label}</span>
+                    戰術 Tactical（推薦）
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => row.setMode('fixed')}
+                    className={`min-h-[34px] px-3 py-1 rounded-lg border text-xs font-black cursor-pointer ${
+                      row.mode === 'fixed'
+                        ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                        : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+                    }`}
+                  >
+                    固定 Fixed
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ==================== STEP 4: BATTLE FORMATIONS & DEPLOYMENT ==================== */}
+      {step === 4 && (
+        <div className="space-y-4">
+          <div className="tac-card p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-black text-[var(--text-main)]">
+                  宣告戰鬥編組（運輸載具登車 / 策略預備隊 50% 上限）
+                </h2>
+                <p className="text-[11px] text-[var(--text-muted)]">
+                  11 版規則：領袖附掛原則上於組軍階段決定（此處可最後確認）；請標記開局放入預備隊或搭乘載具的單位。
+                </p>
+              </div>
+              {opponentRoster && (
+                <div className="inline-flex rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-1">
+                  <button
+                    type="button"
+                    onClick={() => setFormationTab('A')}
+                    className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                      formationTab === 'A'
+                        ? 'bg-[var(--accent-gold)] text-black'
+                        : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    玩家 A（{cfgA.nameZh}）
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFormationTab('B')}
+                    className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                      formationTab === 'B'
+                        ? 'bg-[var(--accent-cyan)] text-black'
+                        : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    玩家 B（{cfgB?.nameZh}）
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Reserves 50% Limit Indicator */}
+            <div
+              className={`rounded-xl border px-3.5 py-2 text-xs flex flex-wrap items-center justify-between gap-2 ${
+                activeFormReserves.totalExceeded
+                  ? 'border-red-500/60 bg-red-500/12 text-red-300'
+                  : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
+              }`}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                {activeFormReserves.totalExceeded && <AlertTriangle className="w-4 h-4 text-red-400" />}
+                總預備隊（含策略預備＋深打）：
+                <b className="font-mono-hud text-[var(--text-main)]">
+                  {activeFormReserves.totalReservesPoints} / {activeFormReserves.totalReservesCap} pts（50% 上限）
+                </b>
+              </span>
+              {activeFormReserves.totalExceeded && (
+                <span className="font-black text-red-300">超過 50% 上限！請改回場上部署</span>
+              )}
+            </div>
+
+            {/* Unit Formation Rows */}
+            <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+              {activeFormUnits.map((lu) => {
+                const ds = activeFormUnitMap.get(lu.unitId);
+                const isInfantry = ds?.keywords.includes('INFANTRY');
+                const isLeader =
+                  (lu.role === 'Character' || lu.role === 'Epic Hero') &&
+                  (ds?.leaderTargets?.length ?? 0) > 0;
+
+                return (
+                  <div
+                    key={lu.instanceId}
+                    className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <span className="font-black text-[var(--text-main)]">{lu.nameZh}</span>
+                      <span className="ml-2 text-[11px] font-mono-hud text-[var(--text-muted)]">
+                        ×{lu.maxModels} · {lu.points} pts
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {/* Deployment Status Buttons */}
+                      {(
+                        [
+                          ['board', '場上'],
+                          ['strategic-reserves', '策略預備'],
+                          ['deep-strike', '深打'],
+                        ] as const
+                      ).map(([st, lbl]) => (
+                        <button
+                          key={st}
+                          type="button"
+                          onClick={() =>
+                            updateFormationUnit(formationTab, lu.instanceId, {
+                              deploymentStatus: st,
+                              ...(st !== 'board' ? { embarkedInInstanceId: undefined } : {}),
+                            })
+                          }
+                          className={`min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                            lu.deploymentStatus === st
+                              ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                              : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                          }`}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+
+                      {/* Transport Embarkation */}
+                      {isInfantry && activeTransports.length > 0 && lu.deploymentStatus === 'board' && (
+                        <select
+                          value={lu.embarkedInInstanceId ?? ''}
+                          onChange={(e) =>
+                            updateFormationUnit(formationTab, lu.instanceId, {
+                              embarkedInInstanceId: e.target.value || undefined,
+                            })
+                          }
+                          aria-label={`${lu.nameZh} 登車選擇`}
+                          className="tac-input px-2 py-1 text-[11px]"
+                        >
+                          <option value="">徒步部署</option>
+                          {activeTransports.map((tr) => (
+                            <option key={tr.instanceId} value={tr.instanceId}>
+                              <Truck className="inline w-3 h-3" /> 登車：{tr.nameZh}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+
+                      {/* Leader Attachment */}
+                      {isLeader && activeBodyguards.length > 0 && (
+                        <select
+                          value={lu.attachedToInstanceId ?? ''}
+                          onChange={(e) =>
+                            updateFormationUnit(formationTab, lu.instanceId, {
+                              attachedToInstanceId: e.target.value || undefined,
+                            })
+                          }
+                          aria-label={`${lu.nameZh} 附掛單位`}
+                          className="tac-input px-2 py-1 text-[11px]"
+                        >
+                          <option value="">獨立行動</option>
+                          {activeBodyguards.map((bg) => (
+                            <option key={bg.instanceId} value={bg.instanceId}>
+                              附掛：{bg.nameZh}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </div>
+                  </div>
                 );
               })}
             </div>
-          )}
-        </section>
+          </div>
+
+          {/* Alternating Deployment & Redeploy Checklist */}
+          <div className="tac-card p-4 space-y-2.5">
+            <h3 className="text-sm font-black text-[var(--text-main)]">
+              輪流部署與重部署檢查清單
+            </h3>
+            <label className="flex items-start gap-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3 text-xs cursor-pointer">
+              <input
+                type="checkbox"
+                checked={deploymentChecked}
+                onChange={(e) => setDeploymentChecked(e.target.checked)}
+                className="w-4 h-4 mt-0.5 accent-emerald-500"
+              />
+              <div>
+                <div className="font-black text-[var(--text-main)]">
+                  1. 雙方輪流放置場上單位（防守方先放第 1 隊）
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  本次由 <b className="text-[var(--accent-cyan)]">{defender === 'A' ? labelA : labelB}</b> 先行部署第 1 支單位，接著雙方輪流各放 1 隊至部署完畢（放入 TITANIC 單位則跳過下一次輪替）。
+                </div>
+              </div>
+            </label>
+            <label className="flex items-start gap-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3 text-xs cursor-pointer">
+              <input
+                type="checkbox"
+                checked={redeployChecked}
+                onChange={(e) => setRedeployChecked(e.target.checked)}
+                className="w-4 h-4 mt-0.5 accent-emerald-500"
+              />
+              <div>
+                <div className="font-black text-[var(--text-main)]">
+                  2. 結算重部署技能 (Redeploy) — 進攻方優先
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                  若雙方有重部署強化或技能，由 <b className="text-[var(--accent-gold)]">{attacker === 'A' ? labelA : labelB}</b> 優先輪流結算（重部署回策略預備隊不計入 50% 上限）。
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
       )}
+
+      {/* ==================== STEP 5: FIRST TURN, PRE-BATTLE & LAUNCH ==================== */}
+      {step === 5 && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* First Turn Roll-Off */}
+            <div className="tac-card p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-black text-[var(--text-main)]">
+                  決定先後手 (Determine First Turn)
+                </h2>
+                <button
+                  type="button"
+                  onClick={handleRollFirstTurn}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Dices className="w-4 h-4" />
+                  一鍵擲骰決定先手
+                </button>
+              </div>
+              <p className="text-xs text-[var(--text-muted)]">
+                官方 11 版規則：雙方拼 D6，<b>勝者必須擔任先手（First Turn）</b>，不可讓先。
+              </p>
+
+              {rollFirstTurn && (
+                <div className="rounded-xl border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)] px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+                  <span>
+                    擲骰結果：玩家 A 擲出 <b className="font-mono-hud text-sm">{rollFirstTurn.a}</b> vs 玩家 B 擲出{' '}
+                    <b className="font-mono-hud text-sm">{rollFirstTurn.b}</b>
+                  </span>
+                  <span className="font-black text-[var(--accent-gold)]">
+                    {rollFirstTurn.winner === 'A' ? '玩家 A 先手' : '玩家 B 先手'}
+                  </span>
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setFirstTurn('A')}
+                  className={`p-3 rounded-xl border text-center transition cursor-pointer ${
+                    firstTurn === 'A'
+                      ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] font-bold'
+                  }`}
+                >
+                  <div className="text-xs">{labelA}</div>
+                  <div className="text-[11px] mt-0.5">擔任先手 (First Turn)</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFirstTurn('B')}
+                  className={`p-3 rounded-xl border text-center transition cursor-pointer ${
+                    firstTurn === 'B'
+                      ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-black'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] font-bold'
+                  }`}
+                >
+                  <div className="text-xs">{labelB}</div>
+                  <div className="text-[11px] mt-0.5">擔任先手 (First Turn)</div>
+                </button>
+              </div>
+            </div>
+
+            {/* Pre-Battle Rules (Scouts / Infiltrators) */}
+            <div className="tac-card p-4 space-y-3">
+              <h2 className="text-sm font-black text-[var(--text-main)]">
+                開局前技能結算 (Scouts / Pre-battle)
+              </h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                由 <b className="text-[var(--accent-gold)]">{firstTurn === 'A' ? labelA : labelB}</b>（先手）優先輪流執行 Scouts 先遣移動（須距敵軍 &gt;8"）。
+              </p>
+
+              <div className="space-y-2 text-xs">
+                {[
+                  { label: labelA, items: preBattleA, isFirst: firstTurn === 'A' },
+                  { label: labelB, items: preBattleB, isFirst: firstTurn === 'B' },
+                ]
+                  .sort((x, y) => Number(y.isFirst) - Number(x.isFirst))
+                  .map((group, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-2.5 space-y-1"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-black text-[var(--text-main)]">{group.label}</span>
+                        <span className="text-[10px] font-mono-hud text-[var(--accent-gold)]">
+                          {group.isFirst ? '① 先結算' : '② 後結算'}
+                        </span>
+                      </div>
+                      {group.items.length === 0 ? (
+                        <div className="text-[11px] text-[var(--text-muted)]">無 Scouts／開局前技能單位</div>
+                      ) : (
+                        group.items.map((it, i) => (
+                          <div key={i} className="text-[11px] text-[var(--text-main)]">
+                            • <b>{it.nameZh}</b>：{it.tags.join('、')}
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  ))}
+              </div>
+
+              <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={scoutsChecked}
+                  onChange={(e) => setScoutsChecked(e.target.checked)}
+                  className="w-4 h-4 accent-emerald-500"
+                />
+                雙方已完成所有開局前移動與技能結算
+              </label>
+            </div>
+          </div>
+
+          {/* Device Mode Choice (When both rosters loaded) + Launch CTA */}
+          <div className="tac-card tac-card-accent p-4 space-y-3">
+            {opponentRoster && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-main)]">
+                <div className="text-xs">
+                  <div className="font-black text-[var(--text-main)] flex items-center gap-1.5">
+                    <Users className="w-4 h-4 text-[var(--accent-cyan)]" />
+                    選擇對戰操作模式（雙軍表已載入）
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)]">
+                    兩者皆可隨時查閱「對手部隊活卡」並可在實戰頁頂部自由切換單機雙人視角。
+                  </div>
+                </div>
+                <div className="inline-flex rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-1">
+                  <button
+                    type="button"
+                    onClick={() => setDualViewMode('own-phone')}
+                    className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                      dualViewMode === 'own-phone'
+                        ? 'bg-[var(--accent-gold)] text-black'
+                        : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    各自手機對戰（預設）
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDualViewMode('single-phone')}
+                    className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                      dualViewMode === 'single-phone'
+                        ? 'bg-[var(--accent-cyan)] text-black'
+                        : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    單手機雙人帶打
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs text-[var(--text-muted)] space-y-0.5">
+                <div>
+                  主線任務：<b className="text-[var(--accent-gold)]">{effectiveMissionA.nameZh}</b> vs{' '}
+                  <b className="text-[var(--accent-cyan)]">{effectiveMissionB.nameZh}</b> · Layout {layout}
+                </div>
+                <div>
+                  進攻方：<b>{attacker === 'A' ? labelA : labelB}</b> · 先手：
+                  <b className="text-[var(--accent-gold)]">{firstTurn === 'A' ? labelA : labelB}</b>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleLaunchBattle}
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm hover:brightness-110 transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              >
+                <Swords className="w-4 h-4" />
+                正式進入 Round 1
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Step Navigation Footer */}
+      <div className="flex items-center justify-between gap-3 pt-1">
+        <button
+          type="button"
+          onClick={() => setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3 | 4 | 5) : 1))}
+          disabled={step === 1}
+          className="min-h-[42px] px-4 py-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] text-xs font-bold text-[var(--text-main)] disabled:opacity-35 inline-flex items-center gap-1.5 cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          上一步
+        </button>
+
+        <div className="text-xs font-mono-hud text-[var(--text-muted)]">
+          步驟 {step} / 5
+        </div>
+
+        {step < 5 ? (
+          <button
+            type="button"
+            onClick={() => setStep((s) => (s < 5 ? ((s + 1) as 1 | 2 | 3 | 4 | 5) : 5))}
+            className="min-h-[42px] px-5 py-2 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black hover:brightness-110 transition inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            下一步：{(STEP_LABELS as readonly { short: string }[])[step]?.short ?? '下一步'}
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleLaunchBattle}
+            className="min-h-[42px] px-5 py-2 rounded-xl bg-emerald-500 text-black text-xs font-black hover:brightness-110 transition inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <CheckCircle2 className="w-4 h-4" />
+            正式進入 Round 1
+          </button>
+        )}
+      </div>
     </div>
   );
 };

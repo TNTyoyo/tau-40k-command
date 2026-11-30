@@ -34,7 +34,7 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
   const issueUrl = `${GITHUB_ISSUE_BASE}?title=${issueTitle}&body=${issueBody}`;
 
   const handleCopyFallback = async () => {
-    const text = `40K Command 11E 錯誤回報\n分頁: ${activeTab}\n規則版本: ${rulesetVersion}\n資料日期: ${dataUpdatedAt}\n問題描述: `;
+    const text = `40K對戰助手 11E 錯誤回報\n分頁: ${activeTab}\n規則版本: ${rulesetVersion}\n資料日期: ${dataUpdatedAt}\n問題描述: `;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);

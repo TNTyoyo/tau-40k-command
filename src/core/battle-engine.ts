@@ -1,11 +1,20 @@
 import type {
   ActiveBattleState,
   ArmyRoster,
+  BattleMissionSetup,
+  BattlePlayerSlot,
   FactionBaselineData,
+  ForceDispositionId,
   LiveUnitState,
   PhaseId,
   Stratagem,
 } from '../types/schema.ts';
+import {
+  FORCE_DISPOSITION_MAP,
+  MISSION_DECK_11E_NAME,
+  PRIMARY_VP_CAP_11E,
+  SECONDARY_VP_CAP_11E,
+} from '../data/mission-deck-11e.ts';
 import {
   createInitialKatahState,
   readyAllKatahUnits,
@@ -18,6 +27,7 @@ import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engi
 import {
   findFactionConfig,
   getFactionById,
+  getFactionConfig,
   synthesizeUnitForFaction,
 } from './faction-registry.ts';
 
@@ -412,18 +422,24 @@ export interface ScoreTotalsResult {
   mySecondaryOverflow: boolean;
   oppPrimaryOverflow: boolean;
   oppSecondaryOverflow: boolean;
+  primaryCap: number;
+  secondaryCap: number;
 }
 
 export function calculateScoreTotals(battle: ActiveBattleState): ScoreTotalsResult {
+  const isCA2026 = battle.missionSetup?.missionDeck === 'chapter-approved-2026-27';
+  const primaryCap = isCA2026 ? PRIMARY_VP_CAP_11E : 50;
+  const secondaryCap = isCA2026 ? SECONDARY_VP_CAP_11E : 40;
+
   const myPrimaryRaw = battle.roundScores.reduce((s, r) => s + r.myPrimary, 0);
   const mySecondaryRaw = battle.roundScores.reduce((s, r) => s + r.mySecondary, 0);
   const oppPrimaryRaw = battle.roundScores.reduce((s, r) => s + r.oppPrimary, 0);
   const oppSecondaryRaw = battle.roundScores.reduce((s, r) => s + r.oppSecondary, 0);
 
-  const myPrimary = Math.min(50, myPrimaryRaw);
-  const mySecondary = Math.min(40, mySecondaryRaw);
-  const oppPrimary = Math.min(50, oppPrimaryRaw);
-  const oppSecondary = Math.min(40, oppSecondaryRaw);
+  const myPrimary = Math.min(primaryCap, myPrimaryRaw);
+  const mySecondary = Math.min(secondaryCap, mySecondaryRaw);
+  const oppPrimary = Math.min(primaryCap, oppPrimaryRaw);
+  const oppSecondary = Math.min(secondaryCap, oppSecondaryRaw);
 
   return {
     myPrimary,
@@ -436,10 +452,12 @@ export function calculateScoreTotals(battle: ActiveBattleState): ScoreTotalsResu
     mySecondaryRaw,
     oppPrimaryRaw,
     oppSecondaryRaw,
-    myPrimaryOverflow: myPrimaryRaw > 50,
-    mySecondaryOverflow: mySecondaryRaw > 40,
-    oppPrimaryOverflow: oppPrimaryRaw > 50,
-    oppSecondaryOverflow: oppSecondaryRaw > 40,
+    myPrimaryOverflow: myPrimaryRaw > primaryCap,
+    mySecondaryOverflow: mySecondaryRaw > secondaryCap,
+    oppPrimaryOverflow: oppPrimaryRaw > primaryCap,
+    oppSecondaryOverflow: oppSecondaryRaw > secondaryCap,
+    primaryCap,
+    secondaryCap,
   };
 }
 
@@ -461,3 +479,444 @@ export function getMeleeSpecialistUnits(
     return ds.meleeWeapons.some((w) => w.ap <= -2 || w.strength >= 7);
   });
 }
+
+// ============================================================================
+// Symmetric Dual-Player Battle Engine & Future Dual-Device Sync Hooks
+// ============================================================================
+
+export function buildLiveUnitsFromRoster(
+  roster: ArmyRoster,
+  faction: FactionBaselineData
+): LiveUnitState[] {
+  const summary = evaluateRoster(roster, faction);
+  const unitMap = new Map(faction.units.map((u) => [u.id, u]));
+  const enhMap = new Map(
+    faction.detachments.flatMap((d) => d.enhancements.map((e) => [e.id, e] as const))
+  );
+  const attachments = roster.leaderAttachments ?? {};
+
+  return roster.units.map((ru) => {
+    const ds = unitMap.get(ru.unitId);
+    const synth = ds
+      ? synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones, ru.modelCount)
+      : null;
+    const woundsPerModel = synth?.effectiveWounds ?? ds?.stats.w ?? 1;
+    const enh = ru.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
+    const pricing = summary.unitPricing[ru.instanceId];
+
+    return {
+      instanceId: ru.instanceId,
+      unitId: ru.unitId,
+      nameZh: ds?.nameZh ?? ds?.nameEn ?? ru.unitId,
+      nameEn: ds?.nameEn ?? ru.unitId,
+      role: ds?.role ?? 'Other',
+      maxModels: ru.modelCount,
+      currentModels: ru.modelCount,
+      woundsPerModel,
+      currentModelWounds: woundsPerModel,
+      totalMaxWounds: ru.modelCount * woundsPerModel,
+      isWarlord: ru.isWarlord,
+      enhancementNameZh: enh?.nameZh ?? enh?.nameEn,
+      ...(attachments[ru.instanceId] ? { attachedToInstanceId: attachments[ru.instanceId] } : {}),
+      deploymentStatus: 'board',
+      isBattleShocked: false,
+      hasMoved: false,
+      hasShot: false,
+      hasCharged: false,
+      hasPerformedAction: false,
+      stratagemLockedThisPhase: false,
+      usedOncePerBattle: [],
+      points: pricing?.totalPoints ?? 0,
+      isFortification: ds?.isFortification,
+    };
+  });
+}
+
+export function createPlayerSlotFromRoster(
+  slotId: 'A' | 'B',
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  opts?: {
+    label?: string;
+    disposition?: ForceDispositionId;
+    secondaryMode?: 'tactical' | 'fixed';
+    goingFirst?: boolean;
+    liveUnitsOverride?: LiveUnitState[];
+  }
+): BattlePlayerSlot {
+  const cfg = getFactionConfig(roster.factionId);
+  const liveUnits = opts?.liveUnitsOverride ?? buildLiveUnitsFromRoster(roster, faction);
+  const goingFirst = opts?.goingFirst ?? slotId === 'A';
+
+  return {
+    slotId,
+    label: opts?.label ?? (slotId === 'A' ? '玩家 A' : '玩家 B'),
+    factionId: roster.factionId,
+    factionNameZh: cfg.nameZh,
+    rosterId: roster.id,
+    rosterName: roster.name,
+    battleSize: roster.battleSize,
+    selectedDetachmentIds: [...roster.selectedDetachmentIds],
+    rosterSnapshot: structuredClone(roster),
+    disposition: opts?.disposition ?? roster.selectedDisposition,
+    secondaryMode: opts?.secondaryMode ?? 'tactical',
+    liveUnits,
+    cp: 0,
+    paintedBonus: false,
+    activeSecondaries: [],
+    extraCpEarnedRounds: [],
+    ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    katah:
+      roster.factionId === 'adeptus-custodes'
+        ? createInitialKatahState(liveUnits, faction, goingFirst ? 'R1-mine' : 'R0-init')
+        : undefined,
+    waaagh: roster.factionId === 'orks' ? createInitialWaaaghState() : undefined,
+  };
+}
+
+export interface CreateDualPlayerBattleInput {
+  rosterA: ArmyRoster;
+  rosterB?: ArmyRoster | null;
+  opponentNameFallback?: string;
+  missionSetup: BattleMissionSetup;
+  secondaryModeA: 'tactical' | 'fixed';
+  secondaryModeB: 'tactical' | 'fixed';
+  liveUnitsA?: LiveUnitState[];
+  liveUnitsB?: LiveUnitState[];
+  dualViewMode?: 'own-phone' | 'single-phone';
+}
+
+export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): ActiveBattleState {
+  const factionA = getFactionById(input.rosterA.factionId);
+  const goingFirstA = input.missionSetup.firstTurn === 'A';
+
+  const slotA = createPlayerSlotFromRoster('A', input.rosterA, factionA, {
+    label: '玩家 A',
+    disposition: input.missionSetup.dispositionA,
+    secondaryMode: input.secondaryModeA,
+    goingFirst: goingFirstA,
+    liveUnitsOverride: input.liveUnitsA,
+  });
+
+  let slotB: BattlePlayerSlot | undefined;
+  let opponentLabel = input.opponentNameFallback || '對手陣營';
+  if (input.rosterB) {
+    const factionB = getFactionById(input.rosterB.factionId);
+    slotB = createPlayerSlotFromRoster('B', input.rosterB, factionB, {
+      label: '玩家 B',
+      disposition: input.missionSetup.dispositionB,
+      secondaryMode: input.secondaryModeB,
+      goingFirst: !goingFirstA,
+      liveUnitsOverride: input.liveUnitsB,
+    });
+    opponentLabel = `${slotB.factionNameZh} · ${slotB.rosterName}`;
+  }
+
+  const dispMetaA = FORCE_DISPOSITION_MAP[input.missionSetup.dispositionA];
+  const dispMetaB = FORCE_DISPOSITION_MAP[input.missionSetup.dispositionB];
+
+  return {
+    id: `battle-${Date.now()}`,
+    hostFactionId: slotA.factionId,
+    rosterId: slotA.rosterId,
+    rosterName: slotA.rosterName,
+    factionId: slotA.factionId,
+    selectedDetachmentIds: [...slotA.selectedDetachmentIds],
+    opponentFaction: opponentLabel,
+    missionPack: MISSION_DECK_11E_NAME,
+    forceDisposition: `${dispMetaA.nameZh} (${dispMetaA.nameEn}) vs ${dispMetaB.nameZh}`,
+    goingFirst: goingFirstA,
+    setupCompleted: true,
+    preGameCheckedIds: [],
+    round: 1,
+    activeTurn: goingFirstA ? 'mine' : 'opponent',
+    phase: 'command',
+    myCp: slotA.cp,
+    oppCp: slotB?.cp ?? 0,
+    myPaintedBonus: false,
+    oppPaintedBonus: false,
+    secondaryMode: slotA.secondaryMode,
+    extraCpEarnedRounds: [],
+    oppExtraCpEarnedRounds: [],
+    activeSecondaries: [],
+    roundScores: [1, 2, 3, 4, 5].map((round) => ({
+      round,
+      myPrimary: 0,
+      mySecondary: 0,
+      oppPrimary: 0,
+      oppSecondary: 0,
+    })),
+    liveUnits: slotA.liveUnits,
+    ftgg: slotA.ftgg,
+    katah: slotA.katah,
+    waaagh: slotA.waaagh,
+    cpLedger: [],
+    logs: [
+      {
+        id: `log-init-${Date.now()}`,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+        round: 1,
+        turn: goingFirstA ? 'mine' : 'opponent',
+        phase: 'command',
+        message: `正式開戰（11E Layout ${input.missionSetup.layout}）：${slotA.rosterName} vs ${opponentLabel}（${goingFirstA ? '玩家 A 先手' : '玩家 B 先手'}）`,
+      },
+    ],
+    analytics: {
+      roundsPlayed: 1,
+      cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+      observerCasualties: [],
+      finalMyCp: 0,
+    },
+    startedAt: new Date().toISOString(),
+    ...(slotB
+      ? {
+          players: { A: slotA, B: slotB },
+          viewingPlayer: 'A',
+          dualViewMode: input.dualViewMode ?? 'own-phone',
+        }
+      : {}),
+    missionSetup: input.missionSetup,
+  };
+}
+
+/**
+ * Mirrors top-level live fields back into the currently viewed BattlePlayerSlot
+ * (and opponent CP/painted bonus into the opposite slot) so `players.A` and `players.B`
+ * always remain authoritative and symmetric.
+ */
+export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBattleState {
+  if (!battle.players) return battle;
+  const view: 'A' | 'B' = battle.viewingPlayer ?? 'A';
+  const other: 'A' | 'B' = view === 'A' ? 'B' : 'A';
+  const curSlot = battle.players[view];
+  const oppSlot = battle.players[other];
+
+  const updatedCur: BattlePlayerSlot = {
+    ...curSlot,
+    liveUnits: battle.liveUnits,
+    cp: battle.myCp,
+    paintedBonus: battle.myPaintedBonus,
+    activeSecondaries: battle.activeSecondaries,
+    extraCpEarnedRounds: battle.extraCpEarnedRounds ?? [],
+    secondaryMode: battle.secondaryMode ?? curSlot.secondaryMode,
+    ftgg: battle.ftgg,
+    katah: battle.katah,
+    waaagh: battle.waaagh,
+  };
+
+  const updatedOpp: BattlePlayerSlot = {
+    ...oppSlot,
+    cp: battle.oppCp,
+    paintedBonus: battle.oppPaintedBonus,
+    extraCpEarnedRounds: battle.oppExtraCpEarnedRounds ?? oppSlot.extraCpEarnedRounds,
+  };
+
+  return {
+    ...battle,
+    players:
+      view === 'A'
+        ? { A: updatedCur, B: updatedOpp }
+        : { A: updatedOpp, B: updatedCur },
+  };
+}
+
+/**
+ * Switches active HUD perspective between Player A and Player B in Single-Device Dual View.
+ * Automatically flips activeTurn, goingFirst, CP, roundScores, and swaps liveUnits + faction widgets.
+ */
+export function switchBattleViewingPlayer(
+  battle: ActiveBattleState,
+  target: 'A' | 'B'
+): ActiveBattleState {
+  if (!battle.players) return battle;
+  const current: 'A' | 'B' = battle.viewingPlayer ?? 'A';
+  if (current === target) return battle;
+
+  const synced = syncTopLevelToPlayerSlots(battle);
+  if (!synced.players) return synced;
+
+  const nextSlot = synced.players[target];
+  const nextOppSlot = synced.players[current];
+
+  const swappedScores = synced.roundScores.map((r) => ({
+    round: r.round,
+    myPrimary: r.oppPrimary,
+    mySecondary: r.oppSecondary,
+    oppPrimary: r.myPrimary,
+    oppSecondary: r.mySecondary,
+  }));
+
+  return {
+    ...synced,
+    viewingPlayer: target,
+    dualViewMode: 'single-phone',
+    rosterId: nextSlot.rosterId,
+    rosterName: nextSlot.rosterName,
+    factionId: nextSlot.factionId,
+    selectedDetachmentIds: [...nextSlot.selectedDetachmentIds],
+    opponentFaction: `${nextOppSlot.factionNameZh} · ${nextOppSlot.rosterName}`,
+    goingFirst: !synced.goingFirst,
+    activeTurn: synced.activeTurn === 'mine' ? 'opponent' : 'mine',
+    myCp: nextSlot.cp,
+    oppCp: nextOppSlot.cp,
+    myPaintedBonus: nextSlot.paintedBonus,
+    oppPaintedBonus: nextOppSlot.paintedBonus,
+    secondaryMode: nextSlot.secondaryMode,
+    activeSecondaries: nextSlot.activeSecondaries,
+    extraCpEarnedRounds: nextSlot.extraCpEarnedRounds,
+    oppExtraCpEarnedRounds: nextOppSlot.extraCpEarnedRounds,
+    roundScores: swappedScores,
+    liveUnits: nextSlot.liveUnits,
+    ftgg: nextSlot.ftgg,
+    katah: nextSlot.katah,
+    waaagh: nextSlot.waaagh,
+  };
+}
+
+/**
+ * Adjusts wounds on an opponent unit inside the opposite BattlePlayerSlot without changing perspective.
+ */
+export function applyOpponentUnitWoundDelta(
+  battle: ActiveBattleState,
+  instanceId: string,
+  delta: number
+): ActiveBattleState {
+  if (!battle.players) return battle;
+  const synced = syncTopLevelToPlayerSlots(battle);
+  if (!synced.players) return synced;
+
+  const view: 'A' | 'B' = synced.viewingPlayer ?? 'A';
+  const oppKey: 'A' | 'B' = view === 'A' ? 'B' : 'A';
+  const oppSlot = synced.players[oppKey];
+
+  const nextOppUnits = oppSlot.liveUnits.map((u) =>
+    u.instanceId === instanceId ? applyWoundDelta(u, delta) : u
+  );
+
+  const updatedOpp: BattlePlayerSlot = {
+    ...oppSlot,
+    liveUnits: nextOppUnits,
+  };
+
+  return {
+    ...synced,
+    players:
+      oppKey === 'B'
+        ? { A: synced.players.A, B: updatedOpp }
+        : { A: updatedOpp, B: synced.players.B },
+  };
+}
+
+/**
+ * Attaches (or replaces) an opponent roster mid-battle so Opponent Live Cards & Single-Device Dual View work immediately.
+ */
+export function attachOpponentRosterToBattle(
+  battle: ActiveBattleState,
+  oppRoster: ArmyRoster,
+  myRosterFallback: ArmyRoster
+): ActiveBattleState {
+  const oppFaction = getFactionById(oppRoster.factionId);
+  const view: 'A' | 'B' = battle.viewingPlayer ?? 'A';
+
+  let slotA: BattlePlayerSlot;
+  let slotB: BattlePlayerSlot;
+
+  if (battle.players) {
+    const synced = syncTopLevelToPlayerSlots(battle);
+    const existingSelf = synced.players![view];
+    const newOpp = createPlayerSlotFromRoster(view === 'A' ? 'B' : 'A', oppRoster, oppFaction, {
+      label: view === 'A' ? '玩家 B' : '玩家 A',
+      goingFirst: !battle.goingFirst,
+    });
+    slotA = view === 'A' ? existingSelf : newOpp;
+    slotB = view === 'A' ? newOpp : existingSelf;
+  } else {
+    const myFaction = getFactionById(battle.factionId);
+    slotA = createPlayerSlotFromRoster('A', myRosterFallback, myFaction, {
+      label: '玩家 A',
+      goingFirst: battle.goingFirst,
+      liveUnitsOverride: battle.liveUnits,
+    });
+    slotA.cp = battle.myCp;
+    slotA.paintedBonus = battle.myPaintedBonus;
+    slotA.activeSecondaries = battle.activeSecondaries;
+    slotA.ftgg = battle.ftgg;
+    slotA.katah = battle.katah;
+    slotA.waaagh = battle.waaagh;
+
+    slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
+      label: '玩家 B',
+      goingFirst: !battle.goingFirst,
+    });
+    slotB.cp = battle.oppCp;
+    slotB.paintedBonus = battle.oppPaintedBonus;
+  }
+
+  const oppSlot = view === 'A' ? slotB : slotA;
+  return {
+    ...battle,
+    hostFactionId: battle.hostFactionId ?? slotA.factionId,
+    opponentFaction: `${oppSlot.factionNameZh} · ${oppSlot.rosterName}`,
+    players: { A: slotA, B: slotB },
+    viewingPlayer: view,
+    dualViewMode: battle.dualViewMode ?? 'own-phone',
+  };
+}
+
+/**
+ * Reserved clean sync interface for future dual-device real-time match synchronization
+ * (e.g. WebRTC DataChannel / WebSocket / Firebase room sync).
+ */
+export interface MatchSyncSnapshot {
+  schemaVersion: 1;
+  battleId: string;
+  syncedAt: string;
+  round: number;
+  phase: PhaseId;
+  activePlayer: 'A' | 'B';
+  players: { A: BattlePlayerSlot; B: BattlePlayerSlot };
+  missionSetup?: BattleMissionSetup;
+}
+
+export function exportMatchSyncSnapshot(battle: ActiveBattleState): MatchSyncSnapshot | null {
+  const synced = syncTopLevelToPlayerSlots(battle);
+  if (!synced.players) return null;
+  const view: 'A' | 'B' = synced.viewingPlayer ?? 'A';
+  const activePlayer: 'A' | 'B' =
+    synced.activeTurn === 'mine' ? view : view === 'A' ? 'B' : 'A';
+  return {
+    schemaVersion: 1,
+    battleId: synced.id,
+    syncedAt: new Date().toISOString(),
+    round: synced.round,
+    phase: synced.phase,
+    activePlayer,
+    players: structuredClone(synced.players),
+    missionSetup: synced.missionSetup ? structuredClone(synced.missionSetup) : undefined,
+  };
+}
+
+export function applyMatchSyncSnapshot(
+  battle: ActiveBattleState,
+  snapshot: MatchSyncSnapshot
+): ActiveBattleState {
+  const view: 'A' | 'B' = battle.viewingPlayer ?? 'A';
+  const mySlot = snapshot.players[view];
+  const oppSlot = snapshot.players[view === 'A' ? 'B' : 'A'];
+  return {
+    ...battle,
+    round: snapshot.round,
+    phase: snapshot.phase,
+    activeTurn: snapshot.activePlayer === view ? 'mine' : 'opponent',
+    myCp: mySlot.cp,
+    oppCp: oppSlot.cp,
+    liveUnits: mySlot.liveUnits,
+    ftgg: mySlot.ftgg,
+    katah: mySlot.katah,
+    waaagh: mySlot.waaagh,
+    players: structuredClone(snapshot.players),
+    missionSetup: snapshot.missionSetup ?? battle.missionSetup,
+  };
+}
+

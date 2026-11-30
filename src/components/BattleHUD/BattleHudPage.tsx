@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeftRight,
   ArrowRight,
   Calculator,
   CheckCircle2,
@@ -9,8 +10,10 @@ import {
   ChevronUp,
   ClipboardList,
   Crosshair,
+  Eye,
   Flame,
   Lock,
+  Map as MapIcon,
   Minus,
   Play,
   Plus,
@@ -42,6 +45,8 @@ import { useAppStore } from '../../store/useAppStore.ts';
 import { ScoreboardPage } from '../Scoreboard/ScoreboardPage.tsx';
 import { SetupWizardPage } from '../SetupWizard/SetupWizardPage.tsx';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
+import { MissionMapModal } from './MissionMapModal.tsx';
+import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 
 function improveSkillDisplay(skill: string): string {
   const m = skill.match(/^(\d)\+$/);
@@ -63,6 +68,9 @@ export const BattleHudPage: React.FC = () => {
     advancePhase,
     switchToMyTurn,
     switchToOpponentTurn,
+    switchViewingPlayer,
+    adjustOpponentUnitWounds,
+    attachOpponentRosterMidBattle,
     setPhaseDirect,
     adjustCp,
     updateRoundScore,
@@ -80,8 +88,11 @@ export const BattleHudPage: React.FC = () => {
     showToast,
   } = useAppStore();
 
-  // Strictly isolate Battle HUD to the active faction
-  const battle = storeBattle && storeBattle.factionId === activeFactionId ? storeBattle : null;
+  // Strictly isolate Battle HUD to the active host faction (while allowing single-device A↔B perspective switching!)
+  const battle =
+    storeBattle && (storeBattle.hostFactionId ?? storeBattle.factionId) === activeFactionId
+      ? storeBattle
+      : null;
 
   const [selectedStratTargetId, setSelectedStratTargetId] = useState('');
   const [showFullUnits, setShowFullUnits] = useState(false);
@@ -93,24 +104,28 @@ export const BattleHudPage: React.FC = () => {
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+  const [oppDrawerOpen, setOppDrawerOpen] = useState(false);
+  const [missionModalOpen, setMissionModalOpen] = useState(false);
 
   useEffect(() => {
     setScoreboardOpen(!noviceMode);
   }, [noviceMode]);
 
-  // Reset phase mini-checklist whenever round, turn, phase, or active faction changes
+  // Reset phase mini-checklist whenever round, turn, phase, viewing player, or active faction changes
   useEffect(() => {
     setCheckedSteps({});
     setShowChargeRules(false);
-  }, [activeFactionId, battle?.round, battle?.activeTurn, battle?.phase]);
+  }, [activeFactionId, battle?.viewingPlayer, battle?.round, battle?.activeTurn, battle?.phase]);
 
   const notify = (msg: string, kind: 'info' | 'success' | 'warn' | 'error' = 'info') => {
     showToast(msg, kind);
   };
 
+  // Use the currently viewed player's factionConfig inside an active dual-player battle
+  const effectiveFactionId = battle?.factionId ?? activeFactionId;
   const factionConfig = useMemo(
-    () => getFactionConfig(activeFactionId),
-    [activeFactionId]
+    () => getFactionConfig(effectiveFactionId),
+    [effectiveFactionId]
   );
   const faction = factionConfig.baseline;
 
@@ -124,7 +139,7 @@ export const BattleHudPage: React.FC = () => {
           尚未啟動【{factionConfig.nameZh}】實戰對戰
         </div>
         <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto">
-          各陣營實戰儀表板與計分狀態已完全隔離。從目前【{factionConfig.nameZh}】軍表「{roster.name}」進入精簡開局設定，或直接快速開打進入五階段實戰儀表板。
+          各陣營實戰儀表板與計分狀態已完全隔離。從目前【{factionConfig.nameZh}】軍表「{roster.name}」進入 11 版開戰流程精靈，或直接快速開打進入五階段實戰儀表板。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button
@@ -132,7 +147,7 @@ export const BattleHudPage: React.FC = () => {
             onClick={startNewBattleWizard}
             className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm cursor-pointer"
           >
-            開局快速設定
+            開始 11 版開戰精靈
           </button>
           <button
             type="button"
@@ -151,10 +166,18 @@ export const BattleHudPage: React.FC = () => {
   }
 
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
-  const rosterUnitMap = new Map(roster.units.map((ru) => [ru.instanceId, ru]));
+  const viewedRosterUnits =
+    battle.players?.[battle.viewingPlayer ?? 'A']?.rosterSnapshot.units ?? roster.units;
+  const rosterUnitMap = new Map(viewedRosterUnits.map((ru) => [ru.instanceId, ru]));
   const phaseDef = CORE_RULES.phases.find((p) => p.id === battle.phase) ?? CORE_RULES.phases[0];
   const relevantStrats = getRelevantStratagems(battle, faction);
   const totals = calculateScoreTotals(battle);
+
+  const oppSlotKey: 'A' | 'B' = (battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A';
+  const oppSlot = battle.players?.[oppSlotKey] ?? null;
+  const oppSurvivingCount = oppSlot
+    ? oppSlot.liveUnits.filter((u) => u.deploymentStatus !== 'destroyed').length
+    : 0;
 
   const isOpponentTurn = battle.activeTurn === 'opponent';
 
@@ -408,6 +431,46 @@ export const BattleHudPage: React.FC = () => {
         />
 
         <div className="p-3.5 space-y-3">
+          {/* Lightweight Single-Device Dual-Perspective Switcher (when both rosters loaded) */}
+          {battle.players && (
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-main)] text-xs">
+              <div className="flex items-center gap-1.5 text-[var(--text-muted)] font-bold">
+                <ArrowLeftRight className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
+                <span>單機雙人視角：</span>
+              </div>
+              <div className="inline-flex rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-0.5">
+                {(['A', 'B'] as const).map((slotId) => {
+                  const slot = battle.players![slotId];
+                  const active = (battle.viewingPlayer ?? 'A') === slotId;
+                  return (
+                    <button
+                      key={slotId}
+                      type="button"
+                      onClick={() => {
+                        if (!active) {
+                          switchViewingPlayer(slotId);
+                          notify(
+                            `已切換為【玩家 ${slotId} · ${slot.factionNameZh}】視角（HUD 與軍團規則已同步切換）`,
+                            'info'
+                          );
+                        }
+                      }}
+                      className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-black transition cursor-pointer ${
+                        active
+                          ? slotId === 'A'
+                            ? 'bg-[var(--accent-gold)] text-black'
+                            : 'bg-[var(--accent-cyan)] text-black'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                      }`}
+                    >
+                      玩家 {slotId}（{slot.factionNameZh}）
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               {battle.isSample && (
@@ -493,6 +556,29 @@ export const BattleHudPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setOppDrawerOpen(true)}
+                className="touch-btn px-2.5 py-1.5 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                對手部隊活卡
+                {oppSlot && (
+                  <span className="px-1.5 py-0.2 rounded bg-black/25 font-mono-hud text-[10px]">
+                    {oppSurvivingCount}/{oppSlot.liveUnits.length}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMissionModalOpen(true)}
+                className="touch-btn px-2.5 py-1.5 rounded-xl border border-[var(--accent-gold)]/55 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+              >
+                <MapIcon className="w-3.5 h-3.5" />
+                任務與地圖
+              </button>
+
               <button
                 type="button"
                 onClick={() => setTouchLocked(!touchLocked)}
@@ -1994,6 +2080,25 @@ export const BattleHudPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Opponent Live Unit Cards Drawer */}
+      <OpponentUnitsDrawer
+        isOpen={oppDrawerOpen}
+        onClose={() => setOppDrawerOpen(false)}
+        battle={battle}
+        onAdjustOpponentWounds={(instanceId, delta) =>
+          guardTouch(() => adjustOpponentUnitWounds(instanceId, delta))
+        }
+        onAttachOpponentRoster={attachOpponentRosterMidBattle}
+        onNotify={notify}
+      />
+
+      {/* Active Match Mission & Battlefield Layout Quick Reference Modal */}
+      <MissionMapModal
+        isOpen={missionModalOpen}
+        onClose={() => setMissionModalOpen(false)}
+        battle={battle}
+      />
     </div>
   );
 };

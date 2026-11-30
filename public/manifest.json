@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "T'au Tactical Command — 戰鎚 40K 第 11 版鈦帝國戰術助手",
-  "short_name": "T'au 戰術助手",
-  "description": "離線可用、手機優先的 Warhammer 40,000 第 11 版鈦帝國建軍、實戰與計分助手 PWA",
+  "name": "40K對戰助手 — 戰鎚 40K 第 11 版建軍與實戰工具",
+  "short_name": "40K對戰助手",
+  "description": "離線可用、手機優先的 Warhammer 40,000 第 11 版建軍、開戰精靈、實戰與計分助手 PWA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

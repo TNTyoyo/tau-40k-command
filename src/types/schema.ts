@@ -279,12 +279,24 @@ export interface RosterUnit {
   notes?: string;
 }
 
+export type ForceDispositionId =
+  | 'take-and-hold'
+  | 'purge-the-foe'
+  | 'disruption'
+  | 'reconnaissance'
+  | 'priority-assets';
+
+export type BattleLayoutId = 'A' | 'B' | 'C';
+
 export interface ArmyRoster {
   id: string;
   name: string;
   factionId: string;
   battleSize: BattleSizeId;
   selectedDetachmentIds: string[];
+  selectedDisposition?: ForceDispositionId;
+  /** 11e: Leader attachments declared during list building (leaderInstanceId -> bodyguardInstanceId) */
+  leaderAttachments?: Record<string, string>;
   units: RosterUnit[];
   updatedAt: string;
 }
@@ -422,8 +434,55 @@ export interface BattleAnalytics {
   finalMyCp: number;
 }
 
+export interface BattlePlayerSlot {
+  slotId: 'A' | 'B';
+  label: string;
+  factionId: string;
+  factionNameZh: string;
+  rosterId: string;
+  rosterName: string;
+  battleSize: BattleSizeId;
+  selectedDetachmentIds: string[];
+  rosterSnapshot: ArmyRoster;
+  disposition?: ForceDispositionId;
+  secondaryMode: 'tactical' | 'fixed';
+  liveUnits: LiveUnitState[];
+  cp: number;
+  paintedBonus: boolean;
+  activeSecondaries: string[];
+  extraCpEarnedRounds: number[];
+  ftgg: FtggState;
+  katah?: MartialKatahState;
+  waaagh?: WaaaghState;
+}
+
+export interface BattleMissionSetup {
+  missionDeck: 'chapter-approved-2026-27';
+  dispositionA: ForceDispositionId;
+  dispositionB: ForceDispositionId;
+  primaryMissionIdA: string;
+  primaryMissionIdB: string;
+  layout: BattleLayoutId;
+  twistEnabled: boolean;
+  twistId?: string;
+  /** Effective primary mission override when Mirrored World twist is active */
+  mirroredMissionId?: string;
+  attacker: 'A' | 'B';
+  defender: 'A' | 'B';
+  firstTurn: 'A' | 'B';
+  rollAttackerA?: number;
+  rollAttackerB?: number;
+  rollFirstTurnA?: number;
+  rollFirstTurnB?: number;
+  deploymentChecked?: boolean;
+  redeployChecked?: boolean;
+  scoutsChecked?: boolean;
+}
+
 export interface ActiveBattleState {
   id: string;
+  /** Host faction key for faction-isolated storage (defaults to factionId when single-player) */
+  hostFactionId?: string;
   rosterId: string;
   rosterName: string;
   factionId: string;
@@ -455,6 +514,14 @@ export interface ActiveBattleState {
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;
   startedAt: string;
+  /** Symmetric dual-player state (supports Opponent Live Cards, Single-Device Dual View & future dual-device sync) */
+  players?: {
+    A: BattlePlayerSlot;
+    B: BattlePlayerSlot;
+  };
+  viewingPlayer?: 'A' | 'B';
+  dualViewMode?: 'own-phone' | 'single-phone';
+  missionSetup?: BattleMissionSetup;
 }
 
 export interface MatchReportRecord {

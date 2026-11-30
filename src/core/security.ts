@@ -90,6 +90,14 @@ function sanitizeModelSelections(raw: unknown, modelCount: number): ModelWargear
   return out;
 }
 
+const ALLOWED_DISPOSITIONS = new Set<string>([
+  'take-and-hold',
+  'purge-the-foe',
+  'disruption',
+  'reconnaissance',
+  'priority-assets',
+]);
+
 /**
  * Validates and normalizes an untrusted ArmyRoster payload (e.g. from ShareCode or external import),
  * blocking prototype pollution, oversized arrays, invalid enums, and runaway strings.
@@ -117,6 +125,16 @@ export function sanitizeImportedRoster(raw: unknown): ArmyRoster {
         .slice(0, 10)
         .map((d) => d.trim().slice(0, 80))
     : [];
+
+  const selectedDisposition =
+    typeof obj.selectedDisposition === 'string' &&
+    ALLOWED_DISPOSITIONS.has(obj.selectedDisposition)
+      ? (obj.selectedDisposition as ArmyRoster['selectedDisposition'])
+      : undefined;
+
+  const leaderAttachmentsRaw = sanitizeStringRecord(obj.leaderAttachments, 60);
+  const leaderAttachments =
+    Object.keys(leaderAttachmentsRaw).length > 0 ? leaderAttachmentsRaw : undefined;
 
   const units: RosterUnit[] = [];
   for (let idx = 0; idx < obj.units.length; idx++) {
@@ -172,6 +190,8 @@ export function sanitizeImportedRoster(raw: unknown): ArmyRoster {
         : 'tau',
     battleSize,
     selectedDetachmentIds,
+    ...(selectedDisposition ? { selectedDisposition } : {}),
+    ...(leaderAttachments ? { leaderAttachments } : {}),
     units,
     updatedAt:
       typeof obj.updatedAt === 'string' && obj.updatedAt.trim()
