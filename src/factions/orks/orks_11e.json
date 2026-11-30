@@ -7,7 +7,7 @@
   "nameZh": "歐克蠻人",
   "isMockSample": false,
   "dataVersion": "11e-codex-2026.10-mfm-v1.6",
-  "lastSyncedAt": "2026-11-30T00:00:00Z",
+  "lastSyncedAt": "2026-11-30T05:05:00Z",
   "armyRuleNameEn": "Waaagh! & Orks Army Rules",
   "armyRuleNameZh": "Waaagh! 狂潮與歐克軍團規則",
   "armyRuleTextEn": "Friendly ORKS units with Waaagh! can re-roll Advance rolls and become Riled Up (5+ Invulnerable save, ranged weapons gain [ASSAULT], and Advancing does not prevent declaring a Charge). War Cry (Once per battle, per army, start of Command phase): friendly ORKS units with Waaagh! are Riled Up until the end of the next turn. Also includes Da Boss (+1 CP if Warlord) and Unstable Energies (Psyker Level).",
@@ -950,9 +950,9 @@
       "nameZh": "瘋狂技霸團",
       "dpCost": 1,
       "ruleName": "Unpredictable Genius",
-      "ruleNameZh": "不可預測的天才（待勘誤核對 11E）",
-      "ruleText": "[TODO: 待勘誤核對 (11E)] When a friendly BIG MEK, MEK GUNZ, MORKANAUT or WAZBOM BLASTAJET focuses all ranged attacks into one target, roll one D6 for a random experimental effect (1: target 4++ InSv; 2-3: D3 MW to nearby enemy within 3\"; 4: +1 to hit; 5: target gains FLY & loses cover; 6: target -1 T).",
-      "ruleTextZh": "【待勘誤核對 11E】友軍大技霸／技霸砲／莫克巨人／炸彈噴射機集中全火力射擊單一目標時擲 1D6 觸發隨機瘋狂實驗效果（確切 1–6 表條文請依 11 版紙本／App 聖典複核）。",
+      "ruleNameZh": "不可預測的天才",
+      "ruleText": "In your Shooting phase, when every model in a friendly BIG MEK, MEK GUNZ, MORKANAUT or WAZBOM BLASTAJET unit targets the same enemy unit, roll one D6: 1 (Dat's Weird): target has 4+ InSv until your unit has shot; 2-3 (Hop Splat): another enemy unit within 3\" of target suffers D3 MW; 4 (Seekerz): attacks have +1 to hit rolls; 5 (Lifted): target gains FLY and cannot have Benefit of Cover; 6 (Runtified): target has -1 T until your unit has shot.",
+      "ruleTextZh": "我方射擊階段，友軍【大技霸／技霸砲／莫克巨人／炸彈噴射機】全員集火單一目標時擲 1D6：1 目標獲 4++ 無敵豁免；2–3 目標 3\" 內另一敵軍受 D3 致命傷；4 本次射擊命中 +1；5 目標獲飛行且失去掩體；6 目標韌性 T -1。",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -1336,9 +1336,9 @@
       "nameZh": "飛行小子隊",
       "dpCost": 1,
       "ruleName": "Skyborne Loons",
-      "ruleNameZh": "空中瘋子（待勘誤核對 11E）",
-      "ruleText": "Friendly ORKS AIRCRAFT units do not count towards Reserves limits. [TODO: 待勘誤核對 (11E)] While riled up, friendly ORKS AIRCRAFT and DEFFKOPTAS gain a ranged accuracy bonus (confirm exact +1 to hit vs re-roll Hit 1s in Codex).",
-      "ruleTextZh": "友軍歐克 [飛行器] 不計入預備隊上限。【待勘誤核對 11E】激昂期間友軍歐克飛行器與死亡直升機之遠程命中增益（命中 +1 或重擲命中 1）待人工依 11 版聖典複核。",
+      "ruleNameZh": "空中瘋子",
+      "ruleText": "Friendly ORKS AIRCRAFT units do not count towards strategic reserves points limits. While a friendly ORKS AIRCRAFT or DEFFKOPTAS unit is riled up, that unit's ranged attacks have +1 to hit rolls.",
+      "ruleTextZh": "友軍歐克【飛行器】不計入戰略預備隊點數上限；激昂 (Riled Up) 期間，友軍歐克【飛行器】與【死亡直升機】遠程攻擊命中擲骰 +1。",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -1530,9 +1530,9 @@
       "nameZh": "靈能怪幫",
       "dpCost": 1,
       "ruleName": "Powers of da Waaagh!",
-      "ruleNameZh": "Waaagh! 靈能之力（待勘誤核對 11E）",
-      "ruleText": "Friendly ORKS PSYKER [PSYCHIC] attacks add 1 to Strength (plus +1 S per 5 models in unit). [TODO: 待勘誤核對 (11E)] Grants two level-1 psychic powers: Roar of Mork & Visions of Violence (exact power text pending official Codex verification).",
-      "ruleTextZh": "友軍歐克靈能者之 [靈能] 攻擊力量 S +1（單位每 5 名模型再額外 +1 S），並解鎖 2 項 1 級靈能技能（Roar of Mork / Visions of Violence，確切條文【待勘誤核對 11E】）。",
+      "ruleNameZh": "Waaagh! 靈能之力",
+      "ruleText": "Friendly ORKS PSYKER models gain the Roar of Mork (Psychic Level 1: 12\" enemy non-M/V battle-shock test at -1 per 10 models; 1 = caster battle-shocked) and Visions of Violence (Psychic Level 1: Fight phase unit gains Fights First; 1 = battle-shocked) psychic abilities. [PSYCHIC] attacks of those models gain +1 S, plus +1 S per 5 models in their unit (or embarked within).",
+      "ruleTextZh": "友軍歐克靈能者之 [靈能] 攻擊力量 S +1（單位每 5 名模型或車載每 5 名再額外 +1 S），並解鎖 2 項 1 級靈能技：「莫克咆哮」（12\" 敵方非怪獸／載具震懾檢定，我方每 10 模 -1）與「暴力幻象」（近戰獲先手打擊）。",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -2520,34 +2520,32 @@
           "nameEn": "Ranged Weapon",
           "nameZh": "遠程武器",
           "kind": "weapon-swap",
-          "scope": "per-model",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設自訂大槍，可替換為複合火箭或複合噴火器。",
           "defaultChoiceId": "ch-wb-kshoota",
           "choices": [
             {
               "id": "ch-wb-kshoota",
-              "labelEn": "Kustom Shoota",
-              "labelZh": "改裝突擊槍",
-              "replacesWeaponIds": [
-                "wb-kombi-rok",
-                "wb-kombi-sko"
+              "labelEn": "Kustom Shoota (Default)",
+              "labelZh": "自訂大槍（預設）",
+              "addsWeaponIds": [
+                "wb-kshoota"
               ]
             },
             {
               "id": "ch-wb-kombi-rok",
               "labelEn": "Kombi-rokkit",
-              "labelZh": "組合火箭槍",
-              "replacesWeaponIds": [
-                "wb-kshoota",
-                "wb-kombi-sko"
+              "labelZh": "複合火箭",
+              "addsWeaponIds": [
+                "wb-kombi-rok"
               ]
             },
             {
               "id": "ch-wb-kombi-sko",
               "labelEn": "Kombi-skorcha",
-              "labelZh": "組合噴火槍",
-              "replacesWeaponIds": [
-                "wb-kshoota",
-                "wb-kombi-rok"
+              "labelZh": "複合噴火器",
+              "addsWeaponIds": [
+                "wb-kombi-sko"
               ]
             }
           ]
@@ -2557,23 +2555,24 @@
           "nameEn": "Melee Weapon",
           "nameZh": "近戰武器",
           "kind": "weapon-swap",
-          "scope": "per-model",
-          "defaultChoiceId": "ch-wb-pklaw",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設自訂砍刀，可替換為動力爪。",
+          "defaultChoiceId": "ch-wb-kchoppa",
           "choices": [
             {
               "id": "ch-wb-kchoppa",
-              "labelEn": "Kustom Choppa",
-              "labelZh": "改裝砍刀 (S7 Cleave 2)",
-              "replacesWeaponIds": [
-                "wb-pklaw"
+              "labelEn": "Kustom Choppa (Default)",
+              "labelZh": "自訂砍刀（預設）",
+              "addsWeaponIds": [
+                "wb-kchoppa"
               ]
             },
             {
               "id": "ch-wb-pklaw",
               "labelEn": "Power Klaw",
-              "labelZh": "動力爪 (S12 AP-2 D2)",
-              "replacesWeaponIds": [
-                "wb-kchoppa"
+              "labelZh": "動力爪",
+              "addsWeaponIds": [
+                "wb-pklaw"
               ]
             }
           ]
@@ -2940,24 +2939,26 @@
       "wargearOptions": [
         {
           "id": "opt-bbsq-thump",
-          "nameEn": "Optional Thump Gun",
-          "nameZh": "選配重擊榴彈槍",
+          "nameEn": "Thump Gun",
+          "nameZh": "選配重擊砲",
           "kind": "wargear-toggle",
-          "scope": "per-model",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "可免費額外裝備 1 門重擊砲。",
           "defaultChoiceId": "ch-bbsq-thump-yes",
           "choices": [
             {
               "id": "ch-bbsq-thump-yes",
-              "labelEn": "Equipped with Thump Gun",
-              "labelZh": "攜帶重擊榴彈槍"
+              "labelEn": "Equip Thump Gun (Default)",
+              "labelZh": "裝備重擊砲（預設免費）",
+              "addsWeaponIds": [
+                "bbsq-thump"
+              ]
             },
             {
               "id": "ch-bbsq-thump-no",
               "labelEn": "No Thump Gun",
-              "labelZh": "不攜帶",
-              "replacesWeaponIds": [
-                "bbsq-thump"
-              ]
+              "labelZh": "不裝備重擊砲",
+              "addsWeaponIds": []
             }
           ]
         }
@@ -3101,23 +3102,24 @@
           "nameEn": "Ranged Weapon",
           "nameZh": "遠程武器",
           "kind": "weapon-swap",
-          "scope": "per-model",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設自訂超級爆能槍，可替換為牽引光束砲。",
           "defaultChoiceId": "ch-bmek-kmb",
           "choices": [
             {
               "id": "ch-bmek-kmb",
-              "labelEn": "Kustom Mega-blasta",
-              "labelZh": "改裝兆能爆能槍",
-              "replacesWeaponIds": [
-                "bmek-traktor"
+              "labelEn": "Kustom Mega-blasta (Default)",
+              "labelZh": "自訂超級爆能槍（預設）",
+              "addsWeaponIds": [
+                "bmek-kmb"
               ]
             },
             {
               "id": "ch-bmek-traktor",
               "labelEn": "Traktor Blasta",
-              "labelZh": "牽引爆能砲 (反飛行 2+)",
-              "replacesWeaponIds": [
-                "bmek-kmb"
+              "labelZh": "牽引光束砲",
+              "addsWeaponIds": [
+                "bmek-traktor"
               ]
             }
           ]
@@ -3127,23 +3129,24 @@
           "nameEn": "Melee Weapon",
           "nameZh": "近戰武器",
           "kind": "weapon-swap",
-          "scope": "per-model",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設動力爪，可替換為大鑽頭。",
           "defaultChoiceId": "ch-bmek-pklaw",
           "choices": [
             {
               "id": "ch-bmek-pklaw",
-              "labelEn": "Power Klaw",
-              "labelZh": "動力爪",
-              "replacesWeaponIds": [
-                "bmek-drilla"
+              "labelEn": "Power Klaw (Default)",
+              "labelZh": "動力爪（預設）",
+              "addsWeaponIds": [
+                "bmek-pklaw"
               ]
             },
             {
               "id": "ch-bmek-drilla",
               "labelEn": "Drilla",
-              "labelZh": "重型鑽頭",
-              "replacesWeaponIds": [
-                "bmek-pklaw"
+              "labelZh": "大鑽頭",
+              "addsWeaponIds": [
+                "bmek-drilla"
               ]
             }
           ]
@@ -3289,51 +3292,53 @@
         {
           "id": "opt-bmma-ranged",
           "nameEn": "Ranged Weapon",
-          "nameZh": "遠程武器",
+          "nameZh": "主射擊武器",
           "kind": "weapon-swap",
-          "scope": "per-model",
-          "defaultChoiceId": "ch-bmma-kmb",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設自訂大槍，可替換為自訂超級爆能槍。",
+          "defaultChoiceId": "ch-bmma-kshoota",
           "choices": [
             {
               "id": "ch-bmma-kshoota",
-              "labelEn": "Kustom Shoota",
-              "labelZh": "改裝突擊槍",
-              "replacesWeaponIds": [
-                "bmma-kmb"
+              "labelEn": "Kustom Shoota (Default)",
+              "labelZh": "自訂大槍（預設）",
+              "addsWeaponIds": [
+                "bmma-kshoota"
               ]
             },
             {
               "id": "ch-bmma-kmb",
               "labelEn": "Kustom Mega-blasta",
-              "labelZh": "改裝兆能爆能槍",
-              "replacesWeaponIds": [
-                "bmma-kshoota"
+              "labelZh": "自訂超級爆能槍",
+              "addsWeaponIds": [
+                "bmma-kmb"
               ]
             }
           ]
         },
         {
           "id": "opt-bmma-aux",
-          "nameEn": "Back Mount",
-          "nameZh": "背部裝備",
+          "nameEn": "Back-Mounted Gear",
+          "nameZh": "背部選配裝備",
           "kind": "wargear-toggle",
-          "scope": "per-model",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "自訂力場（4++ 遠程無敵豁免）或傳送爆能砲二選一。",
           "defaultChoiceId": "ch-bmma-kff",
           "choices": [
             {
               "id": "ch-bmma-kff",
-              "labelEn": "Kustom Force Field (4++ vs ranged)",
-              "labelZh": "改裝力場（抗射擊 4++）",
-              "replacesWeaponIds": [
-                "bmma-telly"
-              ],
-              "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "改裝力場：對遠程攻擊享 4+ 無敵豁免"
+              "labelEn": "Kustom Force Field (Default)",
+              "labelZh": "自訂力場 KFF（預設：遠程 4++）",
+              "addsWeaponIds": [],
+              "grantsAbilityNoteZh": "自訂力場 (KFF)：所屬單位對遠程攻擊享 4+ 無敵豁免"
             },
             {
               "id": "ch-bmma-telly",
               "labelEn": "Tellyport Blasta",
-              "labelZh": "傳送爆能砲"
+              "labelZh": "傳送爆能砲",
+              "addsWeaponIds": [
+                "bmma-telly"
+              ]
             }
           ]
         },
@@ -3342,23 +3347,24 @@
           "nameEn": "Melee Weapon",
           "nameZh": "近戰武器",
           "kind": "weapon-swap",
-          "scope": "per-model",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設動力爪，可替換為電鋸。",
           "defaultChoiceId": "ch-bmma-pklaw",
           "choices": [
             {
               "id": "ch-bmma-pklaw",
-              "labelEn": "Power Klaw",
-              "labelZh": "動力爪",
-              "replacesWeaponIds": [
-                "bmma-ksaw"
+              "labelEn": "Power Klaw (Default)",
+              "labelZh": "動力爪（預設）",
+              "addsWeaponIds": [
+                "bmma-pklaw"
               ]
             },
             {
               "id": "ch-bmma-ksaw",
               "labelEn": "Killsaw",
-              "labelZh": "殺戮鋸",
-              "replacesWeaponIds": [
-                "bmma-pklaw"
+              "labelZh": "電鋸",
+              "addsWeaponIds": [
+                "bmma-ksaw"
               ]
             }
           ]
@@ -4533,55 +4539,85 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-boyz-loadout",
-          "nameEn": "Squad Weapon Style",
-          "nameZh": "全隊武裝配置",
+          "id": "opt-boyz-nob",
+          "nameEn": "Boss Nob Weapon (Model #1)",
+          "nameZh": "老大 (Boss Nob) 近戰武器",
           "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "defaultChoiceId": "ch-boyz-choppa",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "小隊第 1 名模型為老大（固定配手槍），可選動力爪或大砍刀。",
+          "defaultChoiceId": "ch-boyz-nob-pklaw",
           "choices": [
             {
-              "id": "ch-boyz-choppa",
-              "labelEn": "Slugga & Choppa (Melee)",
-              "labelZh": "手槍＋砍刀（近戰主流）",
-              "replacesWeaponIds": [
-                "boyz-shoota"
+              "id": "ch-boyz-nob-pklaw",
+              "labelEn": "Slugga + Power Klaw (Default)",
+              "labelZh": "手槍 + 動力爪（預設）",
+              "addsWeaponIds": [
+                "boyz-slugga",
+                "boyz-pklaw"
               ]
             },
             {
-              "id": "ch-boyz-shoota",
-              "labelEn": "Shootas (Ranged)",
-              "labelZh": "突擊槍（射擊配置）",
-              "replacesWeaponIds": [
+              "id": "ch-boyz-nob-bigchoppa",
+              "labelEn": "Slugga + Big Choppa",
+              "labelZh": "手槍 + 大砍刀",
+              "addsWeaponIds": [
                 "boyz-slugga",
-                "boyz-choppa"
+                "boyz-bigchoppa"
               ]
             }
           ]
         },
         {
-          "id": "opt-boyz-nob",
-          "nameEn": "Boss Nob Weapon (W3)",
-          "nameZh": "小隊老大武器 (W3)",
+          "id": "opt-boyz-troopers",
+          "nameEn": "Boyz Weapons (Models #2+)",
+          "nameZh": "歐克小子武裝（每 10 名限 1 把重武器）",
           "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "defaultChoiceId": "ch-boyz-nob-pklaw",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "每名小子可選「手槍＋砍刀」或「大槍」；每滿 10 名模型至多 1 名可換裝重型大槍或火箭發射器。",
+          "defaultChoiceId": "ch-boyz-choppa",
           "choices": [
             {
-              "id": "ch-boyz-nob-pklaw",
-              "labelEn": "Power Klaw",
-              "labelZh": "動力爪",
-              "replacesWeaponIds": [
-                "boyz-bigchoppa"
+              "id": "ch-boyz-choppa",
+              "labelEn": "Slugga + Choppa (Default)",
+              "labelZh": "手槍 + 砍刀（預設）",
+              "addsWeaponIds": [
+                "boyz-slugga",
+                "boyz-choppa"
               ]
             },
             {
-              "id": "ch-boyz-nob-bigchoppa",
-              "labelEn": "Big Choppa",
-              "labelZh": "巨型砍刀",
-              "replacesWeaponIds": [
-                "boyz-pklaw"
+              "id": "ch-boyz-shoota",
+              "labelEn": "Shoota",
+              "labelZh": "大槍 (Shoota)",
+              "addsWeaponIds": [
+                "boyz-shoota"
               ]
+            },
+            {
+              "id": "ch-boyz-bshoota",
+              "labelEn": "Big Shoota (1 per 10)",
+              "labelZh": "重型大槍（每 10 模限 1）",
+              "addsWeaponIds": [
+                "boyz-bshoota"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 10
+              }
+            },
+            {
+              "id": "ch-boyz-rokkit",
+              "labelEn": "Rokkit Launcha (1 per 10)",
+              "labelZh": "火箭發射器（每 10 模限 1）",
+              "addsWeaponIds": [
+                "boyz-rokkit-blasta",
+                "boyz-rokkit-busta"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 10
+              }
             }
           ]
         }
@@ -4715,7 +4751,62 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-bsb-nob",
+          "nameEn": "Beast Snagga Nob (Model #1)",
+          "nameZh": "野獸獵手老大 (Nob)",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "小隊第 1 名模型為野獸獵手老大，裝備手槍與動力夾爪。",
+          "defaultChoiceId": "ch-bsb-nob-std",
+          "choices": [
+            {
+              "id": "ch-bsb-nob-std",
+              "labelEn": "Slugga + Power Snappa (Default)",
+              "labelZh": "手槍 + 動力夾爪（固定）",
+              "addsWeaponIds": [
+                "bsb-slugga",
+                "bsb-psnag"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-bsb-troopers",
+          "nameEn": "Beast Snagga Boyz Weapons (Models #2+)",
+          "nameZh": "獵手小子武裝（每 10 名限 1 把重擊砲）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "預設手槍＋砍刀；每滿 10 名模型至多 1 名可改配重擊砲 (Thump Gun)。",
+          "defaultChoiceId": "ch-bsb-choppa",
+          "choices": [
+            {
+              "id": "ch-bsb-choppa",
+              "labelEn": "Slugga + Choppa (Default)",
+              "labelZh": "手槍 + 砍刀（預設）",
+              "addsWeaponIds": [
+                "bsb-slugga",
+                "bsb-choppa"
+              ]
+            },
+            {
+              "id": "ch-bsb-thump",
+              "labelEn": "Thump Gun + Choppa (1 per 10)",
+              "labelZh": "重擊砲 + 砍刀（每 10 模限 1）",
+              "addsWeaponIds": [
+                "bsb-thump",
+                "bsb-choppa"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 10
+              }
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "bsb-fnp",
@@ -4929,40 +5020,38 @@
       "wargearOptions": [
         {
           "id": "opt-nobz-melee",
-          "nameEn": "Nob Melee Loadout",
-          "nameZh": "大隻佬近戰武器",
+          "nameEn": "Nobz Loadout",
+          "nameZh": "逐模型武裝配置",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "ruleSummaryZh": "每名模型裝備「成對重擊武器 (Paired Krumpas)」須額外 +5 pts（MFM v1.6）。",
-          "defaultChoiceId": "ch-nobz-pklaw",
+          "ruleSummaryZh": "每名老大預設手槍＋大砍刀；可替換為手槍＋動力爪，或雙持自訂重錘（取代手槍）。",
+          "defaultChoiceId": "ch-nobz-bigchoppa",
           "choices": [
             {
               "id": "ch-nobz-bigchoppa",
-              "labelEn": "Big Choppa",
-              "labelZh": "巨型砍刀",
-              "replacesWeaponIds": [
-                "nobz-pklaw",
-                "nobz-krumpas"
+              "labelEn": "Slugga + Big Choppa (Default)",
+              "labelZh": "手槍 + 大砍刀（預設）",
+              "addsWeaponIds": [
+                "nobz-slugga",
+                "nobz-bigchoppa"
               ]
             },
             {
               "id": "ch-nobz-pklaw",
-              "labelEn": "Power Klaw",
-              "labelZh": "動力爪",
-              "replacesWeaponIds": [
-                "nobz-bigchoppa",
-                "nobz-krumpas"
+              "labelEn": "Slugga + Power Klaw",
+              "labelZh": "手槍 + 動力爪",
+              "addsWeaponIds": [
+                "nobz-slugga",
+                "nobz-pklaw"
               ]
             },
             {
               "id": "ch-nobz-krumpas",
               "labelEn": "Paired Krumpas (+5 pts)",
-              "labelZh": "成對重擊武器 (+5 pts)",
+              "labelZh": "成對重擊武器（取代手槍 · +5 pts）",
               "pointsDelta": 5,
-              "replacesWeaponIds": [
-                "nobz-bigchoppa",
-                "nobz-pklaw",
-                "nobz-slugga"
+              "addsWeaponIds": [
+                "nobz-krumpas"
               ]
             }
           ]
@@ -5106,20 +5195,20 @@
       "wargearOptions": [
         {
           "id": "opt-mnobz-loadout",
-          "nameEn": "Meganob Loadout",
-          "nameZh": "兆甲武裝",
+          "nameEn": "Meganobz Loadout",
+          "nameZh": "巨甲老大武裝",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "ruleSummaryZh": "每把「殺戮鋸 (Killsaw)」或「雙聯殺戮鋸 (Twin Killsaws)」須額外 +5 pts（MFM v1.6）。",
+          "ruleSummaryZh": "每名巨甲老大預設自訂大槍＋動力爪，可換配自訂大槍＋電鋸或雙聯電鋸。",
           "defaultChoiceId": "ch-mnobz-pklaw",
           "choices": [
             {
               "id": "ch-mnobz-pklaw",
-              "labelEn": "Kustom Shoota & Power Klaw",
-              "labelZh": "改裝突擊槍＋動力爪",
-              "replacesWeaponIds": [
-                "mnobz-ksaw",
-                "mnobz-tksaw"
+              "labelEn": "Kustom Shoota + Power Klaw (Default)",
+              "labelZh": "自訂大槍 + 動力爪（預設）",
+              "addsWeaponIds": [
+                "mnobz-kshoota",
+                "mnobz-pklaw"
               ]
             },
             {
@@ -5127,20 +5216,18 @@
               "labelEn": "Kustom Shoota & Killsaw (+5 pts)",
               "labelZh": "改裝突擊槍＋殺戮鋸 (+5 pts)",
               "pointsDelta": 5,
-              "replacesWeaponIds": [
-                "mnobz-pklaw",
-                "mnobz-tksaw"
+              "addsWeaponIds": [
+                "mnobz-kshoota",
+                "mnobz-ksaw"
               ]
             },
             {
               "id": "ch-mnobz-tksaw",
               "labelEn": "Twin Killsaws (+5 pts)",
-              "labelZh": "雙聯殺戮鋸 (+5 pts)",
+              "labelZh": "雙聯殺戮鋸（純近戰 · +5 pts）",
               "pointsDelta": 5,
-              "replacesWeaponIds": [
-                "mnobz-kshoota",
-                "mnobz-pklaw",
-                "mnobz-ksaw"
+              "addsWeaponIds": [
+                "mnobz-tksaw"
               ]
             }
           ]
@@ -5416,7 +5503,77 @@
           ]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-brk-nob",
+          "nameEn": "Boss Nob Loadout (Model #1)",
+          "nameZh": "爆破老大 (Boss Nob) 武裝",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "老大配備火箭手槍＋粉碎重錘（或砍刀）。",
+          "defaultChoiceId": "ch-brk-nob-hammer",
+          "choices": [
+            {
+              "id": "ch-brk-nob-hammer",
+              "labelEn": "Rokkit Pistol + Smash Hammer (Default)",
+              "labelZh": "火箭手槍 + 粉碎重錘（預設）",
+              "addsWeaponIds": [
+                "brk-rpistol",
+                "brk-hammer-std",
+                "brk-hammer-hunt"
+              ]
+            },
+            {
+              "id": "ch-brk-nob-choppa",
+              "labelEn": "Rokkit Pistol + Choppa",
+              "labelZh": "火箭手槍 + 砍刀",
+              "addsWeaponIds": [
+                "brk-rpistol",
+                "brk-choppa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-brk-troopers",
+          "nameEn": "Breaka Boyz Weapons (Models #2–6)",
+          "nameZh": "爆破小子武裝（全隊限 1 拳套・1 反戰車錘）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "預設粉碎重錘；全隊至多 1 名可換裝指虎破壞爪、1 名可換裝反戰車爆破錘。",
+          "defaultChoiceId": "ch-brk-hammer",
+          "choices": [
+            {
+              "id": "ch-brk-hammer",
+              "labelEn": "Smash Hammer (Default)",
+              "labelZh": "粉碎重錘（預設）",
+              "addsWeaponIds": [
+                "brk-hammer-std",
+                "brk-hammer-hunt"
+              ]
+            },
+            {
+              "id": "ch-brk-knuckle",
+              "labelEn": "Knucklebustas (Max 1)",
+              "labelZh": "指虎破壞爪（全隊限 1）",
+              "addsWeaponIds": [
+                "brk-knuckle"
+              ],
+              "maxInUnit": 1
+            },
+            {
+              "id": "ch-brk-tankhammer",
+              "labelEn": "Tankhammer (Max 1)",
+              "labelZh": "反戰車爆破錘（全隊限 1）",
+              "addsWeaponIds": [
+                "brk-tankhammer"
+              ],
+              "maxInUnit": 1
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "brk-waaagh",
@@ -5727,7 +5884,98 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-kom-nob",
+          "nameEn": "Boss Nob Weapon (Model #1)",
+          "nameZh": "突擊老大 (Boss Nob) 近戰武器",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "第 1 名模型為老大（手槍＋動力爪或砍刀）。",
+          "defaultChoiceId": "ch-kom-nob-pklaw",
+          "choices": [
+            {
+              "id": "ch-kom-nob-pklaw",
+              "labelEn": "Slugga + Power Klaw (Default)",
+              "labelZh": "手槍 + 動力爪（預設）",
+              "addsWeaponIds": [
+                "kom-slugga",
+                "kom-pklaw"
+              ]
+            },
+            {
+              "id": "ch-kom-nob-choppa",
+              "labelEn": "Slugga + Choppa",
+              "labelZh": "手槍 + 砍刀",
+              "addsWeaponIds": [
+                "kom-slugga",
+                "kom-choppa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-kom-troopers",
+          "nameEn": "Kommando Specialists (Models #2–10)",
+          "nameZh": "突擊小隊特化武器（各限 1 名）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "預設手槍＋砍刀；全隊各至多 1 名可換裝噴火器、火箭發射器、自訂大槍或破門錘。",
+          "defaultChoiceId": "ch-kom-std",
+          "choices": [
+            {
+              "id": "ch-kom-std",
+              "labelEn": "Slugga + Choppa (Default)",
+              "labelZh": "手槍 + 砍刀（預設）",
+              "addsWeaponIds": [
+                "kom-slugga",
+                "kom-choppa"
+              ]
+            },
+            {
+              "id": "ch-kom-burna",
+              "labelEn": "Burna (Max 1)",
+              "labelZh": "噴火器（限 1）",
+              "addsWeaponIds": [
+                "kom-burna",
+                "kom-choppa"
+              ],
+              "maxInUnit": 1
+            },
+            {
+              "id": "ch-kom-rokkit",
+              "labelEn": "Rokkit Launcha (Max 1)",
+              "labelZh": "火箭發射器（限 1）",
+              "addsWeaponIds": [
+                "kom-rokkit-blasta",
+                "kom-rokkit-busta",
+                "kom-choppa"
+              ],
+              "maxInUnit": 1
+            },
+            {
+              "id": "ch-kom-kshoota",
+              "labelEn": "Kustom Shoota (Max 1)",
+              "labelZh": "自訂大槍（限 1）",
+              "addsWeaponIds": [
+                "kom-kshoota",
+                "kom-choppa"
+              ],
+              "maxInUnit": 1
+            },
+            {
+              "id": "ch-kom-ram",
+              "labelEn": "Breacha Ram (Max 1)",
+              "labelZh": "破門錘（限 1）",
+              "addsWeaponIds": [
+                "kom-ram"
+              ],
+              "maxInUnit": 1
+            }
+          ]
+        }
+      ],
       "preGameTags": [
         "Infiltrators"
       ],
@@ -5865,7 +6113,63 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-storm-nob",
+          "nameEn": "Boss Nob Melee (Model #1)",
+          "nameZh": "風暴老大 (Boss Nob) 近戰武器",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "第 1 名模型為風暴老大，預設動力爪，可換配自訂砍刀或一般砍刀。",
+          "defaultChoiceId": "ch-storm-nob-pklaw",
+          "choices": [
+            {
+              "id": "ch-storm-nob-pklaw",
+              "labelEn": "Power Klaw (Default)",
+              "labelZh": "動力爪（預設）",
+              "addsWeaponIds": [
+                "storm-pklaw"
+              ]
+            },
+            {
+              "id": "ch-storm-nob-kchoppa",
+              "labelEn": "Kustom Choppa",
+              "labelZh": "自訂砍刀",
+              "addsWeaponIds": [
+                "storm-kchoppa"
+              ]
+            },
+            {
+              "id": "ch-storm-nob-choppa",
+              "labelEn": "Choppa",
+              "labelZh": "砍刀",
+              "addsWeaponIds": [
+                "storm-choppa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-storm-troopers",
+          "nameEn": "Stormboyz Melee (Models #2+)",
+          "nameZh": "風暴小子近戰武器",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "其餘風暴小子固定裝備砍刀（全隊另配手槍）。",
+          "defaultChoiceId": "ch-storm-choppa",
+          "choices": [
+            {
+              "id": "ch-storm-choppa",
+              "labelEn": "Choppa (Default)",
+              "labelZh": "砍刀（固定）",
+              "addsWeaponIds": [
+                "storm-choppa"
+              ]
+            }
+          ]
+        }
+      ],
       "preGameTags": [
         "Deep Strike"
       ],
@@ -6004,7 +6308,60 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-tb-nob",
+          "nameEn": "Boss Nob Loadout (Model #1)",
+          "nameZh": "反戰車老大 (Boss Nob) 武裝",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "老大預設破甲火箭砲＋砍刀，可換配火箭手槍＋砸棍。",
+          "defaultChoiceId": "ch-tb-nob-busta",
+          "choices": [
+            {
+              "id": "ch-tb-nob-busta",
+              "labelEn": "Busta Rokkit Launcha + Choppa (Default)",
+              "labelZh": "破甲火箭砲 + 砍刀（預設）",
+              "addsWeaponIds": [
+                "tb-busta-std",
+                "tb-busta-hunt",
+                "tb-choppa"
+              ]
+            },
+            {
+              "id": "ch-tb-nob-pistol",
+              "labelEn": "Rokkit Pistol + Gitstikka",
+              "labelZh": "火箭手槍 + 砸棍",
+              "addsWeaponIds": [
+                "tb-rpistol",
+                "tb-gitstikka"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-tb-troopers",
+          "nameEn": "Tankbustas Weapons (Models #2–6)",
+          "nameZh": "反戰車小子武裝",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "其餘反戰車小子固定裝備破甲火箭砲＋砍刀。",
+          "defaultChoiceId": "ch-tb-busta",
+          "choices": [
+            {
+              "id": "ch-tb-busta",
+              "labelEn": "Busta Rokkit Launcha + Choppa (Default)",
+              "labelZh": "破甲火箭砲 + 砍刀（固定）",
+              "addsWeaponIds": [
+                "tb-busta-std",
+                "tb-busta-hunt",
+                "tb-choppa"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "tb-waaagh",
@@ -6173,7 +6530,40 @@
           ]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-dkop-weapon",
+          "nameEn": "Deffkopta Main Weapon",
+          "nameZh": "死亡直升機主武器（每 3 架限 1 把超級爆能槍）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "ruleSummaryZh": "預設直升機火箭發射器；每滿 3 架至多 1 架可替換為自訂超級爆能槍。",
+          "defaultChoiceId": "ch-dkop-rokkits",
+          "choices": [
+            {
+              "id": "ch-dkop-rokkits",
+              "labelEn": "Rokkit Launcha + Spinnin' Blades (Default)",
+              "labelZh": "火箭發射器（預設）",
+              "addsWeaponIds": [
+                "dkop-rokkit-blasta",
+                "dkop-rokkit-busta"
+              ]
+            },
+            {
+              "id": "ch-dkop-kmb",
+              "labelEn": "Kustom Mega-blasta (1 per 3)",
+              "labelZh": "自訂超級爆能槍（每 3 架限 1）",
+              "addsWeaponIds": [
+                "dkop-kmb"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
+            }
+          ]
+        }
+      ],
       "preGameTags": [
         "Deep Strike"
       ],
@@ -6348,7 +6738,61 @@
           ]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-shog-nob",
+          "nameEn": "Nob on Smasha Squig (Model #1)",
+          "nameZh": "猛撞史奎格老大 (Model #1)",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "每 4 名模型含 1 名猛撞史奎格老大（手槍＋大砍刀）。",
+          "defaultChoiceId": "ch-shog-nob",
+          "choices": [
+            {
+              "id": "ch-shog-nob",
+              "labelEn": "Slugga + Big Choppa (Nob)",
+              "labelZh": "手槍 + 大砍刀（老大固定）",
+              "addsWeaponIds": [
+                "shog-slugga",
+                "shog-bigchoppa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-shog-riders",
+          "nameEn": "Squighog Boyz Weapons (Models #2+)",
+          "nameZh": "史奎格騎手武裝（8 模時第 2 名老大可選大砍刀）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "一般騎手裝備刺矛與鞍座小刀；8 名編制時可將其中 1 名設為第 2 名猛撞史奎格老大。",
+          "defaultChoiceId": "ch-shog-rider",
+          "choices": [
+            {
+              "id": "ch-shog-rider",
+              "labelEn": "Saddlegit's Shiv + Stikka (Default)",
+              "labelZh": "鞍座小刀 + 刺矛（預設）",
+              "addsWeaponIds": [
+                "shog-shiv",
+                "shog-stikka-r",
+                "shog-stikka-m"
+              ]
+            },
+            {
+              "id": "ch-shog-nob2",
+              "labelEn": "2nd Nob on Smasha Squig (8-model squad)",
+              "labelZh": "第 2 名猛撞史奎格老大（8 模解鎖）",
+              "addsWeaponIds": [
+                "shog-slugga",
+                "shog-bigchoppa"
+              ],
+              "minUnitModels": 8,
+              "maxInUnit": 1
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "shog-waaagh",
@@ -6469,7 +6913,56 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-wbike-nob",
+          "nameEn": "Boss Nob on Warbike (Model #1)",
+          "nameZh": "摩托老大 (Boss Nob) 武裝",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "ruleSummaryZh": "第 1 名模型為摩托老大，可裝備雙聯複合火箭與自訂砍刀。",
+          "defaultChoiceId": "ch-wbike-nob-kchoppa",
+          "choices": [
+            {
+              "id": "ch-wbike-nob-kchoppa",
+              "labelEn": "Dual Kombi-rokkit + Kustom Choppa (Default)",
+              "labelZh": "雙聯複合火箭 + 自訂砍刀（預設）",
+              "addsWeaponIds": [
+                "wbike-krok",
+                "wbike-kchoppa"
+              ]
+            },
+            {
+              "id": "ch-wbike-nob-std",
+              "labelEn": "Choppa only",
+              "labelZh": "僅砍刀",
+              "addsWeaponIds": [
+                "wbike-choppa"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-wbike-riders",
+          "nameEn": "Warbikers Melee (Models #2+)",
+          "nameZh": "戰爭摩托手近戰武器",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "excludeLeaderModel": true,
+          "ruleSummaryZh": "其餘摩托手固定裝備砍刀（全隊另配雙聯達卡槍）。",
+          "defaultChoiceId": "ch-wbike-choppa",
+          "choices": [
+            {
+              "id": "ch-wbike-choppa",
+              "labelEn": "Choppa (Default)",
+              "labelZh": "砍刀（固定）",
+              "addsWeaponIds": [
+                "wbike-choppa"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "wbike-waaagh",
@@ -6924,30 +7417,28 @@
       "wargearOptions": [
         {
           "id": "opt-gwag-main",
-          "nameEn": "Turret Main Gun",
+          "nameEn": "Main Turret Weapon",
           "nameZh": "主砲塔武器",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "ruleSummaryZh": "選配「電弧雷射砲 (Zzap Gun)」須額外 +10 pts（MFM v1.6）。",
+          "ruleSummaryZh": "預設大砲，可替換為殺戮加農砲或電擊巨砲。",
           "defaultChoiceId": "ch-gwag-kannon",
           "choices": [
             {
               "id": "ch-gwag-kannon",
-              "labelEn": "Kannon",
-              "labelZh": "標準火砲",
-              "replacesWeaponIds": [
-                "gwag-killkannon",
-                "gwag-zzap"
+              "labelEn": "Kannon (Default)",
+              "labelZh": "大砲 Kannon（預設）",
+              "addsWeaponIds": [
+                "gwag-kannon-frag",
+                "gwag-kannon-shell"
               ]
             },
             {
               "id": "ch-gwag-killkannon",
               "labelEn": "Killkannon",
-              "labelZh": "殺戮重砲",
-              "replacesWeaponIds": [
-                "gwag-kannon-frag",
-                "gwag-kannon-shell",
-                "gwag-zzap"
+              "labelZh": "殺戮加農砲",
+              "addsWeaponIds": [
+                "gwag-killkannon"
               ]
             },
             {
@@ -6955,10 +7446,8 @@
               "labelEn": "Zzap Gun (+10 pts)",
               "labelZh": "電弧雷射砲 (+10 pts)",
               "pointsDelta": 10,
-              "replacesWeaponIds": [
-                "gwag-kannon-frag",
-                "gwag-kannon-shell",
-                "gwag-killkannon"
+              "addsWeaponIds": [
+                "gwag-zzap"
               ]
             }
           ]
@@ -7490,7 +7979,76 @@
           ]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "opt-ddread-arms",
+          "nameEn": "Deff Dread Arm Configuration (4 Arms)",
+          "nameZh": "四臂武裝組合",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "死亡無畏擁有 4 條機械臂，可依需求搭配噴火器／火箭／超級爆能槍與無畏鐵爪。",
+          "defaultChoiceId": "ch-ddread-2s-2k",
+          "choices": [
+            {
+              "id": "ch-ddread-2s-2k",
+              "labelEn": "2× Skorcha + 2× Dread Klaws (Default)",
+              "labelZh": "2× 噴火器 + 2× 無畏鐵爪（預設）",
+              "addsWeaponIds": [
+                "ddread-skorcha",
+                "ddread-skorcha",
+                "ddread-klaws",
+                "ddread-eklaw"
+              ]
+            },
+            {
+              "id": "ch-ddread-2b-2k",
+              "labelEn": "2× Big Shoota + 2× Dread Klaws",
+              "labelZh": "2× 重型大槍 + 2× 無畏鐵爪",
+              "addsWeaponIds": [
+                "ddread-bshoota",
+                "ddread-bshoota",
+                "ddread-klaws",
+                "ddread-eklaw"
+              ]
+            },
+            {
+              "id": "ch-ddread-2r-2k",
+              "labelEn": "2× Rokkit Launcha + 2× Dread Klaws",
+              "labelZh": "2× 火箭發射器 + 2× 無畏鐵爪",
+              "addsWeaponIds": [
+                "ddread-rokkit-blasta",
+                "ddread-rokkit-busta",
+                "ddread-rokkit-blasta",
+                "ddread-rokkit-busta",
+                "ddread-klaws",
+                "ddread-eklaw"
+              ]
+            },
+            {
+              "id": "ch-ddread-2kmb-2k",
+              "labelEn": "2× Kustom Mega-blasta + 2× Dread Klaws",
+              "labelZh": "2× 自訂超級爆能槍 + 2× 無畏鐵爪",
+              "addsWeaponIds": [
+                "ddread-kmb",
+                "ddread-kmb",
+                "ddread-klaws",
+                "ddread-eklaw"
+              ]
+            },
+            {
+              "id": "ch-ddread-4k",
+              "labelEn": "4× Dread Klaws (Pure Melee)",
+              "labelZh": "4× 無畏鐵爪（純近戰）",
+              "addsWeaponIds": [
+                "ddread-klaws",
+                "ddread-eklaw",
+                "ddread-eklaw",
+                "ddread-eklaw"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "ddread-dd",
@@ -7792,50 +8350,43 @@
       "wargearOptions": [
         {
           "id": "opt-mgun-main",
-          "nameEn": "Mek Gun Weapon",
+          "nameEn": "Mek Gun Type",
           "nameZh": "技霸砲型號",
           "kind": "weapon-swap",
           "scope": "per-model",
+          "ruleSummaryZh": "每門砲台可獨立選擇粉碎砲／泡泡砲／自訂超級加農砲／牽引加農砲。",
           "defaultChoiceId": "ch-mgun-smasha",
           "choices": [
             {
               "id": "ch-mgun-smasha",
-              "labelEn": "Smasha Gun",
-              "labelZh": "粉碎力場砲",
-              "replacesWeaponIds": [
-                "mgun-bubble",
-                "mgun-kmk",
-                "mgun-traktor"
+              "labelEn": "Smasha Gun (Default)",
+              "labelZh": "粉碎砲（預設）",
+              "addsWeaponIds": [
+                "mgun-smasha"
               ]
             },
             {
               "id": "ch-mgun-bubble",
               "labelEn": "Bubblechukka",
-              "labelZh": "泡泡拋射砲",
-              "replacesWeaponIds": [
-                "mgun-smasha",
-                "mgun-kmk",
-                "mgun-traktor"
+              "labelZh": "泡泡砲",
+              "addsWeaponIds": [
+                "mgun-bubble"
               ]
             },
             {
               "id": "ch-mgun-kmk",
               "labelEn": "Kustom Mega-kannon",
-              "labelZh": "改裝兆能重砲",
-              "replacesWeaponIds": [
-                "mgun-smasha",
-                "mgun-bubble",
-                "mgun-traktor"
+              "labelZh": "自訂超級加農砲",
+              "addsWeaponIds": [
+                "mgun-kmk"
               ]
             },
             {
               "id": "ch-mgun-traktor",
               "labelEn": "Traktor Kannon",
-              "labelZh": "牽引防空砲",
-              "replacesWeaponIds": [
-                "mgun-smasha",
-                "mgun-bubble",
-                "mgun-kmk"
+              "labelZh": "牽引加農砲",
+              "addsWeaponIds": [
+                "mgun-traktor"
               ]
             }
           ]
@@ -8109,28 +8660,29 @@
       "wargearOptions": [
         {
           "id": "opt-wbug-main",
-          "nameEn": "Primary Weapon",
-          "nameZh": "主武器",
+          "nameEn": "Main Gun",
+          "nameZh": "主武器配置",
           "kind": "weapon-swap",
           "scope": "per-model",
+          "ruleSummaryZh": "每輛越野車可選技霸砲或鉚釘加農砲。",
           "defaultChoiceId": "ch-wbug-mek",
           "choices": [
             {
               "id": "ch-wbug-mek",
-              "labelEn": "Mek Speshul",
-              "labelZh": "技霸特調機砲",
-              "replacesWeaponIds": [
-                "wbug-rivet-aimed",
-                "wbug-rivet-pb"
+              "labelEn": "Mek Gun (Default)",
+              "labelZh": "技霸砲（預設）",
+              "addsWeaponIds": [
+                "wbug-mek-aimed",
+                "wbug-mek-pb"
               ]
             },
             {
               "id": "ch-wbug-rivet",
               "labelEn": "Rivet Kannon",
-              "labelZh": "鉚釘重砲 (反步兵毀傷)",
-              "replacesWeaponIds": [
-                "wbug-mek-aimed",
-                "wbug-mek-pb"
+              "labelZh": "鉚釘加農砲",
+              "addsWeaponIds": [
+                "wbug-rivet-aimed",
+                "wbug-rivet-pb"
               ]
             }
           ]
@@ -8624,26 +9176,27 @@
       "wargearOptions": [
         {
           "id": "opt-wbom-main",
-          "nameEn": "Main Cannons",
-          "nameZh": "主翼重砲",
+          "nameEn": "Main Wing Weapons",
+          "nameZh": "主翼重武器",
           "kind": "weapon-swap",
           "scope": "unit-wide",
+          "ruleSummaryZh": "預設雙聯超級加農砲，可替換為傳送超級爆能砲。",
           "defaultChoiceId": "ch-wbom-mega",
           "choices": [
             {
               "id": "ch-wbom-mega",
-              "labelEn": "Dual Wazbom Mega-kannon",
-              "labelZh": "雙聯瓦茲兆能重砲 (S12 D4)",
-              "replacesWeaponIds": [
-                "wbom-telly"
+              "labelEn": "Wazbom Mega-kannons (Default)",
+              "labelZh": "雙聯超級加農砲（預設）",
+              "addsWeaponIds": [
+                "wbom-mega"
               ]
             },
             {
               "id": "ch-wbom-telly",
-              "labelEn": "Dual Tellyport Mega-blasta",
-              "labelZh": "雙聯傳送兆能砲 (A6 RF6)",
-              "replacesWeaponIds": [
-                "wbom-mega"
+              "labelEn": "Tellyport Mega-blastas",
+              "labelZh": "傳送超級爆能砲",
+              "addsWeaponIds": [
+                "wbom-telly"
               ]
             }
           ]
@@ -8651,22 +9204,29 @@
         {
           "id": "opt-wbom-field",
           "nameEn": "Defensive System",
-          "nameZh": "防禦系統",
+          "nameZh": "防禦系統（力場／煙幕）",
           "kind": "wargear-toggle",
           "scope": "unit-wide",
+          "ruleSummaryZh": "預設噴射機力場 (4++)，可改配煙幕系統 ([SMOKE])。",
           "defaultChoiceId": "ch-wbom-ff",
           "choices": [
             {
               "id": "ch-wbom-ff",
-              "labelEn": "Blastajet Force Field (5++ InSv, loses SMOKE)",
-              "labelZh": "噴射機力場（5++ 無敵豁免，失去煙霧）",
-              "grantsInvuln": "5+",
-              "grantsAbilityNoteZh": "噴射機力場：5+ 無敵豁免（失去煙霧關鍵字）"
+              "labelEn": "Blastajet Force Field (4++ InSv)",
+              "labelZh": "噴射機力場（預設：4+ 無敵豁免）",
+              "addsWeaponIds": [],
+              "grantsInvuln": "4+",
+              "grantsAbilityNoteZh": "噴射機力場：4+ 無敵豁免 (4++ InSv)"
             },
             {
               "id": "ch-wbom-smoke",
-              "labelEn": "Standard Smoke Launchers",
-              "labelZh": "保留煙霧發射器 (6++)"
+              "labelEn": "Smokescreen ([SMOKE] Keyword)",
+              "labelZh": "煙幕發射器（獲得 [SMOKE]）",
+              "addsWeaponIds": [],
+              "grantsKeywords": [
+                "SMOKE"
+              ],
+              "grantsAbilityNoteZh": "煙幕發射器：獲得 [SMOKE] 關鍵字"
             }
           ]
         }
@@ -9339,27 +9899,28 @@
       "wargearOptions": [
         {
           "id": "opt-gsq-gun",
-          "nameEn": "Howdah Cannon",
-          "nameZh": "背甲火砲",
+          "nameEn": "Howdah Artillery",
+          "nameZh": "背甲重砲",
           "kind": "weapon-swap",
           "scope": "unit-wide",
+          "ruleSummaryZh": "預設超級加農砲，可替換為大砲。",
           "defaultChoiceId": "ch-gsq-supak",
           "choices": [
             {
               "id": "ch-gsq-supak",
-              "labelEn": "Supa-kannon",
-              "labelZh": "超級重砲 (60\" A8 S12)",
-              "replacesWeaponIds": [
-                "gsq-kannon-frag",
-                "gsq-kannon-shell"
+              "labelEn": "Supa-kannon (Default)",
+              "labelZh": "超級加農砲（預設）",
+              "addsWeaponIds": [
+                "gsq-supak"
               ]
             },
             {
               "id": "ch-gsq-kannon",
               "labelEn": "Kannon",
-              "labelZh": "標準重砲",
-              "replacesWeaponIds": [
-                "gsq-supak"
+              "labelZh": "大砲 Kannon",
+              "addsWeaponIds": [
+                "gsq-kannon-frag",
+                "gsq-kannon-shell"
               ]
             }
           ]

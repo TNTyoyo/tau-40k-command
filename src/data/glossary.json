@@ -1565,5 +1565,80 @@
     },
     "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
     "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "tau-empire-faction",
+    "terms": [
+      "鈦帝國",
+      "T'AU EMPIRE"
+    ],
+    "category": "tau",
+    "factionId": "tau",
+    "plainZh": "鈦帝國陣營關鍵字：享有「為了上上善道 (FTGG)」協同火力網與各項鈦帝國分遣隊增益。",
+    "coreRule": "具 [鈦帝國] (T'AU EMPIRE) 陣營關鍵字的單位可編入鈦帝國軍表，並受相應分遣隊規則、強化與計謀影響。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: T'au Empire",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "support-kw",
+    "terms": [
+      "支援單位",
+      "SUPPORT"
+    ],
+    "category": "core",
+    "plainZh": "11 版支援角色關鍵字：即使小隊已有其他領袖附掛，仍可額外共同附掛同一護衛單位（依資料表限制）！",
+    "coreRule": "具 [支援單位] (SUPPORT) 關鍵字的角色（如靜默修女百夫長騎士 Knight-Centura）可搭配其他合法領袖或依資料表附掛條文協同帶領護衛小隊。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版將副官／輔佐型角色統一標記為 SUPPORT 關鍵字，讓雙領袖附掛規則更直觀。",
+    "factionTips": {
+      "adeptus-custodes": "百夫長騎士 (Knight-Centura) 擁有 [支援單位] 關鍵字，能帶領檢察官／獵巫者／守夜者並提供 +2\" 移動、突進與衝鋒！"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "grav-assault-kw",
+    "terms": [
+      "反重力突擊",
+      "GRAV-ASSAULT"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "帝皇禁軍反重力載具家族關鍵字（卡拉迪烏斯、科羅努斯、帕拉斯），是「反重力突擊部隊 (Grav-Assault Force)」的核心連動對象！",
+    "coreRule": "具 [反重力突擊] (GRAV-ASSAULT) 關鍵字的帝皇禁軍反重力載具可觸發「反重力突擊部隊」分遣隊與專屬計謀增益。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Adeptus Custodes (App v2.8.1)",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "caladius-kw",
+    "terms": [
+      "卡拉迪烏斯",
+      "CALADIUS"
+    ],
+    "category": "faction",
+    "factionId": "adeptus-custodes",
+    "plainZh": "卡拉迪烏斯反重力戰車家族專屬關鍵字（標準型反步兵／殲滅型雙聯重型烈焰砲反載具）。",
+    "coreRule": "標識卡拉迪烏斯反重力戰車 (Caladius Grav-Tank) 與卡拉迪烏斯殲滅型 (Caladius Annihilator)，用於分遣隊規則、計謀與編制判定。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Adeptus Custodes (App v2.8.1)",
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "dreadnought-kw",
+    "terms": [
+      "無畏機甲",
+      "DREADNOUGHT"
+    ],
+    "category": "core",
+    "plainZh": "重裝步行機甲關鍵字（如禁軍阿基琉斯、加拉圖斯、泰勒蒙無畏）：同時具備步行機甲與載具特性，並觸發莫里托伊之威分遣隊！",
+    "coreRule": "具 [無畏機甲] (DREADNOUGHT) 關鍵字的步行機甲單位受「莫里托伊之威 (Might of the Moritoi)」等無畏專屬分遣隊規則、強化與計謀影響。",
+    "is11eChanged": false,
+    "factionTips": {
+      "adeptus-custodes": "在 11 版帝皇禁軍聖典中，阿基琉斯、加拉圖斯與泰勒蒙無畏均具 [步行機甲] 關鍵字，可正常啟用武道卡塔 (Martial Ka'tah)！"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
+    "updatedAt": "2026-11-30"
   }
 ]

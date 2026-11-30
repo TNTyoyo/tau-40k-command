@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "sync:tau": "node --experimental-strip-types scripts/sync-tau-data.ts",
+    "audit": "node --experimental-strip-types scripts/audit-factions.ts",
     "test": "node --experimental-strip-types --test tests/*.test.ts"
   },
   "dependencies": {

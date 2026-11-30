@@ -1137,20 +1137,41 @@ export const useAppStore = create<AppStoreState>()(
         const activeFactionId =
           persisted.activeFactionId ?? persisted.roster?.factionId ?? currentState.activeFactionId;
 
-        // Safely migrate outdated Stage-1 starter rosters without touching custom user rosters
+        // Safely migrate outdated Stage-1 / Stage-2 starter rosters without touching custom user rosters
         const healStarterRoster = (r?: ArmyRoster): ArmyRoster | undefined => {
           if (!r) return undefined;
           if (r.id === 'custodes-starter-2000') {
+            const custodesDefault = getFactionConfig('adeptus-custodes').defaultRoster;
             const hasStaleStage1Unit = r.units.some(
               (u) =>
                 u.unitId === 'cust-knight-centura' ||
                 (u.unitId === 'cust-custodian-guard' && u.modelCount > 3)
             );
-            if (hasStaleStage1Unit) {
-              return structuredClone(getFactionConfig('adeptus-custodes').defaultRoster);
+            const hasStaleStage2Overflow =
+              r.units.length === 13 &&
+              r.units.every((u) => u.instanceId.startsWith('cust-'));
+            if (hasStaleStage1Unit || hasStaleStage2Overflow) {
+              return structuredClone(custodesDefault);
             }
           }
           return r;
+        };
+
+        // Heal stale Custodes battle snapshots created from outdated 13-unit starter rosters
+        const healStaleBattle = (b: ActiveBattleState | null | undefined): ActiveBattleState | null => {
+          if (!b) return null;
+          if (
+            b.factionId === 'adeptus-custodes' &&
+            b.liveUnits.length === 13 &&
+            b.liveUnits.every((u) => u.instanceId.startsWith('cust-'))
+          ) {
+            const freshCfg = getFactionConfig('adeptus-custodes');
+            const freshBattle = createBattleFromRoster(freshCfg.defaultRoster, freshCfg.baseline);
+            freshBattle.setupCompleted = b.setupCompleted;
+            freshBattle.isSample = b.isSample;
+            return freshBattle;
+          }
+          return b;
         };
 
         const healedRostersByFaction: Record<string, ArmyRoster> = {};
@@ -1163,13 +1184,15 @@ export const useAppStore = create<AppStoreState>()(
           healedRostersByFaction[activeFactionId] ??
           currentState.roster;
 
-        const battlesByFaction: Record<string, ActiveBattleState | null> = {
-          ...(persisted.battlesByFaction ?? {}),
-        };
-        if (persisted.battle && !battlesByFaction[persisted.battle.factionId]) {
-          battlesByFaction[persisted.battle.factionId] = persisted.battle;
+        const battlesByFaction: Record<string, ActiveBattleState | null> = {};
+        for (const [fid, b] of Object.entries(persisted.battlesByFaction ?? {})) {
+          battlesByFaction[fid] = healStaleBattle(b);
         }
-        const rawActiveBattle = battlesByFaction[activeFactionId] ?? persisted.battle ?? null;
+        if (persisted.battle && !battlesByFaction[persisted.battle.factionId]) {
+          battlesByFaction[persisted.battle.factionId] = healStaleBattle(persisted.battle);
+        }
+        const rawActiveBattle =
+          battlesByFaction[activeFactionId] ?? healStaleBattle(persisted.battle) ?? null;
         const activeBattle =
           rawActiveBattle && rawActiveBattle.factionId === activeFactionId ? rawActiveBattle : null;
 

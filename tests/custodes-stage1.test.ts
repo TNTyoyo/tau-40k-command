@@ -48,9 +48,9 @@ test('Custodes Stage 1 #1: Catalog status is ready (3/29), FactionConfig complet
   assert.equal(custodesConfig.nameEn, 'Adeptus Custodes');
   assert.ok(custodesConfig.searchPlaceholder.includes('禁軍衛隊'));
   assert.equal(custodes.armyRules?.length, 5);
-  assert.equal(custodesConfig.detachments.length, 5);
-  assert.equal(custodesConfig.enhancements.length, 12);
-  assert.equal(custodesConfig.stratagems.length, 18);
+  assert.equal(custodesConfig.detachments.length, 13);
+  assert.equal(custodesConfig.enhancements.length, 29);
+  assert.equal(custodesConfig.stratagems.length, 41);
 
   // Strict glossary & tip isolation between T'au and Adeptus Custodes
   const custEntries = getGlossaryEntriesForFaction('adeptus-custodes');

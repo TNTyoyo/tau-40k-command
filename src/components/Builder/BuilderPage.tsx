@@ -101,6 +101,10 @@ export const BuilderPage: React.FC = () => {
   };
 
   const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
+  const unitNameMap = useMemo(
+    () => new Map(faction.units.map((u) => [u.id, u.nameZh ?? u.nameEn])),
+    [faction.units]
+  );
 
   // Identify Supreme Commander unit when SUPREME_COMMANDER_WARLORD validation error is active
   const supremeCommanderFixTarget = useMemo(() => {
@@ -546,17 +550,27 @@ export const BuilderPage: React.FC = () => {
                     <span className="text-[var(--text-muted)] leading-snug line-clamp-2 min-w-0">
                       {det.ruleNameZh ?? det.ruleName}
                     </span>
-                    {det.exclusiveTag && (
-                      <span
-                        className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-bold whitespace-nowrap shrink-0 ${
-                          tagConflictOwner
-                            ? 'bg-red-600 text-white'
-                            : 'bg-black/20 text-[var(--accent-gold)]'
-                        }`}
-                      >
-                        {tagConflictOwner && <Lock className="w-2.5 h-2.5 shrink-0" />}[{det.exclusiveTag}]
-                      </span>
-                    )}
+                    <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
+                      {det.exclusiveTag ? (
+                        <span
+                          className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-bold whitespace-nowrap ${
+                            tagConflictOwner
+                              ? 'bg-red-600 text-white'
+                              : 'bg-black/20 text-[var(--accent-gold)]'
+                          }`}
+                          title={`互斥標籤 Unique: ${det.exclusiveTag}（同名標籤限擇一）`}
+                        >
+                          {tagConflictOwner && <Lock className="w-2.5 h-2.5 shrink-0" />}Unique: {det.exclusiveTag}
+                        </span>
+                      ) : (
+                        <span
+                          className="inline-flex items-center px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-semibold whitespace-nowrap bg-black/15 text-[var(--text-muted)]"
+                          title={`無互斥標籤 · 態勢：${det.unlockedDispositions.join(' / ')}`}
+                        >
+                          {det.unlockedDispositions[0] ?? '可混搭'}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </button>
               );
@@ -746,6 +760,7 @@ export const BuilderPage: React.FC = () => {
                   pricing={summary.unitPricing[ru.instanceId]}
                   availableEnhancements={availableEnhancements}
                   allFactionEnhancements={factionConfig.enhancements}
+                  unitNameMap={unitNameMap}
                   onUpdateUnit={(updater) => updateRosterUnit(ru.instanceId, updater)}
                   onSetWarlord={() => setWarlord(ru.instanceId)}
                   onToggleDrone={(dt, act) => toggleUnitDrone(ru.instanceId, dt, act)}

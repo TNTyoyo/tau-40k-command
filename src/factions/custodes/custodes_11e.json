@@ -1,13 +1,13 @@
 {
   "factionId": "adeptus-custodes",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 第 11 版官方聖典（2026 年 10 月 App v2.8.1）",
+  "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
   "updatedAt": "2026-11-30",
   "nameEn": "Adeptus Custodes",
   "nameZh": "帝皇禁軍",
   "isMockSample": false,
-  "dataVersion": "11e-codex-2026.10",
-  "lastSyncedAt": "2026-11-30T00:00:00Z",
+  "dataVersion": "11e-codex-2026.10-full-36u-13d",
+  "lastSyncedAt": "2026-11-30T05:00:00Z",
   "armyRuleNameEn": "Martial Ka'tah & Custodes Army Rules",
   "armyRuleNameZh": "武藝型態 (Martial Ka'tah) 與禁軍軍團規則",
   "armyRuleTextEn": "At the start of your Command phase, all friendly ADEPTUS CUSTODES units with this ability become Readied. While Readied, a unit may trigger one of the 6 Ka'tah stances at its designated phase (consuming Readied). Friendly Custodes units also benefit from Aegis of the Emperor (FNP 5+ vs Mortal Wounds), Aquila Commander (+1 CP if Warlord), Daughters of the Abyss (Anathema Psykana FNP 3+ / 6\" aura FNP 5+ vs Psychic), and Anathema Psykana detachment restrictions.",
@@ -59,7 +59,10 @@
       "ruleNameZh": "武藝精通（新手推薦）",
       "ruleText": "Each time a friendly ADEPTUS CUSTODES unit is selected to fight in the Fight phase, select either [SUSTAINED HITS 1] or [LETHAL HITS]; until the end of the phase, melee weapons equipped by models in that unit have that ability.",
       "ruleTextZh": "近戰階段選定友軍 [帝皇禁軍] 單位搏鬥時，為其近戰武器選擇獲得 [連擊 1] (Sustained Hits 1) 或 [致命命中] (Lethal Hits)，持續至本階段結束。",
-      "unlockedDispositions": ["標準規則"],
+      "unlockedDispositions": [
+        "Priority Assets",
+        "Purge the Foe"
+      ],
       "enhancements": [
         {
           "id": "enh-cust-bane-abominations",
@@ -115,7 +118,9 @@
           "nameZh": "榮耀之盾",
           "cp": 1,
           "turn": "either",
-          "phases": ["fight"],
+          "phases": [
+            "fight"
+          ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "whenEn": "Start of the Fight phase.",
@@ -133,7 +138,13 @@
           "nameZh": "超人專注",
           "cp": 1,
           "turn": "either",
-          "phases": ["command", "movement", "shooting", "charge", "fight"],
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "End of any phase.",
@@ -151,7 +162,10 @@
           "nameZh": "黃金裝甲",
           "cp": 1,
           "turn": "opponent",
-          "phases": ["shooting", "fight"],
+          "phases": [
+            "shooting",
+            "fight"
+          ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "whenEn": "Opponent's Shooting phase or the Fight phase, when an enemy unit selects targets.",
@@ -169,7 +183,9 @@
           "nameZh": "首要目標",
           "cp": 1,
           "turn": "your",
-          "phases": ["shooting"],
+          "phases": [
+            "shooting"
+          ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "whenEn": "Your Shooting phase.",
@@ -186,7 +202,9 @@
           "nameZh": "無盡耐力",
           "cp": 1,
           "turn": "your",
-          "phases": ["movement"],
+          "phases": [
+            "movement"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit Advances.",
@@ -203,7 +221,9 @@
           "nameZh": "迅如雄鷹",
           "cp": 1,
           "turn": "opponent",
-          "phases": ["movement"],
+          "phases": [
+            "movement"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Opponent's Movement phase, just after an enemy unit ends a move within 8\" of a TRUSTED SENTINEL unit.",
@@ -226,7 +246,9 @@
       "ruleNameZh": "鍍金衛士 · 偏好武藝：薩爾武斯 (Salvus)",
       "ruleText": "Each time a ranged attack with a Strength greater than the target's Toughness targets a friendly non-MONSTER, non-VEHICLE ADEPTUS CUSTODES unit within range of an objective marker, subtract 1 from the Wound roll. Favoured Ka'tah (Salvus): Add 6\" to the Range characteristic of ranged weapons.",
       "ruleTextZh": "非怪獸／載具友軍禁軍單位於目標點範圍內被力量大於韌性 (S > T) 的遠程攻擊瞄準時，對手致傷擲骰 -1。偏好武藝【薩爾武斯 (Salvus)】：遠程武器射程 +6\"。",
-      "unlockedDispositions": ["標準規則"],
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
       "enhancements": [
         {
           "id": "enh-cust-not-a-shell-wasted",
@@ -259,7 +281,9 @@
           "nameZh": "機動射擊",
           "cp": 1,
           "turn": "your",
-          "phases": ["movement"],
+          "phases": [
+            "movement"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit Falls Back.",
@@ -276,7 +300,9 @@
           "nameZh": "利爪尖端",
           "cp": 1,
           "turn": "your",
-          "phases": ["shooting"],
+          "phases": [
+            "shooting"
+          ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "whenEn": "Your Shooting phase.",
@@ -293,7 +319,9 @@
           "nameZh": "迅捷反應",
           "cp": 1,
           "turn": "opponent",
-          "phases": ["movement"],
+          "phases": [
+            "movement"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Opponent's Movement phase, just after an enemy unit ends a Fall Back move.",
@@ -316,7 +344,9 @@
       "ruleNameZh": "帝皇之怒器 · 偏好武藝：達卡塔萊 (Dacatarai)",
       "ruleText": "You can re-roll Charge rolls made for friendly ADEPTUS CUSTODES units. Favoured Ka'tah (Dacatarai): Subtract 2\" from the Pile-in and Consolidation distance of enemy units within Engagement Range.",
       "ruleTextZh": "友軍 [帝皇禁軍] 單位進行衝鋒擲骰時可重擲。偏好武藝【達卡塔萊 (Dacatarai)】：接戰中的敵軍聚攏／重整距離 -2\"。",
-      "unlockedDispositions": ["標準規則"],
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
       "enhancements": [
         {
           "id": "enh-cust-flawless-bladework",
@@ -349,7 +379,9 @@
           "nameZh": "雷霆之怒",
           "cp": 1,
           "turn": "either",
-          "phases": ["fight"],
+          "phases": [
+            "fight"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Fight phase, when an ADEPTUS CUSTODES unit is selected to Pile In.",
@@ -366,7 +398,9 @@
           "nameZh": "莫伊萊德斯金光",
           "cp": 2,
           "turn": "your",
-          "phases": ["movement"],
+          "phases": [
+            "movement"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit arrives from Reserves.",
@@ -383,7 +417,9 @@
           "nameZh": "超自然迅捷",
           "cp": 1,
           "turn": "your",
-          "phases": ["movement"],
+          "phases": [
+            "movement"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Your Movement phase, just after an ADEPTUS CUSTODES unit Advances.",
@@ -405,7 +441,9 @@
       "ruleNameZh": "至高帝皇 · 偏好武藝：倫達克斯 (Rendax)",
       "ruleText": "Each time a friendly ADEPTUS CUSTODES unit is selected to shoot or fight, you can re-roll one Hit roll and one Wound roll. Favoured Ka'tah (Rendax): Select one enemy MONSTER or VEHICLE unit within Engagement Range and roll one D6: on a 1–2 it suffers 1 mortal wound; on a 3–5 it suffers D3 mortal wounds; on a 6 it suffers 3 mortal wounds.",
       "ruleTextZh": "友軍 [帝皇禁軍] 單位被選定射擊或搏鬥時，可重擲 1 次命中擲骰與 1 次致傷擲骰。偏好武藝【倫達克斯 (Rendax)】：選 1 支接戰的怪獸／載具擲 1 顆 D6（1–2 受 1 點致命傷、3–5 受 D3 點、6 受 3 點）。",
-      "unlockedDispositions": ["標準規則"],
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
       "enhancements": [
         {
           "id": "enh-cust-hall-of-armouries",
@@ -438,7 +476,10 @@
           "nameZh": "黃金裝甲",
           "cp": 1,
           "turn": "opponent",
-          "phases": ["shooting", "fight"],
+          "phases": [
+            "shooting",
+            "fight"
+          ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "whenEn": "Opponent's Shooting phase or the Fight phase, when an enemy unit selects targets.",
@@ -456,7 +497,13 @@
           "nameZh": "超人專注",
           "cp": 1,
           "turn": "either",
-          "phases": ["command", "movement", "shooting", "charge", "fight"],
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "End of any phase.",
@@ -474,7 +521,9 @@
           "nameZh": "堅不可摧堡壘",
           "cp": 1,
           "turn": "your",
-          "phases": ["movement"],
+          "phases": [
+            "movement"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "End of your Movement phase.",
@@ -496,7 +545,9 @@
       "ruleNameZh": "王座先驅 · 偏好武藝：保守型態 (Conservai)",
       "ruleText": "Friendly ADEPTUS CUSTODES units have the Fights First ability. Favoured Ka'tah (Conservai): Advancing or Falling Back does not prevent the unit from performing Actions.",
       "ruleTextZh": "友軍 [帝皇禁軍] 單位獲得 [先攻] (Fights First)。偏好武藝【保守型態 (Conservai)】：突進或撤退不阻止本單位執行動作。",
-      "unlockedDispositions": ["標準規則"],
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
       "enhancements": [
         {
           "id": "enh-cust-edge-of-the-blade",
@@ -529,7 +580,9 @@
           "nameZh": "持光者",
           "cp": 1,
           "turn": "either",
-          "phases": ["fight"],
+          "phases": [
+            "fight"
+          ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "whenEn": "Fight phase, when an ADEPTUS CUSTODES unit is selected to fight.",
@@ -546,7 +599,9 @@
           "nameZh": "夢魘屠戮者",
           "cp": 1,
           "turn": "either",
-          "phases": ["fight"],
+          "phases": [
+            "fight"
+          ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "whenEn": "Fight phase, when an ADEPTUS CUSTODES unit is selected to fight.",
@@ -563,7 +618,9 @@
           "nameZh": "無私奉獻",
           "cp": 1,
           "turn": "opponent",
-          "phases": ["charge"],
+          "phases": [
+            "charge"
+          ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "End of your opponent's Charge phase.",
@@ -573,6 +630,856 @@
           "effectEn": "Your unit can declare a Charge against enemy units within 6\", with a maximum Charge roll distance of 6\".",
           "effectZh": "該單位可向 6\" 內敵軍發動衝鋒，且此次衝鋒擲距上限為 6\"。",
           "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "cust-shadowkeepers",
+      "nameEn": "Shadowkeepers",
+      "nameZh": "暗影看守",
+      "dpCost": 1,
+      "exclusiveTag": "Shield Host",
+      "ruleName": "Wardens of the Dark Cells",
+      "ruleNameZh": "暗獄守望者（偏好武藝：卡普塔里斯）",
+      "ruleText": "While a friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units) is within range of an objective, melee attacks that target that unit with a S greater than that unit's T have -1 to wound rolls. Favoured Ka'tah — KAPTARIS: You can select one enemy unit engaged with your unit; that enemy unit must make a battle-shock roll with -1 to that roll (max once per enemy unit per phase).",
+      "ruleTextZh": "友軍【帝皇禁軍】（不含怪獸／載具）位於目標範圍內時，敵方力量 S > 我方韌性 T 之近戰攻擊致傷擲骰 -1。偏好武藝【卡普塔里斯 (KAPTARIS)】：額外指定 1 支接戰敵軍單位進行 -1 修正之士氣震懾測試（每階段對同一敵軍限一次）。",
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-unstoppable-destroyer",
+          "detachmentId": "cust-shadowkeepers",
+          "nameEn": "Unstoppable Destroyer",
+          "nameZh": "無可阻擋的毀滅者",
+          "points": 25,
+          "eligibleKeywords": [
+            "ADEPTUS CUSTODES",
+            "INFANTRY"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
+          "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
+          "textEn": "When this unit makes a pile-in or consolidation move, it can move up to 4\", and you can select any consolidation mode.",
+          "textZh": "裝備者所屬單位執行聚攏或重整移動時可移動至多 4\"，且可自由選擇重整模式。"
+        },
+        {
+          "id": "enh-cust-genalchemic-warding",
+          "detachmentId": "cust-shadowkeepers",
+          "nameEn": "Genalchemic Warding",
+          "nameZh": "基因煉金護佑",
+          "points": 30,
+          "eligibleKeywords": [
+            "ADEPTUS CUSTODES"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES model only.",
+          "restrictionZh": "僅限【帝皇禁軍】角色模型。",
+          "textEn": "This model has Feel No Pain 5+.",
+          "textZh": "裝備者獲得 [不痛不癢 5+] (Feel No Pain 5+)。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-sk-no-escape",
+          "detachmentId": "cust-shadowkeepers",
+          "nameEn": "No Escape",
+          "nameZh": "無處可逃",
+          "cp": 2,
+          "turn": "opponent",
+          "phases": [
+            "movement"
+          ],
+          "categoryEn": "Shadowkeepers Stratagem",
+          "categoryZh": "暗影看守計謀",
+          "whenEn": "Your opponent's Movement phase, when an enemy unit ends a fall-back move.",
+          "whenZh": "對手移動階段，當敵方單位結束撤退移動時。",
+          "targetEn": "One friendly unengaged ADEPTUS CUSTODES INFANTRY unit within 6\" of that enemy unit.",
+          "targetZh": "距離該敵軍 6\" 內 1 支未接戰友軍【帝皇禁軍】【步兵】單位。",
+          "effectEn": "Declare a charge with your unit. When selecting charge targets, you can only select enemy units that made a fall-back move this phase and are within maximum distance.",
+          "effectZh": "本單位立即宣告衝鋒（目標限本階段剛撤退之敵軍單位）。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "strat-cust-sk-grim-responsibility",
+          "detachmentId": "cust-shadowkeepers",
+          "nameEn": "Grim Responsibility",
+          "nameZh": "嚴酷重責",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Shadowkeepers Stratagem",
+          "categoryZh": "暗影看守計謀",
+          "whenEn": "Fight phase, when a friendly ADEPTUS CUSTODES INFANTRY unit is selected to fight.",
+          "whenZh": "近戰階段，當友軍【帝皇禁軍】【步兵】單位被選定搏鬥時。",
+          "targetEn": "That ADEPTUS CUSTODES INFANTRY unit.",
+          "targetZh": "該【帝皇禁軍】【步兵】單位。",
+          "effectEn": "Your unit's melee attacks have [Lethal Hits: Character/Monster].",
+          "effectZh": "本單位近戰攻擊獲得 [致命一擊：角色／怪獸] ([Lethal Hits: Character/Monster])。"
+        },
+        {
+          "id": "strat-cust-sk-indomitable-guardians",
+          "detachmentId": "cust-shadowkeepers",
+          "nameEn": "Indomitable Guardians",
+          "nameZh": "不屈守衛",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Shadowkeepers Stratagem",
+          "categoryZh": "暗影看守計謀",
+          "whenEn": "Your opponent's Fight phase, when an enemy unit has fought.",
+          "whenZh": "對手近戰階段，1 支敵方單位結算完近戰攻擊後。",
+          "targetEn": "One friendly ADEPTUS CUSTODES unit within range of an objective that is eligible to fight.",
+          "targetZh": "位於目標點範圍內且具備搏鬥資格之 1 支友軍【帝皇禁軍】單位。",
+          "effectEn": "Your unit has Fights First and must be the next unit you select to fight.",
+          "effectZh": "本單位獲得 [先手打擊] (Fights First) 並必須立即成為下一個被選定搏鬥之我方單位。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "cust-solar-watch",
+      "nameEn": "Solar Watch",
+      "nameZh": "太陽守望",
+      "dpCost": 1,
+      "exclusiveTag": "Shield Host",
+      "ruleName": "Talon Sortie",
+      "ruleNameZh": "利爪出擊（偏好武藝：卡利斯圖斯）",
+      "ruleText": "When a friendly ADEPTUS CUSTODES unit is selected to make a fall-back move, that fall-back move does not prevent that unit from being eligible to declare a charge. Favoured Ka'tah — CALISTUS: Your unit has +2\" M in addition to the normal effect of Calistus.",
+      "ruleTextZh": "友軍【帝皇禁軍】單位撤退後仍可宣告衝鋒。偏好武藝【卡利斯圖斯 (CALISTUS)】：發動時額外獲得移動力 M +2\"。",
+      "unlockedDispositions": [
+        "Reconnaissance"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-auric-eagle",
+          "detachmentId": "cust-solar-watch",
+          "nameEn": "Auric Eagle",
+          "nameZh": "黃金戰鷹",
+          "points": 15,
+          "isUpgrade": true,
+          "eligibleKeywords": [
+            "ADEPTUS CUSTODES"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES non-TERMINATOR INFANTRY or MOUNTED unit only [UPGRADE].",
+          "restrictionZh": "[單位升級] 僅限【帝皇禁軍】非【終結者】步兵或【騎乘】單位。",
+          "textEn": "This unit has +1 to advance rolls and charge rolls.",
+          "textZh": "本單位突進擲骰與衝鋒擲骰皆 +1。"
+        },
+        {
+          "id": "enh-cust-sally-forth",
+          "detachmentId": "cust-solar-watch",
+          "nameEn": "Sally Forth",
+          "nameZh": "突圍出擊",
+          "points": 30,
+          "eligibleKeywords": [
+            "SHIELD-CAPTAIN"
+          ],
+          "restrictionEn": "SHIELD-CAPTAIN model only.",
+          "restrictionZh": "僅限【盾長】 (SHIELD-CAPTAIN) 模型。",
+          "textEn": "In your Charge phase, select one friendly ADEPTUS CUSTODES INFANTRY unit (or this model's unit); advancing this turn does not prevent that unit from declaring a charge.",
+          "textZh": "我方衝鋒階段可令 1 支友軍【帝皇禁軍】【步兵】單位本回合突進後仍可宣告衝鋒。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-sw-at-spears-length",
+          "detachmentId": "cust-solar-watch",
+          "nameEn": "At Spear's Length",
+          "nameZh": "長矛距敵",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "categoryEn": "Solar Watch Stratagem",
+          "categoryZh": "太陽守望計謀",
+          "whenEn": "Your Movement phase, when a friendly ADEPTUS CUSTODES unit is selected to make a fall-back move.",
+          "whenZh": "我方移動階段，當友軍【帝皇禁軍】單位選定撤退移動時。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該【帝皇禁軍】單位。",
+          "effectEn": "That fall-back move does not prevent your unit from being eligible to shoot.",
+          "effectZh": "本單位本次撤退不阻止本回合射擊。"
+        },
+        {
+          "id": "strat-cust-sw-inexorable",
+          "detachmentId": "cust-solar-watch",
+          "nameEn": "Inexorable",
+          "nameZh": "勢不可擋",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "categoryEn": "Solar Watch Stratagem",
+          "categoryZh": "太陽守望計謀",
+          "whenEn": "Your Movement phase, when a friendly ADEPTUS CUSTODES unit is selected to move.",
+          "whenZh": "我方移動階段，當友軍【帝皇禁軍】單位選定移動時。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該【帝皇禁軍】單位。",
+          "effectEn": "Until the end of the turn, your unit can ignore modifiers to your unit's M, advance rolls and charge rolls.",
+          "effectZh": "直到回合結束，本單位無視對移動力 M、突進擲骰與衝鋒擲骰的所有修正。"
+        },
+        {
+          "id": "strat-cust-sw-gravimetric-grenade",
+          "detachmentId": "cust-solar-watch",
+          "nameEn": "Gravimetric Grenade",
+          "nameZh": "重力手雷",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": [
+            "charge"
+          ],
+          "categoryEn": "Solar Watch Stratagem",
+          "categoryZh": "太陽守望計謀",
+          "whenEn": "Start of your opponent's Charge phase.",
+          "whenZh": "對手衝鋒階段開始時。",
+          "targetEn": "One friendly unengaged ADEPTUS CUSTODES unit.",
+          "targetZh": "1 支未接戰之友軍【帝皇禁軍】單位。",
+          "effectEn": "Select one visible enemy unit within 12\" of your unit. When that enemy unit declares a charge, that enemy unit has -1 to charge rolls.",
+          "effectZh": "選定 12\" 內 1 支可見敵軍單位，該敵軍本階段衝鋒擲骰 -1。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "cust-auric-champions",
+      "nameEn": "Auric Champions",
+      "nameZh": "黃金冠軍",
+      "dpCost": 1,
+      "ruleName": "Assemblage of Might",
+      "ruleNameZh": "強者雲集",
+      "ruleText": "In your Command phase, you can select one enemy unit to be a dreadful foe unit until the start of your next Command phase. Friendly ADEPTUS CUSTODES CHARACTER models' attacks that target a dreadful foe unit have +1 to wound rolls.",
+      "ruleTextZh": "我方指揮階段可指定 1 支敵方單位為「強敵 (Dreadful Foe)」直至下次我方指揮階段；所有友軍【帝皇禁軍】【角色】模型攻擊該目標時致傷擲骰 +1。",
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-inspirational-exemplar",
+          "detachmentId": "cust-auric-champions",
+          "nameEn": "Inspirational Exemplar",
+          "nameZh": "激勵楷模",
+          "points": 10,
+          "eligibleKeywords": [
+            "ADEPTUS CUSTODES",
+            "INFANTRY"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
+          "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
+          "textEn": "(Once per battle round, per army) At the start of any phase, you can select one friendly battle-shocked ADEPTUS CUSTODES unit within 9\" of this model. That unit is no longer battle-shocked.",
+          "textZh": "每輪全軍限一次：任一階段開始時，令 9\" 內 1 支處於震懾狀態的友軍【帝皇禁軍】單位解除震懾。"
+        },
+        {
+          "id": "enh-cust-shroud-hidden-blade",
+          "detachmentId": "cust-auric-champions",
+          "nameEn": "Shroud of the Hidden Blade",
+          "nameZh": "藏刃裹屍布",
+          "points": 20,
+          "eligibleKeywords": [
+            "ADEPTUS CUSTODES"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES model only.",
+          "restrictionZh": "僅限【帝皇禁軍】角色模型。",
+          "textEn": "This model has Stealth and Lone Operative.",
+          "textZh": "裝備者獲得 [匿蹤] (Stealth) 與 [孤狼特工] (Lone Operative)。"
+        },
+        {
+          "id": "enh-cust-superior-creation",
+          "detachmentId": "cust-auric-champions",
+          "nameEn": "Superior Creation",
+          "nameZh": "至高造物",
+          "points": 30,
+          "eligibleKeywords": [
+            "ADEPTUS CUSTODES",
+            "INFANTRY"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
+          "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
+          "textEn": "(Once per battle, per army) At the end of a phase in which this model is destroyed, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining.",
+          "textZh": "每戰全軍限一次：裝備者陣亡的階段結束時擲 1D6，2+ 則於陣亡位置附近未接戰處復活並保留 3 點生命值。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-ac-gilded-champion",
+          "detachmentId": "cust-auric-champions",
+          "nameEn": "Gilded Champion",
+          "nameZh": "鍍金冠軍",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "categoryEn": "Auric Champions Stratagem",
+          "categoryZh": "黃金冠軍計謀",
+          "whenEn": "Any phase, when a friendly ADEPTUS CUSTODES CHARACTER model has used a (Once per battle, per unit) datasheet ability.",
+          "whenZh": "任一階段，友軍【帝皇禁軍】【角色】使用「每戰限一次」資料表異能後。",
+          "targetEn": "That ADEPTUS CUSTODES CHARACTER model.",
+          "targetZh": "該【帝皇禁軍】【角色】模型。",
+          "effectEn": "Your model can use that (Once per battle, per unit) datasheet ability one additional time, but not in the same phase (max once per battle per model).",
+          "effectZh": "該模型本戰可再額外使用一次該「每戰限一次」異能（不得同階段使用，每模型全戰限用一次此計謀）。"
+        },
+        {
+          "id": "strat-cust-ac-duty-unto-death",
+          "detachmentId": "cust-auric-champions",
+          "nameEn": "Duty Unto Death",
+          "nameZh": "至死盡忠",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Auric Champions Stratagem",
+          "categoryZh": "黃金冠軍計謀",
+          "whenEn": "Fight phase, when an enemy unit targets a friendly ADEPTUS CUSTODES unit.",
+          "whenZh": "近戰階段，當敵方單位鎖定友軍【帝皇禁軍】單位為目標時。",
+          "targetEn": "That ADEPTUS CUSTODES unit.",
+          "targetZh": "該【帝皇禁軍】單位。",
+          "effectEn": "When a model in your unit is destroyed, if your unit has not been selected to fight this phase, roll one D6 (+1 if CHARACTER): on a 3+, do not remove it until after your unit has fought or end of phase.",
+          "effectZh": "尚未搏鬥的模型陣亡時擲 1D6（角色 +1），3+ 則保留至本單位完成反擊後再移除。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "cust-honoured-companions",
+      "nameEn": "Honoured Companions",
+      "nameZh": "榮耀伴侶",
+      "dpCost": 1,
+      "ruleName": "Companion's Watch",
+      "ruleNameZh": "伴侶守望",
+      "ruleText": "While a friendly TRUSTED SENTINEL unit is within range of an objective, that unit's attacks can re-roll wound rolls of 1.",
+      "ruleTextZh": "友軍【信賴哨兵】 (TRUSTED SENTINEL：禁軍衛隊／哨衛／看守者) 位於目標範圍內時，攻擊可重擲致傷擲骰 1。",
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-celeritous-sentries",
+          "detachmentId": "cust-honoured-companions",
+          "nameEn": "Celeritous Sentries",
+          "nameZh": "迅捷哨衛",
+          "points": 15,
+          "isUpgrade": true,
+          "eligibleKeywords": [
+            "TRUSTED SENTINEL"
+          ],
+          "restrictionEn": "TRUSTED SENTINEL unit only [UPGRADE].",
+          "restrictionZh": "[單位升級] 僅限【信賴哨兵】 (TRUSTED SENTINEL) 單位。",
+          "textEn": "Once per turn, you can target this unit with the Heroic Intervention stratagem for 0CP.",
+          "textZh": "每回合限一次：可免費（-1CP）對此單位發動核心計謀「英勇介入」。"
+        },
+        {
+          "id": "enh-cust-arae-shrike",
+          "detachmentId": "cust-honoured-companions",
+          "nameEn": "Arae-Shrike",
+          "nameZh": "干擾伯勞陣列",
+          "points": 20,
+          "eligibleKeywords": [
+            "ADEPTUS CUSTODES",
+            "INFANTRY"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
+          "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
+          "textEn": "Enemy units cannot be set up from reserves within 12\" of this model.",
+          "textZh": "敵方預備隊與深打單位不得在距離裝備者 12\" 內部署。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-hc-swift-as-eagle",
+          "detachmentId": "cust-honoured-companions",
+          "nameEn": "Swift as the Eagle",
+          "nameZh": "迅如飛鷹",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": [
+            "movement"
+          ],
+          "categoryEn": "Honoured Companions Stratagem",
+          "categoryZh": "榮耀伴侶計謀",
+          "whenEn": "Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged TRUSTED SENTINEL unit.",
+          "whenZh": "對手移動階段，敵軍結束移動並距未接戰友軍【信賴哨兵】8\" 內時。",
+          "targetEn": "That TRUSTED SENTINEL unit.",
+          "targetZh": "該【信賴哨兵】單位。",
+          "effectEn": "Your unit can make a normal move of up to D3+3\".",
+          "effectZh": "本單位可立即執行至多 D3+3\" 之反應性一般移動。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "strat-cust-hc-avenge-fallen",
+          "detachmentId": "cust-honoured-companions",
+          "nameEn": "Avenge the Fallen",
+          "nameZh": "為陣亡者復仇",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Honoured Companions Stratagem",
+          "categoryZh": "榮耀伴侶計謀",
+          "whenEn": "Fight phase, when a friendly TRUSTED SENTINEL unit that is below starting strength is selected to fight.",
+          "whenZh": "近戰階段，低於初始兵力之友軍【信賴哨兵】單位被選定搏鬥時。",
+          "targetEn": "That TRUSTED SENTINEL unit.",
+          "targetZh": "該【信賴哨兵】單位。",
+          "effectEn": "Melee weapons equipped by non-CHARACTER models in your unit have +2 A.",
+          "effectZh": "本單位非角色模型之近戰武器攻擊次數 A +2。"
+        },
+        {
+          "id": "strat-cust-hc-emperors-domain",
+          "detachmentId": "cust-honoured-companions",
+          "nameEn": "Emperor's Domain",
+          "nameZh": "帝皇之域",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Honoured Companions Stratagem",
+          "categoryZh": "榮耀伴侶計謀",
+          "whenEn": "Fight phase, when a friendly TRUSTED SENTINEL unit is selected to make a consolidation move.",
+          "whenZh": "近戰階段，友軍【信賴哨兵】單位執行重整移動時。",
+          "targetEn": "That TRUSTED SENTINEL unit.",
+          "targetZh": "該【信賴哨兵】單位。",
+          "effectEn": "When making that consolidation move, you can freely select which consolidation mode to use.",
+          "effectZh": "執行重整移動時可自由選擇重整模式（朝敵軍或目標點重整）。"
+        }
+      ]
+    },
+    {
+      "id": "cust-lions-of-the-emperor",
+      "nameEn": "Lions of the Emperor",
+      "nameZh": "帝皇之獅",
+      "dpCost": 1,
+      "ruleName": "On Gilded Wings",
+      "ruleNameZh": "鍍金之翼",
+      "ruleText": "At the end of your opponent's Fight phase, friendly unengaged ADEPTUS CUSTODES TERMINATOR units can be removed from the battlefield and placed into strategic reserves.",
+      "ruleTextZh": "對手近戰階段結束時，未接戰之友軍【帝皇禁軍】【終結者】單位可收回並置入戰略預備隊（可重複深打轉點）。",
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-leonine-ferocity",
+          "detachmentId": "cust-lions-of-the-emperor",
+          "nameEn": "Leonine Ferocity",
+          "nameZh": "雄獅猛烈",
+          "points": 20,
+          "eligibleUnitIds": [
+            "cust-shield-captain-allarus"
+          ],
+          "eligibleKeywords": [
+            "TERMINATOR"
+          ],
+          "restrictionEn": "SHIELD-CAPTAIN IN ALLARUS TERMINATOR ARMOUR model only.",
+          "restrictionZh": "僅限【阿萊勒斯終結者盾長】模型。",
+          "textEn": "(Once per phase, per army) You can target this unit with the Rapid Ingress stratagem regardless of other uses this phase for -1 CP, without preventing other uses.",
+          "textZh": "每階段全軍限一次：可減免 1CP 對本單位發動「快速切入 (Rapid Ingress)」，且不受同階段使用次數限制。"
+        },
+        {
+          "id": "enh-cust-lightning-descent",
+          "detachmentId": "cust-lions-of-the-emperor",
+          "nameEn": "Lightning Descent",
+          "nameZh": "閃電空降",
+          "points": 20,
+          "eligibleUnitIds": [
+            "cust-shield-captain-allarus"
+          ],
+          "eligibleKeywords": [
+            "TERMINATOR"
+          ],
+          "restrictionEn": "SHIELD-CAPTAIN IN ALLARUS TERMINATOR ARMOUR model only.",
+          "restrictionZh": "僅限【阿萊勒斯終結者盾長】模型。",
+          "textEn": "This model's unit can make an ingress move (Deep Strike) during your first Movement phase.",
+          "textZh": "裝備者所屬單位可於第 1 回合我方移動階段即進行深打切入部署。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-le-unleash-lions",
+          "detachmentId": "cust-lions-of-the-emperor",
+          "nameEn": "Unleash the Lions",
+          "nameZh": "釋放雄獅",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "categoryEn": "Lions of the Emperor Stratagem",
+          "categoryZh": "帝皇之獅計謀",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One friendly ADEPTUS CUSTODES TERMINATOR unit containing 2+ models.",
+          "targetZh": "含 2 名以上模型之 1 支友軍【帝皇禁軍】【終結者】單位。",
+          "effectEn": "Your unit is split into separate units, each containing 1 model with a starting strength of 1.",
+          "effectZh": "本單位拆分為數支各含 1 名模型的獨立單位（各初始兵力為 1），利於多點控場與做動作。"
+        },
+        {
+          "id": "strat-cust-le-vigil-unending",
+          "detachmentId": "cust-lions-of-the-emperor",
+          "nameEn": "Vigil Unending",
+          "nameZh": "無盡守望",
+          "cp": 2,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "categoryEn": "Lions of the Emperor Stratagem",
+          "categoryZh": "帝皇之獅計謀",
+          "whenEn": "Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS CUSTODES TERMINATOR unit.",
+          "whenZh": "對手射擊或近戰階段，敵軍鎖定友軍【帝皇禁軍】【終結者】單位為目標時。",
+          "targetEn": "That ADEPTUS CUSTODES TERMINATOR unit.",
+          "targetZh": "該【帝皇禁軍】【終結者】單位。",
+          "effectEn": "Attacks that target your unit have -1 D until that enemy unit has attacked.",
+          "effectZh": "直到該敵軍結算完攻擊，所有針對本單位之攻擊傷害 D -1。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "strat-cust-le-fury-emperor",
+          "detachmentId": "cust-lions-of-the-emperor",
+          "nameEn": "Fury of the Emperor",
+          "nameZh": "帝皇之怒",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "charge"
+          ],
+          "categoryEn": "Lions of the Emperor Stratagem",
+          "categoryZh": "帝皇之獅計謀",
+          "whenEn": "Your Charge phase, when a friendly ADEPTUS CUSTODES TERMINATOR unit that made an ingress move this turn declares a charge.",
+          "whenZh": "我方衝鋒階段，本回合剛切入部署之友軍【帝皇禁軍】【終結者】單位宣告衝鋒時。",
+          "targetEn": "That ADEPTUS CUSTODES TERMINATOR unit.",
+          "targetZh": "該【帝皇禁軍】【終結者】單位。",
+          "effectEn": "Your unit has +2 to charge rolls.",
+          "effectZh": "本單位本次衝鋒擲骰 +2。"
+        }
+      ]
+    },
+    {
+      "id": "cust-might-of-the-moritoi",
+      "nameEn": "Might of the Moritoi",
+      "nameZh": "莫里托伊之力",
+      "dpCost": 1,
+      "ruleName": "Moritoi Ancients",
+      "ruleNameZh": "莫里托伊古戰士",
+      "ruleText": "While a friendly ADEPTUS CUSTODES DREADNOUGHT unit is at starting strength, it has +2 OC. While below starting strength, its attacks can re-roll hit rolls of 1. While below half-strength, its attacks can re-roll hit rolls of 1 and wound rolls of 1.",
+      "ruleTextZh": "友軍【帝皇禁軍】【無畏機甲】滿血時 OC +2；低於滿血時攻擊重擲命中 1；低於半血時攻擊同時重擲命中 1 與致傷 1。",
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-augury-uplink",
+          "detachmentId": "cust-might-of-the-moritoi",
+          "nameEn": "Augury Uplink",
+          "nameZh": "占卜連線",
+          "points": 30,
+          "isUpgrade": true,
+          "maxCopies": 1,
+          "eligibleKeywords": [
+            "DREADNOUGHT"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES DREADNOUGHT model only (one per army) [UPGRADE].",
+          "restrictionZh": "[單位升級·全軍限一] 僅限【帝皇禁軍】【無畏機甲】模型。",
+          "textEn": "This model has Feel No Pain 5+.",
+          "textZh": "本無畏機甲獲得 [不痛不癢 5+] (Feel No Pain 5+)。"
+        },
+        {
+          "id": "enh-cust-memento-moritoi",
+          "detachmentId": "cust-might-of-the-moritoi",
+          "nameEn": "Memento Moritoi",
+          "nameZh": "莫里托伊遺志",
+          "points": 30,
+          "isUpgrade": true,
+          "maxCopies": 1,
+          "eligibleKeywords": [
+            "DREADNOUGHT"
+          ],
+          "restrictionEn": "ADEPTUS CUSTODES DREADNOUGHT model only (one per army) [UPGRADE].",
+          "restrictionZh": "[單位升級·全軍限一] 僅限【帝皇禁軍】【無畏機甲】模型。",
+          "textEn": "This model's melee attacks have +1 A, +1 S and +1 D.",
+          "textZh": "本無畏機甲近戰攻擊次數 A +1、力量 S +1、傷害 D +1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-mm-honoured-interred",
+          "detachmentId": "cust-might-of-the-moritoi",
+          "nameEn": "Honoured Interred",
+          "nameZh": "榮譽石棺",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "categoryEn": "Might of the Moritoi Stratagem",
+          "categoryZh": "莫里托伊之力計謀",
+          "whenEn": "Your Shooting phase or the Fight phase.",
+          "whenZh": "我方射擊階段或任一近戰階段。",
+          "targetEn": "One friendly ADEPTUS CUSTODES DREADNOUGHT unit.",
+          "targetZh": "1 支友軍【帝皇禁軍】【無畏機甲】單位。",
+          "effectEn": "Your unit gains Honoured Interred (Aura): Friendly ADEPTUS CUSTODES units within 6\" of this unit can re-roll hit rolls of 1.",
+          "effectZh": "本無畏機甲獲得 6\" 靈氣：範圍內友軍【帝皇禁軍】攻擊可重擲命中 1。"
+        },
+        {
+          "id": "strat-cust-mm-unceasing-onslaught",
+          "detachmentId": "cust-might-of-the-moritoi",
+          "nameEn": "Unceasing Onslaught",
+          "nameZh": "無休止猛攻",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "categoryEn": "Might of the Moritoi Stratagem",
+          "categoryZh": "莫里托伊之力計謀",
+          "whenEn": "Your Movement phase, when a friendly ADEPTUS CUSTODES DREADNOUGHT unit ends an advance move.",
+          "whenZh": "我方移動階段，友軍【帝皇禁軍】【無畏機甲】結束突進移動時。",
+          "targetEn": "That ADEPTUS CUSTODES DREADNOUGHT unit.",
+          "targetZh": "該【無畏機甲】單位。",
+          "effectEn": "Until the end of the turn, your unit's ranged attacks have [Assault] and advancing does not prevent declaring a charge.",
+          "effectZh": "直到回合結束，本機甲遠程武器獲得 [突擊] ([Assault])，且突進後仍可宣告衝鋒。"
+        },
+        {
+          "id": "strat-cust-mm-unstoppable-momentum",
+          "detachmentId": "cust-might-of-the-moritoi",
+          "nameEn": "Unstoppable Momentum",
+          "nameZh": "無可阻擋之勢",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "categoryEn": "Might of the Moritoi Stratagem",
+          "categoryZh": "莫里托伊之力計謀",
+          "whenEn": "Your Movement or Charge phase, when a friendly ADEPTUS CUSTODES DREADNOUGHT unit is selected to move or declares a charge.",
+          "whenZh": "我方移動或衝鋒階段，友軍【無畏機甲】移動或宣告衝鋒時。",
+          "targetEn": "That ADEPTUS CUSTODES DREADNOUGHT unit.",
+          "targetZh": "該【無畏機甲】單位。",
+          "effectEn": "Your unit has the MOBILE ability (can move through ruin walls/terrain features as infantry).",
+          "effectZh": "本機甲暫時獲得 [高機動] (MOBILE)，移動與衝鋒時可直接穿過廢墟牆體。"
+        }
+      ]
+    },
+    {
+      "id": "cust-grav-assault-force",
+      "nameEn": "Grav-Assault Force",
+      "nameZh": "反重力突擊部隊",
+      "dpCost": 1,
+      "ruleName": "Flare Shields",
+      "ruleNameZh": "閃焰力場護盾",
+      "ruleText": "Friendly GRAV-ASSAULT units have a 4+ Invulnerable Save against ranged attacks.",
+      "ruleTextZh": "友軍【反重力突擊】 (GRAV-ASSAULT：卡拉迪烏斯／科羅努斯／帕拉斯) 對遠程攻擊享有 4+ 無敵豁免 (4++ InSv)。",
+      "unlockedDispositions": [
+        "Reconnaissance"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-antigrav-mobility",
+          "detachmentId": "cust-grav-assault-force",
+          "nameEn": "Anti-gravitic Mobility",
+          "nameZh": "反重力機動性",
+          "points": 15,
+          "isUpgrade": true,
+          "eligibleKeywords": [
+            "GRAV-ASSAULT"
+          ],
+          "restrictionEn": "GRAV-ASSAULT unit only [UPGRADE].",
+          "restrictionZh": "[單位升級] 僅限【反重力突擊】 (GRAV-ASSAULT) 載具。",
+          "textEn": "When this unit makes a fall-back move, it remains eligible to shoot.",
+          "textZh": "本反重力載具撤退後仍可正常射擊。"
+        },
+        {
+          "id": "enh-cust-combat-deployment",
+          "detachmentId": "cust-grav-assault-force",
+          "nameEn": "Combat Deployment",
+          "nameZh": "作戰部署",
+          "points": 20,
+          "isUpgrade": true,
+          "eligibleUnitIds": [
+            "cust-coronus-grav-carrier"
+          ],
+          "eligibleKeywords": [
+            "GRAV-ASSAULT",
+            "TRANSPORT"
+          ],
+          "restrictionEn": "GRAV-ASSAULT TRANSPORT unit only [UPGRADE].",
+          "restrictionZh": "[單位升級] 僅限【反重力突擊】【運輸】載具（科羅努斯反重力運兵車）。",
+          "textEn": "Units that disembark from this transport cannot be targeted by snap shooting attacks this turn and can re-roll charge rolls.",
+          "textZh": "從本載具下船之友軍本回合免疫敵方速射／警戒射擊 (Snap Shooting)，且可重擲衝鋒擲骰。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-ga-advanced-stabilisers",
+          "detachmentId": "cust-grav-assault-force",
+          "nameEn": "Advanced Stabilisers",
+          "nameZh": "進階穩定器",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "categoryEn": "Grav-Assault Force Stratagem",
+          "categoryZh": "反重力突擊部隊計謀",
+          "whenEn": "Your Shooting phase, when a friendly GRAV-ASSAULT unit is selected to shoot.",
+          "whenZh": "我方射擊階段，友軍【反重力突擊】載具選定射擊時。",
+          "targetEn": "That GRAV-ASSAULT unit.",
+          "targetZh": "該【反重力突擊】單位。",
+          "effectEn": "Your unit's ranged weapons have [Assault].",
+          "effectZh": "本載具遠程武器本階段獲得 [突擊] ([Assault])。"
+        },
+        {
+          "id": "strat-cust-ga-inevitable-annihilation",
+          "detachmentId": "cust-grav-assault-force",
+          "nameEn": "Inevitable Annihilation",
+          "nameZh": "必然殲滅",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "categoryEn": "Grav-Assault Force Stratagem",
+          "categoryZh": "反重力突擊部隊計謀",
+          "whenEn": "Your Shooting phase, when a friendly GRAV-ASSAULT unit is selected to shoot.",
+          "whenZh": "我方射擊階段，友軍【反重力突擊】載具選定射擊時。",
+          "targetEn": "That GRAV-ASSAULT unit.",
+          "targetZh": "該【反重力突擊】單位。",
+          "effectEn": "Your unit's ranged attacks ignore modifiers to BS and hit rolls.",
+          "effectZh": "本載具遠程射擊無視所有對 BS 與命中擲骰之修正。"
+        },
+        {
+          "id": "strat-cust-ga-victory-before-death",
+          "detachmentId": "cust-grav-assault-force",
+          "nameEn": "Victory Before Death",
+          "nameZh": "死前致勝",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "categoryEn": "Grav-Assault Force Stratagem",
+          "categoryZh": "反重力突擊部隊計謀",
+          "whenEn": "Any phase, when a friendly GRAV-ASSAULT unit within range of an objective you control is destroyed.",
+          "whenZh": "任一階段，位於我方控制目標點範圍內之友軍【反重力突擊】載具被摧毀時。",
+          "targetEn": "That destroyed GRAV-ASSAULT unit.",
+          "targetZh": "該被摧毀之【反重力突擊】載具。",
+          "effectEn": "That objective becomes secured by your army (if no enemy models are within range of it).",
+          "effectZh": "若該目標點內無敵軍，立即由我方奪控鎖定 (Secured)。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "cust-null-maiden-vigil",
+      "nameEn": "Null Maiden Vigil",
+      "nameZh": "靜默守望",
+      "dpCost": 1,
+      "ruleName": "Silent Sisterhood",
+      "ruleNameZh": "靜默修女會",
+      "ruleText": "When mustering your army, you can select a friendly ANATHEMA PSYKANA CHARACTER model to be your WARLORD. Friendly PROSECUTOR SQUAD units have BATTLELINE. Friendly ANATHEMA PSYKANA units gain Creeping Dread (Aura): In the Battle-shock step of your opponent's Command phase, each enemy unit within 12\" that is a PSYKER or below starting strength makes a battle-shock roll with -1.",
+      "ruleTextZh": "允許【靜默修女】(ANATHEMA PSYKANA) 角色擔任戰帥；友軍【檢察官小隊 (Prosecutor Squad)】獲得 [戰線 (BATTLELINE)] 關鍵字；所有靜默修女獲得 12\"「蔓延恐懼」靈氣：對手指揮階段迫使 12\" 內敵方靈能者／損員單位進行 -1 修正之士氣震懾測試。",
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-cust-huntress-eye",
+          "detachmentId": "cust-null-maiden-vigil",
+          "nameEn": "Huntress' Eye",
+          "nameZh": "女獵手之眼",
+          "points": 10,
+          "eligibleKeywords": [
+            "ANATHEMA PSYKANA"
+          ],
+          "restrictionEn": "ANATHEMA PSYKANA model only.",
+          "restrictionZh": "僅限【靜默修女】角色模型。",
+          "textEn": "In your Movement phase, you can select one visible enemy unit within 12\" of this unit. That unit makes a battle-shock roll with -1.",
+          "textZh": "我方移動階段指定 12\" 內 1 支可見敵軍單位，迫使其立即進行 -1 修正之士氣震懾測試。"
+        },
+        {
+          "id": "enh-cust-oblivion-knight",
+          "detachmentId": "cust-null-maiden-vigil",
+          "nameEn": "Oblivion Knight",
+          "nameZh": "遺忘騎士",
+          "points": 15,
+          "eligibleKeywords": [
+            "ANATHEMA PSYKANA"
+          ],
+          "restrictionEn": "ANATHEMA PSYKANA model only.",
+          "restrictionZh": "僅限【靜默修女】角色模型。",
+          "textEn": "This unit's attacks have +1 to hit rolls. Or: If this unit targets a PSYKER or battle-shocked unit, +1 to hit rolls and +1 to wound rolls.",
+          "textZh": "所屬單位攻擊命中 +1；若目標為 [靈能者] 或處於 [震懾] 狀態，則命中 +1 且致傷 +1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-cust-nmv-anathema-blademastery",
+          "detachmentId": "cust-null-maiden-vigil",
+          "nameEn": "Anathema Blademastery",
+          "nameZh": "詛咒劍藝",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Null Maiden Vigil Stratagem",
+          "categoryZh": "靜默守望計謀",
+          "whenEn": "Fight phase, when a friendly VIGILATOR SQUAD unit is selected to fight.",
+          "whenZh": "近戰階段，友軍【守夜者小隊】被選定搏鬥時。",
+          "targetEn": "That VIGILATOR SQUAD unit.",
+          "targetZh": "該【守夜者小隊】單位。",
+          "effectEn": "Your unit's attacks have [Sustained Hits 1] or [Lethal Hits].",
+          "effectZh": "本單位近戰攻擊獲得 [連擊命中 1] 或 [致命一擊]（二選一）。"
+        },
+        {
+          "id": "strat-cust-nmv-psy-chaff-volley",
+          "detachmentId": "cust-null-maiden-vigil",
+          "nameEn": "Psy-Chaff Volley",
+          "nameZh": "反靈干擾齊射",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "categoryEn": "Null Maiden Vigil Stratagem",
+          "categoryZh": "靜默守望計謀",
+          "whenEn": "Your Shooting phase, when a friendly PROSECUTOR SQUAD unit has shot.",
+          "whenZh": "我方射擊階段，友軍【檢察官小隊】完成射擊後。",
+          "targetEn": "That PROSECUTOR SQUAD unit.",
+          "targetZh": "該【檢察官小隊】單位。",
+          "effectEn": "Select one enemy unit hit by those attacks. That unit is prosecuted until the end of the turn: attacks targeting a prosecuted unit have +1 AP.",
+          "effectZh": "標記 1 支被命中的敵軍為「起訴目標」直至回合結束：所有攻擊該目標之穿甲 AP 改善 1（+1 AP）。"
+        },
+        {
+          "id": "strat-cust-nmv-purgation-sweep",
+          "detachmentId": "cust-null-maiden-vigil",
+          "nameEn": "Purgation Sweep",
+          "nameZh": "淨化掃蕩",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "categoryEn": "Null Maiden Vigil Stratagem",
+          "categoryZh": "靜默守望計謀",
+          "whenEn": "Your Shooting phase, when a friendly WITCHSEEKER SQUAD unit is selected to shoot.",
+          "whenZh": "我方射擊階段，友軍【獵巫者小隊】被選定射擊時。",
+          "targetEn": "That WITCHSEEKER SQUAD unit.",
+          "targetZh": "該【獵巫者小隊】單位。",
+          "effectEn": "Your unit's [Torrent] attacks have +1 A, or +2 A if targeting a PSYKER or battle-shocked unit.",
+          "effectZh": "本單位 [噴流] ([Torrent]) 武器攻擊次數 A +1；若目標為 [靈能者] 或已 [震懾]，改為 A +2。"
         }
       ]
     }
@@ -585,7 +1492,10 @@
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
-        { "models": 1, "basePoints": 265 }
+        {
+          "models": 1,
+          "basePoints": 265
+        }
       ],
       "stats": {
         "m": "8\"",
@@ -606,13 +1516,22 @@
         "SUPREME COMMANDER",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
       "leaderTargets": [
         "cust-custodian-guard",
         "cust-sentinel-guard",
         "cust-wardens",
-        "cust-allarus"
+        "cust-allarus",
+        "cust-aquilon-gauntlets",
+        "cust-aquilon-talons",
+        "cust-leg-adrasite-spears",
+        "cust-leg-pyrithite-spears",
+        "cust-leg-sagittarum"
       ],
       "rangedWeapons": [
         {
@@ -626,7 +1545,10 @@
           "strength": 6,
           "ap": -2,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -641,7 +1563,9 @@
           "strength": 12,
           "ap": -3,
           "damage": "4",
-          "keywords": ["CLEAVE 1"]
+          "keywords": [
+            "CLEAVE 1"
+          ]
         }
       ],
       "wargearOptions": [],
@@ -696,7 +1620,7 @@
           "textZh": "每場戰鬥限一次，近戰階段開始時擇一發動：守望者戰斧本階段攻擊次數改為 A12，或本模型本階段獲得 2+ 絕對豁免。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -706,7 +1630,15 @@
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 1, "basePoints": 175, "repetitionTax": [0, 0, 20] }
+        {
+          "models": 1,
+          "basePoints": 175,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
       ],
       "stats": {
         "m": "8\"",
@@ -725,12 +1657,17 @@
         "ADEPTUS CUSTODES",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
       "leaderTargets": [
         "cust-custodian-guard",
         "cust-sentinel-guard",
-        "cust-wardens"
+        "cust-wardens",
+        "cust-leg-adrasite-spears"
       ],
       "rangedWeapons": [],
       "meleeWeapons": [
@@ -745,7 +1682,9 @@
           "strength": 10,
           "ap": -3,
           "damage": "3",
-          "keywords": ["DEVASTATING WOUNDS"]
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
         },
         {
           "id": "w-cust-bc-hurricanis",
@@ -758,7 +1697,10 @@
           "strength": 6,
           "ap": -2,
           "damage": "1",
-          "keywords": ["CLEAVE 1", "SUSTAINED HITS 1"]
+          "keywords": [
+            "CLEAVE 1",
+            "SUSTAINED HITS 1"
+          ]
         },
         {
           "id": "w-cust-bc-victus",
@@ -771,7 +1713,9 @@
           "strength": 8,
           "ap": -3,
           "damage": "2",
-          "keywords": ["PRECISION"]
+          "keywords": [
+            "PRECISION"
+          ]
         }
       ],
       "wargearOptions": [],
@@ -818,7 +1762,7 @@
           "textZh": "每場戰鬥限一次，我方衝鋒階段中，本模型所率領單位即使本回合執行過突進，依然可宣告衝鋒。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -828,7 +1772,14 @@
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 1, "basePoints": 180, "repetitionTax": [0, 20] }
+        {
+          "models": 1,
+          "basePoints": 180,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
       ],
       "stats": {
         "m": "8\"",
@@ -848,12 +1799,19 @@
         "SHIELD-CAPTAIN",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
       "leaderTargets": [
         "cust-custodian-guard",
         "cust-sentinel-guard",
-        "cust-wardens"
+        "cust-wardens",
+        "cust-leg-adrasite-spears",
+        "cust-leg-pyrithite-spears",
+        "cust-leg-sagittarum"
       ],
       "rangedWeapons": [
         {
@@ -867,7 +1825,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         },
         {
           "id": "w-cust-sc-axe-ranged",
@@ -880,7 +1841,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         },
         {
           "id": "w-cust-sc-pyrithite-ranged",
@@ -893,7 +1857,10 @@
           "strength": 10,
           "ap": -3,
           "damage": "D3+2",
-          "keywords": ["ASSAULT", "MELTA 2"]
+          "keywords": [
+            "ASSAULT",
+            "MELTA 2"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -908,7 +1875,9 @@
           "strength": 8,
           "ap": -2,
           "damage": "2",
-          "keywords": ["CLEAVE 1"]
+          "keywords": [
+            "CLEAVE 1"
+          ]
         },
         {
           "id": "w-cust-sc-axe-melee",
@@ -934,7 +1903,9 @@
           "strength": 8,
           "ap": -2,
           "damage": "2",
-          "keywords": ["CLEAVE 1"]
+          "keywords": [
+            "CLEAVE 1"
+          ]
         },
         {
           "id": "w-cust-sc-paragon-melee",
@@ -947,7 +1918,9 @@
           "strength": 10,
           "ap": -3,
           "damage": "3",
-          "keywords": ["PRECISION"]
+          "keywords": [
+            "PRECISION"
+          ]
         }
       ],
       "wargearOptions": [
@@ -963,20 +1936,29 @@
               "id": "ch-sc-spear",
               "labelEn": "Guardian spear (+0 pts)",
               "labelZh": "守護者長矛 (+0 pts)",
-              "addsWeaponIds": ["w-cust-sc-spear-ranged", "w-cust-sc-spear-melee"]
+              "addsWeaponIds": [
+                "w-cust-sc-spear-ranged",
+                "w-cust-sc-spear-melee"
+              ]
             },
             {
               "id": "ch-sc-axe",
               "labelEn": "Castellan axe (+0 pts)",
               "labelZh": "城主戰斧 (+0 pts)",
-              "addsWeaponIds": ["w-cust-sc-axe-ranged", "w-cust-sc-axe-melee"]
+              "addsWeaponIds": [
+                "w-cust-sc-axe-ranged",
+                "w-cust-sc-axe-melee"
+              ]
             },
             {
               "id": "ch-sc-pyrithite-shield",
               "labelEn": "Pyrithite spear + Praesidium shield (+25 pts)",
               "labelZh": "炎晶熱熔長矛 ＋ 執政盾 (+25 pts)",
               "pointsDelta": 25,
-              "addsWeaponIds": ["w-cust-sc-pyrithite-ranged", "w-cust-sc-pyrithite-melee"],
+              "addsWeaponIds": [
+                "w-cust-sc-pyrithite-ranged",
+                "w-cust-sc-pyrithite-melee"
+              ],
               "grantsAbilityNoteZh": "執政盾 (Praesidium Shield)：本模型承受傷害 -1（最低為 1）"
             },
             {
@@ -984,7 +1966,9 @@
               "labelEn": "Eternity-pattern paragon blade + Praesidium shield (+25 pts)",
               "labelZh": "永恆型典範巨劍 ＋ 執政盾 (+25 pts)",
               "pointsDelta": 25,
-              "addsWeaponIds": ["w-cust-sc-paragon-melee"],
+              "addsWeaponIds": [
+                "w-cust-sc-paragon-melee"
+              ],
               "grantsAbilityNoteZh": "執政盾 (Praesidium Shield)：本模型承受傷害 -1（最低為 1）"
             }
           ]
@@ -1040,7 +2024,7 @@
           "textZh": "若選配執政盾 (+25 pts)，分配給本模型的攻擊傷害 -1（最低為 1）。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -1050,7 +2034,14 @@
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 1, "basePoints": 185, "repetitionTax": [0, 20] }
+        {
+          "models": 1,
+          "basePoints": 185,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
       ],
       "stats": {
         "m": "7\"",
@@ -1071,9 +2062,17 @@
         "SHIELD-CAPTAIN",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
-      "leaderTargets": ["cust-allarus"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "cust-allarus",
+        "cust-aquilon-gauntlets",
+        "cust-aquilon-talons"
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-sca-balistus",
@@ -1086,7 +2085,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "1",
-          "keywords": ["ASSAULT", "BLAST 1"]
+          "keywords": [
+            "ASSAULT",
+            "BLAST 1"
+          ]
         },
         {
           "id": "w-cust-sca-spear-ranged",
@@ -1099,7 +2101,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         },
         {
           "id": "w-cust-sca-axe-ranged",
@@ -1112,7 +2117,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1127,7 +2135,9 @@
           "strength": 8,
           "ap": -2,
           "damage": "2",
-          "keywords": ["CLEAVE 1"]
+          "keywords": [
+            "CLEAVE 1"
+          ]
         },
         {
           "id": "w-cust-sca-axe-melee",
@@ -1156,13 +2166,19 @@
               "id": "ch-sca-spear",
               "labelEn": "Guardian spear (+0 pts)",
               "labelZh": "守護者長矛 (A8 S8 AP-2 D2 [劈斬 1])",
-              "addsWeaponIds": ["w-cust-sca-spear-ranged", "w-cust-sca-spear-melee"]
+              "addsWeaponIds": [
+                "w-cust-sca-spear-ranged",
+                "w-cust-sca-spear-melee"
+              ]
             },
             {
               "id": "ch-sca-axe",
               "labelEn": "Castellan axe (+0 pts)",
               "labelZh": "城主戰斧 (A5 S10 AP-2 D4)",
-              "addsWeaponIds": ["w-cust-sca-axe-ranged", "w-cust-sca-axe-melee"]
+              "addsWeaponIds": [
+                "w-cust-sca-axe-ranged",
+                "w-cust-sca-axe-melee"
+              ]
             }
           ]
         }
@@ -1210,7 +2226,7 @@
           "textZh": "每場戰鬥限一次，對手回合結束時若未與敵軍接戰，可將本模型與所率領終結者小隊收起置入預備隊，下回合重新深打降落。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -1220,7 +2236,14 @@
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 1, "basePoints": 205, "repetitionTax": [0, 20] }
+        {
+          "models": 1,
+          "basePoints": 205,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
       ],
       "stats": {
         "m": "12\"",
@@ -1240,9 +2263,14 @@
         "ADEPTUS CUSTODES",
         "SHIELD-CAPTAIN"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
       "preGameTags": [],
-      "leaderTargets": ["cust-vertus-praetors"],
+      "leaderTargets": [
+        "cust-vertus-praetors",
+        "cust-gyrfalcon-jetbikes"
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-scd-salvo",
@@ -1268,7 +2296,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["RAPID FIRE 3", "TWIN-LINKED"]
+          "keywords": [
+            "RAPID FIRE 3",
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1283,7 +2314,9 @@
           "strength": 8,
           "ap": -2,
           "damage": "2",
-          "keywords": ["LANCE"]
+          "keywords": [
+            "LANCE"
+          ]
         }
       ],
       "wargearOptions": [
@@ -1299,13 +2332,17 @@
               "id": "ch-scd-salvo",
               "labelEn": "Salvo launcher (+0 pts)",
               "labelZh": "齊射飛彈發射器 (24\" A2 S10 AP-2 D D3+2)",
-              "addsWeaponIds": ["w-cust-scd-salvo"]
+              "addsWeaponIds": [
+                "w-cust-scd-salvo"
+              ]
             },
             {
               "id": "ch-scd-bolter",
               "labelEn": "Vertus hurricane bolter (+0 pts)",
               "labelZh": "維圖斯颶風爆彈槍 (18\" A3 S5 AP-1 D2 [速射 3、雙聯])",
-              "addsWeaponIds": ["w-cust-scd-bolter"]
+              "addsWeaponIds": [
+                "w-cust-scd-bolter"
+              ]
             }
           ]
         }
@@ -1353,7 +2390,7 @@
           "textZh": "每場戰鬥限一次，近戰階段結束時可執行額外高速移動拉開距離或搶佔戰略點。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -1363,7 +2400,16 @@
       "role": "Battleline",
       "maxCopies": 6,
       "pointsTiers": [
-        { "models": 3, "basePoints": 240, "repetitionTax": [0, 0, 0, 30] }
+        {
+          "models": 3,
+          "basePoints": 240,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            30
+          ]
+        }
       ],
       "stats": {
         "m": "8\"",
@@ -1383,8 +2429,12 @@
         "TRUSTED SENTINEL",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-cg-spear-ranged",
@@ -1397,7 +2447,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1472,7 +2525,7 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -1482,7 +2535,16 @@
       "role": "Battleline",
       "maxCopies": 6,
       "pointsTiers": [
-        { "models": 3, "basePoints": 240, "repetitionTax": [0, 0, 0, 30] }
+        {
+          "models": 3,
+          "basePoints": 240,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            30
+          ]
+        }
       ],
       "stats": {
         "m": "8\"",
@@ -1502,8 +2564,12 @@
         "TRUSTED SENTINEL",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-sg-blade-ranged",
@@ -1516,7 +2582,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "CLOSE-QUARTERS"]
+          "keywords": [
+            "ASSAULT",
+            "CLOSE-QUARTERS"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1600,7 +2669,7 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -1610,8 +2679,22 @@
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 2, "basePoints": 200, "repetitionTax": [0, 30] },
-        { "models": 3, "basePoints": 295, "repetitionTax": [0, 30] }
+        {
+          "models": 2,
+          "basePoints": 200,
+          "repetitionTax": [
+            0,
+            30
+          ]
+        },
+        {
+          "models": 3,
+          "basePoints": 295,
+          "repetitionTax": [
+            0,
+            30
+          ]
+        }
       ],
       "stats": {
         "m": "8\"",
@@ -1630,8 +2713,12 @@
         "TRUSTED SENTINEL",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-wd-spear-ranged",
@@ -1644,7 +2731,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         },
         {
           "id": "w-cust-wd-axe-ranged",
@@ -1657,7 +2747,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1701,13 +2794,19 @@
               "id": "ch-wd-spear",
               "labelEn": "Guardian spear (+0 pts)",
               "labelZh": "守護者長矛 (A6 S8 AP-2 D2)",
-              "addsWeaponIds": ["w-cust-wd-spear-ranged", "w-cust-wd-spear-melee"]
+              "addsWeaponIds": [
+                "w-cust-wd-spear-ranged",
+                "w-cust-wd-spear-melee"
+              ]
             },
             {
               "id": "ch-wd-axe",
               "labelEn": "Castellan axe (+0 pts)",
               "labelZh": "城主戰斧 (A3 S10 AP-2 D4)",
-              "addsWeaponIds": ["w-cust-wd-axe-ranged", "w-cust-wd-axe-melee"]
+              "addsWeaponIds": [
+                "w-cust-wd-axe-ranged",
+                "w-cust-wd-axe-melee"
+              ]
             }
           ]
         },
@@ -1768,7 +2867,7 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -1778,8 +2877,24 @@
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 2, "basePoints": 180, "repetitionTax": [0, 0, 30] },
-        { "models": 3, "basePoints": 270, "repetitionTax": [0, 0, 30] }
+        {
+          "models": 2,
+          "basePoints": 180,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "models": 3,
+          "basePoints": 270,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
       ],
       "stats": {
         "m": "7\"",
@@ -1798,8 +2913,12 @@
         "ADEPTUS CUSTODES",
         "DEEP STRIKE"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
-      "preGameTags": ["Deep Strike"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-al-balistus",
@@ -1812,7 +2931,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "1",
-          "keywords": ["ASSAULT", "BLAST 1"]
+          "keywords": [
+            "ASSAULT",
+            "BLAST 1"
+          ]
         },
         {
           "id": "w-cust-al-spear-ranged",
@@ -1825,7 +2947,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         },
         {
           "id": "w-cust-al-axe-ranged",
@@ -1838,7 +2963,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["ASSAULT", "RAPID FIRE 2"]
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1882,13 +3010,19 @@
               "id": "ch-al-spear",
               "labelEn": "Guardian spear (+0 pts)",
               "labelZh": "守護者長矛 (A6 S8 AP-2 D2)",
-              "addsWeaponIds": ["w-cust-al-spear-ranged", "w-cust-al-spear-melee"]
+              "addsWeaponIds": [
+                "w-cust-al-spear-ranged",
+                "w-cust-al-spear-melee"
+              ]
             },
             {
               "id": "ch-al-axe",
               "labelEn": "Castellan axe (+0 pts)",
               "labelZh": "城主戰斧 (A3 S10 AP-2 D4)",
-              "addsWeaponIds": ["w-cust-al-axe-ranged", "w-cust-al-axe-melee"]
+              "addsWeaponIds": [
+                "w-cust-al-axe-ranged",
+                "w-cust-al-axe-melee"
+              ]
             }
           ]
         },
@@ -1948,7 +3082,7 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -1958,8 +3092,22 @@
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 2, "basePoints": 220, "repetitionTax": [0, 20] },
-        { "models": 3, "basePoints": 330, "repetitionTax": [0, 20] }
+        {
+          "models": 2,
+          "basePoints": 220,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        },
+        {
+          "models": 3,
+          "basePoints": 330,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
       ],
       "stats": {
         "m": "12\"",
@@ -1977,7 +3125,9 @@
         "IMPERIUM",
         "ADEPTUS CUSTODES"
       ],
-      "factionKeywords": ["ADEPTUS CUSTODES"],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
       "preGameTags": [],
       "rangedWeapons": [
         {
@@ -2004,7 +3154,10 @@
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": ["RAPID FIRE 3", "TWIN-LINKED"]
+          "keywords": [
+            "RAPID FIRE 3",
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2019,7 +3172,9 @@
           "strength": 8,
           "ap": -2,
           "damage": "2",
-          "keywords": ["LANCE"]
+          "keywords": [
+            "LANCE"
+          ]
         }
       ],
       "wargearOptions": [
@@ -2035,13 +3190,17 @@
               "id": "ch-vp-salvo",
               "labelEn": "Salvo launcher (+0 pts)",
               "labelZh": "齊射飛彈發射器 (24\" A2 S10 AP-2 D D3+2)",
-              "addsWeaponIds": ["w-cust-vp-salvo"]
+              "addsWeaponIds": [
+                "w-cust-vp-salvo"
+              ]
             },
             {
               "id": "ch-vp-bolter",
               "labelEn": "Vertus hurricane bolter (+0 pts)",
               "labelZh": "維圖斯颶風爆彈槍 (18\" A3 S5 AP-1 D2 [速射 3、雙聯])",
-              "addsWeaponIds": ["w-cust-vp-bolter"]
+              "addsWeaponIds": [
+                "w-cust-vp-bolter"
+              ]
             }
           ]
         }
@@ -2073,7 +3232,7 @@
           "textZh": "每場戰鬥限一次，一般移動或突進飛越敵軍單位後，每台摩托擲 1 顆 D6，每擲出 2+ 造成 2 點致命傷。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -2083,10 +3242,22 @@
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 4, "basePoints": 45 },
-        { "models": 5, "basePoints": 50 },
-        { "models": 9, "basePoints": 80 },
-        { "models": 10, "basePoints": 90 }
+        {
+          "models": 4,
+          "basePoints": 45
+        },
+        {
+          "models": 5,
+          "basePoints": 50
+        },
+        {
+          "models": 9,
+          "basePoints": 80
+        },
+        {
+          "models": 10,
+          "basePoints": 90
+        }
       ],
       "stats": {
         "m": "7\"",
@@ -2101,7 +3272,9 @@
         "INFANTRY",
         "IMPERIUM"
       ],
-      "factionKeywords": ["ANATHEMA PSYKANA"],
+      "factionKeywords": [
+        "ANATHEMA PSYKANA"
+      ],
       "preGameTags": [],
       "rangedWeapons": [
         {
@@ -2115,7 +3288,11 @@
           "strength": 5,
           "ap": -1,
           "damage": "1",
-          "keywords": ["ANTI-PSYKER 4+", "ASSAULT", "RAPID FIRE 1"]
+          "keywords": [
+            "ANTI-PSYKER 4+",
+            "ASSAULT",
+            "RAPID FIRE 1"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2160,7 +3337,7 @@
           "textZh": "遠程射擊敵方 [靈能者] (PSYKER) 單位時，武器獲得 [精準] 與 [毀滅創傷]。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
       "updatedAt": "2026-11-30"
     },
     {
@@ -2170,10 +3347,22 @@
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
-        { "models": 4, "basePoints": 55 },
-        { "models": 5, "basePoints": 60 },
-        { "models": 9, "basePoints": 100 },
-        { "models": 10, "basePoints": 110 }
+        {
+          "models": 4,
+          "basePoints": 55
+        },
+        {
+          "models": 5,
+          "basePoints": 60
+        },
+        {
+          "models": 9,
+          "basePoints": 100
+        },
+        {
+          "models": 10,
+          "basePoints": 110
+        }
       ],
       "stats": {
         "m": "7\"",
@@ -2189,8 +3378,12 @@
         "IMPERIUM",
         "SCOUTS 7\""
       ],
-      "factionKeywords": ["ANATHEMA PSYKANA"],
-      "preGameTags": ["Scouts 7\""],
+      "factionKeywords": [
+        "ANATHEMA PSYKANA"
+      ],
+      "preGameTags": [
+        "Scouts 7\""
+      ],
       "rangedWeapons": [
         {
           "id": "w-cust-ws-flamer",
@@ -2203,7 +3396,12 @@
           "strength": 4,
           "ap": -1,
           "damage": "1",
-          "keywords": ["ANTI-PSYKER 4+", "ASSAULT", "BLAST 1", "TORRENT"]
+          "keywords": [
+            "ANTI-PSYKER 4+",
+            "ASSAULT",
+            "BLAST 1",
+            "TORRENT"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2256,7 +3454,3181 @@
           "textZh": "我方射擊階段開火後，指定 1 支被本單位命中的敵軍單位，立即強制進行一次戰鬥震懾檢定。"
         }
       ],
-      "sourceLabel": "11 版帝皇禁軍官方聖典（Wahapedia 11e / App v2.8.1）",
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-knight-centura",
+      "nameEn": "Knight-Centura",
+      "nameZh": "百夫長騎士（靜默修女）",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "IMPERIUM",
+        "SUPPORT"
+      ],
+      "factionKeywords": [
+        "ANATHEMA PSYKANA"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-kc-boltgun",
+          "nameEn": "Master-crafted Boltgun",
+          "nameZh": "精工爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-PSYKER 4+",
+            "ASSAULT",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "w-cust-kc-flamer",
+          "nameEn": "Master-crafted Flamer",
+          "nameZh": "精工噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "4",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-PSYKER 4+",
+            "ASSAULT",
+            "BLAST 2",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-kc-greatblade",
+          "nameEn": "Executioner Greatblade",
+          "nameZh": "處刑者巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-PSYKER 5+",
+            "CLEAVE 1",
+            "DEVASTATING WOUNDS: PSYKER"
+          ]
+        },
+        {
+          "id": "w-cust-kc-gunstock",
+          "nameEn": "Gun Stock",
+          "nameZh": "槍托砸擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-kc-weapon",
+          "nameEn": "Knight-Centura Weapon",
+          "nameZh": "武器配置",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設處刑者巨劍；可改配精工爆彈槍或精工噴火器（附槍托近戰）。",
+          "defaultChoiceId": "ch-kc-blade",
+          "choices": [
+            {
+              "id": "ch-kc-blade",
+              "labelEn": "Executioner Greatblade (Default)",
+              "labelZh": "處刑者巨劍（預設）",
+              "addsWeaponIds": [
+                "w-cust-kc-greatblade"
+              ]
+            },
+            {
+              "id": "ch-kc-boltgun",
+              "labelEn": "Master-crafted Boltgun + Gun Stock",
+              "labelZh": "精工爆彈槍 + 槍托",
+              "addsWeaponIds": [
+                "w-cust-kc-boltgun",
+                "w-cust-kc-gunstock"
+              ]
+            },
+            {
+              "id": "ch-kc-flamer",
+              "labelEn": "Master-crafted Flamer + Gun Stock",
+              "labelZh": "精工噴火器 + 槍托",
+              "addsWeaponIds": [
+                "w-cust-kc-flamer",
+                "w-cust-kc-gunstock"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-kc-core",
+          "nameEn": "Scouts 7\", Support, Daughters of the Abyss",
+          "nameZh": "斥候 7\"・支援角色・深淵之女",
+          "type": "core",
+          "textEn": "Scouts 7\", Support (can attach to Prosecutor, Vigilator, or Witchseeker squads). Feel No Pain 3+ vs Psychic Attacks; Psychic Null (Aura 6\").",
+          "textZh": "斥候 7\"，支援角色（可附掛於檢察官／守夜者／獵巫者小隊）；對靈能攻擊 FNP 3+ 且提供 6\" 反靈能靈氣。"
+        },
+        {
+          "id": "ab-cust-kc-seeker",
+          "nameEn": "Seeker's Instincts",
+          "nameZh": "狩獵者本能",
+          "type": "datasheet",
+          "textEn": "While leading/supporting a unit, models in this unit have +2\" M and can re-roll advance and charge rolls.",
+          "textZh": "所屬單位移動力 M +2\"，且可重擲突進擲骰與衝鋒擲骰。"
+        },
+        {
+          "id": "ab-cust-kc-corner",
+          "nameEn": "Corner the Quarry",
+          "nameZh": "圍困獵物",
+          "type": "datasheet",
+          "textEn": "When an enemy non-MONSTER/VEHICLE unit engaged with this unit falls back, it must select Desperate Escape (-1 to hazard rolls if battle-shocked).",
+          "textZh": "接戰之敵方非怪獸／載具撤退時必須執行絕望撤退（震懾時危險檢定 -1）。"
+        }
+      ],
+      "leaderTargets": [
+        "cust-prosecutors",
+        "cust-vigilators",
+        "cust-witchseekers"
+      ],
+      "preGameTags": [
+        "Scouts"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-vigilators",
+      "nameEn": "Vigilator Squad",
+      "nameZh": "守夜者小隊（靜默修女）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 4,
+          "basePoints": 50
+        },
+        {
+          "models": 5,
+          "basePoints": 55
+        },
+        {
+          "models": 9,
+          "basePoints": 90
+        },
+        {
+          "models": 10,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 1,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM"
+      ],
+      "factionKeywords": [
+        "ANATHEMA PSYKANA"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-vig-greatblade",
+          "nameEn": "Executioner Greatblade",
+          "nameZh": "處刑者巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-PSYKER 5+",
+            "DEVASTATING WOUNDS: PSYKER"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-vig-daughters",
+          "nameEn": "Daughters of the Abyss",
+          "nameZh": "深淵之女",
+          "type": "faction",
+          "textEn": "Feel No Pain 3+ vs Psychic Attacks; Psychic Null (Aura 6\": friendly ADEPTUS CUSTODES gain FNP 5+ vs Psychic Attacks).",
+          "textZh": "對靈能攻擊 FNP 3+；6\" 內友軍禁軍對靈能攻擊享 FNP 5+。"
+        },
+        {
+          "id": "ab-cust-vig-parry",
+          "nameEn": "Deft Parry",
+          "nameZh": "靈巧格擋",
+          "type": "datasheet",
+          "textEn": "Melee attacks that target this unit have -1 to hit rolls.",
+          "textZh": "以本單位為目標之敵方近戰攻擊命中擲骰 -1。"
+        }
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-anathema-rhino",
+      "nameEn": "Anathema Psykana Rhino",
+      "nameZh": "靜默修女犀牛運兵車",
+      "role": "Dedicated Transport",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "Use model"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "SMOKE",
+        "TRANSPORT"
+      ],
+      "factionKeywords": [
+        "ANATHEMA PSYKANA"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-rhino-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "w-cust-rhino-hk",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-rhino-tracks",
+          "nameEn": "Armoured Tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-rhino-hk",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "選配獵殺飛彈",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "可免費額外搭載 1 枚 [一次性] 獵殺飛彈。",
+          "defaultChoiceId": "ch-rhino-hk-yes",
+          "choices": [
+            {
+              "id": "ch-rhino-hk-yes",
+              "labelEn": "Equip Hunter-killer Missile (Free)",
+              "labelZh": "搭載獵殺飛彈（免費）",
+              "addsWeaponIds": [
+                "w-cust-rhino-hk"
+              ]
+            },
+            {
+              "id": "ch-rhino-hk-no",
+              "labelEn": "No Hunter-killer Missile",
+              "labelZh": "不搭載",
+              "addsWeaponIds": []
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-rhino-core",
+          "nameEn": "Deadly Demise D3, Firing Deck 2, Daughters of the Abyss",
+          "nameZh": "致命殉爆 D3・射擊甲板 2・深淵之女",
+          "type": "core",
+          "textEn": "Deadly Demise D3, Firing Deck 2, Daughters of the Abyss. Transport capacity: 12 ANATHEMA PSYKANA INFANTRY models.",
+          "textZh": "致命殉爆 D3、射擊甲板 2、深淵之女；可搭載 12 名【靜默修女】步兵。"
+        },
+        {
+          "id": "ab-cust-rhino-assault",
+          "nameEn": "Assault Vehicle",
+          "nameZh": "突擊載具",
+          "type": "datasheet",
+          "textEn": "Units embarked within this transport can make a Shock Disembark move after this transport makes an advance move.",
+          "textZh": "本運兵車突進後，乘載單位仍可執行「衝擊下船 (Shock Disembark)」移動（當回合不可衝鋒）。"
+        }
+      ],
+      "transportCapacity": 12,
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-aquilon-gauntlets",
+      "nameEn": "Aquilon Terminators with Solarite Power Gauntlets",
+      "nameZh": "阿奎隆終結者（太陽石動力拳套）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 285,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 8,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "TERMINATOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-aqg-adrathic",
+          "nameEn": "Adrathic Combi-destructor",
+          "nameZh": "阿德拉希克複合毀滅槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-aqg-gauntlet",
+          "nameEn": "Solarite Power Gauntlet",
+          "nameZh": "太陽石動力拳套",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-aqg-core",
+          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "深打・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Deep Strike, Aegis of the Emperor (FNP 5+ vs MW), Martial Ka'tah.",
+          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-aqg-dread",
+          "nameEn": "Dread Foe",
+          "nameZh": "駭人勁敵",
+          "type": "datasheet",
+          "textEn": "This unit's melee attacks targeting a non-MONSTER/VEHICLE enemy unit have +1 AP.",
+          "textZh": "本單位近戰攻擊非怪獸／載具敵軍時，穿甲 AP 改善 1（+1 AP）。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-aquilon-talons",
+      "nameEn": "Aquilon Terminators with Solarite Power Talons",
+      "nameZh": "阿奎隆終結者（太陽石動力爪）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 275,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 8,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "TERMINATOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-aqt-lastrum",
+          "nameEn": "Lastrum Storm Bolter",
+          "nameZh": "拉斯特倫風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ]
+        },
+        {
+          "id": "w-cust-aqt-firepike",
+          "nameEn": "Infernus Firepike",
+          "nameZh": "煉獄火焰長矛",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 2",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-aqt-talon",
+          "nameEn": "Solarite Power Talon",
+          "nameZh": "太陽石動力爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-aqt-ranged",
+          "nameEn": "Squad Ranged Weapon",
+          "nameZh": "全隊腕部遠程武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "applyToModelCount": true,
+          "ruleSummaryZh": "全隊預設拉斯特倫風暴爆彈槍；可全隊統一改配煉獄火焰長矛。",
+          "defaultChoiceId": "ch-aqt-lastrum",
+          "choices": [
+            {
+              "id": "ch-aqt-lastrum",
+              "labelEn": "Lastrum Storm Bolter (All models)",
+              "labelZh": "拉斯特倫風暴爆彈槍（全隊預設）",
+              "addsWeaponIds": [
+                "w-cust-aqt-lastrum"
+              ]
+            },
+            {
+              "id": "ch-aqt-firepike",
+              "labelEn": "Infernus Firepike (All models)",
+              "labelZh": "煉獄火焰長矛（全隊替換）",
+              "addsWeaponIds": [
+                "w-cust-aqt-firepike"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-aqt-core",
+          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "深打・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Deep Strike, Aegis of the Emperor (FNP 5+ vs MW), Martial Ka'tah.",
+          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-aqt-reap",
+          "nameEn": "Reap a Terrible Tally",
+          "nameZh": "駭人收割",
+          "type": "datasheet",
+          "textEn": "This unit's attacks targeting enemy INFANTRY units can re-roll hit rolls of 1 and wound rolls of 1.",
+          "textZh": "本單位攻擊敵方 [步兵] 時，可重擲命中擲骰 1 與致傷擲骰 1。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-venatari-destroyers",
+      "nameEn": "Venatari with Kinetic Destroyers",
+      "nameZh": "維納塔里翼衛（動能毀滅手槍）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 255,
+          "repetitionTax": [
+            0,
+            0,
+            25
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "EXPLOSIVES",
+        "FLY",
+        "IMPERIUM",
+        "JUMP PACK"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-vend-kinetic",
+          "nameEn": "Kinetic Destroyer",
+          "nameZh": "動能毀滅手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "CLOSE-QUARTERS",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-vend-buckler",
+          "nameEn": "Tarsus Buckler",
+          "nameZh": "塔爾蘇斯圓盾",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-vend-wing",
+          "nameEn": "Take Wing",
+          "nameZh": "振翼升空",
+          "type": "datasheet",
+          "textEn": "At the end of your opponent's Fight phase, if this unit is unengaged, you can place it into strategic reserves.",
+          "textZh": "對手近戰階段結束時若未接戰，可收回置入戰略預備隊。"
+        },
+        {
+          "id": "ab-cust-vend-mine",
+          "nameEn": "Neutronium Cascade Mine",
+          "nameZh": "中子級聯地雷",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle: select one enemy unit within 3\" and roll D6: on a 2+, it suffers D3 mortal wounds (2D3 vs MONSTER/VEHICLE).",
+          "textZh": "每戰限一次：指定 3\" 內 1 支敵軍擲 D6，2+ 造成 D3 致命傷（對怪獸／載具改為 2D3）。"
+        },
+        {
+          "id": "ab-cust-vend-strike",
+          "nameEn": "Strike from the Skies",
+          "nameZh": "天降突襲",
+          "type": "datasheet",
+          "textEn": "On a turn this unit made an ingress move, its ranged attacks can re-roll hit rolls.",
+          "textZh": "本單位切入部署當回合，遠程攻擊可重擲所有命中擲骰。"
+        }
+      ],
+      "oncePerBattleAbilities": [
+        "Neutronium Cascade Mine"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-venatari-lances",
+      "nameEn": "Venatari with Verutum Lances",
+      "nameZh": "維納塔里翼衛（維魯圖姆長矛）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 270,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "EXPLOSIVES",
+        "FLY",
+        "IMPERIUM",
+        "JUMP PACK"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-venl-lance-r",
+          "nameEn": "Verutum Lance",
+          "nameZh": "維魯圖姆長矛（射擊）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ASSAULT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-venl-lance-m",
+          "nameEn": "Verutum Lance",
+          "nameZh": "維魯圖姆長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LANCE",
+            "PRECISION"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-venl-wing",
+          "nameEn": "Take Wing",
+          "nameZh": "振翼升空",
+          "type": "datasheet",
+          "textEn": "At the end of your opponent's Fight phase, if this unit is unengaged, you can place it into strategic reserves.",
+          "textZh": "對手近戰階段結束時若未接戰，可收回置入戰略預備隊。"
+        },
+        {
+          "id": "ab-cust-venl-mine",
+          "nameEn": "Neutronium Cascade Mine",
+          "nameZh": "中子級聯地雷",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle: select one enemy unit within 3\" and roll D6: on a 2+, it suffers D3 mortal wounds (2D3 vs MONSTER/VEHICLE).",
+          "textZh": "每戰限一次：指定 3\" 內 1 支敵軍擲 D6，2+ 造成 D3 致命傷（對怪獸／載具改為 2D3）。"
+        },
+        {
+          "id": "ab-cust-venl-swift",
+          "nameEn": "Swift Ruin",
+          "nameZh": "疾速毀滅",
+          "type": "datasheet",
+          "textEn": "(Once per phase, per army) You can target this unit with Rapid Ingress for -1 CP, without preventing other uses this phase.",
+          "textZh": "每階段全軍限一次：可減免 1CP 對本單位發動「快速切入」，且不計入同階段次數限制。"
+        }
+      ],
+      "oncePerBattleAbilities": [
+        "Neutronium Cascade Mine"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-gyrfalcon-jetbikes",
+      "nameEn": "Gyrfalcon Jetbike Sodality",
+      "nameZh": "矛隼噴射摩托隊",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 260,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 8,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 9,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "75x42mm"
+      },
+      "keywords": [
+        "MOUNTED",
+        "FLY",
+        "IMPERIUM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-gyr-lastrum",
+          "nameEn": "Lastrum Bolt Cannon",
+          "nameZh": "拉斯特倫爆彈砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "w-cust-gyr-adrathic",
+          "nameEn": "Adrathic Devastator",
+          "nameZh": "阿德拉希克毀滅砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        },
+        {
+          "id": "w-cust-gyr-arachnus",
+          "nameEn": "Arachnus Volley Cannon",
+          "nameZh": "阿瑞克努斯齊射砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "w-cust-gyr-laspulser",
+          "nameEn": "Twin Corvae Las-pulser",
+          "nameZh": "雙聯科維雷射脈衝砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-gyr-lance",
+          "nameEn": "Solarite Power Lance",
+          "nameZh": "太陽石動力長矛",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "LANCE"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-gyr-gun",
+          "nameEn": "Jetbike Nose Weapon",
+          "nameZh": "全隊車首武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "applyToModelCount": true,
+          "ruleSummaryZh": "全隊統一配備一款車首遠程武器（4 擇 1）。",
+          "defaultChoiceId": "ch-gyr-lastrum",
+          "choices": [
+            {
+              "id": "ch-gyr-lastrum",
+              "labelEn": "Lastrum Bolt Cannon (Default)",
+              "labelZh": "拉斯特倫爆彈砲（預設）",
+              "addsWeaponIds": [
+                "w-cust-gyr-lastrum"
+              ]
+            },
+            {
+              "id": "ch-gyr-adrathic",
+              "labelEn": "Adrathic Devastator",
+              "labelZh": "阿德拉希克毀滅砲（反精銳）",
+              "addsWeaponIds": [
+                "w-cust-gyr-adrathic"
+              ]
+            },
+            {
+              "id": "ch-gyr-arachnus",
+              "labelEn": "Arachnus Volley Cannon",
+              "labelZh": "阿瑞克努斯齊射砲（掃雜）",
+              "addsWeaponIds": [
+                "w-cust-gyr-arachnus"
+              ]
+            },
+            {
+              "id": "ch-gyr-laspulser",
+              "labelEn": "Twin Corvae Las-pulser",
+              "labelZh": "雙聯科維雷射脈衝砲（反裝甲）",
+              "addsWeaponIds": [
+                "w-cust-gyr-laspulser"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-gyr-core",
+          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "深打・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-gyr-deathblow",
+          "nameEn": "Death Blow",
+          "nameZh": "致命突刺",
+          "type": "datasheet",
+          "textEn": "If this unit made a charge move this turn, its melee attacks have +1 AP.",
+          "textZh": "本回合衝鋒後，本單位近戰攻擊穿甲 AP 改善 1（+1 AP）。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-coronus-grav-carrier",
+      "nameEn": "Coronus Grav-Carrier",
+      "nameZh": "科羅努斯反重力運兵車",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 225,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 12,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 16,
+        "ld": "5+",
+        "oc": 5,
+        "baseSize": "150x95mm",
+        "damagedThreshold": 6,
+        "damagedText": "剩餘生命值 ≤ 6 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM",
+        "TRANSPORT"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-cor-arachnus",
+          "nameEn": "Twin Arachnus Blaze Cannon",
+          "nameZh": "雙聯阿瑞克努斯烈焰砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-cust-cor-lastrum",
+          "nameEn": "Twin Lastrum Bolt Cannon",
+          "nameZh": "雙聯拉斯特倫爆彈砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-cust-cor-cascade",
+          "nameEn": "Twin Neutronium Cascade Projectors",
+          "nameZh": "雙聯中子級聯投射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-cor-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-cor-sec",
+          "nameEn": "Secondary Weapon",
+          "nameZh": "副武器替換",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設雙聯拉斯特倫爆彈砲，可改配雙聯中子級聯投射器。",
+          "defaultChoiceId": "ch-cor-lastrum",
+          "choices": [
+            {
+              "id": "ch-cor-lastrum",
+              "labelEn": "Twin Lastrum Bolt Cannon (Default)",
+              "labelZh": "雙聯拉斯特倫爆彈砲（預設）",
+              "addsWeaponIds": [
+                "w-cust-cor-lastrum"
+              ]
+            },
+            {
+              "id": "ch-cor-cascade",
+              "labelEn": "Twin Neutronium Cascade Projectors",
+              "labelZh": "雙聯中子級聯投射器（噴流）",
+              "addsWeaponIds": [
+                "w-cust-cor-cascade"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-cor-core",
+          "nameEn": "Damaged 6, Deadly Demise D6, Deep Strike, Aegis of the Emperor",
+          "nameZh": "受損 6・致命殉爆 D6・深打・帝皇之盾",
+          "type": "core",
+          "textEn": "Damaged 6, Deadly Demise D6, Deep Strike, Aegis of the Emperor. Transport capacity: 8 ADEPTUS CUSTODES INFANTRY models (excluding JUMP PACK).",
+          "textZh": "受損 6、致命殉爆 D6、深打、帝皇之盾；可搭載 8 名【帝皇禁軍】步兵（不含跳躍背包）。"
+        },
+        {
+          "id": "ab-cust-cor-repulsor",
+          "nameEn": "Repulsor Suspensor Technology",
+          "nameZh": "斥力懸浮科技",
+          "type": "datasheet",
+          "textEn": "In your opponent's Shooting phase, after an enemy unit has shot, if this model lost one or more wounds, it can make a D6\" surge move.",
+          "textZh": "對手射擊階段受創時，可立即執行至多 D6\" 反應湧進移動。"
+        },
+        {
+          "id": "ab-cust-cor-assault",
+          "nameEn": "Assault Vehicle",
+          "nameZh": "突擊載具",
+          "type": "datasheet",
+          "textEn": "Units embarked within this transport can make a Shock Disembark move after this transport makes an advance move.",
+          "textZh": "突進後乘載單位仍可執行「衝擊下船 (Shock Disembark)」。"
+        }
+      ],
+      "transportCapacity": 8,
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-caladius-grav-tank",
+      "nameEn": "Caladius Grav-Tank",
+      "nameZh": "卡拉迪烏斯反重力戰車",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 230,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "5+",
+        "oc": 4,
+        "baseSize": "150x95mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "CALADIUS",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-cal-iliastus",
+          "nameEn": "Iliastus Accelerator Cannon",
+          "nameZh": "伊利亞斯圖斯加速砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 4",
+            "SUSTAINED HITS 1: NON-MONSTER/VEHICLE"
+          ]
+        },
+        {
+          "id": "w-cust-cal-lastrum",
+          "nameEn": "Twin Lastrum Bolt Cannon",
+          "nameZh": "雙聯拉斯特倫爆彈砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-cust-cal-cascade",
+          "nameEn": "Twin Neutronium Cascade Projectors",
+          "nameZh": "雙聯中子級聯投射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-cal-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-cal-sec",
+          "nameEn": "Secondary Weapon",
+          "nameZh": "副武器替換",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設雙聯拉斯特倫爆彈砲，可改配雙聯中子級聯投射器。",
+          "defaultChoiceId": "ch-cal-lastrum",
+          "choices": [
+            {
+              "id": "ch-cal-lastrum",
+              "labelEn": "Twin Lastrum Bolt Cannon (Default)",
+              "labelZh": "雙聯拉斯特倫爆彈砲（預設）",
+              "addsWeaponIds": [
+                "w-cust-cal-lastrum"
+              ]
+            },
+            {
+              "id": "ch-cal-cascade",
+              "labelEn": "Twin Neutronium Cascade Projectors",
+              "labelZh": "雙聯中子級聯投射器（噴流）",
+              "addsWeaponIds": [
+                "w-cust-cal-cascade"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-cal-core",
+          "nameEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor",
+          "nameZh": "受損 5・致命殉爆 D3・深打・帝皇之盾",
+          "type": "core",
+          "textEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor.",
+          "textZh": "受損 5、致命殉爆 D3、深打、帝皇之盾（致命傷 FNP 5+）。"
+        },
+        {
+          "id": "ab-cust-cal-optics",
+          "nameEn": "Destructor Optics",
+          "nameZh": "毀滅者光學系統",
+          "type": "datasheet",
+          "textEn": "This model's ranged attacks targeting a non-MONSTER/VEHICLE unit have +1 AP.",
+          "textZh": "射擊非怪獸／載具敵軍時，穿甲 AP 改善 1（+1 AP）。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-caladius-annihilator",
+      "nameEn": "Caladius Annihilator Grav-Tank",
+      "nameZh": "卡拉迪烏斯殲滅者反重力戰車",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 250,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "5+",
+        "oc": 4,
+        "baseSize": "150x95mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "CALADIUS",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-cala-carronade",
+          "nameEn": "Arachnus Blaze Carronade",
+          "nameZh": "阿瑞克努斯烈焰重砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "LETHAL HITS: MONSTER/VEHICLE"
+          ]
+        },
+        {
+          "id": "w-cust-cala-lastrum",
+          "nameEn": "Twin Lastrum Bolt Cannon",
+          "nameZh": "雙聯拉斯特倫爆彈砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-cust-cala-cascade",
+          "nameEn": "Twin Neutronium Cascade Projectors",
+          "nameZh": "雙聯中子級聯投射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-cala-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-cala-sec",
+          "nameEn": "Secondary Weapon",
+          "nameZh": "副武器替換",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設雙聯拉斯特倫爆彈砲，可改配雙聯中子級聯投射器。",
+          "defaultChoiceId": "ch-cala-lastrum",
+          "choices": [
+            {
+              "id": "ch-cala-lastrum",
+              "labelEn": "Twin Lastrum Bolt Cannon (Default)",
+              "labelZh": "雙聯拉斯特倫爆彈砲（預設）",
+              "addsWeaponIds": [
+                "w-cust-cala-lastrum"
+              ]
+            },
+            {
+              "id": "ch-cala-cascade",
+              "labelEn": "Twin Neutronium Cascade Projectors",
+              "labelZh": "雙聯中子級聯投射器（噴流）",
+              "addsWeaponIds": [
+                "w-cust-cala-cascade"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-cala-core",
+          "nameEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor",
+          "nameZh": "受損 5・致命殉爆 D3・深打・帝皇之盾",
+          "type": "core",
+          "textEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor.",
+          "textZh": "受損 5、致命殉爆 D3、深打、帝皇之盾（致命傷 FNP 5+）。"
+        },
+        {
+          "id": "ab-cust-cala-firepower",
+          "nameEn": "Advanced Firepower",
+          "nameZh": "先進火力",
+          "type": "datasheet",
+          "textEn": "When targeting a MONSTER/VEHICLE unit, this model can re-roll one hit roll, one wound roll, and one damage roll.",
+          "textZh": "射擊 [怪獸／載具] 目標時，可各重擲 1 顆命中骰、1 顆致傷骰與 1 顆傷害骰。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-pallas-grav-attack",
+      "nameEn": "Pallas Grav-Attack",
+      "nameZh": "帕拉斯反重力突擊艇",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 10,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "105x70mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME",
+        "GRAV-ASSAULT",
+        "IMPERIUM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-pal-arachnus",
+          "nameEn": "Twin Arachnus Blaze Cannon",
+          "nameZh": "雙聯阿瑞克努斯烈焰砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-cust-pal-iliastus",
+          "nameEn": "Twin Iliastus Accelerator Fusil",
+          "nameZh": "雙聯伊利亞斯圖斯加速槍砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 2",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-pal-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-pal-main",
+          "nameEn": "Main Weapon",
+          "nameZh": "主武器配置",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設雙聯阿瑞克努斯烈焰砲，可改配 48\" 雙聯伊利亞斯圖斯加速槍砲。",
+          "defaultChoiceId": "ch-pal-arachnus",
+          "choices": [
+            {
+              "id": "ch-pal-arachnus",
+              "labelEn": "Twin Arachnus Blaze Cannon (Default)",
+              "labelZh": "雙聯阿瑞克努斯烈焰砲（預設）",
+              "addsWeaponIds": [
+                "w-cust-pal-arachnus"
+              ]
+            },
+            {
+              "id": "ch-pal-iliastus",
+              "labelEn": "Twin Iliastus Accelerator Fusil",
+              "labelZh": "雙聯伊利亞斯圖斯加速槍砲（48\"）",
+              "addsWeaponIds": [
+                "w-cust-pal-iliastus"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-pal-core",
+          "nameEn": "Deadly Demise 1, Deep Strike, Aegis of the Emperor",
+          "nameZh": "致命殉爆 1・深打・帝皇之盾",
+          "type": "core",
+          "textEn": "Deadly Demise 1, Deep Strike, Aegis of the Emperor.",
+          "textZh": "致命殉爆 1、深打、帝皇之盾（致命傷 FNP 5+）。"
+        },
+        {
+          "id": "ab-cust-pal-hunter",
+          "nameEn": "Mobile Hunter",
+          "nameZh": "機動獵手",
+          "type": "datasheet",
+          "textEn": "In your Shooting phase, after this unit has shot, it can make a normal move of up to D6\" (cannot declare a charge this turn).",
+          "textZh": "射擊後可執行至多 D6\" 之游擊移動（當回合不可衝鋒）。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-contemptor-achillus",
+      "nameEn": "Contemptor-Achillus Dreadnought",
+      "nameZh": "蔑視者－阿基里斯無畏機甲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 230,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 10,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 12,
+        "ld": "5+",
+        "oc": 3,
+        "baseSize": "60mm",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘生命值 ≤ 4 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DREADNOUGHT",
+        "IMPERIUM",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-ach-spear-r",
+          "nameEn": "Dreadspear",
+          "nameZh": "無畏長矛（射擊）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": []
+        },
+        {
+          "id": "w-cust-ach-lastrum",
+          "nameEn": "Lastrum Storm Bolter",
+          "nameZh": "拉斯特倫風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ]
+        },
+        {
+          "id": "w-cust-ach-adrathic",
+          "nameEn": "Adrathic Combi-destructor",
+          "nameZh": "阿德拉希克複合毀滅槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        },
+        {
+          "id": "w-cust-ach-incinerator",
+          "nameEn": "Twin Infernus Incinerator",
+          "nameZh": "雙聯煉獄焚化器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 2",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-ach-spear-m",
+          "nameEn": "Dreadspear",
+          "nameZh": "無畏長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "LANCE"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-ach-wrist",
+          "nameEn": "Wrist-Mounted Weapons (×2)",
+          "nameZh": "雙腕部武器（×2）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設 2 把拉斯特倫風暴爆彈槍，可改配 2 把阿德拉希克毀滅槍或 2 把雙聯煉獄焚化器。",
+          "defaultChoiceId": "ch-ach-lastrum",
+          "choices": [
+            {
+              "id": "ch-ach-lastrum",
+              "labelEn": "2× Lastrum Storm Bolter (Default)",
+              "labelZh": "2× 拉斯特倫風暴爆彈槍（預設）",
+              "addsWeaponIds": [
+                "w-cust-ach-lastrum",
+                "w-cust-ach-lastrum"
+              ]
+            },
+            {
+              "id": "ch-ach-adrathic",
+              "labelEn": "2× Adrathic Combi-destructor",
+              "labelZh": "2× 阿德拉希克複合毀滅槍",
+              "addsWeaponIds": [
+                "w-cust-ach-adrathic",
+                "w-cust-ach-adrathic"
+              ]
+            },
+            {
+              "id": "ch-ach-incinerator",
+              "labelEn": "2× Twin Infernus Incinerator",
+              "labelZh": "2× 雙聯煉獄焚化器（噴流）",
+              "addsWeaponIds": [
+                "w-cust-ach-incinerator",
+                "w-cust-ach-incinerator"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-ach-core",
+          "nameEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "受損 4・致命殉爆 D3・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "受損 4、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-ach-ancient",
+          "nameEn": "Unyielding Ancient",
+          "nameZh": "不屈古戰士",
+          "type": "datasheet",
+          "textEn": "Attacks targeting this model with a Strength characteristic greater than this model's Toughness have -1 to wound rolls.",
+          "textZh": "針對本模型且力量 S > 韌性 T 之攻擊，致傷擲骰 -1。"
+        }
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-contemptor-galatus",
+      "nameEn": "Contemptor-Galatus Dreadnought",
+      "nameZh": "蔑視者－加拉圖斯無畏機甲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 220,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 10,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 12,
+        "ld": "5+",
+        "oc": 3,
+        "baseSize": "60mm",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘生命值 ≤ 4 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DREADNOUGHT",
+        "IMPERIUM",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-gal-warblade-r",
+          "nameEn": "Galatus Warblade",
+          "nameZh": "加拉圖斯戰刃（噴火）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "4",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST 2",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-gal-warblade-m",
+          "nameEn": "Galatus Warblade",
+          "nameZh": "加拉圖斯戰刃（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "CLEAVE 1",
+            "SUSTAINED HITS 1: NON-MONSTER/VEHICLE"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-gal-core",
+          "nameEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "受損 4・致命殉爆 D3・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "受損 4、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-gal-ancient",
+          "nameEn": "Unyielding Ancient",
+          "nameZh": "不屈古戰士",
+          "type": "datasheet",
+          "textEn": "Attacks targeting this model with a Strength characteristic greater than this model's Toughness have -1 to wound rolls.",
+          "textZh": "針對本模型且力量 S > 韌性 T 之攻擊，致傷擲骰 -1。"
+        }
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-telemon-dreadnought",
+      "nameEn": "Telemon Heavy Dreadnought",
+      "nameZh": "特勒蒙重型無畏機甲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 280,
+          "repetitionTax": [
+            0,
+            30,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 14,
+        "ld": "5+",
+        "oc": 4,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DREADNOUGHT",
+        "IMPERIUM",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-tel-spiculus",
+          "nameEn": "Spiculus Bolt Launcher",
+          "nameZh": "針刺爆彈發射器",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 2"
+          ]
+        },
+        {
+          "id": "w-cust-tel-cascade",
+          "nameEn": "Twin Neutronium Cascade Projectors",
+          "nameZh": "雙聯中子級聯投射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-cust-tel-adrathic",
+          "nameEn": "Adrathic Desolator",
+          "nameZh": "阿德拉希克荒蕪砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "4",
+          "keywords": []
+        },
+        {
+          "id": "w-cust-tel-arachnus",
+          "nameEn": "Arachnus Storm Cannon",
+          "nameZh": "阿瑞克努斯風暴砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "w-cust-tel-iliastus",
+          "nameEn": "Iliastus Accelerator Culverin",
+          "nameZh": "伊利亞斯圖斯加速長砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 3"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-tel-dual-fists",
+          "nameEn": "Dual Caestus Fists",
+          "nameZh": "雙重鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "w-cust-tel-fist",
+          "nameEn": "Caestus Fist",
+          "nameZh": "特勒蒙鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-tel-arms",
+          "nameEn": "Telemon Arm Configuration",
+          "nameZh": "雙臂武裝配置",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設雙鐵拳＋2×雙聯中子投射器；可將一臂改配阿德拉希克荒蕪砲／阿瑞克努斯風暴砲／伊利亞斯圖斯加速長砲。",
+          "defaultChoiceId": "ch-tel-dual",
+          "choices": [
+            {
+              "id": "ch-tel-dual",
+              "labelEn": "Dual Caestus Fists + 2× Cascade Projectors (Default)",
+              "labelZh": "雙重鐵拳 + 2× 雙聯中子投射器（預設）",
+              "addsWeaponIds": [
+                "w-cust-tel-dual-fists",
+                "w-cust-tel-cascade",
+                "w-cust-tel-cascade"
+              ]
+            },
+            {
+              "id": "ch-tel-adrathic",
+              "labelEn": "Caestus Fist + Cascade Projector + Adrathic Desolator",
+              "labelZh": "單鐵拳 + 投射器 + 阿德拉希克荒蕪砲 (D4)",
+              "addsWeaponIds": [
+                "w-cust-tel-fist",
+                "w-cust-tel-cascade",
+                "w-cust-tel-adrathic"
+              ]
+            },
+            {
+              "id": "ch-tel-arachnus",
+              "labelEn": "Caestus Fist + Cascade Projector + Arachnus Storm Cannon",
+              "labelZh": "單鐵拳 + 投射器 + 阿瑞克努斯風暴砲 (A12)",
+              "addsWeaponIds": [
+                "w-cust-tel-fist",
+                "w-cust-tel-cascade",
+                "w-cust-tel-arachnus"
+              ]
+            },
+            {
+              "id": "ch-tel-iliastus",
+              "labelEn": "Caestus Fist + Cascade Projector + Iliastus Culverin",
+              "labelZh": "單鐵拳 + 投射器 + 伊利亞斯圖斯加速長砲 (48\")",
+              "addsWeaponIds": [
+                "w-cust-tel-fist",
+                "w-cust-tel-cascade",
+                "w-cust-tel-iliastus"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-tel-core",
+          "nameEn": "Damaged 5, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "受損 5・致命殉爆 D3・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Damaged 5, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "受損 5、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-tel-guardian",
+          "nameEn": "Guardian Eternal",
+          "nameZh": "永恆守衛",
+          "type": "datasheet",
+          "textEn": "Ranged attacks allocated to this model have -1 D.",
+          "textZh": "分配給本模型的遠程攻擊傷害 D -1。"
+        }
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-ares-gunship",
+      "nameEn": "Ares Gunship",
+      "nameZh": "戰神武裝砲艇",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 580,
+          "repetitionTax": [
+            0,
+            30,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "20+\"",
+        "t": 12,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 22,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "160mm",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘生命值 ≤ 7 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "AIRCRAFT",
+        "FLY",
+        "IMPERIUM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-ares-heavy",
+          "nameEn": "Arachnus Heavy Blaze Cannon",
+          "nameZh": "阿瑞克努斯重型烈焰砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "w-cust-ares-magna",
+          "nameEn": "Arachnus Magna-blaze Cannon",
+          "nameZh": "阿瑞克努斯巨型烈焰砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 18,
+          "ap": -3,
+          "damage": "D6+6",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-ares-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "9",
+          "skill": "4+",
+          "strength": 9,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-ares-core",
+          "nameEn": "Damaged 7, Deadly Demise D6, Aegis of the Emperor",
+          "nameZh": "受損 7・致命殉爆 D6・帝皇之盾",
+          "type": "core",
+          "textEn": "Damaged 7, Deadly Demise D6, Aegis of the Emperor (FNP 5+ vs MW).",
+          "textZh": "受損 7、致命殉爆 D6、帝皇之盾（致命傷 FNP 5+）。"
+        },
+        {
+          "id": "ab-cust-ares-firebombs",
+          "nameEn": "Infernus Firebombs",
+          "nameZh": "煉獄燃燒炸彈",
+          "type": "datasheet",
+          "textEn": "At the end of your opponent's Fight phase, select one visible enemy unit (excluding Lone Operative/AIRCRAFT) within 24\": ranged attacks targeting it have [Ignores Cover] until end of your next turn, and roll D6 per model (6 = 1 MW, max 6 MW).",
+          "textZh": "對手近戰階段結束時鎖定 24\" 內 1 支可見敵軍（非孤狼／飛行器）：直到下個我方回合結束對其射擊獲 [無視掩體]，且每名敵方模型擲 1D6，6 造成 1 致命傷（上限 6）。"
+        }
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-orion-dropship",
+      "nameEn": "Orion Assault Dropship",
+      "nameZh": "獵戶座突擊登陸艇",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 690,
+          "repetitionTax": [
+            0,
+            50,
+            50
+          ]
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 12,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 22,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "160mm",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘生命值 ≤ 7 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "IMPERIUM",
+        "TRANSPORT"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-ori-heavy",
+          "nameEn": "Arachnus Heavy Blaze Cannon",
+          "nameZh": "阿瑞克努斯重型烈焰砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "w-cust-ori-spiculus",
+          "nameEn": "Spiculus Heavy Bolt Launcher",
+          "nameZh": "針刺重型爆彈發射器",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST 2"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "w-cust-ori-lastrum",
+          "nameEn": "Twin Lastrum Bolt Cannon",
+          "nameZh": "雙聯拉斯特倫爆彈砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-ori-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "9",
+          "skill": "4+",
+          "strength": 9,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-ori-core",
+          "nameEn": "Damaged 7, Deadly Demise D6, Hover, Aegis of the Emperor",
+          "nameZh": "受損 7・致命殉爆 D6・懸停・帝皇之盾",
+          "type": "core",
+          "textEn": "Damaged 7, Deadly Demise D6, Hover, Aegis of the Emperor. Transport: 12 ADEPTUS CUSTODES INFANTRY, or 1 DREADNOUGHT + 6 ADEPTUS CUSTODES INFANTRY.",
+          "textZh": "受損 7、致命殉爆 D6、懸停、帝皇之盾；可搭載 12 名禁軍步兵，或 1 台無畏機甲＋6 名禁軍步兵。"
+        },
+        {
+          "id": "ab-cust-ori-dropship",
+          "nameEn": "Assault Dropship",
+          "nameZh": "突擊登陸艇",
+          "type": "datasheet",
+          "textEn": "In your Movement phase, when a friendly ADEPTUS CUSTODES unit makes a tactical disembark from this model and advances, advancing does not prevent it from declaring a charge.",
+          "textZh": "從本艇戰術下船並突進之友軍【帝皇禁軍】單位，當回合仍可宣告衝鋒。"
+        }
+      ],
+      "transportCapacity": 12,
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-leg-valerian",
+      "nameEn": "Valerian",
+      "nameZh": "瓦勒里安（傳奇）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "isLegends": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 8,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "SHIELD-CAPTAIN",
+        "LEGENDS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-val-gnosis-r",
+          "nameEn": "Gnosis",
+          "nameZh": "神智長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-val-gnosis-m",
+          "nameEn": "Gnosis",
+          "nameZh": "神智長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-val-core",
+          "nameEn": "Deep Strike, Feel No Pain 6+, Leader, Aquila Commander, Martial Ka'tah",
+          "nameZh": "深打・FNP 6+・領袖・天鷹指揮官・武藝型態",
+          "type": "core",
+          "textEn": "Deep Strike, Feel No Pain 6+, Leader, Aegis of the Emperor, Aquila Commander (+1 CP if Warlord), Martial Ka'tah.",
+          "textZh": "深打、FNP 6+、領袖、帝皇之盾、天鷹指揮官（擔任戰帥每輪 +1 CP）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-val-laurels",
+          "nameEn": "Golden Laurels",
+          "nameZh": "黃金桂冠",
+          "type": "datasheet",
+          "textEn": "Attacks targeting this unit have -1 AP.",
+          "textZh": "所有針對本單位之攻擊穿甲 AP 惡化 1（-1 AP）。"
+        },
+        {
+          "id": "ab-cust-val-hero",
+          "nameEn": "Hero of Lion's Gate",
+          "nameZh": "獅門英雄",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle: change one hit roll, wound roll, or saving throw for this model to an unmodified 6.",
+          "textZh": "每戰限一次：將本模型之 1 次命中、致傷或豁免擲骰直接改為未修正 6。"
+        }
+      ],
+      "leaderTargets": [
+        "cust-custodian-guard",
+        "cust-sentinel-guard",
+        "cust-wardens",
+        "cust-leg-adrasite-spears",
+        "cust-leg-pyrithite-spears",
+        "cust-leg-sagittarum"
+      ],
+      "oncePerBattleAbilities": [
+        "Hero of Lion's Gate"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-leg-aleya",
+      "nameEn": "Aleya",
+      "nameZh": "阿萊雅（傳奇）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "isLegends": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "LEGENDS"
+      ],
+      "factionKeywords": [
+        "ANATHEMA PSYKANA"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-ale-somnus",
+          "nameEn": "Somnus",
+          "nameZh": "沉眠巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "ANTI-PSYKER 5+",
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-ale-core",
+          "nameEn": "Feel No Pain 5+, Leader, Scouts 6\", Daughters of the Abyss",
+          "nameZh": "FNP 5+・領袖・斥候 6\"・深淵之女",
+          "type": "core",
+          "textEn": "Feel No Pain 5+, Leader, Scouts 6\", Daughters of the Abyss.",
+          "textZh": "FNP 5+、領袖（可與支援角色百夫長騎士共同附掛）、斥候 6\"、深淵之女。"
+        },
+        {
+          "id": "ab-cust-ale-perception",
+          "nameEn": "Tactical Perception",
+          "nameZh": "戰術直覺",
+          "type": "datasheet",
+          "textEn": "Models in this unit have the Fights First ability.",
+          "textZh": "所屬單位全體模型獲得 [先手打擊] (Fights First)。"
+        },
+        {
+          "id": "ab-cust-ale-spirit",
+          "nameEn": "Tenacious Spirit",
+          "nameZh": "堅毅意志",
+          "type": "datasheet",
+          "textEn": "While this unit is below starting strength, +1 to hit rolls; while below half-strength, also +1 to wound rolls.",
+          "textZh": "低於初始兵力時命中 +1；低於半血時額外致傷 +1。"
+        }
+      ],
+      "leaderTargets": [
+        "cust-prosecutors",
+        "cust-vigilators",
+        "cust-witchseekers"
+      ],
+      "preGameTags": [
+        "Scouts"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-leg-land-raider",
+      "nameEn": "Venerable Land Raider",
+      "nameZh": "尊貴蘭德掠襲者（傳奇）",
+      "role": "Other",
+      "maxCopies": 3,
+      "isLegends": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 230
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "Use model",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "FRAME",
+        "IMPERIUM",
+        "SMOKE",
+        "TRANSPORT",
+        "LEGENDS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-vlr-las",
+          "nameEn": "Godhammer Lascannon",
+          "nameZh": "神錘雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "w-cust-vlr-thb",
+          "nameEn": "Twin Heavy Bolter",
+          "nameZh": "雙聯重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "w-cust-vlr-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "w-cust-vlr-hk",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-vlr-tracks",
+          "nameEn": "Armoured Tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-vlr-extras",
+          "nameEn": "Pintle & Missile Upgrades",
+          "nameZh": "車頂選配武裝",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "可免費加裝 1 把風暴爆彈槍與 1 枚獵殺飛彈。",
+          "defaultChoiceId": "ch-vlr-both",
+          "choices": [
+            {
+              "id": "ch-vlr-both",
+              "labelEn": "Storm Bolter + Hunter-killer Missile (Free)",
+              "labelZh": "加裝風暴爆彈槍 + 獵殺飛彈（免費推薦）",
+              "addsWeaponIds": [
+                "w-cust-vlr-sb",
+                "w-cust-vlr-hk"
+              ]
+            },
+            {
+              "id": "ch-vlr-sb-only",
+              "labelEn": "Storm Bolter only",
+              "labelZh": "僅加裝風暴爆彈槍",
+              "addsWeaponIds": [
+                "w-cust-vlr-sb"
+              ]
+            },
+            {
+              "id": "ch-vlr-none",
+              "labelEn": "No extra upgrades",
+              "labelZh": "不加裝額外武裝",
+              "addsWeaponIds": []
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-vlr-core",
+          "nameEn": "Damaged 5, Deadly Demise D6, Aegis of the Emperor",
+          "nameZh": "受損 5・致命殉爆 D6・帝皇之盾",
+          "type": "core",
+          "textEn": "Damaged 5, Deadly Demise D6, Aegis of the Emperor. Transport capacity: 6 ADEPTUS CUSTODES INFANTRY models.",
+          "textZh": "受損 5、致命殉爆 D6、帝皇之盾；可搭載 6 名【帝皇禁軍】步兵。"
+        },
+        {
+          "id": "ab-cust-vlr-ramp",
+          "nameEn": "Assault Ramp",
+          "nameZh": "突擊跳板",
+          "type": "datasheet",
+          "textEn": "In your Movement phase, after this unit ends a normal move, embarked units can make an assault disembark move (eligible to charge).",
+          "textZh": "一般移動後，乘載單位可執行「突擊下船」並於當回合正常宣告衝鋒。"
+        }
+      ],
+      "transportCapacity": 6,
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-leg-venerable-contemptor",
+      "nameEn": "Venerable Contemptor Dreadnought",
+      "nameZh": "尊貴蔑視者無畏機甲（傳奇）",
+      "role": "Other",
+      "maxCopies": 3,
+      "isLegends": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 220
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 10,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 12,
+        "ld": "5+",
+        "oc": 3,
+        "baseSize": "60mm",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘生命值 ≤ 4 時進入受損狀態（攻擊命中 -1）"
+      },
+      "keywords": [
+        "VEHICLE",
+        "IMPERIUM",
+        "WALKER",
+        "LEGENDS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-vcd-cb",
+          "nameEn": "Combi-bolter",
+          "nameZh": "複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "w-cust-vcd-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多聯熱熔槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 3"
+          ]
+        },
+        {
+          "id": "w-cust-vcd-kheres",
+          "nameEn": "Kheres-pattern Assault Cannon",
+          "nameZh": "克雷斯型突擊砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-vcd-fist",
+          "nameEn": "Contemptor Fist",
+          "nameZh": "蔑視者動力拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cust-vcd-main",
+          "nameEn": "Arm Ranged Weapon",
+          "nameZh": "手臂重武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "ruleSummaryZh": "預設多聯熱熔槍，可替換為克雷斯型突擊砲。",
+          "defaultChoiceId": "ch-vcd-mm",
+          "choices": [
+            {
+              "id": "ch-vcd-mm",
+              "labelEn": "Multi-melta (Default)",
+              "labelZh": "多聯熱熔槍（預設）",
+              "addsWeaponIds": [
+                "w-cust-vcd-mm"
+              ]
+            },
+            {
+              "id": "ch-vcd-kheres",
+              "labelEn": "Kheres-pattern Assault Cannon",
+              "labelZh": "克雷斯型突擊砲",
+              "addsWeaponIds": [
+                "w-cust-vcd-kheres"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ab-cust-vcd-core",
+          "nameEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "受損 4・致命殉爆 D3・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "受損 4、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-vcd-revive",
+          "nameEn": "Unyielding Ancient",
+          "nameZh": "不屈古戰士（復活）",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle: at the end of a phase in which this model is destroyed, roll D6: on a 2+, set it back up unengaged with 3 wounds remaining.",
+          "textZh": "每戰限一次：陣亡階段結束時擲 D6，2+ 於原地附近未接戰處復活並保留 3 點生命值。"
+        }
+      ],
+      "oncePerBattleAbilities": [
+        "Unyielding Ancient"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-leg-adrasite-spears",
+      "nameEn": "Custodian Guard Sodality with Adrasite Spears",
+      "nameZh": "禁軍衛隊（阿德拉賽特矛・傳奇）",
+      "role": "Other",
+      "maxCopies": 3,
+      "isLegends": true,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 200
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "5+",
+        "oc": 3,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "TRUSTED SENTINEL",
+        "LEGENDS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-adr-spear-r",
+          "nameEn": "Adrasite Spear",
+          "nameZh": "阿德拉賽特長矛（射擊）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-adr-spear-m",
+          "nameEn": "Adrasite Spear",
+          "nameZh": "阿德拉賽特長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-adr-core",
+          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "深打・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-adr-vigil",
+          "nameEn": "Stand Vigil",
+          "nameZh": "堅守哨位",
+          "type": "datasheet",
+          "textEn": "This unit's attacks can re-roll wound rolls of 1, or re-roll all wound rolls while within range of an objective.",
+          "textZh": "本單位攻擊可重擲致傷 1；若位於目標點範圍內，改為重擲所有致傷擲骰。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-leg-pyrithite-spears",
+      "nameEn": "Custodian Guard Sodality with Pyrithite Spears",
+      "nameZh": "禁軍衛隊（派里泰特熱熔矛・傳奇）",
+      "role": "Other",
+      "maxCopies": 3,
+      "isLegends": true,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 215
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "5+",
+        "oc": 3,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "TRUSTED SENTINEL",
+        "LEGENDS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-pyr-spear-r",
+          "nameEn": "Pyrithite Spear",
+          "nameZh": "派里泰特熱熔矛（射擊）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-pyr-spear-m",
+          "nameEn": "Pyrithite Spear",
+          "nameZh": "派里泰特熱熔矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-pyr-core",
+          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "深打・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-pyr-nofoe",
+          "nameEn": "No Foe Shall Stand",
+          "nameZh": "無敵能立",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle: this unit's ranged attacks have [Lethal Hits] and [Ignores Cover].",
+          "textZh": "每戰限一次：本單位本階段遠程攻擊獲得 [致命一擊] 與 [無視掩體]。"
+        }
+      ],
+      "oncePerBattleAbilities": [
+        "No Foe Shall Stand"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "cust-leg-sagittarum",
+      "nameEn": "Sagittarum Custodians Sodality",
+      "nameZh": "射手禁軍小隊（傳奇）",
+      "role": "Other",
+      "maxCopies": 3,
+      "isLegends": true,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 185
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "5+",
+        "oc": 3,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "TRUSTED SENTINEL",
+        "LEGENDS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS CUSTODES"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "w-cust-sag-caliver",
+          "nameEn": "Adrastus Bolt Caliver",
+          "nameZh": "阿德拉斯圖斯爆彈長銃",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "w-cust-sag-misericordia",
+          "nameEn": "Misericordia",
+          "nameZh": "慈悲短劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "ab-cust-sag-core",
+          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
+          "nameZh": "深打・帝皇之盾・武藝型態",
+          "type": "core",
+          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
+          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
+        },
+        {
+          "id": "ab-cust-sag-beam",
+          "nameEn": "Disintegration Beams",
+          "nameZh": "瓦解光束",
+          "type": "datasheet",
+          "oncePerBattle": true,
+          "textEn": "Once per battle in your Shooting phase: this unit's ranged attacks have [Devastating Wounds].",
+          "textZh": "每戰限一次（我方射擊階段）：本單位遠程攻擊獲得 [毀滅性傷害] ([Devastating Wounds])。"
+        },
+        {
+          "id": "ab-cust-sag-suppress",
+          "nameEn": "Saturation Volleys",
+          "nameZh": "飽和齊射",
+          "type": "datasheet",
+          "textEn": "After this unit has shot, select one enemy non-MONSTER/VEHICLE unit hit: that unit is suppressed (-1 to hit rolls) until the start of your next turn.",
+          "textZh": "射擊後指定 1 支被命中的非怪獸／載具敵軍使其進入壓制狀態：直到下個我方回合開始其所有攻擊命中 -1。"
+        }
+      ],
+      "oncePerBattleAbilities": [
+        "Disintegration Beams"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
       "updatedAt": "2026-11-30"
     }
   ]

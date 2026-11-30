@@ -114,6 +114,18 @@ export const FAVOURED_KATAH_BY_DETACHMENT: Record<string, FavouredKatahBonus> = 
     stanceId: 'conservai',
     bonusZh: '偏好武藝額外效果：突進／撤退不阻止執行動作',
   },
+  'cust-shadowkeepers': {
+    detachmentId: 'cust-shadowkeepers',
+    detachmentNameZh: '暗影看守',
+    stanceId: 'kaptaris',
+    bonusZh: '偏好武藝額外效果：指定 1 支接戰敵軍進行 -1 修正之士氣震懾測試',
+  },
+  'cust-solar-watch': {
+    detachmentId: 'cust-solar-watch',
+    detachmentNameZh: '太陽守望',
+    stanceId: 'calistus',
+    bonusZh: '偏好武藝額外效果：本單位移動力 M +2"',
+  },
 };
 
 export function getStancesForPhase(
@@ -137,13 +149,21 @@ export function getFavouredKatahForDetachments(
 }
 
 /**
- * Checks whether a live unit has the Martial Ka'tah ability (ADEPTUS CUSTODES, strictly excluding ANATHEMA PSYKANA).
+ * Checks whether a live unit has the Martial Ka'tah ability:
+ * In 11th Edition Codex, ADEPTUS CUSTODES INFANTRY, MOUNTED, and WALKER (Dreadnoughts) have Martial Ka'tah;
+ * ANATHEMA PSYKANA and non-WALKER vehicles (Grav-Tanks, Aircraft, Land Raider) do NOT.
  */
 export function isKatahEligibleUnit(lu: LiveUnitState, ds?: UnitDatasheet): boolean {
   if (lu.deploymentStatus === 'destroyed') return false;
   if (!ds) return true;
   const upperKws = [...ds.keywords, ...ds.factionKeywords].map((k) => k.toUpperCase());
-  return upperKws.includes('ADEPTUS CUSTODES') && !upperKws.includes('ANATHEMA PSYKANA');
+  if (!upperKws.includes('ADEPTUS CUSTODES') || upperKws.includes('ANATHEMA PSYKANA')) {
+    return false;
+  }
+  if (upperKws.includes('VEHICLE') && !upperKws.includes('WALKER')) {
+    return false;
+  }
+  return true;
 }
 
 export function createInitialKatahState(

@@ -128,6 +128,7 @@ export function resolveUnitLoadout(
     } else {
       // per-model
       models.forEach((m, mIdx) => {
+        if (opt.excludeLeaderModel && rosterUnit.modelCount > 1 && mIdx === 0) return;
         const picked = m.choices[opt.id] ?? opt.defaultChoiceId;
         choiceCounts[picked] = (choiceCounts[picked] ?? 0) + 1;
         if (picked !== opt.defaultChoiceId) nonDefaultUsed += 1;
@@ -285,13 +286,13 @@ export function resolveUnitLoadout(
   const keywordSet = new Set<string>(droneSynth.effectiveKeywords);
   const extraNotes: string[] = [];
 
-  const applyChoiceEffects = (ch: WargearChoice, times: number) => {
+  const applyChoiceEffects = (ch: WargearChoice, times: number, weaponMultiplier = 1) => {
     if (ch.pointsDelta) {
       wargearPoints += ch.pointsDelta * times;
     }
     for (const wid of ch.addsWeaponIds ?? []) {
       const wp = allWeaponMap.get(wid);
-      if (wp) addWeaponCount(wp, times);
+      if (wp) addWeaponCount(wp, times * weaponMultiplier);
     }
     if (ch.grantsInvuln) {
       const curNum = effectiveInvuln ? parseInt(effectiveInvuln, 10) : 7;
@@ -309,9 +310,11 @@ export function resolveUnitLoadout(
   for (const opt of unit.wargearOptions) {
     const usage = optionUsage[opt.id];
     if (!usage) continue;
+    const weaponMultiplier =
+      opt.scope === 'unit-wide' && opt.applyToModelCount ? rosterUnit.modelCount : 1;
     for (const ch of opt.choices) {
       const cnt = usage.choiceCounts[ch.id] ?? 0;
-      if (cnt > 0) applyChoiceEffects(ch, cnt);
+      if (cnt > 0) applyChoiceEffects(ch, cnt, weaponMultiplier);
     }
   }
 
@@ -421,6 +424,7 @@ export function sanitizeRosterUnitLoadout(
     let nonDefaultUsed = 0;
 
     nextModels.forEach((m, mIdx) => {
+      if (opt.excludeLeaderModel && rosterUnit.modelCount > 1 && mIdx === 0) return;
       const picked = m.choices[opt.id] ?? opt.defaultChoiceId;
       if (picked === opt.defaultChoiceId) return;
 

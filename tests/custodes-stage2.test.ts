@@ -11,8 +11,10 @@ import type { ArmyRoster } from '../src/types/schema.ts';
 const custodesConfig = getFactionConfig('adeptus-custodes');
 const custodes = custodesConfig.baseline;
 
-test('Custodes Stage 2 #1: Exactly 12 core 11e units with exact Wahapedia 11e (App v2.8.1) stats, tiers & progressive repetition taxes', () => {
-  assert.equal(custodes.units.length, 12);
+test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with exact Wahapedia 11e (App v2.8.1) stats, tiers & progressive repetition taxes', () => {
+  assert.equal(custodes.units.length, 36);
+  assert.equal(custodes.units.filter((u) => !u.isLegends).length, 29);
+  assert.equal(custodes.units.filter((u) => u.isLegends).length, 7);
   const byId = new Map(custodes.units.map((u) => [u.id, u]));
 
   // 1. Trajann Valoris

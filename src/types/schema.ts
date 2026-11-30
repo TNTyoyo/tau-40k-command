@@ -66,6 +66,8 @@ export interface WargearOption {
   nameZh?: string;
   kind: 'weapon-swap' | 'drone-slot' | 'wargear-toggle';
   scope: 'per-model' | 'unit-wide' | 'shasui-only';
+  applyToModelCount?: boolean; // When unit-wide weapon swap equips every model in the squad (e.g., Aquilon Talons, Gyrfalcon Jetbikes)
+  excludeLeaderModel?: boolean; // When per-model trooper option skips model #1 because shasui-only controls the unit leader / Boss Nob
   maxPerUnit?: number;
   groupMaxNonDefault?: number; // e.g., up to 3 models in unit may pick a non-default special weapon
   ruleSummaryZh?: string; // Human-readable official restriction summary shown in UI

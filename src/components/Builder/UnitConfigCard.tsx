@@ -37,6 +37,7 @@ interface UnitConfigCardProps {
   pricing: ComputedUnitPricing;
   availableEnhancements: Enhancement[];
   allFactionEnhancements?: Enhancement[];
+  unitNameMap?: Map<string, string>;
   onUpdateUnit: (updater: (ru: RosterUnit) => RosterUnit) => void;
   onSetWarlord: () => void;
   onToggleDrone: (drone: DroneType, action: 'add' | 'remove') => void;
@@ -52,6 +53,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   pricing,
   availableEnhancements,
   allFactionEnhancements,
+  unitNameMap,
   onUpdateUnit,
   onSetWarlord,
   onToggleDrone,
@@ -87,6 +89,8 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   const unitWideOpts = datasheet.wargearOptions.filter((o) => o.scope === 'unit-wide');
   const shasuiOpts = datasheet.wargearOptions.filter((o) => o.scope === 'shasui-only');
   const perModelOpts = datasheet.wargearOptions.filter((o) => o.scope === 'per-model');
+  const leaderLabel =
+    factionId === 'tau' ? "隊長 Shas'ui #1" : factionId === 'orks' ? '老大 Nob #1' : '隊長 #1';
 
   // Normalize models array for editing
   const normalizedModels = useMemo(
@@ -96,12 +100,12 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
         return (
           existing ?? {
             modelIndex: idx + 1,
-            label: idx === 0 && rosterUnit.modelCount > 1 ? "隊長 Shas'ui #1" : `模型 #${idx + 1}`,
+            label: idx === 0 && rosterUnit.modelCount > 1 ? leaderLabel : `模型 #${idx + 1}`,
             choices: {},
           }
         );
       }),
-    [rosterUnit.modelCount, rosterUnit.modelSelections]
+    [rosterUnit.modelCount, rosterUnit.modelSelections, leaderLabel]
   );
 
   const updateModelChoice = (modelIndex: number, optionId: string, choiceId: string) => {
@@ -109,7 +113,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
       const nextModels = Array.from({ length: ru.modelCount }, (_, idx) => {
         const cur = ru.modelSelections[idx] ?? {
           modelIndex: idx + 1,
-          label: idx === 0 && ru.modelCount > 1 ? "隊長 Shas'ui #1" : `模型 #${idx + 1}`,
+          label: idx === 0 && ru.modelCount > 1 ? leaderLabel : `模型 #${idx + 1}`,
           choices: {},
         };
         if (cur.modelIndex !== modelIndex) return cur;
@@ -423,6 +427,23 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
         )}
       </div>
 
+      {/* Leader / Support Attachment Targets */}
+      {datasheet.leaderTargets && datasheet.leaderTargets.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="font-bold text-[var(--accent-cyan)]">
+            {datasheet.keywords.includes('SUPPORT') ? '支援附掛目標：' : '領袖可帶隊：'}
+          </span>
+          {datasheet.leaderTargets.map((tid) => (
+            <span
+              key={tid}
+              className="px-1.5 py-0.5 rounded bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--text-muted)]"
+            >
+              {unitNameMap?.get(tid) ?? tid}
+            </span>
+          ))}
+        </div>
+      )}
+
       {/* Expanded Drawer: Wargear Options with Restrictions + Drones + Dynamic Weapons Table */}
       {expanded && (
         <div className="border-t border-[var(--border-main)] pt-3 space-y-4">
@@ -512,10 +533,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                             if (!val) return;
                             onUpdateUnit((ru) => ({
                               ...ru,
-                              modelSelections: normalizedModels.map((m) => ({
-                                ...m,
-                                choices: { ...m.choices, [opt.id]: val },
-                              })),
+                              modelSelections: normalizedModels.map((m, idx) =>
+                                opt.excludeLeaderModel && ru.modelCount > 1 && idx === 0
+                                  ? m
+                                  : { ...m, choices: { ...m.choices, [opt.id]: val } }
+                              ),
                             }));
                             e.target.value = '';
                           }}
@@ -598,52 +620,72 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
 
               {/* Model-by-Model Selector Rows */}
               <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
-                {normalizedModels.map((ms, mIdx) => (
-                  <div
-                    key={ms.modelIndex}
-                    className="flex flex-wrap items-center gap-2 text-xs bg-[var(--bg-surface)] border border-[var(--border-main)] rounded px-2.5 py-2"
-                  >
-                    <span className="font-mono-hud font-bold text-[var(--accent-gold)] w-32 shrink-0">
-                      {ms.label}
-                    </span>
-                    <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-w-[200px]">
-                      {perModelOpts.map((opt) => {
-                        const currentVal = ms.choices[opt.id] ?? opt.defaultChoiceId;
-                        return (
-                          <div key={opt.id} className="flex flex-col gap-0.5">
-                            {perModelOpts.length > 1 && (
-                              <span className="text-xs text-[var(--text-muted)]">
-                                {opt.nameZh ?? opt.nameEn}
-                              </span>
-                            )}
-                            <select
-                              value={currentVal}
-                              onChange={(e) =>
-                                updateModelChoice(ms.modelIndex, opt.id, e.target.value)
-                              }
-                              className="tac-input px-2 py-1 text-xs"
-                            >
-                              {opt.choices.map((ch) => {
-                                const reason = getOptionDisabledReason(
-                                  opt,
-                                  ch.id,
-                                  currentVal,
-                                  mIdx
-                                );
-                                return (
-                                  <option key={ch.id} value={ch.id} disabled={Boolean(reason)}>
-                                    {ch.labelZh ?? ch.labelEn}
-                                    {reason ? ` [${reason}]` : ''}
-                                  </option>
-                                );
-                              })}
-                            </select>
-                          </div>
-                        );
-                      })}
+                {normalizedModels.map((ms, mIdx) => {
+                  const rowOpts = perModelOpts.filter(
+                    (opt) => !(opt.excludeLeaderModel && rosterUnit.modelCount > 1 && mIdx === 0)
+                  );
+                  if (rowOpts.length === 0) {
+                    return (
+                      <div
+                        key={ms.modelIndex}
+                        className="flex flex-wrap items-center gap-2 text-xs bg-[var(--bg-surface)] border border-[var(--border-main)] rounded px-2.5 py-2"
+                      >
+                        <span className="font-mono-hud font-bold text-[var(--accent-gold)] w-32 shrink-0">
+                          {ms.label}
+                        </span>
+                        <span className="text-[var(--text-muted)]">
+                          由上方「隊長／老大專屬裝備」欄位控制
+                        </span>
+                      </div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={ms.modelIndex}
+                      className="flex flex-wrap items-center gap-2 text-xs bg-[var(--bg-surface)] border border-[var(--border-main)] rounded px-2.5 py-2"
+                    >
+                      <span className="font-mono-hud font-bold text-[var(--accent-gold)] w-32 shrink-0">
+                        {ms.label}
+                      </span>
+                      <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-w-[200px]">
+                        {rowOpts.map((opt) => {
+                          const currentVal = ms.choices[opt.id] ?? opt.defaultChoiceId;
+                          return (
+                            <div key={opt.id} className="flex flex-col gap-0.5">
+                              {rowOpts.length > 1 && (
+                                <span className="text-xs text-[var(--text-muted)]">
+                                  {opt.nameZh ?? opt.nameEn}
+                                </span>
+                              )}
+                              <select
+                                value={currentVal}
+                                onChange={(e) =>
+                                  updateModelChoice(ms.modelIndex, opt.id, e.target.value)
+                                }
+                                className="tac-input px-2 py-1 text-xs"
+                              >
+                                {opt.choices.map((ch) => {
+                                  const reason = getOptionDisabledReason(
+                                    opt,
+                                    ch.id,
+                                    currentVal,
+                                    mIdx
+                                  );
+                                  return (
+                                    <option key={ch.id} value={ch.id} disabled={Boolean(reason)}>
+                                      {ch.labelZh ?? ch.labelEn}
+                                      {reason ? ` [${reason}]` : ''}
+                                    </option>
+                                  );
+                                })}
+                              </select>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
