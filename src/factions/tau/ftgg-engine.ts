@@ -62,11 +62,22 @@ export interface ObserverCandidate {
   alreadyObservedThisPhase: boolean;
 }
 
+export interface GuidedWeaponDisplay {
+  weapon: WeaponProfile;
+  count: number;
+  baseBs: string;
+  guidedBs: string;
+  isAltProfile: boolean;
+  ownerLabel?: string;
+}
+
 export interface GuidedUnitComparison {
   unit: LiveUnitState;
   displayNameZh: string;
   attachedLeaderNames: string[];
   isSelfTargetUploaded: boolean;
+  bsSummaryZh: string;
+  rangedWeapons: GuidedWeaponDisplay[];
   weaponSummary: string;
   unmarkedHitRatePct: number;
   guidedHitRatePct: number;
@@ -77,6 +88,93 @@ export interface GuidedUnitComparison {
   unmarkedKills: number;
   guidedKills: number;
   activeBuffLabels: string[];
+}
+
+export function improveBallisticSkill(skill: string): string {
+  const trimmed = skill.trim();
+  if (!trimmed || trimmed.toUpperCase() === 'N/A') return '自動';
+  const m = trimmed.match(/^(\d)\+$/);
+  if (!m) return trimmed;
+  const base = parseInt(m[1], 10);
+  return `${Math.max(2, base - 1)}+`;
+}
+
+/**
+ * Assigns stable #1, #2 suffixes whenever 2+ top-level units share the same nameZh.
+ */
+export function buildNumberedUnitNameMap(topLevelUnits: LiveUnitState[]): Map<string, string> {
+  const totals = new Map<string, number>();
+  for (const lu of topLevelUnits) {
+    totals.set(lu.nameZh, (totals.get(lu.nameZh) ?? 0) + 1);
+  }
+  const seen = new Map<string, number>();
+  const map = new Map<string, string>();
+  for (const lu of topLevelUnits) {
+    const total = totals.get(lu.nameZh) ?? 1;
+    if (total >= 2) {
+      const idx = (seen.get(lu.nameZh) ?? 0) + 1;
+      seen.set(lu.nameZh, idx);
+      map.set(lu.instanceId, `${lu.nameZh} #${idx}`);
+    } else {
+      map.set(lu.instanceId, lu.nameZh);
+    }
+  }
+  return map;
+}
+
+function getWeaponBaseStem(nameEn: string): string | null {
+  const dashIdx = nameEn.indexOf(' - ');
+  if (dashIdx > 0) return nameEn.slice(0, dashIdx).trim().toLowerCase();
+  const parenMatch = nameEn.match(/^(.+?)\s*\((standard|overcharge|supercharge|focused|dispersed|emp|fusion)\)$/i);
+  if (parenMatch) return parenMatch[1].trim().toLowerCase();
+  return null;
+}
+
+function annotateAltProfiles(
+  weapons: { weapon: WeaponProfile; count: number; ownerLabel?: string }[]
+): GuidedWeaponDisplay[] {
+  const stemCounts = new Map<string, number>();
+  for (const item of weapons) {
+    const stem = getWeaponBaseStem(item.weapon.nameEn);
+    if (stem) {
+      const key = `${item.ownerLabel ?? ''}::${stem}`;
+      stemCounts.set(key, (stemCounts.get(key) ?? 0) + 1);
+    }
+  }
+
+  return weapons.map(({ weapon, count, ownerLabel }) => {
+    const stem = getWeaponBaseStem(weapon.nameEn);
+    const isAltProfile = Boolean(
+      stem && (stemCounts.get(`${ownerLabel ?? ''}::${stem}`) ?? 0) >= 2
+    );
+    const isTorrent =
+      weapon.skill.trim().toUpperCase() === 'N/A' ||
+      weapon.keywords.some((k) => k.toUpperCase() === 'TORRENT');
+    const baseBs = isTorrent ? '自動' : weapon.skill;
+    const guidedBs = isTorrent ? '自動' : improveBallisticSkill(weapon.skill);
+    return {
+      weapon,
+      count,
+      baseBs,
+      guidedBs,
+      isAltProfile,
+      ownerLabel,
+    };
+  });
+}
+
+function summarizeBsShift(weapons: GuidedWeaponDisplay[]): string {
+  const nonAuto = weapons.filter((w) => w.baseBs !== '自動' && /^\d\+$/.test(w.baseBs));
+  if (nonAuto.length === 0) return '自動命中';
+  const uniquePairs = Array.from(
+    new Set(nonAuto.map((w) => `${w.baseBs}→${w.guidedBs}`))
+  );
+  if (uniquePairs.length === 1) {
+    const [base, guided] = uniquePairs[0].split('→');
+    return `BS ${base} → ${guided}`;
+  }
+  const primary = nonAuto[0];
+  return `BS ${primary.baseBs} → ${primary.guidedBs}`;
 }
 
 /**
@@ -97,8 +195,8 @@ export function hasFtggArmyRule(ds?: UnitDatasheet): boolean {
 /**
  * Evaluates every top-level friendly unit (with attached Leaders merged into a single entry)
  * for Observer eligibility during the Shooting phase.
- * Enforces: not yet selected to shoot, eligible to shoot (on board, not embarked, not actioned,
- * has ranged weapons), not Fortification, not Battle-shocked, has FTGG, and not already an Observer.
+ * Uses a STATIC priority sort (independent of alreadyObservedThisPhase / hasShot) so clicking
+ * an Observer button never causes buttons to jump/reorder!
  */
 export function evaluateObserverCandidates(
   battle: ActiveBattleState,
@@ -119,78 +217,82 @@ export function evaluateObserverCandidates(
     }
   }
 
-  const candidates = battle.liveUnits
-    .filter((lu) => !lu.attachedToInstanceId)
-    .map((lu) => {
-      const ds = unitMap.get(lu.unitId);
-      const ru = rosterUnitMap.get(lu.instanceId);
-      const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
-      const attachedLeaderNames = attachedLeaders.map((l) => l.nameZh);
-      const displayNameZh =
-        attachedLeaderNames.length > 0
-          ? `${lu.nameZh} ＋ ${attachedLeaderNames.join('、')}`
-          : lu.nameZh;
+  const topLevelUnits = battle.liveUnits.filter((lu) => !lu.attachedToInstanceId);
+  const numberedNameMap = buildNumberedUnitNameMap(topLevelUnits);
 
-      const synth = ds ? synthesizeUnitWithDrones(ds, ru?.selectedDrones ?? [], lu.maxModels) : null;
-      let hasMarkerlight = synth?.effectiveKeywords.includes('MARKERLIGHT') ?? false;
-      let hasAnyRangedWeapon = (synth?.mergedRangedWeapons.length ?? ds?.rangedWeapons.length ?? 0) > 0;
+  const candidates = topLevelUnits.map((lu, originalIndex) => {
+    const ds = unitMap.get(lu.unitId);
+    const ru = rosterUnitMap.get(lu.instanceId);
+    const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
+    const attachedLeaderNames = attachedLeaders.map((l) => l.nameZh);
+    const baseName = numberedNameMap.get(lu.instanceId) ?? lu.nameZh;
+    const displayNameZh =
+      attachedLeaderNames.length > 0
+        ? `${baseName} ＋ ${attachedLeaderNames.join('、')}`
+        : baseName;
 
-      // Inherit MARKERLIGHT and ranged eligibility from attached Leaders (e.g., Coldstar/Fireblade drones)
-      for (const leader of attachedLeaders) {
-        const lDs = unitMap.get(leader.unitId);
-        const lRu = rosterUnitMap.get(leader.instanceId);
-        if (!lDs) continue;
-        const lSynth = synthesizeUnitWithDrones(lDs, lRu?.selectedDrones ?? [], leader.maxModels);
-        if (lSynth.effectiveKeywords.includes('MARKERLIGHT')) hasMarkerlight = true;
-        if (lSynth.mergedRangedWeapons.length > 0 || lDs.rangedWeapons.length > 0) {
-          hasAnyRangedWeapon = true;
-        }
-      }
+    const synth = ds ? synthesizeUnitWithDrones(ds, ru?.selectedDrones ?? [], lu.maxModels) : null;
+    let hasMarkerlight = synth?.effectiveKeywords.includes('MARKERLIGHT') ?? false;
+    let hasAnyRangedWeapon = (synth?.mergedRangedWeapons.length ?? ds?.rangedWeapons.length ?? 0) > 0;
 
-      const upperKws = ds?.keywords.map((k) => k.toUpperCase()) ?? [];
-      const isEthereal = upperKws.includes('ETHEREAL');
-      const isDedicatedTransport =
-        ds?.role === 'Dedicated Transport' || upperKws.includes('DEDICATED TRANSPORT');
-      const isStealthForwardObserver = lu.unitId === 'tau-stealth';
-      const isPathfinderTargetUploaded = lu.unitId === 'tau-pathfinders';
-      const alreadyObservedThisPhase = alreadyObservedIds.has(lu.instanceId);
+    // Inherit MARKERLIGHT and ranged eligibility from attached Leaders (e.g., Coldstar/Fireblade drones)
+    for (const leader of attachedLeaders) {
+      const lDs = unitMap.get(leader.unitId);
+      const lRu = rosterUnitMap.get(leader.instanceId);
+      if (!lDs) continue;
+      const lSynth = synthesizeUnitWithDrones(lDs, lRu?.selectedDrones ?? [], leader.maxModels);
+      if (lSynth.effectiveKeywords.includes('MARKERLIGHT')) hasMarkerlight = true;
+      if (lSynth.mergedRangedWeapons.length > 0 || lDs.rangedWeapons.length > 0) {
+        hasAnyRangedWeapon = true;
+      }
+    }
 
-      const blockedReasons: string[] = [];
-      if (lu.deploymentStatus === 'destroyed' || lu.currentModels <= 0) {
-        blockedReasons.push('已陣亡');
-      } else if (lu.deploymentStatus !== 'board') {
-        blockedReasons.push('仍在預備隊／深打中，未在場上');
-      }
-      if (lu.embarkedInInstanceId) {
-        blockedReasons.push('仍在運輸載具內，無射擊資格');
-      }
-      if (lu.isFortification || ds?.isFortification) {
-        blockedReasons.push('要塞（Fortification）不可擔任觀測單位');
-      }
-      if (lu.isBattleShocked) {
-        blockedReasons.push('處於戰慄（Battle-shocked）狀態，禁止擔任觀測單位');
-      }
-      if (lu.hasShot) {
-        blockedReasons.push('本階段已被選去射擊，禁止再擔任觀測單位');
-      }
-      if (lu.hasPerformedAction) {
-        blockedReasons.push('本階段已執行動作，無射擊資格');
-      }
-      if (!hasFtggArmyRule(ds)) {
-        blockedReasons.push('無「為了上上善道」規則（例：克魯特／胡蜂盟軍）');
-      }
-      if (!hasAnyRangedWeapon && hasFtggArmyRule(ds)) {
-        blockedReasons.push(
-          isEthereal
-            ? '以太未配載遠程武器／槍機，無射擊觀測資格'
-            : '未裝備遠程武器，無射擊觀測資格'
-        );
-      }
-      if (alreadyObservedThisPhase) {
-        blockedReasons.push('本階段已標記過目標');
-      }
+    const upperKws = ds?.keywords.map((k) => k.toUpperCase()) ?? [];
+    const isEthereal = upperKws.includes('ETHEREAL');
+    const isDedicatedTransport =
+      ds?.role === 'Dedicated Transport' || upperKws.includes('DEDICATED TRANSPORT');
+    const isStealthForwardObserver = lu.unitId === 'tau-stealth';
+    const isPathfinderTargetUploaded = lu.unitId === 'tau-pathfinders';
+    const alreadyObservedThisPhase = alreadyObservedIds.has(lu.instanceId);
 
-      return {
+    const blockedReasons: string[] = [];
+    if (lu.deploymentStatus === 'destroyed' || lu.currentModels <= 0) {
+      blockedReasons.push('已陣亡');
+    } else if (lu.deploymentStatus !== 'board') {
+      blockedReasons.push('仍在預備隊／深打中，未在場上');
+    }
+    if (lu.embarkedInInstanceId) {
+      blockedReasons.push('仍在運輸載具內，無射擊資格');
+    }
+    if (lu.isFortification || ds?.isFortification) {
+      blockedReasons.push('要塞（Fortification）不可擔任觀測單位');
+    }
+    if (lu.isBattleShocked) {
+      blockedReasons.push('處於戰慄（Battle-shocked）狀態，禁止擔任觀測單位');
+    }
+    if (lu.hasShot) {
+      blockedReasons.push('本階段已被選去射擊，禁止再擔任觀測單位');
+    }
+    if (lu.hasPerformedAction) {
+      blockedReasons.push('本階段已執行動作，無射擊資格');
+    }
+    if (!hasFtggArmyRule(ds)) {
+      blockedReasons.push('無「為了上上善道」規則（例：克魯特／胡蜂盟軍）');
+    }
+    if (!hasAnyRangedWeapon && hasFtggArmyRule(ds)) {
+      blockedReasons.push(
+        isEthereal
+          ? '以太未配載遠程武器／槍機，無射擊觀測資格'
+          : '未裝備遠程武器，無射擊觀測資格'
+      );
+    }
+    if (alreadyObservedThisPhase) {
+      blockedReasons.push('本階段已標記過目標');
+    }
+
+    return {
+      originalIndex,
+      candidate: {
         unit: lu,
         displayNameZh,
         attachedLeaderNames,
@@ -202,22 +304,26 @@ export function evaluateObserverCandidates(
         isStealthForwardObserver,
         isPathfinderTargetUploaded,
         alreadyObservedThisPhase,
-      };
-    });
-
-  // Sort recommended Observers first: Stealth/Pathfinders & Markerlight units before Dedicated Transports
-  return candidates.sort((a, b) => {
-    const score = (c: ObserverCandidate) => {
-      if (!c.eligible) return -10;
-      let s = 0;
-      if (c.isStealthForwardObserver) s += 40;
-      if (c.isPathfinderTargetUploaded) s += 35;
-      if (c.hasMarkerlight) s += 20;
-      if (c.isDedicatedTransport) s -= 15;
-      return s;
+      } satisfies ObserverCandidate,
     };
-    return score(b) - score(a);
   });
+
+  // Static intrinsic priority sort ONLY (never depends on alreadyObservedThisPhase / hasShot -> zero button jumping!)
+  return candidates
+    .sort((a, b) => {
+      const staticScore = (c: ObserverCandidate) => {
+        if (!hasFtggArmyRule(c.datasheet)) return -100;
+        let s = 0;
+        if (c.isStealthForwardObserver) s += 50;
+        if (c.isPathfinderTargetUploaded) s += 45;
+        if (c.hasMarkerlight) s += 30;
+        if (c.isDedicatedTransport) s -= 15;
+        return s;
+      };
+      const diff = staticScore(b.candidate) - staticScore(a.candidate);
+      return diff !== 0 ? diff : a.originalIndex - b.originalIndex;
+    })
+    .map((entry) => entry.candidate);
 }
 
 /**
@@ -262,30 +368,31 @@ export function validateSpottedTargetInput(
 function getEffectiveRangedWeapons(
   ds: UnitDatasheet,
   liveUnit: LiveUnitState,
-  roster: ArmyRoster
-): { weapon: WeaponProfile; count: number }[] {
+  roster: ArmyRoster,
+  ownerLabel?: string
+): { weapon: WeaponProfile; count: number; ownerLabel?: string }[] {
   const ru = roster.units.find((u) => u.instanceId === liveUnit.instanceId);
   if (ru) {
-    const loadout = resolveUnitLoadout(ds, ru);
+    const loadout = resolveUnitLoadout(ds, ru, roster.factionId);
     if (loadout.rangedWeapons.length > 0) {
       const ratio = liveUnit.maxModels > 0 ? liveUnit.currentModels / liveUnit.maxModels : 1;
       return loadout.rangedWeapons.map((entry) => ({
         weapon: entry.weapon,
         count: Math.max(1, Math.round(entry.equippedCount * ratio)),
+        ownerLabel,
       }));
     }
   }
   if (ds.rangedWeapons.length > 0) {
-    return [{ weapon: ds.rangedWeapons[0], count: Math.max(1, liveUnit.currentModels) }];
+    return [{ weapon: ds.rangedWeapons[0], count: Math.max(1, liveUnit.currentModels), ownerLabel }];
   }
   return [];
 }
 
 /**
- * Step 3: Lists all eligible Guided units for a Spotted Target and computes
- * expected damage & hit rate BEFORE vs AFTER marking.
- * Includes Stealth Battlesuits (Forward Observers reroll 1s to hit & wound)
- * and Pathfinders (Target Uploaded: self-guided BS +1 and [IGNORES COVER]).
+ * Lists all eligible Guided units for a Spotted Target in stable roster order,
+ * with numbered display names, tabletop BS thresholds, inline ranged weapon profiles,
+ * and Stealth Forward Observers / Pathfinder Target Uploaded bonuses.
  */
 export function evaluateGuidedUnitComparisons(
   battle: ActiveBattleState,
@@ -312,20 +419,23 @@ export function evaluateGuidedUnitComparisons(
     }
   }
 
+  const topLevelUnits = battle.liveUnits.filter((lu) => !lu.attachedToInstanceId);
+  const numberedNameMap = buildNumberedUnitNameMap(topLevelUnits);
   const comparisons: GuidedUnitComparison[] = [];
 
-  for (const lu of battle.liveUnits) {
-    if (lu.attachedToInstanceId) continue;
+  for (const lu of topLevelUnits) {
     if (lu.deploymentStatus !== 'board' || lu.currentModels <= 0) continue;
     if (lu.embarkedInInstanceId) continue;
     const ds = unitMap.get(lu.unitId);
     if (!ds || !hasFtggArmyRule(ds)) continue;
 
-    const attachedLeaderNames = (attachedByBodyguard.get(lu.instanceId) ?? []).map((l) => l.nameZh);
+    const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
+    const attachedLeaderNames = attachedLeaders.map((l) => l.nameZh);
+    const baseName = numberedNameMap.get(lu.instanceId) ?? lu.nameZh;
     const displayNameZh =
       attachedLeaderNames.length > 0
-        ? `${lu.nameZh} ＋ ${attachedLeaderNames.join('、')}`
-        : lu.nameZh;
+        ? `${baseName} ＋ ${attachedLeaderNames.join('、')}`
+        : baseName;
 
     const isObserverSelf = lu.instanceId === spot.observerInstanceId;
     const isSelfTargetUploaded =
@@ -334,8 +444,17 @@ export function evaluateGuidedUnitComparisons(
     // Non-Pathfinder observers are excluded from Guided list; Pathfinders qualify via Target Uploaded
     if (isObserverSelf && !isSelfTargetUploaded) continue;
 
-    const weapons = getEffectiveRangedWeapons(ds, lu, roster);
+    const weapons = [...getEffectiveRangedWeapons(ds, lu, roster)];
+    for (const leader of attachedLeaders) {
+      const lDs = unitMap.get(leader.unitId);
+      if (lDs) {
+        weapons.push(...getEffectiveRangedWeapons(lDs, leader, roster, leader.nameZh));
+      }
+    }
     if (weapons.length === 0) continue;
+
+    const annotatedWeapons = annotateAltProfiles(weapons);
+    const bsSummaryZh = summarizeBsShift(annotatedWeapons);
 
     let unmarkedDmg = 0;
     let guidedDmg = 0;
@@ -411,6 +530,8 @@ export function evaluateGuidedUnitComparisons(
       displayNameZh,
       attachedLeaderNames,
       isSelfTargetUploaded,
+      bsSummaryZh,
+      rangedWeapons: annotatedWeapons,
       weaponSummary: weapons
         .slice(0, 2)
         .map((w) => `${w.weapon.nameZh ?? w.weapon.nameEn}×${w.count}`)
@@ -427,5 +548,6 @@ export function evaluateGuidedUnitComparisons(
     });
   }
 
-  return comparisons.sort((a, b) => b.damageDelta - a.damageDelta);
+  // Keep deterministic roster order so Step ② unit buttons never jump when toggling shots
+  return comparisons;
 }

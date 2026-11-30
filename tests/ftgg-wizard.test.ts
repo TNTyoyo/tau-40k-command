@@ -181,3 +181,122 @@ test('FTGG Guided comparisons compute Stealth reroll-1s boost and Pathfinder Tar
   assert.ok(pfSelf.damageDelta > 0);
   assert.ok(pfSelf.activeBuffLabels.some((l) => l.includes('目標已上傳')));
 });
+
+test('FTGG Redesign: Duplicate numbering (#1/#2), non-jumping observer sort, BS thresholds, alt-profile flags & event log sync', async () => {
+  const { useAppStore } = await import('../src/store/useAppStore.ts');
+  const roster: ArmyRoster = {
+    id: 'ftgg-redesign-test',
+    name: 'FTGG Redesign Test',
+    factionId: 'tau',
+    battleSize: 'strike-force',
+    selectedDetachmentIds: ['tau-kauyon'],
+    units: [
+      {
+        instanceId: 'st-1',
+        unitId: 'tau-stealth',
+        modelCount: 3,
+        isWarlord: false,
+        unitWideChoices: {},
+        modelSelections: [],
+        selectedDrones: ['marker'],
+      },
+      {
+        instanceId: 'st-2',
+        unitId: 'tau-stealth',
+        modelCount: 3,
+        isWarlord: false,
+        unitWideChoices: {},
+        modelSelections: [],
+        selectedDrones: ['marker'],
+      },
+      {
+        instanceId: 'rip-1',
+        unitId: 'tau-riptide',
+        modelCount: 1,
+        isWarlord: false,
+        unitWideChoices: { 'opt-rip-main': 'ch-rip-ion' },
+        modelSelections: [],
+        selectedDrones: [],
+      },
+      {
+        instanceId: 'rip-2',
+        unitId: 'tau-riptide',
+        modelCount: 1,
+        isWarlord: false,
+        unitWideChoices: { 'opt-rip-main': 'ch-rip-ion' },
+        modelSelections: [],
+        selectedDrones: [],
+      },
+    ],
+    updatedAt: '',
+  };
+
+  const battle = createBattleFromRoster(roster, tau);
+  battle.phase = 'shooting';
+
+  // 1. Duplicate units get #1 / #2 suffixes & order stays identical after marking st-1
+  const before = evaluateObserverCandidates(battle, roster, tau);
+  const beforeOrder = before.map((c) => c.unit.instanceId);
+  assert.equal(before.find((c) => c.unit.instanceId === 'st-1')?.displayNameZh, '隱形戰鬥服 #1');
+  assert.equal(before.find((c) => c.unit.instanceId === 'st-2')?.displayNameZh, '隱形戰鬥服 #2');
+  assert.equal(before.find((c) => c.unit.instanceId === 'rip-1')?.displayNameZh, '激流戰鬥服 #1');
+  assert.equal(before.find((c) => c.unit.instanceId === 'rip-2')?.displayNameZh, '激流戰鬥服 #2');
+
+  battle.ftgg.spottedTargets.push({
+    id: 'sp-st-1',
+    enemyName: '敵方載具',
+    observerInstanceId: 'st-1',
+    observerUnitId: 'tau-stealth',
+    observerNameZh: '隱形戰鬥服 #1',
+    hasMarkerlight: true,
+    grantsRerollOnes: true,
+  });
+
+  const after = evaluateObserverCandidates(battle, roster, tau);
+  assert.deepEqual(
+    after.map((c) => c.unit.instanceId),
+    beforeOrder,
+    'Observer button order must NOT jump when an observer activates'
+  );
+
+  // 2. Step ② shows #1/#2 numbering, tabletop BS 4+ → 3+, and separates Standard/Overcharge profiles
+  const guided = evaluateGuidedUnitComparisons(battle, roster, tau, battle.ftgg.spottedTargets[0]);
+  const rip1 = guided.find((g) => g.unit.instanceId === 'rip-1')!;
+  assert.equal(rip1.displayNameZh, '激流戰鬥服 #1');
+  assert.equal(rip1.bsSummaryZh, 'BS 4+ → 3+');
+  const ionProfiles = rip1.rangedWeapons.filter((w) => w.weapon.nameEn.includes('Ion Accelerator'));
+  assert.equal(ionProfiles.length, 2, 'Standard & Overcharge must stay separate rows');
+  assert.ok(ionProfiles.every((w) => w.isAltProfile), 'Mutually exclusive Ion profiles must be flagged isAltProfile');
+  assert.ok(ionProfiles.every((w) => w.baseBs === '4+' && w.guidedBs === '3+'));
+
+  // 3. Store recordGuidedShot writes directly to battle.logs and toggles hasShot cleanly
+  const store = useAppStore.getState();
+  store.setActiveFactionId('tau');
+  store.setRoster(roster);
+  store.startQuickBattle();
+  useAppStore.getState().setPhaseDirect('shooting');
+  useAppStore.getState().recordGuidedShot('rip-1', {
+    unitDisplayName: '激流戰鬥服 #1',
+    targetName: '敵方載具',
+    buffSummary: 'BS 4+ → 3+ · 無視掩體',
+    fired: true,
+  });
+  const bAfterFire = useAppStore.getState().battle!;
+  assert.equal(bAfterFire.liveUnits.find((u) => u.instanceId === 'rip-1')?.hasShot, true);
+  assert.equal(bAfterFire.ftgg.guidedUnitIds.includes('rip-1'), true);
+  assert.ok(
+    bAfterFire.logs[0].message.includes('FTGG 引導射擊') &&
+      bAfterFire.logs[0].message.includes('激流戰鬥服 #1') &&
+      bAfterFire.logs[0].message.includes('敵方載具')
+  );
+
+  // Toggle off cancels hasShot & guidedUnitIds
+  useAppStore.getState().recordGuidedShot('rip-1', {
+    unitDisplayName: '激流戰鬥服 #1',
+    targetName: '敵方載具',
+    fired: false,
+  });
+  const bAfterCancel = useAppStore.getState().battle!;
+  assert.equal(bAfterCancel.liveUnits.find((u) => u.instanceId === 'rip-1')?.hasShot, false);
+  assert.equal(bAfterCancel.ftgg.guidedUnitIds.includes('rip-1'), false);
+});

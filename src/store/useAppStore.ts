@@ -137,6 +137,15 @@ interface AppStoreState {
   ) => void;
   removeFtggSpot: (spotId: string) => void;
   toggleGuidedUnit: (instanceId: string) => void;
+  recordGuidedShot: (
+    instanceId: string,
+    opts: {
+      unitDisplayName: string;
+      targetName: string;
+      buffSummary?: string;
+      fired: boolean;
+    }
+  ) => void;
   clearFtggState: () => void;
   disembarkUnit: (instanceId: string) => void;
 
@@ -839,6 +848,42 @@ export const useAppStore = create<AppStoreState>()(
                 ? b.ftgg.guidedUnitIds.filter((id) => id !== instanceId)
                 : [...b.ftgg.guidedUnitIds, instanceId],
             },
+          };
+        }),
+
+      recordGuidedShot: (instanceId, opts) =>
+        get().updateBattleWithUndo((b) => {
+          const has = b.ftgg.guidedUnitIds.includes(instanceId);
+          const nextGuided = opts.fired
+            ? has
+              ? b.ftgg.guidedUnitIds
+              : [...b.ftgg.guidedUnitIds, instanceId]
+            : b.ftgg.guidedUnitIds.filter((id) => id !== instanceId);
+          const logMsg = opts.fired
+            ? `FTGG 引導射擊：「${opts.unitDisplayName}」→「${opts.targetName}」${
+                opts.buffSummary ? `（${opts.buffSummary}）` : ''
+              }`
+            : `FTGG 取消已射擊：「${opts.unitDisplayName}」`;
+          return {
+            ...b,
+            liveUnits: b.liveUnits.map((u) =>
+              u.instanceId === instanceId ? { ...u, hasShot: opts.fired } : u
+            ),
+            ftgg: {
+              ...b.ftgg,
+              guidedUnitIds: nextGuided,
+            },
+            logs: [
+              {
+                id: `log-guided-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                turn: b.activeTurn,
+                phase: b.phase,
+                message: logMsg,
+              },
+              ...b.logs.slice(0, 49),
+            ],
           };
         }),
 

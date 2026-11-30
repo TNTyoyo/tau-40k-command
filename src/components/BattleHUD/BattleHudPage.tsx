@@ -1035,6 +1035,75 @@ export const BattleHudPage: React.FC = () => {
             const spotStepDone = battle.ftgg.spottedTargets.length > 0;
             const fireStepDone =
               battle.ftgg.guidedUnitIds.length > 0 || (spotStepDone && shotDoneCount > 0);
+            const isTauShooting = battle.factionId === 'tau';
+
+            if (isTauShooting) {
+              const nonFtggBoardUnits = activeBoardUnits.filter((lu) => {
+                const ds = unitMap.get(lu.unitId);
+                if (!ds) return false;
+                const kws = ds.keywords.map((k) => k.toUpperCase());
+                return (
+                  ds.isFortification ||
+                  kws.includes('AUXILIARY') ||
+                  kws.includes('KROOT') ||
+                  kws.includes('VESPID')
+                );
+              });
+
+              return (
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="text-base font-black text-[var(--accent-gold)]">
+                        射擊階段（為了上上善道）
+                      </h2>
+                      <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                        直接依下方 ① 選目標＋點標記光觀測者 → ② 點友軍檢視改後 BS 開火並勾選已射擊
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {spotStepDone && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-xs font-mono-hud font-black">
+                          已標記 {battle.ftgg.spottedTargets.length} 目標
+                        </span>
+                      )}
+                      <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-mono-hud font-bold">
+                        已射擊 {shotDoneCount} / {activeBoardUnits.length} 隊
+                      </span>
+                    </div>
+                  </div>
+
+                  {nonFtggBoardUnits.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border-main)] text-xs">
+                      <span className="text-[11px] font-bold text-[var(--text-muted)]">
+                        盟軍／無 FTGG 射擊狀態：
+                      </span>
+                      {nonFtggBoardUnits.map((lu) => (
+                        <button
+                          key={lu.instanceId}
+                          type="button"
+                          onClick={() =>
+                            guardTouch(() => updateLiveUnit(lu.instanceId, { hasShot: !lu.hasShot }))
+                          }
+                          className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                            lu.hasShot
+                              ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                              : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
+                          }`}
+                        >
+                          {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                          <span>{lu.nameZh}</span>
+                          <span className="text-[10px] font-mono-hud opacity-80">
+                            {lu.hasShot ? '已射' : '未射'}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             return (
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
