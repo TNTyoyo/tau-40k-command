@@ -10,6 +10,7 @@ import {
   Plus,
   ShieldAlert,
   SlidersHorizontal,
+  Sparkles,
   Trash2,
 } from 'lucide-react';
 import {
@@ -29,6 +30,7 @@ import type {
 } from '../../types/schema.ts';
 
 interface UnitConfigCardProps {
+  factionId?: string;
   rosterUnit: RosterUnit;
   datasheet: UnitDatasheet;
   pricing: ComputedUnitPricing;
@@ -36,11 +38,13 @@ interface UnitConfigCardProps {
   onUpdateUnit: (updater: (ru: RosterUnit) => RosterUnit) => void;
   onSetWarlord: () => void;
   onToggleDrone: (drone: DroneType, action: 'add' | 'remove') => void;
+  onFixIllegalWargear?: () => void;
   onRemove: () => void;
   onOpenCalculator: (weapon: WeaponProfile, count: number, unitNameZh: string) => void;
 }
 
 export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
+  factionId = 'tau',
   rosterUnit,
   datasheet,
   pricing,
@@ -48,14 +52,15 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   onUpdateUnit,
   onSetWarlord,
   onToggleDrone,
+  onFixIllegalWargear,
   onRemove,
   onOpenCalculator,
 }) => {
   const [expanded, setExpanded] = useState(false);
 
   const loadout = useMemo(
-    () => resolveUnitLoadout(datasheet, rosterUnit),
-    [datasheet, rosterUnit]
+    () => resolveUnitLoadout(datasheet, rosterUnit, factionId),
+    [datasheet, rosterUnit, factionId]
   );
 
   const countDrone = (dt: DroneType) => rosterUnit.selectedDrones.filter((d) => d === dt).length;
@@ -283,15 +288,26 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
         </div>
       )}
 
-      {/* Inline Wargear / Drone Restriction Errors */}
+      {/* Inline Wargear / Drone Restriction Errors + 1-Click Fix */}
       {loadout.issues.length > 0 && (
-        <div className="rounded border border-red-500/60 bg-red-500/12 p-2.5 space-y-1 text-xs text-red-400 font-bold">
-          {loadout.issues.map((iss, i) => (
-            <div key={i} className="flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-              <span>{iss.messageZh}</span>
-            </div>
-          ))}
+        <div className="rounded-xl border border-red-500/60 bg-red-500/12 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-red-400 font-bold">
+          <div className="space-y-1 flex-1 min-w-[200px]">
+            {loadout.issues.map((iss, i) => (
+              <div key={i} className="flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                <span>{iss.messageZh}</span>
+              </div>
+            ))}
+          </div>
+          {onFixIllegalWargear && (
+            <button
+              type="button"
+              onClick={onFixIllegalWargear}
+              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 text-white hover:brightness-110 font-black text-xs cursor-pointer transition shadow-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 shrink-0" /> 一鍵移除違規裝備
+            </button>
+          )}
         </div>
       )}
 

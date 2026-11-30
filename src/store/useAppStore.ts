@@ -5,10 +5,12 @@ import {
   applyWoundDelta,
   calculateScoreTotals,
   createBattleFromRoster,
+  switchToMyTurn as switchBattleToMyTurn,
 } from '../core/battle-engine.ts';
 import { createDefaultRosterUnit } from '../core/builder-engine.ts';
 import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
-import { getFactionById } from '../core/faction-registry.ts';
+import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
+import { sanitizeRosterIllegalWargear } from '../core/wargear-engine.ts';
 import type {
   ActiveBattleState,
   ArmyRoster,
@@ -27,6 +29,13 @@ import type {
 export type ThemeMode = 'dark' | 'parchment';
 export type FontSizeMode = 'normal' | 'large' | 'xlarge';
 export type AppNavTab = 'tutorial' | 'builder' | 'battle' | 'meta' | 'score' | 'glossary' | 'tools' | 'report';
+export type ToastKind = 'info' | 'success' | 'warn' | 'error';
+
+export interface GlobalToastMessage {
+  id: number;
+  message: string;
+  kind: ToastKind;
+}
 
 export interface CalcWeaponSeed {
   weapon: WeaponProfile;
@@ -36,125 +45,14 @@ export interface CalcWeaponSeed {
   observerHasMarkerlight?: boolean;
 }
 
-const DEFAULT_TAU_ROSTER: ArmyRoster = {
-  id: 'tau-starter-2000',
-  name: '鈦帝國・考雍聯合特遣隊',
-  factionId: 'tau',
-  battleSize: 'strike-force',
-  selectedDetachmentIds: ['tau-kauyon', 'tau-advanced-acquisition'],
-  units: [
-    {
-      instanceId: 'init-coldstar',
-      unitId: 'tau-coldstar',
-      modelCount: 1,
-      isWarlord: true,
-      enhancementId: 'enh-exemplar-kauyon',
-      unitWideChoices: {},
-      modelSelections: [
-        {
-          modelIndex: 1,
-          label: '冷星戰鬥服指揮官 #1',
-          choices: {
-            'opt-cs-hp-1': 'cs-ho-burst',
-            'opt-cs-hp-2': 'cs-cyclic',
-            'opt-cs-hp-3': 'cs-missile',
-            'opt-cs-hp-4': 'cs-shield-gen',
-          },
-        },
-      ],
-      selectedDrones: ['shield', 'shield'],
-    },
-    {
-      instanceId: 'init-fireblade',
-      unitId: 'tau-fireblade',
-      modelCount: 1,
-      isWarlord: false,
-      enhancementId: 'enh-solid-image',
-      unitWideChoices: {},
-      modelSelections: [{ modelIndex: 1, label: '火刃首領 #1', choices: {} }],
-      selectedDrones: ['gun', 'gun'],
-    },
-    {
-      instanceId: 'init-breachers',
-      unitId: 'tau-breachers',
-      modelCount: 10,
-      isWarlord: false,
-      unitWideChoices: {},
-      modelSelections: Array.from({ length: 10 }, (_, i) => ({
-        modelIndex: i + 1,
-        label: i === 0 ? "隊長 Shas'ui #1" : `攻堅小隊 #${i + 1}`,
-        choices: {},
-      })),
-      selectedDrones: ['guardian', 'gun'],
-    },
-    {
-      instanceId: 'init-devilfish',
-      unitId: 'tau-devilfish',
-      modelCount: 1,
-      isWarlord: false,
-      unitWideChoices: {},
-      modelSelections: [{ modelIndex: 1, label: '魔鬼魚運輸艇 #1', choices: {} }],
-      selectedDrones: [],
-    },
-    {
-      instanceId: 'init-fireknife',
-      unitId: 'tau-crisis-fireknife',
-      modelCount: 3,
-      isWarlord: false,
-      unitWideChoices: {},
-      modelSelections: [1, 2, 3].map((n) => ({
-        modelIndex: n,
-        label: n === 1 ? "隊長 Shas'vre #1" : `危機炎刃戰鬥服 #${n}`,
-        choices: { 'opt-fk-hp-1': 'ch-fk-missile', 'opt-fk-hp-2': 'ch-fk-missile' },
-      })),
-      selectedDrones: ['shield', 'marker', 'gun'],
-    },
-    {
-      instanceId: 'init-stealth',
-      unitId: 'tau-stealth',
-      modelCount: 5,
-      isWarlord: false,
-      unitWideChoices: {},
-      modelSelections: [1, 2, 3, 4, 5].map((n) => ({
-        modelIndex: n,
-        label: n === 1 ? "隊長 Shas'vre #1" : `隱形戰鬥服 #${n}`,
-        choices: { 'opt-sb-weapon': n === 1 ? 'ch-sb-fusion' : 'ch-sb-burst' },
-      })),
-      selectedDrones: ['marker', 'gun'],
-    },
-    {
-      instanceId: 'init-pathfinders',
-      unitId: 'tau-pathfinders',
-      modelCount: 10,
-      isWarlord: false,
-      unitWideChoices: { 'opt-pf-spec-drone': 'ch-pf-recon' },
-      modelSelections: Array.from({ length: 10 }, (_, i) => ({
-        modelIndex: i + 1,
-        label: i === 0 ? "隊長 Shas'ui #1" : `探路者 #${i + 1}`,
-        choices: {
-          'opt-pf-special': i >= 7 ? 'ch-pf-rail' : 'ch-pf-carbine',
-          'opt-pf-gl': i === 1 ? 'ch-pf-gl-yes' : 'ch-pf-gl-none',
-        },
-      })),
-      selectedDrones: ['gun', 'shield'],
-    },
-    {
-      instanceId: 'init-riptide',
-      unitId: 'tau-riptide',
-      modelCount: 1,
-      isWarlord: false,
-      unitWideChoices: { 'opt-rip-main': 'ch-rip-ion', 'opt-rip-sec': 'ch-rip-sms' },
-      modelSelections: [{ modelIndex: 1, label: '激流戰鬥服 #1', choices: {} }],
-      selectedDrones: ['missile', 'missile'],
-    },
-  ],
-  updatedAt: new Date().toISOString(),
-};
+let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
 interface AppStoreState {
   theme: ThemeMode;
   fontSize: FontSizeMode;
   activeTab: AppNavTab;
+  activeFactionId: string;
+  rostersByFaction: Record<string, ArmyRoster>;
   noviceMode: boolean;
   completedTutorialIds: string[];
   roster: ArmyRoster;
@@ -163,6 +61,14 @@ interface AppStoreState {
   touchLocked: boolean;
   matchHistory: MatchReportRecord[];
   calcSeed: CalcWeaponSeed | null;
+  toast: GlobalToastMessage | null;
+
+  // Global Toast
+  showToast: (message: string, kind?: ToastKind, durationMs?: number) => void;
+  dismissToast: () => void;
+
+  // Faction Switching
+  setActiveFactionId: (factionId: string) => void;
 
   // UI & Preferences
   setTheme: (theme: ThemeMode) => void;
@@ -185,6 +91,7 @@ interface AppStoreState {
   updateRosterUnit: (instanceId: string, updater: (ru: RosterUnit) => RosterUnit) => void;
   setWarlord: (instanceId: string) => void;
   toggleUnitDrone: (instanceId: string, drone: DroneType, action: 'add' | 'remove') => void;
+  fixIllegalWargear: (instanceId?: string) => { fixedCount: number; summaryNotes: string[] };
   clearRoster: () => void;
 
   // Battle & Setup actions
@@ -194,6 +101,7 @@ interface AppStoreState {
   undoBattleStep: () => void;
   completeSetupWizard: () => void;
   advancePhase: () => void;
+  switchToMyTurn: () => void;
   setPhaseDirect: (phase: PhaseId) => void;
   adjustCp: (who: 'mine' | 'opponent', delta: number, reason: string) => void;
   castStratagem: (strat: Stratagem, targetInstanceId?: string) => { ok: boolean; error?: string };
@@ -234,20 +142,63 @@ interface AppStoreState {
   deleteHistoryRecord: (id: string) => void;
 }
 
+const INITIAL_FACTION = getFactionConfig('tau');
+
 export const useAppStore = create<AppStoreState>()(
   persist(
     (set, get) => ({
       theme: 'dark',
       fontSize: 'normal',
       activeTab: 'builder',
+      activeFactionId: INITIAL_FACTION.id,
+      rostersByFaction: {},
       noviceMode: true,
       completedTutorialIds: [],
-      roster: DEFAULT_TAU_ROSTER,
+      roster: INITIAL_FACTION.defaultRoster,
       battle: null,
       battleUndoStack: [],
       touchLocked: false,
       matchHistory: [],
       calcSeed: null,
+      toast: null,
+
+      showToast: (message, kind = 'info', durationMs = 3200) => {
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
+        }
+        const id = Date.now() + Math.floor(Math.random() * 1000);
+        set({ toast: { id, message, kind } });
+        toastTimer = setTimeout(() => {
+          set((s) => (s.toast?.id === id ? { toast: null } : s));
+          toastTimer = null;
+        }, durationMs);
+      },
+
+      dismissToast: () => {
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
+        }
+        set({ toast: null });
+      },
+
+      setActiveFactionId: (factionId) => {
+        const cur = get();
+        if (cur.activeFactionId === factionId && cur.roster.factionId === factionId) return;
+        const targetConfig = getFactionConfig(factionId);
+        const savedMap: Record<string, ArmyRoster> = {
+          ...cur.rostersByFaction,
+          [cur.roster.factionId]: cur.roster,
+        };
+        const nextRoster =
+          savedMap[targetConfig.id] ?? structuredClone(targetConfig.defaultRoster);
+        set({
+          activeFactionId: targetConfig.id,
+          rostersByFaction: savedMap,
+          roster: nextRoster,
+        });
+      },
 
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'parchment' : 'dark' })),
@@ -276,7 +227,18 @@ export const useAppStore = create<AppStoreState>()(
       setTouchLocked: (touchLocked) => set({ touchLocked }),
       openCalculatorWithWeapon: (calcSeed) => set({ calcSeed, activeTab: 'tools' }),
 
-      setRoster: (roster) => set({ roster: { ...roster, updatedAt: new Date().toISOString() } }),
+      setRoster: (roster) =>
+        set((s) => {
+          const updated = { ...roster, updatedAt: new Date().toISOString() };
+          return {
+            activeFactionId: updated.factionId || s.activeFactionId,
+            roster: updated,
+            rostersByFaction: {
+              ...s.rostersByFaction,
+              [updated.factionId]: updated,
+            },
+          };
+        }),
       updateRosterMeta: (patch) =>
         set((s) => ({
           roster: { ...s.roster, ...patch, updatedAt: new Date().toISOString() },
@@ -347,6 +309,21 @@ export const useAppStore = create<AppStoreState>()(
             updatedAt: new Date().toISOString(),
           },
         })),
+      fixIllegalWargear: (instanceId) => {
+        const cur = get();
+        const faction = getFactionById(cur.roster.factionId);
+        const result = sanitizeRosterIllegalWargear(cur.roster, faction, instanceId);
+        if (result.fixedCount > 0) {
+          set((s) => ({
+            roster: result.roster,
+            rostersByFaction: {
+              ...s.rostersByFaction,
+              [result.roster.factionId]: result.roster,
+            },
+          }));
+        }
+        return { fixedCount: result.fixedCount, summaryNotes: result.summaryNotes };
+      },
       clearRoster: () =>
         set((s) => ({
           roster: { ...s.roster, units: [], updatedAt: new Date().toISOString() },
@@ -403,6 +380,8 @@ export const useAppStore = create<AppStoreState>()(
         })),
 
       advancePhase: () => get().updateBattleWithUndo((b) => advanceBattlePhase(b)),
+
+      switchToMyTurn: () => get().updateBattleWithUndo((b) => switchBattleToMyTurn(b)),
 
       setPhaseDirect: (phase) =>
         get().updateBattleWithUndo((b) => ({
@@ -919,6 +898,8 @@ export const useAppStore = create<AppStoreState>()(
       partialize: (state) => ({
         theme: state.theme,
         fontSize: state.fontSize,
+        activeFactionId: state.activeFactionId,
+        rostersByFaction: state.rostersByFaction,
         noviceMode: state.noviceMode,
         completedTutorialIds: state.completedTutorialIds,
         roster: state.roster,

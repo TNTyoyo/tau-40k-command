@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { calculateScoreTotals } from '../../core/battle-engine.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import {
   getSecondaryObjectiveMeta,
   SECONDARY_OBJECTIVE_CATALOG,
@@ -23,6 +24,7 @@ import { useAppStore } from '../../store/useAppStore.ts';
 export const ScoreboardPage: React.FC = () => {
   const {
     battle,
+    roster,
     updateRoundScore,
     updateBattleWithUndo,
     setSecondaryMode,
@@ -33,14 +35,18 @@ export const ScoreboardPage: React.FC = () => {
     adjustCp,
     archiveCurrentBattle,
     startQuickBattle,
+    showToast,
   } = useAppStore();
 
-  const [notice, setNotice] = useState<{ kind: 'info' | 'warn'; text: string } | null>(null);
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
 
+  const factionConfig = useMemo(
+    () => getFactionConfig(battle?.factionId ?? roster.factionId),
+    [battle?.factionId, roster.factionId]
+  );
+
   const showNotice = (text: string, kind: 'info' | 'warn' = 'info') => {
-    setNotice({ kind, text });
-    setTimeout(() => setNotice(null), 4000);
+    showToast(text, kind === 'warn' ? 'warn' : 'success', 3600);
   };
 
   if (!battle) {
@@ -65,39 +71,12 @@ export const ScoreboardPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {notice && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={`fixed top-16 right-4 z-50 max-w-sm shadow-2xl rounded-xl border px-3.5 py-2.5 text-xs font-bold flex items-center justify-between gap-2 backdrop-blur-md ${
-            notice.kind === 'warn'
-              ? 'border-[var(--status-warn-border)] bg-[var(--bg-surface)] text-[var(--status-warn-text)] ring-1 ring-[var(--status-warn-border)]'
-              : 'border-[var(--status-info-border)] bg-[var(--bg-surface)] text-[var(--status-info-text)] ring-1 ring-[var(--status-info-border)]'
-          }`}
-        >
-          <span className="flex items-center gap-1.5">
-            {notice.kind === 'warn' ? (
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-            ) : (
-              <Check className="w-4 h-4 shrink-0" />
-            )}
-            {notice.text}
-          </span>
-          <button
-            type="button"
-            onClick={() => setNotice(null)}
-            className="opacity-70 hover:opacity-100 cursor-pointer"
-            aria-label="關閉提示"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-
       {/* 100-Point Summary Banner + Bidirectional CP Controls for Both Sides */}
       <section className="tac-card tac-card-accent p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
         <div className="text-center md:text-left space-y-1">
-          <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">我方 T&apos;AU EMPIRE</div>
+          <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
+            我方 {factionConfig.nameZh} ({factionConfig.nameEn.toUpperCase()})
+          </div>
           <div className="text-4xl font-black font-mono-hud text-[var(--accent-gold)]">
             {totals.myTotal} <span className="text-sm text-[var(--text-muted)]">/ 100 VP</span>
           </div>

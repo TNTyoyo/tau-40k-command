@@ -8,7 +8,10 @@ import {
   ExternalLink,
   Trophy,
 } from 'lucide-react';
-import { getFactionById } from '../../core/faction-registry.ts';
+import {
+  formatDetachmentIdsForFaction,
+  getFactionConfig,
+} from '../../core/faction-registry.ts';
 import {
   analyzeRosterRoles,
   compareRosters,
@@ -18,7 +21,6 @@ import {
 } from '../../core/roster-role-classifier.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { sanitizeExternalUrl } from '../../core/security.ts';
-import { formatDetachmentIds } from '../../data/tau-terminology.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ArmyRoster, MetaWeeklyData } from '../../types/schema.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
@@ -29,16 +31,19 @@ interface ReferenceListsSectionProps {
 }
 
 export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ data }) => {
-  const { roster: myRoster, setRoster, setActiveTab } = useAppStore();
-  const faction = useMemo(() => getFactionById('tau'), []);
+  const { activeFactionId, roster: myRoster, setRoster, setActiveTab, showToast } = useAppStore();
+  const factionConfig = useMemo(() => getFactionConfig(activeFactionId), [activeFactionId]);
+  const faction = factionConfig.baseline;
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [compareState, setCompareState] = useState<{
     comparison: RosterComparisonResult;
     refRoster: ArmyRoster;
   } | null>(null);
 
+  const factionLists = factionConfig.metaLists;
+
   const decodedEntries = useMemo(() => {
-    return data.lists.map((entry) => {
+    return factionLists.map((entry) => {
       let decoded: ArmyRoster | null = null;
       try {
         const raw = decodeRosterShareCode(entry.shareCode);
@@ -52,11 +57,11 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
       const roles = decoded ? analyzeRosterRoles(decoded, faction) : null;
       const outdated = isPointsVersionOutdated(entry.pointsVersion, data.latestPointsVersion);
       const displayDetachment = decoded
-        ? formatDetachmentIds(decoded.selectedDetachmentIds)
+        ? formatDetachmentIdsForFaction(decoded.selectedDetachmentIds, factionConfig.id)
         : entry.detachment;
       return { entry, decoded, roles, outdated, displayDetachment };
     });
-  }, [data.lists, data.latestPointsVersion, faction]);
+  }, [factionLists, data.latestPointsVersion, faction, factionConfig.id]);
 
   const handleLoadRoster = (targetRoster: ArmyRoster) => {
     setRoster({
@@ -66,12 +71,14 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
     });
     setCompareState(null);
     setActiveTab('builder');
+    showToast(`已載入參考軍表「${targetRoster.name}」`, 'success');
   };
 
   const handleCopyShareCode = async (id: string, code: string) => {
     try {
       await navigator.clipboard.writeText(code);
       setCopiedId(id);
+      showToast('已複製參考軍表分享碼至剪貼簿！', 'success');
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
       setCopiedId(null);
@@ -82,7 +89,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
     <div className="space-y-4">
       <div className="tac-card p-3.5 space-y-2">
         <div className="text-xs font-black text-[var(--accent-cyan)]">
-          鈦帝國參考軍表庫（共 {data.lists.length} 份・支援自動角色配點、一鍵載入與軍表比較）
+          {factionConfig.nameZh}參考軍表庫（共 {factionLists.length} 份・支援自動角色配點、一鍵載入與軍表比較）
         </div>
         <ProvenanceBadge
           compact
@@ -93,6 +100,11 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
         />
       </div>
 
+      {decodedEntries.length === 0 ? (
+        <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)]">
+          目前尚未收錄 {factionConfig.nameZh} 的參考軍表，可於 <code className="font-mono-hud">src/factions/{factionConfig.id}/config.ts</code> 新增。
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
         {decodedEntries.map(({ entry, decoded, roles, outdated, displayDetachment }) => (
           <article key={entry.id} className="tac-card p-4 space-y-3 flex flex-col justify-between">
@@ -241,6 +253,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
           </article>
         ))}
       </div>
+      )}
 
       {compareState && (
         <RosterCompareModal

@@ -1,584 +1,926 @@
 [
   {
     "id": "hidden",
-    "terms": ["隱藏", "Hidden", "偵測距離", "Gone to Ground"],
+    "terms": [
+      "隱藏",
+      "Hidden",
+      "偵測距離",
+      "Gone to Ground"
+    ],
     "category": "11e-change",
     "plainZh": "躲在輕型／密集地形裡還沒開火時，敵人必須靠到 15\" 內才看得到你（隔密集地形臥倒縮為 12\"）！",
-    "exactRule": "位於輕型或密集地形內且本回合與上回合皆未遠程射擊的步兵／野獸／蟲群單位進入隱藏 (Hidden) 狀態，僅於 15\" 偵測距離內可見（中間隔著密集地形臥倒時為 12\"）。",
+    "coreRule": "位於輕型或密集地形內且本回合與上回合皆未遠程射擊的步兵／野獸／蟲群單位進入隱藏 (Hidden) 狀態，僅於 15\" 偵測距離內可見（中間隔著密集地形臥倒時為 12\"）。",
     "is11eChanged": true,
     "changeNote11e": "11版全新核心潛行機制！開局與射擊階段務必確認哪些單位仍維持隱藏。",
-    "tauTip": "隱形戰鬥服與探路者小隊搭配「先進偵察核心隊 (Advanced Acquisition Cadre)」甚至可以『射擊不破隱』，安全白嫖 FTGG 觀測！"
+    "factionTips": {
+      "tau": "隱形戰鬥服與探路者小隊搭配「先進偵察核心隊 (Advanced Acquisition Cadre)」甚至可以『射擊不破隱』，安全白嫖 FTGG 觀測！"
+    }
   },
   {
     "id": "cover",
-    "terms": ["掩體增益", "Cover", "掩體", "Benefit of Cover", "掩體優勢"],
+    "terms": [
+      "掩體增益",
+      "Cover",
+      "掩體",
+      "Benefit of Cover",
+      "掩體優勢"
+    ],
     "category": "11e-change",
     "plainZh": "躲在掩體裡時，敵人打你的遠程射擊技巧 (BS) 惡化 1 點（不是加護甲了！）。",
-    "exactRule": "擁有掩體增益的目標使攻擊方遠程武器的 BS 數值惡化 1 點（例如 3+ 變 4+）。",
+    "coreRule": "擁有掩體增益的目標使攻擊方遠程武器的 BS 數值惡化 1 點（例如 3+ 變 4+）。",
     "is11eChanged": true,
     "changeNote11e": "10版原本是「護甲豁免 +1」；11版全面改為「攻擊方 BS -1」，連高穿甲武器都受影響！",
-    "tauTip": "正因 11 版掩體會扣 BS，鈦帝國帶「標記光」賦予的 [無視掩體] 價值翻倍！"
+    "factionTips": {
+      "tau": "正因 11 版掩體會扣 BS，鈦帝國帶「標記光」賦予的 [無視掩體] 價值翻倍！"
+    }
   },
   {
     "id": "battle-shock",
-    "terms": ["戰鬥震懾", "Battle-shock", "震懾", "戰慄"],
+    "terms": [
+      "戰鬥震懾",
+      "Battle-shock",
+      "震懾",
+      "戰慄"
+    ],
     "category": "11e-change",
     "plainZh": "單位潰散：目標控制 (OC) 歸 0、不能吃己方計謀、撤退要擲絕望逃脫，且不會自動解除！",
-    "exactRule": "低於半數的單位在指揮階段須進行領導力檢定，失敗即陷入戰鬥震懾狀態，OC 變為 0 且無法成為己方計謀目標、不可執行動作。",
+    "coreRule": "低於半數的單位在指揮階段須進行領導力檢定，失敗即陷入戰鬥震懾狀態，OC 變為 0 且無法成為己方計謀目標、不可執行動作。",
     "is11eChanged": true,
     "changeNote11e": "10版會在下回合指揮階段自動解除；11版「不會自動解除」，必須再次通過檢定或靠技能解除！",
-    "tauTip": "陷入戰鬥震懾的鈦單位無法當 FTGG 觀測單位，關鍵回合別吝嗇用「無畏英勇」保住觀測位。"
+    "factionTips": {
+      "tau": "陷入戰鬥震懾的鈦單位無法當 FTGG 觀測單位，關鍵回合別吝嗇用「無畏英勇」保住觀測位。"
+    }
   },
   {
     "id": "hazardous",
-    "terms": ["危險", "HAZARDOUS", "[HAZARDOUS]"],
+    "terms": [
+      "危險",
+      "HAZARDOUS",
+      "[HAZARDOUS]"
+    ],
     "category": "11e-change",
     "plainZh": "開火後擲危險骰：擲出 1 或 2 就過熱！普通單位受 1 點致命傷，載具／怪獸受 3 點致命傷。",
-    "exactRule": "完成含 [危險] 武器的攻擊後，每把選用之武器擲 1 顆 D6；擲出 1–2 失敗：一般單位受 1 點致命傷，若單位內全為載具／怪獸則受 3 點致命傷。",
+    "coreRule": "完成含 [危險] 武器的攻擊後，每把選用之武器擲 1 顆 D6；擲出 1–2 失敗：一般單位受 1 點致命傷，若單位內全為載具／怪獸則受 3 點致命傷。",
     "is11eChanged": true,
     "changeNote11e": "10版只有擲出 1 才炸且普模直接陣亡；11版改為「1–2 觸發」，一般單位扣 1 點致命傷，全載具／怪獸單位扣 3 點致命傷！",
-    "tauTip": "激流戰鬥服超載離子砲與指揮官循環離子槍超載務必留意 1–2 過熱風險，可用護盾無人機撐高耐傷值。"
+    "factionTips": {
+      "tau": "激流戰鬥服超載離子砲與指揮官循環離子槍超載務必留意 1–2 過熱風險，可用護盾無人機撐高耐傷值。"
+    }
   },
   {
     "id": "indirect-fire",
-    "terms": ["間接射擊", "INDIRECT FIRE", "[INDIRECT FIRE]"],
+    "terms": [
+      "間接射擊",
+      "INDIRECT FIRE",
+      "[INDIRECT FIRE]"
+    ],
     "category": "11e-change",
     "plainZh": "隔牆盲射：僅當本隊「保持靜止」且「至少 1 支友軍看得到目標」才 4+ 命中，否則要 6+；目標必享掩體且命中不可重擲！",
-    "exactRule": "可射擊不可見目標，但須同時符合「本單位保持靜止 (Remained Stationary)」且「至少 1 支友軍單位可見目標」時，才以未修正 1–3 必失手（4+ 命中）；否則未修正 1–5 必失手（僅 6 命中）。此外目標必定獲得掩體增益 (Benefit of Cover)，且攻擊之命中擲骰不可重擲。",
+    "coreRule": "可射擊不可見目標，但須同時符合「本單位保持靜止 (Remained Stationary)」且「至少 1 支友軍單位可見目標」時，才以未修正 1–3 必失手（4+ 命中）；否則未修正 1–5 必失手（僅 6 命中）。此外目標必定獲得掩體增益 (Benefit of Cover)，且攻擊之命中擲骰不可重擲。",
     "is11eChanged": true,
     "changeNote11e": "11版大幅收緊間接射擊：必須同時滿足「保持靜止＋友軍可見」才享 4+ 命中（否則一律 6+），且不可重擲命中並必定給予掩體。",
-    "tauTip": "智慧飛彈系統、DS8 支援砲塔與空爆破片發射器欲隔牆盲射時，務必先停步靜止並由前線探路者或隱形戰鬥服拉視野，否則只能 6+ 命中。"
+    "factionTips": {
+      "tau": "智慧飛彈系統、DS8 支援砲塔與空爆破片發射器欲隔牆盲射時，務必先停步靜止並由前線探路者或隱形戰鬥服拉視野，否則只能 6+ 命中。"
+    }
   },
   {
     "id": "charge",
-    "terms": ["衝鋒", "Charge"],
+    "terms": [
+      "衝鋒",
+      "Charge"
+    ],
     "category": "11e-change",
     "plainZh": "11版先擲 2D6 距離，看夠不夠再選衝鋒目標！",
-    "exactRule": "衝鋒階段宣告單位準備衝鋒後，先擲 2D6 決定最大衝鋒移動距離，再選擇可合法進入 2\" 交戰範圍的目標單位。",
+    "coreRule": "衝鋒階段宣告單位準備衝鋒後，先擲 2D6 決定最大衝鋒移動距離，再選擇可合法進入 2\" 交戰範圍的目標單位。",
     "is11eChanged": true,
     "changeNote11e": "10版是先宣告目標再擲骰；11版改為「先擲距離再選目標」，且水平交戰範圍調整為 2\"。",
-    "tauTip": "對手擲出高衝鋒距離時可改衝附近單位，務必留意 2\" 交戰距離與克魯特卡位防線。"
+    "factionTips": {
+      "tau": "對手擲出高衝鋒距離時可改衝附近單位，務必留意 2\" 交戰距離與克魯特卡位防線。"
+    }
   },
   {
     "id": "stratagem-lock",
-    "terms": ["單階段計謀限制", "1單位1次", "Stratagem Lock"],
+    "terms": [
+      "單階段計謀限制",
+      "1單位1次",
+      "Stratagem Lock"
+    ],
     "category": "11e-change",
     "plainZh": "同一個階段內，每支單位最多只能被 1 個計謀指定（不能疊加多個增益計謀）。",
-    "exactRule": "於單一階段中，同一個單位不可成為多於一個己方計謀的目標（除特殊明文例外）。",
+    "coreRule": "於單一階段中，同一個單位不可成為多於一個己方計謀的目標（除特殊明文例外）。",
     "is11eChanged": true,
     "changeNote11e": "11版大幅簡化計謀堆疊，實戰 HUD 會自動幫你把本階段用過計謀的單位鎖定標記！",
-    "tauTip": "危機戰鬥服或攻堅小隊在同一射擊階段只能在增傷計謀中擇一施放，請先想好最優解。"
+    "factionTips": {
+      "tau": "危機戰鬥服或攻堅小隊在同一射擊階段只能在增傷計謀中擇一施放，請先想好最優解。"
+    }
   },
   {
     "id": "frame",
-    "terms": ["框架", "FRAME"],
+    "terms": [
+      "框架",
+      "FRAME"
+    ],
     "category": "11e-change",
     "plainZh": "11版全新體型／結構關鍵字，用於判定船體／浮空載具、戰機與超重型單位在地形邊界與通行規則上的互動。",
-    "exactRule": "具備 [框架] 關鍵字的載具與結構單位適用第 11 版地形區域邊界（含懸伸部分）與遮蔽判定規則。",
+    "coreRule": "具備 [框架] 關鍵字的載具與結構單位適用第 11 版地形區域邊界（含懸伸部分）與遮蔽判定規則。",
     "is11eChanged": true,
-    "changeNote11e": "11版新增系統關鍵字；鈦帝國中僅魔鬼魚、錘頭鯊、天魟、食人魚、飛行器、泰坦級塔烏納與潮汐牆系列具備 [框架]，步行戰鬥服不含此關鍵字。",
-    "tauTip": "魔鬼魚運輸艇、錘頭鯊砲艇與潮汐牆移動與停靠建築地形時，留意船體懸伸部分同樣計入地形區域邊界。"
+    "changeNote11e": "11版新增系統關鍵字，針對船體／浮空載具、戰機、防禦工事與特定超重型單位規範地形區域與懸伸判定。",
+    "factionTips": {
+      "tau": "鈦帝國中僅魔鬼魚、錘頭鯊、天魟、食人魚、飛行器、泰坦級塔烏納、潮牆系列及部分傳奇載具／砲塔具備 [框架]，步行戰鬥服不含此關鍵字；停靠建築地形時留意船體懸伸部分同樣計入邊界。"
+    }
   },
   {
     "id": "assault",
-    "terms": ["突擊", "ASSAULT", "[ASSAULT]"],
+    "terms": [
+      "突擊",
+      "ASSAULT",
+      "[ASSAULT]"
+    ],
     "category": "weapon",
     "plainZh": "就算這回合「突進」了，這把武器一樣可以開火！",
-    "exactRule": "持有 [突擊] 武器的單位於本回合執行突進移動後，仍可進行突擊射擊並選用該武器攻擊。",
+    "coreRule": "持有 [突擊] 武器的單位於本回合執行突進移動後，仍可進行突擊射擊並選用該武器攻擊。",
     "is11eChanged": false,
-    "tauTip": "蒙特卡分遣隊第 1–3 回合全軍遠程獲得 [突擊]，搭配冷星指揮官 12\" 移動搶射線極強！"
+    "factionTips": {
+      "tau": "蒙特卡分遣隊第 1–3 回合全軍遠程獲得 [突擊]，搭配冷星指揮官 12\" 移動搶射線極強！"
+    }
   },
   {
     "id": "heavy",
-    "terms": ["重型", "HEAVY", "[HEAVY]"],
+    "terms": [
+      "重型",
+      "HEAVY",
+      "[HEAVY]"
+    ],
     "category": "weapon",
     "plainZh": "本回合移動不超過 3\"（微調站位也算！），命中擲骰 +1。",
-    "exactRule": "若單位本回合移動距離 ≤ 3\"，使用 [重型] 武器攻擊時命中擲骰 +1。",
+    "coreRule": "若單位本回合移動距離 ≤ 3\"，使用 [重型] 武器攻擊時命中擲骰 +1。",
     "is11eChanged": true,
     "changeNote11e": "10版要求完全靜止；11版放寬為「移動 ≤ 3\"」即可享有 +1 命中！",
-    "tauTip": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍可微移 3\" 探頭再吃 [重型] +1 與引導 BS 改善！"
+    "factionTips": {
+      "tau": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍可微移 3\" 探頭再吃 [重型] +1 與引導 BS 改善！"
+    }
   },
   {
     "id": "rapid-fire",
-    "terms": ["速射", "RAPID FIRE", "[RAPID FIRE"],
+    "terms": [
+      "速射",
+      "RAPID FIRE",
+      "[RAPID FIRE"
+    ],
     "category": "weapon",
     "plainZh": "敵人進到最大射程的一半以內時，額外多射 X 發！",
-    "exactRule": "目標位於武器最大射程一半以內時，此武器攻擊次數 (A) 增加 X。",
+    "coreRule": "目標位於武器最大射程一半以內時，此武器攻擊次數 (A) 增加 X。",
     "is11eChanged": false,
-    "tauTip": "火刃首領帶領突擊小隊／攻堅小隊時可額外 +1 攻擊，搭配速射火力驚人。"
+    "factionTips": {
+      "tau": "火刃首領帶領突擊小隊／攻堅小隊時可額外 +1 攻擊，搭配速射火力驚人。"
+    }
   },
   {
     "id": "blast",
-    "terms": ["爆炸", "BLAST", "[BLAST"],
+    "terms": [
+      "爆炸",
+      "BLAST",
+      "[BLAST"
+    ],
     "category": "weapon",
     "plainZh": "敵方每滿 5 個模型就多 X 發攻擊；但不能往有友軍交戰的混戰區開砲。",
-    "exactRule": "目標單位每有 5 名模型（無條件捨去），攻擊次數 +X；不可射擊與我方單位處於交戰範圍的目標。",
+    "coreRule": "目標單位每有 5 名模型（無條件捨去），攻擊次數 +X；不可射擊與我方單位處於交戰範圍的目標。",
     "is11eChanged": false,
-    "tauTip": "記得：鈦帝國的無人機屬於裝備指示物 (Token)，不計入敵我 [爆炸] 人數！"
+    "factionTips": {
+      "tau": "記得：鈦帝國的無人機屬於裝備指示物 (Token)，不計入敵我 [爆炸] 人數！"
+    }
   },
   {
     "id": "melta",
-    "terms": ["熱熔", "MELTA", "[MELTA"],
+    "terms": [
+      "熱熔",
+      "MELTA",
+      "[MELTA"
+    ],
     "category": "weapon",
     "plainZh": "半射程以內命中致傷後，固定額外 +X 點傷害（且不受減傷扣掉）！",
-    "exactRule": "目標位於最大射程一半以內時，武器傷害值 (D) 額外增加 X。",
+    "coreRule": "目標位於最大射程一半以內時，武器傷害值 (D) 額外增加 X。",
     "is11eChanged": false,
-    "tauTip": "冷星四熱熔或危機陽鍛戰鬥服貼進 6\" 內觸發 [熱熔 2]，每發保底 3–8 傷專融重甲！"
+    "factionTips": {
+      "tau": "冷星四熱熔或危機陽鍛戰鬥服貼進 6\" 內觸發 [熱熔 2]，每發保底 3–8 傷專融重甲！"
+    }
   },
   {
     "id": "twin-linked",
-    "terms": ["雙聯", "TWIN-LINKED", "[TWIN-LINKED]"],
+    "terms": [
+      "雙聯",
+      "TWIN-LINKED",
+      "[TWIN-LINKED]"
+    ],
     "category": "weapon",
     "plainZh": "致傷骰可以全部重擲！",
-    "exactRule": "使用 [雙聯] 武器進行攻擊時，可以重擲該次攻擊的致傷骰。",
+    "coreRule": "使用 [雙聯] 武器進行攻擊時，可以重擲該次攻擊的致傷骰。",
     "is11eChanged": false,
-    "tauTip": "槍械無人機的雙聯脈衝卡賓槍自帶 [雙聯]，補刀殘血步兵意外穩定。"
+    "factionTips": {
+      "tau": "槍械無人機的雙聯脈衝卡賓槍自帶 [雙聯]，補刀殘血步兵意外穩定。"
+    }
   },
   {
     "id": "lethal-hits",
-    "terms": ["致命命中", "LETHAL HITS", "[LETHAL HITS]"],
+    "terms": [
+      "致命命中",
+      "LETHAL HITS",
+      "[LETHAL HITS]"
+    ],
     "category": "weapon",
     "plainZh": "命中擲出暴擊（預設未修正 6）時，直接免擲致傷自動致傷！",
-    "exactRule": "暴擊命中時，你可以選擇直接視為成功致傷並跳過致傷骰步驟（注意：跳過致傷骰即無法觸發毀滅創傷）。",
+    "coreRule": "暴擊命中時，你可以選擇直接視為成功致傷並跳過致傷骰步驟（注意：跳過致傷骰即無法觸發毀滅創傷）。",
     "is11eChanged": false,
-    "tauTip": "蒙特卡分遣隊第 1–3 回合引導單位自動獲得 [致命命中]，高發數低力量武器也能打穿大載具！"
+    "factionTips": {
+      "tau": "蒙特卡分遣隊第 1–3 回合引導單位自動獲得 [致命命中]，高發數低力量武器也能打穿大載具！"
+    }
   },
   {
     "id": "sustained-hits",
-    "terms": ["連擊", "SUSTAINED HITS", "[SUSTAINED HITS"],
+    "terms": [
+      "連擊",
+      "SUSTAINED HITS",
+      "[SUSTAINED HITS"
+    ],
     "category": "weapon",
     "plainZh": "每擲出 1 個暴擊命中（6），額外多賺 X 次普通命中！",
-    "exactRule": "每次暴擊命中額外產生 X 次普通命中（例：[連擊 1] 擲出 6 共計 2 次命中）。",
+    "coreRule": "每次暴擊命中額外產生 X 次普通命中（例：[連擊 1] 擲出 6 共計 2 次命中）。",
     "is11eChanged": false,
-    "tauTip": "考雍分遣隊第 3–5 回合全軍遠程爆發 [連擊 1]，搭配高攻擊數武器輸出暴漲！"
+    "factionTips": {
+      "tau": "考雍分遣隊第 3–5 回合全軍遠程爆發 [連擊 1]，搭配高攻擊數武器輸出暴漲！"
+    }
   },
   {
     "id": "devastating-wounds",
-    "terms": ["毀滅創傷", "DEVASTATING WOUNDS", "[DEVASTATING WOUNDS]"],
+    "terms": [
+      "毀滅創傷",
+      "DEVASTATING WOUNDS",
+      "[DEVASTATING WOUNDS]"
+    ],
     "category": "weapon",
     "plainZh": "致傷擲出未修正 6 時，直接變致命傷，無視護甲與絕對豁免！",
-    "exactRule": "暴擊致傷轉化為等同武器傷害值 (D) 的致命傷，目標無法進行護甲或絕對豁免（且單次暴擊致傷最多傷害 1 名模型、不溢出）。",
+    "coreRule": "暴擊致傷轉化為等同武器傷害值 (D) 的致命傷，目標無法進行護甲或絕對豁免（且單次暴擊致傷最多傷害 1 名模型、不溢出）。",
     "is11eChanged": false,
-    "tauTip": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍搭配 [毀滅創傷]，專剋 4++ 絕對豁免重甲目標。"
+    "factionTips": {
+      "tau": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍搭配 [毀滅創傷]，專剋 4++ 絕對豁免重甲目標。"
+    }
   },
   {
     "id": "ignores-cover",
-    "terms": ["無視掩體", "IGNORES COVER", "[IGNORES COVER]"],
+    "terms": [
+      "無視掩體",
+      "IGNORES COVER",
+      "[IGNORES COVER]"
+    ],
     "category": "weapon",
     "plainZh": "完全無視對手的掩體增益（包含 [隱匿] 給予的掩體，不吃 11 版 -1 BS）！",
-    "exactRule": "攻擊結算時，目標單位無法享有任何來源的掩體增益（含地形與隱匿規則）。",
+    "coreRule": "攻擊結算時，目標單位無法享有任何來源的掩體增益（含地形與隱匿規則）。",
     "is11eChanged": false,
-    "tauTip": "只要 FTGG 觀測單位具 [標記光] 關鍵字，引導單位整輪射擊直接獲得 [無視掩體]！"
+    "factionTips": {
+      "tau": "只要 FTGG 觀測單位具 [標記光] 關鍵字，引導單位整輪射擊直接獲得 [無視掩體]！"
+    }
   },
   {
     "id": "pistol",
-    "terms": ["手槍", "PISTOL", "[PISTOL]", "CLOSE-QUARTERS"],
+    "terms": [
+      "手槍",
+      "PISTOL",
+      "[PISTOL]",
+      "CLOSE-QUARTERS"
+    ],
     "category": "weapon",
     "plainZh": "就算被敵人近戰黏住，在交戰範圍內依然能舉槍對著交戰敵人開火。",
-    "exactRule": "處於交戰範圍內的單位仍可使用具 [手槍] 的武器射擊交戰中的敵軍。",
+    "coreRule": "處於交戰範圍內的單位仍可使用具 [手槍] 的武器射擊交戰中的敵軍。",
     "is11eChanged": false,
-    "tauTip": "戰鬥服具 [載具] 關鍵字本來就能在近戰中開槍，步兵小隊則靠手槍或撤退技能脫身。"
+    "factionTips": {
+      "tau": "戰鬥服具 [載具] 關鍵字本來就能在近戰中開槍，步兵小隊則靠手槍或撤退技能脫身。"
+    }
   },
   {
     "id": "precision",
-    "terms": ["精準", "PRECISION", "[PRECISION]"],
+    "terms": [
+      "精準",
+      "PRECISION",
+      "[PRECISION]"
+    ],
     "category": "weapon",
     "plainZh": "成功致傷時，可直接把傷害指定分配給可見的敵方 [角色] 模型！",
-    "exactRule": "對附著單位造成成功致傷時，攻擊方可選擇將該傷害直接分配給可見的 [角色] 模型。",
+    "coreRule": "對附著單位造成成功致傷時，攻擊方可選擇將該傷害直接分配給可見的 [角色] 模型。",
     "is11eChanged": false
   },
   {
     "id": "torrent",
-    "terms": ["洪流", "TORRENT", "[TORRENT]", "激流武器"],
+    "terms": [
+      "洪流",
+      "TORRENT",
+      "[TORRENT]",
+      "激流武器"
+    ],
     "category": "weapon",
     "plainZh": "自動命中！完全不用擲命中骰，火力警戒最強武器！",
-    "exactRule": "使用 [洪流] 武器攻擊時自動命中目標，不受 BS 惡化、掩體或火力警戒 6+ 限制。",
+    "coreRule": "使用 [洪流] 武器攻擊時自動命中目標，不受 BS 惡化、掩體或火力警戒 6+ 限制。",
     "is11eChanged": false,
-    "tauTip": "危機星鐮戰鬥服配雙噴火器，火力警戒直接燒穿衝鋒步兵！"
+    "factionTips": {
+      "tau": "危機星鐮戰鬥服配雙噴火器，火力警戒直接燒穿衝鋒步兵！"
+    }
   },
   {
     "id": "anti-x",
-    "terms": ["反載具／反步兵", "ANTI-", "[ANTI-", "反載具", "反步兵", "反X"],
+    "terms": [
+      "反載具／反步兵",
+      "ANTI-",
+      "[ANTI-",
+      "反載具",
+      "反步兵",
+      "反X"
+    ],
     "category": "weapon",
     "plainZh": "打中指定關鍵字敵人時，只要未修正致傷骰達 Y+ 就直接算暴擊致傷！",
-    "exactRule": "針對具備指定關鍵字的目標，致傷擲骰未修正達 Y+ 即視為暴擊致傷（可直接觸發 [毀滅創傷]）。",
+    "coreRule": "針對具備指定關鍵字的目標，致傷擲骰未修正達 Y+ 即視為暴擊致傷（可直接觸發 [毀滅創傷]）。",
     "is11eChanged": false
   },
   {
     "id": "one-shot",
-    "terms": ["單發", "ONE SHOT", "[ONE SHOT]"],
+    "terms": [
+      "單發",
+      "ONE SHOT",
+      "[ONE SHOT]"
+    ],
     "category": "weapon",
     "plainZh": "整場對戰只能發射 1 次的一次性武器（例如追蹤飛彈）！",
-    "exactRule": "每把具有 [單發] 屬性的武器，在整場戰鬥中僅能被選擇進行攻擊一次。",
+    "coreRule": "每把具有 [單發] 屬性的武器，在整場戰鬥中僅能被選擇進行攻擊一次。",
     "is11eChanged": false,
-    "tauTip": "魔鬼魚、錘頭、天光與食人魚都配有單發追蹤飛彈，建議在獲得引導＋重擲 1 的關鍵回合一口氣齊射！"
+    "factionTips": {
+      "tau": "魔鬼魚、錘頭、天光與食人魚都配有單發追蹤飛彈，建議在獲得引導＋重擲 1 的關鍵回合一口氣齊射！"
+    }
   },
   {
     "id": "extra-attacks",
-    "terms": ["額外攻擊", "EXTRA ATTACKS", "[EXTRA ATTACKS]"],
+    "terms": [
+      "額外攻擊",
+      "EXTRA ATTACKS",
+      "[EXTRA ATTACKS]"
+    ],
     "category": "weapon",
     "plainZh": "近戰時除了主武器之外，可以額外多揮這把武器（但攻擊數不可被其他規則增加）。",
-    "exactRule": "模型於近戰階段除了正常選擇一把近戰武器外，可額外使用具有 [額外攻擊] 的武器進行攻擊。",
+    "coreRule": "模型於近戰階段除了正常選擇一把近戰武器外，可額外使用具有 [額外攻擊] 的武器進行攻擊。",
     "is11eChanged": false
   },
   {
     "id": "lance",
-    "terms": ["長槍", "LANCE", "[LANCE]"],
+    "terms": [
+      "長槍",
+      "LANCE",
+      "[LANCE]"
+    ],
     "category": "weapon",
     "plainZh": "這回合衝鋒成功後，使用此武器近戰時致傷骰 +1！",
-    "exactRule": "若持有者的單位於本回合完成了衝鋒移動，使用具 [長槍] 的武器攻擊時致傷骰 +1。",
+    "coreRule": "若持有者的單位於本回合完成了衝鋒移動，使用具 [長槍] 的武器攻擊時致傷骰 +1。",
     "is11eChanged": false
   },
   {
     "id": "hooked",
-    "terms": ["鉤索", "HOOKED", "[HOOKED]"],
+    "terms": [
+      "鉤索",
+      "HOOKED",
+      "[HOOKED]"
+    ],
     "category": "weapon",
     "plainZh": "射中敵方怪獸或載具時，本回合對它衝鋒 +2 且敵方不能用火力警戒！",
-    "exactRule": "使用具 [鉤索] 的武器攻擊敵方 [怪獸] 或 [載具] 單位並造成至少 1 次命中時，直至本回合結束，持有者對該單位宣告衝鋒的衝鋒擲骰 +2，且敵方單位不可對持有者使用「火力警戒」計謀。",
+    "coreRule": "使用具 [鉤索] 的武器攻擊敵方 [怪獸] 或 [載具] 單位並造成至少 1 次命中時，直至本回合結束，持有者對該單位宣告衝鋒的衝鋒擲骰 +2，且敵方單位不可對持有者使用「火力警戒」計謀。",
     "is11eChanged": false
   },
   {
     "id": "infiltrators",
-    "terms": ["滲透者", "INFILTRATORS", "Infiltrators", "滲透"],
+    "terms": [
+      "滲透者",
+      "INFILTRATORS",
+      "Infiltrators",
+      "滲透"
+    ],
     "category": "core",
     "plainZh": "開局部署時可直接擺在無人地帶任意位置（須距敵軍與敵方部署區超過規定距離）。",
-    "exactRule": "部署階段可設置於戰場任一處，須與敵方部署區及所有敵軍模型保持規定距離以上。",
+    "coreRule": "部署階段可設置於戰場任一處，須與敵方部署區及所有敵軍模型保持規定距離以上。",
     "is11eChanged": false,
-    "tauTip": "隱形戰鬥服與偵察無人機探路者必搶中場掩體，第一回合就能開 FTGG 觀測！"
+    "factionTips": {
+      "tau": "隱形戰鬥服與偵察無人機探路者必搶中場掩體，第一回合就能開 FTGG 觀測！"
+    }
   },
   {
     "id": "scouts",
-    "terms": ["斥候", "SCOUTS", "Scouts"],
+    "terms": [
+      "斥候",
+      "SCOUTS",
+      "Scouts"
+    ],
     "category": "core",
     "plainZh": "決定先後手後、第一回合開始前，免費預先移動 X\"！",
-    "exactRule": "第一戰輪開始前可執行一次至多 X\" 的正常移動（不可進入敵方 8\" 內）；若全員具斥候，乘載之專屬運輸載具亦可一同斥候移動。",
+    "coreRule": "第一戰輪開始前可執行一次至多 X\" 的正常移動（不可進入敵方 8\" 內）；若全員具斥候，乘載之專屬運輸載具亦可一同斥候移動。",
     "is11eChanged": false,
-    "tauTip": "探路者小隊與克魯特肉食者具備 7\" 斥候，先攻搶點、後攻縮回掩體。"
+    "factionTips": {
+      "tau": "探路者小隊與克魯特肉食者具備 7\" 斥候，先攻搶點、後攻縮回掩體。"
+    }
   },
   {
     "id": "deep-strike",
-    "terms": ["深打", "DEEP STRIKE", "Deep Strike"],
+    "terms": [
+      "深打",
+      "DEEP STRIKE",
+      "Deep Strike"
+    ],
     "category": "core",
     "plainZh": "開局留在預備隊，第 2–3 回合空降至距所有敵軍 > 8\" 處！",
-    "exactRule": "可於戰鬥編組時宣告置入深打預備隊，並於增援步驟降落至距所有敵方單位超過 8\"（依 11 版規則）之任意位置。",
+    "coreRule": "可於戰鬥編組時宣告置入深打預備隊，並於增援步驟降落至距所有敵方單位超過 8\"（依 11 版規則）之任意位置。",
     "is11eChanged": false,
-    "tauTip": "危機戰鬥服＋冷星指揮官搭配「快速介入」，在對手移動結束後安全空降抓側翼！"
+    "factionTips": {
+      "tau": "危機戰鬥服＋冷星指揮官搭配「快速介入」，在對手移動結束後安全空降抓側翼！"
+    }
   },
   {
     "id": "lone-operative",
-    "terms": ["孤獨特工", "LONE OPERATIVE", "Lone Operative"],
+    "terms": [
+      "孤獨特工",
+      "LONE OPERATIVE",
+      "Lone Operative"
+    ],
     "category": "core",
     "plainZh": "只要沒附掛到小隊，超過 12\" 以外的敵人完全不能瞄準射你！",
-    "exactRule": "未屬於附著單位時，只有距此模型 12\" 以內的敵方單位才能選其為遠程攻擊目標。",
+    "coreRule": "未屬於附著單位時，只有距此模型 12\" 以內的敵方單位才能選其為遠程攻擊目標。",
     "is11eChanged": false,
-    "tauTip": "影陽指揮官與火眼小隊靠孤獨特工安全站在前線提供重擲光環與標記光。"
+    "factionTips": {
+      "tau": "影陽指揮官與火眼小隊靠孤獨特工安全站在前線提供重擲光環與標記光。"
+    }
   },
   {
     "id": "stealth",
-    "terms": ["隱匿", "STEALTH", "Stealth", "隱蔽"],
+    "terms": [
+      "隱匿",
+      "STEALTH",
+      "Stealth",
+      "隱蔽"
+    ],
     "category": "core",
     "plainZh": "敵人遠程射擊這支單位時，自動視為享有掩體增益（對手 BS 惡化 1）！",
-    "exactRule": "單位中所有模型均具 [隱匿] 時，敵方遠程攻擊一律視為該單位享有掩體增益（BS -1；會被 [無視掩體] 抵消）。",
+    "coreRule": "單位中所有模型均具 [隱匿] 時，敵方遠程攻擊一律視為該單位享有掩體增益（BS -1；會被 [無視掩體] 抵消）。",
     "is11eChanged": false,
-    "tauTip": "隱形戰鬥服與鬼船戰鬥服核心防禦，逼迫對手拉近距離或交出無視掩體資源。"
+    "factionTips": {
+      "tau": "隱形戰鬥服與鬼船戰鬥服核心防禦，逼迫對手拉近距離或交出無視掩體資源。"
+    }
   },
   {
     "id": "feel-no-pain",
-    "terms": ["無懼傷痛", "Feel No Pain", "FNP"],
+    "terms": [
+      "無懼傷痛",
+      "Feel No Pain",
+      "FNP"
+    ],
     "category": "core",
     "plainZh": "每掉 1 點耐傷都能再擲一次特赦骰（連致命傷都能擋）！",
-    "exactRule": "每當模型即將損失 1 點耐傷值時擲 1 顆 D6，達到 X+ 即忽略該點傷害。",
+    "coreRule": "每當模型即將損失 1 點耐傷值時擲 1 顆 D6，達到 X+ 即忽略該點傷害。",
     "is11eChanged": false
   },
   {
     "id": "invulnerable-save",
-    "terms": ["絕對豁免", "Invulnerable Save", "特保", "InSv", "無敵豁免"],
+    "terms": [
+      "絕對豁免",
+      "Invulnerable Save",
+      "特保",
+      "InSv",
+      "無敵豁免"
+    ],
     "category": "core",
     "plainZh": "固定豁免值（例如 4++），不管敵人武器裝甲穿透 (AP) 再高都扣不穿！",
-    "exactRule": "進行豁免骰時可改用絕對豁免數值，完全不受武器裝甲穿透 (AP) 修正影響。",
+    "coreRule": "進行豁免骰時可改用絕對豁免數值，完全不受武器裝甲穿透 (AP) 修正影響。",
     "is11eChanged": false,
-    "tauTip": "危機陽鍛戰鬥服、激流戰鬥服與裝備護盾產生器的指揮官皆具 4++ 絕對豁免。"
+    "factionTips": {
+      "tau": "危機陽鍛戰鬥服、激流戰鬥服與裝備護盾產生器的指揮官皆具 4++ 絕對豁免。"
+    }
   },
   {
     "id": "mortal-wounds",
-    "terms": ["致命傷", "Mortal Wounds"],
+    "terms": [
+      "致命傷",
+      "Mortal Wounds"
+    ],
     "category": "core",
     "plainZh": "直接扣血且溢出傷害會傳給小隊下一個人，護甲與絕對豁免都不能擋（僅無懼傷痛可擋）。",
-    "exactRule": "每 1 點致命傷直接對目標單位造成 1 點傷害且不可被護甲／絕對豁免抵擋，逐點依序分配給模型。",
+    "coreRule": "每 1 點致命傷直接對目標單位造成 1 點傷害且不可被護甲／絕對豁免抵擋，逐點依序分配給模型。",
     "is11eChanged": false
   },
   {
     "id": "leader",
-    "terms": ["領袖", "Leader"],
+    "terms": [
+      "領袖",
+      "Leader"
+    ],
     "category": "core",
     "plainZh": "角色附掛至護衛小隊合體作戰，共享增益並由小隊先承受傷害！",
-    "exactRule": "於宣告戰鬥編組步驟附掛至指定護衛單位，合體後視為單一附著單位；護衛全滅前一般攻擊不得分配給領袖。",
+    "coreRule": "於宣告戰鬥編組步驟附掛至指定護衛單位，合體後視為單一附著單位；護衛全滅前一般攻擊不得分配給領袖。",
     "is11eChanged": false,
-    "tauTip": "火刃首領附掛攻堅小隊＋魔鬼魚＝鈦帝國最經典近距高發數核彈！"
+    "factionTips": {
+      "tau": "火刃首領附掛攻堅小隊＋魔鬼魚＝鈦帝國最經典近距高發數核彈！"
+    }
   },
   {
     "id": "vehicle",
-    "terms": ["載具", "VEHICLE"],
+    "terms": [
+      "載具",
+      "VEHICLE"
+    ],
     "category": "core",
     "plainZh": "重型戰爭機器關鍵字：即使處於近戰交戰範圍內，依然能對敵人開火（重砲不休）！",
-    "exactRule": "具 [載具] 關鍵字的單位適用「重砲不休」規則（近戰中可射擊且可被射擊，通常命中 -1），並受反載具、載具專屬地形與危險檢定（3 點致命傷）影響。",
+    "coreRule": "具 [載具] 關鍵字的單位適用「重砲不休」規則（近戰中可射擊且可被射擊，通常命中 -1），並受反載具、載具專屬地形與危險檢定（3 點致命傷）影響。",
     "is11eChanged": false,
-    "tauTip": "鈦帝國多數中型／大型戰鬥服均具 [載具] 關鍵字，被敵人貼身時仍能開槍反擊！"
+    "factionTips": {
+      "tau": "鈦帝國多數中型／大型戰鬥服均具 [載具] 關鍵字，被敵人貼身時仍能開槍反擊！"
+    }
   },
   {
     "id": "walker",
-    "terms": ["步行機甲", "WALKER"],
+    "terms": [
+      "步行機甲",
+      "WALKER"
+    ],
     "category": "core",
     "plainZh": "雙足機甲型載具，適用英雄干預等步行機甲專屬核心計謀。",
-    "exactRule": "具 [步行機甲] 關鍵字的載具可成為「英雄干預」等指定步行機甲計謀的合法目標，並依地形規則移動。",
+    "coreRule": "具 [步行機甲] 關鍵字的載具可成為「英雄干預」等指定步行機甲計謀的合法目標，並依地形規則移動。",
     "is11eChanged": false,
-    "tauTip": "指揮官、危機、舷砲、鬼船與激流戰鬥服皆為 [步行機甲]，關鍵時刻可發動英雄干預或坦克衝擊！"
+    "factionTips": {
+      "tau": "指揮官、危機、舷砲、鬼船與激流戰鬥服皆為 [步行機甲]，關鍵時刻可發動英雄干預或坦克衝擊！"
+    }
   },
   {
     "id": "fly",
-    "terms": ["飛行", "FLY"],
+    "terms": [
+      "飛行",
+      "FLY"
+    ],
     "category": "core",
     "plainZh": "可飛越敵方模型與地形障礙（移動時須計算對角斜線距離）。",
-    "exactRule": "執行移動時可跨越敵軍模型與地形，跨越地形時以起點至頂點與落點的對角距離計算；注意易受 [反飛行] 武器針對。",
+    "coreRule": "執行移動時可跨越敵軍模型與地形，跨越地形時以起點至頂點與落點的對角距離計算；注意易受 [反飛行] 武器針對。",
     "is11eChanged": false,
-    "tauTip": "冷星指揮官帶領危機小隊獲得 12\" 飛行移動，能輕鬆翻越矮牆切角輸出。"
+    "factionTips": {
+      "tau": "冷星指揮官帶領危機小隊獲得 12\" 飛行移動，能輕鬆翻越矮牆切角輸出。"
+    }
   },
   {
     "id": "character",
-    "terms": ["角色", "CHARACTER"],
+    "terms": [
+      "角色",
+      "CHARACTER"
+    ],
     "category": "core",
     "plainZh": "軍隊指揮官與英雄關鍵字：可擔任戰帥、裝備強化，並受 [精準] 武器與暗殺任務針對。",
-    "exactRule": "具 [角色] 關鍵字的模型可被指定為戰帥、選配分遣隊強化，且在附著單位中會受 [精準] 武器指定狙擊。",
+    "coreRule": "具 [角色] 關鍵字的模型可被指定為戰帥、選配分遣隊強化，且在附著單位中會受 [精準] 武器指定狙擊。",
     "is11eChanged": false
   },
   {
     "id": "epic-hero",
-    "terms": ["史詩英雄", "EPIC HERO"],
+    "terms": [
+      "史詩英雄",
+      "EPIC HERO"
+    ],
     "category": "core",
     "plainZh": "具名傳奇英雄：全軍限帶 1 名，且無法裝備分遣隊強化。",
-    "exactRule": "具 [史詩英雄] 關鍵字的單位於同一軍隊中最多僅能編入 1 份，且不可選取任何分遣隊強化 (Enhancement)。",
+    "coreRule": "具 [史詩英雄] 關鍵字的單位於同一軍隊中最多僅能編入 1 份，且不可選取任何分遣隊強化 (Enhancement)。",
     "is11eChanged": false
   },
   {
     "id": "infantry",
-    "terms": ["步兵", "INFANTRY"],
+    "terms": [
+      "步兵",
+      "INFANTRY"
+    ],
     "category": "core",
     "plainZh": "最靈活的兵種：可直接穿過廢墟牆壁、爬上樓層，在地形區域內容易享有掩體與隱藏。",
-    "exactRule": "具 [步兵] 關鍵字的模型可自由穿過廢墟牆面與攀爬高層，且位於地形區域內即可符合掩體增益與隱藏條件。",
+    "coreRule": "具 [步兵] 關鍵字的模型可自由穿過廢墟牆面與攀爬高層，且位於地形區域內即可符合掩體增益與隱藏條件。",
     "is11eChanged": false
   },
   {
     "id": "battleline",
-    "terms": ["戰線", "BATTLELINE"],
+    "terms": [
+      "戰線",
+      "BATTLELINE"
+    ],
     "category": "core",
     "plainZh": "主力核心部隊：建軍上限翻倍（打擊部隊最多可帶 6 隊），並享有特定任務加分。",
-    "exactRule": "具 [戰線] 關鍵字的資料表在同規模軍表中享有多倍同名編制上限（例：2000 分可帶 6 隊），且部分任務規則會額外獎勵戰線單位。",
+    "coreRule": "具 [戰線] 關鍵字的資料表在同規模軍表中享有多倍同名編制上限（例：2000 分可帶 6 隊），且部分任務規則會額外獎勵戰線單位。",
     "is11eChanged": false
   },
   {
     "id": "dedicated-transport",
-    "terms": ["專屬運輸載具", "DEDICATED TRANSPORT"],
+    "terms": [
+      "專屬運輸載具",
+      "DEDICATED TRANSPORT"
+    ],
     "category": "core",
     "plainZh": "開局部署時裡面一定要載著一支友軍步兵小隊，否則開局直接報廢！",
-    "exactRule": "在宣告戰鬥編組步驟結束時，每輛 [專屬運輸載具] 內必須至少乘載 1 支友軍單位，否則直接摧毀；同名編制上限同戰線單位。",
+    "coreRule": "在宣告戰鬥編組步驟結束時，每輛 [專屬運輸載具] 內必須至少乘載 1 支友軍單位，否則直接摧毀；同名編制上限同戰線單位。",
     "is11eChanged": false,
-    "tauTip": "魔鬼魚運輸艇必搭攻堅小隊（或探路者吃 7\" 斥候前推）。"
+    "factionTips": {
+      "tau": "魔鬼魚運輸艇必搭攻堅小隊（或探路者吃 7\" 斥候前推）。"
+    }
   },
   {
     "id": "transport",
-    "terms": ["運輸載具", "TRANSPORT"],
+    "terms": [
+      "運輸載具",
+      "TRANSPORT"
+    ],
     "category": "core",
     "plainZh": "可保護內部步兵免受射擊、高速前推下車；車爆時乘客需擲緊急下車危險骰。",
-    "exactRule": "具 [運輸載具] 關鍵字的單位可依其運載容量乘載友軍步兵；乘客位於車內時不在戰場上，運輸車被毀時須執行緊急下車並陷入戰鬥震懾。",
+    "coreRule": "具 [運輸載具] 關鍵字的單位可依其運載容量乘載友軍步兵；乘客位於車內時不在戰場上，運輸車被毀時須執行緊急下車並陷入戰鬥震懾。",
     "is11eChanged": false
   },
   {
     "id": "grenades",
-    "terms": ["手榴彈", "GRENADES"],
+    "terms": [
+      "手榴彈",
+      "GRENADES"
+    ],
     "category": "core",
     "plainZh": "可花 1 CP 發動手榴彈核心計謀，對 8\" 內敵人直接砸致命傷！",
-    "exactRule": "具 [手榴彈] 關鍵字的單位於射擊階段可成為核心計謀「手榴彈 / 爆裂物」的發動者，擲 6 顆 D6（4+ 造成 1 點致命傷）。",
+    "coreRule": "具 [手榴彈] 關鍵字的單位於射擊階段可成為核心計謀「手榴彈 / 爆裂物」的發動者，擲 6 顆 D6（4+ 造成 1 點致命傷）。",
     "is11eChanged": false,
-    "tauTip": "攻堅小隊、探路者、隱形戰鬥服與火刃首領都有 [手榴彈]，打高甲高特保精英非常補傷害！"
+    "factionTips": {
+      "tau": "攻堅小隊、探路者、隱形戰鬥服與火刃首領都有 [手榴彈]，打高甲高特保精英非常補傷害！"
+    }
   },
   {
     "id": "smoke",
-    "terms": ["煙霧", "SMOKE"],
+    "terms": [
+      "煙霧",
+      "SMOKE"
+    ],
     "category": "core",
     "plainZh": "對手射擊階段可花 1 CP 施放煙幕核心計謀，讓該單位獲得掩體增益！",
-    "exactRule": "具 [煙霧] 關鍵字的單位於對手射擊階段開始時可成為「煙幕」核心計謀的目標，賦予掩體增益（對手 BS 惡化 1）。",
+    "coreRule": "具 [煙霧] 關鍵字的單位於對手射擊階段開始時可成為「煙幕」核心計謀的目標，賦予掩體增益（對手 BS 惡化 1）。",
     "is11eChanged": false
   },
   {
     "id": "fortification",
-    "terms": ["防禦工事", "FORTIFICATION", "要塞"],
+    "terms": [
+      "防禦工事",
+      "FORTIFICATION",
+      "要塞"
+    ],
     "category": "core",
-    "plainZh": "陣地防禦建築單位：依鈦帝國規則「禁止擔任 FTGG 觀測單位」。",
-    "exactRule": "具 [防禦工事] 關鍵字的單位適用防禦工事部署與掩體規則；在鈦帝國軍隊規則中明確排除於觀測單位資格之外。",
-    "is11eChanged": false
+    "plainZh": "陣地防禦建築單位，適用防禦工事部署與掩體規則（通常不可執行標準移動或特定軍團動作）。",
+    "coreRule": "具 [防禦工事] 關鍵字的單位適用防禦工事部署與掩體規則，部署與掩體互動遵循 11 版防禦工事規範。",
+    "is11eChanged": false,
+    "factionTips": {
+      "tau": "依鈦帝國軍團規則，具備 [防禦工事] 關鍵字的潮牆單位「禁止擔任 FTGG 觀測單位」。"
+    }
   },
   {
     "id": "aircraft",
-    "terms": ["飛行器", "AIRCRAFT"],
+    "terms": [
+      "飛行器",
+      "AIRCRAFT"
+    ],
     "category": "core",
     "plainZh": "高速航空器：開局置入戰略預備隊，進場後須依飛行器規則直線飛行。",
-    "exactRule": "具 [飛行器] 關鍵字的單位適用航空器最低移動距離、轉向限制與防空互動規則。",
+    "coreRule": "具 [飛行器] 關鍵字的單位適用航空器最低移動距離、轉向限制與防空互動規則。",
     "is11eChanged": false
   },
   {
     "id": "titanic",
-    "terms": ["泰坦", "TITANIC"],
+    "terms": [
+      "泰坦",
+      "TITANIC"
+    ],
     "category": "core",
     "plainZh": "超重型巨神兵（如風暴湧動、陶納爾）：不受部分一般計謀影響且具特殊動作與撤退規則。",
-    "exactRule": "具 [泰坦] 關鍵字的單位為超重型單位，不受火力警戒等排除泰坦的計謀限制，並有專屬移動與視線規則。",
+    "coreRule": "具 [泰坦] 關鍵字的單位為超重型單位，不受火力警戒等排除泰坦的計謀限制，並有專屬移動與視線規則。",
     "is11eChanged": false
   },
   {
     "id": "towering",
-    "terms": ["高聳", "TOWERING"],
+    "terms": [
+      "高聳",
+      "TOWERING"
+    ],
     "category": "core",
     "plainZh": "身形極為高大：只要腳踏進廢墟地形區域即可穿透看敵人，但也容易被看穿。",
-    "exactRule": "具 [高聳] 關鍵字的模型只要部分位於廢墟地形區域內，即可按真實視線穿透該廢墟相互觀察。",
+    "coreRule": "具 [高聳] 關鍵字的模型只要部分位於廢墟地形區域內，即可按真實視線穿透該廢墟相互觀察。",
     "is11eChanged": false
   },
   {
     "id": "beast",
-    "terms": ["野獸", "BEAST"],
+    "terms": [
+      "野獸",
+      "BEAST"
+    ],
     "category": "core",
     "plainZh": "快速突擊型生物單位（如克魯特獵犬），可穿廢墟且符合 11 版隱藏條件。",
-    "exactRule": "具 [野獸] 關鍵字的單位可穿越廢墟牆壁，並與步兵相同適用地形掩體與隱藏判定。",
+    "coreRule": "具 [野獸] 關鍵字的單位可穿越廢墟牆壁，並與步兵相同適用地形掩體與隱藏判定。",
     "is11eChanged": false
   },
   {
     "id": "mounted",
-    "terms": ["騎乘", "MOUNTED"],
+    "terms": [
+      "騎乘",
+      "MOUNTED"
+    ],
     "category": "core",
     "plainZh": "高機動騎乘單位（如克魯特牛騎手、狂暴獸、孤矛），不可直接穿牆但衝擊力強。",
-    "exactRule": "具 [騎乘] 關鍵字的單位不得穿過廢墟實牆，須繞行或翻越障礙地形。",
+    "coreRule": "具 [騎乘] 關鍵字的單位不得穿過廢墟實牆，須繞行或翻越障礙地形。",
     "is11eChanged": false
   },
   {
     "id": "monster",
-    "terms": ["怪獸", "MONSTER"],
+    "terms": [
+      "怪獸",
+      "MONSTER"
+    ],
     "category": "core",
     "plainZh": "巨型生物單位：同載具享有近戰可射擊（重砲不休），危險檢定失敗受 3 點致命傷。",
-    "exactRule": "具 [怪獸] 關鍵字的單位適用重砲不休、反怪獸武器判定與載具／怪獸危險檢定規則。",
+    "coreRule": "具 [怪獸] 關鍵字的單位適用重砲不休、反怪獸武器判定與載具／怪獸危險檢定規則。",
     "is11eChanged": false
   },
   {
     "id": "battlesuit",
-    "terms": ["戰鬥服", "BATTLESUIT"],
+    "terms": [
+      "戰鬥服",
+      "BATTLESUIT"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "鈦帝國招牌機甲關鍵字！可觸發報復核心隊 (Retaliation Cadre)、實驗原型核心隊 (Experimental Prototype Cadre) 與各式戰鬥服專屬計謀。",
-    "exactRule": "具 [戰鬥服] 關鍵字的鈦帝國單位可受「報復核心隊 (Retaliation Cadre)」、「實驗原型核心隊 (Experimental Prototype Cadre)」等戰鬥服專屬分遣隊規則與計謀增益。",
+    "coreRule": "具 [戰鬥服] 關鍵字的鈦帝國單位可受「報復核心隊 (Retaliation Cadre)」、「實驗原型核心隊 (Experimental Prototype Cadre)」等戰鬥服專屬分遣隊規則與計謀增益。",
     "is11eChanged": false,
-    "tauTip": "注意：報復核心隊 (Retaliation Cadre) 與實驗原型核心隊 (Experimental Prototype Cadre) 皆帶有 [戰鬥服] 互斥標籤，同一軍表不可同時選取這兩個分遣隊！"
+    "factionTips": {
+      "tau": "注意：報復核心隊 (Retaliation Cadre) 與實驗原型核心隊 (Experimental Prototype Cadre) 皆帶有 [戰鬥服] 互斥標籤，同一軍表不可同時選取這兩個分遣隊！"
+    }
   },
   {
     "id": "commander",
-    "terms": ["指揮官", "COMMANDER"],
+    "terms": [
+      "指揮官",
+      "COMMANDER"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "鈦帝國戰鬥服指揮官關鍵字，負責率領危機戰鬥服並提供強力全隊增益。",
-    "exactRule": "具 [指揮官] 關鍵字的模型可透過領袖規則附掛至危機炎刃／星鐮／陽鍛小隊，並觸發特定指揮官強化與計謀。",
+    "coreRule": "具 [指揮官] 關鍵字的模型可透過領袖規則附掛至危機炎刃／星鐮／陽鍛小隊，並觸發特定指揮官強化與計謀。",
     "is11eChanged": false
   },
   {
     "id": "crisis",
-    "terms": ["危機", "CRISIS"],
+    "terms": [
+      "危機",
+      "CRISIS"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "XV8 危機戰鬥服家族（炎刃／星鐮／陽鍛），可由冷星、執法者或遠見指揮官率領。",
-    "exactRule": "具 [危機] 關鍵字的單位為戰鬥服指揮官的合法護衛目標，並享有危機專屬規則聯動。",
+    "coreRule": "具 [危機] 關鍵字的單位為戰鬥服指揮官的合法護衛目標，並享有危機專屬規則聯動。",
     "is11eChanged": false
   },
   {
     "id": "riptide",
-    "terms": ["激流", "RIPTIDE"],
+    "terms": [
+      "激流",
+      "RIPTIDE"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "XV104 激流戰鬥服專屬關鍵字，鈦帝國中堅主力重型機甲。",
-    "exactRule": "標識激流戰鬥服資料表，用於相關強化、任務或計謀指定。",
+    "coreRule": "標識激流戰鬥服資料表，用於相關強化、任務或計謀指定。",
     "is11eChanged": false
   },
   {
     "id": "auxiliary",
-    "terms": ["盟軍", "AUXILIARY"],
+    "terms": [
+      "盟軍",
+      "AUXILIARY"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "克魯特與胡蜂等外星附屬兵種：沒有「為了上上善道」，但能觸發盟軍核心隊 (Auxiliary Cadre) 聯動！",
-    "exactRule": "具 [盟軍] 關鍵字的單位通常不具備 FTGG 觀測／引導資格，但在「盟軍核心隊 (Auxiliary Cadre)」與「克魯特狩獵群 (Kroot Hunting Pack)」中可提供強力光環與控場效果。",
+    "coreRule": "具 [盟軍] 關鍵字的單位通常不具備 FTGG 觀測／引導資格，但在「盟軍核心隊 (Auxiliary Cadre)」與「克魯特狩獵群 (Kroot Hunting Pack)」中可提供強力光環與控場效果。",
     "is11eChanged": false
   },
   {
     "id": "kroot",
-    "terms": ["克魯特", "KROOT"],
+    "terms": [
+      "克魯特",
+      "KROOT"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "擅長前推卡位、斥候佔點與近戰纏鬥的鈦帝國盟友種族。",
-    "exactRule": "具 [克魯特] 關鍵字的單位可受克魯特狩獵群 (Kroot Hunting Pack) 分遣隊規則、塑形者領袖與克魯特專屬計謀加成。",
+    "coreRule": "具 [克魯特] 關鍵字的單位可受克魯特狩獵群 (Kroot Hunting Pack) 分遣隊規則、塑形者領袖與克魯特專屬計謀加成。",
     "is11eChanged": false
   },
   {
     "id": "vespid",
-    "terms": ["胡蜂", "VESPID"],
+    "terms": [
+      "胡蜂",
+      "VESPID"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "高機動上下場搶分專家（胡蜂翼戰士），專職完成次要任務與偷襲側翼。",
-    "exactRule": "具 [胡蜂] 關鍵字的盟軍飛行步兵，透過空中再部署能力靈活進出戰場。",
+    "coreRule": "具 [胡蜂] 關鍵字的盟軍飛行步兵，透過空中再部署能力靈活進出戰場。",
     "is11eChanged": false
   },
   {
     "id": "ethereal",
-    "terms": ["以太", "ETHEREAL"],
+    "terms": [
+      "以太",
+      "ETHEREAL"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "鈦帝國精神領袖種姓：能額外產出 CP 並賦予小隊 5+ 無懼傷痛（但不可與遠見同隊）。",
-    "exactRule": "具 [以太] 關鍵字的單位適用種姓編制互斥限制（不可與遠見指揮官編入同一軍隊）。",
+    "coreRule": "具 [以太] 關鍵字的單位適用種姓編制互斥限制（不可與遠見指揮官編入同一軍隊）。",
     "is11eChanged": false
   },
   {
     "id": "shaper",
-    "terms": ["塑形者", "SHAPER"],
+    "terms": [
+      "塑形者",
+      "SHAPER"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "克魯特部落領袖關鍵字（血肉／戰爭／蹤跡塑形者），可帶領克魯特單位。",
-    "exactRule": "具 [塑形者] 關鍵字的克魯特角色可附掛至克魯特肉食者或遠行者，並可選用克魯特強化。",
+    "coreRule": "具 [塑形者] 關鍵字的克魯特角色可附掛至克魯特肉食者或遠行者，並可選用克魯特強化。",
     "is11eChanged": false
   },
   {
     "id": "tidewall",
-    "terms": ["潮牆", "TIDEWALL"],
+    "terms": [
+      "潮牆",
+      "TIDEWALL"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "鈦帝國可移動式浮空防禦工事系列（護盾線／砲台／無人機港）。",
-    "exactRule": "具 [潮牆] 關鍵字的防禦工事單位，可搭載鈦帝國步兵並具備移動能力。",
+    "coreRule": "具 [潮牆] 關鍵字的防禦工事單位，可搭載鈦帝國步兵並具備移動能力。",
     "is11eChanged": false
   },
   {
     "id": "legends",
-    "terms": ["傳奇", "LEGENDS"],
+    "terms": [
+      "傳奇",
+      "LEGENDS"
+    ],
     "category": "core",
     "plainZh": "傳奇收藏資料表：日常休閒賽可用，但多數官方錦標賽 (GT) 不開放使用。",
-    "exactRule": "標示為 [傳奇] 的單位屬於 Games Workshop 傳奇檔案資料表，通常不隨競技平衡表定期調整點數。",
+    "coreRule": "標示為 [傳奇] 的單位屬於 Games Workshop 傳奇檔案資料表，通常不隨競技平衡表定期調整點數。",
     "is11eChanged": false
   },
   {
     "id": "ftgg",
-    "terms": ["為了上上善道", "FTGG", "For the Greater Good", "觀測單位", "引導單位"],
+    "terms": [
+      "為了上上善道",
+      "FTGG",
+      "For the Greater Good",
+      "觀測單位",
+      "引導單位"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "鈦帝國靈魂規則：觀測隊標記敵人後，其他引導隊射該目標 BS 改善 1（有標記光再無視掩體）！",
-    "exactRule": "射擊階段開始時指定尚未射擊且未戰慄的觀測單位標記可見敵軍（每敵軍每階段限 1 次）；其餘非觀測之引導單位射擊被標定目標時 BS 改善 1，若觀測者具 [標記光] 則額外獲得 [無視掩體]。",
+    "coreRule": "射擊階段開始時指定尚未射擊且未戰慄的觀測單位標記可見敵軍（每敵軍每階段限 1 次）；其餘非觀測之引導單位射擊被標定目標時 BS 改善 1，若觀測者具 [標記光] 則額外獲得 [無視掩體]。",
     "is11eChanged": false,
-    "tauTip": "隱形戰鬥服當觀測單位時，引導單位還可重擲 1 的命中骰與致傷骰（前線觀測）！"
+    "factionTips": {
+      "tau": "隱形戰鬥服當觀測單位時，引導單位還可重擲 1 的命中骰與致傷骰（前線觀測）！"
+    }
   },
   {
     "id": "markerlight",
-    "terms": ["標記光", "MARKERLIGHT", "標記光束"],
+    "terms": [
+      "標記光",
+      "MARKERLIGHT",
+      "標記光束"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "帶有此關鍵字的觀測單位，能讓引導單位額外獲得 [無視掩體]，配標記無人機還能在突進後觀測！",
-    "exactRule": "具 [標記光] 關鍵字的觀測單位執行 FTGG 標記時，引導單位攻擊該目標額外獲得 [無視掩體]。",
+    "coreRule": "具 [標記光] 關鍵字的觀測單位執行 FTGG 標記時，引導單位攻擊該目標額外獲得 [無視掩體]。",
     "is11eChanged": false,
-    "tauTip": "11 版掩體會讓對手 BS 惡化 1，幾乎每個觀測隊都建議帶 [標記光] 或掛 1 架標記無人機！"
+    "factionTips": {
+      "tau": "11 版掩體會讓對手 BS 惡化 1，幾乎每個觀測隊都建議帶 [標記光] 或掛 1 架標記無人機！"
+    }
   },
   {
     "id": "drone-token",
-    "terms": ["無人機", "DRONE", "無人機 Token", "Drone"],
+    "terms": [
+      "無人機",
+      "DRONE",
+      "無人機 Token",
+      "Drone"
+    ],
     "category": "tau",
+    "factionId": "tau",
     "plainZh": "無人機是裝備指示物（Token），不算模型、不能扛傷、不計入 [爆炸] 或起始人數！",
-    "exactRule": "無人機視為持有者的裝備升級與視覺指示物：不計算距離與視線、不影響小隊模型數、不觸發敵方 [爆炸] 加發。",
+    "coreRule": "無人機視為持有者的裝備升級與視覺指示物：不計算距離與視線、不影響小隊模型數、不觸發敵方 [爆炸] 加發。",
     "is11eChanged": false,
-    "tauTip": "本工具會自動幫你把護盾 +1 血、標記光、槍械／飛彈無人機武器直接合進單位卡裡！"
+    "factionTips": {
+      "tau": "本工具會自動幫你把護盾 +1 血、標記光、槍械／飛彈無人機武器直接合進單位卡裡！"
+    }
   }
 ]

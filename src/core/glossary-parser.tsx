@@ -1,14 +1,25 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Sparkles, X } from 'lucide-react';
+import { useAppStore } from '../store/useAppStore.ts';
 import type { GlossaryEntry } from '../types/schema.ts';
+import { getFactionConfig } from './faction-registry.ts';
 import {
   findGlossaryEntry,
   formatKeywordZh,
   formatRoleZh,
+  getGlossaryEntriesForFaction,
+  getGlossaryTipForFaction,
   GLOSSARY_ENTRIES,
 } from './glossary-dict.ts';
 
-export { findGlossaryEntry, formatKeywordZh, formatRoleZh, GLOSSARY_ENTRIES };
+export {
+  findGlossaryEntry,
+  formatKeywordZh,
+  formatRoleZh,
+  getGlossaryEntriesForFaction,
+  getGlossaryTipForFaction,
+  GLOSSARY_ENTRIES,
+};
 
 interface CompiledTerm {
   term: string;
@@ -133,6 +144,9 @@ export const GlossarySheet: React.FC<{
   rawLabel?: string;
   onClose: () => void;
 }> = ({ entry, rawLabel, onClose }) => {
+  const activeFactionId = useAppStore((s) => s.activeFactionId);
+  const factionConfig = getFactionConfig(activeFactionId);
+  const factionTip = getGlossaryTipForFaction(entry, activeFactionId);
   const zhTitle = rawLabel ? formatKeywordZh(rawLabel) : entry.terms[0];
   const enRef = entry.terms.find((t) => /[A-Za-z]/.test(t));
 
@@ -156,8 +170,8 @@ export const GlossarySheet: React.FC<{
               <span className="text-xs font-mono-hud uppercase text-[var(--text-muted)]">
                 {entry.category === 'weapon'
                   ? '武器詞條'
-                  : entry.category === 'tau'
-                    ? '鈦帝國專屬'
+                  : entry.category === 'tau' || entry.category === 'faction'
+                    ? `${factionConfig.nameZh}專屬`
                     : entry.category === '11e-change'
                       ? '11版重點改動'
                       : '核心規則詞條'}
@@ -188,10 +202,12 @@ export const GlossarySheet: React.FC<{
           <p className="text-sm font-semibold leading-relaxed">{entry.plainZh}</p>
         </div>
 
-        {/* 2. Exact rule */}
+        {/* 2. Universal 11e Core Rule */}
         <div>
-          <div className="text-xs font-bold text-[var(--text-muted)] mb-1">精確規則條件</div>
-          <p className="text-xs leading-relaxed text-[var(--text-main)]">{entry.exactRule}</p>
+          <div className="text-xs font-bold text-[var(--text-muted)] mb-1">11 版通用核心規則</div>
+          <p className="text-xs leading-relaxed text-[var(--text-main)]">
+            {entry.coreRule || entry.exactRule}
+          </p>
         </div>
 
         {/* 3. 11e change red warning */}
@@ -202,13 +218,13 @@ export const GlossarySheet: React.FC<{
           </div>
         )}
 
-        {/* 4. T'au practical tip */}
-        {entry.tauTip && (
+        {/* 4. Active Faction Practical Tip */}
+        {factionTip && (
           <div className="rounded border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] p-3">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent-gold)] mb-0.5">
-              <Sparkles className="w-3.5 h-3.5" /> 鈦帝國實戰備註
+              <Sparkles className="w-3.5 h-3.5" /> {factionConfig.nameZh}實戰提示
             </div>
-            <p className="text-xs leading-relaxed">{entry.tauTip}</p>
+            <p className="text-xs leading-relaxed">{factionTip}</p>
           </div>
         )}
       </div>

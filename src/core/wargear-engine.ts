@@ -1,6 +1,8 @@
 import { getTokenLabelForFaction, synthesizeUnitForFaction } from './faction-registry.ts';
 import type {
+  ArmyRoster,
   DroneType,
+  FactionBaselineData,
   RosterUnit,
   UnitDatasheet,
   ValidationIssue,
@@ -8,6 +10,21 @@ import type {
   WargearOption,
   WeaponProfile,
 } from '../types/schema.ts';
+
+export const WARGEAR_ISSUE_CODES = new Set<string>([
+  'WARGEAR_GROUP_LIMIT',
+  'WARGEAR_MIN_MODELS',
+  'WARGEAR_CHOICE_LIMIT',
+  'WARGEAR_MAX_PER_MODEL',
+  'DRONE_NOT_ALLOWED',
+  'DRONE_TOTAL_CAP',
+  'DRONE_TYPE_FORBIDDEN',
+  'DRONE_TYPE_CAP',
+]);
+
+export function isWargearIssue(issue: ValidationIssue): boolean {
+  return WARGEAR_ISSUE_CODES.has(issue.code);
+}
 
 export interface OptionUsageInfo {
   optionId: string;
@@ -333,5 +350,185 @@ export function resolveUnitLoadout(
     maxAllowedDrones,
     wargearPoints,
     issues,
+  };
+}
+
+export interface SanitizeUnitResult {
+  sanitized: RosterUnit;
+  removedDescriptions: string[];
+}
+
+/**
+ * Automatically strips illegal / legacy-cached wargear choices and forbidden/overflow drones
+ * from a single RosterUnit so its configuration becomes 100% 11th Edition legal.
+ */
+export function sanitizeRosterUnitLoadout(
+  unit: UnitDatasheet,
+  rosterUnit: RosterUnit,
+  factionId = 'tau'
+): SanitizeUnitResult {
+  const removedDescriptions: string[] = [];
+  const unitName = unit.nameZh ?? unit.nameEn;
+
+  const nextUnitWideChoices: Record<string, string> = { ...rosterUnit.unitWideChoices };
+  const nextModels = Array.from({ length: rosterUnit.modelCount }, (_, idx) => {
+    const existing = rosterUnit.modelSelections[idx];
+    return existing
+      ? { ...existing, choices: { ...existing.choices } }
+      : { modelIndex: idx + 1, label: `模型 #${idx + 1}`, choices: {} };
+  });
+
+  // 1. Sanitize Wargear Options (unit-wide, shasui-only, per-model)
+  const perModelChoiceCounts: Map<string, number>[] = nextModels.map(() => new Map());
+
+  for (const opt of unit.wargearOptions) {
+    const choiceMap = new Map<string, WargearChoice>(opt.choices.map((c) => [c.id, c]));
+
+    if (opt.scope === 'unit-wide') {
+      const picked = nextUnitWideChoices[opt.id] ?? opt.defaultChoiceId;
+      const ch = choiceMap.get(picked);
+      const { blockedByMinModels } = ch
+        ? getEffectiveChoiceCap(ch, rosterUnit.modelCount)
+        : { blockedByMinModels: undefined };
+      if (!ch || blockedByMinModels) {
+        if (picked !== opt.defaultChoiceId) {
+          nextUnitWideChoices[opt.id] = opt.defaultChoiceId;
+          removedDescriptions.push(`${unitName}：重置「${ch?.labelZh ?? ch?.labelEn ?? picked}」`);
+        }
+      }
+      continue;
+    }
+
+    if (opt.scope === 'shasui-only') {
+      const m0 = nextModels[0];
+      if (!m0) continue;
+      const picked = m0.choices[opt.id] ?? opt.defaultChoiceId;
+      const ch = choiceMap.get(picked);
+      const { blockedByMinModels } = ch
+        ? getEffectiveChoiceCap(ch, rosterUnit.modelCount)
+        : { blockedByMinModels: undefined };
+      if (!ch || blockedByMinModels) {
+        if (picked !== opt.defaultChoiceId) {
+          m0.choices[opt.id] = opt.defaultChoiceId;
+          removedDescriptions.push(`${unitName}：重置「${ch?.labelZh ?? ch?.labelEn ?? picked}」`);
+        }
+      }
+      continue;
+    }
+
+    // per-model scope
+    const unitChoiceUsed: Record<string, number> = {};
+    let nonDefaultUsed = 0;
+
+    nextModels.forEach((m, mIdx) => {
+      const picked = m.choices[opt.id] ?? opt.defaultChoiceId;
+      if (picked === opt.defaultChoiceId) return;
+
+      const ch = choiceMap.get(picked);
+      if (!ch) {
+        m.choices[opt.id] = opt.defaultChoiceId;
+        removedDescriptions.push(`${unitName}：移除未知裝備「${picked}」`);
+        return;
+      }
+
+      const { cap, blockedByMinModels } = getEffectiveChoiceCap(ch, rosterUnit.modelCount);
+      const alreadyForChoice = unitChoiceUsed[picked] ?? 0;
+      const perModelMap = perModelChoiceCounts[mIdx];
+      const alreadyOnModel = perModelMap.get(picked) ?? 0;
+
+      const exceedsMinModels = Boolean(blockedByMinModels);
+      const exceedsChoiceCap = cap !== undefined && alreadyForChoice >= cap;
+      const exceedsGroupCap =
+        opt.groupMaxNonDefault !== undefined && nonDefaultUsed >= opt.groupMaxNonDefault;
+      const exceedsPerModel =
+        ch.maxPerModel !== undefined && alreadyOnModel >= ch.maxPerModel;
+
+      if (exceedsMinModels || exceedsChoiceCap || exceedsGroupCap || exceedsPerModel) {
+        m.choices[opt.id] = opt.defaultChoiceId;
+        removedDescriptions.push(`${unitName}：移除違規「${ch.labelZh ?? ch.labelEn}」`);
+        return;
+      }
+
+      unitChoiceUsed[picked] = alreadyForChoice + 1;
+      nonDefaultUsed += 1;
+      perModelMap.set(picked, alreadyOnModel + 1);
+    });
+  }
+
+  // 2. Sanitize Drones (forbidden types, per-type cap, total cap)
+  const maxAllowedDrones = getMaxDronesForUnit(unit, rosterUnit.modelCount);
+  const droneRule = unit.droneRule;
+  const nextDrones: DroneType[] = [];
+
+  if (!droneRule || maxAllowedDrones === 0) {
+    if (rosterUnit.selectedDrones.length > 0) {
+      for (const dt of rosterUnit.selectedDrones) {
+        removedDescriptions.push(`${unitName}：移除不允許的「${getTokenLabelForFaction(factionId, dt)}」`);
+      }
+    }
+  } else {
+    const typeCounts: Partial<Record<DroneType, number>> = {};
+    for (const dt of rosterUnit.selectedDrones) {
+      if (!droneRule.allowedTypes.includes(dt)) {
+        removedDescriptions.push(`${unitName}：移除違規「${getTokenLabelForFaction(factionId, dt)}」`);
+        continue;
+      }
+      const typeCap = droneRule.maxPerType?.[dt];
+      const curTypeCount = typeCounts[dt] ?? 0;
+      if (typeCap !== undefined && curTypeCount >= typeCap) {
+        removedDescriptions.push(`${unitName}：移除超量「${getTokenLabelForFaction(factionId, dt)}」`);
+        continue;
+      }
+      if (nextDrones.length >= maxAllowedDrones) {
+        removedDescriptions.push(`${unitName}：移除超限「${getTokenLabelForFaction(factionId, dt)}」`);
+        continue;
+      }
+      nextDrones.push(dt);
+      typeCounts[dt] = curTypeCount + 1;
+    }
+  }
+
+  return {
+    sanitized: {
+      ...rosterUnit,
+      unitWideChoices: nextUnitWideChoices,
+      modelSelections: nextModels,
+      selectedDrones: nextDrones,
+    },
+    removedDescriptions,
+  };
+}
+
+/**
+ * Cleans illegal / legacy-cached wargear & drones across an entire roster (or a single unit if instanceId is given).
+ */
+export function sanitizeRosterIllegalWargear(
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  targetInstanceId?: string
+): { roster: ArmyRoster; fixedCount: number; summaryNotes: string[] } {
+  const unitMap = new Map(faction.units.map((u) => [u.id, u]));
+  const summaryNotes: string[] = [];
+
+  const nextUnits = roster.units.map((ru) => {
+    if (targetInstanceId && ru.instanceId !== targetInstanceId) return ru;
+    const ds = unitMap.get(ru.unitId);
+    if (!ds) return ru;
+    const { sanitized, removedDescriptions } = sanitizeRosterUnitLoadout(ds, ru, faction.factionId);
+    if (removedDescriptions.length > 0) {
+      summaryNotes.push(...removedDescriptions);
+      return sanitized;
+    }
+    return ru;
+  });
+
+  return {
+    roster: {
+      ...roster,
+      units: nextUnits,
+      updatedAt: new Date().toISOString(),
+    },
+    fixedCount: summaryNotes.length,
+    summaryNotes,
   };
 }

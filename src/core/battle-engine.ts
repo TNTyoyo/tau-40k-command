@@ -7,7 +7,7 @@ import type {
   Stratagem,
 } from '../types/schema.ts';
 import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
-import { synthesizeUnitForFaction } from './faction-registry.ts';
+import { findFactionConfig, synthesizeUnitForFaction } from './faction-registry.ts';
 
 export const PHASE_ORDER: PhaseId[] = ['command', 'movement', 'shooting', 'charge', 'fight'];
 
@@ -278,6 +278,46 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
   };
 }
 
+/**
+ * One-click transition from Opponent Turn directly back to My Turn (Command Phase).
+ * If I went first, switching from Opponent Turn to My Turn advances the Battle Round by +1 (max 5).
+ * If Opponent went first, switching to My Turn stays in the same Battle Round.
+ * Preserves 11e Battle-shock state (never auto-cleared).
+ */
+export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
+  if (battle.activeTurn === 'mine') return battle;
+
+  const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
+  const nextTurnUnits = battle.liveUnits.map((u) => ({
+    ...u,
+    stratagemLockedThisPhase: false,
+    hasMoved: false,
+    hasShot: false,
+    hasCharged: false,
+    hasPerformedAction: false,
+  }));
+
+  return {
+    ...battle,
+    round: nextRound,
+    activeTurn: 'mine',
+    phase: 'command',
+    liveUnits: nextTurnUnits,
+    ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    logs: [
+      {
+        id: `log-switch-myturn-${Date.now()}`,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+        round: nextRound,
+        turn: 'mine',
+        phase: 'command',
+        message: `一鍵切回我方回合 — 第 ${nextRound} 回合指揮階段`,
+      },
+      ...battle.logs.slice(0, 49),
+    ],
+  };
+}
+
 export interface ScoreTotalsResult {
   myPrimary: number;
   mySecondary: number;
@@ -325,19 +365,20 @@ export function calculateScoreTotals(battle: ActiveBattleState): ScoreTotalsResu
 }
 
 /**
- * Detects surviving on-board melee-specialist units (e.g., Commander Farsight, Kroot, or high-AP/high-strength melee profiles).
+ * Detects surviving on-board melee-specialist units via faction phaseCoach hook + universal melee profile check.
  */
 export function getMeleeSpecialistUnits(
   battle: ActiveBattleState,
   faction: FactionBaselineData
 ): LiveUnitState[] {
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
+  const factionCheck = findFactionConfig(faction.factionId)?.phaseCoach?.isMeleeSpecialist;
+
   return battle.liveUnits.filter((lu) => {
     if (lu.deploymentStatus !== 'board' || lu.embarkedInInstanceId) return false;
-    if (lu.unitId === 'tau-farsight') return true;
     const ds = unitMap.get(lu.unitId);
+    if (factionCheck?.(lu, ds)) return true;
     if (!ds) return false;
-    if (ds.keywords.some((k) => k.toUpperCase() === 'KROOT')) return true;
     return ds.meleeWeapons.some((w) => w.ap <= -2 || w.strength >= 7);
   });
 }

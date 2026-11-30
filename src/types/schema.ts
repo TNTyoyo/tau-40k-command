@@ -235,12 +235,15 @@ export interface FactionZhOverlay {
 export interface GlossaryEntry {
   id: string;
   terms: string[];
-  category: 'weapon' | 'core' | 'tau' | '11e-change';
+  category: 'weapon' | 'core' | 'faction' | 'tau' | '11e-change';
+  factionId?: string; // If set, this term is specific to a single faction (e.g. 'tau')
   plainZh: string;
-  exactRule: string;
+  coreRule: string; // Universal 11th Edition core rule text
+  exactRule?: string; // Backwards-compatible alias of coreRule
   is11eChanged: boolean;
   changeNote11e?: string;
-  tauTip?: string;
+  factionTips?: Record<string, string>; // Per-faction practical tactical tips keyed by factionId
+  tauTip?: string; // Deprecated backwards-compatible optional field
   sourceLabel?: string;
   updatedAt?: string;
   pendingConfirmation?: boolean;

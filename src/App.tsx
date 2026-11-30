@@ -17,8 +17,9 @@ import { MetaPage } from './components/Meta/MetaPage.tsx';
 import { ReportPage } from './components/Report/ReportPage.tsx';
 import { ScoreboardPage } from './components/Scoreboard/ScoreboardPage.tsx';
 import { ToolsPage } from './components/Tools/ToolsPage.tsx';
+import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
-import { getFactionById } from './core/faction-registry.ts';
+import { getFactionConfig, listFactionConfigs } from './core/faction-registry.ts';
 import { registerTauUiPlugin } from './factions/tau/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
@@ -49,7 +50,7 @@ const MOBILE_BOTTOM_NAV: {
   { id: 'tools', label: '工具', icon: Wrench },
 ];
 
-const TauSeptEmblem: React.FC = () => (
+const CommandEmblem: React.FC = () => (
   <svg
     viewBox="0 0 32 32"
     fill="none"
@@ -67,9 +68,19 @@ const TauSeptEmblem: React.FC = () => (
       strokeWidth="1.25"
       strokeOpacity="0.65"
     />
-    <circle cx="16" cy="16" r="9.5" stroke="var(--accent-gold)" strokeWidth="2.2" />
-    <circle cx="16" cy="11.6" r="3" fill="var(--accent-gold)" />
-    <path d="M16 14.6V25.2" stroke="var(--accent-gold)" strokeWidth="2.4" strokeLinecap="round" />
+    <path
+      d="M16 5.5L24.5 9.2V16.5C24.5 21.3 20.9 25 16 26.8C11.1 25 7.5 21.3 7.5 16.5V9.2L16 5.5Z"
+      stroke="var(--accent-gold)"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <circle cx="16" cy="15.5" r="3" fill="var(--accent-cyan)" />
+    <path
+      d="M16 9.5V11.5M16 19.5V21.5M10 15.5H12M20 15.5H22"
+      stroke="var(--accent-gold)"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
   </svg>
 );
 
@@ -81,6 +92,9 @@ export function App() {
     setFontSize,
     activeTab,
     setActiveTab,
+    activeFactionId,
+    setActiveFactionId,
+    showToast,
     matchHistory,
   } = useAppStore();
 
@@ -102,34 +116,61 @@ export function App() {
   }, [activeTab, setActiveTab]);
 
   const currentTab: AppNavTab = activeTab === 'tutorial' ? 'builder' : activeTab;
-  const tauFaction = getFactionById('tau');
+  const availableFactions = listFactionConfigs();
+  const activeFaction = getFactionConfig(activeFactionId);
 
   return (
     <div className="min-h-screen flex flex-col pb-24 lg:pb-6">
+      {/* Global Floating Toast (outside main layout flow -> zero layout shift) */}
+      <GlobalToast />
+
       {/* Sleek Single-Row Top Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/85 backdrop-blur-xl no-print">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
-          {/* Brand */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('builder')}
-            className="flex items-center gap-2.5 min-w-0 cursor-pointer text-left"
-          >
-            <TauSeptEmblem />
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
-                  T&apos;AU COMMAND
-                </span>
-                <span className="px-1.5 py-0.5 rounded-md bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-mono-hud text-[10px] font-bold shrink-0">
-                  11E
-                </span>
+          {/* Generic Brand + Faction Selector */}
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab('builder')}
+              className="flex items-center gap-2 min-w-0 cursor-pointer text-left shrink-0"
+            >
+              <CommandEmblem />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
+                    40K COMMAND
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-mono-hud text-[10px] font-bold shrink-0">
+                    11E
+                  </span>
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] truncate leading-none mt-0.5 hidden sm:block">
+                  第 11 版戰術助手 · 非官方
+                </div>
               </div>
-              <div className="text-[11px] text-[var(--text-muted)] truncate leading-none mt-0.5">
-                鈦帝國戰術助手 · 非官方
-              </div>
-            </div>
-          </button>
+            </button>
+
+            {/* Faction Switcher (extensible entry point for multi-faction configs) */}
+            <select
+              aria-label="切換陣營"
+              value={activeFaction.id}
+              onChange={(e) => {
+                const nextId = e.target.value;
+                if (nextId === activeFaction.id) return;
+                const nextCfg = getFactionConfig(nextId);
+                setActiveFactionId(nextId);
+                showToast(`已切換陣營：${nextCfg.nameZh} (${nextCfg.nameEn})`, 'info');
+              }}
+              className="tac-input px-2 py-1 text-xs font-bold text-[var(--accent-gold)] max-w-[148px] sm:max-w-[195px] cursor-pointer"
+              title="切換操作陣營（預留多陣營擴充入口）"
+            >
+              {availableFactions.map((fac) => (
+                <option key={fac.id} value={fac.id}>
+                  {fac.nameZh} ({fac.nameEn})
+                </option>
+              ))}
+            </select>
+          </div>
 
           {/* Desktop Navigation */}
           <nav aria-label="主導覽列" className="hidden lg:flex items-center gap-1 bg-[var(--bg-surface)] p-1 rounded-xl border border-[var(--border-main)]">
@@ -251,8 +292,8 @@ export function App() {
 
       <LegalFooterBar
         activeTab={currentTab}
-        rulesetVersion={tauFaction.ruleset_version ?? '11e'}
-        dataUpdatedAt={tauFaction.updatedAt ?? '2026-11-29'}
+        rulesetVersion={activeFaction.rulesetVersion}
+        dataUpdatedAt={activeFaction.baseline.updatedAt ?? '2026-11-29'}
       />
 
       {/* Mobile Floating Glassmorphic Bottom Navigation Dock */}

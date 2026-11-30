@@ -1,7 +1,35 @@
 import glossaryRaw from '../data/glossary.json' with { type: 'json' };
 import type { GlossaryEntry } from '../types/schema.ts';
+import { getFactionGlossaryTip } from './faction-registry.ts';
 
-export const GLOSSARY_ENTRIES = glossaryRaw as unknown as GlossaryEntry[];
+export const GLOSSARY_ENTRIES: GlossaryEntry[] = (
+  glossaryRaw as unknown as GlossaryEntry[]
+).map((entry) => ({
+  ...entry,
+  coreRule: entry.coreRule ?? entry.exactRule ?? '',
+  exactRule: entry.exactRule ?? entry.coreRule ?? '',
+}));
+
+/**
+ * Returns the faction-specific tactical tip for a glossary entry (if any),
+ * consulting FactionConfig.glossaryTips first and then entry.factionTips[factionId].
+ * Never leaks T'au tips when viewing another faction.
+ */
+export function getGlossaryTipForFaction(
+  entry: GlossaryEntry,
+  factionId: string
+): string | undefined {
+  return getFactionGlossaryTip(entry.id, factionId) ?? entry.factionTips?.[factionId];
+}
+
+/**
+ * Filters glossary entries to universal 11e terms plus entries belonging to the active faction.
+ */
+export function getGlossaryEntriesForFaction(factionId: string): GlossaryEntry[] {
+  return GLOSSARY_ENTRIES.filter(
+    (entry) => !entry.factionId || entry.factionId === factionId
+  );
+}
 
 const ROLE_ZH_MAP: Record<string, string> = {
   'Epic Hero': '史詩英雄',

@@ -1,4 +1,6 @@
 import coreRulesRaw from '../data/core-rules-11e.json' with { type: 'json' };
+import type { FactionRosterValidator } from './faction-config.ts';
+import { findFactionConfig, getFactionValidators } from './faction-registry.ts';
 import { resolveUnitLoadout } from './wargear-engine.ts';
 import type {
   ArmyRoster,
@@ -129,11 +131,16 @@ export function canUnitDeepStrike(ds?: UnitDatasheet): boolean {
 
 /**
  * Generic 11th Edition Roster Evaluator & Validator.
- * Enforces points cap, DP budget, exclusiveTag mutual exclusion, progressive repetitionTax,
- * wargear extra points, copy limits by Battle Size, Warlord presence, Epic Hero rules,
- * Farsight/Ethereal mutex, and Enhancement / [Upgrade] rules.
+ * Enforces universal 11e rules (points cap, DP budget, exclusiveTag mutual exclusion,
+ * progressive repetitionTax, wargear extra points, copy limits by Battle Size, Warlord presence,
+ * Epic Hero rules, Enhancement / [Upgrade] rules), then runs faction-specific validators[]
+ * registered on FactionConfig.
  */
-export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData): RosterSummary {
+export function evaluateRoster(
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  extraValidators?: FactionRosterValidator[]
+): RosterSummary {
   const sizeRules = getBattleSizeRules(roster.battleSize);
   const unitMap = new Map<string, UnitDatasheet>(faction.units.map((u) => [u.id, u]));
   const selectedDetachments = getActiveDetachments(roster, faction);
@@ -191,10 +198,6 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
   let totalPoints = 0;
   let enhancementSlotsUsed = 0;
   let warlordCount = 0;
-  let hasFarsight = false;
-  let hasEthereal = false;
-  let hasShadowsun = false;
-  let shadowsunIsWarlord = false;
 
   const counts = {
     totalUnits: roster.units.length,
@@ -213,21 +216,6 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
 
     if (ru.isWarlord) warlordCount += 1;
 
-    if (ru.unitId === 'tau-shadowsun') {
-      hasShadowsun = true;
-      if (ru.isWarlord) shadowsunIsWarlord = true;
-    }
-
-    if (ru.unitId === 'tau-farsight' || ds?.nameEn.toLowerCase().includes('farsight')) {
-      hasFarsight = true;
-    }
-    if (
-      ru.unitId === 'tau-ethereal' ||
-      ds?.keywords.some((k) => k.toUpperCase() === 'ETHEREAL')
-    ) {
-      hasEthereal = true;
-    }
-
     let basePoints = 0;
     let repetitionTax = 0;
     let wargearPoints = 0;
@@ -238,8 +226,8 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
       basePoints = calc.basePoints;
       repetitionTax = calc.repetitionTax;
 
-      // Enforce per-unit weapon, wargear & drone restrictions and accumulate MFM wargear costs
-      const resolvedLoadout = resolveUnitLoadout(ds, ru);
+      // Enforce per-unit weapon, wargear & token/drone restrictions and accumulate MFM wargear costs
+      const resolvedLoadout = resolveUnitLoadout(ds, ru, faction.factionId);
       wargearPoints = resolvedLoadout.wargearPoints;
       for (const wIssue of resolvedLoadout.issues) {
         issues.push(wIssue);
@@ -323,23 +311,16 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
     };
   }
 
-  // T'au Empire Faction Rule: Commander Farsight and Ethereal units cannot be in the same army
-  if (hasFarsight && hasEthereal) {
-    issues.push({
-      severity: 'error',
-      code: 'FARSIGHT_ETHEREAL_CONFLICT',
-      messageZh: '陣營編制衝突：不可同時包含「指揮官遠見 (Commander Farsight)」與「以太 (Ethereal)」單位！',
-    });
-  }
+  // 3. Copy limit enforcement (allowing faction detachments to grant Battleline via phaseCoach)
+  const factionConfig = findFactionConfig(faction.factionId);
+  const extraBattlelineIds = new Set(
+    factionConfig?.phaseCoach?.getBattlelineUnitIds?.(roster.selectedDetachmentIds) ?? []
+  );
 
-  const hasKrootPack = roster.selectedDetachmentIds.includes('tau-kroot-hunting-pack');
-
-  // 3. Copy limit enforcement
   for (const [unitId, count] of unitCopyTracker.entries()) {
     const ds = unitMap.get(unitId);
     if (!ds) continue;
-    const isEffectiveBattleline =
-      ds.role === 'Battleline' || (hasKrootPack && ds.id === 'tau-kroot-carnivores');
+    const isEffectiveBattleline = ds.role === 'Battleline' || extraBattlelineIds.has(ds.id);
     const limit =
       ds.role === 'Epic Hero'
         ? 1
@@ -385,12 +366,16 @@ export function evaluateRoster(roster: ArmyRoster, faction: FactionBaselineData)
     });
   }
 
-  if (hasShadowsun && !shadowsunIsWarlord) {
-    issues.push({
-      severity: 'error',
-      code: 'SUPREME_COMMANDER_WARLORD',
-      messageZh: '最高指揮官 (Supreme Commander) 規則：若軍隊包含「指揮官影陽 (Commander Shadowsun)」，必須由其擔任戰帥 (Warlord)！',
-    });
+  // 4. Faction-specific validators (e.g. T'au Farsight/Ethereal mutex, Shadowsun Supreme Commander)
+  const validators = [
+    ...getFactionValidators(faction.factionId),
+    ...(extraValidators ?? []),
+  ];
+  if (validators.length > 0) {
+    const ctx = { roster, faction, unitMap, selectedDetachments };
+    for (const validator of validators) {
+      issues.push(...validator(ctx));
+    }
   }
 
   return {

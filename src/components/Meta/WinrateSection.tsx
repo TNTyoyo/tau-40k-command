@@ -7,7 +7,9 @@ import {
   Info,
   Minus,
 } from 'lucide-react';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import { sanitizeExternalUrl } from '../../core/security.ts';
+import { useAppStore } from '../../store/useAppStore.ts';
 import type { MetaWeeklyData } from '../../types/schema.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
@@ -24,6 +26,8 @@ function toPct(val: number): number {
 }
 
 export const WinrateSection: React.FC<WinrateSectionProps> = ({ data }) => {
+  const activeFactionId = useAppStore((s) => s.activeFactionId);
+  const factionConfig = getFactionConfig(activeFactionId);
   const minGames = data.minSampleGames ?? 30;
 
   const ranked = [...data.winrates]
@@ -101,7 +105,7 @@ export const WinrateSection: React.FC<WinrateSectionProps> = ({ data }) => {
               各陣營勝率橫條圖（樣本 ≥ {minGames} 場排名）
             </h3>
             <div className="text-xs text-[var(--text-muted)]">
-              淡綠區間 = 45%–55% 健康範圍 · 藍金高亮 = 鈦帝國（T&apos;au Empire）
+              淡綠區間 = 45%–55% 健康範圍 · 藍金高亮 = 當前陣營（{factionConfig.nameZh}）
             </div>
           </div>
           <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
@@ -130,7 +134,12 @@ export const WinrateSection: React.FC<WinrateSectionProps> = ({ data }) => {
 
         <div className="space-y-2">
           {ranked.map((entry, idx) => {
-            const isTau = entry.faction.toLowerCase().includes("t'au") || entry.faction.toLowerCase().includes('tau');
+            const enLower = entry.faction.toLowerCase();
+            const isActiveFaction =
+              enLower === factionConfig.nameEn.toLowerCase() ||
+              entry.factionZh === factionConfig.nameZh ||
+              (factionConfig.id === 'tau' && (enLower.includes("t'au") || enLower.includes('tau')));
+            const isTau = isActiveFaction;
             const barWidth = toPct(entry.winrate);
             const inHealthy = entry.winrate >= 45 && entry.winrate <= 55;
 

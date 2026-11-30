@@ -15,13 +15,12 @@ import {
 } from 'lucide-react';
 import { calculateReservesStatus } from '../../core/battle-engine.ts';
 import { canUnitDeepStrike, getBattleSizeRules } from '../../core/builder-engine.ts';
-import { getFactionById } from '../../core/faction-registry.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import {
   ALL_OPPONENT_OPTIONS,
   CUSTOM_OPPONENT_VALUE,
   OPPONENT_FACTION_GROUPS,
 } from '../../data/battle-presets.ts';
-import { formatDetachmentDisplay } from '../../data/tau-terminology.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { LiveUnitState } from '../../types/schema.ts';
 
@@ -29,10 +28,11 @@ export const SetupWizardPage: React.FC = () => {
   const { battle, roster, updateBattleWithUndo, completeSetupWizard, setActiveTab } = useAppStore();
   const [showOtherReserves, setShowOtherReserves] = useState(false);
 
-  const faction = useMemo(
-    () => getFactionById(battle?.factionId ?? roster.factionId),
+  const factionConfig = useMemo(
+    () => getFactionConfig(battle?.factionId ?? roster.factionId),
     [battle?.factionId, roster.factionId]
   );
+  const faction = factionConfig.baseline;
 
   const isPresetOpponent = useMemo(() => {
     if (!battle) return true;
@@ -57,6 +57,8 @@ export const SetupWizardPage: React.FC = () => {
   }
 
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
+  const rosterUnitMap = new Map(roster.units.map((ru) => [ru.instanceId, ru]));
+  const enhMap = new Map(factionConfig.enhancements.map((e) => [e.id, e]));
   const sizeRules = getBattleSizeRules(roster.battleSize);
   const reserves = calculateReservesStatus(battle.liveUnits, sizeRules.pointsLimit);
 
@@ -83,25 +85,27 @@ export const SetupWizardPage: React.FC = () => {
     (u) => u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
   );
 
-  // Detect 11th Edition Hidden / Detection Range relevant units
+  // Detect 11th Edition Hidden / Detection Range relevant units generically
   const hiddenRelevantUnits = battle.liveUnits.filter((lu) => {
     const ds = unitMap.get(lu.unitId);
     if (!ds) return false;
     return (
-      lu.unitId === 'tau-stealth' ||
-      lu.unitId === 'tau-pathfinders' ||
-      lu.unitId === 'tau-ghostkeel' ||
-      lu.unitId === 'tau-shadowsun' ||
-      lu.unitId === 'tau-firesight' ||
-      ds.keywords.includes('STEALTH')
+      ds.keywords.includes('STEALTH') ||
+      ds.keywords.includes('LONE OPERATIVE') ||
+      Boolean(ds.preGameTags?.includes('Infiltrators')) ||
+      Boolean(ds.preGameTags?.includes('Scouts'))
     );
   });
-  const hasAdvAcq = battle.selectedDetachmentIds.includes('tau-advanced-acquisition');
+  const hiddenSetupExtraNote = factionConfig.phaseCoach?.getHiddenSetupNoteZh?.(
+    battle.selectedDetachmentIds
+  );
 
   // Extract Pre-Game checklist items (Infiltrators, Scouts, Redeploy enhancements)
   const preGameItems: { id: string; label: string; tag: string }[] = [];
   for (const lu of battle.liveUnits) {
     const ds = unitMap.get(lu.unitId);
+    const ru = rosterUnitMap.get(lu.instanceId);
+    const enh = ru?.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
     if (ds?.preGameTags?.includes('Infiltrators')) {
       preGameItems.push({
         id: `infil-${lu.instanceId}`,
@@ -116,10 +120,10 @@ export const SetupWizardPage: React.FC = () => {
         tag: '斥候',
       });
     }
-    if (lu.enhancementNameZh?.includes('實體圖像投影組件')) {
+    if (enh?.triggersRedeploy) {
       preGameItems.push({
         id: `redeploy-${lu.instanceId}`,
-        label: `${lu.nameZh}（${lu.enhancementNameZh}）：雙方部署後重部署至多 3 支單位`,
+        label: `${lu.nameZh}（${enh.nameZh ?? enh.nameEn}）：雙方部署後執行重部署`,
         tag: '重部署',
       });
     }
@@ -472,9 +476,7 @@ export const SetupWizardPage: React.FC = () => {
             <div className="rounded-xl border border-[var(--status-info-border)] bg-[var(--status-info-bg)] p-3 text-xs leading-relaxed">
               <span className="font-black text-[var(--status-info-text)]">潛行單位提醒：</span>
               {hiddenRelevantUnits.map((u) => u.nameZh).join('、')} 在地形內未開火時保有 15&quot; 偵測距離
-              {hasAdvAcq
-                ? `（已啟用${formatDetachmentDisplay('tau-advanced-acquisition')}：探路者與隱形戰鬥服射擊不破隱！）`
-                : '。'}
+              {hiddenSetupExtraNote ?? '。'}
             </div>
           )}
 

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { BarChart3, ListChecks } from 'lucide-react';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import metaWeeklyRaw from '../../data/meta-weekly.json' with { type: 'json' };
+import { useAppStore } from '../../store/useAppStore.ts';
 import type { MetaWeeklyData } from '../../types/schema.ts';
 import { ReferenceListsSection } from './ReferenceListsSection.tsx';
 import { WinrateSection } from './WinrateSection.tsx';
@@ -8,6 +10,8 @@ import { WinrateSection } from './WinrateSection.tsx';
 const META_DATA = metaWeeklyRaw as unknown as MetaWeeklyData;
 
 export const MetaPage: React.FC = () => {
+  const activeFactionId = useAppStore((s) => s.activeFactionId);
+  const factionConfig = getFactionConfig(activeFactionId);
   const [subTab, setSubTab] = useState<'winrates' | 'lists'>('winrates');
 
   return (
@@ -45,7 +49,7 @@ export const MetaPage: React.FC = () => {
                 : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
             }`}
           >
-            <ListChecks className="w-4 h-4" /> 參考軍表 ({META_DATA.lists.length})
+            <ListChecks className="w-4 h-4" /> {factionConfig.nameZh}參考軍表 ({factionConfig.metaLists.length})
           </button>
         </div>
       </section>

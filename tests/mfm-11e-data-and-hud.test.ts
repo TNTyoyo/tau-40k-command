@@ -310,10 +310,10 @@ test('MFM v1.4 Category 3: Systematic FRAME audit, Shield Drone single-bearer W,
 
   // 4. Glossary INDIRECT FIRE 11e text check
   const indirect = glossary.find((g) => g.id === 'indirect-fire')!;
-  assert.equal(indirect.exactRule.includes('保持靜止'), true);
-  assert.equal(indirect.exactRule.includes('友軍'), true);
-  assert.equal(indirect.exactRule.includes('1–5'), true);
-  assert.equal(indirect.exactRule.includes('不可重擲'), true);
+  assert.equal(indirect.coreRule.includes('保持靜止'), true);
+  assert.equal(indirect.coreRule.includes('友軍'), true);
+  assert.equal(indirect.coreRule.includes('1–5'), true);
+  assert.equal(indirect.coreRule.includes('不可重擲'), true);
 });
 
 test('HUD Category 4: LiveUnitState tracks hasCharged and resets cleanly on turn switch', () => {

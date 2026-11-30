@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   Calculator,
   CheckCircle2,
   CheckSquare,
@@ -33,11 +34,12 @@ import {
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
-import { getFactionById, getFactionShootingWidget } from '../../core/faction-registry.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { SetupWizardPage } from '../SetupWizard/SetupWizardPage.tsx';
+import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 
 function improveSkillDisplay(skill: string): string {
   const m = skill.match(/^(\d)\+$/);
@@ -55,6 +57,7 @@ export const BattleHudPage: React.FC = () => {
     setTouchLocked,
     undoBattleStep,
     advancePhase,
+    switchToMyTurn,
     setPhaseDirect,
     adjustCp,
     castStratagem,
@@ -67,10 +70,10 @@ export const BattleHudPage: React.FC = () => {
     openCalculatorWithWeapon,
     startNewBattleWizard,
     startQuickBattle,
+    showToast,
   } = useAppStore();
 
   const [selectedStratTargetId, setSelectedStratTargetId] = useState('');
-  const [toast, setToast] = useState<string | null>(null);
   const [showFullUnits, setShowFullUnits] = useState(false);
   const [showAllStrats, setShowAllStrats] = useState(false);
   const [showLogs, setShowLogs] = useState(false);
@@ -85,15 +88,15 @@ export const BattleHudPage: React.FC = () => {
     setShowChargeRules(false);
   }, [battle?.round, battle?.activeTurn, battle?.phase]);
 
-  const notify = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(null), 3200);
+  const notify = (msg: string, kind: 'info' | 'success' | 'warn' | 'error' = 'info') => {
+    showToast(msg, kind);
   };
 
-  const faction = useMemo(
-    () => getFactionById(battle?.factionId ?? roster.factionId),
+  const factionConfig = useMemo(
+    () => getFactionConfig(battle?.factionId ?? roster.factionId),
     [battle?.factionId, roster.factionId]
   );
+  const faction = factionConfig.baseline;
 
   if (!battle) {
     return (
@@ -162,7 +165,7 @@ export const BattleHudPage: React.FC = () => {
   for (const lu of activeBoardUnits) {
     const ds = unitMap.get(lu.unitId);
     const ru = rosterUnitMap.get(lu.instanceId);
-    const synth = ds && ru ? resolveUnitLoadout(ds, ru) : null;
+    const synth = ds && ru ? resolveUnitLoadout(ds, ru, battle.factionId) : null;
     if (synth?.defenseBadges.length) {
       for (const b of synth.defenseBadges) {
         activeDefenseReminders.push({ unitName: lu.nameZh, note: b });
@@ -171,12 +174,11 @@ export const BattleHudPage: React.FC = () => {
     if (ds?.keywords.includes('STEALTH')) {
       activeDefenseReminders.push({ unitName: lu.nameZh, note: '匿蹤 [STEALTH]：敵方遠程命中 -1' });
     }
-    if (lu.unitId === 'tau-ghostkeel') {
-      activeDefenseReminders.push({
-        unitName: lu.nameZh,
-        note: '孤狼 12"＋每場 2 次將單發傷害歸零（匿蹤無人機）',
-      });
-    }
+  }
+  if (factionConfig.phaseCoach?.opponentDefenseReminders) {
+    activeDefenseReminders.push(
+      ...factionConfig.phaseCoach.opponentDefenseReminders(activeBoardUnits, unitMap)
+    );
   }
 
   const observerIds = new Set(battle.ftgg.spottedTargets.map((s) => s.observerInstanceId));
@@ -186,10 +188,18 @@ export const BattleHudPage: React.FC = () => {
 
   const guardTouch = (fn: () => void) => {
     if (touchLocked) {
-      notify('已開啟防誤觸鎖定，請先點擊上方解鎖按鈕');
+      notify('已開啟防誤觸鎖定，請先點擊上方解鎖按鈕', 'warn');
       return;
     }
     fn();
+  };
+
+  const handleQuickSwitchToMyTurn = () => {
+    guardTouch(() => {
+      const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
+      switchToMyTurn();
+      notify(`已一鍵切回我方回合（R${nextRound} 指揮階段）`, 'success');
+    });
   };
 
   const toggleStep = (stepKey: string) =>
@@ -210,6 +220,7 @@ export const BattleHudPage: React.FC = () => {
 
   const movedDoneCount = activeBoardUnits.filter((u) => u.hasMoved || u.hasPerformedAction).length;
   const shotDoneCount = activeBoardUnits.filter((u) => u.hasShot).length;
+  const coach = factionConfig.phaseCoach;
 
   const nextPhaseButtonLabel = (() => {
     if (isOpponentTurn) {
@@ -220,11 +231,12 @@ export const BattleHudPage: React.FC = () => {
       return '結束對手回合 → 切換回我方回合';
     }
     if (battle.phase === 'command') return '指揮完成 → 進入移動階段';
-    if (battle.phase === 'movement') return '移動完成 → 進入射擊階段（開啟 FTGG）';
+    if (battle.phase === 'movement')
+      return coach?.movementNextCtaZh ?? '移動完成 → 進入射擊階段';
     if (battle.phase === 'shooting') return '射擊完成 → 進入衝鋒階段';
     if (battle.phase === 'charge') {
       return meleeSpecialists.length === 0
-        ? '鈦帝國通常跳過 → 進入近戰階段'
+        ? coach?.chargeEmptyNextCtaZh ?? '無近戰特化單位（通常跳過）→ 進入近戰階段'
         : '衝鋒完成 → 進入近戰階段';
     }
     return '結束我方回合 → 切換至對手回合';
@@ -271,24 +283,6 @@ export const BattleHudPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed top-16 right-4 z-50 max-w-sm shadow-2xl tac-card tac-card-accent px-3.5 py-2.5 text-xs font-bold text-[var(--accent-gold)] flex items-center justify-between gap-2 backdrop-blur-md"
-        >
-          <span>{toast}</span>
-          <button
-            type="button"
-            onClick={() => setToast(null)}
-            className="opacity-70 hover:opacity-100 cursor-pointer"
-            aria-label="關閉提示"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-
       {/* Top Sticky Round / Turn / Bidirectional CP / 5-Phase Ribbon */}
       <section
         className={`tac-card p-3.5 space-y-3 transition-colors ${
@@ -302,21 +296,24 @@ export const BattleHudPage: React.FC = () => {
             <span className="px-2.5 py-1 rounded-lg bg-[var(--accent-gold)] text-black font-mono-hud font-black text-xs">
               R{battle.round}/5
             </span>
-            <span
-              className={`px-2.5 py-1 rounded-lg border font-black text-xs inline-flex items-center gap-1 ${
-                isOpponentTurn
-                  ? 'border-orange-500 bg-orange-500/20 text-orange-400'
-                  : 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-              }`}
-            >
-              {isOpponentTurn ? (
-                <>
-                  <Shield className="w-3.5 h-3.5" /> 對手回合（防禦反應模式）
-                </>
-              ) : (
-                '▶ 我方回合'
-              )}
-            </span>
+            {isOpponentTurn ? (
+              <button
+                type="button"
+                onClick={handleQuickSwitchToMyTurn}
+                title="點擊一鍵切回我方回合（指揮階段）"
+                className="px-2.5 py-1 rounded-lg border border-orange-500 bg-orange-500/20 hover:bg-orange-500 hover:text-black text-orange-400 font-black text-xs inline-flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <Shield className="w-3.5 h-3.5" />
+                <span>對手回合（防禦模式）</span>
+                <span className="px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-bold">
+                  點此切回我方 →
+                </span>
+              </button>
+            ) : (
+              <span className="px-2.5 py-1 rounded-lg border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-black text-xs inline-flex items-center gap-1">
+                ▶ 我方回合
+              </span>
+            )}
 
             {/* Compact Bidirectional My CP + Opponent CP */}
             <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud">
@@ -426,21 +423,31 @@ export const BattleHudPage: React.FC = () => {
                 專注幫我方扣血、發動反制計謀與確認減傷能力
               </h2>
             </div>
-            {battle.phase === 'command' && (
+            <div className="flex flex-wrap items-center gap-2">
+              {battle.phase === 'command' && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    guardTouch(() => {
+                      adjustCp('mine', 1, '對手指揮階段 +1 核心 CP');
+                      adjustCp('opponent', 1, '對手 +1 CP');
+                      notify('已為雙方各領取 +1 核心 CP', 'success');
+                    })
+                  }
+                  className="touch-btn px-3.5 py-2 rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs cursor-pointer"
+                >
+                  雙方各領 +1 核心 CP
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() =>
-                  guardTouch(() => {
-                    adjustCp('mine', 1, '對手指揮階段 +1 核心 CP');
-                    adjustCp('opponent', 1, '對手 +1 CP');
-                    notify('已為雙方各領取 +1 核心 CP');
-                  })
-                }
-                className="touch-btn px-3.5 py-2 rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs cursor-pointer"
+                onClick={handleQuickSwitchToMyTurn}
+                className="touch-btn px-3.5 py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 hover:brightness-110 transition cursor-pointer"
               >
-                雙方各領 +1 核心 CP
+                <span>一鍵切回我方回合</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
-            )}
+            </div>
           </div>
 
           {/* 1. Defensive & Damage Reduction Reminders */}
@@ -786,7 +793,7 @@ export const BattleHudPage: React.FC = () => {
                   {renderCheckStep(
                     'sht-spot',
                     1,
-                    '在下方 FTGG 精靈選 1 隊觀測單位開標記光',
+                    coach?.shootingChecklistStep1Zh ?? '確認軍團射擊增益並選定優先集火目標',
                     spotStepDone ? (
                       <span className="px-2 py-0.5 rounded-full bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-[11px] font-mono-hud font-black">
                         已標記 {battle.ftgg.spottedTargets.length} 目標 ✓
@@ -797,7 +804,7 @@ export const BattleHudPage: React.FC = () => {
                   {renderCheckStep(
                     'sht-fire',
                     2,
-                    '點選被引導單位開火（自動標記已射擊）',
+                    coach?.shootingChecklistStep2Zh ?? '依序結算各單位遠程射擊並點擊下方膠囊標記已射擊',
                     fireStepDone ? (
                       <span className="px-2 py-0.5 rounded-full bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-[11px] font-mono-hud font-black">
                         已開火 {Math.max(battle.ftgg.guidedUnitIds.length, shotDoneCount)} 隊 ✓
@@ -853,7 +860,8 @@ export const BattleHudPage: React.FC = () => {
                 {meleeSpecialists.length === 0 ? (
                   <div className="space-y-2.5">
                     <div className="tac-inset p-3 text-xs text-[var(--text-muted)] leading-relaxed">
-                      目前場上沒有克魯特或指揮官遠見等近戰特化單位，鈦帝國此階段通常直接跳過；若需衝鋒搶點或坦克衝撞，可直接點擊下方單位標記成功衝鋒。
+                      {coach?.chargeEmptyNoteZh ??
+                        '目前場上沒有近戰特化單位，本階段通常可直接跳過；若需衝鋒搶點或坦克衝撞，可直接點擊下方單位標記成功衝鋒。'}
                     </div>
                     <button
                       type="button"
@@ -1033,13 +1041,12 @@ export const BattleHudPage: React.FC = () => {
         </section>
       )}
 
-      {/* Dual-Layer Faction Shooting Plugin Widget (My Turn Shooting Phase) */}
-      {battle.phase === 'shooting' &&
-        !isOpponentTurn &&
-        (() => {
-          const ShootingPluginWidget = getFactionShootingWidget(battle.factionId);
-          return ShootingPluginWidget ? <ShootingPluginWidget /> : null;
-        })()}
+      {/* Pluggable Faction Army Rule Widget Slot (triggers automatically for registered phase/turn) */}
+      <ArmyRuleWidgetSlot
+        factionId={battle.factionId}
+        phase={battle.phase}
+        activeTurn={battle.activeTurn}
+      />
 
       {/* Secondary Collapsible Drawers (Full Unit Cards / Full Stratagems / Battle Logs) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">

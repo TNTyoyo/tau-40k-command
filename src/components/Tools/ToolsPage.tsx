@@ -8,7 +8,7 @@ import {
   RotateCcw,
   Swords,
 } from 'lucide-react';
-import { getFactionById } from '../../core/faction-registry.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill } from '../../core/glossary-parser.tsx';
 import { calculateQuickAttack11e } from '../../core/math-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -25,7 +25,8 @@ const TARGET_PRESETS = [
 
 export const ToolsPage: React.FC = () => {
   const { roster, calcSeed } = useAppStore();
-  const faction = useMemo(() => getFactionById(roster.factionId), [roster.factionId]);
+  const factionConfig = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
+  const faction = factionConfig.baseline;
   const [subTab, setSubTab] = useState<ToolSubTab>('threshold');
 
   const { rosterWeapons, otherWeapons, allWeapons } = useMemo(() => {
@@ -199,7 +200,7 @@ export const ToolsPage: React.FC = () => {
                 快速攻防門檻速查
               </h2>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                選武器與目標防禦，立刻看命中、致傷與對方豁免要擲幾點（含 11 版掩體與 FTGG）
+                選武器與目標防禦，立刻看命中、致傷與對方豁免要擲幾點（含 11 版掩體與命中增益）
               </p>
             </div>
             {calcSeed && (
@@ -362,8 +363,20 @@ export const ToolsPage: React.FC = () => {
           <div className="grid grid-cols-2 gap-2 text-xs">
             {(
               [
-                [isGuided, () => setIsGuided((v) => !v), 'FTGG 引導', 'BS 改善 1', false],
-                [obsMarkerlight, () => setObsMarkerlight((v) => !v), '標記光', '無視掩體', false],
+                [
+                  isGuided,
+                  () => setIsGuided((v) => !v),
+                  factionConfig.phaseCoach?.calculatorBonusLabelZh ?? '命中增益',
+                  factionConfig.phaseCoach?.calculatorBonusSubZh ?? 'BS 改善 1',
+                  false,
+                ],
+                [
+                  obsMarkerlight,
+                  () => setObsMarkerlight((v) => !v),
+                  factionConfig.id === 'tau' ? '標記光' : '無視掩體效果',
+                  '無視掩體',
+                  false,
+                ],
                 [hasCover, () => setHasCover((v) => !v), '敵方有掩體', '11版 -1 BS', false],
                 [
                   weaponHasHeavy && moved3,

@@ -13,11 +13,15 @@ import {
   Search,
   Share2,
   Shield,
+  Sparkles,
   Upload,
   Zap,
 } from 'lucide-react';
 import { CORE_RULES, evaluateRoster, getActiveDetachments, getAvailableEnhancements } from '../../core/builder-engine.ts';
-import { getFactionById } from '../../core/faction-registry.ts';
+import {
+  formatDetachmentDisplayForFaction,
+  getFactionConfig,
+} from '../../core/faction-registry.ts';
 import { formatRoleZh, RuleText } from '../../core/glossary-parser.tsx';
 import {
   decodeRosterShareCode,
@@ -27,7 +31,7 @@ import {
   importRoszRoster,
   openPrintableUnitCards,
 } from '../../core/rosz-parser.ts';
-import { formatDetachmentDisplay } from '../../data/tau-terminology.ts';
+import { isWargearIssue } from '../../core/wargear-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
@@ -43,13 +47,16 @@ export const BuilderPage: React.FC = () => {
     updateRosterUnit,
     setWarlord,
     toggleUnitDrone,
+    fixIllegalWargear,
     clearRoster,
     startNewBattleWizard,
     startQuickBattle,
     openCalculatorWithWeapon,
+    showToast,
   } = useAppStore();
 
-  const faction = useMemo(() => getFactionById(roster.factionId), [roster.factionId]);
+  const factionConfig = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
+  const faction = factionConfig.baseline;
   const summary = useMemo(() => evaluateRoster(roster, faction), [roster, faction]);
   const activeDetachments = useMemo(() => getActiveDetachments(roster, faction), [roster, faction]);
   const availableEnhancements = useMemo(
@@ -65,11 +72,26 @@ export const BuilderPage: React.FC = () => {
   const [detOpen, setDetOpen] = useState(false);
   const [ioOpen, setIoOpen] = useState(false);
   const [shareInput, setShareInput] = useState('');
-  const [toast, setToast] = useState<string | null>(null);
 
-  const notify = (msg: string) => {
-    setToast(msg);
-    setTimeout(() => setToast(null), 3200);
+  const notify = (msg: string, kind: 'info' | 'success' | 'warn' | 'error' = 'info') => {
+    showToast(msg, kind);
+  };
+
+  const hasWargearErrors = useMemo(
+    () => summary.issues.some((iss) => isWargearIssue(iss)),
+    [summary.issues]
+  );
+
+  const handleFixIllegalWargear = (instanceId?: string) => {
+    const res = fixIllegalWargear(instanceId);
+    if (res.fixedCount > 0) {
+      notify(
+        `已自動移除 ${res.fixedCount} 項違規裝備並重算點數與血量`,
+        'success'
+      );
+    } else {
+      notify('目前沒有可自動移除的違規裝備', 'info');
+    }
   };
 
   const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
@@ -88,6 +110,14 @@ export const BuilderPage: React.FC = () => {
     for (const u of roster.units) map.set(u.unitId, (map.get(u.unitId) ?? 0) + 1);
     return map;
   }, [roster.units]);
+
+  const extraBattlelineIds = useMemo(
+    () =>
+      new Set(
+        factionConfig.phaseCoach?.getBattlelineUnitIds?.(roster.selectedDetachmentIds) ?? []
+      ),
+    [factionConfig, roster.selectedDetachmentIds]
+  );
 
   const filteredCatalog = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -120,10 +150,11 @@ export const BuilderPage: React.FC = () => {
       notify(
         `匯入 ${file.name} 完成：成功匹配 ${matchedCount} 個單位${
           unmatchedNames.length ? `（${unmatchedNames.length} 個未匹配）` : ''
-        }`
+        }`,
+        'success'
       );
     } catch (err) {
-      notify(`匯入失敗：${err instanceof Error ? err.message : '未知格式'}`);
+      notify(`匯入失敗：${err instanceof Error ? err.message : '未知格式'}`, 'error');
     } finally {
       e.target.value = '';
     }
@@ -137,19 +168,11 @@ export const BuilderPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {toast && (
-        <div className="fixed bottom-20 sm:bottom-6 right-4 z-50 tac-card tac-card-accent px-4 py-2.5 text-sm font-bold text-[var(--accent-gold)]">
-          {toast}
-        </div>
-      )}
-
       {/* Mock Sample Data Pipeline Notice */}
       {faction.isMockSample && (
         <div className="rounded-lg border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)] px-3.5 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
           <span>
-            <b>資料狀態 [{faction.dataVersion}]：</b>目前使用標準 Schema 鈦帝國完整範例集（`MOCK_SAMPLE`），執行{' '}
-            <code className="font-mono-hud px-1 py-0.5 rounded bg-black/25">npm run sync:tau</code>{' '}
-            即可自動拉取最新 BSData 11e 資料並保留 `zh-tw-overlay.json` 中文翻譯。
+            <b>資料狀態 [{faction.dataVersion}]：</b>目前使用標準 Schema {factionConfig.nameZh} 範例集（`MOCK_SAMPLE`）。
           </span>
         </div>
       )}
@@ -273,6 +296,15 @@ export const BuilderPage: React.FC = () => {
                 <AlertTriangle className="w-3 h-3 shrink-0" /> {iss.messageZh}
               </span>
             ))}
+            {hasWargearErrors && (
+              <button
+                type="button"
+                onClick={() => handleFixIllegalWargear()}
+                className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-red-600 text-white hover:brightness-110 font-black cursor-pointer transition shadow-sm"
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" /> 一鍵移除違規裝備
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 text-xs">
@@ -310,7 +342,7 @@ export const BuilderPage: React.FC = () => {
                 key={d.id}
                 className="px-2.5 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-bold"
               >
-                {formatDetachmentDisplay(d)} · {d.dpCost} DP
+                {formatDetachmentDisplayForFaction(d, factionConfig.id)} · {d.dpCost} DP
               </span>
             ))}
           </div>
@@ -325,7 +357,7 @@ export const BuilderPage: React.FC = () => {
                 onClick={() => {
                   const code = encodeRosterShareCode(roster);
                   navigator.clipboard?.writeText(code).catch(() => {});
-                  notify('已複製軍表分享碼至剪貼簿！');
+                  notify('已複製軍表分享碼至剪貼簿！', 'success');
                 }}
                 className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer font-semibold"
               >
@@ -335,7 +367,7 @@ export const BuilderPage: React.FC = () => {
                 type="button"
                 onClick={() => {
                   navigator.clipboard?.writeText(exportRosterMarkdown(roster, faction)).catch(() => {});
-                  notify('已複製 Markdown 軍表！');
+                  notify('已複製 Markdown 軍表！', 'success');
                 }}
                 className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
               >
@@ -345,7 +377,7 @@ export const BuilderPage: React.FC = () => {
                 type="button"
                 onClick={() => {
                   navigator.clipboard?.writeText(exportRosterTTS(roster, faction)).catch(() => {});
-                  notify('已複製 TTS (Yellowscribe) 格式！');
+                  notify('已複製 TTS (Yellowscribe) 格式！', 'success');
                 }}
                 className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
               >
@@ -375,7 +407,7 @@ export const BuilderPage: React.FC = () => {
                 type="text"
                 value={shareInput}
                 onChange={(e) => setShareInput(e.target.value)}
-                placeholder="貼上 TAU11E 分享碼還原軍表..."
+                placeholder="貼上軍表分享碼還原軍表..."
                 className="tac-input px-3 py-1.5 text-xs flex-1 font-mono-hud"
               />
               <button
@@ -386,9 +418,9 @@ export const BuilderPage: React.FC = () => {
                     setRoster(decoded);
                     setShareInput('');
                     setIoOpen(false);
-                    notify(`已還原軍表：${decoded.name}`);
+                    notify(`已還原軍表：${decoded.name}`, 'success');
                   } catch (err) {
-                    notify(err instanceof Error ? err.message : '分享碼無效');
+                    notify(err instanceof Error ? err.message : '分享碼無效', 'error');
                   }
                 }}
                 className="px-3.5 py-1.5 rounded-xl bg-[var(--accent-cyan)] text-black text-xs font-black cursor-pointer"
@@ -506,7 +538,8 @@ export const BuilderPage: React.FC = () => {
               className="w-full flex items-center justify-between text-left cursor-pointer"
             >
               <span className="inline-flex items-center gap-2 text-xs font-hud font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
-                <Shield className="w-4 h-4" /> 指揮總部（軍團規則 FTGG · 無人機 · 已選分遣隊與態勢）
+                <Shield className="w-4 h-4" />{' '}
+                {factionConfig.hqSummaryZh ?? '指揮總部（軍團規則 · 已選分遣隊與態勢）'}
               </span>
               {hqOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
@@ -522,7 +555,7 @@ export const BuilderPage: React.FC = () => {
 
                 {faction.droneGlobalNoteZh && (
                   <div className="tac-inset p-2.5">
-                    <div className="font-bold text-[var(--accent-cyan)] mb-0.5">無人機通用規範</div>
+                    <div className="font-bold text-[var(--accent-cyan)] mb-0.5">專屬配件通用規範</div>
                     <RuleText text={faction.droneGlobalNoteZh} />
                   </div>
                 )}
@@ -531,7 +564,7 @@ export const BuilderPage: React.FC = () => {
                   <div key={det.id} className="tac-inset p-2.5 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-[var(--accent-gold)]">
-                        {formatDetachmentDisplay(det)} — {det.ruleNameZh ?? det.ruleName}
+                        {formatDetachmentDisplayForFaction(det, factionConfig.id)} — {det.ruleNameZh ?? det.ruleName}
                       </span>
                       <span className="font-mono-hud text-xs text-[var(--accent-cyan)] shrink-0">
                         {det.dpCost} DP
@@ -587,6 +620,7 @@ export const BuilderPage: React.FC = () => {
               return (
                 <UnitConfigCard
                   key={ru.instanceId}
+                  factionId={factionConfig.id}
                   rosterUnit={ru}
                   datasheet={ds}
                   pricing={summary.unitPricing[ru.instanceId]}
@@ -594,6 +628,7 @@ export const BuilderPage: React.FC = () => {
                   onUpdateUnit={(updater) => updateRosterUnit(ru.instanceId, updater)}
                   onSetWarlord={() => setWarlord(ru.instanceId)}
                   onToggleDrone={(dt, act) => toggleUnitDrone(ru.instanceId, dt, act)}
+                  onFixIllegalWargear={() => handleFixIllegalWargear(ru.instanceId)}
                   onRemove={() => removeUnitFromRoster(ru.instanceId)}
                   onOpenCalculator={(weapon, count, unitNameZh) =>
                     openCalculatorWithWeapon({ weapon, weaponCount: count, unitNameZh })
@@ -609,7 +644,7 @@ export const BuilderPage: React.FC = () => {
           <div className="tac-card p-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
-                鈦帝國單位庫 ({filteredCatalog.length} / {showLegends ? standardUnitCount + legendsUnitCount : standardUnitCount})
+                {factionConfig.nameZh}單位庫 ({filteredCatalog.length} / {showLegends ? standardUnitCount + legendsUnitCount : standardUnitCount})
               </div>
               <label className="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer text-[var(--text-muted)] hover:text-[var(--accent-gold)]">
                 <input
@@ -626,7 +661,7 @@ export const BuilderPage: React.FC = () => {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋中/英文單位或關鍵字 (如 舷砲、鬼船、BATTLESUIT)..."
+                placeholder={factionConfig.searchPlaceholder}
                 className="tac-input w-full pl-8 pr-3 py-1.5 text-sm"
               />
             </div>
@@ -659,9 +694,8 @@ export const BuilderPage: React.FC = () => {
           <div className="space-y-2 max-h-[72vh] overflow-y-auto pr-1">
             {filteredCatalog.map((u) => {
               const count = copyCounts.get(u.id) ?? 0;
-              const hasKrootPack = roster.selectedDetachmentIds.includes('tau-kroot-hunting-pack');
               const isEffectiveBattleline =
-                u.role === 'Battleline' || (hasKrootPack && u.id === 'tau-kroot-carnivores');
+                u.role === 'Battleline' || extraBattlelineIds.has(u.id);
               const limit =
                 u.role === 'Epic Hero'
                   ? 1

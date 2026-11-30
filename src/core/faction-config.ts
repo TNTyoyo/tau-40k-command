@@ -1,0 +1,84 @@
+import type React from 'react';
+import type {
+  ArmyRoster,
+  Detachment,
+  Enhancement,
+  FactionBaselineData,
+  LiveUnitState,
+  PhaseId,
+  ReferenceListEntry,
+  Stratagem,
+  UnitDatasheet,
+  ValidationIssue,
+} from '../types/schema.ts';
+import type { FactionPlugin } from './faction-plugin.ts';
+
+export interface FactionValidatorContext {
+  roster: ArmyRoster;
+  faction: FactionBaselineData;
+  unitMap: Map<string, UnitDatasheet>;
+  selectedDetachments: Detachment[];
+}
+
+export type FactionRosterValidator = (ctx: FactionValidatorContext) => ValidationIssue[];
+
+export interface ArmyRuleWidgetRegistration {
+  id: string;
+  nameZh: string;
+  nameEn: string;
+  phases: PhaseId[];
+  turn: 'mine' | 'opponent' | 'either';
+  component: React.ComponentType;
+}
+
+export interface FactionThemeAccent {
+  primary: string;
+  secondary: string;
+}
+
+export interface FactionPhaseCoachHints {
+  movementNextCtaZh?: string;
+  shootingChecklistStep1Zh?: string;
+  shootingChecklistStep2Zh?: string;
+  chargeEmptyNoteZh?: string;
+  chargeEmptyNextCtaZh?: string;
+  opponentDefenseReminders?: (
+    activeUnits: LiveUnitState[],
+    unitMap: Map<string, UnitDatasheet>
+  ) => { unitName: string; note: string }[];
+  isMeleeSpecialist?: (lu: LiveUnitState, ds?: UnitDatasheet) => boolean;
+  getBattlelineUnitIds?: (selectedDetachmentIds: string[]) => string[];
+  getHiddenSetupNoteZh?: (selectedDetachmentIds: string[]) => string | undefined;
+  formatDetachmentDisplay?: (detachment: Detachment) => string;
+  formatDetachmentIds?: (detachmentIds: string[], detachments: Detachment[]) => string;
+  calculatorBonusLabelZh?: string;
+  calculatorBonusSubZh?: string;
+}
+
+/**
+ * Unified FactionConfig architecture for multi-faction 40K 11th Edition support.
+ * Each faction lives under src/factions/<factionId>/ and exports a single FactionConfig
+ * consumed by Builder, Battle HUD, Scoreboard, Meta, Glossary, and Tools.
+ */
+export interface FactionConfig {
+  id: string;
+  rulesetVersion: string;
+  nameZh: string;
+  nameEn: string;
+  shortLabel: string;
+  themeAccent?: FactionThemeAccent;
+  hqSummaryZh?: string;
+  defaultRoster: ArmyRoster;
+  searchPlaceholder: string;
+  baseline: FactionBaselineData;
+  units: UnitDatasheet[];
+  detachments: Detachment[];
+  enhancements: Enhancement[];
+  stratagems: Stratagem[];
+  metaLists: ReferenceListEntry[];
+  glossaryTips: Record<string, string>;
+  validators: FactionRosterValidator[];
+  plugin: FactionPlugin;
+  armyRuleWidgets: ArmyRuleWidgetRegistration[];
+  phaseCoach?: FactionPhaseCoachHints;
+}
