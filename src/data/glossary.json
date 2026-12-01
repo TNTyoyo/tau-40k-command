@@ -1640,5 +1640,176 @@
     },
     "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
     "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "sm-combat-doctrines",
+    "terms": [
+      "戰術準則",
+      "Combat Doctrines",
+      "Assault Doctrine",
+      "Devastator Doctrine",
+      "Tactical Doctrine"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "11 版星際戰士核心軍團規則（取代 10 版時刻誓言）：我方指揮階段擇一啟動突擊／毀滅／戰術準則，各預設每場限 1 次！",
+    "coreRule": "我方指揮階段開始時，可擇一啟動以下戰術準則至下個我方指揮階段開始（預設每項全場限 1 次，每單位同時僅生效 1 項）：突擊準則 (Assault Doctrine)：突進後可宣告衝鋒；毀滅準則 (Devastator Doctrine)：遠程武器獲 [突擊]；戰術準則 (Tactical Doctrine)：撤退後可射擊與宣告衝鋒。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版 Codex: Space Marines 移除 10 版「時刻誓言 (Oath of Moment)」，全面回歸全軍「戰術準則 (Combat Doctrines)」，短劍特遣隊與三兄弟會分遣隊可增加使用次數。",
+    "factionTips": {
+      "space-marines": "實戰中可在指揮階段於「戰術準則互動面板」一鍵啟動；短劍特遣隊享額外 1 次彈性重用（全場 4 回合準則）。"
+    },
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-transhuman-strategist",
+    "terms": [
+      "超人戰略家",
+      "Transhuman Strategist"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "11 版星際戰士領袖 CP 引擎：只要具備此能力的連長／戰團長／原體擔任戰帥且仍在場，每個戰輪開始額外 +1 CP！",
+    "coreRule": "每個戰輪開始時，若你的戰帥 (WARLORD) 具備「超人戰略家 (Transhuman Strategist)」能力且在戰場上，立即額外獲得 +1 CP。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版新增星際戰士專屬 CP 引擎，鼓勵以連長或戰團長擔任戰帥並保護其存活。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-librarius",
+    "terms": [
+      "智庫靈能",
+      "Librarius"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "11 版星際戰士智庫館長靈能系統：依模型靈能等級 (Level 1–3) 決定每戰輪可施展的靈能異能總等級上限。",
+    "coreRule": "具備 [智庫靈能] 的友軍星際戰士 [靈能者] 擁有 1 級以上靈能等級；每戰輪可施展總等級不超過自身靈能等級之靈能異能。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-adeptus-astartes",
+    "terms": [
+      "阿斯塔特修士",
+      "ADEPTUS ASTARTES",
+      "Space Marines",
+      "星際戰士"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "星際戰士陣營總關鍵字（Adeptus Astartes），所有通用星際戰士與子戰團單位均共用此陣營關鍵字。",
+    "coreRule": "具 [ADEPTUS ASTARTES] 陣營關鍵字的單位適用戰術準則與星際戰士通用分遣隊；若單位另具特定戰團關鍵字，同軍表不可混搭超過一個戰團。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-armour-families",
+    "terms": [
+      "戰術甲",
+      "TACTICUS",
+      "重甲",
+      "GRAVIS",
+      "恐懼甲",
+      "PHOBOS"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "星際戰士三大步兵動力甲家族：戰術甲 (Tacticus · T5 W2)、重甲 (Gravis · T6 W3)、恐懼甲 (Phobos · 隱蔽偵察)，決定領袖附掛、運輸車佔格與專屬分遣隊！",
+    "coreRule": "TACTICUS（標準戰術甲）、GRAVIS（重型裝甲，運輸車常佔 2 格且禁乘脈衝星／犀牛）、PHOBOS（輕裝滲透偵察甲）分別對應 11 版星際戰士各裝甲家族專屬分遣隊、領袖附掛與運輸載具限制。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版基本星際戰士步兵韌性提升至 T5、重甲 Gravis 為 T6，並為三大裝甲各自提供一組雙 1 DP 專屬分遣隊。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-command-roles",
+    "terms": [
+      "連長",
+      "CAPTAIN",
+      "CHAPTER MASTER",
+      "LIEUTENANT",
+      "CHAPLAIN",
+      "LIBRARIAN",
+      "APOTHECARY",
+      "ANCIENT",
+      "JUDICIAR",
+      "TECHMARINE",
+      "PRIMARCH"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "星際戰士指揮階層關鍵字：連長／牧師／智庫／技術軍士為主領袖 (Leader)；副官／藥劑師／旗手／審判官在 11 版為支援角色 (Support)，可與 1 名主領袖共附掛！",
+    "coreRule": "用以判定星際戰士強化限制（如限 CAPTAIN / ANCIENT / APOTHECARY BIOLOGIS）、連隊英雄必搭連長規則以及 11 版「1 領袖＋1 支援角色」雙附掛編組。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-squad-vehicle-keywords",
+    "terms": [
+      "星際戰士單位家族",
+      "BLADEGUARD",
+      "STERNGUARD",
+      "VICTRIX",
+      "COMPANY HEROES",
+      "AGGRESSOR",
+      "ERADICATOR",
+      "SCOUT",
+      "OUTRIDER",
+      "ATV",
+      "SPEEDER",
+      "FIRESTRIKE",
+      "GLADIATOR",
+      "IMPULSOR",
+      "RHINO",
+      "DROP POD",
+      "REPULSOR",
+      "LAND RAIDER"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "星際戰士各精銳小隊與裝甲載具家族關鍵字（如劍衛、肅衛、先驅摩托、高速艇、角鬥士、脈衝星、斥力、蘭德爾襲擊者）。",
+    "coreRule": "標識星際戰士各特色步兵小隊與載具車體家族，用於分遣隊增益（如風暴長槍加速 MOUNTED／SPEEDER）、強化裝備限制與運輸載具規則。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-chapters-kw",
+    "terms": [
+      "星際戰士戰團",
+      "ULTRAMARINES",
+      "IMPERIAL FISTS",
+      "IRON HANDS",
+      "SALAMANDERS",
+      "RAVEN GUARD",
+      "WHITE SCARS"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "聖典初創戰團關鍵字（極限戰士、帝國之拳、鋼鐵之手、火蜥蜴、暗鴉守衛、白色疤痕）：同一軍表僅可選用其中 1 個戰團的專屬英雄，不可混搭！",
+    "coreRule": "依 11 版「星際戰士戰團 (Space Marine Chapters)」規則，若單位具第二陣營關鍵字（即戰團名），同軍表內不得同時包含超過一個戰團之單位。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sm-armour-of-contempt",
+    "terms": [
+      "輕蔑護甲",
+      "Armour of Contempt"
+    ],
+    "category": "faction",
+    "factionId": "space-marines",
+    "plainZh": "星際戰士招牌防禦計謀（1 CP）：對手射擊或近戰指定我方星際戰士時發動，令該敵方攻擊穿甲 (AP) 惡化 1！",
+    "coreRule": "短劍特遣隊與突擊／戰術／毀滅三兄弟會共有之 1 CP 防禦計謀：敵方攻擊指定友軍 [ADEPTUS ASTARTES] 單位時，直到該敵軍完成攻擊前其攻擊穿甲 AP -1。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
   }
 ]

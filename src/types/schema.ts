@@ -429,6 +429,16 @@ export interface WaaaghState {
   turnsRemaining: number;
 }
 
+export type CombatDoctrineId = 'assault' | 'devastator' | 'tactical';
+
+export interface CombatDoctrinesState {
+  activeDoctrine: CombatDoctrineId | null;
+  activatedRound?: number;
+  usedCounts: Record<CombatDoctrineId, number>;
+  gladiusBonusUsed: boolean;
+  history: { round: number; doctrine: CombatDoctrineId }[];
+}
+
 export interface RoundScore {
   round: number;
   myPrimary: number;
@@ -490,6 +500,7 @@ export interface BattlePlayerSlot {
   ftgg: FtggState;
   katah?: MartialKatahState;
   waaagh?: WaaaghState;
+  combatDoctrines?: CombatDoctrinesState;
 }
 
 export interface BattleMissionSetup {
@@ -546,6 +557,7 @@ export interface ActiveBattleState {
   ftgg: FtggState;
   katah?: MartialKatahState;
   waaagh?: WaaaghState;
+  combatDoctrines?: CombatDoctrinesState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

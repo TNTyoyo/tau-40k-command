@@ -1,5 +1,6 @@
 import glossaryRaw from '../data/glossary.json' with { type: 'json' };
 import type { GlossaryEntry } from '../types/schema.ts';
+import { getFactionCatalogEntry } from './faction-catalog.ts';
 import { getFactionGlossaryTip } from './faction-registry.ts';
 
 export const GLOSSARY_ENTRIES: GlossaryEntry[] = (
@@ -12,22 +13,33 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = (
 
 /**
  * Returns the faction-specific tactical tip for a glossary entry (if any),
- * consulting FactionConfig.glossaryTips first and then entry.factionTips[factionId].
+ * consulting FactionConfig.glossaryTips first and then entry.factionTips[factionId]
+ * (falling back to parent faction tips when extending a parent such as 'space-marines').
  * Never leaks T'au tips when viewing another faction.
  */
 export function getGlossaryTipForFaction(
   entry: GlossaryEntry,
   factionId: string
 ): string | undefined {
-  return getFactionGlossaryTip(entry.id, factionId) ?? entry.factionTips?.[factionId];
+  const parentId = getFactionCatalogEntry(factionId)?.extends;
+  return (
+    getFactionGlossaryTip(entry.id, factionId) ??
+    entry.factionTips?.[factionId] ??
+    (parentId ? entry.factionTips?.[parentId] : undefined)
+  );
 }
 
 /**
- * Filters glossary entries to universal 11e terms plus entries belonging to the active faction.
+ * Filters glossary entries to universal 11e terms plus entries belonging to the active faction
+ * (and its parent faction when extending e.g. 'space-marines').
  */
 export function getGlossaryEntriesForFaction(factionId: string): GlossaryEntry[] {
+  const parentId = getFactionCatalogEntry(factionId)?.extends;
   return GLOSSARY_ENTRIES.filter(
-    (entry) => !entry.factionId || entry.factionId === factionId
+    (entry) =>
+      !entry.factionId ||
+      entry.factionId === factionId ||
+      (Boolean(parentId) && entry.factionId === parentId)
   );
 }
 
@@ -133,6 +145,43 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   'DEVASTATING WOUNDS: INFANTRY': '毀滅創傷：步兵',
   'SUSTAINED HITS 2: MONSTER/VEHICLE': '連擊 2：怪獸／載具',
   'LETHAL HITS: NON-MONSTER/VEHICLE': '致命命中：非怪獸／載具',
+  'ADEPTUS ASTARTES': '阿斯塔特修士（星際戰士）',
+  TACTICUS: '戰術甲 (Tacticus)',
+  GRAVIS: '重甲 (Gravis)',
+  PHOBOS: '恐懼甲 (Phobos)',
+  CAPTAIN: '連長',
+  'CHAPTER MASTER': '戰團長',
+  LIEUTENANT: '副官',
+  CHAPLAIN: '牧師',
+  LIBRARIAN: '智庫館長',
+  APOTHECARY: '藥劑師',
+  ANCIENT: '旗手',
+  JUDICIAR: '審判官',
+  TECHMARINE: '技術軍士',
+  PRIMARCH: '基因原體',
+  BLADEGUARD: '劍衛',
+  STERNGUARD: '肅衛',
+  VICTRIX: '勝利者衛隊',
+  'COMPANY HEROES': '連隊英雄',
+  AGGRESSOR: '侵略者',
+  ERADICATOR: '根除者',
+  SCOUT: '偵察兵',
+  OUTRIDER: '先驅摩托',
+  ATV: '全地形戰車',
+  SPEEDER: '高速艇',
+  FIRESTRIKE: '火力打擊砲塔',
+  GLADIATOR: '角鬥士坦克',
+  IMPULSOR: '脈衝星運輸車',
+  RHINO: '犀牛運兵車',
+  'DROP POD': '空降倉',
+  REPULSOR: '斥力坦克',
+  'LAND RAIDER': '蘭德爾襲擊者',
+  ULTRAMARINES: '極限戰士',
+  'IMPERIAL FISTS': '帝國之拳',
+  'IRON HANDS': '鋼鐵之手',
+  SALAMANDERS: '火蜥蜴',
+  'RAVEN GUARD': '暗鴉守衛',
+  'WHITE SCARS': '白色疤痕',
 };
 
 const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
@@ -145,6 +194,7 @@ const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
   ['DEVASTATING WOUNDS: ', '毀滅創傷：'],
   ['ANTI-NON-MONSTER/VEHICLE ', '反非怪獸／載具 '],
   ['ANTI-MONSTER/VEHICLE ', '反怪獸／載具 '],
+  ['ANTI-TYRANIDS ', '反泰倫蟲族 '],
   ['ANTI-PSYKER ', '反靈能 '],
   ['ANTI-VEHICLE ', '反載具 '],
   ['ANTI-INFANTRY ', '反步兵 '],

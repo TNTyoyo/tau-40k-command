@@ -23,6 +23,11 @@ import {
   createInitialWaaaghState,
   tickWaaaghOnTurnSwitch,
 } from '../factions/orks/waaagh-engine.ts';
+import {
+  createInitialCombatDoctrinesState,
+  expireCombatDoctrineOnMyCommandStart,
+  isSpaceMarinesFamily,
+} from '../factions/space-marines/combat-doctrines-engine.ts';
 import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
 import {
   findFactionConfig,
@@ -118,6 +123,9 @@ export function createBattleFromRoster(
         ? createInitialKatahState(liveUnits, faction, goingFirst ? 'R1-mine' : 'R0-init')
         : undefined,
     waaagh: roster.factionId === 'orks' ? createInitialWaaaghState() : undefined,
+    combatDoctrines: isSpaceMarinesFamily(roster.factionId)
+      ? createInitialCombatDoctrinesState()
+      : undefined,
     cpLedger: [],
     logs: [
       {
@@ -311,6 +319,9 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
   if (resolvedState.factionId === 'orks') {
     resolvedState = tickWaaaghOnTurnSwitch(resolvedState);
   }
+  if (isSpaceMarinesFamily(resolvedState.factionId) && nextTurn === 'mine') {
+    resolvedState = expireCombatDoctrineOnMyCommandStart(resolvedState);
+  }
   return resolvedState;
 }
 
@@ -358,6 +369,9 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
   }
   if (nextState.factionId === 'orks') {
     nextState = tickWaaaghOnTurnSwitch(nextState);
+  }
+  if (isSpaceMarinesFamily(nextState.factionId)) {
+    nextState = expireCombatDoctrineOnMyCommandStart(nextState);
   }
   return nextState;
 }
@@ -572,6 +586,9 @@ export function createPlayerSlotFromRoster(
         ? createInitialKatahState(liveUnits, faction, goingFirst ? 'R1-mine' : 'R0-init')
         : undefined,
     waaagh: roster.factionId === 'orks' ? createInitialWaaaghState() : undefined,
+    combatDoctrines: isSpaceMarinesFamily(roster.factionId)
+      ? createInitialCombatDoctrinesState()
+      : undefined,
   };
 }
 
@@ -651,6 +668,7 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     ftgg: slotA.ftgg,
     katah: slotA.katah,
     waaagh: slotA.waaagh,
+    combatDoctrines: slotA.combatDoctrines,
     cpLedger: [],
     logs: [
       {
@@ -704,6 +722,7 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     ftgg: battle.ftgg,
     katah: battle.katah,
     waaagh: battle.waaagh,
+    combatDoctrines: battle.combatDoctrines,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -772,6 +791,7 @@ export function switchBattleViewingPlayer(
     ftgg: nextSlot.ftgg,
     katah: nextSlot.katah,
     waaagh: nextSlot.waaagh,
+    combatDoctrines: nextSlot.combatDoctrines,
   };
 }
 
@@ -845,6 +865,7 @@ export function attachOpponentRosterToBattle(
     slotA.ftgg = battle.ftgg;
     slotA.katah = battle.katah;
     slotA.waaagh = battle.waaagh;
+    slotA.combatDoctrines = battle.combatDoctrines;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -916,6 +937,7 @@ export function applyMatchSyncSnapshot(
     ftgg: mySlot.ftgg,
     katah: mySlot.katah,
     waaagh: mySlot.waaagh,
+    combatDoctrines: mySlot.combatDoctrines,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

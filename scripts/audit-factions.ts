@@ -464,7 +464,7 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const report = runSitewideFactionAudit();
-  console.log('\n=== 40K COMMAND 11E 全站三陣營資料健康度自動化掃描 ===\n');
+  console.log('\n=== 40K對戰助手 11E 全站已上線陣營資料健康度自動化掃描 ===\n');
   console.table(
     report.factions.map((f) => ({
       陣營: `${f.nameZh} (${f.factionId})`,

@@ -241,10 +241,10 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
   defineEntry({
     id: 'space-marines',
     group: 'space-marines',
-    nameZh: '星際戰士（通用）',
+    nameZh: '星際戰士',
     nameEn: 'Space Marines',
-    accentColor: '#60A5FA',
-    status: 'coming_soon',
+    accentColor: '#3B82F6',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M5 10a7 7 0 0 1 14 0v6l-3 4H8l-3-4v-6z' } },
       { tag: 'path', attrs: { d: 'M8 12l2.5 1M16 12l-2.5 1' } },

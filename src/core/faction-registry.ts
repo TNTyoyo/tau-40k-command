@@ -1,8 +1,10 @@
 import type React from 'react';
 import { CUSTODES_FACTION_CONFIG } from '../factions/custodes/config.ts';
 import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
+import { SPACE_MARINES_FACTION_CONFIG } from '../factions/space-marines/config.ts';
 import { TAU_FACTION_CONFIG } from '../factions/tau/config.ts';
 import type {
+  ArmyRuleSection,
   Detachment,
   DroneType,
   Enhancement,
@@ -26,6 +28,7 @@ import type {
   ArmyRuleWidgetRegistration,
   FactionConfig,
   FactionRosterValidator,
+  UnitDatasheetOverride,
 } from './faction-config.ts';
 import {
   createNeutralUnitSynthesis,
@@ -113,18 +116,21 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   tau: TAU_FACTION_CONFIG,
   'adeptus-custodes': CUSTODES_FACTION_CONFIG,
   orks: ORKS_FACTION_CONFIG,
+  'space-marines': SPACE_MARINES_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   tau: TAU_FACTION_CONFIG.baseline,
   'adeptus-custodes': CUSTODES_FACTION_CONFIG.baseline,
   orks: ORKS_FACTION_CONFIG.baseline,
+  'space-marines': SPACE_MARINES_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   tau: TAU_FACTION_CONFIG.plugin,
   'adeptus-custodes': CUSTODES_FACTION_CONFIG.plugin,
   orks: ORKS_FACTION_CONFIG.plugin,
+  'space-marines': SPACE_MARINES_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -132,6 +138,7 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   tau: [...TAU_FACTION_CONFIG.armyRuleWidgets],
   'adeptus-custodes': [...CUSTODES_FACTION_CONFIG.armyRuleWidgets],
   orks: [...ORKS_FACTION_CONFIG.armyRuleWidgets],
+  'space-marines': [...SPACE_MARINES_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(
@@ -150,6 +157,26 @@ function mergeById<T extends { id: string }>(
     resultMap.set(item.id, item);
   }
   return Array.from(resultMap.values());
+}
+
+function applyUnitOverrides(
+  units: UnitDatasheet[],
+  overrides?: UnitDatasheetOverride[]
+): UnitDatasheet[] {
+  if (!overrides?.length) return units;
+  const overrideMap = new Map(overrides.map((ov) => [ov.id, ov]));
+  return units.map((unit) => {
+    const ov = overrideMap.get(unit.id);
+    if (!ov) return unit;
+    return {
+      ...unit,
+      ...ov,
+      stats: ov.stats ? { ...unit.stats, ...ov.stats } : unit.stats,
+      transportRules: ov.transportRules
+        ? { ...unit.transportRules, ...ov.transportRules }
+        : unit.transportRules,
+    };
+  });
 }
 
 function mergeDetachments(
@@ -200,8 +227,9 @@ function mergeDetachments(
 
 /**
  * Resolves a FactionConfig with full `extends` parent inheritance support (e.g. Blood Angels -> Space Marines).
- * Automatically merges parent shared units, detachments, enhancements, stratagems, glossaryTips,
- * armyRuleWidgets, phaseCoach, and validators, while enforcing child `excludedUnitIds` prohibitions.
+ * Automatically merges parent shared units, detachments, enhancements, stratagems, armyRules/chapterRules,
+ * glossaryTips, armyRuleWidgets, phaseCoach, and validators, while applying child `addUnits`, `overrideUnits`,
+ * `addDetachments`, and `excludedUnitIds` / `excludeUnitIds` prohibitions.
  */
 export function resolveFactionConfig(
   factionId: string,
@@ -235,15 +263,20 @@ export function resolveFactionConfig(
   nextVisited.add(raw.id);
   const parent = resolveFactionConfig(parentId, nextVisited);
 
-  const mergedUnits = mergeById<UnitDatasheet>(
-    parent.units,
-    raw.units,
-    raw.excludedUnitIds
+  const combinedExcludedUnitIds = Array.from(
+    new Set([...(raw.excludedUnitIds ?? []), ...(raw.excludeUnitIds ?? [])])
   );
 
+  const childIncrementalUnits = [...raw.units, ...(raw.addUnits ?? [])];
+  const mergedUnits = applyUnitOverrides(
+    mergeById<UnitDatasheet>(parent.units, childIncrementalUnits, combinedExcludedUnitIds),
+    raw.overrideUnits
+  );
+
+  const childIncrementalDetachments = [...raw.detachments, ...(raw.addDetachments ?? [])];
   const mergedDetachments = mergeDetachments(
     parent.detachments,
-    raw.detachments,
+    childIncrementalDetachments,
     raw.excludedDetachmentIds,
     raw.excludedEnhancementIds,
     raw.excludedStratagemIds
@@ -262,10 +295,9 @@ export function resolveFactionConfig(
   const mergedMetaLists =
     raw.metaLists.length > 0 ? raw.metaLists : parent.metaLists;
 
-  const excludedUnitIds = raw.excludedUnitIds ?? [];
-  const excludedUnitSet = new Set(excludedUnitIds);
+  const excludedUnitSet = new Set(combinedExcludedUnitIds);
   const exclusionValidator: FactionRosterValidator[] =
-    excludedUnitIds.length > 0
+    combinedExcludedUnitIds.length > 0
       ? [
           ({ roster }) => {
             const parentUnitMap = new Map(parent.units.map((u) => [u.id, u]));
@@ -298,12 +330,22 @@ export function resolveFactionConfig(
         }
       : undefined;
 
+  const mergedArmyRules = mergeById<ArmyRuleSection>(
+    parent.baseline.armyRules ?? [],
+    [...(raw.baseline.armyRules ?? []), ...(raw.chapterRules ?? [])]
+  );
+
   const mergedBaseline: FactionBaselineData = {
     ...parent.baseline,
     ...raw.baseline,
     factionId: raw.id,
     nameEn: raw.nameEn,
     nameZh: raw.nameZh,
+    armyRuleNameEn: raw.baseline.armyRuleNameEn || parent.baseline.armyRuleNameEn,
+    armyRuleNameZh: raw.baseline.armyRuleNameZh || parent.baseline.armyRuleNameZh,
+    armyRuleTextEn: raw.baseline.armyRuleTextEn || parent.baseline.armyRuleTextEn,
+    armyRuleTextZh: raw.baseline.armyRuleTextZh || parent.baseline.armyRuleTextZh,
+    armyRules: mergedArmyRules.length > 0 ? mergedArmyRules : undefined,
     units: mergedUnits,
     detachments: mergedDetachments,
   };
@@ -312,6 +354,8 @@ export function resolveFactionConfig(
     ...parent,
     ...raw,
     extends: parentId,
+    excludedUnitIds: combinedExcludedUnitIds,
+    excludeUnitIds: combinedExcludedUnitIds,
     baseline: mergedBaseline,
     units: mergedUnits,
     detachments: mergedDetachments,

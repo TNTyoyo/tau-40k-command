@@ -15,7 +15,7 @@ const custodes = custodesConfig.baseline;
 const orksConfig = getFactionConfig('orks');
 const orks = orksConfig.baseline;
 
-test('Site-Wide Audit #1: Zero errors across all 3 factions (T\u0027au 43+19, Custodes 29+7, Orks 55+0)', () => {
+test('Site-Wide Audit #1: Zero errors across all 4 factions (T\u0027au 43+19, Custodes 29+7, Orks 55+0, Space Marines 87+0)', () => {
   const report = runSitewideFactionAudit();
   assert.equal(
     report.totalErrors,
@@ -50,6 +50,14 @@ test('Site-Wide Audit #1: Zero errors across all 3 factions (T\u0027au 43+19, Cu
   assert.equal(orksSum.detachments, 15);
   assert.equal(orksSum.defaultRosterErrors, 0);
   assert.equal(orksSum.starter1000Errors, 0);
+
+  const smSum = byId.get('space-marines')!;
+  assert.equal(smSum.nonLegendsUnits, 87);
+  assert.equal(smSum.legendsUnits, 0);
+  assert.equal(smSum.totalUnits, 87);
+  assert.equal(smSum.detachments, 15);
+  assert.equal(smSum.defaultRosterErrors, 0);
+  assert.equal(smSum.starter1000Errors, 0);
 });
 
 test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync accurately with zero empty tables or ×10/×20 anomalies', () => {

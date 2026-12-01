@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   BarChart3,
   BookOpen,
   ChevronDown,
   Moon,
+  RotateCcw,
   Shield,
   SlidersHorizontal,
   Sparkles,
@@ -27,12 +29,14 @@ import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionConfig } from './core/faction-registry.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
+import { registerSpaceMarinesUiPlugin } from './factions/space-marines/index.ts';
 import { registerTauUiPlugin } from './factions/tau/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
 registerTauUiPlugin();
 registerCustodesUiPlugin();
 registerOrksUiPlugin();
+registerSpaceMarinesUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;
@@ -97,7 +101,26 @@ export function App() {
 
   const [factionPickerOpen, setFactionPickerOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [confirmFactoryResetOpen, setConfirmFactoryResetOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const handleFactoryReset = () => {
+    try {
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const k = window.localStorage.key(i);
+        if (k && (k.includes('tau-tactical-command') || k.includes('40k-command'))) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => window.localStorage.removeItem(k));
+    } catch {
+      // Ignore storage access errors in restricted contexts
+    }
+    setConfirmFactoryResetOpen(false);
+    setMoreMenuOpen(false);
+    window.location.reload();
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -163,6 +186,48 @@ export function App() {
         isOpen={factionPickerOpen}
         onClose={() => setFactionPickerOpen(false)}
       />
+
+      {/* Factory Reset Confirmation Modal */}
+      {confirmFactoryResetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="factory-reset-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-rose-500/50 bg-[var(--bg-surface)] p-5 shadow-2xl space-y-4">
+            <div className="flex items-start gap-3">
+              <span className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" />
+              </span>
+              <div className="space-y-1">
+                <h2 id="factory-reset-title" className="text-base font-black text-[var(--text-main)]">
+                  確定要恢復出廠預設嗎？
+                </h2>
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  此操作將清空瀏覽器本機儲存的自訂軍表、進行中的對戰進度與戰報紀錄，並重新載入最新 11 版預設範本（含星際戰士、鈦帝國、帝皇禁軍、歐克蠻人）與新手精簡模式。
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setConfirmFactoryResetOpen(false)}
+                className="px-4 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] hover:border-[var(--accent-cyan)] cursor-pointer transition"
+              >
+                取消保留
+              </button>
+              <button
+                type="button"
+                onClick={handleFactoryReset}
+                className="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> 確認清空並重載
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Sleek Single-Row Top Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/85 backdrop-blur-xl no-print">
@@ -332,6 +397,27 @@ export function App() {
                         </button>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Factory Reset (Clear localStorage & restore default templates) */}
+                  <div className="pt-1.5 mt-1 border-t border-[var(--border-main)]">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMoreMenuOpen(false);
+                        setConfirmFactoryResetOpen(true);
+                      }}
+                      className="w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
+                    >
+                      <RotateCcw className="w-4 h-4 mt-0.5 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-black">恢復出廠預設（清空本機紀錄）</div>
+                        <div className="text-[11px] text-[var(--text-muted)]">
+                          清除本機快取並載入最新 11E 預設範本
+                        </div>
+                      </div>
+                    </button>
                   </div>
                 </div>
               )}

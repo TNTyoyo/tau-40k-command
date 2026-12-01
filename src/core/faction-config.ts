@@ -1,6 +1,7 @@
 import type React from 'react';
 import type {
   ArmyRoster,
+  ArmyRuleSection,
   Detachment,
   Enhancement,
   FactionBaselineData,
@@ -56,17 +57,32 @@ export interface FactionPhaseCoachHints {
 }
 
 /**
+ * Partial override entry applied onto an inherited parent datasheet by `id`
+ * (e.g. a Space Marine Chapter adding a Chapter keyword or tweaking points/abilities on a shared datasheet).
+ */
+export type UnitDatasheetOverride = Partial<UnitDatasheet> & { id: string };
+
+/**
  * Unified FactionConfig architecture for multi-faction 40K 11th Edition support.
  * Each faction lives under src/factions/<factionId>/ and exports a single FactionConfig
  * consumed by Builder, Battle HUD, Scoreboard, Meta, Glossary, and Tools.
+ *
+ * Sub-factions / Chapters (e.g. Blood Angels, Dark Angels, Black Templars) can declare
+ * `extends: 'space-marines'` and only supply incremental diffs:
+ * `addUnits`, `overrideUnits`, `excludeUnitIds` (or `excludedUnitIds`), `addDetachments`, and `chapterRules`.
  */
 export interface FactionConfig {
   id: string;
-  extends?: string; // Parent faction ID to inherit shared units/detachments/enhancements/stratagems (e.g. 'space-marines')
+  extends?: string; // Parent faction ID to inherit shared units/detachments/enhancements/stratagems/armyRules/widgets
   excludedUnitIds?: string[]; // Parent unit IDs prohibited for this sub-faction (e.g. Black Templars excluding Librarians)
+  excludeUnitIds?: string[]; // Ergonomic alias for excludedUnitIds (merged together by resolveFactionConfig)
   excludedDetachmentIds?: string[];
   excludedEnhancementIds?: string[];
   excludedStratagemIds?: string[];
+  addUnits?: UnitDatasheet[]; // Incremental units appended on top of parent units (merged with `units`)
+  overrideUnits?: UnitDatasheetOverride[]; // Partial overrides merged onto inherited parent units by id
+  addDetachments?: Detachment[]; // Incremental detachments appended on top of parent detachments (merged with `detachments`)
+  chapterRules?: ArmyRuleSection[]; // Sub-faction / Chapter army rules appended to inherited parent baseline.armyRules
   rulesetVersion: string;
   nameZh: string;
   nameEn: string;
