@@ -974,7 +974,9 @@ export const useAppStore = create<AppStoreState>()(
           return {
             ...b,
             liveUnits: b.liveUnits.map((u) =>
-              u.instanceId === instanceId ? { ...u, embarkedInInstanceId: undefined } : u
+              u.instanceId === instanceId || u.attachedToInstanceId === instanceId
+                ? { ...u, embarkedInInstanceId: undefined }
+                : u
             ),
             logs: [
               {

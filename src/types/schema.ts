@@ -112,6 +112,36 @@ export interface UnitStats {
   damagedText?: string;
 }
 
+export interface TransportMultiSlotRule {
+  keyword?: string; // keyword (in keywords or factionKeywords) that takes extra transport slots per model
+  unitId?: string; // explicit unitId (e.g., ork-ghazghkull-thraka) that takes extra slots per model
+  slotsPerModel: number; // e.g., 2 for MEGA ARMOUR / JUMP PACK, 4 for Ghazghkull, 6 for DREADNOUGHT
+  maxUnits?: number; // optional max count of units matching this rule inside one transport (e.g., 1 DREADNOUGHT in Orion)
+  labelZh?: string;
+}
+
+export interface TransportRules {
+  capacity: number; // maximum transport slots
+  capacityByModelCount?: Record<number, number>; // e.g., Tidewall Shieldline 2 models (with Defence Platform) => 22
+  /** OR across groups, AND within each group (matched against keywords + factionKeywords) */
+  allowedKeywords: string[][];
+  /** Any matching keyword (in keywords or factionKeywords) excludes the unit */
+  excludedKeywords?: string[];
+  /** Explicit unitIds excluded even if keywords match (e.g., ork-ghazghkull-thraka in Trukk) */
+  excludedUnitIds?: string[];
+  multiSlotRules?: TransportMultiSlotRule[];
+  summaryZh?: string;
+}
+
+export interface DualLeaderRule {
+  minModels: number; // minimum starting models required to unlock a 2nd regular Leader (e.g. 20)
+  maxRegularLeaders: number; // e.g., 2
+  requiresDistinctUnitIds?: boolean; // e.g., Kroot Carnivores: two Leaders cannot share the same datasheet name
+  requiredKeyword?: string; // e.g., KROOT
+  requiresAtLeastOneKeyword?: string; // e.g., WARBOSS for 20-model Boyz
+  noteZh?: string;
+}
+
 export interface UnitDatasheet {
   id: string;
   nameEn: string;
@@ -128,7 +158,10 @@ export interface UnitDatasheet {
   droneRule?: UnitDroneRule;
   abilities: Ability[];
   leaderTargets?: string[];
+  isSupportLeader?: boolean; // 11e Support character: can co-attach alongside 1 regular Leader
+  dualLeaderRule?: DualLeaderRule; // Bodyguard rule allowing 2 regular Leaders (e.g., 20-model Kroot/Boyz)
   transportCapacity?: number;
+  transportRules?: TransportRules;
   oncePerBattleAbilities?: string[];
   isFortification?: boolean;
   isLegends?: boolean;
@@ -155,6 +188,8 @@ export interface Enhancement {
   textZh?: string;
   triggersRedeploy?: boolean;
   earlyKauyonTurn?: number;
+  grantsUnitDeepStrike?: boolean; // e.g., Tellyporta Boss / Lightning Descent
+  grantsDeepStrikeToUnitIds?: string[]; // e.g., Student of Kauyon -> Kroot Carnivores / Farstalkers
 }
 
 export type PhaseId = 'command' | 'movement' | 'shooting' | 'charge' | 'fight';
@@ -319,6 +354,7 @@ export interface LiveUnitState {
   currentModelWounds: number; // wounds remaining on active damaged model
   totalMaxWounds: number;
   isWarlord: boolean;
+  enhancementId?: string;
   enhancementNameZh?: string;
   attachedToInstanceId?: string; // Leader attached to Bodyguard
   embarkedInInstanceId?: string; // Infantry inside Transport

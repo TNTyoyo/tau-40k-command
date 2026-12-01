@@ -593,7 +593,11 @@
           "nameEn": "Student of Kauyon",
           "points": 20,
           "restrictionEn": "Kroot Shaper only.",
-          "textEn": "Up to 3 Kroot Carnivores or Farstalkers units gain Deep Strike."
+          "textEn": "Up to 3 Kroot Carnivores or Farstalkers units gain Deep Strike.",
+          "grantsDeepStrikeToUnitIds": [
+            "tau-kroot-carnivores",
+            "tau-kroot-farstalkers"
+          ]
         }
       ],
       "stratagems": [
@@ -3676,7 +3680,22 @@
       "oncePerBattleAbilities": [
         "尋標飛彈 #1 (Seeker Missile)",
         "尋標飛彈 #2 (Seeker Missile)"
-      ]
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "T'AU EMPIRE",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "BATTLESUIT",
+          "KROOT",
+          "VESPID"
+        ],
+        "summaryZh": "上限 12 模｜限 T'AU EMPIRE 步兵（排除戰鬥服、克魯特、胡蜂）"
+      }
     },
     {
       "id": "tau-kroot-carnivores",
@@ -3842,7 +3861,14 @@
       ],
       "preGameTags": [
         "Scouts"
-      ]
+      ],
+      "dualLeaderRule": {
+        "minModels": 20,
+        "maxRegularLeaders": 2,
+        "requiresDistinctUnitIds": true,
+        "requiredKeyword": "KROOT",
+        "noteZh": "20 模可附掛 2 名不同名克魯特領袖"
+      }
     },
     {
       "id": "tau-kroot-farstalkers",
@@ -7715,7 +7741,25 @@
       "transportCapacity": 200,
       "oncePerBattleAbilities": [
         "尋標飛彈齊射 (10x Seeker Missile)"
-      ]
+      ],
+      "transportRules": {
+        "capacity": 200,
+        "allowedKeywords": [
+          [
+            "T'AU EMPIRE",
+            "INFANTRY"
+          ],
+          [
+            "T'AU EMPIRE",
+            "BATTLESUIT"
+          ]
+        ],
+        "excludedKeywords": [
+          "RIPTIDE",
+          "TITANIC"
+        ],
+        "summaryZh": "上限 200 模｜T'AU EMPIRE 步兵與輕型戰鬥服"
+      }
     },
     {
       "id": "tau-riptide",
@@ -8480,7 +8524,25 @@
           "textEn": "Enemy units only engaged with Fortifications can still be targeted by ranged attacks (-1 Hit unless Pistol) and skip Battle-shocked Desperate Escape tests when Falling Back (unless moving over enemy models)."
         }
       ],
-      "transportCapacity": 11
+      "transportCapacity": 11,
+      "transportRules": {
+        "capacity": 11,
+        "capacityByModelCount": {
+          "2": 22
+        },
+        "allowedKeywords": [
+          [
+            "T'AU EMPIRE",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "BATTLESUIT",
+          "KROOT",
+          "VESPID"
+        ],
+        "summaryZh": "上限 11 模（含防禦平台 22 模）｜限 T'AU EMPIRE 步兵（排除戰鬥服、克魯特、胡蜂）"
+      }
     },
     {
       "id": "tau-tidewall-gunrig",
@@ -8553,7 +8615,22 @@
           "textEn": "Standard Fortification engagement and Fall Back rules."
         }
       ],
-      "transportCapacity": 11
+      "transportCapacity": 11,
+      "transportRules": {
+        "capacity": 11,
+        "allowedKeywords": [
+          [
+            "T'AU EMPIRE",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "BATTLESUIT",
+          "KROOT",
+          "VESPID"
+        ],
+        "summaryZh": "上限 11 模｜限 T'AU EMPIRE 步兵（排除戰鬥服、克魯特、胡蜂）"
+      }
     },
     {
       "id": "tau-tidewall-droneport",
@@ -8620,7 +8697,22 @@
           "textEn": "Each time this FORTIFICATION is selected to shoot, its Drone Defenders weapon targets and resolves attacks against every eligible enemy unit within range. Grants Tidewall Cover; transports 11 T'AU EMPIRE INFANTRY."
         }
       ],
-      "transportCapacity": 11
+      "transportCapacity": 11,
+      "transportRules": {
+        "capacity": 11,
+        "allowedKeywords": [
+          [
+            "T'AU EMPIRE",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "BATTLESUIT",
+          "KROOT",
+          "VESPID"
+        ],
+        "summaryZh": "上限 11 模｜限 T'AU EMPIRE 步兵（排除戰鬥服、克魯特、胡蜂）"
+      }
     },
     {
       "id": "tau-leg-longstrike",
@@ -10626,7 +10718,34 @@
           "textEn": "At the end of your opponent's Movement phase, embarked units whose models all have Deep Strike can disembark. Transports 48 T'AU EMPIRE INFANTRY + up to 6 BATTLESUITS (excl. Kroot/Vespid)."
         }
       ],
-      "transportCapacity": 48
+      "transportCapacity": 48,
+      "transportRules": {
+        "capacity": 48,
+        "allowedKeywords": [
+          [
+            "T'AU EMPIRE",
+            "INFANTRY"
+          ],
+          [
+            "T'AU EMPIRE",
+            "BATTLESUIT"
+          ]
+        ],
+        "excludedKeywords": [
+          "KROOT",
+          "VESPID",
+          "RIPTIDE",
+          "TITANIC"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "BATTLESUIT",
+            "slotsPerModel": 2,
+            "labelZh": "戰鬥服每模佔 2 格"
+          }
+        ],
+        "summaryZh": "上限 48 格｜T'AU EMPIRE 步兵與輕型戰鬥服（排除克魯特、胡蜂）"
+      }
     },
     {
       "id": "tau-leg-heavy-gun-drones",

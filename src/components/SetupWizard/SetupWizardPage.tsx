@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   Dices,
   Flame,
   Gem,
+  Link2,
   Map as MapIcon,
   Shield,
   Shuffle,
@@ -24,6 +25,20 @@ import {
 } from '../../core/battle-engine.ts';
 import { CORE_RULES, evaluateRoster } from '../../core/builder-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import {
+  applyLeaderAttachmentChange,
+  applyUnitDeploymentStatusChange,
+  applyUnitEmbarkChange,
+  buildInstanceDisplayLabels,
+  evaluateDeepStrikeEligibility,
+  getAttachedUnitGroup,
+  getEligibleBodyguardOptions,
+  getTransportCapacity,
+  getTransportLoadState,
+  getTransportOptionsForUnit,
+  isLeaderDatasheet,
+  isSupportCharacter,
+} from '../../core/formation-engine.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import {
   BATTLEFIELD_LAYOUTS_11E,
@@ -198,6 +213,9 @@ export const SetupWizardPage: React.FC = () => {
   const [liveUnitsA, setLiveUnitsA] = useState<LiveUnitState[]>(() =>
     buildLiveUnitsFromRoster(roster, cfgA.baseline)
   );
+  useEffect(() => {
+    setLiveUnitsA(buildLiveUnitsFromRoster(roster, cfgA.baseline));
+  }, [roster.factionId, roster.id, roster.updatedAt, cfgA.baseline]);
   const [liveUnitsB, setLiveUnitsB] = useState<LiveUnitState[]>(() =>
     opponentRoster && cfgB ? buildLiveUnitsFromRoster(opponentRoster, cfgB.baseline) : []
   );
@@ -307,13 +325,64 @@ export const SetupWizardPage: React.FC = () => {
     );
   };
 
-  const updateFormationUnit = (
+  const handleDeploymentStatusChange = (
     side: 'A' | 'B',
     instanceId: string,
-    patch: Partial<LiveUnitState>
+    nextStatus: 'board' | 'strategic-reserves' | 'deep-strike'
   ) => {
     const setter = side === 'A' ? setLiveUnitsA : setLiveUnitsB;
-    setter((prev) => prev.map((u) => (u.instanceId === instanceId ? { ...u, ...patch } : u)));
+    const fac = side === 'A' ? cfgA.baseline : cfgB?.baseline;
+    const targetRoster = side === 'A' ? roster : opponentRoster;
+    const uMap = new Map((fac?.units ?? []).map((u) => [u.id, u]));
+    let notice: string | undefined;
+    setter((prev) => {
+      const res = applyUnitDeploymentStatusChange(prev, instanceId, nextStatus, uMap, fac, targetRoster);
+      notice = res.noticeZh;
+      return res.units;
+    });
+    if (notice) showToast(notice, 'info');
+  };
+
+  const handleEmbarkChange = (
+    side: 'A' | 'B',
+    instanceId: string,
+    transportInstanceId: string | undefined
+  ) => {
+    const setter = side === 'A' ? setLiveUnitsA : setLiveUnitsB;
+    const fac = side === 'A' ? cfgA.baseline : cfgB?.baseline;
+    const uMap = new Map((fac?.units ?? []).map((u) => [u.id, u]));
+    let notice: string | undefined;
+    setter((prev) => {
+      const res = applyUnitEmbarkChange(prev, instanceId, transportInstanceId, uMap);
+      notice = res.noticeZh;
+      return res.units;
+    });
+    if (notice) showToast(notice, 'info');
+  };
+
+  const handleLeaderAttachmentChange = (
+    side: 'A' | 'B',
+    leaderInstanceId: string,
+    targetBodyguardInstanceId: string | undefined
+  ) => {
+    const setter = side === 'A' ? setLiveUnitsA : setLiveUnitsB;
+    const fac = side === 'A' ? cfgA.baseline : cfgB?.baseline;
+    const targetRoster = side === 'A' ? roster : opponentRoster;
+    const uMap = new Map((fac?.units ?? []).map((u) => [u.id, u]));
+    let notice: string | undefined;
+    setter((prev) => {
+      const res = applyLeaderAttachmentChange(
+        prev,
+        leaderInstanceId,
+        targetBodyguardInstanceId,
+        uMap,
+        fac,
+        targetRoster
+      );
+      notice = res.noticeZh;
+      return res.units;
+    });
+    if (notice) showToast(notice, 'info');
   };
 
   const preBattleA = useMemo(() => collectPreBattleUnits(roster), [roster]);
@@ -367,16 +436,15 @@ export const SetupWizardPage: React.FC = () => {
 
   const activeFormUnits = formationTab === 'A' ? liveUnitsA : liveUnitsB;
   const activeFormFaction = formationTab === 'A' ? cfgA.baseline : cfgB?.baseline;
+  const activeFormRoster = formationTab === 'A' ? roster : opponentRoster;
   const activeFormReserves = formationTab === 'A' ? reservesA : reservesB;
   const activeFormUnitMap = useMemo(
     () => new Map((activeFormFaction?.units ?? []).map((u) => [u.id, u])),
     [activeFormFaction]
   );
-  const activeTransports = activeFormUnits.filter(
-    (u) => (activeFormUnitMap.get(u.unitId)?.transportCapacity ?? 0) > 0
-  );
-  const activeBodyguards = activeFormUnits.filter(
-    (u) => u.role !== 'Character' && u.role !== 'Epic Hero'
+  const activeDisplayLabels = useMemo(
+    () => buildInstanceDisplayLabels(activeFormUnits),
+    [activeFormUnits]
   );
 
   return (
@@ -1027,95 +1095,224 @@ export const SetupWizardPage: React.FC = () => {
             </div>
 
             {/* Unit Formation Rows */}
-            <div className="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
               {activeFormUnits.map((lu) => {
                 const ds = activeFormUnitMap.get(lu.unitId);
-                const isInfantry = ds?.keywords.includes('INFANTRY');
-                const isLeader =
-                  (lu.role === 'Character' || lu.role === 'Epic Hero') &&
-                  (ds?.leaderTargets?.length ?? 0) > 0;
+                const displayName = activeDisplayLabels.get(lu.instanceId) ?? lu.nameZh;
+                const isLeader = isLeaderDatasheet(ds);
+                const isSupport = isSupportCharacter(ds);
+                const isTransport = getTransportCapacity(lu, ds) > 0;
+                const transportLoad = isTransport
+                  ? getTransportLoadState(lu, activeFormUnits, activeFormUnitMap)
+                  : null;
+
+                const attachedLeaders = !lu.attachedToInstanceId
+                  ? getAttachedUnitGroup(lu, activeFormUnits).slice(1)
+                  : [];
+                const attachedBodyguard = lu.attachedToInstanceId
+                  ? activeFormUnits.find((u) => u.instanceId === lu.attachedToInstanceId)
+                  : undefined;
+                const attachedBgLabel = attachedBodyguard
+                  ? activeDisplayLabels.get(attachedBodyguard.instanceId) ?? attachedBodyguard.nameZh
+                  : undefined;
+
+                const eligibleBodyguards = isLeader
+                  ? getEligibleBodyguardOptions(
+                      lu,
+                      activeFormUnits,
+                      activeFormUnitMap,
+                      activeDisplayLabels
+                    )
+                  : [];
+
+                const transportOptions =
+                  !lu.attachedToInstanceId && lu.deploymentStatus === 'board'
+                    ? getTransportOptionsForUnit(
+                        lu,
+                        activeFormUnits,
+                        activeFormUnitMap,
+                        activeDisplayLabels
+                      )
+                    : [];
+
+                const dsCheck = !lu.attachedToInstanceId
+                  ? evaluateDeepStrikeEligibility(
+                      lu,
+                      activeFormUnits,
+                      activeFormUnitMap,
+                      activeFormFaction,
+                      activeFormRoster
+                    )
+                  : { eligible: false };
+
+                const deploymentButtons: Array<
+                  readonly ['board' | 'strategic-reserves' | 'deep-strike', string]
+                > = [
+                  ['board', '場上'],
+                  ['strategic-reserves', '策略預備'],
+                  ...(dsCheck.eligible ? ([['deep-strike', '深打']] as const) : []),
+                ];
+
+                const syncStatusText = (() => {
+                  if (!attachedBodyguard) return '';
+                  if (attachedBodyguard.embarkedInInstanceId) {
+                    const trLabel =
+                      activeDisplayLabels.get(attachedBodyguard.embarkedInInstanceId) ?? '運輸載具';
+                    return `登車：${trLabel}`;
+                  }
+                  if (attachedBodyguard.deploymentStatus === 'deep-strike') return '深打';
+                  if (attachedBodyguard.deploymentStatus === 'strategic-reserves') return '策略預備';
+                  return '場上';
+                })();
 
                 return (
                   <div
                     key={lu.instanceId}
+                    data-formation-unit-id={lu.unitId}
                     className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
-                    <div className="min-w-0">
-                      <span className="font-black text-[var(--text-main)]">{lu.nameZh}</span>
-                      <span className="ml-2 text-[11px] font-mono-hud text-[var(--text-muted)]">
-                        ×{lu.maxModels} · {lu.points} pts
-                      </span>
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-black text-[var(--text-main)]">{displayName}</span>
+                        <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
+                          ×{lu.maxModels} · {lu.points} pts
+                        </span>
+                        {isSupport && (
+                          <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-[10px] font-bold">
+                            支援 Support
+                          </span>
+                        )}
+                        {transportLoad && (
+                          <span
+                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono-hud text-[10px] font-bold ${
+                              transportLoad.usedSlots >= transportLoad.capacity
+                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                                : transportLoad.usedSlots > 0
+                                  ? 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/35'
+                                  : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-main)]'
+                            }`}
+                          >
+                            <Truck className="w-3 h-3" />
+                            已載 {transportLoad.usedSlots} / {transportLoad.capacity} 格
+                          </span>
+                        )}
+                      </div>
+
+                      {transportLoad?.summaryZh && (
+                        <div className="text-[10px] text-[var(--text-muted)]">
+                          {transportLoad.summaryZh}
+                        </div>
+                      )}
+
+                      {attachedLeaders.length > 0 && (
+                        <div className="text-[10px] text-[var(--accent-cyan)] flex flex-wrap items-center gap-1">
+                          <Link2 className="w-3 h-3 shrink-0" />
+                          <span>
+                            附掛領袖：
+                            {attachedLeaders
+                              .map((l) => activeDisplayLabels.get(l.instanceId) ?? l.nameZh)
+                              .join('、')}
+                            （合編共{' '}
+                            {lu.maxModels +
+                              attachedLeaders.reduce((sum, l) => sum + l.maxModels, 0)}{' '}
+                            模）
+                          </span>
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
-                      {/* Deployment Status Buttons */}
-                      {(
-                        [
-                          ['board', '場上'],
-                          ['strategic-reserves', '策略預備'],
-                          ['deep-strike', '深打'],
-                        ] as const
-                      ).map(([st, lbl]) => (
-                        <button
-                          key={st}
-                          type="button"
-                          onClick={() =>
-                            updateFormationUnit(formationTab, lu.instanceId, {
-                              deploymentStatus: st,
-                              ...(st !== 'board' ? { embarkedInInstanceId: undefined } : {}),
-                            })
-                          }
-                          className={`min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
-                            lu.deploymentStatus === st
-                              ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                              : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-                          }`}
-                        >
-                          {lbl}
-                        </button>
-                      ))}
-
-                      {/* Transport Embarkation */}
-                      {isInfantry && activeTransports.length > 0 && lu.deploymentStatus === 'board' && (
-                        <select
-                          value={lu.embarkedInInstanceId ?? ''}
-                          onChange={(e) =>
-                            updateFormationUnit(formationTab, lu.instanceId, {
-                              embarkedInInstanceId: e.target.value || undefined,
-                            })
-                          }
-                          aria-label={`${lu.nameZh} 登車選擇`}
-                          className="tac-input px-2 py-1 text-[11px]"
-                        >
-                          <option value="">徒步部署</option>
-                          {activeTransports.map((tr) => (
-                            <option key={tr.instanceId} value={tr.instanceId}>
-                              <Truck className="inline w-3 h-3" /> 登車：{tr.nameZh}
-                            </option>
+                      {/* Attached Leader follows Bodyguard deployment automatically */}
+                      {attachedBodyguard ? (
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-[11px] font-bold">
+                          <Link2 className="w-3 h-3 shrink-0" />
+                          隨「{attachedBgLabel}」部署（{syncStatusText}）
+                        </span>
+                      ) : (
+                        <>
+                          {/* Deployment Status Buttons (Deep Strike shown ONLY when eligible) */}
+                          {deploymentButtons.map(([st, lbl]) => (
+                            <button
+                              key={st}
+                              type="button"
+                              title={st === 'deep-strike' ? dsCheck.sourceNoteZh : undefined}
+                              onClick={() =>
+                                handleDeploymentStatusChange(formationTab, lu.instanceId, st)
+                              }
+                              className={`min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                                lu.deploymentStatus === st
+                                  ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                                  : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                              }`}
+                            >
+                              {st === 'deep-strike' && dsCheck.sourceNoteZh ? `✨ ${lbl}` : lbl}
+                            </button>
                           ))}
-                        </select>
+
+                          {/* Transport Embarkation: hidden if unit matches zero eligible board transports */}
+                          {transportOptions.length > 0 && lu.deploymentStatus === 'board' && (
+                            <select
+                              value={lu.embarkedInInstanceId ?? ''}
+                              onChange={(e) =>
+                                handleEmbarkChange(
+                                  formationTab,
+                                  lu.instanceId,
+                                  e.target.value || undefined
+                                )
+                              }
+                              aria-label={`${displayName} 登車選擇`}
+                              className="tac-input px-2 py-1 text-[11px]"
+                            >
+                              <option value="">徒步部署</option>
+                              {transportOptions.map((opt) => (
+                                <option
+                                  key={opt.transport.instanceId}
+                                  value={opt.transport.instanceId}
+                                  disabled={!opt.canFit}
+                                >
+                                  {opt.canFit
+                                    ? `登車：${opt.displayName}（已載 ${opt.usedSlots} / ${opt.capacity} 格）`
+                                    : `登車：${opt.displayName} — ${opt.disabledReason}`}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        </>
                       )}
 
-                      {/* Leader Attachment */}
-                      {isLeader && activeBodyguards.length > 0 && (
-                        <select
-                          value={lu.attachedToInstanceId ?? ''}
-                          onChange={(e) =>
-                            updateFormationUnit(formationTab, lu.instanceId, {
-                              attachedToInstanceId: e.target.value || undefined,
-                            })
-                          }
-                          aria-label={`${lu.nameZh} 附掛單位`}
-                          className="tac-input px-2 py-1 text-[11px]"
-                        >
-                          <option value="">獨立行動</option>
-                          {activeBodyguards.map((bg) => (
-                            <option key={bg.instanceId} value={bg.instanceId}>
-                              附掛：{bg.nameZh}
-                            </option>
-                          ))}
-                        </select>
-                      )}
+                      {/* Leader Attachment: strictly filtered by 11e leaderTargets + anti-duplicate */}
+                      {isLeader &&
+                        (eligibleBodyguards.length > 0 ? (
+                          <select
+                            value={lu.attachedToInstanceId ?? ''}
+                            onChange={(e) =>
+                              handleLeaderAttachmentChange(
+                                formationTab,
+                                lu.instanceId,
+                                e.target.value || undefined
+                              )
+                            }
+                            aria-label={`${displayName} 附掛單位`}
+                            className="tac-input px-2 py-1 text-[11px]"
+                          >
+                            <option value="">獨立行動</option>
+                            {eligibleBodyguards.map((opt) => (
+                              <option
+                                key={opt.bodyguard.instanceId}
+                                value={opt.bodyguard.instanceId}
+                                disabled={!opt.canAttach}
+                              >
+                                {opt.canAttach
+                                  ? `附掛：${opt.displayName}`
+                                  : `附掛：${opt.displayName}（${opt.disabledReason}）`}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <span className="px-2 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] text-[11px] text-[var(--text-muted)]">
+                            獨立行動（無可附掛小隊）
+                          </span>
+                        ))}
                     </div>
                   </div>
                 );

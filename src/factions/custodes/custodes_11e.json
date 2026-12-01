@@ -1098,7 +1098,8 @@
           "restrictionEn": "SHIELD-CAPTAIN IN ALLARUS TERMINATOR ARMOUR model only.",
           "restrictionZh": "僅限【阿萊勒斯終結者盾長】模型。",
           "textEn": "This model's unit can make an ingress move (Deep Strike) during your first Movement phase.",
-          "textZh": "裝備者所屬單位可於第 1 回合我方移動階段即進行深打切入部署。"
+          "textZh": "裝備者所屬單位可於第 1 回合我方移動階段即進行深打切入部署。",
+          "grantsUnitDeepStrike": true
         }
       ],
       "stratagems": [
@@ -3631,7 +3632,8 @@
         "Scouts"
       ],
       "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "cust-vigilators",
@@ -3849,7 +3851,18 @@
       ],
       "transportCapacity": 12,
       "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ANATHEMA PSYKANA",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [],
+        "summaryZh": "上限 12 模｜僅限 ANATHEMA PSYKANA（靜默修女）步兵"
+      }
     },
     {
       "id": "cust-aquilon-gauntlets",
@@ -4647,7 +4660,20 @@
         "Deep Strike"
       ],
       "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 8,
+        "allowedKeywords": [
+          [
+            "ADEPTUS CUSTODES",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK"
+        ],
+        "summaryZh": "上限 8 模｜限 ADEPTUS CUSTODES 步兵（排除 JUMP PACK）"
+      }
     },
     {
       "id": "cust-caladius-grav-tank",
@@ -5822,7 +5848,32 @@
       ],
       "transportCapacity": 12,
       "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ADEPTUS CUSTODES",
+            "INFANTRY"
+          ],
+          [
+            "ADEPTUS CUSTODES",
+            "DREADNOUGHT"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "DREADNOUGHT",
+            "slotsPerModel": 6,
+            "maxUnits": 1,
+            "labelZh": "無畏機甲佔 6 格（限 1 台）"
+          }
+        ],
+        "summaryZh": "上限 12 格｜ADEPTUS CUSTODES 步兵，或 1 台無畏機甲（佔 6 格）＋ 6 模步兵"
+      }
     },
     {
       "id": "cust-leg-valerian",
@@ -6198,7 +6249,20 @@
       ],
       "transportCapacity": 6,
       "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 6,
+        "allowedKeywords": [
+          [
+            "ADEPTUS CUSTODES",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK"
+        ],
+        "summaryZh": "上限 6 模｜限 ADEPTUS CUSTODES 步兵（排除 JUMP PACK）"
+      }
     },
     {
       "id": "cust-leg-venerable-contemptor",

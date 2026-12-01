@@ -364,7 +364,8 @@
           "restrictionEn": "MEGA ARMOUR model only",
           "restrictionZh": "限兆甲角色",
           "textEn": "Models in the bearer's non-VEHICLE unit have the Deep Strike ability.",
-          "textZh": "裝備者所屬非載具單位獲得 [深打] (Deep Strike) 能力。"
+          "textZh": "裝備者所屬非載具單位獲得 [深打] (Deep Strike) 能力。",
+          "grantsUnitDeepStrike": true
         }
       ],
       "stratagems": [
@@ -3858,7 +3859,8 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "ork-bigboss",
@@ -3948,7 +3950,8 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "ork-mek",
@@ -4039,7 +4042,8 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "ork-painboss",
@@ -4118,7 +4122,8 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "ork-painboy",
@@ -4208,7 +4213,8 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "ork-runtherd",
@@ -4294,7 +4300,8 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "ork-weirdboy",
@@ -4402,7 +4409,8 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "isSupportLeader": true
     },
     {
       "id": "ork-boyz",
@@ -4673,7 +4681,13 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "dualLeaderRule": {
+        "minModels": 20,
+        "maxRegularLeaders": 2,
+        "requiresAtLeastOneKeyword": "WARBOSS",
+        "noteZh": "20 模小子可附掛 2 名領袖（其中 1 名須為 WARBOSS）或 1 領袖＋1 支援"
+      }
     },
     {
       "id": "ork-beast-snagga-boyz",
@@ -5409,7 +5423,30 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK"
+        ],
+        "excludedUnitIds": [
+          "ork-ghazghkull-thraka"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          }
+        ],
+        "summaryZh": "上限 12 格｜ORKS 步兵（兆甲佔 2 格；排除 JUMP PACK、加茲庫爾）"
+      }
     },
     {
       "id": "ork-breaka-boyz",
@@ -7258,7 +7295,34 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 22,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包每模佔 2 格"
+          },
+          {
+            "unitId": "ork-ghazghkull-thraka",
+            "slotsPerModel": 4,
+            "labelZh": "加茲庫爾佔 4 格"
+          }
+        ],
+        "summaryZh": "上限 22 格｜ORKS 步兵（兆甲／跳躍背包佔 2 格、加茲庫爾佔 4 格）"
+      }
     },
     {
       "id": "ork-gunwagon",
@@ -7513,7 +7577,32 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedUnitIds": [
+          "ork-ghazghkull-thraka"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包每模佔 2 格"
+          }
+        ],
+        "summaryZh": "上限 12 格｜ORKS 步兵（兆甲／跳躍背包佔 2 格；排除加茲庫爾）"
+      }
     },
     {
       "id": "ork-hunta-rig",
@@ -7680,7 +7769,17 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 22,
+        "allowedKeywords": [
+          [
+            "BEAST SNAGGA",
+            "INFANTRY"
+          ]
+        ],
+        "summaryZh": "上限 22 模｜僅限 BEAST SNAGGA（捕獸族）步兵"
+      }
     },
     {
       "id": "ork-kill-rig",
@@ -7866,7 +7965,17 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "BEAST SNAGGA",
+            "INFANTRY"
+          ]
+        ],
+        "summaryZh": "上限 12 模｜僅限 BEAST SNAGGA（捕獸族）步兵"
+      }
     },
     {
       "id": "ork-deff-dread",
@@ -9477,7 +9586,32 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedUnitIds": [
+          "ork-ghazghkull-thraka"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包每模佔 2 格"
+          }
+        ],
+        "summaryZh": "上限 12 格｜ORKS 步兵（兆甲／跳躍背包佔 2 格；排除加茲庫爾）"
+      }
     },
     {
       "id": "ork-morkanaut",
@@ -9649,7 +9783,32 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedUnitIds": [
+          "ork-ghazghkull-thraka"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包每模佔 2 格"
+          }
+        ],
+        "summaryZh": "上限 12 格｜ORKS 步兵（兆甲／跳躍背包佔 2 格；排除加茲庫爾）"
+      }
     },
     {
       "id": "ork-stompa",
@@ -9824,7 +9983,34 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 22,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包每模佔 2 格"
+          },
+          {
+            "unitId": "ork-ghazghkull-thraka",
+            "slotsPerModel": 4,
+            "labelZh": "加茲庫爾佔 4 格"
+          }
+        ],
+        "summaryZh": "上限 22 格｜ORKS 步兵（兆甲／跳躍背包佔 2 格、加茲庫爾佔 4 格）"
+      }
     },
     {
       "id": "ork-gargantuan-squiggoth",
@@ -10002,7 +10188,34 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 22,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包每模佔 2 格"
+          },
+          {
+            "unitId": "ork-ghazghkull-thraka",
+            "slotsPerModel": 4,
+            "labelZh": "加茲庫爾佔 4 格"
+          }
+        ],
+        "summaryZh": "上限 22 格｜ORKS 步兵（兆甲／跳躍背包佔 2 格、加茲庫爾佔 4 格）"
+      }
     },
     {
       "id": "ork-big-ed-bossbunka",
@@ -10111,7 +10324,32 @@
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "updatedAt": "2026-11-30",
+      "transportRules": {
+        "capacity": 11,
+        "allowedKeywords": [
+          [
+            "ORKS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedUnitIds": [
+          "ork-ghazghkull-thraka"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "MEGA ARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "兆甲每模佔 2 格"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包每模佔 2 格"
+          }
+        ],
+        "summaryZh": "上限 11 格｜ORKS 步兵（兆甲／跳躍背包佔 2 格；排除加茲庫爾）"
+      }
     }
   ]
 }

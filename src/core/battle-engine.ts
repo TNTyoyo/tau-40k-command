@@ -516,6 +516,7 @@ export function buildLiveUnitsFromRoster(
       currentModelWounds: woundsPerModel,
       totalMaxWounds: ru.modelCount * woundsPerModel,
       isWarlord: ru.isWarlord,
+      ...(ru.enhancementId ? { enhancementId: ru.enhancementId } : {}),
       enhancementNameZh: enh?.nameZh ?? enh?.nameEn,
       ...(attachments[ru.instanceId] ? { attachedToInstanceId: attachments[ru.instanceId] } : {}),
       deploymentStatus: 'board',
