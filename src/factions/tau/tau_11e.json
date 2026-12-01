@@ -18,7 +18,8 @@
       "ruleName": "Killing Blow",
       "ruleText": "During Battle Rounds 1–3, ranged weapons equipped by T'AU EMPIRE models have [ASSAULT], and Guided units targeting Spotted units gain [LETHAL HITS].",
       "unlockedDispositions": [
-        "Priority Assets"
+        "Priority Assets",
+        "Take and Hold"
       ],
       "enhancements": [
         {
@@ -155,7 +156,8 @@
       "ruleName": "Bonded Heroes",
       "ruleText": "Each time a T'AU EMPIRE BATTLESUIT model makes a ranged attack within 12\", improve Strength by 1; within 8\", also improve AP by 1.",
       "unlockedDispositions": [
-        "Purge the Foe"
+        "Purge the Foe",
+        "Reconnaissance"
       ],
       "enhancements": [
         {
@@ -8441,7 +8443,8 @@
         "invuln": "5+",
         "w": 10,
         "ld": "7+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "Hull（測量模型本體）"
       },
       "keywords": [
         "FORTIFICATION",
@@ -8497,7 +8500,8 @@
         "sv": "3+",
         "w": 14,
         "ld": "7+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "Hull（測量模型本體）"
       },
       "keywords": [
         "FORTIFICATION",
@@ -8569,7 +8573,8 @@
         "sv": "3+",
         "w": 10,
         "ld": "7+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "Hull（測量模型本體）"
       },
       "keywords": [
         "FORTIFICATION",
@@ -11680,7 +11685,8 @@
         "sv": "4+",
         "w": 4,
         "ld": "8+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "Hull（測量模型本體）"
       },
       "keywords": [
         "FORTIFICATION",
@@ -11829,7 +11835,8 @@
         "sv": "4+",
         "w": 4,
         "ld": "8+",
-        "oc": 0
+        "oc": 0,
+        "baseSize": "Hull（測量模型本體）"
       },
       "keywords": [
         "FORTIFICATION",

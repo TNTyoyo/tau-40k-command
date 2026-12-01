@@ -7,6 +7,7 @@ import {
   exportMatchSyncSnapshot,
   switchBattleViewingPlayer,
 } from '../src/core/battle-engine.ts';
+import { isUnitEligibleForEnhancement } from '../src/core/builder-engine.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
 import { decodeRosterShareCode, encodeRosterShareCode } from '../src/core/rosz-parser.ts';
 import {
@@ -186,4 +187,97 @@ test('Part 2 & 3: Symmetric Dual-Player Battle supports Opponent Live Wounds, Si
   assert.equal(snap.schemaVersion, 1);
   assert.equal(snap.players.A.factionId, 'tau');
   assert.equal(snap.players.B.factionId, 'orks');
+});
+
+test('Errata Cleared: Orks 14 enhancements (0 TODOs + exact restrictions), Vital Link Maintain Control, and T\u0027au 3DP dual dispositions & fortification baseSize', () => {
+  // 1. Orks 0 TODOs across all detachments & enhancements + exact restrictions
+  const orks = getFactionConfig('orks').baseline;
+  for (const det of orks.detachments) {
+    assert.equal(/TODO|待勘誤/.test(JSON.stringify(det)), false, `Found residual TODO in ${det.id}`);
+  }
+  const madcap = orks.detachments.find((d) => d.id === 'orks-madcap-meks')!;
+  const runtmaw = madcap.enhancements.find((e) => e.id === 'enh-ork-enhanced-runtmaw')!;
+  const shokka = madcap.enhancements.find((e) => e.id === 'enh-ork-temperamental-shokka')!;
+  assert.deepEqual(runtmaw.eligibleUnitIds, ['ork-big-mek-sag']);
+  assert.deepEqual(shokka.eligibleUnitIds, ['ork-big-mek-sag']);
+
+  const bigMekSag = orks.units.find((u) => u.id === 'ork-big-mek-sag')!;
+  const bigMekPlain = orks.units.find((u) => u.id === 'ork-big-mek')!;
+  assert.equal(isUnitEligibleForEnhancement(bigMekSag, runtmaw), true);
+  assert.equal(isUnitEligibleForEnhancement(bigMekPlain, runtmaw), false);
+  assert.equal(isUnitEligibleForEnhancement(bigMekSag, shokka), true);
+  assert.equal(isUnitEligibleForEnhancement(bigMekPlain, shokka), false);
+
+  const brute = orks.detachments.find((d) => d.id === 'orks-brute-bosses')!;
+  const surly = brute.enhancements.find((e) => e.id === 'enh-ork-surly-squiggoth')!;
+  assert.ok(surly.restrictionEn?.includes('INFANTRY WARBOSS'));
+  assert.deepEqual(surly.eligibleUnitIds, ['ork-warboss', 'ork-warboss-mega-armour', 'ork-beastboss']);
+  assert.equal(isUnitEligibleForEnhancement(orks.units.find((u) => u.id === 'ork-warboss'), surly), true);
+  assert.equal(isUnitEligibleForEnhancement(orks.units.find((u) => u.id === 'ork-beastboss-squigosaur'), surly), false);
+  assert.equal(isUnitEligibleForEnhancement(orks.units.find((u) => u.id === 'ork-deffkilla-wartrike'), surly), false);
+
+  const wurr = orks.detachments.find((d) => d.id === 'orks-wurrband')!;
+  const daKrunch = wurr.enhancements.find((e) => e.id === 'enh-ork-da-krunch')!;
+  assert.equal(isUnitEligibleForEnhancement(orks.units.find((u) => u.id === 'ork-weirdboy'), daKrunch), true);
+  assert.equal(isUnitEligibleForEnhancement(orks.units.find((u) => u.id === 'ork-warboss'), daKrunch), false);
+
+  const custodes = getFactionConfig('adeptus-custodes').baseline;
+  const nmv = custodes.detachments.find((d) => d.id === 'cust-null-maiden-vigil')!;
+  const huntressEye = nmv.enhancements.find((e) => e.nameEn === "Huntress' Eye")!;
+  assert.equal(
+    isUnitEligibleForEnhancement(custodes.units.find((u) => u.id === 'cust-knight-centura'), huntressEye),
+    true
+  );
+  assert.equal(
+    isUnitEligibleForEnhancement(custodes.units.find((u) => u.id === 'cust-shield-captain'), huntressEye),
+    false
+  );
+
+  // 2. Vital Link has Maintain Control action
+  const vitalLink = getPrimaryMissionForPairing('priority-assets', 'purge-the-foe');
+  assert.equal(vitalLink.id, 'vital-link');
+  assert.ok(vitalLink.actionZh?.includes('Maintain Control'));
+  assert.ok(vitalLink.actionZh?.includes('維持控制'));
+
+  // 3. T'au 3DP detachments unlock 2 dispositions each, and fortifications have Hull baseSize
+  const tau = getFactionConfig('tau').baseline;
+  const montkaDisps = getUnlockedDispositionsForRoster(
+    {
+      id: 't-m',
+      name: 'Montka',
+      factionId: 'tau',
+      battleSize: 'strike-force',
+      selectedDetachmentIds: ['tau-montka'],
+      units: [],
+      updatedAt: '',
+    },
+    tau
+  );
+  assert.deepEqual(montkaDisps, ['priority-assets', 'take-and-hold']);
+
+  const retDisps = getUnlockedDispositionsForRoster(
+    {
+      id: 't-r',
+      name: 'Retaliation',
+      factionId: 'tau',
+      battleSize: 'strike-force',
+      selectedDetachmentIds: ['tau-retaliation-cadre'],
+      units: [],
+      updatedAt: '',
+    },
+    tau
+  );
+  assert.deepEqual(retDisps, ['purge-the-foe', 'reconnaissance']);
+
+  for (const fortName of [
+    'Tidewall Shieldline',
+    'Tidewall Gunrig',
+    'Tidewall Droneport',
+    'Drone Sentry Turret',
+    'Remote Sensor Tower',
+  ]) {
+    const fort = tau.units.find((u) => u.nameEn === fortName);
+    assert.ok(fort, `Missing T'au fortification ${fortName}`);
+    assert.equal(fort.stats.baseSize, 'Hull（測量模型本體）');
+  }
 });

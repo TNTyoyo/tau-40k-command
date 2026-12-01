@@ -965,13 +965,13 @@
           "points": 10,
           "isUpgrade": true,
           "maxCopies": 3,
-          "eligibleKeywords": [
-            "BIG MEK"
+          "eligibleUnitIds": [
+            "ork-big-mek-sag"
           ],
-          "restrictionEn": "[UPGRADE] BIG MEK only",
-          "restrictionZh": "[單位升級] 限大技霸",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 10 pts [UPGRADE] for BIG MEK; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 10 pts [單位升級]（限大技霸）；確切規則條文待人工複核。"
+          "restrictionEn": "[UPGRADE] BIG MEK WITH SHOKK ATTACK GUN model only.",
+          "restrictionZh": "[單位升級] 限裝備震盪攻擊砲的大技霸",
+          "textEn": "When this unit has shot, select one enemy unit hit by those attacks. That unit is infested with Snotlings until the start of your next turn. While an enemy unit is infested with Snotlings, that unit has -1 to leadership rolls.",
+          "textZh": "此單位射擊完畢後，選擇 1 個被該次攻擊命中的敵方單位，直到你的下一個回合開始前，該單位陷入「史諾特靈寄生」狀態（領導力檢定 -1）。"
         },
         {
           "id": "enh-ork-temperamental-shokka",
@@ -981,13 +981,13 @@
           "points": 20,
           "isUpgrade": true,
           "maxCopies": 3,
-          "eligibleKeywords": [
-            "BIG MEK"
+          "eligibleUnitIds": [
+            "ork-big-mek-sag"
           ],
-          "restrictionEn": "[UPGRADE] BIG MEK only",
-          "restrictionZh": "[單位升級] 限大技霸",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 20 pts [UPGRADE] for BIG MEK; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 20 pts [單位升級]（限大技霸）；確切規則條文待人工複核。"
+          "restrictionEn": "[UPGRADE] BIG MEK WITH SHOKK ATTACK GUN model only.",
+          "restrictionZh": "[單位升級] 限裝備震盪攻擊砲的大技霸",
+          "textEn": "In your Shooting phase, when this unit is selected to shoot, you can roll one D6: On a 1, this model's Shokk Attack Gun weapon has [TORRENT], and when this unit has shot, this model is destroyed. On a 2-5, this model's Shokk Attack Gun weapon has +1 A. On a 6, this model's Shokk Attack Gun weapon has [SUSTAINED HITS 2].",
+          "textZh": "我方射擊階段此單位被選為射擊時，可擲 1D6：擲出 1 時，震盪攻擊砲獲得 [噴射 TORRENT]，但射擊結束後此模型陣亡；擲出 2–5 時，震盪攻擊砲 +1 A；擲出 6 時，震盪攻擊砲獲得 [連擊命中 2]。"
         },
         {
           "id": "enh-ork-mekwaaagh-mastermind",
@@ -995,10 +995,13 @@
           "nameEn": "Mekwaaagh! Mastermind",
           "nameZh": "技霸狂潮主腦",
           "points": 30,
-          "restrictionEn": "BIG MEK model only",
+          "eligibleKeywords": [
+            "BIG MEK"
+          ],
+          "restrictionEn": "BIG MEK model only.",
           "restrictionZh": "限大技霸角色",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 30 pts for BIG MEK; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 30 pts（限大技霸角色）；確切規則條文待人工複核。"
+          "textEn": "This unit is riled up.",
+          "textZh": "此單位常駐處於「激昂（riled up）」狀態。"
         }
       ],
       "stratagems": [
@@ -1145,10 +1148,10 @@
           "eligibleKeywords": [
             "WAGON"
           ],
-          "restrictionEn": "[UPGRADE] WAGON unit only",
+          "restrictionEn": "[UPGRADE] WAGON unit only.",
           "restrictionZh": "[單位升級] 限戰車單位",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 10 pts [UPGRADE] for WAGON; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 10 pts [單位升級]（限戰車）；確切規則條文待人工複核。"
+          "textEn": "While a WARBOSS model is embarked within this unit, this unit has that WARBOSS model's Intimidating Motivation/Keep Huntin' ability.",
+          "textZh": "當有 WARBOSS 模型搭乘於此載具時，此載具同時獲得該戰爭老大的 Intimidating Motivation／Keep Huntin' 能力。"
         },
         {
           "id": "enh-ork-targetin-gizmos",
@@ -1161,10 +1164,10 @@
           "eligibleKeywords": [
             "WAGON"
           ],
-          "restrictionEn": "[UPGRADE] WAGON unit only",
+          "restrictionEn": "[UPGRADE] WAGON unit only.",
           "restrictionZh": "[單位升級] 限戰車單位",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 25 pts [UPGRADE] for WAGON; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 25 pts [單位升級]（限戰車）；確切規則條文待人工複核。"
+          "textEn": "While a BIG MEK model is embarked within this unit: This unit's ranged attacks have [IGNORES COVER]. If this unit is riled up, this unit's ranged attacks have [SUSTAINED HITS 1].",
+          "textZh": "當有 BIG MEK 模型搭乘於此載具時，此載具遠程攻擊獲得 [無視掩體]；若此載具處於激昂狀態，遠程攻擊再獲得 [連擊命中 1]。"
         }
       ],
       "stratagems": [
@@ -1461,10 +1464,13 @@
           "nameEn": "Proper Killy",
           "nameZh": "夠殺夠狠",
           "points": 15,
-          "restrictionEn": "WARBOSS model only",
+          "eligibleKeywords": [
+            "WARBOSS"
+          ],
+          "restrictionEn": "WARBOSS model only.",
           "restrictionZh": "限戰爭老大角色",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 15 pts for WARBOSS; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 15 pts（限戰爭老大）；確切規則條文待人工複核。"
+          "textEn": "This model can re-roll hit rolls of 1.",
+          "textZh": "此模型攻擊時可重擲命中擲骰的 1。"
         },
         {
           "id": "enh-ork-blitzboss",
@@ -1472,10 +1478,13 @@
           "nameEn": "Blitzboss",
           "nameZh": "閃擊老大",
           "points": 20,
-          "restrictionEn": "WARBOSS model only",
+          "eligibleKeywords": [
+            "WARBOSS"
+          ],
+          "restrictionEn": "WARBOSS model only.",
           "restrictionZh": "限戰爭老大角色",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 20 pts for WARBOSS; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 20 pts（限戰爭老大）；確切規則條文待人工複核。"
+          "textEn": "A TRANSPORT unit (excluding WALKER units) this unit is embarked within has: +2\" M, 5+ InSv.",
+          "textZh": "此單位搭乘的運輸載具（不含步行者 WALKER）獲得 +2\" M 與 5+ 無敵豁免 (InSv)。"
         },
         {
           "id": "enh-ork-gobshot-thunderbuss",
@@ -1483,10 +1492,13 @@
           "nameEn": "Da Gobshot Thunderbuss",
           "nameZh": "轟雷噴子",
           "points": 20,
-          "restrictionEn": "WARBOSS model only",
+          "eligibleKeywords": [
+            "WARBOSS"
+          ],
+          "restrictionEn": "WARBOSS model only.",
           "restrictionZh": "限戰爭老大角色",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 20 pts for WARBOSS; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 20 pts（限戰爭老大）；確切規則條文待人工複核。"
+          "textEn": "This model has the following weapon: Da Gobshot Thunderbuss [LETHAL HITS: non-MONSTER/VEHICLE] [RAPID FIRE 6] | RANGE 24\" | A 6 | BS 4+ | S 7 | AP -2 | D 2",
+          "textZh": "裝備額外遠程武器「轟雷噴子」（射程 24\"｜A 6｜BS 4+｜S 7｜AP -2｜D 2｜[致命命中：非巨獸/載具]、[速射 6]）。"
         },
         {
           "id": "enh-ork-surly-squiggoth",
@@ -1494,10 +1506,15 @@
           "nameEn": "Surly as a Squiggoth",
           "nameZh": "暴躁如史奎格巨獸",
           "points": 25,
-          "restrictionEn": "WARBOSS model only",
-          "restrictionZh": "限戰爭老大角色",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 25 pts for WARBOSS; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 25 pts（限戰爭老大）；確切規則條文待人工複核。"
+          "eligibleUnitIds": [
+            "ork-warboss",
+            "ork-warboss-mega-armour",
+            "ork-beastboss"
+          ],
+          "restrictionEn": "INFANTRY WARBOSS model only.",
+          "restrictionZh": "限步兵戰爭老大角色",
+          "textEn": "(Once per battle, per army) At the end of a phase in which this model is destroyed, roll one D6: On a 2+, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining.",
+          "textZh": "（每場對戰全軍限一次）此模型陣亡的階段結束時擲 1D6：2+ 則在盡可能接近陣亡位置、未交戰處以剩餘 3 血復活部署。"
         },
         {
           "id": "enh-ork-brutal-kunnin",
@@ -1505,10 +1522,13 @@
           "nameEn": "Brutal But Kunnin'",
           "nameZh": "殘暴又狡猾",
           "points": 30,
-          "restrictionEn": "WARBOSS model only",
+          "eligibleKeywords": [
+            "WARBOSS"
+          ],
+          "restrictionEn": "WARBOSS model only.",
           "restrictionZh": "限戰爭老大角色",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 30 pts for WARBOSS; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 30 pts（限戰爭老大）；確切規則條文待人工複核。"
+          "textEn": "This model's melee attacks have +1 D.",
+          "textZh": "此模型的近戰攻擊 +1 D。"
         },
         {
           "id": "enh-ork-morgogs-cap",
@@ -1516,10 +1536,13 @@
           "nameEn": "Morgog's Finkin' Cap",
           "nameZh": "莫高格思考帽",
           "points": 50,
-          "restrictionEn": "WARBOSS model only",
+          "eligibleKeywords": [
+            "WARBOSS"
+          ],
+          "restrictionEn": "WARBOSS model only.",
           "restrictionZh": "限戰爭老大角色",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 50 pts for WARBOSS; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 50 pts（限戰爭老大）；確切規則條文待人工複核。"
+          "textEn": "(Once per battle, per army) At the end of your opponent's Movement phase, if this unit is unengaged, this unit can make a normal move of: Up to D6\". If this unit is riled up, you can re-roll that D6.",
+          "textZh": "（每場對戰全軍限一次）對手移動階段結束時，若此單位未交戰，可進行最多 D6\" 的普通移動；若處於激昂狀態可重擲該 D6。"
         }
       ],
       "stratagems": []
@@ -1543,10 +1566,13 @@
           "nameEn": "Da Krunch",
           "nameZh": "巨腳踐踏",
           "points": 10,
-          "restrictionEn": "ORKS PSYKER model only",
+          "eligibleKeywords": [
+            "PSYKER"
+          ],
+          "restrictionEn": "ORKS PSYKER model only.",
           "restrictionZh": "限歐克靈能者",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 10 pts for ORKS PSYKER; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 10 pts（限歐克靈能者）；確切規則條文待人工複核。"
+          "textEn": "This model has the following weapon: Da Krunch [BLAST 3] [HAZARDOUS] [LETHAL HITS] [PSYCHIC] | RANGE 24\" | A 3 | BS 4+ | S 5 | AP -1 | D 1",
+          "textZh": "獲得靈能遠程攻擊「巨腳踐踏」（射程 24\"｜A 3｜BS 4+｜S 5｜AP -1｜D 1｜[爆破 3]、[危險]、[致命命中]、[靈能]）。"
         },
         {
           "id": "enh-ork-eadbanger",
@@ -1554,10 +1580,13 @@
           "nameEn": "'Eadbanger",
           "nameZh": "爆腦靈光",
           "points": 15,
-          "restrictionEn": "ORKS PSYKER model only",
+          "eligibleKeywords": [
+            "PSYKER"
+          ],
+          "restrictionEn": "ORKS PSYKER model only.",
           "restrictionZh": "限歐克靈能者",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 15 pts for ORKS PSYKER; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 15 pts（限歐克靈能者）；確切規則條文待人工複核。"
+          "textEn": "This model has the following weapon: 'Eadbanger [HAZARDOUS] [PRECISION] [PSYCHIC] | RANGE 24\" | A 2 | BS 4+ | S 6 | AP -3 | D 3",
+          "textZh": "獲得靈能遠程攻擊「爆腦靈光」（射程 24\"｜A 2｜BS 4+｜S 6｜AP -3｜D 3｜[危險]、[精準]、[靈能]）。"
         },
         {
           "id": "enh-ork-warphead",
@@ -1565,10 +1594,13 @@
           "nameEn": "Warphead",
           "nameZh": "亞空間腦袋",
           "points": 25,
-          "restrictionEn": "ORKS PSYKER model only",
+          "eligibleKeywords": [
+            "PSYKER"
+          ],
+          "restrictionEn": "ORKS PSYKER model only.",
           "restrictionZh": "限歐克靈能者",
-          "textEn": "[TODO: 待勘誤核對 (11E)] MFM v1.6 verified 25 pts for ORKS PSYKER; exact rules text pending official Codex verification.",
-          "textZh": "【待勘誤核對 11E】MFM v1.6 已確認為 25 pts（限歐克靈能者）；確切規則條文待人工複核。"
+          "textEn": "This model: Has psyker level 2. Has Deadly Demise D6. Can re-roll psychic rolls.",
+          "textZh": "此模型靈能等級為 2（Psyker Level 2）、獲得 致命殞落 D6 (Deadly Demise D6)，且可重擲靈能檢定骰。"
         }
       ],
       "stratagems": []

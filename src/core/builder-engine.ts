@@ -92,9 +92,9 @@ export function isUnitEligibleForEnhancements(ds?: UnitDatasheet): boolean {
 /**
  * Per-Enhancement eligibility (11th Edition):
  * - Epic Heroes can NEVER take any Enhancement (standard or [Upgrade]).
- * - Standard Enhancements require CHARACTER keyword.
+ * - Standard Enhancements require CHARACTER keyword, plus any specified eligibleUnitIds / eligibleKeywords.
  * - [Upgrade] Enhancements (isUpgrade: true) allow explicitly matching non-Character units
- *   by eligibleUnitIds and/or eligibleKeywords (e.g. Ghostkeel, Pathfinders, Stealth, BATTLESUIT).
+ *   by eligibleUnitIds and/or eligibleKeywords (e.g. Ghostkeel, Pathfinders, Stealth, BATTLESUIT, WAGON).
  */
 export function isUnitEligibleForEnhancement(ds?: UnitDatasheet, enh?: Enhancement): boolean {
   if (!ds || !enh) return false;
@@ -102,18 +102,26 @@ export function isUnitEligibleForEnhancement(ds?: UnitDatasheet, enh?: Enhanceme
     ds.role === 'Epic Hero' || ds.keywords.some((k) => k.toUpperCase() === 'EPIC HERO');
   if (isEpicHero) return false;
 
+  const hasExplicitRestriction = Boolean(
+    enh.eligibleUnitIds?.length || enh.eligibleKeywords?.length
+  );
+  const allUpperKws = [...ds.keywords, ...(ds.factionKeywords ?? [])].map((k) => k.toUpperCase());
+  const matchesRestriction =
+    Boolean(enh.eligibleUnitIds?.includes(ds.id)) ||
+    Boolean(enh.eligibleKeywords?.some((req) => allUpperKws.includes(req.toUpperCase())));
+
   if (enh.isUpgrade) {
-    const hasUnitMatch = Boolean(enh.eligibleUnitIds?.includes(ds.id));
-    const upperKws = ds.keywords.map((k) => k.toUpperCase());
-    const hasKwMatch = Boolean(
-      enh.eligibleKeywords?.some((req) => upperKws.includes(req.toUpperCase()))
-    );
-    if (enh.eligibleUnitIds?.length || enh.eligibleKeywords?.length) {
-      return hasUnitMatch || hasKwMatch;
+    if (hasExplicitRestriction) {
+      return matchesRestriction;
     }
+    return isUnitEligibleForEnhancements(ds);
   }
 
-  return isUnitEligibleForEnhancements(ds);
+  if (!isUnitEligibleForEnhancements(ds)) return false;
+  if (hasExplicitRestriction) {
+    return matchesRestriction;
+  }
+  return true;
 }
 
 /**

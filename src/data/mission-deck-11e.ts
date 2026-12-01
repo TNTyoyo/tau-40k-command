@@ -458,8 +458,8 @@ export const PRIMARY_MISSIONS_11E: PrimaryMission11e[] = [
       'R2–R5 指揮階段結束（R5 改回合結束）：控制 1+ 非本陣據點 → 4 VP（含中央據點額外 +4 VP）',
       '對局結束：控制對手本陣據點 → 10 VP',
     ],
-    // TODO: 待勘誤核對 (11E) — 確認 Vital Link 放置中央標記之確切 Action 名稱與條件條文
-    actionZh: '【關鍵節點行動（詳細條文請對照官方任務卡）】於中央據點累積我方行動標記以提高每回合分數。',
+    actionZh:
+      '【維持控制 Maintain Control】每回合限 1 次，於我方射擊階段由 1 個位於中央據點範圍內的單位發起；回合結束時若仍控制該據點即完成，並在該中央據點放置 1 枚永久行動標記（之後只要控制該中央據點，每枚我方標記提供 +1 VP）。',
   },
   {
     id: 'extract-relic',
@@ -610,8 +610,8 @@ export interface BattlefieldLayoutSpec {
 
 /**
  * Schematic 44" × 60" Battlefield Layouts A / B / C for novice setup visualization.
- * // TODO: 待勘誤核對 (11E) — 官方 Warhammer Event Companion 針對 15 組方針配對各自設計了細部地形吋數（共 45 張圖），
- * // 此處提供 3 種標準佈局原型（對稱長邊 / 斜角交戰 / 縱深短邊）供新手直覺擺桌，正式賽事細部尺寸請對照官方 40K App。
+ * 設計註記：官方 Warhammer Event Companion 針對 15 組方針配對各設有細部賽事吋數圖（共 45 張），
+ * 本工具維持輕量新手友善設計，以 3 種標準佈局原型（對稱長邊／對角包抄／縱深短邊）協助直覺擺桌；正式賽事細部座標請對照官方 40K App。
  */
 export const BATTLEFIELD_LAYOUTS_11E: Record<BattleLayoutId, BattlefieldLayoutSpec> = {
   A: {
