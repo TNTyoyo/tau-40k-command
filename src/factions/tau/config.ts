@@ -118,7 +118,7 @@ export const TAU_FACTION_CONFIG: FactionConfig = {
   plugin: TAU_LOGIC_PLUGIN,
   armyRuleWidgets: [],
   phaseCoach: {
-    movementNextCtaZh: '移動完成 → 進入射擊階段（開啟 FTGG）',
+    movementNextCtaZh: '移動完成 → 進入射擊階段（開啟至上善道引導）',
     shootingChecklistStep1Zh: '在下方 FTGG 精靈選 1 隊觀測單位開標記光',
     shootingChecklistStep2Zh: '點選被引導單位開火（自動標記已射擊）',
     chargeEmptyNoteZh:

@@ -373,19 +373,20 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           </select>
         )}
 
-        {(datasheet.role === 'Character' || datasheet.role === 'Epic Hero') && (
-          <button
-            type="button"
-            onClick={onSetWarlord}
-            className={`px-2.5 py-1.5 rounded border font-bold cursor-pointer ${
-              rosterUnit.isWarlord
-                ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                : 'border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-            }`}
-          >
-            ♛ 設為戰帥
-          </button>
-        )}
+        {(datasheet.role === 'Character' || datasheet.role === 'Epic Hero') &&
+          (rosterUnit.isWarlord ? (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)]/70 text-[var(--accent-gold)] text-xs font-bold">
+              ★ 戰帥
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={onSetWarlord}
+              className="px-2.5 py-1.5 rounded border border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-gold)]/60 font-bold cursor-pointer"
+            >
+              ♛ 設為戰帥
+            </button>
+          ))}
 
         {(eligibleEnhancements.length > 0 || Boolean(assignedEnhancement)) && (
           <div className="inline-flex flex-wrap items-center gap-1.5">

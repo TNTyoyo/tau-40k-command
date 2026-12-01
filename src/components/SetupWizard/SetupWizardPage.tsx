@@ -501,8 +501,45 @@ export const SetupWizardPage: React.FC = () => {
       </section>
 
       {/* ==================== STEP 1: ROSTERS & FORCE DISPOSITIONS ==================== */}
-      {step === 1 && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {step === 1 && (() => {
+        const formatFactionRosterTitle = (factionName: string, rosterName: string) =>
+          rosterName.startsWith(factionName) ? rosterName : `${factionName} · ${rosterName}`;
+        const battleSizeMismatch =
+          Boolean(opponentRoster && cfgB && roster.battleSize !== opponentRoster.battleSize);
+        const targetOppSize: '1000' | '2000' = roster.battleSize === 'incursion' ? '1000' : '2000';
+        const canQuickSyncOpp = Boolean(
+          opponentRoster &&
+            cfgB &&
+            (targetOppSize === '1000' ? cfgB.starter1000Roster : cfgB.defaultRoster)
+        );
+        return (
+        <div className="space-y-4">
+          {battleSizeMismatch && opponentRoster && cfgB && (
+            <div
+              role="alert"
+              className="rounded-xl border-2 border-amber-500/70 bg-amber-500/12 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 text-xs"
+            >
+              <div className="flex items-center gap-2 text-amber-300 font-bold">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>
+                  雙方戰鬥規模不一致：我方為{' '}
+                  <b className="font-mono-hud">{summaryA.sizeRules.pointsLimit} 分</b>，對手目前為{' '}
+                  <b className="font-mono-hud">{summaryB?.sizeRules.pointsLimit} 分</b>。建議同步規模後再開始對戰！
+                </span>
+              </div>
+              {canQuickSyncOpp && (
+                <button
+                  type="button"
+                  onClick={() => handleLoadQuickTemplateB(opponentRoster.factionId, targetOppSize)}
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-xs hover:brightness-110 cursor-pointer shrink-0"
+                >
+                  一鍵切換對手為 {targetOppSize === '1000' ? '1,000' : '2,000'} 分範本
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Player A Card */}
           <div className="tac-card p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -511,7 +548,7 @@ export const SetupWizardPage: React.FC = () => {
                   玩家 A（我方）
                 </span>
                 <span className="text-sm font-black text-[var(--text-main)] truncate">
-                  {cfgA.nameZh} · {roster.name}
+                  {formatFactionRosterTitle(cfgA.nameZh, roster.name)}
                 </span>
               </div>
               <span className="text-xs font-mono-hud font-bold text-[var(--accent-emerald)] shrink-0">
@@ -582,7 +619,7 @@ export const SetupWizardPage: React.FC = () => {
                 </span>
                 {opponentRoster && cfgB ? (
                   <span className="text-sm font-black text-[var(--text-main)] truncate">
-                    {cfgB.nameZh} · {opponentRoster.name}
+                    {formatFactionRosterTitle(cfgB.nameZh, opponentRoster.name)}
                   </span>
                 ) : (
                   <span className="text-sm font-bold text-[var(--text-muted)]">
@@ -723,7 +760,9 @@ export const SetupWizardPage: React.FC = () => {
             </div>
           </div>
         </div>
-      )}
+        </div>
+        );
+      })()}
 
       {/* ==================== STEP 2: PRIMARY MISSIONS & LAYOUT A/B/C ==================== */}
       {step === 2 && (
@@ -1095,7 +1134,7 @@ export const SetupWizardPage: React.FC = () => {
             </div>
 
             {/* Unit Formation Rows */}
-            <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
+            <div className="space-y-2">
               {activeFormUnits.map((lu) => {
                 const ds = activeFormUnitMap.get(lu.unitId);
                 const displayName = activeDisplayLabels.get(lu.instanceId) ?? lu.nameZh;
@@ -1515,26 +1554,15 @@ export const SetupWizardPage: React.FC = () => {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[var(--text-muted)] space-y-0.5">
-                <div>
-                  主線任務：<b className="text-[var(--accent-gold)]">{effectiveMissionA.nameZh}</b> vs{' '}
-                  <b className="text-[var(--accent-cyan)]">{effectiveMissionB.nameZh}</b> · Layout {layout}
-                </div>
-                <div>
-                  進攻方：<b>{attacker === 'A' ? labelA : labelB}</b> · 先手：
-                  <b className="text-[var(--accent-gold)]">{firstTurn === 'A' ? labelA : labelB}</b>
-                </div>
+            <div className="text-xs text-[var(--text-muted)] space-y-0.5">
+              <div>
+                主線任務：<b className="text-[var(--accent-gold)]">{effectiveMissionA.nameZh}</b> vs{' '}
+                <b className="text-[var(--accent-cyan)]">{effectiveMissionB.nameZh}</b> · Layout {layout}
               </div>
-
-              <button
-                type="button"
-                onClick={handleLaunchBattle}
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm hover:brightness-110 transition inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
-              >
-                <Swords className="w-4 h-4" />
-                正式進入 Round 1
-              </button>
+              <div>
+                進攻方：<b>{attacker === 'A' ? labelA : labelB}</b> · 先手：
+                <b className="text-[var(--accent-gold)]">{firstTurn === 'A' ? labelA : labelB}</b>
+              </div>
             </div>
           </div>
         </div>
@@ -1569,9 +1597,9 @@ export const SetupWizardPage: React.FC = () => {
           <button
             type="button"
             onClick={handleLaunchBattle}
-            className="min-h-[42px] px-5 py-2 rounded-xl bg-emerald-500 text-black text-xs font-black hover:brightness-110 transition inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[var(--accent-gold)] text-black text-sm font-black hover:brightness-110 transition inline-flex items-center gap-2 cursor-pointer shadow-lg"
           >
-            <CheckCircle2 className="w-4 h-4" />
+            <Swords className="w-4 h-4" />
             正式進入 Round 1
           </button>
         )}

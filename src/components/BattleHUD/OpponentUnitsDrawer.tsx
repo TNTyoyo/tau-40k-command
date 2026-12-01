@@ -105,7 +105,10 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
             </div>
             {oppSlot ? (
               <div className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                {oppSlot.factionNameZh} · {oppSlot.rosterName} · 存活{' '}
+                {oppSlot.rosterName.startsWith(oppSlot.factionNameZh)
+                  ? oppSlot.rosterName
+                  : `${oppSlot.factionNameZh} · ${oppSlot.rosterName}`}{' '}
+                · 存活{' '}
                 <b className="text-[var(--text-main)] font-mono-hud">
                   {survivingCount}/{oppSlot.liveUnits.length}
                 </b>{' '}

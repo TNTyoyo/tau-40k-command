@@ -259,9 +259,9 @@ export const BuilderPage: React.FC = () => {
               type="button"
               onClick={startQuickBattle}
               className="touch-btn px-3 py-2 rounded font-bold text-xs border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 inline-flex items-center gap-1 cursor-pointer"
-              title="跳過開局精靈直接進五階段 HUD"
+              title="跳過開局精靈直接進五階段實戰儀表板"
             >
-              <Zap className="w-4 h-4" /> 快速開打
+              <Zap className="w-4 h-4" /> 跳過精靈直接開打
             </button>
           </div>
         </div>
@@ -473,21 +473,17 @@ export const BuilderPage: React.FC = () => {
         )}
 
         {/* Staged Opponent Roster Pill (if opponent code was imported) */}
-        {opponentRoster && (
-          <div className="rounded-xl border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)] px-3 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[var(--text-main)] font-bold">
-              <Users className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
-              已載入對手軍表：{getFactionConfig(opponentRoster.factionId).nameZh} · {opponentRoster.name}（
-              {opponentRoster.units.length} 隊）
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={startNewBattleWizard}
-                className="px-2.5 py-1 rounded-lg bg-[var(--accent-gold)] text-black font-black text-[11px] cursor-pointer"
-              >
-                帶入開戰精靈 →
-              </button>
+        {opponentRoster && (() => {
+          const oppFactionName = getFactionConfig(opponentRoster.factionId).nameZh;
+          const oppDisplayTitle = opponentRoster.name.startsWith(oppFactionName)
+            ? opponentRoster.name
+            : `${oppFactionName} · ${opponentRoster.name}`;
+          return (
+            <div className="rounded-xl border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)] px-3 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[var(--text-main)] font-bold">
+                <Users className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
+                已載入對手軍表：{oppDisplayTitle}（{opponentRoster.units.length} 隊）
+              </span>
               <button
                 type="button"
                 onClick={() => {
@@ -499,8 +495,8 @@ export const BuilderPage: React.FC = () => {
                 清除
               </button>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* Collapsible Import/Export & Share Code Drawer */}
         {ioOpen && (

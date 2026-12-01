@@ -207,19 +207,20 @@ export const GlossaryPage: React.FC = () => {
                   <div className="leading-relaxed">{factionTip}</div>
                 </div>
               )}
-
-              {!noviceMode && (
-                <ProvenanceBadge
-                  compact
-                  source={entry.sourceLabel ?? '社群整理 11 版文本'}
-                  updatedAt={entry.updatedAt ?? '2026-11-29'}
-                  pendingNote={entry.pendingConfirmation ? '條文細節待官方確認' : undefined}
-                />
-              )}
             </article>
           );
         })}
       </div>
+
+      {/* Unified Single Footer Provenance */}
+      <footer className="tac-card px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+        <ProvenanceBadge
+          compact
+          source="社群整理 11 版文本（對齊官方 40K App 11E）"
+          updatedAt="2026-11-29"
+        />
+        <span>共收錄 {factionEntries.length} 條 11 版核心與陣營詞條</span>
+      </footer>
     </div>
   );
 };

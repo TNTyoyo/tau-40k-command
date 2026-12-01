@@ -101,6 +101,7 @@ export const BattleHudPage: React.FC = () => {
   const [showChargeRules, setShowChargeRules] = useState(false);
   const [scoreboardOpen, setScoreboardOpen] = useState(!noviceMode);
   const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
+  const [expandedCardWeapons, setExpandedCardWeapons] = useState<Record<string, boolean>>({});
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
@@ -315,20 +316,14 @@ export const BattleHudPage: React.FC = () => {
   const toggleStep = (stepKey: string) =>
     setCheckedSteps((prev) => ({ ...prev, [stepKey]: !prev[stepKey] }));
 
-  // Cycle unit movement chip: idle -> moved -> action -> idle
+  // Toggle unit movement chip (Actions are declared in the Shooting phase, not Movement phase)
   const cycleMovementChip = (lu: (typeof activeBoardUnits)[number]) => {
     guardTouch(() => {
-      if (!lu.hasMoved && !lu.hasPerformedAction) {
-        updateLiveUnit(lu.instanceId, { hasMoved: true, hasPerformedAction: false });
-      } else if (lu.hasMoved && !lu.hasPerformedAction) {
-        updateLiveUnit(lu.instanceId, { hasMoved: true, hasPerformedAction: true });
-      } else {
-        updateLiveUnit(lu.instanceId, { hasMoved: false, hasPerformedAction: false });
-      }
+      updateLiveUnit(lu.instanceId, { hasMoved: !lu.hasMoved });
     });
   };
 
-  const movedDoneCount = activeBoardUnits.filter((u) => u.hasMoved || u.hasPerformedAction).length;
+  const movedDoneCount = activeBoardUnits.filter((u) => u.hasMoved).length;
   const shotDoneCount = activeBoardUnits.filter((u) => u.hasShot).length;
   const coach = factionConfig.phaseCoach;
 
@@ -770,16 +765,23 @@ export const BattleHudPage: React.FC = () => {
               {battle.phase === 'command' && (
                 <button
                   type="button"
+                  disabled={Boolean(checkedSteps['opp-cp'])}
                   onClick={() =>
                     guardTouch(() => {
+                      if (checkedSteps['opp-cp']) return;
                       adjustCp('mine', 1, '對手指揮階段 +1 核心 CP');
                       adjustCp('opponent', 1, '對手 +1 CP');
+                      setCheckedSteps((p) => ({ ...p, 'opp-cp': true }));
                       notify('已為雙方各領取 +1 核心 CP', 'success');
                     })
                   }
-                  className="touch-btn px-3.5 py-2 rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs cursor-pointer"
+                  className={`touch-btn px-3.5 py-2 rounded-xl font-black text-xs transition ${
+                    checkedSteps['opp-cp']
+                      ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
+                      : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
+                  }`}
                 >
-                  雙方各領 +1 核心 CP
+                  {checkedSteps['opp-cp'] ? '已領取 ✓' : '雙方各領 +1 核心 CP'}
                 </button>
               )}
               <button
@@ -911,14 +913,6 @@ export const BattleHudPage: React.FC = () => {
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => guardTouch(() => advancePhase())}
-            className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-orange-500 text-black font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
-          >
-            <Play className="w-4 h-4" /> {nextPhaseButtonLabel}
-          </button>
         </section>
       ) : (
         /* ===================================================================
@@ -932,7 +926,9 @@ export const BattleHudPage: React.FC = () => {
                 <h2 className="text-base font-black text-[var(--accent-gold)]">
                   指揮階段待辦清單
                 </h2>
-                <span className="text-xs font-mono-hud text-[var(--text-muted)]">步驟 1 → 2</span>
+                <span className="text-xs font-mono-hud text-[var(--text-muted)]">
+                  {battle.secondaryMode === 'tactical' ? '步驟 1 → 3' : '步驟 1 → 2'}
+                </span>
               </div>
 
               <div className="space-y-2">
@@ -942,17 +938,23 @@ export const BattleHudPage: React.FC = () => {
                   '領取本回合 +1 核心 CP（雙方各得 +1）',
                   <button
                     type="button"
+                    disabled={Boolean(checkedSteps['cmd-cp'])}
                     onClick={() =>
                       guardTouch(() => {
+                        if (checkedSteps['cmd-cp']) return;
                         adjustCp('mine', 1, '我方指揮階段 +1 核心 CP');
                         adjustCp('opponent', 1, '對手 +1 CP');
                         setCheckedSteps((p) => ({ ...p, 'cmd-cp': true }));
                         notify('已領取 +1 核心 CP');
                       })
                     }
-                    className="px-3 py-1.5 rounded-lg bg-[var(--accent-cyan)] text-black font-black text-xs cursor-pointer"
+                    className={`px-3 py-1.5 rounded-lg font-black text-xs transition ${
+                      checkedSteps['cmd-cp']
+                        ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
+                        : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
+                    }`}
                   >
-                    +1 核心 CP
+                    {checkedSteps['cmd-cp'] ? '已領取 ✓' : '+1 核心 CP'}
                   </button>
                 )}
 
@@ -968,6 +970,26 @@ export const BattleHudPage: React.FC = () => {
                     </span>
                   ) : undefined
                 )}
+
+                {battle.secondaryMode === 'tactical' &&
+                  renderCheckStep(
+                    'cmd-tactical-draw',
+                    3,
+                    '抽本回合戰術次要任務卡（維持手中 2 張；11 版未得分可保留至下回合）',
+                    <button
+                      type="button"
+                      onClick={() =>
+                        guardTouch(() => {
+                          setScoreboardOpen(true);
+                          setCheckedSteps((p) => ({ ...p, 'cmd-tactical-draw': true }));
+                          notify('已展開上方計分板，可於次要任務區抽卡／計分', 'info');
+                        })
+                      }
+                      className="px-2.5 py-1 rounded-lg border border-[var(--accent-gold)]/60 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-bold text-xs cursor-pointer hover:brightness-110"
+                    >
+                      {checkedSteps['cmd-tactical-draw'] ? '已展開抽牌 ✓' : '展開計分／抽牌'}
+                    </button>
+                  )}
               </div>
 
               {belowHalfUnits.length > 0 && (
@@ -1004,7 +1026,7 @@ export const BattleHudPage: React.FC = () => {
                   移動階段待辦清單
                 </h2>
                 <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-mono-hud font-bold">
-                  已處理 {movedDoneCount} / {activeBoardUnits.length} 隊
+                  已移動 {movedDoneCount} / {activeBoardUnits.length} 隊
                 </span>
               </div>
 
@@ -1017,7 +1039,7 @@ export const BattleHudPage: React.FC = () => {
                 {renderCheckStep(
                   'mov-chips',
                   2,
-                  '點擊下方單位膠囊快速記錄狀態（點 1 下＝已移動，點 2 下＝執行動作）'
+                  '點擊下方單位膠囊快速標記「已移動」（任務動作 Action 請於射擊階段宣告）'
                 )}
               </div>
 
@@ -1089,22 +1111,16 @@ export const BattleHudPage: React.FC = () => {
               {/* Unit Status Chips */}
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {activeBoardUnits.map((lu) => {
-                  const statusLabel = lu.hasPerformedAction
-                    ? '動作 ✓'
-                    : lu.hasMoved
-                      ? '已移 ✓'
-                      : '待移動';
+                  const statusLabel = lu.hasMoved ? '已移 ✓' : '待移動';
                   return (
                     <button
                       key={lu.instanceId}
                       type="button"
                       onClick={() => cycleMovementChip(lu)}
                       className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-                        lu.hasPerformedAction
-                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                          : lu.hasMoved
-                            ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
-                            : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
+                        lu.hasMoved
+                          ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                          : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
                       }`}
                     >
                       <span>{lu.nameZh}</span>
@@ -1441,15 +1457,6 @@ export const BattleHudPage: React.FC = () => {
             );
           })()}
 
-          {/* Primary Next Phase CTA */}
-          <button
-            type="button"
-            onClick={() => guardTouch(() => advancePhase())}
-            className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
-          >
-            <Play className="w-4 h-4" />
-            {nextPhaseButtonLabel}
-          </button>
         </section>
       )}
 
@@ -1459,6 +1466,18 @@ export const BattleHudPage: React.FC = () => {
         phase={battle.phase}
         activeTurn={battle.activeTurn}
       />
+
+      {/* Unified Primary Next Phase CTA (always anchored at bottom of active phase content) */}
+      <button
+        type="button"
+        onClick={() => guardTouch(() => advancePhase())}
+        className={`w-full min-h-[48px] px-5 py-3 rounded-xl text-black font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer shadow-md ${
+          isOpponentTurn ? 'bg-orange-500' : 'bg-[var(--accent-gold)]'
+        }`}
+      >
+        <Play className="w-4 h-4" />
+        {nextPhaseButtonLabel}
+      </button>
 
       {/* Secondary Collapsible Drawers (Full Unit Cards / Full Stratagems / Battle Logs) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1497,7 +1516,7 @@ export const BattleHudPage: React.FC = () => {
               {topLevelUnits.map((lu) => {
                 const ds = unitMap.get(lu.unitId);
                 const ru = rosterUnitMap.get(lu.instanceId);
-                const synth = ds && ru ? resolveUnitLoadout(ds, ru) : null;
+                const synth = ds && ru ? resolveUnitLoadout(ds, ru, battle.factionId) : null;
                 const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
                 const belowHalf = isBelowHalfStrength(lu);
                 const damaged = isDamagedVehicle(lu, ds?.stats.damagedThreshold);
@@ -1661,6 +1680,41 @@ export const BattleHudPage: React.FC = () => {
                       </div>
                     </div>
 
+                    {/* Core Stats Bar (M / T / Sv / InSv / W / Ld / OC) */}
+                    {ds && (
+                      <div className="grid grid-cols-7 gap-1 text-center font-mono-hud text-[11px]">
+                        {[
+                          ['M', synth?.effectiveMove ?? ds.stats.m],
+                          ['T', String(ds.stats.t)],
+                          ['Sv', ds.stats.sv],
+                          ['InSv', synth?.effectiveInvuln ?? ds.stats.invuln ?? '-'],
+                          ['W', String(lu.woundsPerModel)],
+                          ['Ld', ds.stats.ld],
+                          ['OC', lu.isBattleShocked ? '0' : String(ds.stats.oc)],
+                        ].map(([lbl, val]) => (
+                          <div
+                            key={lbl}
+                            className={`rounded-md py-1 border ${
+                              lbl === 'T' || lbl === 'Sv' || lbl === 'InSv' || lbl === 'W'
+                                ? 'border-[var(--accent-gold)]/35 bg-[var(--bg-inset)]'
+                                : 'border-[var(--border-main)] bg-[var(--bg-inset)]/60'
+                            }`}
+                          >
+                            <div className="text-[9px] text-[var(--text-muted)] leading-none">{lbl}</div>
+                            <div
+                              className={`font-black mt-0.5 ${
+                                lbl === 'OC' && lu.isBattleShocked
+                                  ? 'text-red-400'
+                                  : 'text-[var(--text-main)]'
+                              }`}
+                            >
+                              {val}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
                     {/* Action & Status Switches */}
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <button
@@ -1744,116 +1798,198 @@ export const BattleHudPage: React.FC = () => {
                       </div>
                     )}
 
-                    {/* Equipped Weapons Strip */}
-                    {battle.phase === 'shooting' && synth && !destroyed && (
-                      <div className="tac-inset p-3 space-y-2">
-                        {isGuided && (
-                          <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--accent-cyan)]">
-                            <Sparkles className="w-4 h-4" />
-                            <span>FTGG 引導生效：BS 改善 1</span>
-                            {anyMarkerlightSpot && <KeywordPill label="IGNORES COVER" highlight="cyan" />}
-                            {extraDetKeywords.map((kw) => (
-                              <KeywordPill key={kw} label={kw} highlight="gold" />
-                            ))}
-                          </div>
-                        )}
-                        <div className="text-xs font-bold text-[var(--text-muted)]">實際配備遠程武器：</div>
-                        <div className="space-y-1.5">
-                          {synth.rangedWeapons.map(({ weapon: w, equippedCount }) => {
-                            const displayBs = isGuided ? improveSkillDisplay(w.skill) : w.skill;
-                            return (
-                              <div
-                                key={w.id}
-                                className="flex flex-wrap items-center justify-between gap-2 text-xs py-1.5 border-b border-[var(--border-main)]/60 last:border-b-0"
-                              >
-                                <div className="min-w-0">
-                                  <span className="font-bold text-sm">
-                                    {w.nameZh ?? w.nameEn}{' '}
-                                    <span className="font-mono-hud text-[var(--accent-cyan)]">
-                                      ×{equippedCount}
-                                    </span>
-                                  </span>
-                                  <div className="flex flex-wrap gap-1 mt-1">
-                                    {w.keywords.map((kw) => (
-                                      <KeywordPill key={kw} label={kw} />
-                                    ))}
-                                  </div>
+                    {/* Collapsible Equipped Weapons & Abilities (Available in ALL Phases) */}
+                    {ds && !destroyed && (() => {
+                      const rangedList =
+                        synth?.rangedWeapons ??
+                        ds.rangedWeapons.map((w) => ({ weapon: w, equippedCount: 1 }));
+                      const meleeList =
+                        synth?.meleeWeapons ??
+                        ds.meleeWeapons.map((w) => ({ weapon: w, equippedCount: 1 }));
+                      const allEquippedWeapons = [
+                        ...rangedList.map((e) => ({ ...e, kind: 'ranged' as const })),
+                        ...meleeList.map((e) => ({ ...e, kind: 'melee' as const })),
+                      ];
+                      const weaponsExpanded =
+                        expandedCardWeapons[lu.instanceId] ?? (battle.phase === 'shooting' && isGuided);
+
+                      return (
+                        <div className="border-t border-[var(--border-main)] pt-2">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedCardWeapons((prev) => ({
+                                ...prev,
+                                [lu.instanceId]: !weaponsExpanded,
+                              }))
+                            }
+                            className="w-full py-1 text-xs font-bold text-[var(--accent-cyan)] inline-flex items-center justify-between cursor-pointer"
+                          >
+                            <span className="inline-flex items-center gap-1.5">
+                              <Shield className="w-3.5 h-3.5" />
+                              已裝備武器與單位技能（{allEquippedWeapons.length} 種武器）
+                            </span>
+                            {weaponsExpanded ? (
+                              <ChevronUp className="w-4 h-4" />
+                            ) : (
+                              <ChevronDown className="w-4 h-4" />
+                            )}
+                          </button>
+
+                          {weaponsExpanded && (
+                            <div className="mt-2 tac-inset p-3 space-y-2.5">
+                              {battle.phase === 'shooting' && isGuided && (
+                                <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--accent-cyan)]">
+                                  <Sparkles className="w-4 h-4" />
+                                  <span>至上善道引導生效：BS 改善 1</span>
+                                  {anyMarkerlightSpot && <KeywordPill label="IGNORES COVER" highlight="cyan" />}
+                                  {extraDetKeywords.map((kw) => (
+                                    <KeywordPill key={kw} label={kw} highlight="gold" />
+                                  ))}
                                 </div>
-                                <div className="flex items-center gap-2 font-mono-hud shrink-0">
-                                  <span>{w.range}</span>
-                                  <span className="text-[var(--accent-gold)] font-bold">A{w.attacks}</span>
-                                  <span
-                                    className={
-                                      isGuided && displayBs !== w.skill
-                                        ? 'text-[var(--accent-cyan)] font-black'
-                                        : ''
-                                    }
-                                  >
-                                    {isGuided && displayBs !== w.skill
-                                      ? `${w.skill}→${displayBs}`
-                                      : displayBs}
-                                  </span>
-                                  <span>S{w.strength}</span>
-                                  <span>AP{w.ap}</span>
-                                  <span className="font-bold">D{w.damage}</span>
+                              )}
+
+                              {allEquippedWeapons.length > 0 && (
+                                <div className="overflow-x-auto">
+                                  <table className="w-full text-[11px] font-mono-hud">
+                                    <thead>
+                                      <tr className="text-[var(--text-muted)] border-b border-[var(--border-main)]">
+                                        <th className="text-left py-1 pr-2">武器</th>
+                                        <th className="px-1">射程</th>
+                                        <th className="px-1">A</th>
+                                        <th className="px-1">BS/WS</th>
+                                        <th className="px-1">S</th>
+                                        <th className="px-1">AP</th>
+                                        <th className="px-1">D</th>
+                                        <th className="pl-1 text-right">試算</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-[var(--border-main)]/50">
+                                      {allEquippedWeapons.map(({ weapon: w, equippedCount, kind }, idx) => {
+                                        const showGuidedBs =
+                                          kind === 'ranged' && battle.phase === 'shooting' && isGuided;
+                                        const displaySkill = showGuidedBs
+                                          ? improveSkillDisplay(w.skill)
+                                          : w.skill;
+                                        return (
+                                          <tr key={`${w.id}-${idx}`}>
+                                            <td className="py-1.5 pr-2 text-left font-sans">
+                                              <div className="flex flex-wrap items-center gap-1">
+                                                <span className="font-bold text-[var(--text-main)]">
+                                                  {w.nameZh ?? w.nameEn}
+                                                </span>
+                                                {equippedCount > 1 && (
+                                                  <span className="text-[10px] font-mono-hud text-[var(--accent-gold)] font-bold">
+                                                    ×{equippedCount}
+                                                  </span>
+                                                )}
+                                              </div>
+                                              {w.keywords.length > 0 && (
+                                                <div className="flex flex-wrap gap-1 mt-0.5">
+                                                  {w.keywords.map((kw) => (
+                                                    <KeywordPill key={kw} label={kw} />
+                                                  ))}
+                                                </div>
+                                              )}
+                                            </td>
+                                            <td className="text-center px-1">{w.range}</td>
+                                            <td className="text-center px-1 text-[var(--accent-gold)] font-bold">
+                                              {w.attacks}
+                                            </td>
+                                            <td
+                                              className={`text-center px-1 ${
+                                                showGuidedBs && displaySkill !== w.skill
+                                                  ? 'text-[var(--accent-cyan)] font-black'
+                                                  : ''
+                                              }`}
+                                            >
+                                              {showGuidedBs && displaySkill !== w.skill
+                                                ? `${w.skill}→${displaySkill}`
+                                                : displaySkill}
+                                            </td>
+                                            <td className="text-center px-1">{w.strength}</td>
+                                            <td className="text-center px-1">{w.ap}</td>
+                                            <td className="text-center px-1 font-bold">{w.damage}</td>
+                                            <td className="pl-1 text-right">
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  openCalculatorWithWeapon({
+                                                    weapon: w,
+                                                    weaponCount: equippedCount,
+                                                    unitNameZh: lu.nameZh,
+                                                    isGuided: showGuidedBs,
+                                                    observerHasMarkerlight: anyMarkerlightSpot,
+                                                  })
+                                                }
+                                                aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
+                                                className="px-2 py-1 rounded-lg border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-sans"
+                                              >
+                                                <Calculator className="w-3.5 h-3.5" />
+                                              </button>
+                                            </td>
+                                          </tr>
+                                        );
+                                      })}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              )}
+
+                              {ds.abilities.length > 0 && (
+                                <div className="space-y-1 pt-1 border-t border-[var(--border-main)]/60">
+                                  {ds.abilities.map((ab) => (
+                                    <div
+                                      key={ab.id}
+                                      className="text-[11px] rounded-lg bg-[var(--bg-surface)] px-2.5 py-1.5 text-[var(--text-muted)]"
+                                    >
+                                      <b className="text-[var(--text-main)]">
+                                        {ab.nameZh ?? ab.nameEn}：
+                                      </b>
+                                      <RuleText text={ab.textZh ?? ab.textEn} />
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+
+                              {synth && synth.unequippedRangedWeapons.length > 0 && (
+                                <div className="pt-1 border-t border-[var(--border-main)]/60">
                                   <button
                                     type="button"
                                     onClick={() =>
-                                      openCalculatorWithWeapon({
-                                        weapon: w,
-                                        weaponCount: equippedCount,
-                                        unitNameZh: lu.nameZh,
-                                        isGuided,
-                                        observerHasMarkerlight: anyMarkerlightSpot,
-                                      })
+                                      setExpandedMoreWeapons((prev) => ({
+                                        ...prev,
+                                        [lu.instanceId]: !prev[lu.instanceId],
+                                      }))
                                     }
-                                    aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
-                                    className="touch-btn px-2.5 rounded-xl border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer"
+                                    className="min-h-[34px] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
                                   >
-                                    <Calculator className="w-4 h-4" />
-                                    <span>試算</span>
+                                    {showMoreWeapons ? (
+                                      <ChevronUp className="w-4 h-4" />
+                                    ) : (
+                                      <ChevronDown className="w-4 h-4" />
+                                    )}
+                                    更多未配備武器 ({synth.unequippedRangedWeapons.length})
                                   </button>
+                                  {showMoreWeapons && (
+                                    <div className="mt-1.5 space-y-1 text-xs text-[var(--text-muted)]">
+                                      {synth.unequippedRangedWeapons.map((uw) => (
+                                        <div key={uw.id} className="flex justify-between font-mono-hud">
+                                          <span>{uw.nameZh ?? uw.nameEn}</span>
+                                          <span>
+                                            {uw.range} A{uw.attacks} {uw.skill} S{uw.strength} AP{uw.ap} D{uw.damage}
+                                          </span>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  )}
                                 </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {synth.unequippedRangedWeapons.length > 0 && (
-                          <div className="pt-1 border-t border-[var(--border-main)]/60">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setExpandedMoreWeapons((prev) => ({
-                                  ...prev,
-                                  [lu.instanceId]: !prev[lu.instanceId],
-                                }))
-                              }
-                              className="min-h-[38px] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
-                            >
-                              {showMoreWeapons ? (
-                                <ChevronUp className="w-4 h-4" />
-                              ) : (
-                                <ChevronDown className="w-4 h-4" />
                               )}
-                              更多未配備武器 ({synth.unequippedRangedWeapons.length})
-                            </button>
-                            {showMoreWeapons && (
-                              <div className="mt-1.5 space-y-1 text-xs text-[var(--text-muted)]">
-                                {synth.unequippedRangedWeapons.map((uw) => (
-                                  <div key={uw.id} className="flex justify-between font-mono-hud">
-                                    <span>{uw.nameZh ?? uw.nameEn}</span>
-                                    <span>
-                                      {uw.range} A{uw.attacks} {uw.skill} S{uw.strength} AP{uw.ap} D{uw.damage}
-                                    </span>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
                 );
               })}

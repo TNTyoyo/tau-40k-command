@@ -14,7 +14,7 @@ import {
   syncTopLevelToPlayerSlots,
   type CreateDualPlayerBattleInput,
 } from '../core/battle-engine.ts';
-import { createDefaultRosterUnit } from '../core/builder-engine.ts';
+import { createDefaultRosterUnit, evaluateRoster } from '../core/builder-engine.ts';
 import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
 import { sanitizeRosterIllegalWargear } from '../core/wargear-engine.ts';
@@ -359,13 +359,26 @@ export const useAppStore = create<AppStoreState>()(
           ...structuredClone(cfg.starter1000Roster),
           updatedAt: new Date().toISOString(),
         };
-        set((s) => ({
-          roster: fresh,
-          rostersByFaction: {
-            ...s.rostersByFaction,
-            [cfg.id]: fresh,
-          },
-        }));
+        set((s) => {
+          let nextOpp = s.opponentRoster;
+          if (nextOpp && nextOpp.battleSize !== 'incursion') {
+            const oppCfg = getFactionConfig(nextOpp.factionId);
+            if (oppCfg.starter1000Roster) {
+              nextOpp = {
+                ...structuredClone(oppCfg.starter1000Roster),
+                updatedAt: new Date().toISOString(),
+              };
+            }
+          }
+          return {
+            roster: fresh,
+            opponentRoster: nextOpp,
+            rostersByFaction: {
+              ...s.rostersByFaction,
+              [cfg.id]: fresh,
+            },
+          };
+        });
         return true;
       },
       loadValidationDemoRoster: () => {
@@ -1258,11 +1271,12 @@ export const useAppStore = create<AppStoreState>()(
         const activeFactionId =
           persisted.activeFactionId ?? persisted.roster?.factionId ?? currentState.activeFactionId;
 
-        // Safely migrate outdated Stage-1 / Stage-2 starter rosters without touching custom user rosters
+        // Safely migrate outdated Stage-1 / Stage-2 or overflowed starter rosters without touching custom user rosters
         const healStarterRoster = (r?: ArmyRoster): ArmyRoster | undefined => {
           if (!r) return undefined;
           if (r.id === 'custodes-starter-2000') {
-            const custodesDefault = getFactionConfig('adeptus-custodes').defaultRoster;
+            const custodesCfg = getFactionConfig('adeptus-custodes');
+            const custodesDefault = custodesCfg.defaultRoster;
             const hasStaleStage1Unit = r.units.some(
               (u) =>
                 u.unitId === 'cust-knight-centura' ||
@@ -1271,7 +1285,10 @@ export const useAppStore = create<AppStoreState>()(
             const hasStaleStage2Overflow =
               r.units.length === 13 &&
               r.units.every((u) => u.instanceId.startsWith('cust-'));
-            if (hasStaleStage1Unit || hasStaleStage2Overflow) {
+            const isDefaultNamedOverflow =
+              r.name.includes('王座守護者 2,000 分範本') &&
+              evaluateRoster(r, custodesCfg.baseline, custodesCfg.validators).totalPoints > 2000;
+            if (hasStaleStage1Unit || hasStaleStage2Overflow || isDefaultNamedOverflow) {
               return structuredClone(custodesDefault);
             }
           }
