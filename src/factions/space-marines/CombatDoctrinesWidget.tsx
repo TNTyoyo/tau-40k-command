@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Crown,
@@ -29,6 +29,33 @@ const DOCTRINE_ICON: Record<CombatDoctrineId, React.ComponentType<{ className?: 
   tactical: Shield,
 };
 
+const SW_GREAT_WOLF_RIDERS: Record<CombatDoctrineId, string> = {
+  assault: '合圍之顎：非巨獸／載具突進與衝鋒擲骰 +1',
+  devastator: '獵手之眼：非巨獸／載具遠程攻擊重骰命中 1',
+  tactical: '猛烈打擊：攻擊 9" 內目標獲得 [連擊 1]',
+};
+
+const BT_TEMPLAR_VOWS = [
+  {
+    id: 'accept',
+    nameZh: '迎接一切挑戰',
+    nameEn: 'Accept Any Challenge',
+    effectZh: '近戰攻擊目標韌性 T > 力量 S 時，致傷擲骰 +1',
+  },
+  {
+    id: 'uphold',
+    nameZh: '捍衛帝皇榮耀',
+    nameEn: 'Uphold the Honour',
+    effectZh: '步兵移動結束鎖定已控據點 (Sticky)，且突進後仍可執行動作',
+  },
+  {
+    id: 'abhor',
+    nameZh: '憎恨巫術',
+    nameEn: 'Abhor the Witch',
+    effectZh: '近戰攻擊靈能者 (PSYKER) 單位獲得 [精準] 與 [長槍]',
+  },
+] as const;
+
 /**
  * Interactive 11th Edition Space Marines "Combat Doctrines (戰術準則)" ArmyRuleWidget.
  * - Automatically inherited by all Space Marine Chapters via `extends: 'space-marines'`.
@@ -38,6 +65,7 @@ const DOCTRINE_ICON: Record<CombatDoctrineId, React.ComponentType<{ className?: 
  */
 export const CombatDoctrinesWidget: React.FC = () => {
   const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const [selectedVowId, setSelectedVowId] = useState<'accept' | 'uphold' | 'abhor'>('accept');
 
   const factionConfig = useMemo(
     () => (battle ? getFactionConfig(battle.factionId) : getFactionConfig('space-marines')),
@@ -45,6 +73,10 @@ export const CombatDoctrinesWidget: React.FC = () => {
   );
 
   if (!battle || !isSpaceMarinesFamily(battle.factionId)) return null;
+
+  const hasGreatWolf = battle.selectedDetachmentIds.includes('sw-saga-of-the-great-wolf');
+  const hasVowSworn = battle.selectedDetachmentIds.includes('bt-vow-sworn-crusaders');
+  const activeVow = BT_TEMPLAR_VOWS.find((v) => v.id === selectedVowId) ?? BT_TEMPLAR_VOWS[0];
 
   const state = battle.combatDoctrines ?? createInitialCombatDoctrinesState();
   const allowances = getCombatDoctrineAllowances(battle.selectedDetachmentIds);
@@ -214,6 +246,39 @@ export const CombatDoctrinesWidget: React.FC = () => {
         </div>
       )}
 
+      {/* Black Templars Vow-Sworn Crusaders Active Vow Selector & Summary */}
+      {battle.factionId === 'black-templars' && hasVowSworn && (
+        <div className="rounded-xl border border-red-500/35 bg-red-500/8 p-2.5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-black text-red-400">
+              ⚔ 誓言十字軍・本場生效聖殿誓言 (Templar Vow)：{activeVow.nameZh}
+            </span>
+            <div className="flex flex-wrap gap-1">
+              {BT_TEMPLAR_VOWS.map((vow) => (
+                <button
+                  key={vow.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedVowId(vow.id);
+                    showToast(`已切換聖殿誓言「${vow.nameZh}」：${vow.effectZh}`, 'info');
+                  }}
+                  className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition cursor-pointer ${
+                    selectedVowId === vow.id
+                      ? 'bg-red-500 text-white border-red-400'
+                      : 'bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-main)] hover:border-red-400/60'
+                  }`}
+                >
+                  {vow.nameZh}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="text-[11px] text-[var(--text-main)] leading-snug">
+            {activeVow.effectZh}
+          </div>
+        </div>
+      )}
+
       {/* Transhuman Strategist & Active Phase Reminder Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border-main)] text-[11px]">
         <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
@@ -231,6 +296,18 @@ export const CombatDoctrinesWidget: React.FC = () => {
           {battle.factionId === 'dark-angels' && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#16A34A]/15 border border-[#16A34A]/45 text-[#16A34A] font-black">
               暗黑戰團：雄獅每回合可額外啟動 1 項準則 · 巨石之怒可用「戰術精通」切換
+            </span>
+          )}
+          {battle.factionId === 'space-wolves' && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/45 text-[#38BDF8] font-black">
+              {hasGreatWolf && activeMeta
+                ? `巨狼傳奇聯動：${SW_GREAT_WOLF_RIDERS[activeMeta.id]}`
+                : '太空野狼：巨狼傳奇三準則附加野狼加成（突擊 +1 突進衝鋒／毀滅遠程重骰 1／戰術 9" 內連擊 1）'}
+            </span>
+          )}
+          {battle.factionId === 'black-templars' && !hasVowSworn && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-200/15 border border-slate-300/45 text-slate-200 font-black">
+              黑色聖殿：11 版統一採用戰術準則 · 嚴禁任何 PSYKER 智庫
             </span>
           )}
           {strategistActive && (

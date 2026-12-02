@@ -206,7 +206,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '太空野狼',
     nameEn: 'Space Wolves',
     accentColor: '#38BDF8',
-    status: 'coming_soon',
+    status: 'ready',
     extends: 'space-marines',
     iconElements: [
       { tag: 'path', attrs: { d: 'M5 6l4 2 3-3 3 3 4-2-1 9-6 5-6-5-1-9z' } },
@@ -216,10 +216,10 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
   defineEntry({
     id: 'black-templars',
     group: 'space-marines',
-    nameZh: '黑色聖堂',
+    nameZh: '黑色聖殿',
     nameEn: 'Black Templars',
     accentColor: '#E2E8F0',
-    status: 'coming_soon',
+    status: 'ready',
     extends: 'space-marines',
     iconElements: [
       { tag: 'path', attrs: { d: 'M9 4h6l-1.5 6 6-1.5v6l-6-1.5L15 20H9l1.5-6-6 1.5v-6l6 1.5L9 4z' } },

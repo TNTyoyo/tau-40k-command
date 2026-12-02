@@ -107,7 +107,7 @@ test('Part 1 — Space Marines weapon-replacement deductions: Terminator Storm B
 
 test('Part 2 — Blood Angels (`extends: "space-marines"`): inheritance, 14 unique + 69 generic = 83 units, 18 detachments, zero cross-chapter bleed', () => {
   assert.equal(isFactionReady('blood-angels'), true);
-  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 6);
+  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 8);
   assert.equal(baConfig.extends, 'space-marines');
   assert.equal(isSpaceMarinesFamily('blood-angels'), true);
 

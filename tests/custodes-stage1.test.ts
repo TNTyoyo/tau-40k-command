@@ -31,7 +31,7 @@ const custodesConfig = getFactionConfig('adeptus-custodes');
 const custodes = custodesConfig.baseline;
 const tauConfig = getFactionConfig('tau');
 
-test('Custodes Stage 1 #1: Catalog status is ready (6/29), FactionConfig complete, and 100% isolated from T\u0027au', () => {
+test('Custodes Stage 1 #1: Catalog status is ready (8/29), FactionConfig complete, and 100% isolated from T\u0027au', () => {
   const entry = getFactionCatalogEntry('adeptus-custodes');
   assert.ok(entry);
   assert.equal(entry.status, 'ready');
@@ -39,8 +39,8 @@ test('Custodes Stage 1 #1: Catalog status is ready (6/29), FactionConfig complet
   assert.equal(isFactionReady('adeptus-custodes'), true);
   assert.equal(
     FACTION_CATALOG.filter((e) => e.status === 'ready').length,
-    6,
-    'Exactly 6 factions (tau + adeptus-custodes + orks + space-marines + blood-angels + dark-angels) should be ready'
+    8,
+    'Exactly 8 factions should be ready'
   );
 
   assert.equal(custodesConfig.id, 'adeptus-custodes');

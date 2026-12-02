@@ -1,0 +1,2807 @@
+{
+  "factionId": "black-templars",
+  "ruleset_version": "11e",
+  "nameEn": "Black Templars",
+  "nameZh": "黑色聖殿",
+  "edition": "11th Edition",
+  "updatedAt": "2026-12-01",
+  "lastSyncedAt": "2026-12-01T20:25:00Z",
+  "source": "Warhammer 40,000 第 11 版 Black Templars Faction Pack（GW MFM v1.6 · App v2.8.1）",
+  "armyRuleNameEn": "Combat Doctrines & Abhor the Witch",
+  "armyRuleNameZh": "戰術準則 · 憎恨巫術（零靈能者編制）",
+  "armyRuleTextEn": "11th Edition Black Templars use Combat Doctrines & Transhuman Strategist (Templar Vows moved to Vow-Sworn Crusaders detachment). Cannot include any PSYKER (Librarian) units or units from another Chapter.",
+  "armyRuleTextZh": "11 版黑色聖殿已統一採用星際戰士「戰術準則」與「超人戰略家 (+1 CP)」，聖殿誓言移入「誓言十字軍」分遣隊；全軍嚴禁編入任何 PSYKER 智庫單位，並採用黑色聖殿專屬多管熱熔載具型號。",
+  "armyRules": [
+    {
+      "id": "bt-no-psykers",
+      "nameEn": "Abhor the Witch (No Psykers)",
+      "nameZh": "憎恨巫術（嚴禁智庫靈能者）",
+      "summaryZh": "依黑色聖殿鐵律，單位庫已自動排除全數 3 支星際戰士智庫 (PSYKER) 與他團英雄，並以 6 輛黑色聖殿專屬多管熱熔裝甲取代通用型號（共 75 單位）。",
+      "detailZh": "脈衝星、角鬥士全系列與斥力全系列皆採用黑色聖殿專屬版本（可加購 +10 pts 多管熱熔砲），且開戰編組與軍表檢查全程禁止任何 PSYKER 進入軍表。"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "bt-vow-sworn-crusaders",
+      "nameEn": "Vow-Sworn Crusaders",
+      "nameZh": "誓言十字軍（新手推薦・聖殿誓言）",
+      "dpCost": 2,
+      "ruleName": "Templar Vows",
+      "ruleNameZh": "聖殿騎士誓言（三選一）",
+      "ruleText": "At the start of Battle Round 1, select 1 of 3 Templar Vows active for friendly ADEPTUS ASTARTES units all battle: (1) Abhor the Witch, Destroy the Witch: melee vs PSYKER gains [PRECISION] & [LANCE]; (2) Accept Any Challenge, No Matter the Odds: melee vs targets with T > S gains +1 to Wound; (3) Uphold the Honour of the Emperor: INFANTRY secures controlled objectives at end of your Movement phase & can Advance and still start Actions. (100% Verified 11E!)",
+      "ruleTextZh": "第 1 戰輪開始時三選一生效全場：①「憎恨巫術」近戰打靈能者獲 [精準]＋[長槍]；②「迎接一切挑戰」近戰打 T > S 目標致傷 +1；③「捍衛帝皇榮耀」步兵佔點鎖定 (Sticky) 且突進後仍可做任務動作！（2 DP，可與 1 DP 元帥親衛／神皇之拳混搭）",
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-bt-augury-servo-host",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Augury Servo-host",
+          "nameZh": "占卜伺服機群",
+          "points": 20,
+          "restrictionEn": "ADEPTUS ASTARTES model only.",
+          "restrictionZh": "限星際戰士角色",
+          "textEn": "In your Shooting phase, select one visible enemy unit within 18\": that unit cannot have the Benefit of Cover until end of phase.",
+          "textZh": "我方射擊階段指定 18\" 內 1 個可視敵軍，令其本階段失去掩體加成！"
+        },
+        {
+          "id": "enh-bt-consecrating-aura",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Consecrating Aura",
+          "nameZh": "祝聖靈氣",
+          "points": 20,
+          "restrictionEn": "ADEPTUS ASTARTES model only.",
+          "restrictionZh": "限星際戰士角色",
+          "textEn": "Models in the bearer's unit have a 5+ Invulnerable Save.",
+          "textZh": "裝備者所屬單位全體模型獲得 5+ 無敵豁免（保護 20 人十字軍大隊極強）。"
+        },
+        {
+          "id": "enh-bt-incendiary-animus",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Incendiary Animus",
+          "nameZh": "熾燃仇恨",
+          "points": 25,
+          "restrictionEn": "CHAPLAIN or JUDICIAR model only.",
+          "restrictionZh": "限牧師 (CHAPLAIN) 或審判官 (JUDICIAR)",
+          "textEn": "Melee attacks made by models in the bearer's unit have +1 Strength.",
+          "textZh": "裝備者所屬單位所有近戰武器力量 S +1！"
+        },
+        {
+          "id": "enh-bt-zealous-vanguard",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Zealous Vanguard",
+          "nameZh": "狂熱先鋒",
+          "points": 25,
+          "restrictionEn": "ADEPTUS ASTARTES model only.",
+          "restrictionZh": "限星際戰士角色",
+          "textEn": "Models in the bearer's unit have the Scouts 6\" ability.",
+          "textZh": "裝備者所屬單位獲得「斥候 6\" (Scouts 6\")」，開局直接前壓中場！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-bt-vs-pious-enmity",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Pious Enmity",
+          "nameZh": "虔誠宿怨",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase, when a friendly CHAPLAIN or JUDICIAR unit is selected to fight.",
+          "whenZh": "近戰階段，選擇含牧師或審判官的友軍單位作戰時。",
+          "targetEn": "That CHAPLAIN / JUDICIAR unit.",
+          "targetZh": "該牧師／審判官單位。",
+          "effectEn": "Melee attacks made by models in your unit can re-roll Hit rolls of 1.",
+          "effectZh": "直到階段結束，該單位近戰攻擊可重骰命中 1。"
+        },
+        {
+          "id": "st-bt-vs-heresy-retribution",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Heresy Begets Retribution",
+          "nameZh": "異端必遭懲戒",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": [
+            "movement"
+          ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "whenEn": "Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly INFANTRY unit.",
+          "whenZh": "對手移動階段，敵方單位移動結束於友軍步兵 8\" 內時。",
+          "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
+          "targetZh": "該友軍星際戰士步兵單位。",
+          "effectEn": "Your unit can make a surge move of up to D6\".",
+          "effectZh": "該步兵單位可朝最近敵軍執行最多 D6\" 狂湧移動。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-bt-vs-emperors-honour",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "For the Emperor's Honour!",
+          "nameZh": "為了帝皇榮耀！",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "whenEn": "Fight phase, when a friendly INFANTRY unit is selected to fight.",
+          "whenZh": "近戰階段，選擇友軍步兵單位作戰時。",
+          "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
+          "targetZh": "該友軍步兵單位。",
+          "effectEn": "Until end of phase, your unit's melee attacks have [PRECISION].",
+          "effectZh": "直到階段結束，該單位所有近戰攻擊獲得 [精準] 直斬敵方領袖！"
+        },
+        {
+          "id": "st-bt-vs-dread-crusaders",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Dread Crusaders",
+          "nameZh": "恐懼十字軍",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": [
+            "charge"
+          ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "whenEn": "Your opponent's Charge phase, when an enemy unit selects a friendly INFANTRY unit as charge target.",
+          "whenZh": "對手衝鋒階段，敵方宣告衝鋒我方步兵單位時。",
+          "targetEn": "That targeted INFANTRY unit.",
+          "targetZh": "被衝鋒之友軍步兵單位。",
+          "effectEn": "The charging enemy unit must take a Battle-shock test at -1.",
+          "effectZh": "迫使衝鋒中的敵方單位立即進行震撼檢定且結果 -1。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-bt-vs-devout-push",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Devout Push",
+          "nameZh": "虔誠推進",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "whenEn": "Fight phase, when a friendly INFANTRY unit is selected to make a Pile-in or Consolidation move.",
+          "whenZh": "近戰階段，友軍步兵準備執行擁擠 (Pile-in) 或鞏固 (Consolidation) 移動時。",
+          "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
+          "targetZh": "該友軍步兵單位。",
+          "effectEn": "Increases Pile-in / Consolidation distance up to 6\" (verify exact 11E wording — TODO: 待勘誤核對 (11E)).",
+          "effectZh": "大幅延伸近戰擁擠／鞏固移動距離至最多 6\"（確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        },
+        {
+          "id": "st-bt-vs-spoor-unholy",
+          "detachmentId": "bt-vow-sworn-crusaders",
+          "nameEn": "Spoor of the Unholy",
+          "nameZh": "不潔之跡",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to attack.",
+          "whenZh": "我方射擊階段或近戰階段，選擇友軍星際戰士攻擊時。",
+          "targetEn": "That ADEPTUS ASTARTES unit.",
+          "targetZh": "該友軍星際戰士單位。",
+          "effectEn": "Your unit ignores modifiers to BS, WS, and Hit rolls (Verified 11E Reddit/40k.app!).",
+          "effectZh": "直到階段結束，該單位攻擊無視對 BS、WS 與命中擲骰的任何負面修正！"
+        }
+      ]
+    },
+    {
+      "id": "bt-fist-of-the-god-emperor",
+      "nameEn": "Fist of the God-Emperor",
+      "nameZh": "神皇之拳（十字軍大隊）",
+      "dpCost": 1,
+      "ruleName": "Purge and Sanctify",
+      "ruleNameZh": "淨化與祝聖",
+      "ruleText": "Each time a friendly CRUSADER SQUAD makes a surge move, instead of moving toward the closest enemy, you can select the closest objective and end as close as possible to that objective instead! (100% Verified 11E 40k.app)",
+      "ruleTextZh": "友軍「十字軍小隊 (CRUSADER SQUAD)」執行狂湧移動 (Surge Move) 時，可改為朝最近據點狂湧佔點！（1 DP，專精十字軍大隊搶點控場）",
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-bt-oathbound-exemplar",
+          "detachmentId": "bt-fist-of-the-god-emperor",
+          "nameEn": "Oathbound Exemplar",
+          "nameZh": "誓約楷模",
+          "points": 10,
+          "restrictionEn": "ADEPTUS ASTARTES INFANTRY model only.",
+          "restrictionZh": "限星際戰士步兵角色 (INFANTRY)",
+          "textEn": "Advancing or Falling Back does not prevent the bearer's unit from being eligible to start an Action.",
+          "textZh": "裝備者所屬單位即使執行「突進」或「撤退」，本回合依然可執行任務動作 (Action)！"
+        },
+        {
+          "id": "enh-bt-righteous-fervour",
+          "detachmentId": "bt-fist-of-the-god-emperor",
+          "nameEn": "Righteous Fervour",
+          "nameZh": "正義狂熱 [升級]",
+          "points": 15,
+          "isUpgrade": true,
+          "restrictionEn": "CRUSADER SQUAD unit only.",
+          "restrictionZh": "限十字軍小隊 (CRUSADER SQUAD)",
+          "textEn": "This unit can re-roll Advance rolls.",
+          "textZh": "十字軍小隊專屬升級：可重骰突進 (Advance) 擲骰，加速搶佔中場據點！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-bt-fg-angels-defiant",
+          "detachmentId": "bt-fist-of-the-god-emperor",
+          "nameEn": "Angels Defiant",
+          "nameZh": "不屈天使",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your opponent's Shooting phase or the Fight phase, when an enemy targets a friendly CRUSADER SQUAD.",
+          "whenZh": "對手射擊階段或近戰階段，敵軍指定友軍十字軍小隊為目標時。",
+          "targetEn": "That CRUSADER SQUAD unit.",
+          "targetZh": "該十字軍小隊。",
+          "effectEn": "Attacks targeting your unit with Strength greater than Toughness suffer -1 to Wound rolls.",
+          "effectZh": "凡攻擊力量 S > T 時敵方致傷 -1！大幅提升十字軍生存力。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "st-bt-fg-avowed-destruction",
+          "detachmentId": "bt-fist-of-the-god-emperor",
+          "nameEn": "Avowed Destruction",
+          "nameZh": "誓滅敵酋",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase, when a friendly CRUSADER SQUAD is selected to fight.",
+          "whenZh": "近戰階段，選擇友軍十字軍小隊作戰時。",
+          "targetEn": "That CRUSADER SQUAD unit.",
+          "targetZh": "該十字軍小隊。",
+          "effectEn": "Melee attacks gain [LETHAL HITS] OR [SUSTAINED HITS 1].",
+          "effectZh": "擇一令全隊近戰武器獲得 [致命命中] 或 [持續命中 1]！"
+        },
+        {
+          "id": "st-bt-fg-doctrinal-flexibility",
+          "detachmentId": "bt-fist-of-the-god-emperor",
+          "nameEn": "Doctrinal Flexibility",
+          "nameZh": "準則變通",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One friendly CRUSADER SQUAD unit.",
+          "targetZh": "1 個友軍十字軍小隊。",
+          "effectEn": "Select one Combat Doctrine; it is active for that unit until your next Command phase.",
+          "effectZh": "為該十字軍小隊單獨啟動任 1 項戰術準則至下個我方指揮階段。"
+        }
+      ]
+    },
+    {
+      "id": "bt-marshals-household",
+      "nameEn": "Marshal's Household",
+      "nameZh": "元帥親衛（劍衛兄弟會）",
+      "dpCost": 1,
+      "ruleName": "Faith-fuelled Resolve",
+      "ruleNameZh": "信仰驅動之決意",
+      "ruleText": "In the Fight phase, if a friendly SWORD BRETHREN SQUAD is within range of an objective, that unit's melee attacks have +1 Attacks! (100% Verified 11E 40k.app)",
+      "ruleTextZh": "近戰階段中，凡位於據點範圍內的友軍「劍衛兄弟會 (SWORD BRETHREN SQUAD)」，全隊近戰攻擊次數 +1 A！（1 DP，與誓言十字軍絕配）",
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
+      "enhancements": [
+        {
+          "id": "enh-bt-fervent-exemplars",
+          "detachmentId": "bt-marshals-household",
+          "nameEn": "Fervent Exemplars",
+          "nameZh": "狂熱典範 [升級]",
+          "points": 10,
+          "isUpgrade": true,
+          "restrictionEn": "SWORD BRETHREN SQUAD unit only.",
+          "restrictionZh": "限劍衛兄弟會小隊 (SWORD BRETHREN SQUAD)",
+          "textEn": "This unit has +1 to Charge rolls.",
+          "textZh": "劍衛兄弟會專屬升級：衝鋒擲骰 +1！"
+        },
+        {
+          "id": "enh-bt-inheritors-sigismund",
+          "detachmentId": "bt-marshals-household",
+          "nameEn": "Inheritors of Sigismund",
+          "nameZh": "西吉斯蒙德繼承者 [升級]",
+          "points": 15,
+          "isUpgrade": true,
+          "restrictionEn": "SWORD BRETHREN SQUAD unit only.",
+          "restrictionZh": "限劍衛兄弟會小隊 (SWORD BRETHREN SQUAD)",
+          "textEn": "Models in this unit have the Fights First ability.",
+          "textZh": "劍衛兄弟會專屬升級：全隊獲得「先攻 (Fights First)」！敵軍不敢輕易衝點。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "st-bt-mh-blade-detestation",
+          "detachmentId": "bt-marshals-household",
+          "nameEn": "Blade of Detestation",
+          "nameZh": "憎惡之刃",
+          "cp": 1,
+          "turn": "your",
+          "phases": [
+            "charge"
+          ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "whenEn": "Your Charge phase, when a friendly SWORD BRETHREN SQUAD ends a charge move.",
+          "whenZh": "我方衝鋒階段，友軍劍衛兄弟會剛完成衝鋒時。",
+          "targetEn": "That SWORD BRETHREN SQUAD.",
+          "targetZh": "該劍衛兄弟會小隊。",
+          "effectEn": "Roll 1D6 per engaged model in your unit: for each 4+, target engaged enemy suffers 1 mortal wound (max 6 MW).",
+          "effectZh": "每名已接戰的劍衛擲 1D6：每個 4+ 造成 1 點致命傷（上限 6 點）！"
+        },
+        {
+          "id": "st-bt-mh-slayers-abominations",
+          "detachmentId": "bt-marshals-household",
+          "nameEn": "Slayers of Abominations",
+          "nameZh": "憎惡屠戮者",
+          "cp": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase, when a friendly SWORD BRETHREN SQUAD is selected to fight.",
+          "whenZh": "近戰階段，選擇友軍劍衛兄弟會作戰時。",
+          "targetEn": "That SWORD BRETHREN SQUAD.",
+          "targetZh": "該劍衛兄弟會小隊。",
+          "effectEn": "Melee attacks targeting a MONSTER or VEHICLE unit have +2 Strength.",
+          "effectZh": "對巨獸或載具的近戰攻擊力量 S +2！"
+        },
+        {
+          "id": "st-bt-mh-unsparing-execution",
+          "detachmentId": "bt-marshals-household",
+          "nameEn": "Unsparing Execution",
+          "nameZh": "無情處決",
+          "cp": 1,
+          "turn": "opponent",
+          "phases": [
+            "movement"
+          ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "whenEn": "Your opponent's Movement phase, when an enemy unit engaged with a friendly SWORD BRETHREN SQUAD Falls Back.",
+          "whenZh": "對手移動階段，與友軍劍衛兄弟會交戰的敵軍嘗試撤退時。",
+          "targetEn": "That SWORD BRETHREN SQUAD.",
+          "targetZh": "該劍衛兄弟會小隊。",
+          "effectEn": "That enemy unit must use Desperate Escape (-1 to tests if Battle-shocked).",
+          "effectZh": "迫使撤退中的敵方單位進行「絕望逃脫」（若處於震撼狀態再 -1）！",
+          "isCounterPlay": true
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "bt-castellan",
+      "nameEn": "Castellan",
+      "nameZh": "城主副官 (Castellan)",
+      "role": "Character",
+      "maxCopies": 3,
+      "isSupportLeader": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "LIEUTENANT"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "cast-combi",
+          "nameEn": "Combi-weapon",
+          "nameZh": "組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "cast-hbp",
+          "nameEn": "Heavy Bolt Pistol",
+          "nameZh": "重型爆彈手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cast-pw",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "cast-cs",
+          "nameEn": "Astartes Chainsword",
+          "nameZh": "阿斯塔特鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cast-ranged",
+          "nameEn": "Ranged Weapon",
+          "nameZh": "遠程武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-cast-combi",
+          "choices": [
+            {
+              "id": "ch-cast-combi",
+              "labelEn": "Combi-weapon",
+              "labelZh": "組合武器",
+              "addsWeaponIds": [
+                "cast-combi"
+              ],
+              "replacesWeaponIds": [
+                "cast-hbp"
+              ]
+            },
+            {
+              "id": "ch-cast-hbp",
+              "labelEn": "Heavy Bolt Pistol",
+              "labelZh": "重型爆彈手槍",
+              "addsWeaponIds": [
+                "cast-hbp"
+              ],
+              "replacesWeaponIds": [
+                "cast-combi"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-cast-melee",
+          "nameEn": "Melee Weapon",
+          "nameZh": "近戰武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-cast-pw",
+          "choices": [
+            {
+              "id": "ch-cast-pw",
+              "labelEn": "Master-crafted Power Weapon",
+              "labelZh": "精工動力武器",
+              "addsWeaponIds": [
+                "cast-pw"
+              ],
+              "replacesWeaponIds": [
+                "cast-cs"
+              ]
+            },
+            {
+              "id": "ch-cast-cs",
+              "labelEn": "Astartes Chainsword",
+              "labelZh": "阿斯塔特鏈鋸劍",
+              "addsWeaponIds": [
+                "cast-cs"
+              ],
+              "replacesWeaponIds": [
+                "cast-pw"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bt-cast-support",
+          "nameEn": "Support",
+          "nameZh": "支援角色 (Support)",
+          "type": "core",
+          "textEn": "Can be attached alongside a Marshal / High Marshal Helbrecht / Captain (Verified MFM v1.6!).",
+          "textZh": "支援角色：可與至高元帥赫爾布雷希特或元帥同時附掛於同一支劍衛兄弟會或十字軍小隊！"
+        },
+        {
+          "id": "bt-castellan-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-cast-prec",
+          "nameEn": "Tactical Precision",
+          "nameZh": "戰術精準",
+          "type": "datasheet",
+          "textEn": "While attached to a unit, weapons gain [LETHAL HITS] (and re-roll melee Hit rolls of 1 — TODO: 待勘誤核對 (11E)).",
+          "textZh": "附掛時全隊武器獲 [致命命中]（確切 11 版副能力待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "leaderTargets": [
+        "sm-assault-intercessor-squad",
+        "sm-bladeguard-veteran-squad",
+        "bt-crusader-squad",
+        "sm-infernus-squad",
+        "sm-intercessor-squad",
+        "sm-sternguard-veteran-squad",
+        "bt-sword-brethren-squad",
+        "sm-company-heroes"
+      ]
+    },
+    {
+      "id": "bt-chaplain-grimaldus",
+      "nameEn": "Chaplain Grimaldus",
+      "nameZh": "牧師・格里馬爾杜斯（含 3 聖物僕從）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 4,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 4,
+        "ld": "5+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "TACTICUS",
+        "CHAPLAIN"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "grim-pp",
+          "nameEn": "Plasma Pistol",
+          "nameZh": "電漿手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "grim-crozius",
+          "nameEn": "Artificer Crozius",
+          "nameZh": "精工聖權杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "grim-serv",
+          "nameEn": "Close Combat Weapon (Cenobyte Servitors)",
+          "nameZh": "聖物僕從近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 3
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "bt-chaplain-grimaldus-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-chaplain-grimaldus-strategist",
+          "nameEn": "Transhuman Strategist",
+          "nameZh": "超人戰略家",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+        },
+        {
+          "id": "bt-grim-relics",
+          "nameEn": "Temple Relics",
+          "nameZh": "聖殿聖物（三選一）",
+          "type": "datasheet",
+          "textEn": "In your Command phase, choose 1 of 3 Relic buffs for Grimaldus's unit: (1) Advance & Charge, (2) +1 AP in melee, or (3) Feel No Pain 5+ (TODO: 待勘誤核對 (11E)).",
+          "textZh": "我方指揮階段三選一：① 突進後可衝鋒；② 近戰 AP 改善 1；③ 全隊 5+ 無懼傷痛（確切 11 版數值待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "leaderTargets": [
+        "sm-assault-intercessor-squad",
+        "bt-crusader-squad",
+        "sm-infernus-squad",
+        "sm-intercessor-squad",
+        "bt-sword-brethren-squad"
+      ]
+    },
+    {
+      "id": "bt-crusade-ancient",
+      "nameEn": "Crusade Ancient",
+      "nameZh": "十字軍旗手",
+      "role": "Character",
+      "maxCopies": 3,
+      "isSupportLeader": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 45
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "ANCIENT"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ca-bp",
+          "nameEn": "Bolt Pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ca-sword",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "bt-ca-support",
+          "nameEn": "Support",
+          "nameZh": "支援角色 (Support)",
+          "type": "core",
+          "textEn": "Can attach to Crusader Squad or Sword Brethren Squad alongside a Leader (Verified MFM v1.6!).",
+          "textZh": "支援角色：可作為第二角色附掛於十字軍或劍衛兄弟會！"
+        },
+        {
+          "id": "bt-crusade-ancient-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-ca-banner",
+          "nameEn": "Astartes Banner (Crusade)",
+          "nameZh": "十字軍戰旗",
+          "type": "datasheet",
+          "textEn": "Adds +1 OC to models in attached unit and Fight-on-Death / melee boost (TODO: 待勘誤核對 (11E)).",
+          "textZh": "附掛時全隊 OC +1 並強化堅守戰意（確切 11 版副能力待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "leaderTargets": [
+        "bt-crusader-squad",
+        "bt-sword-brethren-squad"
+      ]
+    },
+    {
+      "id": "bt-crusader-squad",
+      "nameEn": "Crusader Squad",
+      "nameZh": "十字軍小隊",
+      "role": "Battleline",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 160
+        },
+        {
+          "models": 20,
+          "basePoints": 305
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "CRUSADER SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "cs-hbp",
+          "nameEn": "Heavy Bolt Pistol",
+          "nameZh": "重型爆彈手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "cs-pyre",
+          "nameEn": "Pyreblaster (Special)",
+          "nameZh": "聖火焚燒槍（特武）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cs-cs",
+          "nameEn": "Astartes Chainsword",
+          "nameZh": "阿斯塔特鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "cs-pf",
+          "nameEn": "Power Fist (2 per 10)",
+          "nameZh": "動力拳套（每 10 人 2 把）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "cs-sb-pw",
+          "nameEn": "Master-crafted Power Weapon (Sword Brother)",
+          "nameZh": "精工動力劍（劍衛長）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-cs-loadout",
+          "nameEn": "Initiate Special Weapons",
+          "nameZh": "修士特武配置（動力拳套 vs 聖火槍）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-cs-pf",
+          "choices": [
+            {
+              "id": "ch-cs-pf",
+              "labelEn": "Power Fists + Sword Brother Power Weapon",
+              "labelZh": "動力拳套×2＋劍衛長動力劍（主力近戰）",
+              "addsWeaponIds": [
+                "cs-pf",
+                "cs-sb-pw"
+              ],
+              "deductsWeaponIds": [
+                "cs-cs"
+              ],
+              "replacesWeaponIds": [
+                "cs-pyre"
+              ]
+            },
+            {
+              "id": "ch-cs-pyre",
+              "labelEn": "Pyreblasters + Sword Brother Power Weapon",
+              "labelZh": "聖火焚燒槍×2＋劍衛長動力劍（清步兵）",
+              "addsWeaponIds": [
+                "cs-pyre",
+                "cs-sb-pw"
+              ],
+              "deductsWeaponIds": [
+                "cs-cs"
+              ],
+              "replacesWeaponIds": [
+                "cs-pf"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bt-cs-scouts",
+          "nameEn": "Scouts 6\"",
+          "nameZh": "斥候 6\"",
+          "type": "core",
+          "textEn": "Pre-game Normal move of up to 6\" (check if kept in 11E — TODO: 待勘誤核對 (11E)).",
+          "textZh": "開局前可正常移動最多 6\"（11 版是否保留 Scouts 6\" 待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        },
+        {
+          "id": "bt-crusader-squad-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-cs-zeal",
+          "nameEn": "Righteous Zeal",
+          "nameZh": "正義狂熱（狂湧移動）",
+          "type": "datasheet",
+          "textEn": "In your opponent's Shooting phase, after suffering casualties from an enemy unit's shooting, can make a D6\" surge move toward closest enemy (or closest objective in Fist of the God-Emperor!).",
+          "textZh": "對手射擊階段承受戰損後可執行 D6\" 狂湧移動直撲敵軍（在神皇之拳分遣隊可改為撲向最近據點！）。"
+        }
+      ]
+    },
+    {
+      "id": "bt-emperors-champion",
+      "nameEn": "Emperor's Champion",
+      "nameZh": "帝皇冠軍",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ec-bp",
+          "nameEn": "Bolt Pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ec-strike",
+          "nameEn": "Black Sword – Strike",
+          "nameZh": "黑劍・重擊（斬將）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "PRECISION"
+          ]
+        },
+        {
+          "id": "ec-sweep",
+          "nameEn": "Black Sword – Sweep",
+          "nameZh": "黑劍・橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "bt-emperors-champion-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-emperors-champion-strategist",
+          "nameEn": "Transhuman Strategist",
+          "nameZh": "超人戰略家",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+        },
+        {
+          "id": "bt-ec-slayer",
+          "nameEn": "Skilful Parry & Sigismund's Heir",
+          "nameZh": "精妙招架與西吉斯蒙德繼承人",
+          "type": "datasheet",
+          "textEn": "+1 to Wound when targeting CHARACTER units; once per phase change Damage of a failed melee save to 0 (TODO: 待勘誤核對 (11E)).",
+          "textZh": "決鬥敵方角色時致傷 +1，且每階段可招架 1 次近戰攻擊將傷害歸零（TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "leaderTargets": [
+        "sm-assault-intercessor-squad",
+        "bt-crusader-squad",
+        "sm-intercessor-squad",
+        "sm-sternguard-veteran-squad",
+        "bt-sword-brethren-squad"
+      ]
+    },
+    {
+      "id": "bt-execrator",
+      "nameEn": "Execrator",
+      "nameZh": "詛咒審判牧師 (Execrator)",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 4,
+        "ld": "5+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "CHAPLAIN"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ex-abp",
+          "nameEn": "Absolvor Bolt Pistol",
+          "nameZh": "赦罪爆彈手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ex-crozius",
+          "nameEn": "Crozius Arcanum & Power Weapon",
+          "nameZh": "秘法聖權杖與動力劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "bt-execrator-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-ex-curse",
+          "nameEn": "Litany of Execration",
+          "nameZh": "詛咒禱文",
+          "type": "datasheet",
+          "textEn": "11E Black Templars Chaplain specialist: enhances Crusader Squad / Sword Brethren Advance & Charge and enemy Battle-shock (verify exact 11E text — TODO: 待勘誤核對 (11E)).",
+          "textZh": "11 版黑色聖殿專屬牧師：強化十字軍／劍衛突進衝鋒並壓制敵方士氣（確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "leaderTargets": [
+        "bt-crusader-squad",
+        "bt-sword-brethren-squad"
+      ]
+    },
+    {
+      "id": "bt-high-marshal-helbrecht",
+      "nameEn": "High Marshal Helbrecht",
+      "nameZh": "至高元帥・赫爾布雷希特",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 125
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "5+",
+        "oc": 2,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "CHAPTER MASTER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "hel-ferocity",
+          "nameEn": "Ferocity",
+          "nameZh": "凶猛組合槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "hel-one",
+          "nameEn": "Sword of the High Marshals – One-handed",
+          "nameZh": "至高元帥之劍・單手橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "hel-two",
+          "nameEn": "Sword of the High Marshals – Two-handed",
+          "nameZh": "至高元帥之劍・雙手重擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "bt-high-marshal-helbrecht-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-high-marshal-helbrecht-strategist",
+          "nameEn": "Transhuman Strategist",
+          "nameZh": "超人戰略家",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+        },
+        {
+          "id": "bt-hel-crusade",
+          "nameEn": "Crusade of Wrath",
+          "nameZh": "憤怒十字軍（11 版已核實）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, add 1 to Attacks and add 1 to Strength of melee weapons equipped by models in that unit! (Verified 11E Warhammer Guild)",
+          "textZh": "附掛領軍時，全隊近戰武器攻擊次數 +1 A、力量 +1 S！搭 10 人劍衛兄弟會近戰輸出毀天滅地。"
+        },
+        {
+          "id": "bt-hel-wrath",
+          "nameEn": "High Marshal",
+          "nameZh": "至高元帥（開場致命傷）",
+          "type": "datasheet",
+          "textEn": "At the start of the Fight phase, select an engaged enemy unit and deal mortal wounds (Verified 11E; verify exact D3/D3+3 roll — TODO: 待勘誤核對 (11E)).",
+          "textZh": "近戰階段開始時對交戰敵軍直接造成致命傷（確切骰數待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "leaderTargets": [
+        "sm-assault-intercessor-squad",
+        "sm-bladeguard-veteran-squad",
+        "sm-company-heroes",
+        "bt-crusader-squad",
+        "sm-intercessor-squad",
+        "bt-sword-brethren-squad"
+      ]
+    },
+    {
+      "id": "bt-marshal",
+      "nameEn": "Marshal",
+      "nameZh": "元帥 (Marshal)",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "CAPTAIN"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "mar-combi",
+          "nameEn": "Combi-weapon",
+          "nameZh": "組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "mar-pp",
+          "nameEn": "Plasma Pistol",
+          "nameZh": "電漿手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "mar-pw",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "mar-axe",
+          "nameEn": "Power Axe / Relic Blade",
+          "nameZh": "動力戰斧",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-mar-ranged",
+          "nameEn": "Ranged Weapon",
+          "nameZh": "遠程武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-mar-pp",
+          "choices": [
+            {
+              "id": "ch-mar-pp",
+              "labelEn": "Plasma Pistol",
+              "labelZh": "電漿手槍",
+              "addsWeaponIds": [
+                "mar-pp"
+              ],
+              "replacesWeaponIds": [
+                "mar-combi"
+              ]
+            },
+            {
+              "id": "ch-mar-combi",
+              "labelEn": "Combi-weapon",
+              "labelZh": "組合武器",
+              "addsWeaponIds": [
+                "mar-combi"
+              ],
+              "replacesWeaponIds": [
+                "mar-pp"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bt-marshal-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-marshal-strategist",
+          "nameEn": "Transhuman Strategist",
+          "nameZh": "超人戰略家",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+        },
+        {
+          "id": "bt-mar-rites",
+          "nameEn": "Rites of Battle",
+          "nameZh": "戰鬥儀典（-1 CP）",
+          "type": "datasheet",
+          "textEn": "Once per battle round, reduce CP cost of a Stratagem targeting this unit by 1 CP.",
+          "textZh": "每戰輪全軍限 1 次，對本單位使用計謀時 CP 消耗 -1。"
+        },
+        {
+          "id": "bt-mar-finest",
+          "nameEn": "Finest Hour",
+          "nameZh": "巔峰時刻",
+          "type": "datasheet",
+          "textEn": "Once per battle in the Fight phase, gain +3 Attacks and [DEVASTATING WOUNDS] (TODO: 待勘誤核對 (11E)).",
+          "textZh": "每場限 1 次近戰階段獲得 +3 A 與 [毀滅創傷]（TODO: 待勘誤核對 (11E)）。",
+          "oncePerBattle": true
+        }
+      ],
+      "leaderTargets": [
+        "sm-assault-intercessor-squad",
+        "sm-bladeguard-veteran-squad",
+        "bt-crusader-squad",
+        "sm-infernus-squad",
+        "sm-intercessor-squad",
+        "sm-sternguard-veteran-squad",
+        "bt-sword-brethren-squad"
+      ]
+    },
+    {
+      "id": "bt-sword-brethren-squad",
+      "nameEn": "Sword Brethren Squad",
+      "nameZh": "劍衛兄弟會小隊",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 4,
+          "basePoints": 115,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "models": 5,
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "models": 9,
+          "basePoints": 250,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 275,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "SWORD BRETHREN SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "sb-hbp",
+          "nameEn": "Heavy Bolt Pistol",
+          "nameZh": "重型爆彈手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "sb-pw",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "sb-th",
+          "nameEn": "Thunder Hammer (Special)",
+          "nameZh": "雷霆戰鎚（特武）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "sb-lc",
+          "nameEn": "Twin Lightning Claws (Special)",
+          "nameZh": "雙聯閃電爪（特武）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-sb-spec",
+          "nameEn": "Special Melee Weapon",
+          "nameZh": "特武近戰（雷鎚／閃電爪）",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "ch-sb-th",
+          "choices": [
+            {
+              "id": "ch-sb-th",
+              "labelEn": "1x Thunder Hammer",
+              "labelZh": "1 把雷霆戰鎚（替換 1 把動力劍）",
+              "addsWeaponIds": [
+                "sb-th"
+              ],
+              "deductsWeaponIds": [
+                "sb-pw"
+              ],
+              "replacesWeaponIds": [
+                "sb-lc"
+              ]
+            },
+            {
+              "id": "ch-sb-lc",
+              "labelEn": "1x Twin Lightning Claws",
+              "labelZh": "1 對閃電爪（替換 1 把動力劍）",
+              "addsWeaponIds": [
+                "sb-lc"
+              ],
+              "deductsWeaponIds": [
+                "sb-pw"
+              ],
+              "replacesWeaponIds": [
+                "sb-th"
+              ]
+            },
+            {
+              "id": "ch-sb-all-pw",
+              "labelEn": "All Master-crafted Power Weapons",
+              "labelZh": "全隊精工動力武器",
+              "replacesWeaponIds": [
+                "sb-th",
+                "sb-lc"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bt-sword-brethren-squad-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-sb-vow",
+          "nameEn": "Vow-Sworn Bladesmen",
+          "nameZh": "誓言劍士",
+          "type": "datasheet",
+          "textEn": "When selected to fight, choose +1 Attacks OR +1 Damage for melee weapons in this unit (TODO: 待勘誤核對 (11E)).",
+          "textZh": "近戰作戰時可擇一讓全隊近戰武器 +1 攻擊次數或 +1 傷害（11 版確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        }
+      ]
+    },
+    {
+      "id": "bt-impulsor",
+      "nameEn": "Black Templars Impulsor",
+      "nameZh": "黑色聖殿・脈衝星運輸車",
+      "role": "Dedicated Transport",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 11,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "100mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "IMPERIUM",
+        "IMPULSOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "bti-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "雙側風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "bti-mm",
+          "nameEn": "Multi-melta (Pintle)",
+          "nameZh": "車頂多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "bti-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-bti-roof",
+          "nameEn": "Roof Equipment (MFM v1.6)",
+          "nameZh": "車頂裝備（護盾穹頂 0 pts / 軌道通訊陣列 +10 pts）",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-bti-shield",
+          "choices": [
+            {
+              "id": "ch-bti-shield",
+              "labelEn": "Shield Dome (0 pts, 5+ InSv)",
+              "labelZh": "護盾穹頂 (0 pts，5+ 無敵)",
+              "grantsInvuln": "5+",
+              "pointsDelta": 0
+            },
+            {
+              "id": "ch-bti-comms",
+              "labelEn": "Orbital Comms Array (+10 pts)",
+              "labelZh": "軌道通訊陣列 (+10 pts)",
+              "pointsDelta": 10
+            }
+          ]
+        },
+        {
+          "id": "opt-bti-pintle",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameZh": "黑色聖殿專屬多管熱熔砲 (+10 pts)",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-bti-no-mm",
+          "choices": [
+            {
+              "id": "ch-bti-no-mm",
+              "labelEn": "Standard (0 pts)",
+              "labelZh": "標準武裝 (0 pts)",
+              "replacesWeaponIds": [
+                "bti-mm"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "ch-bti-mm",
+              "labelEn": "Multi-melta (+10 pts)",
+              "labelZh": "多管熱熔砲 (+10 pts)",
+              "addsWeaponIds": [
+                "bti-mm"
+              ],
+              "pointsDelta": 10
+            }
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 7,
+        "allowedKeywords": [
+          [
+            "ADEPTUS ASTARTES",
+            "TACTICUS",
+            "INFANTRY"
+          ],
+          [
+            "ADEPTUS ASTARTES",
+            "PHOBOS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "TERMINATOR",
+          "GRAVIS",
+          "JUMP PACK"
+        ],
+        "summaryZh": "容量 7 名戰術甲／恐懼甲步兵（如 5 劍衛＋赫爾布雷希特＋城主副官！禁載終結者／重甲／跳躍背包）"
+      },
+      "abilities": [
+        {
+          "id": "bt-imp-dd",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
+          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+        },
+        {
+          "id": "bt-imp-fd",
+          "nameEn": "Firing Deck 6",
+          "nameZh": "射擊甲板 6",
+          "type": "core",
+          "textEn": "Up to 6 embarked models may shoot from inside.",
+          "textZh": "車內最多 6 名乘員可從甲板開火。"
+        },
+        {
+          "id": "bt-impulsor-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-imp-assault",
+          "nameEn": "Assault Vehicle",
+          "nameZh": "突擊載具",
+          "type": "datasheet",
+          "textEn": "Units can disembark after this Transport has Advanced (cannot charge).",
+          "textZh": "突進後乘員仍可下車（但不可衝鋒）。"
+        }
+      ]
+    },
+    {
+      "id": "bt-gladiator-lancer",
+      "nameEn": "Black Templars Gladiator Lancer",
+      "nameZh": "黑色聖殿・角鬥士槍騎兵坦克",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 165,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "100mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "IMPERIUM",
+        "GLADIATOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "btgl-laser",
+          "nameEn": "Lancer Laser Destroyer",
+          "nameZh": "槍騎兵雷射毀滅砲",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D6+3",
+          "keywords": [
+            "HEAVY"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btgl-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "btgl-mm",
+          "nameEn": "Multi-melta (Pintle)",
+          "nameZh": "車頂多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "btgl-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-btgl-mm",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-btgl-no-mm",
+          "choices": [
+            {
+              "id": "ch-btgl-no-mm",
+              "labelEn": "Standard (0 pts)",
+              "labelZh": "標準武裝 (0 pts)",
+              "replacesWeaponIds": [
+                "btgl-mm"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "ch-btgl-mm",
+              "labelEn": "Multi-melta (+10 pts)",
+              "labelZh": "多管熱熔砲 (+10 pts)",
+              "addsWeaponIds": [
+                "btgl-mm"
+              ],
+              "pointsDelta": 10
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bt-gl-dd",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
+          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+        },
+        {
+          "id": "bt-gladiator-lancer-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-gl-aquilon",
+          "nameEn": "Aquilon Optics",
+          "nameZh": "鷹眼瞄準鏡",
+          "type": "datasheet",
+          "textEn": "Re-roll 1 Hit, 1 Wound, and 1 Damage roll each time this model shoots.",
+          "textZh": "每次射擊免費重骰 1 次命中、1 次致傷與 1 次傷害！"
+        }
+      ]
+    },
+    {
+      "id": "bt-gladiator-reaper",
+      "nameEn": "Black Templars Gladiator Reaper",
+      "nameZh": "黑色聖殿・角鬥士收割者坦克",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 165,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "100mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "IMPERIUM",
+        "GLADIATOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "btgr-gatling",
+          "nameEn": "Twin Heavy Onslaught Gatling Cannon",
+          "nameZh": "雙聯重型猛攻加特林砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btgr-tb",
+          "nameEn": "Tempest Bolter",
+          "nameZh": "風暴重爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 4"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "btgr-mm",
+          "nameEn": "Multi-melta (Pintle)",
+          "nameZh": "車頂多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "btgr-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-btgr-mm",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-btgr-no-mm",
+          "choices": [
+            {
+              "id": "ch-btgr-no-mm",
+              "labelEn": "Standard (0 pts)",
+              "labelZh": "標準武裝 (0 pts)",
+              "replacesWeaponIds": [
+                "btgr-mm"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "ch-btgr-mm",
+              "labelEn": "Multi-melta (+10 pts)",
+              "labelZh": "多管熱熔砲 (+10 pts)",
+              "addsWeaponIds": [
+                "btgr-mm"
+              ],
+              "pointsDelta": 10
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bt-gr-dd",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
+          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+        },
+        {
+          "id": "bt-gladiator-reaper-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-gr-rain",
+          "nameEn": "Rotating Death",
+          "nameZh": "旋轉死神",
+          "type": "datasheet",
+          "textEn": "Twin Heavy Onslaught Gatling Cannon gains [SUSTAINED HITS 2] against INFANTRY.",
+          "textZh": "加特林主砲掃射步兵時獲 [連擊 2]！"
+        }
+      ]
+    },
+    {
+      "id": "bt-gladiator-valiant",
+      "nameEn": "Black Templars Gladiator Valiant",
+      "nameZh": "黑色聖殿・角鬥士勇者坦克",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 145,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "100mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "IMPERIUM",
+        "GLADIATOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "btgv-tl",
+          "nameEn": "Twin Las-talon",
+          "nameZh": "雙聯雷射爪砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btgv-side-mm",
+          "nameEn": "Multi-melta (Sponsons)",
+          "nameZh": "雙側多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "btgv-pintle-mm",
+          "nameEn": "Multi-melta (Pintle)",
+          "nameZh": "車頂多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "btgv-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-btgv-mm",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameZh": "黑色聖殿車頂多管熱熔砲 (+10 pts)",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-btgv-no-mm",
+          "choices": [
+            {
+              "id": "ch-btgv-no-mm",
+              "labelEn": "Standard (0 pts)",
+              "labelZh": "標準武裝 (0 pts)",
+              "replacesWeaponIds": [
+                "btgv-pintle-mm"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "ch-btgv-mm",
+              "labelEn": "Pintle Multi-melta (+10 pts)",
+              "labelZh": "車頂多管熱熔砲 (+10 pts)",
+              "addsWeaponIds": [
+                "btgv-pintle-mm"
+              ],
+              "pointsDelta": 10
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bt-gv-dd",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
+          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+        },
+        {
+          "id": "bt-gladiator-valiant-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-gv-ferocious",
+          "nameEn": "Ferocious Assault",
+          "nameZh": "猛烈打擊",
+          "type": "datasheet",
+          "textEn": "+1 to Hit when firing Twin Las-talon at closest eligible MONSTER or VEHICLE.",
+          "textZh": "雙聯雷射爪射擊最近巨獸或載具時命中 +1。"
+        }
+      ]
+    },
+    {
+      "id": "bt-repulsor",
+      "nameEn": "Black Templars Repulsor",
+      "nameZh": "黑色聖殿・斥力裝甲運輸車",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 190,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "3+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "SMOKE",
+        "IMPERIUM",
+        "REPULSOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "btr-tlc",
+          "nameEn": "Twin Lascannon",
+          "nameZh": "雙聯雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btr-gatling",
+          "nameEn": "Heavy Onslaught Gatling Cannon",
+          "nameZh": "重型猛攻加特林砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btr-mm",
+          "nameEn": "Multi-melta (Pintle)",
+          "nameZh": "車頂多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "btr-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-btr-mm",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-btr-no-mm",
+          "choices": [
+            {
+              "id": "ch-btr-no-mm",
+              "labelEn": "Standard (0 pts)",
+              "labelZh": "標準武裝 (0 pts)",
+              "replacesWeaponIds": [
+                "btr-mm"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "ch-btr-mm",
+              "labelEn": "Multi-melta (+10 pts)",
+              "labelZh": "多管熱熔砲 (+10 pts)",
+              "addsWeaponIds": [
+                "btr-mm"
+              ],
+              "pointsDelta": 10
+            }
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 14,
+        "allowedKeywords": [
+          [
+            "ADEPTUS ASTARTES",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者（每模佔 2 格）"
+          },
+          {
+            "keyword": "GRAVIS",
+            "slotsPerModel": 2,
+            "labelZh": "重甲 Gravis（每模佔 2 格）"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 14 格星際戰士步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
+      },
+      "abilities": [
+        {
+          "id": "bt-rep-dd",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D6 MW.",
+          "textZh": "陣亡擲 6 時，6\" 內單位各受 D6 致命傷。"
+        },
+        {
+          "id": "bt-repulsor-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-rep-emerg",
+          "nameEn": "Emergency Combat Embarkation",
+          "nameZh": "緊急登車",
+          "type": "datasheet",
+          "textEn": "When an enemy declares a charge against a friendly INFANTRY unit within 3\", that unit can embark inside this Repulsor.",
+          "textZh": "敵軍宣告衝鋒 3\" 內友軍步兵時，可緊急登車躲避衝鋒！"
+        }
+      ]
+    },
+    {
+      "id": "bt-repulsor-executioner",
+      "nameEn": "Black Templars Repulsor Executioner",
+      "nameZh": "黑色聖殿・斥力處刑者坦克",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 265,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "3+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "SMOKE",
+        "IMPERIUM",
+        "REPULSOR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "BLACK TEMPLARS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "btrx-hld",
+          "nameEn": "Heavy Laser Destroyer",
+          "nameZh": "重型雷射毀滅砲",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "D6+4",
+          "keywords": [
+            "HEAVY"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btrx-mpi",
+          "nameEn": "Macro Plasma Incinerator",
+          "nameZh": "巨型電漿焚化砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btrx-gat",
+          "nameEn": "Heavy Onslaught Gatling Cannon",
+          "nameZh": "重型猛攻加特林砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "btrx-mm",
+          "nameEn": "Multi-melta (Pintle)",
+          "nameZh": "車頂多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "btrx-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-btrx-main",
+          "nameEn": "Main Turret",
+          "nameZh": "主砲塔",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-btrx-hld",
+          "choices": [
+            {
+              "id": "ch-btrx-hld",
+              "labelEn": "Heavy Laser Destroyer (S16)",
+              "labelZh": "重型雷射毀滅砲 (S16 D6+4)",
+              "addsWeaponIds": [
+                "btrx-hld"
+              ],
+              "replacesWeaponIds": [
+                "btrx-mpi"
+              ]
+            },
+            {
+              "id": "ch-btrx-mpi",
+              "labelEn": "Macro Plasma Incinerator",
+              "labelZh": "巨型電漿焚化砲",
+              "addsWeaponIds": [
+                "btrx-mpi"
+              ],
+              "replacesWeaponIds": [
+                "btrx-hld"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-btrx-mm",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ch-btrx-no-mm",
+          "choices": [
+            {
+              "id": "ch-btrx-no-mm",
+              "labelEn": "Standard (0 pts)",
+              "labelZh": "標準武裝 (0 pts)",
+              "replacesWeaponIds": [
+                "btrx-mm"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "ch-btrx-mm",
+              "labelEn": "Multi-melta (+10 pts)",
+              "labelZh": "多管熱熔砲 (+10 pts)",
+              "addsWeaponIds": [
+                "btrx-mm"
+              ],
+              "pointsDelta": 10
+            }
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 7,
+        "allowedKeywords": [
+          [
+            "ADEPTUS ASTARTES",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者（每模佔 2 格）"
+          },
+          {
+            "keyword": "GRAVIS",
+            "slotsPerModel": 2,
+            "labelZh": "重甲 Gravis（每模佔 2 格）"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 7 格星際戰士步兵（可載 5 劍衛＋2 角色！終結者／重甲／跳躍背包每模佔 2 格）"
+      },
+      "abilities": [
+        {
+          "id": "bt-repx-dd",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D6 MW.",
+          "textZh": "陣亡擲 6 時，6\" 內單位各受 D6 致命傷。"
+        },
+        {
+          "id": "bt-repulsor-executioner-doctrines",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
+          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+        },
+        {
+          "id": "bt-repx-exec",
+          "nameEn": "Executioner",
+          "nameZh": "處刑者",
+          "type": "datasheet",
+          "textEn": "+1 to Hit rolls for ranged attacks targeting units not Below Half-strength (Verified 11E New Recruit).",
+          "textZh": "射擊未半血之敵軍時命中 +1！"
+        }
+      ]
+    }
+  ]
+}

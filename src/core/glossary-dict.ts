@@ -214,6 +214,17 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   LAZARUS: '拉撒路',
   "LION EL'JONSON": '雄獅萊恩艾爾莊森',
   SAMMAEL: '薩麥爾',
+  'SPACE WOLVES': '太空野狼',
+  'BLACK TEMPLARS': '黑色聖殿',
+  'WOLF GUARD': '狼衛',
+  'WOLF GUARD BATTLE LEADER': '狼衛戰鬥領袖',
+  'WOLF PRIEST': '狼牧師',
+  'BLOOD CLAWS': '血爪戰士',
+  'GREY HUNTERS': '灰獵手小隊',
+  'THUNDERWOLF CAVALRY': '雷狼騎兵',
+  WULFEN: '狼化戰士',
+  'CRUSADER SQUAD': '十字軍小隊',
+  'SWORD BRETHREN SQUAD': '劍衛兄弟會小隊',
 };
 
 const PARAMETERIZED_PREFIX_ZH: [string, string][] = [

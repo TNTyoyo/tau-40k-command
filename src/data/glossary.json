@@ -1926,5 +1926,76 @@
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack (GW MFM v1.6)",
     "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sw-saga-of-the-great-wolf",
+    "terms": [
+      "巨狼傳奇",
+      "Saga of the Great Wolf",
+      "SPACE WOLVES",
+      "WOLF GUARD",
+      "WOLF GUARD BATTLE LEADER",
+      "WOLF PRIEST",
+      "BLOOD CLAWS",
+      "GREY HUNTERS",
+      "THUNDERWOLF CAVALRY"
+    ],
+    "category": "faction",
+    "factionId": "space-wolves",
+    "plainZh": "太空野狼 11 版 2 DP 招牌分遣隊：為星際戰士三項戰術準則附加芬里斯加成（突擊 +1 突進與衝鋒／毀滅遠程重骰命中 1／戰術 9\" 內攻擊獲 [連擊 1]），並可再混搭 1 DP 屠獸者傳奇或芬里斯冠軍！",
+    "coreRule": "Saga of the Great Wolf (2 DP，Take and Hold)：為非巨獸／載具單位附加 Encircling Jaws / Hunter's Eye / Ferocious Strike 準則加成；搭配羅根格里姆納爾可實現 T1 深打與 12\" 敵計謀 +1 CP。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Space Wolves Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "sw-wulfen",
+    "terms": [
+      "狼化戰士",
+      "Wulfen",
+      "WULFEN"
+    ],
+    "category": "faction",
+    "factionId": "space-wolves",
+    "plainZh": "被狼基因吞噬的狂暴突擊單位（M9\" T6）：搭蘭德爾／斥力裝甲時每模佔 2 格（禁乘脈衝星／犀牛／空降倉），在「屠獸者傳奇」中對角色／巨獸／載具自動獲得 [致命命中]！",
+    "coreRule": "具 WULFEN 關鍵字之模型在大型運輸車佔 2 格；於 Saga of the Beastslayer 分遣隊中與血爪、雷狼騎兵共享 [LETHAL HITS: CHARACTER/MONSTER/VEHICLE]。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Space Wolves Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "bt-templar-vows",
+    "terms": [
+      "聖殿騎士誓言",
+      "Templar Vows",
+      "Vow-Sworn Crusaders",
+      "誓言十字軍",
+      "BLACK TEMPLARS"
+    ],
+    "category": "faction",
+    "factionId": "black-templars",
+    "plainZh": "11 版黑色聖殿核心已統一採用「戰術準則」，聖殿誓言移至「誓言十字軍 (2 DP)」分遣隊中三選一生效全場：迎接一切挑戰 (+1 致傷 vs T>S)、捍衛帝皇榮耀 (佔點鎖定＋突進做動作)、或憎恨巫術 (打靈能精準＋長槍)！",
+    "coreRule": "Vow-Sworn Crusaders (2 DP，Purge the Foe) 於第 1 戰輪開始時自三項聖殿誓言擇一生效至戰局結束；全軍嚴禁編入任何 PSYKER 智庫單位。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Black Templars Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "bt-crusader-squad",
+    "terms": [
+      "十字軍小隊",
+      "Crusader Squad",
+      "CRUSADER SQUAD",
+      "劍衛兄弟會小隊",
+      "Sword Brethren Squad",
+      "SWORD BRETHREN SQUAD"
+    ],
+    "category": "faction",
+    "factionId": "black-templars",
+    "plainZh": "黑色聖殿雙王牌步兵：「十字軍小隊」為 10/20 人戰線人海（受射擊戰損可狂湧 D6\"，神皇之拳可撲向據點）；「劍衛兄弟會」為 4/5/9/10 人精銳近戰砍王（元帥親衛據點 +1 A 並可升級先攻）！",
+    "coreRule": "Crusader Squad (BATTLELINE) 與 Sword Brethren Squad 皆可由赫爾布雷希特、元帥、格里馬爾杜斯或帝皇冠軍附掛，並可由城主副官 (Castellan) 或十字軍旗手 (Crusade Ancient) 以 Support 雙掛。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Black Templars Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
   }
 ]

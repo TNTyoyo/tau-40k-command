@@ -74,6 +74,22 @@ test('Site-Wide Audit #1: Zero errors across all 4 factions (T\u0027au 43+19, Cu
   assert.equal(daSum.detachments, 18);
   assert.equal(daSum.defaultRosterErrors, 0);
   assert.equal(daSum.starter1000Errors, 0);
+
+  const swSum = byId.get('space-wolves')!;
+  assert.equal(swSum.nonLegendsUnits, 88);
+  assert.equal(swSum.legendsUnits, 0);
+  assert.equal(swSum.totalUnits, 88);
+  assert.equal(swSum.detachments, 18);
+  assert.equal(swSum.defaultRosterErrors, 0);
+  assert.equal(swSum.starter1000Errors, 0);
+
+  const btSum = byId.get('black-templars')!;
+  assert.equal(btSum.nonLegendsUnits, 75);
+  assert.equal(btSum.legendsUnits, 0);
+  assert.equal(btSum.totalUnits, 75);
+  assert.equal(btSum.detachments, 18);
+  assert.equal(btSum.defaultRosterErrors, 0);
+  assert.equal(btSum.starter1000Errors, 0);
 });
 
 test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync accurately with zero empty tables or ×10/×20 anomalies', () => {

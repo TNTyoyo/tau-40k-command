@@ -66,6 +66,8 @@ const READY_FACTION_IDS = [
   'space-marines',
   'blood-angels',
   'dark-angels',
+  'space-wolves',
+  'black-templars',
 ] as const;
 
 const STEP_LABELS = [
@@ -687,7 +689,7 @@ export const SetupWizardPage: React.FC = () => {
               {/* Quick Load Templates for Ready Factions */}
               <div className="pt-1.5 border-t border-[var(--border-main)] space-y-1.5">
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  或一鍵載入已上線 6 陣營範本軍表（適合新手試打／單機雙人體驗）：
+                  或一鍵載入已上線 8 陣營範本軍表（適合新手試打／單機雙人體驗）：
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {READY_FACTION_IDS.map((fid) => {

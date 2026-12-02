@@ -997,13 +997,14 @@
         }
       ],
       "stats": {
-        "m": "7\"",
-        "t": 5,
+        "m": "8\"",
+        "t": 6,
         "sv": "2+",
         "w": 6,
         "ld": "6+",
         "oc": 1,
-        "baseSize": "40mm"
+        "baseSize": "40mm",
+        "invuln": "4+"
       },
       "keywords": [
         "INFANTRY",
