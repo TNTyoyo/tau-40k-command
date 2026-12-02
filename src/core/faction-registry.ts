@@ -1,4 +1,6 @@
 import type React from 'react';
+import { ADEPTA_SORORITAS_FACTION_CONFIG } from '../factions/adepta-sororitas/config.ts';
+import { ASTRA_MILITARUM_FACTION_CONFIG } from '../factions/astra-militarum/config.ts';
 import { BLACK_TEMPLARS_FACTION_CONFIG } from '../factions/black-templars/config.ts';
 import { BLOOD_ANGELS_FACTION_CONFIG } from '../factions/blood-angels/config.ts';
 import { CSM_FACTION_CONFIG } from '../factions/chaos-space-marines/config.ts';
@@ -137,6 +139,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'death-guard': DEATH_GUARD_FACTION_CONFIG,
   tyranids: TYRANIDS_FACTION_CONFIG,
   necrons: NECRONS_FACTION_CONFIG,
+  'astra-militarum': ASTRA_MILITARUM_FACTION_CONFIG,
+  'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -154,6 +158,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'death-guard': DEATH_GUARD_FACTION_CONFIG.baseline,
   tyranids: TYRANIDS_FACTION_CONFIG.baseline,
   necrons: NECRONS_FACTION_CONFIG.baseline,
+  'astra-militarum': ASTRA_MILITARUM_FACTION_CONFIG.baseline,
+  'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -171,6 +177,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'death-guard': DEATH_GUARD_FACTION_CONFIG.plugin,
   tyranids: TYRANIDS_FACTION_CONFIG.plugin,
   necrons: NECRONS_FACTION_CONFIG.plugin,
+  'astra-militarum': ASTRA_MILITARUM_FACTION_CONFIG.plugin,
+  'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -187,6 +195,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   'death-guard': [...DEATH_GUARD_FACTION_CONFIG.armyRuleWidgets],
   tyranids: [...TYRANIDS_FACTION_CONFIG.armyRuleWidgets],
   necrons: [...NECRONS_FACTION_CONFIG.armyRuleWidgets],
+  'astra-militarum': [...ASTRA_MILITARUM_FACTION_CONFIG.armyRuleWidgets],
+  'adepta-sororitas': [...ADEPTA_SORORITAS_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

@@ -1,0 +1,5714 @@
+{
+  "factionId": "adepta-sororitas",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Adepta Sororitas Faction Pack / 官方 App v2.8.1 & GW MFM v1.6",
+  "updatedAt": "2026-12-02",
+  "nameEn": "Adepta Sororitas",
+  "nameZh": "戰鬥修女",
+  "isMockSample": false,
+  "dataVersion": "11e-mfm-1.6-2026-12",
+  "lastSyncedAt": "2026-12-02T00:00:00.000Z",
+  "armyRuleNameEn": "Acts of Faith (Miracle Dice)",
+  "armyRuleNameZh": "信仰奇蹟 (Acts of Faith · 奇蹟骰池)",
+  "armyRuleTextEn": "Gain 1 Miracle die (roll D6) at the start of each turn and each time a friendly ADEPTA SORORITAS unit is destroyed. Once per phase per unit (twice in Army of Faith), spend 1 Miracle die from your pool to substitute an Advance, Battle-shock (1 die), Charge (1 die), Damage, Hit, Save, or Wound roll!",
+  "armyRuleTextZh": "每回合開始＋每當我方修女單位被殲滅時各擲 1 顆 D6 存入「奇蹟骰池」！每支單位每階段限發動 1 次信仰奇蹟，直接用池中 1 顆骰子替換命中／致傷／傷害／豁免／突進／衝鋒單顆／戰鬥震懾單顆擲骰！",
+  "armyRules": [
+    {
+      "id": "as-army-acts-of-faith",
+      "nameEn": "Acts of Faith",
+      "nameZh": "信仰奇蹟 (Acts of Faith · 奇蹟骰)",
+      "textEn": "Gain 1 Miracle die at the start of each turn and each time an ADEPTA SORORITAS unit is destroyed. Spend 1 die per unit per phase to substitute Hit, Wound, Damage, Save, Advance, single Charge die, or single Battle-shock die.",
+      "textZh": "每回合開始與友軍單位全滅各得 1 顆奇蹟骰（擲 D6 保留點數）；每單位每階段可用 1 顆直接替換關鍵擲骰（如熱熔 6 傷、4++ 必過、必成衝鋒）！"
+    },
+    {
+      "id": "as-army-support-leaders",
+      "nameEn": "11E Leader + Support Dual-Attachment",
+      "nameZh": "11 版修女雙重附掛（主領袖＋4 大輔助角色）",
+      "textEn": "Hospitaller, Imagifier, Dialogus, and Dogmata have the 11E SUPPORT role and can co-attach alongside Canoness, Palatine, Junith Eruita, or Aestred Thurga on the same Sisters unit!",
+      "textZh": "救護修女、聖像修女、傳道修女與教義訓誡官皆為 11 版 SUPPORT 副領袖，可與修女長／帕拉丁／朱妮絲同時雙重附掛在同一隊修女上！"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "as-hallowed-martyrs",
+      "nameEn": "Hallowed Martyrs",
+      "nameZh": "神聖殉道者（新手推薦・3 DP・負傷 +1 命中／半血 +1 致傷）",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "Take and Hold",
+        "Priority Assets"
+      ],
+      "ruleName": "The Blood of Martyrs",
+      "ruleNameZh": "殉道者之血 (The Blood of Martyrs)",
+      "ruleText": "Each time an ADEPTA SORORITAS model from your army makes an attack, add 1 to the Hit roll if that model's unit is below its Starting Strength, and add 1 to the Wound roll as well if that model's unit is Below Half-strength.",
+      "ruleTextZh": "每當友軍戰鬥修女模型發動攻擊時：若所屬單位低於起始人數，命中骰 +1；若已低於半血，致傷骰也同時 +1！越戰越勇、極度適合新手的經典分遣隊。",
+      "enhancements": [
+        {
+          "id": "as-enh-hm-saintly-example",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Saintly Example",
+          "nameZh": "聖潔典範",
+          "points": 10,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "When the bearer is destroyed, you gain an additional D3 Miracle dice.",
+          "textZh": "持有者陣亡時，額外獲得 D3 顆奇蹟骰！"
+        },
+        {
+          "id": "as-enh-hm-mantle-of-ophelia",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Mantle of Ophelia",
+          "nameZh": "歐菲莉亞斗篷",
+          "points": 20,
+          "restrictionEn": "CANONESS or PALATINE model only.",
+          "restrictionZh": "僅限修女長或帕拉丁。",
+          "textEn": "Each time an attack is allocated to the bearer, change the Damage characteristic of that attack to 1.",
+          "textZh": "每次分配給持有者的攻擊，其傷害 (D) 一律改為 1！"
+        },
+        {
+          "id": "as-enh-hm-chaplet-of-sacrifice",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Chaplet of Sacrifice",
+          "nameZh": "犧牲念珠",
+          "points": 25,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "At the end of your Command phase, re-roll 1 Miracle die from your pool (or up to 3 Miracle dice if the bearer's unit is below Starting Strength).",
+          "textZh": "我方指揮階段結束時可重擲池中 1 顆奇蹟骰（若持有者單位已減員，改為重擲最多 3 顆）！"
+        },
+        {
+          "id": "as-enh-hm-through-suffering-strength",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Through Suffering, Strength",
+          "nameZh": "苦難生力",
+          "points": 25,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Add 1 to the Attacks, Strength and Damage of the bearer's melee weapons (+2 to A/S/D instead if the bearer has lost one or more wounds).",
+          "textZh": "持有者近戰武器 A/S/D 各 +1；若持有者已失血，改為 A/S/D 各 +2！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "as-st-hm-divine-intervention",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Divine Intervention",
+          "nameZh": "神聖干預（復活角色）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when an ADEPTA SORORITAS CHARACTER is destroyed.",
+          "whenZh": "任一階段，友軍修女角色剛陣亡時。",
+          "targetEn": "That just-destroyed ADEPTA SORORITAS CHARACTER (excluding Saint Celestine; once per battle per character).",
+          "targetZh": "剛陣亡之修女角色（不含聖潔萊斯汀；每名角色限 1 次）。",
+          "effectEn": "Discard 1-3 Miracle dice. At the end of the phase, set the model back up unengaged with D3 + (discarded dice) wounds!",
+          "effectZh": "棄置 1～3 顆奇蹟骰；本階段結束時於原處附近重新復活該角色，血量為 D3 + 棄置骰數！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-hm-suffering-sacrifice",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Suffering and Sacrifice",
+          "nameZh": "受難與犧牲（嘲諷吸火）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of the Fight phase.",
+          "whenZh": "近戰階段開始時。",
+          "targetEn": "One ADEPTA SORORITAS INFANTRY or WALKER unit.",
+          "targetZh": "1 支友軍修女步兵或步行機甲單位。",
+          "effectEn": "Until the end of the phase, enemy models within Engagement Range must target this unit with all their melee attacks.",
+          "effectZh": "本階段結束前，與本隊接戰的敵方模型所有近戰攻擊都必須強制指定本隊為目標！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-hm-righteous-vengeance",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Righteous Vengeance",
+          "nameZh": "義憤復仇",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ADEPTA SORORITAS unit not yet selected to fight.",
+          "targetZh": "1 支本階段尚未搏鬥的修女單位。",
+          "effectEn": "Re-roll melee Hit rolls; if Below Half-strength, re-roll melee Wound rolls as well.",
+          "effectZh": "近戰全重擲命中；若本隊低於半血，連近戰致傷也全重擲！"
+        },
+        {
+          "id": "as-st-hm-sanctified-immolation",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Sanctified Immolation",
+          "nameZh": "神聖自爆",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when an ADEPTA SORORITAS VEHICLE with Deadly Demise is destroyed.",
+          "whenZh": "任一階段，具致命毀滅之修女載具被摧毀時。",
+          "targetEn": "That just-destroyed VEHICLE.",
+          "targetZh": "剛被摧毀之載具。",
+          "effectEn": "Deadly Demise automatically triggers without rolling.",
+          "effectZh": "無需擲骰，自動觸發致命毀滅爆炸！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-hm-spirit-of-the-martyr",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Spirit of the Martyr",
+          "nameZh": "殉道者之魂（死前反砍）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, when selected as a melee target.",
+          "whenZh": "近戰階段被敵軍指定為攻擊目標時。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支被瞄準的修女單位。",
+          "effectEn": "Destroyed models that have not fought yet fight back before being removed!",
+          "effectZh": "本階段被擊殺且尚未出手的模型不立刻移除，待敵人打完後反擊再離場！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-hm-praise-the-fallen",
+          "detachmentId": "as-hallowed-martyrs",
+          "nameEn": "Praise the Fallen",
+          "nameZh": "讚頌陣亡者（還擊射擊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after an enemy unit destroys 1+ models in your unit.",
+          "whenZh": "對手射擊階段，友軍有模型被射殺後。",
+          "targetEn": "That ADEPTA SORORITAS unit.",
+          "targetZh": "剛減員的修女單位。",
+          "effectEn": "Your unit immediately shoots back at that enemy unit!",
+          "effectZh": "本隊立刻向開火的敵軍單位反擊射擊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "as-army-of-faith",
+      "nameEn": "Army of Faith",
+      "nameZh": "信仰軍團（2 DP・每單位每階段 2 次信仰奇蹟）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Sacred Rites",
+      "ruleNameZh": "神聖儀式 (Sacred Rites)",
+      "ruleText": "Each ADEPTA SORORITAS unit from your army can perform up to two Acts of Faith per phase, instead of just one.",
+      "ruleTextZh": "友軍每支戰鬥修女單位每階段最多可發動 **2 次信仰奇蹟**（而非 1 次）！搭配噴射背包天使軍團光環計謀，極致放大奇蹟骰價值。",
+      "enhancements": [
+        {
+          "id": "as-enh-aof-divine-aspect",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Divine Aspect",
+          "nameZh": "神聖威儀",
+          "points": 5,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "In your Movement phase, select 1 enemy unit within 12\" to take a Battle-shock test; if failed, gain 1 Miracle die.",
+          "textZh": "我方移動階段指定 12\" 內 1 支敵軍做戰鬥震懾測試，失敗則我方 +1 奇蹟骰。"
+        },
+        {
+          "id": "as-enh-aof-litanies-of-faith",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Litanies of Faith",
+          "nameZh": "信仰禱文",
+          "points": 10,
+          "restrictionEn": "CANONESS or PALATINE model only.",
+          "restrictionZh": "僅限修女長或帕拉丁。",
+          "textEn": "At the start of your Command phase, pass a Leadership test to gain 1 Miracle die.",
+          "textZh": "我方指揮階段開始時通過領導力測試即可 +1 奇蹟骰。"
+        },
+        {
+          "id": "as-enh-aof-blade-of-st-ellynor",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Blade of Saint Ellynor",
+          "nameZh": "聖艾莉諾之刃",
+          "points": 15,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Bearer's melee weapons gain +1 S, +1 AP, and [PRECISION]; destroying 1+ enemy models in melee grants 1 Miracle die.",
+          "textZh": "持有者近戰武器 +1 S、AP 改善 1 並獲 [精準]；近戰擊殺模型即 +1 奇蹟骰！"
+        },
+        {
+          "id": "as-enh-aof-triptych-macharian",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Triptych of the Macharian Crusade",
+          "nameZh": "馬卡里烏斯聖像三聯畫",
+          "points": 20,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Each time the bearer uses an Act of Faith to substitute a saving throw, that saving throw automatically succeeds regardless of the Miracle die value!",
+          "textZh": "持有者消耗任一點數奇蹟骰替換豁免時，無論點數是多少皆**自動豁免成功**（1 點也能擋大砲！）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "as-st-aof-shield-of-faith",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Shield of Faith",
+          "nameZh": "信仰之盾（5+ 抗致命）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, after suffering a mortal wound.",
+          "whenZh": "任一階段承受致命傷時。",
+          "targetEn": "That unit or a friendly JUMP PACK unit within 3\".",
+          "targetZh": "受創單位或 3\" 內噴射背包修女。",
+          "effectEn": "FNP 5+ vs mortal wounds (also projects a 3\" aura if used on a JUMP PACK unit).",
+          "effectZh": "獲得對致命傷 5+ 無懼傷痛（若用於噴射背包單位，同時賦予 3\" 內友軍）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-aof-light-of-the-emperor",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Light of the Emperor",
+          "nameZh": "帝皇之光（無視減益）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command"
+          ],
+          "turn": "either",
+          "whenEn": "Command phase.",
+          "whenZh": "指揮階段。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "Until end of turn, ignore all modifiers to stats, BS/WS, and rolls (except saves); 3\" aura if JUMP PACK.",
+          "effectZh": "本回合無視體質、BS/WS 與骰值減益（不含豁免）；若為噴射背包則擴散成 3\" 光環！"
+        },
+        {
+          "id": "as-st-aof-faith-and-fury",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Faith and Fury",
+          "nameZh": "信仰與怒火（長矛）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "Melee weapons gain [LANCE]; if 1+ enemy models destroyed, gain 1 Miracle die.",
+          "effectZh": "近戰武器獲 [長矛]（衝鋒致傷 +1）；擊殺模型再 +1 奇蹟骰！"
+        },
+        {
+          "id": "as-st-aof-blinding-radiance",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Blinding Radiance",
+          "nameZh": "致盲聖光（-1 命中）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase, when targeted.",
+          "whenZh": "對手射擊或近戰階段被瞄準時。",
+          "targetEn": "One ADEPTA SORORITAS INFANTRY or nearby JUMP PACK unit.",
+          "targetZh": "1 支修女步兵或 3\" 內噴射背包單位。",
+          "effectEn": "-1 to Hit rolls against your unit (3\" aura for Infantry if used on JUMP PACK unit).",
+          "effectZh": "敵軍對本隊攻擊命中 -1（若用於噴射背包，同時保護 3\" 內步兵）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-aof-divine-guidance",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Divine Guidance",
+          "nameZh": "神聖指引（+1 AP）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or the Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "Improve AP by 1; if 1+ enemy models destroyed, gain 1 Miracle die!",
+          "effectZh": "本階段攻擊 AP 改善 1；擊殺任意敵模再 +1 奇蹟骰！"
+        },
+        {
+          "id": "as-st-aof-angelic-descent",
+          "detachmentId": "as-army-of-faith",
+          "nameEn": "Angelic Descent",
+          "nameZh": "天使撤離（回預備隊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One unengaged ADEPTA SORORITAS JUMP PACK unit.",
+          "targetZh": "1 支未接戰的噴射背包修女單位。",
+          "effectEn": "Remove from battlefield and place into Strategic Reserves.",
+          "effectZh": "撤離戰場進入戰略預備隊，下回合重新空降！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "as-bringers-of-flame",
+      "nameEn": "Bringers of Flame",
+      "nameZh": "烈焰使者（2 DP・全軍遠程 [突擊]＋6\" 內力量 +1）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Fervent Purgation",
+      "ruleNameZh": "狂熱淨化 (Fervent Purgation)",
+      "ruleText": "Ranged weapons equipped by ADEPTA SORORITAS models from your army have the [ASSAULT] ability, and each time an attack made with such a weapon targets a unit within 6\", add 1 to the Strength characteristic of that attack.",
+      "ruleTextZh": "全軍修女遠程武器自動獲得 **[突擊]**（突進後仍可射擊），且射擊 **6\" 內目標時力量 S +1**！搭配火焰／熱熔與運輸車強攻無比痛快。",
+      "enhancements": [
+        {
+          "id": "as-enh-bof-iron-surplice",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Iron Surplice of Saint Istalela",
+          "nameZh": "聖伊斯塔蕾拉鐵袍",
+          "points": 10,
+          "restrictionEn": "CANONESS or PALATINE model only.",
+          "restrictionZh": "僅限修女長或帕拉丁。",
+          "textEn": "The bearer has a Save characteristic of 2+ and Feel No Pain 5+.",
+          "textZh": "持有者護甲提升為 2+ 並獲無懼傷痛 5+。"
+        },
+        {
+          "id": "as-enh-bof-righteous-rage",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Righteous Rage",
+          "nameZh": "正義狂怒",
+          "points": 15,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "When selected to fight, discard up to 3 Miracle dice to gain +1 A and +1 S per die discarded.",
+          "textZh": "近戰出手前可棄置最多 3 顆奇蹟骰，每棄 1 顆本階段近戰 A+1、S+1。"
+        },
+        {
+          "id": "as-enh-bof-manual-st-griselda",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Manual of Saint Griselda",
+          "nameZh": "聖格莉塞達聖典",
+          "points": 20,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Start of your Command phase: discard up to 2 Miracle dice to add 1 Miracle die equal to their sum (max 6).",
+          "textZh": "我方指揮階段開始時可棄置 2 顆低點奇蹟骰，合成為 1 顆點數相加（上限 6）的高點奇蹟骰！"
+        },
+        {
+          "id": "as-enh-bof-fire-and-fury",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Fire and Fury",
+          "nameZh": "烈火與狂怒",
+          "points": 30,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "While leading a unit, +1 Attacks to Torrent weapons and [SUSTAINED HITS 1] to all other ranged weapons.",
+          "textZh": "帶隊時全隊 [洪流] 噴火武器攻擊數 +1，其餘遠程武器獲 [連擊 1]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "as-st-bof-shield-of-aversion",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Shield of Aversion",
+          "nameZh": "厭惡之盾（-1 AP）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase, when targeted.",
+          "whenZh": "對手射擊或近戰階段被瞄準時。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "Worsen AP of incoming attacks by 1.",
+          "effectZh": "敵方攻擊 AP 惡化 1。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-bof-righteous-blows",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Righteous Blows",
+          "nameZh": "正義痛擊（致命命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "Melee weapons gain [LETHAL HITS]; destroying enemy models forces a Battle-shock test.",
+          "effectZh": "近戰獲 [致命命中]，造成減員則逼迫目標立刻做戰鬥震懾測試。"
+        },
+        {
+          "id": "as-st-bof-carry-forth",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Carry Forth the Faithful",
+          "nameZh": "載運信徒（突進下車）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, just before a TRANSPORT Advances.",
+          "whenZh": "我方移動階段，修女運輸車突進前。",
+          "targetEn": "That ADEPTA SORORITAS TRANSPORT.",
+          "targetZh": "該修女運輸車。",
+          "effectEn": "Re-roll Advance rolls and units can disembark after Advancing (cannot charge).",
+          "effectZh": "運輸車重擲突進骰，且突進後乘客仍可下車射擊！"
+        },
+        {
+          "id": "as-st-bof-cleansing-flames",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Cleansing Flames",
+          "nameZh": "淨化之焰（噴火毀滅創傷）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "Torrent weapons gain [DEVASTATING WOUNDS].",
+          "effectZh": "全隊 [洪流] 噴火武器獲 [毀滅創傷]！"
+        },
+        {
+          "id": "as-st-bof-rites-of-fire",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Rites of Fire",
+          "nameZh": "烈焰儀式（下車 +1 致傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One unit that disembarked from a TRANSPORT this turn.",
+          "targetZh": "1 支本回合剛下運輸車的修女單位。",
+          "effectEn": "+1 to Wound against enemy units within 6\" and on an objective; forces Battle-shock if models destroyed.",
+          "effectZh": "射擊 6\" 內據點敵軍致傷 +1，造成減員逼迫戰鬥震懾！"
+        },
+        {
+          "id": "as-st-bof-blazing-ire",
+          "detachmentId": "as-bringers-of-flame",
+          "nameEn": "Blazing Ire",
+          "nameZh": "熾烈怒火（被射下車反擊）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after an enemy unit shoots your TRANSPORT.",
+          "whenZh": "對手射擊階段，友軍運輸車挨打後。",
+          "targetEn": "That ADEPTA SORORITAS TRANSPORT.",
+          "targetZh": "剛挨打的修女運輸車。",
+          "effectEn": "One embarked unit disembarks and immediately shoots back at that enemy unit!",
+          "effectZh": "車內 1 支乘客立刻下車並對該敵軍單位反擊射擊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "as-champions-of-faith",
+      "nameEn": "Champions of Faith",
+      "nameZh": "信仰捍衛者（2 DP・互斥 REVEREND・正義狀態＋聖潔衛隊 OC+1）",
+      "dpCost": 2,
+      "exclusiveTag": "REVEREND",
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Righteous Purpose",
+      "ruleNameZh": "正義使命 (Righteous Purpose)",
+      "ruleText": "Celestian Sacresants gain +1 OC while not Battle-shocked. In your Command phase, select up to 3 ADEPTA SORORITAS units to become Righteous (+1\" M, +1 Ld, and +1 WS/BS for Battle Sisters, Celestian Insidiants, Celestian Sacresants & Paragon Warsuits). Has REVEREND tag.",
+      "ruleTextZh": "未震懾的聖潔衛隊 OC +1；每輪我方指揮階段指定最多 3 隊進入「正義」狀態：+1\" 移動、+1 領導力，且修女／聖潔衛隊／聖潔潛行者／典範機甲 **WS/BS 改善 1**！具 `[REVEREND]` 互斥標籤。",
+      "enhancements": [
+        {
+          "id": "as-enh-cof-eyes-of-the-oracle",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Eyes of the Oracle",
+          "nameZh": "神諭之眼",
+          "points": 10,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Bearer's weapons gain [PRECISION]; destroying an enemy CHARACTER grants 1 CP.",
+          "textZh": "持有者武器獲 [精準]，擊殺敵方角色獲得 +1 CP。"
+        },
+        {
+          "id": "as-enh-cof-triptych-of-judgement",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Triptych of Judgement",
+          "nameZh": "審判三聯畫",
+          "points": 15,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Models in bearer's unit ignore any/all modifiers to BS, WS, and Hit rolls.",
+          "textZh": "持有者全隊攻擊無視所有 BS、WS 與命中修正。"
+        },
+        {
+          "id": "as-enh-cof-sanctified-amulet",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Sanctified Amulet",
+          "nameZh": "聖化護符（12\" 防深打）",
+          "points": 25,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Enemy Reserves cannot be set up within 12\" of the bearer.",
+          "textZh": "敵方預備隊不可於持有者 12\" 內進場。"
+        },
+        {
+          "id": "as-enh-cof-mark-of-devotion",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Mark of Devotion",
+          "nameZh": "虔誠印記",
+          "points": 30,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "+1 melee Attacks (+2 Attacks and +1 Damage instead while unit is Righteous).",
+          "textZh": "持有者近戰 A+1；處於正義狀態時改為近戰 A+2、D+1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "as-st-cof-shield-of-denial",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Shield of Denial",
+          "nameZh": "拒絕之盾",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, after mortal wounds allocated.",
+          "whenZh": "任一階段承受致命傷時。",
+          "targetEn": "That ADEPTA SORORITAS unit.",
+          "targetZh": "該修女單位。",
+          "effectEn": "FNP 6+ vs mortal wounds (FNP 5+ if Righteous).",
+          "effectZh": "對致命傷無懼傷痛 6+（正義狀態升級 5+）。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-cof-suffer-not",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Suffer Not The Unfaithful",
+          "nameZh": "絕不寬貸不信者",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or the Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段。",
+          "targetEn": "One Righteous ADEPTA SORORITAS unit.",
+          "targetZh": "1 支正義狀態的修女單位。",
+          "effectEn": "Gain either [LETHAL HITS] or [SUSTAINED HITS 1].",
+          "effectZh": "任選獲得 [致命命中] 或 [連擊 1]！"
+        },
+        {
+          "id": "as-st-cof-heart-of-heresy",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "To The Heart Of Heresy",
+          "nameZh": "直刺異端核心",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "+1 melee Strength (and +1 AP if Righteous).",
+          "effectZh": "近戰力量 +1（正義狀態再改善 AP 1）！"
+        },
+        {
+          "id": "as-st-cof-path-of-righteous",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Path of the Righteous",
+          "nameZh": "正義之道（6\" 貼近）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ADEPTA SORORITAS unit.",
+          "targetZh": "1 支修女單位。",
+          "effectEn": "Pile-in and Consolidate up to 6\".",
+          "effectZh": "跟進與鞏固距離提升至 6\"。"
+        },
+        {
+          "id": "as-st-cof-bastion-of-faith",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Bastion of Faith",
+          "nameZh": "信仰堡壘（聖潔衛隊 -1 命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, when Celestian Sacresants targeted.",
+          "whenZh": "近戰階段聖潔衛隊被瞄準時。",
+          "targetEn": "One CELESTIAN SACRESANTS unit.",
+          "targetZh": "1 支聖潔衛隊。",
+          "effectEn": "-1 to Hit rolls against it (and another Sacresants within 6\" if Righteous).",
+          "effectZh": "敵軍對其命中 -1（正義狀態可再保護 6\" 內另一隊聖潔衛隊）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-cof-indefatigable",
+          "detachmentId": "as-champions-of-faith",
+          "nameEn": "Indefatigable Dedication",
+          "nameZh": "堅毅奉獻（撤退射擊／衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, after Falling Back.",
+          "whenZh": "我方移動階段撤退後。",
+          "targetEn": "That ADEPTA SORORITAS unit.",
+          "targetZh": "該撤退單位。",
+          "effectEn": "Eligible to shoot (and charge too if Righteous).",
+          "effectZh": "撤退後仍可射擊（正義狀態連衝鋒都可）！"
+        }
+      ]
+    },
+    {
+      "id": "as-penitent-host",
+      "nameEn": "Penitent Host",
+      "nameZh": "贖罪大軍（2 DP・三大贖罪誓言・懺悔修女／苦鞭者／贖罪機甲）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleName": "Desperate For Redemption",
+      "ruleNameZh": "渴求救贖 (Desperate For Redemption)",
+      "ruleText": "At the start of your Command phase, select 1 of 3 Vows of Atonement (each once per battle) for PENITENT models: The Path of the Penitent (+3\" M), Absolution in Battle (+1 A & +1 S on charge), or Death Before Disgrace (2+ fight on death).",
+      "ruleTextZh": "我方指揮階段三選一贖罪誓言（各限 1 次）：①贖罪之路（移動 +3\"）；②戰中赦免（衝鋒近戰 A+1、S+1）；③寧死無辱（2+ 死前反砍）！",
+      "enhancements": [
+        {
+          "id": "as-enh-ph-catechism",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Catechism of Divine Penitence",
+          "nameZh": "神聖懺悔教理",
+          "points": 15,
+          "restrictionEn": "CANONESS, PALATINE or MINISTORUM PRIEST model only.",
+          "restrictionZh": "僅限修女長、帕拉丁或國教牧師。",
+          "textEn": "The bearer gains the PENITENT keyword.",
+          "textZh": "持有者獲得 [贖罪者 (PENITENT)] 關鍵字。"
+        },
+        {
+          "id": "as-enh-ph-refrain",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Refrain of Enduring Faith",
+          "nameZh": "堅忍信仰副歌",
+          "points": 15,
+          "restrictionEn": "PENITENT model only.",
+          "restrictionZh": "僅限贖罪者角色。",
+          "textEn": "While leading a unit, models in that unit have a 5+ invulnerable save.",
+          "textZh": "帶隊時全隊獲得 5+ 無敵豁免。"
+        },
+        {
+          "id": "as-enh-ph-verse-holy-piety",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Verse of Holy Piety",
+          "nameZh": "神聖虔誠詩節",
+          "points": 15,
+          "restrictionEn": "PENITENT model only.",
+          "restrictionZh": "僅限贖罪者角色。",
+          "textEn": "Once per battle round start, activate an extra Vow of Atonement for the bearer's unit.",
+          "textZh": "每場 1 次可為本隊額外開啟任一道贖罪誓言。"
+        },
+        {
+          "id": "as-enh-ph-psalm-judgement",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Psalm of Righteous Judgement",
+          "nameZh": "正義審判聖詠",
+          "points": 20,
+          "restrictionEn": "ADEPTA SORORITAS model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "Each time an enemy unit is destroyed by a PENITENT unit, discard 1 Miracle die to gain a Miracle die of value 6.",
+          "textZh": "友軍贖罪者單位殲滅敵隊時，可棄置 1 顆奇蹟骰並直接換取 1 顆 **6 點**奇蹟骰！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "as-st-ph-final-redemption",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Final Redemption",
+          "nameZh": "最終救贖（死後黏點）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when a PENITENT unit on your objective is destroyed.",
+          "whenZh": "任一階段，據點上贖罪者全滅時。",
+          "targetEn": "That PENITENT unit.",
+          "targetZh": "剛全滅之贖罪者單位。",
+          "effectEn": "Objective remains under your control until opponent takes it.",
+          "effectZh": "陣亡後該據點依然由我方黏點控制！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-ph-purity-of-suffering",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Purity of Suffering",
+          "nameZh": "苦難之純（4+ 無懼傷痛）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段被瞄準時。",
+          "targetEn": "One PENITENT unit.",
+          "targetZh": "1 支贖罪者單位。",
+          "effectEn": "PENITENT models gain Feel No Pain 4+.",
+          "effectZh": "獲得無懼傷痛 4+！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "as-st-ph-passion-of-penitent",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Passion of the Penitent",
+          "nameZh": "贖罪狂熱（5+ 爆擊）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One PENITENT unit.",
+          "targetZh": "1 支贖罪者單位。",
+          "effectEn": "Melee hits of 5+ score Critical Hits.",
+          "effectZh": "近戰 5+ 即算爆擊命中！"
+        },
+        {
+          "id": "as-st-ph-lash-of-guilt",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Lash of Guilt",
+          "nameZh": "罪惡之鞭（突進衝鋒）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, before a PENITENT unit Advances.",
+          "whenZh": "我方移動階段贖罪者突進前。",
+          "targetEn": "That PENITENT unit.",
+          "targetZh": "該贖罪者單位。",
+          "effectEn": "Eligible to charge after Advancing (PENITENT ENGINES auto-Advance +6\").",
+          "effectZh": "突進後仍可衝鋒（贖罪機甲更自動固定 +6\" 突進）！"
+        },
+        {
+          "id": "as-st-ph-boundless-zeal",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Boundless Zeal",
+          "nameZh": "無盡狂熱（撤退射／衝）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, after Falling Back.",
+          "whenZh": "我方移動階段撤退後。",
+          "targetEn": "That ADEPTA SORORITAS unit.",
+          "targetZh": "該撤退單位。",
+          "effectEn": "Eligible to shoot or charge (both if PENITENT).",
+          "effectZh": "撤退後可射擊或衝鋒（贖罪者兩者皆可）。"
+        },
+        {
+          "id": "as-st-ph-devout-fanaticism",
+          "detachmentId": "as-penitent-host",
+          "nameEn": "Devout Fanaticism",
+          "nameZh": "虔誠狂信（挨打暴衝 D6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after being shot.",
+          "whenZh": "對手射擊階段挨打後。",
+          "targetEn": "One PENITENT unit.",
+          "targetZh": "挨打的贖罪者單位。",
+          "effectEn": "Make a surge move of up to D6\".",
+          "effectZh": "向敵軍方向暴衝最多 D6\"！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "as-chorus-of-condemnation",
+      "nameEn": "Chorus of Condemnation",
+      "nameZh": "譴責聖歌團（1 DP・飛行修女＋驅魔飛彈車協同）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleName": "Angelic Judgement",
+      "ruleNameZh": "天使審判 (Angelic Judgement)",
+      "ruleText": "Friendly ADEPTA SORORITAS INFANTRY FLY units gain Condemnatory Psalms: in your Shooting phase, select 1 visible enemy within 12\" to become condemned (+3\" detection range).",
+      "ruleTextZh": "友軍飛行修女步兵於射擊階段可指定 12\" 內 1 支敵軍陷入「譴責」狀態（偵測距離 +3\"），搭配驅魔戰車連攜打出毀滅創傷與 +1 命中！",
+      "enhancements": [
+        {
+          "id": "as-enh-coc-symphonic-payload",
+          "detachmentId": "as-chorus-of-condemnation",
+          "nameEn": "Symphonic Payload (Upgrade)",
+          "nameZh": "交響彈藥（升級強化）",
+          "points": 10,
+          "restrictionEn": "Exorcist unit only.",
+          "restrictionZh": "僅限驅魔戰車單位。",
+          "textEn": "This unit can re-roll rolls to determine the Attacks characteristic of a weapon.",
+          "textZh": "可重擲武器攻擊次數 (A) 的隨機骰（如 D6+2 / 3D6）！",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "as-exorcist"
+          ]
+        },
+        {
+          "id": "as-enh-coc-clarion-of-urgency",
+          "detachmentId": "as-chorus-of-condemnation",
+          "nameEn": "Clarion of Urgency",
+          "nameZh": "急迫聖號",
+          "points": 15,
+          "restrictionEn": "Canoness with Jump Pack model only.",
+          "restrictionZh": "僅限噴射背包修女長。",
+          "textEn": "At the end of your opponent's Fight phase, if unengaged, place this unit in Strategic Reserves.",
+          "textZh": "對手近戰階段結束若未接戰，可免費收起進戰略預備隊！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "as-st-coc-devastating-reprise",
+          "detachmentId": "as-chorus-of-condemnation",
+          "nameEn": "Devastating Reprise",
+          "nameZh": "毀滅重奏",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, after an Exorcist has shot.",
+          "whenZh": "我方射擊階段驅魔戰車射擊後。",
+          "targetEn": "One friendly ADEPTA SORORITAS INFANTRY FLY unit.",
+          "targetZh": "1 支飛行修女步兵。",
+          "effectEn": "Ranged attacks targeting an enemy (non-Monster/Vehicle) hit by the Exorcist gain [DEVASTATING WOUNDS].",
+          "effectZh": "對驅魔戰車命中的非巨獸/載具敵軍，飛行修女遠程獲 [毀滅創傷]！"
+        },
+        {
+          "id": "as-st-coc-harmonised-exorcism",
+          "detachmentId": "as-chorus-of-condemnation",
+          "nameEn": "Harmonised Exorcism",
+          "nameZh": "和諧驅魔（+1 命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, when an Exorcist is selected to shoot.",
+          "whenZh": "我方射擊階段驅魔戰車射擊時。",
+          "targetEn": "That Exorcist unit.",
+          "targetZh": "該驅魔戰車。",
+          "effectEn": "+1 to Hit against an enemy visible within 9\" of a friendly INFANTRY FLY unit.",
+          "effectZh": "射擊飛行修女 9\" 內可見敵軍獲得命中 +1！"
+        },
+        {
+          "id": "as-st-coc-inspirational-canticles",
+          "detachmentId": "as-chorus-of-condemnation",
+          "nameEn": "Inspirational Battle Canticles",
+          "nameZh": "激勵戰歌（解震懾）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "command"
+          ],
+          "turn": "either",
+          "whenEn": "Start of the Command phase.",
+          "whenZh": "指揮階段開始時。",
+          "targetEn": "One friendly INFANTRY FLY or Exorcist unit.",
+          "targetZh": "1 支飛行修女或驅魔戰車。",
+          "effectEn": "Remove Battle-shock from 1 friendly Adepta Sororitas unit within 6\".",
+          "effectZh": "立刻解除 6\" 內 1 支友軍修女單位的戰鬥震懾！"
+        }
+      ]
+    },
+    {
+      "id": "as-sacred-champions",
+      "nameEn": "Sacred Champions",
+      "nameZh": "神聖勇士（1 DP・互斥 REVEREND・聖潔單位全攻擊 +1 BS/WS）",
+      "dpCost": 1,
+      "exclusiveTag": "REVEREND",
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Holy Quest",
+      "ruleNameZh": "神聖征途 (Holy Quest)",
+      "ruleText": "Friendly CELESTIAN units' attacks have +1 BS and WS. This detachment has the REVEREND tag and cannot be taken with another REVEREND detachment.",
+      "ruleTextZh": "友軍所有 `[CELESTIAN]`（聖潔衛隊、聖潔潛行者）攻擊一律 **BS 與 WS 改善 1**！具 `[REVEREND]` 互斥標籤（不可與信仰捍衛者同選）。",
+      "enhancements": [
+        {
+          "id": "as-enh-sc-perfervid-haste",
+          "detachmentId": "as-sacred-champions",
+          "nameEn": "Perfervid Haste",
+          "nameZh": "狂熱疾行",
+          "points": 10,
+          "restrictionEn": "Adepta Sororitas model only.",
+          "restrictionZh": "僅限戰鬥修女角色。",
+          "textEn": "This unit has +1\" Move.",
+          "textZh": "所屬單位移動 +1\"。"
+        },
+        {
+          "id": "as-enh-sc-writ-of-compunction",
+          "detachmentId": "as-sacred-champions",
+          "nameEn": "Writ of Compunction (Upgrade)",
+          "nameZh": "悔悟敕令（升級強化）",
+          "points": 20,
+          "restrictionEn": "Celestian Sacresants unit only.",
+          "restrictionZh": "僅限聖潔衛隊單位。",
+          "textEn": "This unit has +1 OC.",
+          "textZh": "該聖潔衛隊單位全模型 OC +1！",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "as-celestian-sacresants"
+          ]
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "as-st-sc-sanctified-blows",
+          "detachmentId": "as-sacred-champions",
+          "nameEn": "Sanctified Blows",
+          "nameZh": "聖化痛擊（+1 A/S）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, when Celestian Sacresants selected to fight.",
+          "whenZh": "近戰階段聖潔衛隊搏鬥時。",
+          "targetEn": "That Celestian Sacresants unit.",
+          "targetZh": "該聖潔衛隊。",
+          "effectEn": "Melee attacks have +1 A and +1 S.",
+          "effectZh": "近戰攻擊次數 +1、力量 +1！"
+        },
+        {
+          "id": "as-st-sc-unflinching",
+          "detachmentId": "as-sacred-champions",
+          "nameEn": "Unflinching Determination",
+          "nameZh": "堅定不移（突進／撤退衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, when Celestian Sacresants Advances/Falls Back.",
+          "whenZh": "我方移動階段聖潔衛隊突進或撤退時。",
+          "targetEn": "That Celestian Sacresants unit.",
+          "targetZh": "該聖潔衛隊。",
+          "effectEn": "Ranged weapons gain [ASSAULT] and unit remains eligible to shoot and declare a charge.",
+          "effectZh": "遠程獲 [突擊]，且突進／撤退後仍可射擊與衝鋒！"
+        },
+        {
+          "id": "as-st-sc-faithful-fortitude",
+          "detachmentId": "as-sacred-champions",
+          "nameEn": "Faithful Fortitude",
+          "nameZh": "忠貞堅韌（5+ 抗致命）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when Celestian Sacresants suffers a mortal wound.",
+          "whenZh": "任一階段聖潔衛隊承受致命傷時。",
+          "targetEn": "That Celestian Sacresants unit.",
+          "targetZh": "該聖潔衛隊。",
+          "effectEn": "Feel No Pain 5+ against mortal wounds until end of phase.",
+          "effectZh": "本階段對致命傷無懼傷痛 5+。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "as-sanctified-orators",
+      "nameEn": "Sanctified Orators",
+      "nameZh": "聖化宣道團（1 DP・角色 +1 Ld＋不佔強化上限）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Hymns of Battle",
+      "ruleNameZh": "戰場聖歌 (Hymns of Battle)",
+      "ruleText": "Enhancements selected from this detachment do not count towards the total number of enhancements in your army. Friendly ADEPTA SORORITAS CHARACTER units have +1 Ld.",
+      "ruleTextZh": "本分遣隊選取的強化**不計入全軍 3 個強化上限**，且全軍修女角色領導力 +1！非常適合搭配 2 DP 分遣隊使用。",
+      "enhancements": [
+        {
+          "id": "as-enh-so-hagiomnifex",
+          "detachmentId": "as-sanctified-orators",
+          "nameEn": "Hagiomnifex (Upgrade)",
+          "nameZh": "聖徒萬能聖匣（升級強化）",
+          "points": 25,
+          "restrictionEn": "Adepta Sororitas Character model only (excluding Penitent units).",
+          "restrictionZh": "僅限非贖罪者之修女角色。",
+          "textEn": "Once per turn at the start of a phase, pick 1 of 5 hymns: +6\" detection range, auto-pass Battle-shock, +1\" M, +1 S to attacks, or -1 to wound when enemy S > T!",
+          "textZh": "每回合 1 次於階段開始五選一聖詠：偵測 +6\"、自動通過震懾、移動 +1\"、攻擊力量 +1，或受高力量攻擊致傷 -1！",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleKeywords": [
+            "CHARACTER"
+          ]
+        }
+      ],
+      "stratagems": []
+    }
+  ],
+  "units": [
+    {
+      "id": "as-morvenn-vahl",
+      "nameEn": "Morvenn Vahl",
+      "nameZh": "高階修女長・莫文瓦爾",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 215
+        }
+      ],
+      "stats": {
+        "m": 8,
+        "t": 7,
+        "sv": 2,
+        "invuln": 4,
+        "w": 8,
+        "ld": 6,
+        "oc": 3
+      },
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "MORVENN VAHL"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-fidelis",
+          "nameEn": "Fidelis",
+          "nameZh": "忠誠重爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-paragon-ml-prioris",
+          "nameEn": "Paragon missile launcher - prioris",
+          "nameZh": "典範飛彈（穿甲）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
+        },
+        {
+          "id": "as-w-paragon-ml-sanctorum",
+          "nameEn": "Paragon missile launcher - sanctorum",
+          "nameZh": "典範飛彈（破片）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2D6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-lance-illum-strike",
+          "nameEn": "Lance of Illumination - strike",
+          "nameZh": "啟迪長矛（重擊）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "as-w-lance-illum-sweep",
+          "nameEn": "Lance of Illumination - sweep",
+          "nameZh": "啟迪長矛（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "as-ab-abbess",
+          "nameEn": "Abbess Sanctorum",
+          "nameZh": "修道院大總管（全重擲命中＋致傷）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, models in that unit can re-roll Hit and Wound rolls!",
+          "textZh": "附掛典範戰甲時，全隊射擊與近戰皆可**全重擲命中與全重擲致傷**！"
+        },
+        {
+          "id": "as-ab-righteous-repugnance",
+          "nameEn": "Righteous Repugnance",
+          "nameZh": "正義厭惡（棄 1 骰 +3 A）",
+          "type": "datasheet",
+          "textEn": "When selected to shoot or fight, discard 1 Miracle die for +3 Attacks to Fidelis & Lance of Illumination; gain 1 Miracle die per enemy unit destroyed.",
+          "textZh": "射擊或近戰前可棄置 1 顆奇蹟骰讓主武器攻擊數 +3；殲滅敵隊再 +1 奇蹟骰。"
+        },
+        {
+          "id": "as-ab-vahl-supreme",
+          "nameEn": "Supreme Commander",
+          "nameZh": "最高統帥（必為戰帥）",
+          "type": "datasheet",
+          "textEn": "If this model is in your army, it must be your WARLORD.",
+          "textZh": "編入軍表時必須設為戰帥！"
+        }
+      ],
+      "leaderTargets": [
+        "as-paragon-warsuits"
+      ]
+    },
+    {
+      "id": "as-saint-celestine",
+      "nameEn": "Saint Celestine",
+      "nameZh": "活聖人・聖潔萊斯汀",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 135
+        }
+      ],
+      "stats": {
+        "m": 12,
+        "t": 3,
+        "sv": 2,
+        "invuln": 4,
+        "w": 5,
+        "ld": 6,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "JUMP PACK",
+        "FLY",
+        "GRENADES",
+        "IMPERIUM",
+        "SAINT CELESTINE"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-ardent-blade-r",
+          "nameEn": "The Ardent Blade (ranged)",
+          "nameZh": "熾熱聖劍（烈焰）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "as-w-cel-bp",
+          "nameEn": "Bolt pistol (Geminae)",
+          "nameZh": "雙子護衛爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-ardent-blade-m",
+          "nameEn": "The Ardent Blade (melee)",
+          "nameZh": "熾熱聖劍（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "as-w-cel-pw",
+          "nameEn": "Power weapon (Geminae)",
+          "nameZh": "雙子護衛動力劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 2
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-healing-tears",
+          "nameEn": "Healing Tears",
+          "nameZh": "治癒之淚（每輪復活 1 雙子）",
+          "type": "datasheet",
+          "textEn": "In your Command phase, return 1 destroyed Geminae Superia model; while Geminae alive, Celestine has FNP 4+.",
+          "textZh": "我方指揮階段復活 1 名雙子護衛；只要雙子存活，聖潔萊斯汀享有 4+ 無懼傷痛！"
+        },
+        {
+          "id": "as-ab-miraculous-int",
+          "nameEn": "Miraculous Intervention",
+          "nameZh": "奇蹟復生（2+ 滿血復活）",
+          "type": "datasheet",
+          "textEn": "First time Celestine is destroyed, on a 2+ at end of phase set her back up with full wounds.",
+          "textZh": "首次陣亡時於階段結束擲 2+ 直接滿血復活（每場 1 次）！",
+          "oncePerBattle": true
+        }
+      ],
+      "leaderTargets": [
+        "as-seraphim-squad",
+        "as-zephyrim-squad"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "as-triumph-of-st-katherine",
+      "nameEn": "Triumph of Saint Katherine",
+      "nameZh": "聖凱瑟琳凱旋儀仗",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 245
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 4,
+        "w": 18,
+        "ld": 6,
+        "oc": 6
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "TRIUMPH OF SAINT KATHERINE"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-triumph-bp",
+          "nameEn": "Bolt pistols",
+          "nameZh": "聖遺物爆彈手槍群",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-triumph-relic",
+          "nameEn": "Relic weapons",
+          "nameZh": "聖女遺物武器群",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "18",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-solemn-proc",
+          "nameEn": "Solemn Procession",
+          "nameZh": "莊嚴巡行（每輪必得 6 點奇蹟骰）",
+          "type": "datasheet",
+          "textEn": "At the start of your turn, the Miracle die you gain automatically has a value of 6!",
+          "textZh": "只要在場，每輪我方回合開始獲得的奇蹟骰不擲骰直接固定為 **6 點**！"
+        },
+        {
+          "id": "as-ab-relics-matriarchs",
+          "nameEn": "Relics of the Matriarchs (Aura 6\")",
+          "nameZh": "聖母遺物 6\" 雙光環（六選二）",
+          "type": "datasheet",
+          "textEn": "Start of battle round, pick up to 2 of 6 auras (+2\" M & +1 Adv/Chg, re-roll Battle-shock, 2 Acts of Faith/phase, re-roll ranged Wounds of 1, FNP 6+, or +1 melee AP).",
+          "textZh": "每戰輪開始六選二 6\" 光環：+2\" 移速/+1 突進衝鋒、重擲震懾、雙信仰奇蹟、射擊重擲致傷 1、6+ 無懼傷痛、近戰 AP+1！"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad"
+      ]
+    },
+    {
+      "id": "as-junith-eruita",
+      "nameEn": "Junith Eruita",
+      "nameZh": "朱妮絲・艾魯伊塔（宣道座駕）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": 8,
+        "t": 5,
+        "sv": 2,
+        "invuln": 4,
+        "w": 8,
+        "ld": 6,
+        "oc": 2
+      },
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "EPIC HERO",
+        "FLY",
+        "IMPERIUM",
+        "JUNITH ERUITA"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-junith-hf",
+          "nameEn": "Twin Ministorum heavy flamer",
+          "nameZh": "雙聯國教重噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-mace-castigation",
+          "nameEn": "Mace of Castigation",
+          "nameZh": "懲戒權杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "as-ab-fiery-conviction",
+          "nameEn": "Fiery Conviction",
+          "nameZh": "熾熱信念（每輪 +1 CP）",
+          "type": "datasheet",
+          "textEn": "Start of your Command phase: discard 1 Miracle die OR pass a Leadership test to gain 1 CP.",
+          "textZh": "我方指揮階段開始時，棄置 1 顆奇蹟骰或通過 Ld 測試即額外獲得 **+1 CP**！"
+        },
+        {
+          "id": "as-ab-pulpit",
+          "nameEn": "The Pulpit of Saint Holline's Basilica",
+          "nameZh": "聖霍琳講壇（隱匿＋近戰被命中 -1）",
+          "type": "datasheet",
+          "textEn": "This unit has Stealth and melee attacks targeting this unit suffer -1 to Hit.",
+          "textZh": "所屬單位獲 [隱匿] 且被近戰攻擊命中 -1！"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-intranzia-fraye",
+      "nameEn": "Intranzia Fraye",
+      "nameZh": "高階訓誡官・因特蘭齊亞・弗雷",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135
+        }
+      ],
+      "stats": {
+        "m": 8,
+        "t": 7,
+        "sv": 3,
+        "invuln": 4,
+        "w": 8,
+        "ld": 6,
+        "oc": 3
+      },
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "PENITENT",
+        "INTRANZIA FRAYE"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-fraye-hb",
+          "nameEn": "Heavy bolter (×2)",
+          "nameZh": "雙重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-fraye-hf",
+          "nameEn": "Ministorum heavy flamer (×2)",
+          "nameZh": "雙國教重噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "as-w-fraye-melta-m",
+          "nameEn": "Melta missile array",
+          "nameZh": "熱熔飛彈陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "MELTA 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-mace-praxedes",
+          "nameEn": "Mace of Saint Praxedes",
+          "nameZh": "聖普拉克塞德斯權杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-throne-of-blame",
+          "nameEn": "Throne of Blame",
+          "nameZh": "審罪王座",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-fnp-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "Roll D6 per wound lost: 5+ ignores it.",
+          "textZh": "每次失血擲 5+ 免疫該點傷害。"
+        },
+        {
+          "id": "as-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "as-ab-judged-exec",
+          "nameEn": "Judged for Execution",
+          "nameZh": "宣判處決（全軍對目標獲 [致命命中]）",
+          "type": "datasheet",
+          "textEn": "End of your Movement phase, mark 1 visible enemy within 18\": all friendly ADEPTA SORORITAS attacks vs that target gain [LETHAL HITS]!",
+          "textZh": "11 版新傳奇英雄！移動階段結束標記 18\" 內 1 敵軍，全軍修女攻擊該目標皆獲 **[致命命中]**！"
+        },
+        {
+          "id": "as-ab-righteous-denun",
+          "nameEn": "Righteous Denunciation",
+          "nameZh": "正義譴責（6\" 敵軍 -1 震懾）",
+          "type": "datasheet",
+          "textEn": "Start of Fight phase, enemies within 6\" take Battle-shock at -1.",
+          "textZh": "近戰階段開始時，6\" 內所有敵軍強制以 -1 進行戰鬥震懾測試。"
+        }
+      ]
+    },
+    {
+      "id": "as-aestred-thurga",
+      "nameEn": "Aestred Thurga and Agathae Dolan",
+      "nameZh": "聖旗手・艾斯特蕾德與阿加莎",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 2,
+        "invuln": 4,
+        "w": 4,
+        "ld": 6,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "AESTRED THURGA"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-aestred-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-blade-vigil",
+          "nameEn": "Blade of Vigil",
+          "nameZh": "守望之刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "as-w-scribe-staff",
+          "nameEn": "Scribe's staff",
+          "nameZh": "書記官法杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-auto-tapestry",
+          "nameEn": "Auto-Tapestry of the Emperor's Judgement",
+          "nameZh": "帝皇審判織錦（全隊近戰 [毀滅創傷]）",
+          "type": "datasheet",
+          "textEn": "While Aestred Thurga is leading a unit, melee weapons equipped by models in that unit have [DEVASTATING WOUNDS].",
+          "textZh": "帶隊時全隊近戰武器獲得 [毀滅創傷]！"
+        },
+        {
+          "id": "as-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-daemonifuge",
+      "nameEn": "Daemonifuge",
+      "nameZh": "逐魔雙星（艾芙蕾爾與凱加尼爾）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 85
+        }
+      ],
+      "stats": {
+        "m": 8,
+        "t": 3,
+        "sv": 3,
+        "invuln": 4,
+        "w": 5,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "DAEMONIFUGE"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-sanctity-r",
+          "nameEn": "Sanctity (psychic)",
+          "nameZh": "聖潔震擊",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-CHAOS 2+",
+            "PRECISION"
+          ]
+        },
+        {
+          "id": "as-w-outcast-shuriken",
+          "nameEn": "The Outcast's Weapons (ranged)",
+          "nameZh": "流放者手裡劍手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-sanctity-m",
+          "nameEn": "Sanctity (melee)",
+          "nameZh": "聖潔之劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-CHAOS 2+",
+            "PRECISION"
+          ]
+        },
+        {
+          "id": "as-w-outcast-blade",
+          "nameEn": "The Outcast's Weapons (melee)",
+          "nameZh": "流放者雙刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PRECISION"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "as-ab-lone-op",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特工",
+          "type": "core",
+          "textEn": "Cannot be targeted outside 12\".",
+          "textZh": "12\" 以外無法被遠程瞄準。"
+        },
+        {
+          "id": "as-ab-fights-first-df",
+          "nameEn": "Fights First",
+          "nameZh": "先攻",
+          "type": "core",
+          "textEn": "Fights in Fights First step.",
+          "textZh": "近戰階段享有 [先攻]（免費英雄干預！）。"
+        },
+        {
+          "id": "as-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "as-canoness",
+      "nameEn": "Canoness",
+      "nameZh": "戰鬥修女長 (Canoness)",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 4,
+        "w": 4,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "CANONESS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-can-pp-std",
+          "nameEn": "Plasma pistol (standard)",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "as-w-can-pp-sup",
+          "nameEn": "Plasma pistol (supercharge)",
+          "nameZh": "電漿手槍（超載）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-can-bb",
+          "nameEn": "Blessed blade",
+          "nameZh": "聖祝巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-sacred-command",
+          "nameEn": "Sacred Command",
+          "nameZh": "神聖命令（每輪 1 次 -1 CP 計謀）",
+          "type": "datasheet",
+          "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1 CP.",
+          "textZh": "每戰輪 1 次，本隊使用計謀費用 **-1 CP**！"
+        },
+        {
+          "id": "as-ab-emperors-grace",
+          "nameEn": "The Emperor's Grace",
+          "nameZh": "帝皇恩典（每場 1 次 2+ 無敵）",
+          "type": "datasheet",
+          "textEn": "Once per battle at start of any phase, gain 2+ invulnerable save until end of phase.",
+          "textZh": "每場限 1 次於階段開始啟動 2+ 無敵豁免！",
+          "oncePerBattle": true
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-canoness-jump-pack",
+      "nameEn": "Canoness with Jump Pack",
+      "nameZh": "噴射背包修女長",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": 12,
+        "t": 3,
+        "sv": 3,
+        "invuln": 4,
+        "w": 3,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "JUMP PACK",
+        "FLY",
+        "GRENADES",
+        "IMPERIUM",
+        "CANONESS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-cjp-hf",
+          "nameEn": "Ministorum hand flamer",
+          "nameZh": "國教手噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-cjp-halberd",
+          "nameEn": "Blessed halberd",
+          "nameZh": "聖祝長戟",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-cjp-cmd",
+          "nameEn": "Sacred Command",
+          "nameZh": "神聖命令（每輪 -1 CP 計謀）",
+          "type": "datasheet",
+          "textEn": "Once per battle round, reduce CP cost of a Stratagem targeting this unit by 1 CP.",
+          "textZh": "每戰輪 1 次，本隊使用計謀費用 **-1 CP**！"
+        },
+        {
+          "id": "as-ab-divine-deliv",
+          "nameEn": "Divine Deliverance",
+          "nameZh": "神聖裁決（每場 1 次 +3 A＋毀滅創傷）",
+          "type": "datasheet",
+          "textEn": "Once per battle at start of Fight phase: +3 melee Attacks and [DEVASTATING WOUNDS]!",
+          "textZh": "每場限 1 次近戰開始爆發：近戰攻擊數 +3 並獲 [毀滅創傷]！",
+          "oncePerBattle": true
+        }
+      ],
+      "leaderTargets": [
+        "as-seraphim-squad",
+        "as-zephyrim-squad"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "as-palatine",
+      "nameEn": "Palatine",
+      "nameZh": "帕拉丁副官 (Palatine)",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 4,
+        "w": 4,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "PALATINE"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-pal-pp-std",
+          "nameEn": "Plasma pistol (standard)",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "as-w-pal-pp-sup",
+          "nameEn": "Plasma pistol (supercharge)",
+          "nameZh": "電漿手槍（超載）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-pal-blade",
+          "nameEn": "Palatine blade",
+          "nameZh": "帕拉丁聖劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-fury-righteous",
+          "nameEn": "Fury of the Righteous",
+          "nameZh": "正義之怒（全隊武器獲 [致命命中]）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, weapons equipped by models in that unit have [LETHAL HITS].",
+          "textZh": "帶隊時全隊遠程與近戰武器皆獲得 **[致命命中]**！"
+        },
+        {
+          "id": "as-ab-rapturous-blows",
+          "nameEn": "Rapturous Blows",
+          "nameZh": "狂喜打擊（棄 1 奇蹟骰額外致命傷）",
+          "type": "datasheet",
+          "textEn": "When selected to fight, discard 1 Miracle die: each melee wound inflicts +1 mortal wound.",
+          "textZh": "近戰時可棄置 1 顆奇蹟骰，每次近戰致傷額外附加 1 點致命傷！"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-hospitaller",
+      "nameEn": "Hospitaller",
+      "nameZh": "救護修女（副領袖 · SUPPORT）",
+      "role": "Character",
+      "maxCopies": 3,
+      "isSupportLeader": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "repetitionTax": [
+            0,
+            10,
+            10
+          ],
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 6,
+        "w": 3,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "IMPERIUM",
+        "HOSPITALLER"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-hosp-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-chirurgeon",
+          "nameEn": "Chirurgeon's tools",
+          "nameZh": "戰地醫具",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-support-leader",
+          "nameEn": "Support Character",
+          "nameZh": "輔助領袖 (SUPPORT · 支援雙附掛！)",
+          "type": "core",
+          "textEn": "11E SUPPORT role: can co-attach alongside a Canoness / Palatine / Junith Eruita / Aestred Thurga on the same Sisters squad!",
+          "textZh": "11 版支援副領袖：可與修女長／帕拉丁／朱妮絲等主領袖同時雙重附掛於同一支修女小隊！"
+        },
+        {
+          "id": "as-ab-medicus",
+          "nameEn": "Medicus Ministorum",
+          "nameZh": "國教醫術（全隊 5+ 無懼傷痛＋每輪復活）",
+          "type": "datasheet",
+          "textEn": "Led unit gains Feel No Pain 5+; in your Command phase return 1 destroyed model (or discard 1 Miracle die to return D3+1 models!).",
+          "textZh": "帶隊賦予全隊 **5+ 無懼傷痛**，指揮階段復活 1 名模型（棄置 1 顆奇蹟骰升級復活 D3+1 名）！"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-imagifier",
+      "nameEn": "Imagifier",
+      "nameZh": "聖像修女（副領袖 · SUPPORT）",
+      "role": "Character",
+      "maxCopies": 3,
+      "isSupportLeader": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 4,
+        "w": 3,
+        "ld": 6,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "IMAGIFIER"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-img-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "as-w-img-bg",
+          "nameEn": "Boltgun",
+          "nameZh": "爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-img-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-support-leader",
+          "nameEn": "Support Character",
+          "nameZh": "輔助領袖 (SUPPORT · 支援雙附掛！)",
+          "type": "core",
+          "textEn": "11E SUPPORT role: can co-attach alongside a Canoness / Palatine / Junith Eruita / Aestred Thurga on the same Sisters squad!",
+          "textZh": "11 版支援副領袖：可與修女長／帕拉丁／朱妮絲等主領袖同時雙重附掛於同一支修女小隊！"
+        },
+        {
+          "id": "as-ab-litany-deeds",
+          "nameEn": "Litany of Deeds",
+          "nameZh": "聖蹟禱詞（全隊 2+ 護甲／4+ 無敵）",
+          "type": "datasheet",
+          "textEn": "Led unit improves Save to 2+ (4+ invuln); re-roll Miracle dice gained when units die within 12\".",
+          "textZh": "帶隊時賦予小隊 2+ 護甲與 4+ 無敵豁免（聖潔衛隊享重擲 12\" 內陣亡奇蹟骰）！"
+        },
+        {
+          "id": "as-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-dialogus",
+      "nameEn": "Dialogus",
+      "nameZh": "傳道修女（副領袖 · SUPPORT）",
+      "role": "Character",
+      "maxCopies": 3,
+      "isSupportLeader": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 40
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 6,
+        "w": 3,
+        "ld": 6,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "IMPERIUM",
+        "DIALOGUS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-dial-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-dial-staff",
+          "nameEn": "Dialogus staff",
+          "nameZh": "傳道法杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-support-leader",
+          "nameEn": "Support Character",
+          "nameZh": "輔助領袖 (SUPPORT · 支援雙附掛！)",
+          "type": "core",
+          "textEn": "11E SUPPORT role: can co-attach alongside a Canoness / Palatine / Junith Eruita / Aestred Thurga on the same Sisters squad!",
+          "textZh": "11 版支援副領袖：可與修女長／帕拉丁／朱妮絲等主領袖同時雙重附掛於同一支修女小隊！"
+        },
+        {
+          "id": "as-ab-stirring-rhetoric",
+          "nameEn": "Stirring Rhetoric",
+          "nameZh": "激昂佈道（任意奇蹟骰變 6 點！）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, each time that unit performs an Act of Faith, change the value of 1 Miracle die used to a 6! Once per battle clear Battle-shock within 12\".",
+          "textZh": "帶隊時該單位發動信仰奇蹟用的奇蹟骰**直接變成 6 點**！且每場 1 次可清除 12\" 內友軍戰鬥震懾！"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-dogmata",
+      "nameEn": "Dogmata",
+      "nameZh": "教義訓誡官（副領袖 · SUPPORT）",
+      "role": "Character",
+      "maxCopies": 3,
+      "isSupportLeader": true,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 45
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 6,
+        "w": 3,
+        "ld": 6,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "DOGMATA"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-dog-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-dog-mace",
+          "nameEn": "Mace of the Righteous",
+          "nameZh": "正義權杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-support-leader",
+          "nameEn": "Support Character",
+          "nameZh": "輔助領袖 (SUPPORT · 支援雙附掛！)",
+          "type": "core",
+          "textEn": "11E SUPPORT role: can co-attach alongside a Canoness / Palatine / Junith Eruita / Aestred Thurga on the same Sisters squad!",
+          "textZh": "11 版支援副領袖：可與修女長／帕拉丁／朱妮絲等主領袖同時雙重附掛於同一支修女小隊！"
+        },
+        {
+          "id": "as-ab-executioner",
+          "nameEn": "Executioner of Heretics",
+          "nameZh": "異端處決者（小隊 OC +1）",
+          "type": "datasheet",
+          "textEn": "Led unit gains +1 Objective Control (OC).",
+          "textZh": "帶隊時全隊模型據點控制力 OC +1。"
+        },
+        {
+          "id": "as-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-celestian-sacresants",
+        "as-celestian-insidiants",
+        "as-dominion-squad",
+        "as-retributor-squad",
+        "as-sisters-novitiate-squad"
+      ]
+    },
+    {
+      "id": "as-ministorum-priest",
+      "nameEn": "Ministorum Priest",
+      "nameZh": "國教牧師 (Ministorum Priest)",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 6,
+        "invuln": 4,
+        "w": 3,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "IMPERIUM",
+        "PENITENT",
+        "MINISTORUM PRIEST"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-priest-v",
+          "nameEn": "Zealot's vindictor (ranged)",
+          "nameZh": "狂信者火槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-priest-vm",
+          "nameEn": "Zealot's vindictor (melee)",
+          "nameZh": "狂信者鏈鋸槍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至指定護衛小隊（可與 1 名支援輔助角色雙重附掛！）。"
+        },
+        {
+          "id": "as-ab-righteous-hatred",
+          "nameEn": "Righteous Hatred",
+          "nameZh": "正義憎恨（近戰致傷 +1）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, add 1 to melee Wound rolls.",
+          "textZh": "帶隊時全隊近戰致傷骰 +1！"
+        },
+        {
+          "id": "as-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ],
+      "leaderTargets": [
+        "as-battle-sisters-squad",
+        "as-dominion-squad",
+        "as-celestian-insidiants",
+        "as-sisters-novitiate-squad",
+        "as-arco-flagellants",
+        "as-sanctifiers"
+      ]
+    },
+    {
+      "id": "as-battle-sisters-squad",
+      "nameEn": "Battle Sisters Squad",
+      "nameZh": "戰鬥修女小隊 (Battle Sisters)",
+      "role": "Battleline",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 6,
+        "w": 1,
+        "ld": 7,
+        "oc": 2
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "IMPERIUM",
+        "BATTLE SISTERS SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-bss-bg",
+          "nameEn": "Boltgun",
+          "nameZh": "爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "as-w-bss-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "as-w-bss-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "HEAVY",
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "as-w-bss-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-bss-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-defenders-faith",
+          "nameEn": "Defenders of the Faith",
+          "nameZh": "信仰守衛者（黏點）",
+          "type": "datasheet",
+          "textEn": "Sticky Objectives at the end of your Command phase.",
+          "textZh": "我方指揮階段結束自動「黏點」鎖定已佔據點！"
+        },
+        {
+          "id": "as-ab-simulacrum",
+          "nameEn": "Simulacrum Imperialis & Cherub",
+          "nameZh": "帝國聖像（4+ 生奇蹟骰）＋小天使",
+          "type": "datasheet",
+          "textEn": "Simulacrum: end of your Command phase on a controlled objective, 4+ gains 1 Miracle die of that value. Cherub (1/game): gain 1 Miracle die after Act of Faith.",
+          "textZh": "佔點時指揮階段結束擲 4+ 直接把該骰送入奇蹟骰池！小天使每場 1 次發動奇蹟後免費補 1 顆奇蹟骰。"
+        }
+      ]
+    },
+    {
+      "id": "as-celestian-sacresants",
+      "nameEn": "Celestian Sacresants",
+      "nameZh": "聖潔衛隊 (Celestian Sacresants)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 75
+        },
+        {
+          "models": 10,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 4,
+        "w": 1,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "CELESTIAN",
+        "CELESTIAN SACRESANTS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-sac-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-sac-mace",
+          "nameEn": "Hallowed mace",
+          "nameZh": "聖化權杖（預設・致命 2 傷）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "as-w-sac-halberd",
+          "nameEn": "Anointed halberd",
+          "nameZh": "塗油長戟（連擊 1・AP-2）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "sac-melee",
+          "nameEn": "Melee Weapon",
+          "nameZh": "全隊近戰主武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "applyToModelCount": true,
+          "defaultChoiceId": "mace",
+          "choices": [
+            {
+              "id": "mace",
+              "labelEn": "Hallowed mace (S4 AP-1 D2 Lethal)",
+              "labelZh": "聖化權杖（預設・致命 2 傷）",
+              "addsWeaponIds": [
+                "as-w-sac-mace"
+              ],
+              "replacesWeaponIds": [
+                "as-w-sac-halberd"
+              ]
+            },
+            {
+              "id": "halberd",
+              "labelEn": "Anointed halberd (S5 AP-2 D1 Sustained 1)",
+              "labelZh": "塗油長戟（S5 AP-2 連擊 1）",
+              "addsWeaponIds": [
+                "as-w-sac-halberd"
+              ],
+              "replacesWeaponIds": [
+                "as-w-sac-mace"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-sworn-prot",
+          "nameEn": "Sworn Protectors",
+          "nameZh": "誓言守護者（有領袖被致傷 -1）",
+          "type": "datasheet",
+          "textEn": "While an ADEPTA SORORITAS CHARACTER is leading this unit, subtract 1 from enemy Wound rolls targeting this unit.",
+          "textZh": "只要有修女角色帶隊，敵方攻擊本隊時**致傷骰 -1**！搭配救護修女 4++ / 5+++ 極硬！"
+        }
+      ]
+    },
+    {
+      "id": "as-celestian-insidiants",
+      "nameEn": "Celestian Insidiants",
+      "nameZh": "聖潔潛行者 (11E 反靈能)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 115
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 5,
+        "w": 1,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "CELESTIAN",
+        "CELESTIAN INSIDIANTS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-ins-cbp",
+          "nameEn": "Condemnor bolt pistol",
+          "nameZh": "譴責爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-PSYKER 4+",
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-ins-nullmace",
+          "nameEn": "Null mace",
+          "nameZh": "虛無權杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-PSYKER 4+",
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-rituale-null",
+          "nameEn": "Rituale Nullificatus & Virtue of Intolerance",
+          "nameZh": "虛無儀式（4+ 抗靈能致命）＋指定獵物重擲命中",
+          "type": "datasheet",
+          "textEn": "FNP 4+ vs Psychic & Mortal Wounds. Pick 1 enemy quarry at battle start: attacks vs quarry gain [PRECISION] and re-roll Hits!",
+          "textZh": "11 版新單位！對靈能／致命傷享 4+ 無懼傷痛；開局指定 1 支敵方獵物，攻擊它全重擲命中並獲 [精準]！"
+        }
+      ]
+    },
+    {
+      "id": "as-dominion-squad",
+      "nameEn": "Dominion Squad",
+      "nameZh": "主宰先鋒修女 (Dominion)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 6,
+        "w": 1,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "DOMINION SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-dom-bg",
+          "nameEn": "Boltgun (Assault)",
+          "nameZh": "突擊爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "as-w-dom-sb",
+          "nameEn": "Artificer-crafted storm bolter (×4)",
+          "nameZh": "精工風暴爆彈槍（4 挺）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "as-w-dom-melta",
+          "nameEn": "Meltagun (×4)",
+          "nameZh": "熱熔槍（4 挺・MFM +20 分）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "ASSAULT",
+            "MELTA 2"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "as-w-dom-flamer",
+          "nameEn": "Ministorum flamer (×4)",
+          "nameZh": "國教噴火器（4 挺）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 4
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-dom-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "dom-special",
+          "nameEn": "4x Special Weapons (MFM v1.6)",
+          "nameZh": "4 挺特殊武器配置（MFM v1.6）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "stormbolter",
+          "choices": [
+            {
+              "id": "stormbolter",
+              "labelEn": "4x Artificer Storm Bolters (+0 pts)",
+              "labelZh": "4 挺精工風暴爆彈槍（預設 +0 分）",
+              "addsWeaponIds": [
+                "as-w-dom-sb"
+              ],
+              "replacesWeaponIds": [
+                "as-w-dom-melta",
+                "as-w-dom-flamer"
+              ]
+            },
+            {
+              "id": "flamer",
+              "labelEn": "4x Ministorum Flamers (+0 pts)",
+              "labelZh": "4 挺國教噴火器（+0 分）",
+              "addsWeaponIds": [
+                "as-w-dom-flamer"
+              ],
+              "replacesWeaponIds": [
+                "as-w-dom-sb",
+                "as-w-dom-melta"
+              ]
+            },
+            {
+              "id": "melta",
+              "labelEn": "4x Meltaguns (+20 pts · +5 each)",
+              "labelZh": "4 挺熱熔槍（+20 分・每挺 +5 分）",
+              "pointsDelta": 20,
+              "addsWeaponIds": [
+                "as-w-dom-melta"
+              ],
+              "replacesWeaponIds": [
+                "as-w-dom-sb",
+                "as-w-dom-flamer"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-scouts-6",
+          "nameEn": "Scouts 6\"",
+          "nameZh": "斥候 6\"",
+          "type": "core",
+          "textEn": "Normal move up to 6\" before the first turn begins.",
+          "textZh": "首回合開始前可執行最多 6\" 的斥候移動。"
+        },
+        {
+          "id": "as-ab-righteous-aware",
+          "nameEn": "Righteous Awareness & Holy Vanguard",
+          "nameZh": "正義警覺（敵 8\" 內反應移動 D6\"）＋賦予附掛領袖斥候 6\"",
+          "type": "datasheet",
+          "textEn": "Enemy ends move within 8\" -> D6\" reactive Normal move. Grants Scouts 6\" to attached Leader when starting in Transport.",
+          "textZh": "敵軍結束移動於 8\" 內可立刻反應移動 D6\"！搭獻祭車拆隊開局極強！"
+        }
+      ],
+      "preGameTags": [
+        "Scouts"
+      ]
+    },
+    {
+      "id": "as-retributor-squad",
+      "nameEn": "Retributor Squad",
+      "nameZh": "懲戒重武修女 (Retributors)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 3,
+        "invuln": 6,
+        "w": 1,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "RETRIBUTOR SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-ret-hb",
+          "nameEn": "Heavy bolter (×4)",
+          "nameZh": "重型爆彈槍（4 挺）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "HEAVY",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "as-w-ret-hf",
+          "nameEn": "Ministorum heavy flamer (×4)",
+          "nameZh": "國教重噴火器（4 挺）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "as-w-ret-mm",
+          "nameEn": "Multi-melta (×4)",
+          "nameZh": "多管熱熔砲（4 挺・MFM +20 分）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "HEAVY",
+            "MELTA 2"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "as-w-ret-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-ret-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "ret-heavy",
+          "nameEn": "4x Heavy Weapons (MFM v1.6)",
+          "nameZh": "4 挺重武器配置（MFM v1.6）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "hb",
+          "choices": [
+            {
+              "id": "hb",
+              "labelEn": "4x Heavy Bolters (+0 pts)",
+              "labelZh": "4 挺重型爆彈槍（預設 +0 分）",
+              "addsWeaponIds": [
+                "as-w-ret-hb"
+              ],
+              "replacesWeaponIds": [
+                "as-w-ret-hf",
+                "as-w-ret-mm"
+              ]
+            },
+            {
+              "id": "hf",
+              "labelEn": "4x Heavy Flamers (+0 pts)",
+              "labelZh": "4 挺國教重噴火器（+0 分）",
+              "addsWeaponIds": [
+                "as-w-ret-hf"
+              ],
+              "replacesWeaponIds": [
+                "as-w-ret-hb",
+                "as-w-ret-mm"
+              ]
+            },
+            {
+              "id": "mm",
+              "labelEn": "4x Multi-meltas (+20 pts · +5 each)",
+              "labelZh": "4 挺多管熱熔砲（+20 分・每挺 +5 分）",
+              "pointsDelta": 20,
+              "addsWeaponIds": [
+                "as-w-ret-mm"
+              ],
+              "replacesWeaponIds": [
+                "as-w-ret-hb",
+                "as-w-ret-hf"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-storm-retrib",
+          "nameEn": "Storm of Retribution & 2 Cherubs",
+          "nameZh": "懲戒風暴（重擲命/傷 1，打兇手 +1 命/傷）＋雙小天使",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit 1s & Wound 1s (+1 Hit & +1 Wound vs enemy that destroyed a Sisters unit); 2 Cherubs.",
+          "textZh": "常駐重擲命中 1 與致傷 1；打曾擊滅友軍的敵隊更享 **+1 命中與 +1 致傷**，附帶 2 隻補骰小天使！"
+        }
+      ]
+    },
+    {
+      "id": "as-seraphim-squad",
+      "nameEn": "Seraphim Squad",
+      "nameZh": "熾天使跳躍小隊 (Seraphim)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 75
+        },
+        {
+          "models": 10,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": 12,
+        "t": 3,
+        "sv": 3,
+        "invuln": 5,
+        "w": 1,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "JUMP PACK",
+        "FLY",
+        "GRENADES",
+        "IMPERIUM",
+        "SERAPHIM SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-sera-bp",
+          "nameEn": "Bolt pistols (×2)",
+          "nameZh": "雙爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "as-w-sera-hf",
+          "nameEn": "Ministorum hand flamers (specialists)",
+          "nameZh": "國教手噴火器群",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-sera-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "as-ab-angelic-ascent",
+          "nameEn": "Angelic Ascent",
+          "nameZh": "天使升空（射後再飛 6\"！）",
+          "type": "datasheet",
+          "textEn": "After shooting, if unengaged, make a Normal move of up to 6\" (cannot charge).",
+          "textZh": "深度打擊落地噴火後可立刻**再飛 6\" 搶點或躲進掩體**！"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "as-zephyrim-squad",
+      "nameEn": "Zephyrim Squad",
+      "nameZh": "和風天使近戰隊 (Zephyrim)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 75
+        },
+        {
+          "models": 10,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": 12,
+        "t": 3,
+        "sv": 3,
+        "invuln": 5,
+        "w": 1,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "JUMP PACK",
+        "FLY",
+        "GRENADES",
+        "IMPERIUM",
+        "ZEPHYRIM SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-zeph-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-zeph-pw",
+          "nameEn": "Power weapon",
+          "nameZh": "動力劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "as-ab-embodied-proph",
+          "nameEn": "Embodied Prophecy & Sacred Banner",
+          "nameZh": "神諭化身（衝鋒雙獲連擊 1＋致命命中）＋重擲突進衝鋒",
+          "type": "datasheet",
+          "textEn": "Pick [SUSTAINED HITS 1] or [LETHAL HITS] in melee (BOTH on the charge!); Sacred Banner re-rolls Advance & Charge rolls.",
+          "textZh": "近戰任選 [連擊 1] 或 [致命命中]（衝鋒時**兩者全拿**！），聖旗重擲突進與衝鋒骰！"
+        }
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "as-repentia-squad",
+      "nameEn": "Repentia Squad",
+      "nameZh": "懺悔修女小隊 (Repentia)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 70
+        },
+        {
+          "models": 10,
+          "basePoints": 140
+        }
+      ],
+      "stats": {
+        "m": 7,
+        "t": 3,
+        "sv": 7,
+        "invuln": 6,
+        "w": 1,
+        "ld": 8,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "PENITENT",
+        "REPENTIA SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-rep-bp",
+          "nameEn": "Bolt pistol (Superior)",
+          "nameZh": "監督官爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-rep-ev",
+          "nameEn": "Penitent eviscerator",
+          "nameZh": "贖罪雙手鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-rep-whip",
+          "nameEn": "Neural whips (Superior)",
+          "nameZh": "神經鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-fnp-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "Roll D6 per wound lost: 5+ ignores it.",
+          "textZh": "每次失血擲 5+ 免疫該點傷害。"
+        },
+        {
+          "id": "as-ab-overseer",
+          "nameEn": "Overseer of Redemption",
+          "nameZh": "救贖監督（全重擲近戰命中與致傷！）",
+          "type": "datasheet",
+          "textEn": "While containing a Repentia Superior, Sisters Repentia re-roll melee Hit and Wound rolls!",
+          "textZh": "只要監督官存活，懺悔修女近戰**全重擲命中與全重擲致傷**！"
+        }
+      ]
+    },
+    {
+      "id": "as-arco-flagellants",
+      "nameEn": "Arco-flagellants",
+      "nameZh": "苦鞭改造人 (Arco-flagellants)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 50
+        },
+        {
+          "models": 10,
+          "basePoints": 140
+        }
+      ],
+      "stats": {
+        "m": 7,
+        "t": 3,
+        "sv": 7,
+        "invuln": 6,
+        "w": 2,
+        "ld": 8,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "PENITENT",
+        "ARCO-FLAGELLANTS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "as-w-arco-flails",
+          "nameEn": "Arco-flails",
+          "nameZh": "電弧連枷",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-fnp-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "Roll D6 per wound lost: 5+ ignores it.",
+          "textZh": "每次失血擲 5+ 免疫該點傷害。"
+        },
+        {
+          "id": "as-ab-extremis",
+          "nameEn": "Extremis Trigger Word",
+          "nameZh": "極限觸發語（A 4→6 [危險]）",
+          "type": "datasheet",
+          "textEn": "When selected to fight, may boost Arco-flails to Attacks 6 with [HAZARDOUS].",
+          "textZh": "搏鬥時可啟動狂暴：每人攻擊數由 4 暴增為 **6 發**（帶 [危險]），3 人 50 分卡位做任務神隊！"
+        }
+      ]
+    },
+    {
+      "id": "as-sisters-novitiate-squad",
+      "nameEn": "Sisters Novitiate Squad",
+      "nameZh": "見習修女小隊 (Novitiates)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 4,
+        "invuln": 6,
+        "w": 1,
+        "ld": 7,
+        "oc": 2
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "SISTERS NOVITIATE SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-nov-ap",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "as-w-nov-ag",
+          "nameEn": "Autogun",
+          "nameZh": "自動步槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-nov-blade",
+          "nameEn": "Novitiate melee weapons",
+          "nameZh": "見習修女近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "Deploy >9\" from enemy deployment zone and models.",
+          "textZh": "開局可前置部署至距敵軍部署區與模型 >9\" 處。"
+        },
+        {
+          "id": "as-ab-impetuous",
+          "nameEn": "Impetuous Fervour",
+          "nameZh": "熾烈熱忱（重擲命中 1，打據點敵全重擲）",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit 1s (full Hit re-rolls vs enemies on an objective); Sacred Banner re-rolls Advance & Charge.",
+          "textZh": "滲透前置搶點！攻擊重擲命中 1，打據點敵軍全重擲命中，搭獻祭車可拆 2 組 5 人滲透！"
+        }
+      ],
+      "preGameTags": [
+        "Infiltrators"
+      ]
+    },
+    {
+      "id": "as-sanctifiers",
+      "nameEn": "Sanctifiers",
+      "nameZh": "聖潔淨化團 (11E Kill Team)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 9,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": 6,
+        "t": 3,
+        "sv": 6,
+        "invuln": 5,
+        "w": 1,
+        "ld": 7,
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "SANCTIFIERS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-sanc-hf",
+          "nameEn": "Ministorum hand flamer",
+          "nameZh": "國教手噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "as-w-sanc-flamer",
+          "nameEn": "Ministorum flamer",
+          "nameZh": "國教噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "as-w-sanc-holyfire",
+          "nameEn": "Holy fire (Miraculist)",
+          "nameZh": "聖火一次性噴射",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "ONE SHOT",
+            "TORRENT"
+          ],
+          "fixedCount": 1,
+          "oneShot": true
+        },
+        {
+          "id": "as-w-sanc-melta",
+          "nameEn": "Meltagun / Plasma gun",
+          "nameZh": "傳教士熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-sanc-mw",
+          "nameEn": "Sanctifier melee weapon",
+          "nameZh": "淨化者近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "as-w-sanc-dca",
+          "nameEn": "Death Cult blades",
+          "nameZh": "死亡邪教雙刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-scouts-6",
+          "nameEn": "Scouts 6\"",
+          "nameZh": "斥候 6\"",
+          "type": "core",
+          "textEn": "Normal move up to 6\" before the first turn begins.",
+          "textZh": "首回合開始前可執行最多 6\" 的斥候移動。"
+        },
+        {
+          "id": "as-ab-sanc-med",
+          "nameEn": "Salvationist Medikit & Ministorum Sermon",
+          "nameZh": "救贖醫療包（指揮階段復活 D3）＋牧師帶隊獲 [連擊 1]",
+          "type": "datasheet",
+          "textEn": "Return D3 destroyed models in your Command phase; led by Ministorum Priest grants [SUSTAINED HITS 1] melee & Scouts 6\".",
+          "textZh": "11 版新單位（9 人隊）！指揮階段自動復活 D3 人、自帶斥候 6\"、聖像與小天使！"
+        }
+      ],
+      "preGameTags": [
+        "Scouts"
+      ]
+    },
+    {
+      "id": "as-immolator",
+      "nameEn": "Immolator",
+      "nameZh": "獻祭戰車 (Immolator · 拆隊運輸)",
+      "role": "Dedicated Transport",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            15,
+            15,
+            15
+          ],
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": 12,
+        "t": 10,
+        "sv": 3,
+        "invuln": 6,
+        "w": 11,
+        "ld": 7,
+        "oc": 2
+      },
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "SMOKE",
+        "IMPERIUM",
+        "IMMOLATOR"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-imm-flamer",
+          "nameEn": "Immolation flamers",
+          "nameZh": "獻祭雙聯噴火砲（預設 +0 分）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "as-w-imm-thb",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "雙聯重型爆彈砲（+0 分）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 2",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "as-w-imm-tmm",
+          "nameEn": "Twin multi-melta",
+          "nameZh": "雙聯多管熱熔砲（MFM +15 分）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "as-w-imm-hb",
+          "nameEn": "Heavy bolter (hull)",
+          "nameZh": "車體重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-imm-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈（一次性）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-imm-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "imm-turret",
+          "nameEn": "Turret Weapon (MFM v1.6)",
+          "nameZh": "砲塔主武器（MFM v1.6）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "flamer",
+          "choices": [
+            {
+              "id": "flamer",
+              "labelEn": "Immolation flamers (+0 pts)",
+              "labelZh": "獻祭雙聯噴火砲（預設 +0 分）",
+              "addsWeaponIds": [
+                "as-w-imm-flamer"
+              ],
+              "replacesWeaponIds": [
+                "as-w-imm-thb",
+                "as-w-imm-tmm"
+              ]
+            },
+            {
+              "id": "thb",
+              "labelEn": "Twin heavy bolter (+0 pts)",
+              "labelZh": "雙聯重型爆彈砲（+0 分）",
+              "addsWeaponIds": [
+                "as-w-imm-thb"
+              ],
+              "replacesWeaponIds": [
+                "as-w-imm-flamer",
+                "as-w-imm-tmm"
+              ]
+            },
+            {
+              "id": "tmm",
+              "labelEn": "Twin multi-melta (+15 pts)",
+              "labelZh": "雙聯多管熱熔砲（+15 分）",
+              "pointsDelta": 15,
+              "addsWeaponIds": [
+                "as-w-imm-tmm"
+              ],
+              "replacesWeaponIds": [
+                "as-w-imm-flamer",
+                "as-w-imm-thb"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "as-ab-purge-cleanse",
+          "nameEn": "Purge and Cleanse & Combat Squad Split",
+          "nameZh": "淨化剝掩體＋10 人小隊拆 5+5！",
+          "type": "datasheet",
+          "textEn": "After shooting, 1 enemy hit loses Benefit of Cover for the phase! Can split 1 Battle Sisters / Dominion / Novitiate squad into two 5-model squads at start of Declare Battle Formations.",
+          "textZh": "射中目標立刻剝除全軍對該目標的掩體！開戰編組時可把 10 人修女／主宰先鋒／見習修女拆成兩隊 5 人（一隊上車、一隊在外搶點）！"
+        }
+      ],
+      "transportCapacity": 6,
+      "transportRules": {
+        "capacity": 6,
+        "allowedKeywords": [
+          [
+            "ADEPTA SORORITAS",
+            "INFANTRY"
+          ]
+        ],
+        "summaryZh": "可搭載 6 名修女步兵（不可搭跳躍背包或聖凱瑟琳凱旋儀仗；開局支援將 10 人戰鬥修女／主宰先鋒／見習修女拆分為兩支 5 人小隊）",
+        "excludedKeywords": [
+          "JUMP PACK",
+          "TRIUMPH OF SAINT KATHERINE"
+        ]
+      }
+    },
+    {
+      "id": "as-sororitas-rhino",
+      "nameEn": "Sororitas Rhino",
+      "nameZh": "修女犀牛運兵車 (Sororitas Rhino)",
+      "role": "Dedicated Transport",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10,
+            10,
+            10
+          ],
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": 12,
+        "t": 9,
+        "sv": 3,
+        "invuln": 6,
+        "w": 10,
+        "ld": 7,
+        "oc": 2
+      },
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "SMOKE",
+        "IMPERIUM",
+        "SORORITAS RHINO"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-rhino-sb",
+          "nameEn": "Storm bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "as-w-rhino-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈（一次性）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-rhino-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "as-ab-rhino-fd2",
+          "nameEn": "Firing Deck 2 & Self Repair",
+          "nameZh": "射擊甲板 2＋每輪自修 1 血",
+          "type": "datasheet",
+          "textEn": "Firing Deck 2; regains 1 lost wound at the start of your Command phase.",
+          "textZh": "具備射擊甲板 2，且每輪我方指揮階段開始自動回復 1 血。"
+        }
+      ],
+      "transportCapacity": 12,
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ADEPTA SORORITAS",
+            "INFANTRY"
+          ]
+        ],
+        "summaryZh": "可搭載 12 名戰鬥修女步兵（排除跳躍背包、典範機甲與聖凱瑟琳凱旋儀仗）",
+        "excludedKeywords": [
+          "JUMP PACK",
+          "TRIUMPH OF SAINT KATHERINE"
+        ]
+      }
+    },
+    {
+      "id": "as-paragon-warsuits",
+      "nameEn": "Paragon Warsuits",
+      "nameZh": "典範重型戰甲 (Paragon Warsuits)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ],
+          "basePoints": 165
+        }
+      ],
+      "stats": {
+        "m": 8,
+        "t": 7,
+        "sv": 2,
+        "invuln": 4,
+        "w": 4,
+        "ld": 7,
+        "oc": 2
+      },
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "GRENADES",
+        "IMPERIUM",
+        "PARAGON WARSUITS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-pw-hb",
+          "nameEn": "Heavy bolter",
+          "nameZh": "重型爆彈槍（預設 +0 分）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-pw-hf",
+          "nameEn": "Ministorum heavy flamer",
+          "nameZh": "國教重噴火器（+0 分）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "as-w-pw-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲（MFM +10/模）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "as-w-pw-gl",
+          "nameEn": "Paragon grenade launchers",
+          "nameZh": "典範榴彈發射器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "as-w-pw-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-pw-blade",
+          "nameEn": "Paragon war blade",
+          "nameZh": "典範戰刃（預設）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "as-w-pw-mace",
+          "nameEn": "Paragon war mace",
+          "nameZh": "典範重錘（S12 D3）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -1,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "pw-main",
+          "nameEn": "Main Heavy Weapon (MFM v1.6)",
+          "nameZh": "全隊重武器配置（MFM v1.6）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "applyToModelCount": true,
+          "defaultChoiceId": "hb",
+          "choices": [
+            {
+              "id": "hb",
+              "labelEn": "3x Heavy Bolters (+0 pts)",
+              "labelZh": "3 挺重型爆彈槍（預設 +0 分）",
+              "addsWeaponIds": [
+                "as-w-pw-hb"
+              ],
+              "replacesWeaponIds": [
+                "as-w-pw-hf",
+                "as-w-pw-mm"
+              ]
+            },
+            {
+              "id": "hf",
+              "labelEn": "3x Heavy Flamers (+0 pts)",
+              "labelZh": "3 挺國教重噴火器（+0 分）",
+              "addsWeaponIds": [
+                "as-w-pw-hf"
+              ],
+              "replacesWeaponIds": [
+                "as-w-pw-hb",
+                "as-w-pw-mm"
+              ]
+            },
+            {
+              "id": "mm",
+              "labelEn": "3x Multi-meltas (+30 pts · +10 each)",
+              "labelZh": "3 挺多管熱熔砲（+30 分・每架 +10 分）",
+              "pointsDelta": 30,
+              "addsWeaponIds": [
+                "as-w-pw-mm"
+              ],
+              "replacesWeaponIds": [
+                "as-w-pw-hb",
+                "as-w-pw-hf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pw-melee",
+          "nameEn": "Melee Weapon",
+          "nameZh": "全隊近戰武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "applyToModelCount": true,
+          "defaultChoiceId": "blade",
+          "choices": [
+            {
+              "id": "blade",
+              "labelEn": "Paragon war blade (A4 S8 AP-2 D2)",
+              "labelZh": "典範戰刃（預設・A4 S8 AP-2 D2）",
+              "addsWeaponIds": [
+                "as-w-pw-blade"
+              ],
+              "replacesWeaponIds": [
+                "as-w-pw-mace"
+              ]
+            },
+            {
+              "id": "mace",
+              "labelEn": "Paragon war mace (A3 S12 AP-1 D3)",
+              "labelZh": "典範重錘（A3 S12 拆坦 3 傷）",
+              "addsWeaponIds": [
+                "as-w-pw-mace"
+              ],
+              "replacesWeaponIds": [
+                "as-w-pw-blade"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-righteous-paragons",
+          "nameEn": "Righteous Paragons",
+          "nameZh": "正義典範（打巨獸／載具命中 +1、致傷 +1）",
+          "type": "datasheet",
+          "textEn": "Add 1 to Hit and Wound rolls when targeting MONSTER or VEHICLE units!",
+          "textZh": "攻擊巨獸與載具時命中 +1、致傷 +1！配上莫文瓦爾全重擲幾乎見誰秒誰！"
+        }
+      ]
+    },
+    {
+      "id": "as-castigator",
+      "nameEn": "Castigator",
+      "nameZh": "懲戒者主戰坦克 (Castigator)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ],
+          "basePoints": 165
+        }
+      ],
+      "stats": {
+        "m": 10,
+        "t": 10,
+        "sv": 3,
+        "invuln": 6,
+        "w": 11,
+        "ld": 7,
+        "oc": 3
+      },
+      "keywords": [
+        "VEHICLE",
+        "FRAME",
+        "SMOKE",
+        "IMPERIUM",
+        "CASTIGATOR"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-cast-ac",
+          "nameEn": "Castigator autocannons",
+          "nameZh": "懲戒者雙聯機砲（預設・速射 4）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 4",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "as-w-cast-bc",
+          "nameEn": "Castigator battle cannon",
+          "nameZh": "懲戒者戰砲（無視掩體・爆破）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "IGNORES COVER"
+          ]
+        },
+        {
+          "id": "as-w-cast-hb",
+          "nameEn": "Heavy bolter (×3)",
+          "nameZh": "三連裝重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "9",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-cast-sb",
+          "nameEn": "Storm bolter",
+          "nameZh": "車頂風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "as-w-cast-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈（一次性）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-cast-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "cast-gun",
+          "nameEn": "Main Cannon",
+          "nameZh": "主砲選擇",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "autocannon",
+          "choices": [
+            {
+              "id": "autocannon",
+              "labelEn": "Castigator autocannons (48\" RF4 S9 AP-1 D3 Twin-linked)",
+              "labelZh": "雙聯機砲（預設・近距 8 發重傷）",
+              "addsWeaponIds": [
+                "as-w-cast-ac"
+              ],
+              "replacesWeaponIds": [
+                "as-w-cast-bc"
+              ]
+            },
+            {
+              "id": "battlecannon",
+              "labelEn": "Castigator battle cannon (48\" D6+3 S10 Blast Ignores Cover)",
+              "labelZh": "懲戒者戰砲（無視掩體・遠程砲轟）",
+              "addsWeaponIds": [
+                "as-w-cast-bc"
+              ],
+              "replacesWeaponIds": [
+                "as-w-cast-ac"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "as-ab-rites-cast",
+          "nameEn": "Rites of Castigation",
+          "nameZh": "懲戒儀式（全軍對命中目標 AP +1！）",
+          "type": "datasheet",
+          "textEn": "After shooting, 1 enemy unit hit suffers +1 AP from all friendly ADEPTA SORORITAS ranged attacks for the rest of the turn!",
+          "textZh": "修女全軍火力放大器！被它射中 1 發的敵軍，本回合遭全軍修女射擊一律 **AP 改善 1**！"
+        }
+      ]
+    },
+    {
+      "id": "as-exorcist",
+      "nameEn": "Exorcist",
+      "nameZh": "驅魔管風琴飛彈戰車 (Exorcist)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ],
+          "basePoints": 175
+        }
+      ],
+      "stats": {
+        "m": 10,
+        "t": 10,
+        "sv": 3,
+        "invuln": 6,
+        "w": 11,
+        "ld": 7,
+        "oc": 3
+      },
+      "keywords": [
+        "VEHICLE",
+        "FRAME",
+        "SMOKE",
+        "IMPERIUM",
+        "EXORCIST"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-exo-ml",
+          "nameEn": "Exorcist missile launcher",
+          "nameZh": "驅魔穿甲飛彈（間接火力）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "INDIRECT FIRE"
+          ]
+        },
+        {
+          "id": "as-w-exo-rockets",
+          "nameEn": "Exorcist conflagration rockets",
+          "nameZh": "驅魔烈焰火箭（3D6 爆破）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "IGNORES COVER",
+            "INDIRECT FIRE"
+          ]
+        },
+        {
+          "id": "as-w-exo-hb",
+          "nameEn": "Heavy bolter",
+          "nameZh": "車體重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "as-w-exo-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈（一次性）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-exo-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "exo-gun",
+          "nameEn": "Launcher Type",
+          "nameZh": "飛彈類型",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "missile",
+          "choices": [
+            {
+              "id": "missile",
+              "labelEn": "Exorcist missile launcher (D6+2 S10 AP-3 D6 Indirect)",
+              "labelZh": "穿甲飛彈（預設・S10 AP-3 D6）",
+              "addsWeaponIds": [
+                "as-w-exo-ml"
+              ],
+              "replacesWeaponIds": [
+                "as-w-exo-rockets"
+              ]
+            },
+            {
+              "id": "rockets",
+              "labelEn": "Conflagration rockets (3D6 S6 AP-1 D1 Indirect Ignores Cover)",
+              "labelZh": "烈焰火箭（3D6 清步兵）",
+              "addsWeaponIds": [
+                "as-w-exo-rockets"
+              ],
+              "replacesWeaponIds": [
+                "as-w-exo-ml"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "as-ab-dev-refrain",
+          "nameEn": "Devastating Refrain",
+          "nameZh": "毀滅副歌（間接命中逼震懾＋5+ 自爆）",
+          "type": "datasheet",
+          "textEn": "Enemy hit by Indirect Fire must take a Battle-shock test; enemies destroyed with Deadly Demise explode on 5+.",
+          "textZh": "間接火力命中強制逼敵做戰鬥震懾測試！"
+        }
+      ]
+    },
+    {
+      "id": "as-penitent-engines",
+      "nameEn": "Penitent Engines",
+      "nameZh": "贖罪機甲 (Penitent Engines)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70
+        },
+        {
+          "models": 2,
+          "basePoints": 140
+        }
+      ],
+      "stats": {
+        "m": 8,
+        "t": 6,
+        "sv": 4,
+        "invuln": 6,
+        "w": 5,
+        "ld": 7,
+        "oc": 2
+      },
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "IMPERIUM",
+        "PENITENT",
+        "PENITENT ENGINES"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-pe-flamers",
+          "nameEn": "Penitent flamers",
+          "nameZh": "雙聯贖罪噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-pe-saws",
+          "nameEn": "Twin penitent buzz-blades",
+          "nameZh": "雙聯贖罪圓鋸（S10 AP-3 D2）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-fnp-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "Roll D6 per wound lost: 5+ ignores it.",
+          "textZh": "每次失血擲 5+ 免疫該點傷害。"
+        },
+        {
+          "id": "as-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "as-ab-endless-suffer",
+          "nameEn": "Endless Suffering",
+          "nameZh": "無盡苦難（突進後仍可衝鋒！）",
+          "type": "datasheet",
+          "textEn": "Eligible to declare a charge in a turn in which it Advanced.",
+          "textZh": "自帶突進衝鋒＋雙聯重噴火＋S10 雙圓鋸，70 分極具威脅的突擊步行機！"
+        }
+      ]
+    },
+    {
+      "id": "as-mortifiers",
+      "nameEn": "Mortifiers",
+      "nameZh": "苦行懲戒機甲 (Mortifiers)",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70
+        },
+        {
+          "models": 2,
+          "basePoints": 140
+        }
+      ],
+      "stats": {
+        "m": 8,
+        "t": 6,
+        "sv": 4,
+        "invuln": 6,
+        "w": 5,
+        "ld": 7,
+        "oc": 2
+      },
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "IMPERIUM",
+        "PENITENT",
+        "MORTIFIERS"
+      ],
+      "factionKeywords": [
+        "ADEPTA SORORITAS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "as-w-mort-hb",
+          "nameEn": "Heavy bolter (×2)",
+          "nameZh": "雙重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "as-w-mort-saws",
+          "nameEn": "Twin penitent buzz-blades",
+          "nameZh": "雙聯贖罪圓鋸",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "as-ab-acts-of-faith",
+          "nameEn": "Acts of Faith",
+          "nameZh": "信仰奇蹟 (Acts of Faith)",
+          "type": "faction",
+          "textEn": "Each unit can perform 1 Act of Faith per phase (up to 2 in Army of Faith), spending 1 Miracle die from your pool to substitute an Advance, Battle-shock (single die), Charge (single die), Damage, Hit, Save, or Wound roll!",
+          "textZh": "每單位每階段限發動 1 次信仰奇蹟（信仰軍團可 2 次），消耗奇蹟骰池 1 顆骰子直接替換突進／戰鬥震懾單顆／衝鋒單顆／傷害／命中／豁免／致傷擲骰！"
+        },
+        {
+          "id": "as-ab-fnp-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "Roll D6 per wound lost: 5+ ignores it.",
+          "textZh": "每次失血擲 5+ 免疫該點傷害。"
+        },
+        {
+          "id": "as-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "as-ab-anguish",
+          "nameEn": "Anguish of the Unredeemed",
+          "nameZh": "未贖之痛（2+ 死前反砍）",
+          "type": "datasheet",
+          "textEn": "When destroyed in melee before fighting, on a 2+ fight back before removal.",
+          "textZh": "近戰被擊毀時 2+ 死前反砍！"
+        },
+        {
+          "id": "as-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ]
+    }
+  ]
+}

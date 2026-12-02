@@ -57,9 +57,9 @@ test('Part 1 Regression: Deathwatch (16) & Grey Knights (9) detachments all have
   }
 });
 
-test('FACTION_CATALOG reaches 14 / 29 ready factions with Chaos Space Marines & Death Guard live', () => {
+test('FACTION_CATALOG reaches 16 / 29 ready factions with Chaos Space Marines & Death Guard live', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 14);
+  assert.equal(ready.length, 16);
   assert.equal(FACTION_CATALOG.length, 29);
   assert.equal(isFactionReady('chaos-space-marines'), true);
   assert.equal(isFactionReady('death-guard'), true);

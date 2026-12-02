@@ -41,6 +41,7 @@ import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
+import { getEffectiveGuardOrder } from '../../factions/astra-militarum/voice-of-command-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { ScoreboardPage } from '../Scoreboard/ScoreboardPage.tsx';
 import { SetupWizardPage } from '../SetupWizard/SetupWizardPage.tsx';
@@ -1544,6 +1545,7 @@ export const BattleHudPage: React.FC = () => {
                   ...attachedLeaders.flatMap((al) => unitMap.get(al.unitId)?.oncePerBattleAbilities ?? []),
                 ];
                 const showMoreWeapons = Boolean(expandedMoreWeapons[lu.instanceId]);
+                const activeGuardOrder = getEffectiveGuardOrder(battle, lu.instanceId);
 
                 return (
                   <div
@@ -1555,7 +1557,9 @@ export const BattleHudPage: React.FC = () => {
                           ? 'border-red-500 ring-1 ring-red-500/60'
                           : isGuided
                             ? 'border-[var(--accent-cyan)] ring-1 ring-[var(--accent-cyan)]/50'
-                            : ''
+                            : activeGuardOrder
+                              ? 'border-[#84CC16] ring-1 ring-[#84CC16]/45'
+                              : ''
                     }`}
                   >
                     {/* Merged Leader Buff Banner */}
@@ -1614,6 +1618,19 @@ export const BattleHudPage: React.FC = () => {
                           {lu.embarkedInInstanceId && (
                             <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold">
                               乘車中
+                            </span>
+                          )}
+                          {activeGuardOrder && (
+                            <span
+                              data-testid="live-unit-guard-order-badge"
+                              className="px-2 py-0.5 rounded font-black text-[11px] border"
+                              style={{
+                                borderColor: `${activeGuardOrder.badgeColor}99`,
+                                backgroundColor: `${activeGuardOrder.badgeColor}24`,
+                                color: activeGuardOrder.badgeColor,
+                              }}
+                            >
+                              📢 {activeGuardOrder.nameZh} · {activeGuardOrder.shortZh}
                             </span>
                           )}
                           {belowHalf && (

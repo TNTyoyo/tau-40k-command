@@ -15,6 +15,11 @@ import {
   PRIMARY_VP_CAP_11E,
   SECONDARY_VP_CAP_11E,
 } from '../data/mission-deck-11e.ts';
+import { createInitialMiracleDiceState } from '../factions/adepta-sororitas/miracle-dice-engine.ts';
+import {
+  clearAllGuardOrdersOnMyCommandStart,
+  createInitialVoiceOfCommandState,
+} from '../factions/astra-militarum/voice-of-command-engine.ts';
 import {
   createInitialKatahState,
   readyAllKatahUnits,
@@ -132,6 +137,10 @@ export function createBattleFromRoster(
     gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
     nurglesGift: roster.factionId === 'death-guard' ? createInitialNurglesGiftState() : undefined,
     tyranidsShadow: roster.factionId === 'tyranids' ? createInitialTyranidsShadowState() : undefined,
+    voiceOfCommand:
+      roster.factionId === 'astra-militarum' ? createInitialVoiceOfCommandState() : undefined,
+    miracleDice:
+      roster.factionId === 'adepta-sororitas' ? createInitialMiracleDiceState() : undefined,
     cpLedger: [],
     logs: [
       {
@@ -328,6 +337,15 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
   if (isSpaceMarinesFamily(resolvedState.factionId) && nextTurn === 'mine') {
     resolvedState = expireCombatDoctrineOnMyCommandStart(resolvedState);
   }
+  if (resolvedState.factionId === 'astra-militarum' && nextTurn === 'mine') {
+    resolvedState = {
+      ...resolvedState,
+      voiceOfCommand: clearAllGuardOrdersOnMyCommandStart(
+        resolvedState.voiceOfCommand,
+        nextRound
+      ),
+    };
+  }
   return resolvedState;
 }
 
@@ -378,6 +396,12 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
   }
   if (isSpaceMarinesFamily(nextState.factionId)) {
     nextState = expireCombatDoctrineOnMyCommandStart(nextState);
+  }
+  if (nextState.factionId === 'astra-militarum') {
+    nextState = {
+      ...nextState,
+      voiceOfCommand: clearAllGuardOrdersOnMyCommandStart(nextState.voiceOfCommand, nextRound),
+    };
   }
   return nextState;
 }
@@ -598,6 +622,10 @@ export function createPlayerSlotFromRoster(
     gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
     nurglesGift: roster.factionId === 'death-guard' ? createInitialNurglesGiftState() : undefined,
     tyranidsShadow: roster.factionId === 'tyranids' ? createInitialTyranidsShadowState() : undefined,
+    voiceOfCommand:
+      roster.factionId === 'astra-militarum' ? createInitialVoiceOfCommandState() : undefined,
+    miracleDice:
+      roster.factionId === 'adepta-sororitas' ? createInitialMiracleDiceState() : undefined,
   };
 }
 
@@ -681,6 +709,8 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     gateOfInfinity: slotA.gateOfInfinity,
     nurglesGift: slotA.nurglesGift,
     tyranidsShadow: slotA.tyranidsShadow,
+    voiceOfCommand: slotA.voiceOfCommand,
+    miracleDice: slotA.miracleDice,
     cpLedger: [],
     logs: [
       {
@@ -738,6 +768,8 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     gateOfInfinity: battle.gateOfInfinity,
     nurglesGift: battle.nurglesGift,
     tyranidsShadow: battle.tyranidsShadow,
+    voiceOfCommand: battle.voiceOfCommand,
+    miracleDice: battle.miracleDice,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -810,6 +842,8 @@ export function switchBattleViewingPlayer(
     gateOfInfinity: nextSlot.gateOfInfinity,
     nurglesGift: nextSlot.nurglesGift,
     tyranidsShadow: nextSlot.tyranidsShadow,
+    voiceOfCommand: nextSlot.voiceOfCommand,
+    miracleDice: nextSlot.miracleDice,
   };
 }
 
@@ -887,6 +921,8 @@ export function attachOpponentRosterToBattle(
     slotA.gateOfInfinity = battle.gateOfInfinity;
     slotA.nurglesGift = battle.nurglesGift;
     slotA.tyranidsShadow = battle.tyranidsShadow;
+    slotA.voiceOfCommand = battle.voiceOfCommand;
+    slotA.miracleDice = battle.miracleDice;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -962,6 +998,8 @@ export function applyMatchSyncSnapshot(
     gateOfInfinity: mySlot.gateOfInfinity,
     nurglesGift: mySlot.nurglesGift,
     tyranidsShadow: mySlot.tyranidsShadow,
+    voiceOfCommand: mySlot.voiceOfCommand,
+    miracleDice: mySlot.miracleDice,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

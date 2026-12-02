@@ -517,6 +517,33 @@ export interface TyranidsShadowState {
   shadowUsedTurn?: 'mine' | 'opponent';
 }
 
+export type GuardOrderId =
+  | 'move-move-move'
+  | 'fix-bayonets'
+  | 'take-aim'
+  | 'frfsrf'
+  | 'take-cover'
+  | 'duty-and-honour';
+
+export interface VoiceOfCommandState {
+  /** Map of unit instanceId -> currently active 11E Guard Order (auto-cleared at start of next my Command phase) */
+  activeOrders: Record<string, GuardOrderId>;
+  /** Round when Orders were last cleared */
+  lastClearedRound: number;
+}
+
+export interface MiracleDieEntry {
+  id: string;
+  value: 1 | 2 | 3 | 4 | 5 | 6;
+  addedRound: number;
+}
+
+export interface MiracleDiceState {
+  pool: MiracleDieEntry[];
+  totalGained: number;
+  totalSpent: number;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -541,6 +568,8 @@ export interface BattlePlayerSlot {
   gateOfInfinity?: GateOfInfinityState;
   nurglesGift?: NurglesGiftState;
   tyranidsShadow?: TyranidsShadowState;
+  voiceOfCommand?: VoiceOfCommandState;
+  miracleDice?: MiracleDiceState;
 }
 
 export interface BattleMissionSetup {
@@ -601,6 +630,8 @@ export interface ActiveBattleState {
   gateOfInfinity?: GateOfInfinityState;
   nurglesGift?: NurglesGiftState;
   tyranidsShadow?: TyranidsShadowState;
+  voiceOfCommand?: VoiceOfCommandState;
+  miracleDice?: MiracleDiceState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

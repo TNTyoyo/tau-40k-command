@@ -91,10 +91,10 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
   defineEntry({
     id: 'adepta-sororitas',
     group: 'imperium',
-    nameZh: '修女會',
+    nameZh: '戰鬥修女',
     nameEn: 'Adepta Sororitas',
     accentColor: '#E11D48',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M12 3c2 3 2.5 6 0 10-2.5-4-2-7 0-10z' } },
       { tag: 'path', attrs: { d: 'M12 13c-2-3-6-4-7-1 0 2.5 3 3.5 7 3.5s7-1 7-3.5c-1-3-5-2-7 1z' } },
@@ -108,7 +108,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '星界軍',
     nameEn: 'Astra Militarum',
     accentColor: '#65A30D',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M3 9l6 3-1 3-5-2M21 9l-6 3 1 3 5-2' } },
       { tag: 'circle', attrs: { cx: 12, cy: 11, r: 3 } },

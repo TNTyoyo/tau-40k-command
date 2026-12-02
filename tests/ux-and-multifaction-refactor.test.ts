@@ -326,12 +326,14 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
   assert.equal(getFactionCatalogByGroup('xenos').length, 8);
   assert.equal(FACTION_CATALOG.length, 29);
 
-  // 14 factions are marked ready in FACTION_CATALOG (14 / 29)
+  // 16 factions are marked ready in FACTION_CATALOG (16 / 29)
   const readyEntries = FACTION_CATALOG.filter((e) => e.status === 'ready');
   assert.deepEqual(
     readyEntries.map((e) => e.id).sort(),
     [
+      'adepta-sororitas',
       'adeptus-custodes',
+      'astra-militarum',
       'black-templars',
       'blood-angels',
       'chaos-space-marines',
