@@ -1,0 +1,3774 @@
+{
+  "factionId": "world-eaters",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
+  "updatedAt": "2026-12-02",
+  "nameEn": "World Eaters",
+  "nameZh": "吞世者",
+  "isMockSample": false,
+  "dataVersion": "11E-MFM-v1.6",
+  "lastSyncedAt": "2026-12-02",
+  "armyRuleNameEn": "Blessings of Khorne",
+  "armyRuleNameZh": "恐虐賜福 (Blessings of Khorne)",
+  "armyRuleTextEn": "At the start of each battle round, roll 8D6 (+1D6 per Bloodshed point gained from Icon of Khorne unit kills, then reset Bloodshed points; +1D6 if Khorne Lord of Skulls is on the battlefield). Spend matching doubles/triples to activate up to 2 of the 6 Blessings of Khorne until the end of the battle round!",
+  "armyRuleTextZh": "每戰輪開始擲 8 顆 D6（11 版恐虐聖像每次殲滅敵軍累積 +1 流血點數，每點額外 +1 D6 並於擲骰後清空；血顱領主在場再 +1 D6）！使用骰面成對／三條啟動最多 2 項恐虐賜福，全軍共享至該戰輪結束！",
+  "armyRules": [
+    {
+      "id": "we-blessings-of-khorne",
+      "nameEn": "Blessings of Khorne (11E)",
+      "nameZh": "恐虐賜福（戰輪開始擲 8D6 ＋ 流血點，啟動最多 2 項）",
+      "textEn": "Roll 8D6 (+Bloodshed points) at start of each battle round to activate up to 2 Blessings: Unbridled Bloodlust (any double: +1 Charge), Rage-Fuelled Invigoration (2+ double: 6\" Pile-in/Consolidate), Total Carnage (3+ double: 4+ Fight on Death), Martial Excellence (4+ double / any triple: Melee Sustained Hits 1), Warp Blades (5+ double / 2+ triple: Melee Lethal Hits), Decapitating Strikes (double 6 / 3+ triple: Melee Devastating Wounds vs Infantry).",
+      "textZh": "每戰輪開始擲 8D6（＋流血點數）啟動最多 2 項：①狂野嗜血（任意對子：衝鋒 +1）；②怒火鼓舞（2+ 對子：6\" 聚攏重整）；③徹底屠戮（3+ 對子：近戰 4+ 死前反擊）；④武藝超群（4+ 對子／任意三條：近戰連擊 1）；⑤亞空間之刃（5+ 對子／2+ 三條：近戰致命命中）；⑥斬首打擊（雙 6／3+ 三條：近戰對步兵毀滅創傷）！"
+    },
+    {
+      "id": "we-icon-bloodshed",
+      "nameEn": "Icon of Khorne — Bloodshed Points (11E)",
+      "nameZh": "11 版恐虐聖像：流血點數 (Bloodshed Points)",
+      "textEn": "Each time a unit containing an Icon of Khorne (Berzerkers / Jakhals) destroys an enemy unit, gain 1 Bloodshed point. Roll +1 additional D6 per Bloodshed point on your next Blessings of Khorne roll, then lose all Bloodshed points.",
+      "textZh": "11 版恐虐聖像不再重擲單骰！改為每次帶聖像的狂戰士／豺狼小隊殲滅敵軍時累積 +1 流血點數，下戰輪擲賜福時每點多擲 +1 顆 D6，用完歸零！"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "we-berzerker-warband",
+      "nameEn": "Berzerker Warband",
+      "nameZh": "狂戰士戰幫（新手推薦・2 DP・全軍近戰 +1 A）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleName": "Relentless Rage",
+      "ruleNameZh": "無情狂怒 (Relentless Rage)",
+      "ruleText": "Friendly WORLD EATERS units' melee attacks have +1 Attacks.",
+      "ruleTextZh": "全軍所有吞世者單位的近戰攻擊次數一律 +1 A！（最直覺純粹的近戰爆發，且僅需 2 DP，2,000 分可自由再搭 1 個 1 DP 分遣隊！）",
+      "enhancements": [
+        {
+          "id": "we-enh-bw-battle-lust",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Battle-lust",
+          "nameZh": "嗜戰狂熱",
+          "points": 20,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Re-roll Charge rolls for bearer's unit; while Unbridled Bloodlust is active, +1 to Charge rolls.",
+          "textZh": "裝備者小隊重擲衝鋒骰；且若「狂野嗜血」賜福生效，該隊衝鋒再額外 +1！"
+        },
+        {
+          "id": "we-enh-bw-berzerker-glaive",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Berzerker Glaive",
+          "nameZh": "狂戰士戰刃",
+          "points": 35,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Add 1 to Attacks and Damage of bearer's melee weapons (excluding Extra Attacks).",
+          "textZh": "裝備者近戰武器（不含額外攻擊）攻擊次數 A +1 且傷害 D +1！"
+        },
+        {
+          "id": "we-enh-bw-favoured-of-khorne",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Favoured of Khorne",
+          "nameZh": "恐虐恩寵",
+          "points": 20,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Each time you make a Blessings of Khorne roll while bearer is on the battlefield, re-roll up to 2 dice.",
+          "textZh": "裝備者在場時，每次擲「恐虐賜福」骰可重擲最多 2 顆 D6！"
+        },
+        {
+          "id": "we-enh-bw-helm-of-brazen-ire",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Helm of Brazen Ire",
+          "nameZh": "青銅怒火頭盔",
+          "points": 30,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Subtract 1 from the Damage characteristic of attacks allocated to the bearer.",
+          "textZh": "裝備者承受攻擊時單發傷害 -1（最低 1）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-bw-blood-offering",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Blood Offering",
+          "nameZh": "鮮血獻祭（陣亡黏點！）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a WORLD EATERS unit on a controlled objective is destroyed.",
+          "whenZh": "我方控制據點上的吞世者單位剛被殲滅時。",
+          "targetEn": "That just-destroyed WORLD EATERS unit.",
+          "targetZh": "該剛陣亡的吞世者單位。",
+          "effectEn": "That objective remains under your control until opponent takes it.",
+          "effectZh": "該據點持續保持我方控制（黏點），即使該隊已陣亡！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-bw-hack-and-slash",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Hack and Slash",
+          "nameZh": "狂砍猛劈（AP +1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase on a unit that charged this turn.",
+          "whenZh": "近戰階段，選中本回合成功衝鋒的單位。",
+          "targetEn": "One WORLD EATERS unit that charged.",
+          "targetZh": "1 支本回合衝鋒的吞世者單位。",
+          "effectEn": "Improve melee weapon AP by 1 until end of phase.",
+          "effectZh": "該單位本階段近戰武器 AP 改善 1！"
+        },
+        {
+          "id": "we-strat-bw-frenzied-resilience",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Frenzied Resilience",
+          "nameZh": "狂暴韌性（減傷 -1）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when targeted by enemy melee attacks.",
+          "whenZh": "近戰階段，對手指定我方單位為目標時。",
+          "targetEn": "One targeted WORLD EATERS unit.",
+          "targetZh": "1 支被近戰指定的吞世者單位。",
+          "effectEn": "Subtract 1 from Damage of attacks targeting your unit until end of phase.",
+          "effectZh": "本階段該單位承受近戰攻擊傷害一律 -1（最低 1）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-bw-skulls-throne",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Skulls for the Skull Throne!",
+          "nameZh": "顱獻顱座！（斬將補賜福）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase after destroying an enemy CHARACTER or MONSTER.",
+          "whenZh": "近戰階段擊殺敵方角色或怪獸後。",
+          "targetEn": "That WORLD EATERS unit.",
+          "targetZh": "該完成擊殺的吞世者單位。",
+          "effectEn": "Make a Blessings of Khorne roll and activate 1 extra Blessing until end of battle round.",
+          "effectZh": "立即補擲一次恐虐賜福並額外啟動 1 項賜福至本戰輪結束！"
+        },
+        {
+          "id": "we-strat-bw-apoplectic-frenzy",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Apoplectic Frenzy",
+          "nameZh": "暴怒突進（突進後衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase after a KHORNE BERZERKERS unit Advances.",
+          "whenZh": "我方移動階段，恐虐狂戰士突進後。",
+          "targetEn": "That KHORNE BERZERKERS unit.",
+          "targetZh": "該支恐虐狂戰士小隊。",
+          "effectEn": "Unit is eligible to declare a charge this turn after Advancing.",
+          "effectZh": "該隊突進後本回合仍可宣告衝鋒！"
+        },
+        {
+          "id": "we-strat-bw-berzerkers-wrath",
+          "detachmentId": "we-berzerker-warband",
+          "nameEn": "Berzerker's Wrath",
+          "nameZh": "狂戰士之怒（8\" 血湧！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when a KHORNE BERZERKERS unit triggers Blood Surge.",
+          "whenZh": "對手射擊階段，恐虐狂戰士觸發血湧時。",
+          "targetEn": "That KHORNE BERZERKERS unit.",
+          "targetZh": "該支恐虐狂戰士小隊。",
+          "effectEn": "Move up to flat 8\" instead of rolling D6+2\" for Blood Surge.",
+          "effectZh": "血湧不擲骰，直接固定向最近敵軍推進最多 8\"！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "we-vessels-of-wrath",
+      "nameEn": "Vessels of Wrath",
+      "nameZh": "怒火容器（1 DP・角色近戰劈斬／AP +1）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Wrath of Khorne",
+      "ruleNameZh": "恐虐之怒 (Wrath of Khorne)",
+      "ruleText": "When a friendly World Eaters Character unit (excluding EPIC HERO) is selected to fight, Character models gain [CLEAVE 1] or +1 AP.",
+      "ruleTextZh": "非史詩英雄的吞世者角色近戰時可二選一獲得 [劈斬 1] 或 AP +1！（絕佳 1 DP 副分遣隊，可與狂戰士戰幫或附魔屠戮幫混搭！）",
+      "enhancements": [
+        {
+          "id": "we-enh-vow-archslaughterer",
+          "detachmentId": "we-vessels-of-wrath",
+          "nameEn": "Archslaughterer",
+          "nameZh": "至高屠戮者（全賜福開滿！）",
+          "points": 30,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Once per battle in your Command phase: every Blessing of Khorne is active for this unit until start of your next turn!",
+          "textZh": "每場限 1 次於我方指揮階段發動：直到下回合我方回合開始，6 大恐虐賜福同時對本單位全部生效！"
+        },
+        {
+          "id": "we-enh-vow-gateways",
+          "detachmentId": "we-vessels-of-wrath",
+          "nameEn": "Gateways to Glory",
+          "nameZh": "榮耀之門",
+          "points": 10,
+          "restrictionEn": "World Eaters Daemon Prince model only.",
+          "restrictionZh": "僅限吞世者惡魔親王。",
+          "textEn": "Bearer gains Mobile and +1 to charge rolls.",
+          "textZh": "惡魔親王獲得高機動穿障與衝鋒 +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-vow-scorn-witch",
+          "detachmentId": "we-vessels-of-wrath",
+          "nameEn": "Scorn the Witch",
+          "nameZh": "蔑視巫術（4+ 抗致命）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a non-Epic Hero WORLD EATERS CHARACTER unit suffers a mortal wound.",
+          "whenZh": "任一階段非史詩英雄角色單位承受致命傷時。",
+          "targetEn": "That WORLD EATERS CHARACTER unit.",
+          "targetZh": "該角色單位。",
+          "effectEn": "Gain Feel No Pain 4+ against mortal wounds.",
+          "effectZh": "對致命傷獲得 4+ 無懼傷痛！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-vow-aspire-infamy",
+          "detachmentId": "we-vessels-of-wrath",
+          "nameEn": "Aspire to Infamy",
+          "nameZh": "渴求惡名（+1A/+2S）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when a non-Epic Hero WORLD EATERS CHARACTER unit is selected to fight.",
+          "whenZh": "近戰階段選中非史詩英雄角色單位揮砍時。",
+          "targetEn": "That WORLD EATERS CHARACTER unit.",
+          "targetZh": "該角色單位。",
+          "effectEn": "Character models' melee attacks gain +1 A and +2 S.",
+          "effectZh": "該單位內角色模型近戰武器獲得 A +1、S +2！"
+        },
+        {
+          "id": "we-strat-vow-punish-craven",
+          "detachmentId": "we-vessels-of-wrath",
+          "nameEn": "Punish the Craven",
+          "nameZh": "懲戒怯懦（強迫絕望逃生）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase when an enemy unit engaged with a WORLD EATERS CHARACTER unit Falls Back.",
+          "whenZh": "對手移動階段，與我方角色單位接戰之敵軍撤退時。",
+          "targetEn": "That WORLD EATERS CHARACTER unit.",
+          "targetZh": "該角色單位。",
+          "effectEn": "Enemy unit must take Desperate Escape tests (-1 if Battle-shocked).",
+          "effectZh": "撤退敵軍強制進行絕望逃生測試（震懾中再 -1）！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "we-cult-of-blood",
+      "nameEn": "Cult of Blood",
+      "nameZh": "鮮血教派（2 DP・豺狼／血徒戰線海）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Idols of Khorne",
+      "ruleNameZh": "恐虐神像光環 (Idols of Khorne)",
+      "ruleText": "JAKHALS & GOREMONGERS gain BATTLELINE. Command phase choose 1 once-per-battle aura for MONSTER/TITANIC (6\" / 9\" Titanic): +1 Hit & Wound, +1\" M / +1 Adv & Charge, or 4+ Invulnerable Save for Jakhals/Goremongers.",
+      "ruleTextZh": "豺狼與血徒轉為 [戰線]！我方指揮階段自選 1 項每場限 1 次的神像光環（怪獸 6\"／泰坦 9\"）：①命中致傷 +1；②移動 +1\" 且突進衝鋒 +1；③獲得 4+ 無敵豁免！",
+      "enhancements": [
+        {
+          "id": "we-enh-cob-brazen-form",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Brazen Form",
+          "nameZh": "青銅之軀",
+          "points": 25,
+          "restrictionEn": "WORLD EATERS MONSTER model only.",
+          "restrictionZh": "僅限吞世者怪獸。",
+          "textEn": "+1 Toughness and Feel No Pain 5+.",
+          "textZh": "耐力 T +1 且獲得 5+ 無懼傷痛！"
+        },
+        {
+          "id": "we-enh-cob-butcher-lord",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Butcher Lord",
+          "nameZh": "屠夫領主",
+          "points": 10,
+          "restrictionEn": "WORLD EATERS INFANTRY model only.",
+          "restrictionZh": "僅限吞世者步兵。",
+          "textEn": "Bearer gains Infiltrators.",
+          "textZh": "裝備者獲得 [滲透者] 部署能力。"
+        },
+        {
+          "id": "we-enh-cob-chosen",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Chosen of the Blood God",
+          "nameZh": "血神神選",
+          "points": 15,
+          "restrictionEn": "WORLD EATERS MONSTER model only.",
+          "restrictionZh": "僅限吞世者怪獸。",
+          "textEn": "Add 3\" to the range of bearer's Aura abilities.",
+          "textZh": "裝備者光環距離一律 +3\"！"
+        },
+        {
+          "id": "we-enh-cob-strategic-slaughter",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Strategic Slaughter",
+          "nameZh": "戰略屠殺",
+          "points": 20,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "After deployment, redeploy up to 3 JAKHALS/GOREMONGERS units (may enter Strategic Reserves).",
+          "textZh": "雙方部署完成後可重新部署最多 3 隊豺狼／血徒（可進戰略預備隊）。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-cob-bloody-vengeance",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Bloody Vengeance",
+          "nameZh": "血腥復仇",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a WORLD EATERS MONSTER/TITANIC unit is destroyed.",
+          "whenZh": "我方怪獸或泰坦陣亡時。",
+          "targetEn": "That destroyed MONSTER/TITANIC.",
+          "targetZh": "該剛陣亡怪獸／泰坦。",
+          "effectEn": "All JAKHALS/GOREMONGERS re-roll Hits vs that killer for the rest of battle.",
+          "effectZh": "全場豺狼與血徒攻擊該兇手單位一律全重擲命中！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-cob-drawn-slaughter",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Drawn to the Slaughter",
+          "nameZh": "無盡血徒（2 CP 滿編復活！）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a JAKHALS unit is destroyed.",
+          "whenZh": "豺狼小隊被殲滅時。",
+          "targetEn": "That destroyed JAKHALS unit.",
+          "targetZh": "該剛全滅的豺狼小隊。",
+          "effectEn": "Add an identical new JAKHALS unit into Strategic Reserves at Starting Strength.",
+          "effectZh": "於戰略預備隊補充 1 隊滿編新豺狼！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-cob-shadow-idols",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "In the Shadow of Brass Idols",
+          "nameZh": "青銅神像庇護（5+/6+ 無懼）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase when JAKHALS/GOREMONGERS are targeted.",
+          "whenZh": "對手射擊或近戰階段指定豺狼／血徒為目標時。",
+          "targetEn": "One targeted JAKHALS/GOREMONGERS unit.",
+          "targetZh": "該受擊豺狼／血徒小隊。",
+          "effectEn": "Gain FNP 6+ (or FNP 5+ within 6\" of Monster / 9\" of Titanic).",
+          "effectZh": "獲得 6+ 無懼傷痛（在怪獸 6\"／泰坦 9\" 內改為 5+ 無懼傷痛）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-cob-bloodthirsty-horde",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Bloodthirsty Horde",
+          "nameZh": "嗜血狂潮（3\" 揮砍）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase on a JAKHALS/GOREMONGERS unit.",
+          "whenZh": "近戰階段選中豺狼／血徒時。",
+          "targetEn": "One JAKHALS/GOREMONGERS unit.",
+          "targetZh": "該豺狼／血徒小隊。",
+          "effectEn": "Models within 3\" of enemy models can fight.",
+          "effectZh": "距敵 3\" 內模型皆可參與近戰揮砍！"
+        },
+        {
+          "id": "we-strat-cob-fail-not",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Fail Not The Blood God",
+          "nameZh": "不負血神（全重擲命中）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase on a JAKHALS/GOREMONGERS unit.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One JAKHALS/GOREMONGERS unit.",
+          "targetZh": "該豺狼／血徒小隊。",
+          "effectEn": "Re-roll Hit rolls of 1 (full Hit re-rolls near Monster/Titanic).",
+          "effectZh": "重擲命中 1（靠近怪獸／泰坦時全重擲命中）！"
+        },
+        {
+          "id": "we-strat-cob-brazen-idol",
+          "detachmentId": "we-cult-of-blood",
+          "nameEn": "Brazen Idol",
+          "nameZh": "青銅聖像切換",
+          "cp": 2,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase (once per battle).",
+          "whenZh": "我方指揮階段（每場限 1 次）。",
+          "targetEn": "One WORLD EATERS MONSTER or TITANIC.",
+          "targetZh": "1 具吞世者怪獸或泰坦。",
+          "effectEn": "Switch that model's active Idol aura to any of the 3 options.",
+          "effectZh": "為該單位單獨切換成任一項神像光環（即使已用過）！"
+        }
+      ]
+    },
+    {
+      "id": "we-khorne-daemonkin",
+      "nameEn": "Khorne Daemonkin",
+      "nameZh": "恐虐惡魔血親（2 DP・血稅點數 BTP＋惡魔聯軍）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleName": "Blood Tithe",
+      "ruleNameZh": "血稅點數 (Blood Tithe · BTP)",
+      "ruleText": "Allows up to 500/1000/1500 pts of BLOOD LEGIONS allies (cannot be Warlord). Each enemy unit destroyed: 3+ gain 1 BTP. Spend in Command phase for permanent buffs: 2 BTP FNP 5+ vs Psychic/MW; 3 BTP Blood Legions [LANCE]; 4 BTP Blood Legions 4++; 5 BTP Blood Legions gain Blessings of Khorne!",
+      "ruleTextZh": "可混編最多 500/1,000/1,500 分恐虐惡魔軍團 (BLOOD LEGIONS)！每次殲滅敵軍 3+ 獲 1 點血稅 (BTP)，於指揮階段永久解鎖全場增益（2 點 5+ 抗靈能致命、3 點惡魔長槍、4 點惡魔 4++、5 點惡魔共享恐虐賜福）！",
+      "enhancements": [
+        {
+          "id": "we-enh-kdk-blade",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Blade of Endless Bloodshed",
+          "nameZh": "無盡流血之刃",
+          "points": 30,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "+1 A, +1 S, +1 D melee; destroying enemy in melee auto-gains 1 BTP.",
+          "textZh": "近戰武器 A/S/D 各 +1；近戰殲滅敵軍直接自動獲得 1 BTP！"
+        },
+        {
+          "id": "we-enh-kdk-armour",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Blood-Forged Armour",
+          "nameZh": "血鑄戰甲",
+          "points": 20,
+          "restrictionEn": "BLOOD LEGIONS or WORLD EATERS model only.",
+          "restrictionZh": "吞世者或恐虐惡魔模型。",
+          "textEn": "Save characteristic becomes 2+; if destroyed, gain 1 BTP.",
+          "textZh": "裝甲豁免變為 2+；陣亡時立刻獲得 1 BTP。"
+        },
+        {
+          "id": "we-enh-kdk-disciple",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Disciple of Khorne",
+          "nameZh": "恐虐信徒",
+          "points": 15,
+          "restrictionEn": "LORD ON JUGGERNAUT model only.",
+          "restrictionZh": "僅限重碾獸領主。",
+          "textEn": "Gains Deep Strike and BLOOD LEGIONS faction keyword.",
+          "textZh": "獲得 [深打] 並轉為 BLOOD LEGIONS 陣營關鍵字（可帶碎血騎兵）。"
+        },
+        {
+          "id": "we-enh-kdk-icon",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Icon of War",
+          "nameZh": "戰爭聖像",
+          "points": 25,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Friendly BLOOD LEGIONS within 6\" gain Blessings of Khorne (and re-roll Battle-shock if Might of Khorne active).",
+          "textZh": "6\" 內友軍惡魔共享「恐虐賜福」！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-kdk-summoned",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Summoned by Slaughter",
+          "nameZh": "屠戮召喚（血字兵降臨！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when last model of a unit is destroyed (once per round).",
+          "whenZh": "任一階段有單位最後一模陣亡時（每輪限 1 次）。",
+          "targetEn": "One BLOODLETTERS unit in Reserves.",
+          "targetZh": "預備隊中 1 支放血者小隊。",
+          "effectEn": "Set up wholly within 9\" of destroyed model and >6\" from enemies.",
+          "effectZh": "直接降落在陣亡處 9\" 內且距敵 >6\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-kdk-fury",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Daemonic Fury",
+          "nameZh": "惡魔狂怒（長槍＋雙聯）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Fight phase.",
+          "whenZh": "我方近戰階段開始時。",
+          "targetEn": "One BLOOD LEGIONS unit within 6\" of a WORLD EATERS unit.",
+          "targetZh": "吞世者 6\" 內 1 支惡魔單位。",
+          "effectEn": "Friendly WORLD EATERS unit gains [LANCE] (and [TWIN-LINKED] if Daemonic Rage active).",
+          "effectZh": "賦予該吞世者單位近戰 [長槍]（若已解鎖 3 BTP 再獲 [雙聯]）！"
+        },
+        {
+          "id": "we-strat-kdk-worthy",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "A Worthy Skull",
+          "nameZh": "稱職頭顱（+D3 BTP）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase after destroying enemy CHARACTER or MONSTER.",
+          "whenZh": "近戰擊殺敵方角色或怪獸後。",
+          "targetEn": "That attacking unit.",
+          "targetZh": "該完成擊殺的單位。",
+          "effectEn": "Gain D3 BTP and immediately spend BTP if desired.",
+          "effectZh": "立刻獲得 D3 點血稅 (BTP) 並可當場啟動永久增益！"
+        },
+        {
+          "id": "we-strat-kdk-burning",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Blessing of Burning Blood",
+          "nameZh": "燃血庇護（5++/4++）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase when WORLD EATERS unit within 6\" of BLOOD LEGIONS is targeted.",
+          "whenZh": "惡魔 6\" 內吞世者受擊時。",
+          "targetEn": "That WORLD EATERS unit.",
+          "targetZh": "該受擊吞世者單位。",
+          "effectEn": "Gain 5++ (or 4++ if Boon of Blood active).",
+          "effectZh": "獲得 5+ 無敵豁免（若已解鎖 4 BTP 改為 4+ 無敵）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-kdk-daemontide",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Daemontide",
+          "nameZh": "惡魔狂潮（復活惡魔）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One WORLD EATERS unit within 6\" of BLOOD LEGIONS.",
+          "targetZh": "惡魔 6\" 內 1 支吞世者單位。",
+          "effectEn": "Return 1 Mounted, D3 Beasts, or D6 Infantry models to that Blood Legions unit.",
+          "effectZh": "復活該惡魔小隊 1 騎乘／D3 野獸／D6 步兵模型！"
+        },
+        {
+          "id": "we-strat-kdk-murder-call",
+          "detachmentId": "we-khorne-daemonkin",
+          "nameEn": "Murder-Call",
+          "nameZh": "殺戮呼喚（收回預備隊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase on unengaged BLOOD LEGIONS unit.",
+          "whenZh": "對手近戰階段結束時，未接戰惡魔單位。",
+          "targetEn": "One unengaged BLOOD LEGIONS unit.",
+          "targetZh": "1 支未接戰惡魔單位。",
+          "effectEn": "Remove into Strategic Reserves.",
+          "effectZh": "收回戰略預備隊準備下輪再降臨！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "we-goretrack-onslaught",
+      "nameEn": "Goretrack Onslaught",
+      "nameZh": "血跡突擊（2 DP・互斥 ONSLAUGHT・下車 +1 衝鋒＋長槍）",
+      "dpCost": 2,
+      "exclusiveTag": "ONSLAUGHT",
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Rush to the Fray",
+      "ruleNameZh": "衝入戰團 (Rush to the Fray)",
+      "ruleText": "Each time a WORLD EATERS unit disembarks from a TRANSPORT, until end of turn: +1 to Charge rolls and melee weapons gain [LANCE].",
+      "ruleTextZh": "每次吞世者單位從運輸車下車，本回合衝鋒 +1 且全隊近戰武器獲得 [長槍]（致傷 +1）！搭配犀牛車移動後下車衝鋒計謀極度兇猛！",
+      "enhancements": [
+        {
+          "id": "we-enh-go-aggressive",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Aggressive Deployment",
+          "nameZh": "激進部署（犀牛斥候 9\"！）",
+          "points": 20,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "If bearer starts embarked in a DEDICATED TRANSPORT, that transport gains Scouts 9\".",
+          "textZh": "裝備者開局搭乘專屬運輸車時，該車直接獲得 [斥候 9\"]！"
+        },
+        {
+          "id": "we-enh-go-infernal",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Infernal Infusion",
+          "nameZh": "煉獄灌注（先手打擊！）",
+          "points": 25,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Once per battle at start of Fight phase: bearer's unit gains Fights First.",
+          "textZh": "每場限 1 次於近戰階段開始賦予全隊 [先手打擊]！"
+        },
+        {
+          "id": "we-enh-go-murderous",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Murderous Onslaught",
+          "nameZh": "殺戮突襲（禁警戒射擊）",
+          "points": 5,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "If bearer's unit disembarked this turn, enemy cannot Fire Overwatch at it.",
+          "textZh": "本回合下車後免疫對手 [警戒射擊]！"
+        },
+        {
+          "id": "we-enh-go-unleash",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Unleash Hell",
+          "nameZh": "釋放地獄（壓制 -1 命中）",
+          "points": 10,
+          "restrictionEn": "WORLD EATERS model only.",
+          "restrictionZh": "僅限吞世者模型。",
+          "textEn": "Start of Shooting phase pick Vehicle within 6\" (or embarked Transport): enemy hit by it suffers -1 to Hit until next turn.",
+          "textZh": "射擊階段指定載具命中之敵軍受壓制，下回合命中 -1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-go-endless",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Endless Pursuit of Violence",
+          "nameZh": "無盡暴行（砍完回車！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "End of Fight phase.",
+          "whenZh": "近戰階段結束時。",
+          "targetEn": "One WORLD EATERS INFANTRY wholly within 6\" of friendly TRANSPORT.",
+          "targetZh": "距友軍運輸車 6\" 內 1 支步兵。",
+          "effectEn": "Unit immediately embarks back into that TRANSPORT.",
+          "effectZh": "近戰結束立刻重新登車躲避下輪射擊！"
+        },
+        {
+          "id": "we-strat-go-smash",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Smash Through",
+          "nameZh": "破牆猛撞（載具穿牆！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One WORLD EATERS VEHICLE.",
+          "targetZh": "1 具吞世者載具。",
+          "effectEn": "Move horizontally through terrain features this phase.",
+          "effectZh": "本階段載具普通移動／突進可直接水平穿越地形牆壁！"
+        },
+        {
+          "id": "we-strat-go-aggressive-disembark",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Aggressive Disembarkation",
+          "nameZh": "激進下車（6\" 貼臉下車！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase before Rhino moves.",
+          "whenZh": "我方移動階段，犀牛車移動前。",
+          "targetEn": "One WORLD EATERS RHINO.",
+          "targetZh": "1 輛吞世者犀牛車。",
+          "effectEn": "Embarked unit disembarks wholly within 6\" and may enter Engagement Range!",
+          "effectZh": "車內步兵可直接於 6\" 內下車甚至直接貼臉進入接戰範圍！"
+        },
+        {
+          "id": "we-strat-go-full-throttle",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Full-Throttle Assault",
+          "nameZh": "全速突擊（開完車仍可下車衝鋒！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One WORLD EATERS RHINO.",
+          "targetZh": "1 輛吞世者犀牛車。",
+          "effectEn": "Units disembarking after this Rhino made a Normal move are still eligible to charge!",
+          "effectZh": "犀牛車普通移動後下車的步兵本回合依然可以宣告衝鋒！"
+        },
+        {
+          "id": "we-strat-go-unrelenting",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Unrelenting Advance",
+          "nameZh": "無情推進（挨打反衝 6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase after a WORLD EATERS VEHICLE is hit.",
+          "whenZh": "對手射擊階段我方載具被命中後。",
+          "targetEn": "That WORLD EATERS VEHICLE.",
+          "targetZh": "該被命中的吞世者載具。",
+          "effectEn": "Make a Normal move of up to 6\".",
+          "effectZh": "該載具立即反應移動最多 6\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-go-fury",
+          "detachmentId": "we-goretrack-onslaught",
+          "nameEn": "Fury Unleashed",
+          "nameZh": "怒火釋放（車挨打狂戰士跳車血湧！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase after a RHINO is hit.",
+          "whenZh": "對手射擊階段犀牛車挨打後。",
+          "targetEn": "That RHINO with KHORNE BERZERKERS inside.",
+          "targetZh": "載有狂戰士的犀牛車。",
+          "effectEn": "Embarked Berzerkers disembark and make a D6+2\" Blood Surge move!",
+          "effectZh": "車內狂戰士直接跳車並立刻執行 D6+2\" 血湧移動！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "we-possessed-slaughterband",
+      "nameEn": "Possessed Slaughterband",
+      "nameZh": "附魔屠戮幫（2 DP・八重魔專屬血湧）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleName": "Brazen Fury",
+      "ruleNameZh": "青銅狂暴 (Brazen Fury)",
+      "ruleText": "WORLD EATERS POSSESSED units gain Brazen Fury: in opponent's Shooting phase when a model is destroyed by shooting, make a surge move of up to D6\".",
+      "ruleTextZh": "所有吞世者 [附魔 (POSSESSED)] 單位（八重魔／崇高八重魔／屠戮魔主）在對手射擊造成戰損後可向敵軍血湧 D6\"！",
+      "enhancements": [
+        {
+          "id": "we-enh-ps-frenzied-focus",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Frenzied Focus",
+          "nameZh": "狂暴專注（5+ 爆擊！）",
+          "points": 20,
+          "restrictionEn": "WORLD EATERS DAEMON model only.",
+          "restrictionZh": "僅限吞世者惡魔模型。",
+          "textEn": "Bearer's unit scores Critical Hits on unmodified 5+!",
+          "textZh": "裝備者小隊未修正擲 5+ 即觸發爆擊命中（搭配賜福連擊／致命超強）！"
+        },
+        {
+          "id": "we-enh-ps-killing-clarity",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Killing Clarity",
+          "nameZh": "殺戮清明",
+          "points": 15,
+          "restrictionEn": "WORLD EATERS DAEMON model only.",
+          "restrictionZh": "僅限吞世者惡魔模型。",
+          "textEn": "When bearer's unit destroys an enemy unit, 4+ gain 1 CP.",
+          "textZh": "小隊殲滅敵軍時 4+ 獲得 1 CP！"
+        },
+        {
+          "id": "we-enh-ps-malicious-vigour",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Malicious Vigour",
+          "nameZh": "惡意精力",
+          "points": 30,
+          "restrictionEn": "SLAUGHTERBOUND model only.",
+          "restrictionZh": "僅限屠戮魔主。",
+          "textEn": "Brazen Fury surge move automatically counts as rolling 6\".",
+          "textZh": "青銅狂暴血湧直接固定移動 6\"！"
+        },
+        {
+          "id": "we-enh-ps-violent-demise",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Violent Demise",
+          "nameZh": "暴烈殞滅",
+          "points": 10,
+          "restrictionEn": "WORLD EATERS DAEMON model only.",
+          "restrictionZh": "僅限吞世者惡魔模型。",
+          "textEn": "Deadly Demise triggers on 2+ and upgrades from D3 to D3+1.",
+          "textZh": "致命殞滅改為 2+ 引爆並升級為 D3+1 致命傷！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-ps-resistance",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Daemonic Resistance",
+          "nameZh": "惡魔抗性（減傷／保命）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase when POSSESSED is targeted.",
+          "whenZh": "附魔單位受擊時。",
+          "targetEn": "One WORLD EATERS POSSESSED unit.",
+          "targetZh": "1 支吞世者附魔單位。",
+          "effectEn": "Defensive buff for POSSESSED unit (// TODO: 待勘誤核對 (11E) 完整條文).",
+          "effectZh": "強化附魔單位本階段防禦韌性（// TODO: 待勘誤核對 (11E) 細部數值）。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-ps-strength",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Daemonic Strength",
+          "nameZh": "惡魔之力",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase on a POSSESSED unit.",
+          "whenZh": "近戰階段選中附魔單位。",
+          "targetEn": "One WORLD EATERS POSSESSED unit.",
+          "targetZh": "1 支吞世者附魔單位。",
+          "effectEn": "Boosts POSSESSED melee attacks (// TODO: 待勘誤核對 (11E) 完整條文).",
+          "effectZh": "強化附魔單位近戰威力（// TODO: 待勘誤核對 (11E) 細部數值）。"
+        },
+        {
+          "id": "we-strat-ps-immortal",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Immortal Fury",
+          "nameZh": "不朽狂怒",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when POSSESSED is targeted.",
+          "whenZh": "近戰階段附魔受擊時。",
+          "targetEn": "One WORLD EATERS POSSESSED unit.",
+          "targetZh": "1 支吞世者附魔單位。",
+          "effectEn": "Fight-on-death / resilience boost (// TODO: 待勘誤核對 (11E) 完整條文).",
+          "effectZh": "附魔單位近戰受擊反制（// TODO: 待勘誤核對 (11E) 細部數值）。",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-ps-rapid-manifest",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Rapid Manifestation",
+          "nameZh": "迅捷顯現（6\" 深打！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase when EXALTED EIGHTBOUND arrives via Deep Strike.",
+          "whenZh": "我方移動階段崇高八重魔深打落地時。",
+          "targetEn": "One EXALTED EIGHTBOUND unit.",
+          "targetZh": "1 支崇高八重魔小隊。",
+          "effectEn": "Deep Strike closer (>6\" away; // TODO: 待勘誤核對 (11E) 是否限制衝鋒).",
+          "effectZh": "崇高八重魔近距深打落地（// TODO: 待勘誤核對 (11E) 距離與衝鋒限制）。"
+        },
+        {
+          "id": "we-strat-ps-warp-stalkers",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Warp Stalkers",
+          "nameZh": "亞空間潛行者",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Movement or Charge phase on POSSESSED unit.",
+          "whenZh": "移動或衝鋒階段。",
+          "targetEn": "One WORLD EATERS POSSESSED unit.",
+          "targetZh": "1 支吞世者附魔單位。",
+          "effectEn": "Move through terrain/models (// TODO: 待勘誤核對 (11E) 完整條文).",
+          "effectZh": "附魔單位穿越地形與模型（// TODO: 待勘誤核對 (11E) 細部數值）。"
+        },
+        {
+          "id": "we-strat-ps-horrifying",
+          "detachmentId": "we-possessed-slaughterband",
+          "nameEn": "Horrifying Violence",
+          "nameZh": "駭人暴力",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Command phase.",
+          "whenZh": "對手指揮階段。",
+          "targetEn": "One WORLD EATERS POSSESSED unit.",
+          "targetZh": "1 支吞世者附魔單位。",
+          "effectEn": "Forces enemy Battle-shock penalties (// TODO: 待勘誤核對 (11E) 完整條文).",
+          "effectZh": "迫使鄰近敵軍承受戰鬥震懾懲罰（// TODO: 待勘誤核對 (11E) 細部數值）。",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "we-brazen-engines",
+      "nameEn": "Brazen Engines",
+      "nameZh": "青銅惡魔引擎（1 DP・互斥 ONSLAUGHT・惡魔載具恐嚇）",
+      "dpCost": 1,
+      "exclusiveTag": "ONSLAUGHT",
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Rampaging Terrors",
+      "ruleNameZh": "狂暴夢魘 (Rampaging Terrors)",
+      "ruleText": "Friendly Daemon Vehicle units gain Terror of Khorne: start of Fight phase, select 1 engaged enemy unit to take a Battle-shock test at -1.",
+      "ruleTextZh": "友軍惡魔載具（鍛造魔、碾壓魔、污穢者、血顱領主等）於近戰階段開始迫使接戰敵軍進行 -1 戰鬥震懾測試！僅 1 DP 超易混搭！",
+      "enhancements": [
+        {
+          "id": "we-enh-be-murder-forged",
+          "detachmentId": "we-brazen-engines",
+          "nameEn": "Murder-forged Entity (Upgrade)",
+          "nameZh": "殺戮鍛造體（載具升級）",
+          "points": 15,
+          "restrictionEn": "World Eaters Vehicle unit only.",
+          "restrictionZh": "僅限吞世者載具單位。",
+          "textEn": "This unit gains the DAEMON keyword (so Rhino/Land Raider/Predator/Helbrute benefit from Brazen Engines!).",
+          "textZh": "賦予任一吞世者載具 [惡魔] 關鍵字，使其共享本分遣隊所有增益與計謀！"
+        },
+        {
+          "id": "we-enh-be-talons",
+          "detachmentId": "we-brazen-engines",
+          "nameEn": "Talons of Butchery (Upgrade)",
+          "nameZh": "屠宰巨爪（碾壓魔升級）",
+          "points": 20,
+          "restrictionEn": "Maulerfiend unit only.",
+          "restrictionZh": "僅限碾壓魔。",
+          "textEn": "Maulerfiend Fists gain [CLEAVE 2].",
+          "textZh": "碾壓魔重拳獲得 [劈斬 2]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-be-clarity",
+          "detachmentId": "we-brazen-engines",
+          "nameEn": "Apoplectic Clarity",
+          "nameZh": "怒火清明（無視修正）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Shooting or Fight phase when a Daemon Vehicle attacks.",
+          "whenZh": "射擊或近戰階段惡魔載具攻擊時。",
+          "targetEn": "That Daemon Vehicle unit.",
+          "targetZh": "該惡魔載具。",
+          "effectEn": "Ignore modifiers to BS, WS, Hit rolls, and Wound rolls.",
+          "effectZh": "攻擊無視 BS/WS、命中與致傷的所有負面修正！"
+        },
+        {
+          "id": "we-strat-be-goaded",
+          "detachmentId": "we-brazen-engines",
+          "nameEn": "Goaded to Fury",
+          "nameZh": "激怒血湧（載具血湧 D6\"！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase after an unengaged non-Titanic Daemon Vehicle is shot.",
+          "whenZh": "對手射擊階段未接戰非泰坦惡魔載具挨打後。",
+          "targetEn": "That Daemon Vehicle unit.",
+          "targetZh": "該惡魔載具。",
+          "effectEn": "Make a surge move of up to D6\".",
+          "effectZh": "該惡魔載具立即向敵軍血湧移動最多 D6\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-be-trail",
+          "detachmentId": "we-brazen-engines",
+          "nameEn": "Trail of Destruction",
+          "nameZh": "毀滅軌跡（高機動穿牆）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase when a Daemon Vehicle moves.",
+          "whenZh": "我方移動階段選中惡魔載具移動時。",
+          "targetEn": "That Daemon Vehicle unit.",
+          "targetZh": "該惡魔載具。",
+          "effectEn": "Unit gains Mobile.",
+          "effectZh": "該惡魔載具獲得高機動（穿過地形阻礙）！"
+        }
+      ]
+    },
+    {
+      "id": "we-butchers-of-khorne",
+      "nameEn": "Butchers of Khorne",
+      "nameZh": "恐虐屠夫終結者（1 DP・終結者免費額外賜福！）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Adamantine Avalanche",
+      "ruleNameZh": "精金雪崩 (Adamantine Avalanche)",
+      "ruleText": "At the start of the Fight phase, if a friendly TERMINATOR SQUAD is engaged, roll Blessings of Khorne and activate 1 extra Blessing for friendly TERMINATOR SQUAD units until end of phase!",
+      "ruleTextZh": "近戰階段開始時只要有友軍終結者小隊接戰，免費額外擲一次恐虐賜福並為所有終結者再疊加 1 項賜福至階段結束！",
+      "enhancements": [
+        {
+          "id": "we-enh-bok-veterans",
+          "detachmentId": "we-butchers-of-khorne",
+          "nameEn": "Gore-stained Veterans (Upgrade)",
+          "nameZh": "血染老兵（終結者升級）",
+          "points": 20,
+          "restrictionEn": "Terminator Squad unit only.",
+          "restrictionZh": "僅限終結者小隊。",
+          "textEn": "Melee attacks have +1 WS (hits on 2+!).",
+          "textZh": "該隊終結者近戰武器 WS +1（2+ 命中！）"
+        },
+        {
+          "id": "we-enh-bok-sanctified",
+          "detachmentId": "we-butchers-of-khorne",
+          "nameEn": "Sanctified in Slaughter (Upgrade)",
+          "nameZh": "屠戮祝聖（終結者升級）",
+          "points": 15,
+          "restrictionEn": "Terminator Squad unit only.",
+          "restrictionZh": "僅限終結者小隊。",
+          "textEn": "Unit has +1 OC.",
+          "textZh": "該隊終結者每名模型 OC +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "we-strat-bok-wrath",
+          "detachmentId": "we-butchers-of-khorne",
+          "nameEn": "Wrath Beyond Reason",
+          "nameZh": "超越理智之怒（遠程減傷 -1）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when Terminator Squad is targeted.",
+          "whenZh": "對手射擊階段終結者小隊受擊時。",
+          "targetEn": "That Terminator Squad unit.",
+          "targetZh": "該終結者小隊。",
+          "effectEn": "Ranged attacks targeting this unit suffer -1 Damage.",
+          "effectZh": "對手本波遠程攻擊傷害一律 -1（最低 1）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "we-strat-bok-ferocity",
+          "detachmentId": "we-butchers-of-khorne",
+          "nameEn": "Focused Ferocity",
+          "nameZh": "專注兇殘（近戰 +1 A）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when Terminator Squad fights.",
+          "whenZh": "近戰階段終結者揮砍時。",
+          "targetEn": "That Terminator Squad unit.",
+          "targetZh": "該終結者小隊。",
+          "effectEn": "Melee attacks gain +1 A.",
+          "effectZh": "該隊終結者近戰武器攻擊次數 +1 A！"
+        },
+        {
+          "id": "we-strat-bok-trophy",
+          "detachmentId": "we-butchers-of-khorne",
+          "nameEn": "A Trophy for the Throne",
+          "nameZh": "顱座戰利品（對巨獸載具 +1 致傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when Terminator Squad fights.",
+          "whenZh": "近戰階段終結者揮砍時。",
+          "targetEn": "That Terminator Squad unit.",
+          "targetZh": "該終結者小隊。",
+          "effectEn": "+1 to Wound rolls against MONSTER or VEHICLE units.",
+          "effectZh": "攻擊怪獸／載具時致傷擲骰 +1！"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "we-angron",
+      "nameEn": "Angron",
+      "nameZh": "安格隆（吞世者惡魔原體 · 戰帥必選）",
+      "role": "Epic Hero",
+      "baseSize": "100mm",
+      "stats": {
+        "m": "14\"",
+        "t": 11,
+        "sv": "2+",
+        "w": 16,
+        "ld": "5+",
+        "oc": 6,
+        "invuln": "4+",
+        "damagedThreshold": 6,
+        "damagedText": "1-6W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 330
+        }
+      ],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "FLY",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "PRIMARCH",
+        "ANGRON",
+        "DEEP STRIKE",
+        "SUPREME COMMANDER",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "we-w-angron-strike",
+          "nameEn": "Samni'arius and Spinegrinder (strike)",
+          "nameZh": "薩姆尼阿里烏斯與碎脊者（重劈）",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-angron-sweep",
+          "nameEn": "Samni'arius and Spinegrinder (sweep)",
+          "nameZh": "薩姆尼阿里烏斯與碎脊者（橫掃）",
+          "range": "Melee",
+          "attacks": "16",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-angron-reborn",
+          "nameEn": "Reborn in Blood",
+          "nameZh": "浴血重生（三條 6 復活！）",
+          "textEn": "At start of battle round when destroyed, spend Triple 6 on Blessings roll instead of Blessings to return via Deep Strike with 8W.",
+          "textZh": "陣亡後若戰輪開始「恐虐賜福」擲出【三條 6】，可放棄本輪賜福改將安格隆以 8 血深打復活歸來！"
+        },
+        {
+          "id": "we-ab-angron-presence",
+          "nameEn": "Wrathful Presence",
+          "nameZh": "怒火臨場（三選一光環）",
+          "textEn": "Start of battle round pick 1: re-roll up to 6 Blessings dice; enemy within 6\" must pass Ld to Fall Back; or 6\" friendly melee re-roll Hit 1s & Wound 1s.",
+          "textZh": "每戰輪開始三選一：①重擲最多 6 顆賜福骰；②6\" 敵軍撤退需過 Ld；③6\" 友軍近戰重擲命中 1 與致傷 1！"
+        },
+        {
+          "id": "we-ab-angron-supreme",
+          "nameEn": "Supreme Commander",
+          "nameZh": "最高統帥",
+          "textEn": "If this model is in your army, it must be your WARLORD.",
+          "textZh": "入隊時必須指定為戰帥！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 1,
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-kharn-the-betrayer",
+      "nameEn": "Khârn the Betrayer",
+      "nameZh": "背叛者・卡恩（狂戰士傳奇領袖）",
+      "role": "Epic Hero",
+      "baseSize": "40mm",
+      "stats": {
+        "m": "8\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 115
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "CHAOS",
+        "KHORNE",
+        "KHÂRN THE BETRAYER",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-kharn-pp-std",
+          "nameEn": "Plasma pistol (standard)",
+          "nameZh": "電漿手槍（標準）",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-kharn-pp-sup",
+          "nameEn": "Plasma pistol (supercharge)",
+          "nameZh": "電漿手槍（過載）",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-kharn-gorechild",
+          "nameEn": "Gorechild",
+          "nameZh": "血童鏈鋸斧",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-kharn-killer",
+          "nameEn": "Legendary Killer",
+          "nameZh": "傳奇殺手",
+          "textEn": "While leading, unit re-rolls melee Hit 1s and Wound 1s.",
+          "textZh": "帶隊時全隊近戰重擲命中 1 與致傷 1！"
+        },
+        {
+          "id": "we-ab-kharn-betrayer",
+          "nameEn": "The Betrayer",
+          "nameZh": "背叛者",
+          "textEn": "End of Charge phase if unengaged with Bodyguard, fail Ld test -> destroy 1 Bodyguard model.",
+          "textZh": "我方衝鋒階段結束若未接戰須測 Ld，失敗砍死 1 名護衛（進犀牛車可完美規避！）"
+        },
+        {
+          "id": "we-ab-kharn-frenzy",
+          "nameEn": "Berzerker Frenzy",
+          "nameZh": "狂戰士狂熱（2+ 復活！）",
+          "textEn": "First time destroyed, end of phase 2+ return with 3W.",
+          "textZh": "首次陣亡階段結束 2+ 原地以 3 血復活！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 1,
+      "leaderTargets": [
+        "we-khorne-berzerkers"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-lord-invocatus",
+      "nameEn": "Lord Invocatus",
+      "nameZh": "喚血領主・因沃卡圖斯（賦予深打＋穿牆！）",
+      "role": "Epic Hero",
+      "baseSize": "90x52.5mm",
+      "stats": {
+        "m": "10\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 8,
+        "ld": "6+",
+        "oc": 2,
+        "invuln": "4+"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "KHORNE",
+        "LORD INVOCATUS",
+        "DEEP STRIKE",
+        "SCOUTS 6\"",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-invo-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-invo-bane",
+          "nameEn": "Coward's Bane",
+          "nameZh": "懦夫之災",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-invo-horn",
+          "nameEn": "Bladed horn",
+          "nameZh": "利刃巨角",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LANCE"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-invo-riders",
+          "nameEn": "Fire Riders",
+          "nameZh": "烈焰騎手（全隊深打＋穿牆！）",
+          "textEn": "While leading, unit gains Deep Strike, moves through models/terrain, and auto-passes Desperate Escape.",
+          "textZh": "帶隊時全隊獲得 [深打] 且移動／衝鋒可穿越模型與地形，自動通過絕望逃生！"
+        },
+        {
+          "id": "we-ab-invo-stampede",
+          "nameEn": "Bloody Stampede",
+          "nameZh": "血腥踐踏",
+          "textEn": "On charge end roll D6: 2-3 = 1 MW, 4-5 = D3 MW, 6 = D3+3 MW.",
+          "textZh": "衝鋒結束擲 D6 撞擊致命傷（2-3: 1、4-5: D3、6: D3+3）！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 1,
+      "leaderTargets": [
+        "we-khorne-berzerkers",
+        "we-eightbound",
+        "we-exalted-eightbound"
+      ],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-daemon-prince",
+      "nameEn": "Daemon Prince of Khorne",
+      "nameZh": "恐虐惡魔親王（徒步・12\" 減免 1 CP！）",
+      "role": "Character",
+      "baseSize": "60mm",
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "4+"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 200
+        }
+      ],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "DAEMON PRINCE",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-dp-cannon",
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄火砲",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 1"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-dp-strike",
+          "nameEn": "Hellforged weapons (strike)",
+          "nameZh": "獄鍛武器（重劈）",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-dp-sweep",
+          "nameEn": "Hellforged weapons (sweep)",
+          "nameZh": "獄鍛武器（橫掃）",
+          "range": "Melee",
+          "attacks": "16",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-dp-lone",
+          "nameEn": "Lone Operative (3\" Infantry)",
+          "nameZh": "步兵伴護孤獨特工",
+          "textEn": "Within 3\" of friendly WORLD EATERS INFANTRY, gains Lone Operative.",
+          "textZh": "距友軍吞世者步兵 3\" 內獲得 [孤獨特工]！"
+        },
+        {
+          "id": "we-ab-dp-charge",
+          "nameEn": "Devastating Charge & -1 CP Aura",
+          "nameZh": "衝鋒毀滅創傷 ＋ 每輪 12\" 減 1 CP",
+          "textEn": "On Charge, Hellforged weapons gain [DEVASTATING WOUNDS]; once per battle round reduce a Stratagem CP cost by 1 within 12\". // TODO: 待勘誤核對 (11E) 武器精確數值",
+          "textZh": "衝鋒回合武器獲 [毀滅創傷]；每戰輪 1 次為 12\" 內友軍計謀 -1 CP！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-daemon-prince-wings",
+      "nameEn": "Daemon Prince of Khorne with Wings",
+      "nameZh": "飛翼恐虐惡魔親王（飛越致命傷）",
+      "role": "Character",
+      "baseSize": "60mm",
+      "stats": {
+        "m": "14\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "4+"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 170
+        }
+      ],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "FLY",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "DAEMON PRINCE",
+        "DEEP STRIKE",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-dpw-cannon",
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄火砲",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 1"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-dpw-strike",
+          "nameEn": "Hellforged weapons (strike)",
+          "nameZh": "獄鍛武器（重劈）",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-dpw-sweep",
+          "nameEn": "Hellforged weapons (sweep)",
+          "nameZh": "獄鍛武器（橫掃）",
+          "range": "Melee",
+          "attacks": "16",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-dpw-terror",
+          "nameEn": "Sworn to Slaughter & Fly-over MW",
+          "nameZh": "飛越致命傷 ＋ 接戰迫測震懾",
+          "textEn": "End of Normal move over enemy: 6D6 4+ = 1 MW each; start of Fight phase engaged enemies test Battle-shock (-1 if below half). // TODO: 待勘誤核對 (11E) 武器精確數值",
+          "textZh": "普通移動飛越敵軍擲 6D6（每顆 4+ 造 1 致命傷）；近戰開始迫使接戰敵軍測震懾！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-lord-on-juggernaut",
+      "nameEn": "Lord on Juggernaut",
+      "nameZh": "重碾獸混沌領主（全隊 10\" 穿牆＋3\" 揮砍！）",
+      "role": "Character",
+      "baseSize": "90x52.5mm",
+      "stats": {
+        "m": "10\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 7,
+        "ld": "6+",
+        "oc": 2,
+        "invuln": "4+"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 95
+        }
+      ],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "CHAOS",
+        "KHORNE",
+        "LORD ON JUGGERNAUT",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-loj-pp-std",
+          "nameEn": "Plasma pistol (standard)",
+          "nameZh": "電漿手槍（標準）",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-loj-pp-sup",
+          "nameEn": "Plasma pistol (supercharge)",
+          "nameZh": "電漿手槍（過載）",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-loj-blade",
+          "nameEn": "Exalted chainblade",
+          "nameZh": "崇高鏈鋸刃",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-loj-horn",
+          "nameEn": "Bladed horn",
+          "nameZh": "利刃巨角",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LANCE"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-loj-adv",
+          "nameEn": "Aggressive Advance",
+          "nameZh": "激進推進（10\" 移動＋穿牆！）",
+          "textEn": "While leading, unit has M 10\" and moves horizontally through terrain features.",
+          "textZh": "帶隊時全隊移動力變為 10\" 且移動／衝鋒皆可水平穿牆！"
+        },
+        {
+          "id": "we-ab-loj-crush",
+          "nameEn": "Crush All Who Stand Before Us",
+          "nameZh": "3\" 距離近戰揮砍",
+          "textEn": "Models in unit within 3\" of enemy models can fight.",
+          "textZh": "全隊距敵 3\" 內模型皆可參與近戰揮砍（20 人狂戰士超強！）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "leaderTargets": [
+        "we-khorne-berzerkers",
+        "we-eightbound",
+        "we-exalted-eightbound"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-master-of-executions",
+      "nameEn": "Master of Executions",
+      "nameZh": "行刑大師（斬首角色＋1 CP！）",
+      "role": "Character",
+      "baseSize": "40mm",
+      "stats": {
+        "m": "8\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "KHORNE",
+        "MASTER OF EXECUTIONS",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-moe-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-moe-axe",
+          "nameEn": "Axe of dismemberment",
+          "nameZh": "肢解巨斧",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-moe-blood",
+          "nameEn": "Forwards, for Blood!",
+          "nameZh": "重擲突進與血湧",
+          "textEn": "While leading, re-roll Advance rolls and re-roll D6 for Blood Surge.",
+          "textZh": "帶隊時重擲突進與血湧距離骰！"
+        },
+        {
+          "id": "we-ab-moe-skull",
+          "nameEn": "A Worthy Skull",
+          "nameZh": "斬將專精（+1 CP）",
+          "textEn": "Full Hit & Wound re-rolls vs CHARACTER; destroying a CHARACTER grants +1 CP!",
+          "textZh": "攻擊角色全重擲命中與致傷，擊殺角色立刻 +1 CP！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "leaderTargets": [
+        "we-khorne-berzerkers"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-slaughterbound",
+      "nameEn": "Slaughterbound",
+      "nameZh": "屠戮魔主（11E 新・復活八重魔！）",
+      "role": "Character",
+      "baseSize": "50mm",
+      "stats": {
+        "m": "10\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 90
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "POSSESSED",
+        "SLAUGHTERBOUND",
+        "DEEP STRIKE",
+        "SCOUTS 6\"",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "we-w-sb-claw",
+          "nameEn": "Lacerator and daemonic claw",
+          "nameZh": "撕裂巨刃與惡魔利爪",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-sb-rage",
+          "nameEn": "Rage Eternal",
+          "nameZh": "永恆狂怒（每輪復活 1 名八重魔！）",
+          "textEn": "In your Command phase while leading, return 1 destroyed Bodyguard model!",
+          "textZh": "我方指揮階段帶隊時直接復活 1 名陣亡八重魔／崇高八重魔！"
+        },
+        {
+          "id": "we-ab-sb-lord",
+          "nameEn": "Possessed Lord & Lord of the Eightbound",
+          "nameZh": "每場 1 次爆發（+3A 毀滅創傷）",
+          "textEn": "Once per battle Fight phase: +3 Attacks & [DEVASTATING WOUNDS]; gains Deep Strike & Scouts 6\" when attached to Possessed.",
+          "textZh": "每場 1 次近戰階段 +3 A 並獲得 [毀滅創傷]；附掛八重魔時共享深打與斥候 6\"！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "leaderTargets": [
+        "we-eightbound",
+        "we-exalted-eightbound"
+      ],
+      "preGameTags": [
+        "Deep Strike",
+        "Scouts"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-khorne-berzerkers",
+      "nameEn": "Khorne Berzerkers",
+      "nameZh": "恐虐狂戰士（核心戰線・血湧＋流血聖像）",
+      "role": "Battleline",
+      "baseSize": "32mm",
+      "stats": {
+        "m": "8\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2
+      },
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 170
+        },
+        {
+          "models": 20,
+          "basePoints": 330
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "CHAOS",
+        "KHORNE",
+        "BERZERKERS",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-kb-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-kb-pp-std",
+          "nameEn": "Plasma pistol (standard)",
+          "nameZh": "電漿手槍（標準）",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 0
+        },
+        {
+          "id": "we-w-kb-pp-sup",
+          "nameEn": "Plasma pistol (supercharge)",
+          "nameZh": "電漿手槍（過載）",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ],
+          "defaultCount": 0
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-kb-cb",
+          "nameEn": "Chainblade",
+          "nameZh": "鏈鋸刃",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-kb-ev",
+          "nameEn": "Khornate eviscerator",
+          "nameZh": "恐虐開膛巨劍",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 0
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-kb-icon",
+          "nameEn": "Icon of Khorne (11E Bloodshed)",
+          "nameZh": "恐虐聖像（11E 流血點數！）",
+          "textEn": "Each time this unit destroys an enemy unit, gain +1 Bloodshed point (+1 D6 on next Blessings roll, then reset).",
+          "textZh": "配備恐虐聖像：每次殲滅敵軍獲得 +1 流血點數，下輪恐虐賜福多擲 +1 顆 D6（擲後清空）！"
+        },
+        {
+          "id": "we-ab-kb-surge",
+          "nameEn": "Blood Surge & Murderous Charge",
+          "nameZh": "血湧 D6+2\" ＋ 衝鋒 +1 S",
+          "textEn": "When model dies to enemy shooting, surge move D6+2\"; if charged this turn, melee attacks gain +1 S.",
+          "textZh": "敵方射擊造成戰損可向最近敵軍血湧 D6+2\"；衝鋒回合近戰力量 +1 S！"
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "kb-eviscerator",
+          "nameEn": "Khornate Eviscerators (1 per 5 models)",
+          "nameZh": "恐虐開膛巨劍（每 5 人可換 1 把）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "max",
+          "choices": [
+            {
+              "id": "max",
+              "labelEn": "Include Khornate Eviscerators (+0 pts)",
+              "labelZh": "配置開膛巨劍（每 5 人 1 把，S8 AP-2 D2）",
+              "addsWeaponIds": [
+                "we-w-kb-ev"
+              ]
+            },
+            {
+              "id": "none",
+              "labelEn": "All Chainblades (+0 pts)",
+              "labelZh": "全隊標準鏈鋸刃",
+              "replacesWeaponIds": [
+                "we-w-kb-ev"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kb-plasma",
+          "nameEn": "Plasma Pistols (Champion + 1 per 5 models)",
+          "nameZh": "電漿手槍（冠軍＋每 5 人 1 把）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "yes",
+          "choices": [
+            {
+              "id": "yes",
+              "labelEn": "Equip Plasma Pistols (+0 pts)",
+              "labelZh": "配滿電漿手槍（免費升級）",
+              "addsWeaponIds": [
+                "we-w-kb-pp-std",
+                "we-w-kb-pp-sup"
+              ]
+            },
+            {
+              "id": "no",
+              "labelEn": "All Bolt Pistols (+0 pts)",
+              "labelZh": "全隊爆彈手槍",
+              "replacesWeaponIds": [
+                "we-w-kb-pp-std",
+                "we-w-kb-pp-sup"
+              ]
+            }
+          ]
+        }
+      ],
+      "isLegends": false,
+      "maxCopies": 6,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-chaos-rhino",
+      "nameEn": "Chaos Rhino",
+      "nameZh": "混沌犀牛裝甲運兵車（12 格・下車反應！）",
+      "role": "Dedicated Transport",
+      "baseSize": "Hull",
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 2
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "SMOKE",
+        "CHAOS",
+        "KHORNE",
+        "RHINO",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-rhino-cb",
+          "nameEn": "Combi-bolter",
+          "nameZh": "複合爆彈槍",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 4"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-rhino-hl",
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-rhino-tr",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-rhino-disembark",
+          "nameEn": "Reactive Disembark & Firing Deck 2",
+          "nameZh": "敵近 8\" 反應下車",
+          "textEn": "When enemy sets up or ends a move within 8\", embarked units can immediately disembark!",
+          "textZh": "對手移動／降落至 8\" 內時，車內狂戰士可立刻反應下車攔截！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 6,
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "WORLD EATERS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "POSSESSED",
+          "TERMINATOR",
+          "MOUNTED"
+        ],
+        "summaryZh": "可搭載 12 名吞世者步兵（排除附魔八重魔、終結者與騎乘單位）"
+      },
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-jakhals",
+      "nameEn": "Jakhals",
+      "nameZh": "恐虐豺狼教徒（黏點神器＋流血聖像）",
+      "role": "Other",
+      "baseSize": "28.5mm / 40mm",
+      "stats": {
+        "m": "7\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1
+      },
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 65
+        },
+        {
+          "models": 20,
+          "basePoints": 120
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "CHAOS",
+        "KHORNE",
+        "JAKHALS",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-jak-ap",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-jak-cb",
+          "nameEn": "Chainblades",
+          "nameZh": "教徒鏈鋸刃",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-jak-dish",
+          "nameEn": "Paired manglers / Skullsmasher",
+          "nameZh": "失榮者重鎚",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-jak-sticky",
+          "nameEn": "Objective Ravaged (Sticky) & Icon of Khorne",
+          "nameZh": "指揮階段黏點 ＋ 恐虐聖像流血點",
+          "textEn": "End of your Command phase: sticky objective; Icon of Khorne grants +1 Bloodshed point on unit kill.",
+          "textZh": "我方指揮階段結束自動「黏點」留守家點；附帶恐虐聖像可累積流血點！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-goremongers",
+      "nameEn": "Goremongers",
+      "nameZh": "嗜血狂徒（11E 新・滲透者＋敵近 8\" 反應走！）",
+      "role": "Other",
+      "baseSize": "32mm",
+      "stats": {
+        "m": "9\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1
+      },
+      "pointsTiers": [
+        {
+          "models": 8,
+          "basePoints": 70
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "CHAOS",
+        "KHORNE",
+        "GOREMONGERS",
+        "INFILTRATORS",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-gm-ap",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-gm-hp",
+          "nameEn": "Blood harpoon",
+          "nameZh": "鮮血魚叉槍",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "SUSTAINED HITS D3"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-gm-cb",
+          "nameEn": "Chainblade",
+          "nameZh": "血徒鏈鋸刃",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LANCE"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-gm-loping",
+          "nameEn": "Loping Speed",
+          "nameZh": "掠步反應移動（敵近 8\" 走 D6\"）",
+          "textEn": "Opponent's Movement phase when enemy ends within 8\", make a D6\" Normal move.",
+          "textZh": "開局 [滲透者] 搶中場！敵軍移動至 8\" 內時可反應走 D6\" 卡位或躲牆！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "preGameTags": [
+        "Infiltrators"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-eightbound",
+      "nameEn": "Eightbound",
+      "nameZh": "八重魔（斥候 6\"・近戰重擲致傷光環）",
+      "role": "Other",
+      "baseSize": "40mm",
+      "stats": {
+        "m": "10\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+"
+      },
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 125
+        },
+        {
+          "models": 6,
+          "basePoints": 250
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "POSSESSED",
+        "EIGHTBOUND",
+        "SCOUTS 6\"",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "we-w-eb-ev",
+          "nameEn": "Eightbound chainblades",
+          "nameZh": "八重魔雙鏈鋸刃",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-eb-aura",
+          "nameEn": "Beacons of Rage (Aura)",
+          "nameZh": "狂怒燈塔光環（6\" 命中 +1）",
+          "textEn": "Friendly WORLD EATERS melee aura (+1 to Hit vs non-Monster/Vehicle). // TODO: 待勘誤核對 (11E) 完整武器與光環條文",
+          "textZh": "6\" 內友軍吞世者近戰爆發光環＋自帶斥候 6\"！（// TODO: 待勘誤核對 (11E) 完整武器與光環條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "preGameTags": [
+        "Scouts"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-exalted-eightbound",
+      "nameEn": "Exalted Eightbound",
+      "nameZh": "崇高八重魔（深打・反怪獸載具 3+ 巨傷！）",
+      "role": "Other",
+      "baseSize": "40mm",
+      "stats": {
+        "m": "10\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+"
+      },
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 130
+        },
+        {
+          "models": 6,
+          "basePoints": 260
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "POSSESSED",
+        "EXALTED EIGHTBOUND",
+        "DEEP STRIKE",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "we-w-eeb-cb",
+          "nameEn": "Exalted chainblades",
+          "nameZh": "崇高八重魔鏈鋸刃",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "ANTI-MONSTER 3+",
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-eeb-rend",
+          "nameEn": "Rend and Tear",
+          "nameZh": "撕裂巨獸載具（傷害 +1！）",
+          "textEn": "Melee attacks targeting MONSTER or VEHICLE gain +1 Damage (D3 total!).",
+          "textZh": "近戰攻擊怪獸或載具時傷害直接 +1（變為反怪獸／載具 3+、AP-3、3 傷！）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "repetitionTax": {
+        "startAtCopy": 3,
+        "delta": 15
+      },
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-chaos-terminators",
+      "nameEn": "Chaos Terminators",
+      "nameZh": "吞世者終結者（深打・重擲近距射擊與衝鋒）",
+      "role": "Other",
+      "baseSize": "40mm",
+      "stats": {
+        "m": "7\"",
+        "t": 6,
+        "sv": "2+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 175
+        },
+        {
+          "models": 10,
+          "basePoints": 350
+        }
+      ],
+      "keywords": [
+        "INFANTRY",
+        "CHAOS",
+        "KHORNE",
+        "TERMINATOR",
+        "TERMINATOR SQUAD",
+        "DEEP STRIKE",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-term-cb",
+          "nameEn": "Combi-bolter",
+          "nameZh": "複合爆彈槍",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 4"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-term-rac",
+          "nameEn": "Reaper autocannon",
+          "nameZh": "收割者自動砲",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 0
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-term-aw",
+          "nameEn": "Accursed weapon",
+          "nameZh": "詛咒武器",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-term-pf",
+          "nameEn": "Power fist",
+          "nameZh": "動力拳套",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 0
+        },
+        {
+          "id": "we-w-term-cf",
+          "nameEn": "Chainfist",
+          "nameZh": "鏈鋸拳套",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 0
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-term-fury",
+          "nameEn": "Bloody Fury",
+          "nameZh": "血腥狂暴（重擲衝鋒！）",
+          "textEn": "Re-roll ranged Hits vs closest eligible target; re-roll Charge rolls when charging closest target.",
+          "textZh": "射擊最近目標全重擲命中；宣告衝鋒最近敵軍可免費重擲衝鋒骰！"
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "term-heavy",
+          "nameEn": "Heavy Weapon (1 per 5 models)",
+          "nameZh": "重型武器（每 5 人選 1）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "rac",
+          "choices": [
+            {
+              "id": "rac",
+              "labelEn": "Reaper Autocannon (+0 pts)",
+              "labelZh": "收割者自動砲（連擊 1＋毀滅創傷）",
+              "addsWeaponIds": [
+                "we-w-term-rac"
+              ]
+            },
+            {
+              "id": "none",
+              "labelEn": "Standard Combi-bolters (+0 pts)",
+              "labelZh": "全隊複合爆彈槍",
+              "replacesWeaponIds": [
+                "we-w-term-rac"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "term-fists",
+          "nameEn": "Power Fists / Chainfists (per 5 models)",
+          "nameZh": "動力拳套與鏈鋸拳套",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "fists",
+          "choices": [
+            {
+              "id": "fists",
+              "labelEn": "3x Power Fist + 1x Chainfist per 5 (+0 pts)",
+              "labelZh": "每 5 人配 3 動力拳＋1 鏈鋸拳（反甲首選）",
+              "addsWeaponIds": [
+                "we-w-term-pf",
+                "we-w-term-cf"
+              ]
+            },
+            {
+              "id": "accursed",
+              "labelEn": "All Accursed Weapons (+0 pts)",
+              "labelZh": "全隊詛咒武器",
+              "replacesWeaponIds": [
+                "we-w-term-pf",
+                "we-w-term-cf"
+              ]
+            }
+          ]
+        }
+      ],
+      "isLegends": false,
+      "maxCopies": 3,
+      "repetitionTax": {
+        "startAtCopy": 3,
+        "delta": 10
+      },
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-chaos-spawn",
+      "nameEn": "Chaos Spawn",
+      "nameZh": "混沌魔卵（突進後直接衝鋒！）",
+      "role": "Other",
+      "baseSize": "50mm",
+      "stats": {
+        "m": "10\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "fnp": "5+"
+      },
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 95
+        }
+      ],
+      "keywords": [
+        "BEAST",
+        "CHAOS",
+        "KHORNE",
+        "SPAWN",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "we-w-spawn-mut",
+          "nameEn": "Hideous mutations",
+          "nameZh": "駭人異變",
+          "range": "Melee",
+          "attacks": "D6+2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-spawn-adv",
+          "nameEn": "Advance & Charge + Regenerate",
+          "nameZh": "突進衝鋒 ＋ 回血",
+          "textEn": "Eligible to declare a charge in a turn in which it Advanced. // TODO: 待勘誤核對 (11E) 完整體質與無懼數值",
+          "textZh": "自帶突進後可宣告衝鋒，超便宜高速干擾與做任務單位！（// TODO: 待勘誤核對 (11E) 完整體質與無懼數值）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "preGameTags": [
+        "Scouts"
+      ],
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-chaos-land-raider",
+      "nameEn": "Chaos Land Raider",
+      "nameZh": "混沌蘭德掠奪者（14 格・突擊斜坡！）",
+      "role": "Other",
+      "baseSize": "Hull",
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "damagedThreshold": 5,
+        "damagedText": "1-5W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 200
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "SMOKE",
+        "CHAOS",
+        "KHORNE",
+        "LAND RAIDER",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-lr-las",
+          "nameEn": "Soulshatter lascannon (x2)",
+          "nameZh": "碎魂雷射砲 ×2",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "defaultCount": 2
+        },
+        {
+          "id": "we-w-lr-hb",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "雙聯重型爆彈槍",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-lr-tr",
+          "nameEn": "Armoured tracks",
+          "nameZh": "重裝履帶",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-lr-ramp",
+          "nameEn": "Assault Ramp",
+          "nameZh": "突擊斜坡（開完車下車照衝！）",
+          "textEn": "Units disembarking after a Normal move are still eligible to charge!",
+          "textZh": "普通移動後下車的八重魔或終結者本回合照常宣告衝鋒！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "transportRules": {
+        "capacity": 14,
+        "allowedKeywords": [
+          [
+            "WORLD EATERS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "MOUNTED"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "POSSESSED",
+            "slotsPerModel": 2,
+            "labelZh": "附魔八重魔（每模佔 2 格）"
+          },
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "可搭載 14 名吞世者步兵（八重魔／終結者每模佔 2 格；突擊斜坡支援移動後下車衝鋒！）"
+      },
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-forgefiend",
+      "nameEn": "Forgefiend",
+      "nameZh": "鍛造魔（三管電漿重火壓制）",
+      "role": "Other",
+      "baseSize": "120x92mm",
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "5+",
+        "damagedThreshold": 4,
+        "damagedText": "1-4W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 140
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "FORGEFIEND",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-ff-ecto",
+          "nameEn": "Ectoplasm cannon (x3)",
+          "nameZh": "靈質電漿砲 ×3",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "RAPID FIRE 1"
+          ],
+          "defaultCount": 3
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-ff-claws",
+          "nameEn": "Forgefiend jaws / claws",
+          "nameZh": "鍛造魔巨顎",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 7,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-ff-supp",
+          "nameEn": "Daemonic Ordnance / Rapid Fire",
+          "nameZh": "恐虐重火惡魔引擎",
+          "textEn": "Heavy anti-elite fire support. // TODO: 待勘誤核對 (11E) 完整武器與技能條文",
+          "textZh": "吞世者少見的強力遠程反精英重砲平台！（// TODO: 待勘誤核對 (11E) 完整武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-maulerfiend",
+      "nameEn": "Maulerfiend",
+      "nameZh": "碾壓魔（高速攻城惡魔引擎）",
+      "role": "Other",
+      "baseSize": "120x92mm",
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "5+",
+        "damagedThreshold": 4,
+        "damagedText": "1-4W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 140
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "MAULERFIEND",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-mf-magma",
+          "nameEn": "Magma cutters (x2)",
+          "nameZh": "熔岩切割器 ×2",
+          "range": "6\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-mf-fists",
+          "nameEn": "Maulerfiend fists",
+          "nameZh": "碾壓魔巨拳",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-mf-lash",
+          "nameEn": "Lasher tendrils",
+          "nameZh": "鞭擊觸鬚",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-mf-scent",
+          "nameEn": "The Scent of Blood",
+          "nameZh": "血腥氣味（追獵傷兵）",
+          "textEn": "Bonus Move/Charge/Hit vs damaged enemy units. // TODO: 待勘誤核對 (11E) 完整條文",
+          "textZh": "對已受損敵軍衝鋒與命中爆發加成！（// TODO: 待勘誤核對 (11E) 完整條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-helbrute",
+      "nameEn": "Helbrute",
+      "nameZh": "地獄蠻獸（挨打立刻反擊！）",
+      "role": "Other",
+      "baseSize": "60mm",
+      "stats": {
+        "m": "9\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 8,
+        "ld": "6+",
+        "oc": 3
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 120
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHAOS",
+        "KHORNE",
+        "HELBRUTE",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-hb-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-hb-fist",
+          "nameEn": "Helbrute fist",
+          "nameZh": "地獄蠻獸重拳",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-hb-frenzy",
+          "nameEn": "Frenzy",
+          "nameZh": "狂暴反擊",
+          "textEn": "Each time targeted by an enemy attack, can shoot or fight back! // TODO: 待勘誤核對 (11E) 完整條文",
+          "textZh": "遭受攻擊後可立刻開火或近戰反擊！（// TODO: 待勘誤核對 (11E) 完整條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-chaos-predator-annihilator",
+      "nameEn": "Chaos Predator Annihilator",
+      "nameZh": "混沌掠奪者殲滅型（反裝甲三雷射）",
+      "role": "Other",
+      "baseSize": "Hull",
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 11,
+        "ld": "6+",
+        "oc": 3,
+        "damagedThreshold": 4,
+        "damagedText": "1-4W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "CHAOS",
+        "KHORNE",
+        "PREDATOR",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-pa-tl",
+          "nameEn": "Predator twin lascannon",
+          "nameZh": "雙聯雷射砲",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-pa-las",
+          "nameEn": "Lascannon (x2)",
+          "nameZh": "側舷雷射砲 ×2",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-pa-tr",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-pa-anti",
+          "nameEn": "Annihilator",
+          "nameZh": "反坦狙擊",
+          "textEn": "Re-roll Damage rolls vs MONSTER/VEHICLE. // TODO: 待勘誤核對 (11E) 完整條文",
+          "textZh": "對怪獸／載具可重擲傷害骰！（// TODO: 待勘誤核對 (11E) 完整條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-chaos-predator-destructor",
+      "nameEn": "Chaos Predator Destructor",
+      "nameZh": "混沌掠奪者毀滅型（自動砲掃步兵）",
+      "role": "Other",
+      "baseSize": "Hull",
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 11,
+        "ld": "6+",
+        "oc": 3,
+        "damagedThreshold": 4,
+        "damagedText": "1-4W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "CHAOS",
+        "KHORNE",
+        "PREDATOR",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-pd-ac",
+          "nameEn": "Predator autocannon",
+          "nameZh": "掠奪者自動砲",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-pd-hb",
+          "nameEn": "Heavy bolter (x2)",
+          "nameZh": "側舷重爆彈 ×2",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-pd-tr",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-pd-dest",
+          "nameEn": "Destructor",
+          "nameZh": "步兵收割",
+          "textEn": "Improve AP by 1 vs INFANTRY. // TODO: 待勘誤核對 (11E) 完整條文",
+          "textZh": "對步兵射擊時 AP 改善 1！（// TODO: 待勘誤核對 (11E) 完整條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-defiler",
+      "nameEn": "Defiler",
+      "nameZh": "污穢者巨蟹惡魔引擎",
+      "role": "Other",
+      "baseSize": "Hull",
+      "stats": {
+        "m": "8\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 14,
+        "ld": "6+",
+        "oc": 5,
+        "invuln": "5+",
+        "damagedThreshold": 5,
+        "damagedText": "1-5W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 270
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "SMOKE",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "DEFILER",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-def-bc",
+          "nameEn": "Defiler cannon",
+          "nameZh": "污穢者主砲",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-def-claws",
+          "nameEn": "Defiler claws",
+          "nameZh": "污穢者巨鉗",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-def-scut",
+          "nameEn": "Scuttling Walker",
+          "nameZh": "跨障惡魔機甲",
+          "textEn": "Moves over low terrain. // TODO: 待勘誤核對 (11E) 完整條文與武器",
+          "textZh": "重裝高血量惡魔步行引擎。（// TODO: 待勘誤核對 (11E) 完整條文與武器）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-heldrake",
+      "nameEn": "Heldrake",
+      "nameZh": "地獄飛龍（防空惡魔戰機）",
+      "role": "Other",
+      "baseSize": "120x92mm",
+      "stats": {
+        "m": "20\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 0,
+        "invuln": "5+",
+        "damagedThreshold": 4,
+        "damagedText": "1-4W 時命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 175
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "AIRCRAFT",
+        "FLY",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "HELDRAKE",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-hd-bf",
+          "nameEn": "Baleflamer",
+          "nameZh": "惡焰噴射器",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-hd-claws",
+          "nameEn": "Heldrake claws",
+          "nameZh": "飛龍利爪",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-hd-hover",
+          "nameEn": "Hover & Airborne Predator",
+          "nameZh": "懸停＋反空獵手",
+          "textEn": "Anti-FLY 2+ Devastating Wounds melee. // TODO: 待勘誤核對 (11E) 完整條文",
+          "textZh": "近戰反飛行 2+ 毀滅創傷！（// TODO: 待勘誤核對 (11E) 完整條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    },
+    {
+      "id": "we-khorne-lord-of-skulls",
+      "nameEn": "Khorne Lord of Skulls",
+      "nameZh": "恐虐血顱領主（泰坦・+1 顆賜福骰！）",
+      "role": "Other",
+      "baseSize": "Hull",
+      "stats": {
+        "m": "12\"",
+        "t": 13,
+        "sv": "3+",
+        "w": 24,
+        "ld": "6+",
+        "oc": 8,
+        "invuln": "5+",
+        "damagedThreshold": 8,
+        "damagedText": "1-8W 時 OC -4 且命中 -1"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 505
+        }
+      ],
+      "keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "TOWERING",
+        "CHAOS",
+        "KHORNE",
+        "DAEMON",
+        "KHORNE LORD OF SKULLS",
+        "WORLD EATERS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "we-w-klos-gore",
+          "nameEn": "Gorestorm cannon",
+          "nameZh": "血暴巨砲",
+          "range": "24\"",
+          "attacks": "D6+3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "RAPID FIRE 3"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-klos-skull",
+          "nameEn": "Skullhurler",
+          "nameZh": "擲顱巨砲",
+          "range": "60\"",
+          "attacks": "2D6",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "we-w-klos-strike",
+          "nameEn": "Great cleaver of Khorne (strike)",
+          "nameZh": "恐虐巨斬刃（重劈）",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "8",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "we-w-klos-sweep",
+          "nameEn": "Great cleaver of Khorne (sweep)",
+          "nameZh": "恐虐巨斬刃（橫掃）",
+          "range": "Melee",
+          "attacks": "15",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "we-ab-klos-blessing",
+          "nameEn": "Blessed Slaughter (+1 D6 Blessings!)",
+          "nameZh": "神聖屠戮（賜福額外 +1 D6！）",
+          "textEn": "Start of battle round while on board: roll +1 additional D6 on Blessings of Khorne roll! Moves through <=4\" terrain.",
+          "textZh": "只要在場，每戰輪「恐虐賜福」額外多擲 +1 顆 D6！且可直接跨越 ≤4\" 地形！"
+        }
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3,
+      "factionKeywords": [
+        "WORLD EATERS"
+      ]
+    }
+  ]
+}

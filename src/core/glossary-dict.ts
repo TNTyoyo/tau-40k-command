@@ -579,6 +579,40 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   EXORCIST: '驅魔者管風琴飛彈車',
   'PENITENT ENGINES': '懺悔機甲',
   MORTIFIERS: '苦修機甲',
+
+  // World Eaters (11th Edition)
+  'WORLD EATERS': '吞世者',
+  'BLESSINGS OF KHORNE': '恐虐賜福',
+  'BLOODSHED POINTS': '流血點數',
+  ANGRON: '安格朗',
+  'KHÂRN THE BETRAYER': '背叛者・卡恩',
+  'LORD INVOCATUS': '喚血領主・因沃卡圖斯',
+  'LORD ON JUGGERNAUT': '血牛戰騎領主',
+  SLAUGHTERBOUND: '屠戮束縛者',
+  BERZERKERS: '狂戰士',
+  JAKHALS: '血祭豺狼',
+  GOREMONGERS: '血腥煽動者',
+  EIGHTBOUND: '八重魔',
+  'EXALTED EIGHTBOUND': '崇高八重魔',
+  PREDATOR: '掠奪者坦克',
+
+  // Thousand Sons (11th Edition)
+  'THOUSAND SONS': '千子',
+  'CABAL OF SORCERERS': '巫師秘會',
+  'CHANNEL THE WARP': '導引亞空間',
+  'MAGNUS THE RED': '猩紅之王・瑪格努斯',
+  AHRIMAN: '阿里曼',
+  'EXALTED SORCERER': '崇高巫師',
+  'INFERNAL MASTER': '煉獄大師',
+  MUTANT: '變異體',
+  'TZAANGOR SHAMAN': '奸角獸薩滿',
+  RUBRICAE: '紅字戰團',
+  'RUBRIC MARINES': '紅字戰士',
+  'SCARAB OCCULT': '聖甲蟲終結者',
+  TZAANGORS: '奸角獸',
+  'TZAANGOR ENLIGHTENED': '奸角獸啟迪者',
+  'MUTALITH VORTEX BEAST': '變異漩渦巨獸',
+  'SEKHETAR ROBOTS': '賽赫塔爾智械',
 };
 
 const PARAMETERIZED_PREFIX_ZH: [string, string][] = [

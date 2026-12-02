@@ -39,8 +39,8 @@ test('Custodes Stage 1 #1: Catalog status is ready (10/29), FactionConfig comple
   assert.equal(isFactionReady('adeptus-custodes'), true);
   assert.equal(
     FACTION_CATALOG.filter((e) => e.status === 'ready').length,
-    16,
-    'Exactly 16 factions should be ready'
+    18,
+    'Exactly 18 factions should be ready'
   );
 
   assert.equal(custodesConfig.id, 'adeptus-custodes');

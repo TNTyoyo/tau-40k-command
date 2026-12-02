@@ -544,6 +544,58 @@ export interface MiracleDiceState {
   totalSpent: number;
 }
 
+export type KhorneBlessingId =
+  | 'unbridled-bloodlust'
+  | 'rage-fuelled-invigoration'
+  | 'total-carnage'
+  | 'martial-excellence'
+  | 'warp-blades'
+  | 'decapitating-strikes';
+
+export interface BlessingsOfKhorneState {
+  /** 11E Icon of Khorne Bloodshed points accumulated from unit kills (+1D6 per point on next Blessings roll, then reset to 0) */
+  bloodshedPoints: number;
+  /** Dice rolled for the current battle round (sorted or as rolled, 1..6) */
+  rolledDice: number[];
+  /** Indices inside rolledDice already consumed by activated Blessings */
+  usedDiceIndices: number[];
+  /** Currently active Blessings for this battle round (max 2) */
+  activeBlessings: KhorneBlessingId[];
+  /** Whether Angron's Reborn in Blood (Triple 6) was triggered this round */
+  angronRebornTriggered: boolean;
+  /** Battle round when the current roll/active blessings apply */
+  rolledRound: number;
+}
+
+export type TsRitualId =
+  | 'destinys-ruin'
+  | 'temporal-surge'
+  | 'doombolt'
+  | 'twist-of-fate';
+
+export interface PendingRitualRoll {
+  ritualId: TsRitualId;
+  /** Initial 2D6 (and optional 3rd die if Channel the Warp was triggered) */
+  dice: number[];
+  /** Modifier (+0, +1 Ahriman/Mutalith, +2 Magnus) */
+  modifier: number;
+  /** Whether the player chose to Channel the Warp (+1D6) */
+  channeledWarp: boolean;
+  /** True when Channel the Warp rolled any double or triple among its dice -> suffers D3 mortal wounds */
+  mortalWoundsTriggered: boolean;
+}
+
+export interface CabalRitualsState {
+  /** Rituals already attempted during the current player turn (11E: each Ritual max once per Shooting phase) */
+  attemptedRituals: TsRitualId[];
+  /** In-progress dice roll preview before marking a Ritual as resolved */
+  pendingRoll: PendingRitualRoll | null;
+  /** Current quick Psychic Test modifier selector (+0 / +1 / +2) */
+  modifier: number;
+  /** Battle round when attemptedRituals was last reset */
+  lastResetRound: number;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -570,6 +622,8 @@ export interface BattlePlayerSlot {
   tyranidsShadow?: TyranidsShadowState;
   voiceOfCommand?: VoiceOfCommandState;
   miracleDice?: MiracleDiceState;
+  blessingsOfKhorne?: BlessingsOfKhorneState;
+  cabalRituals?: CabalRitualsState;
 }
 
 export interface BattleMissionSetup {
@@ -632,6 +686,8 @@ export interface ActiveBattleState {
   tyranidsShadow?: TyranidsShadowState;
   voiceOfCommand?: VoiceOfCommandState;
   miracleDice?: MiracleDiceState;
+  blessingsOfKhorne?: BlessingsOfKhorneState;
+  cabalRituals?: CabalRitualsState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

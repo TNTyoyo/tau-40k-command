@@ -37,7 +37,9 @@ import { registerNecronsUiPlugin } from './factions/necrons/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
 import { registerSpaceMarinesUiPlugin } from './factions/space-marines/index.ts';
 import { registerTauUiPlugin } from './factions/tau/index.ts';
+import { registerThousandSonsUiPlugin } from './factions/thousand-sons/index.ts';
 import { registerTyranidsUiPlugin } from './factions/tyranids/index.ts';
+import { registerWorldEatersUiPlugin } from './factions/world-eaters/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
 registerTauUiPlugin();
@@ -51,6 +53,8 @@ registerTyranidsUiPlugin();
 registerNecronsUiPlugin();
 registerAstraMilitarumUiPlugin();
 registerAdeptaSororitasUiPlugin();
+registerWorldEatersUiPlugin();
+registerThousandSonsUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;

@@ -35,7 +35,15 @@ import {
   expireCombatDoctrineOnMyCommandStart,
   isSpaceMarinesFamily,
 } from '../factions/space-marines/combat-doctrines-engine.ts';
+import {
+  createInitialCabalRitualsState,
+  resetCabalRitualsForNewTurn,
+} from '../factions/thousand-sons/cabal-rituals-engine.ts';
 import { createInitialTyranidsShadowState } from '../factions/tyranids/synapse-engine.ts';
+import {
+  createInitialBlessingsOfKhorneState,
+  resetBlessingsForNewRound,
+} from '../factions/world-eaters/blessings-engine.ts';
 import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
 import {
   findFactionConfig,
@@ -141,6 +149,10 @@ export function createBattleFromRoster(
       roster.factionId === 'astra-militarum' ? createInitialVoiceOfCommandState() : undefined,
     miracleDice:
       roster.factionId === 'adepta-sororitas' ? createInitialMiracleDiceState() : undefined,
+    blessingsOfKhorne:
+      roster.factionId === 'world-eaters' ? createInitialBlessingsOfKhorneState(1) : undefined,
+    cabalRituals:
+      roster.factionId === 'thousand-sons' ? createInitialCabalRitualsState(1) : undefined,
     cpLedger: [],
     logs: [
       {
@@ -346,6 +358,18 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
       ),
     };
   }
+  if (resolvedState.factionId === 'world-eaters' && nextRound > battle.round) {
+    resolvedState = {
+      ...resolvedState,
+      blessingsOfKhorne: resetBlessingsForNewRound(resolvedState.blessingsOfKhorne, nextRound),
+    };
+  }
+  if (resolvedState.factionId === 'thousand-sons' && nextTurn === 'mine') {
+    resolvedState = {
+      ...resolvedState,
+      cabalRituals: resetCabalRitualsForNewTurn(resolvedState.cabalRituals, nextRound),
+    };
+  }
   return resolvedState;
 }
 
@@ -403,6 +427,18 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
       voiceOfCommand: clearAllGuardOrdersOnMyCommandStart(nextState.voiceOfCommand, nextRound),
     };
   }
+  if (nextState.factionId === 'world-eaters' && nextRound > battle.round) {
+    nextState = {
+      ...nextState,
+      blessingsOfKhorne: resetBlessingsForNewRound(nextState.blessingsOfKhorne, nextRound),
+    };
+  }
+  if (nextState.factionId === 'thousand-sons') {
+    nextState = {
+      ...nextState,
+      cabalRituals: resetCabalRitualsForNewTurn(nextState.cabalRituals, nextRound),
+    };
+  }
   return nextState;
 }
 
@@ -447,6 +483,12 @@ export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleSta
 
   if (nextState.factionId === 'orks') {
     nextState = tickWaaaghOnTurnSwitch(nextState);
+  }
+  if (nextState.factionId === 'world-eaters' && nextRound > battle.round) {
+    nextState = {
+      ...nextState,
+      blessingsOfKhorne: resetBlessingsForNewRound(nextState.blessingsOfKhorne, nextRound),
+    };
   }
   return nextState;
 }
@@ -626,6 +668,10 @@ export function createPlayerSlotFromRoster(
       roster.factionId === 'astra-militarum' ? createInitialVoiceOfCommandState() : undefined,
     miracleDice:
       roster.factionId === 'adepta-sororitas' ? createInitialMiracleDiceState() : undefined,
+    blessingsOfKhorne:
+      roster.factionId === 'world-eaters' ? createInitialBlessingsOfKhorneState(1) : undefined,
+    cabalRituals:
+      roster.factionId === 'thousand-sons' ? createInitialCabalRitualsState(1) : undefined,
   };
 }
 
@@ -711,6 +757,8 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     tyranidsShadow: slotA.tyranidsShadow,
     voiceOfCommand: slotA.voiceOfCommand,
     miracleDice: slotA.miracleDice,
+    blessingsOfKhorne: slotA.blessingsOfKhorne,
+    cabalRituals: slotA.cabalRituals,
     cpLedger: [],
     logs: [
       {
@@ -770,6 +818,8 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     tyranidsShadow: battle.tyranidsShadow,
     voiceOfCommand: battle.voiceOfCommand,
     miracleDice: battle.miracleDice,
+    blessingsOfKhorne: battle.blessingsOfKhorne,
+    cabalRituals: battle.cabalRituals,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -844,6 +894,8 @@ export function switchBattleViewingPlayer(
     tyranidsShadow: nextSlot.tyranidsShadow,
     voiceOfCommand: nextSlot.voiceOfCommand,
     miracleDice: nextSlot.miracleDice,
+    blessingsOfKhorne: nextSlot.blessingsOfKhorne,
+    cabalRituals: nextSlot.cabalRituals,
   };
 }
 
@@ -923,6 +975,8 @@ export function attachOpponentRosterToBattle(
     slotA.tyranidsShadow = battle.tyranidsShadow;
     slotA.voiceOfCommand = battle.voiceOfCommand;
     slotA.miracleDice = battle.miracleDice;
+    slotA.blessingsOfKhorne = battle.blessingsOfKhorne;
+    slotA.cabalRituals = battle.cabalRituals;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -1000,6 +1054,8 @@ export function applyMatchSyncSnapshot(
     tyranidsShadow: mySlot.tyranidsShadow,
     voiceOfCommand: mySlot.voiceOfCommand,
     miracleDice: mySlot.miracleDice,
+    blessingsOfKhorne: mySlot.blessingsOfKhorne,
+    cabalRituals: mySlot.cabalRituals,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

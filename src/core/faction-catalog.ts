@@ -286,8 +286,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '千子',
     nameEn: 'Thousand Sons',
-    accentColor: '#06B6D4',
-    status: 'coming_soon',
+    accentColor: '#2563EB',
+    status: 'ready',
     iconElements: [
       { tag: 'circle', attrs: { cx: 12, cy: 12, r: 7.5 } },
       { tag: 'path', attrs: { d: 'M12 7c2.5 2 3.5 3.8 3.5 5.5a3.5 3.5 0 1 1-7 0C8.5 10.8 9.5 9 12 7z' } },
@@ -300,7 +300,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '吞世者',
     nameEn: 'World Eaters',
     accentColor: '#DC2626',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M4 7l3 10 5 3 5-3 3-10' } },
       { tag: 'path', attrs: { d: 'M7 11l2.5 2L12 10l2.5 3L17 11' } },

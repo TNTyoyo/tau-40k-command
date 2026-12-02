@@ -14,7 +14,9 @@ import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
 import { SPACE_MARINES_FACTION_CONFIG } from '../factions/space-marines/config.ts';
 import { SPACE_WOLVES_FACTION_CONFIG } from '../factions/space-wolves/config.ts';
 import { TAU_FACTION_CONFIG } from '../factions/tau/config.ts';
+import { THOUSAND_SONS_FACTION_CONFIG } from '../factions/thousand-sons/config.ts';
 import { TYRANIDS_FACTION_CONFIG } from '../factions/tyranids/config.ts';
+import { WORLD_EATERS_FACTION_CONFIG } from '../factions/world-eaters/config.ts';
 import type {
   ArmyRuleSection,
   Detachment,
@@ -141,6 +143,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   necrons: NECRONS_FACTION_CONFIG,
   'astra-militarum': ASTRA_MILITARUM_FACTION_CONFIG,
   'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG,
+  'world-eaters': WORLD_EATERS_FACTION_CONFIG,
+  'thousand-sons': THOUSAND_SONS_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -160,6 +164,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   necrons: NECRONS_FACTION_CONFIG.baseline,
   'astra-militarum': ASTRA_MILITARUM_FACTION_CONFIG.baseline,
   'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG.baseline,
+  'world-eaters': WORLD_EATERS_FACTION_CONFIG.baseline,
+  'thousand-sons': THOUSAND_SONS_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -179,6 +185,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   necrons: NECRONS_FACTION_CONFIG.plugin,
   'astra-militarum': ASTRA_MILITARUM_FACTION_CONFIG.plugin,
   'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG.plugin,
+  'world-eaters': WORLD_EATERS_FACTION_CONFIG.plugin,
+  'thousand-sons': THOUSAND_SONS_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -197,6 +205,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   necrons: [...NECRONS_FACTION_CONFIG.armyRuleWidgets],
   'astra-militarum': [...ASTRA_MILITARUM_FACTION_CONFIG.armyRuleWidgets],
   'adepta-sororitas': [...ADEPTA_SORORITAS_FACTION_CONFIG.armyRuleWidgets],
+  'world-eaters': [...WORLD_EATERS_FACTION_CONFIG.armyRuleWidgets],
+  'thousand-sons': [...THOUSAND_SONS_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

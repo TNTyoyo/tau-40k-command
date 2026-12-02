@@ -2771,5 +2771,97 @@
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Adepta Sororitas Faction Pack (GW MFM v1.6)",
     "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "we-blessings-of-khorne",
+    "terms": [
+      "恐虐賜福",
+      "BLESSINGS OF KHORNE",
+      "Blessings of Khorne",
+      "流血點數",
+      "BLOODSHED POINTS",
+      "Bloodshed Points",
+      "WORLD EATERS",
+      "吞世者"
+    ],
+    "category": "faction",
+    "factionId": "world-eaters",
+    "plainZh": "吞世者 11 版核心軍團規則：每戰輪開始擲 8 顆 D6，用擲出的對子／三條啟動最多 2 項全軍共享的恐虐賜福（①任意對子衝鋒 +1、②2+ 對子 6\" 聚攏重整、③3+ 對子近戰 4+ 死前反擊、④4+ 對子／任意三條近戰 [連擊 1]、⑤5+ 對子／2+ 三條近戰 [致命命中]、⑥雙 6／3+ 三條近戰對步兵 [毀滅創傷]）！",
+    "coreRule": "11 版恐虐聖像（Icon of Khorne）已全面改版！不再重擲單骰，改為每次帶聖像的狂戰士／豺狼小隊殲滅敵軍時累積 +1 流血點數（Bloodshed Point），下戰輪擲賜福時每點多擲 +1 顆 D6，擲完後清空歸零（血顱領主在場再額外 +1 D6）！",
+    "is11eChanged": true,
+    "changeNote11e": "11 版將恐虐聖像改為殲滅敵軍累積流血點數（+1D6 賜福骰），並統一六大賜福數值門檻與血中重生（安格朗 Triple 6）。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 World Eaters Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "we-units-and-champions",
+    "terms": [
+      "吞世者英雄、八重魔與血神戰幫",
+      "ANGRON",
+      "KHÂRN THE BETRAYER",
+      "LORD INVOCATUS",
+      "LORD ON JUGGERNAUT",
+      "SLAUGHTERBOUND",
+      "BERZERKERS",
+      "JAKHALS",
+      "GOREMONGERS",
+      "EIGHTBOUND",
+      "EXALTED EIGHTBOUND",
+      "PREDATOR"
+    ],
+    "category": "faction",
+    "factionId": "world-eaters",
+    "plainZh": "血神最兇悍的近戰突擊戰幫：魔化原體安格朗（最高統帥必為戰帥，陣亡後下輪擲出 Triple 6 可 8W 深打復活！）、背叛者卡恩、喚血領主因沃卡圖斯、屠戮束縛者（帶隊崇高八重魔深打重擊）、恐虐狂戰士（被射擊損員觸發 D6+2\" 血湧移動）、八重魔（Scouts 6\"）與血腥煽動者（Infiltrators）！",
+    "coreRule": "11 版互斥標籤：[ONSLAUGHT]（血路強襲 2DP ↔ 黃銅引擎 1DP）不可同選；混沌犀牛 (12 格) 排除附魔八重魔／終結者／騎乘，混沌蘭德掠襲者 (14 格) 允許八重魔與終結者（每模佔 2 格）並具突擊斜坡支援移動後下車衝鋒！",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 World Eaters Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "ts-cabal-of-sorcerers",
+    "terms": [
+      "巫師秘會",
+      "CABAL OF SORCERERS",
+      "Cabal of Sorcerers",
+      "導引亞空間",
+      "CHANNEL THE WARP",
+      "Channel the Warp",
+      "THOUSAND SONS",
+      "千子"
+    ],
+    "category": "faction",
+    "factionId": "thousand-sons",
+    "plainZh": "千子 11 版全新重製軍團規則（全面取消 10 版 Cabal Points 點數池！）：我方「射擊階段開始時」，每名具巫師秘會的靈能者可嘗試施放四大儀式之一（每項儀式每回合限 1 次）：擲 2D6 靈能檢定對照普通／強化門檻——命運破滅 (5+/10+ 重擲命中)、時間湧動 (6+/10+ 額外移動)、末日閃電 (7+/11+ D3 / D3+3 致命傷)、命運扭曲 (9+/12+ AP +1/+2)！",
+    "coreRule": "導引亞空間 (Channel the Warp)：擲出 2D6 後可選擇額外加擲第 3 顆 D6 衝刺高門檻；但只要這 3 顆骰子中出現任何對子或三條，施法單位立刻承受 D3 點致命傷（Mortal Wounds）！瑪格努斯 (+2) 與變異漩渦巨獸 (6\" 靈氣 +1) 是衝刺強化門檻的最佳幫手。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版徹底取消舊版 Cabal Points 點數計算，改為射擊階段開始直接擲 2D6（可選 +1D6 導引亞空間）發動四大儀式。",
+    "sourceLabel": "Warhammer 40,000 第 11 版 Thousand Sons Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "ts-units-and-rubricae",
+    "terms": [
+      "千子巫師、紅字戰士與變異智械",
+      "MAGNUS THE RED",
+      "AHRIMAN",
+      "EXALTED SORCERER",
+      "INFERNAL MASTER",
+      "MUTANT",
+      "TZAANGOR SHAMAN",
+      "RUBRICAE",
+      "RUBRIC MARINES",
+      "SCARAB OCCULT",
+      "TZAANGORS",
+      "TZAANGOR ENLIGHTENED",
+      "MUTALITH VORTEX BEAST",
+      "SEKHETAR ROBOTS"
+    ],
+    "category": "faction",
+    "factionId": "thousand-sons",
+    "plainZh": "奸奇秘術軍團的核心主力：猩紅之王瑪格努斯（最高統帥必為戰帥，自帶 +2 靈能檢定與 -1 傷害減免）、阿里曼、崇高巫師（4++ 無敵盾＋復活紅字戰士）、煉獄大師、紅字戰士（亞空間烈焰火力警戒王者）、聖甲蟲終結者、變異漩渦巨獸（6\" 靈能 +1＋儀式射程加倍）以及 11 版全新先遣滲透單位「賽赫塔爾智械 (Sekhetar Robots)」！",
+    "coreRule": "11 版互斥標籤：[MUTANT]（亞空間熔合誓約 2DP ↔ 萬變之僕 1DP）不可同選；千子混沌犀牛 (12 格) 排除終結者、飛盤騎乘（如阿里曼與飛盤崇高巫師）與巨獸，混沌蘭德掠襲者 (14 格) 可搭載聖甲蟲終結者（每模佔 2 格）！",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Thousand Sons Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
   }
 ]
