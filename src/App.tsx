@@ -28,6 +28,7 @@ import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionConfig } from './core/faction-registry.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
+import { registerGreyKnightsUiPlugin } from './factions/grey-knights/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
 import { registerSpaceMarinesUiPlugin } from './factions/space-marines/index.ts';
 import { registerTauUiPlugin } from './factions/tau/index.ts';
@@ -37,6 +38,7 @@ registerTauUiPlugin();
 registerCustodesUiPlugin();
 registerOrksUiPlugin();
 registerSpaceMarinesUiPlugin();
+registerGreyKnightsUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;

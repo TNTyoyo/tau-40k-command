@@ -19,6 +19,7 @@ import {
   createInitialKatahState,
   readyAllKatahUnits,
 } from '../factions/custodes/katah-engine.ts';
+import { createInitialGateOfInfinityState } from '../factions/grey-knights/gate-of-infinity-engine.ts';
 import {
   createInitialWaaaghState,
   tickWaaaghOnTurnSwitch,
@@ -126,6 +127,7 @@ export function createBattleFromRoster(
     combatDoctrines: isSpaceMarinesFamily(roster.factionId)
       ? createInitialCombatDoctrinesState()
       : undefined,
+    gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
     cpLedger: [],
     logs: [
       {
@@ -589,6 +591,7 @@ export function createPlayerSlotFromRoster(
     combatDoctrines: isSpaceMarinesFamily(roster.factionId)
       ? createInitialCombatDoctrinesState()
       : undefined,
+    gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
   };
 }
 
@@ -669,6 +672,7 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     katah: slotA.katah,
     waaagh: slotA.waaagh,
     combatDoctrines: slotA.combatDoctrines,
+    gateOfInfinity: slotA.gateOfInfinity,
     cpLedger: [],
     logs: [
       {
@@ -723,6 +727,7 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     katah: battle.katah,
     waaagh: battle.waaagh,
     combatDoctrines: battle.combatDoctrines,
+    gateOfInfinity: battle.gateOfInfinity,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -792,6 +797,7 @@ export function switchBattleViewingPlayer(
     katah: nextSlot.katah,
     waaagh: nextSlot.waaagh,
     combatDoctrines: nextSlot.combatDoctrines,
+    gateOfInfinity: nextSlot.gateOfInfinity,
   };
 }
 
@@ -866,6 +872,7 @@ export function attachOpponentRosterToBattle(
     slotA.katah = battle.katah;
     slotA.waaagh = battle.waaagh;
     slotA.combatDoctrines = battle.combatDoctrines;
+    slotA.gateOfInfinity = battle.gateOfInfinity;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -938,6 +945,7 @@ export function applyMatchSyncSnapshot(
     katah: mySlot.katah,
     waaagh: mySlot.waaagh,
     combatDoctrines: mySlot.combatDoctrines,
+    gateOfInfinity: mySlot.gateOfInfinity,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

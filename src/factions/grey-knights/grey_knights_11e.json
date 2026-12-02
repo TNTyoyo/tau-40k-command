@@ -1,0 +1,6259 @@
+{
+  "id": "grey-knights",
+  "ruleset_version": "11e",
+  "nameEn": "Grey Knights",
+  "nameZh": "灰騎士",
+  "armyRuleNameEn": "Gate of Infinity",
+  "armyRuleNameZh": "無限之門 (Gate of Infinity)",
+  "armyRuleTextEn": "At the end of your opponent's Fight phase, select up to 2 (Incursion 1000pts) / 3 (Strike Force 2000pts) / 4 (Onslaught 3000pts) unengaged GREY KNIGHTS units with this ability and place them into Strategic Reserves. They can arrive via Deep Strike in your next Movement phase (including Turn 1!).",
+  "armyRuleTextZh": "對手近戰階段結束時，可依對戰規模選擇最多 2 隊（1,000 分）／3 隊（2,000 分）／4 隊（3,000 分）未處於接戰中的友軍灰騎士單位收回戰略預備隊，並於下個我方移動階段增援步驟直接空降進場（第 1 回合亦可！）！",
+  "armyRules": [
+    {
+      "id": "gk-gate-of-infinity",
+      "titleEn": "Gate of Infinity (11E Army Rule)",
+      "titleZh": "無限之門（11 版軍團規則）",
+      "summaryZh": "每回合對手近戰階段結束時，可收起最多 2／3／4 支未接戰灰騎士單位進戰略預備隊，下個我方移動階段立即空降奇襲（含第 1 回合）。",
+      "bulletsZh": [
+        "【規模上限】突襲 1,000 分：最多 2 隊｜打擊部隊 2,000 分：最多 3 隊｜猛攻 3,000 分：最多 4 隊（裝備「禁忌途徑法典」再 +1 隊）。",
+        "【全軍靈能與 2+ 重甲】11 版灰騎士動力甲全面升級為 T5 / Sv 2+，終結者與聖騎士為 T6 / Sv 2+ / 4++，風暴爆彈槍為 S5 AP-1！",
+        "【無互斥標籤】9 個 11 版灰騎士分遣隊在 MFM v1.6 均無 Unique Tag 互斥，只要總 DP 不超標即可自由混搭（1,000 分可單選 3 DP 的亞空間災厄特遣隊）。"
+      ]
+    }
+  ],
+  "detachments": [
+    {
+      "id": "gk-warpbane-task-force",
+      "nameEn": "Warpbane Task Force",
+      "nameZh": "亞空間災厄特遣隊（新手推薦・聖化之地）",
+      "dpCost": 3,
+      "forceDispositions": [
+        "Take and Hold",
+        "Purge the Foe"
+      ],
+      "ruleName": "Hallowed Ground",
+      "ruleNameZh": "聖化之地 (Hallowed Ground)",
+      "ruleText": "Areas within your Hallowed Ground: your deployment zone; within 6\" of friendly PURIFIER SQUAD units; No Man's Land if you control >= half its objectives; opponent's DZ if you control >= half its objectives. GREY KNIGHTS attacks re-roll Hit rolls of 1, or full Hit re-rolls if PURIFIER SQUAD and/or wholly within Hallowed Ground.",
+      "ruleTextZh": "聖化之地範圍：我方部署區、友軍淨化者小隊 6\" 內、或掌控至少半數據點的無人區／對手部署區。全軍遠程（可見目標）與近戰攻擊皆可重擲命中 1；若為「淨化者小隊」或完全位於聖化之地內，改為「全重擲命中」！",
+      "enhancements": [
+        {
+          "id": "gk-enh-mandulian-reliquary",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Mandulian Reliquary",
+          "nameZh": "曼杜里安聖骨匣",
+          "points": 20,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "While the bearer's unit is not Battle-shocked, add 3 to the bearer's OC.",
+          "textZh": "未震撼時，裝備者目標控制力 OC +3。"
+        },
+        {
+          "id": "gk-enh-paragon-of-sanctity",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Paragon of Sanctity",
+          "nameZh": "聖潔典範",
+          "points": 10,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "Once per battle, at the start of any phase, select one visible friendly GREY KNIGHTS unit within 18\": until the end of the phase it is within Hallowed Ground.",
+          "textZh": "每場限 1 次，任一階段開始選擇 18\" 內可見友軍灰騎士單位，本階段視為處於「聖化之地」內。"
+        },
+        {
+          "id": "gk-enh-phial-of-the-abyss",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Phial of the Abyss",
+          "nameZh": "深淵之瓶",
+          "points": 15,
+          "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
+          "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
+          "textEn": "Models in the bearer's unit have the Stealth ability.",
+          "textZh": "僅限步兵角色裝備。裝備者所屬單位全體獲得 [隱匿 (Stealth)]（遠程命中 -1）。"
+        },
+        {
+          "id": "gk-enh-radiant-champion",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Radiant Champion",
+          "nameZh": "輝耀冠軍",
+          "points": 15,
+          "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
+          "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
+          "textEn": "Bearer's melee weapons have [PRECISION], and while wholly within Hallowed Ground, each successful melee wound inflicts 1 additional mortal wound.",
+          "textZh": "僅限步兵角色裝備。近戰武器獲 [精準]；完全位於聖化之地內時，每次近戰成功致傷額外造成 1 點致命傷！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-sanctified-kill-zone",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Sanctified Kill Zone",
+          "nameZh": "聖化殺戮區",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or the Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段。",
+          "targetEn": "One GREY KNIGHTS unit wholly within Hallowed Ground.",
+          "targetZh": "1 個完全位於聖化之地內的灰騎士單位。",
+          "effectEn": "Re-roll Wound rolls of 1, or re-roll all Wound rolls if PURIFIER SQUAD.",
+          "effectZh": "攻擊重擲致傷 1；若為淨化者小隊改為全重擲致傷！"
+        },
+        {
+          "id": "gk-strat-flames-of-sanctity",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Flames of Sanctity",
+          "nameZh": "聖潔烈焰",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "End of the Fight phase.",
+          "whenZh": "近戰階段結束時。",
+          "targetEn": "One PURIFIER SQUAD eligible to fight this phase.",
+          "targetZh": "1 個本階段具作戰資格的淨化者小隊。",
+          "effectEn": "Roll 1D6 per enemy unit within 6\" (+1 if Castellan Crowe is in unit): on 4+, that unit suffers D3 mortal wounds.",
+          "effectZh": "對 6\" 內每個敵軍擲 1D6（含克羅威時 +1）：4+ 造成 D3 致命傷。"
+        },
+        {
+          "id": "gk-strat-hallowed-beacon",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Hallowed Beacon",
+          "nameZh": "聖化信標",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Reinforcements step of your Movement phase.",
+          "whenZh": "我方移動階段增援步驟。",
+          "targetEn": "One GREY KNIGHTS INFANTRY unit (excluding TERMINATOR) arriving via Deep Strike.",
+          "targetZh": "1 個以深度打擊進場的非終結者灰騎士步兵。",
+          "effectEn": "Set up wholly within Hallowed Ground and more than 6\" horizontally from all enemy units.",
+          "effectZh": "可直接空降於聖化之地內且距敵 >6\"（縮短為 6\" 精準空降，且仍可衝鋒）！"
+        },
+        {
+          "id": "gk-strat-fires-of-covenant",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Fires of Covenant",
+          "nameZh": "聖約之火",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Start of your opponent's Movement phase.",
+          "whenZh": "對手移動階段開始時。",
+          "targetEn": "One GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "1 個友軍灰騎士步兵。",
+          "effectEn": "Each time an enemy ends a move or sets up within 6\", roll 1D6 (+2 if wholly within Hallowed Ground): on 4+, D3 mortal wounds.",
+          "effectZh": "本階段敵軍移動結束或部署於 6\" 內時擲 1D6（聖化之地內 +2），4+ 造成 D3 致命傷。"
+        },
+        {
+          "id": "gk-strat-aegis-eternal",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Aegis Eternal",
+          "nameZh": "永恆神盾",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, when targeted.",
+          "whenZh": "對手射擊階段，友軍成為目標時。",
+          "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "該被瞄準的灰騎士步兵。",
+          "effectEn": "Models wholly within Hallowed Ground gain a 4+ invulnerable save until end of phase.",
+          "effectZh": "本階段內位於聖化之地中的模型獲得 4+ 無敵豁免 (4++ InSv)！"
+        },
+        {
+          "id": "gk-strat-repelling-sphere",
+          "detachmentId": "gk-warpbane-task-force",
+          "nameEn": "Repelling Sphere",
+          "nameZh": "斥力靈球",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "charge"
+          ],
+          "turn": "opponent",
+          "whenEn": "Start of your opponent's Charge phase.",
+          "whenZh": "對手衝鋒階段開始時。",
+          "targetEn": "One GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "1 個友軍灰騎士步兵。",
+          "effectEn": "Subtract 1 from Charge rolls targeting this unit (-2 if wholly within Hallowed Ground).",
+          "effectZh": "針對本單位的敵方衝鋒擲骰 -1（若完全位於聖化之地內改為 -2）！"
+        }
+      ]
+    },
+    {
+      "id": "gk-brotherhood-strike",
+      "nameEn": "Brotherhood Strike",
+      "nameZh": "兄弟會突擊隊（深打爆發）",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleName": "Fury of Titan",
+      "ruleNameZh": "泰坦之怒",
+      "ruleText": "Each time a unit from your army is set up using Deep Strike, until the end of the turn its attacks re-roll Hit rolls of 1 and Wound rolls of 1.",
+      "ruleTextZh": "每次友軍單位以「深度打擊 (Deep Strike)」降落戰場後，直到回合結束所有攻擊可重擲命中 1 與致傷 1。",
+      "enhancements": [
+        {
+          "id": "gk-enh-banishing-wave",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Banishing Wave (Psychic)",
+          "nameZh": "驅逐靈波（靈能）",
+          "points": 20,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "After bearer's unit sets up via Deep Strike, roll 1D6 per enemy unit within 12\": 2-5 = 1 MW, 6 = D3 MW.",
+          "textZh": "深打降落後，對 12\" 內每個敵軍擲 1D6：2-5 造成 1 致命傷，6 造成 D3 致命傷。"
+        },
+        {
+          "id": "gk-enh-blinding-aura",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Blinding Aura",
+          "nameZh": "致盲靈氣",
+          "points": 10,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "When bearer's unit sets up via Deep Strike, enemies cannot use Fire Overwatch against it that turn.",
+          "textZh": "深打降落當回合，敵軍禁止對裝備者單位發動警戒射擊 (Overwatch)。"
+        },
+        {
+          "id": "gk-enh-purity-of-purpose",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Purity of Purpose",
+          "nameZh": "純淨之志",
+          "points": 15,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "When bearer's unit sets up via Deep Strike, re-roll Charge rolls for it that turn.",
+          "textZh": "深打降落當回合，裝備者單位可重擲衝鋒擲骰。"
+        },
+        {
+          "id": "gk-enh-tome-of-forbidden-ways",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Tome of Forbidden Ways",
+          "nameZh": "禁忌途徑法典",
+          "points": 25,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "While the bearer is on the battlefield or in Strategic Reserves, add 1 to the maximum number of units you can select for Gate of Infinity.",
+          "textZh": "裝備者在場或位於戰略預備隊時，「無限之門」每回合可收起的單位上限 +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-truesilver-channelling",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Truesilver Channelling",
+          "nameZh": "真銀引導",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "1 個灰騎士步兵單位。",
+          "effectEn": "Psychic weapons equipped by models in your unit gain [DEVASTATING WOUNDS].",
+          "effectZh": "本階段該單位所有 [靈能] 武器獲得 [毀滅創傷 (DEVASTATING WOUNDS)]！"
+        },
+        {
+          "id": "gk-strat-combat-manifestation",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Combat Manifestation",
+          "nameZh": "戰術顯現",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One GREY KNIGHTS unit arriving via Deep Strike.",
+          "targetZh": "1 個深打進場的灰騎士單位。",
+          "effectEn": "Set up >6\" from all enemy units (11E Pack v1.0 update), but cannot declare a charge this turn.",
+          "effectZh": "允許於距敵 >6\" 處空降（11 版改為 6\"），但本回合無法宣告衝鋒。"
+        },
+        {
+          "id": "gk-strat-purgation-pattern",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Purgation Pattern",
+          "nameZh": "淨化陣型",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One GREY KNIGHTS unit set up via Deep Strike this turn.",
+          "targetZh": "1 個本回合深打降落的灰騎士單位。",
+          "effectEn": "Weapons equipped by models in your unit gain [SUSTAINED HITS 1].",
+          "effectZh": "本階段該單位武器獲得 [持續命中 1]。"
+        },
+        {
+          "id": "gk-strat-duty-unending",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Duty Unending",
+          "nameZh": "無盡職責",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase after an engaged enemy Falls Back.",
+          "whenZh": "對手移動階段，交戰敵軍撤退後。",
+          "targetEn": "One unengaged GREY KNIGHTS unit with Deep Strike.",
+          "targetZh": "該脫離接戰且具深打的灰騎士單位。",
+          "effectEn": "Place that unit into Strategic Reserves.",
+          "effectZh": "立即將本單位收回戰略預備隊。"
+        },
+        {
+          "id": "gk-strat-shining-veil",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Shining Veil",
+          "nameZh": "光輝帷幕",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when targeted.",
+          "whenZh": "對手射擊階段成為目標時。",
+          "targetEn": "One targeted GREY KNIGHTS unit.",
+          "targetZh": "該被瞄準的灰騎士單位。",
+          "effectEn": "Your unit gains Stealth until end of phase.",
+          "effectZh": "本階段本單位獲得 [隱匿 (Stealth)]。"
+        },
+        {
+          "id": "gk-strat-expeditious-exit",
+          "detachmentId": "gk-brotherhood-strike",
+          "nameEn": "Expeditious Exit",
+          "nameZh": "疾速撤離",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of your opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One GREY KNIGHTS PSYKER INFANTRY unit with Deep Strike (even if engaged!).",
+          "targetZh": "1 個具深打的灰騎士靈能步兵（即使接戰中亦可）。",
+          "effectEn": "Remove into Strategic Reserves in addition to Gate of Infinity limit.",
+          "effectZh": "無視接戰且不佔「無限之門」名額，直接傳送收回戰略預備隊！"
+        }
+      ]
+    },
+    {
+      "id": "gk-banishers",
+      "nameEn": "Banishers",
+      "nameZh": "驅魔者（近戰靈能強化）",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Channelled Force",
+      "ruleNameZh": "引導靈力",
+      "ruleText": "When a GREY KNIGHTS unit is selected to fight, it may take a Leadership test: if passed, its [PSYCHIC] melee weapons gain either [SUSTAINED HITS 1] or [LETHAL HITS].",
+      "ruleTextZh": "灰騎士單位獲選近戰時可進行領袖檢定：通過後本階段 [靈能] 近戰武器可二選一獲得 [持續命中 1] 或 [致命命中]！",
+      "enhancements": [
+        {
+          "id": "gk-enh-ephemeral-tome",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Ephemeral Tome",
+          "nameZh": "瞬逝典籍",
+          "points": 15,
+          "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
+          "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
+          "textEn": "Start of your Shooting phase (if unengaged): bearer's unit can make a Normal move up to D6\" (cannot charge this turn).",
+          "textZh": "僅限步兵。我方射擊階段開始（未接戰）可正常移動 D6\"（本回合不可衝鋒）。"
+        },
+        {
+          "id": "gk-enh-pyresoul",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Pyresoul (Psychic)",
+          "nameZh": "焚魂靈能",
+          "points": 20,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "Start of your Shooting phase: one visible enemy unit within 24\" suffers D3 mortal wounds.",
+          "textZh": "我方射擊階段開始，對 24\" 內可見敵方單位造成 D3 致命傷。"
+        },
+        {
+          "id": "gk-enh-sigil-of-the-hunt",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Sigil of the Hunt",
+          "nameZh": "狩獵聖印",
+          "points": 10,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "In your Shooting phase, bearer's unit re-rolls Hit rolls of 1.",
+          "textZh": "我方射擊階段，裝備者所屬單位重擲命中 1。"
+        },
+        {
+          "id": "gk-enh-sixty-sixth-seal",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Sixty-sixth Seal",
+          "nameZh": "第六十六聖印",
+          "points": 25,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "In your Shooting phase, improve the AP of attacks made by the bearer's unit by 1.",
+          "textZh": "我方射擊階段，裝備者所屬單位遠程穿甲 AP 改善 1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-hexwrought-reprisal",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Hexwrought Reprisal",
+          "nameZh": "咒印反噬",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "End of any phase after suffering mortal wounds.",
+          "whenZh": "任一階段結束，友軍承受致命傷後。",
+          "targetEn": "One GREY KNIGHTS PSYKER unit that suffered mortal wounds.",
+          "targetZh": "承受致命傷的灰騎士靈能單位。",
+          "effectEn": "Roll 1D6 per MW suffered against the offending enemy: each 2+ inflicts 1 Psychic MW (max 6).",
+          "effectZh": "依本階段承受的致命傷數擲骰（2+ 反彈 1 靈能致命傷，上限 6）。"
+        },
+        {
+          "id": "gk-strat-warding-chant",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Warding Chant",
+          "nameZh": "護禦聖詠",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase when targeted.",
+          "whenZh": "對手射擊或近戰階段被指定時。",
+          "targetEn": "One targeted GREY KNIGHTS PSYKER unit.",
+          "targetZh": "該被指定灰騎士靈能單位。",
+          "effectEn": "Gain Feel No Pain 5+ against attacks with unmodified Damage 1.",
+          "effectZh": "本階段對基礎傷害 1 的攻擊獲得 5+ 無懼傷痛。"
+        },
+        {
+          "id": "gk-strat-chaos-bane",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Chaos Bane",
+          "nameZh": "混沌剋星",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One GREY KNIGHTS PSYKER unit.",
+          "targetZh": "1 個灰騎士靈能單位。",
+          "effectEn": "Ranged weapons gain [ANTI-CHAOS 4+].",
+          "effectZh": "本階段遠程武器獲得 [反混沌 4+]。"
+        },
+        {
+          "id": "gk-strat-celerity",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Celerity",
+          "nameZh": "靈能神速",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase.",
+          "whenZh": "我方衝鋒階段。",
+          "targetEn": "One GREY KNIGHTS PSYKER INFANTRY unit.",
+          "targetZh": "1 個灰騎士靈能步兵。",
+          "effectEn": "Eligible to declare a charge in a turn in which it Advanced.",
+          "effectZh": "本單位突進後依然可宣告衝鋒！"
+        },
+        {
+          "id": "gk-strat-circle-of-sanctuary",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Circle of Sanctuary",
+          "nameZh": "庇護法陣",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Start of opponent's Movement phase.",
+          "whenZh": "對手移動階段開始時。",
+          "targetEn": "One GREY KNIGHTS CHARACTER model.",
+          "targetZh": "1 名灰騎士角色。",
+          "effectEn": "Enemy Reinforcements cannot be set up within 12\" horizontally of this model.",
+          "effectZh": "本階段敵方增援禁止部署於此角色 12\" 內。"
+        },
+        {
+          "id": "gk-strat-shadow-of-anarch",
+          "detachmentId": "gk-banishers",
+          "nameEn": "Shadow of Anarch",
+          "nameZh": "無序暗影",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase after an enemy ends a move within 8\".",
+          "whenZh": "對手移動階段，敵軍移動結束於 8\" 內時。",
+          "targetEn": "One unengaged GREY KNIGHTS PSYKER unit within 8\".",
+          "targetZh": "8\" 內未接戰的灰騎士靈能單位。",
+          "effectEn": "Make a Normal move up to 6\", or place into Strategic Reserves if it has Deep Strike.",
+          "effectZh": "反應正常移動最多 6\"，或具深打時直接收回戰略預備隊！"
+        }
+      ]
+    },
+    {
+      "id": "gk-hallowed-conclave",
+      "nameEn": "Hallowed Conclave",
+      "nameZh": "聖潔議會（終結者主力）",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Duty Before All",
+      "ruleNameZh": "職責至上",
+      "ruleText": "GREY KNIGHTS TERMINATOR units from your army are eligible to shoot and declare a charge in a turn in which they Fell Back.",
+      "ruleTextZh": "我方所有灰騎士「終結者 (TERMINATOR)」單位撤退 (Fall Back) 後，本回合依然可射擊與宣告衝鋒！",
+      "enhancements": [
+        {
+          "id": "gk-enh-eye-of-the-augurium",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Eye of the Augurium",
+          "nameZh": "預兆之眼",
+          "points": 25,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "You can target this unit with Heroic Intervention for -1 CP, even if already used this phase.",
+          "textZh": "對本單位使用「英勇干預」費用 -1 CP 且不受每階段限用 1 次限制（11 版 Pack v1.0 更新）。"
+        },
+        {
+          "id": "gk-enh-inescapable-judgement",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Inescapable Judgement (Psychic)",
+          "nameZh": "難逃審判（靈能）",
+          "points": 20,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "When an engaged enemy Falls Back from bearer's unit, roll 1D6: 2-5 = D3 MW, 6 = D3+3 Psychic MW.",
+          "textZh": "交戰敵軍撤退時擲 1D6：2-5 造成 D3、6 造成 D3+3 靈能致命傷。"
+        },
+        {
+          "id": "gk-enh-nemesis-rounds",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Nemesis Rounds",
+          "nameZh": "復仇者彈藥",
+          "points": 10,
+          "restrictionEn": "GREY KNIGHTS TERMINATOR model only.",
+          "restrictionZh": "GREY KNIGHTS TERMINATOR model only.",
+          "textEn": "When targeting bearer's unit with Fire Overwatch, hits score on unmodified 5+.",
+          "textZh": "僅限終結者。警戒射擊 (Overwatch) 改為 5+ 命中！"
+        },
+        {
+          "id": "gk-enh-sanctic-reaper",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Sanctic Reaper",
+          "nameZh": "神聖收割者",
+          "points": 15,
+          "restrictionEn": "GREY KNIGHTS TERMINATOR model only.",
+          "restrictionZh": "GREY KNIGHTS TERMINATOR model only.",
+          "textEn": "Add 3 to the Attacks characteristic of the bearer's melee weapons.",
+          "textZh": "僅限終結者。裝備者近戰武器攻擊次數 (A) +3！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-giants-of-the-battlefield",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Giants of the Battlefield",
+          "nameZh": "戰場巨人",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One GREY KNIGHTS TERMINATOR unit.",
+          "targetZh": "1 個灰騎士終結者單位。",
+          "effectEn": "Add 1 to the Attacks characteristic of melee weapons.",
+          "effectZh": "本階段終結者全隊近戰武器攻擊次數 +1。"
+        },
+        {
+          "id": "gk-strat-unending-fidelity",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Unending Fidelity",
+          "nameZh": "永恆忠誠",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase when targeted.",
+          "whenZh": "對手射擊或近戰階段被指定時。",
+          "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "該被指定灰騎士步兵。",
+          "effectEn": "Destroyed models that haven't shot/fought roll D6: on 4+ shoot/fight before removal.",
+          "effectZh": "尚未攻擊即陣亡的模型擲 4+ 可臨死反擊後再移出！"
+        },
+        {
+          "id": "gk-strat-point-blank-purgation",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Point-Blank Purgation",
+          "nameZh": "近距淨化",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "1 個灰騎士步兵單位。",
+          "effectEn": "Storm bolters gain [PISTOL] and [TWIN-LINKED].",
+          "effectZh": "本階段風暴爆彈槍獲得 [手槍] 與 [雙聯重擲致傷]。"
+        },
+        {
+          "id": "gk-strat-grind-them-underfoot",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Grind Them Underfoot",
+          "nameZh": "鐵蹄碾碎",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase after a TERMINATOR unit ends a Charge move.",
+          "whenZh": "我方衝鋒階段終結者衝鋒結束後。",
+          "targetEn": "That GREY KNIGHTS TERMINATOR unit.",
+          "targetZh": "該衝鋒終結者單位。",
+          "effectEn": "Roll 1D6 per model in Engagement Range: each 4+ inflicts 1 MW (max 6).",
+          "effectZh": "依接戰模型數擲 D6，每個 4+ 造成 1 致命傷（上限 6）。"
+        },
+        {
+          "id": "gk-strat-precognitive-strategies",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Precognitive Strategies",
+          "nameZh": "預知戰略",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase when enemy ends move within 8\".",
+          "whenZh": "對手移動階段敵軍停在 8\" 內時。",
+          "targetEn": "One unengaged GREY KNIGHTS INFANTRY unit within 8\".",
+          "targetZh": "8\" 內未接戰灰騎士步兵。",
+          "effectEn": "Make a Normal move of up to D6\".",
+          "effectZh": "立即反應正常移動最多 D6\"。"
+        },
+        {
+          "id": "gk-strat-shining-resolve",
+          "detachmentId": "gk-hallowed-conclave",
+          "nameEn": "Shining Resolve",
+          "nameZh": "光輝決心",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when targeted.",
+          "whenZh": "對手射擊階段成為目標時。",
+          "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "該被瞄準灰騎士步兵。",
+          "effectEn": "Attacks with S > T targeting your unit suffer -1 to Wound.",
+          "effectZh": "針對本單位且力量 S > 韌性 T 的射擊致傷 -1！"
+        }
+      ]
+    },
+    {
+      "id": "gk-sanctic-spearhead",
+      "nameEn": "Sanctic Spearhead",
+      "nameZh": "神聖矛頭（無畏騎士與裝甲）",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Mailed Fist",
+      "ruleNameZh": "鐵甲重拳",
+      "ruleText": "GREY KNIGHTS VEHICLE units auto-Advance 6\" and their ranged weapons gain [ASSAULT] until end of turn.",
+      "ruleTextZh": "友軍灰騎士「載具 (VEHICLE)」突進自動 +6\"（免擲骰），且該回合遠程武器全部獲得 [突擊 (ASSAULT)]！",
+      "enhancements": [
+        {
+          "id": "gk-enh-driven-by-duty",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Driven by Duty",
+          "nameZh": "職責驅動",
+          "points": 10,
+          "restrictionEn": "GREY KNIGHTS WALKER model only.",
+          "restrictionZh": "GREY KNIGHTS WALKER model only.",
+          "textEn": "Bearer can Pile In and Consolidate up to 6\" instead of 3\".",
+          "textZh": "僅限步行機甲 (WALKER) 裝備。擁擠與鞏固移動距離提升至 6\"。"
+        },
+        {
+          "id": "gk-enh-quickening-foci",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Quickening Foci",
+          "nameZh": "疾速聚能",
+          "points": 15,
+          "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
+          "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
+          "textEn": "When bearer's unit disembarks from a TRANSPORT, re-roll Charge rolls this turn.",
+          "textZh": "僅限步兵。下運輸車當回合可重擲衝鋒擲骰。"
+        },
+        {
+          "id": "gk-enh-sigil-of-exigence",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Sigil of Exigence",
+          "nameZh": "急難聖印",
+          "points": 30,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "Once per battle in opponent's Shooting phase when targeted: teleport unit >8\" from all enemies.",
+          "textZh": "每場限 1 次，對手射擊指定本單位時立刻瞬移重新部署至距所有敵軍 >8\" 處！"
+        },
+        {
+          "id": "gk-enh-spiritus-machina",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Spiritus Machina",
+          "nameZh": "機魂聖靈",
+          "points": 25,
+          "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
+          "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
+          "textEn": "In your Shooting phase, if bearer's unit disembarked from a TRANSPORT this turn, re-roll Wound rolls.",
+          "textZh": "僅限步兵。下運輸車當回合射擊可全重擲致傷！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-truesilver-will",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Truesilver Will",
+          "nameZh": "真銀意志",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a PSYKER VEHICLE suffers a mortal wound.",
+          "whenZh": "任一階段靈能載具受致命傷時。",
+          "targetEn": "That GREY KNIGHTS PSYKER VEHICLE.",
+          "targetZh": "該靈能載具。",
+          "effectEn": "Gain Feel No Pain 4+ against mortal wounds until end of phase.",
+          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。"
+        },
+        {
+          "id": "gk-strat-abominus-class",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Abominus-Class Targets",
+          "nameZh": "巨獸級目標",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One GREY KNIGHTS unit.",
+          "targetZh": "1 個灰騎士單位。",
+          "effectEn": "+1 to Wound rolls against MONSTER or VEHICLE units.",
+          "effectZh": "攻擊巨獸或載具時致傷 +1！"
+        },
+        {
+          "id": "gk-strat-armoured-aegis",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Armoured Aegis",
+          "nameZh": "裝甲神盾",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One GREY KNIGHTS PSYKER VEHICLE.",
+          "targetZh": "1 輛灰騎士靈能載具。",
+          "effectEn": "One model regains up to 3 lost wounds.",
+          "effectZh": "立即修復回復最多 3 點血量。"
+        },
+        {
+          "id": "gk-strat-redoubled-assault",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Redoubled Assault",
+          "nameZh": "再起突擊",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase after a VEHICLE Falls Back.",
+          "whenZh": "我方移動階段載具撤退後。",
+          "targetEn": "That GREY KNIGHTS VEHICLE.",
+          "targetZh": "該撤退載具。",
+          "effectEn": "Eligible to shoot and declare a charge this turn.",
+          "effectZh": "撤退後依然可射擊並宣告衝鋒！"
+        },
+        {
+          "id": "gk-strat-force-wave",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Force Wave",
+          "nameZh": "靈能衝擊波",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement or Charge phase.",
+          "whenZh": "我方移動或衝鋒階段。",
+          "targetEn": "One GREY KNIGHTS VEHICLE.",
+          "targetZh": "1 輛灰騎士載具。",
+          "effectEn": "Can move horizontally through terrain features during Normal, Advance or Charge moves.",
+          "effectZh": "正常移動、突進與衝鋒可直接穿牆（穿越地形）！"
+        },
+        {
+          "id": "gk-strat-argent-wrath",
+          "detachmentId": "gk-sanctic-spearhead",
+          "nameEn": "Argent Wrath",
+          "nameZh": "銀白之怒",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase after a VEHICLE charges.",
+          "whenZh": "我方衝鋒階段載具衝鋒結束後。",
+          "targetEn": "That GREY KNIGHTS VEHICLE.",
+          "targetZh": "該衝鋒載具。",
+          "effectEn": "Enemy units within 3\" take a Battle-shock test at -1.",
+          "effectZh": "3\" 內敵軍強制震撼檢定 -1。"
+        }
+      ]
+    },
+    {
+      "id": "gk-augurium-task-force",
+      "nameEn": "Augurium Task Force",
+      "nameZh": "預兆特遣隊（靈活傳送）",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleName": "Prescient Redeployment",
+      "ruleNameZh": "預知再部署",
+      "ruleText": "From Round 2+, at the start of your Movement phase, if you did not use max Gate of Infinity picks at the end of opponent's turn, place one eligible unit into Strategic Reserves now.",
+      "ruleTextZh": "第 2 回合起我方移動階段開始，若上回合未用滿「無限之門」收起額度，可於此刻（得分後！）補收 1 隊進戰略預備隊並於同回合降落！",
+      "enhancements": [
+        {
+          "id": "gk-enh-doomseers-amulet",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Doomseer's Amulet",
+          "nameZh": "厄運先知護符",
+          "points": 25,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "When bearer's unit sets up in Reinforcements, one visible enemy within 12\" takes a Battle-shock test at -1.",
+          "textZh": "增援降落時令 12\" 內可見敵軍做震撼檢定 -1。"
+        },
+        {
+          "id": "gk-enh-grimoire-of-conjunctions",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Grimoire of Conjunctions",
+          "nameZh": "交匯魔典",
+          "points": 10,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "Once per battle, start of Fight phase: +4 Strength to bearer's melee weapons.",
+          "textZh": "每場限 1 次，近戰階段開始裝備者近戰力量 +4！"
+        },
+        {
+          "id": "gk-enh-one-foot-in-the-future",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "One Foot in the Future",
+          "nameZh": "踏足未來",
+          "points": 15,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "When bearer's unit ends an ingress move, it can make a Normal move of up to D6\" (cannot charge this turn).",
+          "textZh": "進場降落後可再正常移動最多 D6\"（本回合不可衝鋒）。"
+        },
+        {
+          "id": "gk-enh-shield-of-prophecy",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Shield of Prophecy",
+          "nameZh": "預言之盾",
+          "points": 20,
+          "restrictionEn": "GREY KNIGHTS model only.",
+          "restrictionZh": "GREY KNIGHTS model only.",
+          "textEn": "Once per battle, start of battle round: +2 Toughness to models in bearer's unit until end of battle round.",
+          "textZh": "每場限 1 次，戰輪開始使全隊韌性 T +2 持續整戰輪！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-aggressive-anticipation",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Aggressive Anticipation",
+          "nameZh": "先發預判",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One GREY KNIGHTS PSYKER unit.",
+          "targetZh": "1 個灰騎士靈能單位。",
+          "effectEn": "Re-roll Hit rolls.",
+          "effectZh": "本階段攻擊可全重擲命中！"
+        },
+        {
+          "id": "gk-strat-appointed-hour",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Appointed Hour",
+          "nameZh": "命定時刻",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One GREY KNIGHTS PSYKER unit.",
+          "targetZh": "1 個灰騎士靈能單位。",
+          "effectEn": "Unmodified Hit rolls of 5+ score Critical Hits.",
+          "effectZh": "本階段骰出 5+ 即視為暴擊命中！"
+        },
+        {
+          "id": "gk-strat-forewarned-evasion",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Forewarned Evasion",
+          "nameZh": "預警閃避",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase when targeted.",
+          "whenZh": "對手射擊或近戰指定目標時。",
+          "targetEn": "One targeted GREY KNIGHTS WALKER.",
+          "targetZh": "該被指定步行機甲。",
+          "effectEn": "Attacks targeting this unit suffer -1 to Hit.",
+          "effectZh": "針對本步行機甲的攻擊命中 -1。"
+        },
+        {
+          "id": "gk-strat-necessary-end",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Necessary End",
+          "nameZh": "必要終結",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when targeted.",
+          "whenZh": "近戰階段被指定為目標時。",
+          "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
+          "targetZh": "該灰騎士步兵單位。",
+          "effectEn": "Destroyed models roll D6: if > current battle round number, fight before removal.",
+          "effectZh": "陣亡模型擲 D6 若大於當前戰輪數，可臨死反擊後再移出。"
+        },
+        {
+          "id": "gk-strat-redirected-strike",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Redirected Strike",
+          "nameZh": "轉向奇襲",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "End of your Command phase.",
+          "whenZh": "我方指揮階段結束時（計分後）。",
+          "targetEn": "One unengaged GREY KNIGHTS PSYKER unit with Deep Strike.",
+          "targetZh": "1 個未接戰具深打的灰騎士靈能單位。",
+          "effectEn": "Place into Strategic Reserves.",
+          "effectZh": "指揮階段計分結束後立即收回戰略預備隊！"
+        },
+        {
+          "id": "gk-strat-mirage-of-echoes",
+          "detachmentId": "gk-augurium-task-force",
+          "nameEn": "Mirage of Echoes",
+          "nameZh": "迴響幻象",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Reinforcements step when enemy sets up within 12\".",
+          "whenZh": "對手增援步驟敵軍降落於 12\" 內時。",
+          "targetEn": "One unengaged GREY KNIGHTS PSYKER unit with Deep Strike within 12\".",
+          "targetZh": "12\" 內未接戰灰騎士靈能單位。",
+          "effectEn": "Place into Strategic Reserves.",
+          "effectZh": "立即反應傳送收回戰略預備隊！"
+        }
+      ]
+    },
+    {
+      "id": "gk-argent-assault",
+      "nameEn": "Argent Assault",
+      "nameZh": "銀白突擊（聖騎士特化）",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Dauntless Champions",
+      "ruleNameZh": "無畏冠軍",
+      "ruleText": "When a friendly PALADIN SQUAD unit is selected to fight, if the Strength of those attacks is lower than the target's Toughness, add 1 to Wound rolls.",
+      "ruleTextZh": "友軍「聖騎士小隊 (PALADIN SQUAD)」近戰攻擊力量 S 低於目標韌性 T 時，致傷擲骰 +1！",
+      "enhancements": [
+        {
+          "id": "gk-enh-psychic-celerity",
+          "detachmentId": "gk-argent-assault",
+          "nameEn": "Psychic Celerity",
+          "nameZh": "靈能神速",
+          "points": 15,
+          "restrictionEn": "TERMINATOR model only.",
+          "restrictionZh": "TERMINATOR model only.",
+          "textEn": "This unit has +1 to Charge rolls.",
+          "textZh": "僅限終結者。裝備者所屬單位衝鋒擲骰 +1。"
+        },
+        {
+          "id": "gk-enh-vigilance-of-titan",
+          "detachmentId": "gk-argent-assault",
+          "nameEn": "Vigilance of Titan",
+          "nameZh": "泰坦警戒",
+          "points": 20,
+          "restrictionEn": "TERMINATOR model only.",
+          "restrictionZh": "TERMINATOR model only.",
+          "textEn": "Start of your Shooting phase: select one visible enemy unit within 12\"; it has +6\" detection range.",
+          "textZh": "僅限終結者。射擊階段開始指定 12\" 內可見敵軍，使其偵測距離 +6\"（破除孤獨特務／隱匿距離限制）。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-truesilver-aegis",
+          "detachmentId": "gk-argent-assault",
+          "nameEn": "Truesilver Aegis",
+          "nameZh": "真銀神盾",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a PALADIN SQUAD suffers a mortal wound.",
+          "whenZh": "任一階段聖騎士小隊承受致命傷時。",
+          "targetEn": "That PALADIN SQUAD unit.",
+          "targetZh": "該聖騎士小隊。",
+          "effectEn": "Your unit has Feel No Pain 4+ against mortal wounds.",
+          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。"
+        },
+        {
+          "id": "gk-strat-a-threat-ended",
+          "detachmentId": "gk-argent-assault",
+          "nameEn": "A Threat Ended",
+          "nameZh": "威脅終結",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when a PALADIN SQUAD is selected to fight.",
+          "whenZh": "近戰階段聖騎士獲選作戰時。",
+          "targetEn": "That PALADIN SQUAD unit.",
+          "targetZh": "該聖騎士小隊。",
+          "effectEn": "Melee attacks gain [PRECISION].",
+          "effectZh": "本階段近戰武器獲得 [精準 (PRECISION)] 狙殺敵方領袖！"
+        },
+        {
+          "id": "gk-strat-aura-of-vengeance",
+          "detachmentId": "gk-argent-assault",
+          "nameEn": "Aura of Vengeance",
+          "nameZh": "復仇靈氣",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when an enemy targets a PALADIN SQUAD.",
+          "whenZh": "近戰階段敵軍攻擊聖騎士小隊時。",
+          "targetEn": "That PALADIN SQUAD unit.",
+          "targetZh": "該聖騎士小隊。",
+          "effectEn": "That enemy unit's melee attacks gain [HAZARDOUS].",
+          "effectZh": "令攻擊本隊的敵方近戰武器強制獲得 [危險 (HAZARDOUS)] 自爆懲罰！"
+        }
+      ]
+    },
+    {
+      "id": "gk-fires-of-purgation",
+      "nameEn": "Fires of Purgation",
+      "nameZh": "淨化烈焰（清剿小隊特化）",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Searing Soulflame",
+      "ruleNameZh": "灼魂靈焰",
+      "ruleText": "When an enemy unit is pinned by a friendly PURGATION SQUAD's Righteous Persecution ability, it takes a Battle-shock test with -1.",
+      "ruleTextZh": "被我方「清剿小隊 (PURGATION SQUAD)」正義追擊釘住 (Pinned) 的敵軍，立刻強制進行震撼檢定 -1！",
+      "enhancements": [
+        {
+          "id": "gk-enh-boons-of-deimos",
+          "detachmentId": "gk-fires-of-purgation",
+          "nameEn": "Boons of Deimos (Upgrade)",
+          "nameZh": "火衛二賜福（單位升級）",
+          "points": 20,
+          "restrictionEn": "PURGATION SQUAD unit only.",
+          "restrictionZh": "PURGATION SQUAD unit only.",
+          "textEn": "This unit's ranged attacks have +2 Strength.",
+          "textZh": "僅限清剿小隊升級。全隊遠程武器力量 S +2！",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "gk-purgation-squad"
+          ]
+        },
+        {
+          "id": "gk-enh-precognicient-volleys",
+          "detachmentId": "gk-fires-of-purgation",
+          "nameEn": "Precognicient Volleys (Upgrade)",
+          "nameZh": "預知齊射（單位升級）",
+          "points": 10,
+          "restrictionEn": "PURGATION SQUAD unit only.",
+          "restrictionZh": "PURGATION SQUAD unit only.",
+          "textEn": "This unit's snap shooting attacks hit on unmodified 5+.",
+          "textZh": "僅限清剿小隊升級。本單位快速射擊／警戒射擊 5+ 命中！",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "gk-purgation-squad"
+          ]
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-spiritsear",
+          "detachmentId": "gk-fires-of-purgation",
+          "nameEn": "Spiritsear",
+          "nameZh": "灼靈之火",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase after a PURGATION SQUAD has shot.",
+          "whenZh": "我方射擊階段清剿小隊射擊完畢後。",
+          "targetEn": "That PURGATION SQUAD unit.",
+          "targetZh": "該清剿小隊。",
+          "effectEn": "Select one Battle-shocked enemy unit hit: it suffers D3+1 mortal wounds.",
+          "effectZh": "指定 1 支被命中且處於震撼狀態的敵軍，直接造成 D3+1 致命傷！"
+        },
+        {
+          "id": "gk-strat-soul-locked",
+          "detachmentId": "gk-fires-of-purgation",
+          "nameEn": "Soul-locked",
+          "nameZh": "靈魂鎖定",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase when a PURGATION SQUAD Falls Back.",
+          "whenZh": "我方移動階段清剿小隊撤退時。",
+          "targetEn": "That PURGATION SQUAD unit.",
+          "targetZh": "該清剿小隊。",
+          "effectEn": "Still eligible to shoot this turn after Falling Back.",
+          "effectZh": "撤退後依然保有射擊資格。"
+        },
+        {
+          "id": "gk-strat-focused-immolation",
+          "detachmentId": "gk-fires-of-purgation",
+          "nameEn": "Focused Immolation",
+          "nameZh": "聚焦焚滅",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase when a PURGATION SQUAD is selected to shoot.",
+          "whenZh": "我方射擊階段清剿小隊準備射擊時。",
+          "targetEn": "That PURGATION SQUAD unit.",
+          "targetZh": "該清剿小隊。",
+          "effectEn": "Select one enemy unit: ranged attacks against it gain [DEVASTATING WOUNDS] and [SUSTAINED HITS 1].",
+          "effectZh": "指定 1 個敵方目標，本隊對其射擊同時獲得 [毀滅創傷] 與 [持續命中 1]！"
+        }
+      ]
+    },
+    {
+      "id": "gk-immaterial-interdiction",
+      "nameEn": "Immaterial Interdiction",
+      "nameZh": "亞空間截擊（攔截小隊特化）",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleName": "Echojump",
+      "ruleNameZh": "迴聲躍遷",
+      "ruleText": "In your Shooting phase, after a friendly INTERCEPTOR SQUAD shoots (if it did not ingress this turn), instead of Personal Teleporters it may make a surge move of up to D6+1\".",
+      "ruleTextZh": "我方射擊階段「攔截小隊 (INTERCEPTOR SQUAD)」射擊後（本回合未進場者），可放棄個人傳送器改為執行最多 D6+1\" 的猛衝移動 (Surge Move)！",
+      "enhancements": [
+        {
+          "id": "gk-enh-astr-overlap",
+          "detachmentId": "gk-immaterial-interdiction",
+          "nameEn": "Astral Overlap (Upgrade)",
+          "nameZh": "星界重疊（單位升級）",
+          "points": 10,
+          "restrictionEn": "INTERCEPTOR SQUAD unit only.",
+          "restrictionZh": "INTERCEPTOR SQUAD unit only.",
+          "textEn": "This unit has the Stealth ability.",
+          "textZh": "僅限攔截小隊升級。全隊常駐 [隱匿 (Stealth)]。",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "gk-interceptor-squad"
+          ]
+        },
+        {
+          "id": "gk-enh-predestined-coordinates",
+          "detachmentId": "gk-immaterial-interdiction",
+          "nameEn": "Predestined Coordinates (Upgrade)",
+          "nameZh": "預定座標（單位升級）",
+          "points": 10,
+          "restrictionEn": "INTERCEPTOR SQUAD unit only.",
+          "restrictionZh": "INTERCEPTOR SQUAD unit only.",
+          "textEn": "In your first Movement phase, this unit can make an ingress move.",
+          "textZh": "僅限攔截小隊升級。允許於第 1 回合我方移動階段直接深打進場！",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "gk-interceptor-squad"
+          ]
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gk-strat-blades-from-the-beyond",
+          "detachmentId": "gk-immaterial-interdiction",
+          "nameEn": "Blades from the Beyond",
+          "nameZh": "彼界之刃",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "whenEn": "Fight phase when an INTERCEPTOR SQUAD that charged is selected to fight.",
+          "whenZh": "近戰階段衝鋒後的攔截小隊作戰時。",
+          "targetEn": "That INTERCEPTOR SQUAD unit.",
+          "targetZh": "該攔截小隊。",
+          "effectEn": "Melee attacks gain [LANCE].",
+          "effectZh": "本階段近戰攻擊獲得 [長槍 (LANCE)]（致傷 +1）！"
+        },
+        {
+          "id": "gk-strat-by-thought-alone",
+          "detachmentId": "gk-immaterial-interdiction",
+          "nameEn": "By Thought Alone",
+          "nameZh": "唯念而行",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase when an INTERCEPTOR SQUAD starts an action.",
+          "whenZh": "我方射擊階段攔截小隊開始執行任務動作時。",
+          "targetEn": "That INTERCEPTOR SQUAD unit.",
+          "targetZh": "該攔截小隊。",
+          "effectEn": "Starting that action does not prevent the unit from shooting.",
+          "effectZh": "執行任務動作後依然能夠正常射擊！"
+        },
+        {
+          "id": "gk-strat-responsive-displacement",
+          "detachmentId": "gk-immaterial-interdiction",
+          "nameEn": "Responsive Displacement",
+          "nameZh": "反應位移",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase after an engaged enemy Falls Back.",
+          "whenZh": "對手移動階段交戰敵軍撤退後。",
+          "targetEn": "That unengaged INTERCEPTOR SQUAD unit.",
+          "targetZh": "該攔截小隊。",
+          "effectEn": "Make a Normal move of up to D3+3\".",
+          "effectZh": "敵軍撤退後立即反應正常移動最多 D3+3\"！"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "gk-castellan-crowe",
+      "nameEn": "Castellan Crowe",
+      "nameZh": "堡主・克羅威",
+      "role": "Epic Hero",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "GRENADES",
+        "IMPERIUM",
+        "CASTELLAN CROWE"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "leaderTargets": [
+        "gk-purifier-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-crowe-flame",
+          "nameEn": "Purifying Flame",
+          "nameZh": "淨化烈焰",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-crowe-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-crowe-blade",
+          "nameEn": "Black Blade of Antwyr",
+          "nameZh": "安特維爾黑刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PRECISION"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-crowe-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader.",
+          "textZh": "具深度打擊，僅限附掛於「淨化者小隊」。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-crowe-champ",
+          "nameEn": "Champion of the Order of Purifiers",
+          "nameZh": "淨化者騎士團冠軍",
+          "type": "datasheet",
+          "textEn": "While leading a unit, add 1 to the Attacks characteristic of Purifying Flame weapons in that unit.",
+          "textZh": "附掛領軍時，所屬淨化者小隊全體「淨化烈焰」攻擊次數 +1（10 人隊噴 20 發反步兵 2+）！"
+        },
+        {
+          "id": "gk-crowe-foesight",
+          "nameEn": "Foesight",
+          "nameZh": "先知洞察",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit rolls for attacks made by this model targeting a CHARACTER unit.",
+          "textZh": "克羅威攻擊敵方角色單位時可全重擲命中。"
+        }
+      ],
+      "maxCopies": 1,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-grand-master-voldus",
+      "nameEn": "Grand Master Voldus",
+      "nameZh": "大導師・沃爾杜斯",
+      "role": "Epic Hero",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "TERMINATOR",
+        "IMPERIUM",
+        "GRAND MASTER VOLDUS"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 7,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "leaderTargets": [
+        "gk-brotherhood-terminator-squad",
+        "gk-paladin-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-voldus-sp",
+          "nameEn": "Searing Purity",
+          "nameZh": "灼熱純淨",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D3+1",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-voldus-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-voldus-hammer",
+          "nameEn": "Malleus Argyrum",
+          "nameZh": "銀白審判之鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-voldus-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader.",
+          "textZh": "具深度打擊，可附掛於兄弟會終結者或聖騎士小隊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-voldus-sanc",
+          "nameEn": "Sanctuary",
+          "nameZh": "聖域庇護",
+          "type": "datasheet",
+          "textEn": "This unit has Stealth, and melee attacks targeting this unit suffer -1 to Hit rolls.",
+          "textZh": "所屬單位常駐 [隱匿]（遠程 -1 命中）且受到近戰攻擊時敵方命中 -1！"
+        },
+        {
+          "id": "gk-voldus-hammer",
+          "nameEn": "Hammer Aflame",
+          "nameZh": "烈焰戰鎚",
+          "type": "datasheet",
+          "textEn": "Each time this unit fights, roll 1D6 against one engaged enemy unit: 2-3 = 1 MW, 4-5 = D3 MW, 6 = D3+3 MW.",
+          "textZh": "每次近戰時指定 1 支交戰敵軍擲 1D6：2-3 造成 1、4-5 造成 D3、6 造成 D3+3 致命傷！"
+        }
+      ],
+      "maxCopies": 1,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-brother-captain",
+      "nameEn": "Brother-Captain",
+      "nameZh": "兄弟會連長",
+      "role": "Character",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "TERMINATOR",
+        "GRENADES",
+        "IMPERIUM",
+        "BROTHER-CAPTAIN"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "leaderTargets": [
+        "gk-brotherhood-terminator-squad",
+        "gk-paladin-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-bc-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-bc-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-bc-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-bc-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-bc-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-bc-ranged",
+          "nameEn": "Ranged Weapon",
+          "nameZh": "遠程武器選擇",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter (Default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon",
+              "labelZh": "靈能加農砲",
+              "replacesWeaponIds": [
+                "gk-bc-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-bc-psyc"
+              ]
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator",
+              "labelZh": "淨化噴火器",
+              "replacesWeaponIds": [
+                "gk-bc-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-bc-inc"
+              ]
+            },
+            {
+              "id": "psil",
+              "labelEn": "Psilencer",
+              "labelZh": "靈能寂滅槍",
+              "replacesWeaponIds": [
+                "gk-bc-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-bc-psil"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-bc-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader.",
+          "textZh": "具深度打擊，可附掛於兄弟會終結者或聖騎士小隊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-bc-hh",
+          "nameEn": "Hammerhand (Psychic)",
+          "nameZh": "鐵鎚之手（靈能）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, melee weapons equipped by models in that unit have [LETHAL HITS]. (TODO: 待勘誤核對 (11E) 確認次要技能條文)",
+          "textZh": "附掛領軍時，所屬單位近戰武器獲得 [致命命中 (LETHAL HITS)]（TODO: 待勘誤核對 (11E) 複核次要技能）。"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-brotherhood-champion",
+      "nameEn": "Brotherhood Champion",
+      "nameZh": "兄弟會冠軍",
+      "role": "Character",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "GRENADES",
+        "IMPERIUM",
+        "BROTHERHOOD CHAMPION"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "leaderTargets": [
+        "gk-strike-squad",
+        "gk-purgation-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-bch-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-bch-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-bch-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader.",
+          "textZh": "具深度打擊，可附掛於突擊小隊或清剿小隊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-bch-adv",
+          "nameEn": "Martial Excellence",
+          "nameZh": "武藝卓絕",
+          "type": "datasheet",
+          "textEn": "While leading a unit, that unit is eligible to declare a charge in a turn in which it Advanced.",
+          "textZh": "附掛領軍時，所屬單位突進後依然可宣告衝鋒！"
+        },
+        {
+          "id": "gk-bch-duel",
+          "nameEn": "Precision Strike",
+          "nameZh": "斬首決鬥",
+          "type": "datasheet",
+          "textEn": "Each time this model destroys an enemy CHARACTER in the Fight phase, gain 1 CP and permanently add +1 Attack to its Nemesis Force Weapon.",
+          "textZh": "近戰斬殺敵方角色時立即獲得 +1 CP，並讓自身武器攻擊次數永久 +1！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-brotherhood-chaplain",
+      "nameEn": "Brotherhood Chaplain",
+      "nameZh": "兄弟會牧師",
+      "role": "Character",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "TERMINATOR",
+        "IMPERIUM",
+        "BROTHERHOOD CHAPLAIN"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "5+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70
+        }
+      ],
+      "leaderTargets": [
+        "gk-brotherhood-terminator-squad",
+        "gk-paladin-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-bchap-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-bchap-croz",
+          "nameEn": "Crozius Arcanum",
+          "nameZh": "權杖克羅修斯",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-bchap-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader (11E Pack v1.0 confirmed).",
+          "textZh": "具深度打擊與領袖，可附掛於終結者或聖騎士小隊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-bchap-charge",
+          "nameEn": "Words of Power",
+          "nameZh": "力量聖言",
+          "type": "datasheet",
+          "textEn": "While leading a unit, you can re-roll Charge rolls made for that unit.",
+          "textZh": "附掛領軍時，所屬單位可重擲衝鋒擲骰！"
+        },
+        {
+          "id": "gk-bchap-spirit",
+          "nameEn": "Spiritual Leader",
+          "nameZh": "精神領袖",
+          "type": "datasheet",
+          "textEn": "Once per battle, start of any phase: remove Battle-shock from one friendly GREY KNIGHTS unit within 12\".",
+          "textZh": "每場限 1 次，任一階段開始解除 12\" 內 1 支友軍灰騎士的震撼狀態。"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-brotherhood-librarian",
+      "nameEn": "Brotherhood Librarian",
+      "nameZh": "兄弟會智庫館長",
+      "role": "Character",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "TERMINATOR",
+        "IMPERIUM",
+        "BROTHERHOOD LIBRARIAN"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 95,
+          "repetitionTax": [
+            0,
+            10
+          ]
+        }
+      ],
+      "leaderTargets": [
+        "gk-brotherhood-terminator-squad",
+        "gk-paladin-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-lib-vortex",
+          "nameEn": "Vortex of Doom",
+          "nameZh": "毀滅漩渦",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-lib-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-lib-combi",
+          "nameEn": "Combi-weapon",
+          "nameZh": "複合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-lib-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-lib-gun",
+          "nameEn": "Optional Sidearm",
+          "nameZh": "副武器選擇",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter (Default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "combi",
+              "labelEn": "Combi-weapon",
+              "labelZh": "換裝複合武器",
+              "replacesWeaponIds": [
+                "gk-lib-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-lib-combi"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-lib-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader.",
+          "textZh": "具深度打擊，可附掛於終結者或聖騎士小隊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-lib-hood",
+          "nameEn": "Sanctic Hood",
+          "nameZh": "神聖靈能兜帽",
+          "type": "datasheet",
+          "textEn": "While leading a unit, models in that unit have Feel No Pain 4+ against Psychic Attacks.",
+          "textZh": "附掛領軍時，全隊對 [靈能攻擊] 獲得 4+ 無懼傷痛。"
+        },
+        {
+          "id": "gk-lib-halo",
+          "nameEn": "Haloed in Soulfire",
+          "nameZh": "魂火光環",
+          "type": "datasheet",
+          "textEn": "While leading a unit, that unit can only be selected as the target of an attack if the attacking model is within 18\".",
+          "textZh": "附掛領軍時，敵軍僅能在 18\" 內才能瞄準本單位（類孤獨特務遠程防護）！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-brotherhood-techmarine",
+      "nameEn": "Brotherhood Techmarine",
+      "nameZh": "兄弟會技術軍士",
+      "role": "Character",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "IMPERIUM",
+        "BROTHERHOOD TECHMARINE"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "2+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "leaderTargets": [
+        "gk-strike-squad",
+        "gk-purifier-squad",
+        "gk-purgation-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-tm-bp",
+          "nameEn": "Bolt Pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "gk-tm-flamer",
+          "nameEn": "Flamer",
+          "nameZh": "噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-tm-pc",
+          "nameEn": "Plasma Cutter",
+          "nameZh": "電漿切割槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-tm-axe",
+          "nameEn": "Omnissian Power Axe",
+          "nameZh": "萬機神動力斧",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-tm-servo",
+          "nameEn": "Servo-arms",
+          "nameZh": "伺服機械臂",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-tm-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader.",
+          "textZh": "具深度打擊，可附掛於突擊／淨化者／清剿小隊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-tm-bless",
+          "nameEn": "Blessing of the Omnissiah",
+          "nameZh": "萬機神賜福",
+          "type": "datasheet",
+          "textEn": "In your Command phase, heal one friendly GREY KNIGHTS VEHICLE within 3\" for D3 wounds and give it +1 to Hit (TODO: 待勘誤核對 (11E)).",
+          "textZh": "我方指揮階段修復 3\" 內友軍灰騎士載具 D3 血量並賦予命中 +1（TODO: 待勘誤核對 (11E)）。"
+        },
+        {
+          "id": "gk-tm-guard",
+          "nameEn": "Guardians of the Machine",
+          "nameZh": "機械守衛者",
+          "type": "datasheet",
+          "textEn": "When an enemy charges a friendly GREY KNIGHTS VEHICLE within 6\", you can use Heroic Intervention on this unit for -1 CP regardless of other uses this phase (11E Pack v1.0).",
+          "textZh": "敵軍衝鋒 6\" 內友軍灰騎士載具時，可對本單位以 -1 CP 使用「英勇干預」且不受同階段限用 1 次限制（11 版 Pack v1.0 更新）。"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-grand-master",
+      "nameEn": "Grand Master",
+      "nameZh": "灰騎士大導師",
+      "role": "Character",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "TERMINATOR",
+        "GRENADES",
+        "IMPERIUM",
+        "GRAND MASTER"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 7,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "leaderTargets": [
+        "gk-brotherhood-terminator-squad",
+        "gk-paladin-squad"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-gm-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-gm-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-gm-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-gm-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-gm-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-gm-ranged",
+          "nameEn": "Ranged Weapon",
+          "nameZh": "遠程武器選擇",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter (Default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon",
+              "labelZh": "靈能加農砲",
+              "replacesWeaponIds": [
+                "gk-gm-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-gm-psyc"
+              ]
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator",
+              "labelZh": "淨化噴火器",
+              "replacesWeaponIds": [
+                "gk-gm-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-gm-inc"
+              ]
+            },
+            {
+              "id": "psil",
+              "labelEn": "Psilencer",
+              "labelZh": "靈能寂滅槍",
+              "replacesWeaponIds": [
+                "gk-gm-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-gm-psil"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-gm-core",
+          "nameEn": "Deep Strike, Leader",
+          "nameZh": "深度打擊、領袖",
+          "type": "core",
+          "textEn": "Deep Strike, Leader.",
+          "textZh": "具深度打擊，可附掛於兄弟會終結者或聖騎士小隊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-gm-strat",
+          "nameEn": "Warrior Strategist",
+          "nameZh": "戰士戰略家",
+          "type": "datasheet",
+          "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1 CP.",
+          "textZh": "每戰輪限 1 次，對本單位使用任何計謀時費用 -1 CP！"
+        },
+        {
+          "id": "gk-gm-might",
+          "nameEn": "Might of Titan",
+          "nameZh": "泰坦之力",
+          "type": "datasheet",
+          "textEn": "Once per battle, start of the Fight phase: add +3 Attacks and +3 Strength to this model's melee weapons until end of phase.",
+          "textZh": "每場限 1 次，近戰階段開始令自身近戰武器攻擊次數 +3 且力量 +3！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-grand-master-dreadknight",
+      "nameEn": "Grand Master in Nemesis Dreadknight",
+      "nameZh": "復仇者無畏騎士大導師 (GMNDK)",
+      "role": "Character",
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHARACTER",
+        "PSYKER",
+        "IMPERIUM",
+        "GRAND MASTER IN NEMESIS DREADKNIGHT"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 13,
+        "ld": "6+",
+        "oc": 4,
+        "baseSize": "120x92mm Oval"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 210,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-gmndk-hpsyc",
+          "nameEn": "Heavy Psycannon",
+          "nameZh": "重型靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "IGNORES COVER",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-gmndk-sub",
+          "nameEn": "Sublimator",
+          "nameZh": "昇華熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 4",
+            "PSYCHIC",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-gmndk-hinc",
+          "nameEn": "Heavy Incinerator",
+          "nameZh": "重型淨化噴火器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-gmndk-gpsil",
+          "nameEn": "Gatling Psilencer",
+          "nameZh": "加特林靈能寂滅砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "gk-gmndk-frag",
+          "nameEn": "Fragstorm Grenade Launcher",
+          "nameZh": "破片風暴榴彈發射器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-gmndk-hammer",
+          "nameEn": "Nemesis Daemon Greathammer",
+          "nameZh": "復仇者獵魔巨鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-gmndk-sword-st",
+          "nameEn": "Nemesis Greatsword (Strike)",
+          "nameZh": "復仇者巨劍（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-gmndk-sword-sw",
+          "nameEn": "Nemesis Greatsword (Sweep)",
+          "nameZh": "復仇者巨劍（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-gmndk-mace",
+          "nameEn": "Nemesis Mace",
+          "nameZh": "復仇者釘頭鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "ANTI-CHARACTER 2+",
+            "PRECISION",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-gmndk-flail",
+          "nameEn": "Nemesis Flail",
+          "nameZh": "復仇者連枷",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-gmndk-melee",
+          "nameEn": "Melee Weapon",
+          "nameZh": "近戰主武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "hammer",
+          "choices": [
+            {
+              "id": "hammer",
+              "labelEn": "Nemesis Daemon Greathammer (Default)",
+              "labelZh": "復仇者獵魔巨鎚（預設）"
+            },
+            {
+              "id": "sword",
+              "labelEn": "Nemesis Greatsword",
+              "labelZh": "復仇者巨劍",
+              "replacesWeaponIds": [
+                "gk-gmndk-hammer"
+              ],
+              "addsWeaponIds": [
+                "gk-gmndk-sword-st",
+                "gk-gmndk-sword-sw"
+              ]
+            },
+            {
+              "id": "mace",
+              "labelEn": "Nemesis Mace (Anti-Character 2+)",
+              "labelZh": "復仇者釘頭鎚（反角色 2+）",
+              "replacesWeaponIds": [
+                "gk-gmndk-hammer"
+              ],
+              "addsWeaponIds": [
+                "gk-gmndk-mace"
+              ]
+            },
+            {
+              "id": "flail",
+              "labelEn": "Nemesis Flail",
+              "labelZh": "復仇者連枷",
+              "replacesWeaponIds": [
+                "gk-gmndk-hammer"
+              ],
+              "addsWeaponIds": [
+                "gk-gmndk-flail"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-gk-gmndk-ranged",
+          "nameEn": "Ranged Loadout (MFM v1.6: +15 Heavy Psycannon / +15 Sublimator)",
+          "nameZh": "雙臂重火（重靈能砲 +15／昇華熱熔 +15）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "hinc-gpsil",
+          "choices": [
+            {
+              "id": "hinc-gpsil",
+              "labelEn": "Heavy Incinerator + Gatling Psilencer (0 pts)",
+              "labelZh": "重型噴火器＋加特林寂滅砲（0 分）"
+            },
+            {
+              "id": "hpsyc-hinc",
+              "labelEn": "Heavy Psycannon + Heavy Incinerator (+15 pts)",
+              "labelZh": "重型靈能砲＋重型噴火器（+15 分）",
+              "pointsDelta": 15,
+              "replacesWeaponIds": [
+                "gk-gmndk-gpsil"
+              ],
+              "addsWeaponIds": [
+                "gk-gmndk-hpsyc"
+              ]
+            },
+            {
+              "id": "hpsyc-sub",
+              "labelEn": "Heavy Psycannon + Sublimator (+30 pts)",
+              "labelZh": "重型靈能砲＋昇華熱熔砲（+30 分）",
+              "pointsDelta": 30,
+              "replacesWeaponIds": [
+                "gk-gmndk-hinc",
+                "gk-gmndk-gpsil"
+              ],
+              "addsWeaponIds": [
+                "gk-gmndk-hpsyc",
+                "gk-gmndk-sub"
+              ]
+            },
+            {
+              "id": "sub-hinc",
+              "labelEn": "Sublimator + Heavy Incinerator (+15 pts)",
+              "labelZh": "昇華熱熔砲＋重型噴火器（+15 分）",
+              "pointsDelta": 15,
+              "replacesWeaponIds": [
+                "gk-gmndk-gpsil"
+              ],
+              "addsWeaponIds": [
+                "gk-gmndk-sub"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-gmndk-core",
+          "nameEn": "Deadly Demise D3, Deep Strike",
+          "nameZh": "致命殉爆 D3、深度打擊",
+          "type": "core",
+          "textEn": "Deadly Demise D3, Deep Strike.",
+          "textZh": "陣亡殉爆 D3；具深度打擊且可無限之門傳送！"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-gmndk-surge",
+          "nameEn": "Surge of Wrath",
+          "nameZh": "狂怒湧現",
+          "type": "datasheet",
+          "textEn": "Melee attacks targeting a MONSTER or VEHICLE unit re-roll Hit, Wound, and Damage rolls!",
+          "textZh": "近戰攻擊敵方巨獸或載具時，命中、致傷、傷害全部可重擲！"
+        },
+        {
+          "id": "gk-gmndk-strat",
+          "nameEn": "Warrior Strategist",
+          "nameZh": "戰士戰略家",
+          "type": "datasheet",
+          "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1 CP.",
+          "textZh": "每戰輪限 1 次，對本單位使用計謀費用 -1 CP。"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-venerable-dreadnought",
+      "nameEn": "Venerable Dreadnought",
+      "nameZh": "灰騎士榮耀無畏機甲",
+      "role": "Character",
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHARACTER",
+        "PSYKER",
+        "SMOKE",
+        "IMPERIUM",
+        "VENERABLE DREADNOUGHT"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 8,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-vd-las",
+          "nameEn": "Twin Lascannon",
+          "nameZh": "雙聯雷射加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-vd-ac",
+          "nameEn": "Assault Cannon",
+          "nameZh": "突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "gk-vd-hpc-s",
+          "nameEn": "Heavy Plasma Cannon (Standard)",
+          "nameZh": "重型電漿加農砲（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "gk-vd-hpc-o",
+          "nameEn": "Heavy Plasma Cannon (Supercharge)",
+          "nameZh": "重型電漿加農砲（過載）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "gk-vd-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-vd-hf",
+          "nameEn": "Heavy Flamer",
+          "nameZh": "重型噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-vd-dcw",
+          "nameEn": "Dreadnought Combat Weapon",
+          "nameZh": "無畏戰鬥巨臂",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-vd-main",
+          "nameEn": "Main Arm Weapon",
+          "nameZh": "右臂重火",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "las",
+          "choices": [
+            {
+              "id": "las",
+              "labelEn": "Twin Lascannon (Default)",
+              "labelZh": "雙聯雷射加農砲（預設）"
+            },
+            {
+              "id": "ac",
+              "labelEn": "Assault Cannon",
+              "labelZh": "突擊加農砲",
+              "replacesWeaponIds": [
+                "gk-vd-las"
+              ],
+              "addsWeaponIds": [
+                "gk-vd-ac"
+              ]
+            },
+            {
+              "id": "hpc",
+              "labelEn": "Heavy Plasma Cannon",
+              "labelZh": "重型電漿加農砲",
+              "replacesWeaponIds": [
+                "gk-vd-las"
+              ],
+              "addsWeaponIds": [
+                "gk-vd-hpc-s",
+                "gk-vd-hpc-o"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-gk-vd-aux",
+          "nameEn": "Auxiliary Weapon",
+          "nameZh": "輔助副武",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter (Default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "hf",
+              "labelEn": "Heavy Flamer",
+              "labelZh": "重型噴火器",
+              "replacesWeaponIds": [
+                "gk-vd-sb"
+              ],
+              "addsWeaponIds": [
+                "gk-vd-hf"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-vd-core",
+          "nameEn": "Deadly Demise 1, Deep Strike",
+          "nameZh": "致命殉爆 1、深度打擊",
+          "type": "core",
+          "textEn": "Deadly Demise 1, Deep Strike.",
+          "textZh": "11 版榮耀無畏擁有角色關鍵字、深度打擊與無限之門！"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-vd-guide",
+          "nameEn": "Guidance of the Ancients",
+          "nameZh": "先賢指引",
+          "type": "datasheet",
+          "textEn": "After this unit has shot, select one enemy unit hit: until end of phase, friendly GREY KNIGHTS attacks targeting it add +1 to Hit rolls.",
+          "textZh": "射擊命中敵方單位後標記該敵軍，本階段全軍灰騎士打它命中 +1！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-brotherhood-terminator-squad",
+      "nameEn": "Brotherhood Terminator Squad",
+      "nameZh": "兄弟會終結者小隊",
+      "role": "Battleline",
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "PSYKER",
+        "TERMINATOR",
+        "GRENADES",
+        "IMPERIUM",
+        "BROTHERHOOD TERMINATOR SQUAD"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 4,
+          "basePoints": 150
+        },
+        {
+          "models": 5,
+          "basePoints": 185
+        },
+        {
+          "models": 8,
+          "basePoints": 315
+        },
+        {
+          "models": 10,
+          "basePoints": 380
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-bt-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-bt-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-bt-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-bt-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-bt-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-bt-heavy",
+          "nameEn": "Special Weapon (1 per 5 models — MFM v1.6: +5 pts/Psycannon)",
+          "nameZh": "每 5 人 1 門重火（靈能加農砲 +5 分）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter (0 pts)",
+              "labelZh": "風暴爆彈槍（0 分）"
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon (+5 pts)",
+              "labelZh": "靈能加農砲（+5 分）",
+              "pointsDelta": 5,
+              "addsWeaponIds": [
+                "gk-bt-psyc"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ]
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator (0 pts)",
+              "labelZh": "淨化噴火器（0 分）",
+              "addsWeaponIds": [
+                "gk-bt-inc"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ]
+            },
+            {
+              "id": "psil",
+              "labelEn": "Psilencer (0 pts)",
+              "labelZh": "靈能寂滅槍（0 分）",
+              "addsWeaponIds": [
+                "gk-bt-psil"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ]
+            }
+          ],
+          "ruleSummaryZh": "每 5 名模型最多 1 名可替換"
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-bt-core",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deep Strike.",
+          "textZh": "可部署於戰略預備隊並於增援步驟空降。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-bt-narth",
+          "nameEn": "Apothecary's Narthecium & Ancient's Banner",
+          "nameZh": "醫療護手與戰旗",
+          "type": "datasheet",
+          "textEn": "Narthecium returns 1 destroyed non-CHARACTER model each Command phase; Ancient's Banner adds +1 OC to models in the unit.",
+          "textZh": "內建藥劑師護手（每我方指揮階段復活 1 名陣亡隊員）與兄弟會戰旗（全隊 OC +1，單人 OC 達 3！）。"
+        },
+        {
+          "id": "gk-bt-hh",
+          "nameEn": "Hammerhand (Unit)",
+          "nameZh": "鐵鎚之手（衝鋒增益）",
+          "type": "datasheet",
+          "textEn": "Melee weapons gain [LETHAL HITS] or re-roll Wounds on Charge (TODO: 待勘誤核對 (11E) 核對兄弟會終結者 11 版專屬技能條文).",
+          "textZh": "灰騎士戰線主力終結者（TODO: 待勘誤核對 (11E) 複核 11 版專屬衝鋒技能原文）。"
+        }
+      ],
+      "maxCopies": 6,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-strike-squad",
+      "nameEn": "Strike Squad",
+      "nameZh": "突擊小隊",
+      "role": "Battleline",
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "PSYKER",
+        "GRENADES",
+        "IMPERIUM",
+        "STRIKE SQUAD"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "2+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 125
+        },
+        {
+          "models": 10,
+          "basePoints": 250
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-str-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-str-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-str-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-str-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-str-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-str-ccw",
+          "nameEn": "Close Combat Weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-str-heavy",
+          "nameEn": "Special Weapon (1 per 5 models)",
+          "nameZh": "每 5 人 1 門重火",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter & Nemesis Force Weapon",
+              "labelZh": "風暴爆彈槍＋靈能武器"
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator & CCW",
+              "labelZh": "淨化噴火器＋近戰武器",
+              "addsWeaponIds": [
+                "gk-str-inc",
+                "gk-str-ccw"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-str-sb",
+                "gk-str-nfw"
+              ]
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon & CCW",
+              "labelZh": "靈能加農砲＋近戰武器",
+              "addsWeaponIds": [
+                "gk-str-psyc",
+                "gk-str-ccw"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-str-sb",
+                "gk-str-nfw"
+              ]
+            },
+            {
+              "id": "psil",
+              "labelEn": "Psilencer & CCW",
+              "labelZh": "靈能寂滅槍＋近戰武器",
+              "addsWeaponIds": [
+                "gk-str-psil",
+                "gk-str-ccw"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-str-sb",
+                "gk-str-nfw"
+              ]
+            }
+          ],
+          "ruleSummaryZh": "每 5 名模型最多 1 名可替換"
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-str-core",
+          "nameEn": "Deep Strike, Scouts 6\"",
+          "nameZh": "深度打擊、斥候 6\"",
+          "type": "core",
+          "textEn": "Deep Strike, Scouts 6\".",
+          "textZh": "開局前斥候移動 6\" 且具深度打擊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-str-sticky",
+          "nameEn": "Sanctifying Ritual",
+          "nameZh": "聖化儀式（鎖點 Sticky）",
+          "type": "datasheet",
+          "textEn": "At the end of your Command phase, if within range of an objective you control, it remains under your control even after you move away.",
+          "textZh": "我方指揮階段結束時鎖定已控據點（Sticky），即使使用無限之門傳走仍持續得分！"
+        }
+      ],
+      "maxCopies": 6,
+      "preGameTags": [
+        "Deep Strike",
+        "Scouts"
+      ]
+    },
+    {
+      "id": "gk-interceptor-squad",
+      "nameEn": "Interceptor Squad",
+      "nameZh": "攔截小隊",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "PSYKER",
+        "GRENADES",
+        "IMPERIUM",
+        "INTERCEPTOR SQUAD"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 5,
+        "sv": "2+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 135,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 270,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-int-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-int-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-int-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-int-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-int-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-int-ccw",
+          "nameEn": "Close Combat Weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-int-heavy",
+          "nameEn": "Special Weapon (1 per 5 models)",
+          "nameZh": "每 5 人 1 門重火",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter & Nemesis Force Weapon",
+              "labelZh": "風暴爆彈槍＋靈能武器"
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator & CCW",
+              "labelZh": "淨化噴火器＋近戰武器",
+              "addsWeaponIds": [
+                "gk-int-inc",
+                "gk-int-ccw"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-int-sb",
+                "gk-int-nfw"
+              ]
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon & CCW",
+              "labelZh": "靈能加農砲＋近戰武器",
+              "addsWeaponIds": [
+                "gk-int-psyc",
+                "gk-int-ccw"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 1
+              },
+              "deductsWeaponIds": [
+                "gk-int-sb",
+                "gk-int-nfw"
+              ]
+            }
+          ],
+          "ruleSummaryZh": "每 5 名模型最多 1 名可替換"
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-int-core",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deep Strike.",
+          "textZh": "移動 12\" 飛行步兵，具深度打擊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-int-tp",
+          "nameEn": "Personal Teleporters",
+          "nameZh": "個人傳送器（射後移 6\"）",
+          "type": "datasheet",
+          "textEn": "In your Shooting phase, after shooting (if unengaged), make a Normal move of up to 6\" (cannot charge this turn).",
+          "textZh": "射擊完畢後（未接戰）可立刻正常移動最多 6\" 搶點或躲回掩體（本回合不可衝鋒）！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-paladin-squad",
+      "nameEn": "Paladin Squad",
+      "nameZh": "聖騎士小隊 (Paladins)",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "PSYKER",
+        "TERMINATOR",
+        "GRENADES",
+        "IMPERIUM",
+        "PALADIN SQUAD"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 4,
+          "basePoints": 185,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        },
+        {
+          "models": 5,
+          "basePoints": 230,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        },
+        {
+          "models": 8,
+          "basePoints": 385,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 490,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-pal-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-pal-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-pal-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-pal-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-pal-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-pal-heavy",
+          "nameEn": "Special Weapons (up to 2 per 5 + 1 Banner — MFM v1.6: +5 pts/Psycannon)",
+          "nameZh": "重火選擇（每 5 人最多 2 門＋戰旗手；靈能砲 +5 分）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter (0 pts)",
+              "labelZh": "風暴爆彈槍（0 分）"
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon (+5 pts)",
+              "labelZh": "靈能加農砲（+5 分）",
+              "pointsDelta": 5,
+              "addsWeaponIds": [
+                "gk-pal-psyc"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 3
+              },
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ]
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator (0 pts)",
+              "labelZh": "淨化噴火器（0 分）",
+              "addsWeaponIds": [
+                "gk-pal-inc"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 3
+              },
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ]
+            },
+            {
+              "id": "psil",
+              "labelEn": "Psilencer (0 pts)",
+              "labelZh": "靈能寂滅槍（0 分）",
+              "addsWeaponIds": [
+                "gk-pal-psil"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 3
+              },
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ]
+            }
+          ],
+          "ruleSummaryZh": "每 5 名模型最多 3 名可替換"
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-pal-core",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deep Strike.",
+          "textZh": "灰騎士最精銳 2+ 命中終結者，具深度打擊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-pal-attuned",
+          "nameEn": "Attuned Onslaught",
+          "nameZh": "諧律猛攻",
+          "type": "datasheet",
+          "textEn": "Each time this unit makes a Charge move, until the end of the turn add +1 to the Damage characteristic of PALADIN SQUAD melee weapons.",
+          "textZh": "衝鋒當回合聖騎士近戰武器傷害 +1（變成恐怖的 WS 2+ / S6 / AP-2 / D3）！"
+        },
+        {
+          "id": "gk-pal-gear",
+          "nameEn": "Apothecary's Narthecium & Ancient's Banner",
+          "nameZh": "醫療護手與聖騎士戰旗",
+          "type": "datasheet",
+          "textEn": "11E Paladins can carry both Narthecium (resurrect 1 model/turn) and Ancient's Banner (+1 OC).",
+          "textZh": "11 版聖騎士同步支援醫療護手（每回合復活 1 人）與戰旗（全隊 OC +1）！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-purgation-squad",
+      "nameEn": "Purgation Squad",
+      "nameZh": "清剿小隊",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "PSYKER",
+        "GRENADES",
+        "IMPERIUM",
+        "PURGATION SQUAD"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "2+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 115,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 230,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-purg-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-purg-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-purg-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-purg-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-purg-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-purg-ccw",
+          "nameEn": "Close Combat Weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-purg-heavy",
+          "nameEn": "Heavy Weapons (up to 4 models — MFM v1.6: +5 pts/Psycannon)",
+          "nameZh": "重火選擇（全隊最多 4 門；靈能砲 +5 分/門）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter & NFW (0 pts)",
+              "labelZh": "風暴爆彈槍＋靈能武器（0 分）"
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon & CCW (+5 pts)",
+              "labelZh": "靈能加農砲（+5 分）",
+              "pointsDelta": 5,
+              "addsWeaponIds": [
+                "gk-purg-psyc",
+                "gk-purg-ccw"
+              ],
+              "maxInUnit": 4,
+              "deductsWeaponIds": [
+                "gk-purg-sb",
+                "gk-purg-nfw"
+              ]
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator & CCW (0 pts)",
+              "labelZh": "淨化噴火器（0 分）",
+              "addsWeaponIds": [
+                "gk-purg-inc",
+                "gk-purg-ccw"
+              ],
+              "maxInUnit": 4,
+              "deductsWeaponIds": [
+                "gk-purg-sb",
+                "gk-purg-nfw"
+              ]
+            },
+            {
+              "id": "psil",
+              "labelEn": "Psilencer & CCW (0 pts)",
+              "labelZh": "靈能寂滅槍（0 分）",
+              "addsWeaponIds": [
+                "gk-purg-psil",
+                "gk-purg-ccw"
+              ],
+              "maxInUnit": 4,
+              "deductsWeaponIds": [
+                "gk-purg-sb",
+                "gk-purg-nfw"
+              ]
+            }
+          ],
+          "groupMaxNonDefault": 4,
+          "ruleSummaryZh": "全隊最多 4 名模型可替換"
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-purg-core",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deep Strike.",
+          "textZh": "具深度打擊。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-purg-pin",
+          "nameEn": "Righteous Persecution",
+          "nameZh": "正義追擊（釘制減速）",
+          "type": "datasheet",
+          "textEn": "After this unit has shot, select one non-MONSTER/VEHICLE enemy hit: until your next turn it is pinned (-2\" Move and -2 to Charge rolls).",
+          "textZh": "射擊命中敵方非巨獸／載具單位後使其陷入「釘制 (Pinned)」：移動 -2\" 且衝鋒 -2！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-purifier-squad",
+      "nameEn": "Purifier Squad",
+      "nameZh": "淨化者小隊 (Purifiers)",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "PSYKER",
+        "GRENADES",
+        "IMPERIUM",
+        "PURIFIER SQUAD"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "2+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 145,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 290,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-pur-flame",
+          "nameEn": "Purifying Flame",
+          "nameZh": "淨化烈焰",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-pur-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-pur-inc",
+          "nameEn": "Incinerator",
+          "nameZh": "淨化噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-pur-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-pur-psil",
+          "nameEn": "Psilencer",
+          "nameZh": "靈能寂滅槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-pur-nfw",
+          "nameEn": "Nemesis Force Weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-pur-ccw",
+          "nameEn": "Close Combat Weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-pur-heavy",
+          "nameEn": "Special Weapons (up to 2 per 5 models)",
+          "nameZh": "每 5 人最多 2 門重火",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "sb",
+          "choices": [
+            {
+              "id": "sb",
+              "labelEn": "Storm Bolter & NFW",
+              "labelZh": "風暴爆彈槍＋靈能武器"
+            },
+            {
+              "id": "inc",
+              "labelEn": "Incinerator & CCW",
+              "labelZh": "淨化噴火器＋近戰武器",
+              "addsWeaponIds": [
+                "gk-pur-inc",
+                "gk-pur-ccw"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 2
+              },
+              "deductsWeaponIds": [
+                "gk-pur-sb",
+                "gk-pur-nfw"
+              ]
+            },
+            {
+              "id": "psyc",
+              "labelEn": "Psycannon & CCW",
+              "labelZh": "靈能加農砲＋近戰武器",
+              "addsWeaponIds": [
+                "gk-pur-psyc",
+                "gk-pur-ccw"
+              ],
+              "maxPerNModels": {
+                "per": 5,
+                "max": 2
+              },
+              "deductsWeaponIds": [
+                "gk-pur-sb",
+                "gk-pur-nfw"
+              ]
+            }
+          ],
+          "ruleSummaryZh": "每 5 名模型最多 2 名可替換"
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-pur-core",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deep Strike.",
+          "textZh": "具深度打擊；在亞空間災厄特遣隊中自帶 6\" 聖化之地光環！"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-pur-sanctity",
+          "nameEn": "Sanctity of Purpose",
+          "nameZh": "純淨信念",
+          "type": "datasheet",
+          "textEn": "Re-roll Wound rolls of 1, or re-roll all Wound rolls if the target is within range of an objective marker.",
+          "textZh": "所有攻擊重擲致傷 1；若目標位於據點範圍內改為全重擲致傷！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-razorback",
+      "nameEn": "Razorback",
+      "nameZh": "灰騎士剃刀背運輸車",
+      "role": "Dedicated Transport",
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "RAZORBACK"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "Hull"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 6,
+        "allowedKeywords": [
+          [
+            "GREY KNIGHTS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "TERMINATOR"
+        ],
+        "summaryZh": "容量 6 名灰騎士動力甲步兵（禁止搭載終結者／聖騎士）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "gk-rb-las",
+          "nameEn": "Twin Lascannon",
+          "nameZh": "雙聯雷射加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-rb-ac",
+          "nameEn": "Twin Assault Cannon",
+          "nameZh": "雙聯突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-rb-hb",
+          "nameEn": "Twin Heavy Bolter",
+          "nameZh": "雙聯重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-rb-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-rb-hkm",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-rb-tracks",
+          "nameEn": "Armoured Tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-rb-turret",
+          "nameEn": "Turret Weapon",
+          "nameZh": "砲塔武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "las",
+          "choices": [
+            {
+              "id": "las",
+              "labelEn": "Twin Lascannon (Default)",
+              "labelZh": "雙聯雷射加農砲（預設）"
+            },
+            {
+              "id": "ac",
+              "labelEn": "Twin Assault Cannon",
+              "labelZh": "雙聯突擊加農砲",
+              "replacesWeaponIds": [
+                "gk-rb-las"
+              ],
+              "addsWeaponIds": [
+                "gk-rb-ac"
+              ]
+            },
+            {
+              "id": "hb",
+              "labelEn": "Twin Heavy Bolter",
+              "labelZh": "雙聯重型爆彈槍",
+              "replacesWeaponIds": [
+                "gk-rb-las"
+              ],
+              "addsWeaponIds": [
+                "gk-rb-hb"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-rb-core",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "Deadly Demise D3.",
+          "textZh": "陣亡殉爆 D3。"
+        },
+        {
+          "id": "gk-rb-fs",
+          "nameEn": "Fire Support",
+          "nameZh": "火力支援",
+          "type": "datasheet",
+          "textEn": "After shooting, friendly units disembarking from this transport this turn re-roll Wound rolls against one hit enemy (TODO: 待勘誤核對 (11E)).",
+          "textZh": "射擊命中敵軍後，本回合下車的友軍攻打該敵軍可重擲致傷（TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "maxCopies": 6,
+      "transportCapacity": 6
+    },
+    {
+      "id": "gk-rhino",
+      "nameEn": "Rhino",
+      "nameZh": "灰騎士犀牛運輸車",
+      "role": "Dedicated Transport",
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "RHINO"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "Hull"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "GREY KNIGHTS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "TERMINATOR"
+        ],
+        "summaryZh": "容量 12 名灰騎士動力甲步兵（禁止搭載終結者／聖騎士）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "gk-rhino-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "gk-rhino-hkm",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-rhino-tracks",
+          "nameEn": "Armoured Tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-rhino-core",
+          "nameEn": "Deadly Demise D3, Firing Deck 2",
+          "nameZh": "致命殉爆 D3、射擊甲板 2",
+          "type": "core",
+          "textEn": "Deadly Demise D3, Firing Deck 2.",
+          "textZh": "具射擊甲板 2，車內 2 名乘客可透過車體射擊。"
+        },
+        {
+          "id": "gk-rhino-rep",
+          "nameEn": "Self Repair",
+          "nameZh": "自我修復",
+          "type": "datasheet",
+          "textEn": "Start of your Command phase: regain 1 lost wound (TODO: 待勘誤核對 (11E)).",
+          "textZh": "我方指揮階段開始回復 1 點血量（TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "maxCopies": 6,
+      "transportCapacity": 12
+    },
+    {
+      "id": "gk-land-raider",
+      "nameEn": "Land Raider",
+      "nameZh": "灰騎士蘭德襲擊者",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "LAND RAIDER"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "Hull"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 220,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "GREY KNIGHTS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者／聖騎士（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 12 名灰騎士步兵（終結者／聖騎士每模佔 2 格）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "gk-lr-las",
+          "nameEn": "Godhammer Lascannon",
+          "nameZh": "神鎚雷射加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "gk-lr-thb",
+          "nameEn": "Twin Heavy Bolter",
+          "nameZh": "雙聯重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-lr-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "gk-lr-hkm",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-lr-tracks",
+          "nameEn": "Armoured Tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-lr-core",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "Deadly Demise D6.",
+          "textZh": "陣亡殉爆 D6。"
+        },
+        {
+          "id": "gk-lr-ramp",
+          "nameEn": "Assault Ramp",
+          "nameZh": "突擊跳板",
+          "type": "datasheet",
+          "textEn": "Units disembarking after a Normal move are still eligible to declare a charge this turn.",
+          "textZh": "載具正常移動後下車的部隊依然能宣告衝鋒！"
+        }
+      ],
+      "maxCopies": 3,
+      "transportCapacity": 12
+    },
+    {
+      "id": "gk-land-raider-crusader",
+      "nameEn": "Land Raider Crusader",
+      "nameZh": "灰騎士十字軍型蘭德襲擊者",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "GRENADES",
+        "SMOKE",
+        "TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "LAND RAIDER CRUSADER"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "Hull"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 220,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 16,
+        "allowedKeywords": [
+          [
+            "GREY KNIGHTS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者／聖騎士（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 16 名灰騎士步兵（終結者／聖騎士每模佔 2 格）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "gk-lrc-hb",
+          "nameEn": "Hurricane Bolter",
+          "nameZh": "颶風爆彈陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "gk-lrc-tac",
+          "nameEn": "Twin Assault Cannon",
+          "nameZh": "雙聯突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-lrc-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "gk-lrc-hkm",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-lrc-tracks",
+          "nameEn": "Armoured Tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-lrc-core",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "Deadly Demise D6.",
+          "textZh": "陣亡殉爆 D6。"
+        },
+        {
+          "id": "gk-lrc-ramp",
+          "nameEn": "Assault Ramp",
+          "nameZh": "突擊跳板",
+          "type": "datasheet",
+          "textEn": "Units disembarking after a Normal move are still eligible to declare a charge this turn.",
+          "textZh": "載具正常移動後下車依然能宣告衝鋒，最大 16 格容量！"
+        }
+      ],
+      "maxCopies": 3,
+      "transportCapacity": 16
+    },
+    {
+      "id": "gk-land-raider-redeemer",
+      "nameEn": "Land Raider Redeemer",
+      "nameZh": "灰騎士救贖者型蘭德襲擊者",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "GRENADES",
+        "SMOKE",
+        "TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "LAND RAIDER REDEEMER"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "Hull"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 260,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 14,
+        "allowedKeywords": [
+          [
+            "GREY KNIGHTS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者／聖騎士（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 14 名灰騎士步兵（終結者／聖騎士每模佔 2 格）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "gk-lrr-flamestorm",
+          "nameEn": "Flamestorm Cannon",
+          "nameZh": "烈焰風暴加農砲",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "gk-lrr-tac",
+          "nameEn": "Twin Assault Cannon",
+          "nameZh": "雙聯突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-lrr-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "gk-lrr-hkm",
+          "nameEn": "Hunter-killer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-lrr-tracks",
+          "nameEn": "Armoured Tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-lrr-core",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "Deadly Demise D6.",
+          "textZh": "陣亡殉爆 D6。"
+        },
+        {
+          "id": "gk-lrr-ramp",
+          "nameEn": "Assault Ramp",
+          "nameZh": "突擊跳板",
+          "type": "datasheet",
+          "textEn": "Units disembarking after a Normal move are still eligible to declare a charge this turn.",
+          "textZh": "雙烈焰風暴砲警戒射擊威懾力驚人，且具突擊跳板！"
+        }
+      ],
+      "maxCopies": 3,
+      "transportCapacity": 14
+    },
+    {
+      "id": "gk-nemesis-dreadknight",
+      "nameEn": "Nemesis Dreadknight",
+      "nameZh": "復仇者無畏騎士 (NDK)",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "PSYKER",
+        "IMPERIUM",
+        "NEMESIS DREADKNIGHT"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 13,
+        "ld": "6+",
+        "oc": 4,
+        "baseSize": "120x92mm Oval"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 205,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-ndk-hpsyc",
+          "nameEn": "Heavy Psycannon",
+          "nameZh": "重型靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "IGNORES COVER",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-ndk-hinc",
+          "nameEn": "Heavy Incinerator",
+          "nameZh": "重型淨化噴火器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "gk-ndk-gpsil",
+          "nameEn": "Gatling Psilencer",
+          "nameZh": "加特林靈能寂滅砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-ndk-hammer",
+          "nameEn": "Nemesis Daemon Greathammer",
+          "nameZh": "復仇者獵魔巨鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-ndk-sword-st",
+          "nameEn": "Nemesis Greatsword (Strike)",
+          "nameZh": "復仇者巨劍（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "gk-ndk-sword-sw",
+          "nameEn": "Nemesis Greatsword (Sweep)",
+          "nameZh": "復仇者巨劍（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-ndk-melee",
+          "nameEn": "Melee Weapon",
+          "nameZh": "近戰主武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "hammer",
+          "choices": [
+            {
+              "id": "hammer",
+              "labelEn": "Nemesis Daemon Greathammer (Default)",
+              "labelZh": "復仇者獵魔巨鎚（預設）",
+              "addsWeaponIds": [
+                "gk-ndk-hammer"
+              ]
+            },
+            {
+              "id": "sword",
+              "labelEn": "Nemesis Greatsword",
+              "labelZh": "復仇者巨劍",
+              "replacesWeaponIds": [
+                "gk-ndk-hammer"
+              ],
+              "addsWeaponIds": [
+                "gk-ndk-sword-st",
+                "gk-ndk-sword-sw"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-gk-ndk-ranged",
+          "nameEn": "Ranged Loadout (MFM v1.6: +15 Heavy Psycannon)",
+          "nameZh": "雙臂重火（重型靈能砲 +15 分）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "hinc-gpsil",
+          "choices": [
+            {
+              "id": "hinc-gpsil",
+              "labelEn": "Heavy Incinerator + Gatling Psilencer (0 pts)",
+              "labelZh": "重型噴火器＋加特林寂滅砲（0 分）",
+              "addsWeaponIds": [
+                "gk-ndk-hinc",
+                "gk-ndk-gpsil"
+              ]
+            },
+            {
+              "id": "hpsyc-hinc",
+              "labelEn": "Heavy Psycannon + Heavy Incinerator (+15 pts)",
+              "labelZh": "重型靈能砲＋重型噴火器（+15 分）",
+              "pointsDelta": 15,
+              "replacesWeaponIds": [
+                "gk-ndk-gpsil"
+              ],
+              "addsWeaponIds": [
+                "gk-ndk-hpsyc",
+                "gk-ndk-hinc"
+              ]
+            },
+            {
+              "id": "hpsyc-gpsil",
+              "labelEn": "Heavy Psycannon + Gatling Psilencer (+15 pts)",
+              "labelZh": "重型靈能砲＋加特林寂滅砲（+15 分）",
+              "pointsDelta": 15,
+              "replacesWeaponIds": [
+                "gk-ndk-hinc"
+              ],
+              "addsWeaponIds": [
+                "gk-ndk-hpsyc",
+                "gk-ndk-gpsil"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-ndk-core",
+          "nameEn": "Deadly Demise D3, Deep Strike",
+          "nameZh": "致命殉爆 D3、深度打擊",
+          "type": "core",
+          "textEn": "Deadly Demise D3, Deep Strike.",
+          "textZh": "具深度打擊且可透過無限之門傳送。"
+        },
+        {
+          "id": "gk-ab-gate",
+          "nameEn": "Gate of Infinity",
+          "nameZh": "無限之門",
+          "type": "faction",
+          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
+          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+        },
+        {
+          "id": "gk-ndk-spirit",
+          "nameEn": "Indomitable Spirit",
+          "nameZh": "不屈精神",
+          "type": "datasheet",
+          "textEn": "Eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back.",
+          "textZh": "突進或撤退後依然能射擊與宣告衝鋒，機動威脅力極高！"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gk-stormhawk-interceptor",
+      "nameEn": "Stormhawk Interceptor",
+      "nameZh": "風暴鷹截擊機",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "AIRCRAFT",
+        "FLY",
+        "FRAME",
+        "IMPERIUM",
+        "STORMHAWK INTERCEPTOR"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "20+\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "120x92mm Oval"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 160
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-sh-las",
+          "nameEn": "Las-talon",
+          "nameZh": "雷射利爪砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
+        },
+        {
+          "id": "gk-sh-tac",
+          "nameEn": "Twin Assault Cannon",
+          "nameZh": "雙聯突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-sh-sky",
+          "nameEn": "Skyhammer Missile Launcher",
+          "nameZh": "天鎚防空飛彈",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "ANTI-FLY 2+"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-sh-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機身",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-sh-core",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "Deadly Demise D3 (11E Pack v1.0: Hover removed, Aircraft movement rules apply).",
+          "textZh": "11 版 Pack v1.0 已移除懸停能力，依飛行器規則運作。"
+        },
+        {
+          "id": "gk-sh-int",
+          "nameEn": "Interceptor",
+          "nameZh": "空中截擊",
+          "type": "datasheet",
+          "textEn": "+1 to Hit against FLY targets (TODO: 待勘誤核對 (11E)).",
+          "textZh": "攻擊具飛行 (FLY) 目標時命中 +1（TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "maxCopies": 3
+    },
+    {
+      "id": "gk-stormtalon-gunship",
+      "nameEn": "Stormtalon Gunship",
+      "nameZh": "風暴爪砲艇",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "AIRCRAFT",
+        "FLY",
+        "FRAME",
+        "IMPERIUM",
+        "STORMTALON GUNSHIP"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "20+\"",
+        "t": 8,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "120x92mm Oval"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 170
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gk-st-tac",
+          "nameEn": "Twin Assault Cannon",
+          "nameZh": "雙聯突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-st-las",
+          "nameEn": "Twin Lascannon",
+          "nameZh": "雙聯雷射加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-st-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機身",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "gk-st-core",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "Deadly Demise D3 (11E Pack v1.0: Hover removed).",
+          "textZh": "11 版 Pack v1.0 已移除懸停能力。"
+        },
+        {
+          "id": "gk-st-strafe",
+          "nameEn": "Strafing Run",
+          "nameZh": "低空掃射",
+          "type": "datasheet",
+          "textEn": "+1 to Hit against non-FLY targets (TODO: 待勘誤核對 (11E)).",
+          "textZh": "掃射地面非飛行目標時命中 +1（TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "maxCopies": 3
+    },
+    {
+      "id": "gk-stormraven-gunship",
+      "nameEn": "Stormraven Gunship",
+      "nameZh": "風暴鴉運輸砲艇",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "STORMRAVEN GUNSHIP"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 14,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "120x92mm Oval"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 280,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "GREY KNIGHTS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者／聖騎士（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 12 名灰騎士步兵（終結者／聖騎士每模佔 2 格；可額外掛載 1 具無畏機甲）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "gk-sr-las",
+          "nameEn": "Twin Lascannon",
+          "nameZh": "雙聯雷射加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-sr-mm",
+          "nameEn": "Twin Multi-melta",
+          "nameZh": "雙聯多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-sr-storm",
+          "nameEn": "Stormstrike Missile Launcher",
+          "nameZh": "風暴打擊飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "gk-sr-hb",
+          "nameEn": "Hurricane Bolter",
+          "nameZh": "颶風爆彈陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-sr-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機身",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-sr-hb",
+          "nameEn": "Side Sponsons (MFM v1.6: +10 pts/Hurricane Bolter)",
+          "nameZh": "側翼颶風爆彈（+10 分/具）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "none",
+          "choices": [
+            {
+              "id": "none",
+              "labelEn": "No Hurricane Bolters (0 pts)",
+              "labelZh": "不加掛颶風爆彈（0 分）"
+            },
+            {
+              "id": "hb-2",
+              "labelEn": "2x Hurricane Bolters (+20 pts)",
+              "labelZh": "加掛 2 具颶風爆彈（+20 分）",
+              "pointsDelta": 20,
+              "addsWeaponIds": [
+                "gk-sr-hb"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-sr-core",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "Deadly Demise D6 (11E Pack v1.0: M changed to 14\", AIRCRAFT keyword removed).",
+          "textZh": "11 版 Pack v1.0 更新：移動 14\" 且移除 AIRCRAFT 關鍵字，改為高機動飛行裝甲砲艇！"
+        },
+        {
+          "id": "gk-sr-armour",
+          "nameEn": "Armoured Resilience",
+          "nameZh": "裝甲韌性",
+          "type": "datasheet",
+          "textEn": "Subtract 1 from the Damage characteristic of attacks allocated to this model (TODO: 待勘誤核對 (11E)).",
+          "textZh": "承受攻擊傷害 -1（最低 1，TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "maxCopies": 3,
+      "transportCapacity": 12
+    },
+    {
+      "id": "gk-thunderhawk-gunship",
+      "nameEn": "Grey Knights Thunderhawk Gunship",
+      "nameZh": "灰騎士雷鷹砲艇",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "TITANIC",
+        "FLY",
+        "FRAME",
+        "TRANSPORT",
+        "IMPERIUM",
+        "THUNDERHAWK GUNSHIP"
+      ],
+      "factionKeywords": [
+        "GREY KNIGHTS"
+      ],
+      "stats": {
+        "m": "20\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 30,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "Hull"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 805,
+          "repetitionTax": [
+            0,
+            50
+          ]
+        }
+      ],
+      "transportRules": {
+        "capacity": 30,
+        "allowedKeywords": [
+          [
+            "GREY KNIGHTS",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者／聖騎士（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 30 名灰騎士步兵（終結者／聖騎士每模佔 2 格）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "gk-th-cannon",
+          "nameEn": "Thunderhawk Heavy Cannon",
+          "nameZh": "雷鷹重型主砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+6",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "gk-th-turbo",
+          "nameEn": "Turbo-laser Destructor",
+          "nameZh": "渦輪雷射毀滅砲",
+          "type": "ranged",
+          "range": "96\"",
+          "attacks": "D3+1",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -4,
+          "damage": "D6+6",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "gk-th-las",
+          "nameEn": "Lascannon",
+          "nameZh": "雷射加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "gk-th-thb",
+          "nameEn": "Twin Heavy Bolter",
+          "nameZh": "雙聯重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "gk-th-hell",
+          "nameEn": "Hellstrike Missile Battery",
+          "nameZh": "地獄打擊飛彈陣列",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ANTI-FLY 4+"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gk-th-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機身",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-gk-th-main",
+          "nameEn": "Dorsal Weapon",
+          "nameZh": "背部主砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "cannon",
+          "choices": [
+            {
+              "id": "cannon",
+              "labelEn": "Thunderhawk Heavy Cannon (Default)",
+              "labelZh": "雷鷹重型主砲（預設）"
+            },
+            {
+              "id": "turbo",
+              "labelEn": "Turbo-laser Destructor",
+              "labelZh": "渦輪雷射毀滅砲",
+              "replacesWeaponIds": [
+                "gk-th-cannon"
+              ],
+              "addsWeaponIds": [
+                "gk-th-turbo"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-gk-th-bomb",
+          "nameEn": "Bombs / Missiles",
+          "nameZh": "轟炸／飛彈掛載",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "bombs",
+          "choices": [
+            {
+              "id": "bombs",
+              "labelEn": "Thunderhawk Cluster Bombs (Default)",
+              "labelZh": "雷鷹集束炸彈（預設）"
+            },
+            {
+              "id": "hell",
+              "labelEn": "Hellstrike Missile Battery",
+              "labelZh": "地獄打擊飛彈陣列",
+              "addsWeaponIds": [
+                "gk-th-hell"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-th-core",
+          "nameEn": "Deadly Demise D6+2, Hover",
+          "nameZh": "致命殉爆 D6+2、懸停",
+          "type": "core",
+          "textEn": "Deadly Demise D6+2, Hover.",
+          "textZh": "陣亡殉爆 D6+2；具懸停模式。"
+        },
+        {
+          "id": "gk-th-aerial",
+          "nameEn": "Aerial Assault",
+          "nameZh": "空降突擊",
+          "type": "datasheet",
+          "textEn": "Units with Deep Strike disembarking after a Normal move are still eligible to declare a charge this turn.",
+          "textZh": "正常移動後下車的深打單位依然可於本回合宣告衝鋒！"
+        },
+        {
+          "id": "gk-th-bombs",
+          "nameEn": "Thunderhawk Cluster Bombs",
+          "nameZh": "雷鷹集束炸彈",
+          "type": "datasheet",
+          "textEn": "When ending a Normal move, roll 6D6 against one enemy moved over: each 3+ inflicts 1 mortal wound.",
+          "textZh": "正常移動飛越敵軍擲 6D6，每個 3+ 造成 1 點致命傷！"
+        }
+      ],
+      "maxCopies": 3,
+      "transportCapacity": 30
+    }
+  ]
+}

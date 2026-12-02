@@ -66,8 +66,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '灰騎士',
     nameEn: 'Grey Knights',
-    accentColor: '#94A3B8',
-    status: 'coming_soon',
+    accentColor: '#38BDF8',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M5 5h14v11l-7 4-7-4V5z' } },
       { tag: 'line', attrs: { x1: 12, y1: 3, x2: 12, y2: 19 } },
@@ -231,7 +231,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '死亡守望',
     nameEn: 'Deathwatch',
     accentColor: '#CBD5E1',
-    status: 'coming_soon',
+    status: 'ready',
     extends: 'space-marines',
     iconElements: [
       { tag: 'path', attrs: { d: 'M6 4h12v9c0 4-3 6.5-6 8-3-1.5-6-4-6-8V4z' } },

@@ -35,6 +35,12 @@ const SW_GREAT_WOLF_RIDERS: Record<CombatDoctrineId, string> = {
   tactical: '猛烈打擊：攻擊 9" 內目標獲得 [連擊 1]',
 };
 
+const DW_BLACK_SPEAR_RIDERS: Record<CombatDoctrineId, string> = {
+  devastator: '暴怒戰術 (Furor)：殺戮小隊全攻擊獲得 [持續命中 1]',
+  tactical: '巨錘戰術 (Malleus)：殺戮小隊全攻擊獲得 [致命命中]',
+  assault: '淨化戰術 (Purgatus)：殺戮小隊攻擊 9" 內目標獲得 [精準]',
+};
+
 const BT_TEMPLAR_VOWS = [
   {
     id: 'accept',
@@ -75,6 +81,7 @@ export const CombatDoctrinesWidget: React.FC = () => {
   if (!battle || !isSpaceMarinesFamily(battle.factionId)) return null;
 
   const hasGreatWolf = battle.selectedDetachmentIds.includes('sw-saga-of-the-great-wolf');
+  const hasBlackSpear = battle.selectedDetachmentIds.includes('dw-black-spear-task-force');
   const hasVowSworn = battle.selectedDetachmentIds.includes('bt-vow-sworn-crusaders');
   const activeVow = BT_TEMPLAR_VOWS.find((v) => v.id === selectedVowId) ?? BT_TEMPLAR_VOWS[0];
 
@@ -308,6 +315,13 @@ export const CombatDoctrinesWidget: React.FC = () => {
           {battle.factionId === 'black-templars' && !hasVowSworn && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-200/15 border border-slate-300/45 text-slate-200 font-black">
               黑色聖殿：11 版統一採用戰術準則 · 嚴禁任何 PSYKER 智庫
+            </span>
+          )}
+          {battle.factionId === 'deathwatch' && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-red-500/15 border border-red-400/45 text-red-300 font-black">
+              {hasBlackSpear && activeMeta
+                ? `黑矛任務戰術聯動：${DW_BLACK_SPEAR_RIDERS[activeMeta.id]}`
+                : '死亡守望・黑矛任務戰術：毀滅 [持續命中 1]／戰術 [致命命中]／突擊 9" 內 [精準]'}
             </span>
           )}
           {strategistActive && (

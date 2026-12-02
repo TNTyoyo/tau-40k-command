@@ -3,6 +3,8 @@ import { BLACK_TEMPLARS_FACTION_CONFIG } from '../factions/black-templars/config
 import { BLOOD_ANGELS_FACTION_CONFIG } from '../factions/blood-angels/config.ts';
 import { CUSTODES_FACTION_CONFIG } from '../factions/custodes/config.ts';
 import { DARK_ANGELS_FACTION_CONFIG } from '../factions/dark-angels/config.ts';
+import { DEATHWATCH_FACTION_CONFIG } from '../factions/deathwatch/config.ts';
+import { GREY_KNIGHTS_FACTION_CONFIG } from '../factions/grey-knights/config.ts';
 import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
 import { SPACE_MARINES_FACTION_CONFIG } from '../factions/space-marines/config.ts';
 import { SPACE_WOLVES_FACTION_CONFIG } from '../factions/space-wolves/config.ts';
@@ -125,6 +127,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'dark-angels': DARK_ANGELS_FACTION_CONFIG,
   'space-wolves': SPACE_WOLVES_FACTION_CONFIG,
   'black-templars': BLACK_TEMPLARS_FACTION_CONFIG,
+  deathwatch: DEATHWATCH_FACTION_CONFIG,
+  'grey-knights': GREY_KNIGHTS_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -136,6 +140,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'dark-angels': DARK_ANGELS_FACTION_CONFIG.baseline,
   'space-wolves': SPACE_WOLVES_FACTION_CONFIG.baseline,
   'black-templars': BLACK_TEMPLARS_FACTION_CONFIG.baseline,
+  deathwatch: DEATHWATCH_FACTION_CONFIG.baseline,
+  'grey-knights': GREY_KNIGHTS_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -147,6 +153,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'dark-angels': DARK_ANGELS_FACTION_CONFIG.plugin,
   'space-wolves': SPACE_WOLVES_FACTION_CONFIG.plugin,
   'black-templars': BLACK_TEMPLARS_FACTION_CONFIG.plugin,
+  deathwatch: DEATHWATCH_FACTION_CONFIG.plugin,
+  'grey-knights': GREY_KNIGHTS_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};

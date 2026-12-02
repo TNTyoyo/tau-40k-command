@@ -1997,5 +1997,131 @@
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Black Templars Faction Pack (GW MFM v1.6)",
     "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "dw-mission-tactics",
+    "terms": [
+      "任務戰術",
+      "Mission Tactics",
+      "Black Spear Task Force",
+      "黑矛特遣隊",
+      "DEATHWATCH",
+      "死亡守望",
+      "WATCH MASTER",
+      "WATCH CAPTAIN ARTEMIS"
+    ],
+    "category": "faction",
+    "factionId": "deathwatch",
+    "plainZh": "11 版死亡守望「黑矛特遣隊 (3 DP)」與戰術準則直接聯動：毀滅準則給殺戮小隊 [持續命中 1]、戰術準則給 [致命命中]、突擊準則給 9\" 內 [精準]！並搭配地獄火／克拉肯／龍息三種特種彈藥與點對點傳送計謀。",
+    "coreRule": "黑矛特遣隊 (Black Spear Task Force, 3 DP) 讓所有 KILL TEAM 單位依當回合啟動的戰術準則獲得 Furor／Malleus／Purgatus 額外詞條；守望大師與連長阿爾忒彌斯為核心領袖。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Deathwatch (GW MFM v1.6 · App v2.8.1)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "dw-kill-team",
+    "terms": [
+      "殺戮小隊",
+      "Kill Team",
+      "KILL TEAM",
+      "DEATHWATCH VETERANS",
+      "DECIMUS KILL TEAM",
+      "DEATHWATCH TERMINATOR SQUAD",
+      "FORTIS KILL TEAM",
+      "INDOMITOR KILL TEAM",
+      "SPECTRUS KILL TEAM",
+      "TALONSTRIKE KILL TEAM",
+      "CORVUS BLACKSTAR"
+    ],
+    "category": "faction",
+    "factionId": "deathwatch",
+    "plainZh": "死亡守望核心混編精英單位（老兵、德西姆斯、死亡守望終結者、堅盾、不屈、幽影、利爪）：受擊時取多數模型韌性（平手取高），並可享受黑矛任務戰術與三種特種彈藥！渡鴉黑星戰機專載 12 名死亡守望步兵（重甲／終結者／跳躍背包佔 2 格）。",
+    "coreRule": "具 KILL TEAM 關鍵字之死亡守望單位皆遵循 11 版混編韌性與運輸載具制限；德西姆斯與不屈殺戮小隊具 GRAVIS 關鍵字，須搭大型運輸車或渡鴉黑星。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Deathwatch (GW MFM v1.6 · App v2.8.1)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "gk-gate-of-infinity",
+    "terms": [
+      "無限之門",
+      "Gate of Infinity",
+      "GATE OF INFINITY",
+      "GREY KNIGHTS",
+      "灰騎士"
+    ],
+    "category": "faction",
+    "factionId": "grey-knights",
+    "plainZh": "灰騎士 11 版核心軍團規則：對手近戰階段結束時，可依對戰規模將最多 2 隊（1,000 分）／3 隊（2,000 分）／4 隊（3,000 分）未接戰單位直接收回戰略預備隊，下個我方移動階段即可空降奇襲（含第 1 回合！）！",
+    "coreRule": "Gate of Infinity 於對手近戰階段結束觸發（突襲 2 隊／打擊部隊 3 隊／猛攻 4 隊；裝備禁忌途徑法典 +1 隊），收起單位下個我方移動階段增援步驟可直接進場。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Grey Knights Faction Pack v1.0 (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "gk-hallowed-ground",
+    "terms": [
+      "聖化之地",
+      "Hallowed Ground",
+      "HALLOWED GROUND",
+      "Warpbane Task Force",
+      "亞空間災厄特遣隊",
+      "PURIFIER SQUAD",
+      "CASTELLAN CROWE"
+    ],
+    "category": "faction",
+    "factionId": "grey-knights",
+    "plainZh": "灰騎士王牌分遣隊「亞空間災厄特遣隊 (3 DP)」核心規則：我方部署區、淨化者小隊 6\" 內、或掌控半數據點的無人區／對手部署區均為聖化之地！處於聖化之地內或身為淨化者小隊，攻擊可「全重擲命中」（其餘重擲命中 1）！",
+    "coreRule": "Warpbane Task Force (3 DP) 透過 Purifier Squad 與據點控制擴張聖化之地；堡主克羅威僅限附掛淨化者小隊，讓全隊淨化烈焰攻擊次數 +1。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Grey Knights Faction Pack v1.0 (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "gk-brotherhood-units",
+    "terms": [
+      "灰騎士兄弟會單位",
+      "GRAND MASTER VOLDUS",
+      "BROTHER-CAPTAIN",
+      "BROTHERHOOD CHAMPION",
+      "BROTHERHOOD CHAPLAIN",
+      "BROTHERHOOD LIBRARIAN",
+      "BROTHERHOOD TECHMARINE",
+      "GRAND MASTER",
+      "BROTHERHOOD TERMINATOR SQUAD",
+      "STRIKE SQUAD",
+      "INTERCEPTOR SQUAD",
+      "PALADIN SQUAD",
+      "PURGATION SQUAD"
+    ],
+    "category": "faction",
+    "factionId": "grey-knights",
+    "plainZh": "11 版灰騎士全軍身著 2+ 真銀護甲且人人為靈能者：動力甲小隊（突擊／攔截／淨化／清剿）升級為 T5 / 2+，終結者與聖騎士為 T6 / 2+ / 4++！突擊小隊具斥候 6\" 與鎖點，聖騎士衝鋒武器傷害變 D3。",
+    "coreRule": "灰騎士角色嚴格依裝甲附掛：克羅威僅限淨化者；終結者角色（沃爾杜斯／大導師／連長／牧師／智庫）僅限兄弟會終結者或聖騎士；冠軍限突擊／清剿；技術軍士限突擊／淨化／清剿。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Grey Knights Faction Pack v1.0 (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
+  },
+  {
+    "id": "gk-dreadknight-vehicles",
+    "terms": [
+      "復仇者無畏騎士與載具",
+      "GRAND MASTER IN NEMESIS DREADKNIGHT",
+      "NEMESIS DREADKNIGHT",
+      "VENERABLE DREADNOUGHT",
+      "RAZORBACK",
+      "STORMHAWK INTERCEPTOR",
+      "STORMTALON GUNSHIP",
+      "STORMRAVEN GUNSHIP",
+      "THUNDERHAWK GUNSHIP",
+      "FRAME"
+    ],
+    "category": "faction",
+    "factionId": "grey-knights",
+    "plainZh": "復仇者無畏騎士（GMNDK／NDK）與榮耀無畏機甲皆具深度打擊與無限之門！剃刀背／犀牛限載動力甲（禁終結者）；蘭德襲擊者／風暴鴉／雷鷹可載終結者（每模佔 2 格）。11 版 Pack v1.0 新增載具 FRAME 關鍵字並將風暴鴉改為 M14\" 非飛行器。",
+    "coreRule": "GMNDK 近戰打巨獸／載具命中致傷傷害全重擲且每輪 -1 CP；NDK 突進撤退皆可射擊衝鋒；榮耀無畏射擊後標記全軍命中 +1。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Grey Knights Faction Pack v1.0 (GW MFM v1.6)",
+    "updatedAt": "2026-12-02"
   }
 ]

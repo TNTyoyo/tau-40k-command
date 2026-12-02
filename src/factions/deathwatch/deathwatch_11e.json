@@ -1,0 +1,2465 @@
+{
+  "id": "deathwatch",
+  "ruleset_version": "11e",
+  "extends": "space-marines",
+  "nameEn": "Deathwatch",
+  "nameZh": "死亡守望",
+  "armyRuleNameEn": "Combat Doctrines & Mission Tactics",
+  "armyRuleNameZh": "戰術準則與黑矛任務戰術",
+  "armyRuleTextEn": "Inherits Space Marines 11E Combat Doctrines & Transhuman Strategist. Excludes other Chapters' units as well as Scout Squad, Terminator Squad, and Terminator Assault Squad (replaced by Deathwatch Terminator Squad). Note: Deathwatch Support (1 DP) in MFM v1.6 is reserved for other Space Marine Chapters allying up to 500 pts of Deathwatch.",
+  "armyRuleTextZh": "繼承 11 版星際戰士「戰術準則」與「超人戰略家 (+1 CP)」。依 11 版官方 MFM v1.6 規則：禁止混編他團單位，並以死亡守望終結者與各型殺戮小隊取代通用斥候／終結者小隊；另註：MFM 中的「Deathwatch Support (1 DP)」係供其他星際戰士戰團外掛最多 500 分死亡守望使用，本陣不選用。",
+  "armyRules": [
+    {
+      "id": "dw-kill-teams-rule",
+      "titleEn": "Kill Teams & Mixed Armour",
+      "titleZh": "殺戮小隊與混編裝甲規則",
+      "summaryZh": "德西姆斯／堅盾／不屈／幽影／利爪等殺戮小隊具 KILL TEAM 關鍵字，可完整觸發黑矛特遣隊「任務戰術」與三種特種彈藥計謀；混編小隊受擊時取多數模型韌性（平手取高）。",
+      "bulletsZh": [
+        "【黑矛任務戰術聯動】毀滅準則 → [持續命中 1]；戰術準則 → [致命命中]；突擊準則 → 9\" 內 [精準]。",
+        "【混編登車防呆】德西姆斯 (Decimus) 與不屈 (Indomitor) 具 GRAVIS 關鍵字，不可搭衝擊者／犀牛／空降艙；渡鴉黑星戰機專載 12 名死亡守望步兵（重甲／終結者／跳躍背包佔 2 格）。",
+        "【外掛備註】11 版 MFM 的 Deathwatch Support (1 DP) 僅供其他星際戰士戰團外掛最多 500 分死亡守望使用。"
+      ]
+    }
+  ],
+  "detachments": [
+    {
+      "id": "dw-black-spear-task-force",
+      "nameEn": "Black Spear Task Force",
+      "nameZh": "黑矛特遣隊（新手推薦・任務戰術聯動）",
+      "dpCost": 3,
+      "forceDispositions": [
+        "Priority Assets",
+        "Purge the Foe"
+      ],
+      "ruleName": "Mission Tactics",
+      "ruleNameZh": "任務戰術（三準則聯動）",
+      "ruleText": "Friendly KILL TEAM units gain Mission Tactics linked to your active Combat Doctrine: Furor Tactics (Devastator Doctrine active): attacks have [SUSTAINED HITS 1]. Malleus Tactics (Tactical Doctrine active): attacks have [LETHAL HITS]. Purgatus Tactics (Assault Doctrine active): attacks targeting enemy units within 9\" have [PRECISION].",
+      "ruleTextZh": "友軍「殺戮小隊 (KILL TEAM)」單位與 11 版戰術準則聯動：① 毀滅準則啟動（暴怒戰術 Furor）：全攻擊獲得 [持續命中 1]；② 戰術準則啟動（巨錘戰術 Malleus）：全攻擊獲得 [致命命中]；③ 突擊準則啟動（淨化戰術 Purgatus）：攻擊 9\" 內敵軍獲得 [精準]。",
+      "enhancements": [
+        {
+          "id": "enh-dw-beacon-angelis",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Beacon Angelis",
+          "nameZh": "天使信標",
+          "points": 25,
+          "restrictionEn": "ADEPTUS ASTARTES model only.",
+          "restrictionZh": "ADEPTUS ASTARTES model only.",
+          "textEn": "If the bearer's unit is a Kill Team unit, it gains Deep Strike. In addition, when you target this unit with the Rapid Ingress Stratagem, reduce the CP cost of that use by 1CP.",
+          "textZh": "若裝備者所屬單位為「殺戮小隊 (KILL TEAM)」，全隊獲得 [深度打擊 (Deep Strike)]；此外對該單位使用「快速增援 (Rapid Ingress)」計謀時費用 -1 CP。",
+          "grantsUnitDeepStrike": true
+        },
+        {
+          "id": "enh-dw-osseus-key",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Osseus Key (Aura)",
+          "nameZh": "白骨之鑰（靈氣）",
+          "points": 20,
+          "restrictionEn": "WATCH MASTER or TECHMARINE model only.",
+          "restrictionZh": "WATCH MASTER or TECHMARINE model only.",
+          "textEn": "While an enemy VEHICLE unit is within 6\" of this model, subtract 1 from the Attacks characteristic of weapons equipped by models in that enemy unit.",
+          "textZh": "僅限守望大師或技術軍士裝備。靈氣效果：距此模型 6\" 內的敵方「載具 (VEHICLE)」單位，其武器攻擊次數 (A) -1。"
+        },
+        {
+          "id": "enh-dw-thief-of-secrets",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "The Thief of Secrets",
+          "nameZh": "竊秘者之刃",
+          "points": 10,
+          "restrictionEn": "WATCH MASTER or CAPTAIN model only.",
+          "restrictionZh": "WATCH MASTER or CAPTAIN model only.",
+          "textEn": "This model is equipped with The Thief of Secrets melee weapon (Melee, A6, WS2+, S6, AP-3, D2).",
+          "textZh": "僅限守望大師或連長裝備。裝備者額外獲得強大專屬近戰聖物「竊秘者之刃」（A6 / WS2+ / S6 / AP-3 / D2）。"
+        },
+        {
+          "id": "enh-dw-tome-of-ectoclades",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "The Tome of Ectoclades",
+          "nameZh": "艾克托克萊德典籍",
+          "points": 15,
+          "restrictionEn": "WATCH MASTER or CAPTAIN model only.",
+          "restrictionZh": "WATCH MASTER or CAPTAIN model only.",
+          "textEn": "Once per battle (per army), in your Command phase, you can use this ability. If you do, the Assault Doctrine, Devastator Doctrine and Tactical Doctrine are all active for this unit until the start of your next Command phase.",
+          "textZh": "僅限守望大師或連長裝備。全軍每場限 1 次，於我方指揮階段啟動：直到下個我方指揮階段開始前，該單位同時生效「突擊＋毀滅＋戰術」全部三項準則（同時觸發三種任務戰術）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "strat-dw-armour-of-contempt",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Armour of Contempt",
+          "nameZh": "輕蔑護甲",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.",
+          "whenZh": "對手射擊階段或近戰階段，敵軍指定友軍星際戰士為目標時。",
+          "targetEn": "That ADEPTUS ASTARTES unit.",
+          "targetZh": "該被指定的友軍星際戰士單位。",
+          "effectEn": "Attacks targeting your unit worsen their AP by 1 until that enemy unit finishes attacking.",
+          "effectZh": "直到該敵方單位攻擊結算結束，針對本單位的攻擊穿甲 AP 惡化 1（防禦更硬）。"
+        },
+        {
+          "id": "strat-dw-adaptive-tactics",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Adaptive Tactics",
+          "nameZh": "應變戰術",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One friendly ADEPTUS ASTARTES unit.",
+          "targetZh": "1 個友軍星際戰士單位。",
+          "effectEn": "Select one Combat Doctrine. That Combat Doctrine is active for your unit until the start of your next Command phase.",
+          "effectZh": "自由指定 1 項戰術準則（突擊／毀滅／戰術），該準則立即對此單位生效至下個我方指揮階段開始（可同步觸發對應任務戰術）。"
+        },
+        {
+          "id": "strat-dw-hellfire-rounds",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Hellfire Rounds",
+          "nameZh": "地獄火彈藥",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "軍備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, when a KILL TEAM unit is selected to shoot.",
+          "whenZh": "我方射擊階段，選擇 1 支殺戮小隊準備射擊時。",
+          "targetEn": "That KILL TEAM unit.",
+          "targetZh": "該殺戮小隊。",
+          "effectEn": "Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) gain [ANTI-INFANTRY 4+] / [ANTI-MONSTER 4+] (40k.app 11E: [ANTI-non-VEHICLE 4+]).",
+          "effectZh": "本階段該殺戮小隊遠程攻擊（不含 [毀滅創傷] 武器）獲得對所有非載具目標 4+ 暴擊致傷（[ANTI-non-VEHICLE 4+]）！"
+        },
+        {
+          "id": "strat-dw-kraken-rounds",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Kraken Rounds",
+          "nameZh": "克拉肯穿甲彈",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "軍備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, when a KILL TEAM unit is selected to shoot.",
+          "whenZh": "我方射擊階段，選擇 1 支殺戮小隊準備射擊時。",
+          "targetEn": "That KILL TEAM unit.",
+          "targetZh": "該殺戮小隊。",
+          "effectEn": "Your unit's ranged attacks gain +6\" Range and +1 Strength.",
+          "effectZh": "本階段該殺戮小隊遠程武器射程 +6\" 且力量 S +1。"
+        },
+        {
+          "id": "strat-dw-dragonfire-rounds",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Dragonfire Rounds",
+          "nameZh": "龍息彈藥",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "軍備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, when a KILL TEAM unit is selected to shoot.",
+          "whenZh": "我方射擊階段，選擇 1 支殺戮小隊準備射擊時。",
+          "targetEn": "That KILL TEAM unit.",
+          "targetZh": "該殺戮小隊。",
+          "effectEn": "Your unit's ranged attacks re-roll Wound rolls of 1 and gain [IGNORES COVER].",
+          "effectZh": "本階段該殺戮小隊遠程攻擊可重擲致傷 1 並獲得 [無視掩體 (IGNORES COVER)]。"
+        },
+        {
+          "id": "strat-dw-site-to-site-teleportation",
+          "detachmentId": "dw-black-spear-task-force",
+          "nameEn": "Site-To-Site Teleportation",
+          "nameZh": "點對點傳送",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of your opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One friendly unengaged ADEPTUS ASTARTES INFANTRY unit.",
+          "targetZh": "1 個未處於接戰範圍內的友軍星際戰士步兵單位。",
+          "effectEn": "Place your unit into Strategic Reserves. If your unit has the KILL TEAM keyword, it gains [DEEP STRIKE] until the end of your next Movement phase.",
+          "effectZh": "將該單位收回戰略預備隊；若該單位具「殺戮小隊 (KILL TEAM)」關鍵字，直到下個我方移動階段結束前獲得 [深度打擊] 隨時空降奇襲！"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "dw-watch-captain-artemis",
+      "nameEn": "Watch Captain Artemis",
+      "nameZh": "守望連長・阿爾忒彌斯",
+      "role": "Epic Hero",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "CAPTAIN",
+        "KILL TEAM",
+        "WATCH CAPTAIN ARTEMIS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "leaderTargets": [
+        "dw-deathwatch-veterans",
+        "dw-decimus-kill-team",
+        "dw-fortis-kill-team"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-artemis-hellfire",
+          "nameEn": "Hellfire Extremis",
+          "nameZh": "極致地獄火噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-artemis-pw",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "大師精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dw-artemis-core",
+          "nameEn": "Feel No Pain 6+, Leader",
+          "nameZh": "無懼傷痛 6+、領袖",
+          "type": "core",
+          "textEn": "Feel No Pain 6+, Leader.",
+          "textZh": "具 6+ 無懼傷痛，可附掛於老兵／德西姆斯／堅盾殺戮小隊。"
+        },
+        {
+          "id": "dw-artemis-faction",
+          "nameEn": "Combat Doctrines, Transhuman Strategist",
+          "nameZh": "戰術準則、超人戰略家",
+          "type": "faction",
+          "textEn": "Combat Doctrines, Transhuman Strategist.",
+          "textZh": "繼承星際戰士 11 版戰術準則與超人戰略家。"
+        },
+        {
+          "id": "dw-artemis-instinct",
+          "nameEn": "Tactical Instinct",
+          "nameZh": "戰術直覺",
+          "type": "datasheet",
+          "textEn": "While leading a unit, attacks made by models in this unit have [SUSTAINED HITS 1].",
+          "textZh": "附掛領軍時，全隊攻擊獲得 [持續命中 1]。"
+        },
+        {
+          "id": "dw-artemis-unstoppable",
+          "nameEn": "Unstoppable Champion",
+          "nameZh": "不屈冠軍",
+          "type": "datasheet",
+          "textEn": "Once per battle (per army), at the end of a phase in which this model is destroyed, on a 2+ set it back up unengaged with 3 wounds remaining.",
+          "textZh": "全軍每場限 1 次：陣亡該階段結束時擲 D6，2+ 即在原位附近以剩餘 3 血量復活重返戰場！"
+        }
+      ],
+      "maxCopies": 1
+    },
+    {
+      "id": "dw-watch-master",
+      "nameEn": "Watch Master",
+      "nameZh": "守望大師",
+      "role": "Character",
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "CAPTAIN",
+        "KILL TEAM",
+        "WATCH MASTER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "leaderTargets": [
+        "dw-deathwatch-veterans",
+        "dw-decimus-kill-team",
+        "dw-fortis-kill-team"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-wm-spear-r",
+          "nameEn": "Vigil Spear",
+          "nameZh": "守夜長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-wm-spear-m",
+          "nameEn": "Vigil Spear",
+          "nameZh": "守夜長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LANCE"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dw-wm-core",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Leader.",
+          "textZh": "可附掛於老兵／德西姆斯／堅盾殺戮小隊。"
+        },
+        {
+          "id": "dw-wm-faction",
+          "nameEn": "Combat Doctrines, Transhuman Strategist",
+          "nameZh": "戰術準則、超人戰略家",
+          "type": "faction",
+          "textEn": "Combat Doctrines, Transhuman Strategist.",
+          "textZh": "繼承星際戰士 11 版戰術準則與超人戰略家。"
+        },
+        {
+          "id": "dw-wm-strategic",
+          "nameEn": "Strategic Knowledge",
+          "nameZh": "戰略博識",
+          "type": "datasheet",
+          "textEn": "This unit's ranged attacks have [ASSAULT], and this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back.",
+          "textZh": "附掛全隊遠程獲 [突擊]，且突進或撤退後依然能射擊並宣告衝鋒！"
+        },
+        {
+          "id": "dw-wm-quarry",
+          "nameEn": "Purgatus Quarry",
+          "nameZh": "獵殺目標",
+          "type": "datasheet",
+          "textEn": "At the start of Battle Round 1, select an enemy unit as hunted (re-roll Wound rolls of 1 against it; pick a new target when destroyed). Attacks against CHARACTER units re-roll Hit 1 and Wound 1.",
+          "textZh": "開局指定 1 支獵物單位（對其重擲致傷 1，殲滅後可續選下一目標）；守望大師本人攻擊敵方角色可重擲命中 1 與致傷 1。"
+        }
+      ],
+      "maxCopies": 3
+    },
+    {
+      "id": "dw-deathwatch-veterans",
+      "nameEn": "Deathwatch Veterans",
+      "nameZh": "死亡守望老兵小隊",
+      "role": "Battleline",
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "IMPERIUM",
+        "KILL TEAM",
+        "DEATHWATCH VETERANS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 115
+        },
+        {
+          "models": 10,
+          "basePoints": 220
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-vet-boltgun",
+          "nameEn": "Boltgun",
+          "nameZh": "爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "dw-vet-frag",
+          "nameEn": "Frag Cannon",
+          "nameZh": "破片加農砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "HEAVY",
+            "LETHAL HITS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "dw-vet-ihb-b",
+          "nameEn": "Infernus Heavy Bolter (Bolter)",
+          "nameZh": "煉獄重爆彈（爆彈）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "HEAVY",
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "dw-vet-ihb-f",
+          "nameEn": "Infernus Heavy Bolter (Flamer)",
+          "nameZh": "煉獄重爆彈（噴火）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "dw-vet-shotgun",
+          "nameEn": "Deathwatch Shotgun",
+          "nameZh": "死亡守望霰彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "dw-vet-combi",
+          "nameEn": "Combi-weapon",
+          "nameZh": "複合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-vet-pw",
+          "nameEn": "Power Weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "dw-vet-hth",
+          "nameEn": "Heavy Thunder Hammer",
+          "nameZh": "重型雷鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "dw-vet-xeno",
+          "nameEn": "Xenophase Blade",
+          "nameZh": "異形相位刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "dw-vet-ccw",
+          "nameEn": "Knives and Fists",
+          "nameZh": "戰術匕首與鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-dw-vet-sgt-melee",
+          "nameEn": "Watch Sergeant Melee Upgrade",
+          "nameZh": "守望軍士近戰武器升級",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "pw",
+          "choices": [
+            {
+              "id": "pw",
+              "labelEn": "Power Weapon (Default)",
+              "labelZh": "動力武器（預設）"
+            },
+            {
+              "id": "xeno",
+              "labelEn": "Xenophase Blade",
+              "labelZh": "異形相位刃（毀滅創傷）",
+              "replacesWeaponIds": [
+                "dw-vet-pw"
+              ],
+              "addsWeaponIds": [
+                "dw-vet-xeno"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-dw-vet-heavy",
+          "nameEn": "Heavy / Hammer Loadout (per 5 models)",
+          "nameZh": "重火與重雷鎚編組（每 5 人）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "std",
+          "choices": [
+            {
+              "id": "std",
+              "labelEn": "Standard Boltgun & Power Weapon",
+              "labelZh": "標準爆彈槍＋動力武器"
+            },
+            {
+              "id": "frag-hth",
+              "labelEn": "Frag Cannon + Heavy Thunder Hammers",
+              "labelZh": "換裝破片加農砲＋重型雷鎚",
+              "replacesWeaponIds": [
+                "dw-vet-boltgun"
+              ],
+              "addsWeaponIds": [
+                "dw-vet-frag",
+                "dw-vet-hth"
+              ]
+            },
+            {
+              "id": "ihb-hth",
+              "labelEn": "Infernus Heavy Bolter + Heavy Thunder Hammers",
+              "labelZh": "換裝煉獄重爆彈＋重型雷鎚",
+              "replacesWeaponIds": [
+                "dw-vet-boltgun"
+              ],
+              "addsWeaponIds": [
+                "dw-vet-ihb-b",
+                "dw-vet-ihb-f",
+                "dw-vet-hth"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dw-vet-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-vet-alien",
+          "nameEn": "Death to the Alien",
+          "nameZh": "異形必死",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit rolls of 1, or re-roll all Hit rolls against targets without IMPERIUM or CHAOS keywords.",
+          "textZh": "所有攻擊可重擲命中 1；若目標不含帝國 (IMPERIUM) 或混沌 (CHAOS) 關鍵字（異星目標），改為全重擲命中！"
+        }
+      ],
+      "maxCopies": 6
+    },
+    {
+      "id": "dw-decimus-kill-team",
+      "nameEn": "Decimus Kill Team",
+      "nameZh": "德西姆斯殺戮小隊",
+      "role": "Battleline",
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "GRAVIS",
+        "KILL TEAM",
+        "DECIMUS KILL TEAM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm/40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 110
+        },
+        {
+          "models": 10,
+          "basePoints": 210
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-dec-marksman",
+          "nameEn": "Deathwatch Marksman Bolt Carbine",
+          "nameZh": "死亡守望神射爆彈卡賓槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "HEAVY",
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dw-dec-stalker",
+          "nameEn": "Stalker Bolt Rifle",
+          "nameZh": "潛行者爆彈步槍",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "HEAVY",
+            "LETHAL HITS",
+            "PRECISION"
+          ]
+        },
+        {
+          "id": "dw-dec-ihb-b",
+          "nameEn": "Infernus Heavy Bolter (Bolter)",
+          "nameZh": "煉獄重爆彈（爆彈）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "HEAVY",
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-dec-ihb-f",
+          "nameEn": "Infernus Heavy Bolter (Infernus)",
+          "nameZh": "煉獄重爆彈（噴火）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-dec-frag",
+          "nameEn": "Frag Cannon",
+          "nameZh": "破片加農砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "HEAVY",
+            "LETHAL HITS",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-dec-plasma-s",
+          "nameEn": "Plasma Incinerator (Standard)",
+          "nameZh": "電漿焚化槍（標準）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-dec-plasma-o",
+          "nameEn": "Plasma Incinerator (Supercharge)",
+          "nameZh": "電漿焚化槍（過載）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "HAZARDOUS",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-dec-xeno",
+          "nameEn": "Xenophase Blade",
+          "nameZh": "異形相位刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-dec-hth",
+          "nameEn": "Heavy Thunder Hammer",
+          "nameZh": "重型雷鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-dec-pw",
+          "nameEn": "Power Weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-dec-knives",
+          "nameEn": "Knives and Fists",
+          "nameZh": "戰術匕首與鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-dw-dec-gravis",
+          "nameEn": "Gravis Veteran Heavy Weapon",
+          "nameZh": "重甲老兵重火力配置",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ihb",
+          "choices": [
+            {
+              "id": "ihb",
+              "labelEn": "Infernus Heavy Bolter (Default)",
+              "labelZh": "煉獄重爆彈（預設）"
+            },
+            {
+              "id": "frag",
+              "labelEn": "Frag Cannon",
+              "labelZh": "換裝破片加農砲",
+              "replacesWeaponIds": [
+                "dw-dec-ihb-b",
+                "dw-dec-ihb-f"
+              ],
+              "addsWeaponIds": [
+                "dw-dec-frag"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-dw-dec-plasma",
+          "nameEn": "Stalker Rifle -> Plasma Incinerator",
+          "nameZh": "潛行者步槍換裝電漿焚化槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "stalker",
+          "choices": [
+            {
+              "id": "stalker",
+              "labelEn": "Stalker Bolt Rifle (Default)",
+              "labelZh": "潛行者爆彈步槍（預設）"
+            },
+            {
+              "id": "plasma",
+              "labelEn": "Plasma Incinerator",
+              "labelZh": "換裝電漿焚化槍",
+              "replacesWeaponIds": [
+                "dw-dec-stalker"
+              ],
+              "addsWeaponIds": [
+                "dw-dec-plasma-s",
+                "dw-dec-plasma-o"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dw-dec-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-dec-alien",
+          "nameEn": "Death to the Alien",
+          "nameZh": "異形必死",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit rolls of 1, or re-roll all Hit rolls against targets without IMPERIUM or CHAOS keywords.",
+          "textZh": "所有攻擊重擲命中 1；對非帝國／混沌（異星）目標改為全重擲命中。"
+        },
+        {
+          "id": "dw-dec-mixed",
+          "nameEn": "Mixed Kill Team Armour (Gravis)",
+          "nameZh": "混編殺戮小隊（含重甲老兵）",
+          "type": "datasheet",
+          "textEn": "Contains Gravis Veteran models (T6, W3, M5\"). Because this unit has the GRAVIS keyword, it cannot embark in Impulsor/Rhino/Drop Pod and Gravis models take 2 transport slots.",
+          "textZh": "11 版全新混編戰線殺戮小隊（內含 1-2 名 T6/W3 重甲老兵）；因單位具 GRAVIS 關鍵字，登車須依重甲限制（不可搭衝擊者／犀牛／空降艙，可搭黑星戰機／蘭德襲擊者／斥力車）。"
+        }
+      ],
+      "maxCopies": 6
+    },
+    {
+      "id": "dw-terminator-squad",
+      "nameEn": "Deathwatch Terminator Squad",
+      "nameZh": "死亡守望終結者小隊",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "IMPERIUM",
+        "TERMINATOR",
+        "KILL TEAM",
+        "DEATHWATCH TERMINATOR SQUAD"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 190,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 380,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-term-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "dw-term-cml-f",
+          "nameEn": "Cyclone Missile Launcher (Frag)",
+          "nameZh": "旋風飛彈發射器（破片）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 3
+        },
+        {
+          "id": "dw-term-cml-k",
+          "nameEn": "Cyclone Missile Launcher (Krak)",
+          "nameZh": "旋風飛彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D3+3",
+          "keywords": [],
+          "fixedCount": 3
+        },
+        {
+          "id": "dw-term-ac",
+          "nameEn": "Assault Cannon",
+          "nameZh": "突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 3
+        },
+        {
+          "id": "dw-term-pc-s",
+          "nameEn": "Plasma Cannon (Standard)",
+          "nameZh": "電漿加農砲（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 3
+        },
+        {
+          "id": "dw-term-pc-o",
+          "nameEn": "Plasma Cannon (Supercharge)",
+          "nameZh": "電漿加農砲（過載）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ],
+          "fixedCount": 3
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-term-pf",
+          "nameEn": "Power Fist",
+          "nameZh": "動力拳套",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "dw-term-th",
+          "nameEn": "Thunder Hammer",
+          "nameZh": "雷鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "dw-term-cf",
+          "nameEn": "Chainfist",
+          "nameZh": "鏈鋸拳套",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ANTI-VEHICLE 3+"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-dw-term-heavy",
+          "nameEn": "Heavy Weapons (up to 3 models — MFM v1.6: +10 pts/Cyclone)",
+          "nameZh": "終結者重火力（最多 3 門；旋風飛彈 +10 分/門）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "none",
+          "choices": [
+            {
+              "id": "none",
+              "labelEn": "Standard Storm Bolters (0 pts)",
+              "labelZh": "標準風暴爆彈槍（0 分）"
+            },
+            {
+              "id": "cml-3",
+              "labelEn": "3x Cyclone Missile Launchers (+30 pts)",
+              "labelZh": "3 門旋風飛彈發射器（+30 分）",
+              "pointsDelta": 30,
+              "addsWeaponIds": [
+                "dw-term-cml-f",
+                "dw-term-cml-k"
+              ]
+            },
+            {
+              "id": "ac-3",
+              "labelEn": "3x Assault Cannons (0 pts)",
+              "labelZh": "3 門突擊加農砲（0 分）",
+              "addsWeaponIds": [
+                "dw-term-ac"
+              ]
+            },
+            {
+              "id": "pc-3",
+              "labelEn": "3x Plasma Cannons (0 pts)",
+              "labelZh": "3 門電漿加農砲（0 分）",
+              "addsWeaponIds": [
+                "dw-term-pc-s",
+                "dw-term-pc-o"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-dw-term-shield",
+          "nameEn": "Thunder Hammer & Storm Shield (+5 pts/model, +1W)",
+          "nameZh": "換裝雷鎚與風暴盾（+5 分／模，+1 血量）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "pf-sb",
+          "choices": [
+            {
+              "id": "pf-sb",
+              "labelEn": "Power Fist & Storm Bolter (0 pts)",
+              "labelZh": "動力拳套＋風暴爆彈槍（0 分）"
+            },
+            {
+              "id": "th-ss",
+              "labelEn": "Thunder Hammer & Storm Shield (+5 pts, +1W)",
+              "labelZh": "雷鎚＋風暴盾（+5 分，+1 血量）",
+              "pointsDelta": 5,
+              "addsWeaponIds": [
+                "dw-term-th"
+              ],
+              "grantsAbilityNoteZh": "風暴盾：模型血量 +1",
+              "deductsWeaponIds": [
+                "dw-term-pf",
+                "dw-term-sb"
+              ]
+            },
+            {
+              "id": "cf-sb",
+              "labelEn": "Chainfist & Storm Bolter (0 pts)",
+              "labelZh": "鏈鋸拳套＋風暴爆彈槍（0 分）",
+              "addsWeaponIds": [
+                "dw-term-cf"
+              ],
+              "deductsWeaponIds": [
+                "dw-term-pf"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dw-term-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deep Strike.",
+          "textZh": "可部署於戰略預備隊並於增援步驟空降。"
+        },
+        {
+          "id": "dw-term-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-term-assault",
+          "nameEn": "Terminatus Assault",
+          "nameZh": "終結者突襲",
+          "type": "datasheet",
+          "textEn": "Re-roll Charge rolls. After ending a Charge move, engaged enemy units take a Battle-shock test (-1 if non-Imperium/Chaos).",
+          "textZh": "本單位可重擲衝鋒擲骰；衝鋒結束時令接戰敵軍進行震撼檢定（非帝國／混沌單位 -1）。"
+        },
+        {
+          "id": "dw-term-homer",
+          "nameEn": "Teleport Homer",
+          "nameZh": "傳送定位信標",
+          "type": "datasheet",
+          "textEn": "Place a Teleport Homer token at battle start; once per battle use Rapid Ingress for -1 CP within 3\" of the token and >8\" from enemies.",
+          "textZh": "開局放置 1 枚傳送信標；每場限 1 次對信標 3\" 內（距敵 >8\"）使用「快速增援」計謀費用 -1 CP。"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "dw-fortis-kill-team",
+      "nameEn": "Fortis Kill Team",
+      "nameZh": "堅盾殺戮小隊 (Fortis)",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "TACTICUS",
+        "KILL TEAM",
+        "FORTIS KILL TEAM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 210,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-fortis-dbr",
+          "nameEn": "Deathwatch Bolt Rifle",
+          "nameZh": "死亡守望爆彈步槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "HEAVY",
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dw-fortis-pi-s",
+          "nameEn": "Plasma Incinerator (Standard)",
+          "nameZh": "電漿焚化槍（標準）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-fortis-pi-o",
+          "nameEn": "Plasma Incinerator (Supercharge)",
+          "nameZh": "電漿焚化槍（過載）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "HAZARDOUS",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-fortis-pyre",
+          "nameEn": "Pyreblaster",
+          "nameZh": "焚火噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "TORRENT"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-fortis-skrak",
+          "nameEn": "Superkrak Rocket Launcher",
+          "nameZh": "超級穿甲火箭筒",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D3+3",
+          "keywords": [
+            "HEAVY"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-fortis-cast",
+          "nameEn": "Castellan Launcher",
+          "nameZh": "城主榴彈發射器",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "HEAVY"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-fortis-cs",
+          "nameEn": "Astartes Chainsword",
+          "nameZh": "阿斯塔特鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-fortis-pf",
+          "nameEn": "Power Fist",
+          "nameZh": "動力拳套",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-fortis-knives",
+          "nameEn": "Knives and Fists",
+          "nameZh": "戰術匕首與鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dw-fortis-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-fortis-doc",
+          "nameEn": "Fortis Doctrines",
+          "nameZh": "堅盾準則",
+          "type": "datasheet",
+          "textEn": "Attacks targeting a unit below Starting Strength gain +1 to Hit; against a unit at or below Half-strength gain +1 to Hit and +1 to Wound.",
+          "textZh": "攻擊低於起始兵力的目標命中 +1；攻擊半血以下目標命中 +1 且致傷 +1！"
+        }
+      ],
+      "maxCopies": 3
+    },
+    {
+      "id": "dw-indomitor-kill-team",
+      "nameEn": "Indomitor Kill Team",
+      "nameZh": "不屈重甲殺戮小隊 (Indomitor)",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "GRAVIS",
+        "KILL TEAM",
+        "INDOMITOR KILL TEAM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 280,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-ind-dhbr",
+          "nameEn": "Deathwatch Heavy Bolt Rifle",
+          "nameZh": "死亡守望重型爆彈步槍",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "HEAVY",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-ind-dhb",
+          "nameEn": "Deathwatch Heavy Bolter",
+          "nameZh": "死亡守望重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ASSAULT",
+            "HEAVY",
+            "LETHAL HITS",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-ind-melta",
+          "nameEn": "Melta Rifle",
+          "nameZh": "熱熔步槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-ind-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-ind-abg",
+          "nameEn": "Auto Boltstorm Gauntlets",
+          "nameZh": "自動爆彈風暴護手",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 3
+        },
+        {
+          "id": "dw-ind-fgl",
+          "nameEn": "Fragstorm Grenade Launcher",
+          "nameZh": "破片風暴榴彈發射器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 3
+        },
+        {
+          "id": "dw-ind-flame",
+          "nameEn": "Flamestorm Gauntlets",
+          "nameZh": "烈焰風暴護手",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "TORRENT",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 3
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-ind-tpf",
+          "nameEn": "Twin Power Fists",
+          "nameZh": "雙聯動力拳套",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 3
+        },
+        {
+          "id": "dw-ind-fists",
+          "nameEn": "Ceramite Fists",
+          "nameZh": "陶鋼鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 7
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-dw-ind-gauntlets",
+          "nameEn": "Aggressor Gauntlets Choice",
+          "nameZh": "重甲護手配置（3 名）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "bolt",
+          "choices": [
+            {
+              "id": "bolt",
+              "labelEn": "Auto Boltstorm + Fragstorm (Default)",
+              "labelZh": "自動爆彈風暴＋破片榴彈（預設）"
+            },
+            {
+              "id": "flame",
+              "labelEn": "Flamestorm Gauntlets",
+              "labelZh": "換裝烈焰風暴護手",
+              "replacesWeaponIds": [
+                "dw-ind-abg",
+                "dw-ind-fgl"
+              ],
+              "addsWeaponIds": [
+                "dw-ind-flame"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dw-ind-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-ind-doc",
+          "nameEn": "Indomitor Doctrines",
+          "nameZh": "不屈準則",
+          "type": "datasheet",
+          "textEn": "Ranged attacks targeting the closest eligible enemy unit gain +1 S. Melee attacks in a turn in which this unit charged gain +1 S.",
+          "textZh": "遠程射擊最近合法敵軍力量 S +1；衝鋒當回合近戰力量 S +1！"
+        }
+      ],
+      "maxCopies": 3
+    },
+    {
+      "id": "dw-spectrus-kill-team",
+      "nameEn": "Spectrus Kill Team",
+      "nameZh": "幽影偵察殺戮小隊 (Spectrus)",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "SMOKE",
+        "GRENADES",
+        "IMPERIUM",
+        "PHOBOS",
+        "KILL TEAM",
+        "SPECTRUS KILL TEAM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 185,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-spec-mbc",
+          "nameEn": "Deathwatch Marksman Bolt Carbine",
+          "nameZh": "死亡守望神射爆彈卡賓槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "HEAVY",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "dw-spec-obc",
+          "nameEn": "Deathwatch Occulus Bolt Carbine",
+          "nameZh": "死亡守望目鏡爆彈卡賓槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "IGNORES COVER",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-spec-las",
+          "nameEn": "Las Fusil",
+          "nameZh": "雷射熔槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "HEAVY"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-spec-sniper",
+          "nameEn": "Bolt Sniper Rifle",
+          "nameZh": "爆彈狙擊步槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "HEAVY",
+            "PRECISION"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-spec-sibp",
+          "nameEn": "Special-issue Bolt Pistol",
+          "nameZh": "特種爆彈手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL",
+            "PRECISION"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-spec-blades",
+          "nameEn": "Paired Combat Blades",
+          "nameZh": "雙持戰鬥利刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-spec-knife",
+          "nameEn": "Combat Knife",
+          "nameZh": "戰鬥匕首",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-spec-fists",
+          "nameEn": "Ceramite Fists",
+          "nameZh": "陶鋼鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 6
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-dw-spec-elim",
+          "nameEn": "Eliminator Weapon Choice (2 models)",
+          "nameZh": "狙擊手武器配置（2 名）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "las",
+          "choices": [
+            {
+              "id": "las",
+              "labelEn": "Las Fusils (Default)",
+              "labelZh": "雷射熔槍（預設）"
+            },
+            {
+              "id": "sniper",
+              "labelEn": "Bolt Sniper Rifles",
+              "labelZh": "換裝爆彈狙擊步槍",
+              "replacesWeaponIds": [
+                "dw-spec-las"
+              ],
+              "addsWeaponIds": [
+                "dw-spec-sniper"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dw-spec-core",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "Infiltrators.",
+          "textZh": "可於開局部署在中場（距敵方部署區與單位 >9\"）。"
+        },
+        {
+          "id": "dw-spec-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-spec-doc",
+          "nameEn": "Spectrus Doctrines",
+          "nameZh": "幽影準則",
+          "type": "datasheet",
+          "textEn": "At the end of your opponent's Fight phase, if this unit is unengaged, you can place this unit into Strategic Reserves.",
+          "textZh": "對手近戰階段結束時，若本單位未處於接戰中，可直接免費收回戰略預備隊！"
+        },
+        {
+          "id": "dw-spec-helix",
+          "nameEn": "Helix Gauntlet",
+          "nameZh": "螺旋醫療護手",
+          "type": "datasheet",
+          "textEn": "In your Command phase, this unit heals D3 wounds.",
+          "textZh": "我方指揮階段可回復本單位 D3 點血量。"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Infiltrators"
+      ]
+    },
+    {
+      "id": "dw-talonstrike-kill-team",
+      "nameEn": "Talonstrike Kill Team",
+      "nameZh": "利爪空襲殺戮小隊 (Talonstrike)",
+      "role": "Other",
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "JUMP PACK",
+        "GRENADES",
+        "IMPERIUM",
+        "KILL TEAM",
+        "TALONSTRIKE KILL TEAM"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm/40mm"
+      },
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 280,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dw-talon-hbp",
+          "nameEn": "Heavy Bolt Pistol",
+          "nameZh": "重型爆彈手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 6
+        },
+        {
+          "id": "dw-talon-pe-s",
+          "nameEn": "Plasma Exterminators (Standard)",
+          "nameZh": "電漿殲滅砲（標準）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "PISTOL",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "dw-talon-pe-o",
+          "nameEn": "Plasma Exterminators (Supercharge)",
+          "nameZh": "電漿殲滅砲（過載）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "ASSAULT",
+            "HAZARDOUS",
+            "PISTOL",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "dw-talon-ab",
+          "nameEn": "Assault Bolters",
+          "nameZh": "突擊爆彈槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "PISTOL",
+            "SUSTAINED HITS 2",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 4
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-talon-pf",
+          "nameEn": "Power Fist",
+          "nameZh": "動力拳套",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "dw-talon-cs",
+          "nameEn": "Astartes Chainsword",
+          "nameZh": "阿斯塔特鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 5
+        },
+        {
+          "id": "dw-talon-fists",
+          "nameEn": "Ceramite Fists",
+          "nameZh": "陶鋼鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 4
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-dw-talon-inceptor",
+          "nameEn": "Jump Heavy Intercessors Weapon (4 models)",
+          "nameZh": "4 名重型跳躍背包兵武器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "plasma",
+          "choices": [
+            {
+              "id": "plasma",
+              "labelEn": "Plasma Exterminators (Default)",
+              "labelZh": "電漿殲滅砲（預設）"
+            },
+            {
+              "id": "bolter",
+              "labelEn": "Assault Bolters",
+              "labelZh": "換裝突擊爆彈槍",
+              "replacesWeaponIds": [
+                "dw-talon-pe-s",
+                "dw-talon-pe-o"
+              ],
+              "addsWeaponIds": [
+                "dw-talon-ab"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dw-talon-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deep Strike.",
+          "textZh": "可部署於戰略預備隊並於增援步驟空降。"
+        },
+        {
+          "id": "dw-talon-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-talon-doc",
+          "nameEn": "Talonstrike Doctrines",
+          "nameZh": "利爪空襲準則",
+          "type": "datasheet",
+          "textEn": "Each time this unit is set up on the battlefield, until the end of the turn: improve AP of weapons by 1 and melee weapons gain [LANCE] (TODO: 待勘誤核對 (11E)).",
+          "textZh": "每當本單位部署上戰場（如深打降落），直到回合結束武器穿甲 AP 改善 1 且近戰武器獲得 [長槍 (LANCE)]（TODO: 待勘誤核對 (11E)）。"
+        }
+      ],
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "dw-corvus-blackstar",
+      "nameEn": "Corvus Blackstar",
+      "nameZh": "渡鴉黑星戰機",
+      "role": "Other",
+      "keywords": [
+        "VEHICLE",
+        "AIRCRAFT",
+        "FLY",
+        "IMPERIUM",
+        "TRANSPORT",
+        "CORVUS BLACKSTAR"
+      ],
+      "factionKeywords": [
+        "ADEPTUS ASTARTES",
+        "DEATHWATCH"
+      ],
+      "stats": {
+        "m": "20+\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 14,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "120x92mm Oval"
+      },
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 180
+        }
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "DEATHWATCH",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者（每模佔 2 格）"
+          },
+          {
+            "keyword": "GRAVIS",
+            "slotsPerModel": 2,
+            "labelZh": "重甲 Gravis（每模佔 2 格）"
+          },
+          {
+            "keyword": "JUMP PACK",
+            "slotsPerModel": 2,
+            "labelZh": "跳躍背包（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 12 名死亡守望步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
+      },
+      "rangedWeapons": [
+        {
+          "id": "dw-cb-las",
+          "nameEn": "Twin Lascannon",
+          "nameZh": "雙聯雷射加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "dw-cb-ac",
+          "nameEn": "Twin Assault Cannon",
+          "nameZh": "雙聯突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "dw-cb-rocket",
+          "nameEn": "Blackstar Rocket Launcher",
+          "nameZh": "黑星火箭發射器",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-cb-stormstrike",
+          "nameEn": "Stormstrike Missile Launcher",
+          "nameZh": "風暴打擊飛彈發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "dw-cb-hb",
+          "nameEn": "Hurricane Bolter",
+          "nameZh": "颶風爆彈陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dw-cb-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機身",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "opt-dw-cb-main",
+          "nameEn": "Main Weapon",
+          "nameZh": "主砲選擇",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "las",
+          "choices": [
+            {
+              "id": "las",
+              "labelEn": "Twin Lascannon (Default)",
+              "labelZh": "雙聯雷射加農砲（預設）"
+            },
+            {
+              "id": "ac",
+              "labelEn": "Twin Assault Cannon",
+              "labelZh": "換裝雙聯突擊加農砲",
+              "replacesWeaponIds": [
+                "dw-cb-las"
+              ],
+              "addsWeaponIds": [
+                "dw-cb-ac"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "opt-dw-cb-wing",
+          "nameEn": "Wing Missiles",
+          "nameZh": "機翼掛彈",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "rocket",
+          "choices": [
+            {
+              "id": "rocket",
+              "labelEn": "2x Blackstar Rocket Launchers (Default)",
+              "labelZh": "2 具黑星火箭發射器（預設）"
+            },
+            {
+              "id": "stormstrike",
+              "labelEn": "2x Stormstrike Missile Launchers",
+              "labelZh": "換裝 2 具風暴打擊飛彈",
+              "replacesWeaponIds": [
+                "dw-cb-rocket"
+              ],
+              "addsWeaponIds": [
+                "dw-cb-stormstrike"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dw-cb-core",
+          "nameEn": "Deadly Demise D6, Hover, Stealth",
+          "nameZh": "致命殉爆 D6、懸停、隱匿",
+          "type": "core",
+          "textEn": "Deadly Demise D6, Hover, Stealth.",
+          "textZh": "陣亡殉爆 D6；可切換懸停模式部署；具 [隱匿] 遠程命中 -1。"
+        },
+        {
+          "id": "dw-cb-faction",
+          "nameEn": "Combat Doctrines",
+          "nameZh": "戰術準則",
+          "type": "faction",
+          "textEn": "Combat Doctrines.",
+          "textZh": "適用星際戰士 11 版戰術準則。"
+        },
+        {
+          "id": "dw-cb-cluster",
+          "nameEn": "Blackstar Cluster Launcher",
+          "nameZh": "黑星集束炸彈",
+          "type": "datasheet",
+          "textEn": "When this unit ends a Normal move, select one enemy unit it moved over and roll 6D6: each 4+ inflicts 1 mortal wound.",
+          "textZh": "正常移動飛越敵方單位後擲 6D6，每個 4+ 造成 1 點致命傷！"
+        },
+        {
+          "id": "dw-cb-auspex",
+          "nameEn": "Auspex Array",
+          "nameZh": "探測陣列",
+          "type": "datasheet",
+          "textEn": "Ranged weapons equipped by the bearer have [IGNORES COVER].",
+          "textZh": "全機遠程武器獲得 [無視掩體 (IGNORES COVER)]。"
+        }
+      ],
+      "maxCopies": 3,
+      "transportCapacity": 12
+    }
+  ]
+}

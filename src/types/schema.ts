@@ -481,6 +481,22 @@ export interface BattleAnalytics {
   finalMyCp: number;
 }
 
+export interface GateOfInfinityState {
+  /** Instance IDs currently lifted into Strategic Reserves via Gate of Infinity */
+  inGateUnitIds: string[];
+  /** Number of units picked up in the current battle round */
+  pickedUpCountThisRound: number;
+  /** Round number when pickedUpCountThisRound was last updated */
+  lastPickupRound: number;
+  /** History records for Battle Log / Undo traceability */
+  history: {
+    round: number;
+    action: 'pickup' | 'deploy';
+    unitNameZh: string;
+    instanceId: string;
+  }[];
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -502,6 +518,7 @@ export interface BattlePlayerSlot {
   katah?: MartialKatahState;
   waaagh?: WaaaghState;
   combatDoctrines?: CombatDoctrinesState;
+  gateOfInfinity?: GateOfInfinityState;
 }
 
 export interface BattleMissionSetup {
@@ -559,6 +576,7 @@ export interface ActiveBattleState {
   katah?: MartialKatahState;
   waaagh?: WaaaghState;
   combatDoctrines?: CombatDoctrinesState;
+  gateOfInfinity?: GateOfInfinityState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;
