@@ -1,5 +1,7 @@
 import type React from 'react';
+import { BLOOD_ANGELS_FACTION_CONFIG } from '../factions/blood-angels/config.ts';
 import { CUSTODES_FACTION_CONFIG } from '../factions/custodes/config.ts';
+import { DARK_ANGELS_FACTION_CONFIG } from '../factions/dark-angels/config.ts';
 import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
 import { SPACE_MARINES_FACTION_CONFIG } from '../factions/space-marines/config.ts';
 import { TAU_FACTION_CONFIG } from '../factions/tau/config.ts';
@@ -117,6 +119,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'adeptus-custodes': CUSTODES_FACTION_CONFIG,
   orks: ORKS_FACTION_CONFIG,
   'space-marines': SPACE_MARINES_FACTION_CONFIG,
+  'blood-angels': BLOOD_ANGELS_FACTION_CONFIG,
+  'dark-angels': DARK_ANGELS_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -124,6 +128,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'adeptus-custodes': CUSTODES_FACTION_CONFIG.baseline,
   orks: ORKS_FACTION_CONFIG.baseline,
   'space-marines': SPACE_MARINES_FACTION_CONFIG.baseline,
+  'blood-angels': BLOOD_ANGELS_FACTION_CONFIG.baseline,
+  'dark-angels': DARK_ANGELS_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -131,6 +137,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'adeptus-custodes': CUSTODES_FACTION_CONFIG.plugin,
   orks: ORKS_FACTION_CONFIG.plugin,
   'space-marines': SPACE_MARINES_FACTION_CONFIG.plugin,
+  'blood-angels': BLOOD_ANGELS_FACTION_CONFIG.plugin,
+  'dark-angels': DARK_ANGELS_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -139,6 +147,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   'adeptus-custodes': [...CUSTODES_FACTION_CONFIG.armyRuleWidgets],
   orks: [...ORKS_FACTION_CONFIG.armyRuleWidgets],
   'space-marines': [...SPACE_MARINES_FACTION_CONFIG.armyRuleWidgets],
+  'blood-angels': [...BLOOD_ANGELS_FACTION_CONFIG.armyRuleWidgets],
+  'dark-angels': [...DARK_ANGELS_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(
@@ -168,12 +178,29 @@ function applyUnitOverrides(
   return units.map((unit) => {
     const ov = overrideMap.get(unit.id);
     if (!ov) return unit;
+    const { addKeywords, addLeaderTargets, addAbilities, ...restOv } = ov;
+    const baseKeywords = restOv.keywords ?? unit.keywords;
+    const mergedKeywords = addKeywords?.length
+      ? Array.from(new Set([...baseKeywords, ...addKeywords]))
+      : baseKeywords;
+    const baseLeaderTargets = restOv.leaderTargets ?? unit.leaderTargets;
+    const mergedLeaderTargets = addLeaderTargets?.length
+      ? Array.from(new Set([...(baseLeaderTargets ?? []), ...addLeaderTargets]))
+      : baseLeaderTargets;
+    const baseAbilities = restOv.abilities ?? unit.abilities;
+    const mergedAbilities = addAbilities?.length
+      ? mergeById(baseAbilities, addAbilities)
+      : baseAbilities;
+
     return {
       ...unit,
-      ...ov,
-      stats: ov.stats ? { ...unit.stats, ...ov.stats } : unit.stats,
-      transportRules: ov.transportRules
-        ? { ...unit.transportRules, ...ov.transportRules }
+      ...restOv,
+      keywords: mergedKeywords,
+      ...(mergedLeaderTargets !== undefined ? { leaderTargets: mergedLeaderTargets } : {}),
+      abilities: mergedAbilities,
+      stats: restOv.stats ? { ...unit.stats, ...restOv.stats } : unit.stats,
+      transportRules: restOv.transportRules
+        ? { ...unit.transportRules, ...restOv.transportRules }
         : unit.transportRules,
     };
   });
@@ -266,12 +293,19 @@ export function resolveFactionConfig(
   const combinedExcludedUnitIds = Array.from(
     new Set([...(raw.excludedUnitIds ?? []), ...(raw.excludeUnitIds ?? [])])
   );
+  const excludedUnitSet = new Set(combinedExcludedUnitIds);
 
   const childIncrementalUnits = [...raw.units, ...(raw.addUnits ?? [])];
   const mergedUnits = applyUnitOverrides(
     mergeById<UnitDatasheet>(parent.units, childIncrementalUnits, combinedExcludedUnitIds),
     raw.overrideUnits
-  );
+  ).map((unit) => {
+    if (!unit.leaderTargets?.length || excludedUnitSet.size === 0) return unit;
+    const filteredTargets = unit.leaderTargets.filter((tid) => !excludedUnitSet.has(tid));
+    return filteredTargets.length === unit.leaderTargets.length
+      ? unit
+      : { ...unit, leaderTargets: filteredTargets };
+  });
 
   const childIncrementalDetachments = [...raw.detachments, ...(raw.addDetachments ?? [])];
   const mergedDetachments = mergeDetachments(
@@ -295,7 +329,6 @@ export function resolveFactionConfig(
   const mergedMetaLists =
     raw.metaLists.length > 0 ? raw.metaLists : parent.metaLists;
 
-  const excludedUnitSet = new Set(combinedExcludedUnitIds);
   const exclusionValidator: FactionRosterValidator[] =
     combinedExcludedUnitIds.length > 0
       ? [

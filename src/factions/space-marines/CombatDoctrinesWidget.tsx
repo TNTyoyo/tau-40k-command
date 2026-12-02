@@ -222,11 +222,23 @@ export const CombatDoctrinesWidget: React.FC = () => {
             ? `當前生效：${activeMeta.nameZh}（${activeMeta.shortBenefitZh}）`
             : '小提醒：戰術準則為 11 版星際戰士核心（已取代 10 版時刻誓言），可保留至關鍵衝鋒／射擊回合啟動。'}
         </span>
-        {strategistActive && (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/45 text-[var(--accent-gold)] font-black">
-            <Crown className="w-3.5 h-3.5 shrink-0" /> 超人戰略家：戰帥存活，每戰輪開始 +1 CP
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {battle.factionId === 'blood-angels' && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#EF4444]/15 border border-[#EF4444]/45 text-[#EF4444] font-black">
+              聖血戰團：但丁小隊常駐突擊＋戰術準則 · 天使繼承者可用計謀單獨啟動
+            </span>
+          )}
+          {battle.factionId === 'dark-angels' && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#16A34A]/15 border border-[#16A34A]/45 text-[#16A34A] font-black">
+              暗黑戰團：雄獅每回合可額外啟動 1 項準則 · 巨石之怒可用「戰術精通」切換
+            </span>
+          )}
+          {strategistActive && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/45 text-[var(--accent-gold)] font-black">
+              <Crown className="w-3.5 h-3.5 shrink-0" /> 超人戰略家：戰帥存活，每戰輪開始 +1 CP
+            </span>
+          )}
+        </div>
       </div>
     </section>
   );

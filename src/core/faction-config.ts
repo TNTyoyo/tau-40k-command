@@ -58,9 +58,14 @@ export interface FactionPhaseCoachHints {
 
 /**
  * Partial override entry applied onto an inherited parent datasheet by `id`
- * (e.g. a Space Marine Chapter adding a Chapter keyword or tweaking points/abilities on a shared datasheet).
+ * (e.g. a Space Marine Chapter adding a Chapter keyword or extra leaderTargets onto a shared datasheet).
  */
-export type UnitDatasheetOverride = Partial<UnitDatasheet> & { id: string };
+export type UnitDatasheetOverride = Partial<UnitDatasheet> & {
+  id: string;
+  addKeywords?: string[];
+  addLeaderTargets?: string[];
+  addAbilities?: UnitDatasheet['abilities'];
+};
 
 /**
  * Unified FactionConfig architecture for multi-faction 40K 11th Edition support.

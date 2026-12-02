@@ -1811,5 +1811,120 @@
     "is11eChanged": false,
     "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
     "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "ba-sanguinary-guard",
+    "terms": [
+      "聖血衛隊",
+      "Sanguinary Guard",
+      "SANGUINARY GUARD"
+    ],
+    "category": "faction",
+    "factionId": "blood-angels",
+    "plainZh": "聖血天使最具代表性的金色噴射精英衛隊（3 或 6 人）：2+ 甲、4+ 無敵、3 血並手持 WS2+ 緋紅聖刃／聖矛，適合由但丁或噴射連長領軍深打切入！",
+    "coreRule": "11 版聖血衛隊配備天使腕載爆彈槍（每 3 人可換 1 把煉獄手槍）與緋紅聖刃 (AP-3)／緋紅聖矛 ([LANCE])；有角色附掛時觸發「阿茲凱隆繼承人」防禦加成。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "ba-black-rage",
+    "terms": [
+      "黑色狂怒",
+      "Black Rage",
+      "DEATH COMPANY",
+      "死亡連"
+    ],
+    "category": "faction",
+    "factionId": "blood-angels",
+    "plainZh": "死亡連專屬狂暴規則：近戰攻擊可重骰命中，但如果身邊沒有友軍聖血天使角色 (6\") 或牧師 (12\") 壓陣，就會失去控制 (OC 變 0 且無法撤退)！",
+    "coreRule": "具「Black Rage」之死亡連單位近戰享命中重骰，且自帶 Feel No Pain 6+；若未於 6\" 內有友軍 BLOOD ANGELS CHARACTER 或 12\" 內有 CHAPLAIN，則無法撤退且 OC 變為 0。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack v1.1",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "ba-angelic-inheritors",
+    "terms": [
+      "天使繼承者",
+      "Angelic Inheritors",
+      "Legacy of the Angel",
+      "BLOOD ANGELS",
+      "SANGUINARY PRIEST",
+      "THE SANGUINOR"
+    ],
+    "category": "faction",
+    "factionId": "blood-angels",
+    "plainZh": "聖血天使 11 版 3 DP 核心分遣隊（取代 10 版解放者突擊群）：讓全軍所有帶角色的單位攻擊都重骰命中 1 與致傷 1，並能用計謀「飛向燃燒蒼穹」把噴射單位回收再深打！",
+    "coreRule": "Angelic Inheritors (3 DP，解鎖 Priority Assets / Purge the Foe)：友軍 BLOOD ANGELS CHARACTER 單位攻擊可重骰命中 1 與致傷 1，搭配 6 個高靈活度角色／噴射計謀。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "da-deathwing",
+    "terms": [
+      "死翼",
+      "Deathwing",
+      "DEATHWING",
+      "The Deathwing",
+      "DARK ANGELS"
+    ],
+    "category": "faction",
+    "factionId": "dark-angels",
+    "plainZh": "暗黑天使第一連精銳關鍵字：除了死翼騎士與死翼終結者，所有繼承的終結者、劍衛老兵、堅衛老兵、無畏機甲、蘭德爾與斥力裝甲也會自動獲得 DEATHWING 關鍵字！",
+    "coreRule": "依 11 版暗黑天使軍團規則「The Deathwing」，上述精銳與重裝單位自動加入 DEATHWING，可觸發「內環特遣隊」誓言據點 +1 致傷與「巨石之怒」死翼突襲 T1 深打。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "da-ravenwing",
+    "terms": [
+      "鴉翼",
+      "Ravenwing",
+      "RAVENWING",
+      "The Ravenwing",
+      "LAND SPEEDER VENGEANCE"
+    ],
+    "category": "faction",
+    "factionId": "dark-angels",
+    "plainZh": "暗黑天使第二連高速機動作戰關鍵字：所有騎乘 (MOUNTED) 與飛行載具 (VEHICLE FLY) 自動獲得 RAVENWING！選用「暗翼追擊」分遣隊還能讓前驅摩托變成戰線（上限 6 隊）！",
+    "coreRule": "依 11 版暗黑天使軍團規則「The Ravenwing」，騎乘與飛行載具自動獲得 RAVENWING；搭配 Darkflight Pursuit (1 DP) 可享飛行單位遠程 [無視掩體] 與前驅摩托 BATTLELINE。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "da-inner-circle",
+    "terms": [
+      "內環",
+      "Inner Circle",
+      "Wrath of the Rock",
+      "巨石之怒"
+    ],
+    "category": "faction",
+    "factionId": "dark-angels",
+    "plainZh": "暗黑天使招牌高防體系：死翼騎士自帶全傷 -1，搭配「巨石之怒 (2 DP，UNIQUE: TERMINATOR)」令 S > T 攻擊致傷 -1，還可額外混搭 1 DP「內環特遣隊」對誓言據點敵軍致傷 +1！",
+    "coreRule": "Wrath of the Rock (2 DP，UNIQUE: TERMINATOR，與終結者風暴打擊群互斥) 提供步兵／騎乘受高力量攻擊致傷 -1；Inner Circle Task Force (1 DP，無互斥標籤) 提供死翼步兵攻打誓言據點致傷 +1。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "da-primarch-of-the-first",
+    "terms": [
+      "第一軍團原體",
+      "Primarch of the First Legion",
+      "Lion El'Jonson",
+      "雄獅"
+    ],
+    "category": "faction",
+    "factionId": "dark-angels",
+    "plainZh": "暗黑天使基因原體「雄獅・萊恩艾爾莊森」(415 pts)：11 版升級為 T10、W16、2+/3++ 並常駐對靈能／致命傷 4+ 無懼傷痛，且每回合能額外替自己開 1 項戰術準則！",
+    "coreRule": "Lion El'Jonson 在 11 版具「Master Strategist」（額外啟動 1 項 Combat Doctrine）與「Primarch of the First Legion」（指揮階段三選二：傳送再部署／6\" 近戰重骰 1／6\" 抗靈能與致命傷 5+ FNP）。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-01"
   }
 ]

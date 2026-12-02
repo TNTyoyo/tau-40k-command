@@ -59,7 +59,14 @@ import type {
 } from '../../types/schema.ts';
 import { BattlefieldLayoutSvg } from './BattlefieldLayoutSvg.tsx';
 
-const READY_FACTION_IDS = ['tau', 'adeptus-custodes', 'orks', 'space-marines'] as const;
+const READY_FACTION_IDS = [
+  'tau',
+  'adeptus-custodes',
+  'orks',
+  'space-marines',
+  'blood-angels',
+  'dark-angels',
+] as const;
 
 const STEP_LABELS = [
   { num: 1, short: '軍表與方針', title: '步驟 1｜雙方軍表與部隊方針 (Force Disposition)' },
@@ -680,7 +687,7 @@ export const SetupWizardPage: React.FC = () => {
               {/* Quick Load Templates for Ready Factions */}
               <div className="pt-1.5 border-t border-[var(--border-main)] space-y-1.5">
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  或一鍵載入已上線 4 陣營範本軍表（適合新手試打／單機雙人體驗）：
+                  或一鍵載入已上線 6 陣營範本軍表（適合新手試打／單機雙人體驗）：
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {READY_FACTION_IDS.map((fid) => {

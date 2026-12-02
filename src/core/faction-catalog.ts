@@ -178,7 +178,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '聖血天使',
     nameEn: 'Blood Angels',
     accentColor: '#EF4444',
-    status: 'coming_soon',
+    status: 'ready',
     extends: 'space-marines',
     iconElements: [
       { tag: 'path', attrs: { d: 'M12 4c2.2 3.8 3.5 6.4 3.5 8.8a3.5 3.5 0 1 1-7 0C8.5 10.4 9.8 7.8 12 4z' } },
@@ -189,10 +189,10 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
   defineEntry({
     id: 'dark-angels',
     group: 'space-marines',
-    nameZh: '黑暗天使',
+    nameZh: '暗黑天使',
     nameEn: 'Dark Angels',
     accentColor: '#16A34A',
-    status: 'coming_soon',
+    status: 'ready',
     extends: 'space-marines',
     iconElements: [
       { tag: 'line', attrs: { x1: 12, y1: 3, x2: 12, y2: 21 } },

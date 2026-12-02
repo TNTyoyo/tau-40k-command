@@ -268,6 +268,16 @@ export function resolveUnitLoadout(
     else targetMap.set(weapon.id, { weapon, count });
   };
 
+  const deductWeaponCount = (weaponId: string, count: number) => {
+    for (const targetMap of [rangedCounts, meleeCounts]) {
+      const prev = targetMap.get(weaponId);
+      if (!prev) continue;
+      const nextCount = prev.count - count;
+      if (nextCount <= 0) targetMap.delete(weaponId);
+      else prev.count = nextCount;
+    }
+  };
+
   // Add baseline uncontrolled weapons (default weapons every model always keeps, or fixedCount=1 for unit-wide turrets)
   for (const w of unit.rangedWeapons) {
     if (!optionControlledWeaponIds.has(w.id)) {
@@ -289,6 +299,9 @@ export function resolveUnitLoadout(
   const applyChoiceEffects = (ch: WargearChoice, times: number, weaponMultiplier = 1) => {
     if (ch.pointsDelta) {
       wargearPoints += ch.pointsDelta * times;
+    }
+    for (const wid of ch.deductsWeaponIds ?? []) {
+      deductWeaponCount(wid, times * weaponMultiplier);
     }
     for (const wid of ch.addsWeaponIds ?? []) {
       const wp = allWeaponMap.get(wid);

@@ -78,13 +78,13 @@ test('Part A #2: Battle HUD one-click switchToOpponentTurn mirrors switchToMyTur
   assert.equal(opp2.round, 2, 'When opponent goes first, switching My Turn -> Opponent Turn advances round');
 });
 
-test('Part B #1: Orks catalog entry is ready (4/29) with all 15 11e detachments and 55 official non-Legends units', () => {
+test('Part B #1: Orks catalog entry is ready (6/29) with all 15 11e detachments and 55 official non-Legends units', () => {
   const entry = getFactionCatalogEntry('orks');
   assert.ok(entry);
   assert.equal(entry.status, 'ready');
   assert.equal(entry.accentColor, '#22C55E');
   assert.equal(isFactionReady('orks'), true);
-  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 4);
+  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 6);
 
   assert.equal(orksConfig.detachments.length, 15);
   assert.equal(orksConfig.units.length, 55);

@@ -43,6 +43,7 @@ export interface WargearChoice {
   labelEn: string;
   labelZh?: string;
   replacesWeaponIds?: string[];
+  deductsWeaponIds?: string[]; // Deducts N copies of baseline squad weapons (e.g., Sergeant Power Fist deducts 1 Close Combat Weapon; 1 Assault Cannon deducts 1 Storm Bolter)
   addsWeaponIds?: string[];
   droneType?: DroneType;
   pointsDelta?: number;

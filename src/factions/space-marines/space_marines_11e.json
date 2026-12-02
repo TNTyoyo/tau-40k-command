@@ -4551,9 +4551,12 @@
             {
               "id": "ch-int-sgt-pf",
               "labelEn": "Power Fist",
-              "labelZh": "動力拳套",
+              "labelZh": "動力拳套 (0 pts，替換士官近戰武器)",
               "addsWeaponIds": [
                 "int-pf"
+              ],
+              "deductsWeaponIds": [
+                "int-ccw"
               ]
             },
             {
@@ -4690,9 +4693,12 @@
             {
               "id": "ch-aint-pf",
               "labelEn": "Power Fist",
-              "labelZh": "動力拳套",
+              "labelZh": "動力拳套 (0 pts，替換士官鏈鋸劍)",
               "addsWeaponIds": [
                 "aint-pf"
+              ],
+              "deductsWeaponIds": [
+                "aint-cs"
               ]
             },
             {
@@ -5835,11 +5841,14 @@
             {
               "id": "ch-des-vengor",
               "labelEn": "Vengor Launcher (+5 pts)",
-              "labelZh": "復仇者發射器（+5 pts · MFM v1.6）",
+              "labelZh": "復仇發射器 (+5 pts，替換士官火箭筒)",
               "addsWeaponIds": [
                 "des-vengor"
               ],
-              "pointsDelta": 5
+              "pointsDelta": 5,
+              "deductsWeaponIds": [
+                "des-skrak"
+              ]
             }
           ]
         }
@@ -7471,19 +7480,22 @@
             {
               "id": "ch-term-ac",
               "labelEn": "Assault Cannon (0 pts)",
-              "labelZh": "突擊機砲（0 pts）",
+              "labelZh": "突擊機砲 (0 pts，替換 1 把風暴爆彈槍)",
               "replacesWeaponIds": [
                 "term-cml"
               ],
               "addsWeaponIds": [
                 "term-ac"
               ],
-              "pointsDelta": 0
+              "pointsDelta": 0,
+              "deductsWeaponIds": [
+                "term-sb"
+              ]
             },
             {
               "id": "ch-term-cml",
               "labelEn": "Cyclone Missile Launcher (+10 pts)",
-              "labelZh": "旋風飛彈發射器（+10 pts · MFM v1.6）",
+              "labelZh": "旋風飛彈發射器 (+10 pts，肩掛保留風暴爆彈槍)",
               "replacesWeaponIds": [
                 "term-ac"
               ],
@@ -7900,9 +7912,12 @@
             {
               "id": "ch-out-th",
               "labelEn": "Thunder Hammer",
-              "labelZh": "雷霆戰鎚",
+              "labelZh": "雷霆戰鎚 (0 pts，替換士官鏈鋸劍)",
               "addsWeaponIds": [
                 "out-th"
+              ],
+              "deductsWeaponIds": [
+                "out-cs"
               ]
             },
             {
