@@ -7,10 +7,12 @@ import { DARK_ANGELS_FACTION_CONFIG } from '../factions/dark-angels/config.ts';
 import { DEATH_GUARD_FACTION_CONFIG } from '../factions/death-guard/config.ts';
 import { DEATHWATCH_FACTION_CONFIG } from '../factions/deathwatch/config.ts';
 import { GREY_KNIGHTS_FACTION_CONFIG } from '../factions/grey-knights/config.ts';
+import { NECRONS_FACTION_CONFIG } from '../factions/necrons/config.ts';
 import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
 import { SPACE_MARINES_FACTION_CONFIG } from '../factions/space-marines/config.ts';
 import { SPACE_WOLVES_FACTION_CONFIG } from '../factions/space-wolves/config.ts';
 import { TAU_FACTION_CONFIG } from '../factions/tau/config.ts';
+import { TYRANIDS_FACTION_CONFIG } from '../factions/tyranids/config.ts';
 import type {
   ArmyRuleSection,
   Detachment,
@@ -133,6 +135,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'grey-knights': GREY_KNIGHTS_FACTION_CONFIG,
   'chaos-space-marines': CSM_FACTION_CONFIG,
   'death-guard': DEATH_GUARD_FACTION_CONFIG,
+  tyranids: TYRANIDS_FACTION_CONFIG,
+  necrons: NECRONS_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -148,6 +152,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'grey-knights': GREY_KNIGHTS_FACTION_CONFIG.baseline,
   'chaos-space-marines': CSM_FACTION_CONFIG.baseline,
   'death-guard': DEATH_GUARD_FACTION_CONFIG.baseline,
+  tyranids: TYRANIDS_FACTION_CONFIG.baseline,
+  necrons: NECRONS_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -163,6 +169,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'grey-knights': GREY_KNIGHTS_FACTION_CONFIG.plugin,
   'chaos-space-marines': CSM_FACTION_CONFIG.plugin,
   'death-guard': DEATH_GUARD_FACTION_CONFIG.plugin,
+  tyranids: TYRANIDS_FACTION_CONFIG.plugin,
+  necrons: NECRONS_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -177,6 +185,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   'black-templars': [...BLACK_TEMPLARS_FACTION_CONFIG.armyRuleWidgets],
   'chaos-space-marines': [...CSM_FACTION_CONFIG.armyRuleWidgets],
   'death-guard': [...DEATH_GUARD_FACTION_CONFIG.armyRuleWidgets],
+  tyranids: [...TYRANIDS_FACTION_CONFIG.armyRuleWidgets],
+  necrons: [...NECRONS_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

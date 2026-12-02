@@ -379,7 +379,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '泰倫蟲族',
     nameEn: 'Tyranids',
     accentColor: '#C026D3',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M12 4c-4.5 1.5-7 5-7 9.5 0 2.5 1.5 4.5 3.5 5.5' } },
       { tag: 'path', attrs: { d: 'M12 4c4.5 1.5 7 5 7 9.5 0 2.5-1.5 4.5-3.5 5.5' } },
@@ -406,7 +406,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '太空死靈',
     nameEn: 'Necrons',
     accentColor: '#10B981',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'circle', attrs: { cx: 12, cy: 8, r: 3.5 } },
       { tag: 'path', attrs: { d: 'M12 11.5v9.5M7.5 14.5h9' } },

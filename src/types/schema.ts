@@ -508,6 +508,15 @@ export interface NurglesGiftState {
   plaguesurgeBonusRound: number;
 }
 
+export interface TyranidsShadowState {
+  /** Whether once-per-battle Shadow in the Warp has been unleashed */
+  shadowUsed: boolean;
+  /** Battle round when Shadow in the Warp was triggered (0 = unused) */
+  shadowUsedRound: number;
+  /** Which player's turn it was triggered on */
+  shadowUsedTurn?: 'mine' | 'opponent';
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -531,6 +540,7 @@ export interface BattlePlayerSlot {
   combatDoctrines?: CombatDoctrinesState;
   gateOfInfinity?: GateOfInfinityState;
   nurglesGift?: NurglesGiftState;
+  tyranidsShadow?: TyranidsShadowState;
 }
 
 export interface BattleMissionSetup {
@@ -590,6 +600,7 @@ export interface ActiveBattleState {
   combatDoctrines?: CombatDoctrinesState;
   gateOfInfinity?: GateOfInfinityState;
   nurglesGift?: NurglesGiftState;
+  tyranidsShadow?: TyranidsShadowState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

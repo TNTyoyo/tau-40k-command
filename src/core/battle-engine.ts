@@ -30,6 +30,7 @@ import {
   expireCombatDoctrineOnMyCommandStart,
   isSpaceMarinesFamily,
 } from '../factions/space-marines/combat-doctrines-engine.ts';
+import { createInitialTyranidsShadowState } from '../factions/tyranids/synapse-engine.ts';
 import { CORE_RULES, evaluateRoster, getActiveDetachments } from './builder-engine.ts';
 import {
   findFactionConfig,
@@ -130,6 +131,7 @@ export function createBattleFromRoster(
       : undefined,
     gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
     nurglesGift: roster.factionId === 'death-guard' ? createInitialNurglesGiftState() : undefined,
+    tyranidsShadow: roster.factionId === 'tyranids' ? createInitialTyranidsShadowState() : undefined,
     cpLedger: [],
     logs: [
       {
@@ -595,6 +597,7 @@ export function createPlayerSlotFromRoster(
       : undefined,
     gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
     nurglesGift: roster.factionId === 'death-guard' ? createInitialNurglesGiftState() : undefined,
+    tyranidsShadow: roster.factionId === 'tyranids' ? createInitialTyranidsShadowState() : undefined,
   };
 }
 
@@ -677,6 +680,7 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     combatDoctrines: slotA.combatDoctrines,
     gateOfInfinity: slotA.gateOfInfinity,
     nurglesGift: slotA.nurglesGift,
+    tyranidsShadow: slotA.tyranidsShadow,
     cpLedger: [],
     logs: [
       {
@@ -733,6 +737,7 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     combatDoctrines: battle.combatDoctrines,
     gateOfInfinity: battle.gateOfInfinity,
     nurglesGift: battle.nurglesGift,
+    tyranidsShadow: battle.tyranidsShadow,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -804,6 +809,7 @@ export function switchBattleViewingPlayer(
     combatDoctrines: nextSlot.combatDoctrines,
     gateOfInfinity: nextSlot.gateOfInfinity,
     nurglesGift: nextSlot.nurglesGift,
+    tyranidsShadow: nextSlot.tyranidsShadow,
   };
 }
 
@@ -880,6 +886,7 @@ export function attachOpponentRosterToBattle(
     slotA.combatDoctrines = battle.combatDoctrines;
     slotA.gateOfInfinity = battle.gateOfInfinity;
     slotA.nurglesGift = battle.nurglesGift;
+    slotA.tyranidsShadow = battle.tyranidsShadow;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -954,6 +961,7 @@ export function applyMatchSyncSnapshot(
     combatDoctrines: mySlot.combatDoctrines,
     gateOfInfinity: mySlot.gateOfInfinity,
     nurglesGift: mySlot.nurglesGift,
+    tyranidsShadow: mySlot.tyranidsShadow,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

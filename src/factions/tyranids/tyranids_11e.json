@@ -1,0 +1,6408 @@
+{
+  "factionId": "tyranids",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
+  "updatedAt": "2026-12-01",
+  "nameEn": "Tyranids",
+  "nameZh": "泰倫蟲族",
+  "isMockSample": false,
+  "dataVersion": "11E-MFM-v1.6",
+  "lastSyncedAt": "2026-12-01",
+  "armyRuleNameEn": "Synapse & Shadow in the Warp",
+  "armyRuleNameZh": "突觸網路 (Synapse) ＋ 亞空間陰影 (Shadow in the Warp)",
+  "armyRuleTextEn": "Synapse (6\"): friendly units within 6\" of any SYNAPSE model take Battle-shock tests on 3D6 and add +1 Strength to melee attacks. Shadow in the Warp (1/game, either Command phase): every enemy unit on battlefield takes a Battle-shock test (-1 if within 6\" of friendly SYNAPSE).",
+  "armyRuleTextZh": "【突觸網路 6\"】友軍位於任一突觸模型 6\" 內時，戰鬥震懾測試改擲 3D6，且近戰力量 S +1！【亞空間陰影】每場限 1 次於任一方指揮階段釋放，全場敵軍立即進行戰鬥震懾測試（突觸 6\" 內敵軍 -1；有神經暴君在場全場再 -1）！",
+  "armyRules": [
+    {
+      "id": "tyr-synapse",
+      "nameEn": "Synapse (6\" Aura)",
+      "nameZh": "突觸網路（6\" 常駐光環）",
+      "textEn": "While a friendly TYRANIDS unit is within 6\" of one or more friendly SYNAPSE models, take Battle-shock tests on 3D6 instead of 2D6 AND add +1 to the Strength characteristic of melee attacks!",
+      "textZh": "我軍單位位於任一友軍 [突觸] 模型 6\" 內時：①戰鬥震懾測試改擲 3D6（極難失控）；②所有近戰攻擊力量 S +1！"
+    },
+    {
+      "id": "tyr-shadow-in-the-warp",
+      "nameEn": "Shadow in the Warp (Once per Battle)",
+      "nameZh": "亞空間陰影（每場 1 次全場震撼）",
+      "textEn": "Once per battle in either player's Command phase, every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of friendly SYNAPSE; extra -1 army-wide if Neurotyrant is on board!).",
+      "textZh": "每場限 1 次於任一方指揮階段啟動（通常在對手 R2/R3 計分前釋放搶點！）：全場敵軍立即測戰鬥震懾（我軍突觸 6\" 內 -1；神經暴君在場全場再 -1）！"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "tyr-invasion-fleet",
+      "nameEn": "Invasion Fleet",
+      "nameZh": "入侵艦隊（新手推薦・超級適應）",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "Take and Hold",
+        "Priority Assets"
+      ],
+      "ruleName": "Hyper-adaptations",
+      "ruleNameZh": "超級適應 (Hyper-adaptations)",
+      "ruleText": "Start of R1: pick 1 army-wide buff: Swarming Instincts ([SUSTAINED HITS 1] vs Infantry/Swarm), Hyper-aggression ([LETHAL HITS] vs Monster/Vehicle), or Hive Predators ([PRECISION] on Crits vs Characters).",
+      "ruleTextZh": "第 1 回合開始三選一全軍常駐演化：①群湧本能（打步兵／蟲群 [連擊 1]）、②極度侵略（打巨獸／載具 [致命命中]）、③蟲巢獵手（打角色致命命中獲 [精準]）！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-adaptive-biology",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Adaptive Biology",
+          "nameZh": "適應性生物構造",
+          "points": 25,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Feel No Pain 5+ (becomes 4+ once wounded!).",
+          "textZh": "常駐 5+ 無懼傷痛；一旦失血則永久升級為 4+ 無懼傷痛！"
+        },
+        {
+          "id": "tyr-enh-alien-cunning",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Alien Cunning",
+          "nameZh": "異星狡詐",
+          "points": 30,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "After deployment, redeploy up to 3 TYRANIDS units (may enter Strategic Reserves).",
+          "textZh": "雙方部署後重新部署最多 3 個泰倫單位（可收回戰略預備隊）。"
+        },
+        {
+          "id": "tyr-enh-perfectly-adapted",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Perfectly Adapted",
+          "nameZh": "完美適應",
+          "points": 15,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Once per turn, re-roll one Hit, Wound, Damage, Advance, Charge, or Save roll.",
+          "textZh": "每回合 1 次重擲裝備者的命中／致傷／傷害／推進／衝鋒／豁免骰。"
+        },
+        {
+          "id": "tyr-enh-synaptic-linchpin",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Synaptic Linchpin",
+          "nameZh": "突觸樞紐",
+          "points": 20,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Friendly units within 9\" of bearer are within Synapse Range.",
+          "textZh": "裝備者 9\" 內友軍均視為處於突觸網路範圍內！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-rapid-regeneration",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Rapid Regeneration",
+          "nameZh": "急速再生",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段。",
+          "targetEn": "One TYRANIDS unit.",
+          "targetZh": "1 個泰倫單位。",
+          "effectEn": "Feel No Pain 6+ (5+ if within Synapse Range!).",
+          "effectZh": "獲得 6+ 無懼傷痛（位於突觸網路內升級為 5+ 無懼傷痛！）。"
+        },
+        {
+          "id": "tyr-strat-adrenal-surge",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Adrenal Surge",
+          "nameZh": "腎上腺狂潮",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "Up to 2 units in Synapse Range (or 1 other).",
+          "targetZh": "突觸內至多 2 隊（或 1 隊）。",
+          "effectEn": "Unmodified melee Hit rolls of 5+ score Critical Hits!",
+          "effectZh": "近戰未修正 5+ 即為致命命中！"
+        },
+        {
+          "id": "tyr-strat-death-frenzy",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Death Frenzy",
+          "nameZh": "臨死狂亂",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One TYRANIDS unit.",
+          "targetZh": "1 個泰倫單位。",
+          "effectEn": "Destroyed models fight on death on 4+.",
+          "effectZh": "未作戰即陣亡模型擲 4+ 死前反擊。"
+        },
+        {
+          "id": "tyr-strat-overrun",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Overrun",
+          "nameZh": "蜂擁碾壓",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Before Consolidating.",
+          "whenZh": "近戰鞏固前。",
+          "targetEn": "That TYRANIDS unit.",
+          "targetZh": "該泰倫單位。",
+          "effectEn": "+3\" Consolidate (or 6\" Normal move if in Synapse & unengaged).",
+          "effectZh": "鞏固 +3\"（突觸內且未接戰改為直接移動至多 6\"）。"
+        },
+        {
+          "id": "tyr-strat-predatory-imperative",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Predatory Imperative",
+          "nameZh": "掠食指令",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "Up to 2 units in Synapse Range (or 1 other).",
+          "targetZh": "突觸內至多 2 隊（或 1 隊）。",
+          "effectEn": "Gain an additional Hyper-adaptation until next Command phase.",
+          "effectZh": "額外啟動另一項超級適應增益直到下個指揮階段！"
+        },
+        {
+          "id": "tyr-strat-endless-swarm",
+          "detachmentId": "tyr-invasion-fleet",
+          "nameEn": "Endless Swarm",
+          "nameZh": "無盡蟲海",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "Up to 2 ENDLESS MULTITUDE units in Synapse (or 1).",
+          "targetZh": "突觸內至多 2 隊無盡蟲群。",
+          "effectEn": "Return up to D3+3 destroyed models to each unit!",
+          "effectZh": "每隊復活至多 D3+3 名陣亡小蟲！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-subterranean-assault",
+      "nameEn": "Subterranean Assault",
+      "nameZh": "地底突襲（地洞傳送・全軍重擲 1）",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "Disruption",
+        "Reconnaissance"
+      ],
+      "ruleName": "Surprise Assault / Tunnel Markers",
+      "ruleNameZh": "突襲伏擊／地底隧道標記",
+      "ruleText": "All TYRANIDS attacks re-roll Hit 1s. Mawloc/Trygon gain BURROWER (up to 2 Trygons gain CHARACTER) and place Tunnel Markers when arriving; Reserves may arrive wholly within 9\" of a Tunnel Marker and >6\" from enemies!",
+      "ruleTextZh": "全軍攻擊常駐重擲命中 1！掘地巨蟲進場時放置「隧道標記」，預備隊可從隧道標記 9\" 內且距敵 >6\" 破土奇襲！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-synaptic-strategy",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Synaptic Strategy",
+          "nameZh": "突觸戰略",
+          "points": 15,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Once per battle: Rapid Ingress for 0CP (even if already used).",
+          "textZh": "每場 1 次免費 0 CP 使用「迅速介入」。"
+        },
+        {
+          "id": "tyr-enh-tremor-senses",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Tremor Senses",
+          "nameZh": "震動感知",
+          "points": 20,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Redeploy up to 3 TYRANIDS units after deployment.",
+          "textZh": "雙方部署後重新部署最多 3 個泰倫單位。"
+        },
+        {
+          "id": "tyr-enh-trygon-prime",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Trygon Prime",
+          "nameZh": "泰貢首領",
+          "points": 20,
+          "restrictionEn": "TRYGON model only.",
+          "restrictionZh": "僅限泰貢巨蟲。",
+          "textEn": "Gains SYNAPSE; melee weapons +1 S and +1 WS.",
+          "textZh": "獲得 [突觸] 關鍵字，近戰力量 +1 且 WS 改善 1！"
+        },
+        {
+          "id": "tyr-enh-vanguard-intellect",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Vanguard Intellect",
+          "nameZh": "先鋒智能",
+          "points": 15,
+          "restrictionEn": "Deep Strike model only.",
+          "restrictionZh": "僅限具深度打擊模型。",
+          "textEn": "May Deep Strike in Turn 1, 2, or 3 regardless of mission rules.",
+          "textZh": "裝備者小隊可於第 1 回合直接深打破土！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-adaptive-optimisation",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Adaptive Optimisation",
+          "nameZh": "適應優化",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Command phase.",
+          "whenZh": "指揮階段。",
+          "targetEn": "One MAWLOC or TRYGON.",
+          "targetZh": "1 頭莫洛克或泰貢。",
+          "effectEn": "Gains SYNAPSE until next Command phase.",
+          "effectZh": "獲得 [突觸] 關鍵字直到下個指揮階段。"
+        },
+        {
+          "id": "tyr-strat-replenishing-swarms",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Replenishing Swarms",
+          "nameZh": "隧道增援",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One unit within 9\" of Tunnel Marker.",
+          "targetZh": "隧道標記 9\" 內 1 單位。",
+          "effectEn": "Heal D3+1W or return D3+1 1W models.",
+          "effectZh": "回復 D3+1 血或復活 D3+1 名 1 血小蟲。"
+        },
+        {
+          "id": "tyr-strat-enfilading-emergence",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Enfilading Emergence",
+          "nameZh": "側襲破土",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "End of your Movement phase.",
+          "whenZh": "我方移動階段結束。",
+          "targetEn": "One unit arrived as Reinforcements.",
+          "targetZh": "本回合增援進場單位。",
+          "effectEn": "Weapons gain [SUSTAINED HITS 1] and [IGNORES COVER] through next Fight phase.",
+          "effectZh": "直到近戰結束武器獲 [連擊 1] 與 [無視掩體]！"
+        },
+        {
+          "id": "tyr-strat-tunnel-network",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Tunnel Network",
+          "nameZh": "地底管網",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "End of your Movement phase.",
+          "whenZh": "我方移動階段結束。",
+          "targetEn": "One unengaged unit within 9\" of Tunnel.",
+          "targetZh": "隧道 9\" 內未接戰單位。",
+          "effectEn": "Teleport to another Tunnel Marker (>6\" from enemies).",
+          "effectZh": "直接瞬移至另一處隧道標記 9\" 內（距敵 >6\"）！"
+        },
+        {
+          "id": "tyr-strat-swarming-assault",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Swarming Assault",
+          "nameZh": "蜂擁猛衝",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Charge phase.",
+          "whenZh": "我方衝鋒階段。",
+          "targetEn": "One MONSTER arrived as Reinforcements.",
+          "targetZh": "本回合進場之巨獸。",
+          "effectEn": "Friendly units within 6\" re-roll Charge rolls.",
+          "effectZh": "6\" 內所有友軍可重擲衝鋒骰！"
+        },
+        {
+          "id": "tyr-strat-retreat-below",
+          "detachmentId": "tyr-subterranean-assault",
+          "nameEn": "Retreat Below",
+          "nameZh": "遁入地底",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束。",
+          "targetEn": "1 unit or up to 2 BURROWER units unengaged.",
+          "targetZh": "1 單位或至多 2 掘地單位。",
+          "effectEn": "Place into Strategic Reserves.",
+          "effectZh": "潛回戰略預備隊，下回合再次破土！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-crusher-stampede",
+      "nameEn": "Crusher Stampede",
+      "nameZh": "巨獸奔踏（全巨獸・受傷更猛）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleName": "Enraged Behemoths",
+      "ruleNameZh": "狂怒巨獸 (Enraged Behemoths)",
+      "ruleText": "Full-health MONSTERS gain +2 OC. Wounded MONSTERS get +1 to Hit; Below Half-strength MONSTERS also get +1 to Wound!",
+      "ruleTextZh": "滿血泰倫巨獸目標控制力 OC +2；失血後攻擊命中 +1；半血以下再加致傷 +1！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-enraged-reserves",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Enraged Reserves",
+          "nameZh": "狂怒殘生",
+          "points": 20,
+          "restrictionEn": "TYRANIDS MONSTER only.",
+          "restrictionZh": "僅限泰倫巨獸。",
+          "textEn": "Fight on death in melee on 3+!",
+          "textZh": "近戰陣亡擲 3+ 死前反擊！"
+        },
+        {
+          "id": "tyr-enh-monstrous-nemesis",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Monstrous Nemesis",
+          "nameZh": "巨獸宿敵",
+          "points": 25,
+          "restrictionEn": "TYRANIDS MONSTER only.",
+          "restrictionZh": "僅限泰倫巨獸。",
+          "textEn": "+1 to melee Wounds vs MONSTERS/VEHICLES.",
+          "textZh": "近戰對巨獸／載具致傷 +1。"
+        },
+        {
+          "id": "tyr-enh-null-nodules",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Null Nodules",
+          "nameZh": "無效神經節",
+          "points": 10,
+          "restrictionEn": "TYRANIDS MONSTER only.",
+          "restrictionZh": "僅限泰倫巨獸。",
+          "textEn": "Once per battle: 5+ FNP vs Psychic Attacks for a phase.",
+          "textZh": "每場 1 次對靈能攻擊獲 5+ 無懼傷痛。"
+        },
+        {
+          "id": "tyr-enh-ominous-presence",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Ominous Presence",
+          "nameZh": "不祥威壓",
+          "points": 15,
+          "restrictionEn": "TYRANIDS MONSTER only.",
+          "restrictionZh": "僅限泰倫巨獸。",
+          "textEn": "+3 OC.",
+          "textZh": "裝備者目標控制力 OC +3。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-corrosive-viscera",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Corrosive Viscera",
+          "nameZh": "腐蝕內臟",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "When non-FLY MONSTER with Deadly Demise dies.",
+          "whenZh": "非飛行巨獸被摧毀時。",
+          "targetEn": "That destroyed MONSTER.",
+          "targetZh": "該剛陣亡巨獸。",
+          "effectEn": "Deadly Demise triggers automatically!",
+          "effectZh": "致命毀滅免擲骰直接引爆！"
+        },
+        {
+          "id": "tyr-strat-rampaging-monstrosities",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Rampaging Monstrosities",
+          "nameZh": "暴走巨獸",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One TYRANIDS MONSTER.",
+          "targetZh": "1 頭泰倫巨獸。",
+          "effectEn": "Full re-roll melee Hits.",
+          "effectZh": "本階段近戰全重擲命中。"
+        },
+        {
+          "id": "tyr-strat-savage-roar",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Savage Roar",
+          "nameZh": "野蠻咆哮",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when targeted.",
+          "whenZh": "近戰遭敵選定為目標時。",
+          "targetEn": "One TYRANIDS MONSTER.",
+          "targetZh": "1 頭泰倫巨獸。",
+          "effectEn": "Attacker takes Battle-shock and suffers -1 to Hit (-1 to Wound if failed).",
+          "effectZh": "迫使攻擊者震撼檢定並命中 -1（失敗再致傷 -1）。"
+        },
+        {
+          "id": "tyr-strat-untrammelled-ferocity",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Untrammelled Ferocity",
+          "nameZh": "無羈狂野",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One TYRANIDS MONSTER.",
+          "targetZh": "1 頭泰倫巨獸。",
+          "effectEn": "Move through models and terrain (<=4\" free, >4\" Battle-shock on 1).",
+          "effectZh": "直接穿牆與穿模型移動！"
+        },
+        {
+          "id": "tyr-strat-swarm-guided-salvoes",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Swarm-guided Salvoes",
+          "nameZh": "蟲群導引齊射",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One TYRANIDS MONSTER.",
+          "targetZh": "1 頭泰倫巨獸。",
+          "effectEn": "Ranged weapons gain [IGNORES COVER] and ignore Hit/BS modifiers.",
+          "effectZh": "射擊獲 [無視掩體] 並無視命中／BS 修正！"
+        },
+        {
+          "id": "tyr-strat-massive-impact",
+          "detachmentId": "tyr-crusher-stampede",
+          "nameEn": "Massive Impact",
+          "nameZh": "巨體衝撞",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "charge"
+          ],
+          "turn": "mine",
+          "whenEn": "After MONSTER ends a Charge move.",
+          "whenZh": "巨獸衝鋒完成後。",
+          "targetEn": "That MONSTER.",
+          "targetZh": "該衝鋒巨獸。",
+          "effectEn": "Roll 6D6: each 4+ inflicts 1 MW.",
+          "effectZh": "擲 6D6，每個 4+ 造成 1 點致命傷！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-vanguard-onslaught",
+      "nameEn": "Vanguard Onslaught",
+      "nameZh": "先鋒猛攻（滲透伏擊・推進即衝）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleName": "Questing Tendrils",
+      "ruleNameZh": "探索觸鬚 (Questing Tendrils)",
+      "ruleText": "All TYRANIDS can charge after Falling Back; VANGUARD INVADER units can also charge after Advancing! Deathleaper can be Warlord.",
+      "ruleTextZh": "全軍撤退後皆可衝鋒；[先鋒入侵者] 單位推進後更可直接衝鋒！死神躍者可任戰帥！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-chameleonic",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Chameleonic",
+          "nameZh": "變色偽裝",
+          "points": 15,
+          "restrictionEn": "VANGUARD INVADER only.",
+          "restrictionZh": "僅限先鋒入侵者。",
+          "textEn": "Unit gains Stealth.",
+          "textZh": "裝備者小隊獲得 [隱匿]。"
+        },
+        {
+          "id": "tyr-enh-hunting-grounds",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Hunting Grounds",
+          "nameZh": "獵殺場",
+          "points": 30,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "When enemy arrives from Reserves, on 2+ it must take Battle-shock.",
+          "textZh": "對手預備隊進場時擲 2+ 強制戰鬥震撼檢定。"
+        },
+        {
+          "id": "tyr-enh-neuronode",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Neuronode",
+          "nameZh": "神經節點",
+          "points": 20,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Redeploy up to 3 VANGUARD INVADER units after deployment.",
+          "textZh": "部署後重新部署最多 3 個先鋒入侵者單位。"
+        },
+        {
+          "id": "tyr-enh-stalker",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Stalker",
+          "nameZh": "潛行獵手",
+          "points": 10,
+          "restrictionEn": "VANGUARD INVADER only.",
+          "restrictionZh": "僅限先鋒入侵者。",
+          "textEn": "Pick 1 enemy start of game: bearer +1 to Hit & +1 to Wound vs it.",
+          "textZh": "指定 1 敵單位，裝備者對其命中與致傷各 +1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-surprise-assault",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Surprise Assault",
+          "nameZh": "突襲強攻",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "mine",
+          "whenEn": "Shooting or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "That VANGUARD INVADER unit.",
+          "targetZh": "該先鋒入侵者單位。",
+          "effectEn": "Target takes Battle-shock; +1 to Hit (+1 to Wound if failed).",
+          "effectZh": "目標震撼檢定，本隊命中 +1（敵失敗再致傷 +1）！"
+        },
+        {
+          "id": "tyr-strat-assassin-beasts",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Assassin Beasts",
+          "nameZh": "刺客異獸",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One VANGUARD INVADER INFANTRY.",
+          "targetZh": "1 個先鋒入侵者步兵。",
+          "effectEn": "Melee weapons gain [PRECISION].",
+          "effectZh": "近戰武器獲 [精準]。"
+        },
+        {
+          "id": "tyr-strat-seeded-broods",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Seeded Broods",
+          "nameZh": "播種蟲巢",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "Up to 2 VANGUARD INVADERS (or 1 other) in Reserves.",
+          "targetZh": "預備隊中至多 2 先鋒單位。",
+          "effectEn": "Treat battle round as +1 for Reserves arrival (R1 Deep Strike!).",
+          "effectZh": "增援進場將回合數視為 +1（第 1 回合就能空降！）。"
+        },
+        {
+          "id": "tyr-strat-hypersensory-scillia",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Hypersensory Scillia",
+          "nameZh": "超感纖毛",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase within 8\".",
+          "whenZh": "對手移動階段敵停於 8\" 內。",
+          "targetEn": "Up to 2 unengaged VANGUARD INVADERS.",
+          "targetZh": "至多 2 未接戰先鋒單位。",
+          "effectEn": "Each makes a 6\" reactive Normal move.",
+          "effectZh": "各進行至多 6\" 反應移動。"
+        },
+        {
+          "id": "tyr-strat-unseen-lurkers",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Unseen Lurkers",
+          "nameZh": "無形潛伏者",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase.",
+          "whenZh": "對手射擊階段。",
+          "targetEn": "One VANGUARD INVADER unit.",
+          "targetZh": "1 個先鋒入侵者單位。",
+          "effectEn": "Untargetable beyond 18\" (6\" if Lone Operative!).",
+          "effectZh": "18\" 外不可瞄準（獨行特工縮為 6\" 內才可瞄準！）。"
+        },
+        {
+          "id": "tyr-strat-invisible-hunter",
+          "detachmentId": "tyr-vanguard-onslaught",
+          "nameEn": "Invisible Hunter",
+          "nameZh": "隱形獵手",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束。",
+          "targetEn": "Up to 2 VANGUARD INVADERS >3\" from enemies.",
+          "targetZh": "距敵 >3\" 之至多 2 先鋒單位。",
+          "effectEn": "Place into Strategic Reserves.",
+          "effectZh": "收回戰略預備隊！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-assimilation-swarm",
+      "nameEn": "Assimilation Swarm",
+      "nameZh": "同化蟲群（收割再生・無限回血）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Feed the Swarm",
+      "ruleNameZh": "滋養蟲群 (Feed the Swarm)",
+      "ruleText": "In your Command phase, each HARVESTER unit Regenerates 1 friendly unit within 6\": heal D3+1W, return 1 non-Character Infantry model, or return 3 Endless Multitude models.",
+      "ruleTextZh": "我方指揮階段，每個 [收割者] 單位可為 6\" 內 1 友軍「再生」：回復 D3+1 血、復活 1 名非角色步兵，或復活 3 名小蟲！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-biophagic-flow",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Biophagic Flow",
+          "nameZh": "噬生流",
+          "points": 10,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Harvesters within 12\" regenerate friendly units up to 9\" away.",
+          "textZh": "12\" 內收割者的再生距離擴大至 9\"。"
+        },
+        {
+          "id": "tyr-enh-instinctive-defence",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Instinctive Defence",
+          "nameZh": "本能防禦",
+          "points": 15,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Within 6\" of Harvester: Heroic Intervention -1CP & Fights First!",
+          "textZh": "收割者 6\" 內享 [先手攻擊] 且英雄介入減 1 CP！"
+        },
+        {
+          "id": "tyr-enh-parasitic-biomorphology",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Parasitic Biomorphology",
+          "nameZh": "寄生生物形態",
+          "points": 25,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "+1 S melee (+1 A permanently after killing enemy within 6\" of Harvester).",
+          "textZh": "近戰力量 +1；於收割者 6\" 內擊殺敵軍後永久再 +1 攻擊次數！"
+        },
+        {
+          "id": "tyr-enh-regenerating-monstrosity",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Regenerating Monstrosity",
+          "nameZh": "再生畸獸",
+          "points": 20,
+          "restrictionEn": "Non-MONSTER model only.",
+          "restrictionZh": "僅限非巨獸模型。",
+          "textEn": "Unit may be regenerated up to twice per phase.",
+          "textZh": "所屬單位每階段可被再生兩次！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-broodguard-impulse",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Broodguard Impulse",
+          "nameZh": "護巢衝動",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "When a HARVESTER is destroyed.",
+          "whenZh": "收割者被摧毀時。",
+          "targetEn": "That destroyed HARVESTER.",
+          "targetZh": "該剛陣亡收割者。",
+          "effectEn": "Army gains +1 to Wound vs that killer all battle!",
+          "effectZh": "全軍直到對戰結束對該兇手致傷 +1！"
+        },
+        {
+          "id": "tyr-strat-reclaim-biomass",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Reclaim Biomass",
+          "nameZh": "回收生物質",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "When a TYRANIDS unit dies within 6\" of Harvester.",
+          "whenZh": "友軍於收割者 6\" 內全滅時。",
+          "targetEn": "One HARVESTER within 6\".",
+          "targetZh": "6\" 內 1 收割者。",
+          "effectEn": "Immediately Regenerate 1 friendly unit within 6\".",
+          "effectZh": "立即為 6\" 內另 1 友軍觸發再生！"
+        },
+        {
+          "id": "tyr-strat-tyrannoformed",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Tyrannoformed",
+          "nameZh": "泰倫化據點",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Command phase.",
+          "whenZh": "指揮階段。",
+          "targetEn": "One HARVESTER on controlled objective.",
+          "targetZh": "據點上 1 收割者。",
+          "effectEn": "Sticky objective.",
+          "effectZh": "使該據點保持黏性控制。"
+        },
+        {
+          "id": "tyr-strat-ablative-carapace",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Ablative Carapace",
+          "nameZh": "燒蝕甲殼",
+          "cp": 2,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段。",
+          "targetEn": "One HARVESTER unit.",
+          "targetZh": "1 個收割者單位。",
+          "effectEn": "5+ FNP (4+ FNP if on controlled objective!).",
+          "effectZh": "獲得 5+ 無懼傷痛（站我控據點升級為 4+！）。"
+        },
+        {
+          "id": "tyr-strat-secure-biomass",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Secure Biomass",
+          "nameZh": "確保生物質",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One TYRANIDS unit.",
+          "targetZh": "1 個泰倫單位。",
+          "effectEn": "Melee gains [LETHAL HITS] (5+ Crits if HARVESTER).",
+          "effectZh": "近戰獲 [致命命中]（收割者享 5+ 爆擊）。"
+        },
+        {
+          "id": "tyr-strat-rapacious-hunger",
+          "detachmentId": "tyr-assimilation-swarm",
+          "nameEn": "Rapacious Hunger",
+          "nameZh": "貪婪飢餓",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "mine",
+          "whenEn": "After destroying an enemy in Fight phase.",
+          "whenZh": "近戰消滅敵軍後。",
+          "targetEn": "That TYRANIDS unit.",
+          "targetZh": "該單位。",
+          "effectEn": "Immediately Regenerate (flat 3W heal if HARVESTER).",
+          "effectZh": "立即觸發再生（收割者直接回滿 3 血）。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-synaptic-nexus",
+      "nameEn": "Synaptic Nexus",
+      "nameZh": "突觸樞紐（靈能軍團・三輪突觸指令）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Synaptic Imperatives",
+      "ruleNameZh": "突觸指令 (Synaptic Imperatives)",
+      "ruleText": "Start of battle round: activate 1 of 3 once-per-game Synapse-range buffs: 5++ Invuln / +1 Advance & Charge / +1 to melee Hit!",
+      "ruleTextZh": "戰鬥輪開始於突觸範圍內三選一全輪啟動（各限 1 次）：全體 5++ 無敵／推進與衝鋒 +1／近戰命中 +1！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-power-of-the-hive-mind",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Power of the Hive Mind",
+          "nameZh": "蟲巢意志之力",
+          "points": 10,
+          "restrictionEn": "TYRANIDS PSYKER only.",
+          "restrictionZh": "僅限泰倫靈能者。",
+          "textEn": "+1 S and +1 AP on bearer's psychic weapons.",
+          "textZh": "裝備者靈能武器 S 與 AP 各改善 1。"
+        },
+        {
+          "id": "tyr-enh-psychostatic-disruption",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Psychostatic Disruption",
+          "nameZh": "靈能靜態干擾",
+          "points": 30,
+          "restrictionEn": "TYRANIDS SYNAPSE only.",
+          "restrictionZh": "僅限突觸模型。",
+          "textEn": "12\" anti-Reserves bubble; once per game delay enemy Strategic Reserves on 4+.",
+          "textZh": "12\" 反空降禁區；每場 1 次於 R1-R2 擲 4+ 阻擋敵戰略預備隊進場。"
+        },
+        {
+          "id": "tyr-enh-synaptic-control",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Synaptic Control",
+          "nameZh": "突觸掌控",
+          "points": 20,
+          "restrictionEn": "TYRANIDS SYNAPSE only.",
+          "restrictionZh": "僅限突觸模型。",
+          "textEn": "Reduce incoming Damage by 1.",
+          "textZh": "裝備者承受攻擊傷害 -1。"
+        },
+        {
+          "id": "tyr-enh-dirgeheart-of-kharis",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "The Dirgeheart of Kharis",
+          "nameZh": "卡里斯哀嚎之心",
+          "points": 15,
+          "restrictionEn": "TYRANIDS SYNAPSE only.",
+          "restrictionZh": "僅限突觸模型。",
+          "textEn": "Enemies within 9\" suffer -1 Leadership.",
+          "textZh": "9\" 內敵軍領導力 -1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-smothering-shadow",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "The Smothering Shadow",
+          "nameZh": "窒息陰影",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "When enemy fails Battle-shock within 12\" of SYNAPSE.",
+          "whenZh": "突觸 12\" 內敵軍震撼失敗時。",
+          "targetEn": "One SYNAPSE unit within 12\".",
+          "targetZh": "12\" 內 1 突觸單位。",
+          "effectEn": "Roll 6D6: each 3+ inflicts 1 MW!",
+          "effectZh": "擲 6D6，每個 3+ 造成 1 點致命傷！"
+        },
+        {
+          "id": "tyr-strat-synaptic-channelling",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Synaptic Channelling",
+          "nameZh": "突觸導引",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Command phase.",
+          "whenZh": "指揮階段。",
+          "targetEn": "One SYNAPSE unit.",
+          "targetZh": "1 個突觸單位。",
+          "effectEn": "Extend its Synapse Range to 9\" this turn.",
+          "effectZh": "本回合該單位突觸範圍擴大至 9\"。"
+        },
+        {
+          "id": "tyr-strat-irresistible-will",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Irresistible Will",
+          "nameZh": "不可抗拒意志",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One SYNAPSE + 1 visible enemy within 24\".",
+          "targetZh": "1 突觸與 24\" 內敵軍。",
+          "effectEn": "Friendly units within 6\" of SYNAPSE re-roll Hit 1s & Wound 1s vs target.",
+          "effectZh": "突觸 6\" 內友軍打該目標重擲命中 1 與致傷 1！"
+        },
+        {
+          "id": "tyr-strat-reinforced-hive-node",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Reinforced Hive Node",
+          "nameZh": "強化蟲巢節點",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段。",
+          "targetEn": "One SYNAPSE unit.",
+          "targetZh": "1 個突觸單位。",
+          "effectEn": "Worsen incoming AP by 1.",
+          "effectZh": "針對本單位的攻擊穿透 AP 惡化 1。"
+        },
+        {
+          "id": "tyr-strat-imperative-dominance",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Imperative Dominance",
+          "nameZh": "指令支配",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One unit in Synapse Range.",
+          "targetZh": "突觸範圍內 1 單位。",
+          "effectEn": "Select any Synaptic Imperative for this unit (even if already used).",
+          "effectZh": "為該單位單獨啟動任一突觸指令（不限已用過）。"
+        },
+        {
+          "id": "tyr-strat-override-instincts",
+          "detachmentId": "tyr-synaptic-nexus",
+          "nameEn": "Override Instincts",
+          "nameZh": "覆寫本能",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement phase after Falling Back.",
+          "whenZh": "我方移動階段撤退後。",
+          "targetEn": "One unit in Synapse Range.",
+          "targetZh": "突觸範圍內 1 單位。",
+          "effectEn": "Eligible to shoot and charge after Falling Back.",
+          "effectZh": "撤退後仍可射擊與衝鋒。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-unending-swarm",
+      "nameEn": "Unending Swarm",
+      "nameZh": "無盡蟲潮（百隻小蟲・受擊湧進）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Insurmountable Odds",
+      "ruleNameZh": "勢不可擋蟲潮 (Insurmountable Odds)",
+      "ruleText": "In opponent's Shooting phase, whenever an ENDLESS MULTITUDE unit loses models, it may surge up to D6\" toward the nearest enemy!",
+      "ruleTextZh": "對手射擊階段每當 [無盡蟲群] 單位出現陣亡，立即向前湧進至多 D6\" 貼臉！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-adrenalised-onslaught",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Adrenalised Onslaught",
+          "nameZh": "腎上腺猛攻",
+          "points": 15,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "+3\" Pile-in and Consolidate.",
+          "textZh": "擁擠與鞏固距離各 +3\"。"
+        },
+        {
+          "id": "tyr-enh-naturalised-camouflage",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Naturalised Camouflage",
+          "nameZh": "自然偽裝",
+          "points": 30,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Start of R1: grant Benefit of Cover to 3 ENDLESS MULTITUDE units within 9\" for R1.",
+          "textZh": "R1 賦予 9\" 內至多 3 隊小蟲整輪掩體優勢。"
+        },
+        {
+          "id": "tyr-enh-piercing-talons",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Piercing Talons",
+          "nameZh": "穿甲利爪",
+          "points": 25,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "Critical Wounds improve AP by 1.",
+          "textZh": "致命致傷時穿透 AP 改善 1。"
+        },
+        {
+          "id": "tyr-enh-relentless-hunger",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Relentless Hunger",
+          "nameZh": "無盡飢餓",
+          "points": 20,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫模型。",
+          "textEn": "+2\" Move for bearer's unit.",
+          "textZh": "裝備者小隊移動力 M +2\"。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-synaptic-goading",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Synaptic Goading",
+          "nameZh": "突觸驅策",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Before ENDLESS MULTITUDE surges.",
+          "whenZh": "小蟲血湧移動前。",
+          "targetEn": "That ENDLESS MULTITUDE unit in Synapse.",
+          "targetZh": "突觸內該小蟲單位。",
+          "effectEn": "Re-roll D6 surge and move toward closest objective instead!",
+          "effectZh": "重擲血湧 D6 且改為朝最近據點搶點！"
+        },
+        {
+          "id": "tyr-strat-unending-waves",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Unending Waves",
+          "nameZh": "無盡波次",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Once per battle when ENDLESS MULTITUDE dies.",
+          "whenZh": "每場 1 次，小蟲單位全滅時。",
+          "targetEn": "That destroyed ENDLESS MULTITUDE unit.",
+          "targetZh": "該剛全滅之小蟲單位。",
+          "effectEn": "Add identical full-strength unit to Strategic Reserves!",
+          "effectZh": "滿編重生 1 整隊進戰略預備隊！"
+        },
+        {
+          "id": "tyr-strat-teeming-masses",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Teeming Masses",
+          "nameZh": "密集群體",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段。",
+          "targetEn": "One ENDLESS MULTITUDE unit.",
+          "targetZh": "1 個無盡蟲群單位。",
+          "effectEn": "Subtract 1 from incoming Hit rolls.",
+          "effectZh": "敵方攻擊命中 -1。"
+        },
+        {
+          "id": "tyr-strat-swarming-masses",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Swarming Masses",
+          "nameZh": "蜂擁襲擊",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One ENDLESS MULTITUDE unit.",
+          "targetZh": "1 個無盡蟲群單位。",
+          "effectEn": "Weapons gain [SUSTAINED HITS 1] (5+ Crits if 15+ models!).",
+          "effectZh": "獲 [連擊 1]；若 15 名以上享 5+ 爆擊！"
+        },
+        {
+          "id": "tyr-strat-bounding-advance",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Bounding Advance",
+          "nameZh": "飛躍推進",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One ENDLESS MULTITUDE unit.",
+          "targetZh": "1 個無盡蟲群單位。",
+          "effectEn": "Auto-Advance +6\" without rolling.",
+          "effectZh": "推進免擲骰直接 +6\"。"
+        },
+        {
+          "id": "tyr-strat-preservation-imperative",
+          "detachmentId": "tyr-unending-swarm",
+          "nameEn": "Preservation Imperative",
+          "nameZh": "保存指令",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase.",
+          "whenZh": "對手射擊階段。",
+          "targetEn": "One ENDLESS MULTITUDE unit.",
+          "targetZh": "1 個無盡蟲群單位。",
+          "effectEn": "Treated as <5 models against [BLAST] weapons!",
+          "effectZh": "免疫 [爆破 (BLAST)] 額外加骰！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-ambush-predators",
+      "nameEn": "Ambush Predators",
+      "nameZh": "伏擊掠食者（1 DP・利克特深打）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Mindhunger",
+      "ruleNameZh": "心智飢渴 (Mindhunger)",
+      "ruleText": "Deathleaper, Lictor, and Neurolictor gain Deep Strike; Lictor/Neurolictor re-roll Hit 1s vs CHARACTERS.",
+      "ruleTextZh": "死神躍者、利克特與神經利克特全部獲得 [深度打擊]；攻擊角色時重擲命中 1！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-cryptophotaic-camouflage",
+          "detachmentId": "tyr-ambush-predators",
+          "nameEn": "Cryptophotaic Camouflage (Upgrade)",
+          "nameZh": "隱光偽裝（升級）",
+          "points": 15,
+          "restrictionEn": "Von Ryan's Leapers unit only.",
+          "restrictionZh": "僅限馮・萊恩跳躍者。",
+          "textEn": "Unit has -3\" detection range.",
+          "textZh": "該單位偵測距離 -3\"。"
+        },
+        {
+          "id": "tyr-enh-encircling-horrors",
+          "detachmentId": "tyr-ambush-predators",
+          "nameEn": "Encircling Horrors (Upgrade)",
+          "nameZh": "包圍恐懼（升級）",
+          "points": 20,
+          "restrictionEn": "Lictor/Neurolictor/Leapers only.",
+          "restrictionZh": "僅限利克特或跳躍者。",
+          "textEn": "Enemy ends move within 8\": reactive Normal move up to D3+3\".",
+          "textZh": "敵停於 8\" 內可進行 D3+3\" 反應移動。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-counterpredation",
+          "detachmentId": "tyr-ambush-predators",
+          "nameEn": "Counterpredation",
+          "nameZh": "反掠食",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "Deathleaper/Lictor/Neurolictor/Leapers.",
+          "targetZh": "死神躍者／利克特／跳躍者。",
+          "effectEn": "+1 S and +1 AP vs hidden units.",
+          "effectZh": "攻擊隱藏目標時力量與 AP 各 +1。"
+        },
+        {
+          "id": "tyr-strat-scanner-gheist",
+          "detachmentId": "tyr-ambush-predators",
+          "nameEn": "Scanner Gheist",
+          "nameZh": "掃描幽靈",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束。",
+          "targetEn": "One unengaged Deathleaper/Lictor/Neurolictor.",
+          "targetZh": "未接戰之利克特系單位。",
+          "effectEn": "Place into Strategic Reserves.",
+          "effectZh": "收回戰略預備隊！"
+        },
+        {
+          "id": "tyr-strat-hypersensory-adaptations",
+          "detachmentId": "tyr-ambush-predators",
+          "nameEn": "Hypersensory Adaptations",
+          "nameZh": "超感適應",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始。",
+          "targetEn": "Deathleaper/Lictor/Neurolictor/Leapers.",
+          "targetZh": "利克特／跳躍者單位。",
+          "effectEn": "Visible enemy within 12\" gets +6\" detection range.",
+          "effectZh": "令 12\" 內 1 敵軍偵測距離 +6\"。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-talons-of-the-norn-queen",
+      "nameEn": "Talons of the Norn Queen",
+      "nameZh": "諾恩蟲后之爪（1 DP・諾恩巨獸強化）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Higher Imperatives",
+      "ruleNameZh": "至高指令 (Higher Imperatives)",
+      "ruleText": "Norn Emissary and Norn Assimilator gain Protean Purpose: once per battle in your Command phase, re-select Singular Purpose!",
+      "ruleTextZh": "諾恩使者與諾恩同化者每場可於指揮階段免費重新指定一次「單一使命」據點或獵殺目標！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-destabilising-predation",
+          "detachmentId": "tyr-talons-of-the-norn-queen",
+          "nameEn": "Destabilising Predation (Upgrade)",
+          "nameZh": "失穩掠食（升級）",
+          "points": 20,
+          "restrictionEn": "Norn Emissary unit only.",
+          "restrictionZh": "僅限諾恩使者。",
+          "textEn": "Ranged attacks gain [ANTI-CHARACTER 2+].",
+          "textZh": "遠程武器獲 [反角色 2+]。"
+        },
+        {
+          "id": "tyr-enh-synaptoprescience",
+          "detachmentId": "tyr-talons-of-the-norn-queen",
+          "nameEn": "Synaptoprescience (Upgrade)",
+          "nameZh": "突觸預知（升級）",
+          "points": 30,
+          "restrictionEn": "Norn Assimilator unit only.",
+          "restrictionZh": "僅限諾恩同化者。",
+          "textEn": "Gains 4+ Invulnerable Save!",
+          "textZh": "諾恩同化者直接獲得 4+ 無敵豁免！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-lesser-prey",
+          "detachmentId": "tyr-talons-of-the-norn-queen",
+          "nameEn": "Lesser Prey",
+          "nameZh": "卑微獵物",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "Norn Emissary or Norn Assimilator.",
+          "targetZh": "諾恩使者或同化者。",
+          "effectEn": "Melee attacks gain +2 Strength.",
+          "effectZh": "近戰力量 S +2！"
+        },
+        {
+          "id": "tyr-strat-catalytic-biofortification",
+          "detachmentId": "tyr-talons-of-the-norn-queen",
+          "nameEn": "Catalytic Biofortification",
+          "nameZh": "催化生物強化",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "When Norn Assimilator suffers a mortal wound.",
+          "whenZh": "諾恩同化者承受致命傷時。",
+          "targetEn": "That Norn Assimilator.",
+          "targetZh": "該諾恩同化者。",
+          "effectEn": "Gain 4+ FNP against mortal wounds.",
+          "effectZh": "獲得對致命傷 4+ 無懼傷痛。"
+        },
+        {
+          "id": "tyr-strat-tanglestrike-rounds",
+          "detachmentId": "tyr-talons-of-the-norn-queen",
+          "nameEn": "Tanglestrike Rounds",
+          "nameZh": "纏繞魚叉",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "After Norn Assimilator shoots.",
+          "whenZh": "諾恩同化者射擊後。",
+          "targetEn": "That Norn Assimilator.",
+          "targetZh": "該諾恩同化者。",
+          "effectEn": "Hit enemy is tethered (-2\" Move until next Command phase).",
+          "effectZh": "受擊敵軍被纏繞，移動力 -2\"。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-warrior-bioform-onslaught",
+      "nameEn": "Warrior Bioform Onslaught",
+      "nameZh": "武士生物猛攻（1 DP・泰倫武士 5++ 戰線）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Leader-beasts",
+      "ruleNameZh": "領袖異獸 (Leader-beasts)",
+      "ruleText": "Tyranid Warriors (Melee & Ranged) gain BATTLELINE, and Warriors + Tyranid Primes gain a 5+ Invulnerable Save!",
+      "ruleTextZh": "遠／近戰泰倫武士升級為 [戰線]，且所有泰倫武士與泰倫首領全面獲得 5+ 無敵豁免！",
+      "enhancements": [
+        {
+          "id": "tyr-enh-elevated-might",
+          "detachmentId": "tyr-warrior-bioform-onslaught",
+          "nameEn": "Elevated Might",
+          "nameZh": "升華神力",
+          "points": 30,
+          "restrictionEn": "Tyranid Prime only.",
+          "restrictionZh": "僅限泰倫首領。",
+          "textEn": "Melee attacks re-roll Wounds and improve AP by 1.",
+          "textZh": "近戰全重擲致傷且穿透 AP 改善 1。"
+        },
+        {
+          "id": "tyr-enh-ocular-adaptation",
+          "detachmentId": "tyr-warrior-bioform-onslaught",
+          "nameEn": "Ocular Adaptation",
+          "nameZh": "視覺適應",
+          "points": 20,
+          "restrictionEn": "Tyranid Prime only.",
+          "restrictionZh": "僅限泰倫首領。",
+          "textEn": "Unit melee attacks gain +1 to Hit.",
+          "textZh": "所屬武士小隊近戰命中 +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "tyr-strat-alien-physiology",
+          "detachmentId": "tyr-warrior-bioform-onslaught",
+          "nameEn": "Alien Physiology",
+          "nameZh": "異星生理構造",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段。",
+          "targetEn": "One TYRANID WARRIORS unit.",
+          "targetZh": "1 個泰倫武士單位。",
+          "effectEn": "Incoming S > T attacks suffer -1 to Wound.",
+          "effectZh": "受力量大於耐力攻擊時敵致傷 -1。"
+        },
+        {
+          "id": "tyr-strat-parasitic-payload",
+          "detachmentId": "tyr-warrior-bioform-onslaught",
+          "nameEn": "Parasitic Payload",
+          "nameZh": "寄生彈頭",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One TYRANID WARRIORS unit.",
+          "targetZh": "1 個泰倫武士單位。",
+          "effectEn": "Ranged attacks gain [IGNORES COVER].",
+          "effectZh": "遠程武器獲 [無視掩體]。"
+        },
+        {
+          "id": "tyr-strat-synaptic-micronodes",
+          "detachmentId": "tyr-warrior-bioform-onslaught",
+          "nameEn": "Synaptic Micronodes",
+          "nameZh": "微突觸節點",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "End of your Movement phase.",
+          "whenZh": "我方移動階段結束。",
+          "targetEn": "One TYRANID WARRIORS unit on objective.",
+          "targetZh": "據點上 1 隊泰倫武士。",
+          "effectEn": "Sticky objective.",
+          "effectZh": "使該據點保持黏性控制。"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "tyr-the-swarmlord",
+      "nameEn": "The Swarmlord",
+      "nameZh": "蟲巢之主（史瓦姆領主）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 210
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 10,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "SYNAPSE",
+        "THE SWARMLORD"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-synaptic-pulse",
+          "nameEn": "Synaptic Pulse",
+          "nameZh": "突觸脈衝",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-bone-sabres",
+          "nameEn": "Bone sabres",
+          "nameZh": "四柄骨軍刀",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-hive-commander",
+          "nameEn": "Hive Commander",
+          "nameZh": "蟲巢統帥（每回合 +1 CP！）",
+          "type": "datasheet",
+          "textEn": "Start of your Command phase: gain 1CP! Plus 12\" aura makes opponent Stratagems cost +1CP!",
+          "textZh": "每回合我方指揮階段穩定 +1 CP，且 12\" 光環令敵軍計謀額外 +1 CP！"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-tyrant-guard"
+      ]
+    },
+    {
+      "id": "tyr-deathleaper",
+      "nameEn": "Deathleaper",
+      "nameZh": "死神躍者",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 6,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "VANGUARD INVADER",
+        "DEATHLEAPER"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-dl-talons",
+          "nameEn": "Lictor claws and talons",
+          "nameZh": "利克特巨爪與利刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PRECISION"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "Deploy anywhere >9\" from enemy DZ and models.",
+          "textZh": "開局可前置部署至距敵軍部署區與模型 >9\" 處。"
+        },
+        {
+          "id": "tyr-ab-lone-op",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特工",
+          "type": "core",
+          "textEn": "Cannot be targeted outside 12\".",
+          "textZh": "12\" 以外無法被遠程瞄準。"
+        },
+        {
+          "id": "tyr-ab-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "-1 to incoming ranged Hit rolls.",
+          "textZh": "敵方遠程射擊本單位命中 -1。"
+        },
+        {
+          "id": "tyr-ab-fights-first",
+          "nameEn": "Fights First",
+          "nameZh": "先手攻擊",
+          "type": "core",
+          "textEn": "Fights first in melee.",
+          "textZh": "近戰常駐 [先手攻擊]。"
+        },
+        {
+          "id": "tyr-ab-fear-unseen",
+          "nameEn": "Fear of the Unseen (Aura)",
+          "nameZh": "無形恐懼光環",
+          "type": "datasheet",
+          "textEn": "Enemies within 6\" suffer -1 Leadership and take Battle-shock if Below Starting Strength.",
+          "textZh": "6\" 內敵軍領導力 -1 且減員即須震撼檢定！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-old-one-eye",
+      "nameEn": "Old One Eye",
+      "nameZh": "獨眼老魔",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 9,
+        "ld": "8+",
+        "oc": 3,
+        "baseSize": "105x70mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "OLD ONE EYE"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-ooe-strike",
+          "nameEn": "Old One Eye's claws and talons - strike",
+          "nameZh": "獨眼巨鉗・重擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
+        },
+        {
+          "id": "tyr-w-ooe-sweep",
+          "nameEn": "Old One Eye's claws and talons - sweep",
+          "nameZh": "獨眼巨鉗・橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-fnp-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "5+ FNP and heals D3W each Command phase.",
+          "textZh": "5+ 無懼傷痛＋每指揮階段自癒 D3 血；帶領肉搏巨獸全重擲命中！"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-carnifexes"
+      ]
+    },
+    {
+      "id": "tyr-the-red-terror",
+      "nameEn": "The Red Terror",
+      "nameZh": "赤紅恐懼",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "BEAST",
+        "CHARACTER",
+        "EPIC HERO",
+        "BURROWER",
+        "THE RED TERROR"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-rt-talons",
+          "nameEn": "Scything talons and jaws",
+          "nameZh": "鐮刀爪與吞噬巨顎",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-hive-tyrant",
+      "nameEn": "Hive Tyrant",
+      "nameZh": "蟲巢暴君（步行）",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 195
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 10,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "PSYKER",
+        "SYNAPSE",
+        "HIVE TYRANT"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-heavy-venom",
+          "nameEn": "Heavy venom cannon",
+          "nameZh": "重型毒液砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-ht-bonesword",
+          "nameEn": "Monstrous bonesword and lash whip",
+          "nameZh": "巨型骨劍與毒鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-will-hive-mind",
+          "nameEn": "Will of the Hive Mind",
+          "nameZh": "蟲巢意志（減費計謀＋突擊／致命光環）",
+          "type": "datasheet",
+          "textEn": "Once per battle round, reduce a Stratagem targeting a unit within 12\" by -1CP! Friendly ranged weapons within 6\" gain [ASSAULT] and [LETHAL HITS]!",
+          "textZh": "每輪 1 次對 12\" 內友軍計謀 -1 CP，且 6\" 光環賦予友軍遠程武器 [突擊] 與 [致命命中]！"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-tyrant-guard"
+      ]
+    },
+    {
+      "id": "tyr-winged-hive-tyrant",
+      "nameEn": "Winged Hive Tyrant",
+      "nameZh": "雙翼蟲巢暴君",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 185
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "FLY",
+        "PSYKER",
+        "SYNAPSE",
+        "VANGUARD INVADER",
+        "WINGED HIVE TYRANT"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-wht-psychic",
+          "nameEn": "Psychic Scream",
+          "nameZh": "靈能尖嘯",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-wht-bonesword",
+          "nameEn": "Monstrous bonesword and lash whip",
+          "nameZh": "巨型骨劍與毒鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-wht-will",
+          "nameEn": "Will of the Hive Mind / Paroxysm",
+          "nameZh": "蟲巢意志（減 1 CP）／劇痛靈能",
+          "type": "datasheet",
+          "textEn": "Once per battle round -1CP Stratagem within 12\"; in Fight phase force an engaged enemy to lose -1 Attack!",
+          "textZh": "每輪 1 次 12\" 內計謀 -1 CP；近戰階段令 1 接戰敵軍攻擊次數 -1！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-neurotyrant",
+      "nameEn": "Neurotyrant",
+      "nameZh": "神經暴君",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 8,
+        "sv": "4+",
+        "invuln": "4+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "FLY",
+        "PSYKER",
+        "SYNAPSE",
+        "NEUROTYRANT"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-psychic-scream-nt",
+          "nameEn": "Psychic scream",
+          "nameZh": "靈能尖嘯",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "PSYCHIC",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-nt-claws",
+          "nameEn": "Neurotyrant claws and lashes",
+          "nameZh": "神經暴君觸爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-node-lash",
+          "nameEn": "Node Lash / Psychic Terror",
+          "nameZh": "節點鞭策（全隊 +1 命中＆全場亞空間陰影 -1！）",
+          "type": "datasheet",
+          "textEn": "Leading unit gains +1 to Hit (+1 to Wound vs Battle-shocked)! When unleashing Shadow in the Warp, ALL enemies suffer an extra -1!",
+          "textZh": "附掛腦蟲小隊時全隊命中 +1（對震撼目標再致傷 +1）！釋放亞空間陰影時全場敵軍額外再 -1！"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-neurogaunts",
+        "tyr-tyrant-guard",
+        "tyr-zoanthropes"
+      ]
+    },
+    {
+      "id": "tyr-broodlord",
+      "nameEn": "Broodlord",
+      "nameZh": "基因竊取者巢主",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 5,
+        "sv": "4+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "75x42mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "VANGUARD INVADER",
+        "BROODLORD"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-broodlord-claws",
+          "nameEn": "Broodlord claws and talons",
+          "nameZh": "巢主撕裂利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-scouts-8",
+          "nameEn": "Scouts 8\"",
+          "nameZh": "偵察 8\"",
+          "type": "core",
+          "textEn": "Pre-game 8\" Scouts move with Genestealers.",
+          "textZh": "與基因竊取者共享開局前 8\" 偵察移動。"
+        },
+        {
+          "id": "tyr-ab-vicious-insight",
+          "nameEn": "Vicious Insight",
+          "nameZh": "兇殘洞察（全隊毀滅傷口！）",
+          "type": "datasheet",
+          "textEn": "Leading unit's melee weapons gain [DEVASTATING WOUNDS]!",
+          "textZh": "賦予所屬基因竊取者全隊近戰 [毀滅傷口]！"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-genestealers"
+      ]
+    },
+    {
+      "id": "tyr-hyperadapted-raveners",
+      "nameEn": "Hyperadapted Raveners",
+      "nameZh": "超適應掠襲蛇蟲",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 165,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "BURROWER",
+        "VANGUARD INVADER",
+        "RAVENERS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-hrav-spine",
+          "nameEn": "Venom bolt",
+          "nameZh": "毒液棘刺",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-hrav-claws",
+          "nameEn": "Hyperadapted claws and talons",
+          "nameZh": "超適應鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-raveners"
+      ]
+    },
+    {
+      "id": "tyr-parasite-of-mortrex",
+      "nameEn": "Parasite of Mortrex",
+      "nameZh": "莫崔克斯寄生體",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 5,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "FLY",
+        "VANGUARD INVADER",
+        "PARASITE OF MORTREX"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-barbed-ovipositor",
+          "nameEn": "Barbed ovipositor",
+          "nameZh": "倒鉤產卵器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "EXTRA ATTACKS"
+          ]
+        },
+        {
+          "id": "tyr-w-pom-claws",
+          "nameEn": "Clawed limbs",
+          "nameZh": "利爪四肢",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-lone-op",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特工",
+          "type": "core",
+          "textEn": "Cannot be targeted outside 12\".",
+          "textZh": "12\" 以外無法被遠程瞄準。"
+        },
+        {
+          "id": "tyr-ab-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "-1 to incoming ranged Hit rolls.",
+          "textZh": "敵方遠程射擊本單位命中 -1。"
+        },
+        {
+          "id": "tyr-ab-parasitic-infection",
+          "nameEn": "Parasitic Infection",
+          "nameZh": "寄生孵化",
+          "type": "datasheet",
+          "textEn": "Killing infantry with Barbed Ovipositor spawns a Ripper Swarm!",
+          "textZh": "產卵器擊殺步兵時免費孵化撕裂者蟲群！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-tervigon",
+      "nameEn": "Tervigon",
+      "nameZh": "母蟲（泰維貢）",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 11,
+        "sv": "2+",
+        "w": 16,
+        "ld": "7+",
+        "oc": 5,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "PSYKER",
+        "SYNAPSE",
+        "TERVIGON"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-stinger-salvoes",
+          "nameEn": "Stinger salvoes",
+          "nameZh": "刺針齊射",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-tervigon-talons",
+          "nameEn": "Massive scything talons - strike",
+          "nameZh": "巨型鐮刀爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-dd-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命毀滅 D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D6 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D6 致命傷。"
+        },
+        {
+          "id": "tyr-ab-spawn-termagants",
+          "nameEn": "Spawn Termagants",
+          "nameZh": "孵化槍蟲（每回合復活 D3+3 槍蟲＋6\" 致命光環）",
+          "type": "datasheet",
+          "textEn": "Command phase: return D3+3 Termagants within 6\"; Termagants within 6\" gain [LETHAL HITS]!",
+          "textZh": "指揮階段免費復活 6\" 內 D3+3 名槍蟲，且 6\" 內槍蟲射擊獲 [致命命中]！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-tyranid-prime-lash-whip",
+      "nameEn": "Tyranid Prime with Lash Whip",
+      "nameZh": "毒鞭泰倫首領（步行）",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "SYNAPSE",
+        "TYRANID PRIME"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-tp-deathspitter",
+          "nameEn": "Deathspitter",
+          "nameZh": "死噴蟲槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-tp-lash-sword",
+          "nameEn": "Bonesword and lash whip",
+          "nameZh": "骨劍與毒鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-todo-11e",
+          "nameEn": "11E Profile Check Note",
+          "nameZh": "11版數值勘誤提示",
+          "type": "datasheet",
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-hormagaunts",
+        "tyr-termagants",
+        "tyr-tyranid-warriors-melee",
+        "tyr-tyranid-warriors-ranged"
+      ]
+    },
+    {
+      "id": "tyr-winged-tyranid-prime",
+      "nameEn": "Winged Tyranid Prime",
+      "nameZh": "雙翼泰倫首領",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "FLY",
+        "SYNAPSE",
+        "VANGUARD INVADER",
+        "WINGED TYRANID PRIME"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-wtp-talons",
+          "nameEn": "Prime talons",
+          "nameZh": "首領鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible bodyguard units listed on this datasheet.",
+          "textZh": "可於開戰前附掛至本資料卡指定的蟲巢護衛單位。"
+        },
+        {
+          "id": "tyr-ab-alpha-warrior",
+          "nameEn": "Alpha Warrior",
+          "nameZh": "領袖戰士（全隊連擊 1）",
+          "type": "datasheet",
+          "textEn": "Leading unit's weapons gain [SUSTAINED HITS 1]!",
+          "textZh": "賦予所屬武士或石像鬼小隊全武器 [連擊命中 1]！"
+        }
+      ],
+      "leaderTargets": [
+        "tyr-gargoyles",
+        "tyr-tyranid-warriors-melee",
+        "tyr-tyranid-warriors-ranged"
+      ]
+    },
+    {
+      "id": "tyr-termagants",
+      "nameEn": "Termagants",
+      "nameZh": "泰倫槍蟲",
+      "role": "Battleline",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 55
+        },
+        {
+          "models": 20,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 1,
+        "ld": "8+",
+        "oc": 2,
+        "baseSize": "28.5mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "ENDLESS MULTITUDE",
+        "TERMAGANTS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-fleshborer",
+          "nameEn": "Fleshborer",
+          "nameZh": "噬肉槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "tyr-w-spinefists",
+          "nameEn": "Spinefists",
+          "nameZh": "棘刺雙拳",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "PISTOL",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-gaunt-claws",
+          "nameEn": "Chitinous claws and teeth",
+          "nameZh": "甲殼利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "termagant-gun",
+          "nameEn": "Bio-weapon",
+          "nameZh": "全隊射擊生物槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "applyToModelCount": true,
+          "defaultChoiceId": "spinefists",
+          "choices": [
+            {
+              "id": "spinefists",
+              "labelEn": "Spinefists (2A Twin-linked Pistol)",
+              "labelZh": "棘刺雙拳（預設・2 發雙聯手槍）",
+              "addsWeaponIds": [
+                "tyr-w-spinefists"
+              ],
+              "replacesWeaponIds": [
+                "tyr-w-fleshborer"
+              ]
+            },
+            {
+              "id": "fleshborer",
+              "labelEn": "Fleshborer (18\" S5 Assault)",
+              "labelZh": "噬肉槍（18\" S5 突擊）",
+              "addsWeaponIds": [
+                "tyr-w-fleshborer"
+              ],
+              "replacesWeaponIds": [
+                "tyr-w-spinefists"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "tyr-ab-skulking-horrors",
+          "nameEn": "Skulking Horrors",
+          "nameZh": "狡猾反應移動",
+          "type": "datasheet",
+          "textEn": "When an enemy ends a move within 9\", make a D6\" reactive move!",
+          "textZh": "敵軍於 9\" 內結束移動時可立即反應移動 D6\"（搶點／卡位神技）！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-hormagaunts",
+      "nameEn": "Hormagaunts",
+      "nameZh": "泰倫刀蟲",
+      "role": "Battleline",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 70
+        },
+        {
+          "models": 20,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 1,
+        "ld": "8+",
+        "oc": 2,
+        "baseSize": "28.5mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "ENDLESS MULTITUDE",
+        "HORMAGAUNTS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-horma-talons",
+          "nameEn": "Hormagaunt talons",
+          "nameZh": "刀蟲鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-bounding-leap",
+          "nameEn": "Bounding Leap",
+          "nameZh": "飛躍衝鋒（推進後可直接衝鋒！）",
+          "type": "datasheet",
+          "textEn": "Eligible to declare a charge in a turn in which it Advanced!",
+          "textZh": "M10\" 推進後直接衝鋒，一回合衝過全場搶點！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-gargoyles",
+      "nameEn": "Gargoyles",
+      "nameZh": "石像鬼蟲群",
+      "role": "Battleline",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 75
+        },
+        {
+          "models": 20,
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 3,
+        "sv": "6+",
+        "w": 1,
+        "ld": "8+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "FLY",
+        "ENDLESS MULTITUDE",
+        "VANGUARD INVADER",
+        "GARGOYLES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-garg-fleshborer",
+          "nameEn": "Fleshborer",
+          "nameZh": "噬肉槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-garg-venom",
+          "nameEn": "Blinding venom",
+          "nameZh": "致盲毒液",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-winged-swarm",
+          "nameEn": "Winged Swarm",
+          "nameZh": "飛翼蟲群（射後飛走 6\"！）",
+          "type": "datasheet",
+          "textEn": "After shooting, move up to 6\" (cannot charge)—ultimate objective-stealing move!",
+          "textZh": "深打落地開火後免費再飛 6\" 直接搶走對手據點！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-tyrannocyte",
+      "nameEn": "Tyrannocyte",
+      "nameZh": "暴君孢子空降囊",
+      "role": "Dedicated Transport",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "8+",
+        "oc": 2,
+        "baseSize": "100mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "FLY",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "TYRANNOCYTE"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-tc-deathspitter",
+          "nameEn": "Tyrannocyte bio-weapons",
+          "nameZh": "空降囊生物砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-tc-whips",
+          "nameEn": "Flensing whips",
+          "nameZh": "剝皮觸鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-aerial-seeding",
+          "nameEn": "Aerial Seeding",
+          "nameZh": "空中播種（第 1 回合即可空降！）",
+          "type": "datasheet",
+          "textEn": "Must start in Reserves and may arrive on Turn 1!",
+          "textZh": "第 1 回合即可攜帶乘員直接空降戰場！"
+        }
+      ],
+      "transportRules": {
+        "capacity": 20,
+        "allowedKeywords": [
+          [
+            "TYRANIDS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "FLY"
+        ],
+        "summaryZh": "可搭載最多 20 名非飛行泰倫步兵（或 1 頭 12 血以下巨獸），且第 1 回合即可深打空降！"
+      }
+    },
+    {
+      "id": "tyr-barbgaunts",
+      "nameEn": "Barbgaunts",
+      "nameZh": "倒刺砲蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 50
+        },
+        {
+          "models": 10,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BARBGAUNTS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-barblauncher",
+          "nameEn": "Barblauncher",
+          "nameZh": "倒刺榴彈砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "HEAVY"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-bg-claws",
+          "nameEn": "Chitinous claws and teeth",
+          "nameZh": "甲殼利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-disruption-bomb",
+          "nameEn": "Disruption Bombardment",
+          "nameZh": "干擾轟擊（敵步兵減速 2\"！）",
+          "type": "datasheet",
+          "textEn": "Hit enemy INFANTRY suffers -2\" Move, Advance & Charge!",
+          "textZh": "命中敵方步兵直接令其移動／推進／衝鋒全減 2\"！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-biovores",
+      "nameEn": "Biovores",
+      "nameZh": "生體迫擊砲蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        },
+        {
+          "models": 2,
+          "basePoints": 100
+        },
+        {
+          "models": 3,
+          "basePoints": 140
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 5,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "80mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BIOVORES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-spore-mine-launcher",
+          "nameEn": "Spore Mine launcher",
+          "nameZh": "孢子雷發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "DEVASTATING WOUNDS",
+            "HEAVY",
+            "INDIRECT FIRE"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-bio-limbs",
+          "nameEn": "Chitin-barbed limbs",
+          "nameZh": "甲殼刺肢",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "tyr-ab-seed-spore",
+          "nameEn": "Seed Spore Mines",
+          "nameZh": "播種孢子雷（居家神兵！）",
+          "type": "datasheet",
+          "textEn": "Shooting phase: spawn a free Spore Mine unit within 48\" to screen or score!",
+          "textZh": "泰倫必帶居家神兵！48\" 遠距免費發射孢子雷卡位與做任務！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-genestealers",
+      "nameEn": "Genestealers",
+      "nameZh": "基因竊取者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 4,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "VANGUARD INVADER",
+        "GENESTEALERS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-gs-claws",
+          "nameEn": "Genestealers claws and talons",
+          "nameZh": "撕裂利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-gs-scouts",
+          "nameEn": "Scouts 8\"",
+          "nameZh": "偵察 8\"",
+          "type": "core",
+          "textEn": "Pre-game 8\" move.",
+          "textZh": "開局前 8\" 偵察；近戰重擲命中 1，打據點敵軍再重擲致傷 1（配巢主 40 刀毀滅傷口！）。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-hive-guard",
+      "nameEn": "Hive Guard",
+      "nameZh": "蟲巢守衛",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 160,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 4,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "HIVE GUARD"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-shockcannon",
+          "nameEn": "Shockcannon",
+          "nameZh": "震盪電砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "ANTI-VEHICLE 2+"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-hg-claws",
+          "nameEn": "Chitinous claws and teeth",
+          "nameZh": "甲殼利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-defensive-stance",
+          "nameEn": "Defensive Stance",
+          "nameZh": "防禦架式",
+          "type": "datasheet",
+          "textEn": "Overwatch hits on 4+ while on an objective you control.",
+          "textZh": "站我控據點時警戒射擊 4+ 命中！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-lictor",
+      "nameEn": "Lictor",
+      "nameZh": "利克特刺客",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 6,
+        "sv": "4+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "VANGUARD INVADER",
+        "LICTOR"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-lictor-claws",
+          "nameEn": "Lictor claws and talons",
+          "nameZh": "利克特巨爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PRECISION"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "Deploy anywhere >9\" from enemy DZ and models.",
+          "textZh": "開局可前置部署至距敵軍部署區與模型 >9\" 處。"
+        },
+        {
+          "id": "tyr-ab-lone-op",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特工",
+          "type": "core",
+          "textEn": "Cannot be targeted outside 12\".",
+          "textZh": "12\" 以外無法被遠程瞄準。"
+        },
+        {
+          "id": "tyr-ab-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "-1 to incoming ranged Hit rolls.",
+          "textZh": "敵方遠程射擊本單位命中 -1。"
+        },
+        {
+          "id": "tyr-ab-pheromone-trail",
+          "nameEn": "Pheromone Trail (0CP Rapid Ingress)",
+          "nameZh": "費洛蒙軌跡（0 CP 迅速介入）",
+          "type": "datasheet",
+          "textEn": "Fights First + 0CP Rapid Ingress + +1CP when killing a Character!",
+          "textZh": "60 分超值工具人！具先手攻擊、免費 0 CP 迅速介入與滲透獨行特工！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-neurogaunts",
+      "nameEn": "Neurogaunts",
+      "nameZh": "神經小蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 11,
+          "basePoints": 45
+        },
+        {
+          "models": 22,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "6+",
+        "w": 1,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "25mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "ENDLESS MULTITUDE",
+        "NEUROGAUNTS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-ng-claws",
+          "nameEn": "Chitinous claws and teeth",
+          "nameZh": "甲殼利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-neurocytes",
+          "nameEn": "Neurocytes",
+          "nameZh": "神經延伸節點",
+          "type": "datasheet",
+          "textEn": "While within Synapse Range, this unit gains SYNAPSE!",
+          "textZh": "位於突觸範圍內時自身成為突觸中繼站！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-neurolictor",
+      "nameEn": "Neurolictor",
+      "nameZh": "神經利克特",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 5,
+        "sv": "4+",
+        "invuln": "4+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "SYNAPSE",
+        "VANGUARD INVADER",
+        "NEUROLICTOR"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-nl-claws",
+          "nameEn": "Piercing claws and talons",
+          "nameZh": "穿刺利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PRECISION"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "Deploy anywhere >9\" from enemy DZ and models.",
+          "textZh": "開局可前置部署至距敵軍部署區與模型 >9\" 處。"
+        },
+        {
+          "id": "tyr-ab-lone-op",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特工",
+          "type": "core",
+          "textEn": "Cannot be targeted outside 12\".",
+          "textZh": "12\" 以外無法被遠程瞄準。"
+        },
+        {
+          "id": "tyr-ab-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "-1 to incoming ranged Hit rolls.",
+          "textZh": "敵方遠程射擊本單位命中 -1。"
+        },
+        {
+          "id": "tyr-ab-psych-saboteur",
+          "nameEn": "Psychological Saboteur (Aura)",
+          "nameZh": "心理破壞（12\" 震撼敵軍我方致傷 +1！）",
+          "type": "datasheet",
+          "textEn": "Command phase: force Battle-shock within 12\"; Battle-shocked enemies within 12\" suffer -1 to Hit and friendly attacks gain +1 to Wound against them!",
+          "textZh": "12\" 光環讓陷入震撼的敵軍命中 -1 且我軍對其致傷 +1！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-pyrovores",
+      "nameEn": "Pyrovores",
+      "nameZh": "火口蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 40,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 2,
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 3,
+          "basePoints": 100,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 5,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "80mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "HARVESTER",
+        "PYROVORES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-flamespurt",
+          "nameEn": "Flamespurt",
+          "nameZh": "烈焰噴吐",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+1",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-pyro-limbs",
+          "nameEn": "Chitin-barbed limbs",
+          "nameZh": "甲殼刺肢",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "tyr-ab-burning-spray",
+          "nameEn": "Burning Spray",
+          "nameZh": "剝除掩體",
+          "type": "datasheet",
+          "textEn": "Target hit by Flamespurt loses Benefit of Cover for the rest of the phase!",
+          "textZh": "噴火命中目標即剝除敵方掩體優勢，40 分極致性價比收割者！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-raveners",
+      "nameEn": "Raveners",
+      "nameZh": "掠襲蛇蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 125,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 3,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BURROWER",
+        "VANGUARD INVADER",
+        "RAVENERS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-rav-claws",
+          "nameEn": "Ravener claws and talons",
+          "nameZh": "蛇蟲鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-death-from-below",
+          "nameEn": "Death From Below",
+          "nameZh": "地底潛行",
+          "type": "datasheet",
+          "textEn": "End of opponent's turn: unengaged unit lifts into Strategic Reserves!",
+          "textZh": "對手回合結束未接戰可潛回戰略預備隊！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-ripper-swarms",
+      "nameEn": "Ripper Swarms",
+      "nameZh": "撕裂者蟲群",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 30
+        },
+        {
+          "models": 2,
+          "basePoints": 40
+        },
+        {
+          "models": 3,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 2,
+        "sv": "6+",
+        "w": 4,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "SWARM",
+        "HARVESTER",
+        "RIPPER SWARMS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-ripper-jaws",
+          "nameEn": "Xenos claws and teeth",
+          "nameZh": "異星尖牙",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "5+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-chitinous-horrors",
+          "nameEn": "Chitinous Horrors (Aura)",
+          "nameZh": "甲殼騷擾",
+          "type": "datasheet",
+          "textEn": "Engaged enemy units halve OC!",
+          "textZh": "與本隊接戰的敵軍 OC 減半。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-tyranid-warriors-melee",
+      "nameEn": "Tyranid Warriors with Melee Bio-weapons",
+      "nameZh": "近戰泰倫武士",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 75
+        },
+        {
+          "models": 6,
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "SYNAPSE",
+        "TYRANID WARRIORS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-warrior-melee",
+          "nameEn": "Bio-weapons",
+          "nameZh": "生物近戰兵器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-adrenal-aggression",
+          "nameEn": "Adrenalised Onslaught",
+          "nameZh": "武士戰術架式",
+          "type": "datasheet",
+          "textEn": "Re-roll melee Hit 1s (or Save 1s in Fight phase).",
+          "textZh": "近戰階段可選重擲命中 1 或豁免 1！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-tyranid-warriors-ranged",
+      "nameEn": "Tyranid Warriors with Ranged Bio-weapons",
+      "nameZh": "遠程泰倫武士",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 60
+        },
+        {
+          "models": 6,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "SYNAPSE",
+        "TYRANID WARRIORS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-warrior-deathspitter",
+          "nameEn": "Deathspitter",
+          "nameZh": "死噴蟲槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-warrior-claws",
+          "nameEn": "Tyranid Warrior claws and talons",
+          "nameZh": "武士利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-adaptable-pred",
+          "nameEn": "Adaptable Predators",
+          "nameZh": "靈活掠食者",
+          "type": "datasheet",
+          "textEn": "Eligible to shoot and charge after Falling Back.",
+          "textZh": "撤退後仍可射擊與衝鋒。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-tyrant-guard",
+      "nameEn": "Tyrant Guard",
+      "nameZh": "暴君親衛",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 80
+        },
+        {
+          "models": 6,
+          "basePoints": 170
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 8,
+        "sv": "3+",
+        "w": 4,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "TYRANT GUARD"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-tg-claws",
+          "nameEn": "Crushing claws",
+          "nameZh": "碎甲巨鉗",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-guardian-org",
+          "nameEn": "Guardian Organism",
+          "nameZh": "護衛生物（賦予領袖 5+ 無懼傷痛）",
+          "type": "datasheet",
+          "textEn": "While a Character leads this unit, that Character has 5+ Feel No Pain.",
+          "textZh": "T8 超硬護衛，賦予附掛的暴君／蟲巢之主 5+ 無懼傷痛！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-venomthropes",
+      "nameEn": "Venomthropes",
+      "nameZh": "毒霧蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 55
+        },
+        {
+          "models": 6,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 3,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "VENOMTHROPES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-toxic-lashes",
+          "nameEn": "Toxic lashes",
+          "nameZh": "劇毒觸鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "-1 to incoming ranged Hit rolls.",
+          "textZh": "敵方遠程射擊本單位命中 -1。"
+        },
+        {
+          "id": "tyr-ab-foul-spores",
+          "nameEn": "Foul Spores (Aura)",
+          "nameZh": "毒霧掩護光環（6\" 掩體＋步兵隱匿！）",
+          "type": "datasheet",
+          "textEn": "Friendly units within 6\" gain Benefit of Cover (and Stealth for non-Monster units)!",
+          "textZh": "6\" 內友軍全面獲得掩體優勢，步兵再加 [隱匿]！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-von-ryans-leapers",
+      "nameEn": "Von Ryan's Leapers",
+      "nameZh": "馮・萊恩跳躍者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 55
+        },
+        {
+          "models": 6,
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 5,
+        "sv": "4+",
+        "invuln": "6+",
+        "w": 3,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "VANGUARD INVADER",
+        "VON RYAN'S LEAPERS"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-vrl-talons",
+          "nameEn": "Leaper's talons",
+          "nameZh": "跳躍者鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "Deploy anywhere >9\" from enemy DZ and models.",
+          "textZh": "開局可前置部署至距敵軍部署區與模型 >9\" 處。"
+        },
+        {
+          "id": "tyr-ab-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "-1 to incoming ranged Hit rolls.",
+          "textZh": "敵方遠程射擊本單位命中 -1。"
+        },
+        {
+          "id": "tyr-ab-vrl-ff",
+          "nameEn": "Fights First / Pouncing Leap",
+          "nameZh": "先手攻擊／免費 0 CP 英雄介入",
+          "type": "datasheet",
+          "textEn": "Fights First and can use Heroic Intervention for 0CP!",
+          "textZh": "常駐 [先手攻擊]＋滲透者＋免費 0 CP 英雄介入！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-zoanthropes",
+      "nameEn": "Zoanthropes",
+      "nameZh": "腦蟲（靈能蟲群）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 90
+        },
+        {
+          "models": 6,
+          "basePoints": 190
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "5+",
+        "invuln": "4+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "PSYKER",
+        "SYNAPSE",
+        "ZOANTHROPES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-warp-blast-focused",
+          "nameEn": "Warp Blast - focused witchfire",
+          "nameZh": "亞空間爆破・聚焦反甲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "LETHAL HITS",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "tyr-w-warp-blast-blast",
+          "nameEn": "Warp Blast - witchfire",
+          "nameZh": "亞空間爆破・範圍清場",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "BLAST",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-zoan-claws",
+          "nameEn": "Chitinous claws and teeth",
+          "nameZh": "甲殼利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "5+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-spirit-leech",
+          "nameEn": "Spirit Leech / Warp Field",
+          "nameZh": "靈能護盾（6\" 友軍 6++）",
+          "type": "datasheet",
+          "textEn": "Friendly units within 6\" gain 6+ Invulnerable Save; pairs with Neurotyrant for 2+ BS S12 Lethal Hits!",
+          "textZh": "6\" 內友軍獲 6++ 無敵，搭配神經暴君變 BS 2+ 恐怖反甲靈能砲台！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-carnifexes",
+      "nameEn": "Carnifexes",
+      "nameZh": "肉搏巨獸（卡尼菲克斯）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 90
+        },
+        {
+          "models": 2,
+          "basePoints": 180
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 8,
+        "ld": "8+",
+        "oc": 3,
+        "baseSize": "105x70mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CARNIFEXES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-cf-devourer",
+          "nameEn": "Deathspitters with slimer maggots",
+          "nameZh": "死噴蟲砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-cf-claws",
+          "nameEn": "Carnifex crushing claws",
+          "nameZh": "碎甲巨鉗",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "tyr-ab-blistering-assault",
+          "nameEn": "Blistering Assault",
+          "nameZh": "怒火衝鋒（遭射擊前衝 D6+2\"）",
+          "type": "datasheet",
+          "textEn": "After losing wounds to shooting, surge D6+2\" toward the closest enemy!",
+          "textZh": "遭敵方射擊失血後直接怒衝 D6+2\"！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-exocrine",
+      "nameEn": "Exocrine",
+      "nameZh": "外分泌重砲蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 14,
+        "ld": "8+",
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "EXOCRINE"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-bio-plasmic-cannon",
+          "nameEn": "Bio-plasmic cannon",
+          "nameZh": "生物電漿巨砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HEAVY"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-exo-limbs",
+          "nameEn": "Powerful limbs",
+          "nameZh": "強壯巨肢",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": 0,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-symbiotic-targeting",
+          "nameEn": "Symbiotic Targeting",
+          "nameZh": "共生瞄準（命中目標全軍重擲命中 1！）",
+          "type": "datasheet",
+          "textEn": "One enemy hit by this model: friendly TYRANIDS shooting it re-roll Hit rolls of 1 all phase!",
+          "textZh": "泰倫射擊核心！凡被外分泌重砲命中的目標，我軍本階段對其射擊皆可重擲命中 1！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-harpy",
+      "nameEn": "Harpy",
+      "nameZh": "鷹身女妖飛蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 185
+        }
+      ],
+      "stats": {
+        "m": "20+\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 12,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "120x92mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "AIRCRAFT",
+        "FLY",
+        "VANGUARD INVADER",
+        "HARPY"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-harpy-venom",
+          "nameEn": "Twin heavy venom cannon",
+          "nameZh": "雙聯重型毒液砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-harpy-talons",
+          "nameEn": "Scything wings",
+          "nameZh": "鐮刀巨翼",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-spore-mine-cysts",
+          "nameEn": "Spore Mine Cysts",
+          "nameZh": "飛越投彈",
+          "type": "datasheet",
+          "textEn": "Flying over enemy units inflicts mortal wounds or drops Spore Mines.",
+          "textZh": "飛越敵軍上空投擲孢子炸彈造成致命傷。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-harridan",
+      "nameEn": "Harridan",
+      "nameZh": "哈里丹泰坦飛龍",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 610,
+          "repetitionTax": [
+            0,
+            50,
+            50
+          ]
+        }
+      ],
+      "stats": {
+        "m": "20+\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 30,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "Flying Base",
+        "damagedThreshold": 10,
+        "damagedText": "剩餘 1-10 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "TITANIC",
+        "AIRCRAFT",
+        "FLY",
+        "TRANSPORT",
+        "HARRIDAN"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-dire-bio-cannon",
+          "nameEn": "Dire bio-cannon",
+          "nameZh": "恐怖生物巨砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+6",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-harridan-claws",
+          "nameEn": "Gargantuan scything talons",
+          "nameZh": "泰坦巨鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-2d6",
+          "nameEn": "Deadly Demise 2D6",
+          "nameZh": "致命毀滅 2D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 2D6 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 2D6 致命傷。"
+        }
+      ],
+      "transportRules": {
+        "capacity": 20,
+        "allowedKeywords": [
+          [
+            "TYRANIDS",
+            "GARGOYLES"
+          ]
+        ],
+        "summaryZh": "可搭載最多 20 名石像鬼與 1 名雙翼泰倫首領。"
+      }
+    },
+    {
+      "id": "tyr-haruspex",
+      "nameEn": "Haruspex",
+      "nameZh": "吞噬巨獸",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 125,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 14,
+        "ld": "8+",
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "HARVESTER",
+        "HARUSPEX"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-grasping-tongue",
+          "nameEn": "Grasping tongue",
+          "nameZh": "攫取巨舌",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": [
+            "PRECISION"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-ravenous-maw",
+          "nameEn": "Ravenous maw",
+          "nameZh": "貪婪巨口",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "tyr-w-shovelling-claws",
+          "nameEn": "Shovelling claws",
+          "nameZh": "挖掘巨鉗",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-grisly-spectacle",
+          "nameEn": "Grisly Spectacle",
+          "nameZh": "血腥景象",
+          "type": "datasheet",
+          "textEn": "14+4 attacks at 125 pts! Killing a unit triggers Battle-shock within 6\".",
+          "textZh": "125 分 T11 14 血＋每回合 18 刀超高性價比近戰收割巨獸！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-hierophant",
+      "nameEn": "Hierophant",
+      "nameZh": "大祭司生物泰坦",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 810,
+          "repetitionTax": [
+            0,
+            100,
+            100
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 14,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 30,
+        "ld": "8+",
+        "oc": 12,
+        "baseSize": "Titan",
+        "damagedThreshold": 10,
+        "damagedText": "剩餘 1-10 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "TITANIC",
+        "TOWERING",
+        "TRANSPORT",
+        "HIEROPHANT"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-hiero-cannon",
+          "nameEn": "Bio-plasma torrent",
+          "nameZh": "生物電漿洪流",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3D6",
+          "skill": "N/A",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "tyr-w-hiero-dire",
+          "nameEn": "Dire bio-cannon",
+          "nameZh": "恐怖生物巨砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+6",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-hiero-talons",
+          "nameEn": "Lash whips and monstrous scything talons",
+          "nameZh": "泰坦毒鞭巨爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-2d6",
+          "nameEn": "Deadly Demise 2D6",
+          "nameZh": "致命毀滅 2D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 2D6 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 2D6 致命傷。"
+        }
+      ],
+      "transportRules": {
+        "capacity": 20,
+        "allowedKeywords": [
+          [
+            "TYRANIDS",
+            "INFANTRY"
+          ]
+        ],
+        "summaryZh": "可搭載最多 20 名泰倫步兵。"
+      }
+    },
+    {
+      "id": "tyr-hive-crone",
+      "nameEn": "Hive Crone",
+      "nameZh": "蟲巢老嫗飛龍",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 170
+        }
+      ],
+      "stats": {
+        "m": "20+\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 12,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "120x92mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "AIRCRAFT",
+        "FLY",
+        "VANGUARD INVADER",
+        "HIVE CRONE"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-drool-cannon",
+          "nameEn": "Drool cannon",
+          "nameZh": "強酸涎砲",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-crone-limbs",
+          "nameEn": "Thorax spur and scything wings",
+          "nameZh": "胸刺與鐮翼",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-maleceptor",
+      "nameEn": "Maleceptor",
+      "nameZh": "惡念腦獸",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 180,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "PSYKER",
+        "SYNAPSE",
+        "MALECEPTOR"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-psychic-overload",
+          "nameEn": "Psychic Overload",
+          "nameZh": "靈能過載",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-mal-talons",
+          "nameEn": "Massive scything talons - strike",
+          "nameZh": "巨型鐮刀爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-encephalic-diff",
+          "nameEn": "Encephalic Diffusion (Aura)",
+          "nameZh": "腦波擴散光環（6\" 敵命中 -1！）",
+          "type": "datasheet",
+          "textEn": "Enemy units within 6\" suffer -1 to Hit (and -1 to Wound if Below Half-strength)!",
+          "textZh": "T11 4++ 中場鐵壁！6\" 內敵軍命中 -1（半血以下連致傷也 -1）！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-mawloc",
+      "nameEn": "Mawloc",
+      "nameZh": "莫洛克掘地巨蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 14,
+        "ld": "8+",
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "BURROWER",
+        "VANGUARD INVADER",
+        "MAWLOC"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-mawloc-maw",
+          "nameEn": "Distensible jaw",
+          "nameZh": "伸縮巨顎",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "3",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "EXTRA ATTACKS"
+          ]
+        },
+        {
+          "id": "tyr-w-mawloc-talons",
+          "nameEn": "Mawloc scything talons",
+          "nameZh": "莫洛克鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "16",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-terror-deep",
+          "nameEn": "Terror From The Deep",
+          "nameZh": "地底驚悚（破土 12\" 範圍致命傷！）",
+          "type": "datasheet",
+          "textEn": "When arriving via Deep Strike, each enemy within 12\" takes D3 MW on 2-4 (3 MW on 5+) and Battle-shock!",
+          "textZh": "深打破土時對 12\" 內所有敵軍造成大範圍致命傷與震撼檢定！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-mucolid-spores",
+      "nameEn": "Mucolid Spores",
+      "nameZh": "黏液大孢子",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 30
+        },
+        {
+          "models": 2,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "4\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 3,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "BEAST",
+        "FLY",
+        "MUCOLID SPORES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-muc-burst",
+          "nameEn": "Bio-mine detonation",
+          "nameZh": "生物爆裂",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "6+",
+          "strength": 1,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-floating-death",
+          "nameEn": "Floating Death",
+          "nameZh": "漂浮自爆",
+          "type": "datasheet",
+          "textEn": "Explodes when enemies move within 3\" for D3/D6 mortal wounds.",
+          "textZh": "敵軍靠近 3\" 即自爆造成 D3／D6 致命傷。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-norn-assimilator",
+      "nameEn": "Norn Assimilator",
+      "nameZh": "諾恩同化者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 250,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "2+",
+        "w": 16,
+        "ld": "7+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "SYNAPSE",
+        "HARVESTER",
+        "NORN ASSIMILATOR"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-toxinjector",
+          "nameEn": "Toxinjector Harpoons",
+          "nameZh": "劇毒注入魚叉",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-na-harpoons",
+          "nameEn": "Toxinjector Harpoons",
+          "nameZh": "魚叉穿刺",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        },
+        {
+          "id": "tyr-w-na-talons",
+          "nameEn": "Monstrous scything talons",
+          "nameZh": "巨型鐮刀爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-dd-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命毀滅 D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D6 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D6 致命傷。"
+        },
+        {
+          "id": "tyr-ab-singular-purpose-na",
+          "nameEn": "Singular Purpose",
+          "nameZh": "單一使命（據點 OC 15＋5+++／目標全重擲！）",
+          "type": "datasheet",
+          "textEn": "Choose 1 enemy (full Hit & Wound re-rolls) OR 1 objective (OC 15 & 5+ FNP while on it)!",
+          "textZh": "開局選獵殺目標全重擲，或選單一據點變身 OC 15＋5+ 無懼傷痛巨無霸！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-norn-emissary",
+      "nameEn": "Norn Emissary",
+      "nameZh": "諾恩使者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 250,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 16,
+        "ld": "7+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "PSYKER",
+        "SYNAPSE",
+        "NORN EMISSARY"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-neuro-lance",
+          "nameEn": "Psychic Tendril - neuroparasite",
+          "nameZh": "靈能觸鬚・反甲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "tyr-w-neuro-blast",
+          "nameEn": "Psychic Tendril - neuroblast",
+          "nameZh": "靈能觸鬚・爆破",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-ne-talons",
+          "nameEn": "Monstrous scything talons",
+          "nameZh": "巨型鐮刀爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        },
+        {
+          "id": "tyr-w-ne-claws",
+          "nameEn": "Monstrous rending claws",
+          "nameZh": "巨型撕裂爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-synapse",
+          "nameEn": "Synapse",
+          "nameZh": "突觸網路",
+          "type": "faction",
+          "textEn": "Friendly TYRANIDS units within 6\" of a friendly SYNAPSE model take Battle-shock tests on 3D6 (instead of 2D6) and add +1 Strength to melee attacks!",
+          "textZh": "位於任一友軍 [突觸] 模型 6\" 內時，戰鬥震懾測試改擲 3D6，且所有近戰攻擊力量 S +1！"
+        },
+        {
+          "id": "tyr-ab-shadow",
+          "nameEn": "Shadow in the Warp",
+          "nameZh": "亞空間陰影",
+          "type": "faction",
+          "textEn": "Once per battle, in either player's Command phase, unleash Shadow in the Warp: every enemy unit on the battlefield must take a Battle-shock test (-1 if within 6\" of a friendly SYNAPSE unit).",
+          "textZh": "每場限 1 次，於任一方指揮階段釋放：全場所有敵方單位立即進行戰鬥震懾測試（位於我軍突觸 6\" 內敵軍再 -1）！",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tyr-ab-dd-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命毀滅 D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D6 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D6 致命傷。"
+        },
+        {
+          "id": "tyr-ab-singular-purpose-ne",
+          "nameEn": "Singular Purpose (OC 15 + 5+++!)",
+          "nameZh": "單一使命（4++ / 5+++ 據點霸主！）",
+          "type": "datasheet",
+          "textEn": "4+ FNP vs Mortal Wounds! Pick 1 objective for OC 15 & 5+ FNP, or 1 enemy for full Hit & Wound re-rolls!",
+          "textZh": "自帶 4++ 與對致命傷 4+++；站上使命據點變身 T11 16血 OC 15＋5+++ 不死據點霸主！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-psychophage",
+      "nameEn": "Psychophage",
+      "nameZh": "噬靈巨獸",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "8+",
+        "oc": 3,
+        "baseSize": "120x92mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "HARVESTER",
+        "PSYCHOPHAGE"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-psychoclastic",
+          "nameEn": "Psychoclastic torrent",
+          "nameZh": "噬靈烈焰",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-talons-maw",
+          "nameEn": "Talons and betentacled maw",
+          "nameZh": "利爪與觸手巨顎",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-PSYKER 2+",
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "tyr-ab-bio-stimulus",
+          "nameEn": "Feel No Pain 5+ / Bio-stimulus (Aura)",
+          "nameZh": "6\" 友軍 6+ 無懼傷痛光環",
+          "type": "datasheet",
+          "textEn": "5+ FNP self; friendly TYRANIDS within 6\" gain 6+ Feel No Pain!",
+          "textZh": "6\" 內友軍獲得 6+ 無懼傷痛，新手超好用輔助收割巨獸！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-screamer-killer",
+      "nameEn": "Screamer-Killer",
+      "nameZh": "尖嘯殺手",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 125,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 10,
+        "ld": "8+",
+        "oc": 3,
+        "baseSize": "90mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "SCREAMER-KILLER"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-bio-plasmic-scream",
+          "nameEn": "Bio-plasmic scream",
+          "nameZh": "生物電漿尖嘯",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "BLAST"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-sk-talons",
+          "nameEn": "Screamer-Killer talons",
+          "nameZh": "尖嘯殺手巨鐮",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = 1 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "tyr-ab-death-scream",
+          "nameEn": "Death Scream",
+          "nameZh": "死亡尖嘯（-1 震撼！）",
+          "type": "datasheet",
+          "textEn": "Enemy hit by Bio-plasmic scream must take a Battle-shock test at -1!",
+          "textZh": "射擊命中即逼敵軍進行 -1 戰鬥震撼，近戰 10 刀 S10 AP-2 D3！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-spore-mines",
+      "nameEn": "Spore Mines",
+      "nameZh": "孢子雷",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 55
+        },
+        {
+          "models": 6,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "4\"",
+        "t": 1,
+        "sv": "7+",
+        "w": 1,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "25mm"
+      },
+      "keywords": [
+        "BEAST",
+        "FLY",
+        "SPORE MINES"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-sm-burst",
+          "nameEn": "Spore detonation",
+          "nameZh": "孢子自爆",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "6+",
+          "strength": 1,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-floating-mines",
+          "nameEn": "Floating Death",
+          "nameZh": "自爆干擾",
+          "type": "datasheet",
+          "textEn": "Detonates within 3\" of enemy units for mortal wounds.",
+          "textZh": "敵軍靠近 3\" 即自爆並阻止敵軍推進！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-toxicrene",
+      "nameEn": "Toxicrene",
+      "nameZh": "劇毒巨獸",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 14,
+        "ld": "8+",
+        "oc": 4,
+        "baseSize": "120x92mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "TOXICRENE"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-massive-toxic-lashes-r",
+          "nameEn": "Massive toxic lashes",
+          "nameZh": "劇毒長鞭（遠程）",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 2+"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-massive-toxic-lashes-m",
+          "nameEn": "Massive toxic lashes",
+          "nameZh": "劇毒長鞭（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 2+"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        }
+      ]
+    },
+    {
+      "id": "tyr-trygon",
+      "nameEn": "Trygon",
+      "nameZh": "泰貢地底巨蟲",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 14,
+        "ld": "8+",
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "BURROWER",
+        "TRYGON"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-bio-electric-pulse",
+          "nameEn": "Bio-electric pulse",
+          "nameZh": "生物電擊脈衝",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-trygon-talons",
+          "nameEn": "Trygon scything talons",
+          "nameZh": "泰貢巨鐮爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+        },
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-subterranean-tunnels",
+          "nameEn": "Subterranean Tunnels",
+          "nameZh": "地底穿行（6\" 破土深打！）",
+          "type": "datasheet",
+          "textEn": "Can Deep Strike >6\" from enemy models (cannot charge unless via Subterranean Assault Tunnel)!",
+          "textZh": "可距敵 >6\" 破土深打，近戰 12 刀 S9 AP-2 D3！"
+        }
+      ]
+    },
+    {
+      "id": "tyr-tyrannofex",
+      "nameEn": "Tyrannofex",
+      "nameZh": "暴君重砲巨獸",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 170,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "8+",
+        "oc": 5,
+        "baseSize": "120x92mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "TYRANNOFEX"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-fleshborer-hive",
+          "nameEn": "Fleshborer hive",
+          "nameZh": "噬肉蜂巢砲（+0 分）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "20",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "HEAVY",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "tyr-w-acid-spray",
+          "nameEn": "Acid spray",
+          "nameZh": "強酸噴射砲（+10 分）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "tyr-w-rupture-cannon",
+          "nameEn": "Rupture cannon",
+          "nameZh": "斷裂巨砲（+20 分・S18 反坦！）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 18,
+          "ap": -4,
+          "damage": "D6+6",
+          "keywords": [
+            "HEAVY"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "tyr-w-tfex-stinger",
+          "nameEn": "Stinger salvoes",
+          "nameZh": "刺針齊射",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "tyr-w-tfex-limbs",
+          "nameEn": "Powerful limbs",
+          "nameZh": "強壯巨肢",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "tfex-gun",
+          "nameEn": "Primary Bio-cannon (MFM v1.6 Wargear Pts)",
+          "nameZh": "主砲配置（MFM v1.6 裝備加點）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "rupture",
+          "choices": [
+            {
+              "id": "rupture",
+              "labelEn": "Rupture cannon (+20 pts)",
+              "labelZh": "斷裂巨砲 S18（+20 分・反坦推薦）",
+              "addsWeaponIds": [
+                "tyr-w-rupture-cannon"
+              ],
+              "replacesWeaponIds": [
+                "tyr-w-acid-spray",
+                "tyr-w-fleshborer-hive"
+              ],
+              "pointsDelta": 20
+            },
+            {
+              "id": "acid",
+              "labelEn": "Acid spray (+10 pts)",
+              "labelZh": "強酸噴射砲 18\" 洪流（+10 分）",
+              "addsWeaponIds": [
+                "tyr-w-acid-spray"
+              ],
+              "replacesWeaponIds": [
+                "tyr-w-rupture-cannon",
+                "tyr-w-fleshborer-hive"
+              ],
+              "pointsDelta": 10
+            },
+            {
+              "id": "hive",
+              "labelEn": "Fleshborer hive (+0 pts)",
+              "labelZh": "噬肉蜂巢砲 20 發（+0 分）",
+              "addsWeaponIds": [
+                "tyr-w-fleshborer-hive"
+              ],
+              "replacesWeaponIds": [
+                "tyr-w-rupture-cannon",
+                "tyr-w-acid-spray"
+              ],
+              "pointsDelta": 0
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命毀滅 D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D6 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D6 致命傷。"
+        },
+        {
+          "id": "tyr-ab-resilient-org",
+          "nameEn": "Resilient Organism",
+          "nameZh": "堅韌生物（每場 1 次免傷歸 0！）",
+          "type": "datasheet",
+          "textEn": "Once per battle, change the Damage of one allocated attack to 0!",
+          "textZh": "T12 Sv2+ 16血＋每場 1 次將 1 發重武器傷害直接歸 0！斷裂巨砲 S18 AP-4 D6+6 一砲秒坦！",
+          "oncePerBattle": true
+        }
+      ]
+    },
+    {
+      "id": "tyr-sporocyst",
+      "nameEn": "Sporocyst",
+      "nameZh": "孢子囊防禦工事",
+      "role": "Fortification",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 145
+        }
+      ],
+      "stats": {
+        "m": "-",
+        "t": 10,
+        "sv": "3+",
+        "w": 10,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "100mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "FORTIFICATION",
+        "SPOROCYST"
+      ],
+      "factionKeywords": [
+        "TYRANIDS"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "tyr-w-sporo-bio",
+          "nameEn": "Sporocyst bio-weapons",
+          "nameZh": "孢子囊生物砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "HIVE DEFENCES"
+          ]
+        }
+      ],
+      "meleeWeapons": [],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "tyr-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: 6 = D3 MW within 6\".",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "tyr-ab-hive-def",
+          "nameEn": "Hive Defences",
+          "nameZh": "蟲巢防禦（免費警戒射擊＋孵化穆克孢子）",
+          "type": "datasheet",
+          "textEn": "Free Overwatch when enemies end a move within 18\"!",
+          "textZh": "敵軍於 18\" 內移動即免費警戒射擊！"
+        }
+      ],
+      "isFortification": true
+    }
+  ]
+}

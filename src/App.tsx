@@ -31,9 +31,11 @@ import { registerCsmUiPlugin } from './factions/chaos-space-marines/index.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
 import { registerDeathGuardUiPlugin } from './factions/death-guard/index.ts';
 import { registerGreyKnightsUiPlugin } from './factions/grey-knights/index.ts';
+import { registerNecronsUiPlugin } from './factions/necrons/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
 import { registerSpaceMarinesUiPlugin } from './factions/space-marines/index.ts';
 import { registerTauUiPlugin } from './factions/tau/index.ts';
+import { registerTyranidsUiPlugin } from './factions/tyranids/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
 registerTauUiPlugin();
@@ -43,6 +45,8 @@ registerSpaceMarinesUiPlugin();
 registerGreyKnightsUiPlugin();
 registerCsmUiPlugin();
 registerDeathGuardUiPlugin();
+registerTyranidsUiPlugin();
+registerNecronsUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;
