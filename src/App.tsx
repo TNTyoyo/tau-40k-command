@@ -27,7 +27,9 @@ import {
 import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionConfig } from './core/faction-registry.ts';
+import { registerCsmUiPlugin } from './factions/chaos-space-marines/index.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
+import { registerDeathGuardUiPlugin } from './factions/death-guard/index.ts';
 import { registerGreyKnightsUiPlugin } from './factions/grey-knights/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
 import { registerSpaceMarinesUiPlugin } from './factions/space-marines/index.ts';
@@ -39,6 +41,8 @@ registerCustodesUiPlugin();
 registerOrksUiPlugin();
 registerSpaceMarinesUiPlugin();
 registerGreyKnightsUiPlugin();
+registerCsmUiPlugin();
+registerDeathGuardUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;

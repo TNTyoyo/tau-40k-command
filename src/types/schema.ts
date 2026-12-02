@@ -497,6 +497,17 @@ export interface GateOfInfinityState {
   }[];
 }
 
+export type NurglesGiftPlagueId =
+  | 'rattlejoint-ague'
+  | 'skullsquirm-blight'
+  | 'scabrous-soulrot';
+
+export interface NurglesGiftState {
+  selectedPlague: NurglesGiftPlagueId;
+  /** Battle round when +3" Plaguesurge bonus is toggled active (0 = inactive) */
+  plaguesurgeBonusRound: number;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -519,6 +530,7 @@ export interface BattlePlayerSlot {
   waaagh?: WaaaghState;
   combatDoctrines?: CombatDoctrinesState;
   gateOfInfinity?: GateOfInfinityState;
+  nurglesGift?: NurglesGiftState;
 }
 
 export interface BattleMissionSetup {
@@ -577,6 +589,7 @@ export interface ActiveBattleState {
   waaagh?: WaaaghState;
   combatDoctrines?: CombatDoctrinesState;
   gateOfInfinity?: GateOfInfinityState;
+  nurglesGift?: NurglesGiftState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

@@ -70,6 +70,8 @@ const READY_FACTION_IDS = [
   'black-templars',
   'deathwatch',
   'grey-knights',
+  'chaos-space-marines',
+  'death-guard',
 ] as const;
 
 const STEP_LABELS = [
@@ -567,15 +569,19 @@ export const SetupWizardPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="text-xs text-[var(--text-muted)]">
-              已選分遣隊：
-              <b className="text-[var(--text-main)]">
-                {cfgA.baseline.detachments
-                  .filter((d) => roster.selectedDetachmentIds.includes(d.id))
-                  .map((d) => d.nameZh ?? d.nameEn)
-                  .join(' + ') || '未選擇'}
-              </b>
-              （共 {roster.units.length} 隊）
+            <div className="text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span>
+                已選分遣隊：
+                <b className="text-[var(--text-main)]">
+                  {cfgA.baseline.detachments
+                    .filter((d) => roster.selectedDetachmentIds.includes(d.id))
+                    .map((d) => d.nameZh ?? d.nameEn)
+                    .join(' + ') || '未選擇'}
+                </b>
+              </span>
+              <span>
+                · 軍表編制 <b className="text-[var(--text-main)]">{roster.units.length} 個單位</b>
+              </span>
             </div>
 
             <div className="space-y-2 pt-1">
@@ -691,7 +697,7 @@ export const SetupWizardPage: React.FC = () => {
               {/* Quick Load Templates for Ready Factions */}
               <div className="pt-1.5 border-t border-[var(--border-main)] space-y-1.5">
                 <div className="text-[11px] text-[var(--text-muted)]">
-                  或一鍵載入已上線 10 陣營範本軍表（適合新手試打／單機雙人體驗）：
+                  或一鍵載入已上線 12 陣營範本軍表（適合新手試打／單機雙人體驗）：
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {READY_FACTION_IDS.map((fid) => {

@@ -26,7 +26,7 @@
       "nameEn": "Warpbane Task Force",
       "nameZh": "亞空間災厄特遣隊（新手推薦・聖化之地）",
       "dpCost": 3,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Take and Hold",
         "Purge the Foe"
       ],
@@ -203,7 +203,7 @@
       "nameEn": "Brotherhood Strike",
       "nameZh": "兄弟會突擊隊（深打爆發）",
       "dpCost": 2,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Purge the Foe"
       ],
       "ruleName": "Fury of Titan",
@@ -378,7 +378,7 @@
       "nameEn": "Banishers",
       "nameZh": "驅魔者（近戰靈能強化）",
       "dpCost": 2,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Disruption"
       ],
       "ruleName": "Channelled Force",
@@ -558,7 +558,7 @@
       "nameEn": "Hallowed Conclave",
       "nameZh": "聖潔議會（終結者主力）",
       "dpCost": 2,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Take and Hold"
       ],
       "ruleName": "Duty Before All",
@@ -734,7 +734,7 @@
       "nameEn": "Sanctic Spearhead",
       "nameZh": "神聖矛頭（無畏騎士與裝甲）",
       "dpCost": 2,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Priority Assets"
       ],
       "ruleName": "Mailed Fist",
@@ -915,7 +915,7 @@
       "nameEn": "Augurium Task Force",
       "nameZh": "預兆特遣隊（靈活傳送）",
       "dpCost": 2,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Reconnaissance"
       ],
       "ruleName": "Prescient Redeployment",
@@ -1093,7 +1093,7 @@
       "nameEn": "Argent Assault",
       "nameZh": "銀白突擊（聖騎士特化）",
       "dpCost": 1,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Priority Assets"
       ],
       "ruleName": "Dauntless Champions",
@@ -1193,7 +1193,7 @@
       "nameEn": "Fires of Purgation",
       "nameZh": "淨化烈焰（清剿小隊特化）",
       "dpCost": 1,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Disruption"
       ],
       "ruleName": "Searing Soulflame",
@@ -1299,7 +1299,7 @@
       "nameEn": "Immaterial Interdiction",
       "nameZh": "亞空間截擊（攔截小隊特化）",
       "dpCost": 1,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Reconnaissance"
       ],
       "ruleName": "Echojump",

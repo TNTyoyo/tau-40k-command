@@ -20,6 +20,7 @@ export interface AuditFinding {
     | 'missing-translation'
     | 'missing-glossary'
     | 'invalid-leader-target'
+    | 'detachment-schema-error'
     | 'starter-roster-error';
   message: string;
 }
@@ -392,6 +393,17 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
             });
           }
         }
+      }
+    }
+
+    // 4.5. Detachment schema integrity (prevent runtime crashes like missing unlockedDispositions)
+    for (const det of faction.detachments) {
+      if (!Array.isArray(det.unlockedDispositions) || det.unlockedDispositions.length === 0) {
+        record({
+          factionId: fid,
+          category: 'detachment-schema-error',
+          message: `分遣隊 ${det.id} (${det.nameZh ?? det.nameEn}) 缺少有效的 unlockedDispositions 陣列`,
+        });
       }
     }
 

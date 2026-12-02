@@ -326,7 +326,7 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
   assert.equal(getFactionCatalogByGroup('xenos').length, 8);
   assert.equal(FACTION_CATALOG.length, 29);
 
-  // 10 factions are marked ready in FACTION_CATALOG (10 / 29)
+  // 12 factions are marked ready in FACTION_CATALOG (12 / 29)
   const readyEntries = FACTION_CATALOG.filter((e) => e.status === 'ready');
   assert.deepEqual(
     readyEntries.map((e) => e.id).sort(),
@@ -334,7 +334,9 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
       'adeptus-custodes',
       'black-templars',
       'blood-angels',
+      'chaos-space-marines',
       'dark-angels',
+      'death-guard',
       'deathwatch',
       'grey-knights',
       'orks',
@@ -353,6 +355,8 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
   assert.equal(isFactionReady('black-templars'), true);
   assert.equal(isFactionReady('deathwatch'), true);
   assert.equal(isFactionReady('grey-knights'), true);
+  assert.equal(isFactionReady('chaos-space-marines'), true);
+  assert.equal(isFactionReady('death-guard'), true);
   assert.equal(isFactionReady('ultramarines'), false);
 
   // All 6 Space Marine chapters declare extends: 'space-marines'

@@ -671,9 +671,9 @@ export const BuilderPage: React.FC = () => {
                       ) : (
                         <span
                           className="inline-flex items-center px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-semibold whitespace-nowrap bg-black/15 text-[var(--text-muted)]"
-                          title={`無互斥標籤 · 態勢：${det.unlockedDispositions.join(' / ')}`}
+                          title={`無互斥標籤 · 態勢：${(det.unlockedDispositions ?? []).join(' / ') || '可混搭'}`}
                         >
-                          {det.unlockedDispositions[0] ?? '可混搭'}
+                          {(det.unlockedDispositions ?? [])[0] ?? '可混搭'}
                         </span>
                       )}
                     </div>
@@ -771,7 +771,7 @@ export const BuilderPage: React.FC = () => {
                     </div>
                     <RuleText text={det.ruleTextZh ?? det.ruleText} />
                     <div className="text-xs text-[var(--text-muted)]">
-                      解鎖部隊態勢：{det.unlockedDispositions.join('、')}
+                      解鎖部隊態勢：{(det.unlockedDispositions ?? []).join('、') || '通用'}
                     </div>
                     {det.stratagems.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">

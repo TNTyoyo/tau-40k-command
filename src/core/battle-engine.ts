@@ -19,6 +19,7 @@ import {
   createInitialKatahState,
   readyAllKatahUnits,
 } from '../factions/custodes/katah-engine.ts';
+import { createInitialNurglesGiftState } from '../factions/death-guard/nurgles-gift-engine.ts';
 import { createInitialGateOfInfinityState } from '../factions/grey-knights/gate-of-infinity-engine.ts';
 import {
   createInitialWaaaghState,
@@ -128,6 +129,7 @@ export function createBattleFromRoster(
       ? createInitialCombatDoctrinesState()
       : undefined,
     gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
+    nurglesGift: roster.factionId === 'death-guard' ? createInitialNurglesGiftState() : undefined,
     cpLedger: [],
     logs: [
       {
@@ -592,6 +594,7 @@ export function createPlayerSlotFromRoster(
       ? createInitialCombatDoctrinesState()
       : undefined,
     gateOfInfinity: roster.factionId === 'grey-knights' ? createInitialGateOfInfinityState() : undefined,
+    nurglesGift: roster.factionId === 'death-guard' ? createInitialNurglesGiftState() : undefined,
   };
 }
 
@@ -673,6 +676,7 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     waaagh: slotA.waaagh,
     combatDoctrines: slotA.combatDoctrines,
     gateOfInfinity: slotA.gateOfInfinity,
+    nurglesGift: slotA.nurglesGift,
     cpLedger: [],
     logs: [
       {
@@ -728,6 +732,7 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     waaagh: battle.waaagh,
     combatDoctrines: battle.combatDoctrines,
     gateOfInfinity: battle.gateOfInfinity,
+    nurglesGift: battle.nurglesGift,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -798,6 +803,7 @@ export function switchBattleViewingPlayer(
     waaagh: nextSlot.waaagh,
     combatDoctrines: nextSlot.combatDoctrines,
     gateOfInfinity: nextSlot.gateOfInfinity,
+    nurglesGift: nextSlot.nurglesGift,
   };
 }
 
@@ -873,6 +879,7 @@ export function attachOpponentRosterToBattle(
     slotA.waaagh = battle.waaagh;
     slotA.combatDoctrines = battle.combatDoctrines;
     slotA.gateOfInfinity = battle.gateOfInfinity;
+    slotA.nurglesGift = battle.nurglesGift;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -946,6 +953,7 @@ export function applyMatchSyncSnapshot(
     waaagh: mySlot.waaagh,
     combatDoctrines: mySlot.combatDoctrines,
     gateOfInfinity: mySlot.gateOfInfinity,
+    nurglesGift: mySlot.nurglesGift,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

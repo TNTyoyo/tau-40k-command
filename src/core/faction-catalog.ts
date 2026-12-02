@@ -260,8 +260,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '混沌星際戰士',
     nameEn: 'Chaos Space Marines',
-    accentColor: '#F59E0B',
-    status: 'coming_soon',
+    accentColor: '#DC2626',
+    status: 'ready',
     iconElements: [
       { tag: 'circle', attrs: { cx: 12, cy: 12, r: 4 } },
       { tag: 'path', attrs: { d: 'M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4.2 4.2M14.8 14.8L19 19M19 5l-4.2 4.2M9.2 14.8L5 19' } },
@@ -273,7 +273,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '死亡守衛',
     nameEn: 'Death Guard',
     accentColor: '#84CC16',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'circle', attrs: { cx: 12, cy: 7.5, r: 3.2 } },
       { tag: 'circle', attrs: { cx: 8, cy: 15, r: 3.2 } },

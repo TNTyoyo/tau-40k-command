@@ -27,7 +27,7 @@
       "nameEn": "Black Spear Task Force",
       "nameZh": "黑矛特遣隊（新手推薦・任務戰術聯動）",
       "dpCost": 3,
-      "forceDispositions": [
+      "unlockedDispositions": [
         "Priority Assets",
         "Purge the Foe"
       ],

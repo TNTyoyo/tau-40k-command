@@ -106,6 +106,22 @@ test('Site-Wide Audit #1: Zero errors across all 4 factions (T\u0027au 43+19, Cu
   assert.equal(gkSum.detachments, 9);
   assert.equal(gkSum.defaultRosterErrors, 0);
   assert.equal(gkSum.starter1000Errors, 0);
+
+  const csmSum = byId.get('chaos-space-marines')!;
+  assert.equal(csmSum.nonLegendsUnits, 54);
+  assert.equal(csmSum.legendsUnits, 0);
+  assert.equal(csmSum.totalUnits, 54);
+  assert.equal(csmSum.detachments, 17);
+  assert.equal(csmSum.defaultRosterErrors, 0);
+  assert.equal(csmSum.starter1000Errors, 0);
+
+  const dgSum = byId.get('death-guard')!;
+  assert.equal(dgSum.nonLegendsUnits, 30);
+  assert.equal(dgSum.legendsUnits, 0);
+  assert.equal(dgSum.totalUnits, 30);
+  assert.equal(dgSum.detachments, 9);
+  assert.equal(dgSum.defaultRosterErrors, 0);
+  assert.equal(dgSum.starter1000Errors, 0);
 });
 
 test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync accurately with zero empty tables or ×10/×20 anomalies', () => {

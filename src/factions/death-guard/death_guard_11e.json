@@ -1,0 +1,4989 @@
+{
+  "factionId": "death-guard",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
+  "updatedAt": "2026-12-01",
+  "nameEn": "Death Guard",
+  "nameZh": "死亡守衛",
+  "isMockSample": false,
+  "dataVersion": "11E-MFM-v1.6",
+  "lastSyncedAt": "2026-12-01",
+  "armyRuleNameEn": "Nurgle's Gift (Aura)",
+  "armyRuleNameZh": "納垢之賜 (Nurgle's Gift)",
+  "armyRuleTextEn": "All DEATH GUARD units radiate a Contagion Aura expanding by battle round: Round 1 = 3\", Round 2 = 6\", Round 3+ = 9\" (max 12\"). Enemies within range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+  "armyRuleTextZh": "全軍死亡守衛自帶隨回合擴張的瘟疫光環（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。光環內的敵軍陷入 [受染 (Afflicted)]：固定耐力 T -1，並額外承受開戰三選一的納垢瘟疫減益！",
+  "armyRules": [
+    {
+      "id": "dg-nurgles-gift",
+      "nameEn": "Nurgle's Gift (11E Army Rule)",
+      "nameZh": "納垢之賜（11 版軍團規則）",
+      "textEn": "Contagion Range: R1 3\" / R2 6\" / R3+ 9\" (max 12\"). Afflicted enemies suffer -1 Toughness plus 1 chosen Plague: Rattlejoint Ague (worsen Sv by 1), Skullsquirm Blight (ranged targets gain Cover; -1 melee Hit), or Scabrous Soulrot (-1 M/Ld/OC, min OC 1).",
+      "textZh": "【光環距離】R1 3\" → R2 6\" → R3+ 9\"（上限 12\"）。【受染敵軍固定減益】耐力 T -1 ＋ 開戰三選一瘟疫：①碎骨寒熱（護甲 Sv 惡化 1，與 AP 疊加！）、②噬顱枯萎（敵遠程目標獲掩體，敵近戰命中 -1）、③腐魂瘡痍（敵 M/Ld/OC 各 -1，OC 最低 1）。"
+    },
+    {
+      "id": "dg-plague-marines-dual-leader",
+      "nameEn": "Plague Marines Dual Leaders",
+      "nameZh": "瘟疫陸戰隊雙領袖編組",
+      "textEn": "Plague Marines squads may attach up to two Death Guard Characters (e.g. Biologus Putrifier + Foul Blightspawn or Malignant Plaguecaster) for devastating combos.",
+      "textZh": "死亡守衛招牌特色：「瘟疫陸戰隊」每隊可同時附掛最多 2 名死亡守衛角色領袖（例如生物腐化師提供 5+ 致命爆擊＋惡毒瘟疫法師提供持續命中 1），全部裝進犀牛運兵車一次送達前線！"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "dg-virulent-vectorium",
+      "nameEn": "Virulent Vectorium",
+      "nameZh": "劇毒病媒軍團（新手推薦・黏點染疫）",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "Take and Hold",
+        "Purge the Foe"
+      ],
+      "ruleName": "Worldblight",
+      "ruleNameZh": "世界枯萎 (Worldblight)",
+      "ruleText": "At the end of your Command phase, objectives controlled by friendly DEATH GUARD units are secured (sticky). Until lost, enemy units within range of that objective are Afflicted!",
+      "ruleTextZh": "我方指揮階段結束時，由死亡守衛控制的據點自動「黏性佔領」，且該據點持續散播瘟疫——進入據點範圍的敵軍皆視為 [受染 (Afflicted)]！",
+      "enhancements": [
+        {
+          "id": "dg-enh-arch-contaminator",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Arch Contaminator",
+          "nameZh": "大污染者",
+          "points": 25,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "While bearer's unit is within range of an objective you control, re-roll all Wound rolls!",
+          "textZh": "位於我方控制據點內時，裝備者小隊全攻擊重擲致傷！"
+        },
+        {
+          "id": "dg-enh-daemon-weapon-of-nurgle",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Daemon Weapon of Nurgle",
+          "nameZh": "納垢惡魔兵器",
+          "points": 10,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "Bearer scores melee Critical Hits on unmodified 5+.",
+          "textZh": "裝備者近戰未修正 5+ 即為致命命中。"
+        },
+        {
+          "id": "dg-enh-furnace-of-plagues",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Furnace of Plagues",
+          "nameZh": "瘟疫熔爐",
+          "points": 25,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "+1 S and +1 A on bearer's melee weapons, plus [DEVASTATING WOUNDS].",
+          "textZh": "裝備者近戰武器 S 與 A 各 +1，且獲得 [毀滅傷口]！"
+        },
+        {
+          "id": "dg-enh-revolting-regeneration",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Revolting Regeneration",
+          "nameZh": "作嘔再生",
+          "points": 30,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "Bearer gains Feel No Pain 5+.",
+          "textZh": "裝備者獲得 5+ 無懼傷痛！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-putrid-detonation",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Putrid Detonation",
+          "nameZh": "腐爛引爆",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a VEHICLE/MONSTER with Deadly Demise is destroyed.",
+          "whenZh": "任一階段，具致命毀滅之載具／巨獸被摧毀時。",
+          "targetEn": "That destroyed VEHICLE or MONSTER.",
+          "targetZh": "該剛被摧毀的載具或巨獸。",
+          "effectEn": "Automatically trigger Deadly Demise; wounded enemies become Afflicted!",
+          "effectZh": "致命毀滅免擲骰自動爆炸，受創敵軍立即陷入 [受染]！"
+        },
+        {
+          "id": "dg-strat-disgustingly-resilient",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Disgustingly Resilient",
+          "nameZh": "惡心韌性（減傷 1）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase.",
+          "whenZh": "對手射擊階段或近戰階段。",
+          "targetEn": "One DEATH GUARD unit targeted.",
+          "targetZh": "1 個受攻擊的死亡守衛單位。",
+          "effectEn": "Subtract 1 from the Damage characteristic of incoming attacks!",
+          "effectZh": "本階段針對本單位的所有攻擊傷害 -1！"
+        },
+        {
+          "id": "dg-strat-plaguesurge",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Plaguesurge",
+          "nameZh": "瘟疫湧動（+3\" 光環）",
+          "cp": 2,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "Your DEATH GUARD WARLORD on battlefield.",
+          "targetZh": "在場的死亡守衛戰帥。",
+          "effectEn": "Add +3\" to the Contagion Range of all friendly models until next Command phase (max 12\")!",
+          "effectZh": "全軍瘟疫光環距離 +3\"（上限 12\"）直到下個我方指揮階段！"
+        },
+        {
+          "id": "dg-strat-leechspore-eruption",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Leechspore Eruption",
+          "nameZh": "蛭孢噴發",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One wounded DEATH GUARD model.",
+          "targetZh": "1 個已失血的死亡守衛模型。",
+          "effectEn": "Roll D6 per lost wound vs enemy within 3\": each 5+ deals 1 MW and heals 1W (max 6).",
+          "effectZh": "對 3\" 內 1 敵軍按已失血量擲 D6：每個 5+ 造成 1 致命傷並自癒 1 血（最多 6 點）。"
+        },
+        {
+          "id": "dg-strat-overwhelming-generosity",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Overwhelming Generosity",
+          "nameZh": "慷慨疫災",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始時。",
+          "targetEn": "One DEATH GUARD CHARACTER unit.",
+          "targetZh": "1 個死亡守衛角色單位。",
+          "effectEn": "Mark 1 visible enemy: friendly ranged attacks against it re-roll random Attacks dice.",
+          "effectZh": "標記 1 個可見敵軍，我軍射擊該目標可重擲隨機攻擊次數骰（如 D6 噴火／砲擊）！"
+        },
+        {
+          "id": "dg-strat-creeping-blight",
+          "detachmentId": "dg-virulent-vectorium",
+          "nameEn": "Creeping Blight",
+          "nameZh": "蔓延枯萎",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One DEATH GUARD INFANTRY unit.",
+          "targetZh": "1 個死亡守衛步兵單位。",
+          "effectEn": "Re-roll all Hits and Wounds when shooting an Afflicted enemy!",
+          "effectZh": "射擊 [受染] 敵軍時全重擲命中與致傷！"
+        }
+      ]
+    },
+    {
+      "id": "dg-champions-of-contagion",
+      "nameEn": "Champions of Contagion",
+      "nameZh": "瘟疫冠軍（每輪切瘟疫・雙領袖先手）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Take and Hold"
+      ],
+      "ruleName": "Manifold Maladies",
+      "ruleNameZh": "多重疫病 (Manifold Maladies)",
+      "ruleText": "At the start of each battle round, you can change your chosen Nurgle's Gift Plague to any of the 3 Plagues!",
+      "ruleTextZh": "每輪戰鬥輪次開始時，可自由切換本輪生效的納垢瘟疫（碎骨／噬顱／腐魂），靈活應對戰局！",
+      "enhancements": [
+        {
+          "id": "dg-enh-cornucophagus",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Cornucophagus",
+          "nameZh": "疫角吞噬者",
+          "points": 35,
+          "restrictionEn": "LORD OF POXES only.",
+          "restrictionZh": "僅限痘瘡領主。",
+          "textEn": "Select an extra Plague that applies within bearer's Contagion Range all game.",
+          "textZh": "開戰額外指定 1 種瘟疫，裝備者光環內敵軍同時承受雙重瘟疫！"
+        },
+        {
+          "id": "dg-enh-final-ingredient",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Final Ingredient",
+          "nameZh": "最終配方",
+          "points": 20,
+          "restrictionEn": "BIOLOGUS PUTRIFIER only.",
+          "restrictionZh": "僅限生物腐化師。",
+          "textEn": "Once per battle after killing an enemy CHARACTER: army-wide Afflicted gains a 2nd Plague!",
+          "textZh": "近戰擊殺敵方角色後，全軍 [受染] 永久額外疊加第 2 種瘟疫！"
+        },
+        {
+          "id": "dg-enh-needle-of-nurgle",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Needle of Nurgle",
+          "nameZh": "納垢之針",
+          "points": 25,
+          "restrictionEn": "PLAGUE SURGEON only.",
+          "restrictionZh": "僅限瘟疫外科醫。",
+          "textEn": "Tainted Narthecium returns up to D3 destroyed models instead of 1.",
+          "textZh": "腐化採血器每回合改為復活至多 D3 名陣亡模型！"
+        },
+        {
+          "id": "dg-enh-visions-of-virulence",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Visions of Virulence",
+          "nameZh": "毒瘴幻象",
+          "points": 15,
+          "restrictionEn": "MALIGNANT PLAGUECASTER only.",
+          "restrictionZh": "僅限惡毒瘟疫法師。",
+          "textEn": "Enemies enfeebled by Pestilent Fallout are also Afflicted.",
+          "textZh": "受惡疫沉降削弱的敵軍同時陷入 [受染]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-blessings-of-filth",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Blessings of Filth",
+          "nameZh": "污穢祝福",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One DEATH GUARD Attached unit.",
+          "targetZh": "1 個具附掛領袖的小隊。",
+          "effectEn": "Unmodified Hit rolls of 5+ score Critical Hits.",
+          "effectZh": "攻擊未修正 5+ 即為致命命中！"
+        },
+        {
+          "id": "dg-strat-malignance-magnified",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Malignance Magnified",
+          "nameZh": "惡意倍增",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One DEATH GUARD Attached unit.",
+          "targetZh": "1 個具附掛領袖的小隊。",
+          "effectEn": "Full re-roll Hits and Wounds vs enemies below Starting Strength.",
+          "effectZh": "對已減員敵軍全重擲命中與致傷！"
+        },
+        {
+          "id": "dg-strat-grotesque-fortitude",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Grotesque Fortitude",
+          "nameZh": "畸形堅韌（+2T）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段。",
+          "targetEn": "One DEATH GUARD Attached unit.",
+          "targetZh": "1 個具附掛領袖的小隊。",
+          "effectEn": "+2 Toughness until end of phase (Plague Marines T8 / Terminators T9!).",
+          "effectZh": "本階段耐力 T +2（瘟疫陸戰隊衝上 T8、終結者衝上 T9）！"
+        },
+        {
+          "id": "dg-strat-rabid-infusion",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Rabid Infusion",
+          "nameZh": "狂熱注入（雙領袖先手）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of the Fight phase.",
+          "whenZh": "近戰階段開始時。",
+          "targetEn": "One unit with TWO CHARACTER models.",
+          "targetZh": "1 個附掛 2 名角色的死亡守衛單位。",
+          "effectEn": "Unit gains Fights First!",
+          "effectZh": "本階段獲得 [先手攻擊 (Fights First)]！"
+        },
+        {
+          "id": "dg-strat-mobile-vector",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Mobile Vector",
+          "nameZh": "移動病媒",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement phase before Reinforcements.",
+          "whenZh": "我方移動階段增援前。",
+          "targetEn": "One unattached DEATH GUARD CHARACTER.",
+          "targetZh": "1 名獨立行動角色。",
+          "effectEn": "Attach to an eligible unit within 2\" mid-battle!",
+          "effectZh": "實戰中即時附掛至 2\" 內合法護衛小隊！"
+        },
+        {
+          "id": "dg-strat-deaths-heads",
+          "detachmentId": "dg-champions-of-contagion",
+          "nameEn": "Death's Heads",
+          "nameZh": "死神顱彈",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One unengaged BIOLOGUS PUTRIFIER.",
+          "targetZh": "1 名未接戰生物腐化師。",
+          "effectEn": "One non-VEHICLE enemy within 8\" suffers ALL THREE Plagues!",
+          "effectZh": "8\" 內 1 非載具敵軍同時承受全部 3 種瘟疫減益！"
+        }
+      ]
+    },
+    {
+      "id": "dg-death-lords-chosen",
+      "nameEn": "Death Lord's Chosen",
+      "nameZh": "死亡領主選民（終結者精銳・疫病致命傷）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Deadly Vectors",
+      "ruleNameZh": "致命病媒 (Deadly Vectors)",
+      "ruleText": "In your opponent's Command phase, roll 2D6 for each Afflicted enemy unit (-1 if Below Half-strength): on 6 or less, it suffers D3 mortal wounds!",
+      "ruleTextZh": "對手指揮階段，每個 [受染] 敵方單位擲 2D6（半血以下結果 -1）：6 以下直接承受 D3 致命傷！",
+      "enhancements": [
+        {
+          "id": "dg-enh-face-of-death",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Face of Death",
+          "nameZh": "死亡面容",
+          "points": 10,
+          "restrictionEn": "TERMINATOR model only.",
+          "restrictionZh": "僅限終結者模型。",
+          "textEn": "Start of Fight phase: engaged enemies take a Battle-shock test.",
+          "textZh": "近戰階段開始，接戰敵軍須進行戰鬥震撼檢定。"
+        },
+        {
+          "id": "dg-enh-helm-of-the-fly-king",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Helm of The Fly King",
+          "nameZh": "蒼蠅王頭盔",
+          "points": 20,
+          "restrictionEn": "TERMINATOR model only.",
+          "restrictionZh": "僅限終結者模型。",
+          "textEn": "While leading, unit cannot be targeted by ranged attacks beyond 18\".",
+          "textZh": "帶領小隊時，敵方遠程必須在 18\" 內才可瞄準本隊！"
+        },
+        {
+          "id": "dg-enh-vile-vigour",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Vile Vigour",
+          "nameZh": "邪惡活力",
+          "points": 15,
+          "restrictionEn": "TERMINATOR model only.",
+          "restrictionZh": "僅限終結者模型。",
+          "textEn": "Leading unit gains +1\" Move and re-rolls Advance rolls.",
+          "textZh": "所屬終結者小隊移動 +1\" 且可重擲推進骰。"
+        },
+        {
+          "id": "dg-enh-warprot-talisman",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Warprot Talisman",
+          "nameZh": "亞空間腐化護符",
+          "points": 30,
+          "restrictionEn": "TERMINATOR model only.",
+          "restrictionZh": "僅限終結者模型。",
+          "textEn": "Once per battle at end of opponent's turn: lift unengaged unit into Strategic Reserves!",
+          "textZh": "每場限 1 次，對手回合結束未接戰可收回戰略預備隊再次深打！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-blooming-pestilence",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Blooming Pestilence",
+          "nameZh": "盛放瘟疫",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of any phase.",
+          "whenZh": "任一階段開始。",
+          "targetEn": "One TERMINATOR unit.",
+          "targetZh": "1 個終結者單位。",
+          "effectEn": "+3\" Contagion Range this phase.",
+          "effectZh": "本階段該終結者單位光環 +3\"。"
+        },
+        {
+          "id": "dg-strat-grim-reapers",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Grim Reapers",
+          "nameZh": "冷酷收割者",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One TERMINATOR unit.",
+          "targetZh": "1 個終結者單位。",
+          "effectEn": "Full re-roll Hits vs non-MONSTER/VEHICLE targets.",
+          "effectZh": "近戰對非巨獸／非載具目標全重擲命中！"
+        },
+        {
+          "id": "dg-strat-undying-spite",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Undying Spite",
+          "nameZh": "不死怨恨",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One TERMINATOR unit.",
+          "targetZh": "1 個終結者單位。",
+          "effectEn": "Fight on death on 4+.",
+          "effectZh": "未作戰陣亡模型 4+ 死前反擊。"
+        },
+        {
+          "id": "dg-strat-signal-pox",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Signal Pox",
+          "nameZh": "瘟疫信號",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One LORD OF VIRULENCE.",
+          "targetZh": "1 名劇毒領主。",
+          "effectEn": "Mark 1 visible objective within 30\": enemies on it are Afflicted.",
+          "effectZh": "指定 30\" 內 1 可見據點，站點敵軍陷入 [受染]！"
+        },
+        {
+          "id": "dg-strat-mortarions-teachings",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Mortarion's Teachings",
+          "nameZh": "莫塔里安教誨",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One TERMINATOR unit.",
+          "targetZh": "1 個終結者單位。",
+          "effectEn": "Ranged weapons gain [ASSAULT] and [HEAVY].",
+          "effectZh": "遠程武器獲得 [突擊] 與 [重型]！"
+        },
+        {
+          "id": "dg-strat-sickening-impact",
+          "detachmentId": "dg-death-lords-chosen",
+          "nameEn": "Sickening Impact",
+          "nameZh": "作嘔衝撞",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Charge phase after charging.",
+          "whenZh": "我方衝鋒完成後。",
+          "targetEn": "That TERMINATOR unit.",
+          "targetZh": "該終結者單位。",
+          "effectEn": "Roll D6 per engaged model: 2+ = 1 MW (max 6 MW)!",
+          "effectZh": "每名接戰終結者擲 2+ 造成 1 致命傷（最多 6 點）！"
+        }
+      ]
+    },
+    {
+      "id": "dg-mortarions-hammer",
+      "nameEn": "Mortarion's Hammer",
+      "nameZh": "莫塔里安之錘（裝甲砲群・遠距染疫）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleName": "Miasmic Bombardment",
+      "ruleNameZh": "瘴氣轟炸 (Miasmic Bombardment)",
+      "ruleText": "Start of battle round: pick up to 1 (1000pts) / 2 (2000pts) / 3 (3000pts) enemy units >12\" from your army; they are Afflicted all round!",
+      "ruleTextZh": "每輪戰鬥開始，遠距指定 1（1,000 分）／2（2,000 分）／3（3,000 分）個距我軍 >12\" 的敵軍單位，整輪直接陷入 [受染]！",
+      "enhancements": [
+        {
+          "id": "dg-enh-bilemaw-blight",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Bilemaw Blight",
+          "nameZh": "膽口枯萎",
+          "points": 10,
+          "restrictionEn": "MALIGNANT PLAGUECASTER only.",
+          "restrictionZh": "僅限惡毒瘟疫法師。",
+          "textEn": "+12\" range to Plague Wind in your Shooting phase.",
+          "textZh": "射擊階段瘟疫之風射程 +12\"。"
+        },
+        {
+          "id": "dg-enh-eye-of-affliction",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Eye of Affliction",
+          "nameZh": "染疫之眼",
+          "points": 20,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "Unit ranged weapons gain [IGNORES COVER] vs Afflicted targets.",
+          "textZh": "對受染敵軍遠程武器獲 [無視掩體]。"
+        },
+        {
+          "id": "dg-enh-shriekworm-familiar",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Shriekworm Familiar",
+          "nameZh": "尖嘯蠕蟲魔寵",
+          "points": 15,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "Once per battle round: Fire Overwatch for 0CP!",
+          "textZh": "每輪 1 次免費 0 CP 使用「警戒射擊」！"
+        },
+        {
+          "id": "dg-enh-tendrilous-emissions",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Tendrilous Emissions",
+          "nameZh": "觸鬚散播",
+          "points": 30,
+          "restrictionEn": "LORD OF VIRULENCE only.",
+          "restrictionZh": "僅限劇毒領主。",
+          "textEn": "Within 3\" of friendly VEHICLE: Lone Operative & those VEHICLES re-roll Wound 1s vs visible targets!",
+          "textZh": "距友軍載具 3\" 內獲 [獨行特工]，且該載具射擊可見目標重擲致傷 1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-blighted-land",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Blighted Land",
+          "nameZh": "枯萎焦土",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "End of your Movement phase.",
+          "whenZh": "我方移動階段結束時。",
+          "targetEn": "One DEATH GUARD VEHICLE.",
+          "targetZh": "1 輛死亡守衛載具。",
+          "effectEn": "Infect 1 visible terrain within 24\": enemies within 3\" of it are Afflicted.",
+          "effectZh": "感染 24\" 內 1 處地形，該地形 3\" 內敵軍陷入 [受染]。"
+        },
+        {
+          "id": "dg-strat-relentless-grind",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Relentless Grind",
+          "nameZh": "無情碾壓",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement or Charge phase.",
+          "whenZh": "我方移動或衝鋒階段。",
+          "targetEn": "One DEATH GUARD VEHICLE.",
+          "targetZh": "1 輛死亡守衛載具。",
+          "effectEn": "Move/Advance/Charge horizontally through terrain!",
+          "effectZh": "載具可直接穿越地形移動與衝鋒！"
+        },
+        {
+          "id": "dg-strat-drawn-to-despair",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Drawn to Despair",
+          "nameZh": "絕望牽引",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One DEATH GUARD unit.",
+          "targetZh": "1 個死亡守衛單位。",
+          "effectEn": "Re-roll Hits vs visible non-AIRCRAFT enemies in opponent's DZ.",
+          "effectZh": "射擊敵方部署區內敵軍全重擲命中。"
+        },
+        {
+          "id": "dg-strat-font-of-filth",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Font of Filth",
+          "nameZh": "污穢噴泉",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One DEATH GUARD VEHICLE.",
+          "targetZh": "1 輛死亡守衛載具。",
+          "effectEn": "Ranged weapons gain [ASSAULT].",
+          "effectZh": "載具遠程武器獲 [突擊]。"
+        },
+        {
+          "id": "dg-strat-eyestinger-storm",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Eyestinger Storm",
+          "nameZh": "刺眼風暴",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Command phase.",
+          "whenZh": "對手指揮階段。",
+          "targetEn": "One DEATH GUARD VEHICLE.",
+          "targetZh": "1 輛死亡守衛載具。",
+          "effectEn": "Afflicted enemies on a visible objective must take Battle-shock.",
+          "effectZh": "可見據點上的受染敵軍立即進行震撼檢定。"
+        },
+        {
+          "id": "dg-strat-stinking-mire",
+          "detachmentId": "dg-mortarions-hammer",
+          "nameEn": "Stinking Mire",
+          "nameZh": "惡臭泥沼",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "opponent",
+          "whenEn": "Start of opponent's Charge phase.",
+          "whenZh": "對手衝鋒階段開始時。",
+          "targetEn": "One unengaged DEATH GUARD VEHICLE.",
+          "targetZh": "1 輛未接戰載具。",
+          "effectEn": "One enemy within 12\" suffers -1 to Charge rolls.",
+          "effectZh": "12\" 內 1 敵軍單位本階段衝鋒 -1。"
+        }
+      ]
+    },
+    {
+      "id": "dg-shamblerot-vectorium",
+      "nameEn": "Shamblerot Vectorium",
+      "nameZh": "蹣跚腐潮軍團（行屍海・免費增援）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Numberless Horde",
+      "ruleNameZh": "無盡屍潮 (Numberless Horde)",
+      "ruleText": "POXWALKERS gain BATTLELINE. Command phase of R2-R3 (1k) / R2-R4 (2k) / R2-R5 (3k): add a free 10-model POXWALKERS unit into Strategic Reserves!",
+      "ruleTextZh": "瘟疫行屍獲得 [戰線]；第 2-4 回合（2,000 分）指揮階段每回合免費新增 1 隊 10 人行屍至戰略預備隊！",
+      "enhancements": [
+        {
+          "id": "dg-enh-lord-of-the-walking-pox",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Lord of the Walking Pox",
+          "nameZh": "行疫領主",
+          "points": 15,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "Leading Poxwalkers in Reserves counts battle round as Round 3.",
+          "textZh": "帶領預備隊行屍進場時視為第 3 回合。"
+        },
+        {
+          "id": "dg-enh-sorrowsyphon",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Sorrowsyphon",
+          "nameZh": "悲傷虹吸",
+          "points": 10,
+          "restrictionEn": "MALIGNANT PLAGUECASTER only.",
+          "restrictionZh": "僅限惡毒瘟疫法師。",
+          "textEn": "Leading Poxwalkers: +1 D on Plague Wind (D3 bodyguards die after shooting).",
+          "textZh": "帶領行屍時瘟疫之風傷害 +1（射後犧牲 D3 名行屍）。"
+        },
+        {
+          "id": "dg-enh-talisman-of-burgeoning",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Talisman of Burgeoning",
+          "nameZh": "滋長護符",
+          "points": 25,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "+1 Toughness to POXWALKERS in bearer's unit.",
+          "textZh": "所屬行屍小隊耐力 T +1！"
+        },
+        {
+          "id": "dg-enh-witherbone-pipes",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Witherbone Pipes",
+          "nameZh": "枯骨風笛",
+          "points": 25,
+          "restrictionEn": "NOXIOUS BLIGHTBRINGER only.",
+          "restrictionZh": "僅限毒霧播疫使。",
+          "textEn": "+1 OC and +1 to Leadership/Battle-shock tests for POXWALKERS.",
+          "textZh": "所屬行屍 OC +1 且領導／震撼檢定 +1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-grip-of-the-walking-pox",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Grip of the Walking Pox",
+          "nameZh": "行疫之握",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One POXWALKERS unit.",
+          "targetZh": "1 個瘟疫行屍單位。",
+          "effectEn": "Roll D6 per destroyed model: 6 = 1 MW back (and spawns Poxwalkers!).",
+          "effectZh": "每陣亡 1 行屍擲 6 反彈 1 致命傷，擊殺敵人亦可轉化新行屍！"
+        },
+        {
+          "id": "dg-strat-smeared-with-filth",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Smeared With Filth",
+          "nameZh": "污穢塗抹",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when Poxwalkers destroyed.",
+          "whenZh": "近戰行屍全滅時。",
+          "targetEn": "That destroyed POXWALKERS unit.",
+          "targetZh": "該剛全滅的行屍單位。",
+          "effectEn": "One enemy that attacked it is permanently Afflicted!",
+          "effectZh": "1 個攻擊過本隊的敵單位整場永久 [受染]！"
+        },
+        {
+          "id": "dg-strat-gnawing-hunger",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Gnawing Hunger",
+          "nameZh": "啃噬飢渴",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段。",
+          "targetEn": "One POXWALKERS unit.",
+          "targetZh": "1 個瘟疫行屍單位。",
+          "effectEn": "+1\" Move and +1 A & +1 S melee.",
+          "effectZh": "移動 +1\"，近戰攻擊與力量各 +1。"
+        },
+        {
+          "id": "dg-strat-hidden-amongst-the-dead",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Hidden Amongst The Dead",
+          "nameZh": "隱身屍群",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Reinforcements step.",
+          "whenZh": "我方增援步驟。",
+          "targetEn": "One unattached POXWALKERS in Reserves.",
+          "targetZh": "預備隊中 1 隊無領袖行屍。",
+          "effectEn": "Gains [DEEP STRIKE] this phase!",
+          "effectZh": "本階段獲得 [深度打擊]！"
+        },
+        {
+          "id": "dg-strat-shock-and-horror",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Shock and Horror",
+          "nameZh": "驚駭恐懼",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Charge phase after charging.",
+          "whenZh": "衝鋒結束後。",
+          "targetEn": "That DEATH GUARD unit.",
+          "targetZh": "該單位。",
+          "effectEn": "Engaged enemies take Battle-shock at -1.",
+          "effectZh": "接戰敵軍須進行 -1 震撼檢定。"
+        },
+        {
+          "id": "dg-strat-shambling-wall",
+          "detachmentId": "dg-shamblerot-vectorium",
+          "nameEn": "Shambling Wall",
+          "nameZh": "蹣跚屍牆",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase.",
+          "whenZh": "對手射擊階段。",
+          "targetEn": "One DEATH GUARD unit + POXWALKERS within 3\".",
+          "targetZh": "1 單位與 3\" 內行屍。",
+          "effectEn": "Sacrifice Poxwalkers equal to attack's Damage instead of saving throws.",
+          "effectZh": "免豁免改由行屍依傷害值替本單位擋傷！"
+        }
+      ]
+    },
+    {
+      "id": "dg-tallyband-summoners",
+      "nameEn": "Tallyband Summoners",
+      "nameZh": "疫簿召喚團（納垢惡魔協同）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "Disruption"
+      ],
+      "ruleName": "Reverberant Rancidity / Plague Legions",
+      "ruleNameZh": "迴響腐臭／瘟疫軍團盟軍",
+      "ruleText": "Include PLAGUE LEGIONS up to 500/1000/1500 pts. Plague Legions within 7\" of Death Guard gain Nurgle's Gift; Death Guard within 7\" of Plague Legions gain +3\" Contagion Range!",
+      "ruleTextZh": "可編入納垢瘟疫軍團惡魔（500／1,000／1,500 分上限；詳細惡魔單位待混沌惡魔陣營上線後開放）。雙方互距 7\" 內時，惡魔獲納垢之賜、死亡守衛光環再 +3\"！",
+      "enhancements": [
+        {
+          "id": "dg-enh-beckoning-blight",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Beckoning Blight",
+          "nameZh": "招喚枯萎",
+          "points": 20,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "Plague Legions Deep Striking wholly within 12\" may set up >6\" from enemies.",
+          "textZh": "12\" 內深打進場的瘟疫軍團可縮至距敵 >6\" 降落！"
+        },
+        {
+          "id": "dg-enh-entropic-knell",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Entropic Knell",
+          "nameZh": "熵滅喪鐘",
+          "points": 15,
+          "restrictionEn": "GREAT UNCLEAN ONE only.",
+          "restrictionZh": "僅限大不淨者。",
+          "textEn": "Enemies below starting within 6\" take Battle-shock at -1.",
+          "textZh": "6\" 內受損敵軍須進行 -1 震撼檢定。"
+        },
+        {
+          "id": "dg-enh-fell-harvester",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Fell Harvester",
+          "nameZh": "邪惡收割者",
+          "points": 10,
+          "restrictionEn": "DEATH GUARD model only.",
+          "restrictionZh": "僅限死亡守衛模型。",
+          "textEn": "+2 Attacks on bearer's melee weapons.",
+          "textZh": "裝備者近戰武器攻擊次數 A +2。"
+        },
+        {
+          "id": "dg-enh-tome-of-bounteous-blessings",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Tome of Bounteous Blessings",
+          "nameZh": "豐饒祝福典籍",
+          "points": 20,
+          "restrictionEn": "MALIGNANT PLAGUECASTER only.",
+          "restrictionZh": "僅限惡毒瘟疫法師。",
+          "textEn": "Plague Legions within 12\" gain +1 Battle-shock and heal D3W / return D3 Battleline models on pass.",
+          "textZh": "12\" 內瘟疫軍團震撼檢定 +1，通過則回復 D3 血或復活 D3 戰線模型。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-persistent-pests",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Persistent Pests",
+          "nameZh": "頑固害蟲",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when a NURGLINGS unit is destroyed.",
+          "whenZh": "納垢靈被消滅時。",
+          "targetEn": "That destroyed NURGLINGS unit.",
+          "targetZh": "該剛被消滅的納垢靈。",
+          "effectEn": "Add an identical unit to Strategic Reserves at full strength.",
+          "effectZh": "滿編重生進戰略預備隊。"
+        },
+        {
+          "id": "dg-strat-clutching-corruption",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Clutching Corruption",
+          "nameZh": "纏繞腐敗",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One DEATH GUARD unit.",
+          "targetZh": "1 個死亡守衛單位。",
+          "effectEn": "Full re-roll Hits vs enemies engaged with PLAGUE LEGIONS.",
+          "effectZh": "攻擊與納垢惡魔接戰的敵人全重擲命中。"
+        },
+        {
+          "id": "dg-strat-all-is-rot",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "All Is Rot",
+          "nameZh": "萬物皆腐",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One engaged PLAGUE LEGIONS unit.",
+          "targetZh": "1 個接戰中的瘟疫軍團單位。",
+          "effectEn": "Friendly units can shoot into that combat (5+ per enemy wound = 1 MW to your daemon).",
+          "effectZh": "可向與惡魔接戰之敵開火（敵每失 1 血擲 5+ 惡魔自損 1 致命傷）。"
+        },
+        {
+          "id": "dg-strat-fleshy-avalanche",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Fleshy Avalanche",
+          "nameZh": "血肉雪崩",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Movement or Charge phase.",
+          "whenZh": "我方移動或衝鋒階段。",
+          "targetEn": "One PLAGUE LEGIONS MONSTER.",
+          "targetZh": "1 頭瘟疫軍團巨獸。",
+          "effectEn": "Move/Advance/Charge through terrain.",
+          "effectZh": "可穿越地形移動與衝鋒。"
+        },
+        {
+          "id": "dg-strat-avatars-of-decay",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Avatars of Decay",
+          "nameZh": "腐朽化身",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One PLAGUE LEGIONS unit.",
+          "targetZh": "1 個瘟疫軍團單位。",
+          "effectEn": "Enemies within 6\" are Afflicted this phase.",
+          "effectZh": "6\" 內敵軍本階段陷入 [受染]。"
+        },
+        {
+          "id": "dg-strat-mireslick",
+          "detachmentId": "dg-tallyband-summoners",
+          "nameEn": "Mireslick",
+          "nameZh": "泥濘陷阱",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase when enemy Falls Back.",
+          "whenZh": "對手移動階段敵軍撤退時。",
+          "targetEn": "One engaged PLAGUE LEGIONS unit.",
+          "targetZh": "1 個接戰惡魔單位。",
+          "effectEn": "Enemy must pass Leadership test or Remain Stationary.",
+          "effectZh": "撤退敵軍須過領導檢定，否則原地無法撤退！"
+        }
+      ]
+    },
+    {
+      "id": "dg-contagion-engines",
+      "nameEn": "Contagion Engines",
+      "nameZh": "瘟疫引擎（1 DP・無人機／疫砲車突擊）",
+      "dpCost": 1,
+      "exclusiveTag": "ENGINES",
+      "unlockedDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleName": "Warped and Rusted Animus",
+      "ruleNameZh": "扭曲鏽蝕機魂 (Warped and Rusted Animus)",
+      "ruleText": "Foetid Bloat-Drones, Helbrutes, and Myphitic Blight-Haulers gain CONTAGION ENGINE and [ASSAULT] on ranged attacks.",
+      "ruleTextZh": "腐臭膨脹無人機（含重疫砲型）、地獄蠻獸與疫病拖車獲 [瘟疫引擎] 且所有遠程攻擊獲 [突擊]！",
+      "enhancements": [
+        {
+          "id": "dg-enh-lancet-of-the-worldsore",
+          "detachmentId": "dg-contagion-engines",
+          "nameEn": "Lancet of the Worldsore (Upgrade)",
+          "nameZh": "世界瘡瘍刺針（升級）",
+          "points": 15,
+          "restrictionEn": "Helbrute / Myphitic Blight-Hauler unit only.",
+          "restrictionZh": "僅限地獄蠻獸或疫病拖車。",
+          "textEn": "This unit gains Mobile.",
+          "textZh": "該單位獲得 [靈動 (Mobile)] 關鍵字。"
+        },
+        {
+          "id": "dg-enh-parasitic-woe-reaper",
+          "detachmentId": "dg-contagion-engines",
+          "nameEn": "Parasitic Woe-reaper (Upgrade)",
+          "nameZh": "寄生哀傷收割者（升級）",
+          "points": 15,
+          "restrictionEn": "CONTAGION ENGINE unit only.",
+          "restrictionZh": "僅限瘟疫引擎單位。",
+          "textEn": "After this unit fights, one model heals D3 wounds.",
+          "textZh": "近戰結算後 1 台模型回復 D3 血量。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-soulrot-flux",
+          "detachmentId": "dg-contagion-engines",
+          "nameEn": "Soulrot Flux",
+          "nameZh": "靈腐湧流",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase when engaged enemy Falls Back.",
+          "whenZh": "敵軍從瘟疫引擎撤退時。",
+          "targetEn": "That CONTAGION ENGINE unit.",
+          "targetZh": "該瘟疫引擎單位。",
+          "effectEn": "Roll D6: 1=1 MW, 2-5=D3 MW, 6=3 MW to falling back enemy.",
+          "effectZh": "敵軍撤退立即吃 1 / D3 / 3 致命傷。"
+        },
+        {
+          "id": "dg-strat-bloodrust-deluge",
+          "detachmentId": "dg-contagion-engines",
+          "nameEn": "Bloodrust Deluge",
+          "nameZh": "血鏽洪流",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "That CONTAGION ENGINE unit.",
+          "targetZh": "該瘟疫引擎單位。",
+          "effectEn": "One visible enemy is Afflicted while this unit shoots.",
+          "effectZh": "令 1 個可見敵軍在本次射擊期間陷入 [受染]！"
+        },
+        {
+          "id": "dg-strat-fresh-vectors",
+          "detachmentId": "dg-contagion-engines",
+          "nameEn": "Fresh Vectors",
+          "nameZh": "新鮮病媒",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "That CONTAGION ENGINE unit.",
+          "targetZh": "該瘟疫引擎單位。",
+          "effectEn": "Re-roll Wound rolls of 1.",
+          "effectZh": "本次攻擊重擲致傷 1。"
+        }
+      ]
+    },
+    {
+      "id": "dg-flyblown-host",
+      "nameEn": "Flyblown Host",
+      "nameZh": "蠅群大軍（1 DP・瘟疫陸戰隊滲透）",
+      "dpCost": 1,
+      "exclusiveTag": "FLYBLOWN",
+      "unlockedDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleName": "Verminous Haze",
+      "ruleNameZh": "蟲群瘴霧 (Verminous Haze)",
+      "ruleText": "Declare Battle Formations: select up to two friendly PLAGUE MARINES units; they gain [INFILTRATORS]!",
+      "ruleTextZh": "開戰前可指定最多 2 隊友軍「瘟疫陸戰隊」獲得 [滲透者 (Infiltrators)] 前置部署！",
+      "enhancements": [
+        {
+          "id": "dg-enh-insectile-murmuration",
+          "detachmentId": "dg-flyblown-host",
+          "nameEn": "Insectile Murmuration (Upgrade)",
+          "nameZh": "蟲群低語（升級）",
+          "points": 15,
+          "restrictionEn": "PLAGUE MARINES unit only.",
+          "restrictionZh": "僅限瘟疫陸戰隊單位。",
+          "textEn": "Re-roll Wound rolls of 1 vs enemies within Contagion Range.",
+          "textZh": "攻擊光環內敵軍時重擲致傷 1。"
+        },
+        {
+          "id": "dg-enh-plagueveil",
+          "detachmentId": "dg-flyblown-host",
+          "nameEn": "Plagueveil (Upgrade)",
+          "nameZh": "瘟疫帷幕（升級）",
+          "points": 15,
+          "restrictionEn": "PLAGUE MARINES unit only.",
+          "restrictionZh": "僅限瘟疫陸戰隊單位。",
+          "textEn": "Unit has -3\" detection range.",
+          "textZh": "該單位偵測距離 -3\"。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-eye-of-the-swarm",
+          "detachmentId": "dg-flyblown-host",
+          "nameEn": "Eye of the Swarm",
+          "nameZh": "蜂群之眼",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "That PLAGUE MARINES unit.",
+          "targetZh": "該瘟疫陸戰隊單位。",
+          "effectEn": "Ranged attacks gain [Close-quarters].",
+          "effectZh": "遠程攻擊獲得 [近距交火 (Close-quarters)]。"
+        },
+        {
+          "id": "dg-strat-droning-horror",
+          "detachmentId": "dg-flyblown-host",
+          "nameEn": "Droning Horror",
+          "nameZh": "嗡鳴恐懼",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "That PLAGUE MARINES unit.",
+          "targetZh": "該瘟疫陸戰隊單位。",
+          "effectEn": "Re-roll Hit 1s (and Wound 1s within half range).",
+          "effectZh": "遠程重擲命中 1；半射程內再重擲致傷 1。"
+        },
+        {
+          "id": "dg-strat-nauseating-paroxysms",
+          "detachmentId": "dg-flyblown-host",
+          "nameEn": "Nauseating Paroxysms",
+          "nameZh": "作嘔痙攣",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of the Fight phase.",
+          "whenZh": "近戰階段開始時。",
+          "targetEn": "One engaged PLAGUE MARINES unit.",
+          "targetZh": "1 個接戰瘟疫陸戰隊單位。",
+          "effectEn": "One engaged enemy takes Battle-shock at -1.",
+          "effectZh": "1 個接戰敵軍須進行 -1 震撼檢定。"
+        }
+      ]
+    },
+    {
+      "id": "dg-paragons-of-putrescence",
+      "nameEn": "Paragons of Putrescence",
+      "nameZh": "腐敗典範（1 DP・角色光環 +3\"）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "Priority Assets"
+      ],
+      "ruleName": "Hypervirulent Strains",
+      "ruleNameZh": "超劇毒株 (Hypervirulent Strains)",
+      "ruleText": "Friendly DEATH GUARD CHARACTER units gain +3\" to their Contagion Range (up to 12\" max)!",
+      "ruleTextZh": "全軍死亡守衛角色單位的納垢之賜光環距離直接 +3\"（上限 12\"）！",
+      "enhancements": [
+        {
+          "id": "dg-enh-host-of-the-hybridised-pox",
+          "detachmentId": "dg-paragons-of-putrescence",
+          "nameEn": "Host of the Hybridised Pox",
+          "nameZh": "雜交痘瘡宿主",
+          "points": 40,
+          "restrictionEn": "DEATH GUARD INFANTRY only.",
+          "restrictionZh": "僅限死亡守衛步兵。",
+          "textEn": "Once per battle Command phase: pick a 2nd Plague active within this unit's Contagion Range all game!",
+          "textZh": "每場限 1 次，本單位光環內敵軍永久額外疊加第 2 種瘟疫！"
+        },
+        {
+          "id": "dg-enh-rejuvenating-swarm",
+          "detachmentId": "dg-paragons-of-putrescence",
+          "nameEn": "Rejuvenating Swarm",
+          "nameZh": "再生蟲群",
+          "points": 20,
+          "restrictionEn": "Non-TERMINATOR INFANTRY only.",
+          "restrictionZh": "僅限非終結者步兵。",
+          "textEn": "Incoming S > T attacks suffer -1 to Wound.",
+          "textZh": "受力量大於耐力攻擊時敵方致傷 -1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dg-strat-territorial-infection",
+          "detachmentId": "dg-paragons-of-putrescence",
+          "nameEn": "Territorial Infection",
+          "nameZh": "領土感染",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "mine",
+          "whenEn": "Start of Command phase.",
+          "whenZh": "指揮階段開始。",
+          "targetEn": "One DEATH GUARD CHARACTER unit.",
+          "targetZh": "1 個死亡守衛角色單位。",
+          "effectEn": "+1 OC until end of turn.",
+          "effectZh": "本回合目標控制力 OC +1。"
+        },
+        {
+          "id": "dg-strat-simultaneous-contamination",
+          "detachmentId": "dg-paragons-of-putrescence",
+          "nameEn": "Simultaneous Contamination",
+          "nameZh": "同步污染",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Your Shooting phase when starting an action.",
+          "whenZh": "我方射擊階段執行任務動作時。",
+          "targetEn": "That DEATH GUARD CHARACTER unit.",
+          "targetZh": "該角色單位。",
+          "effectEn": "Performing an action does not prevent shooting!",
+          "effectZh": "執行任務動作後仍可正常射擊！"
+        },
+        {
+          "id": "dg-strat-aggravus-spasms",
+          "detachmentId": "dg-paragons-of-putrescence",
+          "nameEn": "Aggravus Spasms",
+          "nameZh": "劇烈痙攣",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "mine",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始。",
+          "targetEn": "One DEATH GUARD CHARACTER unit.",
+          "targetZh": "1 個死亡守衛角色單位。",
+          "effectEn": "One visible enemy within Contagion Range gets +6\" detection range.",
+          "effectZh": "光環內 1 敵軍偵測距離 +6\"。"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "dg-mortarion",
+      "nameEn": "Mortarion",
+      "nameZh": "莫塔里安（蒼白之王）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 375
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 16,
+        "ld": "5+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 6,
+        "damagedText": "剩餘 1-6 血時命中 -1"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "FLY",
+        "PSYKER",
+        "DAEMON",
+        "PRIMARCH",
+        "CHAOS",
+        "NURGLE",
+        "MORTARION"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-lantern",
+          "nameEn": "The Lantern",
+          "nameZh": "提燈古手槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "PISTOL",
+            "SUSTAINED HITS D3"
+          ]
+        },
+        {
+          "id": "dg-w-rotwind",
+          "nameEn": "Rotwind",
+          "nameZh": "腐朽之風",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+3",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "DEVASTATING WOUNDS",
+            "LETHAL HITS",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-silence-strike",
+          "nameEn": "Silence - strike",
+          "nameZh": "寂靜巨鐮・重擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-silence-sweep",
+          "nameEn": "Silence - sweep",
+          "nameZh": "寂靜巨鐮・橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "15",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "May deploy in Reserves and arrive >9\" from enemies (Deathshroud: >6\" from Afflicted enemies!).",
+          "textZh": "可部署於預備隊並於增援步驟空降（死亡裹屍布對受染敵軍甚至可縮至 >6\" 空降！）。"
+        },
+        {
+          "id": "dg-ab-dd-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命毀滅 D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D6 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D6 致命傷。"
+        },
+        {
+          "id": "dg-ab-fnp-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "5+ Feel No Pain.",
+          "textZh": "常駐 5+ 無懼傷痛！"
+        },
+        {
+          "id": "dg-ab-lord-death-guard",
+          "nameEn": "Lord of the Death Guard",
+          "nameZh": "死亡守衛之主（靈活反應技）",
+          "type": "datasheet",
+          "textEn": "Once per battle round, trigger one reactive ability for friendly units within 6\" (shoot back at -1BS / move 5\" after enemy move within 8\" / fight on death!).",
+          "textZh": "每輪 1 次對 6\" 內友軍發動強大反應技（敵移入 8\" 反應移動 5\"／遭射擊反射／近戰反擊）！"
+        }
+      ]
+    },
+    {
+      "id": "dg-typhus",
+      "nameEn": "Typhus",
+      "nameZh": "泰法斯（疫病先驅）",
+      "role": "Epic Hero",
+      "maxCopies": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "TERMINATOR",
+        "CHAOS",
+        "NURGLE",
+        "TYPHUS"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-manreaper-strike",
+          "nameEn": "Master-crafted manreaper - strike",
+          "nameZh": "精工收人鐮・重擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-manreaper-sweep",
+          "nameEn": "Master-crafted manreaper - sweep",
+          "nameZh": "精工收人鐮・橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "May deploy in Reserves and arrive >9\" from enemies (Deathshroud: >6\" from Afflicted enemies!).",
+          "textZh": "可部署於預備隊並於增援步驟空降（死亡裹屍布對受染敵軍甚至可縮至 >6\" 空降！）。"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-destroyer-hive",
+          "nameEn": "The Destroyer Hive",
+          "nameZh": "毀滅蜂巢",
+          "type": "datasheet",
+          "textEn": "Enemy melee attacks targeting bearer's unit suffer -1 to Hit.",
+          "textZh": "敵軍近戰攻擊泰法斯小隊時命中 -1！"
+        },
+        {
+          "id": "dg-ab-eater-plague",
+          "nameEn": "The Eater Plague (Psychic)",
+          "nameZh": "噬骨瘟疫",
+          "type": "datasheet",
+          "textEn": "Shooting phase: select visible enemy within 18\" and roll D6: 1=D3 MW self, 2-5=D6 MW enemy, 6=D3+3 MW enemy!",
+          "textZh": "射擊階段對 18\" 內敵軍擲 1D6：2-5 造成 D6 致命傷、6 造成 D3+3 致命傷（1 自損 D3）！"
+        }
+      ],
+      "leaderTargets": [
+        "dg-blightlord-terminators",
+        "dg-deathshroud-terminators",
+        "dg-poxwalkers"
+      ]
+    },
+    {
+      "id": "dg-biologus-putrifier",
+      "nameEn": "Biologus Putrifier",
+      "nameZh": "生物腐化師",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "CHAOS",
+        "NURGLE",
+        "BIOLOGUS PUTRIFIER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-hyper-blight",
+          "nameEn": "Hyper blight grenades",
+          "nameZh": "超能枯萎手榴彈",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST",
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-injector-pistol",
+          "nameEn": "Injector pistol",
+          "nameZh": "注射手槍",
+          "type": "ranged",
+          "range": "3\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-bp-knives",
+          "nameEn": "Plague knives",
+          "nameZh": "瘟疫匕首",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-foul-infusion",
+          "nameEn": "Foul Infusion",
+          "nameZh": "污穢注入（全武器致命＋5+爆擊！）",
+          "type": "datasheet",
+          "textEn": "Weapons in bearer's unit gain [LETHAL HITS] and score Critical Hits on unmodified 5+!",
+          "textZh": "賦予所屬瘟疫陸戰隊全武器 [致命命中] 且 5+ 即觸發爆擊！"
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines"
+      ]
+    },
+    {
+      "id": "dg-daemon-prince-of-nurgle",
+      "nameEn": "Daemon Prince of Nurgle",
+      "nameZh": "納垢惡魔王親（步行）",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 185
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 12,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "DAEMON",
+        "CHAOS",
+        "NURGLE",
+        "DAEMON PRINCE"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-dp-spewer",
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄疫砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-dp-strike",
+          "nameEn": "Hellforged weapons - strike",
+          "nameZh": "地獄兵器・重擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-dp-sweep",
+          "nameEn": "Hellforged weapons - sweep",
+          "nameZh": "地獄兵器・橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D3 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "dg-ab-dp-fnp",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "5+ FNP.",
+          "textZh": "5+ 無懼傷痛，且 12\" 內可令友軍計謀減 1 CP！"
+        }
+      ]
+    },
+    {
+      "id": "dg-daemon-prince-of-nurgle-with-wings",
+      "nameEn": "Daemon Prince of Nurgle with Wings",
+      "nameZh": "雙翼納垢惡魔王親",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 160
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "FLY",
+        "DAEMON",
+        "CHAOS",
+        "NURGLE",
+        "DAEMON PRINCE"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-dpw-cannon",
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄疫砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-dpw-strike",
+          "nameEn": "Hellforged weapons - strike",
+          "nameZh": "地獄兵器・重擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-dpw-sweep",
+          "nameEn": "Hellforged weapons - sweep",
+          "nameZh": "地獄兵器・橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "May deploy in Reserves and arrive >9\" from enemies (Deathshroud: >6\" from Afflicted enemies!).",
+          "textZh": "可部署於預備隊並於增援步驟空降（死亡裹屍布對受染敵軍甚至可縮至 >6\" 空降！）。"
+        },
+        {
+          "id": "dg-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D3 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "dg-ab-dpw-fnp",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "5+ FNP.",
+          "textZh": "5+ 無懼傷痛與高速空中奇襲。"
+        }
+      ]
+    },
+    {
+      "id": "dg-foul-blightspawn",
+      "nameEn": "Foul Blightspawn",
+      "nameZh": "污穢瘟疫使",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "CHAOS",
+        "NURGLE",
+        "FOUL BLIGHTSPAWN"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-plague-sprayer",
+          "nameEn": "Plague sprayer",
+          "nameZh": "劇毒噴霧砲",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-fb-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-putrefying-stench",
+          "nameEn": "Putrefying Stench",
+          "nameZh": "腐臭威懾（先手攻擊）",
+          "type": "datasheet",
+          "textEn": "Once per battle: bearer's unit gains Fights First; enemies cannot Advance within 9\"!",
+          "textZh": "每場限 1 次賦予所屬瘟疫陸戰隊 [先手攻擊]；9\" 內禁止敵軍推進！",
+          "oncePerBattle": true
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines"
+      ]
+    },
+    {
+      "id": "dg-icon-bearer",
+      "nameEn": "Icon Bearer",
+      "nameZh": "瘟疫旗手",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 45
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 4,
+        "ld": "5+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "CHAOS",
+        "NURGLE",
+        "ICON BEARER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-ib-bolter",
+          "nameEn": "Plague boltgun",
+          "nameZh": "瘟疫爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-ib-knife",
+          "nameEn": "Plague knife",
+          "nameZh": "瘟疫匕首",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-seed-disease",
+          "nameEn": "Unclean Icon",
+          "nameZh": "不潔戰旗",
+          "type": "datasheet",
+          "textEn": "+1 OC to models in bearer's unit; once per battle auto-pass Battle-shock.",
+          "textZh": "所屬單位 OC +1，每場 1 次免疫戰鬥震撼。",
+          "oncePerBattle": true
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines"
+      ]
+    },
+    {
+      "id": "dg-lord-of-contagion",
+      "nameEn": "Lord of Contagion",
+      "nameZh": "瘟疫領主",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "TERMINATOR",
+        "CHAOS",
+        "NURGLE",
+        "LORD OF CONTAGION"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-plaguereaper",
+          "nameEn": "Plaguereaper",
+          "nameZh": "瘟疫收割巨斧",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "May deploy in Reserves and arrive >9\" from enemies (Deathshroud: >6\" from Afflicted enemies!).",
+          "textZh": "可部署於預備隊並於增援步驟空降（死亡裹屍布對受染敵軍甚至可縮至 >6\" 空降！）。"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-vector-disease",
+          "nameEn": "Vector of Disease",
+          "nameZh": "病媒主宰（持續命中 1＋長槍）",
+          "type": "datasheet",
+          "textEn": "Leading unit's melee weapons gain [SUSTAINED HITS 1] and [LANCE]!",
+          "textZh": "所屬終結者小隊近戰武器獲得 [持續命中 1] 與 [長槍]（衝鋒致傷 +1）！"
+        }
+      ],
+      "leaderTargets": [
+        "dg-blightlord-terminators",
+        "dg-deathshroud-terminators"
+      ]
+    },
+    {
+      "id": "dg-lord-of-poxes",
+      "nameEn": "Lord of Poxes",
+      "nameZh": "痘瘡領主",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "CHAOS",
+        "NURGLE",
+        "LORD OF POXES"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-lop-plasma",
+          "nameEn": "Plasma pistol",
+          "nameZh": "電漿手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-great-plague-blade",
+          "nameEn": "Great plague blade",
+          "nameZh": "巨型瘟疫大劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-shroud-miasma",
+          "nameEn": "Shroud of Miasma",
+          "nameZh": "瘴氣帷幕（18\" 保護＋光環 +3\"）",
+          "type": "datasheet",
+          "textEn": "While leading, unit cannot be targeted beyond 18\" and bearer adds +3\" Contagion Range! TODO: 待勘誤核對 (11E) — 複核痘瘡領主細部數值。",
+          "textZh": "帶領瘟疫陸戰隊時 18\" 外不可被遠程瞄準，且自帶 +3\" 光環距離！TODO: 待勘誤核對 (11E) — 複核痘瘡領主武器數值。"
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines"
+      ]
+    },
+    {
+      "id": "dg-lord-of-virulence",
+      "nameEn": "Lord of Virulence",
+      "nameZh": "劇毒領主",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "TERMINATOR",
+        "CHAOS",
+        "NURGLE",
+        "LORD OF VIRULENCE"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-twin-plague-spewer",
+          "nameEn": "Twin plague spewer",
+          "nameZh": "雙聯瘟疫噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-lov-power-fist",
+          "nameEn": "Heavy plague fist",
+          "nameZh": "重型瘟疫動力拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "May deploy in Reserves and arrive >9\" from enemies (Deathshroud: >6\" from Afflicted enemies!).",
+          "textZh": "可部署於預備隊並於增援步驟空降（死亡裹屍布對受染敵軍甚至可縮至 >6\" 空降！）。"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-blight-bombardment",
+          "nameEn": "Blight Bombardment",
+          "nameZh": "疫彈砲擊指引（爆破武器全重擲命中！）",
+          "type": "datasheet",
+          "textEn": "Select 1 visible enemy within 30\": friendly DEATH GUARD Blast weapons targeting it re-roll Hit rolls!",
+          "textZh": "指定 30\" 內 1 可見敵軍，我軍所有 [爆破 (BLAST)] 武器射擊該目標皆全重擲命中！"
+        }
+      ],
+      "leaderTargets": [
+        "dg-blightlord-terminators",
+        "dg-deathshroud-terminators"
+      ]
+    },
+    {
+      "id": "dg-malignant-plaguecaster",
+      "nameEn": "Malignant Plaguecaster",
+      "nameZh": "惡毒瘟疫法師",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "CHAOS",
+        "NURGLE",
+        "MALIGNANT PLAGUECASTER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-plague-wind",
+          "nameEn": "Plague Wind - focused",
+          "nameZh": "瘟疫之風",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "HAZARDOUS",
+            "PSYCHIC",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-corrupted-staff",
+          "nameEn": "Corrupted staff",
+          "nameZh": "腐化法杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "LETHAL HITS",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-pestilent-fallout",
+          "nameEn": "Pestilent Fallout (Psychic)",
+          "nameZh": "惡疫沉降（全武器持續命中 1）",
+          "type": "datasheet",
+          "textEn": "Unit gains [SUSTAINED HITS 1] against Afflicted targets; hit infantry suffers -2\" Move/Charge!",
+          "textZh": "攻擊受染敵軍時全隊武器獲 [持續命中 1]！"
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines",
+        "dg-poxwalkers"
+      ]
+    },
+    {
+      "id": "dg-noxious-blightbringer",
+      "nameEn": "Noxious Blightbringer",
+      "nameZh": "毒霧播疫使",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "NURGLE",
+        "NOXIOUS BLIGHTBRINGER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-nb-plasma",
+          "nameEn": "Plasma pistol",
+          "nameZh": "電漿手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-cursed-plague-bell",
+          "nameEn": "Cursed plague bell",
+          "nameZh": "詛咒瘟疫巨鐘",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-sickening-drive",
+          "nameEn": "Sickening Drive",
+          "nameZh": "腐疫催動",
+          "type": "datasheet",
+          "textEn": "Re-roll Advance and Charge rolls for bearer's unit; enemies within Contagion Range suffer -2 Battle-shock.",
+          "textZh": "所屬單位可重擲推進與衝鋒擲骰，且光環內敵軍震撼檢定 -2！"
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines",
+        "dg-poxwalkers"
+      ]
+    },
+    {
+      "id": "dg-plague-surgeon",
+      "nameEn": "Plague Surgeon",
+      "nameZh": "瘟疫外科醫",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "NURGLE",
+        "PLAGUE SURGEON"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-ps-pistol",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-balesword",
+          "nameEn": "Balesword",
+          "nameZh": "邪毒大劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-tainted-narthecium",
+          "nameEn": "Tainted Narthecium",
+          "nameZh": "腐化採血器",
+          "type": "datasheet",
+          "textEn": "Command phase: return 1 destroyed Plague Marine bodyguard model to bearer's unit!",
+          "textZh": "我方指揮階段復活 1 名陣亡瘟疫陸戰隊模型。"
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines"
+      ]
+    },
+    {
+      "id": "dg-tallyman",
+      "nameEn": "Tallyman",
+      "nameZh": "疫簿計數官",
+      "role": "Character",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "NURGLE",
+        "TALLYMAN"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-tm-plasma",
+          "nameEn": "Plasma pistol",
+          "nameZh": "電漿手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-tm-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "Can attach to eligible Death Guard bodyguard units listed on this datasheet.",
+          "textZh": "可附掛至本資料卡指定的死亡守衛護衛小隊（瘟疫陸戰隊可同時附掛 2 名角色！）。"
+        },
+        {
+          "id": "dg-ab-sevenfold-chant",
+          "nameEn": "The Seven-fold Chant",
+          "nameZh": "七重聖詠（指揮階段產 CP！）",
+          "type": "datasheet",
+          "textEn": "Command phase: roll 2D6; on 7+ gain 1CP! Bearer's unit ignores BS/WS modifiers.",
+          "textZh": "我方指揮階段擲 2D6 出 7+ 獲得 1 CP，且所屬小隊無視 BS/WS 修正！"
+        }
+      ],
+      "leaderTargets": [
+        "dg-plague-marines"
+      ]
+    },
+    {
+      "id": "dg-plague-marines",
+      "nameEn": "Plague Marines",
+      "nameZh": "瘟疫陸戰隊（T6・雙領袖）",
+      "role": "Battleline",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 90
+        },
+        {
+          "models": 7,
+          "basePoints": 125
+        },
+        {
+          "models": 10,
+          "basePoints": 175
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "CHAOS",
+        "NURGLE",
+        "PLAGUE MARINES"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-pm-bolter",
+          "nameEn": "Boltgun",
+          "nameZh": "瘟疫爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-pm-blight-launcher",
+          "nameEn": "Blight launcher",
+          "nameZh": "枯萎榴彈砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-pm-spewer",
+          "nameEn": "Plague spewer",
+          "nameZh": "瘟疫噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "dg-w-pm-plasma",
+          "nameEn": "Plasma gun",
+          "nameZh": "電漿槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "RAPID FIRE 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-pm-knives",
+          "nameEn": "Plague knives",
+          "nameZh": "瘟疫匕首",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-pm-heavy-weapon",
+          "nameEn": "Heavy plague weapon",
+          "nameZh": "重型瘟疫武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "pm-special",
+          "nameEn": "Plague Marine Special Loadout",
+          "nameZh": "特色武器配置（每 5 人至多 2 重武器／1 噴火／1 榴彈砲）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "bolter",
+          "choices": [
+            {
+              "id": "bolter",
+              "labelEn": "Boltgun + Plague knives",
+              "labelZh": "瘟疫爆彈槍（預設）",
+              "addsWeaponIds": [
+                "dg-w-pm-bolter"
+              ]
+            },
+            {
+              "id": "heavy-plague",
+              "labelEn": "Heavy plague weapon",
+              "labelZh": "重型瘟疫武器（S8 AP-2 D2）",
+              "addsWeaponIds": [
+                "dg-w-pm-heavy-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dg-w-pm-bolter",
+                "dg-w-pm-knives"
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
+            },
+            {
+              "id": "spewer",
+              "labelEn": "Plague spewer",
+              "labelZh": "瘟疫噴射器（每 5 人限 1）",
+              "addsWeaponIds": [
+                "dg-w-pm-spewer"
+              ],
+              "deductsWeaponIds": [
+                "dg-w-pm-bolter"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "blight-launcher",
+              "labelEn": "Blight launcher",
+              "labelZh": "枯萎榴彈砲（每 5 人限 1）",
+              "addsWeaponIds": [
+                "dg-w-pm-blight-launcher"
+              ],
+              "deductsWeaponIds": [
+                "dg-w-pm-bolter"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "plasma",
+              "labelEn": "Plasma gun",
+              "labelZh": "電漿槍（每 5 人限 1）",
+              "addsWeaponIds": [
+                "dg-w-pm-plasma"
+              ],
+              "deductsWeaponIds": [
+                "dg-w-pm-bolter"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-infused-blessings",
+          "nameEn": "Infused with the Blessings of Nurgle",
+          "nameZh": "納垢染疫彈藥",
+          "type": "datasheet",
+          "textEn": "In Shooting phase, select 1 enemy unit hit by this unit: until start of your next turn, it is Afflicted! Can have up to TWO Death Guard Leaders attached!",
+          "textZh": "射擊命中敵軍即令該單位陷入 [受染 (Afflicted)]；且可同時附掛最多 2 名死亡守衛角色領袖！"
+        }
+      ],
+      "dualLeaderRule": {
+        "minModels": 5,
+        "maxRegularLeaders": 2,
+        "requiresDistinctUnitIds": false,
+        "requiredKeyword": "DEATH GUARD",
+        "noteZh": "瘟疫陸戰隊可同時附掛最多 2 名死亡守衛角色領袖（例如生物腐化師＋污穢瘟疫使／瘟疫法師）。"
+      }
+    },
+    {
+      "id": "dg-chaos-rhino",
+      "nameEn": "Chaos Rhino",
+      "nameZh": "死亡守衛犀牛運兵車",
+      "role": "Dedicated Transport",
+      "maxCopies": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "Hull"
+      },
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "SMOKE",
+        "CHAOS",
+        "NURGLE",
+        "RHINO"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-rhino-combi",
+          "nameEn": "Combi-bolter",
+          "nameZh": "複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS",
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dg-w-rhino-havoc",
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-rhino-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D3 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "dg-ab-firing-deck-2",
+          "nameEn": "Firing Deck 2",
+          "nameZh": "射擊甲板 2",
+          "type": "core",
+          "textEn": "Up to 2 embarked models may shoot from the Rhino.",
+          "textZh": "車內最多 2 名乘員可透過射擊甲板對外開火。"
+        },
+        {
+          "id": "dg-ab-despoiled-ground",
+          "nameEn": "Diseased Hull",
+          "nameZh": "疫病裝甲（下車重擲致傷）",
+          "type": "datasheet",
+          "textEn": "Units disembarking from this Rhino gain full Wound re-rolls when shooting enemies this Rhino hit!",
+          "textZh": "瘟疫陸戰隊下車搭配犀牛標記火力更猛，且具自我修復 1 血！"
+        }
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "DEATH GUARD",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "TERMINATOR"
+        ],
+        "summaryZh": "可搭載最多 12 名死亡守衛非終結者步兵（經典載運 10 名瘟疫陸戰隊＋2 名領袖！）。"
+      }
+    },
+    {
+      "id": "dg-blightlord-terminators",
+      "nameEn": "Blightlord Terminators",
+      "nameZh": "枯萎領主終結者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 115,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "models": 5,
+          "basePoints": 185,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 370,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "TERMINATOR",
+        "CHAOS",
+        "NURGLE",
+        "BLIGHTLORD TERMINATORS"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-blt-combi",
+          "nameEn": "Combi-bolter",
+          "nameZh": "複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS",
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "dg-w-blt-reaper",
+          "nameEn": "Reaper autocannon",
+          "nameZh": "收割者機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "dg-w-blt-spewer",
+          "nameEn": "Plague spewer",
+          "nameZh": "瘟疫噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-blt-blade",
+          "nameEn": "Bubotic blade",
+          "nameZh": "腫毒大刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "blt-heavy",
+          "nameEn": "Heavy Weapon",
+          "nameZh": "重武器配置（每 5 人限 1 機砲／1 噴射器）",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "combi",
+          "choices": [
+            {
+              "id": "combi",
+              "labelEn": "Combi-bolter",
+              "labelZh": "複合爆彈槍（預設）",
+              "addsWeaponIds": [
+                "dg-w-blt-combi"
+              ]
+            },
+            {
+              "id": "reaper",
+              "labelEn": "Reaper autocannon",
+              "labelZh": "收割者機砲（每 5 人限 1）",
+              "addsWeaponIds": [
+                "dg-w-blt-reaper"
+              ],
+              "deductsWeaponIds": [
+                "dg-w-blt-combi"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "spewer",
+              "labelEn": "Plague spewer",
+              "labelZh": "瘟疫噴射器（每 5 人限 1）",
+              "addsWeaponIds": [
+                "dg-w-blt-spewer"
+              ],
+              "deductsWeaponIds": [
+                "dg-w-blt-combi"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "May deploy in Reserves and arrive >9\" from enemies (Deathshroud: >6\" from Afflicted enemies!).",
+          "textZh": "可部署於預備隊並於增援步驟空降（死亡裹屍布對受染敵軍甚至可縮至 >6\" 空降！）。"
+        },
+        {
+          "id": "dg-ab-blistering-fusillade",
+          "nameEn": "Blistering Fusillade",
+          "nameZh": "劇毒齊射（對受染 +1S/+1AP）",
+          "type": "datasheet",
+          "textEn": "Ranged attacks targeting Afflicted enemies gain +1 Strength and +1 AP!",
+          "textZh": "射擊 [受染] 敵軍時所有遠程武器力量 S +1 且穿透 AP 改善 1！"
+        }
+      ]
+    },
+    {
+      "id": "dg-chaos-spawn",
+      "nameEn": "Chaos Spawn",
+      "nameZh": "納垢混沌魔卵",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 7,
+        "sv": "4+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "50mm"
+      },
+      "keywords": [
+        "BEAST",
+        "CHAOS",
+        "NURGLE",
+        "SPAWN"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-spawn-mutations",
+          "nameEn": "Hideous mutations",
+          "nameZh": "腐蝕畸變利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "D6+2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-spawn-fnp",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "5+ FNP and heals D3W each Command phase.",
+          "textZh": "5+ 無懼傷痛，T7 超硬搶點干擾兵！"
+        }
+      ]
+    },
+    {
+      "id": "dg-deathshroud-terminators",
+      "nameEn": "Deathshroud Terminators",
+      "nameZh": "死亡裹屍布終結者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 305,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 7,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "TERMINATOR",
+        "CHAOS",
+        "NURGLE",
+        "DEATHSHROUD TERMINATORS"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-plaguespurt",
+          "nameEn": "Plaguespurt gauntlet",
+          "nameZh": "疫液噴射手鎧",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-ds-manreaper-strike",
+          "nameEn": "Manreaper - strike",
+          "nameZh": "收人巨鐮・重擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-ds-manreaper-sweep",
+          "nameEn": "Manreaper - sweep",
+          "nameZh": "收人巨鐮・橫掃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "May deploy in Reserves and arrive >9\" from enemies (Deathshroud: >6\" from Afflicted enemies!).",
+          "textZh": "可部署於預備隊並於增援步驟空降（死亡裹屍布對受染敵軍甚至可縮至 >6\" 空降！）。"
+        },
+        {
+          "id": "dg-ab-death-approaches",
+          "nameEn": "Death Approaches (6\" Deep Strike!)",
+          "nameZh": "死神降臨（6\" 空降受染敵軍！）",
+          "type": "datasheet",
+          "textEn": "When arriving via Deep Strike, can be set up >6\" from Afflicted enemy units (>8\" from others)! While a Character is within 3\", that Character gains 4+ FNP!",
+          "textZh": "深打降落可縮至距 [受染] 敵軍僅 >6\"！貼臉噴火再衝鋒（搭配瘟疫領主超致命）！"
+        }
+      ]
+    },
+    {
+      "id": "dg-poxwalkers",
+      "nameEn": "Poxwalkers",
+      "nameZh": "瘟疫行屍",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 65
+        },
+        {
+          "models": 20,
+          "basePoints": 130
+        }
+      ],
+      "stats": {
+        "m": "4\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 1,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "25mm"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHAOS",
+        "NURGLE",
+        "POXWALKERS"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-improvised",
+          "nameEn": "Improvised weapons",
+          "nameZh": "生鏽雜物武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-pw-infiltrate",
+          "nameEn": "Infiltrators / Feel No Pain 5+",
+          "nameZh": "滲透者／無懼傷痛 5+",
+          "type": "core",
+          "textEn": "Infiltrators and 5+ Feel No Pain; enemy infantry models slain in melee resurrect Poxwalkers!",
+          "textZh": "自帶 [滲透者] 與 5+ 無懼傷痛，近戰擊殺步兵還可復活行屍！"
+        }
+      ]
+    },
+    {
+      "id": "dg-chaos-land-raider",
+      "nameEn": "Chaos Land Raider",
+      "nameZh": "死亡守衛蘭德掠奪者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 220,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "Hull",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "SMOKE",
+        "CHAOS",
+        "NURGLE",
+        "LAND RAIDER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-lr-las",
+          "nameEn": "Soulshatter lascannon",
+          "nameZh": "碎魂雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "dg-w-lr-hb",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "雙聯重爆彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-lr-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命毀滅 D6",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D6 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D6 致命傷。"
+        },
+        {
+          "id": "dg-ab-assault-ramp",
+          "nameEn": "Assault Ramp",
+          "nameZh": "突擊跳板",
+          "type": "datasheet",
+          "textEn": "Units disembarking after a Normal move can still declare a charge!",
+          "textZh": "常規移動後下車的死亡守衛單位仍可宣告衝鋒！"
+        }
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "DEATH GUARD",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者（每名佔 2 格）"
+          }
+        ],
+        "summaryZh": "容量 12 格（終結者每名佔 2 格）；具突擊跳板，移動後下車直接衝鋒！"
+      }
+    },
+    {
+      "id": "dg-chaos-predator-annihilator",
+      "nameEn": "Chaos Predator Annihilator",
+      "nameZh": "死亡守衛捕食者・殲滅型",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 11,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "Hull",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘 1-4 血時命中 -1"
+      },
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "CHAOS",
+        "NURGLE",
+        "PREDATOR ANNIHILATOR"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-pred-twin-las",
+          "nameEn": "Predator twin lascannon",
+          "nameZh": "雙聯雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dg-w-pred-side-las",
+          "nameEn": "Lascannon",
+          "nameZh": "側翼雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-pred-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D3 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        }
+      ]
+    },
+    {
+      "id": "dg-chaos-predator-destructor",
+      "nameEn": "Chaos Predator Destructor",
+      "nameZh": "死亡守衛捕食者・破壞型",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 11,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "Hull",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘 1-4 血時命中 -1"
+      },
+      "keywords": [
+        "VEHICLE",
+        "SMOKE",
+        "CHAOS",
+        "NURGLE",
+        "PREDATOR DESTRUCTOR"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-pred-auto",
+          "nameEn": "Predator autocannon",
+          "nameZh": "捕食者機砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dg-w-pred-d-las",
+          "nameEn": "Lascannon",
+          "nameZh": "側翼雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-pred-d-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D3 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        }
+      ]
+    },
+    {
+      "id": "dg-defiler",
+      "nameEn": "Defiler",
+      "nameZh": "死亡守衛褻瀆者",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 300,
+          "repetitionTax": [
+            0,
+            50,
+            50
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "160mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5 血時命中 -1"
+      },
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "DAEMON",
+        "SMOKE",
+        "CHAOS",
+        "NURGLE",
+        "DEFILER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-def-cannon",
+          "nameEn": "Defiler cannon",
+          "nameZh": "褻瀆者主砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dg-w-def-reaper",
+          "nameEn": "Reaper autocannon",
+          "nameZh": "收割者機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dg-w-def-heavy-reaper",
+          "nameEn": "Heavy reaper autocannon",
+          "nameZh": "重型收割者機砲（+15 分）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dg-w-def-hades",
+          "nameEn": "Hades lascannon",
+          "nameZh": "冥王雷射砲（+15 分）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-def-claws",
+          "nameEn": "Defiler claws",
+          "nameZh": "褻瀆者巨鉗",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "dg-defiler-arm",
+          "nameEn": "Secondary Armament (MFM v1.6 Wargear Pts)",
+          "nameZh": "副武器升級（MFM v1.6 裝備加點）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "reaper",
+          "choices": [
+            {
+              "id": "reaper",
+              "labelEn": "Reaper autocannon (+0 pts)",
+              "labelZh": "收割者機砲（預設 +0 分）",
+              "addsWeaponIds": [
+                "dg-w-def-reaper"
+              ],
+              "replacesWeaponIds": [
+                "dg-w-def-heavy-reaper",
+                "dg-w-def-hades"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "heavy-reaper",
+              "labelEn": "Heavy reaper autocannon (+15 pts)",
+              "labelZh": "重型收割者機砲（+15 分）",
+              "addsWeaponIds": [
+                "dg-w-def-heavy-reaper"
+              ],
+              "replacesWeaponIds": [
+                "dg-w-def-reaper",
+                "dg-w-def-hades"
+              ],
+              "pointsDelta": 15
+            },
+            {
+              "id": "hades",
+              "labelEn": "Hades lascannon (+15 pts)",
+              "labelZh": "冥王雷射砲（+15 分）",
+              "addsWeaponIds": [
+                "dg-w-def-hades"
+              ],
+              "replacesWeaponIds": [
+                "dg-w-def-reaper",
+                "dg-w-def-heavy-reaper"
+              ],
+              "pointsDelta": 15
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D3 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        }
+      ]
+    },
+    {
+      "id": "dg-foetid-bloat-drone",
+      "nameEn": "Foetid Bloat-Drone",
+      "nameZh": "腐臭膨脹無人機",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "DAEMON",
+        "CHAOS",
+        "NURGLE",
+        "FOETID BLOAT-DRONE"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-fbd-spitters",
+          "nameEn": "Plaguespitter",
+          "nameZh": "瘟疫噴吐砲",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-fbd-mower",
+          "nameEn": "Fleshmower",
+          "nameZh": "血肉割草機",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "dg-w-fbd-probe",
+          "nameEn": "Plague probe",
+          "nameZh": "瘟疫探針",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "fbd-loadout",
+          "nameEn": "Weapon Configuration",
+          "nameZh": "主武裝配置",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "spitters",
+          "choices": [
+            {
+              "id": "spitters",
+              "labelEn": "2× Plaguespitters + Plague probe",
+              "labelZh": "雙瘟疫噴吐砲（預設）",
+              "addsWeaponIds": [
+                "dg-w-fbd-spitters",
+                "dg-w-fbd-probe"
+              ],
+              "replacesWeaponIds": [
+                "dg-w-fbd-mower"
+              ]
+            },
+            {
+              "id": "mower",
+              "labelEn": "Fleshmower",
+              "labelZh": "血肉割草機（近戰絞肉）",
+              "addsWeaponIds": [
+                "dg-w-fbd-mower"
+              ],
+              "replacesWeaponIds": [
+                "dg-w-fbd-spitters",
+                "dg-w-fbd-probe"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers 1 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "dg-ab-hovering-death",
+          "nameEn": "Hovering Death",
+          "nameZh": "盤旋死神",
+          "type": "datasheet",
+          "textEn": "Eligible to shoot and declare a charge after Falling Back!",
+          "textZh": "撤退後仍可直接射擊與衝鋒，高機動散播光環神機！"
+        }
+      ]
+    },
+    {
+      "id": "dg-foetid-bloat-drone-heavy-blight-launcher",
+      "nameEn": "Foetid Bloat-Drone with Heavy Blight Launcher",
+      "nameZh": "腐臭膨脹無人機（重型枯萎砲）",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 125,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "DAEMON",
+        "CHAOS",
+        "NURGLE",
+        "FOETID BLOAT-DRONE"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-heavy-blight-launcher",
+          "nameEn": "Heavy blight launcher",
+          "nameZh": "重型枯萎榴彈砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-fbdh-probe",
+          "nameEn": "Plague probe",
+          "nameZh": "瘟疫探針",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers 1 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "dg-ab-blight-spread",
+          "nameEn": "Explosive Blight",
+          "nameZh": "重疫爆散",
+          "type": "datasheet",
+          "textEn": "Targets hit by Heavy Blight Launcher become Afflicted! Pairs with Lord of Virulence for full Blast Hit re-rolls.",
+          "textZh": "11 版獨立分卡的明星重砲無人機（S10 AP-2 D3 爆破），配劇毒領主全重擲命中！"
+        }
+      ]
+    },
+    {
+      "id": "dg-helbrute",
+      "nameEn": "Helbrute",
+      "nameZh": "死亡守衛地獄蠻獸",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 8,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHAOS",
+        "NURGLE",
+        "HELBRUTE"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-hb-las",
+          "nameEn": "Twin lascannon",
+          "nameZh": "雙聯雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-hb-fist",
+          "nameEn": "Helbrute fist",
+          "nameZh": "地獄蠻獸巨拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers 1 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "dg-ab-infuse-contagion",
+          "nameEn": "Infused with the Blessings of Nurgle",
+          "nameZh": "染疫狂怒",
+          "type": "datasheet",
+          "textEn": "Adds +1 to Hit & Wound against Afflicted units in melee!",
+          "textZh": "攻擊 [受染] 敵軍時獲得強化加成！"
+        }
+      ]
+    },
+    {
+      "id": "dg-myphitic-blight-haulers",
+      "nameEn": "Myphitic Blight-haulers",
+      "nameZh": "疫病拖車",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 95
+        },
+        {
+          "models": 2,
+          "basePoints": 190
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "80mm"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DAEMON",
+        "SMOKE",
+        "CHAOS",
+        "NURGLE",
+        "MYPHITIC BLIGHT-HAULERS"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-mbh-melta",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "dg-w-mbh-missile",
+          "nameEn": "Missile launcher - krak",
+          "nameZh": "破甲飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
+        },
+        {
+          "id": "dg-w-mbh-bile",
+          "nameEn": "Bile spurt",
+          "nameZh": "膽汁噴射",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-mbh-gnashing",
+          "nameEn": "Gnashing maw",
+          "nameZh": "啃咬巨顎",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命毀滅 1",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers 1 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 1 致命傷。"
+        },
+        {
+          "id": "dg-ab-tank-hunters",
+          "nameEn": "Tank Hunters",
+          "nameZh": "坦克獵手（對載具 +1 命中＆致傷！）",
+          "type": "datasheet",
+          "textEn": "+1 to Hit and +1 to Wound when targeting MONSTER or VEHICLE units!",
+          "textZh": "射擊巨獸或載具時命中 +1 且致傷 +1，高性價比反甲主力！"
+        }
+      ]
+    },
+    {
+      "id": "dg-plagueburst-crawler",
+      "nameEn": "Plagueburst Crawler",
+      "nameZh": "瘟疫爆裂爬行車",
+      "role": "Other",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 170,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 10,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 4,
+        "baseSize": "Hull",
+        "damagedThreshold": 4,
+        "damagedText": "剩餘 1-4 血時命中 -1"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DAEMON",
+        "CHAOS",
+        "NURGLE",
+        "PLAGUEBURST CRAWLER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dg-w-pbc-mortar",
+          "nameEn": "Plagueburst mortar",
+          "nameZh": "瘟疫爆裂迫擊砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "dg-w-pbc-entropy",
+          "nameEn": "Entropy cannon",
+          "nameZh": "熵滅雷射砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dg-w-pbc-spitter",
+          "nameEn": "Plaguespitter",
+          "nameZh": "瘟疫噴吐砲",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "dg-w-pbc-slugger",
+          "nameEn": "Heavy slugger",
+          "nameZh": "重型霰彈機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dg-w-pbc-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "pbc-sponsons",
+          "nameEn": "Sponson Weapons",
+          "nameZh": "兩側副砲配置",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "entropy",
+          "choices": [
+            {
+              "id": "entropy",
+              "labelEn": "2× Entropy cannons",
+              "labelZh": "雙熵滅砲（遠距反甲預設）",
+              "addsWeaponIds": [
+                "dg-w-pbc-entropy"
+              ],
+              "replacesWeaponIds": [
+                "dg-w-pbc-spitter"
+              ]
+            },
+            {
+              "id": "spitters",
+              "labelEn": "2× Plaguespitters",
+              "labelZh": "雙瘟疫噴吐砲（推進清場）",
+              "addsWeaponIds": [
+                "dg-w-pbc-spitter"
+              ],
+              "replacesWeaponIds": [
+                "dg-w-pbc-entropy"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-dd-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命毀滅 D3",
+          "type": "core",
+          "textEn": "Roll D6 when destroyed: on 6, each unit within 6\" suffers D3 MW.",
+          "textZh": "被摧毀時擲 6，6\" 內單位受 D3 致命傷。"
+        },
+        {
+          "id": "dg-ab-spore-shock",
+          "nameEn": "Spore-laced Shock Waves",
+          "nameZh": "孢子震盪波",
+          "type": "datasheet",
+          "textEn": "Infantry hit by Plagueburst mortar suffers D3 mortal wounds on 4+!",
+          "textZh": "受迫擊砲命中的敵方步兵有額外致命傷壓制！"
+        }
+      ]
+    },
+    {
+      "id": "dg-miasmic-malignifier",
+      "nameEn": "Miasmic Malignifier",
+      "nameZh": "瘴氣惡化爐（防禦工事）",
+      "role": "Fortification",
+      "maxCopies": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": "-",
+        "t": 10,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "Terrain"
+      },
+      "keywords": [
+        "FORTIFICATION",
+        "CHAOS",
+        "NURGLE",
+        "MIASMIC MALIGNIFIER"
+      ],
+      "factionKeywords": [
+        "DEATH GUARD"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [],
+      "wargearOptions": [],
+      "abilities": [
+        {
+          "id": "dg-ab-nurgles-gift",
+          "nameEn": "Nurgle's Gift (Aura)",
+          "nameZh": "納垢之賜光環",
+          "type": "faction",
+          "textEn": "Contagion Range expands by round (R1: 3\", R2: 6\", R3+: 9\", max 12\"). Enemy units within Contagion Range are Afflicted: -1 Toughness plus your chosen Plague (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).",
+          "textZh": "瘟疫光環隨回合擴大（R1 3\" → R2 6\" → R3+ 9\"，上限 12\"）。範圍內敵軍陷入 [受染 (Afflicted)]：固定 -1 耐力 (T) 並疊加本場選定的納垢瘟疫減益！"
+        },
+        {
+          "id": "dg-ab-putrescent-fog",
+          "nameEn": "Putrescent Fog (Aura)",
+          "nameZh": "腐爛濃霧光環",
+          "type": "datasheet",
+          "textEn": "Friendly DEATH GUARD units within 6\" gain Benefit of Cover; spreads Nurgle's Gift Contagion Range from the terrain piece!",
+          "textZh": "6\" 內友軍獲得掩體優勢，並作為額外的納垢光環散播源！"
+        }
+      ],
+      "isFortification": true
+    }
+  ]
+}
