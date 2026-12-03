@@ -1,0 +1,3582 @@
+{
+  "factionId": "drukhari",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
+  "updatedAt": "2026-12-02",
+  "nameEn": "Drukhari",
+  "nameZh": "黑暗靈族",
+  "isMockSample": false,
+  "dataVersion": "11E-MFM-v1.6",
+  "lastSyncedAt": "2026-12-02",
+  "armyRuleNameEn": "Power from Pain",
+  "armyRuleNameZh": "痛苦之力 (Power from Pain · 痛苦標記賦能)",
+  "armyRuleTextEn": "Gain 1 Pain token at the start of your Command phase, 1 each time an enemy unit is destroyed, and 1 each time an enemy fails Battle-shock. Spend 1 Pain token to Empower a unit until the end of the phase, activating all Pain abilities of both Leader and Bodyguard in an Attached unit!",
+  "armyRuleTextZh": "每輪我方指揮階段開始 +1 痛苦標記、每次殲滅敵軍 +1、每次敵軍戰鬥震懾失敗 +1！消耗 1 枚痛苦標記即可於本階段「賦能 (Empower)」一支我方單位，觸發該單位（含領袖與護衛全部）專屬的 [Pain] 強效能力，持續至本階段結束！",
+  "armyRules": [
+    {
+      "id": "dr-power-from-pain",
+      "nameEn": "Power from Pain (11E Pain Abilities)",
+      "nameZh": "11 版痛苦之力（消耗痛苦標記觸發各單位專屬 Pain 賦能）",
+      "textEn": "Gain Pain tokens: +1 start of your Command phase, +1 enemy unit destroyed, +1 enemy fails Battle-shock. Spend 1 Pain token to Empower a unit until end of phase (1 token Empowers both Leader and Bodyguard!).",
+      "textZh": "獲得時機：我方指揮階段開始 +1、敵陣亡 +1、敵震懾失敗 +1。花 1 枚標記「賦能」一隊即同時啟動領袖＋護衛所有專屬 Pain 能力至階段結束！"
+    },
+    {
+      "id": "dr-corsairs-travelling",
+      "nameEn": "Corsairs and Travelling Players",
+      "nameZh": "星盜與巡遊小丑盟軍（250 / 500 / 750 分上限）",
+      "textEn": "You may include up to 250/500/750 pts of HARLEQUINS and/or ANHRATHE units (or up to 500/1000/1500 Harlequins in Reaper's Wager). Allied units cannot be Warlord or take Enhancements.",
+      "textZh": "軍表可編入 250/500/750 分小丑或星盜盟軍（收割者賭局放寬至 500/1000/1500 分小丑）；盟軍不可為戰帥或裝備強化。"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "drukhari-realspace-raiders",
+      "nameEn": "Realspace Raiders",
+      "nameZh": "實空間劫掠者（2 DP・三大派系組合開局最高 +6 痛苦標記！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleName": "Alliance of Agony",
+      "ruleNameZh": "苦痛聯盟（開局每組陰謀團／女巫／血伶師組合 +2 痛苦標記，最高 +6！）",
+      "ruleText": "Start of battle: gain 2 Pain tokens for each pair your army contains: Archon+Kabalites, Succubus+Wyches, Haemonculus+Wracks (cumulative up to +6 Pain tokens!).",
+      "ruleTextZh": "開局時軍表每同時包含一組「執政官＋陰謀團戰士」、「女巫領袖＋女巫」、「血伶師＋苦役」，即額外 +2 枚痛苦標記（三組齊全直接開局 +6 枚！）！",
+      "enhancements": [
+        {
+          "id": "dr-enh-rr-crucible",
+          "nameEn": "Crucible of Malediction",
+          "nameZh": "詛咒坩堝",
+          "points": 15,
+          "restrictionEn": "HAEMONCULUS only",
+          "restrictionZh": "僅限血伶師",
+          "textEn": "Once/battle Shooting: 12\" enemies take Battle-shock (-1 if spending 1 Pain token); failed Psykers take 3 MW.",
+          "textZh": "每場 1 次逼迫 12\" 內敵軍震懾檢定（花 1 痛苦標記 -1），靈能者失敗受 3 致命傷！",
+          "detachmentId": "drukhari-realspace-raiders"
+        },
+        {
+          "id": "dr-enh-rr-vitality",
+          "nameEn": "Dark Vitality",
+          "nameZh": "黑暗活力（常駐賦能！）",
+          "points": 20,
+          "restrictionEn": "DRUKHARI model only",
+          "restrictionZh": "僅限黑暗靈族角色",
+          "textEn": "Bearer's unit is ALWAYS Empowered without spending Pain tokens!",
+          "textZh": "攜帶者全隊「永久免費常駐賦能 (Empowered)」，完全不需消耗痛苦標記！",
+          "detachmentId": "drukhari-realspace-raiders"
+        },
+        {
+          "id": "dr-enh-rr-spite",
+          "nameEn": "Eye of Spite",
+          "nameZh": "怨毒之眼（+1A/+1AP，賦能 +2！）",
+          "points": 15,
+          "restrictionEn": "SUCCUBUS only",
+          "restrictionZh": "僅限女巫領袖",
+          "textEn": "Bearer melee +1A & +1AP (+2A & +2AP when spending 1 Pain token in Fight).",
+          "textZh": "攜帶者近戰 +1A/+1AP，近戰花 1 痛苦標記升級為 +2A/+2AP！",
+          "detachmentId": "drukhari-realspace-raiders"
+        },
+        {
+          "id": "dr-enh-rr-cunning",
+          "nameEn": "Labyrinthine Cunning",
+          "nameZh": "迷宮詭計（指揮階段拿 CP）",
+          "points": 25,
+          "restrictionEn": "ARCHON only",
+          "restrictionZh": "僅限執政官",
+          "textEn": "Start of Command phase: spend 1 Pain token for 1CP, OR roll 4+ for 1CP.",
+          "textZh": "我方指揮階段可花 1 痛苦標記換 +1 CP，或直接擲 4+ 得 +1 CP！",
+          "detachmentId": "drukhari-realspace-raiders"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-rr-insen",
+          "nameEn": "Insensible to Pain",
+          "nameZh": "痛覺麻木（血伶 -1 傷害）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent Shooting or Fight when targeted.",
+          "whenZh": "血伶密會被攻擊時。",
+          "targetEn": "1 HAEMONCULUS COVENS unit",
+          "targetZh": "1 支血伶密會單位",
+          "effectEn": "Subtract 1 from Damage of attacks.",
+          "effectZh": "受到傷害固定 -1（最低 1）！",
+          "detachmentId": "drukhari-realspace-raiders",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-rr-shadow",
+          "nameEn": "Fighting Shadows",
+          "nameZh": "影中格鬥（-1 命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent Shooting or Fight when targeted.",
+          "whenZh": "非血伶單位被攻擊時。",
+          "targetEn": "1 non-Covens DRUKHARI unit",
+          "targetZh": "1 支非血伶黑暗靈族單位",
+          "effectEn": "Subtract 1 from Hit rolls.",
+          "effectZh": "敵方攻擊命中 -1！",
+          "detachmentId": "drukhari-realspace-raiders",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-rr-spite",
+          "nameEn": "Instinctive Spite",
+          "nameZh": "本能怨恨（打半血敵軍 +1 命中致傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Start of Shooting or Fight phase.",
+          "whenZh": "射擊或近戰階段開始。",
+          "targetEn": "Up to 2 BATTLELINE or 1 other unit",
+          "targetZh": "最多 2 支戰線或 1 支其他單位",
+          "effectEn": "+1 Hit vs Below Half-strength (spend 1 Pain token for +1 Wound too!).",
+          "effectZh": "打低於半血敵軍 +1 命中（花 1 痛苦標記再 +1 致傷）！",
+          "detachmentId": "drukhari-realspace-raiders",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-rr-harvest",
+          "nameEn": "Dark Harvest",
+          "nameZh": "黑暗收割（近戰 [致命命中]）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Start of Fight phase.",
+          "whenZh": "近戰階段開始。",
+          "targetEn": "Up to 2 WRACKS or 1 other unit",
+          "targetZh": "最多 2 支苦役或 1 支其他單位",
+          "effectEn": "Melee weapons gain [LETHAL HITS].",
+          "effectZh": "近戰獲得 [致命命中]！",
+          "detachmentId": "drukhari-realspace-raiders",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-rr-eager",
+          "nameEn": "Eager for the Kill",
+          "nameZh": "嗜殺急行（自動突進 6\"）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Start of Movement phase.",
+          "whenZh": "移動階段開始。",
+          "targetEn": "Up to 2 WYCHES or 1 other unit",
+          "targetZh": "最多 2 支女巫或 1 支其他單位",
+          "effectEn": "Auto-Advance +6\" Move.",
+          "effectZh": "自動突進 +6\" 移動！",
+          "detachmentId": "drukhari-realspace-raiders",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-rr-fade",
+          "nameEn": "Raid and Fade",
+          "nameZh": "劫掠隱遁（射後走 6\"）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "End of Shooting phase.",
+          "whenZh": "射擊階段結束。",
+          "targetEn": "Up to 2 KABALITES or 1 other (non-Scourge/Aircraft)",
+          "targetZh": "最多 2 支陰謀團戰士或 1 支其他單位",
+          "effectEn": "Make a Normal move up to 6\" (no charge).",
+          "effectZh": "射擊後立即移動 6\" 躲回掩體！",
+          "detachmentId": "drukhari-realspace-raiders",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "drukhari-skysplinter-assault",
+      "nameEn": "Skysplinter Assault",
+      "nameZh": "破空突擊（2 DP・下車遠程 [無視掩體]＋近戰 [長矛]！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Rain of Cruelty",
+      "ruleNameZh": "殘酷之雨（所有單位下車當回合遠程 [無視掩體]、近戰 [長矛]！）",
+      "ruleText": "Each time a DRUKHARI unit disembarks from a TRANSPORT, until end of turn its ranged weapons gain [IGNORES COVER] and melee weapons gain [LANCE].",
+      "ruleTextZh": "全軍黑暗靈族從運輸艇下車當回合，遠程獲得 [無視掩體]，近戰獲得 [長矛]（衝鋒 +1 致傷）！",
+      "enhancements": [
+        {
+          "id": "dr-enh-sa-shroud",
+          "nameEn": "Nightmare Shroud",
+          "nameZh": "夢魘裹屍布（下車免警戒！）",
+          "points": 20,
+          "restrictionEn": "DRUKHARI model only",
+          "restrictionZh": "僅限黑暗靈族角色",
+          "textEn": "When disembarking, enemies cannot Fire Overwatch bearer's unit.",
+          "textZh": "下車當回合完全免疫敵方火力警戒 (Overwatch)！",
+          "detachmentId": "drukhari-skysplinter-assault"
+        },
+        {
+          "id": "dr-enh-sa-smoke",
+          "nameEn": "Phantasmal Smoke",
+          "nameZh": "幻影煙霧（運輸艇 6\" 隱匿＋掩體）",
+          "points": 15,
+          "restrictionEn": "DRUKHARI model only",
+          "restrictionZh": "僅限黑暗靈族角色",
+          "textEn": "Wholly within 6\" of friendly Transport: Stealth & Benefit of Cover.",
+          "textZh": "距我方運輸艇 6\" 內全隊獲得 [隱匿] 與 [掩體]！",
+          "detachmentId": "drukhari-skysplinter-assault"
+        },
+        {
+          "id": "dr-enh-sa-fulcrum",
+          "nameEn": "Sadistic Fulcrum",
+          "nameZh": "虐待支點（賦能送運輸艇全重擲命中）",
+          "points": 15,
+          "restrictionEn": "DRUKHARI model only",
+          "restrictionZh": "僅限黑暗靈族角色",
+          "textEn": "When Empowering bearer's unit in Shooting, 1 Transport within 6\" re-rolls all Hits.",
+          "textZh": "射擊賦能時讓 6\" 內 1 艘運輸艇全部重擲命中！",
+          "detachmentId": "drukhari-skysplinter-assault"
+        },
+        {
+          "id": "dr-enh-sa-spiteful",
+          "nameEn": "Spiteful Raider",
+          "nameZh": "怨毒劫掠者（據點近戰擊殺 +1 痛苦）",
+          "points": 10,
+          "restrictionEn": "DRUKHARI model only",
+          "restrictionZh": "僅限黑暗靈族角色",
+          "textEn": "Destroying enemy on objective in Fight grants +1 extra Pain token.",
+          "textZh": "近戰殲滅據點敵軍額外 +1 枚痛苦標記！",
+          "detachmentId": "drukhari-skysplinter-assault"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-sa-blades",
+          "nameEn": "Vicious Blades",
+          "nameZh": "兇惡艦刃（乘客 5+ 撞致命傷）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Fight phase after Transport fights.",
+          "whenZh": "運輸艇近戰攻擊後。",
+          "targetEn": "1 DRUKHARI TRANSPORT",
+          "targetZh": "1 艘黑暗靈族運輸艇",
+          "effectEn": "1D6 per embarked model (+1 if Wracks): 5+ = 1 MW (max 6).",
+          "effectZh": "每名乘客擲 5+（苦役 4+）砸 1 致命傷（最多 6）！",
+          "detachmentId": "drukhari-skysplinter-assault",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-sa-retreat",
+          "nameEn": "Wraithlike Retreat",
+          "nameZh": "幽靈撤退（戰後跳回運輸艇！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "End of Fight phase.",
+          "whenZh": "近戰階段結束。",
+          "targetEn": "1 DRUKHARI INFANTRY that fought",
+          "targetZh": "已近戰的步兵",
+          "effectEn": "Move/Fall Back and embark within 3\" of a Transport (Wyches don't need to embark).",
+          "effectZh": "近戰結束直接移動或撤退並跳回運輸艇內！",
+          "detachmentId": "drukhari-skysplinter-assault",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-sa-pounce",
+          "nameEn": "Pounce on the Prey",
+          "nameZh": "撲擊獵物（移動後下車照衝！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement after disembarking from moved Transport.",
+          "whenZh": "從已移動運輸艇下車後。",
+          "targetEn": "That INFANTRY unit",
+          "targetZh": "剛下車的步兵",
+          "effectEn": "Eligible to declare a charge this turn!",
+          "effectZh": "從移動過的運輸艇下車後本回合照常衝鋒！",
+          "detachmentId": "drukhari-skysplinter-assault",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-sa-skyborne",
+          "nameEn": "Skyborne Annihilation",
+          "nameZh": "空降殲滅（下車連擊 1／陰謀團連擊 2！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "1 disembarked DRUKHARI unit",
+          "targetZh": "本回合下車單位",
+          "effectEn": "Ranged gains [SUSTAINED HITS 1] ([SUSTAINED HITS 2] for Kabalites / Hand of the Archon!).",
+          "effectZh": "下車遠程獲 [連擊 1]（陰謀團戰士／執政官之手變 [連擊 2]！）！",
+          "detachmentId": "drukhari-skysplinter-assault",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-sa-swoop",
+          "nameEn": "Swooping Mockery",
+          "nameZh": "俯衝嘲諷（運輸艇反應飛 6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Opponent Movement when enemy ends within 8\".",
+          "whenZh": "敵移動結束距 8\" 內。",
+          "targetEn": "1 DRUKHARI TRANSPORT",
+          "targetZh": "1 艘運輸艇",
+          "effectEn": "Normal move up to 6\".",
+          "effectZh": "運輸艇立即反應飛行 6\"！",
+          "detachmentId": "drukhari-skysplinter-assault",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-sa-shield",
+          "nameEn": "Night Shield",
+          "nameZh": "暗夜力場（載具 4++ 無敵！）",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "whenEn": "Opponent Shooting when targeted.",
+          "whenZh": "敵射擊我方載具時。",
+          "targetEn": "1 DRUKHARI VEHICLE",
+          "targetZh": "1 輛黑暗靈族載具",
+          "effectEn": "Gains 4+ invulnerable save.",
+          "effectZh": "本階段獲得 4+ 無敵豁免！",
+          "detachmentId": "drukhari-skysplinter-assault",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "drukhari-reapers-wager",
+      "nameEn": "Reaper's Wager",
+      "nameZh": "收割者賭局（3 DP・黑暗靈族與小丑聯軍重擲命中／致傷 1！）",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "purge-the-foe",
+        "priority-assets"
+      ],
+      "ruleName": "Callous Competition",
+      "ruleNameZh": "冷酷賭局（最多帶 500/1000/1500 分小丑・勝方重擲命中 1、敗方重擲命中＋致傷 1！）",
+      "ruleText": "Can include up to 500/1000/1500 pts of HARLEQUINS. Drukhari start winning the wager; killing an enemy flips winning side. Winning side re-rolls Hit 1s; losing side re-rolls Hit 1s AND Wound 1s!",
+      "ruleTextZh": "開放編入高達半軍小丑盟軍！擊殺敵軍即翻轉賭局領先方：領先方全軍重擲命中 1，落後方全軍同時重擲命中 1 與致傷 1！",
+      "enhancements": [
+        {
+          "id": "dr-enh-rw-arch",
+          "nameEn": "Archraider",
+          "nameZh": "首席劫掠者（乘車斥候 9\"）",
+          "points": 15,
+          "restrictionEn": "DRUKHARI or HARLEQUINS model only",
+          "restrictionZh": "黑暗靈族或小丑角色",
+          "textEn": "If starting embarked in a Dedicated Transport, that Transport gains Scouts 9\".",
+          "textZh": "開局登乘專屬運輸艇時該艇獲得 [斥候 9\"]！",
+          "detachmentId": "drukhari-reapers-wager"
+        },
+        {
+          "id": "dr-enh-rw-cond",
+          "nameEn": "Conductor of Torment",
+          "nameZh": "折磨指揮官（翻轉賭局＋痛苦）",
+          "points": 20,
+          "restrictionEn": "DRUKHARI model only",
+          "restrictionZh": "僅限黑暗靈族角色",
+          "textEn": "Command phase: flip the wager (gain 1 Pain if losing, discard 1 if winning).",
+          "textZh": "指揮階段手動翻轉賭局並增減痛苦標記！",
+          "detachmentId": "drukhari-reapers-wager"
+        },
+        {
+          "id": "dr-enh-rw-cowl",
+          "nameEn": "Reaper's Cowl",
+          "nameZh": "收割者兜帽（隱匿＋滲透）",
+          "points": 25,
+          "restrictionEn": "HARLEQUINS model only",
+          "restrictionZh": "僅限小丑角色",
+          "textEn": "Bearer's unit gains Stealth & Infiltrators.",
+          "textZh": "全隊獲得 [隱匿] 與 [先遣滲透]！",
+          "detachmentId": "drukhari-reapers-wager"
+        },
+        {
+          "id": "dr-enh-rw-web",
+          "nameEn": "Webway Walker",
+          "nameZh": "網道行者（深打＋落後重擲衝鋒）",
+          "points": 15,
+          "restrictionEn": "DRUKHARI or HARLEQUINS model only",
+          "restrictionZh": "黑暗靈族或小丑角色",
+          "textEn": "Bearer's unit gains Deep Strike (re-roll Charge if losing wager).",
+          "textZh": "全隊獲得 [深打]，賭局落後時深打當回合重擲衝鋒！",
+          "detachmentId": "drukhari-reapers-wager"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-rw-frenzy",
+          "nameEn": "Malicious Frenzy",
+          "nameZh": "惡意狂熱（致命命中／連擊 1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your Shooting or Fight phase.",
+          "whenZh": "射擊或近戰階段。",
+          "targetEn": "1 DRUKHARI or HARLEQUINS unit",
+          "targetZh": "黑暗靈族或小丑單位",
+          "effectEn": "Weapons gain [LETHAL HITS] or [SUSTAINED HITS 1].",
+          "effectZh": "全武器自選獲得 [致命命中] 或 [連擊 1]！",
+          "detachmentId": "drukhari-reapers-wager",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-rw-role",
+          "nameEn": "Fateful Role",
+          "nameZh": "宿命劇本（4+/3+ 死前反擊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Fight phase when targeted.",
+          "whenZh": "近戰被指定時。",
+          "targetEn": "1 DRUKHARI or HARLEQUINS unit",
+          "targetZh": "黑暗靈族或小丑單位",
+          "effectEn": "4+ fight on death (3+ if losing wager).",
+          "effectZh": "近戰陣亡 4+ 死前反擊（賭局落後變 3+）！",
+          "detachmentId": "drukhari-reapers-wager",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-rw-circus",
+          "nameEn": "Murderer's Circus",
+          "nameZh": "殺手馬戲團（近戰 -1 命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase when targeted.",
+          "whenZh": "近戰被指定時。",
+          "targetEn": "1 DRUKHARI or HARLEQUINS unit",
+          "targetZh": "黑暗靈族或小丑單位",
+          "effectEn": "Incoming attacks get -1 to Hit.",
+          "effectZh": "敵方近戰命中 -1！",
+          "detachmentId": "drukhari-reapers-wager",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-rw-odds",
+          "nameEn": "Shorten The Odds",
+          "nameZh": "縮短賠率（突進照射照衝）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement after Advancing.",
+          "whenZh": "突進後。",
+          "targetEn": "1 DRUKHARI or HARLEQUINS unit",
+          "targetZh": "黑暗靈族或小丑單位",
+          "effectEn": "Eligible to shoot & charge after Advancing.",
+          "effectZh": "突進後本回合照常射擊與衝鋒！",
+          "detachmentId": "drukhari-reapers-wager",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-rw-tempo",
+          "nameEn": "Scintillating Tempo",
+          "nameZh": "閃耀節奏（免疫警戒射擊！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Movement or Charge phase.",
+          "whenZh": "移動或衝鋒階段。",
+          "targetEn": "1 DRUKHARI or HARLEQUINS unit",
+          "targetZh": "黑暗靈族或小丑單位",
+          "effectEn": "Enemies cannot Fire Overwatch this unit.",
+          "effectZh": "本回合完全免疫敵方火力警戒！",
+          "detachmentId": "drukhari-reapers-wager",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-rw-dance",
+          "nameEn": "Dance Macabre",
+          "nameZh": "死亡之舞（反應走 D6\"/6\"）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Opponent Movement when enemy ends within 8\".",
+          "whenZh": "敵移動結束距 8\" 內。",
+          "targetEn": "1 DRUKHARI/HARLEQUINS INFANTRY",
+          "targetZh": "黑暗靈族／小丑步兵",
+          "effectEn": "Normal move D6\" (flat 6\" if losing wager).",
+          "effectZh": "立即反應移動 D6\"（賭局落後固定 6\"）！",
+          "detachmentId": "drukhari-reapers-wager",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "drukhari-kabalite-cartel",
+      "nameEn": "Kabalite Cartel",
+      "nameZh": "陰謀團財閥（2 DP · [KABAL 互斥]・懸賞契約＋3 痛苦！）",
+      "dpCost": 2,
+      "exclusiveTag": "KABAL",
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleName": "Murderous Agenda (KABAL)",
+      "ruleNameZh": "謀殺議程（開局選懸賞契約獲精準／連擊 1／致命命中，完成 +3 痛苦！）",
+      "ruleText": "Start of R1 select 1 Contract (Character -> [PRECISION]; Infantry/Mounted -> [SUSTAINED HITS 1]; Monster/Vehicle -> [LETHAL HITS]) for KABAL & BLADES FOR HIRE. Completing Contract grants +3 Pain tokens! Shares [KABAL] tag.",
+      "ruleTextZh": "第 1 輪開局自選暗殺契約賦予陰謀團與雇傭刀刃 [精準]／[連擊 1]／[致命命中]，完成懸賞直接 +3 枚痛苦標記！具 [KABAL] 互斥標籤。",
+      "enhancements": [
+        {
+          "id": "dr-enh-kc-net",
+          "nameEn": "Informant Network",
+          "nameZh": "線人網路（最多 3 隊陰謀團滲透！）",
+          "points": 30,
+          "restrictionEn": "ARCHON only",
+          "restrictionZh": "僅限執政官",
+          "textEn": "Up to 3 KABALITE WARRIORS / HAND OF THE ARCHON units gain Infiltrators.",
+          "textZh": "部署前讓最多 3 支陰謀團戰士／執政官之手獲得 [先遣滲透]！",
+          "detachmentId": "drukhari-kabalite-cartel"
+        },
+        {
+          "id": "dr-enh-kc-plate",
+          "nameEn": "Leechbite Plate",
+          "nameZh": "吸血甲（3+ 裝甲＋回滿血）",
+          "points": 5,
+          "restrictionEn": "ARCHON only",
+          "restrictionZh": "僅限執政官",
+          "textEn": "3+ Save; Command phase spend 1 Pain token to regain all lost wounds.",
+          "textZh": "裝甲升為 3+，指揮階段花 1 痛苦標記回滿血！",
+          "detachmentId": "drukhari-kabalite-cartel"
+        },
+        {
+          "id": "dr-enh-kc-arro",
+          "nameEn": "Towering Arrogance",
+          "nameZh": "傲慢無雙（+1 Ld / +1 OC）",
+          "points": 20,
+          "restrictionEn": "ARCHON only",
+          "restrictionZh": "僅限執政官",
+          "textEn": "Leading unit gets +1 Leadership & +1 OC.",
+          "textZh": "帶隊全體 Ld 改善 1、OC +1。",
+          "detachmentId": "drukhari-kabalite-cartel"
+        },
+        {
+          "id": "dr-enh-kc-awl",
+          "nameEn": "Webway Awl",
+          "nameZh": "網道錐（深打＋0 CP 快速突入！）",
+          "points": 25,
+          "restrictionEn": "ARCHON only",
+          "restrictionZh": "僅限執政官",
+          "textEn": "Leading unit gains Deep Strike & 0CP Rapid Ingress!",
+          "textZh": "帶隊獲得 [深打] 並可 0 CP 免費發動快速突入！",
+          "detachmentId": "drukhari-kabalite-cartel"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-kc-cross",
+          "nameEn": "Double-cross",
+          "nameZh": "背後捅刀（替死鬼轉移傷害）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Fight phase when targeted.",
+          "whenZh": "近戰被指定時。",
+          "targetEn": "1 KABAL/BLADES + 1 friendly non-Vehicle",
+          "targetZh": "陰謀團與另一支友軍",
+          "effectEn": "Redirect melee damage as MW onto the sacrificial unit.",
+          "effectZh": "將近戰傷害轉嫁給同接戰區的犧牲友軍！",
+          "detachmentId": "drukhari-kabalite-cartel",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-kc-alive",
+          "nameEn": "Taken Alive",
+          "nameZh": "活捉俘虜（近戰 +1 命中・殺契約目標全敵軍震懾！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "1 DRUKHARI unit",
+          "targetZh": "1 支黑暗靈族單位",
+          "effectEn": "+1 Hit; killing Contract unit forces EVERY enemy unit to take Battle-shock (max +3 Pain).",
+          "effectZh": "近戰 +1 命中；擊殺懸賞目標逼迫全場敵軍戰鬥震懾！",
+          "detachmentId": "drukhari-kabalite-cartel",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-kc-toxins",
+          "nameEn": "Tailored Toxins",
+          "nameZh": "特製劇毒（對契約目標 5+ 暴擊）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "whenEn": "Your Shooting or Fight phase.",
+          "whenZh": "射擊或近戰階段。",
+          "targetEn": "1 KABAL/BLADES unit",
+          "targetZh": "陰謀團／雇傭刀刃",
+          "effectEn": "5+ Critical Hits against Contract unit.",
+          "effectZh": "攻擊契約目標 5+ 觸發暴擊命中！",
+          "detachmentId": "drukhari-kabalite-cartel",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-kc-enemies",
+          "nameEn": "Enemies Without Number",
+          "nameZh": "無盡宿敵（換新契約）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "whenEn": "Your Command phase after completing Contract.",
+          "whenZh": "完成契約的指揮階段。",
+          "targetEn": "1 ARCHON WARLORD",
+          "targetZh": "執政官戰帥",
+          "effectEn": "Select a new Contract immediately.",
+          "effectZh": "立刻簽署下一個新的懸賞契約！",
+          "detachmentId": "drukhari-kabalite-cartel",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-kc-point",
+          "nameEn": "Making A Point",
+          "nameZh": "立威示眾（陰謀團遠程 BS+1、AP+1！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "1 KABALITES or HAND OF THE ARCHON",
+          "targetZh": "陰謀團戰士／執政官之手",
+          "effectEn": "Improve ranged BS and AP by 1.",
+          "effectZh": "遠程 BS 與 AP 同時改善 +1！",
+          "detachmentId": "drukhari-kabalite-cartel",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-kc-deceiv",
+          "nameEn": "Deadly Deceivers",
+          "nameZh": "致命欺詐（18\" 外不可射）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Opponent Shooting when targeted.",
+          "whenZh": "敵射擊指定時。",
+          "targetEn": "1 KABAL/BLADES unit",
+          "targetZh": "陰謀團／雇傭刀刃",
+          "effectEn": "Cannot be targeted outside 18\".",
+          "effectZh": "18\" 外敵軍無法瞄準該單位！",
+          "detachmentId": "drukhari-kabalite-cartel",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "drukhari-spectacle-of-spite",
+      "nameEn": "Spectacle of Spite",
+      "nameZh": "怨恨盛宴（2 DP · [WYCH CULT 互斥]・六大戰鬥藥劑！）",
+      "dpCost": 2,
+      "exclusiveTag": "WYCH CULT",
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleName": "Combat Drugs (WYCH CULT)",
+      "ruleNameZh": "戰鬥藥劑（每輪自選 1 項或隨機 2 項女巫教派藥劑：+1A/+2\"M/+1WS/+1T/+1S！）",
+      "ruleText": "Start of Command phase choose 1 Combat Drug (no repeats) or roll 2 randomly for WYCH CULT: Adrenalight (+1A), Hypex (+2\"M), Serpentin (+1WS), Painbringer (+1T), Grave Lotus (+1S), Splintermind (+1Ld/+1BS). Shares [WYCH CULT] tag.",
+      "ruleTextZh": "每輪我方指揮階段自選 1 項（或隨機擲 2 項）女巫教派戰鬥藥劑全軍生效！具 [WYCH CULT] 互斥標籤。",
+      "enhancements": [
+        {
+          "id": "dr-enh-ss-chrono",
+          "nameEn": "Chronoshard",
+          "nameZh": "時光碎片（單輪全隊先攻！）",
+          "points": 15,
+          "restrictionEn": "SUCCUBUS only",
+          "restrictionZh": "僅限女巫領袖",
+          "textEn": "Once/battle Fight phase: bearer's unit gains Fights First.",
+          "textZh": "每場 1 次近戰全隊獲得 [先攻 (Fights First)]！",
+          "detachmentId": "drukhari-spectacle-of-spite"
+        },
+        {
+          "id": "dr-enh-ss-morg",
+          "nameEn": "Morghenna's Curse",
+          "nameZh": "莫根娜詛咒（+1AP/+1D）",
+          "points": 20,
+          "restrictionEn": "SUCCUBUS only",
+          "restrictionZh": "僅限女巫領袖",
+          "textEn": "Bearer melee weapons +1 AP & +1 Damage.",
+          "textZh": "攜帶者近戰 AP 與傷害各 +1！",
+          "detachmentId": "drukhari-spectacle-of-spite"
+        },
+        {
+          "id": "dr-enh-ss-peri",
+          "nameEn": "Periapt of Torments",
+          "nameZh": "折磨護符（免警戒射擊！）",
+          "points": 25,
+          "restrictionEn": "SUCCUBUS only",
+          "restrictionZh": "僅限女巫領袖",
+          "textEn": "Enemies cannot Fire Overwatch bearer's unit.",
+          "textZh": "敵方無法對該單位發動火力警戒！",
+          "detachmentId": "drukhari-spectacle-of-spite"
+        },
+        {
+          "id": "dr-enh-ss-phar",
+          "nameEn": "Pharmacophex",
+          "nameZh": "藥劑師毒盒（額外 1 劑藥）",
+          "points": 15,
+          "restrictionEn": "SUCCUBUS only",
+          "restrictionZh": "僅限女巫領袖",
+          "textEn": "Roll 1 additional random Combat Drug for bearer's unit each Command phase.",
+          "textZh": "每輪為攜帶者小隊額外多抽 1 種戰鬥藥劑！",
+          "detachmentId": "drukhari-spectacle-of-spite"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-ss-fugue",
+          "nameEn": "Berserk Fugue",
+          "nameZh": "狂亂賦格（自動死前反擊！）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Fight phase when targeted.",
+          "whenZh": "近戰被指定時。",
+          "targetEn": "1 WYCH CULT unit",
+          "targetZh": "1 支女巫教派單位",
+          "effectEn": "Destroyed models automatically fight on death!",
+          "effectZh": "所有陣亡模型無需擲骰「必定死前反擊」！",
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-ss-debut",
+          "nameEn": "Deadly Debut",
+          "nameZh": "致命首秀（衝鋒近戰致命命中＋女巫 AP+1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase after charging.",
+          "whenZh": "衝鋒後近戰階段。",
+          "targetEn": "1 charged DRUKHARI unit",
+          "targetZh": "本回合衝鋒單位",
+          "effectEn": "Melee gains [LETHAL HITS] (+1 AP for Wyches!).",
+          "effectZh": "近戰獲 [致命命中]，女巫額外 AP +1！",
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-ss-feign",
+          "nameEn": "Feigned Weakness",
+          "nameZh": "示弱反擊（撤退照射照衝）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement after Falling Back.",
+          "whenZh": "撤退後。",
+          "targetEn": "1 DRUKHARI unit",
+          "targetZh": "1 支黑暗靈族單位",
+          "effectEn": "Eligible to shoot & charge after Falling Back.",
+          "effectZh": "撤退後照常射擊與衝鋒！",
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-ss-agil",
+          "nameEn": "Preternatural Agility",
+          "nameZh": "超凡敏捷（無視減速＋穿模！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Start of Movement or Charge.",
+          "whenZh": "移動或衝鋒開始。",
+          "targetEn": "1 WYCH CULT unit",
+          "targetZh": "女巫教派單位",
+          "effectEn": "Ignore move/advance/charge modifiers & move through models.",
+          "effectZh": "無視減速修正且移動／衝鋒可穿過模型！",
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-ss-chal",
+          "nameEn": "A Challenge Met",
+          "nameZh": "迎戰挑釁（敵撤退反衝！）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent Movement when enemy Falls Back.",
+          "whenZh": "敵軍撤退結束時。",
+          "targetEn": "1 unengaged WYCH CULT within 6\"",
+          "targetZh": "距敵 6\" 內未接戰女巫",
+          "effectEn": "Immediately declare a charge against that Falling Back enemy!",
+          "effectZh": "直接向剛撤退的敵軍發動追擊衝鋒！",
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-ss-acro",
+          "nameEn": "Acrobatic Display",
+          "nameZh": "雜技展演（射擊 5++ 無敵）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent Shooting when targeted.",
+          "whenZh": "敵射擊指定時。",
+          "targetEn": "1 WYCH CULT unit",
+          "targetZh": "女巫教派單位",
+          "effectEn": "Models gain 5+ invulnerable save.",
+          "effectZh": "本階段獲得 5+ 無敵豁免！",
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "drukhari-covenite-coterie",
+      "nameEn": "Covenite Coterie",
+      "nameZh": "血伶密會（2 DP · [COVENS 互斥]・全血伶 S>T 時 -1 致傷！）",
+      "dpCost": 2,
+      "exclusiveTag": "COVENS",
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Stitchflesh Abominations (COVENS)",
+      "ruleNameZh": "縫合畸體（全血伶密會被 S>T 攻擊時敵致傷 -1！）",
+      "ruleText": "Attacks targeting HAEMONCULUS COVENS with Strength > Toughness get -1 to Wound rolls. Shares [COVENS] tag.",
+      "ruleTextZh": "所有針對血伶密會單位且力量高於韌性的攻擊一律致傷 -1！具 [COVENS] 互斥標籤。",
+      "enhancements": [
+        {
+          "id": "dr-enh-cc-art",
+          "nameEn": "Master Artisan",
+          "nameZh": "血肉大師（+1W・全隊 +1T！）",
+          "points": 20,
+          "restrictionEn": "HAEMONCULUS only",
+          "restrictionZh": "僅限血伶師",
+          "textEn": "Bearer +1W; bearer's unit +1 Toughness.",
+          "textZh": "攜帶者 +1 血，所帶領全隊韌性 +1！",
+          "detachmentId": "drukhari-covenite-coterie"
+        },
+        {
+          "id": "dr-enh-cc-nem",
+          "nameEn": "Master Nemesine",
+          "nameZh": "劇毒大師（反野獸 2+/反怪獸 4+）",
+          "points": 5,
+          "restrictionEn": "HAEMONCULUS only",
+          "restrictionZh": "僅限血伶師",
+          "textEn": "Weapons gain [ANTI-BEAST 2+] & [ANTI-MONSTER 4+].",
+          "textZh": "武器獲 [反野獸 2+] 與 [反怪獸 4+]。",
+          "detachmentId": "drukhari-covenite-coterie"
+        },
+        {
+          "id": "dr-enh-cc-reg",
+          "nameEn": "Master Regenesist",
+          "nameZh": "再生大師（血肉重塑回 D3+3 名！）",
+          "points": 25,
+          "restrictionEn": "HAEMONCULUS only",
+          "restrictionZh": "僅限血伶師",
+          "textEn": "Fleshcraft returns D3+3 destroyed Wracks instead of D3+1!",
+          "textZh": "血肉重塑改為復活 D3+3 名苦役！",
+          "detachmentId": "drukhari-covenite-coterie"
+        },
+        {
+          "id": "dr-enh-cc-rep",
+          "nameEn": "Master Repugnomancer",
+          "nameZh": "恐懼大師（9\" 友軍死／震懾 4+ 拿痛苦）",
+          "points": 15,
+          "restrictionEn": "HAEMONCULUS only",
+          "restrictionZh": "僅限血伶師",
+          "textEn": "+3\" Fear Incarnate; friendly death/failed Battle-shock within 9\" gives 4+ 1 Pain token.",
+          "textZh": "恐懼光環 +3\"，9\" 內友軍陣亡或震懾 4+ 拿痛苦標記！",
+          "detachmentId": "drukhari-covenite-coterie"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-cc-post",
+          "nameEn": "Postmortality",
+          "nameZh": "死後重生（花 1-3 痛苦復活血伶師！）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "whenEn": "When Haemonculus is destroyed (once/model).",
+          "whenZh": "血伶師陣亡時。",
+          "targetEn": "1 HAEMONCULUS",
+          "targetZh": "血伶師",
+          "effectEn": "Spend 1-3 Pain tokens to return with that many wounds!",
+          "effectZh": "花費 1–3 痛苦標記於階段末以等量血量原地復活！",
+          "detachmentId": "drukhari-covenite-coterie",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-cc-symp",
+          "nameEn": "Symphony of Suffering",
+          "nameZh": "苦難交響曲（殺敵 9\" 敵軍震懾 -1）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "whenEn": "Fight phase after destroying an enemy.",
+          "whenZh": "近戰殲滅敵軍後。",
+          "targetEn": "1 DRUKHARI unit",
+          "targetZh": "黑暗靈族單位",
+          "effectEn": "Enemies within 9\" take Battle-shock (-1 if Covens).",
+          "effectZh": "9\" 內所有敵軍強制戰鬥震懾（血伶 -1）！",
+          "detachmentId": "drukhari-covenite-coterie",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-cc-pois",
+          "nameEn": "Poisoner's Art",
+          "nameZh": "毒師技藝（全場持續中毒 D3 致命傷）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "whenEn": "Fight phase after Covens fights.",
+          "whenZh": "血伶近戰後。",
+          "targetEn": "1 HAEMONCULUS COVENS",
+          "targetZh": "血伶密會單位",
+          "effectEn": "1 non-Vehicle hit is poisoned: every Command phase 4+ = D3 MW!",
+          "effectZh": "命中目標全場中毒，每輪指揮階段 4+ 吃 D3 致命傷！",
+          "detachmentId": "drukhari-covenite-coterie",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-cc-dist",
+          "nameEn": "Distillers of Fear",
+          "nameZh": "恐懼蒸餾（打震懾敵軍 [毀滅創傷]）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "1 HAEMONCULUS COVENS",
+          "targetZh": "血伶密會單位",
+          "effectEn": "Melee vs Battle-shocked enemies gains [DEVASTATING WOUNDS].",
+          "effectZh": "攻擊震懾中敵軍獲 [毀滅創傷]！",
+          "detachmentId": "drukhari-covenite-coterie",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-cc-conn",
+          "nameEn": "Connoisseurs of Pain",
+          "nameZh": "痛苦鑑賞家（減敵 AP 1・結束返還標記）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent Shooting or Fight when targeted.",
+          "whenZh": "被攻擊時。",
+          "targetEn": "1 DRUKHARI unit",
+          "targetZh": "黑暗靈族單位",
+          "effectEn": "Spend 1 Pain token to worsen incoming AP by 1 (Covens refunds token at end of phase!).",
+          "effectZh": "花 1 痛苦令敵 AP 惡化 1（血伶單位存活即返還標記）！",
+          "detachmentId": "drukhari-covenite-coterie",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-cc-enfold",
+          "nameEn": "Enfolding Nightmare",
+          "nameZh": "籠罩夢魘（被射湧進 D6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Opponent Shooting after enemy shoots.",
+          "whenZh": "被敵射擊後。",
+          "targetEn": "1 HAEMONCULUS COVENS",
+          "targetZh": "血伶密會單位",
+          "effectEn": "Surge move up to D6\".",
+          "effectZh": "向敵湧進最多 D6\"！",
+          "detachmentId": "drukhari-covenite-coterie",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "drukhari-kabalite-agonysts",
+      "nameEn": "Kabalite Agonysts",
+      "nameZh": "陰謀苦痛者（1 DP · [KABAL 互斥]・遠程對非大物連擊 1！）",
+      "dpCost": 1,
+      "exclusiveTag": "KABAL",
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleName": "Contracted Harvest (KABAL)",
+      "ruleNameZh": "契約收割（陰謀團／雇傭刀刃遠程獲 [連擊 1：非怪獸／載具]）",
+      "ruleText": "Friendly BLADES FOR HIRE / KABAL ranged attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]. Has the KABAL tag (cannot pair with Kabalite Cartel).",
+      "ruleTextZh": "陰謀團與雇傭刀刃遠程獲得 [連擊 1：非怪獸／載具]！具 [KABAL] 互斥標籤（不可與陰謀團財閥同選）。",
+      "enhancements": [
+        {
+          "id": "dr-enh-ka-cont",
+          "nameEn": "Contempt for Rivals",
+          "nameZh": "藐視對手（全隊精準）",
+          "points": 20,
+          "restrictionEn": "ARCHON only",
+          "restrictionZh": "僅限執政官",
+          "textEn": "Bearer's unit attacks have [PRECISION].",
+          "textZh": "全隊攻擊獲得 [精準]！",
+          "detachmentId": "drukhari-kabalite-agonysts"
+        },
+        {
+          "id": "dr-enh-ka-arro",
+          "nameEn": "Towering Arrogance (KA)",
+          "nameZh": "傲慢無雙（+1 Ld/+1 OC）",
+          "points": 15,
+          "restrictionEn": "ARCHON only",
+          "restrictionZh": "僅限執政官",
+          "textEn": "Bearer's unit gains +1 Ld & +1 OC.",
+          "textZh": "全隊 +1 Ld 與 +1 OC。",
+          "detachmentId": "drukhari-kabalite-agonysts"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-ka-shad",
+          "nameEn": "Shadows' Reach",
+          "nameZh": "暗影延伸（開火維持隱蔽）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Shooting after Kabal/Blades shoot.",
+          "whenZh": "陰謀團射擊後。",
+          "targetEn": "1 KABAL/BLADES unit",
+          "targetZh": "陰謀團／雇傭刀刃",
+          "effectEn": "Shooting does not prevent unit from remaining hidden.",
+          "effectZh": "開火不解除隱蔽狀態！",
+          "detachmentId": "drukhari-kabalite-agonysts",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-ka-prio",
+          "nameEn": "Prioritised Victim",
+          "nameZh": "優先獵物（打角色重擲命中／致傷 1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Shooting or Fight targeting a Character.",
+          "whenZh": "攻擊角色時。",
+          "targetEn": "1 KABAL/BLADES unit",
+          "targetZh": "陰謀團／雇傭刀刃",
+          "effectEn": "Re-roll Hit 1s & Wound 1s vs Character.",
+          "effectZh": "對角色目標重擲命中 1 與致傷 1！",
+          "detachmentId": "drukhari-kabalite-agonysts",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-ka-kill",
+          "nameEn": "Killers from the Dark Spires",
+          "nameZh": "暗塔殺手（陰謀團 [無視掩體]）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "1 KABALITE WARRIORS",
+          "targetZh": "陰謀團戰士",
+          "effectEn": "Ranged weapons gain [IGNORES COVER].",
+          "effectZh": "遠程獲得 [無視掩體]！",
+          "detachmentId": "drukhari-kabalite-agonysts",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "drukhari-exhibition-of-slaughter",
+      "nameEn": "Exhibition of Slaughter",
+      "nameZh": "屠戮展演（1 DP · [WYCH CULT 互斥]・女巫近戰對非大物致命命中！）",
+      "dpCost": 1,
+      "exclusiveTag": "WYCH CULT",
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Exacting Cruelty (WYCH CULT)",
+      "ruleNameZh": "精準殘暴（女巫教派近戰獲 [致命命中：非怪獸／載具]）",
+      "ruleText": "Friendly WYCH CULT melee attacks have [LETHAL HITS: non-Monster/Vehicle]. Has the WYCH CULT tag (cannot pair with Spectacle of Spite).",
+      "ruleTextZh": "女巫教派近戰常駐 [致命命中：非怪獸／載具]！具 [WYCH CULT] 互斥標籤（不可與怨恨盛宴同選）。",
+      "enhancements": [
+        {
+          "id": "dr-enh-es-hyper",
+          "nameEn": "Hyperstimm Trafficker",
+          "nameZh": "超激藥販（全隊 +1T）",
+          "points": 20,
+          "restrictionEn": "SUCCUBUS only",
+          "restrictionZh": "僅限女巫領袖",
+          "textEn": "Bearer's unit gains +1 Toughness.",
+          "textZh": "全隊韌性 +1（T3→T4）！",
+          "detachmentId": "drukhari-exhibition-of-slaughter"
+        },
+        {
+          "id": "dr-enh-es-peri",
+          "nameEn": "Periapt of Torments (ES)",
+          "nameZh": "折磨護符（免快速射擊）",
+          "points": 20,
+          "restrictionEn": "SUCCUBUS only",
+          "restrictionZh": "僅限女巫領袖",
+          "textEn": "Enemies cannot target this unit with snap shooting attacks.",
+          "textZh": "免疫敵方反應快速射擊！",
+          "detachmentId": "drukhari-exhibition-of-slaughter"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-es-plan",
+          "nameEn": "Planned Strikes",
+          "nameZh": "預謀打擊（全目標近戰致命命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "1 WYCH CULT unit",
+          "targetZh": "女巫教派單位",
+          "effectEn": "Melee attacks gain unconditional [LETHAL HITS].",
+          "effectZh": "近戰對所有目標（含大物）獲得 [致命命中]！",
+          "detachmentId": "drukhari-exhibition-of-slaughter",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-es-acro",
+          "nameEn": "Acrobatic Display (ES)",
+          "nameZh": "雜技展演（射擊 5++ 無敵）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Opponent Shooting when targeted.",
+          "whenZh": "敵射擊指定時。",
+          "targetEn": "1 WYCH CULT unit",
+          "targetZh": "女巫教派單位",
+          "effectEn": "Unit gains 5+ invulnerable save.",
+          "effectZh": "本階段獲得 5+ 無敵豁免！",
+          "detachmentId": "drukhari-exhibition-of-slaughter",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "isCounterPlay": true
+        },
+        {
+          "id": "dr-st-es-sculp",
+          "nameEn": "Sculpting the Stage",
+          "nameZh": "雕塑舞台（突進／撤退照做動作）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement when Advancing/Falling Back.",
+          "whenZh": "突進或撤退時。",
+          "targetEn": "1 WYCH CULT unit",
+          "targetZh": "女巫教派單位",
+          "effectEn": "Still eligible to start an Action.",
+          "effectZh": "突進或撤退後仍可執行任務動作！",
+          "detachmentId": "drukhari-exhibition-of-slaughter",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "drukhari-tools-of-torment",
+      "nameEn": "Tools of Torment",
+      "nameZh": "折磨之器（1 DP · [COVENS 互斥]・克羅諾斯／塔洛斯 S>T 減傷致！）",
+      "dpCost": 1,
+      "exclusiveTag": "COVENS",
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Darkest Artifice (COVENS)",
+      "ruleNameZh": "至暗技藝（克羅諾斯與塔洛斯被 S>T 攻擊時敵致傷 -1）",
+      "ruleText": "Attacks targeting CRONOS or TALOS with Strength > Toughness get -1 to Wound. Has the COVENS tag (cannot pair with Covenite Coterie).",
+      "ruleTextZh": "克羅諾斯與塔洛斯面對 S>T 攻擊時敵方致傷 -1！具 [COVENS] 互斥標籤（不可與血伶密會同選）。",
+      "enhancements": [
+        {
+          "id": "dr-enh-tt-elixir",
+          "nameEn": "Elixir of the Corpse Courts (Upgrade)",
+          "nameZh": "屍庭靈藥升級（5++ 無敵！）",
+          "points": 15,
+          "restrictionEn": "CRONOS / TALOS unit only",
+          "restrictionZh": "僅限克羅諾斯／塔洛斯升級",
+          "textEn": "CRONOS or TALOS unit gains 5+ invulnerable save.",
+          "textZh": "升級 1 隊克羅諾斯或塔洛斯獲得 5+ 無敵！",
+          "detachmentId": "drukhari-tools-of-torment"
+        },
+        {
+          "id": "dr-enh-tt-gnarl",
+          "nameEn": "Gnarlskin Experimentor",
+          "nameZh": "瘤皮實驗者（S>T 敵 -1 致傷）",
+          "points": 20,
+          "restrictionEn": "HAEMONCULUS only",
+          "restrictionZh": "僅限血伶師",
+          "textEn": "Attacks with S > T targeting bearer's unit get -1 to Wound.",
+          "textZh": "所帶苦役小隊被 S>T 攻擊時敵致傷 -1！",
+          "detachmentId": "drukhari-tools-of-torment"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "dr-st-tt-meta",
+          "nameEn": "Urgent Metamorphosis",
+          "nameZh": "緊急異變（撤退照衝）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Your Movement when Falling Back.",
+          "whenZh": "撤退時。",
+          "targetEn": "1 HAEMONCULUS COVENS",
+          "targetZh": "血伶密會單位",
+          "effectEn": "Eligible to charge after Falling Back.",
+          "effectZh": "撤退後本回合仍可衝鋒！",
+          "detachmentId": "drukhari-tools-of-torment",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-tt-salt",
+          "nameEn": "Salting the Wound",
+          "nameZh": "傷口撒鹽（打震懾敵軍毀滅創傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "1 CRONOS/TALOS",
+          "targetZh": "克羅諾斯／塔洛斯",
+          "effectEn": "Attacks vs Battle-shocked enemies gain [DEVASTATING WOUNDS].",
+          "effectZh": "打震懾中敵軍獲 [毀滅創傷]！",
+          "detachmentId": "drukhari-tools-of-torment",
+          "phases": [
+            "fight"
+          ],
+          "turn": "your",
+          "isCounterPlay": false
+        },
+        {
+          "id": "dr-st-tt-div",
+          "nameEn": "Dividends of Agony",
+          "nameZh": "苦痛紅利（殺敵 12\" 逼震懾 -1）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "whenEn": "Fight phase after destroying enemy.",
+          "whenZh": "近戰殲滅敵軍後。",
+          "targetEn": "1 HAEMONCULUS COVENS",
+          "targetZh": "血伶密會單位",
+          "effectEn": "1 visible enemy within 12\" takes Battle-shock at -1.",
+          "effectZh": "12\" 內 1 支敵軍強制戰鬥震懾 -1！",
+          "detachmentId": "drukhari-tools-of-torment",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "isCounterPlay": true
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "dr-drazhar",
+      "nameEn": "Drazhar",
+      "nameZh": "德拉札（夢魘劍聖・賦能全隊近戰 +1 致傷＋6\" 聚攏！）",
+      "role": "Epic Hero",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "2+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "BLADES FOR HIRE",
+        "DRAZHAR",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-drz-s",
+          "nameEn": "Executioner's demiklaives (single)",
+          "nameZh": "劊子手雙刃（合刃）",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "dr-w-drz-d",
+          "nameEn": "Executioner's demiklaives (dual)",
+          "nameZh": "劊子手雙刃（雙持）",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-drz-pain",
+          "nameEn": "Master of Blades [Pain]",
+          "nameZh": "刀刃大師 [痛苦賦能]（全隊近戰 +1 致傷！）",
+          "type": "datasheet",
+          "textEn": "Fight phase: spend 1 Pain token to Empower unit -> +1 to melee Wound rolls!",
+          "textZh": "近戰階段消耗 1 枚痛苦標記賦能，全隊（含夢魘武士）近戰致傷 +1！"
+        },
+        {
+          "id": "dr-ab-drz-ons",
+          "nameEn": "Onslaught (6\" Pile-in) & Silent Executioner",
+          "nameZh": "6\" 聚攏重整＋傷殘敵軍重擲命中致傷！",
+          "type": "datasheet",
+          "textEn": "Leads Incubi with 6\" Pile-in/Consolidate; self re-rolls Hits vs damaged (and Wounds vs Below Half).",
+          "textZh": "帶領夢魘武士享 6\" 聚攏／鞏固，自身斬殺殘血敵軍重擲命中與致傷！"
+        }
+      ],
+      "baseSize": "40mm",
+      "leaderTargets": [
+        "dr-incubi"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 1
+    },
+    {
+      "id": "dr-lady-malys",
+      "nameEn": "Lady Malys",
+      "nameZh": "瑪莉絲夫人（毒舌女公爵・3 隊重部署＋12\" 計謀加費＋賦能連擊／致命！）",
+      "role": "Epic Hero",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 2,
+        "invuln": "4+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "KABAL",
+        "ARCHON",
+        "LADY MALYS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-lm-bl",
+          "nameEn": "Lady's Blade",
+          "nameZh": "夫人之刃",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "dr-w-lm-rf",
+          "nameEn": "Razor fan",
+          "nameZh": "剃刀折扇",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-lm-pain",
+          "nameEn": "Archon of the Poisoned Tongue [Pain]",
+          "nameZh": "毒舌執政官 [痛苦賦能]（選連擊 1 或致命命中！）",
+          "type": "datasheet",
+          "textEn": "5+ FNP. Shooting/Fight: spend 1 Pain token to Empower unit -> choose [SUSTAINED HITS 1] or [LETHAL HITS]!",
+          "textZh": "自帶 5+ 無懼傷痛！射擊／近戰賦能時全隊自選獲得 [連擊 1] 或 [致命命中]！"
+        },
+        {
+          "id": "dr-ab-lm-pre",
+          "nameEn": "Precognisant (Redeploy 3) & Steel Trap (+1 CP Aura)",
+          "nameZh": "先知重部署 3 隊＋12\" 敵計謀 +1 CP！",
+          "type": "datasheet",
+          "textEn": "Redeploy up to 3 DRUKHARI units (even into Strategic Reserves); once/turn enemy stratagem within 12\" costs +1CP!",
+          "textZh": "雙方部署後重部署最多 3 隊，且每回合 1 次讓 12\" 內敵軍計謀費用 +1 CP！"
+        }
+      ],
+      "baseSize": "32mm",
+      "leaderTargets": [
+        "dr-kabalite-warriors",
+        "dr-incubi",
+        "dr-hand-of-the-archon"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 1
+    },
+    {
+      "id": "dr-lelith-hesperax",
+      "nameEn": "Lelith Hesperax",
+      "nameZh": "莉莉絲・赫斯佩拉克斯（女巫女王・帶隊先攻＋賦能 +1S/+1AP！）",
+      "role": "Epic Hero",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 3,
+        "sv": "6+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "WYCH CULT",
+        "SUCCUBUS",
+        "LELITH HESPERAX",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-lh-bl",
+          "nameEn": "Lelith's blades",
+          "nameZh": "莉莉絲雙刃",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "PRECISION",
+            "SUSTAINED HITS 2"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-lh-pain",
+          "nameEn": "Brides of Death [Pain]",
+          "nameZh": "死亡新娘 [痛苦賦能]（全隊近戰 +1S / +1AP！）",
+          "type": "datasheet",
+          "textEn": "Fight phase: spend 1 Pain token to Empower unit -> +1 Strength and +1 AP to melee attacks!",
+          "textZh": "近戰階段消耗 1 枚痛苦標記賦能，全隊女巫近戰力量 +1、AP +1！"
+        },
+        {
+          "id": "dr-ab-lh-blur",
+          "nameEn": "Blur of Blades (Fights First) & Thrilling Spectacle (12A / 3++)",
+          "nameZh": "帶隊先攻＋單輪 12 刀 3++ 無敵！",
+          "type": "datasheet",
+          "textEn": "Unit gains Fights First; once/battle gains 3++ invuln and 12 Attacks!",
+          "textZh": "帶隊女巫獲得 [先攻]；每場 1 次爆發 3++ 無敵且攻擊變 12 刀（反步兵 2+ 連擊 2）！"
+        }
+      ],
+      "baseSize": "32mm",
+      "leaderTargets": [
+        "dr-wyches"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 1
+    },
+    {
+      "id": "dr-archon",
+      "nameEn": "Archon",
+      "nameZh": "執政官（2++ 暗影場＋賦能全隊重擲命中＋每輪 -1 CP！）",
+      "role": "Character",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "2+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "KABAL",
+        "ARCHON",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-arc-sp",
+          "nameEn": "Splinter pistol / Blast pistol",
+          "nameZh": "碎裂手槍／爆能手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-arc-hb",
+          "nameEn": "Huskblade",
+          "nameZh": "枯骨刃",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-arc-pain",
+          "nameEn": "Hatred Eternal [Pain]",
+          "nameZh": "永恆憎恨 [痛苦賦能]（全隊全重擲命中！）",
+          "type": "datasheet",
+          "textEn": "Shooting/Fight: spend 1 Pain token to Empower unit -> re-roll ALL Hit rolls!",
+          "textZh": "射擊／近戰消耗 1 枚痛苦標記賦能，全隊攻擊全部重擲命中！"
+        },
+        {
+          "id": "dr-ab-arc-dm",
+          "nameEn": "Shadowfield (2++) & Devious Mastermind (-1 CP)",
+          "nameZh": "2++ 暗影力場（掉血失效）＋每輪 -1 CP＋解除震懾！",
+          "type": "datasheet",
+          "textEn": "2+ invuln until losing a wound; once/round reduce Stratagem CP by 1; once/battle clear Battle-shock within 12\".",
+          "textZh": "2++ 無敵盾（首度掉血失效），每戰輪免費減免所屬單位計謀 1 CP！"
+        }
+      ],
+      "baseSize": "32mm",
+      "leaderTargets": [
+        "dr-kabalite-warriors",
+        "dr-incubi",
+        "dr-hand-of-the-archon"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-succubus",
+      "nameEn": "Succubus",
+      "nameZh": "女巫領袖（全隊近戰連擊 1＋賦能重擲突進衝鋒！）",
+      "role": "Character",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 3,
+        "sv": "6+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "4+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "WYCH CULT",
+        "SUCCUBUS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-suc-ag",
+          "nameEn": "Archite glaive and agoniser",
+          "nameZh": "精工長刀與苦痛鞭",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-suc-pain",
+          "nameEn": "Lithe Agility [Pain]",
+          "nameZh": "輕盈敏捷 [痛苦賦能]（重擲突進與衝鋒！）",
+          "type": "datasheet",
+          "textEn": "Movement/Charge: spend 1 Pain token to Empower -> re-roll Advance & Charge rolls!",
+          "textZh": "移動／衝鋒階段賦能全隊重擲突進與衝鋒骰！"
+        },
+        {
+          "id": "dr-ab-suc-st",
+          "nameEn": "Storm of Blades (Sustained 1) & Bloody Spectacle (+1 CP)",
+          "nameZh": "刃風暴（全隊近戰連擊 1）＋斬首角色 +1 CP！",
+          "type": "datasheet",
+          "textEn": "Unit gains melee [SUSTAINED HITS 1]; re-roll Hits/Wounds vs Characters and gain +1CP on Character kill.",
+          "textZh": "帶隊女巫近戰常駐 [連擊 1]，擊殺敵方角色額外 +1 CP！"
+        }
+      ],
+      "baseSize": "25mm",
+      "leaderTargets": [
+        "dr-wyches"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-haemonculus",
+      "nameEn": "Haemonculus",
+      "nameZh": "血伶師（指揮 4+ 產痛苦＋賦能復活 D3+1 苦役！）",
+      "role": "Character",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "HAEMONCULUS COVENS",
+        "HAEMONCULUS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-hae-sp",
+          "nameEn": "Stinger pistol",
+          "nameZh": "毒刺手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 2,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "PISTOL",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-hae-ht",
+          "nameEn": "Haemonculus tools and scissorhands",
+          "nameZh": "血伶刑具與剪手",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-hae-pain",
+          "nameEn": "Fleshcraft [Pain] & Pain Adept (4+ +1 Pain)",
+          "nameZh": "血肉重塑 [痛苦賦能]（回 D3+1 苦役）＋指揮 4+ 產標記！",
+          "type": "datasheet",
+          "textEn": "5+ FNP. Command phase: 4+ gains 1 Pain token; spend 1 Pain to return D3+1 Wracks; 6\" enemies Ld -1 & Battle-shock if damaged.",
+          "textZh": "指揮階段 4+ 產痛苦標記，花 1 枚復活 D3+1 名苦役，且 6\" 內敵軍 Ld -1 逼震懾！"
+        }
+      ],
+      "baseSize": "25mm",
+      "leaderTargets": [
+        "dr-wracks"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-kabalite-warriors",
+      "nameEn": "Kabalite Warriors",
+      "nameZh": "陰謀團戰士（黏點＋滿配重特武＋賦能重擲致傷！）",
+      "role": "Battleline",
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "KABAL",
+        "KABALITE WARRIORS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-kw-sr",
+          "nameEn": "Splinter rifle",
+          "nameZh": "碎裂步槍",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT"
+          ],
+          "defaultCount": 6
+        },
+        {
+          "id": "dr-w-kw-dl",
+          "nameEn": "Dark lance",
+          "nameZh": "黑暗長矛",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "HEAVY"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "dr-w-kw-bl",
+          "nameEn": "Blaster",
+          "nameZh": "爆能槍",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "dr-w-kw-sc",
+          "nameEn": "Splinter cannon",
+          "nameZh": "碎裂機砲",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "HEAVY",
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "dr-w-kw-sh",
+          "nameEn": "Shredder",
+          "nameZh": "撕裂槍",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TORRENT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-kw-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-kw-pain",
+          "nameEn": "Sadistic Raiders [Pain] & Cruel Enforcers (Sticky!)",
+          "nameZh": "虐待劫掠 [痛苦賦能]（重擲致傷）＋據點黏點！",
+          "type": "datasheet",
+          "textEn": "Shooting/Fight Empower: re-roll Wound 1s (full Wound re-rolls vs enemy on objective!). Sticky Objectives in Command phase (works inside Raider too!).",
+          "textZh": "射擊／近戰賦能重擲致傷 1（打據點敵軍全重擲致傷！）＋指揮階段黏著據點（配劇毒艇可拆成 5+5）！"
+        }
+      ],
+      "baseSize": "25mm",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 6
+    },
+    {
+      "id": "dr-wyches",
+      "nameEn": "Wyches",
+      "nameZh": "女巫競技士（近戰 4++＋賦能突進／撤退照衝＋困敵！）",
+      "role": "Battleline",
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 3,
+        "sv": "6+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "WYCH CULT",
+        "WYCHES",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-wy-sp",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ],
+          "defaultCount": 7
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-wy-hb",
+          "nameEn": "Hekatarii blade",
+          "nameZh": "女巫長刀",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 7
+        },
+        {
+          "id": "dr-w-wy-gw",
+          "nameEn": "Gladiatorial weapons",
+          "nameZh": "角鬥士兵器",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 3
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-wy-pain",
+          "nameEn": "Acrobatic Gladiators [Pain] & No Escape",
+          "nameZh": "雜技角鬥 [痛苦賦能]（突進撤退照衝！）＋敵撤退絕望逃脫！",
+          "type": "datasheet",
+          "textEn": "4++ in melee. Start of Charge phase Empower: charge after Advancing or Falling Back! Engaged non-M/V enemies take Desperate Escape on Fall Back.",
+          "textZh": "近戰 4++ 無敵！衝鋒開始賦能可突進／撤退後照衝，且逼迫撤退敵軍絕望逃脫（配劇毒艇可拆 5+5）！"
+        }
+      ],
+      "baseSize": "25mm",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 6
+    },
+    {
+      "id": "dr-wracks",
+      "nameEn": "Wracks",
+      "nameZh": "苦役實驗體（2W 苦行肉盾・命中逼震懾＋賦能暴增攻擊！）",
+      "role": "Battleline",
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 55
+        },
+        {
+          "models": 8,
+          "basePoints": 90
+        },
+        {
+          "models": 10,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "HAEMONCULUS COVENS",
+        "WRACKS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-wr-lq",
+          "nameEn": "Liquifier gun",
+          "nameZh": "液化毒槍",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "TORRENT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-wr-tt",
+          "nameEn": "Twin torturer's tools",
+          "nameZh": "雙聯刑具",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-wr-pain",
+          "nameEn": "Experimental Enhancements [Pain] & Torturer's Craft",
+          "nameZh": "實驗增幅 [痛苦賦能]（變 3A 或 4A 危險）＋命中逼震懾！",
+          "type": "datasheet",
+          "textEn": "Fight Empower: melee becomes A3 (or A4 [HAZARDOUS]). After shooting/fighting, 1 non-Vehicle hit takes Battle-shock!",
+          "textZh": "近戰賦能升級為 3 刀（或 4 刀危險）；射擊或近戰命中敵軍強制戰鬥震懾檢定賺痛苦標記！"
+        }
+      ],
+      "baseSize": "25mm",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 6
+    },
+    {
+      "id": "dr-raider",
+      "nameEn": "Raider",
+      "nameZh": "劫掠艇（11 格深打運輸艇・射擊甲板 11＋依乘客切換能力！）",
+      "role": "Dedicated Transport",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75,
+          "repetitionTax": {
+            "4": 10
+          }
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 8,
+        "sv": "4+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DEDICATED TRANSPORT",
+        "TRANSPORT",
+        "FLY",
+        "FRAME",
+        "RAIDER",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-rai-dl",
+          "nameEn": "Dark lance",
+          "nameZh": "黑暗長矛",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-rai-bv",
+          "nameEn": "Bladevanes and chainsnares",
+          "nameZh": "艦刃與鎖鏈鉤",
+          "range": "Melee",
+          "attacks": "D3+3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-rai-v",
+          "nameEn": "Vanguard of the Dark City & Firing Deck 11",
+          "nameZh": "暗城先鋒（深打・陰謀團車上黏點／女巫 6\" 下車／苦役加刀！）",
+          "type": "datasheet",
+          "textEn": "Deep Strike, Firing Deck 11. Command phase pick Vanguard rule by passengers (Kabalites sticky objective / Wyches disembark 6\" / Wracks +A / re-roll Adv & Charge); Empowered re-rolls [ANTI] Hits!",
+          "textZh": "自帶深打＋射擊甲板 11！載陰謀團可在車內黏點、載女巫可 6\" 超距下車，賦能讓車載反步兵武器重擲命中！"
+        }
+      ],
+      "baseSize": "Large Flying Base",
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "transportCapacity": 11,
+      "transportRules": {
+        "capacity": 11,
+        "allowedKeywords": [
+          [
+            "DRUKHARI",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK",
+          "MOUNTED",
+          "MONSTER"
+        ],
+        "summaryZh": "可搭載 11 名黑暗靈族步兵（排除跳躍背包如天譴翼人；自帶深打與射擊甲板 11！）"
+      },
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 6
+    },
+    {
+      "id": "dr-venom",
+      "nameEn": "Venom",
+      "nameZh": "劇毒快艇（6 格深打隱匿・開局把 10 人戰士／女巫拆成 5+5！）",
+      "role": "Dedicated Transport",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65,
+          "repetitionTax": {
+            "4": 10
+          }
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 6,
+        "sv": "4+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "VEHICLE",
+        "DEDICATED TRANSPORT",
+        "TRANSPORT",
+        "FLY",
+        "FRAME",
+        "VENOM",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-ven-sc",
+          "nameEn": "Splinter cannon (x2)",
+          "nameZh": "雙聯碎裂機砲",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-ven-bv",
+          "nameEn": "Bladevanes",
+          "nameZh": "艦刃",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-ven-sp",
+          "nameEn": "Athletic Split (10 -> 5+5) & Aerialists & Rapid Deployment [Pain]",
+          "nameZh": "10 人拆 5+5 上艇＋戰後跳回艇內＋賦能突進下車！",
+          "type": "datasheet",
+          "textEn": "Deep Strike, Stealth, Firing Deck 6. Split 1 Kabalites/Hand of Archon/Wyches into two 5-man squads at Declare Battle Formations! End of Fight: empty Venom re-embarks <=6 models within 6\"! Movement Empower: disembark after Advancing!",
+          "textZh": "深打＋隱匿＋射擊甲板 6！開局可將 10 人陰謀團／執政官之手／女巫拆為兩支 5 人隊；近戰結束空艇 6\" 免費跳回，賦能支援突進後下車！"
+        }
+      ],
+      "baseSize": "Large Flying Base",
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "transportCapacity": 6,
+      "transportRules": {
+        "capacity": 6,
+        "allowedKeywords": [
+          [
+            "DRUKHARI",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK",
+          "MOUNTED",
+          "MONSTER"
+        ],
+        "summaryZh": "可搭載 6 名黑暗靈族步兵（排除跳包；支援開局將 10 人陰謀團／女巫／執政官之手拆成兩組 5 人隊登艇！）"
+      },
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 6
+    },
+    {
+      "id": "dr-hand-of-the-archon",
+      "nameEn": "Hand of the Archon",
+      "nameZh": "執政官之手（斥候 7\"＋指定據點 OC 3 5++＋賦能致命精準！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 115
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "KABAL",
+        "HAND OF THE ARCHON",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-ha-sr",
+          "nameEn": "Splinter rifle / Shardcarbine",
+          "nameZh": "碎裂步槍／碎片卡賓",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT"
+          ],
+          "defaultCount": 7
+        },
+        {
+          "id": "dr-w-ha-dl",
+          "nameEn": "Dark lance",
+          "nameZh": "黑暗長矛",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "HEAVY"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "dr-w-ha-bl",
+          "nameEn": "Blaster",
+          "nameZh": "爆能槍",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-ha-ccw",
+          "nameEn": "Close combat weapon / Razorflail",
+          "nameZh": "近戰武器／剃刀鏈枷",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-ha-pain",
+          "nameEn": "Assassins' Poisons [Pain] & Archon's Will",
+          "nameZh": "刺客劇毒 [痛苦賦能]（致命命中＋精準）＋帶領袖斥候 7\"！",
+          "type": "datasheet",
+          "textEn": "Scouts 7\" (grants to attached Leader!). Empower: non-Lance/Blaster weapons gain [LETHAL HITS] & [PRECISION]. Pick 1 objective at R1 -> 5++ & OC 3 on it!",
+          "textZh": "全隊斥候 7\"（連附掛執政官也享斥候！），對選定據點變 5++ 與 OC 3，賦能全隊獲 [致命命中]＋[精準]！"
+        }
+      ],
+      "baseSize": "25mm",
+      "preGameTags": [
+        "Scouts"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-incubi",
+      "nameEn": "Incubi",
+      "nameZh": "夢魘武士（近戰迫使震懾＋賦能對步兵毀滅創傷！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 90,
+          "repetitionTax": {
+            "3": 10
+          }
+        },
+        {
+          "models": 10,
+          "basePoints": 180,
+          "repetitionTax": {
+            "3": 10
+          }
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 1,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BLADES FOR HIRE",
+        "INCUBI",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-inc-kl",
+          "nameEn": "Klaive",
+          "nameZh": "夢魘巨刃",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-inc-pain",
+          "nameEn": "Decapitating Strikes [Pain] & Tormentors",
+          "nameZh": "斬首打擊 [痛苦賦能]（對步兵毀滅創傷！）＋接戰逼震懾 +1 命中！",
+          "type": "datasheet",
+          "textEn": "Fight Empower: melee vs INFANTRY gains [DEVASTATING WOUNDS]! Start of Fight: engaged enemies take Battle-shock; +1 Hit vs Battle-shocked; 1 Shrine token per 5 models!",
+          "textZh": "近戰開始逼迫接戰敵軍震懾（打震懾 +1 命中），賦能對步兵獲 [毀滅創傷]，每 5 人配 1 枚神龕改 6！"
+        }
+      ],
+      "baseSize": "28.5mm",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-mandrakes",
+      "nameEn": "Mandrakes",
+      "nameZh": "暗影曼德拉（滲透＋隱匿＋回合末暗影傳送！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 80
+        },
+        {
+          "models": 10,
+          "basePoints": 160
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "BLADES FOR HIRE",
+        "MANDRAKES",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-md-bb",
+          "nameEn": "Baleblast",
+          "nameZh": "惡焰爆破",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-md-gb",
+          "nameEn": "Glimmersteel blade",
+          "nameZh": "微光鋼刃",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-md-fp",
+          "nameEn": "Fade Away (Up-Down) & Shadow Pain",
+          "nameZh": "暗影傳送（滲透＋隱匿＋敵回合末全場傳送！）",
+          "type": "datasheet",
+          "textEn": "Infiltrators, Stealth, 5++ invuln. End of opponent's turn lift into Reserves & Deep Strike next turn! // TODO: 待勘誤核對 (11E) 11版專屬 Pain 賦能條文",
+          "textZh": "滲透＋隱匿＋5++，敵回合末免費隱入暗影重降戰場，全陣營最強做任務神隊！（// TODO: 待勘誤核對 (11E) 11版專屬 Pain 賦能條文）"
+        }
+      ],
+      "baseSize": "28.5mm",
+      "preGameTags": [
+        "Infiltrators"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-scourges-heavy",
+      "nameEn": "Scourges with Heavy Weapons",
+      "nameZh": "重火天譴翼人（深打 4 支暗矛＋射後飛 6\"＋賦能全重擲命中！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 110,
+          "repetitionTax": {
+            "3": 10
+          }
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "JUMP PACK",
+        "GRENADES",
+        "BLADES FOR HIRE",
+        "SCOURGES",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-sch-dl",
+          "nameEn": "Dark lance / Haywire blaster",
+          "nameZh": "黑暗長矛（4 支）",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "HEAVY"
+          ],
+          "defaultCount": 4
+        },
+        {
+          "id": "dr-w-sch-sc",
+          "nameEn": "Shardcarbine (Solarite)",
+          "nameZh": "碎片卡賓",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-sch-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 5
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-sch-pain",
+          "nameEn": "Winged Strike [Pain] & Shoot-and-Scoot 6\"",
+          "nameZh": "飛翼重火 [痛苦賦能]（全重擲命中）＋射完免費飛 6\"！",
+          "type": "datasheet",
+          "textEn": "Deep Strike, 5++. Shooting Empower: re-roll ALL ranged Hit rolls! After shooting, make a free 6\" Normal move behind cover (no charge)!",
+          "textZh": "4 支暗矛／干擾砲高空狙擊！射擊賦能全重擲命中，射完免費飛 6\" 躲回牆後！"
+        }
+      ],
+      "baseSize": "32mm",
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-scourges-carbines",
+      "nameEn": "Scourges with Shardcarbines",
+      "nameZh": "卡賓天譴翼人（命中全軍 AP +1＋賦能 6\" 深打！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+"
+      },
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "JUMP PACK",
+        "GRENADES",
+        "BLADES FOR HIRE",
+        "SCOURGES",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-scc-sc",
+          "nameEn": "Shardcarbine",
+          "nameZh": "碎片卡賓",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-scc-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-scc-pain",
+          "nameEn": "6\" Deep Strike [Pain] & Shredding Volley (Army +1 AP!)",
+          "nameZh": "6\" 深打 [痛苦賦能]＋射中目標全軍遠程 AP +1！",
+          "type": "datasheet",
+          "textEn": "Deep Strike, 5++. Movement Empower: Deep Strike >6\" away! After shooting, 1 enemy hit suffers +1 AP from all friendly DRUKHARI ranged attacks this phase!",
+          "textZh": "75 分超強輔助！賦能可 6\" 深打降落，射中敵軍直接幫全軍遠程 AP +1！"
+        }
+      ],
+      "baseSize": "32mm",
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-hellions",
+      "nameEn": "Hellions",
+      "nameZh": "地獄滑板客（深打＋近戰長矛連擊 1＋賦能 +1A/+1S＋反應走 D6\"！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 90,
+          "repetitionTax": {
+            "3": 10
+          }
+        },
+        {
+          "models": 10,
+          "basePoints": 180,
+          "repetitionTax": {
+            "3": 10
+          }
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "MOUNTED",
+        "FLY",
+        "WYCH CULT",
+        "HELLIONS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-hel-sp",
+          "nameEn": "Splinter pods",
+          "nameZh": "碎裂雙莢",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-hel-hg",
+          "nameEn": "Hellglaive",
+          "nameZh": "地獄長刀",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "LANCE",
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-hel-pain",
+          "nameEn": "Battlefield Butchery [Pain] & Skyboard Evasion",
+          "nameZh": "戰場屠宰 [痛苦賦能]（+1A/+1S）＋敵近 8\" 滑走 D6\"！",
+          "type": "datasheet",
+          "textEn": "Deep Strike. Fight Empower: melee +1 Attack & +1 Strength! When enemy ends move within 8\", move up to D6\".",
+          "textZh": "深打 D2 長矛連擊 1 砍刀！近戰賦能 +1A/+1S，敵靠近 8\" 內還能滑板逃逸 D6\"！"
+        }
+      ],
+      "baseSize": "Small Flying Base",
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-reavers",
+      "nameEn": "Reavers",
+      "nameZh": "掠奪噴射機車（16\" 極速＋飛越 4+ 致命傷＋賦能突進 +8\"！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 75,
+          "repetitionTax": {
+            "3": 10
+          }
+        },
+        {
+          "models": 6,
+          "basePoints": 150,
+          "repetitionTax": {
+            "3": 10
+          }
+        }
+      ],
+      "stats": {
+        "m": "16\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "MOUNTED",
+        "FLY",
+        "WYCH CULT",
+        "REAVERS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-rv-sr",
+          "nameEn": "Splinter rifle / Heat lance",
+          "nameZh": "碎裂步槍／熱能長矛",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-rv-bv",
+          "nameEn": "Bladevanes",
+          "nameZh": "車刃",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LANCE"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-rv-pain",
+          "nameEn": "Matchless Swiftness [Pain] & Eviscerating Fly-by",
+          "nameZh": "無雙極速 [痛苦賦能]（自動突進 +8\"＝24\"！）＋飛越 4+ 致命傷！",
+          "type": "datasheet",
+          "textEn": "Movement Empower: auto-Advance +8\" (total 24\"!). After moving over non-M/V enemy, 1D6/model 4+ = 1 MW!",
+          "textZh": "賦能直接飛 24\" 搶點卡位，飛越敵軍每車 4+ 切出致命傷！"
+        }
+      ],
+      "baseSize": "Small Flying Base",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-cronos",
+      "nameEn": "Cronos",
+      "nameZh": "克羅諾斯痛苦引擎（9\" 賦能 4+/5+ 返還痛苦標記！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        },
+        {
+          "models": 2,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "MONSTER",
+        "FLY",
+        "HAEMONCULUS COVENS",
+        "CRONOS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-cr-ss",
+          "nameEn": "Spirit syphon",
+          "nameZh": "靈魂虹吸",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-cr-st",
+          "nameEn": "Spirit-leech tentacles",
+          "nameZh": "吸魂觸手",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-cr-pe",
+          "nameEn": "Pain Engine (9\" Refund Aura!) & Pain Parasite [Pain]",
+          "nameZh": "痛苦回充引擎（9\" 內賦能 4+/5+ 返還標記！）＋賦能回血 3W！",
+          "type": "datasheet",
+          "textEn": "5+ FNP. When Empowering friendly unit within 9\", on 5+ (4+ without vortex) gain 1 Pain token! Empowered kill heals 3W or revives 1 Cronos!",
+          "textZh": "55 分必帶經濟核心！9\" 內友軍每次消耗痛苦標記賦能，擲 4+/5+ 立刻白賺回 1 枚痛苦標記！"
+        }
+      ],
+      "baseSize": "Large Flying Base",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-talos",
+      "nameEn": "Talos",
+      "nameZh": "塔洛斯痛苦引擎（殺敵 +1 痛苦＋賦能 2+ 死前反擊！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70,
+          "repetitionTax": {
+            "3": 10
+          }
+        },
+        {
+          "models": 2,
+          "basePoints": 140,
+          "repetitionTax": {
+            "3": 10
+          }
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "MONSTER",
+        "FLY",
+        "HAEMONCULUS COVENS",
+        "TALOS",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-tl-hb",
+          "nameEn": "Twin haywire blaster",
+          "nameZh": "雙聯干擾砲（反載具 4+ 毀滅！）",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-tl-ms",
+          "nameEn": "Twin macro-scalpels",
+          "nameZh": "雙巨型手術刀",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-tl-pain",
+          "nameEn": "Mindless Killing Machines [Pain] & Torture Device",
+          "nameZh": "無腦殺機 [痛苦賦能]（近戰 2+ 死前反擊！）＋殺敵額外 +1 痛苦！",
+          "type": "datasheet",
+          "textEn": "5+ FNP. Start of Fight Empower: 2+ fight on death! Destroying an enemy unit grants +1 additional Pain token!",
+          "textZh": "T7 3+/5+++ 硬漢！近戰賦能 2+ 必反擊，每次殲滅敵軍再額外賺 +1 痛苦標記！"
+        }
+      ],
+      "baseSize": "Large Flying Base",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-ravager",
+      "nameEn": "Ravager",
+      "nameZh": "掠奪砲艇（深打三聯暗矛・打滿血重擲命中＋賦能壓制敵 -1 命中！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 9,
+        "sv": "4+",
+        "w": 11,
+        "ld": "7+",
+        "oc": 3,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "FRAME",
+        "KABAL",
+        "RAVAGER",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-rav-dl",
+          "nameEn": "Dark lance (x3)",
+          "nameZh": "三聯黑暗長矛",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "defaultCount": 3
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-rav-bv",
+          "nameEn": "Bladevanes",
+          "nameZh": "艦刃",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-rav-pain",
+          "nameEn": "Suppressing Fire [Pain] & Eradicate the Foe",
+          "nameZh": "壓制炮火 [痛苦賦能]（命中敵軍 -1 命中！）＋滿血敵軍全重擲命中！",
+          "type": "datasheet",
+          "textEn": "Deep Strike. Re-roll Hits vs Starting Strength targets; Shooting Empower suppresses 1 enemy hit (-1 Hit until next turn)!",
+          "textZh": "三門暗矛 110 分高 CP 值反甲艇！打滿血敵人全重擲命中，賦能命中再讓該敵軍下輪 -1 命中！"
+        }
+      ],
+      "baseSize": "Large Flying Base",
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "damagedThreshold": 4,
+      "damagedTextZh": "剩餘 1-4W 時命中 -1",
+      "wargearOptions": [],
+      "isLegends": false,
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-razorwing-jetfighter",
+      "nameEn": "Razorwing Jetfighter",
+      "nameZh": "剃刀翼戰機（高速防空對地戰機）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 170
+        }
+      ],
+      "stats": {
+        "m": "20\"",
+        "t": 8,
+        "sv": "4+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 0,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "VEHICLE",
+        "AIRCRAFT",
+        "FLY",
+        "WYCH CULT",
+        "RAZORWING JETFIGHTER",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-rz-dl",
+          "nameEn": "Dark lance (x2)",
+          "nameZh": "雙聯黑暗長矛",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "defaultCount": 2
+        },
+        {
+          "id": "dr-w-rz-ms",
+          "nameEn": "Razorwing missiles (monoscythe)",
+          "nameZh": "剃刀飛彈（單刃）",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-rz-hull",
+          "nameEn": "Bladed wings",
+          "nameZh": "利刃機翼",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-rz-ab",
+          "nameEn": "Ground Attack Craft",
+          "nameZh": "低空掃射戰機",
+          "type": "datasheet",
+          "textEn": "High-speed Drukhari interceptor. // TODO: 待勘誤核對 (11E) 完整條文與 Pain 賦能",
+          "textZh": "高速黑暗靈族制空對地戰機。（// TODO: 待勘誤核對 (11E) 完整條文與 Pain 賦能）"
+        }
+      ],
+      "baseSize": "Large Flying Base",
+      "damagedThreshold": 4,
+      "damagedTextZh": "剩餘 1-4W 時命中 -1",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    },
+    {
+      "id": "dr-voidraven-bomber",
+      "nameEn": "Voidraven Bomber",
+      "nameZh": "虛空鴉轟炸機（暗鐮／虛空矛＋賦能剝掩體＋敵近戰末炸 D6 致命傷！）",
+      "role": "Other",
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 245
+        }
+      ],
+      "stats": {
+        "m": "20\"",
+        "t": 9,
+        "sv": "4+",
+        "w": 12,
+        "ld": "7+",
+        "oc": 0,
+        "invuln": "6+"
+      },
+      "keywords": [
+        "VEHICLE",
+        "AIRCRAFT",
+        "FLY",
+        "KABAL",
+        "VOIDRAVEN BOMBER",
+        "AELDARI"
+      ],
+      "factionKeywords": [
+        "DRUKHARI"
+      ],
+      "rangedWeapons": [
+        {
+          "id": "dr-w-vb-ds",
+          "nameEn": "Dark scythe (x2)",
+          "nameZh": "雙聯暗影鐮刀",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 2
+        },
+        {
+          "id": "dr-w-vb-vl",
+          "nameEn": "Void lance (x2)",
+          "nameZh": "雙聯虛空長矛",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D6+2",
+          "keywords": [],
+          "defaultCount": 2
+        },
+        {
+          "id": "dr-w-vb-ms",
+          "nameEn": "Voidraven missiles (shatterfield)",
+          "nameZh": "虛空鴉飛彈（破片）",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "dr-w-vb-hull",
+          "nameEn": "Bladed wings",
+          "nameZh": "利刃機翼",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "dr-ab-vb-pain",
+          "nameEn": "Void Mine & Strip Cover [Pain]",
+          "nameZh": "剝除掩體 [痛苦賦能]＋敵近戰末 24\" 內 4+ 炸 D6 致命傷！",
+          "type": "datasheet",
+          "textEn": "Shooting Empower: 1 enemy hit loses Benefit of Cover for the phase! End of opponent's Fight phase: 1 visible enemy within 24\" -> enemies within D6\" take 4+ D6 MW!",
+          "textZh": "賦能命中直接剝除全軍對該目標的掩體，且敵近戰階段結束可遠距空投虛空炸彈 4+ 炸 D6 致命傷！"
+        }
+      ],
+      "baseSize": "Large Flying Base",
+      "damagedThreshold": 4,
+      "damagedTextZh": "剩餘 1-4W 時命中 -1",
+      "wargearOptions": [],
+      "isLegends": false,
+      "preGameTags": [],
+      "maxCopies": 3
+    }
+  ]
+}

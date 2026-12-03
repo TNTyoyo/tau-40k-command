@@ -1,5 +1,6 @@
 import type React from 'react';
 import { ADEPTA_SORORITAS_FACTION_CONFIG } from '../factions/adepta-sororitas/config.ts';
+import { AELDARI_FACTION_CONFIG } from '../factions/aeldari/config.ts';
 import { ASTRA_MILITARUM_FACTION_CONFIG } from '../factions/astra-militarum/config.ts';
 import { BLACK_TEMPLARS_FACTION_CONFIG } from '../factions/black-templars/config.ts';
 import { BLOOD_ANGELS_FACTION_CONFIG } from '../factions/blood-angels/config.ts';
@@ -8,6 +9,7 @@ import { CUSTODES_FACTION_CONFIG } from '../factions/custodes/config.ts';
 import { DARK_ANGELS_FACTION_CONFIG } from '../factions/dark-angels/config.ts';
 import { DEATH_GUARD_FACTION_CONFIG } from '../factions/death-guard/config.ts';
 import { DEATHWATCH_FACTION_CONFIG } from '../factions/deathwatch/config.ts';
+import { DRUKHARI_FACTION_CONFIG } from '../factions/drukhari/config.ts';
 import { GREY_KNIGHTS_FACTION_CONFIG } from '../factions/grey-knights/config.ts';
 import { NECRONS_FACTION_CONFIG } from '../factions/necrons/config.ts';
 import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
@@ -145,6 +147,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG,
   'world-eaters': WORLD_EATERS_FACTION_CONFIG,
   'thousand-sons': THOUSAND_SONS_FACTION_CONFIG,
+  aeldari: AELDARI_FACTION_CONFIG,
+  drukhari: DRUKHARI_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -166,6 +170,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG.baseline,
   'world-eaters': WORLD_EATERS_FACTION_CONFIG.baseline,
   'thousand-sons': THOUSAND_SONS_FACTION_CONFIG.baseline,
+  aeldari: AELDARI_FACTION_CONFIG.baseline,
+  drukhari: DRUKHARI_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -187,6 +193,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'adepta-sororitas': ADEPTA_SORORITAS_FACTION_CONFIG.plugin,
   'world-eaters': WORLD_EATERS_FACTION_CONFIG.plugin,
   'thousand-sons': THOUSAND_SONS_FACTION_CONFIG.plugin,
+  aeldari: AELDARI_FACTION_CONFIG.plugin,
+  drukhari: DRUKHARI_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -207,6 +215,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   'adepta-sororitas': [...ADEPTA_SORORITAS_FACTION_CONFIG.armyRuleWidgets],
   'world-eaters': [...WORLD_EATERS_FACTION_CONFIG.armyRuleWidgets],
   'thousand-sons': [...THOUSAND_SONS_FACTION_CONFIG.armyRuleWidgets],
+  aeldari: [...AELDARI_FACTION_CONFIG.armyRuleWidgets],
+  drukhari: [...DRUKHARI_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

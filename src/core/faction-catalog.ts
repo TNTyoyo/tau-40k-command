@@ -354,8 +354,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '艾達靈族',
     nameEn: 'Aeldari',
-    accentColor: '#38BDF8',
-    status: 'coming_soon',
+    accentColor: '#0284C7',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M12 3L6 18h12L12 3z' } },
       { tag: 'circle', attrs: { cx: 12, cy: 13.5, r: 2.2 } },
@@ -367,8 +367,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '黑暗靈族',
     nameEn: 'Drukhari',
-    accentColor: '#8B5CF6',
-    status: 'coming_soon',
+    accentColor: '#9333EA',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M12 3l3 8 5 3-6 2-2 5-2-5-6-2 5-3 3-8z' } },
     ],

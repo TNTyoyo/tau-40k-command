@@ -596,6 +596,35 @@ export interface CabalRitualsState {
   lastResetRound: number;
 }
 
+export type AgileManoeuvreId =
+  | 'swift-as-the-wind'
+  | 'flitting-shadows'
+  | 'star-engines'
+  | 'sudden-strike'
+  | 'opportunity-seized'
+  | 'fade-back';
+
+export interface BattleFocusState {
+  /** Base + detachment bonus tokens granted at the start of each Battle Round (Incursion 2 / Strike Force 4 / Onslaught 6; +1 Warhost) */
+  tokensPerRound: number;
+  /** Remaining unspent Battle Focus tokens for this Battle Round (lost at end of round!) */
+  remainingTokens: number;
+  /** Agile Manoeuvres already triggered in the CURRENT phase (clears on phase advance; Swift as the Wind is repeatable!) */
+  usedThisPhase: AgileManoeuvreId[];
+  /** Battle round when tokens were last reset */
+  lastResetRound: number;
+}
+
+export interface PowerFromPainState {
+  /** Current Pain Token pool (gain: +1 start of your Command phase, +1 enemy destroyed, +1 enemy failed Battle-shock) */
+  painTokens: number;
+  /** LiveUnit instanceIds currently Empowered for this phase (auto-cleared on phase advance!) */
+  empoweredUnitIds: string[];
+  /** Cumulative stats */
+  totalGained: number;
+  totalSpent: number;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -624,6 +653,8 @@ export interface BattlePlayerSlot {
   miracleDice?: MiracleDiceState;
   blessingsOfKhorne?: BlessingsOfKhorneState;
   cabalRituals?: CabalRitualsState;
+  battleFocus?: BattleFocusState;
+  powerFromPain?: PowerFromPainState;
 }
 
 export interface BattleMissionSetup {
@@ -688,6 +719,8 @@ export interface ActiveBattleState {
   miracleDice?: MiracleDiceState;
   blessingsOfKhorne?: BlessingsOfKhorneState;
   cabalRituals?: CabalRitualsState;
+  battleFocus?: BattleFocusState;
+  powerFromPain?: PowerFromPainState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

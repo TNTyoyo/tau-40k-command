@@ -28,10 +28,12 @@ import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionConfig } from './core/faction-registry.ts';
 import { registerAdeptaSororitasUiPlugin } from './factions/adepta-sororitas/index.ts';
+import { registerAeldariUiPlugin } from './factions/aeldari/index.ts';
 import { registerAstraMilitarumUiPlugin } from './factions/astra-militarum/index.ts';
 import { registerCsmUiPlugin } from './factions/chaos-space-marines/index.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
 import { registerDeathGuardUiPlugin } from './factions/death-guard/index.ts';
+import { registerDrukhariUiPlugin } from './factions/drukhari/index.ts';
 import { registerGreyKnightsUiPlugin } from './factions/grey-knights/index.ts';
 import { registerNecronsUiPlugin } from './factions/necrons/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
@@ -55,6 +57,8 @@ registerAstraMilitarumUiPlugin();
 registerAdeptaSororitasUiPlugin();
 registerWorldEatersUiPlugin();
 registerThousandSonsUiPlugin();
+registerAeldariUiPlugin();
+registerDrukhariUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;

@@ -44,7 +44,7 @@ test('Part 1 — Blood Angels Chief Librarian Mephiston 11E updated stats (M8" /
 
 test('Part 2 — Space Wolves (`extends: "space-marines"`): 88 units (67+21), 18 detachments, Apothecary exclusion, Champions of Fenris Terminator mutex', () => {
   assert.equal(isFactionReady('space-wolves'), true);
-  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 18);
+  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 20);
   assert.equal(swConfig.extends, 'space-marines');
   assert.equal(isSpaceMarinesFamily('space-wolves'), true);
 

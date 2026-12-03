@@ -1633,6 +1633,19 @@ export const BattleHudPage: React.FC = () => {
                               📢 {activeGuardOrder.nameZh} · {activeGuardOrder.shortZh}
                             </span>
                           )}
+                          {battle.factionId === 'drukhari' &&
+                            (battle.powerFromPain?.empoweredUnitIds.includes(lu.instanceId) ||
+                              (lu.attachedToInstanceId &&
+                                battle.powerFromPain?.empoweredUnitIds.includes(
+                                  lu.attachedToInstanceId
+                                ))) && (
+                              <span
+                                data-testid="live-unit-empowered-badge"
+                                className="px-2 py-0.5 rounded font-black text-[11px] border border-[#10B981]/80 bg-[#10B981]/22 text-[#6EE7B7]"
+                              >
+                                ⚡ 本階段已賦能 (Empowered)
+                              </span>
+                            )}
                           {belowHalf && (
                             <span className="px-2 py-0.5 rounded bg-red-600 text-white font-black">
                               低於半數（需震懾檢定）

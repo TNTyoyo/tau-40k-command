@@ -17,6 +17,11 @@ import {
 } from '../data/mission-deck-11e.ts';
 import { createInitialMiracleDiceState } from '../factions/adepta-sororitas/miracle-dice-engine.ts';
 import {
+  clearBattleFocusPhaseLocks,
+  createInitialBattleFocusState,
+  resetBattleFocusForNewRound,
+} from '../factions/aeldari/battle-focus-engine.ts';
+import {
   clearAllGuardOrdersOnMyCommandStart,
   createInitialVoiceOfCommandState,
 } from '../factions/astra-militarum/voice-of-command-engine.ts';
@@ -25,6 +30,10 @@ import {
   readyAllKatahUnits,
 } from '../factions/custodes/katah-engine.ts';
 import { createInitialNurglesGiftState } from '../factions/death-guard/nurgles-gift-engine.ts';
+import {
+  clearEmpoweredUnitsOnPhaseChange,
+  createInitialPowerFromPainState,
+} from '../factions/drukhari/power-from-pain-engine.ts';
 import { createInitialGateOfInfinityState } from '../factions/grey-knights/gate-of-infinity-engine.ts';
 import {
   createInitialWaaaghState,
@@ -153,6 +162,22 @@ export function createBattleFromRoster(
       roster.factionId === 'world-eaters' ? createInitialBlessingsOfKhorneState(1) : undefined,
     cabalRituals:
       roster.factionId === 'thousand-sons' ? createInitialCabalRitualsState(1) : undefined,
+    battleFocus:
+      roster.factionId === 'aeldari'
+        ? createInitialBattleFocusState(
+            roster.battleSize,
+            roster.selectedDetachmentIds,
+            roster.units.some((u) => u.enhancementId === 'ae-enh-wh-strategist'),
+            1
+          )
+        : undefined,
+    powerFromPain:
+      roster.factionId === 'drukhari'
+        ? createInitialPowerFromPainState(
+            roster.selectedDetachmentIds,
+            roster.units.map((u) => u.unitId)
+          )
+        : undefined,
     cpLedger: [],
     logs: [
       {
@@ -299,6 +324,14 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
       phase: PHASE_ORDER[idx + 1],
       liveUnits: unlockedUnits,
       ftgg: clearedFtgg,
+      battleFocus:
+        battle.factionId === 'aeldari'
+          ? clearBattleFocusPhaseLocks(battle.battleFocus)
+          : battle.battleFocus,
+      powerFromPain:
+        battle.factionId === 'drukhari'
+          ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
+          : battle.powerFromPain,
     };
   }
 
@@ -326,6 +359,14 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
     phase: 'command',
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    battleFocus:
+      battle.factionId === 'aeldari'
+        ? clearBattleFocusPhaseLocks(battle.battleFocus)
+        : battle.battleFocus,
+    powerFromPain:
+      battle.factionId === 'drukhari'
+        ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
+        : battle.powerFromPain,
     logs: [
       {
         id: `log-turn-${Date.now()}`,
@@ -370,6 +411,12 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
       cabalRituals: resetCabalRitualsForNewTurn(resolvedState.cabalRituals, nextRound),
     };
   }
+  if (resolvedState.factionId === 'aeldari' && nextRound > battle.round) {
+    resolvedState = {
+      ...resolvedState,
+      battleFocus: resetBattleFocusForNewRound(resolvedState.battleFocus, nextRound),
+    };
+  }
   return resolvedState;
 }
 
@@ -399,6 +446,14 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
     phase: 'command',
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    battleFocus:
+      battle.factionId === 'aeldari'
+        ? clearBattleFocusPhaseLocks(battle.battleFocus)
+        : battle.battleFocus,
+    powerFromPain:
+      battle.factionId === 'drukhari'
+        ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
+        : battle.powerFromPain,
     logs: [
       {
         id: `log-switch-myturn-${Date.now()}`,
@@ -439,6 +494,12 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
       cabalRituals: resetCabalRitualsForNewTurn(nextState.cabalRituals, nextRound),
     };
   }
+  if (nextState.factionId === 'aeldari' && nextRound > battle.round) {
+    nextState = {
+      ...nextState,
+      battleFocus: resetBattleFocusForNewRound(nextState.battleFocus, nextRound),
+    };
+  }
   return nextState;
 }
 
@@ -468,6 +529,14 @@ export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleSta
     phase: 'command',
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    battleFocus:
+      battle.factionId === 'aeldari'
+        ? clearBattleFocusPhaseLocks(battle.battleFocus)
+        : battle.battleFocus,
+    powerFromPain:
+      battle.factionId === 'drukhari'
+        ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
+        : battle.powerFromPain,
     logs: [
       {
         id: `log-switch-oppturn-${Date.now()}`,
@@ -488,6 +557,12 @@ export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleSta
     nextState = {
       ...nextState,
       blessingsOfKhorne: resetBlessingsForNewRound(nextState.blessingsOfKhorne, nextRound),
+    };
+  }
+  if (nextState.factionId === 'aeldari' && nextRound > battle.round) {
+    nextState = {
+      ...nextState,
+      battleFocus: resetBattleFocusForNewRound(nextState.battleFocus, nextRound),
     };
   }
   return nextState;
@@ -672,6 +747,22 @@ export function createPlayerSlotFromRoster(
       roster.factionId === 'world-eaters' ? createInitialBlessingsOfKhorneState(1) : undefined,
     cabalRituals:
       roster.factionId === 'thousand-sons' ? createInitialCabalRitualsState(1) : undefined,
+    battleFocus:
+      roster.factionId === 'aeldari'
+        ? createInitialBattleFocusState(
+            roster.battleSize,
+            roster.selectedDetachmentIds,
+            roster.units.some((u) => u.enhancementId === 'ae-enh-wh-strategist'),
+            1
+          )
+        : undefined,
+    powerFromPain:
+      roster.factionId === 'drukhari'
+        ? createInitialPowerFromPainState(
+            roster.selectedDetachmentIds,
+            roster.units.map((u) => u.unitId)
+          )
+        : undefined,
   };
 }
 
@@ -759,6 +850,8 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     miracleDice: slotA.miracleDice,
     blessingsOfKhorne: slotA.blessingsOfKhorne,
     cabalRituals: slotA.cabalRituals,
+    battleFocus: slotA.battleFocus,
+    powerFromPain: slotA.powerFromPain,
     cpLedger: [],
     logs: [
       {
@@ -820,6 +913,8 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     miracleDice: battle.miracleDice,
     blessingsOfKhorne: battle.blessingsOfKhorne,
     cabalRituals: battle.cabalRituals,
+    battleFocus: battle.battleFocus,
+    powerFromPain: battle.powerFromPain,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -896,6 +991,8 @@ export function switchBattleViewingPlayer(
     miracleDice: nextSlot.miracleDice,
     blessingsOfKhorne: nextSlot.blessingsOfKhorne,
     cabalRituals: nextSlot.cabalRituals,
+    battleFocus: nextSlot.battleFocus,
+    powerFromPain: nextSlot.powerFromPain,
   };
 }
 
@@ -977,6 +1074,8 @@ export function attachOpponentRosterToBattle(
     slotA.miracleDice = battle.miracleDice;
     slotA.blessingsOfKhorne = battle.blessingsOfKhorne;
     slotA.cabalRituals = battle.cabalRituals;
+    slotA.battleFocus = battle.battleFocus;
+    slotA.powerFromPain = battle.powerFromPain;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -1056,6 +1155,8 @@ export function applyMatchSyncSnapshot(
     miracleDice: mySlot.miracleDice,
     blessingsOfKhorne: mySlot.blessingsOfKhorne,
     cabalRituals: mySlot.cabalRituals,
+    battleFocus: mySlot.battleFocus,
+    powerFromPain: mySlot.powerFromPain,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

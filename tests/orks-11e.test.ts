@@ -84,7 +84,7 @@ test('Part B #1: Orks catalog entry is ready (8/29) with all 15 11e detachments 
   assert.equal(entry.status, 'ready');
   assert.equal(entry.accentColor, '#22C55E');
   assert.equal(isFactionReady('orks'), true);
-  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 18);
+  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 20);
 
   assert.equal(orksConfig.detachments.length, 15);
   assert.equal(orksConfig.units.length, 55);
