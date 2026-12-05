@@ -431,8 +431,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '基因竊取者教派',
     nameEn: 'Genestealer Cults',
-    accentColor: '#9333EA',
-    status: 'coming_soon',
+    accentColor: '#EA580C',
+    status: 'ready',
     iconElements: [
       { tag: 'circle', attrs: { cx: 12, cy: 12, r: 7.5 } },
       { tag: 'path', attrs: { d: 'M8 14c1-4 4-6 8-5-1.5 2-2 4-1 6-2.5 1-5 .5-7-1z' } },
@@ -443,8 +443,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '沃坦聯盟',
     nameEn: 'Leagues of Votann',
-    accentColor: '#14B8A6',
-    status: 'coming_soon',
+    accentColor: '#D97706',
+    status: 'ready',
     iconElements: [
       { tag: 'polygon', attrs: { points: '12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5' } },
       { tag: 'path', attrs: { d: 'M8.5 9l3.5 6.5L15.5 9' } },

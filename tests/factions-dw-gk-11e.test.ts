@@ -42,7 +42,7 @@ const dwById = new Map(dwConfig.units.map((u) => [u.id, u]));
 const gkById = new Map(gkConfig.units.map((u) => [u.id, u]));
 
 test('Deathwatch 11E #1: extends space-marines cleanly (76 units, 16 detachments, excludes other Chapters + Scout/Terminator, 0-error 1k & 2k starters)', () => {
-  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 20);
+  assert.equal(FACTION_CATALOG.filter((e) => e.status === 'ready').length, 22);
   assert.equal(isFactionReady('deathwatch'), true);
   assert.equal(isSpaceMarinesFamily('deathwatch'), true);
 

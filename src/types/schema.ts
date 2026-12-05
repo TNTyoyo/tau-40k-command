@@ -625,6 +625,38 @@ export interface PowerFromPainState {
   totalSpent: number;
 }
 
+export interface CultAmbushState {
+  /** Initial Resurgence Points pool by battle size (Incursion: 6, Strike Force: 10, Onslaught: 14; +2 with Deeds that Speak to the Masses) */
+  initialPoints: number;
+  /** Remaining Resurgence Points available to recycle destroyed Cult Ambush units */
+  remainingPoints: number;
+  /** Active Cult Ambush 32mm markers currently on the battlefield (>9" from enemies on placement, removed if enemy ends within 8"; R1 ingress allowed in 11E!) */
+  activeMarkers: number;
+  /** Units currently waiting in Cult Ambush reserves */
+  unitsInAmbush: number;
+  /** Total Resurgence Points spent across the battle */
+  totalSpent: number;
+}
+
+export type VotannStanceId = 'hostile-acquisition' | 'fortify-takeover';
+
+export interface PrioritisedEfficiencyState {
+  /** Current Yield Points (YP) pool */
+  yieldPoints: number;
+  /**
+   * Currently active army-wide Prioritised Efficiency stance:
+   * - Battle starts in Hostile Acquisition (0–6 YP)
+   * - Automatically updates at end of your Command phase (>=7 YP -> Fortify Takeover, <7 YP -> Hostile Acquisition)
+   * - Can also reflect manual toggle (e.g. Mercenary Oathband spending 3 YP to flip stance, or Persecution Prospect Adaptable Avarice)
+   */
+  activeStance: VotannStanceId;
+  /** Cumulative Yield Points gained/spent */
+  totalGained: number;
+  totalSpent: number;
+  /** Battle round when Command-phase YP settlement was last triggered */
+  lastSettledRound?: number;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -655,6 +687,8 @@ export interface BattlePlayerSlot {
   cabalRituals?: CabalRitualsState;
   battleFocus?: BattleFocusState;
   powerFromPain?: PowerFromPainState;
+  cultAmbush?: CultAmbushState;
+  prioritisedEfficiency?: PrioritisedEfficiencyState;
 }
 
 export interface BattleMissionSetup {
@@ -721,6 +755,8 @@ export interface ActiveBattleState {
   cabalRituals?: CabalRitualsState;
   battleFocus?: BattleFocusState;
   powerFromPain?: PowerFromPainState;
+  cultAmbush?: CultAmbushState;
+  prioritisedEfficiency?: PrioritisedEfficiencyState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

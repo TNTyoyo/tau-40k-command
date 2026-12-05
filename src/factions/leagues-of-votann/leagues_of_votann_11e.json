@@ -1,0 +1,3786 @@
+{
+  "factionId": "leagues-of-votann",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 11th Edition Leagues of Votann Faction Pack & Official GW MFM v1.6",
+  "updatedAt": "2026-12-05",
+  "nameEn": "Leagues of Votann",
+  "nameZh": "沃坦聯盟",
+  "isMockSample": false,
+  "dataVersion": "11E-MFM-v1.6",
+  "lastSyncedAt": "2026-12-05",
+  "armyRuleNameEn": "Prioritised Efficiency",
+  "armyRuleNameZh": "效率優先 (Prioritised Efficiency · YP 與雙姿態)",
+  "armyRuleTextEn": "11th Edition completely replaces Judgement Tokens with Yield Points (YP) and two army-wide stances checked at the end of your Command phase: 0–6 YP = Hostile Acquisition (+1 Hit vs enemies on objectives; re-roll Advance & Charge); 7+ YP = Fortify Takeover (+1 Hit while within controlled objectives; non-VEHICLE units suffer -1 to be Wounded when S > T). Gain YP at end of EACH player's Command phase (+1 DZ obj; R2+: +1 1+ non-DZ obj, +1 2+ non-DZ obj, +1 more objs than opponent).",
+  "armyRuleTextZh": "11 版全面取消舊版審判標記，改為「效率優先（產出點數 YP ＋ 雙姿態）」！雙方指揮階段末皆結算產出點數（控本陣據點 +1；第 2 回合起：控 1+ 場外點 +1、2+ 場外點 +1、控點多於對手 +1），並於我方指揮階段末依 YP 切換全軍姿態：0–6 YP「敵意收購」（打據點上敵軍命中 +1、重擲突進與衝鋒）↔ 7+ YP「鞏固接管」（我方控點內命中 +1、非載具被 S>T 打致傷 -1）！",
+  "armyRules": [
+    {
+      "id": "lov-prioritised-efficiency",
+      "nameEn": "Prioritised Efficiency",
+      "nameZh": "效率優先 (Prioritised Efficiency · YP 與雙姿態)",
+      "textEn": "Start battle in Hostile Acquisition (0–6 YP: +1 Hit vs enemies on objectives, re-roll Advance & Charge). At the end of your Command phase, if you have 7+ YP, switch to Fortify Takeover (+1 Hit while on controlled objectives, non-VEHICLE -1 to be Wounded when S > T). Replaces 10E Judgement Tokens.",
+      "textZh": "11 版全面取代審判標記！透過控點與技能累積產出點數 (YP)，於我方指揮階段末依 0–6 YP（敵意收購）或 7+ YP（鞏固接管）自動切換全軍核心戰術姿態！"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "lov-hearthband",
+      "nameEn": "Hearthband",
+      "nameZh": "爐衛戰團（3 DP・[HEARTHBAND 互斥]・打最近目標重擲致傷 1＋爐衛／卡爾 AP +1！）",
+      "dpCost": 3,
+      "exclusiveTag": "HEARTHBAND",
+      "unlockedDispositions": [
+        "reconnaissance",
+        "priority-assets"
+      ],
+      "ruleName": "Methodical Annihilation",
+      "ruleNameZh": "精密殲滅 (Methodical Annihilation)",
+      "ruleText": "Each time a LEAGUES OF VOTANN model makes an attack targeting the closest eligible target or an enemy in Engagement Range: re-roll Wound rolls of 1, and if KÂHL, EINHYR HEARTHGUARD or ÛTHAR THE DESTINED, improve AP by 1.",
+      "ruleTextZh": "全軍攻擊最近合法目標或接戰中敵軍時重擲致傷 1；若為卡爾 (KÂHL)、埃因赫爐衛 (EINHYR HEARTHGUARD) 或天命烏薩爾 (ÛTHAR)，該次攻擊 AP 額外 +1！",
+      "enhancements": [
+        {
+          "id": "lov-enh-hb-bastion",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Bastion Shield",
+          "nameZh": "堡壘護盾",
+          "points": 25,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Ranged attacks from within 12\" worsen AP by 1 (spend 1YP to extend to 18\" for the phase).",
+          "textZh": "12\" 內敵方遠程攻擊 AP 惡化 1（花費 1 YP 本階段擴展至 18\" 內）！"
+        },
+        {
+          "id": "lov-enh-hb-highkahl",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "High Kâhl",
+          "nameZh": "至高卡爾",
+          "points": 30,
+          "restrictionEn": "KÂHL model only.",
+          "restrictionZh": "僅限卡爾角色。",
+          "textEn": "Melee-destroyed models in bearer's unit fight on death on 4+.",
+          "textZh": "裝備者小隊模型於近戰陣亡時擲 4+ 立即死前反擊！"
+        },
+        {
+          "id": "lov-enh-hb-ironskein",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Ironskein",
+          "nameZh": "鐵膚塗層",
+          "points": 10,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Add 2 to the bearer's Wounds characteristic.",
+          "textZh": "裝備者血量 (W) +2！"
+        },
+        {
+          "id": "lov-enh-hb-quake",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Quake Multigenerator",
+          "nameZh": "震盪多相產生器",
+          "points": 15,
+          "restrictionEn": "KÂHL model only.",
+          "restrictionZh": "僅限卡爾角色。",
+          "textEn": "After shooting, 1 non-TITANIC hit enemy is suppressed (-1 to Hit until your next turn).",
+          "textZh": "射擊命中後指定 1 支非泰坦敵軍進入壓制（命中 -1 至我方下回合）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-hb-brekke",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Brëkkeknots",
+          "nameZh": "壁壘結界（爐衛／卡爾 4++！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase when targeted.",
+          "whenZh": "對手射擊或近戰指定目標時。",
+          "targetEn": "One KÂHL, ÛTHAR or EINHYR HEARTHGUARD unit.",
+          "targetZh": "1 支卡爾／烏薩爾／埃因赫爐衛單位。",
+          "effectEn": "Models in your unit gain a 4+ invulnerable save until end of phase.",
+          "effectZh": "本階段全隊獲得 4+ 無敵豁免！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-hb-sure",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Sure of Purpose",
+          "nameZh": "堅定意志（6\" 聚攏鞏固）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦聯盟單位。",
+          "effectEn": "Pile-in and Consolidation moves up to 6\" instead of 3\".",
+          "effectZh": "本階段聚攏與鞏固距離提升至 6\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-hb-craft",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Superior Craftsmanship",
+          "nameZh": "卓絕工藝（打巨獸／載具 +1 傷害！）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦聯盟單位。",
+          "effectEn": "Add 1 to Damage of melee attacks targeting MONSTER or VEHICLE.",
+          "effectZh": "本階段近戰攻擊 [巨獸] 或 [載具] 傷害 +1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-hb-unyielding",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Unyielding Aggression",
+          "nameZh": "不屈進逼（撤退仍射擊衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase after Falling Back.",
+          "whenZh": "我方移動階段撤退後。",
+          "targetEn": "That LEAGUES OF VOTANN INFANTRY unit.",
+          "targetZh": "該沃坦步兵單位。",
+          "effectEn": "Eligible to shoot and declare a charge this turn.",
+          "effectZh": "本回合撤退後依然可以射擊與宣告衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-hb-mat",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Materialisation Matrices",
+          "nameZh": "物質化矩陣（6\" 貼臉深打！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Reinforcements step of your Movement phase.",
+          "whenZh": "我方移動階段增援步驟。",
+          "targetEn": "One Deep Strike unit in Reserves.",
+          "targetZh": "1 支具深度打擊的預備隊單位。",
+          "effectEn": "Set up >6\" horizontally from all enemy units (cannot charge this turn).",
+          "effectZh": "改為距敵 >6\" 貼臉空降進場（本回合不可宣告衝鋒）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-hb-fury",
+          "detachmentId": "lov-hearthband",
+          "nameEn": "Fury of the Hearth",
+          "nameZh": "爐火之怒（爐衛射擊 +1S・花 1YP 加連擊 1！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One EINHYR HEARTHGUARD unit.",
+          "targetZh": "1 支埃因赫爐衛小隊。",
+          "effectEn": "Ranged weapons gain +1 S; spend 1YP to also gain [SUSTAINED HITS 1].",
+          "effectZh": "本階段遠程武器 S +1；可花 1 YP 同時再獲得 [連擊 1 (SUSTAINED HITS 1)]！",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "lov-needgaard-oathband",
+      "nameEn": "Needgaârd Oathband",
+      "nameZh": "需求守衛誓約團（2 DP・殲滅敵軍立刻 +1 YP・最穩新手萬金油！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleName": "Martial Leverage",
+      "ruleNameZh": "武力槓桿 (Martial Leverage)",
+      "ruleText": "Each time an enemy unit is destroyed, you gain 1YP.",
+      "ruleTextZh": "每當一支敵方單位被殲滅時，立即獲得 +1 產出點數 (YP)（光速堆上 7+ YP 切換鞏固接管姿態或狂甩 YP 計謀）！",
+      "enhancements": [
+        {
+          "id": "lov-enh-no-speculator",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Oathbound Speculator",
+          "nameZh": "誓約投機家（重擲致傷 1・花 3YP +1 致傷！）",
+          "points": 30,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Re-roll Wound 1s; when shooting or fighting, spend 3YP to add 1 to Wound rolls for the phase.",
+          "textZh": "全隊重擲致傷 1；射擊或近戰時可花 3 YP 讓本階段全隊致傷 +1！"
+        },
+        {
+          "id": "lov-enh-no-crest",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Ancestral Crest",
+          "nameZh": "先祖徽章（花 1YP 0CP 重擲）",
+          "points": 15,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Once/turn spend 1YP to reduce Command Re-roll cost by 1CP.",
+          "textZh": "每回合 1 次，花 1 YP 免費 0 CP 使用「指揮重擲」！"
+        },
+        {
+          "id": "lov-enh-no-reckoning",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Dead Reckoning",
+          "nameZh": "精確推算（未花 YP 回合末 +1 YP）",
+          "points": 10,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "End of turn, if on battlefield and you spent 0 YP this turn, gain 1YP.",
+          "textZh": "回合末若本回合未花費任何 YP，立即額外獲得 +1 YP！"
+        },
+        {
+          "id": "lov-enh-no-ambassador",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Iron Ambassador",
+          "nameZh": "鐵血使節（花最多 3YP 加傷害）",
+          "points": 5,
+          "restrictionEn": "Model with Autoch-pattern combi-bolter only.",
+          "restrictionZh": "僅限攜帶奧托克複合爆彈槍的角色。",
+          "textEn": "Once/battle when shooting, spend up to 3YP to add that much Damage to bearer's ranged weapons.",
+          "textZh": "每場 1 次射擊時花最多 3 YP，裝備者遠程傷害直接加等量點數！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-no-void",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Void Hardened",
+          "nameZh": "虛空硬化（鞏固姿態減 1 AP）",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase when in Fortify Takeover.",
+          "whenZh": "處於鞏固接管姿態並被攻擊時。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦聯盟單位。",
+          "effectEn": "Worsen AP of incoming attacks by 1.",
+          "effectZh": "敵方該次攻擊 AP 惡化 1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-no-honour",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Honour of the Hold",
+          "nameZh": "要塞榮譽（近戰 +1 AP・花 3YP +2 AP！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦聯盟單位。",
+          "effectEn": "Improve melee AP by 1 (spend 3YP to improve AP by 2 instead!).",
+          "effectZh": "近戰 AP +1（可花 3 YP 升級為 AP +2！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-no-retreat",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Ordered Retreat",
+          "nameZh": "有序撤退（撤退仍射擊衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase after Falling Back.",
+          "whenZh": "我方移動階段撤退後。",
+          "targetEn": "That LEAGUES OF VOTANN unit.",
+          "targetZh": "該沃坦聯盟單位。",
+          "effectEn": "Eligible to shoot and declare a charge this turn.",
+          "effectZh": "撤退後依然可以射擊與衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-no-sentence",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Ancestral Sentence",
+          "nameZh": "先祖審判（連擊 1・花 3YP 連擊 2！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦聯盟單位。",
+          "effectEn": "Ranged weapons gain [SUSTAINED HITS 1] (spend 3YP for [SUSTAINED HITS 2]!).",
+          "effectZh": "遠程武器獲得 [連擊 1]（花 3 YP 直接升級為 [連擊 2]！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-no-huntr",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "HunTR's Mark",
+          "nameZh": "獵手印記（重擲命中 1 與致傷 1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦聯盟單位。",
+          "effectEn": "Re-roll Hit rolls of 1 and Wound rolls of 1 until end of phase.",
+          "effectZh": "本階段射擊重擲命中 1 與致傷 1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-no-reprisal",
+          "detachmentId": "lov-needgaard-oathband",
+          "nameEn": "Reactive Reprisal",
+          "nameZh": "反應反擊（鞏固姿態挨打回射！）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase after enemy shoots (Fortify Takeover).",
+          "whenZh": "鞏固姿態下被敵軍射擊後。",
+          "targetEn": "One targeted LEAGUES OF VOTANN unit.",
+          "targetZh": "被射擊的沃坦單位。",
+          "effectEn": "Shoot back immediately at that attacking enemy unit.",
+          "effectZh": "立即對該敵軍單位執行全火力反擊射擊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "lov-brandfast-oathband",
+      "nameEn": "Brandfast Oathband",
+      "nameZh": "堅盾誓約團（2 DP・運輸車 6\" 內步兵射擊全獲連擊 1！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Mobile Sensor Relays",
+      "ruleNameZh": "機動感測中繼 (Mobile Sensor Relays)",
+      "ruleText": "TRANSPORT units gain Firebase Control (Aura): friendly INFANTRY wholly within 6\" of a friendly TRANSPORT gain [SUSTAINED HITS 1] on ranged weapons.",
+      "ruleTextZh": "所有運輸載具自帶 6\"「火力基地控制光環」：完全位於任一友軍運輸載具 6\" 內的沃坦步兵，遠程武器全面獲得 [連擊 1 (SUSTAINED HITS 1)]！",
+      "enhancements": [
+        {
+          "id": "lov-enh-bo-trivarg",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Trivärg Cyber Implant",
+          "nameZh": "三維賽博植入（下車或花 2YP 連擊 2！）",
+          "points": 40,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "When shooting, if disembarked this turn or spend 2YP, ranged weapons gain [SUSTAINED HITS 2].",
+          "textZh": "射擊時若本回合下車或花費 2 YP，全隊遠程武器獲得 [連擊 2]！"
+        },
+        {
+          "id": "lov-enh-bo-precursive",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Precursive Judgement",
+          "nameZh": "先發裁決（車旁 0CP 5+ 警戒）",
+          "points": 15,
+          "restrictionEn": "KÂHL model only.",
+          "restrictionZh": "僅限卡爾角色。",
+          "textEn": "Wholly within 6\" of a TRANSPORT: 0CP Fire Overwatch hitting on 5+.",
+          "textZh": "在運輸載具 6\" 內可免費 0 CP 開火力警戒並 5+ 命中！"
+        },
+        {
+          "id": "lov-enh-bo-alchemy",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Tactical Alchemy",
+          "nameZh": "戰術煉金（花 1YP 4+ 換 1CP）",
+          "points": 10,
+          "restrictionEn": "KÂHL model only.",
+          "restrictionZh": "僅限卡爾角色。",
+          "textEn": "Command phase on non-DZ controlled obj: spend 1YP, on 4+ gain 1CP.",
+          "textZh": "指揮階段控場外據點可花 1 YP 擲 4+ 換取 +1 CP！"
+        },
+        {
+          "id": "lov-enh-bo-sig",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Signature Restoration",
+          "nameZh": "招牌修復（多修 +1W）",
+          "points": 5,
+          "restrictionEn": "IRON-MASTER model only.",
+          "restrictionZh": "僅限布羅克希爾鐵匠大師。",
+          "textEn": "Repaired models regain 1 additional lost wound.",
+          "textZh": "修復載具／外骨骼時額外多回復 +1 點血量。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-bo-secure",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Secure Positions",
+          "nameZh": "穩固陣地（階段末 6\" 下車）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "your",
+          "whenEn": "End of any of your phases.",
+          "whenZh": "我方任一階段結束時。",
+          "targetEn": "One LEAGUES OF VOTANN TRANSPORT.",
+          "targetZh": "1 輛沃坦運輸載具。",
+          "effectEn": "Embarked unit disembarks wholly within 6\" (cannot charge this turn).",
+          "effectZh": "車內友軍可於階段末直接於 6\" 內下車展開（不可衝鋒）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-bo-bastion",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Bastion Running",
+          "nameZh": "堡壘穿行（赫卡通穿牆！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One HEKATON LAND FORTRESS.",
+          "targetZh": "1 輛赫卡通陸上堡壘。",
+          "effectEn": "Can move horizontally through terrain features this phase.",
+          "effectZh": "赫卡通本階段常規／突進移動可直接水平穿透地形！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-bo-illum",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Illuminated Priority",
+          "nameZh": "照明優先（載具標記步兵重擲 1）",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase after a VEHICLE shoots.",
+          "whenZh": "我方載具射擊後。",
+          "targetEn": "That LEAGUES OF VOTANN VEHICLE.",
+          "targetZh": "該沃坦載具。",
+          "effectEn": "INFANTRY re-roll Hit 1s vs 1 hit enemy until end of phase.",
+          "effectZh": "全軍步兵打該被命中敵軍重擲命中 1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-bo-inexor",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Inexorable Efficiency",
+          "nameZh": "不懈效率（撤退仍射擊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦單位。",
+          "effectEn": "Eligible to shoot after Falling Back.",
+          "effectZh": "撤退後本階段仍可射擊！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-bo-opport",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Opportunistic Escalation",
+          "nameZh": "伺機升級（敵意姿態載具挨打走 D6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase after non-Hekaton VEHICLE is hit (Hostile Acquisition).",
+          "whenZh": "敵意姿態下非赫卡通載具挨打後。",
+          "targetEn": "That VEHICLE unit.",
+          "targetZh": "該沃坦載具。",
+          "effectEn": "Make a Normal move of up to D6\".",
+          "effectZh": "立即常規移動最多 D6\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-bo-flare",
+          "detachmentId": "lov-brandfast-oathband",
+          "nameEn": "Vengeance Flare",
+          "nameZh": "復仇信號彈（車旁步兵挨打載具回射！）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase after INFANTRY is hit.",
+          "whenZh": "步兵被射擊後。",
+          "targetEn": "That INFANTRY unit (and Kapricus/Sagitaur within 6\", or Hekaton if spending 2YP).",
+          "targetZh": "被射步兵與 6\" 內運輸載具。",
+          "effectEn": "Selected vehicle shoots back at attacker (spend 2YP to use Hekaton).",
+          "effectZh": "6\" 內卡普里庫斯／射手座（花 2 YP 可改用赫卡通！）立即向攻擊敵軍反擊射擊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "lov-delve-assault-shift",
+      "nameEn": "Dêlve Assault Shift",
+      "nameZh": "深掘突擊班組（2 DP・克蘇尼亞狂戰士變戰線＋全隊獲得深度打擊！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleName": "Fury From The Dêlve",
+      "ruleNameZh": "深井之怒 (Fury From The Dêlve)",
+      "ruleText": "CTHONIAN BESERKS units gain BATTLELINE and Deep Strike.",
+      "ruleTextZh": "所有克蘇尼亞狂戰士 (CTHONIAN BESERKS) 升級為 [戰線 (BATTLELINE)]（可編 6 隊）並全面獲得 [深度打擊 (Deep Strike)]！",
+      "enhancements": [
+        {
+          "id": "lov-enh-da-nav",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Dêlvewerke Navigator",
+          "nameZh": "深掘導航儀（花 YP 復活狂戰士！）",
+          "points": 25,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Reinforcements step: return 1 destroyed CTHONIAN BESERKS model, plus 1 more per 2YP spent.",
+          "textZh": "增援步驟免費復活 1 名狂戰士，每多花 2 YP 再多復活 1 名！"
+        },
+        {
+          "id": "lov-enh-da-quake",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Quake Supervisor",
+          "nameZh": "震盪監工（火砲孤狼＋命中 +1）",
+          "points": 20,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Within 3\" of ARTILLERY: gains Lone Operative and grants those ARTILLERY +1 to Hit vs visible enemies.",
+          "textZh": "在火砲 3\" 內獲孤狼，並讓火砲射擊可見敵軍命中 +1！"
+        },
+        {
+          "id": "lov-enh-da-pile",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Piledriver",
+          "nameZh": "打樁機（花 2YP 近戰 +2D）",
+          "points": 15,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "When fighting, spend up to 2YP to add X to bearer's melee Damage.",
+          "textZh": "近戰時可花最多 2 YP，裝備者近戰武器傷害加等量點數！"
+        },
+        {
+          "id": "lov-enh-da-jammer",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Multiwave System Jammer",
+          "nameZh": "多波干擾器（克蘇尼亞首回合深打！）",
+          "points": 10,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Once/battle treat battle round as +1 higher for 1 Reserves CTHONIAN unit.",
+          "textZh": "每場 1 次讓 1 支預備隊克蘇尼亞單位戰輪視同 +1（第 1 回合即可深打空降！）"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-da-stimm",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Cyberstimm Infusion",
+          "nameZh": "賽博興奮劑（重擲致傷 1・花 2YP 全重擲！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One CTHONIAN BESERKS unit.",
+          "targetZh": "1 支克蘇尼亞狂戰士。",
+          "effectEn": "Re-roll Wound 1s (spend 2YP for full Wound re-rolls!).",
+          "effectZh": "近戰重擲致傷 1（花 2 YP 全重擲致傷！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-da-unstop",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Unstoppable Force",
+          "nameZh": "勢不可擋（6\" 聚攏鞏固）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦單位。",
+          "effectEn": "Pile-in and Consolidation up to 6\".",
+          "effectZh": "聚攏與鞏固距離增至 6\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-da-aug",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Augmented Assault",
+          "nameZh": "強化突擊（狂戰士突進衝鋒＋花 YP 加移動）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One CTHONIAN BESERKS unit.",
+          "targetZh": "1 支克蘇尼亞狂戰士。",
+          "effectEn": "Eligible to charge after Advancing; spend up to 2YP for +X\" Move.",
+          "effectZh": "本回合突進後仍可衝鋒，且可花最多 2 YP 額外 +2\" 移動力！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-da-tect",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Tectonic Fracture",
+          "nameZh": "構造斷裂（震撼砲減速 -2\"M/-2 衝）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase after Earthshakers shoot.",
+          "whenZh": "震撼砲隊射擊後。",
+          "targetEn": "That CTHONIAN EARTHSHAKERS unit.",
+          "targetZh": "該克蘇尼亞震撼砲隊。",
+          "effectEn": "1 hit enemy suffers -2\" Move (spend 2YP for -2 Charge too!).",
+          "effectZh": "被命中敵軍 -2\" 移動（花 2 YP 再加衝鋒 -2！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-da-weave",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Weavewërke Buttress",
+          "nameZh": "織網壁壘（敵意姿態被射 -1 致傷）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase (Hostile Acquisition).",
+          "whenZh": "敵意姿態下被射擊時。",
+          "targetEn": "One LEAGUES OF VOTANN INFANTRY unit.",
+          "targetZh": "1 支沃坦步兵單位。",
+          "effectEn": "Subtract 1 from Wound rolls targeting your unit.",
+          "effectZh": "敵方本階段射擊該單位致傷 -1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-da-hidden",
+          "detachmentId": "lov-delve-assault-shift",
+          "nameEn": "Hidden Accessways",
+          "nameZh": "隱蔽通道（敵末收回預備隊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One unengaged Beserks, Warriors or Yaegirs unit.",
+          "targetZh": "1 支未接戰的狂戰士／戰士／耶格爾。",
+          "effectEn": "Remove from battlefield into Strategic Reserves.",
+          "effectZh": "直接收回戰略預備隊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "lov-hearthfyre-arsenal",
+      "nameEn": "Hearthfyre Arsenal",
+      "nameZh": "爐火軍械庫（2 DP・鐵匠／記憶智者控場外點產 YP＋花 1YP 重擲命中 1！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleName": "Optimal Application",
+      "ruleNameZh": "最優配置 (Optimal Application)",
+      "ruleText": "End of your Command phase: +1YP per non-DZ controlled obj with IRON-MASTER/MEMNYR STRATEGIST (max +2YP/turn). Shooting phase: BRÔKHYR, IRONKIN STEELJACKS or ARKANYST EVALUATOR may spend 1YP to re-roll Hit 1s.",
+      "ruleTextZh": "指揮階段末，鐵匠大師或記憶智者每控制 1 個場外據點額外 +1 YP（每回合最多 +2）；射擊階段布羅克希爾、鐵親鋼傑克與奧秘評估師可花 1 YP 重擲命中 1！",
+      "enhancements": [
+        {
+          "id": "lov-enh-ha-farstrydr",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Fârstrydr Node",
+          "nameZh": "遠行節點（深打賦予！）",
+          "points": 20,
+          "restrictionEn": "IRON-MASTER or MEMNYR STRATEGIST only.",
+          "restrictionZh": "僅限鐵匠大師或記憶智者。",
+          "textEn": "Models in the bearer's unit gain Deep Strike.",
+          "textZh": "裝備者小隊（如 6 雷霆親／6 鋼傑克）獲得 [深度打擊 (Deep Strike)]！"
+        },
+        {
+          "id": "lov-enh-ha-tenacity",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Calculated Tenacity",
+          "nameZh": "精密韌性（OC +1）",
+          "points": 15,
+          "restrictionEn": "IRON-MASTER or MEMNYR STRATEGIST only.",
+          "restrictionZh": "僅限鐵匠大師或記憶智者。",
+          "textEn": "While leading, models in bearer's unit gain +1 OC.",
+          "textZh": "帶隊時全隊 OC +1！"
+        },
+        {
+          "id": "lov-enh-ha-mantle",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Mantle of Elders",
+          "nameZh": "長老披風（花 YP 2+ 返還！）",
+          "points": 10,
+          "restrictionEn": "MEMNYR STRATEGIST only.",
+          "restrictionZh": "僅限記憶智者。",
+          "textEn": "When spending YP on Optimal Application, roll 2+ to regain 1YP.",
+          "textZh": "發動最優配置花費 YP 時擲 2+ 立即返還 1 YP！"
+        },
+        {
+          "id": "lov-enh-ha-vault",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Graviton Vault",
+          "nameZh": "重力寶庫（壓制巨獸載具）",
+          "points": 5,
+          "restrictionEn": "IRON-MASTER only.",
+          "restrictionZh": "僅限鐵匠大師。",
+          "textEn": "Hit enemy MONSTER/VEHICLE is suppressed (-1 Hit until your next turn).",
+          "textZh": "命中敵巨獸／載具即壓制其命中 -1 至我方下回合！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-ha-unwav",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Unwavering Accuracy",
+          "nameZh": "毫不動搖（雷霆親無視一切減益！）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One BRÔKHYR THUNDERKYN unit.",
+          "targetZh": "1 支布羅克希爾雷霆親。",
+          "effectEn": "Ignore all modifiers to BS, Hit, Wound, and AP.",
+          "effectZh": "本階段雷霆親無視所有 BS／命中／致傷／AP 修正！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-ha-first",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "First Concern",
+          "nameZh": "首要考量（靜止射後移！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase after unit shoots.",
+          "whenZh": "射擊完畢後。",
+          "targetEn": "One BRÔKHYR, STEELJACKS or EVALUATOR unit.",
+          "targetZh": "1 支布羅克希爾／鋼傑克／評估師。",
+          "effectEn": "If Remained Stationary this turn, make a Normal move.",
+          "effectZh": "若本回合保持靜止，射擊後立即進行 1 次常規移動！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-ha-delay",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Delayed-Fire Rounds",
+          "nameZh": "延遲引爆彈（敵移動吃致命傷）",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase after unit shoots.",
+          "whenZh": "射擊完畢後。",
+          "targetEn": "One BRÔKHYR, STEELJACKS or EVALUATOR unit.",
+          "targetZh": "1 支布羅克希爾／鋼傑克／評估師。",
+          "effectEn": "Hit non-Monster/Vehicle enemy takes 1 MW per roll of 1 per model when moving (max 6 MW).",
+          "effectZh": "被命中非巨獸／載具敵軍下次移動時每模擲 1 吃 1 致命傷（最高 6）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-ha-wall",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Wall of Steel",
+          "nameZh": "鋼鐵之牆（鋼傑克衝鋒撞傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase after STEELJACKS ends charge.",
+          "whenZh": "鋼傑克完成衝鋒後。",
+          "targetEn": "That IRONKIN STEELJACKS unit.",
+          "targetZh": "該鐵親鋼傑克單位。",
+          "effectEn": "Roll D6/model (+2D6 if spend 2YP): 4+ = 1 MW (max 6) vs non-Monster/Vehicle.",
+          "effectZh": "每模擲 1D6（花 2 YP 多 2 顆），4+ 造成 1 致命傷（最高 6）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-ha-purge",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Preventative Purge",
+          "nameZh": "預防性淨化（敵撤退即射擊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase after enemy Falls Back.",
+          "whenZh": "敵軍結束撤退移動後。",
+          "targetEn": "One THUNDERKYN or STEELJACKS unit.",
+          "targetZh": "1 支雷霆親或鋼傑克。",
+          "effectEn": "Shoot that enemy unit at -1 to Hit.",
+          "effectZh": "立即向該撤退敵軍射擊（命中 -1）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-ha-cog",
+          "detachmentId": "lov-hearthfyre-arsenal",
+          "nameEn": "Cogitated Need",
+          "nameZh": "精密演算（敵移動末朝據點走）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Movement phase.",
+          "whenZh": "對手移動階段結束時。",
+          "targetEn": "One IRONKIN STEELJACKS unit.",
+          "targetZh": "1 支鐵親鋼傑克。",
+          "effectEn": "Make a Normal move ending as close as possible to closest objective.",
+          "effectZh": "立即常規移動並朝最近據點逼近！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "lov-mercenary-oathband",
+      "nameEn": "Mercenary Oathband",
+      "nameZh": "傭兵誓約團（2 DP・指揮階段花 3 YP 自由主動切換雙姿態！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Ruthless Reinvestment",
+      "ruleNameZh": "無情再投資 (Ruthless Reinvestment)",
+      "ruleText": "Start in Hostile Acquisition. At the end of your Command phase, instead of the 7YP threshold, you can spend 3YP to switch between Hostile Acquisition and Fortify Takeover.",
+      "ruleTextZh": "改寫門檻規則！開局處於敵意收購，每輪我方指揮階段結束時，可自主選擇花費 3 YP 立即在「敵意收購 ↔ 鞏固接管」之間自由切換！",
+      "enhancements": [
+        {
+          "id": "lov-enh-mo-asset",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Asset Manipulator",
+          "nameZh": "資產操弄者（花 3YP 敵 OC -1）",
+          "points": 25,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Start of Command phase: spend 3YP, enemies within 3\" suffer -1 OC until end of turn.",
+          "textZh": "指揮階段花 3 YP，3\" 內敵軍本回合 OC -1！"
+        },
+        {
+          "id": "lov-enh-mo-prosp",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Mercenary Prospector",
+          "nameZh": "傭兵勘探者（殺敵 +2 YP）",
+          "points": 20,
+          "restrictionEn": "KÂHL model only.",
+          "restrictionZh": "僅限卡爾角色。",
+          "textEn": "Each time bearer's unit destroys an enemy unit, gain 2YP.",
+          "textZh": "裝備者小隊每殲滅 1 支敵軍單位立即 +2 YP！"
+        },
+        {
+          "id": "lov-enh-mo-broker",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Metaphysical Brokerage",
+          "nameZh": "形上經紀（每回合保底 3 YP！）",
+          "points": 20,
+          "restrictionEn": "MEMNYR STRATEGIST only.",
+          "restrictionZh": "僅限記憶智者。",
+          "textEn": "End of your turn, if you gained <3YP this turn, gain the difference.",
+          "textZh": "我方回合末若本回合獲得少於 3 YP，自動補足至 3 YP！"
+        },
+        {
+          "id": "lov-enh-mo-sb9",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Etacarn SB9 Targeting Implant",
+          "nameZh": "SB9 瞄準植入（重擲 1・花 3YP 連擊 1）",
+          "points": 15,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦聯盟角色。",
+          "textEn": "Re-roll Hit 1s; spend 3YP when shooting/fighting for [SUSTAINED HITS 1].",
+          "textZh": "全隊重擲命中 1；射擊或近戰花 3 YP 全隊獲 [連擊 1]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-mo-aux",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Auxiliary Contract",
+          "nameZh": "輔助合約（全武器獲精準）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One INFANTRY or MOUNTED unit.",
+          "targetZh": "1 支步兵或騎乘單位。",
+          "effectEn": "Weapons gain [PRECISION] until end of phase.",
+          "effectZh": "本階段全武器獲得 [精準 (PRECISION)] 狙殺敵角色！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-mo-opt",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Optimal Expenditure",
+          "nameZh": "最優支出（近戰重擲 1・花 3YP 全重擲致傷）",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One LEAGUES OF VOTANN INFANTRY unit.",
+          "targetZh": "1 支沃坦步兵。",
+          "effectEn": "Re-roll Hit 1s & Wound 1s (spend 3YP for full Wound re-rolls!).",
+          "effectZh": "重擲命中 1 與致傷 1（花 3 YP 升級為全重擲致傷！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-mo-grand",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Grand Artifice",
+          "nameZh": "宏大巧計（撤退仍射擊衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase after Falling Back.",
+          "whenZh": "撤退後。",
+          "targetEn": "That LEAGUES OF VOTANN unit.",
+          "targetZh": "該沃坦單位。",
+          "effectEn": "Eligible to shoot and declare a charge this turn.",
+          "effectZh": "撤退後仍可射擊與宣告衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-mo-priv",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Privateer Arsenal",
+          "nameZh": "私掠軍械（射擊重擲 1・花 3YP 全重擲命中）",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One LEAGUES OF VOTANN INFANTRY unit.",
+          "targetZh": "1 支沃坦步兵。",
+          "effectEn": "Re-roll Hit 1s & Wound 1s (spend 3YP for full Hit re-rolls!).",
+          "effectZh": "重擲命中 1 與致傷 1（花 3 YP 升級為全重擲命中！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-mo-horiz",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "New Horizons",
+          "nameZh": "嶄新地平線（敵末 6\" 跳上車！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One unengaged INFANTRY wholly within 6\" of friendly TRANSPORT.",
+          "targetZh": "載具 6\" 內 1 支未接戰步兵。",
+          "effectEn": "Embark within that TRANSPORT.",
+          "effectZh": "立即免費跳上友軍運輸載具！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-mo-mob",
+          "detachmentId": "lov-mercenary-oathband",
+          "nameEn": "Mobile Exploitation",
+          "nameZh": "機動開發（赫恩親族收預備隊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "1 unengaged HERNKYN unit (spend 2YP for up to 2 units!).",
+          "targetZh": "1 支未接戰赫恩親族（花 2 YP 選 2 支）。",
+          "effectEn": "Remove from battlefield into Strategic Reserves.",
+          "effectZh": "直接收回戰略預備隊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "lov-persecution-prospect",
+      "nameEn": "Persecution Prospect",
+      "nameZh": "追獵勘探隊（2 DP・游擊標記敵軍「受襲／壓制」減速 -2\"M/-2 衝鋒！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleName": "Assailed From Every Angle",
+      "ruleNameZh": "四面受敵 (Assailed From Every Angle)",
+      "ruleText": "Units gain Guerrilla Adepts: focus fire on 1 non-Monster/Vehicle enemy to mark it Assailed; if already Assailed, it becomes Pinned (-2\" Move, -2 Charge).",
+      "ruleTextZh": "游擊專家：集火命中非巨獸／載具敵軍標記為 [受襲 (Assailed)]；若已被受襲再命中則陷入 [牽制 (Pinned)]：移動 -2\"、衝鋒 -2！",
+      "enhancements": [
+        {
+          "id": "lov-enh-pp-eye",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Eye for Weakness",
+          "nameZh": "洞悉弱點（打受襲敵 +1 致傷）",
+          "points": 25,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦角色。",
+          "textEn": "Add 1 to Wound rolls targeting an Assailed unit.",
+          "textZh": "攻擊 [受襲] 目標時致傷 +1！"
+        },
+        {
+          "id": "lov-enh-pp-nomad",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Nomad Strategist",
+          "nameZh": "遊牧戰略家（花 YP 多隊收預備隊）",
+          "points": 20,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦角色。",
+          "textEn": "Once/battle end of opp Fight phase: pick 1 HERNKYN (+1 per 2YP up to 4YP) to Strategic Reserves.",
+          "textZh": "每場 1 次敵末收 1 支赫恩親族（每花 2 YP 多收 1 支）進戰略預備隊！"
+        },
+        {
+          "id": "lov-enh-pp-sab",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Surgical Saboteur",
+          "nameZh": "外科破壞（巨獸載具也能牽制！）",
+          "points": 10,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦角色。",
+          "textEn": "Hit enemy MONSTER/VEHICLE becomes Pinned (-2\" M, -2 Charge).",
+          "textZh": "射擊命中敵巨獸／載具也能使其直接陷入牽制（-2\" M、-2 衝鋒）！"
+        },
+        {
+          "id": "lov-enh-pp-writ",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Writ of Acquisition",
+          "nameZh": "收購令狀（射中受襲敵賺 YP！）",
+          "points": 10,
+          "restrictionEn": "LEAGUES OF VOTANN model only.",
+          "restrictionZh": "僅限沃坦角色。",
+          "textEn": "After shooting, gain 1YP per Assailed enemy hit (max 3YP).",
+          "textZh": "射擊每命中 1 支 [受襲] 敵軍獲得 +1 YP（最高 +3）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-pp-adapt",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Adaptable Avarice",
+          "nameZh": "靈活貪欲（花 YP 瞬間切回敵意姿態！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of any phase if in Fortify Takeover.",
+          "whenZh": "處於鞏固姿態之任一階段開始時。",
+          "targetEn": "One LEAGUES OF VOTANN CHARACTER.",
+          "targetZh": "1 名沃坦角色。",
+          "effectEn": "Spend any YP to drop to <=6YP and immediately switch army to Hostile Acquisition until next turn.",
+          "effectZh": "花費任意 YP 降至 ≤6 YP，本回合立刻切回「敵意收購」姿態！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-pp-mom",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Frontier Momentum",
+          "nameZh": "邊疆動能（赫恩親族自動突進 6\"）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段。",
+          "targetEn": "One HERNKYN unit.",
+          "targetZh": "1 支赫恩親族單位。",
+          "effectEn": "Auto-Advance 6\" without rolling.",
+          "effectZh": "免擲骰直接自動突進 +6\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-pp-flaws",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Exposed Flaws",
+          "nameZh": "暴露破綻（全重擲致傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One HERNKYN unit.",
+          "targetZh": "1 支赫恩親族單位。",
+          "effectEn": "Re-roll Wound rolls vs Assailed target (or spend 2YP vs any target).",
+          "effectZh": "攻擊 [受襲] 敵軍（或花 2 YP 任意目標）全重擲致傷！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-pp-ranger",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Ranger Tactics",
+          "nameZh": "遊俠戰術（全重擲命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One LEAGUES OF VOTANN unit.",
+          "targetZh": "1 支沃坦單位。",
+          "effectEn": "Re-roll Hit rolls if HERNKYN or targeting an Assailed enemy.",
+          "effectZh": "若為赫恩親族或攻擊 [受襲] 目標，本階段全重擲命中！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-pp-reflex",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Claimstaker Reflex",
+          "nameZh": "勘界反射（敵進 8\" 退 D6\"／花 2YP 退 6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase after enemy ends within 8\".",
+          "whenZh": "敵軍停在 8\" 內時。",
+          "targetEn": "One non-Artillery/Vehicle unit.",
+          "targetZh": "1 支非火砲／載具單位。",
+          "effectEn": "Normal move D6\" (spend 2YP for full 6\").",
+          "effectZh": "立即常規後撤 D6\"（花 2 YP 固定退 6\"）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-pp-disp",
+          "detachmentId": "lov-persecution-prospect",
+          "nameEn": "Dispersed Formation",
+          "nameZh": "分散陣型（隱匿＋掩體）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when targeted.",
+          "whenZh": "對手射擊指定我方時。",
+          "targetEn": "One INFANTRY or MOUNTED unit.",
+          "targetZh": "1 支步兵或騎乘單位。",
+          "effectEn": "Gains Stealth and Benefit of Cover until end of phase.",
+          "effectZh": "本階段同時獲得 [隱匿] 與 [掩體加成]！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "lov-armoured-trailblazers",
+      "nameEn": "Armoured Trailblazers",
+      "nameZh": "裝甲開路先鋒（1 DP・11E 新增・全軍射手座裝甲車獲斥候 6\"！）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleName": "Sagitaur Spearhead",
+      "ruleNameZh": "射手座矛頭 (Sagitaur Spearhead)",
+      "ruleText": "Friendly SAGITAUR units have Scouts 6\".",
+      "ruleTextZh": "全軍所有射手座突擊車 (SAGITAUR) 免費獲得 [斥候 6\" (Scouts 6\")]！",
+      "enhancements": [
+        {
+          "id": "lov-enh-at-lines",
+          "detachmentId": "lov-armoured-trailblazers",
+          "nameEn": "Optimised Attack Lines (Upgrade)",
+          "nameZh": "最佳攻擊線（機動）",
+          "points": 15,
+          "restrictionEn": "Sagitaur unit only.",
+          "restrictionZh": "僅限射手座裝甲車升級。",
+          "textEn": "This unit has Mobile.",
+          "textZh": "該射手座獲得機動 (Mobile) 特性！"
+        },
+        {
+          "id": "lov-enh-at-sat",
+          "detachmentId": "lov-armoured-trailblazers",
+          "nameEn": "Saturation Rounds (Upgrade)",
+          "nameZh": "飽和彈藥（無視掩體）",
+          "points": 15,
+          "restrictionEn": "Sagitaur unit only.",
+          "restrictionZh": "僅限射手座裝甲車升級。",
+          "textEn": "This unit's ranged attacks have [IGNORES COVER].",
+          "textZh": "該射手座全遠程攻擊獲得 [無視掩體]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-at-cross",
+          "detachmentId": "lov-armoured-trailblazers",
+          "nameEn": "Coordinated Crossfire",
+          "nameZh": "協同交叉火力（雙射手座重擲 1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始時。",
+          "targetEn": "Up to 2 friendly Sagitaur units.",
+          "targetZh": "最多 2 輛射手座。",
+          "effectEn": "Select 1 enemy; both re-roll Hit 1s and Wound 1s against it.",
+          "effectZh": "鎖定 1 支敵軍，雙車對其射擊重擲命中 1 與致傷 1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-at-outflank",
+          "detachmentId": "lov-armoured-trailblazers",
+          "nameEn": "Outflanking Armour",
+          "nameZh": "側翼裝甲（敵移動末雙車降落）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Movement phase (Round 2+).",
+          "whenZh": "第 2 回合起對手移動階段末。",
+          "targetEn": "Up to 2 friendly Sagitaur units in Strategic Reserves.",
+          "targetZh": "戰略預備隊中最多 2 輛射手座。",
+          "effectEn": "Both units make an ingress move immediately.",
+          "effectZh": "2 輛預備隊射手座於對手移動階段末直接進場！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-at-built",
+          "detachmentId": "lov-armoured-trailblazers",
+          "nameEn": "Built To Last",
+          "nameZh": "堅固耐用（S>T 致傷 -1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when targeting a Sagitaur.",
+          "whenZh": "對手射擊射手座時。",
+          "targetEn": "That Sagitaur unit.",
+          "targetZh": "該射手座裝甲車。",
+          "effectEn": "Ranged attacks with S > T suffer -1 to Wound.",
+          "effectZh": "敵方高力量 (S > T) 射擊致傷 -1！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "lov-farseekers",
+      "nameEn": "Farseekers",
+      "nameZh": "遠尋先遣隊（1 DP・11E 新增・赫恩親族 12\" 內射擊命中 +1！）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Eye of the Hunt",
+      "ruleNameZh": "狩獵之眼 (Eye of the Hunt)",
+      "ruleText": "Friendly HERNKYN units' ranged attacks targeting enemies within 12\" gain +1 to Hit rolls.",
+      "ruleTextZh": "全軍赫恩親族 (HERNKYN：先驅機車／耶格爾／卡普里庫斯) 射擊 12\" 內敵軍命中 +1！",
+      "enhancements": [
+        {
+          "id": "lov-enh-fs-lock",
+          "detachmentId": "lov-farseekers",
+          "nameEn": "Pan-spectral Lockons (Upgrade)",
+          "nameZh": "全光譜鎖定",
+          "points": 10,
+          "restrictionEn": "PIONEERS unit only.",
+          "restrictionZh": "僅限赫恩先驅機車升級。",
+          "textEn": "In Shooting phase, spot 1 visible enemy within 12\": +3\" detection range.",
+          "textZh": "射擊階段鎖定 12\" 內 1 支敵軍使其偵測距離 +3\"！"
+        },
+        {
+          "id": "lov-enh-fs-shroud",
+          "detachmentId": "lov-farseekers",
+          "nameEn": "Shroudwërke Talismans (Upgrade)",
+          "nameZh": "掩幕護符",
+          "points": 15,
+          "restrictionEn": "Yaegirs unit only.",
+          "restrictionZh": "僅限赫恩耶格爾升級。",
+          "textEn": "This unit has -3\" detection range.",
+          "textZh": "該隊耶格爾偵測距離 -3\"！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-fs-nowaste",
+          "detachmentId": "lov-farseekers",
+          "nameEn": "No Shot Wasted",
+          "nameZh": "彈無虛發（赫恩親族致命命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase when HERNKYN shoots.",
+          "whenZh": "赫恩親族射擊時。",
+          "targetEn": "That HERNKYN unit.",
+          "targetZh": "該赫恩親族單位。",
+          "effectEn": "Ranged attacks gain [LETHAL HITS].",
+          "effectZh": "本階段遠程攻擊獲得 [致命命中 (LETHAL HITS)]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-fs-econ",
+          "detachmentId": "lov-farseekers",
+          "nameEn": "Economy of Motion",
+          "nameZh": "節能機動（先驅機車反應走 D3+3\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase when enemy ends within 8\" of unengaged Pioneers.",
+          "whenZh": "敵軍停在先驅機車 8\" 內時。",
+          "targetEn": "That PIONEERS unit.",
+          "targetZh": "該赫恩先驅機車小隊。",
+          "effectEn": "Make a Normal move of up to D3+3\".",
+          "effectZh": "立即常規移動最多 D3+3\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "lov-st-fs-scorn",
+          "detachmentId": "lov-farseekers",
+          "nameEn": "Scornful Analysis",
+          "nameZh": "輕蔑分析（全軍無視掩體！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始時。",
+          "targetEn": "One friendly HERNKYN unit.",
+          "targetZh": "1 支赫恩親族單位。",
+          "effectEn": "Select 1 visible enemy within 12\"; all Votann attacks vs it gain [IGNORES COVER].",
+          "effectZh": "標記 12\" 內 1 支敵軍，本階段全軍沃坦打該目標皆 [無視掩體]！",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "lov-hearthguard-covenant",
+      "nameEn": "Hearthguard Covenant",
+      "nameZh": "爐衛盟約（1 DP・11E 新增・[HEARTHBAND 互斥]・埃因赫爐衛專屬）",
+      "dpCost": 1,
+      "exclusiveTag": "HEARTHBAND",
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleName": "Hearthguard Covenant",
+      "ruleNameZh": "爐衛盟約 (Hearthguard Covenant)",
+      "ruleText": "1DP Hearthband-tag detachment focusing on Einhyr Hearthguard and Einhyr Champions (mutually exclusive with Hearthband 3DP). // TODO: 待勘誤核對 (11E) 完整條文",
+      "ruleTextZh": "1 DP 爐衛專精分遣隊（與 3 DP 爐衛戰團共享 [HEARTHBAND] 互斥標籤）。（// TODO: 待勘誤核對 (11E) 完整條文）",
+      "enhancements": [
+        {
+          "id": "lov-enh-hc-1",
+          "detachmentId": "lov-hearthguard-covenant",
+          "nameEn": "Hearthguard Covenant Enhancement I",
+          "nameZh": "爐衛盟約強化 I",
+          "points": 15,
+          "restrictionEn": "EINHYR model only.",
+          "restrictionZh": "僅限埃因赫單位。",
+          "textEn": "11E Hearthguard Covenant enhancement. // TODO: 待勘誤核對 (11E) 完整條文與點數",
+          "textZh": "11 版爐衛盟約強化。（// TODO: 待勘誤核對 (11E) 完整條文與點數）"
+        },
+        {
+          "id": "lov-enh-hc-2",
+          "detachmentId": "lov-hearthguard-covenant",
+          "nameEn": "Hearthguard Covenant Enhancement II",
+          "nameZh": "爐衛盟約強化 II",
+          "points": 15,
+          "restrictionEn": "EINHYR model only.",
+          "restrictionZh": "僅限埃因赫單位。",
+          "textEn": "11E Hearthguard Covenant enhancement. // TODO: 待勘誤核對 (11E) 完整條文與點數",
+          "textZh": "11 版爐衛盟約強化。（// TODO: 待勘誤核對 (11E) 完整條文與點數）"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "lov-st-hc-1",
+          "detachmentId": "lov-hearthguard-covenant",
+          "nameEn": "Hearthguard Stratagem I",
+          "nameZh": "爐衛盟約計謀 I",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Shooting or Fight phase.",
+          "whenZh": "射擊或近戰階段。",
+          "targetEn": "One EINHYR HEARTHGUARD unit.",
+          "targetZh": "1 支埃因赫爐衛小隊。",
+          "effectEn": "11E Hearthguard Covenant stratagem. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "11 版爐衛盟約計謀。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-hc-2",
+          "detachmentId": "lov-hearthguard-covenant",
+          "nameEn": "Hearthguard Stratagem II",
+          "nameZh": "爐衛盟約計謀 II",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Movement or Charge phase.",
+          "whenZh": "移動或衝鋒階段。",
+          "targetEn": "One EINHYR HEARTHGUARD unit.",
+          "targetZh": "1 支埃因赫爐衛小隊。",
+          "effectEn": "11E Hearthguard Covenant stratagem. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "11 版爐衛盟約計謀。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "lov-st-hc-3",
+          "detachmentId": "lov-hearthguard-covenant",
+          "nameEn": "Hearthguard Stratagem III",
+          "nameZh": "爐衛盟約計謀 III",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段。",
+          "targetEn": "One EINHYR HEARTHGUARD unit.",
+          "targetZh": "1 支埃因赫爐衛小隊。",
+          "effectEn": "11E Hearthguard Covenant stratagem. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "11 版爐衛盟約計謀。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "isCounterPlay": true
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "lov-uthar-the-destined",
+      "nameEn": "Ûthar the Destined",
+      "nameZh": "天命烏薩爾（12\" 每戰輪 -1 CP＋花 1 YP 骰面直改 6！）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "EPIC HERO",
+        "INFANTRY",
+        "KÂHL",
+        "ÛTHAR THE DESTINED"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-uth-volk",
+          "nameEn": "Volkanite disintegrator",
+          "nameZh": "沃卡分解槍",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-uth-blade",
+          "nameEn": "Blade of the Ancestors",
+          "nameZh": "先祖之刃",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-uth-grim",
+          "nameEn": "Grim Efficiency + Ancestral Fortune",
+          "nameZh": "冷酷效率（12\" -1 CP）＋花 1 YP 直改 6！",
+          "textEn": "Rampart Crest (unit 5++). Once/round reduce Stratagem cost within 12\" by 1CP; once/turn spend 1YP to set 1 Hit/Wound/Save roll to unmodified 6!",
+          "textZh": "帶隊賜予 5++ 無敵；每戰輪 12\" 內減免 1 CP，每回合花 1 YP 可把自身 1 顆命中／致傷／豁免骰直接改成 6！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "lov-einhyr-hearthguard",
+        "lov-hearthkyn-warriors"
+      ]
+    },
+    {
+      "id": "lov-berehk-stornbrow",
+      "nameEn": "Berehk Stornbröw",
+      "nameZh": "貝雷克・斯托布羅（狂戰士傳奇領袖・全隊連擊 1＋免費英雄干預！）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "6\"",
+        "t": 6,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "BEREHK STORNBRÖW",
+        "CHARACTER",
+        "CTHONIAN",
+        "EPIC HERO",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-ber-grav",
+          "nameEn": "Kromlôk's Revenge (graviton strikes)",
+          "nameZh": "克羅姆洛克復仇（重力重擊）",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "4",
+          "keywords": [
+            "ANTI-MONSTER 3+",
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-ber-plas",
+          "nameEn": "Kromlôk's Revenge (plasma sweeps)",
+          "nameZh": "克羅姆洛克復仇（電漿橫掃）",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-ber-gaunt",
+          "nameEn": "Warforge Gauntlets",
+          "nameZh": "戰鑄鐵拳",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-ber-break",
+          "nameEn": "Break the Foe + Relentless Avalanche",
+          "nameZh": "破敵連擊 1＋免費英雄干預（4+++！）",
+          "textEn": "Feel No Pain 4+. Unit melee weapons gain [SUSTAINED HITS 1]; Heroic Intervention is -1 CP and ignores once/phase limit.",
+          "textZh": "自帶 4+ 無懼傷痛！帶領克蘇尼亞狂戰士全隊近戰獲 [連擊 1]，且 -1 CP 無限次英雄干預！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "lov-cthonian-beserks"
+      ]
+    },
+    {
+      "id": "lov-buri-aegnirssen",
+      "nameEn": "Buri Aegnirssen",
+      "nameZh": "布里・艾格尼森（11E 沃坦傳奇孤狼英雄）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1
+      },
+      "keywords": [
+        "BURI AEGNIRSSEN",
+        "CHARACTER",
+        "EPIC HERO",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-bur-pistol",
+          "nameEn": "Autoch-pattern bolt pistol",
+          "nameZh": "奧托克爆彈手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-bur-bane",
+          "nameEn": "Bane (melee)",
+          "nameZh": "禍星戰刃",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-bur-todo",
+          "nameEn": "Buri Aegnirssen (11E Datasheet)",
+          "nameZh": "11 版布里・艾格尼森傳奇技能",
+          "textEn": "11th Edition Leagues of Votann Epic Hero (85 pts verified in MFM v1.6). // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "11 版沃坦新登場史詩英雄（MFM v1.6 點數 85 分已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-kahl",
+      "nameEn": "Kâhl",
+      "nameZh": "卡爾（全隊致命命中＋5++ 或深打＋殺敵 +1 YP！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "INFANTRY",
+        "KÂHL"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-kahl-bolter",
+          "nameEn": "Autoch-pattern combi-bolter",
+          "nameZh": "奧托克複合爆彈槍",
+          "range": "24\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-kahl-axe",
+          "nameEn": "Forgewrought plasma axe",
+          "nameZh": "鍛造電漿斧",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-kahl-hero",
+          "nameEn": "Kindred Hero + Seized Opportunity",
+          "nameZh": "親族英雄（致命命中）＋殺敵 +1 YP！",
+          "textEn": "While leading, unit weapons gain [LETHAL HITS] + 5++ (Rampart) or Deep Strike (Teleport Crest). Once/phase when unit destroys an enemy, gain +1YP!",
+          "textZh": "沃坦核心領袖！賜予全隊 [致命命中] 及 5++/深打二選一，且每次殲滅敵軍立即 +1 YP！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "lov-einhyr-hearthguard",
+        "lov-hearthkyn-warriors"
+      ]
+    },
+    {
+      "id": "lov-einhyr-champion",
+      "nameEn": "Einhyr Champion",
+      "nameZh": "埃因赫冠軍（爐衛突進衝鋒 +1＋衝鋒撞傷 D3／D3+3 致命傷！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "2+",
+        "invuln": "4+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "EINHYR CHAMPION",
+        "EXOARMOUR",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-ech-bolter",
+          "nameEn": "Autoch-pattern combi-bolter",
+          "nameZh": "奧托克複合爆彈槍",
+          "range": "24\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-ech-hammer",
+          "nameEn": "Mass hammer",
+          "nameZh": "重力巨錘",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-ech-mass",
+          "nameEn": "Exemplar of the Einhyr + Mass Driver",
+          "nameZh": "埃因赫典範（突進衝鋒 +1＋衝鋒撞傷！）",
+          "textEn": "Weavefield (4++) or Teleport Crest (Deep Strike). Leading: +1 Advance & Charge; on Charge end roll D6: 2-5 = D3 MW, 6 = D3+3 MW!",
+          "textZh": "2+ 外骨骼重裝領袖！帶領爐衛突進衝鋒 +1，衝鋒撞擊 2-5 造成 D3（擲 6 造成 D3+3！）致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "lov-einhyr-hearthguard"
+      ]
+    },
+    {
+      "id": "lov-grimnyr",
+      "nameEn": "Grimnyr",
+      "nameZh": "格林尼爾（帶戰士 5+++ 無懼傷痛＋12\" 解除震懾！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm / 25mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "4+",
+        "invuln": "4+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GRIMNYR",
+        "INFANTRY",
+        "PSYKER"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 65
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-gri-wrath",
+          "nameEn": "Ancestral Wrath (witchfire)",
+          "nameZh": "先祖之怒（靈能）",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-gri-bolter",
+          "nameEn": "Autoch-pattern bolter (CORV)",
+          "nameZh": "奧托克爆彈槍（無人機）",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-gri-stave",
+          "nameEn": "Ancestral ward stave",
+          "nameZh": "先祖守護杖",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-gri-fort",
+          "nameEn": "Fortify + Grimnyr's Regard (CORV = 0 slots)",
+          "nameZh": "堅固（戰士 5+++）＋無人機不佔載具位",
+          "textEn": "1 Grimnyr + 2 CORVs (CORVs take 0 transport space!). Leading: unit gains Feel No Pain 5+; once/battle remove Battle-shock within 12\".",
+          "textZh": "3 模編制（2 具 CORV 乘車不佔格位）！帶領爐裔戰士全隊獲 5+ 無懼傷痛，並每場 1 次 12\" 解震懾！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "lov-hearthkyn-warriors"
+      ]
+    },
+    {
+      "id": "lov-brokhyr-iron-master",
+      "nameEn": "Brôkhyr Iron-master",
+      "nameZh": "布羅克希爾鐵匠大師（修車 3W＋雷霆親重擲致傷 1！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm / 25mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "BRÔKHYR",
+        "CHARACTER",
+        "INFANTRY",
+        "IRON-MASTER"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 70
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-im-grav",
+          "nameEn": "Graviton rifle",
+          "nameZh": "重力步槍",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "ANTI-MONSTER 3+",
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-im-las",
+          "nameEn": "Las-beam cutter",
+          "nameZh": "雷射切割器",
+          "range": "6\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-im-ham",
+          "nameEn": "Graviton hammer",
+          "nameZh": "重力戰錘",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "ANTI-MONSTER 3+",
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-im-forge",
+          "nameEn": "Forgewrought Expertise + Multispectral Visor",
+          "nameZh": "鍛造專精（修車 3W）＋重擲致傷 1",
+          "textEn": "5 models (3 E-COGs take 0 transport slots!). Lone Op near Vehicles/Steeljacks; unit re-rolls Wound 1s; repairs Vehicle/Exoframe/Steeljacks for 3W.",
+          "textZh": "5 模編制（3 具 E-COG 乘車不佔格位）！帶雷霆親遠程重擲致傷 1，移動末免費修復 3\" 內載具／外骨骼／鋼傑克 3 血！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "lov-brokhyr-thunderkyn",
+        "lov-hearthkyn-warriors"
+      ]
+    },
+    {
+      "id": "lov-memnyr-strategist",
+      "nameEn": "Memnyr Strategist",
+      "nameZh": "記憶智者（11E 新領袖・控點主動加減 1 YP＋0CP 警戒！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "INFANTRY",
+        "MEMNYR STRATEGIST"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 45
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-mem-pistol",
+          "nameEn": "Autoch-pattern bolt pistol",
+          "nameZh": "奧托克爆彈手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-mem-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-mem-comp",
+          "nameEn": "Computational Mastermind + Predictive Guidance",
+          "nameZh": "演算主腦（控點 +1/-1 YP 精準控姿態！）＋免費警戒",
+          "textEn": "End of your Command phase (before stance check): +1YP or -1YP per controlled objective in range! Once/round -1 CP on Fire Overwatch or Heroic Intervention.",
+          "textZh": "11 版超核心控 YP 大腦！45 分就能在結算姿態前精準加減 1 YP，且帶領鐵親鋼傑克每戰輪免費 0 CP 開 4+/5+ 火力警戒！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "lov-ironkin-steeljacks-volkanite",
+        "lov-ironkin-steeljacks-melee"
+      ]
+    },
+    {
+      "id": "lov-arkanyst-evaluator",
+      "nameEn": "Arkanyst Evaluator",
+      "nameZh": "奧秘評估師（11E 新孤狼砲手・花 1 YP 連擊 1・擊殺回賺 2 YP！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "ARKANYST EVALUATOR",
+        "CHARACTER",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-ae-full",
+          "nameEn": "Transmatter inverter (full charge)",
+          "nameZh": "超物質反相砲（滿載）",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "RAPID FIRE 2"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-ae-over",
+          "nameEn": "Transmatter inverter (overcharge)",
+          "nameZh": "超物質反相砲（超載）",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "HAZARDOUS",
+            "RAPID FIRE 3"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-ae-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-ae-trans",
+          "nameEn": "Science Guild Support + Resource Transmutation",
+          "nameZh": "科學公會孤狼＋花 1 YP 殺敵返還 2 YP！",
+          "textEn": "Lone Op within 3\" of INFANTRY. Once/turn when shooting, spend 1YP for [SUSTAINED HITS 1]; if it destroys an enemy unit, gain up to 2YP!",
+          "textZh": "步兵 3\" 內享孤狼！射擊花 1 YP 獲 [連擊 1]（射 6 發 S8 AP-3 D3！），打爆敵軍再賺回 +2 YP！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-hearthkyn-warriors",
+      "nameEn": "Hearthkyn Warriors",
+      "nameZh": "爐裔戰士（戰線黏點＋5++＋6+++＋重擲命中 1・射手座可拆 5+5！）",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "28.5mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "4+",
+        "invuln": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "BATTLELINE",
+        "GRENADES",
+        "HEARTHKYN WARRIORS",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 90
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-hw-bolter",
+          "nameEn": "Autoch-pattern bolter",
+          "nameZh": "奧托克爆彈槍",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 8
+        },
+        {
+          "id": "lov-w-hw-rail",
+          "nameEn": "Magna-rail rifle",
+          "nameZh": "磁軌步槍",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "5+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HEAVY"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-hw-hylas",
+          "nameEn": "HYLas auto rifle",
+          "nameZh": "海拉斯自動步槍",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 3"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-hw-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-hw-luck",
+          "nameEn": "Luck Has. Need Keeps. Toil Earns. + Panspectral",
+          "nameZh": "戰線黏點＋全隊 5++/6+++＋射擊重擲命中 1！",
+          "textEn": "Weavefield Crest (5++), Feel No Pain 6+. Sticky objectives end of your Command phase; re-roll ranged Hit 1s; Sagitaur splits 10 into 5+5!",
+          "textZh": "超耐打 T5 戰線！自帶 5++ 無敵、6+++、黏點與遠程重擲命中 1，搭配射手座可戰前拆成兩隊 5 人小隊！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-einhyr-hearthguard",
+      "nameEn": "Einhyr Hearthguard",
+      "nameZh": "埃因赫爐衛（T5 2+ 精銳重甲・深打電漿／沃卡齊射＋重擲 1！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "EINHYR HEARTHGUARD",
+        "EXOARMOUR",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 130,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 270,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-ehg-plas",
+          "nameEn": "EtaCarn plasma gun",
+          "nameZh": "埃塔卡恩電漿槍",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 1"
+          ],
+          "defaultCount": 5
+        },
+        {
+          "id": "lov-w-ehg-gl",
+          "nameEn": "Exoarmour grenade launcher",
+          "nameZh": "外甲榴彈發射器",
+          "range": "24\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ],
+          "defaultCount": 5
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-ehg-gaunt",
+          "nameEn": "Concussion gauntlet",
+          "nameZh": "震盪動力拳",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 5
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-ehg-dec",
+          "nameEn": "Decisive Destruction + Teleport / Weavefield Crest",
+          "nameZh": "決斷毀滅（打最近目標重擲 1＋深打／5++）",
+          "textEn": "Re-roll ranged Hit 1s vs closest eligible target; Hesyr crest grants Deep Strike (Teleport) or 5++ (Weavefield). EXOARMOUR = 2 slots in Hekaton.",
+          "textZh": "沃坦核心重裝終結者！打最近目標重擲命中 1，配傳送徽章可深打空降；進赫卡通每模佔 2 格！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "lov-brokhyr-thunderkyn",
+      "nameEn": "Brôkhyr Thunderkyn",
+      "nameZh": "布羅克希爾雷霆親（T6 重火外骨骼・命中即剝除敵方掩體！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "BRÔKHYR",
+        "EXOFRAME",
+        "INFANTRY",
+        "THUNDERKYN"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 170,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-btk-grav",
+          "nameEn": "Graviton blast cannon",
+          "nameZh": "重力爆破砲（反巨獸／載具 3+！）",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ANTI-MONSTER 3+",
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 3
+        },
+        {
+          "id": "lov-w-btk-bolt",
+          "nameEn": "Bolt cannon",
+          "nameZh": "重型爆彈砲",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ],
+          "defaultCount": 3
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-btk-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 3
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-btk-breach",
+          "nameEn": "Breaching Fire",
+          "nameZh": "破障火力（命中即剝除敵方掩體加成！）",
+          "textEn": "After shooting, 1 hit enemy cannot gain Benefit of Cover until your next Shooting phase! EXOFRAME = 2 slots in Hekaton.",
+          "textZh": "必帶反裝甲與輔助隊！射擊命中即剝除目標整輪掩體，重力砲反巨獸／載具 3+ D3 毀滅坦克；進赫卡通佔 2 格！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-cthonian-beserks",
+      "nameEn": "Cthonian Beserks",
+      "nameZh": "克蘇尼亞狂戰士（T6 4+++＋4+/3+ 死前反擊＋鼴鼠雷禁警戒！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "28.5mm",
+      "stats": {
+        "m": "6\"",
+        "t": 6,
+        "sv": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "BESERKS",
+        "CTHONIAN",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 90
+        },
+        {
+          "models": 10,
+          "basePoints": 180
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-cb-mole",
+          "nameEn": "Mole grenade launcher",
+          "nameZh": "鼴鼠鑽地榴彈",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "5+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-cb-axe",
+          "nameEn": "Heavy plasma axe",
+          "nameZh": "重型電漿斧",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "defaultCount": 4
+        },
+        {
+          "id": "lov-w-cb-maul",
+          "nameEn": "Concussion maul",
+          "nameZh": "震盪重錘",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ANTI-MONSTER 3+",
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-cb-stimm",
+          "nameEn": "Cyberstimms + Subterranean Explosives",
+          "nameZh": "賽博興奮劑（4+++＋死前反擊）＋鼴鼠雷禁警戒",
+          "textEn": "Feel No Pain 4+. Melee-destroyed models fight on death on 4+ (3+ in Fortify Takeover!); Mole grenade hit blocks enemy Fire Overwatch!",
+          "textZh": "T6 4+++ 超暴力近戰狂戰士！陣亡 4+（鞏固姿態 3+！）死前反擊，且鼴鼠榴彈命中目標直接禁止開火力警戒！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-cthonian-earthshakers",
+      "nameEn": "Cthonian Earthshakers",
+      "nameZh": "克蘇尼亞震撼砲隊（11E 新間接火砲・強迫震懾 -1＋2 次全重擲致傷！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "80mm",
+      "stats": {
+        "m": "4\"",
+        "t": 6,
+        "sv": "4+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "ARTILLERY",
+        "CTHONIAN",
+        "EARTHSHAKERS",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 100
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-ce-breach",
+          "nameEn": "Breacher ordnance",
+          "nameZh": "破牆重砲",
+          "range": "24\"",
+          "attacks": "D6+1",
+          "skill": "5+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "HEAVY",
+            "INDIRECT FIRE"
+          ],
+          "defaultCount": 2
+        },
+        {
+          "id": "lov-w-ce-tremor",
+          "nameEn": "Tremor shells",
+          "nameZh": "震顫砲彈",
+          "range": "36\"",
+          "attacks": "D6+4",
+          "skill": "5+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "HEAVY",
+            "INDIRECT FIRE"
+          ],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-ce-picks",
+          "nameEn": "Plasma picks",
+          "nameZh": "電漿鎬",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 2
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-ce-quake",
+          "nameEn": "Destabilising Quakes + Geomantic Hunters",
+          "nameZh": "失穩震動（震懾 -1）＋2 次重擲致傷（不可乘車）",
+          "textEn": "Tremor shells force Battle-shock (-1); twice/battle re-roll Wounds on Breacher ordnance. ARTILLERY cannot embark in Transports.",
+          "textZh": "11 版新間接重砲！震顫彈隔牆迫敵震懾 (-1)，破牆砲每場 2 次全重擲致傷（具 ARTILLERY 不可登車）。"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-hernkyn-yaegirs",
+      "nameEn": "Hernkyn Yaegirs",
+      "nameZh": "赫恩親族耶格爾（滲透先遣隊＋8\" 敵逼近反應走 D6\"・卡普里庫斯拆 5+5！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "28.5mm",
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "GRENADES",
+        "HERNKYN",
+        "INFANTRY",
+        "YAEGIRS"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 90
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-hy-shot",
+          "nameEn": "Bolt shotgun",
+          "nameZh": "爆彈霰彈槍",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "defaultCount": 8
+        },
+        {
+          "id": "lov-w-hy-apm",
+          "nameEn": "APM launcher",
+          "nameZh": "反裝甲飛彈",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [
+            "ANTI-MONSTER 3+",
+            "ANTI-VEHICLE 3+"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-hy-coil",
+          "nameEn": "Magna-coil rifle",
+          "nameZh": "磁圈狙擊步槍",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-hy-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-hy-prag",
+          "nameEn": "Pragmatic Hunters",
+          "nameZh": "務實獵手（滲透＋敵進 8\" 反應走 D6\"！）",
+          "textEn": "Infiltrators. When enemy ends a move within 8\" and unengaged, make a Normal move of up to D6\". Kapricus Carrier splits 10 into 5+5!",
+          "textZh": "超值 90 分開局滲透卡線王！敵軍停在 8\" 內立即免費移動 D6\"，搭配卡普里庫斯運輸艇可拆 5+5！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Infiltrators"
+      ]
+    },
+    {
+      "id": "lov-ironkin-steeljacks-volkanite",
+      "nameEn": "Ironkin Steeljacks with Heavy Volkanite Disintegrators",
+      "nameZh": "鐵親鋼傑克・重型沃卡型（11E 新重甲步兵・每模 6 發毀滅創傷＋4+/5+ 警戒！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "IRONKIN STEELJACKS",
+        "IRONKIN STEELJACKS WITH HEAVY VOLKANITE DISINTEGRATORS"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 170,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-sjv-volk",
+          "nameEn": "Heavy volkanite disintegrator",
+          "nameZh": "重型沃卡分解砲",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "defaultCount": 3
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-sjv-knife",
+          "nameEn": "Plasma knife",
+          "nameZh": "電漿匕首",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 3
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-sjv-purge",
+          "nameEn": "Purge Response + Preymark Crest",
+          "nameZh": "淨化回應（5+／鞏固姿態 4+ 火力警戒！）",
+          "textEn": "Fire Overwatch hits on 5+ (4+ in Fortify Takeover!). Preymark Crest grants [PRECISION] on Critical Wounds vs enemies on objectives. 2 slots in Hekaton.",
+          "textZh": "11 版爆紅 T6 2+ 3W 鋼鐵巨人！每人 6 發毀滅創傷，鞏固姿態下開警戒 4+ 命中（配記憶智者 0 CP！）；赫卡通每模佔 2 格！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-ironkin-steeljacks-melee",
+      "nameEn": "Ironkin Steeljacks with Melee Weapons",
+      "nameZh": "鐵親鋼傑克・近戰型（11E 新重甲近戰・連擊電漿劍／致命震盪拳！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "INFANTRY",
+        "IRONKIN STEELJACKS",
+        "IRONKIN STEELJACKS WITH MELEE WEAPONS"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-sjm-bolt",
+          "nameEn": "Autoch-pattern bolter",
+          "nameZh": "奧托克爆彈槍",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 3
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-sjm-sword",
+          "nameEn": "Plasma sword",
+          "nameZh": "電漿巨劍",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 3
+        },
+        {
+          "id": "lov-w-sjm-gaunt",
+          "nameEn": "Concussion gauntlet",
+          "nameZh": "震盪鐵拳",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-sjm-merc",
+          "nameEn": "Merciless Eradication + Preymark Crest",
+          "nameZh": "無情殲滅（敵撤退強制絕望逃脫）",
+          "textEn": "Non-Monster/Vehicle enemies Falling Back from Engagement Range must take Desperate Escape tests (-1 if Battle-shocked). 2 slots in Hekaton.",
+          "textZh": "T6 2+ 3W 近戰推土機！敵軍撤退強制絕望逃脫，電漿劍 6 下連擊 1 或震盪拳 S10 致命命中；赫卡通每模佔 2 格！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "lov-hernkyn-pioneers",
+      "nameEn": "Hernkyn Pioneers",
+      "nameZh": "赫恩先驅浮空機車（斥候 9\"＋敵末版邊 9\" 免費收回預備隊！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "90x52.5mm",
+      "stats": {
+        "m": "12\"",
+        "t": 6,
+        "sv": "4+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "FLY",
+        "GRENADES",
+        "HERNKYN",
+        "MOUNTED",
+        "PIONEERS"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 85,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 170,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-hp-auto",
+          "nameEn": "Magna-coil autocannon",
+          "nameZh": "磁圈自動砲",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 3
+        },
+        {
+          "id": "lov-w-hp-shot",
+          "nameEn": "Bolt shotgun",
+          "nameZh": "爆彈霰彈槍",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "defaultCount": 3
+        },
+        {
+          "id": "lov-w-hp-rot",
+          "nameEn": "HYLas rotary cannon",
+          "nameZh": "海拉斯旋轉機砲",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-hp-knife",
+          "nameEn": "Plasma knife",
+          "nameZh": "電漿匕首",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 3
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-hp-out",
+          "nameEn": "Outflanking Mag-Riders",
+          "nameZh": "迂迴磁浮騎手（斥候 9\"＋敵末版邊收預備隊！）",
+          "textEn": "Scouts 9\". End of opponent's turn, if wholly within 9\" of edge & unengaged, return to Strategic Reserves! Includes Scanner/Searchlight/Comms options.",
+          "textZh": "沃坦最強機動得分隊！斥候 9\"＋火力兇猛，敵回合末在版邊 9\" 內直接免費收回戰略預備隊！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Scouts 9\""
+      ]
+    },
+    {
+      "id": "lov-sagitaur",
+      "nameEn": "Sagitaur",
+      "nameZh": "射手座突擊車（6 格運輸・拆 10 人戰士 5+5＋突進下車！）",
+      "role": "Dedicated Transport",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "Hull",
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "SAGITAUR",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-sag-beam",
+          "nameEn": "HYLas beam cannon",
+          "nameZh": "海拉斯光束砲",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-sag-bolt",
+          "nameEn": "Twin bolt cannon",
+          "nameZh": "雙聯爆彈砲",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 2",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-sag-wheels",
+          "nameEn": "Armoured wheels",
+          "nameZh": "裝甲車輪",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-sag-blist",
+          "nameEn": "Blistering Advance + Warrior Split (5+5)",
+          "nameZh": "疾速突進下車＋戰前拆分 10 爐裔戰士為 5+5！",
+          "textEn": "Deadly Demise 1. Units can disembark after Advancing (no charge). Splits 1 Hearthkyn Warriors unit into two 5-model squads pre-game!",
+          "textZh": "85 分超值突擊車！突進後仍可下車搶點，且戰前可將 10 人爐裔戰士拆成兩隊 5 人小隊！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "transportCapacity": 6,
+      "transportRules": {
+        "capacity": 6,
+        "allowedKeywords": [
+          [
+            "LEAGUES OF VOTANN",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "ARTILLERY",
+          "EXOARMOUR",
+          "EXOFRAME",
+          "IRONKIN STEELJACKS",
+          "MOUNTED"
+        ],
+        "summaryZh": "可搭載 6 名沃坦步兵（排除火砲、外甲爐衛、外骨骼雷霆親與鐵親鋼傑克）；戰前可將 10 人爐親戰士拆為 5+5。"
+      }
+    },
+    {
+      "id": "lov-kapricus-carrier",
+      "nameEn": "Kapricus Carrier",
+      "nameZh": "卡普里庫斯運輸艇（11E 新艇・斥候 9\"＋拆 10 耶格爾 5+5＋命中壓制 -1！）",
+      "role": "Dedicated Transport",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "105x70mm",
+      "stats": {
+        "m": "12\"",
+        "t": 7,
+        "sv": "4+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "CARRIER",
+        "DEDICATED TRANSPORT",
+        "FLY",
+        "HERNKYN",
+        "KAPRICUS",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-kc-ac",
+          "nameEn": "Magna-coil autocannon",
+          "nameZh": "磁圈自動砲",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-kc-tac",
+          "nameEn": "Twin magna-coil autocannon",
+          "nameZh": "雙聯磁圈自動砲",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-kc-hull",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲艇身",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-kc-scan",
+          "nameEn": "Scanner Uplinks + Yaegir Split (5+5)",
+          "nameZh": "掃描壓制（敵 -1 命中）＋斥候 9\"＋拆 10 耶格爾 5+5！",
+          "textEn": "Firing Deck 5, Scouts 9\", Deadly Demise 1. Hit non-Monster/Vehicle enemy is suppressed (-1 Hit). Splits 10 Hernkyn Yaegirs into two 5-model squads!",
+          "textZh": "11 版新浮空輕艇！斥候 9\"＋射擊甲板 5，命中壓制敵軍 -1 命中，並可將 10 人耶格爾拆為 5+5！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Scouts 9\""
+      ],
+      "transportCapacity": 5,
+      "transportRules": {
+        "capacity": 5,
+        "allowedKeywords": [
+          [
+            "HERNKYN",
+            "YAEGIRS"
+          ]
+        ],
+        "excludedKeywords": [
+          "MOUNTED",
+          "ARTILLERY"
+        ],
+        "summaryZh": "僅限搭載 5 名赫恩親雅格爾斥候 (HERNKYN YAEGIRS)；戰前可將 10 人雅格爾拆為 5+5，具射擊甲板 5。"
+      }
+    },
+    {
+      "id": "lov-hekaton-land-fortress",
+      "nameEn": "Hekaton Land Fortress",
+      "nameZh": "赫卡通陸上堡壘（T12 2+ 16W・14 格重裝運輸＋無視 BS／命中減益！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "Hull",
+      "stats": {
+        "m": "10\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "7+",
+        "oc": 5,
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1-5W 時命中 -1"
+      },
+      "keywords": [
+        "FRAME",
+        "HEKATON LAND FORTRESS",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 250,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-hlf-rail",
+          "nameEn": "Heavy magna-rail cannon",
+          "nameZh": "重型磁軌巨砲",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 18,
+          "ap": -4,
+          "damage": "D6+4",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HEAVY"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-hlf-matr",
+          "nameEn": "MATR autocannon",
+          "nameZh": "MATR 自動砲",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "SUSTAINED HITS 1"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-hlf-bolt",
+          "nameEn": "Twin bolt cannon",
+          "nameZh": "雙聯爆彈砲",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 2",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-hlf-wheels",
+          "nameEn": "Armoured wheels",
+          "nameZh": "重裝車輪",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-hlf-cog",
+          "nameEn": "MultiCOG Targeting + Panspectral Scanner",
+          "nameZh": "多核瞄準（無視 BS／命中修正＋重擲 1！）",
+          "textEn": "Deadly Demise D6. Ignore all modifiers to BS and Hit rolls; Panspectral Scanner re-rolls Hit 1s! Transport 14 (EXOARMOUR/EXOFRAME/STEELJACKS = 2 slots).",
+          "textZh": "沃坦最強移動要塞！T12 2+ 16W 雙發 S18 磁軌砲，完全無視命中減益且重擲 1；11 版載量擴增至 14 格（重裝／外骨骼／鋼傑克佔 2 格）！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "transportCapacity": 14,
+      "transportRules": {
+        "capacity": 14,
+        "allowedKeywords": [
+          [
+            "LEAGUES OF VOTANN",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "ARTILLERY",
+          "MOUNTED"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "EXOARMOUR",
+            "slotsPerModel": 2,
+            "labelZh": "埃因赫外裝甲（每模佔 2 格）"
+          },
+          {
+            "keyword": "EXOFRAME",
+            "slotsPerModel": 2,
+            "labelZh": "重型外骨骼（每模佔 2 格）"
+          },
+          {
+            "keyword": "IRONKIN STEELJACKS",
+            "slotsPerModel": 2,
+            "labelZh": "鐵親鋼傑克（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "11 版載量 14 名沃坦步兵（EXOARMOUR 爐衛、EXOFRAME 雷霆親、IRONKIN STEELJACKS 鋼傑克每模佔 2 格；不可載 ARTILLERY 火砲）。"
+      }
+    },
+    {
+      "id": "lov-kapricus-defenders",
+      "nameEn": "Kapricus Defenders",
+      "nameZh": "卡普里庫斯防衛艇（11E 新砲艇・斥候 9\"＋S14 磁軌砲＋射後飛走 D6\"！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "105x70mm",
+      "stats": {
+        "m": "12\"",
+        "t": 7,
+        "sv": "4+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "DEFENDERS",
+        "FLY",
+        "HERNKYN",
+        "KAPRICUS",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "LEAGUES OF VOTANN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "models": 2,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "lov-w-kd-rail",
+          "nameEn": "Magna-rail cannon",
+          "nameZh": "磁軌加農砲",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D3+3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HEAVY"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "lov-w-kd-tac",
+          "nameEn": "Twin magna-coil autocannon",
+          "nameZh": "雙聯磁圈自動砲",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "lov-w-kd-hull",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲艇身",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "lov-ab-kd-opp",
+          "nameEn": "Opportunistic Manoeuvre",
+          "nameZh": "伺機機動（斥候 9\"＋射擊後立刻移動 D6\"！）",
+          "textEn": "Scouts 9\", Deadly Demise 1. After shooting, make a Normal move of up to D6\" (no charge).",
+          "textZh": "11 版高速反裝甲砲艇！斥候 9\" 搶角開火 S14 磁軌砲後立即躲回掩體 D6\"！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Scouts 9\""
+      ]
+    }
+  ]
+}

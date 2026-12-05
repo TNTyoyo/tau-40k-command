@@ -25,6 +25,20 @@ export const BattleFocusWidget: React.FC = () => {
     battle.battleFocus ??
     createInitialBattleFocusState('strike-force', battle.selectedDetachmentIds, false, battle.round);
   const isWarhost = battle.selectedDetachmentIds.includes('aeldari-warhost');
+  const hasTimelessStrategist = battle.liveUnits.some(
+    (u) =>
+      (u.enhancementId === 'ae-enh-wh-strategist' ||
+        (u.enhancementNameZh && u.enhancementNameZh.includes('永恆戰略家'))) &&
+      u.deploymentStatus !== 'destroyed'
+  );
+  const warhostBonus = isWarhost ? 1 : 0;
+  const strategistBonus = hasTimelessStrategist ? 1 : 0;
+  const baseTokens = Math.max(2, state.tokensPerRound - warhostBonus - strategistBonus);
+  const breakdownParts = [
+    `基礎 ${baseTokens}`,
+    ...(warhostBonus ? ['方舟戰幫 +1'] : []),
+    ...(strategistBonus ? ['永恆戰略家強化 +1'] : []),
+  ];
 
   const handleTrigger = (id: AgileManoeuvreId) => {
     let errMsg = '';
@@ -71,9 +85,12 @@ export const BattleFocusWidget: React.FC = () => {
                 剩餘 {state.remainingTokens} / {state.tokensPerRound} 枚
               </span>
             </div>
-            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-              11 版已取代命運骰！每戰輪依規模重置標記（1k 2 枚／2k 4 枚／3k 6 枚
-              {isWarhost ? '，方舟戰幫 +1！' : ''}），<b>未用完於戰輪結束歸零</b>；除疾風迅步外每階段各限用 1 次。
+            <p
+              data-testid="ae-bf-breakdown"
+              className="text-[11px] text-[var(--text-muted)] mt-0.5"
+            >
+              11 版已取代命運骰！本輪上限 <b className="text-[var(--text-primary)]">{state.tokensPerRound} 枚</b>（
+              {breakdownParts.join(' ＋ ')}；規模基準 1k=2／2k=4／3k=6），<b>未用完於戰輪結束歸零</b>；除疾風迅步外每階段各限用 1 次。
             </p>
           </div>
         </div>
@@ -109,11 +126,18 @@ export const BattleFocusWidget: React.FC = () => {
         </div>
       </div>
 
-      {isWarhost && (
+      {(isWarhost || hasTimelessStrategist) && (
         <div className="flex flex-wrap gap-1.5 text-[11px]">
-          <span className="px-2 py-0.5 rounded-lg bg-[#F59E0B]/16 border border-[#F59E0B]/45 text-[#FDE68A] font-bold inline-flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5" /> 方舟戰幫 (Warhost) 生效：每輪 +1 標記、疾風迅步升級為 +3" M、D6 靈敏機動 +1！
-          </span>
+          {isWarhost && (
+            <span className="px-2 py-0.5 rounded-lg bg-[#F59E0B]/16 border border-[#F59E0B]/45 text-[#FDE68A] font-bold inline-flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5" /> 方舟戰幫 (Warhost)：每輪 +1 標記、疾風迅步 +3" M、D6 靈敏機動 +1
+            </span>
+          )}
+          {hasTimelessStrategist && (
+            <span className="px-2 py-0.5 rounded-lg bg-[#0284C7]/18 border border-[#0284C7]/50 text-[#BAE6FD] font-bold inline-flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5" /> 永恆戰略家 (Timeless Strategist)：攜帶者在場每輪額外 +1 標記
+            </span>
+          )}
         </div>
       )}
 

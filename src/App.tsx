@@ -34,7 +34,9 @@ import { registerCsmUiPlugin } from './factions/chaos-space-marines/index.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
 import { registerDeathGuardUiPlugin } from './factions/death-guard/index.ts';
 import { registerDrukhariUiPlugin } from './factions/drukhari/index.ts';
+import { registerGscUiPlugin } from './factions/genestealer-cults/index.ts';
 import { registerGreyKnightsUiPlugin } from './factions/grey-knights/index.ts';
+import { registerVotannUiPlugin } from './factions/leagues-of-votann/index.ts';
 import { registerNecronsUiPlugin } from './factions/necrons/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
 import { registerSpaceMarinesUiPlugin } from './factions/space-marines/index.ts';
@@ -59,6 +61,8 @@ registerWorldEatersUiPlugin();
 registerThousandSonsUiPlugin();
 registerAeldariUiPlugin();
 registerDrukhariUiPlugin();
+registerGscUiPlugin();
+registerVotannUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;

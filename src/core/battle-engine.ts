@@ -34,7 +34,9 @@ import {
   clearEmpoweredUnitsOnPhaseChange,
   createInitialPowerFromPainState,
 } from '../factions/drukhari/power-from-pain-engine.ts';
+import { createInitialCultAmbushState } from '../factions/genestealer-cults/cult-ambush-engine.ts';
 import { createInitialGateOfInfinityState } from '../factions/grey-knights/gate-of-infinity-engine.ts';
+import { createInitialPrioritisedEfficiencyState } from '../factions/leagues-of-votann/prioritised-efficiency-engine.ts';
 import {
   createInitialWaaaghState,
   tickWaaaghOnTurnSwitch,
@@ -98,6 +100,7 @@ export function createBattleFromRoster(
       currentModelWounds: woundsPerModel,
       totalMaxWounds: ru.modelCount * woundsPerModel,
       isWarlord: ru.isWarlord,
+      ...(ru.enhancementId ? { enhancementId: ru.enhancementId } : {}),
       enhancementNameZh: enh?.nameZh ?? enh?.nameEn,
       deploymentStatus: 'board',
       isBattleShocked: false,
@@ -177,6 +180,17 @@ export function createBattleFromRoster(
             roster.selectedDetachmentIds,
             roster.units.map((u) => u.unitId)
           )
+        : undefined,
+    cultAmbush:
+      roster.factionId === 'genestealer-cults'
+        ? createInitialCultAmbushState(
+            roster.battleSize,
+            roster.units.some((u) => u.enhancementId === 'gsc-enh-xc-deeds')
+          )
+        : undefined,
+    prioritisedEfficiency:
+      roster.factionId === 'leagues-of-votann'
+        ? createInitialPrioritisedEfficiencyState()
         : undefined,
     cpLedger: [],
     logs: [
@@ -763,6 +777,17 @@ export function createPlayerSlotFromRoster(
             roster.units.map((u) => u.unitId)
           )
         : undefined,
+    cultAmbush:
+      roster.factionId === 'genestealer-cults'
+        ? createInitialCultAmbushState(
+            roster.battleSize,
+            roster.units.some((u) => u.enhancementId === 'gsc-enh-xc-deeds')
+          )
+        : undefined,
+    prioritisedEfficiency:
+      roster.factionId === 'leagues-of-votann'
+        ? createInitialPrioritisedEfficiencyState()
+        : undefined,
   };
 }
 
@@ -852,6 +877,8 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     cabalRituals: slotA.cabalRituals,
     battleFocus: slotA.battleFocus,
     powerFromPain: slotA.powerFromPain,
+    cultAmbush: slotA.cultAmbush,
+    prioritisedEfficiency: slotA.prioritisedEfficiency,
     cpLedger: [],
     logs: [
       {
@@ -915,6 +942,8 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     cabalRituals: battle.cabalRituals,
     battleFocus: battle.battleFocus,
     powerFromPain: battle.powerFromPain,
+    cultAmbush: battle.cultAmbush,
+    prioritisedEfficiency: battle.prioritisedEfficiency,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -993,6 +1022,8 @@ export function switchBattleViewingPlayer(
     cabalRituals: nextSlot.cabalRituals,
     battleFocus: nextSlot.battleFocus,
     powerFromPain: nextSlot.powerFromPain,
+    cultAmbush: nextSlot.cultAmbush,
+    prioritisedEfficiency: nextSlot.prioritisedEfficiency,
   };
 }
 
@@ -1076,6 +1107,8 @@ export function attachOpponentRosterToBattle(
     slotA.cabalRituals = battle.cabalRituals;
     slotA.battleFocus = battle.battleFocus;
     slotA.powerFromPain = battle.powerFromPain;
+    slotA.cultAmbush = battle.cultAmbush;
+    slotA.prioritisedEfficiency = battle.prioritisedEfficiency;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -1157,6 +1190,8 @@ export function applyMatchSyncSnapshot(
     cabalRituals: mySlot.cabalRituals,
     battleFocus: mySlot.battleFocus,
     powerFromPain: mySlot.powerFromPain,
+    cultAmbush: mySlot.cultAmbush,
+    prioritisedEfficiency: mySlot.prioritisedEfficiency,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

@@ -10,7 +10,9 @@ import { DARK_ANGELS_FACTION_CONFIG } from '../factions/dark-angels/config.ts';
 import { DEATH_GUARD_FACTION_CONFIG } from '../factions/death-guard/config.ts';
 import { DEATHWATCH_FACTION_CONFIG } from '../factions/deathwatch/config.ts';
 import { DRUKHARI_FACTION_CONFIG } from '../factions/drukhari/config.ts';
+import { GSC_FACTION_CONFIG } from '../factions/genestealer-cults/config.ts';
 import { GREY_KNIGHTS_FACTION_CONFIG } from '../factions/grey-knights/config.ts';
+import { VOTANN_FACTION_CONFIG } from '../factions/leagues-of-votann/config.ts';
 import { NECRONS_FACTION_CONFIG } from '../factions/necrons/config.ts';
 import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
 import { SPACE_MARINES_FACTION_CONFIG } from '../factions/space-marines/config.ts';
@@ -149,6 +151,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'thousand-sons': THOUSAND_SONS_FACTION_CONFIG,
   aeldari: AELDARI_FACTION_CONFIG,
   drukhari: DRUKHARI_FACTION_CONFIG,
+  'genestealer-cults': GSC_FACTION_CONFIG,
+  'leagues-of-votann': VOTANN_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -172,6 +176,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'thousand-sons': THOUSAND_SONS_FACTION_CONFIG.baseline,
   aeldari: AELDARI_FACTION_CONFIG.baseline,
   drukhari: DRUKHARI_FACTION_CONFIG.baseline,
+  'genestealer-cults': GSC_FACTION_CONFIG.baseline,
+  'leagues-of-votann': VOTANN_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -195,6 +201,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'thousand-sons': THOUSAND_SONS_FACTION_CONFIG.plugin,
   aeldari: AELDARI_FACTION_CONFIG.plugin,
   drukhari: DRUKHARI_FACTION_CONFIG.plugin,
+  'genestealer-cults': GSC_FACTION_CONFIG.plugin,
+  'leagues-of-votann': VOTANN_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -217,6 +225,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   'thousand-sons': [...THOUSAND_SONS_FACTION_CONFIG.armyRuleWidgets],
   aeldari: [...AELDARI_FACTION_CONFIG.armyRuleWidgets],
   drukhari: [...DRUKHARI_FACTION_CONFIG.armyRuleWidgets],
+  'genestealer-cults': [...GSC_FACTION_CONFIG.armyRuleWidgets],
+  'leagues-of-votann': [...VOTANN_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

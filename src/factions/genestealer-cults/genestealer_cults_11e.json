@@ -1,0 +1,3829 @@
+{
+  "factionId": "genestealer-cults",
+  "ruleset_version": "11e",
+  "sourceLabel": "Warhammer 40,000 11th Edition Genestealer Cults Faction Pack & Official GW MFM v1.6",
+  "updatedAt": "2026-12-05",
+  "nameEn": "Genestealer Cults",
+  "nameZh": "基因竊取者教派",
+  "isMockSample": false,
+  "dataVersion": "11E-MFM-v1.6",
+  "lastSyncedAt": "2026-12-05",
+  "armyRuleNameEn": "Cult Ambush",
+  "armyRuleNameZh": "教派伏擊 (Cult Ambush · 復甦點數池)",
+  "armyRuleTextEn": "Start with Resurgence Points by battle size (Incursion: 6, Strike Force: 10, Onslaught: 14). When a Cult Ambush unit is destroyed, spend its Resurgence cost to return an identical unit into Cult Ambush reserves and place a 32mm Cult Ambush marker >9\" from enemies (removed if enemy ends within 8\"). At end of opponent's next Movement phase, deploy wholly within 3\" (1st Battle Round ingress allowed in 11E!).",
+  "armyRuleTextZh": "開局依對戰規模獲得復甦點數（1,000 分 6 點／2,000 分 10 點／3,000 分 14 點）！教派單位全滅時可消耗對應點數滿員復活至教派伏擊並放置 32mm 伏擊標記（放置距敵 >9\"、敵結束移動於 8\" 內移除），對手下個移動階段末可於標記 3\" 內降落（11 版明確允許第 1 戰輪即可降落！）",
+  "armyRules": [
+    {
+      "id": "gsc-cult-ambush",
+      "nameEn": "Cult Ambush",
+      "nameZh": "教派伏擊 (Cult Ambush · 復甦點數池)",
+      "textEn": "Start with Resurgence Points (Incursion: 6, Strike Force: 10, Onslaught: 14). Spend RP when eligible units are destroyed to return them at full strength into Cult Ambush with a marker (>9\" placement, removed if enemy ends within 8\"). First battle round ingress is explicitly permitted in 11E.",
+      "textZh": "11 版核心軍團規則：開局持有復甦點數（1k=6 / 2k=10 / 3k=14），可於單位陣亡時扣點滿員復活至伏擊並放置 32mm 伏擊標記（距敵 >9\" 放置、敵 8\" 內踩掉），且第 1 戰輪即可從伏擊標記降落！"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "gsc-host-of-ascension",
+      "nameEn": "Host of Ascension",
+      "nameZh": "飛升大軍（3 DP・[HOSTS 互斥]・空降進場全武器連擊 1＋無視掩體！）",
+      "dpCost": 3,
+      "exclusiveTag": "HOSTS",
+      "unlockedDispositions": [
+        "take-and-hold",
+        "reconnaissance"
+      ],
+      "ruleName": "A Perfect Ambush",
+      "ruleNameZh": "完美伏擊 (A Perfect Ambush)",
+      "ruleText": "Each time a GENESTEALER CULTS unit from your army is set up on the battlefield as Reinforcements, until the end of your next Fight phase, weapons equipped by models in that unit have the [SUSTAINED HITS 1] and [IGNORES COVER] abilities.",
+      "ruleTextZh": "每當我方基因竊取者教派單位作為增援部署進場時（含深打、戰略預備隊與教派伏擊），直到你下個近戰階段結束前，該單位全武器獲得 [連擊 1 (SUSTAINED HITS 1)] 與 [無視掩體 (IGNORES COVER)]！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-hoa-chink",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "A Chink In Their Armour",
+          "nameZh": "破甲之隙",
+          "points": 20,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限基因竊取者教派角色。",
+          "textEn": "Each time the bearer is set up on the battlefield as Reinforcements, until the end of your next Fight phase, ranged weapons equipped by models in the bearer's unit have the [LETHAL HITS] ability.",
+          "textZh": "裝備者作為增援進場時，直到你下個近戰階段結束前，其小隊遠程武器獲得 [致命命中 (LETHAL HITS)]（配完美伏擊同時雙開連擊+致命！）"
+        },
+        {
+          "id": "gsc-enh-hoa-assassination",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Assassination Edict",
+          "nameZh": "刺殺密令",
+          "points": 15,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限基因竊取者教派角色。",
+          "textEn": "Each time a model in the bearer's unit makes an attack that targets a CHARACTER unit, add 1 to the Hit roll.",
+          "textZh": "裝備者小隊攻擊 [角色 (CHARACTER)] 單位時命中 +1。"
+        },
+        {
+          "id": "gsc-enh-hoa-our-time",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Our Time is Nigh",
+          "nameZh": "吾等之時已至",
+          "points": 20,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限基因竊取者教派角色。",
+          "textEn": "Once per battle, when the bearer's unit declares a charge, add 2 to Charge rolls made for the bearer's unit until the end of the phase.",
+          "textZh": "每場 1 次，裝備者小隊宣告衝鋒時，本階段衝鋒骰 +2！"
+        },
+        {
+          "id": "gsc-enh-hoa-prowling",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Prowling Agitant",
+          "nameZh": "潛行煽動者",
+          "points": 15,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限基因竊取者教派角色。",
+          "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and it is unengaged, this unit can make a Normal move of up to D6\".",
+          "textZh": "對手移動階段，若敵軍於 8\" 內結束移動且我方未接戰，裝備者小隊可立即常規移動最多 D6\"。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-hoa-coord",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Coordinated Trap",
+          "nameZh": "協同陷阱（雙隊集火 +1 致傷）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段開始時。",
+          "targetEn": "Two GENESTEALER CULTS units not yet selected to shoot or fight.",
+          "targetZh": "2 支尚未射擊／近戰的教派單位。",
+          "effectEn": "Select 1 enemy unit; both units can only target it this phase and add 1 to Wound rolls against it.",
+          "effectZh": "指定 1 支敵軍單位，該兩支我方單位本階段僅限攻擊該目標並獲得致傷 +1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-hoa-primed",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Primed and Readied",
+          "nameZh": "蓄勢待發（5+ 暴擊命中！）",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or the Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段。",
+          "targetEn": "One GENESTEALER CULTS unit not yet selected to attack.",
+          "targetZh": "1 支尚未攻擊的教派單位。",
+          "effectEn": "Until end of phase, unmodified Hit rolls of 5+ score Critical Hits.",
+          "effectZh": "本階段該單位攻擊改為 5+ 即觸發暴擊命中（完美引爆連擊 1＋致命命中）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-hoa-tunnel",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Tunnel Crawlers",
+          "nameZh": "地道潛行者（6\" 貼臉深打！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase (Reinforcements step).",
+          "whenZh": "我方移動階段增援步驟。",
+          "targetEn": "One GENESTEALER CULTS unit arriving via Deep Strike.",
+          "targetZh": "1 支正在進行深度打擊的教派單位。",
+          "effectEn": "Set up >6\" horizontally from all enemy units (cannot declare a charge this turn).",
+          "effectZh": "改為距敵 >6\" 即可貼臉空降進場！（本回合不可宣告衝鋒）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-hoa-lying",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Lying in Wait",
+          "nameZh": "伏兵伺機（伏擊點 6\" 內展開）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Your opponent's Movement phase.",
+          "whenZh": "對手移動階段。",
+          "targetEn": "One GENESTEALER CULTS BATTLELINE unit in Cult Ambush.",
+          "targetZh": "1 支處於教派伏擊中的戰線單位。",
+          "effectEn": "Set up wholly within 6\" of its Cult Ambush marker and outside Engagement Range.",
+          "effectZh": "改為在伏擊標記 6\" 內且不進入接戰範圍任意位置進場！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-hoa-return",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "Return to the Shadows",
+          "nameZh": "遁入陰影（敵末收回預備隊！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of your opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One unengaged GENESTEALER CULTS INFANTRY unit.",
+          "targetZh": "1 支未接戰的教派步兵單位。",
+          "effectEn": "Remove unit from battlefield and place into Strategic Reserves.",
+          "effectZh": "將該單位直接收回戰略預備隊，下輪再空降觸發完美伏擊！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-hoa-snare",
+          "detachmentId": "gsc-host-of-ascension",
+          "nameEn": "A Deadly Snare",
+          "nameZh": "致命陷阱（反衝鋒致命傷）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Charge phase, after enemy declares a charge.",
+          "whenZh": "對手衝鋒階段宣告衝鋒後。",
+          "targetEn": "One GENESTEALER CULTS INFANTRY unit targeted by that charge.",
+          "targetZh": "1 支被宣告衝鋒的教派步兵。",
+          "effectEn": "Roll D6: 2-4 deals D3 mortal wounds; 5+ deals 3 mortal wounds.",
+          "effectZh": "擲 1D6：2-4 對衝鋒敵軍造成 D3 致命傷，5+ 造成 3 點致命傷！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "gsc-biosanctic-broodsurge",
+      "nameEn": "Biosanctic Broodsurge",
+      "nameZh": "聖血基因浪潮（2 DP・畸變體／純種衝鋒 +1 與衝鋒近戰 +1A！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Hypermorphic Fury",
+      "ruleNameZh": "超變狂怒 (Hypermorphic Fury)",
+      "ruleText": "Add 1 to Charge rolls made for ABERRANTS, BIOPHAGUS and PURESTRAIN GENESTEALERS units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, add 1 to the Attacks characteristic of melee weapons equipped by models in that unit.",
+      "ruleTextZh": "畸變體 (ABERRANTS)、生化專家 (BIOPHAGUS) 與純種基因竊取者 (PURESTRAIN GENESTEALERS) 衝鋒骰 +1；且本回合若完成衝鋒，近戰武器攻擊次數 (A) +1！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-bb-predatory",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Predatory Instincts",
+          "nameZh": "掠食本能",
+          "points": 20,
+          "restrictionEn": "ABOMINANT, BIOPHAGUS or PATRIARCH model only.",
+          "restrictionZh": "僅限憎惡巨獸／生化專家／族長。",
+          "textEn": "Bearer's unit gains Infiltrators and can use Heroic Intervention for -1 CP regardless of other uses this phase.",
+          "textZh": "裝備者小隊獲得 [滲透 (Infiltrators)]，且可使用 -1 CP 英雄干預（無視本階段限用次數）！"
+        },
+        {
+          "id": "gsc-enh-bb-biomorph",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Biomorph Adaptation",
+          "nameZh": "生物形態適應",
+          "points": 25,
+          "restrictionEn": "ABOMINANT or PATRIARCH model only.",
+          "restrictionZh": "僅限憎惡巨獸或族長。",
+          "textEn": "Improve the AP and Damage characteristics of melee weapons equipped by the bearer by 1.",
+          "textZh": "裝備者近戰武器 AP 與傷害 (D) 各 +1！"
+        },
+        {
+          "id": "gsc-enh-bb-majesty",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Alien Majesty",
+          "nameZh": "異形威壓",
+          "points": 15,
+          "restrictionEn": "ABOMINANT, BIOPHAGUS or PATRIARCH model only.",
+          "restrictionZh": "僅限憎惡巨獸／生化專家／族長。",
+          "textEn": "While an enemy unit is within Engagement Range of bearer's unit, subtract 1 from enemy OC (min 1).",
+          "textZh": "接戰範圍內的敵軍單位 OC -1（最低 1）。"
+        },
+        {
+          "id": "gsc-enh-bb-regen",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Mutagenic Regeneration",
+          "nameZh": "突變再生",
+          "points": 10,
+          "restrictionEn": "ABOMINANT, BIOPHAGUS or PATRIARCH model only.",
+          "restrictionZh": "僅限憎惡巨獸／生化專家／族長。",
+          "textEn": "In each Command phase, one model in the bearer's unit regains 1 lost wound.",
+          "textZh": "每個指揮階段（含對手回合），裝備者小隊 1 名模型回復 1 點血量。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-bb-evasive",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Evasive Vanguard",
+          "nameZh": "閃避先鋒（重放伏擊標記）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, after enemy ends move within 8\" of Cult Ambush marker.",
+          "whenZh": "任一階段敵軍停在伏擊標記 8\" 內時。",
+          "targetEn": "One of those Cult Ambush markers.",
+          "targetZh": "1 枚面臨被移除的伏擊標記。",
+          "effectEn": "Relocate marker anywhere >8\" horizontally from all enemy units.",
+          "effectZh": "改將該伏擊標記重新放置於全場距敵 >8\" 處！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-bb-paroxysm",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Saintly Paroxysm",
+          "nameZh": "聖徒痙攣（角色陣亡自爆致命傷）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, after enemy destroys a GSC CHARACTER.",
+          "whenZh": "近戰階段我方教派角色陣亡後。",
+          "targetEn": "That destroyed CHARACTER model.",
+          "targetZh": "該剛陣亡的教派角色。",
+          "effectEn": "Roll D6: on 2+, enemy suffers D3 mortal wounds (2D3 if ABOMINANT or PATRIARCH).",
+          "effectZh": "擲 D6：2+ 對敵造成 D3 致命傷（若為憎惡巨獸或族長則改為 2D3 致命傷！）",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-bb-muscle",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Gene-twisted Muscle",
+          "nameZh": "基因扭曲肌肉（對巨獸／載具 +1 致傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ABERRANTS, BIOPHAGUS or PURESTRAIN GENESTEALERS unit.",
+          "targetZh": "1 支畸變體／生化專家／純種單位。",
+          "effectEn": "Add 1 to Wound rolls targeting MONSTER or VEHICLE until end of phase.",
+          "effectZh": "本階段對 [巨獸] 或 [載具] 致傷 +1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-bb-vigour",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Hyper-metabolic Vigour",
+          "nameZh": "超代謝活力（6\" 聚攏鞏固）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ABERRANTS, BIOPHAGUS or PURESTRAIN GENESTEALERS unit.",
+          "targetZh": "1 支畸變體／生化專家／純種單位。",
+          "effectEn": "Pile-in and Consolidation moves up to 6\" instead of 3\".",
+          "effectZh": "本階段聚攏與鞏固距離提升至 6\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-bb-surge",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Stimulated Bio-surge",
+          "nameZh": "激發生物浪潮（衝鋒 +2！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase.",
+          "whenZh": "我方衝鋒階段。",
+          "targetEn": "One ABERRANTS, BIOPHAGUS or PURESTRAIN GENESTEALERS unit.",
+          "targetZh": "1 支畸變體／生化專家／純種單位。",
+          "effectEn": "Add 2 to Charge rolls this phase.",
+          "effectZh": "本階段衝鋒骰 +2（搭配分遣隊 +1 共 +3！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-bb-horror",
+          "detachmentId": "gsc-biosanctic-broodsurge",
+          "nameEn": "Bio-horror Revelation",
+          "nameZh": "生體恐懼揭幕（9\" 內敵軍 -1 命中）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Start of opponent's Shooting phase.",
+          "whenZh": "對手射擊階段開始時。",
+          "targetEn": "One ABERRANTS, BIOPHAGUS or PURESTRAIN GENESTEALERS unit.",
+          "targetZh": "1 支畸變體／生化專家／純種單位。",
+          "effectEn": "Enemy units within 9\" take Leadership test (-1); on fail, -1 to Hit targeting your unit.",
+          "effectZh": "9\" 內敵軍射擊前須測領導力 (-1)，失敗則射擊我方單位命中 -1！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "gsc-outlander-claw",
+      "nameEn": "Outlander Claw",
+      "nameZh": "荒野之爪（2 DP・機車與載具 OC +1＋阿塔蘭豺狼黏點！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Rapid Takeover",
+      "ruleNameZh": "閃電接管 (Rapid Takeover)",
+      "ruleText": "While a GENESTEALER CULTS MOUNTED/VEHICLE model from your army is not Battle-shocked, add 1 to its OC. At the end of your Command phase, if one or more ATALAN JACKALS units are within range of an objective you control, it remains under your control (sticky).",
+      "ruleTextZh": "未震懾的教派 [騎乘 (MOUNTED)] 與 [載具 (VEHICLE)] 模型 OC +1；我方指揮階段結束時，阿塔蘭豺狼 (Atalan Jackals) 所控據點自動黏點！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-oc-commando",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Assault Commando",
+          "nameZh": "突擊特戰官",
+          "points": 15,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限基因竊取者教派角色。",
+          "textEn": "Re-roll Hit rolls for ranged attacks if bearer's unit disembarked from a TRANSPORT this turn.",
+          "textZh": "若本回合自運輸載具下車，裝備者小隊遠程攻擊全重擲命中！"
+        },
+        {
+          "id": "gsc-enh-oc-leech",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Cartographic Data-leech",
+          "nameZh": "測繪數據竊取",
+          "points": 10,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限基因竊取者教派角色。",
+          "textEn": "While embarked in a TRANSPORT, improve BS of weapons fired via Firing Deck by 1.",
+          "textZh": "乘車時，該運輸載具透過射擊甲板發射的武器彈道 (BS) 提升 1！"
+        },
+        {
+          "id": "gsc-enh-oc-serpentine",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Serpentine Tactics",
+          "nameZh": "蛇行機動",
+          "points": 10,
+          "restrictionEn": "GENESTEALER CULTS MOUNTED model only.",
+          "restrictionZh": "僅限教派騎乘角色（豺狼首領）。",
+          "textEn": "Bearer's unit is eligible to shoot in a turn in which it Fell Back.",
+          "textZh": "裝備者小隊撤退後仍可射擊。"
+        },
+        {
+          "id": "gsc-enh-oc-starfall",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Starfall Shells",
+          "nameZh": "星墜彈頭",
+          "points": 10,
+          "restrictionEn": "GENESTEALER CULTS MOUNTED model only.",
+          "restrictionZh": "僅限教派騎乘角色（豺狼首領）。",
+          "textEn": "Enemy unit hit by bearer's cult sniper rifle suffers -1 to Hit rolls until your next Shooting phase.",
+          "textZh": "被裝備者教派狙擊槍命中的敵軍單位，直到我方下個射擊階段開始前攻擊命中 -1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-oc-shadowed",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Along Shadowed Trails",
+          "nameZh": "沿暗影小徑（重放伏擊標記）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, after enemy ends move within 8\" of Cult Ambush marker.",
+          "whenZh": "任一階段敵軍進入伏擊標記 8\" 內時。",
+          "targetEn": "One of those Cult Ambush markers.",
+          "targetZh": "1 枚伏擊標記。",
+          "effectEn": "Relocate marker anywhere >8\" from all enemy units.",
+          "effectZh": "立即將該伏擊標記重新放置於距敵 >8\" 處！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-oc-devoted",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Devoted Crew",
+          "nameZh": "忠誠車組（歌利亞減傷 -1D）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase when targeted.",
+          "whenZh": "敵方射擊或近戰指定目標時。",
+          "targetEn": "One GOLIATH ROCKGRINDER or GOLIATH TRUCK.",
+          "targetZh": "1 輛歌利亞卡車或碎岩車。",
+          "effectEn": "Subtract 1 from Damage of attacks targeting your unit until end of phase.",
+          "effectZh": "本階段針對該載具的所有攻擊傷害 -1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-oc-close",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Close-range Shoot-out",
+          "nameZh": "近距槍戰（18\" 內致命命中）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One GSC MOUNTED or VEHICLE unit.",
+          "targetZh": "1 支教派騎乘或載具單位。",
+          "effectEn": "Ranged weapons gain [LETHAL HITS] targeting enemies within 18\".",
+          "effectZh": "本階段 18\" 內射擊獲得 [致命命中 (LETHAL HITS)]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-oc-feint",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Rapid Feint",
+          "nameZh": "疾速佯動（反應移動 6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase after enemy ends move within 8\".",
+          "whenZh": "對手移動階段敵軍停在 8\" 內時。",
+          "targetEn": "One ACHILLES RIDGERUNNERS or ATALAN JACKALS unit.",
+          "targetZh": "1 支阿基里斯越野車或阿塔蘭豺狼。",
+          "effectEn": "Your unit can make a Normal move of up to 6\".",
+          "effectZh": "我方單位立即常規移動最多 6\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-oc-deft",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Deft Manoeuvring",
+          "nameZh": "靈巧機動（4+ 無敵豁免）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when targeted.",
+          "whenZh": "對手射擊階段被指定時。",
+          "targetEn": "One ACHILLES RIDGERUNNERS or ATALAN JACKALS unit.",
+          "targetZh": "1 支阿基里斯越野車或阿塔蘭豺狼。",
+          "effectEn": "Models in your unit have a 4+ invulnerable save until end of phase.",
+          "effectZh": "本階段獲得 4+ 無敵豁免！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-oc-encircling",
+          "detachmentId": "gsc-outlander-claw",
+          "nameEn": "Encircling the Prey",
+          "nameZh": "包抄獵物（敵末版邊收預備隊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One unengaged GSC MOUNTED or VEHICLE unit wholly within 9\" of edge.",
+          "targetZh": "1 支位於版邊 9\" 內的未接戰騎乘／載具。",
+          "effectEn": "Remove from battlefield into Strategic Reserves.",
+          "effectZh": "直接收回戰略預備隊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "gsc-xenocreed-congregation",
+      "nameEn": "Xenocreed Congregation",
+      "nameZh": "異形信條集會（2 DP・帶領袖重擲突進衝鋒＋教派三巨頭 3+++！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleName": "Unquestioning Fanaticism",
+      "ruleNameZh": "盲目狂熱 (Unquestioning Fanaticism)",
+      "ruleText": "For each ACOLYTE HYBRIDS, HYBRID METAMORPHS and NEOPHYTE HYBRIDS unit led by a CHARACTER, re-roll Advance and Charge rolls. If that CHARACTER is a MAGUS, PRIMUS or ACOLYTE ICONWARD, it has Feel No Pain 3+ while leading.",
+      "ruleTextZh": "由角色帶領的侍僧、變形體與新兵小隊皆可重擲突進與衝鋒骰；且賢者 (MAGUS)、大長老 (PRIMUS) 與旗手 (ICONWARD) 帶隊時自身獲 3+ 無懼傷痛！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-xc-deeds",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Deeds that Speak to the Masses",
+          "nameZh": "感召群眾之舉（開局 +2 復甦點！）",
+          "points": 25,
+          "restrictionEn": "MAGUS, PRIMUS or ACOLYTE ICONWARD only.",
+          "restrictionZh": "僅限賢者／大長老／侍僧旗手。",
+          "textEn": "You start the battle with 2 additional Resurgence points.",
+          "textZh": "開局額外獲得 +2 點復甦點數（2,000 分 10→12 點）！"
+        },
+        {
+          "id": "gsc-enh-xc-denunciator",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Denunciator of Tyrants",
+          "nameZh": "暴君斥責者",
+          "points": 25,
+          "restrictionEn": "MAGUS, PRIMUS or ACOLYTE ICONWARD only.",
+          "restrictionZh": "僅限賢者／大長老／侍僧旗手。",
+          "textEn": "Add 1 to Hit and Wound rolls when targeting a CHARACTER unit.",
+          "textZh": "裝備者小隊攻擊 [角色] 單位時命中 +1 且致傷 +1！"
+        },
+        {
+          "id": "gsc-enh-xc-reliquant",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Gene-sire's Reliquant",
+          "nameZh": "基因之父聖物",
+          "points": 5,
+          "restrictionEn": "MAGUS, PRIMUS or ACOLYTE ICONWARD only.",
+          "restrictionZh": "僅限賢者／大長老／侍僧旗手。",
+          "textEn": "Re-roll Battle-shock tests taken for the bearer's unit.",
+          "textZh": "裝備者小隊可重擲戰鬥震懾測試。"
+        },
+        {
+          "id": "gsc-enh-xc-incendiary",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Incendiary Inspiration",
+          "nameZh": "煽動啟示",
+          "points": 15,
+          "restrictionEn": "MAGUS, PRIMUS or ACOLYTE ICONWARD only.",
+          "restrictionZh": "僅限賢者／大長老／侍僧旗手。",
+          "textEn": "Bearer's unit is eligible to declare a charge in a turn in which it Advanced.",
+          "textZh": "裝備者小隊突進後仍可宣告衝鋒！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-xc-martyr",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Vengeance for the Martyr!",
+          "nameZh": "為殉道者復仇！",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase after enemy destroys a GSC CHARACTER.",
+          "whenZh": "我方教派角色被殲滅時。",
+          "targetEn": "One other GSC CHARACTER.",
+          "targetZh": "另一名教派角色。",
+          "effectEn": "For rest of battle, Acolytes/Metamorphs/Neophytes re-roll Hit 1s (full Hit re-roll if Magus/Primus/Iconward) vs that enemy.",
+          "effectZh": "整場對戰中，我方侍僧／變形體／新兵打該仇敵重擲命中 1（若陣亡者為三巨頭則全重擲命中！）",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-xc-frenzied",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Frenzied Devotion",
+          "nameZh": "狂熱獻身（近戰 +1A/+1WS）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One ACOLYTE, METAMORPHS or NEOPHYTE unit.",
+          "targetZh": "1 支侍僧／變形體／新兵小隊。",
+          "effectEn": "Non-Character models gain +1A and +1WS on melee weapons, and melee weapons gain [HAZARDOUS].",
+          "effectZh": "非角色模型近戰 +1A 與 +1WS（武器同時獲得 [危險]）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-xc-tireless",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Tireless Fervour",
+          "nameZh": "不倦熱情（突進／撤退仍衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase.",
+          "whenZh": "我方衝鋒階段。",
+          "targetEn": "One ACOLYTE, METAMORPHS or NEOPHYTE unit.",
+          "targetZh": "1 支侍僧／變形體／新兵小隊。",
+          "effectEn": "Eligible to charge after Advance/Fall Back; optionally re-roll charge if charging enemy engaged with friendly CHARACTER.",
+          "effectZh": "突進／撤退後可衝鋒，若支援已接戰角色更可重擲衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-xc-celerity",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "Transcendent Celerity",
+          "nameZh": "超越迅捷（遠程獲突擊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One ACOLYTE, METAMORPHS or NEOPHYTE unit.",
+          "targetZh": "1 支侍僧／變形體／新兵小隊。",
+          "effectEn": "Ranged weapons gain [ASSAULT] until end of phase.",
+          "effectZh": "本階段遠程武器獲得 [突擊 (ASSAULT)]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-xc-downtrodden",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "The Downtrodden Rise",
+          "nameZh": "受壓迫者崛起（免標記 6\" 進場！）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Movement phase.",
+          "whenZh": "對手移動階段結束時。",
+          "targetEn": "One ACOLYTE, METAMORPHS or NEOPHYTE unit in Cult Ambush.",
+          "targetZh": "1 支伏擊中的侍僧／變形體／新兵。",
+          "effectEn": "Set up without a marker anywhere >6\" horizontally from all enemy units.",
+          "effectZh": "無需伏擊標記，直接於距敵 >6\" 任意位置落地進場！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-xc-anguish",
+          "detachmentId": "gsc-xenocreed-congregation",
+          "nameEn": "The Path of Anguish",
+          "nameZh": "苦難之路（被射血湧 D6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase after unit suffers casualties.",
+          "whenZh": "對手射擊造成我方損員後。",
+          "targetEn": "One ACOLYTE or NEOPHYTE unit.",
+          "targetZh": "1 支侍僧或新兵小隊。",
+          "effectEn": "Move up to D6\" toward closest enemy (can enter Engagement Range).",
+          "effectZh": "朝最近敵軍血湧移動最多 D6\"（可直接衝進接戰範圍！）",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "gsc-brood-brothers-auxilia",
+      "nameEn": "Brood Brothers Auxilia",
+      "nameZh": "巢裔兄弟輔助軍（2 DP・星界軍盟軍協同交叉火力 +1 命中！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Integrated Tactics",
+      "ruleNameZh": "協同戰術 (Integrated Tactics)",
+      "ruleText": "Include up to 500/1000/1500 pts of ASTRA MILITARUM units (no Voice of Command/Epic Hero/Ogryn/Tempestus/Aircraft). When an AM unit targets an enemy within 18\", GSC ranged attacks against that target gain +1 to Hit until end of phase.",
+      "ruleTextZh": "可混編星界軍（1k 500分 / 2k 1,000分 / 3k 1,500分；不含命令／史詩英雄／歐格林／暴風兵／飛行器）。星界軍指定 18\" 內目標射擊後，本階段我方教派遠程打該目標命中 +1！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-bba-reprisal",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "Adaptive Reprisal",
+          "nameZh": "適應性報復",
+          "points": 15,
+          "restrictionEn": "GSC INFANTRY model only.",
+          "restrictionZh": "僅限教派步兵角色。",
+          "textEn": "Heroic Intervention targeting bearer's unit costs -1 CP.",
+          "textZh": "對裝備者小隊使用「英雄干預」減免 1 CP。"
+        },
+        {
+          "id": "gsc-enh-bba-firepoint",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "Fire-point Commander",
+          "nameZh": "火力點指揮官",
+          "points": 10,
+          "restrictionEn": "GSC INFANTRY model only.",
+          "restrictionZh": "僅限教派步兵角色。",
+          "textEn": "Fire Overwatch with bearer's unit hits on unmodified 5+.",
+          "textZh": "裝備者小隊執行火力警戒 (Overwatch) 改為 5+ 命中！"
+        },
+        {
+          "id": "gsc-enh-bba-espionage",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "Martial Espionage",
+          "nameZh": "軍事間諜",
+          "points": 25,
+          "restrictionEn": "GSC INFANTRY model only.",
+          "restrictionZh": "僅限教派步兵角色。",
+          "textEn": "Once/turn, 1 AM INFANTRY/MOUNTED unit within 9\" improves ranged AP by 1.",
+          "textZh": "每回合 1 次，9\" 內 1 支星界軍步兵／騎乘單位射擊 AP +1！"
+        },
+        {
+          "id": "gsc-enh-bba-hero",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "The Hero Returned",
+          "nameZh": "英雄歸來",
+          "points": 20,
+          "restrictionEn": "GSC INFANTRY model only.",
+          "restrictionZh": "僅限教派步兵角色。",
+          "textEn": "Improve Leadership and OC of bearer's unit by 1.",
+          "textZh": "裝備者小隊 Ld 改善 1、OC +1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-bba-iron",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "In the Shadow of Iron",
+          "nameZh": "鋼鐵陰影下（依載具重放伏擊點）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase when enemy ends move within 8\" of Cult Ambush marker.",
+          "whenZh": "敵軍停在伏擊標記 8\" 內時。",
+          "targetEn": "One ASTRA MILITARUM VEHICLE unit.",
+          "targetZh": "1 輛星界軍載具。",
+          "effectEn": "Relocate marker >8\" from enemies and wholly within 6\" of that vehicle.",
+          "effectZh": "將該伏擊標記移至星界軍載具 6\" 內且距敵 >8\" 處！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-bba-reinforce",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "Regimental Reinforcements",
+          "nameZh": "兵團增援（星界軍 3+ 復活進伏擊！）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Once/battle after AM INFANTRY REGIMENT unit is destroyed.",
+          "whenZh": "每場 1 次，星界軍步兵兵團單位被殲滅時。",
+          "targetEn": "That destroyed AM INFANTRY REGIMENT unit.",
+          "targetZh": "該剛陣亡的星界軍步兵單位。",
+          "effectEn": "On 3+, return identical unit into Cult Ambush and place a marker >8\" from enemies.",
+          "effectZh": "擲 3+ 直接將該星界軍步兵滿員復活進教派伏擊並放 1 枚標記！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-bba-suppress",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "Suppress and Overwhelm",
+          "nameZh": "壓制淹沒（禁警戒＋重擲衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase after an AM unit shoots.",
+          "whenZh": "星界軍單位射擊後。",
+          "targetEn": "That AM unit.",
+          "targetZh": "該星界軍單位。",
+          "effectEn": "Hit enemy cannot use Fire Overwatch and GSC units re-roll charges against it.",
+          "effectZh": "被命中敵軍本回合不可開火力警戒，且教派單位衝鋒該目標可重擲！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-bba-losses",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "Acceptable Losses",
+          "nameZh": "可接受代價（射入接戰！）",
+          "cp": 2,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One ASTRA MILITARUM unit.",
+          "targetZh": "1 支星界軍單位。",
+          "effectEn": "Can shoot enemy engaged with GSC units; each engaged GSC unit takes D3+1 MW on 5+.",
+          "effectZh": "星界軍可直接對接戰中敵軍齊射（事後接戰友軍擲 5+ 吃 D3+1 致命傷）。",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-bba-symbiotic",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "Symbiotic Destruction",
+          "nameZh": "共生毀滅（雙軍集火重擲致傷 1）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段。",
+          "targetEn": "One AM unit and one GSC unit.",
+          "targetZh": "1 支星界軍＋1 支教派單位。",
+          "effectEn": "Both target same enemy and re-roll Wound rolls of 1.",
+          "effectZh": "雙隊鎖定同一敵軍射擊，全武器重擲致傷 1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-bba-network",
+          "detachmentId": "gsc-brood-brothers-auxilia",
+          "nameEn": "A Dark Network",
+          "nameZh": "暗網警戒（敵深打反應移 6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Reinforcements step after enemy arrives.",
+          "whenZh": "對手增援步驟敵軍落地後。",
+          "targetEn": "One AM or GSC non-Monster/Vehicle unit within 12\".",
+          "targetZh": "12\" 內 1 支非巨獸／載具友軍。",
+          "effectEn": "Make a Normal move of up to 6\".",
+          "effectZh": "立即常規移動最多 6\"！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "gsc-final-day",
+      "nameEn": "Final Day",
+      "nameZh": "終末之日（2 DP・泰倫先鋒入侵者盟軍＋催化靈氣 +1 命中！）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleName": "Psionic Parasitism & Catalyst",
+      "ruleNameZh": "靈能寄生與催化光環 (Psionic Parasitism)",
+      "ruleText": "Include up to 500/1000/1500 pts of TYRANIDS VANGUARD INVADER units (excl. Aircraft/Broodlord/Genestealers). TYRANIDS units gain Catalyst Aura (6\": GSC attacks targeting enemies within 6\" gain +1 to Hit); Synapse units can drain D3+1 MW from nearby GSC to heal & buff Tyranids +1 Hit.",
+      "ruleTextZh": "可混編泰倫 [先鋒入侵者]（1k 500分 / 2k 1,000分 / 3k 1,500分；不含飛行器／巢主／基因竊取者）。泰倫單位自帶 6\" 催化靈氣讓教派打範圍內敵軍命中 +1，突觸單位可吸取教派血量治療並獲 +1 命中！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-fd-enraptured",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Enraptured Damnation",
+          "nameZh": "狂喜沉淪",
+          "points": 10,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限教派角色。",
+          "textEn": "Enemy units cannot use Fire Overwatch against bearer's unit.",
+          "textZh": "敵軍無法對裝備者小隊使用「火力警戒」！"
+        },
+        {
+          "id": "gsc-enh-fd-inhuman",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Inhuman Integration",
+          "nameZh": "非人融合",
+          "points": 20,
+          "restrictionEn": "GENESTEALER CULTS model only.",
+          "restrictionZh": "僅限教派角色。",
+          "textEn": "Weapons gain [SUSTAINED HITS 1] targeting enemies within 6\" of friendly TYRANIDS.",
+          "textZh": "攻擊距離友軍泰倫 6\" 內的敵軍時，全武器獲 [連擊 1]！"
+        },
+        {
+          "id": "gsc-enh-fd-auger",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Synaptic Auger",
+          "nameZh": "突觸鑽孔",
+          "points": 15,
+          "restrictionEn": "TYRANIDS model only.",
+          "restrictionZh": "僅限泰倫盟軍角色。",
+          "textEn": "Double wounds regained from Psionic Parasitism.",
+          "textZh": "由「靈能寄生」回復的血量加倍！"
+        },
+        {
+          "id": "gsc-enh-fd-tyrant",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Vanguard Tyrant",
+          "nameZh": "先鋒暴君",
+          "points": 25,
+          "restrictionEn": "WINGED HIVE TYRANT model only.",
+          "restrictionZh": "僅限飛翼蟲巢暴君。",
+          "textEn": "Improve S and AP of bearer's melee weapons by 1.",
+          "textZh": "近戰武器力量 (S) 與 AP 各 +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-fd-hyper",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Hyperferocity",
+          "nameZh": "超絕兇猛（重擲致傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段。",
+          "targetEn": "One GENESTEALER CULTS unit.",
+          "targetZh": "1 支教派單位。",
+          "effectEn": "Re-roll Wound 1s (full Wound re-rolls if friendly TYRANIDS within 6\" of target).",
+          "effectZh": "近戰重擲致傷 1（若目標 6\" 內有泰倫盟軍則全重擲致傷！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-fd-psi",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Psi Surge",
+          "nameZh": "靈能湧動（催化範圍 +3\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of any phase.",
+          "whenZh": "任一階段開始時。",
+          "targetEn": "One TYRANIDS unit.",
+          "targetZh": "1 支泰倫盟軍單位。",
+          "effectEn": "Increase Catalyst aura range by 3\" until your next Command phase.",
+          "effectZh": "催化光環範圍擴大至 9\"（直到我方下個指揮階段）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-fd-avenge",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Avenge the Star Children",
+          "nameZh": "為星之子復仇（全場 +1 命中致傷）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase after enemy destroys TYRANIDS CHARACTER.",
+          "whenZh": "敵軍殲滅泰倫角色後。",
+          "targetEn": "That destroyed TYRANIDS CHARACTER.",
+          "targetZh": "該剛陣亡的泰倫角色。",
+          "effectEn": "For rest of battle, GSC attacks vs that enemy gain +1 Hit and +1 Wound.",
+          "effectZh": "整場對戰中，所有教派單位攻擊該仇敵命中 +1、致傷 +1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-fd-divine",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Divine Imperative",
+          "nameZh": "神聖律令（衝鋒 +1 與重擲）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase when GSC within 12\" of engaged TYRANIDS charges.",
+          "whenZh": "衝鋒階段鄰近接戰泰倫時。",
+          "targetEn": "That GENESTEALER CULTS unit.",
+          "targetZh": "該教派單位。",
+          "effectEn": "+1 to Charge rolls (optional re-roll if ending engaged with same enemy).",
+          "effectZh": "衝鋒骰 +1（若衝入同一目標可同時重擲衝鋒！）",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-fd-darting",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Darting Attacks",
+          "nameZh": "疾掠突襲（泰倫撤退仍射擊衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting",
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting or Charge phase.",
+          "whenZh": "我方射擊或衝鋒階段。",
+          "targetEn": "One TYRANIDS unit.",
+          "targetZh": "1 支泰倫盟軍單位。",
+          "effectEn": "Eligible to shoot and charge after Falling Back.",
+          "effectZh": "該泰倫單位撤退後仍可射擊與衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-fd-tunnels",
+          "detachmentId": "gsc-final-day",
+          "nameEn": "Resistance Tunnels",
+          "nameZh": "反抗地道（敵末收回預備隊）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時。",
+          "targetEn": "One unengaged GSC or TYRANIDS unit.",
+          "targetZh": "1 支未接戰的教派或泰倫單位。",
+          "effectEn": "Remove from battlefield into Strategic Reserves.",
+          "effectZh": "直接收回戰略預備隊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "gsc-heroes-of-the-uprising",
+      "nameEn": "Heroes of the Uprising",
+      "nameZh": "起義群雄（1 DP・11E 新增・四大孤狼刺客重擲命中致傷 1！）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleName": "Killer Reputation",
+      "ruleNameZh": "殺手威名 (Killer Reputation)",
+      "ruleText": "Friendly Kelermorph, Locus, Reductus Saboteur and Sanctus models gain the KILLER keyword. Friendly KILLER models re-roll Hit rolls of 1 and Wound rolls of 1.",
+      "ruleTextZh": "三臂槍手 (Kelermorph)、近衛刺客 (Locus)、爆破專家 (Reductus Saboteur) 與聖徒刺客 (Sanctus) 獲得 [殺手 (KILLER)]，攻擊皆可重擲命中 1 與致傷 1！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-hotu-ammo",
+          "detachmentId": "gsc-heroes-of-the-uprising",
+          "nameEn": "Contraband Munitions",
+          "nameZh": "走私彈藥",
+          "points": 20,
+          "restrictionEn": "Kelermorph or Reductus Saboteur only.",
+          "restrictionZh": "僅限三臂槍手或爆破專家。",
+          "textEn": "This unit's ranged attacks have +2 S.",
+          "textZh": "該模型遠程攻擊力量 (S) +2！"
+        },
+        {
+          "id": "gsc-enh-hotu-toxins",
+          "detachmentId": "gsc-heroes-of-the-uprising",
+          "nameEn": "Gene-tailored Toxins",
+          "nameZh": "基因定製毒素",
+          "points": 35,
+          "restrictionEn": "Locus or Sanctus only.",
+          "restrictionZh": "僅限近衛刺客或聖徒刺客。",
+          "textEn": "This model's attacks have +1 D.",
+          "textZh": "該模型所有攻擊傷害 (D) +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-hotu-surging",
+          "detachmentId": "gsc-heroes-of-the-uprising",
+          "nameEn": "Surging Broodworship",
+          "nameZh": "狂熱崇拜（殺手獲毀滅創傷！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊或近戰階段。",
+          "targetEn": "One friendly KILLER unit.",
+          "targetZh": "1 支友軍 [殺手] 單位。",
+          "effectEn": "Attacks made by KILLER models gain [DEVASTATING WOUNDS].",
+          "effectZh": "本階段殺手模型全部攻擊獲得 [毀滅創傷 (DEVASTATING WOUNDS)]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-hotu-loyal",
+          "detachmentId": "gsc-heroes-of-the-uprising",
+          "nameEn": "Loyal to the End",
+          "nameZh": "至死忠誠（2+ 死前反擊）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase when enemy targets a friendly KILLER unit.",
+          "whenZh": "近戰階段友軍殺手被攻擊時。",
+          "targetEn": "That KILLER unit.",
+          "targetZh": "該 [殺手] 單位。",
+          "effectEn": "When destroyed before fighting, roll D6: on 1 enemy takes 1 MW; on 2+ fight on death.",
+          "effectZh": "陣亡前擲 D6：2+ 立即死前反擊，擲 1 仍反彈 1 點致命傷！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-hotu-legend",
+          "detachmentId": "gsc-heroes-of-the-uprising",
+          "nameEn": "Living up to Legend",
+          "nameZh": "不負傳奇（擊殺解全場 12\" 震懾）",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "After a KILLER unit destroys an enemy unit or Character.",
+          "whenZh": "殺手擊殺敵單位或角色後。",
+          "targetEn": "That KILLER unit.",
+          "targetZh": "該 [殺手] 單位。",
+          "effectEn": "Each visible battle-shocked GSC unit within 12\" is no longer Battle-shocked.",
+          "effectZh": "12\" 內所有可見的震懾友軍立即解除戰鬥震懾！",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "gsc-purestrain-broodswarm",
+      "nameEn": "Purestrain Broodswarm",
+      "nameZh": "純種基因巢群（1 DP・11E 新增・[PURESTRAIN]・純種回合末免費收預備隊！）",
+      "dpCost": 1,
+      "exclusiveTag": "PURESTRAIN",
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleName": "Enemy Within",
+      "ruleNameZh": "內在之敵 (Enemy Within)",
+      "ruleText": "At the end of your opponent's Fight phase, friendly unengaged Purestrain Genestealers units can be placed into Strategic Reserves. (PURESTRAIN tag)",
+      "ruleTextZh": "對手近戰階段結束時，所有未接戰的純種基因竊取者 (Purestrain Genestealers) 皆可免費收回戰略預備隊！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-pb-mark",
+          "detachmentId": "gsc-purestrain-broodswarm",
+          "nameEn": "Mark of the Star Children (Upgrade)",
+          "nameZh": "星之子印記（純種全面強化！）",
+          "points": 30,
+          "restrictionEn": "Purestrain Genestealers unit only.",
+          "restrictionZh": "僅限純種基因竊取者小隊升級。",
+          "textEn": "This unit gains +1 T, 4+ Sv, and +1 S on melee attacks.",
+          "textZh": "該隊純種全面升級為 T5 / 4+ 護甲，且近戰力量 (S) +1（變 S5 AP-2）！"
+        },
+        {
+          "id": "gsc-enh-pb-talons",
+          "detachmentId": "gsc-purestrain-broodswarm",
+          "nameEn": "Talons of the Sire",
+          "nameZh": "血祖之爪",
+          "points": 15,
+          "restrictionEn": "Patriarch model only.",
+          "restrictionZh": "僅限族長。",
+          "textEn": "This unit's attacks can re-roll Wound rolls of 1.",
+          "textZh": "裝備者小隊攻擊可重擲致傷 1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-pb-reactions",
+          "detachmentId": "gsc-purestrain-broodswarm",
+          "nameEn": "Inhuman Reactions",
+          "nameZh": "非人反應（被逼近走 D3+3\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase when enemy ends within 8\" of unengaged Purestrains.",
+          "whenZh": "敵軍停在純種 8\" 內時。",
+          "targetEn": "That Purestrain Genestealers unit.",
+          "targetZh": "該純種基因竊取者小隊。",
+          "effectEn": "Make a Normal move of up to D3+3\".",
+          "effectZh": "立即常規移動最多 D3+3\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-pb-crawling",
+          "detachmentId": "gsc-purestrain-broodswarm",
+          "nameEn": "Crawling Horror",
+          "nameZh": "匍匐恐懼（偵測距離 -6\"）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Start of opponent's Movement phase.",
+          "whenZh": "對手移動階段開始時。",
+          "targetEn": "One friendly Purestrain Genestealers unit.",
+          "targetZh": "1 支純種基因竊取者小隊。",
+          "effectEn": "Your unit has -6\" detection range until end of turn.",
+          "effectZh": "直到本回合結束，該隊偵測距離縮減 6\"！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-pb-lurk",
+          "detachmentId": "gsc-purestrain-broodswarm",
+          "nameEn": "Lurk and Strike",
+          "nameZh": "潛伏反擊（撤退仍衝鋒）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase when Purestrains Fall Back.",
+          "whenZh": "純種撤退時。",
+          "targetEn": "That Purestrain Genestealers unit.",
+          "targetZh": "該純種基因竊取者小隊。",
+          "effectEn": "Eligible to declare a charge this turn after Falling Back.",
+          "effectZh": "本回合撤退後依然可以宣告衝鋒！",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "gsc-xenocult-masses",
+      "nameEn": "Xenocult Masses",
+      "nameZh": "異形教派群眾（1 DP・11E 新增・[HOSTS 互斥]・地形內新兵每回合免費回 3 血！）",
+      "dpCost": 1,
+      "exclusiveTag": "HOSTS",
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Hordes of the Faithful",
+      "ruleNameZh": "虔誠人海 (Hordes of the Faithful)",
+      "ruleText": "In your Command phase, if a friendly Neophyte Hybrids unit is within a terrain area, that unit heals 3 wounds. (HOSTS tag — cannot be taken with Host of Ascension)",
+      "ruleTextZh": "我方指揮階段，位於地形區域內的每支新兵混血兒 (Neophyte Hybrids) 自動回復 3 點血量（與飛升大軍共享 [HOSTS] 互斥標籤）！",
+      "enhancements": [
+        {
+          "id": "gsc-enh-xm-disguises",
+          "detachmentId": "gsc-xenocult-masses",
+          "nameEn": "Devious Disguises (Upgrade)",
+          "nameZh": "狡詐偽裝（新兵偵測 -3\"）",
+          "points": 15,
+          "restrictionEn": "Neophyte Hybrids unit only.",
+          "restrictionZh": "僅限新兵混血兒小隊升級。",
+          "textEn": "This unit has -3\" detection range.",
+          "textZh": "該新兵小隊偵測距離 -3\"！"
+        },
+        {
+          "id": "gsc-enh-xm-inspired",
+          "detachmentId": "gsc-xenocult-masses",
+          "nameEn": "Inspired to Greatness",
+          "nameZh": "感召偉業（重擲傷害）",
+          "points": 15,
+          "restrictionEn": "Magus or Primus model only.",
+          "restrictionZh": "僅限賢者或大長老。",
+          "textEn": "This unit's attacks can re-roll Damage rolls.",
+          "textZh": "裝備者小隊所有攻擊可重擲傷害骰！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "gsc-st-xm-slunk",
+          "detachmentId": "gsc-xenocult-masses",
+          "nameEn": "Slunk from the Underbelly",
+          "nameZh": "潛出底巢（地形內減 1 AP）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase when targeting Neophytes wholly in terrain.",
+          "whenZh": "敵方射擊全隊位於地形內的新兵時。",
+          "targetEn": "That Neophyte Hybrids unit.",
+          "targetZh": "該新兵混血兒小隊。",
+          "effectEn": "Ranged attacks targeting your unit worsen AP by 1.",
+          "effectZh": "針對該隊的遠程攻擊 AP 惡化 1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "gsc-st-xm-eyes",
+          "detachmentId": "gsc-xenocult-masses",
+          "nameEn": "Eyes of the Cult",
+          "nameZh": "教派之眼（地形敵軍 +6\" 偵測）",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始時。",
+          "targetEn": "One Neophyte Hybrids unit within a terrain area.",
+          "targetZh": "1 支位於地形內的新兵小隊。",
+          "effectEn": "Enemy units within that terrain area have +6\" detection range.",
+          "effectZh": "該地形內所有敵軍偵測距離 +6\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "gsc-st-xm-hail",
+          "detachmentId": "gsc-xenocult-masses",
+          "nameEn": "Fanatical Hail",
+          "nameZh": "狂熱彈雨（新兵全重擲命中！）",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase when Neophytes are selected to shoot.",
+          "whenZh": "新兵被選為射擊時。",
+          "targetEn": "That Neophyte Hybrids unit.",
+          "targetZh": "該新兵混血兒小隊。",
+          "effectEn": "Select 1 enemy unit; ranged attacks targeting it can re-roll Hit rolls.",
+          "effectZh": "指定 1 支敵軍單位，該新兵小隊對其射擊全重擲命中！",
+          "isCounterPlay": false
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "gsc-patriarch",
+      "nameEn": "Patriarch",
+      "nameZh": "教派族長（最高統帥必為戰帥・純種近戰毀滅創傷！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "50mm",
+      "stats": {
+        "m": "8\"",
+        "t": 5,
+        "sv": "4+",
+        "invuln": "4+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "PATRIARCH",
+        "PSYKER"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-pat-claws",
+          "nameEn": "Patriarch's claws",
+          "nameZh": "族長利爪",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-pat-sup",
+          "nameEn": "Supreme Commander",
+          "nameZh": "最高統帥（限 1 名且必為戰帥）",
+          "textEn": "Max 1 PATRIARCH in army; if included, must be your WARLORD.",
+          "textZh": "全軍限編 1 名族長；若編入則必須擔任戰帥 (WARLORD)。"
+        },
+        {
+          "id": "gsc-ab-pat-might",
+          "nameEn": "Might From Beyond",
+          "nameZh": "異界之力（純種毀滅創傷）",
+          "textEn": "While leading a unit, melee weapons equipped by models in that unit have [DEVASTATING WOUNDS].",
+          "textZh": "帶領純種時，全隊近戰武器獲得 [毀滅創傷 (DEVASTATING WOUNDS)]！"
+        },
+        {
+          "id": "gsc-ab-pat-horror",
+          "nameEn": "Cosmic Horror & Psychic Familiar",
+          "nameZh": "宇宙恐懼（6\"／12\" 震懾光環）",
+          "textEn": "Start of Fight phase, enemies within 6\" (once/battle 12\" with Familiar) take Battle-shock test.",
+          "textZh": "近戰階段開始時 6\" 內（每場 1 次靈寵擴至 12\"）敵軍立即進行戰鬥震懾測試！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike",
+        "Infiltrators"
+      ],
+      "leaderTargets": [
+        "gsc-purestrain-genestealers"
+      ]
+    },
+    {
+      "id": "gsc-primus",
+      "nameEn": "Primus",
+      "nameZh": "大長老（帶隊命中 +1＋開局重部署 3 隊！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "PRIMUS"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-pri-needle",
+          "nameEn": "Scoped needle pistol",
+          "nameZh": "狙擊毒針手槍",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 1,
+          "ap": 0,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-pri-sword",
+          "nameEn": "Cult bonesword",
+          "nameZh": "教派骨劍",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-pri-claw",
+          "nameEn": "Toxin injector claw",
+          "nameZh": "注毒利爪",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "EXTRA ATTACKS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-pri-dema",
+          "nameEn": "Cult Demagogue",
+          "nameZh": "教派煽動家（全隊攻擊命中 +1！）",
+          "textEn": "While leading a unit, add 1 to Hit rolls for models in that unit.",
+          "textZh": "帶隊時全隊所有射擊與近戰攻擊命中 +1！"
+        },
+        {
+          "id": "gsc-ab-pri-redep",
+          "nameEn": "Decoys and Misdirection",
+          "nameZh": "誘餌誤導（戰前重部署 3 隊！）",
+          "textEn": "After deployment, redeploy up to 3 GSC units (can place into Strategic Reserves ignoring cap).",
+          "textZh": "雙方部署完畢後，可重部署最多 3 支教派單位（可直接收入戰略預備隊且無視上限）！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ]
+    },
+    {
+      "id": "gsc-magus",
+      "nameEn": "Magus",
+      "nameZh": "教派賢者（靈能干擾敵軍 -1 命中＋解除震懾）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "MAGUS",
+        "PSYKER"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-mag-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-mag-stave",
+          "nameEn": "Force stave",
+          "nameZh": "靈能法杖",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-mag-mind",
+          "nameEn": "Mind Control & Familiar",
+          "nameZh": "心靈控制（18\"／24\" 敵軍 -1 命中）",
+          "textEn": "Start of opp Shooting phase, 1 enemy within 18\" (once/battle 24\"): 2-5 = -1 Hit, 6 = -1 Hit & -1 Wound (1 = D3 MW).",
+          "textZh": "對手射擊開始時指定 18\"（靈寵 24\"）敵軍擲 D6：2-5 敵命中 -1、6 命中與致傷皆 -1！"
+        },
+        {
+          "id": "gsc-ab-mag-spirit",
+          "nameEn": "Spiritual Leader",
+          "nameZh": "精神領袖（12\" 解震懾）",
+          "textEn": "Once/battle at start of any phase, remove Battle-shock from 1 GSC unit within 12\".",
+          "textZh": "每場 1 次，任一階段開始解除 12\" 內 1 支友軍的戰鬥震懾。"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ]
+    },
+    {
+      "id": "gsc-abominant",
+      "nameEn": "Abominant",
+      "nameZh": "憎惡巨獸（畸變體領袖・2+ 滿血復活＋S12 重錘！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "6\"",
+        "t": 6,
+        "sv": "5+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "ABOMINANT",
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-abo-hammer",
+          "nameEn": "Power sledgehammer",
+          "nameZh": "動力大錘",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-abo-chosen",
+          "nameEn": "The Chosen One",
+          "nameZh": "天選巨獸（畸變體 4+ 死前反擊＋5+++）",
+          "textEn": "Feel No Pain 5+. While leading, destroyed models fight on death on 4+.",
+          "textZh": "自帶 5+ 無懼傷痛；帶隊時被近戰擊殺模型擲 4+ 死前反擊！"
+        },
+        {
+          "id": "gsc-ab-abo-regen",
+          "nameEn": "Regenerating Gene-mass",
+          "nameZh": "基因團塊再生（2+ 滿血復活）",
+          "textEn": "First time destroyed, roll D6 at end of phase: on 2+, return with full wounds.",
+          "textZh": "首次陣亡階段末擲 D6：2+ 原地滿血復活！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-aberrants"
+      ]
+    },
+    {
+      "id": "gsc-benefictus",
+      "nameEn": "Benefictus",
+      "nameZh": "恩澤腦怪（全隊遠程致命命中＋雙發 S12 靈能雷射！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "BENEFICTUS",
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "PSYKER"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-ben-witch",
+          "nameEn": "Psionic Cascade (witchfire)",
+          "nameZh": "靈能瀑布（常規）",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "IGNORES COVER",
+            "PSYCHIC"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-ben-focus",
+          "nameEn": "Psionic Cascade (focused)",
+          "nameZh": "靈能瀑布（過載）",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "HAZARDOUS",
+            "IGNORES COVER",
+            "PSYCHIC"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-ben-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-ben-bio",
+          "nameEn": "Bio-horror Disruption",
+          "nameZh": "生體干擾（全隊遠程致命命中！）",
+          "textEn": "While leading a unit, ranged weapons equipped by models in that unit have [LETHAL HITS].",
+          "textZh": "帶隊時全隊遠程武器獲得 [致命命中 (LETHAL HITS)]（配 20 新兵極致爆發！）"
+        },
+        {
+          "id": "gsc-ab-ben-shield",
+          "nameEn": "Psionic Shield",
+          "nameZh": "靈能護盾（4++ 一次）",
+          "textEn": "Once/battle at start of any phase, this model gains 4+ invulnerable save until end of phase.",
+          "textZh": "每場 1 次，本階段自身獲得 4+ 無敵豁免。"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ]
+    },
+    {
+      "id": "gsc-acolyte-iconward",
+      "nameEn": "Acolyte Iconward",
+      "nameZh": "侍僧旗手（斥候 6\"＋全隊 5+++／變形體 4+++＋挽救伏擊點！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1
+      },
+      "keywords": [
+        "ACOLYTE ICONWARD",
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "GRENADES",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-ico-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-ico-claws",
+          "nameEn": "Cult claws",
+          "nameZh": "教派利爪",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-ico-nexus",
+          "nameEn": "Nexus of Devotion",
+          "nameZh": "虔誠樞紐（5+++／變形體 4+++）",
+          "textEn": "While leading, unit has Feel No Pain 5+ (Feel No Pain 4+ if HYBRID METAMORPHS!).",
+          "textZh": "帶隊時全隊獲 5+ 無懼傷痛（帶領變形體升級為 4+ 無懼傷痛！）"
+        },
+        {
+          "id": "gsc-ab-ico-summon",
+          "nameEn": "Summon the Cult",
+          "nameZh": "召喚教派（每場 1 次保住伏擊點！）",
+          "textEn": "Once/battle when a Cult Ambush marker would be removed, relocate it within 12\" of this model and >8\" from enemies.",
+          "textZh": "每場 1 次，伏擊標記即將被敵踩掉時，改放於本模型 12\" 內且距敵 >8\" 處！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike",
+        "Scouts 6\""
+      ],
+      "leaderTargets": [
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ]
+    },
+    {
+      "id": "gsc-biophagus",
+      "nameEn": "Biophagus",
+      "nameZh": "生化專家（SUPPORT 輔助領袖・全隊近戰致命命中＋對步兵 +1 致傷！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "25mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "BIOPHAGUS",
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "SUPPORT"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-bio-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-bio-vials",
+          "nameEn": "Chemical vials",
+          "nameZh": "化學毒瓶",
+          "range": "6\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 1,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 2+"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-bio-goad",
+          "nameEn": "Injector goad",
+          "nameZh": "注射刺棒",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-INFANTRY 2+"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-bio-sup",
+          "nameEn": "SUPPORT Leader + Twisted Science",
+          "nameZh": "輔助雙附掛＋扭曲科學（近戰致命命中）",
+          "textEn": "SUPPORT: can co-attach alongside primary Leader. Melee weapons in unit gain [LETHAL HITS]; once/battle Familiar grants +1 Wound vs INFANTRY.",
+          "textZh": "11 版 SUPPORT 輔助領袖（可與主領袖雙重附掛畸變體／侍僧／變形體／新兵！）；全隊近戰獲 [致命命中]，每場 1 次靈寵對步兵致傷 +1！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-aberrants",
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ],
+      "isSupportLeader": true
+    },
+    {
+      "id": "gsc-nexos",
+      "nameEn": "Nexos",
+      "nameZh": "戰術參謀（SUPPORT 輔助領袖・每戰輪 -1 CP＋移動伏擊標記 6\"！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "NEXOS",
+        "SUPPORT"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-nex-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-nex-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-nex-ana",
+          "nameEn": "SUPPORT + Battlefield Analysis",
+          "nameZh": "輔助領袖＋戰場分析（每戰輪 -1 CP）",
+          "textEn": "SUPPORT: co-attaches to Battleline/Metamorphs. Once/round reduce Stratagem cost on its unit by 1CP; start of each Command phase move 1 Cult Ambush marker up to 6\".",
+          "textZh": "11 版 SUPPORT 輔助領袖！每戰輪對其單位減免 1 CP，且雙方指揮階段開始皆可移動 1 枚伏擊標記最多 6\"！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ],
+      "isSupportLeader": true
+    },
+    {
+      "id": "gsc-locus",
+      "nameEn": "Locus",
+      "nameZh": "近衛刺客（SUPPORT 輔助領袖・全隊近戰先攻＋保護角色 4+++！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "5+",
+        "invuln": "4+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "LOCUS",
+        "SUPPORT"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 35
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-loc-blades",
+          "nameEn": "Locus blades",
+          "nameZh": "近衛雙刃",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-loc-ff",
+          "nameEn": "SUPPORT + Sudden Assault & Bodyguard",
+          "nameZh": "輔助領袖＋突擊先攻（全隊先攻＋主領袖 4+++）",
+          "textEn": "SUPPORT: co-attaches to Battleline/Metamorphs. Unit gains Fights First; other attached CHARACTERS gain Feel No Pain 4+.",
+          "textZh": "11 版 SUPPORT 輔助領袖！附掛小隊全隊獲得 [先攻 (Fights First)]，並賜予同隊其他角色 4+ 無懼傷痛！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ],
+      "isSupportLeader": true
+    },
+    {
+      "id": "gsc-clamavus",
+      "nameEn": "Clamavus",
+      "nameZh": "訊號干擾官（SUPPORT 輔助領袖・12\" 反深打干擾！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "CLAMAVUS",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "SUPPORT"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 50
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-cla-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-cla-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-cla-jam",
+          "nameEn": "SUPPORT + Scrambler Array",
+          "nameZh": "輔助領袖＋反深打干擾陣列",
+          "textEn": "SUPPORT: co-attaches to Neophytes / Acolytes / Metamorphs. Blocks enemy Reinforcements within 12\" and disrupts enemy Battle-shock. // TODO: 待勘誤核對 (11E) 完整條文與數值",
+          "textZh": "11 版 SUPPORT 輔助領袖！12\" 反深打屏障並干擾敵軍震懾。（// TODO: 待勘誤核對 (11E) 完整條文與數值）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ],
+      "leaderTargets": [
+        "gsc-neophyte-hybrids",
+        "gsc-acolyte-autopistols",
+        "gsc-acolyte-flamers",
+        "gsc-hybrid-metamorphs"
+      ],
+      "isSupportLeader": true
+    },
+    {
+      "id": "gsc-kelermorph",
+      "nameEn": "Kelermorph",
+      "nameZh": "三臂槍手（孤狼深打・6 發毀滅創傷＋敵逼近 8\" 反應射擊退 D6\"！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "KELERMORPH"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-kel-stubs",
+          "nameEn": "Liberator autostubs",
+          "nameZh": "解放者三聯手槍",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-kel-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-kel-hyper",
+          "nameEn": "Lone Operative + Hypersensory Abilities",
+          "nameZh": "孤狼＋超感反應（8\" 內反射＋後退 D6\"）",
+          "textEn": "Lone Operative. Hit INFANTRY takes Battle-shock; once/turn when enemy ends move within 8\", shoot it and move D6\".",
+          "textZh": "孤狼特性！射中步兵強制震懾；敵軍在 8\" 內結束移動時，免費立即反擊射擊並撤退 D6\"！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gsc-reductus-saboteur",
+      "nameEn": "Reductus Saboteur",
+      "nameZh": "爆破專家（滲透孤狼隱匿・免費 0CP 手榴彈＋8\" 地雷 D3+3 致命傷！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "GRENADES",
+        "INFANTRY",
+        "REDUCTUS SABOTEUR"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-red-rem",
+          "nameEn": "Remote explosives",
+          "nameZh": "遙控炸藥",
+          "range": "24\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-red-demo",
+          "nameEn": "Demolition charges",
+          "nameZh": "爆破炸藥包",
+          "range": "8\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST",
+            "ONE SHOT"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-red-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-red-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-red-mine",
+          "nameEn": "Primed and Ready & Planted Explosives",
+          "nameZh": "免費手榴彈＋預埋地雷（D3+3 致命傷！）",
+          "textEn": "Infiltrators, Lone Operative, Stealth. 0CP Grenade Stratagem; once/battle when enemy ends within 8\", roll 2+ for D3+3 mortal wounds.",
+          "textZh": "滲透＋孤狼＋隱匿！我方射擊階段免費 0 CP 手榴彈；每場 1 次敵軍停在 8\" 內擲 2+ 炸出 D3+3 致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike",
+        "Infiltrators"
+      ]
+    },
+    {
+      "id": "gsc-sanctus",
+      "nameEn": "Sanctus",
+      "nameZh": "聖徒刺客（滲透孤狼隱匿・指定獵物全重擲命中致傷！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "SANCTUS"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-san-rifle",
+          "nameEn": "Cult sniper rifle",
+          "nameZh": "教派狙擊步槍",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ANTI-PSYKER 2+",
+            "HEAVY",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-san-dagger",
+          "nameEn": "Sanctus bio-dagger",
+          "nameZh": "聖徒生體匕首",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-san-spoor",
+          "nameEn": "Psychic Spoor & Creeping Shadow",
+          "nameZh": "靈能氣味（指定獵物全重擲＋狙擊 6\" 反應移）",
+          "textEn": "Infiltrators, Lone Operative, Stealth. Pick 1 enemy prey R1: re-roll all Hits & Wounds vs prey; sniper variant moves 6\" if enemy ends within 8\".",
+          "textZh": "滲透＋孤狼＋隱匿！首回合指定 1 支敵軍為獵物，對其全重擲命中與致傷；攜帶狙擊槍時敵進 8\" 可退 6\"！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike",
+        "Infiltrators"
+      ]
+    },
+    {
+      "id": "gsc-jackal-alphus",
+      "nameEn": "Jackal Alphus",
+      "nameZh": "豺狼首領（斥候 9\"＋狙擊標記全軍重擲命中 1＋射後走 6\"！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60x35.5mm",
+      "stats": {
+        "m": "12\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "GREAT DEVOURER",
+        "GRENADES",
+        "JACKAL ALPHUS",
+        "MOUNTED"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-ja-rifle",
+          "nameEn": "Cult sniper rifle",
+          "nameZh": "教派狙擊步槍",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "HEAVY",
+            "PRECISION"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-ja-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-ja-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-ja-prio",
+          "nameEn": "Priority Target & Master Outrider",
+          "nameZh": "優先目標＋斥候大師（射後全隊走 6\"）",
+          "textEn": "Scouts 9\", Stealth. Enemy hit by sniper grants GSC re-roll Hit 1s; after shooting, unit moves up to 6\" (no charge).",
+          "textZh": "斥候 9\"＋隱匿！狙擊命中讓全軍打該目標重擲命中 1，射擊後整隊阿塔蘭豺狼再免費移動 6\"！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Scouts 9\""
+      ],
+      "leaderTargets": [
+        "gsc-atalan-jackals"
+      ]
+    },
+    {
+      "id": "gsc-neophyte-hybrids",
+      "nameEn": "Neophyte Hybrids",
+      "nameZh": "新兵混血兒（戰線黏點＋重型礦雷／地震砲＋教派聖徽復活！）",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "25mm / 32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "BATTLELINE",
+        "GREAT DEVOURER",
+        "GRENADES",
+        "INFANTRY",
+        "NEOPHYTE HYBRIDS"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 70
+        },
+        {
+          "models": 20,
+          "basePoints": 135
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-neo-firearm",
+          "nameEn": "Hybrid firearm",
+          "nameZh": "混血步槍",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ],
+          "defaultCount": 10
+        },
+        {
+          "id": "gsc-w-neo-seismic",
+          "nameEn": "Seismic cannon",
+          "nameZh": "地震加農砲",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "5+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "HEAVY",
+            "RAPID FIRE 2"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-neo-laser",
+          "nameEn": "Mining laser",
+          "nameZh": "採礦雷射砲",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "5+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "HEAVY"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-neo-gl",
+          "nameEn": "Grenade launcher (krak)",
+          "nameZh": "破甲榴彈發射器",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-neo-web",
+          "nameEn": "Webber",
+          "nameZh": "束縛網槍",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TORRENT"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-neo-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-neo-plan",
+          "nameEn": "Cult Ambush + Sticky + Cult Icon",
+          "nameZh": "教派伏擊（3/6 點）＋黏點＋每回合復活 3/D3+3 人！",
+          "textEn": "Cult Ambush (3/6 RP). Sticky objectives end of your Command phase; Cult Icon returns 3 models (D3+3 on controlled objective).",
+          "textZh": "核心戰線！自帶深打＋黏點＋教派聖徽每回合免費拉回 3 人（控點內 D3+3 人），復甦花費 10 人 3 點 / 20 人 6 點！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gsc-acolyte-autopistols",
+      "nameEn": "Acolyte Hybrids with Autopistols",
+      "nameZh": "手槍侍僧混血兒（戰線產 CP 4+ ＋重型採礦工具反載具 4+！）",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "ACOLYTE HYBRIDS",
+        "ACOLYTE HYBRIDS WITH AUTOPISTOLS",
+        "BATTLELINE",
+        "GREAT DEVOURER",
+        "GRENADES",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 65
+        },
+        {
+          "models": 10,
+          "basePoints": 120
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-aca-auto",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 5
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-aca-claws",
+          "nameEn": "Cult claws and knife",
+          "nameZh": "教派利爪與匕首",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 2
+        },
+        {
+          "id": "gsc-w-aca-tool",
+          "nameEn": "Heavy mining tool",
+          "nameZh": "重型採礦工具",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ANTI-VEHICLE 4+"
+          ],
+          "defaultCount": 3
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-aca-cp",
+          "nameEn": "Claimed for the Cult + Cult Icon",
+          "nameZh": "教派宣稱（控點 4+ 產 +1 CP！）＋聖徽復活",
+          "textEn": "Cult Ambush (2/4 RP). Start of Command phase roll D6 per controlled objective with this unit: 4+ = +1 CP! Cult Icon revives D3 (3 on obj).",
+          "textZh": "經濟與拆坦克神隊！站據點每回合 4+ 賺 +1 CP，每 5 人可帶 3 把反載具 4+ D3 採礦工具，復甦僅需 2/4 點！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gsc-acolyte-flamers",
+      "nameEn": "Acolyte Hybrids with Hand Flamers",
+      "nameZh": "火槍侍僧混血兒（戰線 100% 自動命中火海＋打據點全重擲致傷！）",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "ACOLYTE HYBRIDS",
+        "ACOLYTE HYBRIDS WITH HAND FLAMERS",
+        "BATTLELINE",
+        "GREAT DEVOURER",
+        "GRENADES",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75
+        },
+        {
+          "models": 10,
+          "basePoints": 140
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-acf-flamer",
+          "nameEn": "Hand flamer",
+          "nameZh": "手提噴火槍",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ],
+          "defaultCount": 3
+        },
+        {
+          "id": "gsc-w-acf-demo",
+          "nameEn": "Demolition charges",
+          "nameZh": "爆破炸藥包",
+          "range": "8\"",
+          "attacks": "D6",
+          "skill": "5+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST",
+            "HAZARDOUS",
+            "ONE SHOT"
+          ],
+          "defaultCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-acf-claws",
+          "nameEn": "Cult claws and knife",
+          "nameZh": "教派利爪與匕首",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 5
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-acf-ind",
+          "nameEn": "Industrialised Destruction + Cult Icon",
+          "nameZh": "工業化毀滅（重擲致傷 1・打據點敵全重擲致傷！）",
+          "textEn": "Cult Ambush (2/4 RP). Re-roll Wound 1s (full Wound re-rolls vs enemies on objectives); Cult Icon revives D3 (3 on obj).",
+          "textZh": "空降掃點王者！全隊噴火槍＋炸藥包攻擊據點敵軍全重擲致傷，陣亡復甦僅需 2/4 點（且炸藥包重置！）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gsc-hybrid-metamorphs",
+      "nameEn": "Hybrid Metamorphs",
+      "nameZh": "混血變形體（斥候 6\"＋5+++＋被射血湧 D6\"＋全員噴火！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "GREAT DEVOURER",
+        "GRENADES",
+        "HYBRID METAMORPHS",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-met-flamer",
+          "nameEn": "Hand flamer",
+          "nameZh": "手提噴火槍",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ],
+          "defaultCount": 5
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-met-strike",
+          "nameEn": "Metamorph mutations (strike)",
+          "nameZh": "變形利爪（重擊）",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 5
+        },
+        {
+          "id": "gsc-w-met-sweep",
+          "nameEn": "Metamorph mutations (sweep)",
+          "nameZh": "變形利爪（橫掃）",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 5
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-met-surge",
+          "nameEn": "Brood Surge + Feel No Pain 5+",
+          "nameZh": "巢群血湧（挨打損員前移 D6\"）＋斥候 6\"＋5+++",
+          "textEn": "Cult Ambush (2/4 RP), Deep Strike, Scouts 6\", FNP 5+. After enemy shoots and destroys a model, surge move up to D6\".",
+          "textZh": "超強近戰壓迫隊！斥候 6\"＋5+++（配旗手 4+++），敵軍射死模型立刻血湧前衝 D6\"，復甦只需 2/4 點！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike",
+        "Scouts 6\""
+      ]
+    },
+    {
+      "id": "gsc-aberrants",
+      "nameEn": "Aberrants",
+      "nameZh": "畸變巨力體（T6 3W 5+++＋帶領袖遭 S>T 致傷 -1！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "6\"",
+        "t": 6,
+        "sv": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "ABERRANTS",
+        "GREAT DEVOURER",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 280,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-abe-wpn",
+          "nameEn": "Aberrant weapons",
+          "nameZh": "畸變重型採礦武器",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 5
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-abe-hulk",
+          "nameEn": "Hulking Bodyguards + Feel No Pain 5+",
+          "nameZh": "巨型護衛（帶領袖 S>T 致傷 -1）＋5+++",
+          "textEn": "Cult Ambush (4/8 RP), Deep Strike, FNP 5+. While led by a CHARACTER, attacks with S > T subtract 1 from Wound rolls.",
+          "textZh": "全教派最硬鐵砧！T6 3W 5+++ 且有領袖時被高力武器打致傷 -1；搭歌利亞運輸車每模佔 2 格！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike"
+      ]
+    },
+    {
+      "id": "gsc-purestrain-genestealers",
+      "nameEn": "Purestrain Genestealers",
+      "nameZh": "純種基因竊取者（滲透＋8\" 突進衝鋒＋5++ 絞肉機！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "m": "8\"",
+        "t": 4,
+        "sv": "5+",
+        "invuln": "5+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "GREAT DEVOURER",
+        "INFANTRY",
+        "PURESTRAIN GENESTEALERS"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-psg-claws",
+          "nameEn": "Cult claws and talons",
+          "nameZh": "基因利爪",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 5
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-psg-swift",
+          "nameEn": "Swift and Deadly",
+          "nameZh": "迅捷致命（滲透＋突進後仍可衝鋒！）",
+          "textEn": "Cult Ambush (2/6 RP), Deep Strike, Infiltrators. Eligible to declare a charge in a turn in which it Advanced.",
+          "textZh": "全場最猛開局卡位與突襲爪牙！自帶滲透＋深打＋突進衝鋒，復甦花費 5 人 2 點 / 10 人 6 點！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Deep Strike",
+        "Infiltrators"
+      ]
+    },
+    {
+      "id": "gsc-atalan-jackals",
+      "nameEn": "Atalan Jackals",
+      "nameZh": "阿塔蘭豺狼機車隊（斥候 9\"＋隱匿＋移動 6\" 投彈致命傷！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60x35.5mm / 60mm",
+      "stats": {
+        "m": "12\"",
+        "t": 4,
+        "sv": "5+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1
+      },
+      "keywords": [
+        "ATALAN JACKALS",
+        "GREAT DEVOURER",
+        "GRENADES",
+        "MOUNTED"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 85,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-aj-arms",
+          "nameEn": "Atalan small arms",
+          "nameZh": "阿塔蘭輕武裝",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "defaultCount": 5
+        },
+        {
+          "id": "gsc-w-aj-laser",
+          "nameEn": "Mining laser (Wolfquad)",
+          "nameZh": "狼犬四輪車採礦雷射",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-aj-pw",
+          "nameEn": "Atalan power weapon",
+          "nameZh": "阿塔蘭動力武器",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 2
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-aj-demo",
+          "nameEn": "Demolition Run + Outrider Gangs",
+          "nameZh": "爆破飛馳（移動後 6\" 內 4+ 炸致命傷！）",
+          "textEn": "Cult Ambush (2/6 RP, within 9\" of edge), Scouts 9\", Stealth. Once/turn after moving, roll D6 per model vs enemy within 6\": 4+ = 1 MW (max 6).",
+          "textZh": "斥候 9\"＋隱匿高速騷擾隊！移動結束對 6\" 內敵軍每模擲 4+ 炸 1 致命傷（最多 6 點），復甦 2/6 點！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Scouts 9\""
+      ]
+    },
+    {
+      "id": "gsc-achilles-ridgerunners",
+      "nameEn": "Achilles Ridgerunners",
+      "nameZh": "阿基里斯越野車（斥候 9\"＋交叉火力命中即賜全軍 AP +1！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "120x92mm",
+      "stats": {
+        "m": "12\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 8,
+        "ld": "7+",
+        "oc": 3
+      },
+      "keywords": [
+        "ACHILLES RIDGERUNNERS",
+        "GREAT DEVOURER",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 95,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 2,
+          "basePoints": 160,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-rr-mortar",
+          "nameEn": "Heavy mortar",
+          "nameZh": "重型迫擊砲（間接上標記！）",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-rr-laser",
+          "nameEn": "Heavy mining laser",
+          "nameZh": "重型採礦雷射（MFM +10）",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [
+            "BLAST"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-rr-stub",
+          "nameEn": "Twin heavy stubber",
+          "nameZh": "雙聯重機槍",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3",
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-rr-hull",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲車身",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-rr-cross",
+          "nameEn": "Crossfire + Survey Augur / Spotter",
+          "nameZh": "交叉火力（命中敵軍即賦予全軍 AP +1！）",
+          "textEn": "Scouts 9\", Deadly Demise 1. After shooting, 1 hit enemy suffers +1 AP from all GSC attacks until end of turn! Survey Augur adds [IGNORES COVER].",
+          "textZh": "全陣營必帶增益引擎！配迫擊砲隔牆命中即可讓全軍教派打該目標 AP +1（配測繪儀再無視掩體）！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "Scouts 9\""
+      ]
+    },
+    {
+      "id": "gsc-goliath-truck",
+      "nameEn": "Goliath Truck",
+      "nameZh": "歌利亞卡車（12 格運輸＋射擊甲板 6＋下車集火全重擲致傷！）",
+      "role": "Dedicated Transport",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "Hull",
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 2
+      },
+      "keywords": [
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "GOLIATH TRUCK",
+        "GREAT DEVOURER",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-gt-ac",
+          "nameEn": "Twin autocannon",
+          "nameZh": "雙聯自動砲",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-gt-stub",
+          "nameEn": "Heavy stubber",
+          "nameZh": "重機槍",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-gt-demo",
+          "nameEn": "Demolition charge cache",
+          "nameZh": "車載炸藥庫",
+          "range": "8\"",
+          "attacks": "D6",
+          "skill": "5+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST",
+            "HAZARDOUS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-gt-hull",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲車身",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-gt-fire",
+          "nameEn": "Fire Support + Firing Deck 6",
+          "nameZh": "火力支援（下車友軍全重擲致傷！）＋射擊甲板 6",
+          "textEn": "Firing Deck 6, Deadly Demise D3. After shooting, 1 hit enemy allows models that disembarked this turn to re-roll all Wound rolls against it.",
+          "textZh": "射擊甲板 6！本車命中目標後，同回合下車的教派步兵打該目標全重擲致傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "transportCapacity": 12,
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "GENESTEALER CULTS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "PATRIARCH",
+          "MOUNTED",
+          "MONSTER"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "ABERRANTS",
+            "slotsPerModel": 2,
+            "labelZh": "畸變巨力體（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "可搭載 12 名教派步兵（畸變巨力體 ABERRANTS 每模佔 2 格；排除教派族長）；具射擊甲板 6。"
+      }
+    },
+    {
+      "id": "gsc-goliath-rockgrinder",
+      "nameEn": "Goliath Rockgrinder",
+      "nameZh": "歌利亞碎岩車（6 格突擊運輸＋8 下 S10 鑽頭＋迫使絕望撤退！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "Hull",
+      "stats": {
+        "m": "12\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 3,
+        "damagedThreshold": 3,
+        "damagedText": "剩餘 1-3W 時命中 -1"
+      },
+      "keywords": [
+        "FRAME",
+        "GOLIATH ROCKGRINDER",
+        "GREAT DEVOURER",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "GENESTEALER CULTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 110,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "gsc-w-gr-inc",
+          "nameEn": "Clearance incinerator",
+          "nameZh": "清障烈焰噴射器",
+          "range": "12\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-gr-stub",
+          "nameEn": "Heavy stubber",
+          "nameZh": "重機槍",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "defaultCount": 1
+        },
+        {
+          "id": "gsc-w-gr-demo",
+          "nameEn": "Demolition charge cache",
+          "nameZh": "車載炸藥庫",
+          "range": "8\"",
+          "attacks": "D6",
+          "skill": "5+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST",
+            "HAZARDOUS"
+          ],
+          "defaultCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "gsc-w-gr-blade",
+          "nameEn": "Drilldozer blade",
+          "nameZh": "鑽土破甲巨鏟",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "defaultCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gsc-ab-gr-grind",
+          "nameEn": "Grinding Line-breaker + Firing Deck 6",
+          "nameZh": "碾壓破陣（敵撤退強制絕望逃脫）＋射擊甲板 6",
+          "textEn": "Firing Deck 6, Deadly Demise D3. Non-Monster/Vehicle enemies Falling Back from Engagement Range must take Desperate Escape tests (-1 if Battle-shocked).",
+          "textZh": "T10 重甲破陣載具！接戰中敵軍撤退必須進行絕望逃脫檢定（震懾時 -1）；可搭載 6 名步兵（畸變體佔 2 格）。"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "transportCapacity": 6,
+      "transportRules": {
+        "capacity": 6,
+        "allowedKeywords": [
+          [
+            "GENESTEALER CULTS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "PATRIARCH",
+          "MOUNTED",
+          "MONSTER"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "ABERRANTS",
+            "slotsPerModel": 2,
+            "labelZh": "畸變巨力體（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "可搭載 6 名教派步兵（畸變巨力體 ABERRANTS 每模佔 2 格；排除教派族長）；具射擊甲板 6。"
+      }
+    }
+  ]
+}
