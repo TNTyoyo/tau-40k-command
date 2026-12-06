@@ -1,5 +1,6 @@
 import type React from 'react';
 import { ADEPTA_SORORITAS_FACTION_CONFIG } from '../factions/adepta-sororitas/config.ts';
+import { ADMECH_FACTION_CONFIG } from '../factions/adeptus-mechanicus/config.ts';
 import { AELDARI_FACTION_CONFIG } from '../factions/aeldari/config.ts';
 import { ASTRA_MILITARUM_FACTION_CONFIG } from '../factions/astra-militarum/config.ts';
 import { BLACK_TEMPLARS_FACTION_CONFIG } from '../factions/black-templars/config.ts';
@@ -10,6 +11,7 @@ import { DARK_ANGELS_FACTION_CONFIG } from '../factions/dark-angels/config.ts';
 import { DEATH_GUARD_FACTION_CONFIG } from '../factions/death-guard/config.ts';
 import { DEATHWATCH_FACTION_CONFIG } from '../factions/deathwatch/config.ts';
 import { DRUKHARI_FACTION_CONFIG } from '../factions/drukhari/config.ts';
+import { EC_FACTION_CONFIG } from '../factions/emperors-children/config.ts';
 import { GSC_FACTION_CONFIG } from '../factions/genestealer-cults/config.ts';
 import { GREY_KNIGHTS_FACTION_CONFIG } from '../factions/grey-knights/config.ts';
 import { VOTANN_FACTION_CONFIG } from '../factions/leagues-of-votann/config.ts';
@@ -153,6 +155,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   drukhari: DRUKHARI_FACTION_CONFIG,
   'genestealer-cults': GSC_FACTION_CONFIG,
   'leagues-of-votann': VOTANN_FACTION_CONFIG,
+  'adeptus-mechanicus': ADMECH_FACTION_CONFIG,
+  'emperors-children': EC_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -178,6 +182,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   drukhari: DRUKHARI_FACTION_CONFIG.baseline,
   'genestealer-cults': GSC_FACTION_CONFIG.baseline,
   'leagues-of-votann': VOTANN_FACTION_CONFIG.baseline,
+  'adeptus-mechanicus': ADMECH_FACTION_CONFIG.baseline,
+  'emperors-children': EC_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -203,6 +209,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   drukhari: DRUKHARI_FACTION_CONFIG.plugin,
   'genestealer-cults': GSC_FACTION_CONFIG.plugin,
   'leagues-of-votann': VOTANN_FACTION_CONFIG.plugin,
+  'adeptus-mechanicus': ADMECH_FACTION_CONFIG.plugin,
+  'emperors-children': EC_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -227,6 +235,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   drukhari: [...DRUKHARI_FACTION_CONFIG.armyRuleWidgets],
   'genestealer-cults': [...GSC_FACTION_CONFIG.armyRuleWidgets],
   'leagues-of-votann': [...VOTANN_FACTION_CONFIG.armyRuleWidgets],
+  'adeptus-mechanicus': [...ADMECH_FACTION_CONFIG.armyRuleWidgets],
+  'emperors-children': [...EC_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

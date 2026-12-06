@@ -16,6 +16,7 @@ import {
   SECONDARY_VP_CAP_11E,
 } from '../data/mission-deck-11e.ts';
 import { createInitialMiracleDiceState } from '../factions/adepta-sororitas/miracle-dice-engine.ts';
+import { createInitialDoctrinaState } from '../factions/adeptus-mechanicus/doctrina-engine.ts';
 import {
   clearBattleFocusPhaseLocks,
   createInitialBattleFocusState,
@@ -34,6 +35,10 @@ import {
   clearEmpoweredUnitsOnPhaseChange,
   createInitialPowerFromPainState,
 } from '../factions/drukhari/power-from-pain-engine.ts';
+import {
+  clearTargetedEnemiesThisPhase,
+  createInitialThrillSeekersState,
+} from '../factions/emperors-children/thrill-seekers-engine.ts';
 import { createInitialCultAmbushState } from '../factions/genestealer-cults/cult-ambush-engine.ts';
 import { createInitialGateOfInfinityState } from '../factions/grey-knights/gate-of-infinity-engine.ts';
 import { createInitialPrioritisedEfficiencyState } from '../factions/leagues-of-votann/prioritised-efficiency-engine.ts';
@@ -192,6 +197,10 @@ export function createBattleFromRoster(
       roster.factionId === 'leagues-of-votann'
         ? createInitialPrioritisedEfficiencyState()
         : undefined,
+    doctrinaImperatives:
+      roster.factionId === 'adeptus-mechanicus' ? createInitialDoctrinaState(1) : undefined,
+    thrillSeekers:
+      roster.factionId === 'emperors-children' ? createInitialThrillSeekersState() : undefined,
     cpLedger: [],
     logs: [
       {
@@ -346,6 +355,10 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
         battle.factionId === 'drukhari'
           ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
           : battle.powerFromPain,
+      thrillSeekers:
+        battle.factionId === 'emperors-children'
+          ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
+          : battle.thrillSeekers,
     };
   }
 
@@ -381,6 +394,10 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
       battle.factionId === 'drukhari'
         ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
         : battle.powerFromPain,
+    thrillSeekers:
+      battle.factionId === 'emperors-children'
+        ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
+        : battle.thrillSeekers,
     logs: [
       {
         id: `log-turn-${Date.now()}`,
@@ -468,6 +485,10 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
       battle.factionId === 'drukhari'
         ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
         : battle.powerFromPain,
+    thrillSeekers:
+      battle.factionId === 'emperors-children'
+        ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
+        : battle.thrillSeekers,
     logs: [
       {
         id: `log-switch-myturn-${Date.now()}`,
@@ -551,6 +572,10 @@ export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleSta
       battle.factionId === 'drukhari'
         ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
         : battle.powerFromPain,
+    thrillSeekers:
+      battle.factionId === 'emperors-children'
+        ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
+        : battle.thrillSeekers,
     logs: [
       {
         id: `log-switch-oppturn-${Date.now()}`,
@@ -788,6 +813,10 @@ export function createPlayerSlotFromRoster(
       roster.factionId === 'leagues-of-votann'
         ? createInitialPrioritisedEfficiencyState()
         : undefined,
+    doctrinaImperatives:
+      roster.factionId === 'adeptus-mechanicus' ? createInitialDoctrinaState(1) : undefined,
+    thrillSeekers:
+      roster.factionId === 'emperors-children' ? createInitialThrillSeekersState() : undefined,
   };
 }
 
@@ -879,6 +908,8 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     powerFromPain: slotA.powerFromPain,
     cultAmbush: slotA.cultAmbush,
     prioritisedEfficiency: slotA.prioritisedEfficiency,
+    doctrinaImperatives: slotA.doctrinaImperatives,
+    thrillSeekers: slotA.thrillSeekers,
     cpLedger: [],
     logs: [
       {
@@ -944,6 +975,8 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     powerFromPain: battle.powerFromPain,
     cultAmbush: battle.cultAmbush,
     prioritisedEfficiency: battle.prioritisedEfficiency,
+    doctrinaImperatives: battle.doctrinaImperatives,
+    thrillSeekers: battle.thrillSeekers,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -1024,6 +1057,8 @@ export function switchBattleViewingPlayer(
     powerFromPain: nextSlot.powerFromPain,
     cultAmbush: nextSlot.cultAmbush,
     prioritisedEfficiency: nextSlot.prioritisedEfficiency,
+    doctrinaImperatives: nextSlot.doctrinaImperatives,
+    thrillSeekers: nextSlot.thrillSeekers,
   };
 }
 
@@ -1109,6 +1144,8 @@ export function attachOpponentRosterToBattle(
     slotA.powerFromPain = battle.powerFromPain;
     slotA.cultAmbush = battle.cultAmbush;
     slotA.prioritisedEfficiency = battle.prioritisedEfficiency;
+    slotA.doctrinaImperatives = battle.doctrinaImperatives;
+    slotA.thrillSeekers = battle.thrillSeekers;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -1192,6 +1229,8 @@ export function applyMatchSyncSnapshot(
     powerFromPain: mySlot.powerFromPain,
     cultAmbush: mySlot.cultAmbush,
     prioritisedEfficiency: mySlot.prioritisedEfficiency,
+    doctrinaImperatives: mySlot.doctrinaImperatives,
+    thrillSeekers: mySlot.thrillSeekers,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

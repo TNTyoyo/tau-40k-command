@@ -45,9 +45,9 @@ const lovConfig = getFactionConfig('leagues-of-votann');
 const gscUnitMap = new Map(gscConfig.units.map((u) => [u.id, u]));
 const lovUnitMap = new Map(lovConfig.units.map((u) => [u.id, u]));
 
-test('FACTION_CATALOG reaches 22 / 29 ready factions with ALL 8 / 8 Xenos live (GSC & Leagues of Votann)', () => {
+test('FACTION_CATALOG reaches 24 / 29 ready factions with ALL 8 / 8 Xenos live (GSC & Leagues of Votann)', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 22);
+  assert.equal(ready.length, 24);
   assert.equal(FACTION_CATALOG.length, 29);
 
   const xenosAll = getFactionCatalogByGroup('xenos');

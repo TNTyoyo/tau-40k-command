@@ -1,0 +1,4811 @@
+{
+  "factionId": "adeptus-mechanicus",
+  "ruleset_version": "11e",
+  "nameEn": "Adeptus Mechanicus",
+  "nameZh": "機械修會",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Adeptus Mechanicus Faction Pack (App v2.8.1 · GW MFM v1.6)",
+  "lastSyncedAt": "2026-12-06",
+  "armyRules": [
+    {
+      "id": "admech-doctrina-imperatives",
+      "nameEn": "Doctrina Imperatives",
+      "nameZh": "教條指令（護衛指令／征服指令每輪自由二選一）",
+      "textEn": "At the start of each battle round, select Protector Imperative (ranged [HEAVY] & BS improved by 1; BATTLELINE / within 6\" of BATTLELINE imposes -1 Hit to enemy melee) or Conqueror Imperative (ranged [ASSAULT] & melee WS improved by 1; BATTLELINE / within 6\" of BATTLELINE improves AP by 1).",
+      "textZh": "每個戰輪開始時自由二選一（無次數限制）：①【護衛指令 Protector】全軍遠程武器獲 [重型] 且 BS 改善 1；具戰線或於友軍戰線 6\" 內時敵軍近戰命中 -1。②【征服指令 Conqueror】全軍遠程武器獲 [突擊] 且近戰 WS 改善 1；具戰線或於友軍戰線 6\" 內時所有攻擊 AP 改善 1！"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "admech-haloscreed-battle-clade",
+      "nameEn": "Haloscreed Battle Clade",
+      "nameZh": "光環信條戰鬥支隊",
+      "dpCost": 3,
+      "forceDispositions": [
+        "Priority Assets",
+        "Purge the Foe"
+      ],
+      "ruleNameEn": "Noospheric Transference",
+      "ruleNameZh": "靈能網傳輸（光環覆寫 HALO OVERRIDE）",
+      "ruleText": "In your Command phase, select up to 1/2/3 (Incursion/Strike Force/Onslaught) ADEPTUS MECHANICUS units to gain HALO OVERRIDE until your next Command phase, and choose 1 Override ability (+2\" Move, +1 Toughness, Advance & Charge, or Stealth).",
+      "ruleTextZh": "我方指揮階段可指定至多 1／2／3 隊（1k／2k／3k，含車內）獲得 [HALO OVERRIDE] 並全軍擇一啟動覆寫模組：移動 +2\"、韌性 +1、突進後可衝鋒、或隱匿 (Stealth)！",
+      "enhancements": [
+        {
+          "id": "admech-enh-hbc-cog",
+          "nameEn": "Cognitive Reinforcement",
+          "nameZh": "認知強化",
+          "points": 30,
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "eligibilityZh": "機械修會角色（排除資料鐵匠）",
+          "textEn": "Both Conqueror and Protector Imperatives are active for the bearer's unit.",
+          "textZh": "裝備者小隊同時享有「護衛指令」與「征服指令」雙重效果！（排除資料鐵匠）"
+        },
+        {
+          "id": "admech-enh-hbc-leth",
+          "nameEn": "Inloaded Lethality",
+          "nameZh": "載入致死程式",
+          "points": 15,
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "eligibilityZh": "僅限統治者大賢者或操弄者大賢者",
+          "textEn": "Add 3 to Attacks and 1 to Damage of the bearer's melee weapons.",
+          "textZh": "裝備者近戰武器攻擊次數 +3、傷害 +1！"
+        },
+        {
+          "id": "admech-enh-hbc-ord",
+          "nameEn": "Sanctified Ordnance",
+          "nameZh": "聖化軍械",
+          "points": 10,
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "textEn": "Add 6\" to Range of ranged weapons in bearer's unit and re-roll Hazardous tests.",
+          "textZh": "裝備者小隊遠程武器射程 +6\"，且危險檢定 (Hazardous) 可重擲！"
+        },
+        {
+          "id": "admech-enh-hbc-dyad",
+          "nameEn": "Transoracular Dyad Wafers",
+          "nameZh": "跨神諭雙晶圓",
+          "points": 15,
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "eligibilityZh": "僅限資料鐵匠 (Cybernetica Datasmith)",
+          "textEn": "While attached to Kastelan Robots, that unit permanently has HALO OVERRIDE.",
+          "textZh": "附掛卡斯特蘭機器人時，該隊整場常駐 [HALO OVERRIDE] 且不佔指揮階段名額！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-hbc-erad",
+          "nameEn": "Eradication Protocols",
+          "nameZh": "根除協議",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段或近戰階段",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Re-roll Wound rolls of 1; if HALO OVERRIDE, also re-roll Hit rolls of 1.",
+          "effectZh": "攻擊重擲致傷 1；若具 [HALO OVERRIDE] 同時重擲命中 1！"
+        },
+        {
+          "id": "admech-st-hbc-targ",
+          "nameEn": "Targeting Override",
+          "nameZh": "瞄準覆寫",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段或近戰階段",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Unmodified Hit rolls of 5+ score Critical Hits.",
+          "effectZh": "本階段未修正命中 5+ 即視為暴擊命中！"
+        },
+        {
+          "id": "admech-st-hbc-neur",
+          "nameEn": "Neural Overload",
+          "nameZh": "神經超載",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Select 1 Override ability until next Command phase (suffers D3 MW if already HALO OVERRIDE to stack multiple).",
+          "effectZh": "替單位額外套用 1 項覆寫能力（若已有光環則吃 D3 致命傷並同時疊加雙覆寫！）。"
+        },
+        {
+          "id": "admech-st-hbc-aggr",
+          "nameEn": "Aggressive Impulse",
+          "nameZh": "激進脈衝",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段",
+          "targetZh": "1 輛天蠍沙丘突擊艇",
+          "effectEn": "Units disembarking after a Normal move can still declare a charge this turn.",
+          "effectZh": "本回合沙丘突擊艇常規移動後下車之友軍仍可宣告衝鋒！"
+        },
+        {
+          "id": "admech-st-hbc-guid",
+          "nameEn": "Guided Retreat",
+          "nameZh": "導引撤退",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段（撤退後）",
+          "targetZh": "1 隊撤退的機械修會單位",
+          "effectEn": "Unit can shoot and charge after Falling Back (HALO OVERRIDE re-rolls Hazard/Desperate Escape).",
+          "effectZh": "撤退後仍可射擊與衝鋒（具光環覆寫可重擲危險檢定）。"
+        },
+        {
+          "id": "admech-st-hbc-div",
+          "nameEn": "Analytical Divination",
+          "nameZh": "解析占卜",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-haloscreed-battle-clade",
+          "isCounterPlay": true,
+          "timingZh": "對手移動階段（敵停 8\" 內）",
+          "targetZh": "1 隊非卡塔弗隆步兵",
+          "effectEn": "Make a Normal move of up to D6\" (or 6\" if HALO OVERRIDE).",
+          "effectZh": "立即反應移動至多 D6\"（若具光環覆寫則固定至多 6\"）！"
+        }
+      ],
+      "unlockedDispositions": [
+        "priority-assets",
+        "purge-the-foe"
+      ]
+    },
+    {
+      "id": "admech-rad-zone-corps",
+      "nameEn": "Rad-Zone Corps",
+      "nameZh": "輻射區軍團",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Take and Hold"
+      ],
+      "ruleNameEn": "Rad-Bombardment",
+      "ruleNameZh": "輻射轟炸與落塵（開局轟敵方部署區！）",
+      "ruleText": "Round 1: Enemy units in their DZ choose Stand Firm (3+ D3 MW) or Take Cover (Battle-shocked, 5+ D3 MW). Round 2+: Start of Command phase, 3+ deals 1 MW + Battle-shock test to enemies in their DZ.",
+      "ruleTextZh": "第 1 輪開局轟炸敵部署區（硬扛 3+ 吃 D3 致命傷／躲掩體必震懾且 5+ 吃 D3 致命傷）；第 2 輪起我方指揮開始 3+ 對敵部署區敵軍造成 1 致命傷並震懾測試！",
+      "enhancements": [
+        {
+          "id": "admech-enh-rz-auto",
+          "nameEn": "Autoclavic Denunciation",
+          "nameZh": "高壓滅菌譴責",
+          "points": 15,
+          "detachmentId": "admech-rad-zone-corps",
+          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "textEn": "Bearer's ranged weapons have [ANTI-INFANTRY 2+] and [ANTI-MONSTER 4+].",
+          "textZh": "裝備者遠程武器獲得 [反步兵 2+] 與 [反怪獸 4+]！"
+        },
+        {
+          "id": "admech-enh-rz-mal",
+          "nameEn": "Malphonic Susurrus",
+          "nameZh": "噪音低語",
+          "points": 20,
+          "detachmentId": "admech-rad-zone-corps",
+          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "textEn": "While leading, models in bearer's unit have Stealth.",
+          "textZh": "領袖附掛期間，全隊獲得 [隱匿 Stealth]！"
+        },
+        {
+          "id": "admech-enh-rz-peer",
+          "nameEn": "Peerless Eradicator",
+          "nameZh": "無雙根除者",
+          "points": 20,
+          "detachmentId": "admech-rad-zone-corps",
+          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "textEn": "While leading, ranged weapons in bearer's unit have [SUSTAINED HITS 1].",
+          "textZh": "領袖附掛期間，全隊遠程武器獲得 [連擊 1]！"
+        },
+        {
+          "id": "admech-enh-rz-rad",
+          "nameEn": "Radial Suffusion",
+          "nameZh": "輻射擴散",
+          "points": 25,
+          "detachmentId": "admech-rad-zone-corps",
+          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "textEn": "Round 2+, Fallout also affects enemies within 6\" of opponent's DZ.",
+          "textZh": "第 2 輪起在場時，輻射落塵範圍向外擴張至敵部署區外 6\"！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-rz-bale",
+          "nameEn": "Baleful Halo",
+          "nameZh": "惡意光環",
+          "cp": 2,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-rad-zone-corps",
+          "isCounterPlay": true,
+          "timingZh": "近戰階段（敵選目標後）",
+          "targetZh": "1 隊非載具單位（戰線可連 6\" 護教軍）",
+          "effectEn": "Subtract 1 from Wound rolls against targeted unit(s).",
+          "effectZh": "本階段敵軍近戰對我方致傷檢定 -1！"
+        },
+        {
+          "id": "admech-st-rz-ext",
+          "nameEn": "Extinction Order",
+          "nameZh": "滅絕令",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-rad-zone-corps",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 名科技神甫 24\" 內據點",
+          "effectEn": "Each enemy unit on that objective rolls D6: 4+ suffers 1 MW and Battle-shock test.",
+          "effectZh": "該據點上每支敵軍 4+ 受 1 致命傷並強制戰鬥震懾測試！"
+        },
+        {
+          "id": "admech-st-rz-aggr",
+          "nameEn": "Aggressor Imperative",
+          "nameZh": "侵略指令",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-rad-zone-corps",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段",
+          "targetZh": "1 隊護教軍（戰線可連 6\" 護教軍）",
+          "effectEn": "Auto-Advance 6\" instead of rolling.",
+          "effectZh": "突進免擲骰，直接固定移動 +6\"！"
+        },
+        {
+          "id": "admech-st-rz-purge",
+          "nameEn": "Pre-calibrated Purge Solution",
+          "nameZh": "預校準淨化方案",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-rad-zone-corps",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊機械修會（戰線可連 6\" 護教軍）",
+          "effectEn": "Re-roll all Hit rolls against targets inside opponent's DZ.",
+          "effectZh": "射擊位於敵方部署區內的目標時，全重擲命中骰！"
+        },
+        {
+          "id": "admech-st-rz-leth",
+          "nameEn": "Lethal Dosage",
+          "nameZh": "致命劑量",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-rad-zone-corps",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Ranged weapons gain [LETHAL HITS].",
+          "effectZh": "本階段遠程武器獲得 [致命命中]！"
+        },
+        {
+          "id": "admech-st-rz-bul",
+          "nameEn": "Bulwark Imperative",
+          "nameZh": "壁壘指令",
+          "cp": 2,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-rad-zone-corps",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段（敵選目標後）",
+          "targetZh": "1 隊護教軍（戰線可連 6\" 護教軍）",
+          "effectEn": "Models gain a 4+ invulnerable save.",
+          "effectZh": "本階段我方目標小隊獲得 4+ 無敵豁免！"
+        }
+      ],
+      "unlockedDispositions": [
+        "take-and-hold"
+      ]
+    },
+    {
+      "id": "admech-skitarii-hunter-cohort",
+      "nameEn": "Skitarii Hunter Cohort",
+      "nameZh": "護教軍獵手大隊",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleNameEn": "Stealth Optimisation",
+      "ruleNameZh": "隱匿最佳化（護教軍全面隱匿！）",
+      "ruleText": "Friendly SKITARII INFANTRY, SKITARII MOUNTED and IRONSTRIDER BALLISTARII units have Stealth.",
+      "ruleTextZh": "全軍友軍「護教軍步兵」、「護教軍騎兵」與「鐵行者弩砲」常駐 [隱匿 Stealth]（遠程被射 -1 命中）！",
+      "enhancements": [
+        {
+          "id": "admech-enh-shc-uplink",
+          "nameEn": "Battle-sphere Uplink",
+          "nameZh": "戰域上鏈",
+          "points": 25,
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "eligibilityZh": "僅限護教軍角色",
+          "textEn": "After shooting, bearer's unit can make a 6\" Normal move (cannot charge).",
+          "textZh": "射擊後若未接戰，可免費移動至多 6\"（本回合不可衝鋒）！"
+        },
+        {
+          "id": "admech-enh-shc-thrall",
+          "nameEn": "Cantic Thrallnet",
+          "nameZh": "讚歌奴網",
+          "points": 25,
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "eligibilityZh": "僅限護教軍元帥 (Skitarii Marshal)",
+          "textEn": "Start of battle round, 1 SKITARII unit within 12\" benefits from both Protector and Conqueror Imperatives.",
+          "textZh": "每戰輪開始令 12\" 內 1 隊護教軍同時啟動護衛＋征服雙指令！"
+        },
+        {
+          "id": "admech-enh-shc-inf",
+          "nameEn": "Clandestine Infiltrator",
+          "nameZh": "秘密滲透者",
+          "points": 15,
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "eligibilityZh": "僅限護教軍角色",
+          "textEn": "Bearer's unit gains Infiltrators and Scouts 6\".",
+          "textZh": "裝備者與所率小隊獲得 [滲透部署] 與 [斥候 6\"]！"
+        },
+        {
+          "id": "admech-enh-shc-veil",
+          "nameEn": "Veiled Hunter",
+          "nameZh": "蒙面獵手",
+          "points": 10,
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "eligibilityZh": "僅限護教軍元帥 (Skitarii Marshal)",
+          "textEn": "Redeploy up to 3 SKITARII INFANTRY units (can enter Strategic Reserves).",
+          "textZh": "部署完成後可重新部署至多 3 隊護教軍步兵（可進戰略預備隊）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-shc-bionic",
+          "nameEn": "Bionic Endurance",
+          "nameZh": "仿生耐力",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊或近戰階段",
+          "targetZh": "1 隊西卡里／翼人／西多尼亞單位",
+          "effectEn": "Models gain Feel No Pain 5+.",
+          "effectZh": "本階段目標單位獲得 5+ 無懼傷痛 (FNP 5+)！"
+        },
+        {
+          "id": "admech-st-shc-binh",
+          "nameEn": "Binharic Offence",
+          "nameZh": "二進制齊射",
+          "cp": 2,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊或近戰階段開始",
+          "targetZh": "2 隊護教軍鎖定同 1 支敵軍",
+          "effectEn": "Improve AP of weapons in both units by 1 against that enemy.",
+          "effectZh": "指定 2 隊護教軍集火同一敵軍，雙方所有武器 AP 額外改善 1！"
+        },
+        {
+          "id": "admech-st-shc-exp",
+          "nameEn": "Expedited Purge Protocol",
+          "nameZh": "加速淨化協議",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "isCounterPlay": false,
+          "timingZh": "我方衝鋒階段",
+          "targetZh": "1 隊護教軍",
+          "effectEn": "Eligible to declare a charge after Advancing.",
+          "effectZh": "本回合突進後仍可宣告衝鋒！"
+        },
+        {
+          "id": "admech-st-shc-iso",
+          "nameEn": "Isolate and Destroy",
+          "nameZh": "孤立殲滅",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊西卡里／翼人／西多尼亞／鐵行者／騎兵",
+          "effectEn": "+1 to Wound if no other enemy units within 6\" of target.",
+          "effectZh": "若目標敵軍 6\" 內無其他敵軍，本階段射擊致傷 +1！"
+        },
+        {
+          "id": "admech-st-shc-shroud",
+          "nameEn": "Shroud Protocols",
+          "nameZh": "帷幕協議",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段",
+          "targetZh": "1 隊護教軍步兵",
+          "effectEn": "Can only be targeted by ranged attacks within 18\".",
+          "effectZh": "本階段僅能被 18\" 內的敵軍遠程瞄準（18\" 外免疫射擊）！"
+        },
+        {
+          "id": "admech-st-shc-with",
+          "nameEn": "Programmed Withdrawal",
+          "nameZh": "程式化撤離",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-skitarii-hunter-cohort",
+          "isCounterPlay": true,
+          "timingZh": "對手近戰階段結束",
+          "targetZh": "至多 2 隊西卡里或 1 隊護教軍步兵／騎兵（>3\"）",
+          "effectEn": "Remove from battlefield into Strategic Reserves.",
+          "effectZh": "將目標單位收回戰略預備隊重新進場！"
+        }
+      ],
+      "unlockedDispositions": [
+        "reconnaissance"
+      ]
+    },
+    {
+      "id": "admech-data-psalm-conclave",
+      "nameEn": "Data-psalm Conclave",
+      "nameZh": "資料聖詠秘會",
+      "dpCost": 2,
+      "exclusiveTag": "DATA-PSALM",
+      "forceDispositions": [
+        "Disruption"
+      ],
+      "ruleNameEn": "Benediction of the Omnissiah",
+      "ruleNameZh": "歐姆彌賽亞祝福（近戰衝鋒 +1A/+1S 或半程射擊 AP+1）",
+      "ruleText": "Start of battle, choose Panegyric Procession (+1 AP within half range for CULT MECHANICUS) or Citation in Savagery (+1 A and +1 S on charge for CULT MECHANICUS). Mutually exclusive with DATA-PSALM detachments. // TODO: 待勘誤核對 (11E) 完整條文",
+      "ruleTextZh": "開局為所有機械教派 (CULT MECHANICUS) 擇一常駐祝福：半程射擊 AP+1 或衝鋒近戰 +1A/+1S！與 [DATA-PSALM] 分遣隊互斥。（// TODO: 待勘誤核對 (11E) 完整條文）",
+      "enhancements": [
+        {
+          "id": "admech-enh-dpc-auto",
+          "nameEn": "Data-blessed Autosermon",
+          "nameZh": "資料祝聖自動佈道",
+          "points": 15,
+          "detachmentId": "admech-data-psalm-conclave",
+          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
+          "textEn": "Once per battle in Command phase, bearer's unit gains the other Benediction until next Command phase. (15 pts verified in 11E lists).",
+          "textZh": "每場 1 次於指揮階段讓小隊同時享有雙重祝福（11 版 15 分已核對）。"
+        },
+        {
+          "id": "admech-enh-dpc-locum",
+          "nameEn": "Mechanicus Locum",
+          "nameZh": "機械代理官",
+          "points": 5,
+          "detachmentId": "admech-data-psalm-conclave",
+          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
+          "textEn": "Bearer gains Ld 6+ and once per battle clears Battle-shock on a CULT MECHANICUS unit within 12\". (5 pts verified in 11E lists).",
+          "textZh": "裝備者 Ld 升至 6+，每場 1 次解除 12\" 內機械教派單位的戰鬥震懾（11 版 5 分已核對）。"
+        },
+        {
+          "id": "admech-enh-dpc-mantle",
+          "nameEn": "Mantle of the Gnosticarch",
+          "nameZh": "靈知主宰披風",
+          "points": 15,
+          "detachmentId": "admech-data-psalm-conclave",
+          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
+          "textEn": "Change Damage of attacks allocated to bearer to 1. // TODO: 待勘誤核對 (11E) 完整條文與點數",
+          "textZh": "裝備者承受攻擊傷害改為 1。（// TODO: 待勘誤核對 (11E) 完整條文與點數）"
+        },
+        {
+          "id": "admech-enh-dpc-temp",
+          "nameEn": "Temporcopia",
+          "nameZh": "時序聖匣",
+          "points": 25,
+          "detachmentId": "admech-data-psalm-conclave",
+          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
+          "textEn": "Bearer's unit has Fights First. // TODO: 待勘誤核對 (11E) 完整條文與點數",
+          "textZh": "裝備者所率小隊獲得 [先攻 Fights First]！（// TODO: 待勘誤核對 (11E) 完整條文與點數）"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-dpc-iron",
+          "nameEn": "Incantation of the Iron Soul",
+          "nameZh": "鐵魂咒文",
+          "cp": 1,
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-data-psalm-conclave",
+          "isCounterPlay": true,
+          "timingZh": "任一階段（承受致命傷時）",
+          "targetZh": "1 隊機械教派單位",
+          "effectEn": "Feel No Pain 4+ against mortal wounds. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "本階段對致命傷獲得 4+ 無懼傷痛。（// TODO: 待勘誤核對 (11E) 完整條文）"
+        },
+        {
+          "id": "admech-st-dpc-fist",
+          "nameEn": "Chant of the Remorseless Fist",
+          "nameZh": "無情鐵拳聖詠",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-data-psalm-conclave",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊機械教派單位",
+          "effectEn": "+1 to melee Wound rolls. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "本階段近戰致傷 +1。（// TODO: 待勘誤核對 (11E) 完整條文）"
+        },
+        {
+          "id": "admech-st-dpc-veng",
+          "nameEn": "Verse of Vengeance",
+          "nameZh": "復仇詩篇",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-data-psalm-conclave",
+          "isCounterPlay": true,
+          "timingZh": "近戰階段（被選目標後）",
+          "targetZh": "1 隊機械教派單位",
+          "effectEn": "Destroyed models fight on death (4+). // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "陣亡模型可觸發死前反擊。（// TODO: 待勘誤核對 (11E) 完整條文）"
+        },
+        {
+          "id": "admech-st-dpc-trib",
+          "nameEn": "Tribute of Emphatic Veneration",
+          "nameZh": "狂熱崇敬獻禮",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-data-psalm-conclave",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段開始",
+          "targetZh": "1 隊機械教派與 18\" 內敵軍",
+          "effectEn": "Target enemy takes Battle-shock and -1 to Hit. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "令 18\" 內敵軍震懾測試並命中 -1。（// TODO: 待勘誤核對 (11E) 完整條文）"
+        },
+        {
+          "id": "admech-st-dpc-lit",
+          "nameEn": "Litany of the Electromancer",
+          "nameZh": "電磁術士禱文",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-data-psalm-conclave",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊機械教派單位",
+          "effectEn": "Deals mortal wounds to nearby enemy units. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "向鄰近敵軍釋放電弧致命傷。（// TODO: 待勘誤核對 (11E) 完整條文）"
+        },
+        {
+          "id": "admech-st-dpc-lum",
+          "nameEn": "Luminescent Blessing",
+          "nameZh": "輝光祝福",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-data-psalm-conclave",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段",
+          "targetZh": "1 隊機械教派單位",
+          "effectEn": "Unit gains 4+ invulnerable save. // TODO: 待勘誤核對 (11E) 完整條文",
+          "effectZh": "本階段獲得 4+ 無敵豁免。（// TODO: 待勘誤核對 (11E) 完整條文）"
+        }
+      ],
+      "unlockedDispositions": [
+        "disruption"
+      ]
+    },
+    {
+      "id": "admech-explorator-maniple",
+      "nameEn": "Explorator Maniple",
+      "nameZh": "探索者大隊",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Priority Assets"
+      ],
+      "ruleNameEn": "Acquisition at any Cost",
+      "ruleNameZh": "不計代價採集（鎖定採集據點重擲致傷 1！）",
+      "ruleText": "Start of Command phase, select 1 Acquisition objective marker. Attacks made by units on it or targeting enemies on it re-roll Wound rolls of 1.",
+      "ruleTextZh": "每回合指揮階段鎖定 1 個「採集據點」：站在該據點上的我軍，或攻擊該據點上敵軍時，全面重擲致傷 1！",
+      "enhancements": [
+        {
+          "id": "admech-enh-em-art",
+          "nameEn": "Artisan",
+          "nameZh": "工匠大賢者",
+          "points": 10,
+          "detachmentId": "admech-explorator-maniple",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "While on Acquisition objective, once per phase change 1 Hit, Wound or Save roll to unmodified 6.",
+          "textZh": "位於採集據點時，每階段 1 次將 1 顆命中／致傷／豁免改為未修正 6！"
+        },
+        {
+          "id": "admech-enh-em-gen",
+          "nameEn": "Genetor",
+          "nameZh": "基因學大賢者",
+          "points": 20,
+          "detachmentId": "admech-explorator-maniple",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "While on Acquisition objective, bearer's unit has 4+ invulnerable save.",
+          "textZh": "位於採集據點時，小隊獲得 4+ 無敵豁免！"
+        },
+        {
+          "id": "admech-enh-em-log",
+          "nameEn": "Logis",
+          "nameZh": "邏輯大賢者",
+          "points": 15,
+          "detachmentId": "admech-explorator-maniple",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Bearer's unit adds 1 to Hit rolls against enemies on Acquisition objective.",
+          "textZh": "攻擊採集據點上的敵軍時，命中檢定 +1！"
+        },
+        {
+          "id": "admech-enh-em-mag",
+          "nameEn": "Magos",
+          "nameZh": "大賢者",
+          "points": 10,
+          "detachmentId": "admech-explorator-maniple",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "End of Command phase on Acquisition objective, 4+ gain 1CP.",
+          "textZh": "指揮階段末站在採集據點時，4+ 額外獲得 +1 CP！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-em-cache",
+          "nameEn": "Cached Acquisition",
+          "nameZh": "快取採集（死後鎖點）",
+          "cp": 1,
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-explorator-maniple",
+          "isCounterPlay": true,
+          "timingZh": "任一階段（控點單位陣亡時）",
+          "targetZh": "剛在據點上陣亡的機械修會單位",
+          "effectEn": "Objective remains sticky under your control.",
+          "effectZh": "該據點仍保留為我方黏點控制！"
+        },
+        {
+          "id": "admech-st-em-rec",
+          "nameEn": "Priority Reclamation",
+          "nameZh": "優先回收",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-explorator-maniple",
+          "isCounterPlay": false,
+          "timingZh": "近戰鞏固前",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Consolidate up to 6\" onto Acquisition objective.",
+          "effectZh": "鞏固移動增至 6\"（須踏入採集據點範圍）。"
+        },
+        {
+          "id": "admech-st-em-skull",
+          "nameEn": "Infoslave Skull",
+          "nameZh": "資訊伺服顱骨",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-explorator-maniple",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 名科技神甫 24\" 內另 1 據點",
+          "effectEn": "Designate an additional Acquisition objective marker.",
+          "effectZh": "本輪額外增加第 2 個「採集據點」！"
+        },
+        {
+          "id": "admech-st-em-auto",
+          "nameEn": "Auto-oracular Retrieval",
+          "nameZh": "自動神諭回收",
+          "cp": 2,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-explorator-maniple",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "本回合下車的機械修會單位",
+          "effectEn": "+1 to Wound against enemies on Acquisition objective.",
+          "effectZh": "本回合下車後射擊採集據點敵軍致傷 +1！"
+        },
+        {
+          "id": "admech-st-em-inc",
+          "nameEn": "Incense Exhausts",
+          "nameZh": "聖香煙幕",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-explorator-maniple",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段",
+          "targetZh": "1 隊步兵 ＋ 6\" 內煙霧單位",
+          "effectEn": "Both units gain Stealth and Benefit of Cover.",
+          "effectZh": "雙方本階段同時獲得隱匿 (-1 命中) 與掩體！"
+        },
+        {
+          "id": "admech-st-em-reac",
+          "nameEn": "Reactive Safeguard",
+          "nameZh": "反應式撤離登車",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-explorator-maniple",
+          "isCounterPlay": true,
+          "timingZh": "對手衝鋒階段（被宣衝時）",
+          "targetZh": "採集據點上 1 隊步兵 ＋ 3\" 內運輸車",
+          "effectEn": "Unit immediately embarks into the Transport.",
+          "effectZh": "被敵方宣告衝鋒時，立即全員撤回 3\" 內運輸車！"
+        }
+      ],
+      "unlockedDispositions": [
+        "priority-assets"
+      ]
+    },
+    {
+      "id": "admech-eradication-cohort",
+      "nameEn": "Eradication Cohort",
+      "nameZh": "殲滅大隊",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleNameEn": "Murderous Imperative",
+      "ruleNameZh": "殺戮指令（護衛重擲命中 1／征服重擲致傷 1）",
+      "ruleText": "For SKITARII units: Protector Imperative re-rolls Hit rolls of 1; Conqueror Imperative re-rolls Wound rolls of 1.",
+      "ruleTextZh": "全軍護教軍 (SKITARII) 依當前教條指令獲得額外重擲：護衛指令重擲命中 1；征服指令重擲致傷 1！",
+      "enhancements": [
+        {
+          "id": "admech-enh-ec-beli",
+          "nameEn": "Belicosa-class Capacitor Vanes",
+          "nameZh": "貝利科薩電容葉片",
+          "points": 25,
+          "detachmentId": "admech-eradication-cohort",
+          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "textEn": "Add 6\" Range and +1 Strength to ranged weapons in bearer's unit.",
+          "textZh": "裝備者小隊遠程武器射程 +6\"、力量 +1！"
+        },
+        {
+          "id": "admech-enh-ec-sig",
+          "nameEn": "Martial Signatum Amplificator",
+          "nameZh": "武裝印記放大器",
+          "points": 15,
+          "detachmentId": "admech-eradication-cohort",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Models in bearer's unit gain the SKITARII keyword.",
+          "textZh": "裝備者所率小隊全體獲得 [SKITARII] 關鍵字（讓卡塔弗隆也能吃殺戮指令！）。"
+        },
+        {
+          "id": "admech-enh-ec-omni",
+          "nameEn": "Omnicogitator",
+          "nameZh": "全知思維機",
+          "points": 25,
+          "detachmentId": "admech-eradication-cohort",
+          "eligibilityZh": "僅限護教軍元帥",
+          "textEn": "Both Conqueror and Protector Imperatives are active for bearer's unit.",
+          "textZh": "裝備者小隊常駐雙重教條指令（同時重擲命中 1＋致傷 1！）！"
+        },
+        {
+          "id": "admech-enh-ec-fury",
+          "nameEn": "Omnissiah's Fury",
+          "nameZh": "歐姆彌賽亞之怒",
+          "points": 10,
+          "detachmentId": "admech-eradication-cohort",
+          "eligibilityZh": "僅限護教軍元帥",
+          "textEn": "+2 A, +1 AP and +1 D to bearer's melee weapons.",
+          "textZh": "裝備者近戰武器 +2 攻擊、AP 改善 1、傷害 +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-ec-servo",
+          "nameEn": "Servo-Driven Charge",
+          "nameZh": "伺服驅動衝鋒",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-eradication-cohort",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Melee weapons gain [LANCE].",
+          "effectZh": "本階段近戰武器獲得 [長矛 LANCE]（衝鋒致傷 +1）！"
+        },
+        {
+          "id": "admech-st-ec-unrel",
+          "nameEn": "Unrelenting Aggression",
+          "nameZh": "無情進擊",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-eradication-cohort",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段（撤退後）",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Eligible to shoot after Fall Back (SKITARII can shoot and charge).",
+          "effectZh": "撤退後仍可射擊（護教軍更可同時射擊與衝鋒）！"
+        },
+        {
+          "id": "admech-st-ec-wrath",
+          "nameEn": "Unshackled Wrath",
+          "nameZh": "解縛之怒",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-eradication-cohort",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊護教軍單位",
+          "effectEn": "Ranged weapons gain [SUSTAINED HITS 1] or [LETHAL HITS] (or both + [HAZARDOUS]).",
+          "effectZh": "遠程武器擇一獲得 [連擊 1] 或 [致命命中]，或超載雙開＋[危險]！"
+        },
+        {
+          "id": "admech-st-ec-threat",
+          "nameEn": "Threat-Cogitation Targeters",
+          "nameZh": "威脅演算瞄準器",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-eradication-cohort",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊護教軍載具",
+          "effectEn": "Re-roll Damage rolls against MONSTER or VEHICLE targets.",
+          "effectZh": "射擊怪獸或載具時可重擲傷害骰！"
+        },
+        {
+          "id": "admech-st-ec-prec",
+          "nameEn": "Precision Onslaught",
+          "nameZh": "精準猛攻",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-eradication-cohort",
+          "isCounterPlay": false,
+          "timingZh": "我方衝鋒階段",
+          "targetZh": "1 隊西卡里單位",
+          "effectEn": "End of Charge move, roll 1 D6 per engaged model: 4+ deals 1 MW.",
+          "effectZh": "西卡里衝鋒接戰後，每名接戰模型 4+ 造成 1 致命傷！"
+        },
+        {
+          "id": "admech-st-ec-rep",
+          "nameEn": "Analytic Reprisals",
+          "nameZh": "解析反擊射擊",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-eradication-cohort",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段（減員後）",
+          "targetZh": "1 隊減員的護教軍步兵",
+          "effectEn": "Shoot back at the attacking enemy unit.",
+          "effectZh": "遭射擊減員後立刻免費回射該敵方單位！"
+        }
+      ],
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ]
+    },
+    {
+      "id": "admech-lords-of-the-forge",
+      "nameEn": "Lords of the Forge",
+      "nameZh": "鑄造領主團",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Priority Assets"
+      ],
+      "ruleNameEn": "War-form Mantles",
+      "ruleNameZh": "戰形態披風（科技神甫 4++/5+FNP ＋ 12\" 干擾載具）",
+      "ruleText": "Friendly TECH-PRIEST models have 4++ and Feel No Pain 5+, plus Baffling Data Screed (2+ Battle-shock -1 enemy VEHICLE within 12\" or stay hidden when shooting).",
+      "ruleTextZh": "所有科技神甫獲得 4+ 無敵與 5+ 無懼傷痛，且射擊階段 2+ 令 12\" 內敵載具 -1 震懾測試或開火不破隱！",
+      "enhancements": [
+        {
+          "id": "admech-enh-lotf-tl",
+          "nameEn": "TL-4ø9",
+          "nameZh": "實驗重砲 TL-4ø9",
+          "points": 30,
+          "detachmentId": "admech-lords-of-the-forge",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Bearer gains TL-4ø9 ranged weapon (24\" A3 BS2+ S11 AP-2 D3+2 [Devastating Wounds, Hazardous]).",
+          "textZh": "裝備者獲得強力實驗武器 TL-4ø9（24\" A3 BS2+ S11 AP-2 D3+2 [毀滅創傷][危險]）！"
+        },
+        {
+          "id": "admech-enh-lotf-vingh",
+          "nameEn": "Vingh's Wafers of Dynamism",
+          "nameZh": "溫格動能晶圓",
+          "points": 25,
+          "detachmentId": "admech-lords-of-the-forge",
+          "eligibilityZh": "僅限資料鐵匠",
+          "textEn": "If attached, bearer's unit gains the MOBILE keyword for the battle.",
+          "textZh": "附掛卡斯特蘭機器人時，整隊永久獲得 [靈動 MOBILE] 關鍵字！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-lotf-scrip",
+          "nameEn": "Scriptural Prognosis",
+          "nameZh": "聖典預後",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-lords-of-the-forge",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊或近戰階段",
+          "targetZh": "位於據點上的科技神甫單位",
+          "effectEn": "Worsen AP of incoming attacks by 1.",
+          "effectZh": "本次攻擊對我方 AP 惡化 1（防禦強化）！"
+        },
+        {
+          "id": "admech-st-lotf-over",
+          "nameEn": "Overloaded Safeguards",
+          "nameZh": "超載安全閥",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-lords-of-the-forge",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段（撤退時）",
+          "targetZh": "1 隊科技神甫單位",
+          "effectEn": "Unit can shoot and charge after Falling Back.",
+          "effectZh": "撤退後仍可射擊與宣告衝鋒！"
+        },
+        {
+          "id": "admech-st-lotf-holy",
+          "nameEn": "Holy Avarice",
+          "nameZh": "神聖貪婪（行動照常射擊）",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-lords-of-the-forge",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段（開始行動時）",
+          "targetZh": "1 隊科技神甫單位",
+          "effectEn": "Action does not prevent unit from shooting.",
+          "effectZh": "執行任務行動同時仍可照常射擊！"
+        }
+      ],
+      "unlockedDispositions": [
+        "priority-assets"
+      ]
+    },
+    {
+      "id": "admech-cohort-cybernetica",
+      "nameEn": "Cohort Cybernetica",
+      "nameZh": "機僕大隊",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Take and Hold"
+      ],
+      "ruleNameEn": "Cyber-psalm Programming",
+      "ruleNameZh": "機僕聖詠編程（機器人 +2\" M、+1 OC）",
+      "ruleText": "Add 2\" to Move and (unless Battle-shocked) +1 to OC of LEGIO CYBERNETICA units.",
+      "ruleTextZh": "全軍機僕軍團 (LEGIO CYBERNETICA) 單位移動 +2\"，且未震懾時目標控制 OC +1！",
+      "enhancements": [
+        {
+          "id": "admech-enh-cc-arch",
+          "nameEn": "Arch-negator",
+          "nameZh": "反載具終結者",
+          "points": 5,
+          "detachmentId": "admech-cohort-cybernetica",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Bearer's ranged weapons gain [ANTI-VEHICLE 4+].",
+          "textZh": "裝備者遠程武器獲得 [反載具 4+]！"
+        },
+        {
+          "id": "admech-enh-cc-emo",
+          "nameEn": "Emotionless Clarity",
+          "nameZh": "無情清明",
+          "points": 10,
+          "detachmentId": "admech-cohort-cybernetica",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Once per turn, friendly LEGIO CYBERNETICA/VEHICLE within 12\" auto-triggers Deadly Demise.",
+          "textZh": "12\" 內友軍載具陣亡時可手動必爆致命毀滅！"
+        },
+        {
+          "id": "admech-enh-cc-lord",
+          "nameEn": "Lord of Machines",
+          "nameZh": "機械領主",
+          "points": 15,
+          "detachmentId": "admech-cohort-cybernetica",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Start of opponent Shooting phase, enemy VEHICLE within 12\" takes Ld test: pass = -1 Hit, fail = cannot shoot!",
+          "textZh": "對手射擊開始令 12\" 內敵載具測領導：過則命中 -1，沒過本階段禁止射擊！"
+        },
+        {
+          "id": "admech-enh-cc-necro",
+          "nameEn": "Necromechanic",
+          "nameZh": "死靈技師（傷害歸零）",
+          "points": 20,
+          "detachmentId": "admech-cohort-cybernetica",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Once per battle round, change Damage of 1 failed save on friendly VEHICLE within 12\" to 0.",
+          "textZh": "每戰輪 1 次將 12\" 內友軍機僕／載具 1 次豁免失敗的傷害改為 0！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-cc-mot",
+          "nameEn": "Motive Imperative",
+          "nameZh": "動力指令",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-cohort-cybernetica",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 隊機械修會載具",
+          "effectEn": "+3\" Move and +1 to Advance and Charge rolls.",
+          "effectZh": "本輪移動 +3\"，突進與衝鋒擲骰 +1！"
+        },
+        {
+          "id": "admech-st-cc-auto",
+          "nameEn": "Auto-divinatory Targeting",
+          "nameZh": "自動占卜鎖定",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-cohort-cybernetica",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 隊機僕／載具 ＋ 1 個據點",
+          "effectEn": "Ranged weapons gain BS 3+ and [IGNORES COVER] when targeting units on that objective.",
+          "effectZh": "鎖定指定據點內敵軍時，遠程武器 BS 變 3+ 且獲 [忽略掩體]！"
+        },
+        {
+          "id": "admech-st-cc-res",
+          "nameEn": "Machine Spirit Resurgent",
+          "nameZh": "機魂復甦",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-cohort-cybernetica",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 隊受損機僕／載具",
+          "effectEn": "Re-roll Hit rolls (and Wound rolls if Below Half-strength).",
+          "effectZh": "未滿編時全重擲命中；半血以下同時全重擲致傷！"
+        },
+        {
+          "id": "admech-st-cc-sup",
+          "nameEn": "Machine Superiority",
+          "nameZh": "機械至上",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-cohort-cybernetica",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 隊機僕／載具",
+          "effectEn": "Can shoot after Falling Back and ignore all modifiers (except saves).",
+          "effectZh": "撤退可射擊，並無視所有非豁免類負面修正！"
+        },
+        {
+          "id": "admech-st-cc-cog",
+          "nameEn": "Transcendent Cogitation",
+          "nameZh": "超凡演算（雙指令！）",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-cohort-cybernetica",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 隊機僕／載具",
+          "effectEn": "Both Protector and Conqueror Imperatives are active until next Command phase.",
+          "effectZh": "該機僕／載具本輪同時享有「護衛＋征服」雙重教條指令！"
+        },
+        {
+          "id": "admech-st-cc-ben",
+          "nameEn": "Benevolence of the Omnissiah",
+          "nameZh": "歐姆彌賽亞慈悲",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-cohort-cybernetica",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 隊機僕／載具",
+          "effectEn": "Feel No Pain 6+ (5+ against mortal wounds).",
+          "effectZh": "本輪獲得 6+ 無懼傷痛（對致命傷升至 5+）！"
+        }
+      ],
+      "unlockedDispositions": [
+        "take-and-hold"
+      ]
+    },
+    {
+      "id": "admech-cohort-acquisitus",
+      "nameEn": "Cohort Acquisitus",
+      "nameZh": "偵蒐採集大隊",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleNameEn": "Noospheric Recon",
+      "ruleNameZh": "靈能網偵察（強化探測與揭隱）",
+      "ruleText": "Friendly Pteraxii, Infiltrators, Rangers, and Serberys units gain Recon Augury (analyse visible enemy within 12\" for +3\" detection range).",
+      "ruleTextZh": "翼人、滲透者、遊俠與機械犬騎兵獲得「偵察占卜」，射擊階段標記 12\" 內敵軍令其偵測距離 +3\"！",
+      "enhancements": [
+        {
+          "id": "admech-enh-ca-disp",
+          "nameEn": "Explorator Dispensation",
+          "nameZh": "探索者特許",
+          "points": 20,
+          "detachmentId": "admech-cohort-acquisitus",
+          "eligibilityZh": "僅限護教軍元帥",
+          "textEn": "Bearer's unit gains Infiltrators.",
+          "textZh": "裝備者與所率小隊獲得 [滲透部署 Infiltrators]！"
+        },
+        {
+          "id": "admech-enh-ca-canid",
+          "nameEn": "Stealth-screened Cybercanids",
+          "nameZh": "隱匿屏護機械獵犬",
+          "points": 15,
+          "detachmentId": "admech-cohort-acquisitus",
+          "eligibilityZh": "僅限塞伯里斯突襲騎兵單位",
+          "textEn": "Serberys Raiders unit upgrade: gains Lone Operative 15\".",
+          "textZh": "塞伯里斯突襲騎兵小隊升級：獲得 15\" 獨行特工！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-ca-repol",
+          "nameEn": "Repolarised Augurs",
+          "nameZh": "反極化探測器",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-cohort-acquisitus",
+          "isCounterPlay": true,
+          "timingZh": "對手移動階段開始",
+          "targetZh": "1 隊未接戰偵察單位",
+          "effectEn": "Unit has -3\" detection range until end of turn.",
+          "effectZh": "本回合敵軍偵測我方距離縮短 3\"！"
+        },
+        {
+          "id": "admech-st-ca-clan",
+          "nameEn": "Clandestine Reposition",
+          "nameZh": "秘密重部署",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-cohort-acquisitus",
+          "isCounterPlay": true,
+          "timingZh": "對手近戰階段結束",
+          "targetZh": "1 隊未接戰滲透者或翼人",
+          "effectEn": "Place unit into Strategic Reserves.",
+          "effectZh": "將滲透者或翼人收回戰略預備隊！"
+        },
+        {
+          "id": "admech-st-ca-def",
+          "nameEn": "Defect Scrutiny",
+          "nameZh": "缺陷審查",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-cohort-acquisitus",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊機械修會單位",
+          "effectEn": "Ranged attacks against an enemy within 12\" of a RECON AUGURY unit gain [IGNORES COVER].",
+          "effectZh": "射擊偵察單位 12\" 內的敵軍時獲得 [忽略掩體]！"
+        }
+      ],
+      "unlockedDispositions": [
+        "reconnaissance"
+      ]
+    },
+    {
+      "id": "admech-luminen-auto-choir",
+      "nameEn": "Luminen Auto-Choir",
+      "nameZh": "光能自動聖詠團",
+      "dpCost": 1,
+      "exclusiveTag": "DATA-PSALM",
+      "forceDispositions": [
+        "Disruption"
+      ],
+      "ruleNameEn": "Cyber-static Canticles",
+      "ruleNameZh": "靜電聖歌（電僧遠程致命＋近戰回血 D3）",
+      "ruleText": "Friendly CORPUSCARII ranged attacks gain [LETHAL HITS]; FULGURITE units heal D3 wounds after fighting. Mutually exclusive with DATA-PSALM detachments.",
+      "ruleTextZh": "友軍電流電僧遠程武器獲得 [致命命中]；電杖電僧每次近戰結束回復 D3 血量！與 [DATA-PSALM] 互斥。",
+      "enhancements": [
+        {
+          "id": "admech-enh-lac-braz",
+          "nameEn": "Electromiasmic Brazier",
+          "nameZh": "電瘴火盆",
+          "points": 10,
+          "detachmentId": "admech-luminen-auto-choir",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Bearer's unit has Stealth.",
+          "textZh": "裝備者與所率小隊獲得 [隱匿 Stealth]！"
+        },
+        {
+          "id": "admech-enh-lac-rel",
+          "nameEn": "Voltagheist Reliquary",
+          "nameZh": "伏特幽魂聖匣",
+          "points": 15,
+          "detachmentId": "admech-luminen-auto-choir",
+          "eligibilityZh": "僅限科技神甫",
+          "textEn": "Enemy units cannot target bearer's unit with snap shooting attacks.",
+          "textZh": "敵軍無法對裝備者小隊發動倉促射擊／警戒攻擊！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "admech-st-lac-chant",
+          "nameEn": "Chant of Electrotraction",
+          "nameZh": "電引聖詠",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "admech-luminen-auto-choir",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段（突進時）",
+          "targetZh": "1 隊電僧單位",
+          "effectEn": "Unit is eligible to declare a charge after Advancing.",
+          "effectZh": "電僧小隊本回合突進後仍可宣告衝鋒！"
+        },
+        {
+          "id": "admech-st-lac-echo",
+          "nameEn": "Echoes of the Conduit Wars",
+          "nameZh": "導管戰爭迴響",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "admech-luminen-auto-choir",
+          "isCounterPlay": false,
+          "timingZh": "射擊或近戰階段",
+          "targetZh": "1 隊電僧單位",
+          "effectEn": "Re-roll Hit rolls of 1 and Wound rolls of 1 against targets on objectives.",
+          "effectZh": "攻擊據點範圍內敵軍時，同時重擲命中 1 與致傷 1！"
+        },
+        {
+          "id": "admech-st-lac-mom",
+          "nameEn": "Momentum Feedback",
+          "nameZh": "動量回饋（反應衝刺）",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "admech-luminen-auto-choir",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段（被射後）",
+          "targetZh": "1 隊未接戰電僧單位",
+          "effectEn": "Make a surge move of up to D6\".",
+          "effectZh": "遭射擊後立即向敵衝刺移動至多 D6\"！"
+        }
+      ],
+      "unlockedDispositions": [
+        "disruption"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "admech-belisarius-cawl",
+      "nameEn": "Belisarius Cawl",
+      "nameZh": "貝利薩留斯・考爾（大賢者）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "105x70mm",
+      "stats": {
+        "M": "8\"",
+        "T": 8,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 10,
+        "LD": "6+",
+        "OC": 3
+      },
+      "keywords": [
+        "BELISARIUS CAWL",
+        "CHARACTER",
+        "CULT MECHANICUS",
+        "EPIC HERO",
+        "IMPERIUM",
+        "MOBILE",
+        "MONSTER",
+        "TECH-PRIEST"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 220
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Solar atomiser",
+          "nameZh": "太陽原子化砲",
+          "range": "18\"",
+          "A": "3",
+          "BS_WS": "2+",
+          "S": "14",
+          "AP": "-4",
+          "D": "D6",
+          "keywords": [
+            "MELTA 3"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Cawl's Omnissian axe",
+          "nameZh": "考爾歐姆彌賽亞之斧",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": []
+        },
+        {
+          "nameEn": "Arc scourge",
+          "nameZh": "電弧長鞭",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "2+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS",
+            "EXTRA ATTACKS"
+          ]
+        },
+        {
+          "nameEn": "Mechadendrite hive",
+          "nameZh": "機觸巢群",
+          "range": "Melee",
+          "A": "2D6",
+          "BS_WS": "3+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-cawl-cant",
+          "nameEn": "Canticles of the Omnissiah",
+          "nameZh": "歐姆彌賽亞讚歌（全軍重擲命中／6\" 隱匿／戰線 +1 OC！）",
+          "type": "datasheet",
+          "textEn": "Start of Command phase choose: Invocation of Machine Vengeance (army re-rolls Hits vs 1 enemy), Mantra of Discipline (gains BATTLELINE + 6\" aura +1 OC/+1 Ld), or Shroudpsalm (6\" aura Stealth). Self-repair D3W; Lone Op within 3\" of friendly AdMech; Supreme Commander.",
+          "textZh": "最高統帥！指揮階段三選一：指定 1 支敵軍全軍全重擲命中／化為戰線並給予 6\" 內 +1 OC／或 6\" 隱匿光環；自回 D3 血、友軍 3\" 內獨行特工！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-thulia-ghuld",
+      "nameEn": "Thulia Ghuld",
+      "nameZh": "圖莉亞・古爾德（大賢者・11版新角）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "80mm",
+      "stats": {
+        "M": "8\"",
+        "T": 8,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 10,
+        "LD": "6+",
+        "OC": 3
+      },
+      "keywords": [
+        "CHARACTER",
+        "CULT MECHANICUS",
+        "EPIC HERO",
+        "IMPERIUM",
+        "MOBILE",
+        "MONSTER",
+        "TECH-PRIEST",
+        "THULIA GHULD"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 180
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Jericho-class conversion resonator (titanic impact)",
+          "nameZh": "耶利哥轉換諧振砲（聚能）",
+          "range": "24\"",
+          "A": "2",
+          "BS_WS": "2+",
+          "S": "12",
+          "AP": "-3",
+          "D": "D6+2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "nameEn": "Jericho-class conversion resonator (shockwave)",
+          "nameZh": "耶利哥轉換諧振砲（衝擊波）",
+          "range": "24\"",
+          "A": "D6+2",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "BLAST",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Rod of the War Forge (strike)",
+          "nameZh": "戰爐權杖（重擊）",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "10",
+          "AP": "-2",
+          "D": "3",
+          "keywords": []
+        },
+        {
+          "nameEn": "Rod of the War Forge (sweep)",
+          "nameZh": "戰爐權杖（橫掃）",
+          "range": "Melee",
+          "A": "12",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-thulia-rod",
+          "nameEn": "Rod of the War Forge + Secutor of Olympus",
+          "nameZh": "戰爐權杖（6\" 護教軍雙指令／突進撤退衝射）＋奧林匹斯處決者",
+          "type": "datasheet",
+          "textEn": "Command phase select 1 Icon of War for 1 friendly SKITARII/THULIA unit within 6\": Advance shoot+charge, Fall Back shoot+charge, or BOTH Doctrina Imperatives active! Shooting start: 2+ deals D3+1 MW to enemy VEHICLE within 12\". Lone Op within 3\" of friendly AdMech; Supreme Commander.",
+          "textZh": "11 版新登場最高統帥！指揮令 6\" 內護教軍享「雙指令齊開／突進射衝／撤退射衝」三選一；射擊開始 2+ 轟 12\" 內敵載具 D3+1 致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-cybernetica-datasmith",
+      "nameEn": "Cybernetica Datasmith",
+      "nameZh": "機僕資料鐵匠",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "6\"",
+        "T": 4,
+        "SV": "2+",
+        "INV": "5+",
+        "W": 3,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "CYBERNETICA DATASMITH",
+        "IMPERIUM",
+        "LEGIO CYBERNETICA",
+        "SUPPORT",
+        "TECH-PRIEST",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 20
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Mechanicus pistol",
+          "nameZh": "機械修會手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Power fist",
+          "nameZh": "動力拳",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "3+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-ds-proto",
+          "nameEn": "Battle Protocols (SUPPORT)",
+          "nameZh": "戰鬥協議切換（+2 遠程攻擊／+2 近戰攻擊／+1 T）",
+          "type": "datasheet",
+          "textEn": "SUPPORT: attaches to Kastelan Robots. Starts in Aegis Protocol (+1 T); in Command phase switch freely to Protector (+2 ranged A) or Conqueror (+2 melee A)!",
+          "textZh": "20 分必帶支援領袖！附掛卡斯特蘭機器人並於指揮階段自由切換協議：護盾 (+1 T)／護衛 (+2 遠程攻擊)／征服 (+2 近戰攻擊)！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "admech-kastelan-robots"
+      ]
+    },
+    {
+      "id": "admech-skitarii-marshal",
+      "nameEn": "Skitarii Marshal",
+      "nameZh": "護教軍元帥",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "6\"",
+        "T": 3,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 3,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "INFANTRY",
+        "MARSHAL",
+        "SKITARII",
+        "SUPPORT"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 35
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Mechanicus pistol",
+          "nameZh": "機械修會手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Control stave",
+          "nameZh": "控制權杖",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sm-edict",
+          "nameEn": "Control Edict + Servo-skull Uplink (SUPPORT)",
+          "nameZh": "控制敕令（全隊全重擲命中！）＋解震懾",
+          "type": "datasheet",
+          "textEn": "SUPPORT: attaches to Skitarii Rangers/Vanguard/Hastarii. Led unit re-rolls all Hit rolls! Once per battle clears Battle-shock on a SKITARII unit within 6\".",
+          "textZh": "11 版 SUPPORT 輔助領袖！所率護教軍／槍兵全攻擊「全重擲命中」，每場 1 次免費解除 6\" 內護教軍震懾！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "admech-skitarii-rangers",
+        "admech-skitarii-vanguard",
+        "admech-hastarii-exterminators",
+        "admech-hastarii-fusiliers"
+      ]
+    },
+    {
+      "id": "admech-sydonian-skatros",
+      "nameEn": "Sydonian Skatros",
+      "nameZh": "西多尼亞高蹺狙擊手",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "8\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 4,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "INFANTRY",
+        "SKATROS",
+        "SKITARII",
+        "SYDONIAN"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 45
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Radium jezzail",
+          "nameZh": "鐳射長槍",
+          "range": "36\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-2",
+          "D": "3",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "HEAVY",
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Skatros transuranic arquebus",
+          "nameZh": "超鈾火繩狙擊槍",
+          "range": "36\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "7",
+          "AP": "-2",
+          "D": "D3",
+          "keywords": [
+            "ANTI-MONSTER 4+",
+            "ANTI-VEHICLE 4+",
+            "HEAVY",
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Mechanicus pistol",
+          "nameZh": "機械修會手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Sydonian feet",
+          "nameZh": "高蹺足擊",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sk-snip",
+          "nameEn": "Lone Operative + Stealth + Dread Snipers",
+          "nameZh": "獨行特工＋隱匿＋恐懼狙殺（不可任戰帥！）",
+          "type": "datasheet",
+          "textEn": "Lone Operative, Stealth. Re-rolls Wound rolls against preferred target; hit enemy must take Battle-shock test. Cannot be your WARLORD.",
+          "textZh": "45 分高性價比獨行隱匿狙擊手！命中即逼敵震懾測試，注意「西多尼亞哨兵」規則不可擔任戰帥！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-tech-priest-dominus",
+      "nameEn": "Tech-Priest Dominus",
+      "nameZh": "統治者大賢者",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "50mm",
+      "stats": {
+        "M": "6\"",
+        "T": 4,
+        "SV": "2+",
+        "INV": "5+",
+        "W": 4,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "CULT MECHANICUS",
+        "DOMINUS",
+        "IMPERIUM",
+        "INFANTRY",
+        "TECH-PRIEST"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Volkite blaster",
+          "nameZh": "沃爾卡爆能槍",
+          "range": "24\"",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "0",
+          "D": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "nameEn": "Macrostubber",
+          "nameZh": "大型重機槍",
+          "range": "12\"",
+          "A": "5",
+          "BS_WS": "3+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Omnissian axe",
+          "nameZh": "歐姆彌賽亞之斧",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-2",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-dom-fnp",
+          "nameEn": "Lord of the Machine Cult + Dataspike",
+          "nameZh": "機械教派領主（全隊 5+ FNP／電僧 4+ FNP）＋資料尖刺",
+          "type": "datasheet",
+          "textEn": "Led unit gains Feel No Pain 5+ (4+ if ELECTRO-PRIESTS). Start of Fight phase: 4+ deals D6 MW and -1 WS to engaged enemy VEHICLE.",
+          "textZh": "帶領小隊獲得 5+ 無懼傷痛（帶電僧更升至 4+ FNP！），近戰開始 4+ 對接戰敵載具砸 D6 致命傷並 -1 WS！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "admech-skitarii-rangers",
+        "admech-skitarii-vanguard",
+        "admech-kataphron-breachers",
+        "admech-kataphron-destroyers",
+        "admech-corpuscarii-electro-priests",
+        "admech-fulgurite-electro-priests",
+        "admech-hastarii-exterminators",
+        "admech-hastarii-fusiliers",
+        "admech-servitor-battleclade"
+      ]
+    },
+    {
+      "id": "admech-tech-priest-enginseer",
+      "nameEn": "Tech-Priest Enginseer",
+      "nameZh": "引擎先知神甫",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "6\"",
+        "T": 4,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 3,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "CULT MECHANICUS",
+        "ENGINSEER",
+        "IMPERIUM",
+        "INFANTRY",
+        "TECH-PRIEST"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Mechanicus pistol",
+          "nameZh": "機械修會手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Omnissian axe",
+          "nameZh": "歐姆彌賽亞之斧",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-2",
+          "D": "2",
+          "keywords": []
+        },
+        {
+          "nameEn": "Servo-arm",
+          "nameZh": "伺服機械臂",
+          "range": "Melee",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-eng-bless",
+          "nameEn": "Omnissiah's Blessing + Enginseer",
+          "nameZh": "歐姆彌賽亞祝福（修載具 D3W＋賦予 5+ FNP！）",
+          "type": "datasheet",
+          "textEn": "Lone Operative within 3\" of friendly VEHICLE. Command phase: heal 1 friendly AdMech model within 3\" D3W and grant VEHICLE Feel No Pain 5+!",
+          "textZh": "載具 3\" 內獨行特工！每回合指揮修載具 D3 血並給予 5+ 無懼傷痛（FNP 5+），大幅提升裝甲生存力！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "admech-skitarii-rangers",
+        "admech-skitarii-vanguard",
+        "admech-kataphron-breachers",
+        "admech-kataphron-destroyers",
+        "admech-corpuscarii-electro-priests",
+        "admech-fulgurite-electro-priests",
+        "admech-servitor-battleclade"
+      ]
+    },
+    {
+      "id": "admech-tech-priest-manipulus",
+      "nameEn": "Tech-Priest Manipulus",
+      "nameZh": "操弄者大賢者",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "50mm",
+      "stats": {
+        "M": "6\"",
+        "T": 4,
+        "SV": "2+",
+        "INV": "5+",
+        "W": 4,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "CULT MECHANICUS",
+        "IMPERIUM",
+        "INFANTRY",
+        "MANIPULUS",
+        "TECH-PRIEST"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Magnarail lance",
+          "nameZh": "磁軌長矛",
+          "range": "36\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "7",
+          "AP": "-2",
+          "D": "3",
+          "keywords": [
+            "HEAVY"
+          ]
+        },
+        {
+          "nameEn": "Transonic cannon",
+          "nameZh": "超音速加農砲",
+          "range": "12\"",
+          "A": "D6",
+          "BS_WS": "-",
+          "S": "4",
+          "AP": "0",
+          "D": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Omnissian staff",
+          "nameZh": "歐姆彌賽亞法杖",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-man-galv",
+          "nameEn": "Galvanic Field + Defend the Divine Work",
+          "nameZh": "電化力場（全隊武器 [致命命中]！）＋每場 1 次 4++",
+          "type": "datasheet",
+          "textEn": "Led unit's weapons gain [LETHAL HITS]. Once per battle at start of any phase, led unit gains 4+ invulnerable save!",
+          "textZh": "主力輸出神甫！賦予所率小隊全武器 [致命命中]，並於關鍵階段開 1 次全隊 4+ 無敵豁免！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "admech-skitarii-rangers",
+        "admech-skitarii-vanguard",
+        "admech-kataphron-breachers",
+        "admech-kataphron-destroyers",
+        "admech-corpuscarii-electro-priests",
+        "admech-fulgurite-electro-priests",
+        "admech-hastarii-exterminators",
+        "admech-hastarii-fusiliers",
+        "admech-servitor-battleclade"
+      ]
+    },
+    {
+      "id": "admech-technoarcheologist",
+      "nameEn": "Technoarcheologist",
+      "nameZh": "科技考古學家",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "6\"",
+        "T": 4,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 3,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHARACTER",
+        "CULT MECHANICUS",
+        "IMPERIUM",
+        "INFANTRY",
+        "SUPPORT",
+        "TECH-PRIEST",
+        "TECHNOARCHEOLOGIST"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 45
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Mechanicus pistol",
+          "nameZh": "機械修會手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Servo-arc claw",
+          "nameZh": "伺服電弧爪",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-ta-cog",
+          "nameEn": "Cogitative Instincts + Seekers of Divine Arcana (SUPPORT)",
+          "nameZh": "12\" 反深打屏障 ＋ 全隊 OC +1！",
+          "type": "datasheet",
+          "textEn": "SUPPORT: co-attaches to Rangers/Vanguard/Kataphrons/Electro-Priests/Hastarii/Servitors. Blocks enemy Reinforcements within 12\" and grants led unit +1 OC!",
+          "textZh": "45 分超值 SUPPORT 輔助領袖！12\" 內完全封鎖敵軍深打增援，並讓所率小隊全體目標控制 OC +1！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "admech-skitarii-rangers",
+        "admech-skitarii-vanguard",
+        "admech-kataphron-breachers",
+        "admech-kataphron-destroyers",
+        "admech-corpuscarii-electro-priests",
+        "admech-fulgurite-electro-priests",
+        "admech-hastarii-exterminators",
+        "admech-hastarii-fusiliers",
+        "admech-servitor-battleclade"
+      ]
+    },
+    {
+      "id": "admech-skitarii-rangers",
+      "nameEn": "Skitarii Rangers",
+      "nameZh": "護教軍遊俠",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "25mm",
+      "stats": {
+        "M": "6\"",
+        "T": 3,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 1,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "BATTLELINE",
+        "IMPERIUM",
+        "INFANTRY",
+        "RANGERS",
+        "SKITARII"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 85
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Galvanic rifle",
+          "nameZh": "電化步槍",
+          "range": "30\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Arc rifle",
+          "nameZh": "電弧步槍",
+          "range": "30\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-1",
+          "D": "D3",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "nameEn": "Plasma caliver (standard)",
+          "nameZh": "電漿卡賓槍（標準）",
+          "range": "30\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "7",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Transuranic arquebus",
+          "nameZh": "超鈾火繩槍",
+          "range": "36\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "7",
+          "AP": "-2",
+          "D": "D3",
+          "keywords": [
+            "HEAVY",
+            "PRECISION"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-rng-scout",
+          "nameEn": "Scouts 6\" + Objective Scouted (Sticky)",
+          "nameZh": "斥候 6\" ＋ 黏點控制 ＋ 戰線 6\" 教條光環核心！",
+          "type": "datasheet",
+          "textEn": "Scouts 6\". Sticky objectives at end of Command phase. Provides 6\" BATTLELINE aura for Doctrina Imperatives!",
+          "textZh": "全軍最關鍵的戰線光環樞紐！斥候 6\"＋黏點控點，並替 6\" 內全軍開啟護衛 (-1 被近戰命中)／征服 (AP+1) 光環！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "SCOUTS"
+      ]
+    },
+    {
+      "id": "admech-skitarii-vanguard",
+      "nameEn": "Skitarii Vanguard",
+      "nameZh": "護教軍先鋒",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "25mm",
+      "stats": {
+        "M": "6\"",
+        "T": 3,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 1,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "BATTLELINE",
+        "IMPERIUM",
+        "INFANTRY",
+        "SKITARII",
+        "VANGUARD"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 85
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Radium carbine",
+          "nameZh": "鐳射卡賓槍",
+          "range": "18\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+"
+          ]
+        },
+        {
+          "nameEn": "Arc rifle",
+          "nameZh": "電弧步槍",
+          "range": "30\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-1",
+          "D": "D3",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "nameEn": "Plasma caliver (standard)",
+          "nameZh": "電漿卡賓槍（標準）",
+          "range": "30\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "7",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-van-rad",
+          "nameEn": "Rad-saturation",
+          "nameZh": "輻射飽和（3\" 內非載具敵軍 OC -1！）",
+          "type": "datasheet",
+          "textEn": "Enemy non-VEHICLE units within 3\" suffer -1 OC. Provides 6\" BATTLELINE aura for Doctrina Imperatives!",
+          "textZh": "搶點神兵！3\" 內敵軍非載具目標控制 OC -1，配 30 發反步兵 4+ 鐳射火力與戰線 6\" 教條光環！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-serberys-raiders",
+      "nameEn": "Serberys Raiders",
+      "nameZh": "塞伯里斯突襲騎兵",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60x35.5mm",
+      "stats": {
+        "M": "12\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "IMPERIUM",
+        "MOUNTED",
+        "SERBERYS RAIDERS",
+        "SKITARII"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 60
+        },
+        {
+          "models": 6,
+          "basePoints": 105
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Galvanic carbine",
+          "nameZh": "電化卡賓槍",
+          "range": "18\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Cavalry sabre and clawed limbs",
+          "nameZh": "騎兵軍刀與機械爪",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "-1",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sr-tact",
+          "nameEn": "Scouts 9\" + Tactica Obliqua",
+          "nameZh": "斥候 9\" ＋ 斜向機動（敵停 8\" 內反應移動 D6\"/6\"）",
+          "type": "datasheet",
+          "textEn": "Scouts 9\". When enemy ends move within 8\", make D6\" Normal move (or 6\" if ending within 6\" of BATTLELINE).",
+          "textZh": "60 分超值前線斥候騎兵！斥候 9\"，敵停 8\" 內立即免費反應拉開 D6\"（貼近戰線 6\" 可固定移 6\"）！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "SCOUTS"
+      ]
+    },
+    {
+      "id": "admech-serberys-sulphurhounds",
+      "nameEn": "Serberys Sulphurhounds",
+      "nameZh": "塞伯里斯硫磺獵犬騎兵",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60x35.5mm",
+      "stats": {
+        "M": "12\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "IMPERIUM",
+        "MOUNTED",
+        "SERBERYS SULPHURHOUNDS",
+        "SKITARII"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 55
+        },
+        {
+          "models": 6,
+          "basePoints": 95
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Sulphur breath",
+          "nameZh": "硫磺吐息",
+          "range": "9\"",
+          "A": "D6",
+          "BS_WS": "-",
+          "S": "3",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ]
+        },
+        {
+          "nameEn": "Phosphor pistol",
+          "nameZh": "磷火手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL"
+          ]
+        },
+        {
+          "nameEn": "Phosphor blast carbine",
+          "nameZh": "磷火爆能卡賓槍",
+          "range": "18\"",
+          "A": "D6",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "BLAST",
+            "IGNORES COVER"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Clawed limbs",
+          "nameZh": "機械利爪",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-ss-line",
+          "nameEn": "Line-breakers",
+          "nameZh": "衝鋒破陣（接戰 4+ 致命傷，近戰線 +2 骰！）",
+          "type": "datasheet",
+          "textEn": "End of Charge move: roll 1 D6 per engaged model (+2 to roll if started charge within 6\" of BATTLELINE): 4+ deals 1 MW.",
+          "textZh": "55 分便宜衝鋒噴火騎兵！衝鋒到位每名接戰模型 4+ 撞出 1 致命傷（近戰線 6\" 內更 2+ 必中）！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-corpuscarii-electro-priests",
+      "nameEn": "Corpuscarii Electro-Priests",
+      "nameZh": "電流電僧",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "6\"",
+        "T": 3,
+        "SV": "7+",
+        "INV": "5+",
+        "W": 1,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CORPUSCARII",
+        "CULT MECHANICUS",
+        "ELECTRO-PRIESTS",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 60
+        },
+        {
+          "models": 10,
+          "basePoints": 120
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Electrostatic gauntlets",
+          "nameZh": "靜電護手",
+          "range": "12\"",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Electrostatic gauntlets (melee)",
+          "nameZh": "靜電護手（近戰）",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-corp-todo",
+          "nameEn": "Feel No Pain 5+ + Electrostatic Discharge",
+          "nameZh": "5+ 無懼傷痛 ＋ 靜電麻痺（// TODO: 待勘誤核對 (11E)）",
+          "type": "datasheet",
+          "textEn": "Feel No Pain 5+. Points (5=60 / 10=120) verified on 40k.app. // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "MFM v1.6 點數（5人 60 分／10人 120 分）已核對；內建 5++／5+ FNP。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-fulgurite-electro-priests",
+      "nameEn": "Fulgurite Electro-Priests",
+      "nameZh": "電杖電僧",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "6\"",
+        "T": 3,
+        "SV": "7+",
+        "INV": "5+",
+        "W": 1,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CULT MECHANICUS",
+        "ELECTRO-PRIESTS",
+        "FULGURITE",
+        "IMPERIUM",
+        "INFANTRY"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 65
+        },
+        {
+          "models": 10,
+          "basePoints": 130
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "nameEn": "Electroleech stave",
+          "nameZh": "噬電長杖",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-fulg-inf",
+          "nameEn": "Feel No Pain 5+ + Electro-infusion",
+          "nameZh": "5+ 無懼傷痛 ＋ 電能灌注（有領袖時敵致傷 -1！）",
+          "type": "datasheet",
+          "textEn": "Feel No Pain 5+. While a CHARACTER leads this unit, subtract 1 from incoming Wound rolls!",
+          "textZh": "有科技神甫附掛時敵軍對我致傷 -1（配統治者大賢者更享 4+ FNP！），近戰 2 傷毀滅創傷電杖極具威脅！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-hastarii-exterminators",
+      "nameEn": "Hastarii Exterminators",
+      "nameZh": "哈斯塔里殲滅槍兵（11版新單位）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "5\"",
+        "T": 4,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "EXTERMINATORS",
+        "HASTARII",
+        "IMPERIUM",
+        "INFANTRY",
+        "SKITARII"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 100,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Eradication caster (dissipated)",
+          "nameZh": "根除投射器（擴散）",
+          "range": "30\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+"
+          ]
+        },
+        {
+          "nameEn": "Eradication caster (focused)",
+          "nameZh": "根除投射器（聚能）",
+          "range": "15\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "ANTI-INFANTRY 4+"
+          ]
+        },
+        {
+          "nameEn": "Hastarii arc blaster",
+          "nameZh": "哈斯塔里電弧爆能槍",
+          "range": "18\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "7",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-hex-todo",
+          "nameEn": "Extermination Volley + Attached Unit",
+          "nameZh": "殲滅齊射（打非怪獸載具獲連擊 1）＋可附掛遊俠領袖",
+          "type": "datasheet",
+          "textEn": "Eradication caster gains [SUSTAINED HITS 1] vs non-MONSTER/VEHICLE. Any leader that attaches to Skitarii Rangers can lead this unit. Base 5m=100 pts verified. // TODO: 待勘誤核對 (11E) 完整武器數值與複數稅",
+          "textZh": "11 版新登場重裝護教軍（5人 100 分起已核對），打步兵獲 [連擊 1] 且適用所有遊俠領袖。（// TODO: 待勘誤核對 (11E) 完整武器數值與複數稅）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-hastarii-fusiliers",
+      "nameEn": "Hastarii Fusiliers",
+      "nameZh": "哈斯塔里中子槍兵（11版新單位）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "5\"",
+        "T": 4,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "FUSILIERS",
+        "HASTARII",
+        "IMPERIUM",
+        "INFANTRY",
+        "SKITARII"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 105,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Neutron fusil",
+          "nameZh": "中子步槍",
+          "range": "24\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "12",
+          "AP": "-3",
+          "D": "D6+1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Hastarii phosphor blaster",
+          "nameZh": "哈斯塔里磷火槍",
+          "range": "18\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器（小隊長）",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-hfus-helm",
+          "nameEn": "Monocular Targeting Helms + Attached Unit",
+          "nameZh": "單目瞄準頭盔（中子槍打怪獸／載具忽略掩體！）",
+          "type": "datasheet",
+          "textEn": "Neutron fusil gains [IGNORES COVER] against MONSTER or VEHICLE targets. Any leader that attaches to Skitarii Rangers can lead this unit.",
+          "textZh": "11 版全新重裝反甲步兵（T4 3+/5++ 2W）！全員 5 把 S12 AP-3 D6+1 中子步槍打載具／怪獸無視掩體！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-kataphron-breachers",
+      "nameEn": "Kataphron Breachers",
+      "nameZh": "卡塔弗隆破陣機兵",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60mm",
+      "stats": {
+        "M": "5\"",
+        "T": 7,
+        "SV": "3+",
+        "INV": "6+",
+        "W": 3,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "BREACHERS",
+        "CULT MECHANICUS",
+        "IMPERIUM",
+        "INFANTRY",
+        "KATAPHRON"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 140
+        },
+        {
+          "models": 6,
+          "basePoints": 290
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Heavy arc rifle",
+          "nameZh": "重型電弧步槍",
+          "range": "30\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-2",
+          "D": "3",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "nameEn": "Torsion cannon",
+          "nameZh": "扭力加農砲",
+          "range": "36\"",
+          "A": "D3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "BLAST"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Hydraulic claw",
+          "nameZh": "液壓巨爪",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-2",
+          "D": "3",
+          "keywords": []
+        },
+        {
+          "nameEn": "Arc claw",
+          "nameZh": "電弧爪",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "ANTI-VEHICLE 4+"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-kb-cmd",
+          "nameEn": "Breaching Command",
+          "nameZh": "破陣指令（重擲命中 1；近戰線 6\" 全重擲命中！）",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit rolls of 1; while within 6\" of friendly ADEPTUS MECHANICUS BATTLELINE, re-roll ALL Hit rolls!",
+          "textZh": "機械修會王牌火力核心！站在戰線 6\" 內所有遠近攻擊「全重擲命中」，配操弄者大賢者開 [致命命中] 毀天滅地！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-kataphron-destroyers",
+      "nameEn": "Kataphron Destroyers",
+      "nameZh": "卡塔弗隆毀滅機兵",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60mm",
+      "stats": {
+        "M": "5\"",
+        "T": 6,
+        "SV": "3+",
+        "INV": "6+",
+        "W": 3,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CULT MECHANICUS",
+        "DESTROYERS",
+        "IMPERIUM",
+        "INFANTRY",
+        "KATAPHRON"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 100
+        },
+        {
+          "models": 6,
+          "basePoints": 200
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Heavy grav-cannon",
+          "nameZh": "重型重力砲",
+          "range": "30\"",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "ANTI-VEHICLE 2+"
+          ]
+        },
+        {
+          "nameEn": "Kataphron plasma culverin (standard)",
+          "nameZh": "電漿長蛇砲（標準）",
+          "range": "36\"",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "7",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Kataphron plasma culverin (supercharge)",
+          "nameZh": "電漿長蛇砲（超載）",
+          "range": "36\"",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-3",
+          "D": "2",
+          "keywords": [
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "nameEn": "Cognis flamer",
+          "nameZh": "機魂噴火器",
+          "range": "12\"",
+          "A": "D6",
+          "BS_WS": "-",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-kd-sent",
+          "nameEn": "Sentinel Directives",
+          "nameZh": "哨兵指令（火力警戒 5+ 命中！）",
+          "type": "datasheet",
+          "textEn": "When targeted with Fire Overwatch, scores hits on unmodified Hit rolls of 5+!",
+          "textZh": "超強陣地火力警戒平台！發動火力警戒時 5+ 即可命中，配光環信條聖化軍械還可重擲電漿危險骰！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-pteraxii-skystalkers",
+      "nameEn": "Pteraxii Skystalkers",
+      "nameZh": "翼人天行者",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "12\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "FLY",
+        "GRENADES",
+        "IMPERIUM",
+        "INFANTRY",
+        "JUMP PACK",
+        "PTERAXII",
+        "SKITARII",
+        "SKYSTALKERS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Flechette carbine",
+          "nameZh": "飛鏢卡賓槍",
+          "range": "18\"",
+          "A": "6",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Flechette blaster",
+          "nameZh": "飛鏢手槍（隊長）",
+          "range": "12\"",
+          "A": "5",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Taser goad",
+          "nameZh": "電擊棍（隊長）",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-ps-therm",
+          "nameEn": "Deep Strike + Ride the Thermals",
+          "nameZh": "深度打擊 ＋ 乘氣流射後飛 6\"（近戰線飛 12\"！）",
+          "type": "datasheet",
+          "textEn": "Deep Strike. After shooting, make a 6\" Normal move (or 12\" if ending wholly within 6\" of BATTLELINE; cannot charge).",
+          "textZh": "機動做任務神器！深打降落射擊後再免費飛 6\"（飛回戰線 6\" 內更可滑翔 12\"！），輕鬆搶佔次要任務點！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "admech-pteraxii-sterylizors",
+      "nameEn": "Pteraxii Sterylizors",
+      "nameZh": "翼人淨化噴火手",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "12\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "FLY",
+        "IMPERIUM",
+        "INFANTRY",
+        "JUMP PACK",
+        "PTERAXII",
+        "SKITARII",
+        "STERYLIZORS"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Phosphor torch",
+          "nameZh": "磷火噴射器",
+          "range": "12\"",
+          "A": "D6",
+          "BS_WS": "-",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "nameEn": "Flechette blaster",
+          "nameZh": "飛鏢手槍（隊長）",
+          "range": "12\"",
+          "A": "5",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Pteraxii talons",
+          "nameZh": "翼人利爪",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Taser goad",
+          "nameZh": "電擊棍（隊長）",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-pst-sear",
+          "nameEn": "Deep Strike + Searing Conflagration",
+          "nameZh": "深度打擊 ＋ 熾焰淨化（噴據點敵軍重擲致傷！）",
+          "type": "datasheet",
+          "textEn": "Deep Strike. Phosphor torch re-rolls Wound rolls of 1 vs enemies on objectives (or ALL Wound rolls if within 6\" of BATTLELINE).",
+          "textZh": "清點專家！深打降落必中噴火，打據點上敵軍重擲致傷 1（近戰線 6\" 內全重擲致傷！）。"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "admech-servitor-battleclade",
+      "nameEn": "Servitor Battleclade",
+      "nameZh": "機僕戰鬥小隊（11版新單位）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "25mm/32mm",
+      "stats": {
+        "M": "6\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 1,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CULT MECHANICUS",
+        "IMPERIUM",
+        "INFANTRY",
+        "SERVITOR BATTLECLADE"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 9,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Heavy bolter / Multi-melta / Phosphor blaster",
+          "nameZh": "重機僕火力群",
+          "range": "24\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Servo-claw",
+          "nameZh": "伺服機械爪",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-serv-todo",
+          "nameEn": "Battleclade Servitors",
+          "nameZh": "9 模 75 分機械教派機僕小隊（// TODO: 待勘誤核對 (11E)）",
+          "type": "datasheet",
+          "textEn": "9 models = 75+ pts verified on 40k.app (can be led by Tech-Priests & supported by Technoarcheologist). // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "11 版 9 模 75 分機僕隊（點數與領袖附掛已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-sicarian-infiltrators",
+      "nameEn": "Sicarian Infiltrators",
+      "nameZh": "西卡里滲透者",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "8\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "IMPERIUM",
+        "INFANTRY",
+        "INFILTRATORS",
+        "SICARIAN",
+        "SKITARII"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 155,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Stubcarbine",
+          "nameZh": "短管衝鋒槍",
+          "range": "12\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "nameEn": "Flechette blaster",
+          "nameZh": "飛鏢手槍",
+          "range": "12\"",
+          "A": "5",
+          "BS_WS": "4+",
+          "S": "3",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Taser goad",
+          "nameZh": "電擊棍",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-si-inf",
+          "nameEn": "Infiltrators + Stealth + Neurostatic Interference",
+          "nameZh": "滲透部署 ＋ 隱匿 ＋ 6\" 內敵軍震懾 -1（近戰線 -2！）",
+          "type": "datasheet",
+          "textEn": "Infiltrators, Stealth. Start of Fight phase, engaged enemies take Battle-shock test; enemy units within 6\" suffer -1 Ld/Battle-shock (-2 if within 6\" of BATTLELINE).",
+          "textZh": "開局卡位神器！滲透部署＋隱匿，且近戰開始直接逼迫接戰敵軍進行 -1/-2 震懾測試！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "INFILTRATORS"
+      ]
+    },
+    {
+      "id": "admech-sicarian-ruststalkers",
+      "nameEn": "Sicarian Ruststalkers",
+      "nameZh": "西卡里鏽蝕潛行者",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "8\"",
+        "T": 4,
+        "SV": "4+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "IMPERIUM",
+        "INFANTRY",
+        "RUSTSTALKERS",
+        "SICARIAN",
+        "SKITARII"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "models": 10,
+          "basePoints": 160,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "nameEn": "Transonic blades",
+          "nameZh": "超音速雙刃",
+          "range": "Melee",
+          "A": "5",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Transonic razor and chordclaw",
+          "nameZh": "超音速剃刀與弦爪",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "PRECISION"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sr-gait",
+          "nameEn": "Stealth + Optimised Gait",
+          "nameZh": "隱匿 ＋ 步態優化（突進／衝鋒 +1，近戰線 +2！）",
+          "type": "datasheet",
+          "textEn": "Stealth. +1 to Advance and Charge rolls (+2 instead if within 6\" of BATTLELINE). Precision + Devastating Wounds / Anti-Infantry 3+ melee!",
+          "textZh": "高速斬首近戰殺手！自帶隱匿、突進與衝鋒 +1/+2\"，配征服指令 WS 3+ 與 AP-2/-3 專切敵方角色與步兵！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-skorpius-dunerider",
+      "nameEn": "Skorpius Dunerider",
+      "nameZh": "天蠍沙丘突擊艇",
+      "role": "Dedicated Transport",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "Hull",
+      "stats": {
+        "M": "12\"",
+        "T": 9,
+        "SV": "3+",
+        "W": 11,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "IMPERIUM",
+        "SKITARII",
+        "SKORPIUS DUNERIDER",
+        "SMOKE",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Cognis heavy stubber array",
+          "nameZh": "機魂重機槍陣列",
+          "range": "36\"",
+          "A": "9",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 9",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲船體",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sd-fire",
+          "nameEn": "Fire Support + Firing Deck 2 + Broad Spectrum Data-tether",
+          "nameZh": "火力支援（下車全重擲致傷！）＋射擊甲板 2 ＋ 5+ 返 CP",
+          "type": "datasheet",
+          "textEn": "Firing Deck 2, Deadly Demise D3. After shooting, 1 hit enemy grants full Wound re-rolls to units that disembarked this turn! 5+ CP refund when targeted by Stratagems.",
+          "textZh": "75 分神級運輸艇！12 格容量（禁載跳包／卡塔弗隆／高蹺狙擊），命中敵軍後下車友軍打該目標「全重擲致傷」！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "transportCapacity": 12,
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "ADEPTUS MECHANICUS",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK",
+          "KATAPHRON",
+          "SKATROS",
+          "MOUNTED",
+          "MONSTER"
+        ],
+        "summaryZh": "可搭載 12 名機械修會步兵（排除跳躍背包、卡塔弗隆機兵與西多尼亞高蹺狙擊手）；具射擊甲板 2。"
+      }
+    },
+    {
+      "id": "admech-archaeopter-transvector",
+      "nameEn": "Archaeopter Transvector",
+      "nameZh": "古翼運輸機",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "170x109mm",
+      "stats": {
+        "M": "14\"",
+        "T": 9,
+        "SV": "3+",
+        "W": 10,
+        "LD": "7+",
+        "OC": 0
+      },
+      "keywords": [
+        "ARCHAEOPTER TRANSVECTOR",
+        "FLY",
+        "IMPERIUM",
+        "SKITARII",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 145
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Cognis heavy stubber array",
+          "nameZh": "機魂重機槍陣列",
+          "range": "36\"",
+          "A": "9",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 9",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲船體",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-at-air",
+          "nameEn": "Deep Strike + Hover + Aerial Deployment (R1 Ingress!)",
+          "nameZh": "深打 ＋ 懸停 ＋ 第 1 回合即可空降進場！",
+          "type": "datasheet",
+          "textEn": "Deep Strike, Hover, Deadly Demise D3. Can arrive via Deep Strike in your FIRST Movement phase! Transports 11 SKITARII/TECH-PRIEST INFANTRY (no JUMP PACK/KATAPHRON/SKATROS).",
+          "textZh": "可載 11 名護教軍／神甫步兵，且擁有「第 1 回合即可深打空降進場」的奇襲運輸能力！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ],
+      "transportCapacity": 11,
+      "transportRules": {
+        "capacity": 11,
+        "allowedKeywords": [
+          [
+            "SKITARII",
+            "INFANTRY"
+          ],
+          [
+            "TECH-PRIEST",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "JUMP PACK",
+          "KATAPHRON",
+          "SKATROS",
+          "MOUNTED",
+          "MONSTER"
+        ],
+        "summaryZh": "可搭載 11 名護教軍步兵或科技神甫步兵（排除跳躍背包、卡塔弗隆與高蹺狙擊手）。"
+      }
+    },
+    {
+      "id": "admech-archaeopter-fusilave",
+      "nameEn": "Archaeopter Fusilave",
+      "nameZh": "古翼轟炸機",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "170x109mm",
+      "stats": {
+        "M": "20+\"",
+        "T": 9,
+        "SV": "3+",
+        "W": 10,
+        "LD": "7+",
+        "OC": 0
+      },
+      "keywords": [
+        "AIRCRAFT",
+        "ARCHAEOPTER FUSILAVE",
+        "FLY",
+        "IMPERIUM",
+        "SKITARII",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 160
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Cognis heavy stubber array",
+          "nameZh": "機魂重機槍陣列",
+          "range": "36\"",
+          "A": "9",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 9",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲船體",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-af-bomb",
+          "nameEn": "Bomb Rack + Command Uplink",
+          "nameZh": "轟炸艙（敵近戰末 24\" 內 6D6 4+ 致命傷！）",
+          "type": "datasheet",
+          "textEn": "End of opponent's Fight phase: 1 visible non-Lone Op enemy within 24\" takes 6D6 (4+ = 1 MW). Command Uplink 5+ CP refund.",
+          "textZh": "11 版改良轟炸機！對手近戰階段結束時對 24\" 內敵軍投擲 6D6，每個 4+ 造成 1 致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-archaeopter-stratoraptor",
+      "nameEn": "Archaeopter Stratoraptor",
+      "nameZh": "古翼截擊砲艇",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "170x109mm",
+      "stats": {
+        "M": "20+\"",
+        "T": 9,
+        "SV": "3+",
+        "W": 10,
+        "LD": "7+",
+        "OC": 0
+      },
+      "keywords": [
+        "AIRCRAFT",
+        "ARCHAEOPTER STRATORAPTOR",
+        "FLY",
+        "IMPERIUM",
+        "SKITARII",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 185
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Twin cognis lascannon",
+          "nameZh": "雙聯機魂雷射砲",
+          "range": "48\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "12",
+          "AP": "-3",
+          "D": "D6+1",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "nameEn": "Heavy phosphor blaster",
+          "nameZh": "重型磷火砲（×2）",
+          "range": "36\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER"
+          ]
+        },
+        {
+          "nameEn": "Cognis heavy stubber",
+          "nameZh": "機魂重機槍（×2）",
+          "range": "36\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 3",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲船體",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-as-strafe",
+          "nameEn": "Strafing Run + Command Uplink",
+          "nameZh": "俯衝掃射（對無飛行目標命中 +1！）",
+          "type": "datasheet",
+          "textEn": "+1 to Hit rolls against enemy units that cannot FLY. Command Uplink 5+ CP refund.",
+          "textZh": "對地面無 [飛行] 目標天然命中 +1，搭配護衛指令可達 BS 2+ 精準雷射打擊！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-ironstrider-ballistarii",
+      "nameEn": "Ironstrider Ballistarii",
+      "nameZh": "鐵行者弩砲機甲",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "105x70mm",
+      "stats": {
+        "M": "10\"",
+        "T": 7,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 7,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "IMPERIUM",
+        "IRONSTRIDER BALLISTARII",
+        "SKITARII",
+        "SMOKE",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "models": 2,
+          "basePoints": 160,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "models": 3,
+          "basePoints": 250,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Twin cognis autocannon",
+          "nameZh": "雙聯機魂機砲",
+          "range": "48\"",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "9",
+          "AP": "-1",
+          "D": "3",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "nameEn": "Twin cognis lascannon",
+          "nameZh": "雙聯機魂雷射砲（+10分）",
+          "range": "48\"",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "12",
+          "AP": "-3",
+          "D": "D6+1",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Ironstrider feet",
+          "nameZh": "鐵行者踏擊",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-ib-elev",
+          "nameEn": "Elevated Strider + Broad Spectrum Data-tether",
+          "nameZh": "高架步行者（突進／撤退皆可射擊！）＋5+ 返 CP",
+          "type": "datasheet",
+          "textEn": "Eligible to shoot after Advancing or Falling Back, re-rolls Desperate Escape tests. 5+ CP refund on Stratagems.",
+          "textZh": "高速反甲機動火力平台！突進與撤退皆可照常開火，雙聯雷射（+10 分）帶連擊 1＋雙聯重擲致傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-kastelan-robots",
+      "nameEn": "Kastelan Robots",
+      "nameZh": "卡斯特蘭機器人",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60mm",
+      "stats": {
+        "M": "6\"",
+        "T": 9,
+        "SV": "2+",
+        "INV": "5+",
+        "W": 7,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "IMPERIUM",
+        "KASTELAN ROBOTS",
+        "LEGIO CYBERNETICA",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        },
+        {
+          "models": 4,
+          "basePoints": 300,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Incendine combustor",
+          "nameZh": "燃燒噴火器",
+          "range": "12\"",
+          "A": "D6",
+          "BS_WS": "-",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "nameEn": "Heavy phosphor blaster",
+          "nameZh": "肩掛重型磷火砲",
+          "range": "36\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER"
+          ]
+        },
+        {
+          "nameEn": "Kastelan phosphor blaster",
+          "nameZh": "卡斯特蘭磷火砲",
+          "range": "24\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Twin Kastelan fist",
+          "nameZh": "雙聯卡斯特蘭重拳",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "12",
+          "AP": "-2",
+          "D": "3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "nameEn": "Kastelan fist",
+          "nameZh": "卡斯特蘭重拳",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "12",
+          "AP": "-2",
+          "D": "3",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-kr-grid",
+          "nameEn": "Repulsor Grid + Robotic Bodyguard",
+          "nameZh": "斥力護盾（遠程豁免擲出 6 反彈 1 致命傷！）＋資料鐵匠 4+ FNP",
+          "type": "datasheet",
+          "textEn": "When targeted by ranged attacks, each unmodified save roll of 6 inflicts 1 MW on attacker! Attached Cybernetica Datasmith gains FNP 4+.",
+          "textZh": "T9 2+/5++ 7W 超硬鋼鐵巨像！遠程豁免擲 6 直接反彈致命傷，必搭 20 分資料鐵匠開啟雙拳 6 下 S12 重擊或 T10 護盾！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-onager-dunecrawler",
+      "nameEn": "Onager Dunecrawler",
+      "nameZh": "奧納格沙丘爬行者",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "130mm",
+      "stats": {
+        "M": "8\"",
+        "T": 10,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 11,
+        "LD": "7+",
+        "OC": 3
+      },
+      "keywords": [
+        "IMPERIUM",
+        "ONAGER DUNECRAWLER",
+        "SKITARII",
+        "SMOKE",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 150
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Neutron laser",
+          "nameZh": "中子雷射砲",
+          "range": "48\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "16",
+          "AP": "-4",
+          "D": "D6+2",
+          "keywords": [
+            "HEAVY"
+          ]
+        },
+        {
+          "nameEn": "Eradication beamer (focused)",
+          "nameZh": "根除光束砲（聚能）",
+          "range": "18\"",
+          "A": "3D3",
+          "BS_WS": "4+",
+          "S": "10",
+          "AP": "-3",
+          "D": "3",
+          "keywords": [
+            "BLAST",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "nameEn": "Twin Onager heavy phosphor blaster",
+          "nameZh": "雙聯重型磷火砲",
+          "range": "36\"",
+          "A": "12",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "nameEn": "Icarus array",
+          "nameZh": "伊卡洛斯防空陣列",
+          "range": "48\"",
+          "A": "6",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "ANTI-FLY 4+",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "nameEn": "Cognis heavy stubber",
+          "nameZh": "機魂重機槍",
+          "range": "36\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 3",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Dunecrawler legs",
+          "nameZh": "爬行機械足",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-od-eman",
+          "nameEn": "Emanatus Force Field + Scuttling Walker",
+          "nameZh": "輻散力場（6\" 內戰線獲得遠程 4++！）＋翻越 4\" 地形",
+          "type": "datasheet",
+          "textEn": "Friendly BATTLELINE wholly within 6\" gain 4+ invulnerable save vs ranged attacks! Moves through friendly vehicles and <=4\" terrain.",
+          "textZh": "150 分超耐打 T10 2+/4++ 11W 蜘蛛坦克！還能替 6\" 內所有護教軍戰線撐起 4+ 無敵保護傘！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "damagedThreshold": 4,
+      "damagedTextZh": "剩餘 1–4 血時：所有攻擊命中檢定 -1。"
+    },
+    {
+      "id": "admech-skorpius-disintegrator",
+      "nameEn": "Skorpius Disintegrator",
+      "nameZh": "天蠍瓦解者戰車",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "Hull",
+      "stats": {
+        "M": "10\"",
+        "T": 10,
+        "SV": "2+",
+        "W": 12,
+        "LD": "7+",
+        "OC": 3
+      },
+      "keywords": [
+        "FRAME",
+        "IMPERIUM",
+        "SKITARII",
+        "SKORPIUS DISINTEGRATOR",
+        "SMOKE",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 160
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Belleros energy cannon",
+          "nameZh": "貝勒羅斯曲射能量砲",
+          "range": "36\"",
+          "A": "2D6",
+          "BS_WS": "4+",
+          "S": "7",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ]
+        },
+        {
+          "nameEn": "Ferrumite cannon",
+          "nameZh": "鐵素體反甲主砲（+10分）",
+          "range": "48\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "12",
+          "AP": "-3",
+          "D": "D6+1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Disruptor missile launcher",
+          "nameZh": "干擾飛彈發射器",
+          "range": "36\"",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "9",
+          "AP": "-2",
+          "D": "D6",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "nameEn": "Cognis heavy stubber (×3)",
+          "nameZh": "機魂重機槍（×3）",
+          "range": "36\"",
+          "A": "9",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 9",
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲船體",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sdis-blist",
+          "nameEn": "Blistering Salvoes + Broad Spectrum Data-tether",
+          "nameZh": "熾烈齊射（主砲專打對應目標命中 +1！）",
+          "type": "datasheet",
+          "textEn": "Belleros +1 Hit vs INFANTRY; Ferrumite (+10 pts) +1 Hit vs MONSTER/VEHICLE! 5+ CP refund on Stratagems.",
+          "textZh": "T10 2+ 12W 主戰火力車！鐵素體砲打載具／怪獸天然命中 +1，曲射能量砲打步兵命中 +1！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "damagedThreshold": 4,
+      "damagedTextZh": "剩餘 1–4 血時：所有攻擊命中檢定 -1。"
+    },
+    {
+      "id": "admech-sydonian-dragoons-jezzails",
+      "nameEn": "Sydonian Dragoons with Radium Jezzails",
+      "nameZh": "西多尼亞龍騎兵（鐳射長槍）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "105x70mm",
+      "stats": {
+        "M": "10\"",
+        "T": 7,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 7,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "DRAGOONS WITH RADIUM JEZZAILS",
+        "IMPERIUM",
+        "SKITARII",
+        "SMOKE",
+        "SYDONIAN",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        },
+        {
+          "models": 2,
+          "basePoints": 95
+        },
+        {
+          "models": 3,
+          "basePoints": 140
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Radium jezzail",
+          "nameZh": "鐳射長槍",
+          "range": "36\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-2",
+          "D": "3",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "HEAVY",
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Phosphor serpenta",
+          "nameZh": "磷火蛇槍",
+          "range": "18\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Ironstrider feet",
+          "nameZh": "鐵行者踏擊",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sdj-foc",
+          "nameEn": "Stealth + Focused Hunters",
+          "nameZh": "隱匿 ＋ 鎖定獵物（對開局指定 1 敵軍全場全重擲命中！）",
+          "type": "datasheet",
+          "textEn": "Stealth. Start of battle select 1 enemy unit: re-roll all Hit rolls against it all game!",
+          "textZh": "55 分超便宜 T7 7W 隱匿步行機甲，開局鎖定 1 支敵軍全場全重擲命中！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "admech-sydonian-dragoons-taser",
+      "nameEn": "Sydonian Dragoons with Taser Lances",
+      "nameZh": "西多尼亞龍騎兵（電擊長矛）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "105x70mm",
+      "stats": {
+        "M": "10\"",
+        "T": 7,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 7,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "DRAGOONS WITH TASER LANCES",
+        "IMPERIUM",
+        "SKITARII",
+        "SMOKE",
+        "SYDONIAN",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "ADEPTUS MECHANICUS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        },
+        {
+          "models": 2,
+          "basePoints": 120
+        },
+        {
+          "models": 3,
+          "basePoints": 170
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Phosphor serpenta",
+          "nameZh": "磷火蛇槍",
+          "range": "18\"",
+          "A": "1",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Taser lance",
+          "nameZh": "電擊長矛",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "4+",
+          "S": "7",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "ANTI-WALKER 2+",
+            "LANCE",
+            "SUSTAINED HITS 2"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "admech-ab-sdt-dyn",
+          "nameEn": "Stealth + Dynamic Efficiency",
+          "nameZh": "隱匿 ＋ 突進與撤退皆可衝鋒！",
+          "type": "datasheet",
+          "textEn": "Stealth. Eligible to declare a charge after Advancing or Falling Back! Taser Lance has Anti-Walker 2+, Lance, Sustained Hits 2!",
+          "textZh": "高機動隱匿反步行機甲騎士！突進撤退都能直接衝鋒，電擊長矛帶連擊 2＋長矛＋反步行機甲 2+！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    }
+  ]
+}

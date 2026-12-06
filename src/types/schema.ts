@@ -657,6 +657,31 @@ export interface PrioritisedEfficiencyState {
   lastSettledRound?: number;
 }
 
+export type AdmechDoctrinaId = 'protector' | 'conqueror';
+export type AdmechHaloOverrideId = 'move' | 'toughness' | 'advance-charge' | 'stealth';
+
+export interface DoctrinaImperativesState {
+  /** Currently active army-wide Doctrina Imperative for the current Battle Round (free switch each round) */
+  activeImperative: AdmechDoctrinaId;
+  /** Battle round when the imperative was last confirmed */
+  selectedRound: number;
+  /** Optional Haloscreed Battle Clade active Override ability */
+  activeHaloOverride?: AdmechHaloOverrideId;
+}
+
+export interface ThrillSeekersState {
+  /** Enemy unit names already attacked or charged by another EC unit in the CURRENT phase (clears on phase advance) */
+  targetedEnemiesThisPhase: string[];
+  /** Coterie of the Conceited: pledged enemy units to destroy this Battle Round */
+  coteriePledge: number;
+  /** Coterie of the Conceited: enemy units destroyed so far this Battle Round */
+  coterieDestroyedThisRound: number;
+  /** Coterie of the Conceited: cumulative Pact Points (1+/3+/5+/7+ tiers) */
+  coteriePactPoints: number;
+  /** Last Battle Round when Coterie pledge was settled */
+  lastSettledRound?: number;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -689,6 +714,8 @@ export interface BattlePlayerSlot {
   powerFromPain?: PowerFromPainState;
   cultAmbush?: CultAmbushState;
   prioritisedEfficiency?: PrioritisedEfficiencyState;
+  doctrinaImperatives?: DoctrinaImperativesState;
+  thrillSeekers?: ThrillSeekersState;
 }
 
 export interface BattleMissionSetup {
@@ -757,6 +784,8 @@ export interface ActiveBattleState {
   powerFromPain?: PowerFromPainState;
   cultAmbush?: CultAmbushState;
   prioritisedEfficiency?: PrioritisedEfficiencyState;
+  doctrinaImperatives?: DoctrinaImperativesState;
+  thrillSeekers?: ThrillSeekersState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

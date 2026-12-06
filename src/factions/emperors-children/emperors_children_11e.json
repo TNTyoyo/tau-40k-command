@@ -1,0 +1,3669 @@
+{
+  "factionId": "emperors-children",
+  "ruleset_version": "11e",
+  "nameEn": "Emperor's Children",
+  "nameZh": "帝皇之子",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Emperor's Children Faction Pack (App v2.8.1 · GW MFM v1.6)",
+  "lastSyncedAt": "2026-12-06",
+  "armyRules": [
+    {
+      "id": "ec-thrill-seekers",
+      "nameEn": "Thrill Seekers",
+      "nameZh": "快感追尋者（突進／撤退後仍可射擊與衝鋒！）",
+      "textEn": "This unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: (1) It cannot target a unit it was within Engagement Range of at the start of the turn. (2) It cannot target a unit that was the target of another unit's charge or attack this phase.",
+      "textZh": "全軍帝皇之子單位於「突進 (Advance)」或「撤退 (Fall Back)」當回合仍可射擊與宣告衝鋒！但發動此規則時須遵守兩大限制：① 不可指定本回合開始時已與之接戰的敵軍；② 不可指定本階段已被其他友軍攻擊或衝鋒的敵軍！"
+    },
+    {
+      "id": "ec-pact-of-excess",
+      "nameEn": "Pact of Excess",
+      "nameZh": "極樂契約（色孽惡魔僅限極樂狂歡節混編）",
+      "textEn": "LEGIONS OF EXCESS Slaanesh Daemons may only be included when using the Carnival of Excess detachment (up to 500/1000/1500 pts for 1k/2k/3k; cannot be Warlord).",
+      "textZh": "色孽惡魔盟軍 (LEGIONS OF EXCESS) 僅能於選用「極樂狂歡節 (Carnival of Excess)」分遣隊時混編（1k≤500／2k≤1000／3k≤1500 分，且不可任戰帥）。"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "ec-coterie-of-the-conceited",
+      "nameEn": "Coterie of the Conceited",
+      "nameZh": "傲慢秘會",
+      "dpCost": 3,
+      "forceDispositions": [
+        "Priority Assets",
+        "Purge the Foe"
+      ],
+      "ruleNameEn": "Pledges to the Dark Prince",
+      "ruleNameZh": "向黑暗王子立誓（誓約數 Pledge ＋ 累積契約點數 Pact Points！）",
+      "ruleText": "Start of each battle round (if WARLORD is on battlefield), pledge how many enemy units will be destroyed this round. At end of round: if met, gain Pact Points equal to pledge; else 0 Pact Points & WARLORD takes D3 MW. Cumulative Pact Point buffs: 1+=RR Hit 1; 3+=RR Wound 1; 5+=Melee [LETHAL HITS] & [SUSTAINED HITS 1]; 7+=Crit Hit on 5+!",
+      "ruleTextZh": "每戰輪開始（戰帥在場）立下本輪殲滅敵軍數之「誓約 (Pledge)」：達標即獲等量「契約點數 (Pact Points)」，未達標則戰帥受 D3 致命傷！累積增益：1+ 重擲命中 1 → 3+ 重擲致傷 1 → 5+ 近戰獲 [致命命中]＋[連擊 1] → 7+ 全軍 5+ 暴擊！",
+      "enhancements": [
+        {
+          "id": "ec-enh-cot-glory",
+          "nameEn": "Pledge of Dark Glory",
+          "nameZh": "黑暗榮耀之誓",
+          "points": 25,
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "While leading, improve Leadership and OC of models in bearer's unit by 1.",
+          "textZh": "領袖附掛期間，全隊領導值與目標控制 OC 各改善 1！"
+        },
+        {
+          "id": "ec-enh-cot-serv",
+          "nameEn": "Pledge of Eternal Servitude",
+          "nameZh": "永恆奴役之誓",
+          "points": 25,
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "First time bearer is destroyed, end of phase pass Ld test to revive with D6 wounds.",
+          "textZh": "首次陣亡於階段末通過領導檢定即可原地以 D6 血復活！"
+        },
+        {
+          "id": "ec-enh-cot-pain",
+          "nameEn": "Pledge of Mortal Pain",
+          "nameZh": "凡塵劇痛之誓",
+          "points": 15,
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Start of Shooting phase, enemy within 12\" takes Ld test (-2 if Battle-shocked) or suffers 3 MW.",
+          "textZh": "射擊階段開始令 12\" 內 1 支敵軍測領導（震懾 -2），未過直接吃 3 致命傷！"
+        },
+        {
+          "id": "ec-enh-cot-fort",
+          "nameEn": "Pledge of Unholy Fortune",
+          "nameZh": "不潔幸運之誓",
+          "points": 30,
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Once per turn, flip 1 Hit, Wound or Save roll in bearer's unit to an unmodified 6.",
+          "textZh": "每回合 1 次（未震懾時）將小隊 1 顆命中／致傷／豁免骰直接改為未修正 6！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-cot-prot",
+          "nameEn": "Protection of the Dark Prince",
+          "nameZh": "黑暗王子庇護",
+          "cp": 1,
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "isCounterPlay": true,
+          "timingZh": "任一階段（分配攻擊／致命傷後）",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "Feel No Pain 6+ (4+ against mortal wounds).",
+          "effectZh": "本階段獲得 6+ 無懼傷痛（對致命傷更升至 4+ FNP）！"
+        },
+        {
+          "id": "ec-st-cot-unsh",
+          "nameEn": "Unshakeable Opponents",
+          "nameZh": "不可動搖之敵",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "Ignore all modifiers to BS, WS, Hit rolls and Wound rolls until end of turn.",
+          "effectZh": "本回合攻擊無視所有 BS／WS／命中／致傷負面修正！"
+        },
+        {
+          "id": "ec-st-cot-pain",
+          "nameEn": "Embrace the Pain",
+          "nameZh": "擁抱痛楚",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "isCounterPlay": true,
+          "timingZh": "近戰階段開始",
+          "targetZh": "1 隊帝皇之子步兵",
+          "effectEn": "Engaged enemy models must allocate their melee attacks to your unit.",
+          "effectZh": "強制接戰中的所有敵軍模型必須優先攻擊此隊！"
+        },
+        {
+          "id": "ec-st-cot-perf",
+          "nameEn": "Martial Perfection",
+          "nameZh": "武藝臻境",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "Re-roll all Hit rolls.",
+          "effectZh": "本階段近戰全重擲命中骰！"
+        },
+        {
+          "id": "ec-st-cot-arro",
+          "nameEn": "Unbound Arrogance",
+          "nameZh": "狂傲加碼（誓約 +1！）",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "isCounterPlay": false,
+          "timingZh": "殲滅敵軍後（每戰輪限 1 次）",
+          "targetZh": "剛殲滅敵軍的帝皇之子單位",
+          "effectEn": "Increase your Pledge to Slaanesh by 1.",
+          "effectZh": "順風加碼！立刻將本輪色孽誓約數額外 +1 以搶拿更多契約點！"
+        },
+        {
+          "id": "ec-st-cot-arm",
+          "nameEn": "Armour of Abhorrence",
+          "nameZh": "厭憎之甲",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-coterie-of-the-conceited",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊或近戰階段",
+          "targetZh": "1 隊被瞄準的帝皇之子單位",
+          "effectEn": "Worsen AP of incoming attacks by 1.",
+          "effectZh": "本次敵方攻擊 AP 惡化 1！"
+        }
+      ],
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ]
+    },
+    {
+      "id": "ec-carnival-of-excess",
+      "nameEn": "Carnival of Excess",
+      "nameZh": "極樂狂歡節（色孽惡魔混編）",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Priority Assets",
+        "Disruption"
+      ],
+      "ruleNameEn": "Daemonic Empowerment & Legion of Excess",
+      "ruleNameZh": "惡魔賦能（星戰與惡魔互距 6\" 內全獲連擊 1／5+ 暴擊！）",
+      "ruleText": "Include up to 500/1000/1500 pts (1k/2k/3k) of LEGIONS OF EXCESS Slaanesh Daemons (cannot be Warlord). While an EC unit is within 6\" of a friendly LEGIONS OF EXCESS unit (and vice versa), it is Empowered: weapons gain [SUSTAINED HITS 1] (or Crit Hit on 5+ if already [SUSTAINED HITS 1])!",
+      "ruleTextZh": "可混編至多 500／1,000／1,500 分色孽惡魔（不可任戰帥）！當帝皇之子與色孽惡魔互距 6\" 內時雙方「賦能」：全武器獲 [連擊 1]（原已有連擊 1 者升為 5+ 暴擊）！",
+      "enhancements": [
+        {
+          "id": "ec-enh-coe-dark",
+          "nameEn": "Dark Blessings",
+          "nameZh": "黑暗祝福",
+          "points": 10,
+          "detachmentId": "ec-carnival-of-excess",
+          "eligibilityZh": "僅限帝皇之子步兵角色",
+          "textEn": "Once per battle, bearer gains 3+ invulnerable save for the phase.",
+          "textZh": "每場 1 次於被選為目標後，裝備者本階段獲得 3+ 無敵豁免！"
+        },
+        {
+          "id": "ec-enh-coe-emp",
+          "nameEn": "Empyric Suffusion",
+          "nameZh": "亞空間滲透",
+          "points": 15,
+          "detachmentId": "ec-carnival-of-excess",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Heroic Intervention costs -1 CP on bearer's unit.",
+          "textZh": "對裝備者小隊使用「英勇干預」計謀費用 -1 CP！"
+        },
+        {
+          "id": "ec-enh-coe-blade",
+          "nameEn": "Possessed Blade",
+          "nameZh": "附魔之刃",
+          "points": 35,
+          "detachmentId": "ec-carnival-of-excess",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "+1 A to 1 melee weapon; when fighting may add +1 D, [DEVASTATING WOUNDS] and [HAZARDOUS].",
+          "textZh": "指定 1 把近戰武器攻擊 +1；近戰時可超載額外 +1 傷害並獲 [毀滅創傷][危險]！"
+        },
+        {
+          "id": "ec-enh-coe-walk",
+          "nameEn": "Warp Walker",
+          "nameZh": "亞空間行者",
+          "points": 35,
+          "detachmentId": "ec-carnival-of-excess",
+          "eligibilityZh": "僅限帝皇之子角色或秘密守衛者 (Keeper of Secrets)",
+          "textEn": "Auto-Advance 6\" and move through enemy models (auto-pass Desperate Escape).",
+          "textZh": "突進固定 +6\"，且常規／突進／撤退可穿過敵方模型並免絕望逃脫！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-coe-sust",
+          "nameEn": "Sustained by Agony",
+          "nameZh": "痛楚滋養（復活惡魔！）",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-carnival-of-excess",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段（帝皇之子殲敵後）",
+          "targetZh": "6\" 內 1 隊色孽惡魔",
+          "effectEn": "Heal 3 wounds (or return D3+3 destroyed Daemonettes).",
+          "effectZh": "6\" 內 1 隊色孽惡魔回復 3 血（若是魅魔則直接復活 D3+3 名模型！）。"
+        },
+        {
+          "id": "ec-st-coe-ecst",
+          "nameEn": "Ecstatic Slaughter",
+          "nameZh": "狂喜屠戮",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-carnival-of-excess",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段（惡魔殲敵後）",
+          "targetZh": "6\" 內未接戰帝皇之子單位",
+          "effectEn": "Your EC unit can declare a charge.",
+          "effectZh": "6\" 內未接戰的帝皇之子單位立刻宣告一次免費衝鋒！"
+        },
+        {
+          "id": "ec-st-coe-viol",
+          "nameEn": "Violent Crescendo",
+          "nameZh": "暴烈漸強",
+          "cp": 2,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-carnival-of-excess",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊色孽步兵／野獸／騎兵",
+          "effectEn": "Pile-in and Consolidation increase to 6\".",
+          "effectZh": "本階段近戰聚攏與鞏固距離大幅增至 6\"！"
+        },
+        {
+          "id": "ec-st-coe-syco",
+          "nameEn": "Sycophantic Surge",
+          "nameZh": "諂媚猛衝",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-carnival-of-excess",
+          "isCounterPlay": false,
+          "timingZh": "我方衝鋒階段",
+          "targetZh": "1 隊色孽惡魔單位",
+          "effectEn": "Eligible to charge after Advancing or Falling Back into enemies engaged with EC.",
+          "effectZh": "色孽惡魔突進或撤退後，仍可衝鋒已與我方星戰接戰之敵軍！"
+        },
+        {
+          "id": "ec-st-coe-unc",
+          "nameEn": "Uncanny Reactions",
+          "nameZh": "詭異反應",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-carnival-of-excess",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段",
+          "targetZh": "1 隊色孽單位",
+          "effectEn": "Subtract 1 from incoming Hit rolls.",
+          "effectZh": "本階段敵軍射擊我方命中檢定 -1！"
+        },
+        {
+          "id": "ec-st-coe-app",
+          "nameEn": "Dark Apparitions",
+          "nameZh": "黑暗顯形（魅魔 6\" 深打！）",
+          "cp": 2,
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-carnival-of-excess",
+          "isCounterPlay": true,
+          "timingZh": "對手近戰階段結束",
+          "targetZh": "1 隊未接戰魅魔 (Daemonettes)",
+          "effectEn": "Enter Strategic Reserves; next Deep Strike can arrive >6\" from enemies wholly within 8\" of EC.",
+          "effectZh": "收回魅魔進預備隊，下回合於我方星戰 8\" 內即可超近 6\" 深打降落！"
+        }
+      ],
+      "unlockedDispositions": [
+        "priority-assets"
+      ]
+    },
+    {
+      "id": "ec-court-of-the-phoenician",
+      "nameEn": "Court of the Phoenician",
+      "nameZh": "鳳凰宮廷",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleNameEn": "Sensational Performance & Master of the Pageant",
+      "ruleNameZh": "華麗演繹（衝鋒近戰 +1 S / +1 AP！）＋福格瑞姆減 CP",
+      "ruleText": "Charging EC units may choose Sensational Performance (follows Thrill Seekers targeting restriction for +1 S and +1 AP in melee!). Once per round, Fulgrim reduces Sinuous Breach or Prideful Superiority by 1 CP.",
+      "ruleTextZh": "衝鋒的帝皇之子單位可遵守單挑目標限制以換取近戰力量 +1、AP 改善 1！福格瑞姆每輪 1 次使用穿牆或反角色計謀 -1 CP！",
+      "enhancements": [
+        {
+          "id": "ec-enh-cp-exalt",
+          "nameEn": "Exalted Patron",
+          "nameZh": "尊貴贊助者",
+          "points": 15,
+          "detachmentId": "ec-court-of-the-phoenician",
+          "eligibilityZh": "僅限狂喜領主 (Lord Exultant)",
+          "textEn": "Add 1\" to bearer's Move characteristic.",
+          "textZh": "裝備者移動力 +1\"！"
+        },
+        {
+          "id": "ec-enh-cp-soul",
+          "nameEn": "Soulstain Made Manifest",
+          "nameZh": "魂污具現",
+          "points": 15,
+          "detachmentId": "ec-court-of-the-phoenician",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Start of Fight phase, engaged enemy takes Battle-shock test at -1.",
+          "textZh": "近戰開始逼迫接戰敵軍進行 -1 戰鬥震懾測試！"
+        },
+        {
+          "id": "ec-enh-cp-spirit",
+          "nameEn": "Spiritsliver",
+          "nameZh": "靈魂碎片",
+          "points": 20,
+          "detachmentId": "ec-court-of-the-phoenician",
+          "eligibilityZh": "僅限色孽惡魔親王",
+          "textEn": "Add 1 to Strength and Attacks of bearer's melee weapons.",
+          "textZh": "裝備者近戰武器力量 +1、攻擊次數 +1！"
+        },
+        {
+          "id": "ec-enh-cp-tears",
+          "nameEn": "Tears of the Phoenix",
+          "nameZh": "鳳凰之淚",
+          "points": 25,
+          "detachmentId": "ec-court-of-the-phoenician",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Bearer's unit ignores all modifiers to WS, Hit rolls and Wound rolls in melee.",
+          "textZh": "裝備者小隊近戰無視所有 WS／命中／致傷負面修正！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-cp-cont",
+          "nameEn": "Contemptuous Disregard",
+          "nameZh": "輕蔑無視",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-court-of-the-phoenician",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊或近戰階段",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "If attack S > T, subtract 1 from Wound rolls.",
+          "effectZh": "面對 S > T 的重火力攻擊時，敵方致傷檢定 -1！"
+        },
+        {
+          "id": "ec-st-cp-pride",
+          "nameEn": "Prideful Superiority",
+          "nameZh": "傲慢優勢",
+          "cp": 2,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-court-of-the-phoenician",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊帝皇之子（福格瑞姆減 1 CP）",
+          "effectEn": "Re-roll all Hit and Wound rolls against CHARACTER units.",
+          "effectZh": "近戰攻擊敵方角色單位時全重擲命中與致傷！"
+        },
+        {
+          "id": "ec-st-cp-sin",
+          "nameEn": "Sinuous Breach",
+          "nameZh": "蜿蜒突破（惡魔穿牆！）",
+          "cp": 1,
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-court-of-the-phoenician",
+          "isCounterPlay": false,
+          "timingZh": "我方移動或衝鋒階段",
+          "targetZh": "1 隊帝皇之子惡魔（福格瑞姆免費 0 CP！）",
+          "effectEn": "Move horizontally through terrain features.",
+          "effectZh": "移動或衝鋒可直接水平穿透地形牆體！"
+        },
+        {
+          "id": "ec-st-cp-close",
+          "nameEn": "Close-quarters Excruciation",
+          "nameZh": "近距折磨",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-court-of-the-phoenician",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "+1 S and +1 AP to ranged attacks within 12\".",
+          "effectZh": "射擊 12\" 內敵軍時力量 +1、AP 改善 1！"
+        },
+        {
+          "id": "ec-st-cp-euph",
+          "nameEn": "Euphoric Inspiration",
+          "nameZh": "狂喜激勵",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-court-of-the-phoenician",
+          "isCounterPlay": false,
+          "timingZh": "我方衝鋒階段",
+          "targetZh": "1 隊帝皇之子惡魔",
+          "effectEn": "Friendly EC units within 6\" re-roll Charge rolls.",
+          "effectZh": "該惡魔 6\" 內所有帝皇之子友軍可重擲衝鋒骰！"
+        },
+        {
+          "id": "ec-st-cp-cat",
+          "nameEn": "Catalytic Stimulus",
+          "nameZh": "催化刺激（血湧衝刺）",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-court-of-the-phoenician",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段（受損後）",
+          "targetZh": "1 隊受損的帝皇之子單位",
+          "effectEn": "Make a surge move of up to D6\".",
+          "effectZh": "遭射擊掉血後立刻向敵衝刺移動至多 D6\"！"
+        }
+      ],
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ]
+    },
+    {
+      "id": "ec-mercurial-host",
+      "nameEn": "Mercurial Host",
+      "nameZh": "水銀疾速戰幫",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleNameEn": "Quicksilver Grace",
+      "ruleNameZh": "水銀優雅（全軍免費重擲突進骰！）",
+      "ruleText": "You can re-roll Advance rolls made for EMPEROR'S CHILDREN units from your army.",
+      "ruleTextZh": "全軍所有帝皇之子單位全面重擲突進骰 (Advance)，配合快感追尋者全軍高速突進射擊兼衝鋒！",
+      "enhancements": [
+        {
+          "id": "ec-enh-mh-musk",
+          "nameEn": "Intoxicating Musk",
+          "nameZh": "迷醉麝香",
+          "points": 20,
+          "detachmentId": "ec-mercurial-host",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Melee attacks with S > T targeting bearer's unit suffer -1 to Wound.",
+          "textZh": "敵方高力量 (S > T) 近戰打我方小隊時致傷 -1！"
+        },
+        {
+          "id": "ec-enh-mh-dext",
+          "nameEn": "Loathsome Dexterity",
+          "nameZh": "可憎靈巧",
+          "points": 10,
+          "detachmentId": "ec-mercurial-host",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Bearer's unit moves through enemy models and auto-passes Desperate Escape.",
+          "textZh": "移動／突進／撤退可穿過敵軍模型且絕望逃脫自動通過！"
+        },
+        {
+          "id": "ec-enh-mh-suff",
+          "nameEn": "Steeped in Suffering",
+          "nameZh": "浸淫苦痛",
+          "points": 20,
+          "detachmentId": "ec-mercurial-host",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "+1 Hit vs enemies below Starting Strength (+1 Wound if Below Half-strength).",
+          "textZh": "攻擊未滿編敵軍命中 +1；若敵軍半血以下同時致傷 +1！"
+        },
+        {
+          "id": "ec-enh-mh-tact",
+          "nameEn": "Tactical Perfection",
+          "nameZh": "戰術完美",
+          "points": 15,
+          "detachmentId": "ec-mercurial-host",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Redeploy up to 2 EC units after deployment (may enter Strategic Reserves).",
+          "textZh": "部署完成後可重新部署至多 2 隊帝皇之子（可進預備隊）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-mh-viol",
+          "nameEn": "Violent Excess",
+          "nameZh": "暴力縱慾",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-mercurial-host",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "Melee weapons gain [SUSTAINED HITS 1].",
+          "effectZh": "本階段近戰武器獲得 [連擊 1]！"
+        },
+        {
+          "id": "ec-st-mh-stimm",
+          "nameEn": "Combat Stimms",
+          "nameZh": "戰鬥興奮劑",
+          "cp": 2,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-mercurial-host",
+          "isCounterPlay": true,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊帝皇之子步兵",
+          "effectEn": "Subtract 1 from incoming melee Wound rolls.",
+          "effectZh": "本階段敵方近戰對我致傷檢定 -1！"
+        },
+        {
+          "id": "ec-st-mh-hon",
+          "nameEn": "Honour the Prince",
+          "nameZh": "榮耀王子（固定突進 6\"）",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-mercurial-host",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段",
+          "targetZh": "1 隊帝皇之子步兵",
+          "effectEn": "Auto-Advance 6\" instead of rolling.",
+          "effectZh": "免擲骰固定突進 +6\"！"
+        },
+        {
+          "id": "ec-st-mh-dark",
+          "nameEn": "Dark Vigour",
+          "nameZh": "黑暗活力（反應移 6\"）",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-mercurial-host",
+          "isCounterPlay": true,
+          "timingZh": "對手移動階段（敵停 8\" 內）",
+          "targetZh": "1 隊非載具／非野獸單位",
+          "effectEn": "Make a Normal move of up to 6\".",
+          "effectZh": "敵停 8\" 內立即反應移動至多 6\"！"
+        },
+        {
+          "id": "ec-st-mh-cap",
+          "nameEn": "Capricious Reactions",
+          "nameZh": "善變反應",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-mercurial-host",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "Subtract 1 from incoming Hit rolls.",
+          "effectZh": "本階段敵方遠程命中檢定 -1！"
+        },
+        {
+          "id": "ec-st-mh-raid",
+          "nameEn": "Cruel Raiders",
+          "nameZh": "殘酷劫掠（邊緣收隊）",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-mercurial-host",
+          "isCounterPlay": true,
+          "timingZh": "對手近戰階段結束",
+          "targetZh": "距邊緣 9\" 內未接戰單位",
+          "effectEn": "Place unit into Strategic Reserves.",
+          "effectZh": "將靠戰場邊緣之友軍收回戰略預備隊！"
+        }
+      ],
+      "unlockedDispositions": [
+        "reconnaissance"
+      ]
+    },
+    {
+      "id": "ec-peerless-bladesmen",
+      "nameEn": "Peerless Bladesmen",
+      "nameZh": "無雙劍士團",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Priority Assets"
+      ],
+      "ruleNameEn": "Exquisite Swordsmanship",
+      "ruleNameZh": "絕倫劍術（衝鋒近戰二選一：[致命命中] 或 [連擊 1]！）",
+      "ruleText": "Each time a charging EC unit fights, choose [LETHAL HITS] or [SUSTAINED HITS 1] for its melee weapons.",
+      "ruleTextZh": "每支衝鋒的帝皇之子單位進近戰時，自由擇一獲得全近戰武器 [致命命中] 或 [連擊 1]！",
+      "enhancements": [
+        {
+          "id": "ec-enh-pb-blind",
+          "nameEn": "Blinding Speed",
+          "nameZh": "致盲極速",
+          "points": 25,
+          "detachmentId": "ec-peerless-bladesmen",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Once per battle at start of Fight phase, bearer's unit gains Fights First.",
+          "textZh": "每場 1 次於近戰階段開始讓全隊獲得 [先攻 Fights First]！"
+        },
+        {
+          "id": "ec-enh-pb-dist",
+          "nameEn": "Distortion",
+          "nameZh": "扭曲之刃",
+          "points": 25,
+          "detachmentId": "ec-peerless-bladesmen",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "+1 Attacks and +1 Damage to bearer's melee weapons.",
+          "textZh": "裝備者近戰武器攻擊次數 +1、傷害 +1！"
+        },
+        {
+          "id": "ec-enh-pb-fault",
+          "nameEn": "Faultless Opportunist",
+          "nameZh": "無瑕機會主義者",
+          "points": 15,
+          "detachmentId": "ec-peerless-bladesmen",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Heroic Intervention costs -1 CP and can be used even if already used this phase.",
+          "textZh": "「英勇干預」費用 -1 CP 且不受每階段限用 1 次限制！"
+        },
+        {
+          "id": "ec-enh-pb-rise",
+          "nameEn": "Rise to the Challenge",
+          "nameZh": "迎難而上（再打一輪！）",
+          "points": 30,
+          "detachmentId": "ec-peerless-bladesmen",
+          "eligibilityZh": "僅限帝皇之子步兵角色",
+          "textEn": "Once per battle at end of Fight phase (engaged with 3+ enemy models), bearer fights again!",
+          "textZh": "每場 1 次近戰結束時若接戰 3+ 敵模，裝備者可免費再砍一輪！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-pb-deft",
+          "nameEn": "Deft Parry",
+          "nameZh": "靈巧招架",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-peerless-bladesmen",
+          "isCounterPlay": true,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊被宣攻的帝皇之子單位",
+          "effectEn": "Subtract 1 from incoming melee Hit rolls.",
+          "effectZh": "本階段敵方近戰命中檢定 -1！"
+        },
+        {
+          "id": "ec-st-pb-ecst",
+          "nameEn": "Death Ecstasy",
+          "nameZh": "死亡狂喜（死前必砍！）",
+          "cp": 2,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-peerless-bladesmen",
+          "isCounterPlay": true,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊被宣攻的帝皇之子單位",
+          "effectEn": "Destroyed models that have not fought fight on death before removal.",
+          "effectZh": "未出手便陣亡的模型 100% 死前反砍後再移除！"
+        },
+        {
+          "id": "ec-st-pb-inc",
+          "nameEn": "Incessant Violence",
+          "nameZh": "無盡暴力（6\" 鞏固）",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-peerless-bladesmen",
+          "isCounterPlay": false,
+          "timingZh": "近戰鞏固前",
+          "targetZh": "1 隊帝皇之子單位",
+          "effectEn": "Consolidate up to 6\" into Engagement Range.",
+          "effectZh": "近戰鞏固移動增至 6\"（須接入敵軍）！"
+        },
+        {
+          "id": "ec-st-pb-cruel",
+          "nameEn": "Cruel Bladesman",
+          "nameZh": "殘忍劍士（近戰 AP+1）",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-peerless-bladesmen",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊本回合衝鋒的單位",
+          "effectEn": "Improve melee AP by 1.",
+          "effectZh": "本階段近戰武器 AP 額外改善 1！"
+        },
+        {
+          "id": "ec-st-pb-terr",
+          "nameEn": "Terrifying Spectacle",
+          "nameZh": "駭人奇觀",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-peerless-bladesmen",
+          "isCounterPlay": true,
+          "timingZh": "對手指揮階段",
+          "targetZh": "上輪衝鋒殲敵之單位",
+          "effectEn": "Enemy units within 6\" take Battle-shock test (-1 if Below Half-strength).",
+          "effectZh": "6\" 內所有敵軍強制戰鬥震懾測試（半血以下 -1）！"
+        },
+        {
+          "id": "ec-st-pb-cut",
+          "nameEn": "Cut Down the Weak",
+          "nameZh": "斬殺弱者（攔截撤退！）",
+          "cp": 2,
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-peerless-bladesmen",
+          "isCounterPlay": true,
+          "timingZh": "對手移動階段（敵撤退後）",
+          "targetZh": "6\" 內非非步行載具單位",
+          "effectEn": "Immediately declare a charge against the Falling Back enemy unit.",
+          "effectZh": "敵軍撤退完立刻免費追擊宣告衝鋒！"
+        }
+      ],
+      "unlockedDispositions": [
+        "priority-assets"
+      ]
+    },
+    {
+      "id": "ec-rapid-evisceration",
+      "nameEn": "Rapid Evisceration",
+      "nameZh": "疾速開膛裝甲團",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Disruption"
+      ],
+      "ruleNameEn": "Mechanised Murder",
+      "ruleNameZh": "機械化屠殺（運輸車與下車部隊重擲命中 1＋致傷 1！）",
+      "ruleText": "TRANSPORT models and units that disembarked from a TRANSPORT this turn re-roll Hit rolls of 1 and Wound rolls of 1.",
+      "ruleTextZh": "所有運輸載具以及當回合剛下車的帝皇之子小隊，全部攻擊皆可重擲命中 1 與致傷 1！",
+      "enhancements": [
+        {
+          "id": "ec-enh-re-tact",
+          "nameEn": "Accomplished Tactician",
+          "nameZh": "老練戰術家",
+          "points": 35,
+          "detachmentId": "ec-rapid-evisceration",
+          "eligibilityZh": "僅限帝皇之子步兵角色",
+          "textEn": "Once per turn in opponent Shooting phase, hit EC unit within 9\" can embark into a Transport within 6\".",
+          "textZh": "對手射擊後令 9\" 內挨打友軍立刻跳回 6\" 內運輸車躲避！"
+        },
+        {
+          "id": "ec-enh-re-here",
+          "nameEn": "Heretek Adept",
+          "nameZh": "異端技師（載具傷害歸零）",
+          "points": 35,
+          "detachmentId": "ec-rapid-evisceration",
+          "eligibilityZh": "僅限帝皇之子步兵角色",
+          "textEn": "Once per round, change Damage of 1 failed save on friendly VEHICLE within 6\" to 0.",
+          "textZh": "每戰輪 1 次將 6\" 內友軍載具 1 次未過豁免之傷害改為 0！"
+        },
+        {
+          "id": "ec-enh-re-spear",
+          "nameEn": "Spearhead Striker",
+          "nameZh": "矛頭打擊者",
+          "points": 20,
+          "detachmentId": "ec-rapid-evisceration",
+          "eligibilityZh": "僅限帝皇之子步兵角色",
+          "textEn": "When disembarking, re-roll Charge rolls and immune to Fire Overwatch.",
+          "textZh": "下車當回合重擲衝鋒骰且敵軍不可開火力警戒！"
+        },
+        {
+          "id": "ec-enh-re-sub",
+          "nameEn": "Sublime Prescience",
+          "nameZh": "崇高預知（R1 運輸車預備進場！）",
+          "points": 25,
+          "detachmentId": "ec-rapid-evisceration",
+          "eligibilityZh": "僅限帝皇之子步兵角色",
+          "textEn": "Once per turn, treat battle round as +1 for 1 Strategic Reserves TRANSPORT.",
+          "textZh": "讓戰略預備隊中 1 輛運輸車視為戰輪 +1（可提早於 R1 側面進場！）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-re-next",
+          "nameEn": "On to the Next",
+          "nameZh": "轉戰下一處（殲敵上車）",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-rapid-evisceration",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段結束",
+          "targetZh": "剛殲滅敵軍且在運輸車 6\" 內之單位",
+          "effectEn": "Unit immediately embarks into Transport (even if disembarked this turn).",
+          "effectZh": "殲滅敵軍後立刻跳回 6\" 內運輸車（當回合剛下車亦可！）！"
+        },
+        {
+          "id": "ec-st-re-adv",
+          "nameEn": "Advance and Claim",
+          "nameZh": "推進佔領（車內黏點）",
+          "cp": 1,
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-rapid-evisceration",
+          "isCounterPlay": false,
+          "timingZh": "我方指揮階段",
+          "targetZh": "載有折磨者的運輸車",
+          "effectEn": "Objective controlled by Transport becomes sticky.",
+          "effectZh": "折磨者在車內免下車也能幫據點上黏點控制！"
+        },
+        {
+          "id": "ec-st-re-dyn",
+          "nameEn": "Dynamic Breakthrough",
+          "nameZh": "動態突破",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-rapid-evisceration",
+          "isCounterPlay": false,
+          "timingZh": "我方移動階段",
+          "targetZh": "1 隊帝皇之子載具",
+          "effectEn": "Move through enemy non-Monster/Vehicle models (auto-pass Desperate Escape).",
+          "effectZh": "載具移動可碾穿敵方步兵模型且免絕望逃脫！"
+        },
+        {
+          "id": "ec-st-re-cease",
+          "nameEn": "Ceaseless Onslaught",
+          "nameZh": "無止猛攻（移動下車照衝！）",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-rapid-evisceration",
+          "isCounterPlay": false,
+          "timingZh": "我方衝鋒階段",
+          "targetZh": "運輸車常規移動後下車之單位",
+          "effectEn": "Unit is eligible to declare a charge this turn.",
+          "effectZh": "犀牛車開完常規移動後下車的小隊本回合依然可以衝鋒！"
+        },
+        {
+          "id": "ec-st-re-reac",
+          "nameEn": "Reactive Disembarkation",
+          "nameZh": "反應式下車",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-rapid-evisceration",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段（車被瞄時）",
+          "targetZh": "1 輛被瞄準的運輸車",
+          "effectEn": "1 embarked unit disembarks wholly within 6\" of Transport.",
+          "effectZh": "運輸車遭瞄準時讓車內 1 隊搶先緊急下車至 6\" 內！"
+        },
+        {
+          "id": "ec-st-re-out",
+          "nameEn": "Outflanking Strike",
+          "nameZh": "側翼突襲（運輸車收預備）",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-rapid-evisceration",
+          "isCounterPlay": true,
+          "timingZh": "對手近戰階段結束",
+          "targetZh": "靠邊緣 9\" 內之 1 輛運輸車（或 2 輛專用運輸車）",
+          "effectEn": "Place Transport(s) into Strategic Reserves.",
+          "effectZh": "將戰場邊緣 9\" 內的運輸車收回戰略預備隊！"
+        }
+      ],
+      "unlockedDispositions": [
+        "disruption"
+      ]
+    },
+    {
+      "id": "ec-slaaneshs-chosen",
+      "nameEn": "Slaanesh's Chosen",
+      "nameZh": "色孽天選者",
+      "dpCost": 2,
+      "forceDispositions": [
+        "Purge the Foe"
+      ],
+      "ruleNameEn": "Internal Rivalries",
+      "ruleNameZh": "內部競逐（天選冠軍全重擲致傷＋角色無視減速！）",
+      "ruleText": "CHARACTER units ignore Move/Advance/Charge modifiers. Warlord's unit starts as Favoured Champions (full Wound re-rolls!); transfers to the first CHARACTER unit to destroy an enemy each turn.",
+      "ruleTextZh": "全軍角色小隊無視一切減速修正；戰帥小隊開局即為「天選冠軍」享全攻擊「全重擲致傷」，他隊角色殲敵可搶奪此頭銜！",
+      "enhancements": [
+        {
+          "id": "ec-enh-sc-eager",
+          "nameEn": "Eager to Prove",
+          "nameZh": "急欲證明",
+          "points": 15,
+          "detachmentId": "ec-slaaneshs-chosen",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Re-roll Charge rolls (+2\" Move while Favoured Champions).",
+          "textZh": "裝備者小隊重擲衝鋒骰（若為天選冠軍移動力再 +2\"）！"
+        },
+        {
+          "id": "ec-enh-sc-proud",
+          "nameEn": "Proud and Vainglorious",
+          "nameZh": "傲慢虛榮",
+          "points": 20,
+          "detachmentId": "ec-slaaneshs-chosen",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Re-roll Battle-shock/Ld tests (+1 OC while Favoured Champions).",
+          "textZh": "重擲領導與震懾測試（若為天選冠軍全隊 OC +1）！"
+        },
+        {
+          "id": "ec-enh-sc-rep",
+          "nameEn": "Repulsed by Weakness",
+          "nameZh": "厭惡軟弱",
+          "points": 25,
+          "detachmentId": "ec-slaaneshs-chosen",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Enemies Falling Back from bearer's unit take Desperate Escape (-1 if Favoured Champions).",
+          "textZh": "接戰敵軍撤退必測絕望逃脫（天選冠軍再 -1）！"
+        },
+        {
+          "id": "ec-enh-sc-slay",
+          "nameEn": "Slayer of Champions",
+          "nameZh": "冠軍屠戮者",
+          "points": 15,
+          "detachmentId": "ec-slaaneshs-chosen",
+          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "textEn": "Bearer's melee gains [PRECISION], +1 S and +1 AP vs CHARACTERs.",
+          "textZh": "裝備者近戰獲 [精準]，砍敵方角色再 +1 S、+1 AP！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-sc-dev",
+          "nameEn": "Devoted Duellists",
+          "nameZh": "虔誠決鬥者",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-slaaneshs-chosen",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1+ 隊角色單位圍攻同 1 敵軍",
+          "effectEn": "Melee weapons gain [SUSTAINED HITS 1] against that enemy.",
+          "effectZh": "所有指定角色小隊打同一敵軍獲得 [連擊 1]！"
+        },
+        {
+          "id": "ec-st-sc-beau",
+          "nameEn": "Beautiful Death",
+          "nameZh": "華麗之死",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-slaaneshs-chosen",
+          "isCounterPlay": true,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊被宣攻的角色單位",
+          "effectEn": "4+ fight on death (3+ if Favoured Champions).",
+          "effectZh": "陣亡模型 4+（天選冠軍 3+）死前反砍！"
+        },
+        {
+          "id": "ec-st-sc-jeal",
+          "nameEn": "Heightened Jealousy",
+          "nameZh": "嫉妒高漲",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-slaaneshs-chosen",
+          "isCounterPlay": false,
+          "timingZh": "天選冠軍易主或殲敵後",
+          "targetZh": "天選冠軍單位",
+          "effectEn": "All OTHER EC CHARACTER units gain +1 S this phase.",
+          "effectZh": "本階段所有其他角色單位攻擊力量全面 +1！"
+        },
+        {
+          "id": "ec-st-sc-diab",
+          "nameEn": "Diabolic Majesty",
+          "nameZh": "魔鬼威儀",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-slaaneshs-chosen",
+          "isCounterPlay": false,
+          "timingZh": "角色成為新天選冠軍時",
+          "targetZh": "新天選冠軍單位",
+          "effectEn": "Enemies within 6\" take Battle-shock test at -1.",
+          "effectZh": "6\" 內所有敵軍強制 -1 戰鬥震懾測試！"
+        },
+        {
+          "id": "ec-st-sc-ref",
+          "nameEn": "Refusal to be Outdone",
+          "nameZh": "不甘示弱",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-slaaneshs-chosen",
+          "isCounterPlay": false,
+          "timingZh": "我方衝鋒階段",
+          "targetZh": "12\" 內有已接戰敵軍之角色單位",
+          "effectEn": "Re-roll Charge rolls into engaged enemy.",
+          "effectZh": "衝鋒已與友軍接戰的敵軍時可重擲衝鋒骰！"
+        },
+        {
+          "id": "ec-st-sc-veng",
+          "nameEn": "Vengeful Surge",
+          "nameZh": "復仇衝刺",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-slaaneshs-chosen",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊階段",
+          "targetZh": "1 隊未接戰角色單位",
+          "effectEn": "Make D6\" surge move (re-roll distance if not Favoured Champions).",
+          "effectZh": "被射後向敵衝刺 D6\"（非天選冠軍可重擲距離）！"
+        }
+      ],
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ]
+    },
+    {
+      "id": "ec-elegant-brutes",
+      "nameEn": "Elegant Brutes",
+      "nameZh": "優雅暴徒（終結者特化）",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Take and Hold"
+      ],
+      "ruleNameEn": "Eager to Kill",
+      "ruleNameZh": "嗜殺如渴（終結者進場當回合衝鋒 +1！）",
+      "ruleText": "When a friendly Emperor's Children Terminator unit is set up, it gains +1 to Charge rolls until end of turn.",
+      "ruleTextZh": "友軍混沌終結者部署／深打進場的當回合，衝鋒擲骰全面 +1！",
+      "enhancements": [
+        {
+          "id": "ec-enh-eb-caco",
+          "nameEn": "Cacophonic Accompaniment",
+          "nameZh": "不協和伴奏",
+          "points": 20,
+          "detachmentId": "ec-elegant-brutes",
+          "eligibilityZh": "僅限不協和領主 (Lord Kakophonist)",
+          "textEn": "Lord Kakophonist gains Deep Strike and unit's ranged attacks gain [IGNORES COVER].",
+          "textZh": "不協和領主獲得 [深度打擊]，且所率終結者遠程獲 [忽略掩體]！"
+        },
+        {
+          "id": "ec-enh-eb-frenz",
+          "nameEn": "Frenzied Ferocity",
+          "nameZh": "狂熱兇暴（小隊升級）",
+          "points": 15,
+          "detachmentId": "ec-elegant-brutes",
+          "eligibilityZh": "僅限混沌終結者小隊",
+          "textEn": "Terminator Squad upgrade: unit's attacks gain [SUSTAINED HITS 1].",
+          "textZh": "混沌終結者小隊升級：全部遠近攻擊獲得 [連擊 1]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-eb-del",
+          "nameEn": "Delight in Agony",
+          "nameZh": "苦痛之悅",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-elegant-brutes",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊或近戰階段",
+          "targetZh": "1 隊終結者單位",
+          "effectEn": "Incoming attacks with S > T suffer -1 to Wound.",
+          "effectZh": "敵方高力量 (S > T) 攻擊對終結者致傷 -1！"
+        },
+        {
+          "id": "ec-st-eb-warp",
+          "nameEn": "Warp Plunge",
+          "nameZh": "亞空間躍入",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-elegant-brutes",
+          "isCounterPlay": true,
+          "timingZh": "對手近戰階段結束",
+          "targetZh": "1 隊未接戰終結者",
+          "effectEn": "Place unit into Strategic Reserves.",
+          "effectZh": "將未接戰終結者收回預備隊再次深打！"
+        },
+        {
+          "id": "ec-st-eb-psych",
+          "nameEn": "Psychedelic Soulflame",
+          "nameZh": "迷幻魂焰（+2 力量！）",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-elegant-brutes",
+          "isCounterPlay": false,
+          "timingZh": "射擊或近戰階段",
+          "targetZh": "1 隊終結者單位",
+          "effectEn": "Unit's attacks gain +2 Strength.",
+          "effectZh": "本階段該隊終結者所有攻擊力量額外 +2！"
+        }
+      ],
+      "unlockedDispositions": [
+        "take-and-hold"
+      ]
+    },
+    {
+      "id": "ec-frenzied-host",
+      "nameEn": "Frenzied Host",
+      "nameZh": "狂熱戰幫（戰線步兵特化）",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Reconnaissance"
+      ],
+      "ruleNameEn": "Frantic Focus",
+      "ruleNameZh": "狂亂專注（戰線突進／撤退後全獲 [連擊 1]！）",
+      "ruleText": "When a friendly EC BATTLELINE unit Advances or Falls Back, its BATTLELINE models' attacks gain [SUSTAINED HITS 1] until end of turn.",
+      "ruleTextZh": "友軍違規者／折磨者戰線只要突進或撤退，當回合全體攻擊立即獲得 [連擊 1]！",
+      "enhancements": [
+        {
+          "id": "ec-enh-fh-crown",
+          "nameEn": "Euphoric Crown",
+          "nameZh": "狂喜之冠",
+          "points": 20,
+          "detachmentId": "ec-frenzied-host",
+          "eligibilityZh": "僅限狂喜領主 (Lord Exultant)",
+          "textEn": "Bearer's melee attacks gain +1 Strength.",
+          "textZh": "裝備者近戰武器力量 +1！"
+        },
+        {
+          "id": "ec-enh-fh-plate",
+          "nameEn": "Howling Plate",
+          "nameZh": "嚎叫戰甲",
+          "points": 20,
+          "detachmentId": "ec-frenzied-host",
+          "eligibilityZh": "僅限狂喜領主 (Lord Exultant)",
+          "textEn": "Bearer's unit's ranged attacks improve AP by 1.",
+          "textZh": "裝備者所率小隊遠程攻擊 AP 改善 1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-fh-sens",
+          "nameEn": "Absolute Sensory Overload",
+          "nameZh": "絕對感官過載",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-frenzied-host",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段",
+          "targetZh": "1 隊帝皇之子戰線",
+          "effectEn": "Ranged attacks do not prevent your unit from remaining hidden.",
+          "effectZh": "本階段開火射擊不會解除我方隱藏狀態！"
+        },
+        {
+          "id": "ec-st-fh-agon",
+          "nameEn": "Agonised Cacophony",
+          "nameZh": "劇痛噪音",
+          "cp": 1,
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-frenzied-host",
+          "isCounterPlay": false,
+          "timingZh": "我方射擊階段開始",
+          "targetZh": "1 隊戰線 12\" 內敵軍",
+          "effectEn": "Target enemy gains +6\" detection range.",
+          "effectZh": "標記 12\" 內敵軍令其被偵測距離 +6\"！"
+        },
+        {
+          "id": "ec-st-fh-poss",
+          "nameEn": "Possessive Mania",
+          "nameZh": "佔有狂躁",
+          "cp": 1,
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-frenzied-host",
+          "isCounterPlay": true,
+          "timingZh": "對手射擊或近戰階段",
+          "targetZh": "位於據點上的帝皇之子戰線",
+          "effectEn": "Worsen AP of incoming attacks by 1.",
+          "effectZh": "本次敵軍攻擊對我方 AP 惡化 1！"
+        }
+      ],
+      "unlockedDispositions": [
+        "disruption"
+      ]
+    },
+    {
+      "id": "ec-spectacle-of-slaughter",
+      "nameEn": "Spectacle of Slaughter",
+      "nameZh": "屠戮奇觀（無瑕劍客特化）",
+      "dpCost": 1,
+      "forceDispositions": [
+        "Disruption"
+      ],
+      "ruleNameEn": "Entitled to Victory",
+      "ruleNameZh": "天命必勝（全軍無瑕劍客常駐先攻 Fights First！）",
+      "ruleText": "Friendly Flawless Blades units have the Fights First ability.",
+      "ruleTextZh": "全軍所有「無瑕劍客 (Flawless Blades)」常駐 [先攻 Fights First]，反衝鋒威懾力極強！",
+      "enhancements": [
+        {
+          "id": "ec-enh-sos-beg",
+          "nameEn": "Beguiling Grotesquerie",
+          "nameZh": "蠱惑畸美（小隊升級）",
+          "points": 15,
+          "detachmentId": "ec-spectacle-of-slaughter",
+          "eligibilityZh": "僅限無瑕劍客單位",
+          "textEn": "Flawless Blades unit upgrade: immune to snap shooting / Overwatch.",
+          "textZh": "無瑕劍客小隊升級：免疫敵軍倉促射擊／火力警戒！"
+        },
+        {
+          "id": "ec-enh-sos-eag",
+          "nameEn": "Eager Patrons",
+          "nameZh": "急切庇護者（小隊升級）",
+          "points": 20,
+          "detachmentId": "ec-spectacle-of-slaughter",
+          "eligibilityZh": "僅限無瑕劍客單位",
+          "textEn": "Flawless Blades unit upgrade: +2\" Move (10\" M!).",
+          "textZh": "無瑕劍客小隊升級：移動力 +2\"（飆升至 10\" 移動！）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ec-st-sos-hon",
+          "nameEn": "Honour Is for Fools",
+          "nameZh": "榮譽屬愚者（近戰精準）",
+          "cp": 1,
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "detachmentId": "ec-spectacle-of-slaughter",
+          "isCounterPlay": false,
+          "timingZh": "近戰階段",
+          "targetZh": "1 隊無瑕劍客",
+          "effectEn": "Melee attacks gain [PRECISION].",
+          "effectZh": "本階段無瑕劍客近戰獲得 [精準] 直接斬首敵將！"
+        },
+        {
+          "id": "ec-st-sos-intox",
+          "nameEn": "Intoxicated By Triumph",
+          "nameZh": "凱旋陶醉（追擊 D3+3\"）",
+          "cp": 1,
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "detachmentId": "ec-spectacle-of-slaughter",
+          "isCounterPlay": true,
+          "timingZh": "對手移動階段（敵撤退後）",
+          "targetZh": "原接戰的無瑕劍客",
+          "effectEn": "Make a Normal move of up to D3+3\".",
+          "effectZh": "敵軍撤退完立刻免費追擊移動至多 D3+3\"！"
+        },
+        {
+          "id": "ec-st-sos-sing",
+          "nameEn": "Single-minded Strike",
+          "nameZh": "心無旁騖突擊",
+          "cp": 1,
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "detachmentId": "ec-spectacle-of-slaughter",
+          "isCounterPlay": false,
+          "timingZh": "我方衝鋒階段",
+          "targetZh": "1 隊無瑕劍客",
+          "effectEn": "Can move through enemy models (excluding MONSTER/VEHICLE) while charging.",
+          "effectZh": "衝鋒時可直接穿過敵方步兵封鎖線直取後排！"
+        }
+      ],
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ec-fulgrim",
+      "nameEn": "Fulgrim",
+      "nameZh": "福格瑞姆（色孽惡魔原體）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "130mm",
+      "stats": {
+        "M": "16\"",
+        "T": 11,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 16,
+        "LD": "5+",
+        "OC": 6
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "DAEMON",
+        "EPIC HERO",
+        "FLY",
+        "FULGRIM",
+        "MOBILE",
+        "MONSTER",
+        "PRIMARCH",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 340
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Malefic lash",
+          "nameZh": "惡毒長鞭",
+          "range": "12\"",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Daemonic blades (strike)",
+          "nameZh": "魔刃（重斬）",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "14",
+          "AP": "-3",
+          "D": "D6+1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "nameEn": "Daemonic blades (sweep)",
+          "nameZh": "魔刃（橫掃）",
+          "range": "Melee",
+          "A": "12",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "nameEn": "Serpentine tail",
+          "nameZh": "蛇尾抽擊",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-ful-prim",
+          "nameEn": "Daemon Primarch of Slaanesh + Daemonic Poisons + Supreme Commander",
+          "nameZh": "惡魔原體三選一（-1 命中／先攻／鎖撤退）＋永久劇毒",
+          "type": "datasheet",
+          "textEn": "Deep Strike, Deadly Demise D6, Supreme Commander (MUST be Warlord). Hit enemies are permanently poisoned (each Command phase 4+ D3 MW). Start of opponent Command phase choose: -1 Hit vs Fulgrim, Fights First, or 6\" aura enemies fail Ld cannot Fall Back!",
+          "textZh": "最高統帥（編入必任戰帥）！16\" 飛行靈動深打；命中敵軍永久中毒每指揮 4+ 掉 D3 致命傷，對手指揮開始三選一：被攻 -1 命中／先攻／6\" 禁撤退！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ],
+      "damagedThreshold": 6,
+      "damagedTextZh": "剩餘 1–6 血時：所有攻擊命中檢定 -1。"
+    },
+    {
+      "id": "ec-lucius-the-eternal",
+      "nameEn": "Lucius the Eternal",
+      "nameZh": "永恆者盧修斯",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "50mm",
+      "stats": {
+        "M": "8\"",
+        "T": 6,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 6,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "EPIC HERO",
+        "INFANTRY",
+        "LUCIUS THE ETERNAL",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "nameEn": "Blade of the Laer",
+          "nameZh": "萊爾魔劍",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-3",
+          "D": "3",
+          "keywords": [
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Lash of Torment",
+          "nameZh": "折磨長鞭",
+          "range": "Melee",
+          "A": "10",
+          "BS_WS": "2+",
+          "S": "4",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-luc-duel",
+          "nameEn": "Feel No Pain 5+ + Lone Operative + Duellist's Hubris + Challenge",
+          "nameZh": "5+ FNP ＋ 單走獨行＋先攻 ＋ 對角色／怪獸／步行全重擲！",
+          "type": "datasheet",
+          "textEn": "Feel No Pain 5+, Lone Operative. When solo, gains Fights First! Re-rolls all Hit and Wound rolls vs CHARACTER, MONSTER or WALKER units! Can lead Flawless Blades.",
+          "textZh": "130 分頂級單挑劍聖！可單走享獨行特工＋先攻，或率領無瑕劍客；砍角色／怪獸／步行機甲全重擲命中與致傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "ec-flawless-blades"
+      ]
+    },
+    {
+      "id": "ec-lord-exultant",
+      "nameEn": "Lord Exultant",
+      "nameZh": "狂喜領主",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "7\"",
+        "T": 5,
+        "SV": "3+",
+        "INV": "4+",
+        "W": 5,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "GRENADES",
+        "INFANTRY",
+        "LORD EXULTANT",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 95,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Plasma pistol (standard)",
+          "nameZh": "電漿手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "2+",
+          "S": "7",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "nameEn": "Screamer pistol",
+          "nameZh": "尖嘯手槍",
+          "range": "12\"",
+          "A": "3",
+          "BS_WS": "2+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Phoenix power spear",
+          "nameZh": "鳳凰動力長矛",
+          "range": "Melee",
+          "A": "5",
+          "BS_WS": "2+",
+          "S": "7",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "LANCE"
+          ]
+        },
+        {
+          "nameEn": "Rapture lash",
+          "nameZh": "狂喜長鞭",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "2+",
+          "S": "4",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        },
+        {
+          "nameEn": "Power fist",
+          "nameZh": "動力拳",
+          "range": "Melee",
+          "A": "5",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-le-perf",
+          "nameEn": "Perfectionists + Euphoric Strikes + Lord of the Host",
+          "nameZh": "全隊 [致命命中] ＋ 每場 1 次爆發 +3A/AP+1 ＋ 繼承滲透／斥候！",
+          "type": "datasheet",
+          "textEn": "Led unit's weapons gain [LETHAL HITS]. Once per battle: +3 melee A and +1 AP! Gains Infiltrators & Scouts 6\" when attached to BATTLELINE.",
+          "textZh": "帝皇之子最核心主力領袖！帶違規者／折磨者全隊獲 [致命命中] 並同步滲透／斥候，爆發回合單人 8 刀鳳凰長矛 AP-3！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "ec-infractors",
+        "ec-tormentors"
+      ]
+    },
+    {
+      "id": "ec-lord-kakophonist",
+      "nameEn": "Lord Kakophonist",
+      "nameZh": "不協和音領主",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "6\"",
+        "T": 6,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 6,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "GRENADES",
+        "INFANTRY",
+        "LORD KAKOPHONIST",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Screamer pistol",
+          "nameZh": "尖嘯手槍",
+          "range": "12\"",
+          "A": "3",
+          "BS_WS": "2+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Power sword",
+          "nameZh": "動力劍",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "5",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-lk-obs",
+          "nameEn": "Obsessive Annunciation + Doom Siren",
+          "nameZh": "全隊遠程 [連擊 1] ＋ 末日警笛 3D6 4+ 致命傷＋震懾！",
+          "type": "datasheet",
+          "textEn": "Led unit's ranged weapons gain [SUSTAINED HITS 1]. After shooting, 1 hit enemy INFANTRY takes 3D6 (4+ = 1 MW) + Battle-shock test if wounded!",
+          "textZh": "70 分 T6 2+/4++ 噪音指揮官！帶噪音戰士或終結者賦予全隊遠程 [連擊 1]，射後還用末日警笛砸步兵 3D6 致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "ec-noise-marines",
+        "ec-chaos-terminators"
+      ]
+    },
+    {
+      "id": "ec-sorcerer",
+      "nameEn": "Sorcerer",
+      "nameZh": "色孽混沌巫師",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "7\"",
+        "T": 5,
+        "SV": "3+",
+        "W": 4,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "GRENADES",
+        "INFANTRY",
+        "PSYKER",
+        "SLAANESH",
+        "SORCERER"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Agonising Energies (witchfire)",
+          "nameZh": "劇痛靈能（普通）",
+          "range": "18\"",
+          "A": "D6",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
+          "nameEn": "Agonising Energies (focused)",
+          "nameZh": "劇痛靈能（聚能）",
+          "range": "18\"",
+          "A": "D6",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-2",
+          "D": "D3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆矢手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Force weapon",
+          "nameZh": "靈能力場武器",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-2",
+          "D": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-sor-wrack",
+          "nameEn": "Warped Interference + Wracking Agonies",
+          "nameZh": "全隊常駐掩體 ＋ 命中步兵減速 -2\" 移動與 -2 衝鋒！",
+          "type": "datasheet",
+          "textEn": "Led unit gains Benefit of Cover vs ranged attacks. Enemy INFANTRY hit by Agonising Energies suffers -2\" Move and -2 Charge until next turn!",
+          "textZh": "55 分高性價比控場靈能者！替小隊撐起常駐掩體，靈能命中敵步兵即大幅癱瘓其移動與衝鋒距離 -2\"！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "leaderTargets": [
+        "ec-infractors",
+        "ec-tormentors",
+        "ec-noise-marines"
+      ]
+    },
+    {
+      "id": "ec-daemon-prince",
+      "nameEn": "Daemon Prince of Slaanesh",
+      "nameZh": "色孽惡魔親王",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60mm",
+      "stats": {
+        "M": "10\"",
+        "T": 10,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 10,
+        "LD": "6+",
+        "OC": 3
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "DAEMON",
+        "DAEMON PRINCE",
+        "MONSTER",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 165,
+          "repetitionTax": [
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄加農砲",
+          "range": "24\"",
+          "A": "3",
+          "BS_WS": "2+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Hellforged weapons (strike)",
+          "nameZh": "地獄鑄刃（重擊）",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-2",
+          "D": "3",
+          "keywords": []
+        },
+        {
+          "nameEn": "Hellforged weapons (sweep)",
+          "nameZh": "地獄鑄刃（橫掃）",
+          "range": "Melee",
+          "A": "14",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-dp-vig",
+          "nameEn": "Lord of Excess + Excessive Vigour + Ecstatic Death",
+          "nameZh": "3\" 獨行特工 ＋ 6\" 友軍衝鋒近戰 AP+1 ＋ 2+ 死前反砍！",
+          "type": "datasheet",
+          "textEn": "Lone Operative within 3\" of friendly SLAANESH INFANTRY. Friendly SLAANESH units within 6\" gain +1 melee AP when charging! 2+ fight on death in melee.",
+          "textZh": "步行裝甲光環巨獸！T10 2+/4++，6\" 內衝鋒友軍近戰 AP 全部改善 1，陣亡 2+ 必反砍！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "ec-daemon-prince-wings",
+      "nameEn": "Daemon Prince of Slaanesh with Wings",
+      "nameZh": "色孽飛翼惡魔親王",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60mm",
+      "stats": {
+        "M": "14\"",
+        "T": 9,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 10,
+        "LD": "6+",
+        "OC": 3
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "DAEMON",
+        "DAEMON PRINCE WITH WINGS",
+        "FLY",
+        "MONSTER",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 205,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄加農砲",
+          "range": "24\"",
+          "A": "3",
+          "BS_WS": "2+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Hellforged weapons (strike)",
+          "nameZh": "地獄鑄刃（重擊）",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-2",
+          "D": "3",
+          "keywords": []
+        },
+        {
+          "nameEn": "Hellforged weapons (sweep)",
+          "nameZh": "地獄鑄刃（橫掃）",
+          "range": "Melee",
+          "A": "14",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-dpw-dest",
+          "nameEn": "Deep Strike + Daemonic Destruction + Stimulated by Pain (-1D!)",
+          "nameZh": "深打 ＋ 衝鋒撞傷（至多 6 致命傷！）＋ 全場減傷 -1D！",
+          "type": "datasheet",
+          "textEn": "Deep Strike, Deadly Demise D3. End of Charge move: roll 1 D6 per remaining wound (4+ = 1 MW, max 6 MW)! Subtract 1 from Damage of all incoming attacks!",
+          "textZh": "帝皇之子最受歡迎的王牌突擊巨獸！14\" 飛翼深打、衝鋒撞出至多 6 致命傷，且自帶全場 -1 傷害極度耐打！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "ec-infractors",
+      "nameEn": "Infractors",
+      "nameZh": "違規者近戰戰隊",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "7\"",
+        "T": 5,
+        "SV": "3+",
+        "W": 2,
+        "LD": "6+",
+        "OC": 2
+      },
+      "keywords": [
+        "BATTLELINE",
+        "CHAOS",
+        "GRENADES",
+        "INFANTRY",
+        "INFRACTORS",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 95
+        },
+        {
+          "models": 10,
+          "basePoints": 175
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆矢手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "nameEn": "Plasma pistol (standard)",
+          "nameZh": "電漿手槍（隊長）",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "7",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Duelling sabre",
+          "nameZh": "決鬥軍刀",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Power sword",
+          "nameZh": "動力劍（隊長）",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Rapture lash",
+          "nameZh": "狂喜長鞭（隊長）",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "3+",
+          "S": "4",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "PRECISION"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-inf-assault",
+          "nameEn": "Scouts 6\" + Excessive Assault + Icon of Excess",
+          "nameZh": "斥候 6\" ＋ 近戰重擲致傷 1（打據點敵全重擲！）＋ 殲敵拿 CP",
+          "type": "datasheet",
+          "textEn": "Scouts 6\". Melee re-rolls Wound rolls of 1 (or ALL Wound rolls vs enemies on objectives!). Icon of Excess: pass Ld after destroying enemy to gain +1 CP!",
+          "textZh": "帝皇之子第一王牌戰線（T5 2W 7\" 移＋斥候 6\"）！全員帶 [精準] 決鬥刀，砍據點敵軍全重擲致傷，必搭狂喜領主！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "SCOUTS"
+      ]
+    },
+    {
+      "id": "ec-tormentors",
+      "nameEn": "Tormentors",
+      "nameZh": "折磨者射擊戰隊",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "32mm",
+      "stats": {
+        "M": "7\"",
+        "T": 5,
+        "SV": "3+",
+        "W": 2,
+        "LD": "6+",
+        "OC": 2
+      },
+      "keywords": [
+        "BATTLELINE",
+        "CHAOS",
+        "GRENADES",
+        "INFANTRY",
+        "SLAANESH",
+        "TORMENTORS"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 85
+        },
+        {
+          "models": 10,
+          "basePoints": 170
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Boltgun",
+          "nameZh": "爆矢槍",
+          "range": "24\"",
+          "A": "2",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "9",
+          "AP": "-4",
+          "D": "D6",
+          "keywords": [
+            "MELTA 2",
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Plasma gun (standard)",
+          "nameZh": "電漿槍",
+          "range": "24\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "7",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "PRECISION",
+            "RAPID FIRE 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Power sword",
+          "nameZh": "動力劍（隊長）",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-tor-def",
+          "nameEn": "Infiltrators + Objective Defiled (Sticky) + Icon of Excess",
+          "nameZh": "滲透部署 ＋ 黏點控制 ＋ 全槍械內建 [精準]！",
+          "type": "datasheet",
+          "textEn": "Infiltrators. Sticky objectives at end of Command phase! All ranged weapons (including Meltagun & Plasma!) have [PRECISION]!",
+          "textZh": "85 分超神滲透黏點戰線！開局直接佔中場據點上黏點，連熱熔槍都內建 [精準] 可遠距點殺敵方領袖！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "INFILTRATORS"
+      ]
+    },
+    {
+      "id": "ec-noise-marines",
+      "nameEn": "Noise Marines",
+      "nameZh": "噪音星際戰士",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "6\"",
+        "T": 5,
+        "SV": "3+",
+        "W": 3,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "INFANTRY",
+        "NOISE MARINES",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 6,
+          "basePoints": 160,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Sonic blaster",
+          "nameZh": "音速爆能槍",
+          "range": "18\"",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER"
+          ]
+        },
+        {
+          "nameEn": "Blastmaster (single frequency)",
+          "nameZh": "爆音重砲（單頻反甲）",
+          "range": "18\"",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "10",
+          "AP": "-2",
+          "D": "3",
+          "keywords": [
+            "IGNORES COVER"
+          ]
+        },
+        {
+          "nameEn": "Blastmaster (varied frequency)",
+          "nameZh": "爆音重砲（變頻清兵）",
+          "range": "18\"",
+          "A": "6",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER"
+          ]
+        },
+        {
+          "nameEn": "Screamer pistol",
+          "nameZh": "尖嘯手槍（隊長）",
+          "range": "12\"",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Power sword",
+          "nameZh": "動力劍（隊長）",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-nm-cresc",
+          "nameEn": "Terrifying Crescendo",
+          "nameZh": "駭人漸強（命中敵軍震懾／領導 -1！）",
+          "type": "datasheet",
+          "textEn": "After shooting, 1 hit enemy suffers -1 to Battle-shock and Leadership tests until next Shooting phase! 6 models (3W each!), 2 Blastmasters all [IGNORES COVER]!",
+          "textZh": "帝皇之子標誌性重火核心（6 模 3W）！全隊音速砲與 2 把 S10 3 傷爆音砲全無視掩體，搭犀牛車或疾速開膛輸出爆表！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "ec-flawless-blades",
+      "nameEn": "Flawless Blades",
+      "nameZh": "無瑕劍客",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "8\"",
+        "T": 5,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 3,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "FLAWLESS BLADES",
+        "GRENADES",
+        "INFANTRY",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 95
+        },
+        {
+          "models": 6,
+          "basePoints": 190
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆矢手槍",
+          "range": "12\"",
+          "A": "1",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Blissblade",
+          "nameZh": "極樂魔刃",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "-3",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-fb-pat",
+          "nameEn": "Daemonic Patrons (3+ Critical Wounds!)",
+          "nameZh": "惡魔庇護（宣告後 3+ 必暴擊致傷，打 T12 騎士也 3+ 穿！）",
+          "type": "datasheet",
+          "textEn": "When fighting, call upon Daemonic Patrons: unmodified Wound rolls of 3+ score Critical Wounds! (If no enemy models destroyed this phase, 1 Flawless Blade is destroyed.)",
+          "textZh": "8\" 移動 3W 5++ 頂級劍客！開「惡魔庇護」任何敵人無論多高韌性全部 3+ 必致傷，WS 2+ AP-3 D2 切坦如切菜！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "ec-chaos-terminators",
+      "nameEn": "Chaos Terminators",
+      "nameZh": "色孽混沌終結者",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "40mm",
+      "stats": {
+        "M": "6\"",
+        "T": 6,
+        "SV": "2+",
+        "INV": "4+",
+        "W": 3,
+        "LD": "6+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "INFANTRY",
+        "SLAANESH",
+        "TERMINATOR",
+        "TERMINATOR SQUAD"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 155
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Combi-bolter",
+          "nameZh": "複合爆矢槍",
+          "range": "24\"",
+          "A": "2",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "nameEn": "Reaper autocannon",
+          "nameZh": "收割者機砲",
+          "range": "36\"",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "7",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "nameEn": "Heavy flamer",
+          "nameZh": "重型噴火器",
+          "range": "12\"",
+          "A": "D6",
+          "BS_WS": "-",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Accursed weapon",
+          "nameZh": "詛咒武器",
+          "range": "Melee",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Power fist",
+          "nameZh": "動力拳",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": []
+        },
+        {
+          "nameEn": "Chainfist",
+          "nameZh": "鏈鋸拳",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "ANTI-VEHICLE 3+"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-ct-obs",
+          "nameEn": "Deep Strike + Lethal Obsession",
+          "nameZh": "深度打擊 ＋ 致命執念（射中敵軍即獲重擲衝鋒！）",
+          "type": "datasheet",
+          "textEn": "Deep Strike. After shooting, select 1 hit enemy unit: re-roll Charge rolls into that target this turn!",
+          "textZh": "T6 2+/4++ 3W 深打重裝小隊！射中目標後即獲重擲衝鋒，配不協和領主與優雅暴徒分遣隊衝鋒更 +1！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "ec-chaos-spawn",
+      "nameEn": "Chaos Spawn",
+      "nameZh": "色孽混沌卵",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "50mm",
+      "stats": {
+        "M": "10\"",
+        "T": 5,
+        "SV": "4+",
+        "W": 4,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "BEAST",
+        "CHAOS",
+        "CHAOS SPAWN",
+        "SLAANESH"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 2,
+          "basePoints": 70
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "nameEn": "Hideous mutations",
+          "nameZh": "駭人畸變",
+          "range": "Melee",
+          "A": "D6+2",
+          "BS_WS": "4+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-sp-scut",
+          "nameEn": "Feel No Pain 5+ + Scuttling Horrors",
+          "nameZh": "5+ 無懼傷痛 ＋ 敵停 8\" 內反應移 6\"！",
+          "type": "datasheet",
+          "textEn": "Feel No Pain 5+. When an enemy ends a move within 8\", make a Normal move of up to 6\"!",
+          "textZh": "70 分超便宜 10\" 移 5+ FNP 控場干擾獸，敵停 8\" 內即可反應移動 6\" 卡位搶點！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": []
+    },
+    {
+      "id": "ec-chaos-rhino",
+      "nameEn": "Chaos Rhino",
+      "nameZh": "色孽混沌犀牛車",
+      "role": "Dedicated Transport",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "Hull",
+      "stats": {
+        "M": "12\"",
+        "T": 9,
+        "SV": "3+",
+        "W": 10,
+        "LD": "6+",
+        "OC": 2
+      },
+      "keywords": [
+        "CHAOS",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "RHINO",
+        "SLAANESH",
+        "SMOKE",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Combi-bolter",
+          "nameZh": "複合爆矢槍",
+          "range": "24\"",
+          "A": "2",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "range": "48\"",
+          "A": "D6",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "4+",
+          "S": "6",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-rh-ass",
+          "nameEn": "Assault Vehicle + Firing Deck 2",
+          "nameZh": "突擊載具（突進後可下車！）＋射擊甲板 2",
+          "type": "datasheet",
+          "textEn": "Deadly Demise D3, Firing Deck 2. Units can disembark after Advancing (cannot charge). Transports 12 EC INFANTRY (no TERMINATOR or FLAWLESS BLADES).",
+          "textZh": "70 分必帶神車！突進完乘客仍可下車開火（噪音戰士配爆音砲超痛！），容量 12 格，排除終結者與無瑕劍客！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "transportCapacity": 12,
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "EMPEROR'S CHILDREN",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "TERMINATOR",
+          "FLAWLESS BLADES",
+          "MONSTER",
+          "BEAST",
+          "LEGIONS OF EXCESS"
+        ],
+        "summaryZh": "可搭載 12 名帝皇之子步兵（排除終結者與無瑕劍客）；突進後可下車且具射擊甲板 2。"
+      }
+    },
+    {
+      "id": "ec-chaos-land-raider",
+      "nameEn": "Chaos Land Raider",
+      "nameZh": "色孽蘭德掠奪者",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "Hull",
+      "stats": {
+        "M": "10\"",
+        "T": 12,
+        "SV": "2+",
+        "W": 16,
+        "LD": "6+",
+        "OC": 5
+      },
+      "keywords": [
+        "CHAOS",
+        "FRAME",
+        "LAND RAIDER",
+        "SLAANESH",
+        "SMOKE",
+        "TRANSPORT",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 210,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Soulshatter lascannon (×2)",
+          "nameZh": "碎魂雷射砲（×2）",
+          "range": "48\"",
+          "A": "4",
+          "BS_WS": "3+",
+          "S": "12",
+          "AP": "-3",
+          "D": "D6+1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "雙聯重爆矢",
+          "range": "36\"",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "range": "48\"",
+          "A": "D6",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "4+",
+          "S": "8",
+          "AP": "0",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-lr-ramp",
+          "nameEn": "Assault Ramp (14 Capacity!)",
+          "nameZh": "突擊跳板（移動下車直接衝鋒！）＋ 11 版 14 格大容量！",
+          "type": "datasheet",
+          "textEn": "Deadly Demise D6. Units disembarking after a Normal move can still declare a charge! Transports 14 EC INFANTRY (TERMINATOR & FLAWLESS BLADES = 2 slots each).",
+          "textZh": "T12 2+ 16W 重裝載具！11 版容量 14 格，可完美裝進 6 名無瑕劍客＋盧修斯（13 格）並開完車直接下車衝鋒！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "transportCapacity": 14,
+      "transportRules": {
+        "capacity": 14,
+        "allowedKeywords": [
+          [
+            "EMPEROR'S CHILDREN",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "MONSTER",
+          "BEAST",
+          "LEGIONS OF EXCESS"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "TERMINATOR",
+            "slotsPerModel": 2,
+            "labelZh": "終結者（每模佔 2 格）"
+          },
+          {
+            "keyword": "FLAWLESS BLADES",
+            "slotsPerModel": 2,
+            "labelZh": "無瑕劍客（每模佔 2 格）"
+          }
+        ],
+        "summaryZh": "11 版容量 14 名帝皇之子步兵（終結者與無瑕劍客每模佔 2 格）；具突擊跳板常規移動下車直接衝鋒！"
+      },
+      "damagedThreshold": 5,
+      "damagedTextZh": "剩餘 1–5 血時：所有攻擊命中檢定 -1。"
+    },
+    {
+      "id": "ec-maulerfiend",
+      "nameEn": "Maulerfiend",
+      "nameZh": "色孽撕裂魔獸",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "120x92mm",
+      "stats": {
+        "M": "10\"",
+        "T": 10,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 12,
+        "LD": "6+",
+        "OC": 3
+      },
+      "keywords": [
+        "CHAOS",
+        "DAEMON",
+        "MAULERFIEND",
+        "SLAANESH",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 120,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Magma cutters",
+          "nameZh": "岩漿切割器（替換觸手）",
+          "range": "6\"",
+          "A": "2",
+          "BS_WS": "3+",
+          "S": "9",
+          "AP": "-4",
+          "D": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Maulerfiend fists",
+          "nameZh": "撕裂魔拳",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "3+",
+          "S": "14",
+          "AP": "-2",
+          "D": "D6+1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Lasher tendrils",
+          "nameZh": "鞭打觸手",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "3+",
+          "S": "7",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-mf-glut",
+          "nameEn": "Glutton for Punishment",
+          "nameZh": "嗜痛狂熱（受傷命中 +1、半血以下致傷 +1！）",
+          "type": "datasheet",
+          "textEn": "Deadly Demise D3. Below Starting Strength: +1 Hit; Below Half-strength: also +1 Wound! Plus Thrill Seekers Advance & Charge!",
+          "textZh": "120 分超高 CP 值反甲巨獸！吃「快感追尋者」突進衝鋒，掉血即加命中／致傷，S14 魔拳敲爛敵方重甲！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "damagedThreshold": 4,
+      "damagedTextZh": "剩餘 1–4 血時：所有攻擊命中檢定 -1。"
+    },
+    {
+      "id": "ec-defiler",
+      "nameEn": "Defiler",
+      "nameZh": "色孽褻瀆者巨蟹",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "160mm",
+      "stats": {
+        "M": "12\"",
+        "T": 11,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 18,
+        "LD": "6+",
+        "OC": 5
+      },
+      "keywords": [
+        "CHAOS",
+        "DAEMON",
+        "DEFILER",
+        "SLAANESH",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 300,
+          "repetitionTax": [
+            0,
+            50
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Hades battle cannon",
+          "nameZh": "冥界戰砲",
+          "range": "48\"",
+          "A": "D6+3",
+          "BS_WS": "3+",
+          "S": "10",
+          "AP": "-1",
+          "D": "3",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "nameEn": "Excruciator cannon (×2)",
+          "nameZh": "酷刑機砲（×2）",
+          "range": "36\"",
+          "A": "12",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": []
+        },
+        {
+          "nameEn": "Heavy missile launcher (krak)",
+          "nameZh": "重飛彈（穿甲）",
+          "range": "48\"",
+          "A": "2",
+          "BS_WS": "3+",
+          "S": "10",
+          "AP": "-2",
+          "D": "D6+1",
+          "keywords": []
+        },
+        {
+          "nameEn": "Heavy baleflamer",
+          "nameZh": "重型禍焰噴射器",
+          "range": "12\"",
+          "A": "D6+3",
+          "BS_WS": "-",
+          "S": "7",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Shearing Claws (strike)",
+          "nameZh": "剪裂巨螯（重擊）",
+          "range": "Melee",
+          "A": "5",
+          "BS_WS": "3+",
+          "S": "16",
+          "AP": "-3",
+          "D": "D6+1",
+          "keywords": [
+            "PRECISION"
+          ]
+        },
+        {
+          "nameEn": "Shearing Claws (sweep)",
+          "nameZh": "剪裂巨螯（橫掃）",
+          "range": "Melee",
+          "A": "10",
+          "BS_WS": "3+",
+          "S": "6",
+          "AP": "-2",
+          "D": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-def-scut",
+          "nameEn": "Scuttling Walker + Revel in Desecration",
+          "nameZh": "跨牆巨蟹（穿地形與模型！）＋打半血以上敵軍命中 +1！",
+          "type": "datasheet",
+          "textEn": "Deadly Demise D6. Moves through models (non-Titanic) & terrain features! +1 Hit against enemy units not Below Half-strength! (2nd+ copy: +50 pts).",
+          "textZh": "11 版大改版 18W 12\" 移超強巨蟹！自由跨牆穿兵、打滿血敵命中 +1（BS/WS 2+！），S16 精準巨螯一刀斬神！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "damagedThreshold": 6,
+      "damagedTextZh": "剩餘 1–6 血時：所有攻擊命中檢定 -1。"
+    },
+    {
+      "id": "ec-heldrake",
+      "nameEn": "Heldrake",
+      "nameZh": "色孽地獄魔龍",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "120x92mm",
+      "stats": {
+        "M": "12\"",
+        "T": 10,
+        "SV": "3+",
+        "INV": "5+",
+        "W": 14,
+        "LD": "7+",
+        "OC": 0
+      },
+      "keywords": [
+        "CHAOS",
+        "DAEMON",
+        "FLY",
+        "HELDRAKE",
+        "SLAANESH",
+        "VEHICLE"
+      ],
+      "factionKeywords": [
+        "EMPEROR'S CHILDREN"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 175
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Hades autocannon",
+          "nameZh": "冥界機砲",
+          "range": "36\"",
+          "A": "6",
+          "BS_WS": "3+",
+          "S": "8",
+          "AP": "-1",
+          "D": "2",
+          "keywords": []
+        },
+        {
+          "nameEn": "Baleflamer",
+          "nameZh": "禍焰噴射器",
+          "range": "12\"",
+          "A": "D6+3",
+          "BS_WS": "-",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Heldrake claws",
+          "nameZh": "魔龍利爪",
+          "range": "Melee",
+          "A": "5",
+          "BS_WS": "3+",
+          "S": "7",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-hd-pred",
+          "nameEn": "Hover + Airborne Predator",
+          "nameZh": "懸停 ＋ 飛越炸傷（對飛行單位 3+ 吃 D3 致命傷！）",
+          "type": "datasheet",
+          "textEn": "Hover, Deadly Demise D3. After Normal move, 1 enemy moved over rolls 2D6 (+1 if FLY): each 4+ = D3 MW!",
+          "textZh": "制空獵手！飛越敵軍即造成 2D6 致命傷，魔龍爪帶反飛行 2+ 與毀滅創傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [],
+      "damagedThreshold": 4,
+      "damagedTextZh": "剩餘 1–4 血時：所有攻擊命中檢定 -1。"
+    },
+    {
+      "id": "ec-keeper-of-secrets",
+      "nameEn": "Keeper of Secrets",
+      "nameZh": "秘密守衛者（色孽大魔・狂歡節盟軍）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "100mm",
+      "stats": {
+        "M": "14\"",
+        "T": 10,
+        "SV": "5+",
+        "INV": "4+",
+        "W": 18,
+        "LD": "6+",
+        "OC": 5
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "DAEMON",
+        "KEEPER OF SECRETS",
+        "LEGIONS OF EXCESS",
+        "MONSTER",
+        "PSYKER",
+        "SLAANESH",
+        "SUMMONED"
+      ],
+      "factionKeywords": [
+        "LEGIONS OF EXCESS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 265,
+          "repetitionTax": [
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Phantasmagoria",
+          "nameZh": "幻象折磨",
+          "range": "18\"",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "-2",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Witstealer sword & Snapping claws",
+          "nameZh": "奪智巨劍與利螯",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "8",
+          "AP": "-2",
+          "D": "3",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-kos-todo",
+          "nameEn": "Legions of Excess Ally (Carnival of Excess)",
+          "nameZh": "色孽惡魔盟軍（限極樂狂歡節、不可任戰帥；265 分已核對）",
+          "type": "datasheet",
+          "textEn": "LEGIONS OF EXCESS ally (requires Carnival of Excess; cannot be Warlord; 265 pts verified in 40k.app v931). Deep Strike. // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "限「極樂狂歡節」編入（不可任戰帥；v931 最新 265 分已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "ec-shalaxi-helbane",
+      "nameEn": "Shalaxi Helbane",
+      "nameZh": "夏拉希・赫爾班（大魔之王・狂歡節盟軍）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "baseSize": "100mm",
+      "stats": {
+        "M": "14\"",
+        "T": 10,
+        "SV": "5+",
+        "INV": "4+",
+        "W": 20,
+        "LD": "6+",
+        "OC": 5
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "DAEMON",
+        "EPIC HERO",
+        "LEGIONS OF EXCESS",
+        "MONSTER",
+        "PSYKER",
+        "SHALAXI HELBANE",
+        "SLAANESH",
+        "SUMMONED"
+      ],
+      "factionKeywords": [
+        "LEGIONS OF EXCESS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 340
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "nameEn": "Lash of Slaanesh",
+          "nameZh": "色孽魔鞭",
+          "range": "12\"",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "6",
+          "AP": "-1",
+          "D": "2",
+          "keywords": [
+            "ASSAULT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "nameEn": "Soulpiercer",
+          "nameZh": "穿魂長矛",
+          "range": "Melee",
+          "A": "6",
+          "BS_WS": "2+",
+          "S": "12",
+          "AP": "-3",
+          "D": "D6+2",
+          "keywords": [
+            "PRECISION"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-sha-todo",
+          "nameEn": "Legions of Excess Ally (Carnival of Excess)",
+          "nameZh": "色孽惡魔盟軍（限極樂狂歡節、不可任戰帥；340 分已核對）",
+          "type": "datasheet",
+          "textEn": "LEGIONS OF EXCESS ally (requires Carnival of Excess; cannot be Warlord; 340 pts verified on 40k.app). Deep Strike. // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "限「極樂狂歡節」編入（不可任戰帥；340 分已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "ec-daemonettes",
+      "nameEn": "Daemonettes",
+      "nameZh": "色孽魅魔（狂歡節盟軍）",
+      "role": "Battleline",
+      "isLegends": false,
+      "maxCopies": 6,
+      "baseSize": "25mm",
+      "stats": {
+        "M": "9\"",
+        "T": 3,
+        "SV": "7+",
+        "INV": "5+",
+        "W": 1,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "BATTLELINE",
+        "CHAOS",
+        "DAEMON",
+        "DAEMONETTES",
+        "INFANTRY",
+        "LEGIONS OF EXCESS",
+        "SLAANESH",
+        "SUMMONED"
+      ],
+      "factionKeywords": [
+        "LEGIONS OF EXCESS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 90
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "nameEn": "Slashing claws",
+          "nameZh": "撕裂利爪",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "4",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-dae-todo",
+          "nameEn": "Legions of Excess Ally (Carnival of Excess)",
+          "nameZh": "色孽惡魔盟軍（限極樂狂歡節；10 模 90 分已核對）",
+          "type": "datasheet",
+          "textEn": "LEGIONS OF EXCESS ally (requires Carnival of Excess; 10 models = 90 pts verified on 40k.app). Deep Strike. // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "限「極樂狂歡節」編入（10 模 90 分已核對；可觸發狂歡節 6\" 深打與復活計謀）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "ec-fiends",
+      "nameEn": "Fiends",
+      "nameZh": "色孽魔獸（狂歡節盟軍）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "75x42mm",
+      "stats": {
+        "M": "12\"",
+        "T": 5,
+        "SV": "7+",
+        "INV": "5+",
+        "W": 4,
+        "LD": "7+",
+        "OC": 2
+      },
+      "keywords": [
+        "BEAST",
+        "CHAOS",
+        "DAEMON",
+        "FIENDS",
+        "LEGIONS OF EXCESS",
+        "SLAANESH",
+        "SUMMONED"
+      ],
+      "factionKeywords": [
+        "LEGIONS OF EXCESS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 90
+        },
+        {
+          "models": 6,
+          "basePoints": 180
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "nameEn": "Barbed tail and dissecting claws",
+          "nameZh": "倒刺尾與解剖爪",
+          "range": "Melee",
+          "A": "5",
+          "BS_WS": "3+",
+          "S": "5",
+          "AP": "-2",
+          "D": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-fie-todo",
+          "nameEn": "Legions of Excess Ally (Carnival of Excess)",
+          "nameZh": "色孽惡魔盟軍（限極樂狂歡節；3 模 90 分已核對）",
+          "type": "datasheet",
+          "textEn": "LEGIONS OF EXCESS ally (requires Carnival of Excess; 3 models = 90 pts verified on 40k.app). Deep Strike. // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "限「極樂狂歡節」編入（3 模 90 分已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE"
+      ]
+    },
+    {
+      "id": "ec-seekers",
+      "nameEn": "Seekers",
+      "nameZh": "色孽尋獵騎兵（狂歡節盟軍）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "baseSize": "60x35.5mm",
+      "stats": {
+        "M": "14\"",
+        "T": 4,
+        "SV": "7+",
+        "INV": "5+",
+        "W": 2,
+        "LD": "7+",
+        "OC": 1
+      },
+      "keywords": [
+        "CHAOS",
+        "DAEMON",
+        "LEGIONS OF EXCESS",
+        "MOUNTED",
+        "SEEKERS",
+        "SLAANESH",
+        "SUMMONED"
+      ],
+      "factionKeywords": [
+        "LEGIONS OF EXCESS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 85
+        },
+        {
+          "models": 10,
+          "basePoints": 155
+        }
+      ],
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "nameEn": "Slashing claws",
+          "nameZh": "撕裂利爪",
+          "range": "Melee",
+          "A": "3",
+          "BS_WS": "3+",
+          "S": "4",
+          "AP": "-1",
+          "D": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "nameEn": "Lashing tongue",
+          "nameZh": "鞭打長舌",
+          "range": "Melee",
+          "A": "2",
+          "BS_WS": "4+",
+          "S": "4",
+          "AP": "0",
+          "D": "1",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ec-ab-see-spd",
+          "nameEn": "Deep Strike + Scouts 9\" + Unholy Speed",
+          "nameZh": "深打 ＋ 斥候 9\" ＋ 不潔極速（重擲突進與衝鋒！）",
+          "type": "datasheet",
+          "textEn": "LEGIONS OF EXCESS ally (requires Carnival of Excess). Deep Strike, Scouts 9\", re-roll Advance and Charge rolls!",
+          "textZh": "限「極樂狂歡節」編入！14\" 極速騎兵自帶斥候 9\"、深打與重擲突進／衝鋒，幫帝皇之子快速點亮 6\" 賦能光環！"
+        }
+      ],
+      "wargearOptions": [],
+      "preGameTags": [
+        "DEEP_STRIKE",
+        "SCOUTS"
+      ]
+    }
+  ]
+}

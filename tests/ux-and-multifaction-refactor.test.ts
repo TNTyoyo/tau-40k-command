@@ -326,13 +326,14 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
   assert.equal(getFactionCatalogByGroup('xenos').length, 8);
   assert.equal(FACTION_CATALOG.length, 29);
 
-  // 22 factions are marked ready in FACTION_CATALOG (22 / 29)
+  // 24 factions are marked ready in FACTION_CATALOG (24 / 29)
   const readyEntries = FACTION_CATALOG.filter((e) => e.status === 'ready');
   assert.deepEqual(
     readyEntries.map((e) => e.id).sort(),
     [
       'adepta-sororitas',
       'adeptus-custodes',
+      'adeptus-mechanicus',
       'aeldari',
       'astra-militarum',
       'black-templars',
@@ -342,6 +343,7 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
       'death-guard',
       'deathwatch',
       'drukhari',
+      'emperors-children',
       'genestealer-cults',
       'grey-knights',
       'leagues-of-votann',
@@ -371,6 +373,8 @@ test('Faction Picker Catalog: 29 factions across 4 Grand Alliances, only T\u0027
   assert.equal(isFactionReady('thousand-sons'), true);
   assert.equal(isFactionReady('genestealer-cults'), true);
   assert.equal(isFactionReady('leagues-of-votann'), true);
+  assert.equal(isFactionReady('adeptus-mechanicus'), true);
+  assert.equal(isFactionReady('emperors-children'), true);
   assert.equal(isFactionReady('ultramarines'), false);
 
   // All 6 Space Marine chapters declare extends: 'space-marines'

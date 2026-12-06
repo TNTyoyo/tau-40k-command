@@ -47,9 +47,9 @@ const drConfig = getFactionConfig('drukhari');
 const aeUnitMap = new Map(aeConfig.units.map((u) => [u.id, u]));
 const drUnitMap = new Map(drConfig.units.map((u) => [u.id, u]));
 
-test('FACTION_CATALOG reaches 22 / 29 ready factions with Aeldari & Drukhari live', () => {
+test('FACTION_CATALOG reaches 24 / 29 ready factions with Aeldari & Drukhari live', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 22);
+  assert.equal(ready.length, 24);
   assert.equal(FACTION_CATALOG.length, 29);
   assert.equal(isFactionReady('aeldari'), true);
   assert.equal(isFactionReady('drukhari'), true);

@@ -134,7 +134,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     nameZh: '機械修會',
     nameEn: 'Adeptus Mechanicus',
     accentColor: '#DC2626',
-    status: 'coming_soon',
+    status: 'ready',
     iconElements: [
       { tag: 'circle', attrs: { cx: 12, cy: 12, r: 5 } },
       { tag: 'circle', attrs: { cx: 12, cy: 12, r: 2 } },
@@ -312,8 +312,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '帝皇之子',
     nameEn: "Emperor's Children",
-    accentColor: '#EC4899',
-    status: 'coming_soon',
+    accentColor: '#C026D3',
+    status: 'ready',
     iconElements: [
       { tag: 'circle', attrs: { cx: 12, cy: 9, r: 4 } },
       { tag: 'path', attrs: { d: 'M12 13v8M9 17.5h6' } },

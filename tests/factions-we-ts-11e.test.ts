@@ -52,9 +52,9 @@ const tsConfig = getFactionConfig('thousand-sons');
 const weUnitMap = new Map(weConfig.units.map((u) => [u.id, u]));
 const tsUnitMap = new Map(tsConfig.units.map((u) => [u.id, u]));
 
-test('FACTION_CATALOG reaches 22 / 29 ready factions with World Eaters & Thousand Sons live', () => {
+test('FACTION_CATALOG reaches 24 / 29 ready factions with World Eaters & Thousand Sons live', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 22);
+  assert.equal(ready.length, 24);
   assert.equal(FACTION_CATALOG.length, 29);
   assert.equal(isFactionReady('world-eaters'), true);
   assert.equal(isFactionReady('thousand-sons'), true);
