@@ -1,0 +1,175 @@
+{
+  "factionId": "ultramarines",
+  "armyRuleNameEn": "Combat Doctrines · Sons of Guilliman",
+  "armyRuleNameZh": "作戰準則 · 基里曼之子 (Combat Doctrines)",
+  "armyRuleTextEn": "Inherits Space Marines Combat Doctrines (Assault, Devastator, Tactical) and Transhuman Strategist; in Blade of Ultramar with Marneus Calgar, each Combat Doctrine can be selected one additional time per battle.",
+  "armyRuleTextZh": "繼承星際戰士核心軍團規則【作戰準則 (Combat Doctrines)】與【超人戰略家】；搭配基因原體基里曼（12\" 聖典著者額外賦予準則 ＋ 6\" 重擲命中/致傷 1）與戰團長卡爾加（9\" 戰術大師 ＋ 雷鷹空降深打；於奧特拉瑪之刃分遣隊中三大準則每場各多用 +1 次！）",
+  "ruleset_version": "11e",
+  "nameEn": "Ultramarines",
+  "nameZh": "極限戰士",
+  "source": "Warhammer 40,000 11th Edition Codex: Space Marines · GW MFM v1.6 (40k.app verified)",
+  "updated_at": "2026-12-06",
+  "armyRules": [
+    {
+      "id": "um-army-codex",
+      "nameEn": "Sons of Guilliman (Codex Doctrines Mastery)",
+      "nameZh": "基里曼之子（極限戰士戰術準則精通）",
+      "summaryZh": "繼承星際戰士核心軍團規則【戰術準則 (Combat Doctrines)】與【超人戰略家 (Transhuman Strategist)】；搭配羅伯特・基里曼（12\" 額外賦予準則 ＋ 6\" 重擲命中 1/致傷 1）與馬爾涅斯・卡爾加（9\" 賦予準則 ＋ 1 隊深打；於極限戰士之刃分遣隊中三大準則各額外多用 1 次！）發揮極致彈性！",
+      "isChapterRule": true
+    }
+  ],
+  "detachments": [
+    {
+      "id": "um-blade-of-ultramar",
+      "nameEn": "Blade of Ultramar",
+      "nameZh": "極限戰士之刃",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "priority-assets",
+        "take-and-hold"
+      ],
+      "ruleNameEn": "Mastered Doctrines",
+      "ruleNameZh": "精熟戰術準則（含卡爾加時三大準則每場各多用 +1 次！）",
+      "ruleSummaryZh": "若我方軍表包含【馬爾涅斯・卡爾加 (Marneus Calgar)】，本場對戰中「突擊準則」、「毀滅準則」與「戰術準則」三大戰術準則皆可各自額外多啟動 1 次（等於全部 5 回合幾乎皆可覆蓋精準戰術準則）！",
+      "enhancements": [
+        {
+          "id": "um-enh-bou-antoninus",
+          "nameEn": "Armour of Antoninus",
+          "nameZh": "安東尼努斯護甲",
+          "points": 15,
+          "restrictionEn": "Adeptus Astartes model only.",
+          "restrictionZh": "僅限星際戰士角色",
+          "summaryZh": "裝備者護甲豁免值改為 2+ Sv，並獲得【無懼傷痛 5+ (Feel No Pain 5+)】！"
+        },
+        {
+          "id": "um-enh-bou-oath",
+          "nameEn": "Oath of Macragge",
+          "nameZh": "馬庫拉格之誓",
+          "points": 20,
+          "restrictionEn": "Adeptus Astartes model only.",
+          "restrictionZh": "僅限星際戰士角色",
+          "summaryZh": "裝備者近戰攻擊力量 S +1 且 AP 改善 1；若本單位正處於「突擊準則」則改為 S +2 且 AP 改善 2！"
+        },
+        {
+          "id": "um-enh-bou-student",
+          "nameEn": "Student of the Codex",
+          "nameZh": "法典學徒",
+          "points": 20,
+          "restrictionEn": "Captain model only.",
+          "restrictionZh": "僅限連長 (CAPTAIN) 模型",
+          "summaryZh": "裝備者所在單位常駐額外享有「戰術準則 (Tactical Doctrine)」效果（與任何現行準則疊加）！"
+        },
+        {
+          "id": "um-enh-bou-behemoth",
+          "nameEn": "Veteran of Behemoth",
+          "nameZh": "貝希摩斯老兵",
+          "points": 20,
+          "restrictionEn": "Adeptus Astartes model only.",
+          "restrictionZh": "僅限星際戰士角色",
+          "summaryZh": "裝備者所在單位所有遠程攻擊獲得 [連擊 1 (Sustained Hits 1)]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "um-st-bou-adapt",
+          "nameEn": "Ultramarian Adaptivity",
+          "nameZh": "極限戰士適應力",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Your Command phase",
+          "whenZh": "我方指揮階段",
+          "targetEn": "One friendly Adeptus Astartes unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "為該單位單獨指定 1 項戰術準則，生效至下回合我方指揮階段開始！"
+        },
+        {
+          "id": "um-st-bou-vigil",
+          "nameEn": "Exemplary Vigilance",
+          "nameZh": "模範警戒",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段選定射擊時",
+          "targetEn": "One friendly Adeptus Astartes unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段該單位所有遠程攻擊獲得 [無視掩體 (Ignores Cover)]！"
+        },
+        {
+          "id": "um-st-bou-courage",
+          "nameEn": "Courage and Honour!",
+          "nameZh": "勇氣與榮耀！",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase",
+          "whenZh": "近戰階段選定攻擊時",
+          "targetEn": "One friendly Adeptus Astartes unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段該單位所有近戰攻擊獲得 [長矛 (Lance)]（衝鋒回合致傷 +1）！"
+        },
+        {
+          "id": "um-st-bou-foresight",
+          "nameEn": "Tactical Foresight",
+          "nameZh": "戰術先見",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段選定目標時",
+          "targetEn": "One friendly Adeptus Astartes unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本波攻擊中凡武器力量大於我方耐力 (S > T) 者，致傷檢定一律 -1！"
+        },
+        {
+          "id": "um-st-bou-practical",
+          "nameEn": "Practical Tactics",
+          "nameZh": "實務戰術（反應移動 D3+3\"）",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Opponent's Movement phase when enemy ends move within 8\"",
+          "whenZh": "對手移動階段敵軍停於 8\" 內時",
+          "targetEn": "1 unengaged Adeptus Astartes Infantry/Mounted unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該未接戰步兵／騎乘單位立即進行至多 D3+3\" 的免費反應常規移動！"
+        },
+        {
+          "id": "um-st-bou-aoc",
+          "nameEn": "Armour of Contempt",
+          "nameZh": "蔑視裝甲",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段選定目標時",
+          "targetEn": "One friendly Adeptus Astartes unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本波攻擊對我方單位之穿甲值 AP 惡化 1！"
+        }
+      ]
+    }
+  ],
+  "units": []
+}

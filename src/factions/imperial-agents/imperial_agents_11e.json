@@ -1,0 +1,4156 @@
+{
+  "factionId": "imperial-agents",
+  "armyRuleNameEn": "Assigned Agents",
+  "armyRuleNameZh": "派遣特工 (Assigned Agents)",
+  "armyRuleTextEn": "IMPERIUM armies may include Retinue, Character, and Requisitioned Agents of the Imperium units based on battle size; pure Agents of the Imperium armies field all units freely and unlock Officio Assassinorum Shadow Assignment pre-game operative swaps.",
+  "armyRuleTextZh": "其他帝國陣營可依對戰規模外掛帝國特勤的「隨行單位 (RETINUE)」、「角色 (CHARACTER)」與「徵召單位 (REQUISITIONED)」；純帝國特勤本家軍表則無限制編組，並可於宣告編制前發動刺客「暗影指派 (Shadow Assignment)」依對手臨陣替換同點或更低點數的帝國刺客！",
+  "ruleset_version": "11e",
+  "nameEn": "Imperial Agents",
+  "nameZh": "帝國特勤",
+  "source": "Warhammer 40,000 11th Edition Imperial Agents Faction Pack · GW MFM v1.6 (40k.app verified)",
+  "updated_at": "2026-12-06",
+  "armyRules": [
+    {
+      "id": "ia-army-assigned",
+      "nameEn": "Assigned Agents",
+      "nameZh": "特派探員（獨立編軍 ＋ 帝國盟友外掛額度）",
+      "summaryZh": "以【帝國特勤 (AGENTS OF THE IMPERIUM)】為主陣營時可自由搭配 5 大審判庭／艦隊／刺客分遣隊；外掛至其他帝國陣營時依對戰規模上限：1,000 分 1 隨從＋1 角色＋1 徵調；2,000 分 2＋2＋2；3,000 分 3＋3＋3。"
+    },
+    {
+      "id": "ia-army-shadow",
+      "nameEn": "Shadow Assignment",
+      "nameZh": "暗影調派（開戰前刺客即時互換）",
+      "summaryZh": "主陣營為帝國特勤時，於「宣告戰鬥編組」步驟可將任一刺客替換為另一名點數不超過原刺客的刺客廳刺客（全軍四名刺客各限 1 名，且刺客不可任戰帥）。"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "ia-imperialis-fleet",
+      "nameEn": "Imperialis Fleet",
+      "nameZh": "帝國艦隊（主力全能）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleNameEn": "At All Costs",
+      "ruleNameZh": "不惜一切代價（每輪二選一：集火命中 +1 或據點 5++/OC+1/Ld+1！）",
+      "ruleSummaryZh": "我方指揮階段開始二選一生效至下回合：①【不惜代價殲滅 (Eliminate)】：指定 1 支敵軍，全軍攻擊它命中 +1；②【不惜代價奪取 (Acquire)】：指定 1 個據點，據點內全軍 OC +1、Ld 改善 1 且獲 5+ 無敵豁免！",
+      "enhancements": [
+        {
+          "id": "ia-enh-if-cland",
+          "nameEn": "Clandestine Operation",
+          "nameZh": "秘密行動",
+          "points": 15,
+          "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
+          "restrictionZh": "僅限帝國特勤角色",
+          "summaryZh": "開局前指定至多 3 支帝國特勤步兵（禁灰騎士終結者）獲得【滲透部署 (Infiltrators)】！"
+        },
+        {
+          "id": "ia-enh-if-land",
+          "nameEn": "Combat Landers",
+          "nameZh": "突擊登陸艇",
+          "points": 10,
+          "restrictionEn": "VOIDFARERS model only.",
+          "restrictionZh": "僅限星海航行者角色",
+          "summaryZh": "開局前指定至多 3 支星海航行者單位獲得【深度打擊 (Deep Strike)】！"
+        },
+        {
+          "id": "ia-enh-if-dig",
+          "nameEn": "Digital Weapons",
+          "nameZh": "指環數位武器",
+          "points": 10,
+          "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
+          "restrictionZh": "僅限帝國特勤角色",
+          "summaryZh": "每次近戰擲 3D6，每個 4+ 對接戰敵軍造成 1 點帶 [精準] 之致命傷。"
+        },
+        {
+          "id": "ia-enh-if-fm",
+          "nameEn": "Fleetmaster",
+          "nameZh": "艦隊大師",
+          "points": 20,
+          "restrictionEn": "VOIDFARERS model only.",
+          "restrictionZh": "僅限星海航行者角色",
+          "summaryZh": "每戰輪 1 次免費 0 CP 對本隊施放「暴力奪取／虛空主宰／近距齊射」計謀！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ia-st-if-violent",
+          "nameEn": "Violent Acquisition",
+          "nameZh": "暴力奪取",
+          "cpCost": 2,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Your Shooting or Fight phase",
+          "whenZh": "我方射擊或近戰階段",
+          "targetEn": "1 AGENTS OF THE IMPERIUM unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "攻擊據點內敵軍時，全武器同時獲得 [連擊 1]、[長矛] 與 [無視掩體]！"
+        },
+        {
+          "id": "ia-st-if-void",
+          "nameEn": "Masters of the Void",
+          "nameZh": "虛空主宰",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Your Movement phase",
+          "whenZh": "我方移動階段",
+          "targetEn": "1 VOIDFARERS CHARACTER",
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩事蹟",
+          "effectZh": "本回合從戰略預備隊進場的所有帝國特勤單位可直接部署於對手部署區！"
+        },
+        {
+          "id": "ia-st-if-cqb",
+          "nameEn": "Close-quarters Barrage",
+          "nameZh": "近距齊射",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 VOIDFARERS unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "射擊 12\" 內敵軍時，遠程武器力量 +1S 且 AP 改善 1！"
+        },
+        {
+          "id": "ia-st-if-will",
+          "nameEn": "Emperor's Will",
+          "nameZh": "帝皇意志",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Your Movement phase",
+          "whenZh": "我方移動階段",
+          "targetEn": "1 AGENTS OF THE IMPERIUM unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該單位本回合突進或撤退後仍可直接射擊！"
+        },
+        {
+          "id": "ia-st-if-disp",
+          "nameEn": "Displacer Field",
+          "nameZh": "置換力場",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Opponent's Shooting phase",
+          "whenZh": "對手射擊階段選定目標後",
+          "targetEn": "1 non-Assassin CHARACTER",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "本階段獲 4++ 無敵豁免，敵方射完後若未接戰可如飛行單位般位移 6\"！"
+        },
+        {
+          "id": "ia-st-if-body",
+          "nameEn": "Selfless Bodyguard",
+          "nameZh": "無私護衛",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 Attached unit",
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩事蹟",
+          "effectZh": "對手 [精準] 攻擊指向角色時擲 2+ 改由護衛隊模型承傷！"
+        }
+      ]
+    },
+    {
+      "id": "ia-veiled-blade",
+      "nameEn": "Veiled Blade Elimination Force",
+      "nameZh": "隱刃刺殺特遣隊（1DP 刺客廳特化）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleNameEn": "Extremis Sanction",
+      "ruleNameZh": "極限批准（四大刺客一次性神技皆可施放 2 次 ＋ 專屬升級！）",
+      "ruleSummaryZh": "刺客廳四大刺客之一次性技能（超載屠殺／無魂恐懼／破盾彈）每場皆可使用 2 次（同戰輪限 1 次）！且可配帶四大專屬刺客強化（卡利杜斯替身換位 +15、庫萊克蘇斯 3+ 手雷 +10、艾弗索免費干預 +15、文迪卡爾反怪載 4+ 狙擊 +20）。",
+      "enhancements": [
+        {
+          "id": "ia-enh-vb-decoy",
+          "nameEn": "Decoy Targets",
+          "nameZh": "誘餌替身（卡利杜斯）",
+          "points": 15,
+          "restrictionEn": "CALLIDUS ASSASSIN only.",
+          "restrictionZh": "僅限卡利杜斯刺客",
+          "summaryZh": "每場 2 次於移動階段將 1 名友軍步兵獻祭替換為卡利杜斯瞬間傳送到位！"
+        },
+        {
+          "id": "ia-enh-vb-exp",
+          "nameEn": "Esoteric Explosives",
+          "nameZh": "秘法爆裂手雷（庫萊克蘇斯）",
+          "points": 10,
+          "restrictionEn": "CULEXUS ASSASSIN only.",
+          "restrictionZh": "僅限庫萊克蘇斯刺客",
+          "summaryZh": "使用手雷計謀時改為擲 3+ 即造成 1 點致命傷！"
+        },
+        {
+          "id": "ia-enh-vb-bio",
+          "nameEn": "Intraneural Biotech",
+          "nameZh": "神經內生技（艾弗索）",
+          "points": 15,
+          "restrictionEn": "EVERSOR ASSASSIN only.",
+          "restrictionZh": "僅限艾弗索刺客",
+          "summaryZh": "每戰輪 1 次免費 0 CP 發動英勇干預或反擊計謀（無視重複施放限制）！"
+        },
+        {
+          "id": "ia-enh-vb-melta",
+          "nameEn": "Micromelta Rounds",
+          "nameZh": "微熱熔狙擊彈（文迪卡爾）",
+          "points": 20,
+          "restrictionEn": "VINDICARE ASSASSIN only.",
+          "restrictionZh": "僅限文迪卡爾刺客",
+          "summaryZh": "絕命狙擊步槍永久獲得 [反怪獸 4+] 與 [反載具 4+]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ia-st-vb-prime",
+          "nameEn": "Prime Target",
+          "nameZh": "首要目標",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Your Shooting or Fight phase",
+          "whenZh": "我方射擊或近戰階段",
+          "targetEn": "1 AGENTS unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "打敵方角色重擲致傷 1；刺客打敵方戰帥改為全重擲致傷！"
+        },
+        {
+          "id": "ia-st-vb-stim",
+          "nameEn": "Hyperstimms",
+          "nameZh": "超載興奮劑",
+          "cpCost": 2,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 CHARACTER unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段耐力 T +1；若為艾弗索刺客額外獲 4+ 無懼傷痛！"
+        },
+        {
+          "id": "ia-st-vb-salvo",
+          "nameEn": "Will-sapping Salvo",
+          "nameZh": "奪志齊射",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 INFANTRY unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "遠程獲 [連擊 1]；若為庫萊克蘇斯刺客遠程傷害直接變為固定 3 傷！"
+        },
+        {
+          "id": "ia-st-vb-orbit",
+          "nameEn": "Orbital Oversight",
+          "nameZh": "軌道監控",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Opponent's Shooting phase",
+          "whenZh": "對手射擊階段",
+          "targetEn": "1 INFANTRY unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "本階段敵軍須 18\" 內才可射擊該單位（若具獨行特工縮減為 6\" 內！）。"
+        },
+        {
+          "id": "ia-st-vb-blind",
+          "nameEn": "Blind Grenades",
+          "nameZh": "致盲手雷",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "charge"
+          ],
+          "whenEn": "Opponent's Charge phase",
+          "whenZh": "對手衝鋒階段宣告衝鋒後",
+          "targetEn": "1 GRENADES or VINDICARE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "敵軍衝鋒擲骰 -1（對文迪卡爾改為衝鋒 -2！）。"
+        },
+        {
+          "id": "ia-st-vb-trap",
+          "nameEn": "Ensnaring Trap",
+          "nameZh": "誘捕陷阱",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "charge"
+          ],
+          "whenEn": "End of opponent's Charge phase",
+          "whenZh": "對手衝鋒階段結束",
+          "targetEn": "1 INFANTRY unit within 6\"",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "於對手回合反手宣告衝鋒！若為卡利杜斯刺客本回合近戰再致傷 +1！"
+        }
+      ]
+    },
+    {
+      "id": "ia-ordo-hereticus",
+      "nameEn": "Ordo Hereticus, Purgation Force",
+      "nameZh": "異端審判庭・淨化部隊",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleNameEn": "Root out Heresy",
+      "ruleNameZh": "根除異端（法務部／審判官／特務／異端庭全遠程 [無視掩體]，打 5+ 模混沌獲 [連擊 1]）",
+      "ruleSummaryZh": "法務部、審判官、審判庭特務與異端審判庭單位全遠程武器獲得 [無視掩體]，且攻擊 5 模以上之 [CHAOS] 敵軍時額外獲得 [連擊 1]！",
+      "enhancements": [
+        {
+          "id": "ia-enh-oh-ignis",
+          "nameEn": "Ignis Judicium",
+          "nameZh": "審判之火",
+          "points": 10,
+          "restrictionEn": "INQUISITOR or MINISTORUM PRIEST only.",
+          "restrictionZh": "僅限審判官或國教牧師",
+          "summaryZh": "裝備者遠程武器獲得 [毀滅創傷]、[熱熔 1] 與 [精準]！"
+        },
+        {
+          "id": "ia-enh-oh-liber",
+          "nameEn": "Liber Heresius",
+          "nameZh": "異端典籍",
+          "points": 10,
+          "restrictionEn": "INQUISITOR or MINISTORUM PRIEST only.",
+          "restrictionZh": "僅限審判官或國教牧師",
+          "summaryZh": "雙方部署完畢後重部署至多 3 支帝國特勤單位（可無視上限進預備隊）。"
+        },
+        {
+          "id": "ia-enh-oh-escape",
+          "nameEn": "No Escape (Aura)",
+          "nameZh": "無路可逃",
+          "points": 25,
+          "restrictionEn": "INQUISITOR only.",
+          "restrictionZh": "僅限審判官",
+          "summaryZh": "6\" 內敵軍欲撤退須先通過領導力檢定，失敗直接原地不動！"
+        },
+        {
+          "id": "ia-enh-oh-witch",
+          "nameEn": "Witch Hunter",
+          "nameZh": "獵巫人",
+          "points": 15,
+          "restrictionEn": "INQUISITOR or MINISTORUM PRIEST only.",
+          "restrictionZh": "僅限審判官或國教牧師",
+          "summaryZh": "率領單位攻擊敵方 [靈能者] 時全重擲命中！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ia-st-oh-stun",
+          "nameEn": "Stun Grenades",
+          "nameZh": "震撼手雷",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "whenEn": "Start of any phase (excl. Command)",
+          "whenZh": "任一階段開始（指揮除外）",
+          "targetEn": "1 Arbites/Agents/Hereticus Grenades unit",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "8\" 內敵軍（非怪獸/載具）強制戰震且本階段命中 -1！"
+        },
+        {
+          "id": "ia-st-oh-disp",
+          "nameEn": "Dispense Justice",
+          "nameZh": "伸張正義",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Your Shooting or Fight phase",
+          "whenZh": "我方射擊或近戰階段",
+          "targetEn": "1 Arbites/Agents/Hereticus unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段該單位武器獲得 [致命命中]！"
+        },
+        {
+          "id": "ia-st-oh-inviol",
+          "nameEn": "Inviolate Jurisdiction",
+          "nameZh": "不可侵犯司法權",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 unit on objective",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "據點內我方步兵本階段獲得 5+ 無懼傷痛！"
+        },
+        {
+          "id": "ia-st-oh-exec",
+          "nameEn": "Execution Order",
+          "nameZh": "處決令",
+          "cpCost": 2,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Your Command phase",
+          "whenZh": "我方指揮階段",
+          "targetEn": "1 INFANTRY unit",
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩事蹟",
+          "effectZh": "指定 1 名敵方角色，至下回合前本隊打它所有武器獲 [精準]！"
+        },
+        {
+          "id": "ia-st-oh-line",
+          "nameEn": "Line of Fire",
+          "nameZh": "射擊火線",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 Arbites/Agents/Hereticus unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "允許對 12\" 內正與我方接戰的敵軍直接開火射擊（禁爆炸武器）！"
+        },
+        {
+          "id": "ia-st-oh-exact",
+          "nameEn": "Exact Punishment",
+          "nameZh": "嚴厲懲罰",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Opponent's Shooting after unit destroyed",
+          "whenZh": "對手射擊殲滅我方單位後",
+          "targetEn": "1 unit within 6\" of destroyed unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "立即對該開火敵軍反手回射一輪！"
+        }
+      ]
+    },
+    {
+      "id": "ia-ordo-malleus",
+      "nameEn": "Ordo Malleus, Daemon Hunters",
+      "nameZh": "惡魔審判庭・獵魔部隊",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleNameEn": "Destroy the Daemonic",
+      "ruleNameZh": "摧毀惡魔（全軍重擲命中 1，打 [DAEMON] 再重擲致傷 1！）",
+      "ruleSummaryZh": "審判官、審判庭特務與惡魔審判庭（含灰騎士終結者）全攻擊重擲命中 1；目標為 [惡魔 DAEMON] 時再同步重擲致傷 1！",
+      "enhancements": [
+        {
+          "id": "ia-enh-om-slayer",
+          "nameEn": "Daemon Slayer",
+          "nameZh": "屠魔者",
+          "points": 10,
+          "restrictionEn": "INQUISITOR only.",
+          "restrictionZh": "僅限審判官",
+          "summaryZh": "裝備者近戰 +1A 且獲 [反惡魔 3+]！"
+        },
+        {
+          "id": "ia-enh-om-res",
+          "nameEn": "Formidable Resolve",
+          "nameZh": "堅定意志",
+          "points": 5,
+          "restrictionEn": "INQUISITOR only.",
+          "restrictionZh": "僅限審判官",
+          "summaryZh": "Ld 改善 1、W +1；每場一次解除 12\" 內友軍戰鬥震懾。"
+        },
+        {
+          "id": "ia-enh-om-gift",
+          "nameEn": "Gift of the Prescient",
+          "nameZh": "先見之禮",
+          "points": 20,
+          "restrictionEn": "INQUISITOR only.",
+          "restrictionZh": "僅限審判官",
+          "summaryZh": "每場一次免費 0 CP 對灰騎士終結者用快速進場，且可距敵 >6\" 貼臉落地！"
+        },
+        {
+          "id": "ia-enh-om-grim",
+          "nameEn": "Grimoire of True Names (Aura)",
+          "nameZh": "真名魔典",
+          "points": 10,
+          "restrictionEn": "INQUISITOR only.",
+          "restrictionZh": "僅限審判官",
+          "summaryZh": "9\" 內敵軍 Ld -1；9\" 內敵方惡魔攻擊命中 -1 且致傷 -1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ia-st-om-ward",
+          "nameEn": "Ritual of Warding",
+          "nameZh": "結界儀式",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Start of any Command phase",
+          "whenZh": "任一方指揮階段開始",
+          "targetEn": "1 Malleus/Inquisitor unit on objective",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "黏點控場且禁止敵方惡魔於該據點 6\" 內增援落地！"
+        },
+        {
+          "id": "ia-st-om-exor",
+          "nameEn": "Rites of Exorcism",
+          "nameZh": "驅魔儀式",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Your Shooting or Fight phase",
+          "whenZh": "我方射擊或近戰階段",
+          "targetEn": "1 Malleus/Inquisitor unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "逼 12\" 內敵方惡魔測戰震，失敗時本階段全軍打它獲 [毀滅創傷]！"
+        },
+        {
+          "id": "ia-st-om-steel",
+          "nameEn": "Steel Heart",
+          "nameZh": "鋼鐵之心",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Your Movement after Falling Back",
+          "whenZh": "我方移動階段終結者撤退後",
+          "targetEn": "1 GREY KNIGHTS TERMINATOR SQUAD",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "灰騎士終結者撤退後本回合仍可射擊與衝鋒！"
+        },
+        {
+          "id": "ia-st-om-true",
+          "nameEn": "Truesilver Armour",
+          "nameZh": "真銀護甲",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 GREY KNIGHTS TERMINATOR SQUAD",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "本波攻擊對灰騎士終結者之 AP 惡化 1（類蔑視裝甲）！"
+        },
+        {
+          "id": "ia-st-om-hex",
+          "nameEn": "Hexagrammic Wards",
+          "nameZh": "六芒星護符",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 ORDO MALLEUS unit",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "攻擊我方的敵方所有 [靈能] 武器強制附上 [危險]！"
+        },
+        {
+          "id": "ia-st-om-psy",
+          "nameEn": "Psybolt Ammunition",
+          "nameZh": "靈能爆矢彈",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 GREY KNIGHTS TERMINATOR SQUAD",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "灰騎士終結者本階段遠程武器獲 [致命命中] 與 [靈能]！"
+        }
+      ]
+    },
+    {
+      "id": "ia-ordo-xenos",
+      "nameEn": "Ordo Xenos, Alien Hunters",
+      "nameZh": "異星審判庭・獵異部隊",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleNameEn": "Deathwatch Mission Tactics",
+      "ruleNameZh": "死亡守望任務戰術（每場各一次：狂怒連擊 1／重錘致命／淨化精準！）",
+      "ruleSummaryZh": "我方指揮階段可啟動 1 項任務戰術套用至全軍 [DEATHWATCH] 單位（每項每場限 1 次）：①狂怒戰術 [連擊 1]、②重錘戰術 [致命命中]、③淨化戰術（暴擊致傷獲 [精準]）！",
+      "enhancements": [
+        {
+          "id": "ia-enh-ox-amulet",
+          "nameEn": "Amulet of Auto-chastisement",
+          "nameZh": "自律懲戒護符",
+          "points": 25,
+          "restrictionEn": "WATCH MASTER only.",
+          "restrictionZh": "僅限守望大師",
+          "summaryZh": "對手射擊階段開始迫 12\" 內敵非泰坦載具測 Ld：過則命中 -1，敗則禁射！"
+        },
+        {
+          "id": "ia-enh-ox-beacon",
+          "nameEn": "Beacon Angelis",
+          "nameZh": "天使信標",
+          "points": 30,
+          "restrictionEn": "WATCH MASTER only.",
+          "restrictionZh": "僅限守望大師",
+          "summaryZh": "全隊獲【深度打擊】且免費 0 CP 發動快速進場！"
+        },
+        {
+          "id": "ia-enh-ox-shroud",
+          "nameEn": "Blackweave Shroud",
+          "nameZh": "黑織壽衣",
+          "points": 15,
+          "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
+          "restrictionZh": "僅限帝國特勤角色",
+          "summaryZh": "裝備者獲得【無懼傷痛 4+ (Feel No Pain 4+)】！"
+        },
+        {
+          "id": "ia-enh-ox-anath",
+          "nameEn": "Universal Anathema",
+          "nameZh": "萬物厭棄",
+          "points": 10,
+          "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
+          "restrictionZh": "僅限帝國特勤角色",
+          "summaryZh": "裝備者近戰武器獲 [反步兵 2+] 與 [反怪獸 4+]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ia-st-ox-aoc",
+          "nameEn": "Armour of Contempt",
+          "nameZh": "蔑視裝甲",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 DEATHWATCH unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "敵軍對該單位攻擊之 AP 惡化 1！"
+        },
+        {
+          "id": "ia-st-ox-adapt",
+          "nameEn": "Adaptive Tactics",
+          "nameZh": "適應性戰術",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Your Command phase",
+          "whenZh": "我方指揮階段",
+          "targetEn": "1 DEATHWATCH unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "為該單位單獨切換任一項死亡守望任務戰術（即便本場已用過）！"
+        },
+        {
+          "id": "ia-st-ox-hellfire",
+          "nameEn": "Hellfire Rounds",
+          "nameZh": "地獄火彈藥",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 DEATHWATCH INFANTRY",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "非毀滅創傷遠程武器獲 [反步兵 2+] 與 [反怪獸 5+]！"
+        },
+        {
+          "id": "ia-st-ox-dragon",
+          "nameEn": "Dragonfire Rounds",
+          "nameZh": "龍焰彈藥",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 DEATHWATCH INFANTRY",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "遠程武器獲得 [突擊] 與 [無視掩體]！"
+        },
+        {
+          "id": "ia-st-ox-kraken",
+          "nameEn": "Kraken Rounds",
+          "nameZh": "克拉肯穿甲彈",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 DEATHWATCH INFANTRY",
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "effectZh": "遠程武器 AP 改善 1 且射程延長 +6\"！"
+        },
+        {
+          "id": "ia-st-ox-reloc",
+          "nameEn": "Rapid Tactical Relocation",
+          "nameZh": "快速戰術轉移",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "End of opponent's Fight phase",
+          "whenZh": "對手近戰階段結束",
+          "targetEn": "1 INQUISITOR or DEATHWATCH INFANTRY",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "將未接戰單位移出場外，下個我方移動階段增援距敵 >8\" 空降！"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ia-callidus-assassin",
+      "nameEn": "Callidus Assassin",
+      "nameZh": "卡利杜斯刺客（千面變形刺客）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-cal-shred",
+          "nameEn": "Neural shredder",
+          "nameZh": "神經撕裂槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "BLAST 2",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-cal-sword",
+          "nameEn": "Phase sword and poison blades",
+          "nameZh": "相位劍與毒刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -4,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-cal-core",
+          "nameEn": "Deep Strike · Fights First · Infiltrators · Lone Operative",
+          "nameZh": "深打 · 先攻 · 滲透 · 獨行特工",
+          "type": "core",
+          "textEn": "Deep Strike, Fights First, Infiltrators, Lone Operative.",
+          "textZh": "具備深打、先攻、滲透與獨行特工四大頂尖關鍵字。"
+        },
+        {
+          "id": "ia-ab-cal-reign",
+          "nameEn": "Acrobatic Escape · Reign of Confusion · Shadow Assignment",
+          "nameZh": "上下飛機 ＋ 12\" 敵軍計謀加稅 +1 CP ＋ 暗影調派（開局替換刺客）",
+          "type": "datasheet",
+          "textEn": "End of opponent turn (>3\" from enemies): return to Strategic Reserves. Enemy stratagems within 12\" cost +1 CP. Cannot be Warlord; may swap via Shadow Assignment.",
+          "textZh": "敵回合結束自動飛回預備隊做任務！12\" 內敵軍計謀強制 +1 CP；不可任戰帥，部署階段可用【暗影調派】換成其他刺客。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "OFFICIO ASSASSINORUM",
+        "CALLIDUS ASSASSIN",
+        "LONE OPERATIVE",
+        "INFILTRATORS",
+        "FIGHTS FIRST"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-vindicare-assassin",
+      "nameEn": "Vindicare Assassin",
+      "nameZh": "文迪卡爾刺客（超距狙擊刺客）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-vin-rifle",
+          "nameEn": "Exitus rifle",
+          "nameZh": "絕命狙擊步槍",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HEAVY",
+            "IGNORES COVER",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-vin-pistol",
+          "nameEn": "Exitus pistol",
+          "nameZh": "絕命手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "IGNORES COVER",
+            "PISTOL",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-vin-knife",
+          "nameEn": "Vindicare combat knife",
+          "nameZh": "狙擊作戰匕首",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-vin-core",
+          "nameEn": "Infiltrators · Lone Operative · Stealth",
+          "nameZh": "滲透 · 獨行特工 · 隱匿",
+          "type": "core",
+          "textEn": "Infiltrators, Lone Operative, Stealth.",
+          "textZh": "滲透部署、獨行特工且自帶隱匿。"
+        },
+        {
+          "id": "ia-ab-vin-sb",
+          "nameEn": "Dead-shot · Shieldbreaker (1/battle) · Shadow Assignment",
+          "nameZh": "無視獨行特工 ＋ 破盾彈（每場一次致傷 +1 且直出暴擊毀滅傷！）",
+          "type": "datasheet",
+          "textEn": "Ignores Lone Operative and +15\" detection range. 1/battle Shieldbreaker round: +1 to Wound and any successful Wound is a Critical Wound! Cannot be Warlord.",
+          "textZh": "射擊直接無視敵軍【獨行特工】！每場一次發射【破盾彈】直接必出毀滅創傷無視無敵豁免（點殺敵方核心角色）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "SMOKE",
+        "OFFICIO ASSASSINORUM",
+        "VINDICARE ASSASSIN",
+        "LONE OPERATIVE",
+        "INFILTRATORS",
+        "STEALTH"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-eversor-assassin",
+      "nameEn": "Eversor Assassin",
+      "nameZh": "艾弗索刺客（狂戰突擊刺客）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-ev-pistol",
+          "nameEn": "Executioner pistol",
+          "nameZh": "處決者手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "PISTOL",
+            "PRECISION",
+            "SUSTAINED HITS 3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-ev-sword",
+          "nameEn": "Power sword and neuro gauntlet",
+          "nameZh": "動力劍與神經護手",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "PRECISION",
+            "SUSTAINED HITS 3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-ev-core",
+          "nameEn": "Lone Operative · Scouts 9\" · Deadly Demise D3",
+          "nameZh": "獨行特工 · 斥候 9\" · 殉爆 D3",
+          "type": "core",
+          "textEn": "Lone Operative, Scouts 9\", Deadly Demise D3.",
+          "textZh": "斥候 9\"、獨行特工且陣亡殉爆 D3。"
+        },
+        {
+          "id": "ia-ab-ev-overkill",
+          "nameEn": "Frenzon · Overkill (1/battle) · Shadow Assignment",
+          "nameZh": "突進仍可射擊衝鋒 ＋ 超載屠殺（每場一次 M+6\" 且近戰 +3A！）",
+          "type": "datasheet",
+          "textEn": "Advance & Shoot/Charge. 1/battle Overkill: +6\" Move (15\"!) and +3 Melee Attacks (9A Sustained 3!). Cannot be Warlord.",
+          "textZh": "自帶突進射擊衝鋒！每場一次啟動【超載屠殺】暴衝 15\" 砍出 9 擊連擊 3 精準屠殺敵軍角色！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "OFFICIO ASSASSINORUM",
+        "EVERSOR ASSASSIN",
+        "LONE OPERATIVE",
+        "SCOUTS 9\""
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-culexus-assassin",
+      "nameEn": "Culexus Assassin",
+      "nameZh": "庫萊克蘇斯刺客（反靈能空洞刺客）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-cu-spec",
+          "nameEn": "Animus speculum",
+          "nameZh": "靈魂反射器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-PSYKER 2+",
+            "ASSAULT",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-cu-touch",
+          "nameEn": "Life-draining touch",
+          "nameZh": "奪命之觸",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-PSYKER 2+",
+            "DEVASTATING WOUNDS",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-cu-core",
+          "nameEn": "Deep Strike · Lone Operative · Stealth",
+          "nameZh": "深打 · 獨行特工 · 隱匿",
+          "type": "core",
+          "textEn": "Deep Strike, Lone Operative, Stealth.",
+          "textZh": "深打、獨行特工且隱匿。"
+        },
+        {
+          "id": "ia-ab-cu-eth",
+          "nameEn": "Etheric Emergence (6\" Deep Strike) · Abomination · Soulless Horror",
+          "nameZh": "以太顯現（距敵 >6\" 深打！）· 靈能 2+ FNP · 9\" 逼敵戰震",
+          "type": "datasheet",
+          "textEn": "May Deep Strike >6\" away (cannot charge). 2+ FNP vs Psychic. 1/battle 9\" enemy Battle-shock (-1, -2 vs Psyker). Cannot be Warlord.",
+          "textZh": "85 分可距敵 >6\" 精準深打偷點！對靈能享 2+ 無懼傷痛，每場一次令 9\" 內敵軍強制測戰震！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "OFFICIO ASSASSINORUM",
+        "CULEXUS ASSASSIN",
+        "LONE OPERATIVE",
+        "STEALTH"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-inquisitor-coteaz",
+      "nameEn": "Inquisitor Coteaz",
+      "nameZh": "審判官科特茲（惡魔審判庭大君）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "2+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-cot-bp",
+          "nameEn": "Bolt pistol",
+          "nameZh": "爆矢手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-cot-psi",
+          "nameEn": "Psychic Blast",
+          "nameZh": "靈能震爆",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-DAEMON 4+",
+            "ANTI-INFANTRY 5+",
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-cot-ham",
+          "nameEn": "Nemesis daemon hammer",
+          "nameZh": "復仇者驅魔戰錘",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-cot",
+          "nameEn": "Glovodan Psyber-eagle · Malefic Wardings · Spy Network",
+          "nameZh": "情報網（對手技能賺 CP 時 2+ 我方同步 +1 CP！）· 18\" 剝掩體 · 領軍 6++（打惡魔/靈能 4++）",
+          "type": "datasheet",
+          "textEn": "Command phase: strip Cover from 1 enemy within 18\". Unit gets 6++ (4++ vs Psychic/Daemon). Whenever opponent gains CP from an ability, 2+ gain +1 CP.",
+          "textZh": "2+/4++ 強硬領袖！每回合 18\" 剝掩體，且對手用技能賺 CP 時擲 2+ 我方同步白嫖 +1 CP！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "IMPERIUM",
+        "INQUISITOR",
+        "ORDO MALLEUS",
+        "COTEAZ"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-inquisitorial-agents",
+        "ia-imperial-navy-breachers",
+        "ia-vigilant-squad",
+        "ia-exaction-squad",
+        "ia-subductor-squad",
+        "ia-grey-knights-terminator-squad"
+      ]
+    },
+    {
+      "id": "ia-inquisitor-draxus",
+      "nameEn": "Inquisitor Draxus",
+      "nameZh": "審判官德拉克斯（異星審判庭大君）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-drx-dirge",
+          "nameEn": "Dirgesinger",
+          "nameZh": "輓歌星鏢槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "ASSAULT",
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-drx-psi",
+          "nameEn": "Psychic Tempest",
+          "nameZh": "靈能風暴",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC",
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-drx-fist",
+          "nameEn": "Power fist",
+          "nameZh": "動力拳套",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-drx",
+          "nameEn": "Xenos Hunter · Psychic Veil (18\" Lone Op)",
+          "nameZh": "異星獵手（打異星命中 +1）· 靈能面紗（指揮階段 2+ 全隊 18\" 外不可射！）",
+          "type": "datasheet",
+          "textEn": "Unit gets +1 to Hit vs non-IMPERIUM/CHAOS. Command phase: on 2+, unit cannot be targeted by ranged attacks from >18\" away.",
+          "textZh": "75 分最強射擊輔助審判官！指揮階段擲 2+ 令全隊獲 18\" 孤狼保護，且自身手握連擊 2 靈能風暴與反步兵 4+ 毀滅傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "PSYKER",
+        "IMPERIUM",
+        "INQUISITOR",
+        "ORDO XENOS",
+        "DRAXUS"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-inquisitorial-agents",
+        "ia-imperial-navy-breachers",
+        "ia-vigilant-squad",
+        "ia-exaction-squad",
+        "ia-subductor-squad",
+        "ia-aquila-kill-team",
+        "ia-deathwatch-kill-team"
+      ]
+    },
+    {
+      "id": "ia-inquisitor-greyfax",
+      "nameEn": "Inquisitor Greyfax",
+      "nameZh": "審判官格雷法克斯（異端審判庭大君）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-gfx-cast",
+          "nameEn": "Castigation",
+          "nameZh": "懲戒靈能",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "ANTI-CHARACTER 4+",
+            "DEVASTATING WOUNDS",
+            "PRECISION",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-gfx-stake",
+          "nameEn": "Condemnor stake",
+          "nameZh": "定罪木樁弩",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-PSYKER 2+",
+            "DEVASTATING WOUNDS",
+            "PRECISION",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-gfx-sword",
+          "nameEn": "Master-crafted power sword",
+          "nameZh": "精工動力劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-gfx",
+          "nameEn": "Psyoculum · No Mercy",
+          "nameZh": "靈能透鏡（領軍全隊遠程獲 [反靈能 4+]）· 絕不留情（打半血以下敵軍命中 +1）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, ranged weapons gain [ANTI-PSYKER 4+] and +1 to Hit vs Below Half-strength targets.",
+          "textZh": "65 分超值反靈能領袖，賦予整隊戰鬥修女或破艦兵 [反靈能 4+] 並對殘血敵軍命中 +1。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "PSYKER",
+        "IMPERIUM",
+        "INQUISITOR",
+        "ORDO HERETICUS",
+        "GREYFAX"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-sisters-of-battle-squad",
+        "ia-sanctifiers",
+        "ia-inquisitorial-agents",
+        "ia-imperial-navy-breachers",
+        "ia-vigilant-squad",
+        "ia-exaction-squad",
+        "ia-subductor-squad"
+      ]
+    },
+    {
+      "id": "ia-inquisitor-kroyle",
+      "nameEn": "Inquisitor Kroyle",
+      "nameZh": "審判官克羅伊爾（11E 騎乘新角）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "60mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-kry-tox",
+          "nameEn": "Jindarii tox-cycler",
+          "nameZh": "金達里劇毒旋射槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-MONSTER 2+",
+            "HEAVY",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-kry-stub",
+          "nameEn": "Stubcarbine",
+          "nameZh": "重型卡賓槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-kry-blade",
+          "nameEn": "Butcher blade",
+          "nameZh": "屠宰戰刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-kry-claws",
+          "nameEn": "Garralisk's claws and teeth",
+          "nameZh": "坐騎利爪與尖牙",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-kry-core",
+          "nameEn": "Lone Operative · Scouts 6\"",
+          "nameZh": "獨行特工 · 斥候 6\"",
+          "type": "core",
+          "textEn": "Lone Operative, Scouts 6\".",
+          "textZh": "M12\" 騎乘獨行特工兼斥候 6\"。"
+        },
+        {
+          "id": "ia-ab-kry-sig",
+          "nameEn": "On My Signal, Fire! · Tox-cycler",
+          "nameZh": "聽令集火（命中標記令全軍打該敵軍全重擲命中！）· 劇毒成長（命中永久 +2S/+2D 至 D6）",
+          "type": "datasheet",
+          "textEn": "After shooting, mark 1 hit enemy: AGENTS OF THE IMPERIUM & IMPERIUM INFANTRY BATTLELINE re-roll Hits against it! Each hit permanently adds +2S/+2D (max D6) to tox-cycler.",
+          "textZh": "11E 帝國特勤王牌新角！射中敵軍即賦予全軍【全重擲命中】，劇毒槍越打越痛直衝 D6 傷害！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "EPIC HERO",
+        "GRENADES",
+        "IMPERIUM",
+        "INQUISITOR",
+        "ORDO XENOS",
+        "KROYLE",
+        "LONE OPERATIVE",
+        "SCOUTS 6\""
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-watch-captain-artemis",
+      "nameEn": "Watch Captain Artemis",
+      "nameZh": "守望連長阿爾忒彌斯",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-art-hf",
+          "nameEn": "Hellfire Extremis",
+          "nameZh": "地獄火極限噴火",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-art-pw",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-art",
+          "nameEn": "Tactical Instinct · Unstoppable Champion",
+          "nameZh": "戰術直覺（率領殺戮小隊全武器獲 [連擊 1]）· 不屈冠軍（陣亡 2+ 以 3 血原地重生！）",
+          "type": "datasheet",
+          "textEn": "Feel No Pain 6+. Unit attacks have [SUSTAINED HITS 1]. First time destroyed: on 2+ stand back up with 3 wounds.",
+          "textZh": "率領天鷹／死亡守望殺戮小隊全獲 [連擊 1]，首次陣亡擲 2+ 直接 3 血起立再戰！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "ORDO XENOS",
+        "DEATHWATCH",
+        "CAPTAIN",
+        "ARTEMIS",
+        "FEEL NO PAIN 6+"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-aquila-kill-team",
+        "ia-deathwatch-kill-team"
+      ]
+    },
+    {
+      "id": "ia-inquisitor",
+      "nameEn": "Inquisitor",
+      "nameZh": "審判官（通用領袖）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-inq-combi",
+          "nameEn": "Combi-weapon",
+          "nameZh": "複合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-inq-psi",
+          "nameEn": "Psychic Shock Wave",
+          "nameZh": "靈能衝擊波",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-inq-fw",
+          "nameEn": "Force weapon",
+          "nameZh": "靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-inq",
+          "nameEn": "Authority of the Inquisition · Power of the Rosette",
+          "nameZh": "審判權威（隨所帶部隊登車）· 玫瑰徽章之力（對本隊用計謀 3+ 退回 +1 CP！）",
+          "type": "datasheet",
+          "textEn": "May embark in Bodyguard's Transport. Whenever you target this unit with a Stratagem, on 3+ gain +1 CP!",
+          "textZh": "55 分 CP 永動機！對其率領小隊施放計謀時擲 3+ 即退回 1 CP，幾乎可帶領所有帝國特勤步兵！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "PSYKER",
+        "IMPERIUM",
+        "INQUISITOR"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-inquisitorial-agents",
+        "ia-imperial-navy-breachers",
+        "ia-vigilant-squad",
+        "ia-exaction-squad",
+        "ia-subductor-squad",
+        "ia-aquila-kill-team",
+        "ia-deathwatch-kill-team",
+        "ia-sisters-of-battle-squad",
+        "ia-sanctifiers",
+        "ia-grey-knights-terminator-squad"
+      ]
+    },
+    {
+      "id": "ia-ministorum-priest",
+      "nameEn": "Ministorum Priest",
+      "nameZh": "國教牧師（輔助領袖）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 40
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "6+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-mp-vind",
+          "nameEn": "Zealot's vindictor (ranged)",
+          "nameZh": "狂信者懲戒噴火",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-mp-melee",
+          "nameEn": "Zealot's vindictor (melee)",
+          "nameZh": "狂信者懲戒鋸刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-mp",
+          "nameEn": "Support Leader · Holy Hatred · Zealot",
+          "nameZh": "輔助領袖（可與審判官雙重附掛！）· 神聖憎恨（全隊近戰 [連擊 1]）· 每場一次近戰 +3A/+3S",
+          "type": "datasheet",
+          "textEn": "11E Support Leader: can co-attach alongside a Leader! Grants unit [SUSTAINED HITS 1] in melee; 1/battle +3A/+3S.",
+          "textZh": "11E 升格為【輔助領袖 (Support)】！僅 40 分即可與審判官同時附掛，賦予全隊近戰 [連擊 1]。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "SUPPORT",
+        "IMPERIUM",
+        "ORDO HERETICUS",
+        "MINISTORUM PRIEST"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-exaction-squad",
+        "ia-imperial-navy-breachers",
+        "ia-inquisitorial-agents",
+        "ia-sanctifiers",
+        "ia-sisters-of-battle-squad",
+        "ia-subductor-squad",
+        "ia-vigilant-squad"
+      ],
+      "isSupportLeader": true
+    },
+    {
+      "id": "ia-navigator",
+      "nameEn": "Navigator",
+      "nameZh": "星炬導航員（12\" 禁深打神角）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-nav-las",
+          "nameEn": "Laspistol",
+          "nameZh": "雷射手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-nav-cane",
+          "nameEn": "Force-orb cane",
+          "nameZh": "靈能星珠杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-nav",
+          "nameEn": "Gaze into the Empyrean (12\" No Deep Strike) · Third Eye",
+          "nameZh": "凝視亞空間（12\" 內嚴禁敵軍增援／深打！）· 第三隻眼（12\" 逼敵戰震失敗炸 3 致命傷）",
+          "type": "datasheet",
+          "textEn": "Enemy Reinforcements cannot set up within 12\". Start of Shooting: 12\" enemy takes Battle-shock (-2 vs Infantry); if failed, suffers 3 MW!",
+          "textZh": "60 分後場神盾！12\" 內完全封鎖敵軍深打增援，射擊階段還能睜開第三眼對步兵 -2 逼震懾炸 3 致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "IMPERIUM",
+        "VOIDFARERS",
+        "NAVIGATOR"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-imperial-navy-breachers",
+        "ia-voidsmen-at-arms"
+      ]
+    },
+    {
+      "id": "ia-rogue-trader-entourage",
+      "nameEn": "Rogue Trader Entourage",
+      "nameZh": "行商浪人隨從團（4 模指揮組）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 4,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "25mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-rt-house",
+          "nameEn": "Household pistol",
+          "nameZh": "家族精工手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PISTOL"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-rt-volt",
+          "nameEn": "Voltaic pistol",
+          "nameZh": "電弧手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL",
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-rt-dart",
+          "nameEn": "Dartmask",
+          "nameZh": "毒鏢面具",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 2,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "PISTOL",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-rt-cane",
+          "nameEn": "Monomolecular cane-rapier",
+          "nameZh": "單分子細劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-rt-dc",
+          "nameEn": "Death Cult power blade",
+          "nameZh": "死教動力刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-rt",
+          "nameEn": "Backroom Deals (Infiltrators) · Warrant of Trade · Healing Serum",
+          "nameZh": "幕後交易（所帶小隊獲【滲透部署】！）· 貿易特許（部署後重部署 D3 戰線）· 每輪復活 D3 模",
+          "type": "datasheet",
+          "textEn": "Grants led unit Infiltrators! Redeploy up to D3 IMPERIUM BATTLELINE units after deployment. Command phase: return D3 destroyed models.",
+          "textZh": "帝國艦隊核心！賦予整隊破艦兵【滲透部署】、每回合復活 D3 模，開戰前還可重部署 D3 支戰線單位！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "VOIDFARERS",
+        "ROGUE TRADER ENTOURAGE"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-imperial-navy-breachers",
+        "ia-voidsmen-at-arms"
+      ]
+    },
+    {
+      "id": "ia-watch-master",
+      "nameEn": "Watch Master",
+      "nameZh": "守望大師（死亡守望指揮官）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 4,
+        "sv": "2+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-wm-r",
+          "nameEn": "Vigil spear (Ranged)",
+          "nameZh": "守望長矛（射擊）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-wm-m",
+          "nameEn": "Vigil spear (Melee)",
+          "nameZh": "守望長矛（近戰）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "LANCE"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-wm",
+          "nameEn": "Strategic Knowledge · Rites of Battle",
+          "nameZh": "戰略智識（率領殺戮小隊突進／撤退皆可射擊與衝鋒！）· 戰鬥儀式（每戰輪 -1 CP 計謀）",
+          "type": "datasheet",
+          "textEn": "While leading a unit, eligible to shoot and charge after Advancing or Falling Back. Once per battle round: -1 CP on a Stratagem targeting this unit.",
+          "textZh": "率領死亡守望／天鷹殺戮小隊突進撤退皆可打衝，每戰輪再減免 1 CP 計謀！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "GRENADES",
+        "IMPERIUM",
+        "ORDO XENOS",
+        "DEATHWATCH",
+        "WATCH MASTER"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "leaderTargets": [
+        "ia-deathwatch-kill-team",
+        "ia-aquila-kill-team"
+      ]
+    },
+    {
+      "id": "ia-aquila-kill-team",
+      "nameEn": "Aquila Kill Team",
+      "nameZh": "天鷹殺戮小隊（11E 混合老兵）",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 110
+        },
+        {
+          "models": 10,
+          "basePoints": 210
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm/40mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-aq-stalk",
+          "nameEn": "Stalker Bolt Rifle",
+          "nameZh": "潛行者爆矢步槍",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "HEAVY",
+            "LETHAL HITS",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-aq-carb",
+          "nameEn": "Deathwatch Marksman Bolt Carbine",
+          "nameZh": "死亡守望神射卡賓槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "HEAVY",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-aq-ihb",
+          "nameEn": "Infernus Heavy Bolter (Bolt)",
+          "nameZh": "煉獄重爆矢槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "HEAVY",
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-aq-pp",
+          "nameEn": "Plasma Pistol (Standard)",
+          "nameZh": "電漿手槍（隊長）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-aq-hth",
+          "nameEn": "Heavy Thunder Hammer",
+          "nameZh": "重型雷霆戰錘",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-aq-xeno",
+          "nameEn": "Xenophase Blade",
+          "nameZh": "異星相位劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-aq-pw",
+          "nameEn": "Power Weapon",
+          "nameZh": "動力武器（隊長）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-aq-kf",
+          "nameEn": "Knives and Fists",
+          "nameZh": "戰術匕首與重拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-aq",
+          "nameEn": "Death to the Alien · Kill Team",
+          "nameZh": "異星死敵（重擲命中 1；打異星全重擲命中！）· 含重甲格拉維斯老兵（乘車佔 2 格）",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit 1s (full Hit re-rolls vs non-IMPERIUM/CHAOS). Gravis models take 2 Transport slots.",
+          "textZh": "11E 帝國特勤主力戰線殺戮小隊！集潛行精準槍、煉獄重爆矢、重雷錘與異星相位劍於一隊。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "IMPERIUM",
+        "ORDO XENOS",
+        "DEATHWATCH",
+        "KILL TEAM",
+        "RETINUE",
+        "TACTICUS",
+        "GRAVIS"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "modelCountRange": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "ia-deathwatch-kill-team",
+      "nameEn": "Deathwatch Kill Team",
+      "nameZh": "死亡守望殺戮小隊",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 115
+        },
+        {
+          "models": 10,
+          "basePoints": 220
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-dw-bolt",
+          "nameEn": "Deathwatch boltgun",
+          "nameZh": "死亡守望爆矢槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ia-w-dw-frag",
+          "nameEn": "Frag cannon",
+          "nameZh": "破片巨砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D3",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "HEAVY",
+            "RAPID FIRE D3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-dw-pw",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ia-w-dw-hth",
+          "nameEn": "Deathwatch thunder hammer",
+          "nameZh": "死亡守望雷霆戰錘",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-dwkt",
+          "nameEn": "Death to the Alien",
+          "nameZh": "異星死敵（重擲命中 1；打非帝國／混沌敵軍全重擲命中！）",
+          "type": "datasheet",
+          "textEn": "Re-roll Hit rolls of 1 (full Hit re-rolls vs non-IMPERIUM/CHAOS targets).",
+          "textZh": "經典死亡守望老兵戰線，可搭黑星突擊機與守望大師衝鋒全場！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "IMPERIUM",
+        "ORDO XENOS",
+        "DEATHWATCH",
+        "KILL TEAM",
+        "RETINUE"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "modelCountRange": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "ia-imperial-navy-breachers",
+      "nameEn": "Imperial Navy Breachers",
+      "nameZh": "帝國海軍破艦兵",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "25mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-nb-shot",
+          "nameEn": "Navis shotgun",
+          "nameZh": "海軍霰彈槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "ia-w-nb-hshot",
+          "nameEn": "Navis heavy shotgun",
+          "nameZh": "海軍重型霰彈槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-nb-melta",
+          "nameEn": "Meltagun / Navis las-volley",
+          "nameZh": "熱熔槍／雷射連射砲",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-nb-demo",
+          "nameEn": "Demolition charge",
+          "nameZh": "爆破炸藥（一次性）",
+          "type": "ranged",
+          "range": "6\"",
+          "attacks": "D6",
+          "skill": "5+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST",
+            "HAZARDOUS",
+            "ONE SHOT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-nb-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ia-w-nb-cf",
+          "nameEn": "Chainfist",
+          "nameZh": "鏈鋸拳套（反載具 3+）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "5+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-VEHICLE 3+"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-nb",
+          "nameEn": "Breaching Team · Gheistskull · CAT Unit",
+          "nameZh": "破艦突擊（重擲致傷 1；打據點敵軍全重擲致傷！）· 18\" 手雷 ＋ 一次性無視掩體",
+          "type": "datasheet",
+          "textEn": "Re-roll Wound 1s (full Wound re-rolls vs enemies on objectives). 1/battle 18\" Grenade stratagem & 1/battle Ignores Cover.",
+          "textZh": "帝國艦隊第一首選戰線！打據點上敵軍享【全重擲致傷】，搭配行商浪人滲透搶點超強！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "SMOKE",
+        "IMPERIUM",
+        "VOIDFARERS",
+        "RETINUE",
+        "IMPERIAL NAVY BREACHERS"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-vigilant-squad",
+      "nameEn": "Vigilant Squad",
+      "nameZh": "帝國法務部警戒小隊（11 模）",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 11,
+          "basePoints": 85
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "28.5mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-vig-shot",
+          "nameEn": "Arbites combat shotgun",
+          "nameZh": "法務部作戰霰彈槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "ia-w-vig-exec",
+          "nameEn": "Executioner shotgun",
+          "nameZh": "處決者精準霰彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-vig-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ia-w-vig-bite",
+          "nameEn": "Mechanical bite (Cyber-mastiff)",
+          "nameZh": "機械獵犬啃咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-vig",
+          "nameEn": "Merciless Verdict · Nuncio-aquila",
+          "nameZh": "無情判決（打半血以下敵軍致傷 +1）· 宣詔天鷹（逼據點敵軍戰震）",
+          "type": "datasheet",
+          "textEn": "+1 to Wound vs enemies Below Half-strength (or Battle-shocked). 1/battle force Battle-shock on objective within 6\".",
+          "textZh": "85 分 11 模 OC2 戰線，配機械犬與高火力突擊霰彈槍。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "GRENADES",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "RETINUE",
+        "VIGILANT SQUAD"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-exaction-squad",
+      "nameEn": "Exaction Squad",
+      "nameZh": "帝國法務部執行小隊（11 模）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 11,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "28.5mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-ex-shot",
+          "nameEn": "Arbites combat shotgun",
+          "nameZh": "法務部作戰霰彈槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "ia-w-ex-exec",
+          "nameEn": "Executioner shotgun",
+          "nameZh": "處決者霰彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-ex-gl",
+          "nameEn": "Arbites grenade launcher (krak)",
+          "nameZh": "法務部破甲榴彈",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-ex-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ia-w-ex-bite",
+          "nameEn": "Mechanical bite (Cyber-mastiff)",
+          "nameZh": "機械獵犬啃咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-ex",
+          "nameEn": "Imperial Law · Medi-kit · Soulguilt Scanner",
+          "nameZh": "帝國法典（鎖定 1 敵軍獲 [致命]+[精準]）· 醫療包每回合復活 D3 模 · 無視掩體",
+          "type": "datasheet",
+          "textEn": "Start of battle pick 1 enemy unit: attacks gain [LETHAL HITS] & [PRECISION]. Medi-kit returns D3 models; scanner grants [IGNORES COVER].",
+          "textZh": "功能滿載的 90 分法務精銳：鎖敵致命精準、無視掩體且每回合復活 D3 人！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "RETINUE",
+        "EXACTION SQUAD"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-subductor-squad",
+      "nameEn": "Subductor Squad",
+      "nameZh": "帝國法務部鎮壓盾衛小隊（11 模 · 4++）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 11,
+          "basePoints": 85
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "28.5mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-sub-pistol",
+          "nameEn": "Arbites shotpistol",
+          "nameZh": "法務部霰彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-sub-maul",
+          "nameEn": "Shock maul",
+          "nameZh": "電擊鎮暴棍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ia-w-sub-bite",
+          "nameEn": "Mechanical bite (Cyber-mastiff)",
+          "nameZh": "機械獵犬啃咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-sub",
+          "nameEn": "Dedication to Duty · Riot Shields (4++)",
+          "nameZh": "忠於職守（全員 3+/4++ 鎮暴盾 ＋ 近戰陣亡 4+ 臨死反打！）",
+          "type": "datasheet",
+          "textEn": "3+/4++ invulnerable save (excl. Cyber-mastiff). Models destroyed in melee fight on death on 4+!",
+          "textZh": "85 分 11 模 3+/4++ 超級肉盾！敵方重近戰砍不穿還會被 4+ 臨死反打拖住整場。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "ADEPTUS ARBITES",
+        "RETINUE",
+        "SUBDUCTOR SQUAD"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-inquisitorial-agents",
+      "nameEn": "Inquisitorial Agents",
+      "nameZh": "審判庭隨從特務（含重砲機僕）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 6,
+          "basePoints": 50
+        },
+        {
+          "models": 12,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "5+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "25mm/32mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-ia-firearm",
+          "nameEn": "Agent firearm",
+          "nameZh": "特務手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "ia-w-ia-mm",
+          "nameEn": "Multi-melta (Gun Servitor)",
+          "nameZh": "多管熱熔砲（機僕）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "HEAVY",
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-ia-ccw",
+          "nameEn": "Agent melee weapon",
+          "nameZh": "特務近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ia-w-ia-ev",
+          "nameEn": "Eviscerator",
+          "nameZh": "開膛巨鋸",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-ia",
+          "nameEn": "Loyal Henchmen (-1 to Wound) · Tome-skull",
+          "nameZh": "忠誠隨從（審判官帶隊時敵方致傷 -1！）· 典籍顱骨（解我方震懾或逼敵震懾）",
+          "type": "datasheet",
+          "textEn": "While led by an INQUISITOR, enemy attacks suffer -1 to Wound. Tome-skull clears friendly Battle-shock or forces enemy test.",
+          "textZh": "50 分超親民審判官護衛隊，帶審判官全隊硬扛 -1 致傷並附多管熱熔機僕火力。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "RETINUE",
+        "INQUISITORIAL AGENTS"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "modelCountRange": [
+        6,
+        12
+      ]
+    },
+    {
+      "id": "ia-voidsmen-at-arms",
+      "nameEn": "Voidsmen-at-Arms",
+      "nameZh": "星艦水兵隊（6 模）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 6,
+          "basePoints": 50
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "25mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-vm-las",
+          "nameEn": "Lasgun",
+          "nameZh": "雷射槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "ia-w-vm-rot",
+          "nameEn": "Voidsman rotor cannon",
+          "nameZh": "星艦轉管機砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "5+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "HEAVY",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-vm-shot",
+          "nameEn": "Artificer shotgun (Voidmaster)",
+          "nameZh": "精工霰彈槍（隊長）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-vm-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 5
+        },
+        {
+          "id": "ia-w-vm-bite",
+          "nameEn": "Vicious bite (Canid)",
+          "nameZh": "戰犬撕咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-vm",
+          "nameEn": "Masters of Close Confines · Navy Bodyguard",
+          "nameZh": "近戰空間大師（射擊最近目標獲 [致命命中]）· 50 分 OC2 後場護點神卡",
+          "type": "datasheet",
+          "textEn": "Ranged attacks vs closest eligible target gain [LETHAL HITS].",
+          "textZh": "僅 50 分 6 模 OC2，搭配星炬導航員站家裡防 12\" 深打堪稱黃金組合。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "VOIDFARERS",
+        "RETINUE",
+        "VOIDSMEN-AT-ARMS"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-sanctifiers",
+      "nameEn": "Sanctifiers",
+      "nameZh": "聖火淨化者（9 模國教狂信團）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 9,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "6+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "25mm/32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-sanc-hf",
+          "nameEn": "Ministorum hand flamer",
+          "nameZh": "國教手噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "ia-w-sanc-fl",
+          "nameEn": "Ministorum flamer",
+          "nameZh": "國教火焰噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 2
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-sanc-ccw",
+          "nameEn": "Sanctifier melee weapon",
+          "nameZh": "淨化者近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ia-w-sanc-dc",
+          "nameEn": "Death Cult blades",
+          "nameZh": "死教雙刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-sanc",
+          "nameEn": "Scouts 6\" · Ministorum Sermon · Cherub",
+          "nameZh": "斥候 6\" ＋ 9 模全隊噴火海 ＋ 可配國教牧師與審判官雙附掛",
+          "type": "datasheet",
+          "textEn": "Scouts 6\", 5++ invulnerable save. Devastating torrent overwatch threat.",
+          "textZh": "斥候 6\" 的國教狂信噴火團，可同時附掛審判官＋國教牧師，火力警戒直接燒融敵方輕步兵！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "ORDO HERETICUS",
+        "RETINUE",
+        "SANCTIFIERS",
+        "SCOUTS 6\""
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-sisters-of-battle-squad",
+      "nameEn": "Sisters of Battle Squad",
+      "nameZh": "戰鬥修女小隊（徵調單位 · 10 模）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "3+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "32mm",
+        "invuln": "6+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-sob-bolt",
+          "nameEn": "Boltgun",
+          "nameZh": "爆矢槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ia-w-sob-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-sob-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "HEAVY",
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-sob-ccw",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-sob",
+          "nameEn": "Defenders of the Faith (Sticky Objectives) · Incensor Cherub",
+          "nameZh": "信仰捍衛者（黏點控場！）· 香爐智天使（免費 0 CP 指揮重擲 1 次）",
+          "type": "datasheet",
+          "textEn": "Sticky Objectives at end of Command phase. 1/battle 0 CP Command Re-roll. Can be split into 2x5 via Sisters Immolator!",
+          "textZh": "100 分 10 模可藉【焚化者裝甲車】拆成 2 隊 5 人黏點小隊，搶分彈性極佳！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "GRENADES",
+        "IMPERIUM",
+        "ORDO HERETICUS",
+        "REQUISITIONED",
+        "SISTERS OF BATTLE SQUAD"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-grey-knights-terminator-squad",
+      "nameEn": "Grey Knights Terminator Squad",
+      "nameZh": "灰騎士終結者小隊（徵調單位 · 5 模）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 175
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 6,
+        "sv": "2+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "40mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-gkt-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆矢槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "ia-w-gkt-pc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能重砲（選配 +5 分）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-gkt-nfw",
+          "nameEn": "Nemesis force weapon",
+          "nameZh": "復仇者靈能武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-gkt-ds",
+          "nameEn": "Deep Strike · Rites of Teleportation",
+          "nameZh": "深度打擊（帶隊審判官同步獲深打！）",
+          "type": "core",
+          "textEn": "Deep Strike. Attached INQUISITOR models gain Deep Strike.",
+          "textZh": "深打落地並帶著附掛的科特茲／審判官一起傳送空降！"
+        },
+        {
+          "id": "ia-ab-gkt-hh",
+          "nameEn": "Hammerhand · Narthecium · Ancient's Banner",
+          "nameZh": "鐵錘之手（衝鋒近戰獲 [致命命中]）· 醫藥包每輪復活 1 模 · 旗幟 OC+1",
+          "type": "datasheet",
+          "textEn": "On the Charge, melee weapons gain [LETHAL HITS]. Narthecium returns 1 destroyed model each Command phase; Banner adds +1 OC (OC3!).",
+          "textZh": "帝國特勤最硬精銳拳頭！T6 2+/4++ 3血、每回合復活 1 名終結者且舉旗高達 OC3！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "TERMINATOR",
+        "GRENADES",
+        "PSYKER",
+        "IMPERIUM",
+        "ORDO MALLEUS",
+        "REQUISITIONED",
+        "GREY KNIGHTS TERMINATOR SQUAD"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ]
+    },
+    {
+      "id": "ia-imperial-rhino",
+      "nameEn": "Imperial Rhino",
+      "nameZh": "帝國犀牛裝甲運兵車",
+      "role": "Dedicated Transport",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "Hull"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-rh-sb",
+          "nameEn": "Storm Bolter",
+          "nameZh": "風暴爆矢槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-rh-hk",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈（一次性）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-rh-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-rh",
+          "nameEn": "Firing Deck 2 · Self Repair",
+          "nameZh": "射擊甲板 2 · 自我修復（指揮階段回 1 血）· 搭載 12 名帝國特勤步兵（禁終結者／刺客）",
+          "type": "datasheet",
+          "textEn": "Capacity: 12 AGENTS OF THE IMPERIUM INFANTRY (no TERMINATOR or OFFICIO ASSASSINORUM).",
+          "textZh": "65 分超便宜高速裝甲車，保護破艦兵、法務部或死亡守望殺戮小隊推進！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "SMOKE",
+        "IMPERIUM",
+        "IMPERIAL RHINO"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "AGENTS OF THE IMPERIUM",
+            "INFANTRY"
+          ]
+        ],
+        "excludedKeywords": [
+          "TERMINATOR",
+          "OFFICIO ASSASSINORUM"
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "GRAVIS",
+            "slotsPerModel": 2,
+            "labelZh": "格拉維斯老兵佔 2 格"
+          }
+        ],
+        "summaryZh": "容量 12 名帝國特勤步兵（禁載終結者與刺客廳刺客；天鷹小隊重甲老兵佔 2 格）"
+      }
+    },
+    {
+      "id": "ia-inquisitorial-chimera",
+      "nameEn": "Inquisitorial Chimera",
+      "nameZh": "審判庭奇美拉步兵戰車",
+      "role": "Dedicated Transport",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 11,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "Hull"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-ch-hb",
+          "nameEn": "Heavy bolter (x2)",
+          "nameZh": "重爆矢槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ia-w-ch-las",
+          "nameEn": "Lasgun array",
+          "nameZh": "雷射槍陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-ch-hk",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈（一次性）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-ch-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-ch",
+          "nameEn": "Firing Deck 2 · Rapid Deployment",
+          "nameZh": "射擊甲板 2 · 快速部署（突進後仍可下車！）· 搭載 13 名審判官與審判庭特務",
+          "type": "datasheet",
+          "textEn": "Units can disembark after Advancing (cannot charge). Capacity: 13 INQUISITOR INFANTRY & INQUISITORIAL AGENTS (no TERMINATOR).",
+          "textZh": "60 分 11 血重火步戰車！突進後仍可讓審判庭特務下車搶點。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "SMOKE",
+        "IMPERIUM",
+        "INQUISITORIAL CHIMERA"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "transportRules": {
+        "capacity": 13,
+        "allowedKeywords": [
+          [
+            "INQUISITOR",
+            "INFANTRY"
+          ],
+          [
+            "INQUISITORIAL AGENTS"
+          ]
+        ],
+        "excludedKeywords": [
+          "TERMINATOR"
+        ],
+        "summaryZh": "容量 13 名審判官步兵與審判庭隨從特務（禁載終結者）"
+      }
+    },
+    {
+      "id": "ia-sisters-of-battle-immolator",
+      "nameEn": "Sisters of Battle Immolator",
+      "nameZh": "戰鬥修女焚化者裝甲車",
+      "role": "Dedicated Transport",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 90,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 11,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "Hull",
+        "invuln": "6+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-imm-fl",
+          "nameEn": "Immolation flamers",
+          "nameZh": "雙聯焚化火焰砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-imm-hb",
+          "nameEn": "Heavy bolter",
+          "nameZh": "重爆矢槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-imm-hk",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈（一次性）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-imm-tracks",
+          "nameEn": "Armoured tracks",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-imm",
+          "nameEn": "Purge and Cleanse (Strip Cover) · Combat Squad Split",
+          "nameZh": "淨化清除（射擊命中剝除敵軍掩體！）· 可將 10 名戰鬥修女拆為 2 隊 5 人！",
+          "type": "datasheet",
+          "textEn": "Strips Cover from 1 enemy hit. Capacity: 6 ORDO HERETICUS INFANTRY; splits 1 Sisters of Battle Squad into two 5-model units at battle start!",
+          "textZh": "90 分必帶戰術車！不僅命中直接剝除敵軍掩體，還能把 10 模修女拆成兩隊 5 人黏點小隊。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "VEHICLE",
+        "TRANSPORT",
+        "DEDICATED TRANSPORT",
+        "FRAME",
+        "SMOKE",
+        "IMPERIUM",
+        "ORDO HERETICUS",
+        "SISTERS OF BATTLE IMMOLATOR"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "transportRules": {
+        "capacity": 6,
+        "allowedKeywords": [
+          [
+            "ORDO HERETICUS",
+            "INFANTRY"
+          ]
+        ],
+        "summaryZh": "容量 6 名異端審判庭步兵（開局可將 10 人修女拆分為 5+5，其中 5 人上車）"
+      }
+    },
+    {
+      "id": "ia-corvus-blackstar",
+      "nameEn": "Corvus Blackstar",
+      "nameZh": "黑星突擊砲艇（死亡守望專屬）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 180
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 14,
+        "ld": "6+",
+        "oc": 0,
+        "baseSize": "120x92mm"
+      },
+      "rangedWeapons": [
+        {
+          "id": "ia-w-cb-tac",
+          "nameEn": "Twin Assault Cannon",
+          "nameZh": "雙聯突擊機砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-cb-rl",
+          "nameEn": "Blackstar Rocket Launcher",
+          "nameZh": "黑星火箭發射器",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ia-w-cb-hb",
+          "nameEn": "Hurricane Bolter",
+          "nameZh": "颶風爆矢砲（選配）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ia-w-cb-hull",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲機體",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ia-ab-cb",
+          "nameEn": "Hover · Stealth · Auspex Array · Blackstar Cluster Launcher",
+          "nameZh": "懸停 M14\" · 隱匿 · 全遠程無視掩體 · 飛越敵軍 6D6 4+ 炸致命傷 · 搭載 12 名死亡守望步兵",
+          "type": "datasheet",
+          "textEn": "Hover, Stealth, Ignores Cover. Moving over an enemy rolls 6D6 (4+ = 1 MW). Capacity: 12 DEATHWATCH INFANTRY.",
+          "textZh": "11E 懸停 M14\" 隱匿重砲艇！搭載死亡守望／天鷹殺戮小隊高速空降突擊！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "VEHICLE",
+        "FLY",
+        "TRANSPORT",
+        "SMOKE",
+        "IMPERIUM",
+        "ORDO XENOS",
+        "RETINUE",
+        "CORVUS BLACKSTAR",
+        "STEALTH"
+      ],
+      "factionKeywords": [
+        "AGENTS OF THE IMPERIUM"
+      ],
+      "transportRules": {
+        "capacity": 12,
+        "allowedKeywords": [
+          [
+            "DEATHWATCH",
+            "INFANTRY"
+          ]
+        ],
+        "multiSlotRules": [
+          {
+            "keyword": "GRAVIS",
+            "slotsPerModel": 2,
+            "labelZh": "格拉維斯老兵佔 2 格"
+          }
+        ],
+        "summaryZh": "容量 12 名死亡守望步兵（天鷹小隊重甲老兵佔 2 格）"
+      }
+    }
+  ]
+}

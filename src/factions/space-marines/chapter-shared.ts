@@ -31,3 +31,23 @@ export const SM_FIRST_FOUNDING_CHAPTER_UNIT_IDS: string[] = [
   'sm-korsarro-khan',
   'sm-suboden-khan',
 ];
+
+/**
+ * First Founding Chapter-specific units EXCLUDING Ultramarines (10 units).
+ * Used by `ultramarines` (`extends: 'space-marines'`) so it inherits all 69 generic Adeptus Astartes units
+ * plus all 8 official 11E Ultramarines Epic Heroes & Honour Guard units (77 units total), while preventing
+ * cross-chapter mixing with Imperial Fists / Iron Hands / Salamanders / Raven Guard / White Scars heroes.
+ */
+export const SM_NON_ULTRAMARINES_CHAPTER_UNIT_IDS: string[] = [
+  'sm-darnath-lysander',
+  'sm-tor-garadon',
+  'sm-caanok-var',
+  'sm-iron-father-feirros',
+  'sm-adrax-agatone',
+  'sm-vulkan-hestan',
+  'sm-aethon-shaan',
+  'sm-kayvaan-shrike',
+  'sm-korsarro-khan',
+  'sm-suboden-khan',
+];
+

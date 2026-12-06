@@ -113,9 +113,9 @@ test('Part 1 fix: AdMech (34 units) & Emperor’s Children (23 units) have valid
 // Part 2 & 3: FACTION_CATALOG 26 / 29 & Dataset Integrity
 // =============================================================================
 
-test('FACTION_CATALOG reaches 26 / 29 ready factions with Imperial Knights & Chaos Knights live', () => {
+test('FACTION_CATALOG reaches 29 / 29 ready factions with Imperial Knights & Chaos Knights live', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 26);
+  assert.equal(ready.length, 29);
   assert.ok(ready.some((e) => e.id === 'imperial-knights'));
   assert.ok(ready.some((e) => e.id === 'chaos-knights'));
 });

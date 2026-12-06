@@ -56,9 +56,9 @@ function makeUnit(
   };
 }
 
-test('FACTION_CATALOG reaches 26 / 29 ready factions with Adeptus Mechanicus & Emperor’s Children live', () => {
+test('FACTION_CATALOG reaches 29 / 29 ready factions with Adeptus Mechanicus & Emperor’s Children live', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 26);
+  assert.equal(ready.length, 29);
   assert.ok(ready.some((e) => e.id === 'adeptus-mechanicus'));
   assert.ok(ready.some((e) => e.id === 'emperors-children'));
 });

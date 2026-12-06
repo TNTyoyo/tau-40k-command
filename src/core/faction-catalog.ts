@@ -146,8 +146,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '帝國特勤',
     nameEn: 'Imperial Agents',
-    accentColor: '#B45309',
-    status: 'coming_soon',
+    accentColor: '#B91C1C',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M8 4h8M8 20h8M12 4v16' } },
       { tag: 'path', attrs: { d: 'M6 12h12' } },
@@ -163,8 +163,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '極限戰士',
     nameEn: 'Ultramarines',
-    accentColor: '#2563EB',
-    status: 'coming_soon',
+    accentColor: '#1D4ED8',
+    status: 'ready',
     extends: 'space-marines',
     iconElements: [
       { tag: 'path', attrs: { d: 'M6 5h3v7a3 3 0 0 0 6 0V5h3' } },
@@ -325,8 +325,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '混沌惡魔',
     nameEn: 'Chaos Daemons',
-    accentColor: '#A855F7',
-    status: 'coming_soon',
+    accentColor: '#7C3AED',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M6 4c0 4 2 6 6 6s6-2 6-6' } },
       { tag: 'path', attrs: { d: 'M7 12l5 8 5-8' } },

@@ -31,6 +31,7 @@ import { registerAdeptaSororitasUiPlugin } from './factions/adepta-sororitas/ind
 import { registerAdmechUiPlugin } from './factions/adeptus-mechanicus/index.ts';
 import { registerAeldariUiPlugin } from './factions/aeldari/index.ts';
 import { registerAstraMilitarumUiPlugin } from './factions/astra-militarum/index.ts';
+import { registerCdUiPlugin } from './factions/chaos-daemons/index.ts';
 import { registerCkUiPlugin } from './factions/chaos-knights/index.ts';
 import { registerCsmUiPlugin } from './factions/chaos-space-marines/index.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
@@ -39,6 +40,7 @@ import { registerDrukhariUiPlugin } from './factions/drukhari/index.ts';
 import { registerEcUiPlugin } from './factions/emperors-children/index.ts';
 import { registerGscUiPlugin } from './factions/genestealer-cults/index.ts';
 import { registerGreyKnightsUiPlugin } from './factions/grey-knights/index.ts';
+import { registerIaUiPlugin } from './factions/imperial-agents/index.ts';
 import { registerIkUiPlugin } from './factions/imperial-knights/index.ts';
 import { registerVotannUiPlugin } from './factions/leagues-of-votann/index.ts';
 import { registerNecronsUiPlugin } from './factions/necrons/index.ts';
@@ -47,6 +49,7 @@ import { registerSpaceMarinesUiPlugin } from './factions/space-marines/index.ts'
 import { registerTauUiPlugin } from './factions/tau/index.ts';
 import { registerThousandSonsUiPlugin } from './factions/thousand-sons/index.ts';
 import { registerTyranidsUiPlugin } from './factions/tyranids/index.ts';
+import { registerUmUiPlugin } from './factions/ultramarines/index.ts';
 import { registerWorldEatersUiPlugin } from './factions/world-eaters/index.ts';
 import { useAppStore, type AppNavTab, type FontSizeMode } from './store/useAppStore.ts';
 
@@ -71,6 +74,9 @@ registerAdmechUiPlugin();
 registerEcUiPlugin();
 registerIkUiPlugin();
 registerCkUiPlugin();
+registerCdUiPlugin();
+registerIaUiPlugin();
+registerUmUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;

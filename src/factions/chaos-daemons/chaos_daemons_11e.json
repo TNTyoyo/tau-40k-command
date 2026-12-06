@@ -1,0 +1,6402 @@
+{
+  "factionId": "chaos-daemons",
+  "armyRuleNameEn": "The Shadow of Chaos",
+  "armyRuleNameZh": "混沌之影 (The Shadow of Chaos)",
+  "armyRuleTextEn": "Your deployment zone is always within your army’s Shadow of Chaos. Control at least half of the objective markers in No Man’s Land or your opponent’s deployment zone to extend The Shadow of Chaos there. Friendly LEGIONES DAEMONICA units within it gain Daemonic Manifestation (+1 to Battle-shock tests; recover D3 W / D3 models on pass); enemy units suffer Daemonic Terror (-1 to Battle-shock tests; D3 mortal wounds on fail).",
+  "armyRuleTextZh": "我方部署區常駐「混沌之影」；只要控制無主之地或敵方部署區至少半數據點即可將混沌之影擴展至該戰區（此外大魔與貝拉科自帶 6\" 混沌之影光環）。影內友軍惡魔享「惡魔顯化」（戰震 +1，過檢定回復 D3 W 或復活總傷 ≤ D3 模型），影內敵軍受「惡魔恐懼」（戰震 -1，失敗吃 D3 致命傷）！",
+  "ruleset_version": "11e",
+  "nameEn": "Chaos Daemons",
+  "nameZh": "混沌惡魔",
+  "source": "Warhammer 40,000 11th Edition Chaos Daemons Faction Pack · GW MFM v1.6 (40k.app verified)",
+  "updated_at": "2026-12-06",
+  "armyRules": [
+    {
+      "id": "cd-army-shadow",
+      "nameEn": "The Shadow of Chaos",
+      "nameZh": "混沌陰影（惡魔顯現 ＋ 惡魔恐懼）",
+      "summaryZh": "①我方部署區恆為混沌陰影；②任一階段開始時控過半無主之地／敵部署區據點，該區即成陰影（大惡魔 6\" 光環亦為陰影）；③惡魔顯現：陰影內我方戰震 +1，通過回復 D3 血（戰線改為復活 D3 模）；④惡魔恐懼：陰影內或大惡魔 6\" 內敵軍戰震 -1，失敗吃 D3 致命傷！"
+    },
+    {
+      "id": "cd-army-pact",
+      "nameEn": "Daemonic Pact",
+      "nameZh": "惡魔盟約（混沌陣營外掛規則）",
+      "summaryZh": "混沌星際戰士與混沌騎士可外掛惡魔盟友（1k≤250、2k≤500、3k≤750），同神非戰線數不可多於戰線數，且不可為戰帥或配強化。"
+    }
+  ],
+  "detachments": [
+    {
+      "id": "cd-daemonic-incursion",
+      "nameEn": "Daemonic Incursion",
+      "nameZh": "惡魔入侵",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "take-and-hold",
+        "disruption"
+      ],
+      "ruleNameEn": "Warp Rifts",
+      "ruleNameZh": "亞空間裂隙（6\" 貼臉深打！）",
+      "ruleSummaryZh": "我方惡魔單位使用【深度打擊】落地時，若完全位於【混沌陰影】內、或完全位於同神大惡魔（嗜血狂魔／大不淨者／萬變魔君／守密者／凱羅斯／羅提古斯／莎拉希／斯卡布蘭德）6\" 內，可直接距敵 >6\" 落地（原為 >8\"）！",
+      "enhancements": [
+        {
+          "id": "cd-enh-di-argath",
+          "nameEn": "A'rgath, The King of Blades",
+          "nameZh": "刃王阿加斯",
+          "points": 20,
+          "restrictionEn": "KHORNE LEGIONES DAEMONICA model only.",
+          "restrictionZh": "僅限恐虐惡魔角色",
+          "summaryZh": "裝備者近戰武器 +1A/+1S；處於混沌陰影內時改為 +2A/+2S！"
+        },
+        {
+          "id": "cd-enh-di-soul",
+          "nameEn": "Soulstealer",
+          "nameZh": "竊魂者",
+          "points": 15,
+          "restrictionEn": "SLAANESH LEGIONES DAEMONICA model only.",
+          "restrictionZh": "僅限色孽惡魔角色",
+          "summaryZh": "每次近戰擊殺 1 名敵方模型擲 D6（陰影內 +1），4+ 回復 1 點血量。"
+        },
+        {
+          "id": "cd-enh-di-gift",
+          "nameEn": "The Endless Gift",
+          "nameZh": "無盡之禮",
+          "points": 30,
+          "restrictionEn": "NURGLE LEGIONES DAEMONICA model only.",
+          "restrictionZh": "僅限納垢惡魔角色",
+          "summaryZh": "裝備者獲得【無懼傷痛 5+ (Feel No Pain 5+)】（大不淨者必帶神裝）。"
+        },
+        {
+          "id": "cd-enh-di-stave",
+          "nameEn": "The Everstave",
+          "nameZh": "永恆魔杖",
+          "points": 25,
+          "restrictionEn": "TZEENTCH LEGIONES DAEMONICA model only.",
+          "restrictionZh": "僅限奸奇惡魔角色",
+          "summaryZh": "裝備者遠程武器 +1S、射程 +3\"；處於混沌陰影內改為 +2S、射程 +6\"！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-di-corrupt",
+          "nameEn": "Corrupt Realspace",
+          "nameZh": "腐化實空間",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Start of any Command phase",
+          "whenZh": "任一方指揮階段開始",
+          "targetEn": "1 LEGIONES DAEMONICA unit on controlled objective",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該據點永久黏點（離點仍控），且周圍 6\" 內恆定視為我方【混沌陰影】！"
+        },
+        {
+          "id": "cd-st-di-draught",
+          "nameEn": "Draught of Terror",
+          "nameZh": "恐懼之飲",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Your Shooting phase or Fight phase",
+          "whenZh": "我方射擊或近戰階段",
+          "targetEn": "1 LEGIONES DAEMONICA unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段武器 AP 改善 1；攻擊處於戰鬥震懾的目標時可全重擲致傷！"
+        },
+        {
+          "id": "cd-st-di-surge",
+          "nameEn": "Warp Surge",
+          "nameZh": "亞空間狂湧",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "charge"
+          ],
+          "whenEn": "Your Charge phase",
+          "whenZh": "我方衝鋒階段",
+          "targetEn": "1 unit within Shadow of Chaos",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "位於混沌陰影內的單位本回合即使執行過突進 (Advance) 仍可宣告衝鋒！"
+        },
+        {
+          "id": "cd-st-di-denizens",
+          "nameEn": "Denizens of the Warp",
+          "nameZh": "亞空間居民",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Your Movement phase",
+          "whenZh": "我方移動階段",
+          "targetEn": "1 unit arriving via Deep Strike",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "無視陰影限制，該深打單位可直接於全場距敵 >6\" 處貼臉落地！"
+        },
+        {
+          "id": "cd-st-di-realm",
+          "nameEn": "The Realm of Chaos",
+          "nameZh": "混沌魔域（雙單位上下飛機！）",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "End of opponent's turn",
+          "whenZh": "對手回合結束時",
+          "targetEn": "Up to 2 units in Shadow of Chaos (or 1 other)",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "將未接戰的至多 2 支陰影內單位（或 1 支任意單位）收回預備隊，下回合立刻再深打！"
+        },
+        {
+          "id": "cd-st-di-invuln",
+          "nameEn": "Daemonic Invulnerability",
+          "nameZh": "惡魔無敵庇護",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Opponent's Shooting phase",
+          "whenZh": "對手射擊階段選定目標後",
+          "targetEn": "1 LEGIONES DAEMONICA unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段該單位所有無敵豁免擲出 1 時皆可免費重擲！"
+        }
+      ]
+    },
+    {
+      "id": "cd-shadow-legion",
+      "nameEn": "Shadow Legion",
+      "nameZh": "暗影軍團（比拉克混編）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleNameEn": "First Prince of Chaos & Thralls of the First Prince",
+      "ruleNameZh": "首位混沌親王（四神專屬強化 ＋ 禁帶他神史詩英雄與惡魔親王）",
+      "ruleSummaryZh": "禁止編入除【比拉克】外的任何史詩英雄與惡魔親王，但全軍依神祇各獲強大常駐 Buff：恐虐【突進後可射擊衝鋒】、奸奇【隱匿 ＋ 近戰被命中 -1】、納垢【高 S 攻擊致傷 -1】、色孽【禁敵警戒】、比拉克與無分盟友獲【黑暗契約】（比拉克自動通過）！",
+      "enhancements": [
+        {
+          "id": "cd-enh-sl-fade",
+          "nameEn": "Fade to Darkness",
+          "nameZh": "隱入黑暗",
+          "points": 30,
+          "restrictionEn": "SHADOW LEGION model only.",
+          "restrictionZh": "僅限暗影軍團角色",
+          "summaryZh": "近戰結束若本階段有消滅敵軍且未接戰，可免費飛回戰略預備隊！"
+        },
+        {
+          "id": "cd-enh-sl-leap",
+          "nameEn": "Leaping Shadows",
+          "nameZh": "躍影突襲",
+          "points": 25,
+          "restrictionEn": "SHADOW LEGION model only.",
+          "restrictionZh": "僅限暗影軍團角色",
+          "summaryZh": "裝備者所在單位獲得【斥候 9\" (Scouts 9\")】。"
+        },
+        {
+          "id": "cd-enh-sl-malice",
+          "nameEn": "Malice Made Manifest",
+          "nameZh": "惡意具現",
+          "points": 25,
+          "restrictionEn": "SHADOW LEGION model only.",
+          "restrictionZh": "僅限暗影軍團角色",
+          "summaryZh": "近戰階段開始指定接戰敵軍擲 D6：2–5 造成 D3 致命傷，6 造成 3 致命傷。"
+        },
+        {
+          "id": "cd-enh-sl-mantle",
+          "nameEn": "Mantle of Gloom (Aura)",
+          "nameZh": "陰鬱斗篷",
+          "points": 20,
+          "restrictionEn": "SHADOW LEGION model only.",
+          "restrictionZh": "僅限暗影軍團角色",
+          "summaryZh": "接戰敵軍模型據點控制力 OC -1。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-sl-spite",
+          "nameEn": "Spiteful Demise",
+          "nameZh": "怨毒殞落",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Any phase when destroyed",
+          "whenZh": "任一階段單位全滅時",
+          "targetEn": "Destroyed SHADOW LEGION unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "對每個接戰敵軍擲 D6（色孽 +2）：4–5 炸 D3 致命傷、6+ 炸 3 致命傷！"
+        },
+        {
+          "id": "cd-st-sl-wrath",
+          "nameEn": "Channelled Wrath",
+          "nameZh": "引導狂怒",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase",
+          "whenZh": "近戰階段",
+          "targetEn": "1 SHADOW LEGION unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "本階段近戰獲得 [長矛]；若為恐虐單位額外 AP 改善 1！"
+        },
+        {
+          "id": "cd-st-sl-death",
+          "nameEn": "Death Denied",
+          "nameZh": "拒絕死亡",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Your Command phase",
+          "whenZh": "我方指揮階段",
+          "targetEn": "1 SHADOW LEGION unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "回復 3 點血量；若為奸奇單位額外復活 1 名陣亡模型！"
+        },
+        {
+          "id": "cd-st-sl-dark",
+          "nameEn": "Encroaching Darkness",
+          "nameZh": "侵襲闇夜",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "Units arrived from Reserves this turn",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本回合自預備隊落地之單位（至多 1 惡魔＋1 叛徒星際戰士）武器獲 [無視掩體]。"
+        },
+        {
+          "id": "cd-st-sl-shade",
+          "nameEn": "Shade Path",
+          "nameZh": "暗影之路",
+          "cpCost": 2,
+          "turn": "opponent",
+          "phases": [
+            "charge"
+          ],
+          "whenEn": "Start of opponent's Charge phase",
+          "whenZh": "對手衝鋒階段開始",
+          "targetEn": "1 SHADOW LEGION unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "指定 12\" 內敵軍衝鋒 -1；若為納垢單位再逼測戰鬥震懾！"
+        },
+        {
+          "id": "cd-st-sl-bind",
+          "nameEn": "Binding Shadow",
+          "nameZh": "束縛暗影",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "End of opponent's Fight phase",
+          "whenZh": "對手近戰階段結束",
+          "targetEn": "Unengaged SHADOW LEGION units",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "將未接戰的至多 1 惡魔＋1 叛徒單位收回戰略預備隊！"
+        }
+      ]
+    },
+    {
+      "id": "cd-blood-legion",
+      "nameEn": "Blood Legion",
+      "nameZh": "鮮血軍團（恐虐特化）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleNameEn": "Murdercall & Blood Tainted",
+      "ruleNameZh": "殺戮呼喚（敵靠近 8\" 狂湧 D6\"）· 鮮血染點（殲敵黏點）",
+      "ruleSummaryZh": "對手移動階段每當敵軍於我方恐虐惡魔 8\" 內結束移動，其中 1 支恐虐單位可立即狂湧移動 D6\" 貼臉！此外恐虐單位殲滅據點內敵軍且我方控制度較高時，該據點自動黏點。",
+      "enhancements": [
+        {
+          "id": "cd-enh-bl-brazen",
+          "nameEn": "Brazenmaw",
+          "nameZh": "青銅巨顎",
+          "points": 15,
+          "restrictionEn": "LEGIONES DAEMONICA KHORNE model only.",
+          "restrictionZh": "僅限恐虐惡魔角色",
+          "summaryZh": "裝備者所在單位衝鋒擲骰 +2！"
+        },
+        {
+          "id": "cd-enh-bl-fury",
+          "nameEn": "Fury's Cage",
+          "nameZh": "狂怒之籠",
+          "points": 20,
+          "restrictionEn": "KHORNE MONSTER model only.",
+          "restrictionZh": "僅限恐虐怪獸角色",
+          "summaryZh": "近戰自損 D3+1 致命傷，換取本階段全重擲命中與全重擲致傷！"
+        },
+        {
+          "id": "cd-enh-bl-gate",
+          "nameEn": "Gateway Unto Damnation",
+          "nameZh": "天譴之門",
+          "points": 10,
+          "restrictionEn": "KHORNE MONSTER model only.",
+          "restrictionZh": "僅限恐虐怪獸角色",
+          "summaryZh": "死亡殉爆改為 2+ 觸發；若曾殲滅敵軍單位則升級為殉爆 D3+3！"
+        },
+        {
+          "id": "cd-enh-bl-slaughter",
+          "nameEn": "Slaughterthirst (Aura)",
+          "nameZh": "嗜殺渴望",
+          "points": 25,
+          "restrictionEn": "KHORNE model only.",
+          "restrictionZh": "僅限恐虐惡魔角色",
+          "summaryZh": "光環（6\"）：友軍非怪獸恐虐單位武器獲 [長矛 (LANCE)]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-bl-wrath",
+          "nameEn": "Wrath Undeniable",
+          "nameZh": "無可否認之怒",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase when targeted",
+          "whenZh": "近戰階段被選為目標時",
+          "targetEn": "1 KHORNE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "未揮刀即遭近戰擊殺之模型擲 4+ 臨死反打後再移除！"
+        },
+        {
+          "id": "cd-st-bl-gore",
+          "nameEn": "Gore-hungry Onslaught",
+          "nameZh": "嗜血猛攻",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "whenEn": "Your Movement or Charge phase",
+          "whenZh": "我方移動或衝鋒階段",
+          "targetEn": "1 KHORNE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "本階段移動或衝鋒可直接穿過地形障礙！"
+        },
+        {
+          "id": "cd-st-bl-skulls",
+          "nameEn": "Skulls Beget Blood",
+          "nameZh": "顱骨生血",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 KHORNE Infantry/Mounted",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "對 8\" 內可見敵軍擲 6D6，每個 4+ 造成 1 點致命傷。"
+        },
+        {
+          "id": "cd-st-bl-blood",
+          "nameEn": "Blood Begets Skulls",
+          "nameZh": "鮮血生顱",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "charge"
+          ],
+          "whenEn": "Your Charge phase",
+          "whenZh": "我方衝鋒階段",
+          "targetEn": "1 KHORNE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該恐虐單位本回合突進後仍可宣告衝鋒！"
+        },
+        {
+          "id": "cd-st-bl-flight",
+          "nameEn": "Fool's Flight",
+          "nameZh": "愚者之逃",
+          "cpCost": 2,
+          "turn": "opponent",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Opponent's Movement when enemy Falls Back",
+          "whenZh": "對手移動階段敵軍撤退結束時",
+          "targetEn": "1 KHORNE unit within 6\"",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "立即對該撤退敵軍宣告反應衝鋒！"
+        },
+        {
+          "id": "cd-st-bl-brass",
+          "nameEn": "Sheathed In Brass",
+          "nameZh": "青銅護甲",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Opponent's Shooting phase",
+          "whenZh": "對手射擊階段",
+          "targetEn": "1 KHORNE unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段該恐虐單位護甲豁免值 Sv 直接變為 3+！"
+        }
+      ]
+    },
+    {
+      "id": "cd-scintillating-legion",
+      "nameEn": "Scintillating Legion",
+      "nameZh": "閃爍軍團（奸奇流變代幣）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleNameEn": "Fates In Flux",
+      "ruleNameZh": "命運流變（開局 3 枚流變代幣，重擲骰子與對手互拋！）",
+      "ruleSummaryZh": "開局持有 3 枚流變代幣 (Flux tokens)，可隨時消耗 1 枚重擲奸奇單位的突進／命中／致傷／傷害／豁免／危險檢定或強化計謀（用完交給對手；我方指揮階段若對手有代幣則額外免費生 1 枚！）。",
+      "enhancements": [
+        {
+          "id": "cd-enh-slg-shield",
+          "nameEn": "Improbable Shield (Aura)",
+          "nameZh": "奇蹟護盾",
+          "points": 30,
+          "restrictionEn": "TZEENTCH model only.",
+          "restrictionZh": "僅限奸奇惡魔角色",
+          "summaryZh": "光環（6\"）：奸奇友軍對靈能與致命傷享 4+ 無懼傷痛。"
+        },
+        {
+          "id": "cd-enh-slg-eye",
+          "nameEn": "Inescapable Eye",
+          "nameZh": "無逃之眼",
+          "points": 15,
+          "restrictionEn": "TZEENTCH model only.",
+          "restrictionZh": "僅限奸奇惡魔角色",
+          "summaryZh": "我方指揮階段若對手持有流變代幣，額外再多拿 1 枚代幣！"
+        },
+        {
+          "id": "cd-enh-slg-pup",
+          "nameEn": "Infernal Puppeteer",
+          "nameZh": "煉獄傀儡師",
+          "points": 20,
+          "restrictionEn": "TZEENTCH MONSTER model only.",
+          "restrictionZh": "僅限奸奇怪獸角色",
+          "summaryZh": "射擊時對友軍奸奇可見之敵軍獲得 +9\" 偵測距離！"
+        },
+        {
+          "id": "cd-enh-slg-blade",
+          "nameEn": "Neverblade",
+          "nameZh": "虛無之刃",
+          "points": 25,
+          "restrictionEn": "TZEENTCH MONSTER model only.",
+          "restrictionZh": "僅限奸奇怪獸角色",
+          "summaryZh": "近戰武器 +2S、+1A、AP 改善 1 且近戰命中 +1！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-slg-eclipse",
+          "nameEn": "Impossible Eclipse",
+          "nameZh": "不可能之蝕",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "whenEn": "Any phase",
+          "whenZh": "任一階段",
+          "targetEn": "1 TZEENTCH MONSTER",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "令無主之地或敵部署區本階段視為混沌陰影（花 1 流變代幣兩區同時生效！）。"
+        },
+        {
+          "id": "cd-st-slg-pyro",
+          "nameEn": "Pyrogenesis",
+          "nameZh": "烈焰創生",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Your Shooting or Fight phase",
+          "whenZh": "我方射擊或近戰階段",
+          "targetEn": "1 TZEENTCH unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "武器力量 +2S（花 1 流變代幣改為 +3S 且 AP 改善 1！）。"
+        },
+        {
+          "id": "cd-st-slg-flicker",
+          "nameEn": "Flickering Reality",
+          "nameZh": "閃爍現實",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase when targeted",
+          "whenZh": "近戰階段被選為目標時",
+          "targetEn": "1 TZEENTCH unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "擲 1D6（可花 1 代幣重擲），本階段敵方命中骰擲出該點數直接失效！"
+        },
+        {
+          "id": "cd-st-slg-fate",
+          "nameEn": "Fateborne Nightmares",
+          "nameZh": "命運夢魘",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "whenEn": "Your Movement or Charge phase",
+          "whenZh": "我方移動或衝鋒階段",
+          "targetEn": "1 TZEENTCH unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "本階段移動與衝鋒可直接穿過地形！"
+        },
+        {
+          "id": "cd-st-slg-fickle",
+          "nameEn": "Ficklefire",
+          "nameZh": "無常魔火",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 engaged TZEENTCH unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "接戰中仍可正常使用所有遠程武器射擊！"
+        },
+        {
+          "id": "cd-st-slg-delirium",
+          "nameEn": "Delirium Unmade",
+          "nameZh": "譫妄消解",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "End of opponent's Fight phase",
+          "whenZh": "對手近戰階段結束",
+          "targetEn": "1 TZEENTCH unit (2 with Flux)",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "將未接戰單位收回預備隊（花 1 代幣可收 2 隊，含接戰中單位！）。"
+        }
+      ]
+    },
+    {
+      "id": "cd-plague-legion",
+      "nameEn": "Plague Legion",
+      "nameZh": "瘟疫軍團（納垢逼震懾）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleNameEn": "Melancholic Miasma",
+      "ruleNameZh": "憂鬱瘴氣（納垢 9\" 內敵軍皆算陰影 ＋ 雙方指揮階段強制逼震懾！）",
+      "ruleSummaryZh": "凡位於我方納垢惡魔 9\" 內之敵軍一律視為處於【混沌陰影】！且雙方每個指揮階段，皆可指定 1 支陰影內敵軍強制進行戰鬥震懾測試（自動疊加陰影 -1 與失敗炸 D3 致命傷）！",
+      "enhancements": [
+        {
+          "id": "cd-enh-pl-canker",
+          "nameEn": "Cankerblight (Aura)",
+          "nameZh": "潰瘍枯萎",
+          "points": 15,
+          "restrictionEn": "NURGLE model only.",
+          "restrictionZh": "僅限納垢惡魔角色",
+          "summaryZh": "6\" 內非怪獸／載具敵軍戰震失敗直接秒殺 1 名模型（取代致命傷）！"
+        },
+        {
+          "id": "cd-enh-pl-shroud",
+          "nameEn": "Droning Shroud (Aura)",
+          "nameZh": "嗡鳴壽衣",
+          "points": 35,
+          "restrictionEn": "NURGLE MONSTER model only.",
+          "restrictionZh": "僅限納垢怪獸角色",
+          "summaryZh": "光環（6\"）：友軍納垢單位於 18\" 外無法被射擊！"
+        },
+        {
+          "id": "cd-enh-pl-font",
+          "nameEn": "Font of Spores (Aura)",
+          "nameZh": "孢子之泉",
+          "points": 20,
+          "restrictionEn": "NURGLE MONSTER model only.",
+          "restrictionZh": "僅限納垢怪獸角色",
+          "summaryZh": "光環（6\"）：友軍納垢單位武器 AP 改善 1！"
+        },
+        {
+          "id": "cd-enh-pl-maws",
+          "nameEn": "Maggot Maws",
+          "nameZh": "蛆蟲巨口",
+          "points": 15,
+          "restrictionEn": "NURGLE model only.",
+          "restrictionZh": "僅限納垢惡魔角色",
+          "summaryZh": "我方射擊階段逼 6\" 內敵軍戰震，再擲 3+ 炸 D3 致命傷。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-pl-seep",
+          "nameEn": "Seeping Virulence",
+          "nameZh": "滲透劇毒",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase",
+          "whenZh": "近戰階段",
+          "targetEn": "1 NURGLE unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段近戰未修正 5+ 即觸發暴擊命中（完美聯動瘟疫劍 [致命命中]）！"
+        },
+        {
+          "id": "cd-st-pl-fever",
+          "nameEn": "Fever Visions",
+          "nameZh": "高熱幻象",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Your Shooting or Fight phase",
+          "whenZh": "我方射擊或近戰階段",
+          "targetEn": "1 NURGLE unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段攻擊命中 +1，攻擊後指定 1 支受擊敵軍強制測試戰鬥震懾！"
+        },
+        {
+          "id": "cd-st-pl-foetid",
+          "nameEn": "Foetid Resurgence",
+          "nameZh": "腐臭復甦",
+          "cpCost": 2,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Your Command phase",
+          "whenZh": "我方指揮階段",
+          "targetEn": "1 NURGLE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "復活 1 模（戰線復活 D3 模；怪獸改為回復 D3+1 血量！）。"
+        },
+        {
+          "id": "cd-st-pl-rot",
+          "nameEn": "Rot and Renewal",
+          "nameZh": "腐朽新生",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "whenEn": "Your Movement or Charge phase",
+          "whenZh": "我方移動或衝鋒階段",
+          "targetEn": "1 NURGLE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "本階段移動或衝鋒可穿過地形！"
+        },
+        {
+          "id": "cd-st-pl-murk",
+          "nameEn": "Murkshadows",
+          "nameZh": "渾濁暗影",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Your Movement phase",
+          "whenZh": "我方移動階段",
+          "targetEn": "1 NURGLE INFANTRY unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "常規移動時移動力 M 暴增 +5\"（瘟疫行者瞬間 M10\" 搶點）！"
+        },
+        {
+          "id": "cd-st-pl-woes",
+          "nameEn": "Plague of Woes",
+          "nameZh": "悲嘆瘟疫",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Opponent's Command phase",
+          "whenZh": "對手指揮階段",
+          "targetEn": "1 NURGLE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "憂鬱瘴氣觸發戰震後，額外再點名 9\" 內另 1 支敵軍一起測戰震！"
+        }
+      ]
+    },
+    {
+      "id": "cd-legion-of-excess",
+      "nameEn": "Legion of Excess",
+      "nameZh": "極樂軍團（色孽特化）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleNameEn": "Beguiling Aura & Seductive Gambit",
+      "ruleNameZh": "魅惑光環（撤退仍可衝鋒）· 誘惑豪賭（棄先攻換全重擲命中＋致傷 1）",
+      "ruleSummaryZh": "色孽惡魔撤退後仍可直接衝鋒！衝鋒結束時可宣告【誘惑豪賭】：本回合暫棄 [先攻] 權限，換取全隊近戰全重擲命中與重擲致傷 1！",
+      "enhancements": [
+        {
+          "id": "cd-enh-le-avatar",
+          "nameEn": "Avatar of Perfection",
+          "nameZh": "完美化身",
+          "points": 15,
+          "restrictionEn": "SLAANESH MONSTER model only.",
+          "restrictionZh": "僅限色孽怪獸角色",
+          "summaryZh": "6\" 內無其他友軍時，重擲突進與衝鋒並無視所有移動／突進／衝鋒減益！"
+        },
+        {
+          "id": "cd-enh-le-crown",
+          "nameEn": "Dreaming Crown (Aura)",
+          "nameZh": "幻夢冠冕",
+          "points": 30,
+          "restrictionEn": "SLAANESH model only.",
+          "restrictionZh": "僅限色孽惡魔角色",
+          "summaryZh": "光環（6\"）：友軍非怪獸色孽近戰命中 +1！"
+        },
+        {
+          "id": "cd-enh-le-majesty",
+          "nameEn": "False Majesty (Aura)",
+          "nameZh": "虛偽威嚴",
+          "points": 30,
+          "restrictionEn": "SLAANESH model only.",
+          "restrictionZh": "僅限色孽惡魔角色",
+          "summaryZh": "光環（6\"）：友軍非怪獸色孽近戰致傷 +1！"
+        },
+        {
+          "id": "cd-enh-le-glutton",
+          "nameEn": "Soul Glutton",
+          "nameZh": "噬魂饕餮",
+          "points": 10,
+          "restrictionEn": "SLAANESH MONSTER model only.",
+          "restrictionZh": "僅限色孽怪獸角色",
+          "summaryZh": "近戰階段結束若曾擊殺敵軍模型，回復至多 D3 血量。"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-le-agony",
+          "nameEn": "Rapturous Agony",
+          "nameZh": "狂喜劇痛",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 non-Monster/Vehicle SLAANESH unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "高於我方耐力 (S > T) 之攻擊對該單位致傷 -1！"
+        },
+        {
+          "id": "cd-st-le-arch",
+          "nameEn": "Archagonists",
+          "nameZh": "劇痛宗師",
+          "cpCost": 2,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase",
+          "whenZh": "近戰階段",
+          "targetEn": "1 SLAANESH Monster or 2 non-Monsters",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段近戰致傷 +1！"
+        },
+        {
+          "id": "cd-st-le-sensory",
+          "nameEn": "Sensory Excruciation",
+          "nameZh": "感官凌遲",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Your Command phase",
+          "whenZh": "我方指揮階段",
+          "targetEn": "1 SLAANESH MONSTER",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "陰影內全場敵我雙方皆進行戰震測試（可同時觸發我方回血＋敵方吃致命傷！）。"
+        },
+        {
+          "id": "cd-st-le-phant",
+          "nameEn": "Phantasmal Longing",
+          "nameZh": "幻影渴望",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "whenEn": "Your Movement or Charge phase",
+          "whenZh": "我方移動或衝鋒階段",
+          "targetEn": "1 SLAANESH unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "本階段移動或衝鋒可穿過地形！"
+        },
+        {
+          "id": "cd-st-le-blades",
+          "nameEn": "Cavalcade of Blades",
+          "nameZh": "刀刃狂飆",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "charge"
+          ],
+          "whenEn": "After Charge move",
+          "whenZh": "我方衝鋒結束時",
+          "targetEn": "Charging SLAANESH unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "每名接戰模型擲 1D6（怪獸擲 6D6），每個 4+ 造成 1 點致命傷！"
+        },
+        {
+          "id": "cd-st-le-over",
+          "nameEn": "Overwhelming Excess",
+          "nameZh": "極致過載",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "whenEn": "Opponent's Shooting or Fight phase",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "1 SLAANESH unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "本階段敵方攻擊該單位命中 -1！"
+        }
+      ]
+    },
+    {
+      "id": "cd-cavalcade-of-chaos",
+      "nameEn": "Cavalcade of Chaos",
+      "nameZh": "混沌騎行團（1DP 騎乘特化）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleNameEn": "Unholy Avalanche",
+      "ruleNameZh": "邪惡雪崩（騎乘單位撤退後仍可射擊與衝鋒！）",
+      "ruleSummaryZh": "我方所有【騎乘 (MOUNTED)】惡魔單位（血碾騎士、瘟疫魔蠅、追獵騎兵、撕裂大師、剝皮戰車等）於撤退後仍可直接射擊與宣告衝鋒！",
+      "enhancements": [
+        {
+          "id": "cd-enh-cc-steeds",
+          "nameEn": "Apocalyptic Steeds (Upgrade)",
+          "nameZh": "末日戰駒",
+          "points": 10,
+          "restrictionEn": "Legiones Daemonica Mounted unit only.",
+          "restrictionZh": "僅限騎乘惡魔單位",
+          "summaryZh": "該騎乘單位移動力 M +1\"。"
+        },
+        {
+          "id": "cd-enh-cc-charge",
+          "nameEn": "Soul-shattering Charge (Upgrade)",
+          "nameZh": "碎魂衝鋒",
+          "points": 10,
+          "restrictionEn": "Legiones Daemonica Mounted unit only.",
+          "restrictionZh": "僅限騎乘惡魔單位",
+          "summaryZh": "本回合衝鋒時，3\" 內模型皆可參與近戰攻擊！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-cc-inesc",
+          "nameEn": "Inescapable Manifestations",
+          "nameZh": "無逃顯現",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Opponent's Movement when Falling Back",
+          "whenZh": "對手移動階段敵軍撤退時",
+          "targetEn": "Engaged MOUNTED unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "迫使撤退敵軍進行絕望逃亡測試（震懾再 -1）！"
+        },
+        {
+          "id": "cd-st-cc-riders",
+          "nameEn": "Warp-riders",
+          "nameZh": "亞空間騎手",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "Your Movement phase",
+          "whenZh": "我方移動階段",
+          "targetEn": "1 MOUNTED unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該騎乘單位獲得 [靈動 Mobile] 關鍵字！"
+        },
+        {
+          "id": "cd-st-cc-veil",
+          "nameEn": "From Beyond the Veil",
+          "nameZh": "帷幕之外",
+          "cpCost": 2,
+          "turn": "your",
+          "phases": [
+            "movement"
+          ],
+          "whenEn": "End of Movement phase (from R1)",
+          "whenZh": "移動階段結束（R1 起可用）",
+          "targetEn": "1 MOUNTED unit in Strategic Reserves",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該騎乘單位立即自戰略預備隊進場（含第 1 回合）！"
+        }
+      ]
+    },
+    {
+      "id": "cd-lords-of-the-warp",
+      "nameEn": "Lords of the Warp",
+      "nameZh": "亞空間諸王（1DP 非怪獸角色特化）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleNameEn": "Loci of Power",
+      "ruleNameZh": "力量樞紐（非怪獸角色 Ld 與 OC +1）",
+      "ruleSummaryZh": "我方所有非怪獸之惡魔【角色 (CHARACTER)】模型獲得領導力 +1 與據點控制力 OC +1！",
+      "enhancements": [
+        {
+          "id": "cd-enh-lw-swollen",
+          "nameEn": "Swollen with Power (Upgrade)",
+          "nameZh": "魔力膨脹",
+          "points": 10,
+          "restrictionEn": "Non-Monster Legiones Daemonica Character only.",
+          "restrictionZh": "僅限非怪獸惡魔角色",
+          "summaryZh": "裝備者血量 W +2！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-lw-bilious",
+          "nameEn": "Bilious Blessing",
+          "nameZh": "膽汁祝聖",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Start of your Shooting phase",
+          "whenZh": "我方射擊階段開始",
+          "targetEn": "1 non-Monster NURGLE Character",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "對 8\" 內敵軍擲 7D6，每個 4+ 造成 1 點致命傷！"
+        },
+        {
+          "id": "cd-st-lw-carnival",
+          "nameEn": "Carnival of Excess",
+          "nameZh": "極樂嘉年華",
+          "cpCost": 1,
+          "turn": "either",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase after enemy fought",
+          "whenZh": "近戰階段敵方揮刀後",
+          "targetEn": "1 non-Monster SLAANESH Character",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該色孽角色單位獲得 [先攻] 並必須立即下一個進行近戰！"
+        },
+        {
+          "id": "cd-st-lw-murder",
+          "nameEn": "Call to Murder",
+          "nameZh": "殺戮召喚",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "fight"
+          ],
+          "whenEn": "Fight phase after charging",
+          "whenZh": "衝鋒後近戰階段",
+          "targetEn": "1 non-Monster KHORNE Character",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "該恐虐角色單位近戰攻擊次數 +1A！"
+        },
+        {
+          "id": "cd-st-lw-skirling",
+          "nameEn": "Skirling Magicks",
+          "nameZh": "嘯鳴巫術",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Your Shooting phase",
+          "whenZh": "我方射擊階段",
+          "targetEn": "1 non-Monster TZEENTCH Character",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "該奸奇角色單位遠程攻擊獲得 [致命命中]！"
+        }
+      ]
+    },
+    {
+      "id": "cd-warptide",
+      "nameEn": "Warptide",
+      "nameZh": "亞空間狂潮（1DP 戰線特化）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleNameEn": "Shudderblink",
+      "ruleNameZh": "顫慄閃現（戰線單位突進後獲 [突擊] 且仍可衝鋒！）",
+      "ruleSummaryZh": "我方所有【戰線 (BATTLELINE)】惡魔單位（放血鬼、瘟疫行者、粉紅／藍色恐魔、魔姬、納垢靈）突進後遠程武器獲 [突擊] 且依然可直接宣告衝鋒！",
+      "enhancements": [
+        {
+          "id": "cd-enh-wt-bane",
+          "nameEn": "Bane-forged Weapons (Upgrade)",
+          "nameZh": "災厄鍛造武器",
+          "points": 15,
+          "restrictionEn": "Legiones Daemonica Battleline unit only.",
+          "restrictionZh": "僅限惡魔戰線單位",
+          "summaryZh": "該戰線單位所有攻擊力量 S +1！"
+        },
+        {
+          "id": "cd-enh-wt-soul",
+          "nameEn": "Soul-hungry Slaughterers (Upgrade)",
+          "nameZh": "噬魂屠戮者",
+          "points": 10,
+          "restrictionEn": "Legiones Daemonica Battleline unit only.",
+          "restrictionZh": "僅限惡魔戰線單位",
+          "summaryZh": "對該戰線單位施放英勇干預／火力警戒計謀費用 -1 CP！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "cd-st-wt-soul",
+          "nameEn": "Soulseeing",
+          "nameZh": "靈魂洞察",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Start of your Shooting phase",
+          "whenZh": "我方射擊階段開始",
+          "targetEn": "1 BATTLELINE unit",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "指定 12\" 內敵軍偵測距離 +6\"！"
+        },
+        {
+          "id": "cd-st-wt-incorp",
+          "nameEn": "Incorporeal Entities",
+          "nameZh": "無形實體",
+          "cpCost": 1,
+          "turn": "opponent",
+          "phases": [
+            "shooting"
+          ],
+          "whenEn": "Opponent's Shooting phase",
+          "whenZh": "對手射擊階段",
+          "targetEn": "1 BATTLELINE unit",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "effectZh": "敵軍高力量 (S > T) 遠程攻擊對該戰線單位致傷 -1！"
+        },
+        {
+          "id": "cd-st-wt-infest",
+          "nameEn": "Daemonic Infestation",
+          "nameZh": "惡魔滋生",
+          "cpCost": 1,
+          "turn": "your",
+          "phases": [
+            "command"
+          ],
+          "whenEn": "Your Command phase",
+          "whenZh": "我方指揮階段",
+          "targetEn": "1 BATTLELINE unit (excl. Pink Horrors)",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
+          "effectZh": "該戰線單位直接回復 3 點血量！"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "cd-belakor",
+      "nameEn": "Be'lakor",
+      "nameZh": "比拉克（黑暗之主 · 首位惡魔親王）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 390
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 20,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "invuln": "4+",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘 1–7 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-bel-shades-w",
+          "nameEn": "Betraying Shades (witchfire)",
+          "nameZh": "背叛陰影（靈能射擊）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "9",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "IGNORES COVER",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-bel-shades-f",
+          "nameEn": "Betraying Shades (focused witchfire)",
+          "nameZh": "背叛陰影（聚焦超載）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS",
+            "IGNORES COVER",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bel-blade-st",
+          "nameEn": "The Blade of Shadows (strike)",
+          "nameZh": "暗影之刃（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-bel-blade-sw",
+          "nameEn": "The Blade of Shadows (sweep)",
+          "nameZh": "暗影之刃（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bel-dm",
+          "nameEn": "The Dark Master & Shadow Form",
+          "nameZh": "黑暗之主（6\" 陰影光環 ＋ 每輪三選一暗影型態）",
+          "type": "datasheet",
+          "textEn": "Area within 6\" is always Shadow of Chaos. Each battle round select 1 Shadow Form: Wreathed in Shadows (6\" 18\" Lone Op), Pall of Despair (9\" force Battle-shock & heal D3), or Shadow Lord (6\" reroll Hit 1s). Supreme Commander (must be Warlord).",
+          "textZh": "周圍 6\" 恆定視為【混沌陰影】！每戰輪開始三選一光環：①暗影庇護（6\" 內友軍 18\" 外不可射）；②絕望帷幕（9\" 內殘血敵軍逼震懾並自回 D3）；③暗影領主（6\" 內全友軍重擲命中 1）。最高統帥（必為戰帥）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "BE'LAKOR",
+        "SUPREME COMMANDER",
+        "STEALTH"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-skarbrand",
+      "nameEn": "Skarbrand",
+      "nameZh": "斯卡布蘭德（被放逐的恐虐狂怒大魔）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 330
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 20,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "invuln": "4+",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘 1–7 血時屠殺與血戮攻擊次數 +2"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-skarb-bellow",
+          "nameEn": "Bellow of endless fury",
+          "nameZh": "無盡狂怒咆哮",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 8,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-skarb-st",
+          "nameEn": "Slaughter and Carnage (strike)",
+          "nameZh": "屠殺與血戮（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-skarb-sw",
+          "nameEn": "Slaughter and Carnage (sweep)",
+          "nameZh": "屠殺與血戮（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "16",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-skarb-rage",
+          "nameEn": "Greater Daemon of Khorne · Rage Embodied · Murderlust",
+          "nameZh": "恐虐大魔（6\" 陰影）· 怒火化身（6\" 恐虐近戰 +1A）· 突進仍可衝鋒",
+          "type": "datasheet",
+          "textEn": "Friendly KHORNE units within 6\" are in Shadow of Chaos and gain +1 Melee Attacks. Eligible to charge after Advancing.",
+          "textZh": "6\" 內友軍恐虐惡魔視為處於混沌陰影且近戰攻擊次數 +1！自身突進 (Advance) 後仍可直接衝鋒。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "SKARBRAND"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-kairos-fateweaver",
+      "nameEn": "Kairos Fateweaver",
+      "nameZh": "凱羅斯・命運編織者（奸奇雙頭大魔）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 305
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 10,
+        "sv": "6+",
+        "w": 20,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "invuln": "4+",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘 1–7 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-kairos-gw-w",
+          "nameEn": "Infernal Gateway (witchfire)",
+          "nameZh": "地獄傳送門（間接轟炸）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6+3",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-kairos-gw-f",
+          "nameEn": "Infernal Gateway (focused witchfire)",
+          "nameZh": "地獄傳送門（聚焦超載）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D3+6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS",
+            "INDIRECT FIRE",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-kairos-staff",
+          "nameEn": "Staff of Tomorrow",
+          "nameZh": "明日之杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2D3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-kairos-heads",
+          "nameEn": "One Head Looks Forward / One Head Looks Back",
+          "nameZh": "雙頭洞悉（指揮階段測 Ld 賺 +1 CP ＋ 12\" 內敵軍計謀加稅 +1 CP）",
+          "type": "datasheet",
+          "textEn": "End of your Command phase: pass Ld test to gain +1 CP. Once per turn, enemy Stratagem within 12\" costs +1 CP. Projects 6\" TZEENTCH Shadow of Chaos.",
+          "textZh": "我方指揮階段通過領導力檢定即得 +1 CP！每回合 1 次令 12\" 內敵軍計謀費用 +1 CP；6\" 內奸奇友軍視為處於混沌陰影。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "KAIROS FATEWEAVER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-rotigus",
+      "nameEn": "Rotigus",
+      "nameZh": "羅提古斯（慈父雨主 · 納垢大魔）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 280
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 12,
+        "sv": "5+",
+        "w": 22,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "130mm",
+        "invuln": "4+",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘 1–7 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-rot-streams",
+          "nameEn": "Streams of brackish filth",
+          "nameZh": "腐穢洪流",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 8,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-rot-rod-st",
+          "nameEn": "Gnarlrod (strike)",
+          "nameZh": "瘤節魔杖（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "LETHAL HITS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-rot-rod-sw",
+          "nameEn": "Gnarlrod (sweep)",
+          "nameZh": "瘤節魔杖（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-rot-deluge",
+          "nameEn": "Virulent Blessing & Deluge of Nurgle",
+          "nameZh": "劇毒祝聖（24\" 標記敵軍受納垢傷害 +1）· 納垢暴雨（6\" 敵軍 -2\"M/-1 OC）",
+          "type": "datasheet",
+          "textEn": "Feel No Pain 6+. Projects 6\" NURGLE Shadow of Chaos. Fight phase: mark visible enemy within 24\" (+1 Damage from NURGLE). Enemies within 6\" suffer -2\" M and -1 OC.",
+          "textZh": "6+ 無懼傷痛；6\" 內納垢友軍視為混沌陰影。近戰階段標記 24\" 敵軍令所有納垢攻擊傷害 +1；周圍 6\" 敵軍移動 -2\"、OC -1！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "ROTIGUS",
+        "FEEL NO PAIN 6+"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-shalaxi-helbane",
+      "nameEn": "Shalaxi Helbane",
+      "nameZh": "莎拉希・地獄災星（色孽獵魔大君）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 315
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 20,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "invuln": "4+",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘 1–7 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-shal-lash",
+          "nameEn": "Lash of Slaanesh",
+          "nameZh": "色孽長鞭",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-shal-pav-w",
+          "nameEn": "Pavane of Slaanesh (witchfire)",
+          "nameZh": "色孽帕凡舞（靈能）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-shal-pav-f",
+          "nameEn": "Pavane of Slaanesh (focused)",
+          "nameZh": "色孽帕凡舞（聚焦超載）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS",
+            "PSYCHIC",
+            "SUSTAINED HITS 3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-shal-spear",
+          "nameEn": "Soulpiercer",
+          "nameZh": "穿魂長矛",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-shal-claws",
+          "nameEn": "Snapping claws",
+          "nameZh": "巨螯利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-shal-hunt",
+          "nameEn": "No Prey Can Evade · Monarch of the Hunt",
+          "nameZh": "獵物難逃（重擲突進與衝鋒）· 狩獵君王（鎖定獵物近戰全重擲命中與致傷）",
+          "type": "datasheet",
+          "textEn": "Projects 6\" SLAANESH Shadow of Chaos. Re-roll Advance and Charge rolls. Pick an enemy quarry: full melee Hit & Wound re-rolls (re-pick when destroyed).",
+          "textZh": "6\" 內色孽友軍視為混沌陰影；常駐重擲突進與衝鋒！開局鎖定 1 支敵軍獵物享近戰命中與致傷全重擲（擊殺後立即換鎖）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "SHALAXI HELBANE"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-skulltaker",
+      "nameEn": "Skulltaker",
+      "nameZh": "奪顱者（恐虐不敗決鬥勇士）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "40mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-skt-sword",
+          "nameEn": "The Slayer Sword",
+          "nameZh": "屠戮聖劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-skt",
+          "nameEn": "Lord of Decapitations · Skulls for Khorne",
+          "nameZh": "斬首之王（領軍近戰全獲 [毀滅創傷]）· 斬殺敵軍角色賺 +1 CP",
+          "type": "datasheet",
+          "textEn": "While leading a unit, melee weapons have [DEVASTATING WOUNDS]. Re-roll Hit & Wound vs CHARACTERs; gain +1 CP when destroying an enemy CHARACTER.",
+          "textZh": "率領放血鬼時全隊近戰獲 [毀滅創傷]！攻擊敵方角色全重擲命中與致傷，擊殺敵方角色直接賺 +1 CP。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "SKULLTAKER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-bloodletters"
+      ]
+    },
+    {
+      "id": "cd-karanak",
+      "nameEn": "Karanak",
+      "nameZh": "卡拉納克（恐虐三頭復仇獵犬）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "75x42mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-kar-roar",
+          "nameEn": "Soul Render",
+          "nameZh": "焚魂咆哮",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-kar-fangs",
+          "nameEn": "Gore-slick fangs",
+          "nameZh": "血淋利齒",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "PRECISION"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-kar",
+          "nameEn": "Prey of the Blood God · Brass Collar of Bloody Vengeance",
+          "nameZh": "血神獵物（鎖定目標全重擲命中與致傷 · 靈能 3+ FNP）",
+          "type": "datasheet",
+          "textEn": "Leads Flesh Hounds (grants Charge re-roll & Prey rerolls). 3+ FNP vs Psychic Attacks.",
+          "textZh": "率領血肉獵犬鎖定 1 支獵物全重擲命中與致傷並重擲衝鋒，對靈能攻擊享 3+ 無懼傷痛。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "BEAST",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "KARANAK"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-flesh-hounds"
+      ]
+    },
+    {
+      "id": "cd-the-changeling",
+      "nameEn": "The Changeling",
+      "nameZh": "百變魔君（奸奇獨行特工）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "40mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-chg-w",
+          "nameEn": "Infernal Flames (witchfire)",
+          "nameZh": "地獄魔焰（噴火）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PSYCHIC",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-chg-f",
+          "nameEn": "Infernal Flames (focused)",
+          "nameZh": "地獄魔焰（聚焦超載）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "HAZARDOUS",
+            "IGNORES COVER",
+            "PSYCHIC",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-chg-staff",
+          "nameEn": "The Trickster's Staff",
+          "nameZh": "詭計之杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-chg",
+          "nameEn": "Formless Horror · Mischief and Confusion",
+          "nameZh": "無形恐懼（敵軍想打它須先過震懾，失敗無法射擊！）· 12\" 擾亂敵軍射擊",
+          "type": "datasheet",
+          "textEn": "Lone Operative, Stealth. Enemy selecting this model as target must pass Battle-shock or cannot target it. Opponent Shooting phase: 12\" enemy suffers -1 Hit (or cannot shoot on 6).",
+          "textZh": "獨行特工＋隱匿！敵軍欲以它為目標須先通過戰鬥震懾測試（失敗不能打它）；敵方射擊階段 12\" 內指定 1 敵軍 2–5 命中 -1、6 直接禁射！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "THE CHANGELING",
+        "LONE OPERATIVE",
+        "STEALTH"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-the-blue-scribes",
+      "nameEn": "The Blue Scribes",
+      "nameZh": "藍色抄寫員（奸奇高速做任務孤行者）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 75
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "60mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-bs-scroll",
+          "nameEn": "Scrolls of Sorcery",
+          "nameZh": "巫術卷軸",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bs-quills",
+          "nameEn": "Sharp quills",
+          "nameZh": "銳利羽筆",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bs",
+          "nameEn": "Lone Operative · Scrolls of Sorcery",
+          "nameZh": "獨行特工（M12\" 飛行搶點專家 · 隨機施放亞空間致命傷）",
+          "type": "datasheet",
+          "textEn": "Lone Operative, Fly. Shooting phase: select visible enemy within 18\" and roll 2D6 for random psychic mortal wounds.",
+          "textZh": "M12\" 飛行＋獨行特工！75 分超值次要任務執行者，並可對 18\" 內敵軍觸發隨機亞空間致命傷。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "EPIC HERO",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "THE BLUE SCRIBES",
+        "LONE OPERATIVE"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-epidemius",
+      "nameEn": "Epidemius",
+      "nameZh": "艾皮德米烏斯（納垢疫病計數官）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "6+",
+        "w": 8,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "60mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-epi-sword",
+          "nameEn": "Balesword",
+          "nameZh": "災禍之劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-epi-nurg",
+          "nameEn": "Nurgling attendants",
+          "nameZh": "納垢靈隨從",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "5+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-epi",
+          "nameEn": "Tally of Pestilence",
+          "nameZh": "疫病點算（領軍瘟疫行者獲 4++ 無敵豁免 · 殲滅敵軍賺 +1 CP）",
+          "type": "datasheet",
+          "textEn": "While leading Plaguebearers, models in unit have 4++ invulnerable save. Gain +1 CP at end of turn if Nurgle units destroyed >= 7 enemy models.",
+          "textZh": "率領瘟疫行者時全隊升級 4+ 無敵豁免！每回合納垢軍團累計擊殺 7 名敵軍模型即於回合結束賺 +1 CP。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "EPIDEMIUS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-plaguebearers"
+      ]
+    },
+    {
+      "id": "cd-horticulous-slimux",
+      "nameEn": "Horticulous Slimux",
+      "nameZh": "霍提庫勒斯・斯萊穆克斯（納垢花園總管）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "105x70mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-hort-shears",
+          "nameEn": "Lopping shears",
+          "nameZh": "修枝巨剪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-hort-mulch",
+          "nameEn": "Acidic maw",
+          "nameZh": "酸液巨口",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-hort",
+          "nameEn": "Cultivator of the Garden of Nurgle",
+          "nameZh": "納垢園丁（率領納垢野獸免費 0 CP 英勇干預 ＋ 播種腐朽巨樹陰影）",
+          "type": "datasheet",
+          "textEn": "Leads Beasts of Nurgle (grants 0 CP Heroic Intervention and re-roll Wound 1s). Start of battle: select 1 terrain feature to count as Shadow of Chaos.",
+          "textZh": "率領納垢野獸享免費 0 CP 英勇干預；開局可選定 1 塊地形為納垢花園（周圍 6\" 恆定為混沌陰影）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "HORTICULOUS SLIMUX"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-beasts-of-nurgle"
+      ]
+    },
+    {
+      "id": "cd-syllesske",
+      "nameEn": "Syll'Esske",
+      "nameZh": "希爾與艾斯克（色孽雙生復仇者）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 120
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 6,
+        "sv": "5+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "50mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-sy-whip",
+          "nameEn": "Scourging whip",
+          "nameZh": "鞭笞長鞭",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-sy-axe",
+          "nameEn": "Axe of Dominion",
+          "nameZh": "統御巨斧",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-sy-whip-m",
+          "nameEn": "Scourging whip (melee)",
+          "nameZh": "鞭笞長鞭（額外攻擊）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-sy",
+          "nameEn": "Prince of Slaanesh · Vengeful Allegiance",
+          "nameZh": "色孽雙魂（率領魔姬 5+ 暴擊致傷 · 陣亡 2+ 滿血起立 1 次！）",
+          "type": "datasheet",
+          "textEn": "While leading Daemonettes, critical wounds on 5+. First time destroyed, on 2+ stand back up with full wounds!",
+          "textZh": "率領色孽魔姬近戰 5+ 觸發暴擊毀滅創傷！首次被擊殺時擲 2+ 直接滿血原地重生！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "SYLL'ESSKE"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-daemonettes"
+      ]
+    },
+    {
+      "id": "cd-the-masque",
+      "nameEn": "The Masque of Slaanesh",
+      "nameZh": "色孽假面舞者（獨行特工）",
+      "role": "Epic Hero",
+      "isEpicHero": true,
+      "isLegends": false,
+      "maxInArmy": 1,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 95
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-masq-claws",
+          "nameEn": "Serrated claws",
+          "nameZh": "鋸齒利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-masq",
+          "nameEn": "The Eternal Dance",
+          "nameZh": "永恆之舞（獨行特工 · 6\" 內指定敵軍令色孽近戰致傷 +1 或敵軍致傷 -1）",
+          "type": "datasheet",
+          "textEn": "Lone Operative, Fights First. Start of Fight phase: select enemy within 6\" to either suffer -1 to Wound or give SLAANESH +1 to Wound against it.",
+          "textZh": "獨行特工＋先攻！近戰階段開始對 6\" 內敵軍二選一：我方色孽打它致傷 +1，或它攻擊我方致傷 -1！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "EPIC HERO",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "THE MASQUE OF SLAANESH",
+        "LONE OPERATIVE",
+        "FIGHTS FIRST"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-bloodthirster",
+      "nameEn": "Bloodthirster",
+      "nameZh": "嗜血狂魔（恐虐大魔）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 320,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 18,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "120x92mm",
+        "invuln": "4+",
+        "damagedThreshold": 6,
+        "damagedText": "剩餘 1–6 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-bt-breath",
+          "nameEn": "Hellfire breath",
+          "nameZh": "地獄火吐息",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bt-gaxe-st",
+          "nameEn": "Great axe of Khorne (strike)",
+          "nameZh": "恐虐巨斧（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "D6+2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-bt-gaxe-sw",
+          "nameEn": "Great axe of Khorne (sweep)",
+          "nameZh": "恐虐巨斧（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bt",
+          "nameEn": "Greater Daemon of Khorne · Daemon Lord · Relentless Carnage",
+          "nameZh": "恐虐大魔（6\" 陰影 ＋ 6\" 恐虐近戰命中 +1 ＋ 近戰結束 8D6 4+ 炸致命傷）",
+          "type": "datasheet",
+          "textEn": "Projects 6\" KHORNE Shadow of Chaos & +1 melee Hit aura. End of Fight phase: roll 8D6 vs engaged enemy (4+ = 1 MW).",
+          "textZh": "6\" 內恐虐友軍視為混沌陰影且近戰命中 +1！近戰階段結束對接戰敵軍擲 8D6，每顆 4+ 造成 1 點致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "FLY",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "BLOODTHIRSTER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-great-unclean-one",
+      "nameEn": "Great Unclean One",
+      "nameZh": "大不淨者（納垢大魔）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 265,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "stats": {
+        "m": "7\"",
+        "t": 12,
+        "sv": "5+",
+        "w": 20,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "130mm",
+        "invuln": "4+",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘 1–7 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-guo-flail",
+          "nameEn": "Plague flail",
+          "nameZh": "瘟疫連枷",
+          "type": "ranged",
+          "range": "6\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-guo-vomit",
+          "nameEn": "Putrid vomit",
+          "nameZh": "腐爛嘔吐",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-guo-sw-st",
+          "nameEn": "Bilesword (strike)",
+          "nameZh": "膽汁巨劍（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-guo-sw-sw",
+          "nameEn": "Bilesword (sweep)",
+          "nameZh": "膽汁巨劍（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-guo",
+          "nameEn": "Greater Daemon of Nurgle · Daemon Lord · Nurgle's Rot",
+          "nameZh": "納垢大魔（6\" 陰影 ＋ 6\" 納垢耐力 +1 ＋ 12\" 敵軍 -1 耐力）",
+          "type": "datasheet",
+          "textEn": "Feel No Pain 6+. Projects 6\" NURGLE Shadow of Chaos & +1 Toughness aura. End of Movement: 12\" enemy suffers -1 Toughness.",
+          "textZh": "6+ 無懼傷痛；6\" 內納垢友軍視為混沌陰影且耐力 T+1！移動結束指定 12\" 內 1 敵軍耐力 T-1（搭配無盡之禮強化升級 5+ FNP）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "GREAT UNCLEAN ONE",
+        "FEEL NO PAIN 6+"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-lord-of-change",
+      "nameEn": "Lord of Change",
+      "nameZh": "萬變魔君（奸奇大魔）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 320,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 10,
+        "sv": "6+",
+        "w": 18,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "invuln": "4+",
+        "damagedThreshold": 7,
+        "damagedText": "剩餘 1–7 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-loc-bolt-w",
+          "nameEn": "Bolt of Change (witchfire)",
+          "nameZh": "變化之箭（靈能射擊）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "9",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-loc-bolt-f",
+          "nameEn": "Bolt of Change (focused)",
+          "nameZh": "變化之箭（聚焦超載）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "9",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "HAZARDOUS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-loc-rod",
+          "nameEn": "Rod of sorcery",
+          "nameZh": "巫術權杖（選配）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-loc-staff",
+          "nameEn": "Staff of Tzeentch",
+          "nameZh": "奸奇魔杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-loc",
+          "nameEn": "Greater Daemon of Tzeentch · Daemon Lord · Master of Magicks",
+          "nameZh": "奸奇大魔（6\" 陰影 ＋ 6\" 奸奇遠程力量 +1 ＋ 變化之箭三選一詞條）",
+          "type": "datasheet",
+          "textEn": "Projects 6\" TZEENTCH Shadow of Chaos & +1 Ranged Strength aura. Shooting phase: Bolt of Change gains [IGNORES COVER], [LETHAL HITS] or [SUSTAINED HITS D3].",
+          "textZh": "6\" 內奸奇友軍視為混沌陰影且遠程武器力量 S+1！射擊階段變化之箭三選一：[無視掩體]／[致命命中]／[連擊 D3]。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "LORD OF CHANGE"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-keeper-of-secrets",
+      "nameEn": "Keeper of Secrets",
+      "nameZh": "守密者（色孽大魔）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 265,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 10,
+        "sv": "5+",
+        "w": 18,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "100mm",
+        "invuln": "4+",
+        "damagedThreshold": 6,
+        "damagedText": "剩餘 1–6 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-kos-ph-w",
+          "nameEn": "Phantasmagoria (witchfire)",
+          "nameZh": "幻象交響（靈能）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-kos-ph-f",
+          "nameEn": "Phantasmagoria (focused)",
+          "nameZh": "幻象交響（聚焦超載）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "9",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-kos-sword",
+          "nameEn": "Witstealer sword",
+          "nameZh": "奪智長劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-kos-claws",
+          "nameEn": "Snapping claws",
+          "nameZh": "巨螯利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-kos",
+          "nameEn": "Greater Daemon of Slaanesh · Daemon Lord · Mesmerising Form",
+          "nameZh": "色孽大魔（6\" 陰影 ＋ 6\" 色孽近戰 AP 改善 1 ＋ 自身被攻擊命中 -1）",
+          "type": "datasheet",
+          "textEn": "Projects 6\" SLAANESH Shadow of Chaos & +1 melee AP aura. Attacks targeting this model suffer -1 to Hit. Optional Shining Aegis upgrades Sv to 3+.",
+          "textZh": "6\" 內色孽友軍視為混沌陰影且近戰武器 AP 額外改善 1！敵方攻擊守密者一律命中 -1（選配光輝神盾升級 3+ 甲）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "KEEPER OF SECRETS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-daemon-prince",
+      "nameEn": "Daemon Prince of Chaos",
+      "nameZh": "混沌惡魔親王（徒步型）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 165
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 10,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-dp-cannon",
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄火砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-dp-st",
+          "nameEn": "Hellforged weapons (strike)",
+          "nameZh": "地獄鑄造武器（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-dp-sw",
+          "nameEn": "Hellforged weapons (sweep)",
+          "nameZh": "地獄鑄造武器（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-dp",
+          "nameEn": "Daemonic Lord · Prince of Darkness · Unholy Vigour · Daemonic Allegiance",
+          "nameZh": "步兵旁獨行特工 ＋ 6\" 隱匿光環 ＋ 每場一次 3++ 無敵 ＋ 四神效忠加成",
+          "type": "datasheet",
+          "textEn": "Lone Operative within 3\" of Daemons Infantry. 6\" Stealth aura. 1/battle 3++ for a phase. Pick God: Khorne (+2S), Tzeentch (+3A gun), Nurgle (+1T), Slaanesh (+2\"M).",
+          "textZh": "距友軍惡魔步兵 3\" 內獲獨行特工！6\" 內友軍全享 [隱匿]；每場一次開 3++ 無敵；編組選四神獲得專屬加成。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "DAEMON PRINCE OF CHAOS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-daemon-prince-wings",
+      "nameEn": "Daemon Prince of Chaos with Wings",
+      "nameZh": "混沌惡魔親王（飛翼型）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 190
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "baseSize": "60mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-dpw-cannon",
+          "nameEn": "Infernal cannon",
+          "nameZh": "煉獄火砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-dpw-st",
+          "nameEn": "Hellforged weapons (strike)",
+          "nameZh": "地獄鑄造武器（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-dpw-sw",
+          "nameEn": "Hellforged weapons (sweep)",
+          "nameZh": "地獄鑄造武器（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-dpw",
+          "nameEn": "Malefic Destruction · Harbinger of Death · Daemonic Allegiance",
+          "nameZh": "每場一次近戰 +3A ＋ 近戰三選一詞條（致命／精準／連擊 1）＋ 四神效忠",
+          "type": "datasheet",
+          "textEn": "1/battle +3 melee Attacks. Each Fight phase pick [LETHAL HITS], [PRECISION] or [SUSTAINED HITS 1]. Pick God: Khorne (+2S), Tzeentch (+3A gun), Nurgle (+1T), Slaanesh (+2\"M).",
+          "textZh": "M12\" 飛行收割者！每場 1 次爆發近戰 +3A，每次近戰三選一 [致命]／[精準]／[連擊 1]。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MONSTER",
+        "CHARACTER",
+        "FLY",
+        "CHAOS",
+        "DAEMON",
+        "DAEMON PRINCE OF CHAOS WITH WINGS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-bloodmaster",
+      "nameEn": "Bloodmaster",
+      "nameZh": "鮮血大師（恐虐使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "40mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bm-blade",
+          "nameEn": "Blade of blood",
+          "nameZh": "鮮血之刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bm",
+          "nameEn": "Blood Begets Blood",
+          "nameZh": "以血還血（率領放血鬼近戰致傷 +1 ＋ 敵軍撤退先承受 D3 致命傷）",
+          "type": "datasheet",
+          "textEn": "While leading Bloodletters, +1 to Melee Wound rolls.",
+          "textZh": "率領放血鬼時全隊近戰致傷 +1，爆發力極高的 65 分神級小領袖。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "BLOODMASTER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-bloodletters"
+      ]
+    },
+    {
+      "id": "cd-rendmaster",
+      "nameEn": "Rendmaster on Blood Throne",
+      "nameZh": "鮮血王座撕裂大師",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 160,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "4+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "120x92mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-rm-blade",
+          "nameEn": "Blade of blood",
+          "nameZh": "鮮血之刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-rm-att",
+          "nameEn": "Attendants' hellblades",
+          "nameZh": "侍從地獄刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-rm",
+          "nameEn": "Blood Throne · Champion Slayer",
+          "nameZh": "鮮血王座（18\" 標記敵軍令全恐虐攻擊 +1S/+1AP/+1D！）",
+          "type": "datasheet",
+          "textEn": "Start of Fight phase: select visible enemy within 18\"; all KHORNE attacks against it get +1 S, +1 AP, +1 D! Re-roll Wounds vs CHARACTER/MONSTER.",
+          "textZh": "恐虐軍團核心增傷引擎！近戰開始標記 18\" 敵軍，全軍恐虐惡魔打它一律 +1 力量、AP 改善 1、傷害 +1！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "RENDMASTER ON BLOOD THRONE"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-skullmaster",
+      "nameEn": "Skullmaster",
+      "nameZh": "顱骨大師（恐虐碾壓騎兵領袖）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 85
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "90x52.5mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-skm-blade",
+          "nameEn": "Blade of blood",
+          "nameZh": "鮮血之刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-skm-horn",
+          "nameEn": "Juggernaut's bladed horn",
+          "nameZh": "鋼牛利角",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LANCE"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-skm",
+          "nameEn": "Devastating Charge",
+          "nameZh": "毀滅衝鋒（率領血碾騎士近戰獲 [毀滅創傷]）",
+          "type": "datasheet",
+          "textEn": "While leading Bloodcrushers, melee weapons have [DEVASTATING WOUNDS].",
+          "textZh": "率領血碾騎士衝鋒時全隊地獄刃與鋼牛利角皆獲 [毀滅創傷]！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "SKULLMASTER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-bloodcrushers"
+      ]
+    },
+    {
+      "id": "cd-changecaster",
+      "nameEn": "Changecaster",
+      "nameZh": "變幻施法者（奸奇步兵使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-cc-fire",
+          "nameEn": "Arcane Fireballs",
+          "nameZh": "秘法火球",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-cc-staff",
+          "nameEn": "Herald combat weapon",
+          "nameZh": "使者魔刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-cc",
+          "nameEn": "Fatespinner",
+          "nameZh": "命運紡織者（率領恐魔遠程獲 [連擊 1] · 命中敵軍逼戰震）",
+          "type": "datasheet",
+          "textEn": "While leading Horrors, ranged weapons have [SUSTAINED HITS 1] and force Battle-shock.",
+          "textZh": "率領粉紅／藍色恐魔射擊獲 [連擊 1] 並於射擊命中後逼敵測試戰鬥震懾。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "CHANGECASTER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-pink-horrors",
+        "cd-blue-horrors"
+      ]
+    },
+    {
+      "id": "cd-exalted-flamer",
+      "nameEn": "Exalted Flamer",
+      "nameZh": "高階奸奇炎魔",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 65
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 6,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "75x42mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-ef-blue",
+          "nameEn": "Fire of Tzeentch (blue fire)",
+          "nameZh": "奸奇藍焰（反重甲）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-ef-pink",
+          "nameEn": "Fire of Tzeentch (pink fire)",
+          "nameZh": "奸奇粉焰（噴火清兵）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PSYCHIC",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-ef-maw",
+          "nameEn": "Flamer mouths",
+          "nameZh": "焰口噬咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-ef",
+          "nameEn": "Blazing Warpfire",
+          "nameZh": "熾烈亞空間焰（率領炎魔全隊射擊獲 [突擊]）",
+          "type": "datasheet",
+          "textEn": "While leading Flamers, ranged weapons have [ASSAULT].",
+          "textZh": "率領奸奇炎魔全隊遠程獲 [突擊]，兼具反重甲藍焰與清海粉焰。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "EXALTED FLAMER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-flamers"
+      ]
+    },
+    {
+      "id": "cd-fateskimmer",
+      "nameEn": "Fateskimmer",
+      "nameZh": "命運掠行者（奸奇戰車使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 95
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 6,
+        "sv": "6+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "120x92mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-fs-fire",
+          "nameEn": "Arcane Fireballs",
+          "nameZh": "秘法火球",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-fs-staff",
+          "nameEn": "Herald combat weapon",
+          "nameZh": "使者魔刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-fs-bite",
+          "nameEn": "Screamer bites",
+          "nameZh": "尖嘯魔撕咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-MONSTER 4+",
+            "ANTI-VEHICLE 4+",
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-fs",
+          "nameEn": "Fateskimmer",
+          "nameZh": "率領奸奇尖嘯魔獲 [致命命中] 並可飛越敵軍造成致命傷",
+          "type": "datasheet",
+          "textEn": "Leads Screamers, granting [LETHAL HITS] in melee and fly-over mortal wounds.",
+          "textZh": "率領奸奇尖嘯魔近戰獲 [致命命中]，高速掠過敵軍可砸下致命傷。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "FATESKIMMER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-screamers"
+      ]
+    },
+    {
+      "id": "cd-fluxmaster",
+      "nameEn": "Fluxmaster",
+      "nameZh": "流變大師（魔盤使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 70
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "60mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-fm-fire",
+          "nameEn": "Arcane Fireballs",
+          "nameZh": "秘法火球",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-fm-staff",
+          "nameEn": "Herald combat weapon",
+          "nameZh": "使者魔刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-fm",
+          "nameEn": "Altered Reality",
+          "nameZh": "扭曲現實（率領恐魔敵軍打我方命中 -1 ＋ 每輪改 1 顆骰）",
+          "type": "datasheet",
+          "textEn": "While leading Horrors, enemy attacks suffer -1 to Hit.",
+          "textZh": "率領粉紅／藍色恐魔時敵方攻擊一律命中 -1，大幅提升恐魔站場坦度。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "FLUXMASTER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-pink-horrors",
+        "cd-blue-horrors"
+      ]
+    },
+    {
+      "id": "cd-poxbringer",
+      "nameEn": "Poxbringer",
+      "nameZh": "痘疫使者（納垢步兵領袖）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-pb-curse",
+          "nameEn": "Foul Blight",
+          "nameZh": "腐敗詛咒",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS",
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-pb-blade",
+          "nameEn": "Balesword",
+          "nameZh": "災禍之劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-pb",
+          "nameEn": "Miasma of Pestilence",
+          "nameZh": "瘟疫瘴氣（率領瘟疫行者 5+ 暴擊命中 ＋ 12\" 內敵軍戰震 -1）",
+          "type": "datasheet",
+          "textEn": "While leading Plaguebearers, unmodified Hit rolls of 5+ score Critical Hits. Enemies within 12\" suffer -1 to Battle-shock tests.",
+          "textZh": "率領瘟疫行者 5+ 觸發 [致命命中]，且 12\" 內敵軍戰鬥震懾 -1！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "POXBRINGER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-plaguebearers"
+      ]
+    },
+    {
+      "id": "cd-sloppity-bilepiper",
+      "nameEn": "Sloppity Bilepiper",
+      "nameZh": "邋遢膽汁笛手（納垢增益使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 55
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-sbp-gut",
+          "nameEn": "Marotter",
+          "nameZh": "腐骨魔杖",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-sbp",
+          "nameEn": "Jolly Gutpipes",
+          "nameZh": "歡快腸笛（率領瘟疫行者每回合三選一：近戰被命中 -1／+2\"M／敵戰震 -1）",
+          "type": "datasheet",
+          "textEn": "While leading Plaguebearers, pick a tune each Command phase (+2\" Move, -1 to be Hit in melee, or enemy Battle-shock penalty).",
+          "textZh": "率領瘟疫行者每回合吹奏一曲增益，超值 55 分戰術輔助領袖。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "SLOPPITY BILEPIPER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-plaguebearers"
+      ]
+    },
+    {
+      "id": "cd-spoilpox-scrivener",
+      "nameEn": "Spoilpox Scrivener",
+      "nameZh": "腐痘書記官（納垢 OC 強化使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "40mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-ss-sneeze",
+          "nameEn": "Disgusting sneezes",
+          "nameZh": "噁心噴嚏",
+          "type": "ranged",
+          "range": "6\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-ss-maw",
+          "nameEn": "Distended maw & plaguemaw",
+          "nameZh": "腫脹魔口",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-ss",
+          "nameEn": "Keep Counting! · Meet Your Quota!",
+          "nameZh": "持續點算（率領瘟疫行者全隊 OC +1 且獲 [連擊 1]！）",
+          "type": "datasheet",
+          "textEn": "While leading Plaguebearers, models gain +1 OC and [SUSTAINED HITS 1] on melee weapons.",
+          "textZh": "讓 10 瘟疫行者變身 OC3 搶點巨獸（總 OC30！）且近戰同時享 [致命]＋[連擊 1]。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "SPOILPOX SCRIVENER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-plaguebearers"
+      ]
+    },
+    {
+      "id": "cd-contorted-epitome",
+      "nameEn": "Contorted Epitome",
+      "nameZh": "扭曲魔鏡（色孽法師使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 115,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 5,
+        "sv": "7+",
+        "w": 8,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "75x42mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-ce-bolt",
+          "nameEn": "Horrible Fascination",
+          "nameZh": "駭人魅惑",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-ce-rav",
+          "nameEn": "Coiled tentacles & ravaging claws",
+          "nameZh": "纏繞觸鬚與利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-ce",
+          "nameEn": "Swallow Energy · Gift of Chaos",
+          "nameZh": "吞噬能量（領軍享靈能／致命傷 4+ FNP ＋ 敵軍撤退受困）",
+          "type": "datasheet",
+          "textEn": "While leading Daemonettes, unit has 4+ FNP vs Psychic/Mortal Wounds and traps enemies trying to Fall Back.",
+          "textZh": "率領色孽魔姬享 4+ 防靈能／致命傷無懼傷痛，並能干擾敵軍撤退。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "CONTORTED EPITOME"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-daemonettes"
+      ]
+    },
+    {
+      "id": "cd-infernal-enrapturess",
+      "nameEn": "Infernal Enrapturess",
+      "nameZh": "煉獄豎琴手（色孽復活使者）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "60x35.5mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-ie-harp",
+          "nameEn": "Heartstring lyre (cacophony)",
+          "nameZh": "心弦豎琴（轟音）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-ie-claws",
+          "nameEn": "Ravaging claws",
+          "nameZh": "撕裂利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-ie",
+          "nameEn": "Harmonic Alignment · Discordant Disruption",
+          "nameZh": "和諧調音（每我方指揮階段復活 D3 名魔姬 ＋ 12\" 敵靈能易失誤）",
+          "type": "datasheet",
+          "textEn": "While leading Daemonettes, return D3 destroyed models in your Command phase.",
+          "textZh": "率領魔姬每回合穩定復活 D3 名魔姬，且 12\" 內敵方靈能檢定易受致命傷。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "INFERNAL ENRAPTURESS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-daemonettes"
+      ]
+    },
+    {
+      "id": "cd-tranceweaver",
+      "nameEn": "Tranceweaver",
+      "nameZh": "迷醉織者（色孽步兵領袖）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 60
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "25mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-tw-claws",
+          "nameEn": "Ravaging claws",
+          "nameZh": "撕裂利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-tw",
+          "nameEn": "Tranceweaver",
+          "nameZh": "迷醉先攻（率領色孽魔姬獲 [先攻] 與陣亡反打）",
+          "type": "datasheet",
+          "textEn": "While leading Daemonettes, unit has Fights First and +1 to Charge.",
+          "textZh": "率領色孽魔姬確保先攻並強化衝鋒機動。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "TRANCEWEAVER",
+        "FIGHTS FIRST"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "leaderTargets": [
+        "cd-daemonettes"
+      ]
+    },
+    {
+      "id": "cd-tormentbringer",
+      "nameEn": "Tormentbringer",
+      "nameZh": "苦痛使者（色孽戰車領袖）",
+      "role": "Character",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 6,
+        "sv": "5+",
+        "w": 12,
+        "ld": "7+",
+        "oc": 4,
+        "baseSize": "120x92mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-tb-lash",
+          "nameEn": "Lashes of torment",
+          "nameZh": "苦痛長鞭",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-tb-claws",
+          "nameEn": "Ravaging claws",
+          "nameZh": "撕裂利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-tb-tongues",
+          "nameEn": "Lashing tongues",
+          "nameZh": "長舌鞭擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-tb",
+          "nameEn": "Hysterical Frenzy (Aura)",
+          "nameZh": "歇斯底里狂熱（6\" 內色孽友軍近戰獲 [連擊 1]）",
+          "type": "datasheet",
+          "textEn": "Aura (6\"): friendly SLAANESH units gain [SUSTAINED HITS 1] in melee.",
+          "textZh": "高速重型戰車！周圍 6\" 內色孽友軍近戰全獲 [連擊 1] 並具衝鋒撞擊致命傷。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHARACTER",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "TORMENTBRINGER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-bloodletters",
+      "nameEn": "Bloodletters",
+      "nameZh": "恐虐放血鬼",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 110
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bl-hellblade",
+          "nameEn": "Hellblade",
+          "nameZh": "地獄刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bl",
+          "nameEn": "Bane of Cowards · Daemonic Icon & Instrument",
+          "nameZh": "懦夫剋星（敵軍撤退須測絕望逃亡 · 聖像 Ld6+ · 樂器衝鋒 +1）",
+          "type": "datasheet",
+          "textEn": "Enemies Falling Back must take Desperate Escape tests (-1 if Battle-shocked). Icon: Ld 6+; Instrument: +1 Charge.",
+          "textZh": "10 模 20 擊 S5 AP-2 D2 的純近戰殺手！配免費聖像（Ld6+）與樂器（衝鋒 +1）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "BLOODLETTERS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-plaguebearers",
+      "nameEn": "Plaguebearers",
+      "nameZh": "納垢瘟疫行者",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 115
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 5,
+        "sv": "7+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "32mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-pb-sword",
+          "nameEn": "Plaguesword",
+          "nameZh": "瘟疫之劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-pbr",
+          "nameEn": "Infected Outbreak · Daemonic Icon & Instrument",
+          "nameZh": "疫病爆發（我方指揮階段黏點控場！· 聖像 Ld6+ · 樂器衝鋒 +1）",
+          "type": "datasheet",
+          "textEn": "Sticky Objectives at end of your Command phase! T5 2W 5++ Battleline.",
+          "textZh": "T5 2血 5++ 超級硬漢戰線！我方指揮階段自動黏點控場（離點仍保持控制）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "PLAGUEBEARERS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-pink-horrors",
+      "nameEn": "Pink Horrors",
+      "nameZh": "奸奇粉紅恐魔",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-ph-flames",
+          "nameEn": "Coruscating Pink Flames",
+          "nameZh": "耀眼粉紅魔焰",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-ph-claws",
+          "nameEn": "Pink claws",
+          "nameZh": "粉紅魔爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-ph",
+          "nameEn": "Split (Pink -> 2 Blue -> 1 Brimstone)",
+          "nameZh": "無盡分裂（粉魔陣亡 4+ 分裂 2 藍魔，藍魔陣亡 4+ 分裂 1 硫磺魔！）",
+          "type": "datasheet",
+          "textEn": "4++ invulnerable save. Each destroyed Pink Horror spawns 2 Blue Horrors on 4+ (and Blue spawns 1 Brimstone on 4+).",
+          "textZh": "4+ 無敵豁免＋打不死的分裂神技，全遊戲最難清掉的佔點鐵壁戰線！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "HORRORS",
+        "PINK"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-blue-horrors",
+      "nameEn": "Blue Horrors",
+      "nameZh": "奸奇藍色恐魔（滲透戰線）",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 125
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 1,
+        "ld": "8+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-bh-flames",
+          "nameEn": "Coruscating Blue Flames",
+          "nameZh": "耀眼藍色魔焰",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "PISTOL",
+            "PSYCHIC"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bh-claws",
+          "nameEn": "Blue claws",
+          "nameZh": "藍色魔爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "5+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bh",
+          "nameEn": "Infiltrators · Sullen Malevolence · Split",
+          "nameZh": "滲透部署（開局卡位 ＋ 6\" 內敵軍 Ld -1 ＋ 4+ 分裂硫磺魔）",
+          "type": "datasheet",
+          "textEn": "Infiltrators, 4++. Enemies within 6\" suffer -1 Ld. Destroyed Blue Horrors split into Brimstone Horrors on 4+.",
+          "textZh": "具【滲透部署 (Infiltrators)】且 4++ 無敵豁免，開局直接卡住無主之地並讓 6\" 內敵軍 Ld -1！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "HORRORS",
+        "BLUE",
+        "INFILTRATORS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-daemonettes",
+      "nameEn": "Daemonettes",
+      "nameZh": "色孽魔姬",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 10,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "25mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-dm-claws",
+          "nameEn": "Slashing claws",
+          "nameZh": "斬裂利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-dm",
+          "nameEn": "Fights First · Horrifying Beauty",
+          "nameZh": "常駐【先攻】＋ 近戰階段開始逼接戰敵軍測試戰鬥震懾！",
+          "type": "datasheet",
+          "textEn": "Fights First. Start of Fight phase: engaged enemies must take Battle-shock test (-1 if Below Half-strength).",
+          "textZh": "M9\" 高速＋常駐【先攻】＋30 擊毀滅創傷利爪，100 分極具威脅的色孽戰線！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "BATTLELINE",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "DAEMONETTES",
+        "FIGHTS FIRST"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-nurglings",
+      "nameEn": "Nurglings",
+      "nameZh": "納垢靈群（45 分滲透干擾神卡）",
+      "role": "Battleline",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 6,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 45
+        },
+        {
+          "models": 6,
+          "basePoints": 90
+        }
+      ],
+      "stats": {
+        "m": "5\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 4,
+        "ld": "8+",
+        "oc": 0,
+        "baseSize": "40mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-nurg-claws",
+          "nameEn": "Diseased claws and teeth",
+          "nameZh": "疫病利爪與尖牙",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "5+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-nurg",
+          "nameEn": "Infiltrators · Mischief Makers",
+          "nameZh": "滲透部署 ＋ 接戰非泰坦敵軍近戰命中 -1（45 分 12 血神級擋路卡）",
+          "type": "datasheet",
+          "textEn": "Infiltrators, OC 0. Engaged non-TITANIC enemies suffer -1 to Melee Hit rolls.",
+          "textZh": "全遊戲性價比最高 45 分 12 血滲透干擾牆！接戰敵軍近戰強制命中 -1（注意 OC0 不可佔點）。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "SWARM",
+        "BATTLELINE",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "NURGLINGS",
+        "INFILTRATORS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "cd-bloodcrushers",
+      "nameEn": "Bloodcrushers",
+      "nameZh": "恐虐血碾騎士",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 95,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 210,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "90x52.5mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bc-blade",
+          "nameEn": "Hellblade",
+          "nameZh": "地獄刃",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "cd-w-bc-horn",
+          "nameEn": "Juggernaut's bladed horn",
+          "nameZh": "鋼牛利角",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LANCE"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bc",
+          "nameEn": "Brass Stampede",
+          "nameZh": "青銅踐踏（衝鋒到位每模擲 1D6，每個 4+ 造成 D3 致命傷！）",
+          "type": "datasheet",
+          "textEn": "After ending a Charge move, roll 1D6 per model vs engaged enemy: each 4+ inflicts D3 mortal wounds!",
+          "textZh": "T7 3+/5++ 4血重裝騎兵！6 隻滿編衝鋒撞下去直接擲 6D6 每個 4+ 炸 D3 致命傷！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "BLOODCRUSHERS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "cd-skull-cannon",
+      "nameEn": "Skull Cannon",
+      "nameZh": "恐虐顱骨巨砲",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 9,
+        "sv": "4+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "120x92mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-sc-cannon",
+          "nameEn": "Skull cannon",
+          "nameZh": "顱骨巨砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-sc-blades",
+          "nameEn": "Attendants' hellblades & biting maw",
+          "nameZh": "侍從地獄刃與巨口",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-sc",
+          "nameEn": "Skull Cannon",
+          "nameZh": "命中敵軍強制測試戰鬥震懾（48\" 遠程觸發惡魔恐懼炸致命傷）",
+          "type": "datasheet",
+          "textEn": "After shooting, select 1 enemy unit hit; it must take a Battle-shock test!",
+          "textZh": "48\" 超遠程砲兵！命中直接逼敵測戰震，完美聯動混沌陰影【惡魔恐懼】遠距收割。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "SKULL CANNON"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-burning-chariot",
+      "nameEn": "Burning Chariot",
+      "nameZh": "奸奇熾焰戰車",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 115
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 8,
+        "sv": "6+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "120x92mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-bch-blue",
+          "nameEn": "Fire of Tzeentch (blue fire)",
+          "nameZh": "奸奇藍焰（反重甲）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "PSYCHIC"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-bch-pink",
+          "nameEn": "Fire of Tzeentch (pink fire)",
+          "nameZh": "奸奇粉焰（噴火清兵）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PSYCHIC",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bch-bite",
+          "nameEn": "Screamer bites & flamer mouths",
+          "nameZh": "尖嘯魔撕咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-MONSTER 4+",
+            "ANTI-VEHICLE 4+"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bch",
+          "nameEn": "Burning Chariot",
+          "nameZh": "射擊命中剝除目標掩體（全軍享受無視掩體集火！）",
+          "type": "datasheet",
+          "textEn": "After shooting, 1 enemy unit hit cannot have the Benefit of Cover until end of phase.",
+          "textZh": "M12\" 飛行剝掩體平台！命中後全軍集火該目標無視掩體。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "BURNING CHARIOT"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-plague-drones",
+      "nameEn": "Plague Drones",
+      "nameZh": "納垢瘟疫魔蠅騎兵",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 110
+        },
+        {
+          "models": 6,
+          "basePoints": 220
+        }
+      ],
+      "stats": {
+        "m": "10\"",
+        "t": 8,
+        "sv": "6+",
+        "w": 5,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "60mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-pd-heads",
+          "nameEn": "Death's heads",
+          "nameZh": "死神腐頭",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-pd-sword",
+          "nameEn": "Plaguesword",
+          "nameZh": "瘟疫之劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ]
+        },
+        {
+          "id": "cd-w-pd-foul",
+          "nameEn": "Foul mouthparts",
+          "nameZh": "腐穢口器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-pd",
+          "nameEn": "Death's Heads",
+          "nameZh": "射擊命中標記敵軍，讓本回合全軍納垢攻擊該目標重擲致傷！",
+          "type": "datasheet",
+          "textEn": "After shooting, select 1 enemy unit hit: friendly NURGLE units re-roll Wound rolls against it this turn!",
+          "textZh": "T8 5血飛行騎兵！射擊標記敵軍直接給予全軍納垢【全重擲致傷】！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "FLY",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "PLAGUE DRONES"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "cd-seekers",
+      "nameEn": "Seekers",
+      "nameZh": "色孽追獵騎兵",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 85
+        },
+        {
+          "models": 10,
+          "basePoints": 170
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "60x35.5mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-sk-claws",
+          "nameEn": "Slashing claws",
+          "nameZh": "斬裂利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "cd-w-sk-tongue",
+          "nameEn": "Lashing tongue",
+          "nameZh": "長舌鞭擊",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LETHAL HITS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-sk",
+          "nameEn": "Scouts 9\" · Unholy Speed",
+          "nameZh": "斥候 9\" ＋ M14\" ＋ 重擲突進與衝鋒（首回合搶點極速突擊）",
+          "type": "datasheet",
+          "textEn": "Scouts 9\". Re-roll Advance and Charge rolls.",
+          "textZh": "斥候 9\" 搭配 M14\" 移動與重擲突進衝鋒，開局第一回合即可搶佔邊路據點。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "SEEKERS",
+        "SCOUTS 9\""
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "cd-hellflayers",
+      "nameEn": "Hellflayers",
+      "nameZh": "色孽剝皮戰車",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        },
+        {
+          "models": 2,
+          "basePoints": 160
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 6,
+        "sv": "5+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "120x92mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-hf-blades",
+          "nameEn": "Bladed axle",
+          "nameZh": "利刃車軸",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "cd-w-hf-claws",
+          "nameEn": "Slashing claws & lashing tongues",
+          "nameZh": "利爪與長舌",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-hf",
+          "nameEn": "Soulscent",
+          "nameZh": "魂香收割（衝鋒造成致命傷並於近戰斬殺敵軍後回復血量）",
+          "type": "datasheet",
+          "textEn": "Charge mortal wounds on 4+; regains lost wounds when destroying models in melee.",
+          "textZh": "80 分高機動 4++ 戰車，擅長衝鋒收割步兵線。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "MOUNTED",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "HELLFLAYERS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "cd-flesh-hounds",
+      "nameEn": "Flesh Hounds",
+      "nameZh": "恐虐血肉獵犬",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 5,
+          "basePoints": 80
+        },
+        {
+          "models": 10,
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "60x35.5mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-fh-roar",
+          "nameEn": "Burning roar (Gore Hound)",
+          "nameZh": "灼熱咆哮（犬首）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-fh-fangs",
+          "nameEn": "Gore-drenched fangs",
+          "nameZh": "血浸利齒",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-fh",
+          "nameEn": "Hunters from the Warp · Collar of Khorne",
+          "nameZh": "亞空間獵手（敵回合結束未接戰免費回後備上下飛機！）· 3+ 防靈能 FNP",
+          "type": "datasheet",
+          "textEn": "End of opponent's turn if not engaged: place into Strategic Reserves! Collar of Khorne: 3+ FNP vs Psychic.",
+          "textZh": "全軍最強 80 分做任務神卡！敵回合結束免費飛回預備隊，下回合隨時空降搶分！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "BEAST",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "FLESH HOUNDS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "cd-flamers",
+      "nameEn": "Flamers",
+      "nameZh": "奸奇炎魔",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 65
+        },
+        {
+          "models": 6,
+          "basePoints": 130
+        }
+      ],
+      "stats": {
+        "m": "9\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-fl-fire",
+          "nameEn": "Flickering flames",
+          "nameZh": "閃爍魔焰",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "PSYCHIC",
+            "TORRENT"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-fl-maw",
+          "nameEn": "Flamer mouths",
+          "nameZh": "焰口噬咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-fl",
+          "nameEn": "Bounding Leaps",
+          "nameZh": "彈跳飛躍（M9\" 飛行 ＋ 4++ ＋ 撤退仍可射擊的必中噴火小組）",
+          "type": "datasheet",
+          "textEn": "Fly, 4++. Eligible to shoot in a turn in which it Fell Back.",
+          "textZh": "65 分 3 模 9 血 4++ 飛行噴火手！撤退仍可射擊且火力警戒極具威懾。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "INFANTRY",
+        "FLY",
+        "PSYKER",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "FLAMERS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "cd-screamers",
+      "nameEn": "Screamers",
+      "nameZh": "奸奇尖嘯魔",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 80
+        },
+        {
+          "models": 6,
+          "basePoints": 160
+        }
+      ],
+      "stats": {
+        "m": "14\"",
+        "t": 4,
+        "sv": "6+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "32mm",
+        "invuln": "4+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-scr-bite",
+          "nameEn": "Lamprey bite",
+          "nameZh": "七鰓鰻噬咬",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-MONSTER 4+",
+            "ANTI-VEHICLE 4+"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-scr",
+          "nameEn": "Slashing Dive",
+          "nameZh": "俯衝斬擊（M14\" 飛行飛越敵軍 4+ 炸致命傷 ＋ 4+ 反載具／怪獸）",
+          "type": "datasheet",
+          "textEn": "Fly, 4++. Moving over an enemy unit inflicts mortal wounds on 4+ per Screamer.",
+          "textZh": "M14\" 飛行＋4++ 無敵＋反載具/怪獸 4+，既可搶分又能突襲敵軍砲台載具。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "BEAST",
+        "FLY",
+        "CHAOS",
+        "DAEMON",
+        "TZEENTCH",
+        "SCREAMERS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "cd-beasts-of-nurgle",
+      "nameEn": "Beasts of Nurgle",
+      "nameZh": "納垢野獸",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 80
+        },
+        {
+          "models": 2,
+          "basePoints": 150
+        }
+      ],
+      "stats": {
+        "m": "6\"",
+        "t": 9,
+        "sv": "6+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "60mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-bon-app",
+          "nameEn": "Putrid appendages",
+          "nameZh": "腐爛觸肢",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-bon",
+          "nameEn": "Scouts 6\" · Grotesque Regeneration",
+          "nameZh": "斥候 6\" ＋ 每階段結束未死直接滿血全回復！",
+          "type": "datasheet",
+          "textEn": "Scouts 6\", Deadly Demise 1. At the end of EACH phase, if wounded and not destroyed, regains ALL lost wounds!",
+          "textZh": "80 分 T9 7血 OC3 斥候神坦！對手若沒在單一階段直接秒殺它，階段結束瞬間回滿 7 血！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "BEAST",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "BEASTS OF NURGLE",
+        "SCOUTS 6\""
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "cd-fiends",
+      "nameEn": "Fiends",
+      "nameZh": "色孽魔獸",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 3,
+          "basePoints": 90,
+          "repetitionTax": [
+            0,
+            0,
+            25
+          ]
+        },
+        {
+          "models": 6,
+          "basePoints": 190,
+          "repetitionTax": [
+            0,
+            0,
+            25
+          ]
+        }
+      ],
+      "stats": {
+        "m": "12\"",
+        "t": 5,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "75x42mm",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-fnd-claws",
+          "nameEn": "Barbed tail and dissecting claws",
+          "nameZh": "倒鉤尾與解剖利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-fnd",
+          "nameEn": "Soporific Musk",
+          "nameZh": "催眠麝香（接戰敵軍撤退強制絕望逃亡測試，震懾再 -1）",
+          "type": "datasheet",
+          "textEn": "Enemies (non-Monster/Vehicle) Falling Back must take Desperate Escape tests (-1 if Battle-shocked).",
+          "textZh": "M12\" 4血野獸，每模 5 擊 S5 AP-2 D2 [毀滅創傷]，且能把敵方步兵牢牢鎖死在近戰中！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "BEAST",
+        "CHAOS",
+        "DAEMON",
+        "SLAANESH",
+        "FIENDS"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ],
+      "modelCountRange": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": "cd-soul-grinder",
+      "nameEn": "Soul Grinder",
+      "nameZh": "靈魂碾壓者（惡魔引擎巨蟹）",
+      "role": "Other",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 180,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "stats": {
+        "m": "8\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 5,
+        "baseSize": "160mm",
+        "invuln": "4+",
+        "damagedThreshold": 5,
+        "damagedText": "剩餘 1–5 血時攻擊命中 -1"
+      },
+      "rangedWeapons": [
+        {
+          "id": "cd-w-sg-harv",
+          "nameEn": "Harvester cannon",
+          "nameZh": "收割者機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-sg-phlegm",
+          "nameEn": "Phlegm bombardment (Nurgle)",
+          "nameZh": "濃痰砲擊（納垢效忠）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE",
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-sg-claw",
+          "nameEn": "Iron claw",
+          "nameZh": "精鋼巨螯",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "cd-w-sg-sword",
+          "nameEn": "Warpsword",
+          "nameZh": "亞空間巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-core-ds",
+          "nameEn": "Deep Strike",
+          "nameZh": "深度打擊",
+          "type": "core",
+          "textEn": "This unit can be set up in Reserves and arrive via Deep Strike (>8\" away, or >6\" wholly within Shadow of Chaos in Daemonic Incursion).",
+          "textZh": "全軍惡魔核心能力：可自後備深度打擊落地（常規距敵 >8\"，於惡魔入侵分遣隊之混沌陰影或大惡魔 6\" 內可 >6\" 貼臉落地）。"
+        },
+        {
+          "id": "cd-ab-sg",
+          "nameEn": "Scuttling Walker · Daemonic Allegiance",
+          "nameZh": "橫行步行機甲（跨過 ≤4\" 地形）· 四神效忠解鎖專屬遠程重武器",
+          "type": "datasheet",
+          "textEn": "Moves over <=4\" terrain & friendly Monsters/Vehicles. Pick Khorne (Torrent 2D6), Tzeentch (48\" S12 D6+2), Nurgle (Indirect D6+1), or Slaanesh (6 shots S9 Dev).",
+          "textZh": "180 分 T11 14血 3+/4++ 重型步行機甲，兼具深打與四神客製遠程火力！"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "VEHICLE",
+        "WALKER",
+        "CHAOS",
+        "DAEMON",
+        "SOUL GRINDER"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-feculent-gnarlmaw",
+      "nameEn": "Feculent Gnarlmaw",
+      "nameZh": "腐朽扭曲魔樹（納垢防禦工事）",
+      "role": "Fortification",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 100
+        }
+      ],
+      "stats": {
+        "m": "-",
+        "t": 9,
+        "sv": "4+",
+        "w": 9,
+        "ld": "7+",
+        "oc": 0,
+        "baseSize": "Terrain",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-fg-roots",
+          "nameEn": "Rotten roots (defensive)",
+          "nameZh": "腐爛根鬚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "5+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-ab-fg",
+          "nameEn": "Shroud of Flies · Diseased Cover",
+          "nameZh": "蠅群帷幕（6\" 內納垢友軍獲掩體與 [隱匿] ＋ 視為混沌陰影）",
+          "type": "datasheet",
+          "textEn": "Aura (6\"): friendly NURGLE units gain Benefit of Cover and Stealth, and enemies within 6\" suffer mortal wounds on 4+.",
+          "textZh": "6\" 內納垢友軍享掩體與隱匿，為陣地防守核心工事。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "FORTIFICATION",
+        "CHAOS",
+        "DAEMON",
+        "NURGLE",
+        "FECULENT GNARLMAW"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    },
+    {
+      "id": "cd-skull-altar",
+      "nameEn": "Skull Altar",
+      "nameZh": "顱骨祭壇（恐虐防禦工事）",
+      "role": "Fortification",
+      "isEpicHero": false,
+      "isLegends": false,
+      "maxInArmy": 3,
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 105
+        }
+      ],
+      "stats": {
+        "m": "-",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 0,
+        "baseSize": "Terrain",
+        "invuln": "5+"
+      },
+      "rangedWeapons": [],
+      "meleeWeapons": [
+        {
+          "id": "cd-w-sa-spikes",
+          "nameEn": "Brass spikes (defensive)",
+          "nameZh": "青銅尖刺",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "5+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cd-ab-sa",
+          "nameEn": "Altar of Khorne",
+          "nameZh": "恐虐祭壇（6\" 內恐虐深打與衝鋒支援 ＋ 干擾敵方靈能）",
+          "type": "datasheet",
+          "textEn": "Aura (6\"): friendly KHORNE units gain Shadow of Chaos and Battle-shock support; enemy Psykers suffer Hazard penalty.",
+          "textZh": "恐虐專屬防禦工事，強化周圍 6\" 恐虐惡魔並壓制敵方靈能者。"
+        }
+      ],
+      "wargearOptions": [],
+      "keywords": [
+        "FORTIFICATION",
+        "CHAOS",
+        "DAEMON",
+        "KHORNE",
+        "SKULL ALTAR"
+      ],
+      "factionKeywords": [
+        "LEGIONES DAEMONICA"
+      ]
+    }
+  ]
+}

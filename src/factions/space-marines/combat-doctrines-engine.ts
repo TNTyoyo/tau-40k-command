@@ -89,10 +89,11 @@ export interface DoctrineAllowances {
  */
 export function getCombatDoctrineAllowances(selectedDetachmentIds: string[]): DoctrineAllowances {
   const has = (id: string) => selectedDetachmentIds.includes(id);
+  const bladeOfUltramarBonus = has('um-blade-of-ultramar') ? 1 : 0;
   return {
-    assault: 1 + (has('sm-assault-brethren') ? 1 : 0),
-    devastator: 1 + (has('sm-devastator-brethren') ? 1 : 0),
-    tactical: 1 + (has('sm-tactical-brethren') ? 1 : 0),
+    assault: 1 + (has('sm-assault-brethren') ? 1 : 0) + bladeOfUltramarBonus,
+    devastator: 1 + (has('sm-devastator-brethren') ? 1 : 0) + bladeOfUltramarBonus,
+    tactical: 1 + (has('sm-tactical-brethren') ? 1 : 0) + bladeOfUltramarBonus,
     flexibleBonus: has('sm-gladius-task-force') ? 1 : 0,
   };
 }

@@ -11790,8 +11790,8 @@
         "CHARACTER",
         "EPIC HERO",
         "IMPERIUM",
-        "GRAVIS",
-        "CHAPTER MASTER"
+        "CHAPTER MASTER",
+        "TERMINATOR"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -11817,46 +11817,56 @@
       ],
       "meleeWeapons": [
         {
-          "id": "cal-gum",
+          "id": "sm-w-mc-gau-m",
           "nameEn": "Gauntlets of Ultramar",
-          "nameZh": "極限之拳（近戰）",
+          "nameZh": "極限護手",
           "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
-          "strength": 8,
+          "strength": 10,
           "ap": -3,
           "damage": "3",
           "keywords": [
             "TWIN-LINKED"
-          ]
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "sm-w-mc-gau-smash",
+          "nameEn": "Gauntlets of Ultramar (Overhead Smash)",
+          "nameZh": "極限護手（重砸額外攻擊）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "sm-marneus-calgar-doctrines",
-          "nameEn": "Combat Doctrines",
-          "nameZh": "戰術準則",
-          "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "id": "sm-ab-mc-ds",
+          "nameEn": "Deep Strike · Codex Adept",
+          "nameZh": "深度打擊 · 法典大師（本隊常駐全三大準則！）",
+          "type": "core",
+          "textEn": "Deep Strike. The assault, devastator and tactical doctrines are all active for this unit.",
+          "textZh": "11E 終結者甲卡爾加自帶深度打擊，且其所在單位同時常駐「突擊、毀滅、戰術」全部三大戰術準則！"
         },
         {
-          "id": "sm-marneus-calgar-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "cal-master",
-          "nameEn": "Master Tactician & Inspiring Leader",
-          "nameZh": "戰術宗師與鼓舞領袖",
+          "id": "sm-ab-mc-mt",
+          "nameEn": "Master Tactician · Thunderhawk Insertion",
+          "nameZh": "戰術大師（9\" 賦予準則）· 雷鷹空降（賦予 1 隊深打！）",
           "type": "datasheet",
-          "textEn": "Ultramarines Chapter Master. Unit is eligible to shoot and declare a charge after Advancing or Falling Back.",
-          "textZh": "極限戰士戰團長：所屬單位突進或撤退後皆可射擊與衝鋒，並具超人戰略家 +1 CP！"
+          "textEn": "Movement phase: select 1 visible friendly Adeptus Astartes unit within 9\" to gain 1 Combat Doctrine until next Command phase. Declare Battle Formations: select 1 friendly Gravis/Phobos/Tacticus unit to gain Deep Strike!",
+          "textZh": "我方移動階段令 9\" 內 1 友軍獲得任一項戰術準則！部署前可賦予 1 支友軍 Gravis／Phobos／Tacticus 單位【深度打擊】！"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
@@ -11895,9 +11905,9 @@
         "t": 10,
         "sv": "2+",
         "invuln": "4+",
-        "w": 12,
+        "w": 16,
         "ld": "5+",
-        "oc": 5,
+        "oc": 4,
         "baseSize": "60mm"
       },
       "keywords": [
@@ -11906,7 +11916,9 @@
         "EPIC HERO",
         "IMPERIUM",
         "PRIMARCH",
-        "SUPREME COMMANDER"
+        "SUPREME COMMANDER",
+        "FEEL NO PAIN 5+",
+        "MOBILE"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -11914,40 +11926,44 @@
       ],
       "rangedWeapons": [
         {
-          "id": "rg-hand",
-          "nameEn": "Hand of Dominion (Ranged)",
-          "nameZh": "統御之手（射擊）",
+          "id": "sm-w-rg-hod-r",
+          "nameEn": "Hand of Dominion",
+          "nameZh": "統御之手（爆矢）",
           "type": "ranged",
-          "range": "30\"",
-          "attacks": "2",
+          "range": "36\"",
+          "attacks": "4",
           "skill": "2+",
           "strength": 6,
           "ap": -2,
           "damage": "2",
           "keywords": [
-            "RAPID FIRE 2"
-          ]
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
-          "id": "rg-emp",
+          "id": "sm-w-rg-sword",
           "nameEn": "Emperor's Sword",
           "nameZh": "帝皇之劍",
           "type": "melee",
           "range": "Melee",
-          "attacks": "14",
+          "attacks": "10",
           "skill": "2+",
-          "strength": 8,
+          "strength": 10,
           "ap": -3,
           "damage": "2",
           "keywords": [
+            "CLEAVE 2",
             "DEVASTATING WOUNDS"
-          ]
+          ],
+          "fixedCount": 1
         },
         {
-          "id": "rg-fist",
-          "nameEn": "Hand of Dominion (Melee)",
+          "id": "sm-w-rg-hod-m",
+          "nameEn": "Hand of Dominion",
           "nameZh": "統御之手（重拳）",
           "type": "melee",
           "range": "Melee",
@@ -11958,34 +11974,35 @@
           "damage": "4",
           "keywords": [
             "LETHAL HITS"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "sm-roboute-guilliman-doctrines",
-          "nameEn": "Combat Doctrines",
-          "nameZh": "戰術準則",
-          "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "id": "sm-ab-rg-fnp",
+          "nameEn": "Feel No Pain 5+ · Codex Adept",
+          "nameZh": "無懼傷痛 5+ · 法典大師（常駐全三大準則！）",
+          "type": "core",
+          "textEn": "Feel No Pain 5+. The assault doctrine, devastator doctrine and tactical doctrine are all active for this unit.",
+          "textZh": "自身擁有 5+ 無懼傷痛，且同時常駐「突擊、毀滅、戰術」全部三大戰術準則！"
         },
         {
-          "id": "sm-roboute-guilliman-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "rg-author",
-          "nameEn": "Author of the Codex & Armour of Fate",
-          "nameZh": "聖典執筆者與命運戰甲",
+          "id": "sm-ab-rg-aura",
+          "nameEn": "Primarch of the XIII (Aura) · Author of the Codex",
+          "nameZh": "第十三軍團原體（6\" 重擲命中 1/致傷 1）· 法典著者（12\" 額外賦予準則！）",
           "type": "datasheet",
-          "textEn": "11E Daemon-Primarch-tier Guilliman: Aura buffs for nearby ADEPTUS ASTARTES units, Lone Operative near Infantry, and stands back up on 3+ when destroyed.",
-          "textZh": "11E 全面強化至原體級戰力：具備多項戰場光環、鄰近步兵孤獨特工、陣亡 3+ 復活。"
+          "textEn": "Aura (6\"): friendly Adeptus Astartes re-roll Hit 1s and Wound 1s. In your Movement phase, select 1 visible friendly Adeptus Astartes unit within 12\" and grant it 1 extra Combat Doctrine until next Command phase.",
+          "textZh": "6\" 內所有友軍星際戰士重擲命中 1 與致傷 1！我方移動階段可指定 12\" 內 1 支友軍額外獲得 1 項戰術準則（可與全軍準則疊加）！"
+        },
+        {
+          "id": "sm-ab-rg-lone",
+          "nameEn": "Leader of Astartes · Supreme Commander",
+          "nameZh": "阿斯塔特領袖（步兵 3\" 內獨行特工）· 最高統帥",
+          "type": "datasheet",
+          "textEn": "Lone Operative within 3\" of friendly Adeptus Astartes Infantry. Must be your Warlord.",
+          "textZh": "距友軍星際戰士步兵 3\" 內獲【獨行特工】保護；必為軍表戰帥。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",

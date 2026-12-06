@@ -26,6 +26,7 @@ import {
   clearAllGuardOrdersOnMyCommandStart,
   createInitialVoiceOfCommandState,
 } from '../factions/astra-militarum/voice-of-command-engine.ts';
+import { createInitialShadowOfChaosState } from '../factions/chaos-daemons/shadow-of-chaos-engine.ts';
 import { createInitialHarbingersState } from '../factions/chaos-knights/harbingers-engine.ts';
 import {
   createInitialKatahState,
@@ -42,6 +43,7 @@ import {
 } from '../factions/emperors-children/thrill-seekers-engine.ts';
 import { createInitialCultAmbushState } from '../factions/genestealer-cults/cult-ambush-engine.ts';
 import { createInitialGateOfInfinityState } from '../factions/grey-knights/gate-of-infinity-engine.ts';
+import { createInitialAssignedAgentsState } from '../factions/imperial-agents/assigned-agents-engine.ts';
 import { createInitialCodeChivalricState } from '../factions/imperial-knights/code-chivalric-engine.ts';
 import { createInitialPrioritisedEfficiencyState } from '../factions/leagues-of-votann/prioritised-efficiency-engine.ts';
 import {
@@ -207,6 +209,10 @@ export function createBattleFromRoster(
       roster.factionId === 'imperial-knights' ? createInitialCodeChivalricState() : undefined,
     harbingersOfDread:
       roster.factionId === 'chaos-knights' ? createInitialHarbingersState() : undefined,
+    shadowOfChaos:
+      roster.factionId === 'chaos-daemons' ? createInitialShadowOfChaosState() : undefined,
+    assignedAgents:
+      roster.factionId === 'imperial-agents' ? createInitialAssignedAgentsState() : undefined,
     cpLedger: [],
     logs: [
       {
@@ -827,6 +833,10 @@ export function createPlayerSlotFromRoster(
       roster.factionId === 'imperial-knights' ? createInitialCodeChivalricState() : undefined,
     harbingersOfDread:
       roster.factionId === 'chaos-knights' ? createInitialHarbingersState() : undefined,
+    shadowOfChaos:
+      roster.factionId === 'chaos-daemons' ? createInitialShadowOfChaosState() : undefined,
+    assignedAgents:
+      roster.factionId === 'imperial-agents' ? createInitialAssignedAgentsState() : undefined,
   };
 }
 
@@ -922,6 +932,8 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     thrillSeekers: slotA.thrillSeekers,
     codeChivalric: slotA.codeChivalric,
     harbingersOfDread: slotA.harbingersOfDread,
+    shadowOfChaos: slotA.shadowOfChaos,
+    assignedAgents: slotA.assignedAgents,
     cpLedger: [],
     logs: [
       {
@@ -991,6 +1003,8 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     thrillSeekers: battle.thrillSeekers,
     codeChivalric: battle.codeChivalric,
     harbingersOfDread: battle.harbingersOfDread,
+    shadowOfChaos: battle.shadowOfChaos,
+    assignedAgents: battle.assignedAgents,
   };
 
   const updatedOpp: BattlePlayerSlot = {
@@ -1075,6 +1089,8 @@ export function switchBattleViewingPlayer(
     thrillSeekers: nextSlot.thrillSeekers,
     codeChivalric: nextSlot.codeChivalric,
     harbingersOfDread: nextSlot.harbingersOfDread,
+    shadowOfChaos: nextSlot.shadowOfChaos,
+    assignedAgents: nextSlot.assignedAgents,
   };
 }
 
@@ -1164,6 +1180,8 @@ export function attachOpponentRosterToBattle(
     slotA.thrillSeekers = battle.thrillSeekers;
     slotA.codeChivalric = battle.codeChivalric;
     slotA.harbingersOfDread = battle.harbingersOfDread;
+    slotA.shadowOfChaos = battle.shadowOfChaos;
+    slotA.assignedAgents = battle.assignedAgents;
 
     slotB = createPlayerSlotFromRoster('B', oppRoster, oppFaction, {
       label: '玩家 B',
@@ -1251,6 +1269,8 @@ export function applyMatchSyncSnapshot(
     thrillSeekers: mySlot.thrillSeekers,
     codeChivalric: mySlot.codeChivalric,
     harbingersOfDread: mySlot.harbingersOfDread,
+    shadowOfChaos: mySlot.shadowOfChaos,
+    assignedAgents: mySlot.assignedAgents,
     players: structuredClone(snapshot.players),
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };

@@ -94,7 +94,7 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
       aria-label="開啟陣營選擇面板"
       aria-haspopup="dialog"
       className="min-h-[36px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-gold)] transition inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0 max-w-[155px] sm:max-w-[200px]"
-      title="切換操作陣營（已上線與籌備中陣營總覽）"
+      title="切換操作陣營（全 29 陣營 11 版完整總覽）"
     >
       <span
         className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border"
@@ -271,96 +271,98 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
             </div>
           </section>
 
-          {/* 2. Collapsible Coming Soon Factions (26) */}
-          <div className="border-t border-[var(--border-main)] pt-3 space-y-3">
-            <button
-              type="button"
-              onClick={() => setShowPlanned((v) => !v)}
-              aria-expanded={showPlanned}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)] flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] transition cursor-pointer"
-            >
-              <span>查看籌備中陣營 ({plannedCount})</span>
-              {showPlanned ? (
-                <ChevronUp className="w-4 h-4 shrink-0" />
-              ) : (
-                <ChevronDown className="w-4 h-4 shrink-0" />
-              )}
-            </button>
+          {/* 2. Collapsible Coming Soon Factions — hidden once all 29/29 factions are live */}
+          {plannedCount > 0 && (
+            <div className="border-t border-[var(--border-main)] pt-3 space-y-3">
+              <button
+                type="button"
+                onClick={() => setShowPlanned((v) => !v)}
+                aria-expanded={showPlanned}
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)] flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] transition cursor-pointer"
+              >
+                <span>查看籌備中陣營 ({plannedCount})</span>
+                {showPlanned ? (
+                  <ChevronUp className="w-4 h-4 shrink-0" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 shrink-0" />
+                )}
+              </button>
 
-            {showPlanned && (
-              <div className="space-y-4 pt-1">
-                {FACTION_GROUPS.map((group) => {
-                  const entries = getFactionCatalogByGroup(group.id).filter(
-                    (e) => !isFactionReady(e.id)
-                  );
-                  if (entries.length === 0) return null;
-                  return (
-                    <section key={group.id} aria-label={`${group.nameZh}籌備中陣營`} className="space-y-2">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex items-baseline gap-1.5 shrink-0">
-                          <h3 className="text-xs font-black tracking-wide text-[var(--text-muted)]">
-                            {group.nameZh}
-                          </h3>
-                          <span className="text-[10px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
-                            {group.nameEn}
-                          </span>
+              {showPlanned && (
+                <div className="space-y-4 pt-1">
+                  {FACTION_GROUPS.map((group) => {
+                    const entries = getFactionCatalogByGroup(group.id).filter(
+                      (e) => !isFactionReady(e.id)
+                    );
+                    if (entries.length === 0) return null;
+                    return (
+                      <section key={group.id} aria-label={`${group.nameZh}籌備中陣營`} className="space-y-2">
+                        <div className="flex items-center gap-2.5">
+                          <div className="flex items-baseline gap-1.5 shrink-0">
+                            <h3 className="text-xs font-black tracking-wide text-[var(--text-muted)]">
+                              {group.nameZh}
+                            </h3>
+                            <span className="text-[10px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
+                              {group.nameEn}
+                            </span>
+                          </div>
+                          <div className="flex-1 h-px bg-[var(--border-main)]" />
                         </div>
-                        <div className="flex-1 h-px bg-[var(--border-main)]" />
-                      </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                        {entries.map((entry) => {
-                          const isVeryLightAccent =
-                            entry.accentColor.toUpperCase() === '#E2E8F0' ||
-                            entry.accentColor.toUpperCase() === '#CBD5E1';
-                          const chipBg =
-                            theme === 'parchment' && isVeryLightAccent
-                              ? 'rgba(51, 65, 85, 0.10)'
-                              : `color-mix(in srgb, ${entry.accentColor} 15%, transparent)`;
-                          const chipBorder =
-                            theme === 'parchment' && isVeryLightAccent
-                              ? 'rgba(51, 65, 85, 0.28)'
-                              : `color-mix(in srgb, ${entry.accentColor} 45%, transparent)`;
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                          {entries.map((entry) => {
+                            const isVeryLightAccent =
+                              entry.accentColor.toUpperCase() === '#E2E8F0' ||
+                              entry.accentColor.toUpperCase() === '#CBD5E1';
+                            const chipBg =
+                              theme === 'parchment' && isVeryLightAccent
+                                ? 'rgba(51, 65, 85, 0.10)'
+                                : `color-mix(in srgb, ${entry.accentColor} 15%, transparent)`;
+                            const chipBorder =
+                              theme === 'parchment' && isVeryLightAccent
+                                ? 'rgba(51, 65, 85, 0.28)'
+                                : `color-mix(in srgb, ${entry.accentColor} 45%, transparent)`;
 
-                          return (
-                            <button
-                              key={entry.id}
-                              type="button"
-                              onClick={() => handleCardClick(entry)}
-                              className="group relative rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-2.5 text-left flex items-center gap-2.5 opacity-70 hover:opacity-90 hover:border-[var(--border-strong)] transition cursor-pointer min-h-[54px]"
-                            >
-                              <span
-                                className="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0"
-                                style={{
-                                  backgroundColor: chipBg,
-                                  borderColor: chipBorder,
-                                }}
+                            return (
+                              <button
+                                key={entry.id}
+                                type="button"
+                                onClick={() => handleCardClick(entry)}
+                                className="group relative rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-2.5 text-left flex items-center gap-2.5 opacity-70 hover:opacity-90 hover:border-[var(--border-strong)] transition cursor-pointer min-h-[54px]"
                               >
-                                <FactionEmblem entry={entry} size={18} />
-                              </span>
-                              <div className="min-w-0 flex-1">
-                                <div className="flex items-center justify-between gap-1">
-                                  <span className="text-xs font-bold leading-tight truncate text-[var(--text-main)]">
-                                    {entry.nameZh}
-                                  </span>
-                                  <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-surface-2)] border border-[var(--border-main)] text-[var(--text-muted)] text-[10px] font-semibold shrink-0">
-                                    籌備中
-                                  </span>
+                                <span
+                                  className="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0"
+                                  style={{
+                                    backgroundColor: chipBg,
+                                    borderColor: chipBorder,
+                                  }}
+                                >
+                                  <FactionEmblem entry={entry} size={18} />
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center justify-between gap-1">
+                                    <span className="text-xs font-bold leading-tight truncate text-[var(--text-main)]">
+                                      {entry.nameZh}
+                                    </span>
+                                    <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-surface-2)] border border-[var(--border-main)] text-[var(--text-muted)] text-[10px] font-semibold shrink-0">
+                                      籌備中
+                                    </span>
+                                  </div>
+                                  <div className="text-[10px] font-mono-hud text-[var(--text-muted)] truncate mt-0.5">
+                                    {entry.nameEn}
+                                  </div>
                                 </div>
-                                <div className="text-[10px] font-mono-hud text-[var(--text-muted)] truncate mt-0.5">
-                                  {entry.nameEn}
-                                </div>
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </section>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

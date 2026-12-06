@@ -717,6 +717,30 @@ export interface HarbingersOfDreadState {
   lastRandomRoll?: [number, number];
 }
 
+export interface ShadowOfChaosState {
+  /** Your deployment zone is always within Shadow of Chaos passively; toggle No Man's Land & Opponent Deployment when controlling >= half objectives */
+  noMansLandActive: boolean;
+  opponentDeploymentActive: boolean;
+  /** Optional Scintillating Legion Flux tokens (player / opponent) */
+  myFluxTokens: number;
+  oppFluxTokens: number;
+}
+
+export type IaAtAllCostsMode = 'eliminate' | 'acquire';
+export type IaOrdoXenosTacticId = 'furor' | 'malleus' | 'purgatus';
+
+export interface AssignedAgentsState {
+  /** Pre-game Shadow Assignment assassin swap tracker */
+  shadowAssignmentUsed: boolean;
+  swappedAssassinNote?: string;
+  /** Imperialis Fleet At All Costs mode + marked target or objective label */
+  atAllCostsMode: IaAtAllCostsMode;
+  markedTargetLabel: string;
+  /** Ordo Xenos Alien Hunters Mission Tactics (1/battle each) */
+  activeOrdoXenosTactic?: IaOrdoXenosTacticId | null;
+  usedOrdoXenosTactics?: IaOrdoXenosTacticId[];
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -753,6 +777,8 @@ export interface BattlePlayerSlot {
   thrillSeekers?: ThrillSeekersState;
   codeChivalric?: CodeChivalricState;
   harbingersOfDread?: HarbingersOfDreadState;
+  shadowOfChaos?: ShadowOfChaosState;
+  assignedAgents?: AssignedAgentsState;
 }
 
 export interface BattleMissionSetup {
@@ -825,6 +851,8 @@ export interface ActiveBattleState {
   thrillSeekers?: ThrillSeekersState;
   codeChivalric?: CodeChivalricState;
   harbingersOfDread?: HarbingersOfDreadState;
+  shadowOfChaos?: ShadowOfChaosState;
+  assignedAgents?: AssignedAgentsState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

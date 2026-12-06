@@ -5,6 +5,7 @@ import { AELDARI_FACTION_CONFIG } from '../factions/aeldari/config.ts';
 import { ASTRA_MILITARUM_FACTION_CONFIG } from '../factions/astra-militarum/config.ts';
 import { BLACK_TEMPLARS_FACTION_CONFIG } from '../factions/black-templars/config.ts';
 import { BLOOD_ANGELS_FACTION_CONFIG } from '../factions/blood-angels/config.ts';
+import { CD_FACTION_CONFIG } from '../factions/chaos-daemons/config.ts';
 import { CK_FACTION_CONFIG } from '../factions/chaos-knights/config.ts';
 import { CSM_FACTION_CONFIG } from '../factions/chaos-space-marines/config.ts';
 import { CUSTODES_FACTION_CONFIG } from '../factions/custodes/config.ts';
@@ -15,6 +16,7 @@ import { DRUKHARI_FACTION_CONFIG } from '../factions/drukhari/config.ts';
 import { EC_FACTION_CONFIG } from '../factions/emperors-children/config.ts';
 import { GSC_FACTION_CONFIG } from '../factions/genestealer-cults/config.ts';
 import { GREY_KNIGHTS_FACTION_CONFIG } from '../factions/grey-knights/config.ts';
+import { IA_FACTION_CONFIG } from '../factions/imperial-agents/config.ts';
 import { IK_FACTION_CONFIG } from '../factions/imperial-knights/config.ts';
 import { VOTANN_FACTION_CONFIG } from '../factions/leagues-of-votann/config.ts';
 import { NECRONS_FACTION_CONFIG } from '../factions/necrons/config.ts';
@@ -24,6 +26,7 @@ import { SPACE_WOLVES_FACTION_CONFIG } from '../factions/space-wolves/config.ts'
 import { TAU_FACTION_CONFIG } from '../factions/tau/config.ts';
 import { THOUSAND_SONS_FACTION_CONFIG } from '../factions/thousand-sons/config.ts';
 import { TYRANIDS_FACTION_CONFIG } from '../factions/tyranids/config.ts';
+import { ULTRAMARINES_FACTION_CONFIG } from '../factions/ultramarines/config.ts';
 import { WORLD_EATERS_FACTION_CONFIG } from '../factions/world-eaters/config.ts';
 import type {
   ArmyRuleSection,
@@ -161,6 +164,9 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'emperors-children': EC_FACTION_CONFIG,
   'imperial-knights': IK_FACTION_CONFIG,
   'chaos-knights': CK_FACTION_CONFIG,
+  'chaos-daemons': CD_FACTION_CONFIG,
+  'imperial-agents': IA_FACTION_CONFIG,
+  ultramarines: ULTRAMARINES_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -190,6 +196,9 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'emperors-children': EC_FACTION_CONFIG.baseline,
   'imperial-knights': IK_FACTION_CONFIG.baseline,
   'chaos-knights': CK_FACTION_CONFIG.baseline,
+  'chaos-daemons': CD_FACTION_CONFIG.baseline,
+  'imperial-agents': IA_FACTION_CONFIG.baseline,
+  ultramarines: ULTRAMARINES_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -219,6 +228,9 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'emperors-children': EC_FACTION_CONFIG.plugin,
   'imperial-knights': IK_FACTION_CONFIG.plugin,
   'chaos-knights': CK_FACTION_CONFIG.plugin,
+  'chaos-daemons': CD_FACTION_CONFIG.plugin,
+  'imperial-agents': IA_FACTION_CONFIG.plugin,
+  ultramarines: ULTRAMARINES_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -247,6 +259,9 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   'emperors-children': [...EC_FACTION_CONFIG.armyRuleWidgets],
   'imperial-knights': [...IK_FACTION_CONFIG.armyRuleWidgets],
   'chaos-knights': [...CK_FACTION_CONFIG.armyRuleWidgets],
+  'chaos-daemons': [...CD_FACTION_CONFIG.armyRuleWidgets],
+  'imperial-agents': [...IA_FACTION_CONFIG.armyRuleWidgets],
+  ultramarines: [...ULTRAMARINES_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

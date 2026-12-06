@@ -46,9 +46,9 @@ const asConfig = getFactionConfig('adepta-sororitas');
 const amUnitMap = new Map(amConfig.units.map((u) => [u.id, u]));
 const asUnitMap = new Map(asConfig.units.map((u) => [u.id, u]));
 
-test('FACTION_CATALOG reaches 26 / 29 ready factions with Astra Militarum & Adepta Sororitas live', () => {
+test('FACTION_CATALOG reaches 29 / 29 ready factions with Astra Militarum & Adepta Sororitas live', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 26);
+  assert.equal(ready.length, 29);
   assert.equal(isFactionReady('astra-militarum'), true);
   assert.equal(isFactionReady('adepta-sororitas'), true);
 
