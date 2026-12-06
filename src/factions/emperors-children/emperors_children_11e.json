@@ -42,9 +42,10 @@
           "nameZh": "黑暗榮耀之誓",
           "points": 25,
           "detachmentId": "ec-coterie-of-the-conceited",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "While leading, improve Leadership and OC of models in bearer's unit by 1.",
-          "textZh": "領袖附掛期間，全隊領導值與目標控制 OC 各改善 1！"
+          "textZh": "領袖附掛期間，全隊領導值與目標控制 OC 各改善 1！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-cot-serv",
@@ -52,9 +53,10 @@
           "nameZh": "永恆奴役之誓",
           "points": 25,
           "detachmentId": "ec-coterie-of-the-conceited",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "First time bearer is destroyed, end of phase pass Ld test to revive with D6 wounds.",
-          "textZh": "首次陣亡於階段末通過領導檢定即可原地以 D6 血復活！"
+          "textZh": "首次陣亡於階段末通過領導檢定即可原地以 D6 血復活！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-cot-pain",
@@ -62,9 +64,10 @@
           "nameZh": "凡塵劇痛之誓",
           "points": 15,
           "detachmentId": "ec-coterie-of-the-conceited",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Start of Shooting phase, enemy within 12\" takes Ld test (-2 if Battle-shocked) or suffers 3 MW.",
-          "textZh": "射擊階段開始令 12\" 內 1 支敵軍測領導（震懾 -2），未過直接吃 3 致命傷！"
+          "textZh": "射擊階段開始令 12\" 內 1 支敵軍測領導（震懾 -2），未過直接吃 3 致命傷！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-cot-fort",
@@ -72,9 +75,10 @@
           "nameZh": "不潔幸運之誓",
           "points": 30,
           "detachmentId": "ec-coterie-of-the-conceited",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Once per turn, flip 1 Hit, Wound or Save roll in bearer's unit to an unmodified 6.",
-          "textZh": "每回合 1 次（未震懾時）將小隊 1 顆命中／致傷／豁免骰直接改為未修正 6！"
+          "textZh": "每回合 1 次（未震懾時）將小隊 1 顆命中／致傷／豁免骰直接改為未修正 6！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         }
       ],
       "stratagems": [
@@ -93,10 +97,14 @@
           "turn": "either",
           "detachmentId": "ec-coterie-of-the-conceited",
           "isCounterPlay": true,
-          "timingZh": "任一階段（分配攻擊／致命傷後）",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "Feel No Pain 6+ (4+ against mortal wounds).",
-          "effectZh": "本階段獲得 6+ 無懼傷痛（對致命傷更升至 4+ FNP）！"
+          "effectZh": "本階段獲得 6+ 無懼傷痛（對致命傷更升至 4+ FNP）！",
+          "whenZh": "任一階段（分配攻擊／致命傷後）",
+          "whenEn": "任一階段（分配攻擊／致命傷後）",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-cot-unsh",
@@ -109,10 +117,14 @@
           "turn": "your",
           "detachmentId": "ec-coterie-of-the-conceited",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "Ignore all modifiers to BS, WS, Hit rolls and Wound rolls until end of turn.",
-          "effectZh": "本回合攻擊無視所有 BS／WS／命中／致傷負面修正！"
+          "effectZh": "本回合攻擊無視所有 BS／WS／命中／致傷負面修正！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-cot-pain",
@@ -125,10 +137,14 @@
           "turn": "either",
           "detachmentId": "ec-coterie-of-the-conceited",
           "isCounterPlay": true,
-          "timingZh": "近戰階段開始",
           "targetZh": "1 隊帝皇之子步兵",
           "effectEn": "Engaged enemy models must allocate their melee attacks to your unit.",
-          "effectZh": "強制接戰中的所有敵軍模型必須優先攻擊此隊！"
+          "effectZh": "強制接戰中的所有敵軍模型必須優先攻擊此隊！",
+          "whenZh": "近戰階段開始",
+          "whenEn": "近戰階段開始",
+          "targetEn": "1 隊帝皇之子步兵",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-cot-perf",
@@ -141,10 +157,14 @@
           "turn": "either",
           "detachmentId": "ec-coterie-of-the-conceited",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "Re-roll all Hit rolls.",
-          "effectZh": "本階段近戰全重擲命中骰！"
+          "effectZh": "本階段近戰全重擲命中骰！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-cot-arro",
@@ -158,10 +178,14 @@
           "turn": "either",
           "detachmentId": "ec-coterie-of-the-conceited",
           "isCounterPlay": false,
-          "timingZh": "殲滅敵軍後（每戰輪限 1 次）",
           "targetZh": "剛殲滅敵軍的帝皇之子單位",
           "effectEn": "Increase your Pledge to Slaanesh by 1.",
-          "effectZh": "順風加碼！立刻將本輪色孽誓約數額外 +1 以搶拿更多契約點！"
+          "effectZh": "順風加碼！立刻將本輪色孽誓約數額外 +1 以搶拿更多契約點！",
+          "whenZh": "殲滅敵軍後（每戰輪限 1 次）",
+          "whenEn": "殲滅敵軍後（每戰輪限 1 次）",
+          "targetEn": "剛殲滅敵軍的帝皇之子單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-cot-arm",
@@ -175,10 +199,14 @@
           "turn": "either",
           "detachmentId": "ec-coterie-of-the-conceited",
           "isCounterPlay": true,
-          "timingZh": "對手射擊或近戰階段",
           "targetZh": "1 隊被瞄準的帝皇之子單位",
           "effectEn": "Worsen AP of incoming attacks by 1.",
-          "effectZh": "本次敵方攻擊 AP 惡化 1！"
+          "effectZh": "本次敵方攻擊 AP 惡化 1！",
+          "whenZh": "對手射擊或近戰階段",
+          "whenEn": "對手射擊或近戰階段",
+          "targetEn": "1 隊被瞄準的帝皇之子單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -205,9 +233,10 @@
           "nameZh": "黑暗祝福",
           "points": 10,
           "detachmentId": "ec-carnival-of-excess",
-          "eligibilityZh": "僅限帝皇之子步兵角色",
           "textEn": "Once per battle, bearer gains 3+ invulnerable save for the phase.",
-          "textZh": "每場 1 次於被選為目標後，裝備者本階段獲得 3+ 無敵豁免！"
+          "textZh": "每場 1 次於被選為目標後，裝備者本階段獲得 3+ 無敵豁免！",
+          "restrictionZh": "僅限帝皇之子步兵角色",
+          "restrictionEn": "僅限帝皇之子步兵角色"
         },
         {
           "id": "ec-enh-coe-emp",
@@ -215,9 +244,10 @@
           "nameZh": "亞空間滲透",
           "points": 15,
           "detachmentId": "ec-carnival-of-excess",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Heroic Intervention costs -1 CP on bearer's unit.",
-          "textZh": "對裝備者小隊使用「英勇干預」計謀費用 -1 CP！"
+          "textZh": "對裝備者小隊使用「英勇干預」計謀費用 -1 CP！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-coe-blade",
@@ -225,9 +255,10 @@
           "nameZh": "附魔之刃",
           "points": 35,
           "detachmentId": "ec-carnival-of-excess",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "+1 A to 1 melee weapon; when fighting may add +1 D, [DEVASTATING WOUNDS] and [HAZARDOUS].",
-          "textZh": "指定 1 把近戰武器攻擊 +1；近戰時可超載額外 +1 傷害並獲 [毀滅創傷][危險]！"
+          "textZh": "指定 1 把近戰武器攻擊 +1；近戰時可超載額外 +1 傷害並獲 [毀滅創傷][危險]！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-coe-walk",
@@ -235,9 +266,10 @@
           "nameZh": "亞空間行者",
           "points": 35,
           "detachmentId": "ec-carnival-of-excess",
-          "eligibilityZh": "僅限帝皇之子角色或秘密守衛者 (Keeper of Secrets)",
           "textEn": "Auto-Advance 6\" and move through enemy models (auto-pass Desperate Escape).",
-          "textZh": "突進固定 +6\"，且常規／突進／撤退可穿過敵方模型並免絕望逃脫！"
+          "textZh": "突進固定 +6\"，且常規／突進／撤退可穿過敵方模型並免絕望逃脫！",
+          "restrictionZh": "僅限帝皇之子角色或秘密守衛者 (Keeper of Secrets)",
+          "restrictionEn": "僅限帝皇之子角色或秘密守衛者 (Keeper of Secrets)"
         }
       ],
       "stratagems": [
@@ -252,10 +284,14 @@
           "turn": "either",
           "detachmentId": "ec-carnival-of-excess",
           "isCounterPlay": false,
-          "timingZh": "近戰階段（帝皇之子殲敵後）",
           "targetZh": "6\" 內 1 隊色孽惡魔",
           "effectEn": "Heal 3 wounds (or return D3+3 destroyed Daemonettes).",
-          "effectZh": "6\" 內 1 隊色孽惡魔回復 3 血（若是魅魔則直接復活 D3+3 名模型！）。"
+          "effectZh": "6\" 內 1 隊色孽惡魔回復 3 血（若是魅魔則直接復活 D3+3 名模型！）。",
+          "whenZh": "近戰階段（帝皇之子殲敵後）",
+          "whenEn": "近戰階段（帝皇之子殲敵後）",
+          "targetEn": "6\" 內 1 隊色孽惡魔",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-coe-ecst",
@@ -268,10 +304,14 @@
           "turn": "either",
           "detachmentId": "ec-carnival-of-excess",
           "isCounterPlay": false,
-          "timingZh": "近戰階段（惡魔殲敵後）",
           "targetZh": "6\" 內未接戰帝皇之子單位",
           "effectEn": "Your EC unit can declare a charge.",
-          "effectZh": "6\" 內未接戰的帝皇之子單位立刻宣告一次免費衝鋒！"
+          "effectZh": "6\" 內未接戰的帝皇之子單位立刻宣告一次免費衝鋒！",
+          "whenZh": "近戰階段（惡魔殲敵後）",
+          "whenEn": "近戰階段（惡魔殲敵後）",
+          "targetEn": "6\" 內未接戰帝皇之子單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-coe-viol",
@@ -284,10 +324,14 @@
           "turn": "either",
           "detachmentId": "ec-carnival-of-excess",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊色孽步兵／野獸／騎兵",
           "effectEn": "Pile-in and Consolidation increase to 6\".",
-          "effectZh": "本階段近戰聚攏與鞏固距離大幅增至 6\"！"
+          "effectZh": "本階段近戰聚攏與鞏固距離大幅增至 6\"！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊色孽步兵／野獸／騎兵",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-coe-syco",
@@ -300,10 +344,14 @@
           "turn": "your",
           "detachmentId": "ec-carnival-of-excess",
           "isCounterPlay": false,
-          "timingZh": "我方衝鋒階段",
           "targetZh": "1 隊色孽惡魔單位",
           "effectEn": "Eligible to charge after Advancing or Falling Back into enemies engaged with EC.",
-          "effectZh": "色孽惡魔突進或撤退後，仍可衝鋒已與我方星戰接戰之敵軍！"
+          "effectZh": "色孽惡魔突進或撤退後，仍可衝鋒已與我方星戰接戰之敵軍！",
+          "whenZh": "我方衝鋒階段",
+          "whenEn": "我方衝鋒階段",
+          "targetEn": "1 隊色孽惡魔單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-coe-unc",
@@ -316,10 +364,14 @@
           "turn": "opponent",
           "detachmentId": "ec-carnival-of-excess",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段",
           "targetZh": "1 隊色孽單位",
           "effectEn": "Subtract 1 from incoming Hit rolls.",
-          "effectZh": "本階段敵軍射擊我方命中檢定 -1！"
+          "effectZh": "本階段敵軍射擊我方命中檢定 -1！",
+          "whenZh": "對手射擊階段",
+          "whenEn": "對手射擊階段",
+          "targetEn": "1 隊色孽單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-coe-app",
@@ -332,10 +384,14 @@
           "turn": "opponent",
           "detachmentId": "ec-carnival-of-excess",
           "isCounterPlay": true,
-          "timingZh": "對手近戰階段結束",
           "targetZh": "1 隊未接戰魅魔 (Daemonettes)",
           "effectEn": "Enter Strategic Reserves; next Deep Strike can arrive >6\" from enemies wholly within 8\" of EC.",
-          "effectZh": "收回魅魔進預備隊，下回合於我方星戰 8\" 內即可超近 6\" 深打降落！"
+          "effectZh": "收回魅魔進預備隊，下回合於我方星戰 8\" 內即可超近 6\" 深打降落！",
+          "whenZh": "對手近戰階段結束",
+          "whenEn": "對手近戰階段結束",
+          "targetEn": "1 隊未接戰魅魔 (Daemonettes)",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -361,9 +417,10 @@
           "nameZh": "尊貴贊助者",
           "points": 15,
           "detachmentId": "ec-court-of-the-phoenician",
-          "eligibilityZh": "僅限狂喜領主 (Lord Exultant)",
           "textEn": "Add 1\" to bearer's Move characteristic.",
-          "textZh": "裝備者移動力 +1\"！"
+          "textZh": "裝備者移動力 +1\"！",
+          "restrictionZh": "僅限狂喜領主 (Lord Exultant)",
+          "restrictionEn": "僅限狂喜領主 (Lord Exultant)"
         },
         {
           "id": "ec-enh-cp-soul",
@@ -371,9 +428,10 @@
           "nameZh": "魂污具現",
           "points": 15,
           "detachmentId": "ec-court-of-the-phoenician",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Start of Fight phase, engaged enemy takes Battle-shock test at -1.",
-          "textZh": "近戰開始逼迫接戰敵軍進行 -1 戰鬥震懾測試！"
+          "textZh": "近戰開始逼迫接戰敵軍進行 -1 戰鬥震懾測試！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-cp-spirit",
@@ -381,9 +439,10 @@
           "nameZh": "靈魂碎片",
           "points": 20,
           "detachmentId": "ec-court-of-the-phoenician",
-          "eligibilityZh": "僅限色孽惡魔親王",
           "textEn": "Add 1 to Strength and Attacks of bearer's melee weapons.",
-          "textZh": "裝備者近戰武器力量 +1、攻擊次數 +1！"
+          "textZh": "裝備者近戰武器力量 +1、攻擊次數 +1！",
+          "restrictionZh": "僅限色孽惡魔親王",
+          "restrictionEn": "僅限色孽惡魔親王"
         },
         {
           "id": "ec-enh-cp-tears",
@@ -391,9 +450,10 @@
           "nameZh": "鳳凰之淚",
           "points": 25,
           "detachmentId": "ec-court-of-the-phoenician",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Bearer's unit ignores all modifiers to WS, Hit rolls and Wound rolls in melee.",
-          "textZh": "裝備者小隊近戰無視所有 WS／命中／致傷負面修正！"
+          "textZh": "裝備者小隊近戰無視所有 WS／命中／致傷負面修正！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         }
       ],
       "stratagems": [
@@ -409,10 +469,14 @@
           "turn": "either",
           "detachmentId": "ec-court-of-the-phoenician",
           "isCounterPlay": true,
-          "timingZh": "對手射擊或近戰階段",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "If attack S > T, subtract 1 from Wound rolls.",
-          "effectZh": "面對 S > T 的重火力攻擊時，敵方致傷檢定 -1！"
+          "effectZh": "面對 S > T 的重火力攻擊時，敵方致傷檢定 -1！",
+          "whenZh": "對手射擊或近戰階段",
+          "whenEn": "對手射擊或近戰階段",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-cp-pride",
@@ -425,10 +489,14 @@
           "turn": "either",
           "detachmentId": "ec-court-of-the-phoenician",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊帝皇之子（福格瑞姆減 1 CP）",
           "effectEn": "Re-roll all Hit and Wound rolls against CHARACTER units.",
-          "effectZh": "近戰攻擊敵方角色單位時全重擲命中與致傷！"
+          "effectZh": "近戰攻擊敵方角色單位時全重擲命中與致傷！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊帝皇之子（福格瑞姆減 1 CP）",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-cp-sin",
@@ -442,10 +510,14 @@
           "turn": "your",
           "detachmentId": "ec-court-of-the-phoenician",
           "isCounterPlay": false,
-          "timingZh": "我方移動或衝鋒階段",
           "targetZh": "1 隊帝皇之子惡魔（福格瑞姆免費 0 CP！）",
           "effectEn": "Move horizontally through terrain features.",
-          "effectZh": "移動或衝鋒可直接水平穿透地形牆體！"
+          "effectZh": "移動或衝鋒可直接水平穿透地形牆體！",
+          "whenZh": "我方移動或衝鋒階段",
+          "whenEn": "我方移動或衝鋒階段",
+          "targetEn": "1 隊帝皇之子惡魔（福格瑞姆免費 0 CP！）",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-cp-close",
@@ -458,10 +530,14 @@
           "turn": "your",
           "detachmentId": "ec-court-of-the-phoenician",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "+1 S and +1 AP to ranged attacks within 12\".",
-          "effectZh": "射擊 12\" 內敵軍時力量 +1、AP 改善 1！"
+          "effectZh": "射擊 12\" 內敵軍時力量 +1、AP 改善 1！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-cp-euph",
@@ -474,10 +550,14 @@
           "turn": "your",
           "detachmentId": "ec-court-of-the-phoenician",
           "isCounterPlay": false,
-          "timingZh": "我方衝鋒階段",
           "targetZh": "1 隊帝皇之子惡魔",
           "effectEn": "Friendly EC units within 6\" re-roll Charge rolls.",
-          "effectZh": "該惡魔 6\" 內所有帝皇之子友軍可重擲衝鋒骰！"
+          "effectZh": "該惡魔 6\" 內所有帝皇之子友軍可重擲衝鋒骰！",
+          "whenZh": "我方衝鋒階段",
+          "whenEn": "我方衝鋒階段",
+          "targetEn": "1 隊帝皇之子惡魔",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-cp-cat",
@@ -490,10 +570,14 @@
           "turn": "opponent",
           "detachmentId": "ec-court-of-the-phoenician",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段（受損後）",
           "targetZh": "1 隊受損的帝皇之子單位",
           "effectEn": "Make a surge move of up to D6\".",
-          "effectZh": "遭射擊掉血後立刻向敵衝刺移動至多 D6\"！"
+          "effectZh": "遭射擊掉血後立刻向敵衝刺移動至多 D6\"！",
+          "whenZh": "對手射擊階段（受損後）",
+          "whenEn": "對手射擊階段（受損後）",
+          "targetEn": "1 隊受損的帝皇之子單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -519,9 +603,10 @@
           "nameZh": "迷醉麝香",
           "points": 20,
           "detachmentId": "ec-mercurial-host",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Melee attacks with S > T targeting bearer's unit suffer -1 to Wound.",
-          "textZh": "敵方高力量 (S > T) 近戰打我方小隊時致傷 -1！"
+          "textZh": "敵方高力量 (S > T) 近戰打我方小隊時致傷 -1！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-mh-dext",
@@ -529,9 +614,10 @@
           "nameZh": "可憎靈巧",
           "points": 10,
           "detachmentId": "ec-mercurial-host",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Bearer's unit moves through enemy models and auto-passes Desperate Escape.",
-          "textZh": "移動／突進／撤退可穿過敵軍模型且絕望逃脫自動通過！"
+          "textZh": "移動／突進／撤退可穿過敵軍模型且絕望逃脫自動通過！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-mh-suff",
@@ -539,9 +625,10 @@
           "nameZh": "浸淫苦痛",
           "points": 20,
           "detachmentId": "ec-mercurial-host",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "+1 Hit vs enemies below Starting Strength (+1 Wound if Below Half-strength).",
-          "textZh": "攻擊未滿編敵軍命中 +1；若敵軍半血以下同時致傷 +1！"
+          "textZh": "攻擊未滿編敵軍命中 +1；若敵軍半血以下同時致傷 +1！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-mh-tact",
@@ -549,9 +636,10 @@
           "nameZh": "戰術完美",
           "points": 15,
           "detachmentId": "ec-mercurial-host",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Redeploy up to 2 EC units after deployment (may enter Strategic Reserves).",
-          "textZh": "部署完成後可重新部署至多 2 隊帝皇之子（可進預備隊）！"
+          "textZh": "部署完成後可重新部署至多 2 隊帝皇之子（可進預備隊）！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         }
       ],
       "stratagems": [
@@ -566,10 +654,14 @@
           "turn": "either",
           "detachmentId": "ec-mercurial-host",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "Melee weapons gain [SUSTAINED HITS 1].",
-          "effectZh": "本階段近戰武器獲得 [連擊 1]！"
+          "effectZh": "本階段近戰武器獲得 [連擊 1]！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-mh-stimm",
@@ -582,10 +674,14 @@
           "turn": "either",
           "detachmentId": "ec-mercurial-host",
           "isCounterPlay": true,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊帝皇之子步兵",
           "effectEn": "Subtract 1 from incoming melee Wound rolls.",
-          "effectZh": "本階段敵方近戰對我致傷檢定 -1！"
+          "effectZh": "本階段敵方近戰對我致傷檢定 -1！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊帝皇之子步兵",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-mh-hon",
@@ -598,10 +694,14 @@
           "turn": "your",
           "detachmentId": "ec-mercurial-host",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段",
           "targetZh": "1 隊帝皇之子步兵",
           "effectEn": "Auto-Advance 6\" instead of rolling.",
-          "effectZh": "免擲骰固定突進 +6\"！"
+          "effectZh": "免擲骰固定突進 +6\"！",
+          "whenZh": "我方移動階段",
+          "whenEn": "我方移動階段",
+          "targetEn": "1 隊帝皇之子步兵",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-mh-dark",
@@ -614,10 +714,14 @@
           "turn": "opponent",
           "detachmentId": "ec-mercurial-host",
           "isCounterPlay": true,
-          "timingZh": "對手移動階段（敵停 8\" 內）",
           "targetZh": "1 隊非載具／非野獸單位",
           "effectEn": "Make a Normal move of up to 6\".",
-          "effectZh": "敵停 8\" 內立即反應移動至多 6\"！"
+          "effectZh": "敵停 8\" 內立即反應移動至多 6\"！",
+          "whenZh": "對手移動階段（敵停 8\" 內）",
+          "whenEn": "對手移動階段（敵停 8\" 內）",
+          "targetEn": "1 隊非載具／非野獸單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-mh-cap",
@@ -630,10 +734,14 @@
           "turn": "opponent",
           "detachmentId": "ec-mercurial-host",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "Subtract 1 from incoming Hit rolls.",
-          "effectZh": "本階段敵方遠程命中檢定 -1！"
+          "effectZh": "本階段敵方遠程命中檢定 -1！",
+          "whenZh": "對手射擊階段",
+          "whenEn": "對手射擊階段",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-mh-raid",
@@ -646,10 +754,14 @@
           "turn": "opponent",
           "detachmentId": "ec-mercurial-host",
           "isCounterPlay": true,
-          "timingZh": "對手近戰階段結束",
           "targetZh": "距邊緣 9\" 內未接戰單位",
           "effectEn": "Place unit into Strategic Reserves.",
-          "effectZh": "將靠戰場邊緣之友軍收回戰略預備隊！"
+          "effectZh": "將靠戰場邊緣之友軍收回戰略預備隊！",
+          "whenZh": "對手近戰階段結束",
+          "whenEn": "對手近戰階段結束",
+          "targetEn": "距邊緣 9\" 內未接戰單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -675,9 +787,10 @@
           "nameZh": "致盲極速",
           "points": 25,
           "detachmentId": "ec-peerless-bladesmen",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Once per battle at start of Fight phase, bearer's unit gains Fights First.",
-          "textZh": "每場 1 次於近戰階段開始讓全隊獲得 [先攻 Fights First]！"
+          "textZh": "每場 1 次於近戰階段開始讓全隊獲得 [先攻 Fights First]！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-pb-dist",
@@ -685,9 +798,10 @@
           "nameZh": "扭曲之刃",
           "points": 25,
           "detachmentId": "ec-peerless-bladesmen",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "+1 Attacks and +1 Damage to bearer's melee weapons.",
-          "textZh": "裝備者近戰武器攻擊次數 +1、傷害 +1！"
+          "textZh": "裝備者近戰武器攻擊次數 +1、傷害 +1！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-pb-fault",
@@ -695,9 +809,10 @@
           "nameZh": "無瑕機會主義者",
           "points": 15,
           "detachmentId": "ec-peerless-bladesmen",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Heroic Intervention costs -1 CP and can be used even if already used this phase.",
-          "textZh": "「英勇干預」費用 -1 CP 且不受每階段限用 1 次限制！"
+          "textZh": "「英勇干預」費用 -1 CP 且不受每階段限用 1 次限制！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-pb-rise",
@@ -705,9 +820,10 @@
           "nameZh": "迎難而上（再打一輪！）",
           "points": 30,
           "detachmentId": "ec-peerless-bladesmen",
-          "eligibilityZh": "僅限帝皇之子步兵角色",
           "textEn": "Once per battle at end of Fight phase (engaged with 3+ enemy models), bearer fights again!",
-          "textZh": "每場 1 次近戰結束時若接戰 3+ 敵模，裝備者可免費再砍一輪！"
+          "textZh": "每場 1 次近戰結束時若接戰 3+ 敵模，裝備者可免費再砍一輪！",
+          "restrictionZh": "僅限帝皇之子步兵角色",
+          "restrictionEn": "僅限帝皇之子步兵角色"
         }
       ],
       "stratagems": [
@@ -722,10 +838,14 @@
           "turn": "either",
           "detachmentId": "ec-peerless-bladesmen",
           "isCounterPlay": true,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊被宣攻的帝皇之子單位",
           "effectEn": "Subtract 1 from incoming melee Hit rolls.",
-          "effectZh": "本階段敵方近戰命中檢定 -1！"
+          "effectZh": "本階段敵方近戰命中檢定 -1！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊被宣攻的帝皇之子單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-pb-ecst",
@@ -738,10 +858,14 @@
           "turn": "either",
           "detachmentId": "ec-peerless-bladesmen",
           "isCounterPlay": true,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊被宣攻的帝皇之子單位",
           "effectEn": "Destroyed models that have not fought fight on death before removal.",
-          "effectZh": "未出手便陣亡的模型 100% 死前反砍後再移除！"
+          "effectZh": "未出手便陣亡的模型 100% 死前反砍後再移除！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊被宣攻的帝皇之子單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-pb-inc",
@@ -754,10 +878,14 @@
           "turn": "either",
           "detachmentId": "ec-peerless-bladesmen",
           "isCounterPlay": false,
-          "timingZh": "近戰鞏固前",
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "Consolidate up to 6\" into Engagement Range.",
-          "effectZh": "近戰鞏固移動增至 6\"（須接入敵軍）！"
+          "effectZh": "近戰鞏固移動增至 6\"（須接入敵軍）！",
+          "whenZh": "近戰鞏固前",
+          "whenEn": "近戰鞏固前",
+          "targetEn": "1 隊帝皇之子單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-pb-cruel",
@@ -770,10 +898,14 @@
           "turn": "either",
           "detachmentId": "ec-peerless-bladesmen",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊本回合衝鋒的單位",
           "effectEn": "Improve melee AP by 1.",
-          "effectZh": "本階段近戰武器 AP 額外改善 1！"
+          "effectZh": "本階段近戰武器 AP 額外改善 1！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊本回合衝鋒的單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-pb-terr",
@@ -786,10 +918,14 @@
           "turn": "opponent",
           "detachmentId": "ec-peerless-bladesmen",
           "isCounterPlay": true,
-          "timingZh": "對手指揮階段",
           "targetZh": "上輪衝鋒殲敵之單位",
           "effectEn": "Enemy units within 6\" take Battle-shock test (-1 if Below Half-strength).",
-          "effectZh": "6\" 內所有敵軍強制戰鬥震懾測試（半血以下 -1）！"
+          "effectZh": "6\" 內所有敵軍強制戰鬥震懾測試（半血以下 -1）！",
+          "whenZh": "對手指揮階段",
+          "whenEn": "對手指揮階段",
+          "targetEn": "上輪衝鋒殲敵之單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-pb-cut",
@@ -802,10 +938,14 @@
           "turn": "opponent",
           "detachmentId": "ec-peerless-bladesmen",
           "isCounterPlay": true,
-          "timingZh": "對手移動階段（敵撤退後）",
           "targetZh": "6\" 內非非步行載具單位",
           "effectEn": "Immediately declare a charge against the Falling Back enemy unit.",
-          "effectZh": "敵軍撤退完立刻免費追擊宣告衝鋒！"
+          "effectZh": "敵軍撤退完立刻免費追擊宣告衝鋒！",
+          "whenZh": "對手移動階段（敵撤退後）",
+          "whenEn": "對手移動階段（敵撤退後）",
+          "targetEn": "6\" 內非非步行載具單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -831,9 +971,10 @@
           "nameZh": "老練戰術家",
           "points": 35,
           "detachmentId": "ec-rapid-evisceration",
-          "eligibilityZh": "僅限帝皇之子步兵角色",
           "textEn": "Once per turn in opponent Shooting phase, hit EC unit within 9\" can embark into a Transport within 6\".",
-          "textZh": "對手射擊後令 9\" 內挨打友軍立刻跳回 6\" 內運輸車躲避！"
+          "textZh": "對手射擊後令 9\" 內挨打友軍立刻跳回 6\" 內運輸車躲避！",
+          "restrictionZh": "僅限帝皇之子步兵角色",
+          "restrictionEn": "僅限帝皇之子步兵角色"
         },
         {
           "id": "ec-enh-re-here",
@@ -841,9 +982,10 @@
           "nameZh": "異端技師（載具傷害歸零）",
           "points": 35,
           "detachmentId": "ec-rapid-evisceration",
-          "eligibilityZh": "僅限帝皇之子步兵角色",
           "textEn": "Once per round, change Damage of 1 failed save on friendly VEHICLE within 6\" to 0.",
-          "textZh": "每戰輪 1 次將 6\" 內友軍載具 1 次未過豁免之傷害改為 0！"
+          "textZh": "每戰輪 1 次將 6\" 內友軍載具 1 次未過豁免之傷害改為 0！",
+          "restrictionZh": "僅限帝皇之子步兵角色",
+          "restrictionEn": "僅限帝皇之子步兵角色"
         },
         {
           "id": "ec-enh-re-spear",
@@ -851,9 +993,10 @@
           "nameZh": "矛頭打擊者",
           "points": 20,
           "detachmentId": "ec-rapid-evisceration",
-          "eligibilityZh": "僅限帝皇之子步兵角色",
           "textEn": "When disembarking, re-roll Charge rolls and immune to Fire Overwatch.",
-          "textZh": "下車當回合重擲衝鋒骰且敵軍不可開火力警戒！"
+          "textZh": "下車當回合重擲衝鋒骰且敵軍不可開火力警戒！",
+          "restrictionZh": "僅限帝皇之子步兵角色",
+          "restrictionEn": "僅限帝皇之子步兵角色"
         },
         {
           "id": "ec-enh-re-sub",
@@ -861,9 +1004,10 @@
           "nameZh": "崇高預知（R1 運輸車預備進場！）",
           "points": 25,
           "detachmentId": "ec-rapid-evisceration",
-          "eligibilityZh": "僅限帝皇之子步兵角色",
           "textEn": "Once per turn, treat battle round as +1 for 1 Strategic Reserves TRANSPORT.",
-          "textZh": "讓戰略預備隊中 1 輛運輸車視為戰輪 +1（可提早於 R1 側面進場！）！"
+          "textZh": "讓戰略預備隊中 1 輛運輸車視為戰輪 +1（可提早於 R1 側面進場！）！",
+          "restrictionZh": "僅限帝皇之子步兵角色",
+          "restrictionEn": "僅限帝皇之子步兵角色"
         }
       ],
       "stratagems": [
@@ -878,10 +1022,14 @@
           "turn": "either",
           "detachmentId": "ec-rapid-evisceration",
           "isCounterPlay": false,
-          "timingZh": "近戰階段結束",
           "targetZh": "剛殲滅敵軍且在運輸車 6\" 內之單位",
           "effectEn": "Unit immediately embarks into Transport (even if disembarked this turn).",
-          "effectZh": "殲滅敵軍後立刻跳回 6\" 內運輸車（當回合剛下車亦可！）！"
+          "effectZh": "殲滅敵軍後立刻跳回 6\" 內運輸車（當回合剛下車亦可！）！",
+          "whenZh": "近戰階段結束",
+          "whenEn": "近戰階段結束",
+          "targetEn": "剛殲滅敵軍且在運輸車 6\" 內之單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-re-adv",
@@ -894,10 +1042,14 @@
           "turn": "your",
           "detachmentId": "ec-rapid-evisceration",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "載有折磨者的運輸車",
           "effectEn": "Objective controlled by Transport becomes sticky.",
-          "effectZh": "折磨者在車內免下車也能幫據點上黏點控制！"
+          "effectZh": "折磨者在車內免下車也能幫據點上黏點控制！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "載有折磨者的運輸車",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-re-dyn",
@@ -910,10 +1062,14 @@
           "turn": "your",
           "detachmentId": "ec-rapid-evisceration",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段",
           "targetZh": "1 隊帝皇之子載具",
           "effectEn": "Move through enemy non-Monster/Vehicle models (auto-pass Desperate Escape).",
-          "effectZh": "載具移動可碾穿敵方步兵模型且免絕望逃脫！"
+          "effectZh": "載具移動可碾穿敵方步兵模型且免絕望逃脫！",
+          "whenZh": "我方移動階段",
+          "whenEn": "我方移動階段",
+          "targetEn": "1 隊帝皇之子載具",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-re-cease",
@@ -926,10 +1082,14 @@
           "turn": "your",
           "detachmentId": "ec-rapid-evisceration",
           "isCounterPlay": false,
-          "timingZh": "我方衝鋒階段",
           "targetZh": "運輸車常規移動後下車之單位",
           "effectEn": "Unit is eligible to declare a charge this turn.",
-          "effectZh": "犀牛車開完常規移動後下車的小隊本回合依然可以衝鋒！"
+          "effectZh": "犀牛車開完常規移動後下車的小隊本回合依然可以衝鋒！",
+          "whenZh": "我方衝鋒階段",
+          "whenEn": "我方衝鋒階段",
+          "targetEn": "運輸車常規移動後下車之單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-re-reac",
@@ -942,10 +1102,14 @@
           "turn": "opponent",
           "detachmentId": "ec-rapid-evisceration",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段（車被瞄時）",
           "targetZh": "1 輛被瞄準的運輸車",
           "effectEn": "1 embarked unit disembarks wholly within 6\" of Transport.",
-          "effectZh": "運輸車遭瞄準時讓車內 1 隊搶先緊急下車至 6\" 內！"
+          "effectZh": "運輸車遭瞄準時讓車內 1 隊搶先緊急下車至 6\" 內！",
+          "whenZh": "對手射擊階段（車被瞄時）",
+          "whenEn": "對手射擊階段（車被瞄時）",
+          "targetEn": "1 輛被瞄準的運輸車",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-re-out",
@@ -958,10 +1122,14 @@
           "turn": "opponent",
           "detachmentId": "ec-rapid-evisceration",
           "isCounterPlay": true,
-          "timingZh": "對手近戰階段結束",
           "targetZh": "靠邊緣 9\" 內之 1 輛運輸車（或 2 輛專用運輸車）",
           "effectEn": "Place Transport(s) into Strategic Reserves.",
-          "effectZh": "將戰場邊緣 9\" 內的運輸車收回戰略預備隊！"
+          "effectZh": "將戰場邊緣 9\" 內的運輸車收回戰略預備隊！",
+          "whenZh": "對手近戰階段結束",
+          "whenEn": "對手近戰階段結束",
+          "targetEn": "靠邊緣 9\" 內之 1 輛運輸車（或 2 輛專用運輸車）",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -987,9 +1155,10 @@
           "nameZh": "急欲證明",
           "points": 15,
           "detachmentId": "ec-slaaneshs-chosen",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Re-roll Charge rolls (+2\" Move while Favoured Champions).",
-          "textZh": "裝備者小隊重擲衝鋒骰（若為天選冠軍移動力再 +2\"）！"
+          "textZh": "裝備者小隊重擲衝鋒骰（若為天選冠軍移動力再 +2\"）！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-sc-proud",
@@ -997,9 +1166,10 @@
           "nameZh": "傲慢虛榮",
           "points": 20,
           "detachmentId": "ec-slaaneshs-chosen",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Re-roll Battle-shock/Ld tests (+1 OC while Favoured Champions).",
-          "textZh": "重擲領導與震懾測試（若為天選冠軍全隊 OC +1）！"
+          "textZh": "重擲領導與震懾測試（若為天選冠軍全隊 OC +1）！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-sc-rep",
@@ -1007,9 +1177,10 @@
           "nameZh": "厭惡軟弱",
           "points": 25,
           "detachmentId": "ec-slaaneshs-chosen",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Enemies Falling Back from bearer's unit take Desperate Escape (-1 if Favoured Champions).",
-          "textZh": "接戰敵軍撤退必測絕望逃脫（天選冠軍再 -1）！"
+          "textZh": "接戰敵軍撤退必測絕望逃脫（天選冠軍再 -1）！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         },
         {
           "id": "ec-enh-sc-slay",
@@ -1017,9 +1188,10 @@
           "nameZh": "冠軍屠戮者",
           "points": 15,
           "detachmentId": "ec-slaaneshs-chosen",
-          "eligibilityZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
           "textEn": "Bearer's melee gains [PRECISION], +1 S and +1 AP vs CHARACTERs.",
-          "textZh": "裝備者近戰獲 [精準]，砍敵方角色再 +1 S、+1 AP！"
+          "textZh": "裝備者近戰獲 [精準]，砍敵方角色再 +1 S、+1 AP！",
+          "restrictionZh": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)",
+          "restrictionEn": "僅限帝皇之子角色 (EMPEROR'S CHILDREN CHARACTER)"
         }
       ],
       "stratagems": [
@@ -1034,10 +1206,14 @@
           "turn": "either",
           "detachmentId": "ec-slaaneshs-chosen",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1+ 隊角色單位圍攻同 1 敵軍",
           "effectEn": "Melee weapons gain [SUSTAINED HITS 1] against that enemy.",
-          "effectZh": "所有指定角色小隊打同一敵軍獲得 [連擊 1]！"
+          "effectZh": "所有指定角色小隊打同一敵軍獲得 [連擊 1]！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1+ 隊角色單位圍攻同 1 敵軍",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-sc-beau",
@@ -1050,10 +1226,14 @@
           "turn": "either",
           "detachmentId": "ec-slaaneshs-chosen",
           "isCounterPlay": true,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊被宣攻的角色單位",
           "effectEn": "4+ fight on death (3+ if Favoured Champions).",
-          "effectZh": "陣亡模型 4+（天選冠軍 3+）死前反砍！"
+          "effectZh": "陣亡模型 4+（天選冠軍 3+）死前反砍！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊被宣攻的角色單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-sc-jeal",
@@ -1067,10 +1247,14 @@
           "turn": "either",
           "detachmentId": "ec-slaaneshs-chosen",
           "isCounterPlay": false,
-          "timingZh": "天選冠軍易主或殲敵後",
           "targetZh": "天選冠軍單位",
           "effectEn": "All OTHER EC CHARACTER units gain +1 S this phase.",
-          "effectZh": "本階段所有其他角色單位攻擊力量全面 +1！"
+          "effectZh": "本階段所有其他角色單位攻擊力量全面 +1！",
+          "whenZh": "天選冠軍易主或殲敵後",
+          "whenEn": "天選冠軍易主或殲敵後",
+          "targetEn": "天選冠軍單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-sc-diab",
@@ -1084,10 +1268,14 @@
           "turn": "either",
           "detachmentId": "ec-slaaneshs-chosen",
           "isCounterPlay": false,
-          "timingZh": "角色成為新天選冠軍時",
           "targetZh": "新天選冠軍單位",
           "effectEn": "Enemies within 6\" take Battle-shock test at -1.",
-          "effectZh": "6\" 內所有敵軍強制 -1 戰鬥震懾測試！"
+          "effectZh": "6\" 內所有敵軍強制 -1 戰鬥震懾測試！",
+          "whenZh": "角色成為新天選冠軍時",
+          "whenEn": "角色成為新天選冠軍時",
+          "targetEn": "新天選冠軍單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-sc-ref",
@@ -1100,10 +1288,14 @@
           "turn": "your",
           "detachmentId": "ec-slaaneshs-chosen",
           "isCounterPlay": false,
-          "timingZh": "我方衝鋒階段",
           "targetZh": "12\" 內有已接戰敵軍之角色單位",
           "effectEn": "Re-roll Charge rolls into engaged enemy.",
-          "effectZh": "衝鋒已與友軍接戰的敵軍時可重擲衝鋒骰！"
+          "effectZh": "衝鋒已與友軍接戰的敵軍時可重擲衝鋒骰！",
+          "whenZh": "我方衝鋒階段",
+          "whenEn": "我方衝鋒階段",
+          "targetEn": "12\" 內有已接戰敵軍之角色單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-sc-veng",
@@ -1116,10 +1308,14 @@
           "turn": "opponent",
           "detachmentId": "ec-slaaneshs-chosen",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段",
           "targetZh": "1 隊未接戰角色單位",
           "effectEn": "Make D6\" surge move (re-roll distance if not Favoured Champions).",
-          "effectZh": "被射後向敵衝刺 D6\"（非天選冠軍可重擲距離）！"
+          "effectZh": "被射後向敵衝刺 D6\"（非天選冠軍可重擲距離）！",
+          "whenZh": "對手射擊階段",
+          "whenEn": "對手射擊階段",
+          "targetEn": "1 隊未接戰角色單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -1145,9 +1341,10 @@
           "nameZh": "不協和伴奏",
           "points": 20,
           "detachmentId": "ec-elegant-brutes",
-          "eligibilityZh": "僅限不協和領主 (Lord Kakophonist)",
           "textEn": "Lord Kakophonist gains Deep Strike and unit's ranged attacks gain [IGNORES COVER].",
-          "textZh": "不協和領主獲得 [深度打擊]，且所率終結者遠程獲 [忽略掩體]！"
+          "textZh": "不協和領主獲得 [深度打擊]，且所率終結者遠程獲 [忽略掩體]！",
+          "restrictionZh": "僅限不協和領主 (Lord Kakophonist)",
+          "restrictionEn": "僅限不協和領主 (Lord Kakophonist)"
         },
         {
           "id": "ec-enh-eb-frenz",
@@ -1155,9 +1352,10 @@
           "nameZh": "狂熱兇暴（小隊升級）",
           "points": 15,
           "detachmentId": "ec-elegant-brutes",
-          "eligibilityZh": "僅限混沌終結者小隊",
           "textEn": "Terminator Squad upgrade: unit's attacks gain [SUSTAINED HITS 1].",
-          "textZh": "混沌終結者小隊升級：全部遠近攻擊獲得 [連擊 1]！"
+          "textZh": "混沌終結者小隊升級：全部遠近攻擊獲得 [連擊 1]！",
+          "restrictionZh": "僅限混沌終結者小隊",
+          "restrictionEn": "僅限混沌終結者小隊"
         }
       ],
       "stratagems": [
@@ -1173,10 +1371,14 @@
           "turn": "either",
           "detachmentId": "ec-elegant-brutes",
           "isCounterPlay": true,
-          "timingZh": "對手射擊或近戰階段",
           "targetZh": "1 隊終結者單位",
           "effectEn": "Incoming attacks with S > T suffer -1 to Wound.",
-          "effectZh": "敵方高力量 (S > T) 攻擊對終結者致傷 -1！"
+          "effectZh": "敵方高力量 (S > T) 攻擊對終結者致傷 -1！",
+          "whenZh": "對手射擊或近戰階段",
+          "whenEn": "對手射擊或近戰階段",
+          "targetEn": "1 隊終結者單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-eb-warp",
@@ -1189,10 +1391,14 @@
           "turn": "opponent",
           "detachmentId": "ec-elegant-brutes",
           "isCounterPlay": true,
-          "timingZh": "對手近戰階段結束",
           "targetZh": "1 隊未接戰終結者",
           "effectEn": "Place unit into Strategic Reserves.",
-          "effectZh": "將未接戰終結者收回預備隊再次深打！"
+          "effectZh": "將未接戰終結者收回預備隊再次深打！",
+          "whenZh": "對手近戰階段結束",
+          "whenEn": "對手近戰階段結束",
+          "targetEn": "1 隊未接戰終結者",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-eb-psych",
@@ -1206,10 +1412,14 @@
           "turn": "either",
           "detachmentId": "ec-elegant-brutes",
           "isCounterPlay": false,
-          "timingZh": "射擊或近戰階段",
           "targetZh": "1 隊終結者單位",
           "effectEn": "Unit's attacks gain +2 Strength.",
-          "effectZh": "本階段該隊終結者所有攻擊力量額外 +2！"
+          "effectZh": "本階段該隊終結者所有攻擊力量額外 +2！",
+          "whenZh": "射擊或近戰階段",
+          "whenEn": "射擊或近戰階段",
+          "targetEn": "1 隊終結者單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         }
       ],
       "unlockedDispositions": [
@@ -1235,9 +1445,10 @@
           "nameZh": "狂喜之冠",
           "points": 20,
           "detachmentId": "ec-frenzied-host",
-          "eligibilityZh": "僅限狂喜領主 (Lord Exultant)",
           "textEn": "Bearer's melee attacks gain +1 Strength.",
-          "textZh": "裝備者近戰武器力量 +1！"
+          "textZh": "裝備者近戰武器力量 +1！",
+          "restrictionZh": "僅限狂喜領主 (Lord Exultant)",
+          "restrictionEn": "僅限狂喜領主 (Lord Exultant)"
         },
         {
           "id": "ec-enh-fh-plate",
@@ -1245,9 +1456,10 @@
           "nameZh": "嚎叫戰甲",
           "points": 20,
           "detachmentId": "ec-frenzied-host",
-          "eligibilityZh": "僅限狂喜領主 (Lord Exultant)",
           "textEn": "Bearer's unit's ranged attacks improve AP by 1.",
-          "textZh": "裝備者所率小隊遠程攻擊 AP 改善 1！"
+          "textZh": "裝備者所率小隊遠程攻擊 AP 改善 1！",
+          "restrictionZh": "僅限狂喜領主 (Lord Exultant)",
+          "restrictionEn": "僅限狂喜領主 (Lord Exultant)"
         }
       ],
       "stratagems": [
@@ -1262,10 +1474,14 @@
           "turn": "your",
           "detachmentId": "ec-frenzied-host",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊帝皇之子戰線",
           "effectEn": "Ranged attacks do not prevent your unit from remaining hidden.",
-          "effectZh": "本階段開火射擊不會解除我方隱藏狀態！"
+          "effectZh": "本階段開火射擊不會解除我方隱藏狀態！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊帝皇之子戰線",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-fh-agon",
@@ -1278,10 +1494,14 @@
           "turn": "your",
           "detachmentId": "ec-frenzied-host",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段開始",
           "targetZh": "1 隊戰線 12\" 內敵軍",
           "effectEn": "Target enemy gains +6\" detection range.",
-          "effectZh": "標記 12\" 內敵軍令其被偵測距離 +6\"！"
+          "effectZh": "標記 12\" 內敵軍令其被偵測距離 +6\"！",
+          "whenZh": "我方射擊階段開始",
+          "whenEn": "我方射擊階段開始",
+          "targetEn": "1 隊戰線 12\" 內敵軍",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-fh-poss",
@@ -1295,10 +1515,14 @@
           "turn": "either",
           "detachmentId": "ec-frenzied-host",
           "isCounterPlay": true,
-          "timingZh": "對手射擊或近戰階段",
           "targetZh": "位於據點上的帝皇之子戰線",
           "effectEn": "Worsen AP of incoming attacks by 1.",
-          "effectZh": "本次敵軍攻擊對我方 AP 惡化 1！"
+          "effectZh": "本次敵軍攻擊對我方 AP 惡化 1！",
+          "whenZh": "對手射擊或近戰階段",
+          "whenEn": "對手射擊或近戰階段",
+          "targetEn": "位於據點上的帝皇之子戰線",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -1324,9 +1548,10 @@
           "nameZh": "蠱惑畸美（小隊升級）",
           "points": 15,
           "detachmentId": "ec-spectacle-of-slaughter",
-          "eligibilityZh": "僅限無瑕劍客單位",
           "textEn": "Flawless Blades unit upgrade: immune to snap shooting / Overwatch.",
-          "textZh": "無瑕劍客小隊升級：免疫敵軍倉促射擊／火力警戒！"
+          "textZh": "無瑕劍客小隊升級：免疫敵軍倉促射擊／火力警戒！",
+          "restrictionZh": "僅限無瑕劍客單位",
+          "restrictionEn": "僅限無瑕劍客單位"
         },
         {
           "id": "ec-enh-sos-eag",
@@ -1334,9 +1559,10 @@
           "nameZh": "急切庇護者（小隊升級）",
           "points": 20,
           "detachmentId": "ec-spectacle-of-slaughter",
-          "eligibilityZh": "僅限無瑕劍客單位",
           "textEn": "Flawless Blades unit upgrade: +2\" Move (10\" M!).",
-          "textZh": "無瑕劍客小隊升級：移動力 +2\"（飆升至 10\" 移動！）！"
+          "textZh": "無瑕劍客小隊升級：移動力 +2\"（飆升至 10\" 移動！）！",
+          "restrictionZh": "僅限無瑕劍客單位",
+          "restrictionEn": "僅限無瑕劍客單位"
         }
       ],
       "stratagems": [
@@ -1351,10 +1577,14 @@
           "turn": "either",
           "detachmentId": "ec-spectacle-of-slaughter",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊無瑕劍客",
           "effectEn": "Melee attacks gain [PRECISION].",
-          "effectZh": "本階段無瑕劍客近戰獲得 [精準] 直接斬首敵將！"
+          "effectZh": "本階段無瑕劍客近戰獲得 [精準] 直接斬首敵將！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊無瑕劍客",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "ec-st-sos-intox",
@@ -1367,10 +1597,14 @@
           "turn": "opponent",
           "detachmentId": "ec-spectacle-of-slaughter",
           "isCounterPlay": true,
-          "timingZh": "對手移動階段（敵撤退後）",
           "targetZh": "原接戰的無瑕劍客",
           "effectEn": "Make a Normal move of up to D3+3\".",
-          "effectZh": "敵軍撤退完立刻免費追擊移動至多 D3+3\"！"
+          "effectZh": "敵軍撤退完立刻免費追擊移動至多 D3+3\"！",
+          "whenZh": "對手移動階段（敵撤退後）",
+          "whenEn": "對手移動階段（敵撤退後）",
+          "targetEn": "原接戰的無瑕劍客",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "ec-st-sos-sing",
@@ -1383,10 +1617,14 @@
           "turn": "your",
           "detachmentId": "ec-spectacle-of-slaughter",
           "isCounterPlay": false,
-          "timingZh": "我方衝鋒階段",
           "targetZh": "1 隊無瑕劍客",
           "effectEn": "Can move through enemy models (excluding MONSTER/VEHICLE) while charging.",
-          "effectZh": "衝鋒時可直接穿過敵方步兵封鎖線直取後排！"
+          "effectZh": "衝鋒時可直接穿過敵方步兵封鎖線直取後排！",
+          "whenZh": "我方衝鋒階段",
+          "whenEn": "我方衝鋒階段",
+          "targetEn": "1 隊無瑕劍客",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         }
       ],
       "unlockedDispositions": [
@@ -1404,13 +1642,14 @@
       "maxCopies": 1,
       "baseSize": "130mm",
       "stats": {
-        "M": "16\"",
-        "T": 11,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 16,
-        "LD": "5+",
-        "OC": 6
+        "m": "16\"",
+        "t": 11,
+        "sv": "2+",
+        "w": 16,
+        "ld": "5+",
+        "oc": 6,
+        "invuln": "4+",
+        "baseSize": "130mm"
       },
       "keywords": [
         "CHAOS",
@@ -1435,14 +1674,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-fulgrim-r1",
           "nameEn": "Malefic lash",
           "nameZh": "惡毒長鞭",
+          "type": "ranged",
           "range": "12\"",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "SUSTAINED HITS 1"
           ]
@@ -1450,40 +1691,46 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-fulgrim-m1",
           "nameEn": "Daemonic blades (strike)",
           "nameZh": "魔刃（重斬）",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "14",
-          "AP": "-3",
-          "D": "D6+1",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": [
             "SUSTAINED HITS 1"
           ]
         },
         {
+          "id": "ec-w-fulgrim-m2",
           "nameEn": "Daemonic blades (sweep)",
           "nameZh": "魔刃（橫掃）",
+          "type": "melee",
           "range": "Melee",
-          "A": "12",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "SUSTAINED HITS 1"
           ]
         },
         {
+          "id": "ec-w-fulgrim-m3",
           "nameEn": "Serpentine tail",
           "nameZh": "蛇尾抽擊",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "EXTRA ATTACKS"
           ]
@@ -1515,13 +1762,14 @@
       "maxCopies": 1,
       "baseSize": "50mm",
       "stats": {
-        "M": "8\"",
-        "T": 6,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 6,
-        "LD": "6+",
-        "OC": 1
+        "m": "8\"",
+        "t": 6,
+        "sv": "2+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+",
+        "baseSize": "50mm"
       },
       "keywords": [
         "CHAOS",
@@ -1543,27 +1791,31 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "ec-w-lucius-the-eternal-m1",
           "nameEn": "Blade of the Laer",
           "nameZh": "萊爾魔劍",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-3",
-          "D": "3",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
           "keywords": [
             "PRECISION"
           ]
         },
         {
+          "id": "ec-w-lucius-the-eternal-m2",
           "nameEn": "Lash of Torment",
           "nameZh": "折磨長鞭",
+          "type": "melee",
           "range": "Melee",
-          "A": "10",
-          "BS_WS": "2+",
-          "S": "4",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "SUSTAINED HITS 1"
           ]
@@ -1594,13 +1846,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "7\"",
-        "T": 5,
-        "SV": "3+",
-        "INV": "4+",
-        "W": 5,
-        "LD": "6+",
-        "OC": 1
+        "m": "7\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 5,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "CHAOS",
@@ -1626,27 +1879,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-lord-exultant-r1",
           "nameEn": "Plasma pistol (standard)",
           "nameZh": "電漿手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "2+",
-          "S": "7",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "PISTOL"
           ]
         },
         {
+          "id": "ec-w-lord-exultant-r2",
           "nameEn": "Screamer pistol",
           "nameZh": "尖嘯手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "3",
-          "BS_WS": "2+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "PISTOL"
@@ -1655,40 +1912,46 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-lord-exultant-m1",
           "nameEn": "Phoenix power spear",
           "nameZh": "鳳凰動力長矛",
+          "type": "melee",
           "range": "Melee",
-          "A": "5",
-          "BS_WS": "2+",
-          "S": "7",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "LANCE"
           ]
         },
         {
+          "id": "ec-w-lord-exultant-m2",
           "nameEn": "Rapture lash",
           "nameZh": "狂喜長鞭",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "2+",
-          "S": "4",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "EXTRA ATTACKS"
           ]
         },
         {
+          "id": "ec-w-lord-exultant-m3",
           "nameEn": "Power fist",
           "nameZh": "動力拳",
+          "type": "melee",
           "range": "Melee",
-          "A": "5",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -1718,13 +1981,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "6\"",
-        "T": 6,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 6,
-        "LD": "6+",
-        "OC": 1
+        "m": "6\"",
+        "t": 6,
+        "sv": "2+",
+        "w": 6,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "CHAOS",
@@ -1745,14 +2009,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-lord-kakophonist-r1",
           "nameEn": "Screamer pistol",
           "nameZh": "尖嘯手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "3",
-          "BS_WS": "2+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "PISTOL"
@@ -1761,14 +2027,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-lord-kakophonist-m1",
           "nameEn": "Power sword",
           "nameZh": "動力劍",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "5",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -1798,12 +2066,13 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "7\"",
-        "T": 5,
-        "SV": "3+",
-        "W": 4,
-        "LD": "6+",
-        "OC": 1
+        "m": "7\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 4,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
       },
       "keywords": [
         "CHAOS",
@@ -1825,27 +2094,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-sorcerer-r1",
           "nameEn": "Agonising Energies (witchfire)",
           "nameZh": "劇痛靈能（普通）",
+          "type": "ranged",
           "range": "18\"",
-          "A": "D6",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "D3",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "D3",
           "keywords": [
             "PSYCHIC"
           ]
         },
         {
+          "id": "ec-w-sorcerer-r2",
           "nameEn": "Agonising Energies (focused)",
           "nameZh": "劇痛靈能（聚能）",
+          "type": "ranged",
           "range": "18\"",
-          "A": "D6",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-2",
-          "D": "D3",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D3",
           "keywords": [
             "DEVASTATING WOUNDS",
             "HAZARDOUS",
@@ -1853,14 +2126,16 @@
           ]
         },
         {
+          "id": "ec-w-sorcerer-r3",
           "nameEn": "Bolt pistol",
           "nameZh": "爆矢手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "PISTOL"
           ]
@@ -1868,14 +2143,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-sorcerer-m1",
           "nameEn": "Force weapon",
           "nameZh": "靈能力場武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-2",
-          "D": "D3",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D3",
           "keywords": [
             "PSYCHIC"
           ]
@@ -1908,13 +2185,14 @@
       "maxCopies": 3,
       "baseSize": "60mm",
       "stats": {
-        "M": "10\"",
-        "T": 10,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 10,
-        "LD": "6+",
-        "OC": 3
+        "m": "10\"",
+        "t": 10,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "4+",
+        "baseSize": "60mm"
       },
       "keywords": [
         "CHAOS",
@@ -1939,38 +2217,44 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-daemon-prince-r1",
           "nameEn": "Infernal cannon",
           "nameZh": "煉獄加農砲",
+          "type": "ranged",
           "range": "24\"",
-          "A": "3",
-          "BS_WS": "2+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": []
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-daemon-prince-m1",
           "nameEn": "Hellforged weapons (strike)",
           "nameZh": "地獄鑄刃（重擊）",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
           "keywords": []
         },
         {
+          "id": "ec-w-daemon-prince-m2",
           "nameEn": "Hellforged weapons (sweep)",
           "nameZh": "地獄鑄刃（橫掃）",
+          "type": "melee",
           "range": "Melee",
-          "A": "14",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -1996,13 +2280,14 @@
       "maxCopies": 3,
       "baseSize": "60mm",
       "stats": {
-        "M": "14\"",
-        "T": 9,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 10,
-        "LD": "6+",
-        "OC": 3
+        "m": "14\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "4+",
+        "baseSize": "60mm"
       },
       "keywords": [
         "CHAOS",
@@ -2028,38 +2313,44 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-daemon-prince-wings-r1",
           "nameEn": "Infernal cannon",
           "nameZh": "煉獄加農砲",
+          "type": "ranged",
           "range": "24\"",
-          "A": "3",
-          "BS_WS": "2+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": []
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-daemon-prince-wings-m1",
           "nameEn": "Hellforged weapons (strike)",
           "nameZh": "地獄鑄刃（重擊）",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
           "keywords": []
         },
         {
+          "id": "ec-w-daemon-prince-wings-m2",
           "nameEn": "Hellforged weapons (sweep)",
           "nameZh": "地獄鑄刃（橫掃）",
+          "type": "melee",
           "range": "Melee",
-          "A": "14",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2087,12 +2378,13 @@
       "maxCopies": 6,
       "baseSize": "32mm",
       "stats": {
-        "M": "7\"",
-        "T": 5,
-        "SV": "3+",
-        "W": 2,
-        "LD": "6+",
-        "OC": 2
+        "m": "7\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
       },
       "keywords": [
         "BATTLELINE",
@@ -2117,71 +2409,84 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-infractors-r1",
           "nameEn": "Bolt pistol",
           "nameZh": "爆矢手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "PISTOL"
           ]
         },
         {
+          "id": "ec-w-infractors-r2",
           "nameEn": "Plasma pistol (standard)",
           "nameZh": "電漿手槍（隊長）",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "7",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "PISTOL"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-infractors-m1",
           "nameEn": "Duelling sabre",
           "nameZh": "決鬥軍刀",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "PRECISION"
           ]
         },
         {
+          "id": "ec-w-infractors-m2",
           "nameEn": "Power sword",
           "nameZh": "動力劍（隊長）",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "PRECISION"
-          ]
+          ],
+          "fixedCount": 1
         },
         {
+          "id": "ec-w-infractors-m3",
           "nameEn": "Rapture lash",
           "nameZh": "狂喜長鞭（隊長）",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "3+",
-          "S": "4",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "PRECISION"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "abilities": [
@@ -2208,12 +2513,13 @@
       "maxCopies": 6,
       "baseSize": "32mm",
       "stats": {
-        "M": "7\"",
-        "T": 5,
-        "SV": "3+",
-        "W": 2,
-        "LD": "6+",
-        "OC": 2
+        "m": "7\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 2,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "32mm"
       },
       "keywords": [
         "BATTLELINE",
@@ -2238,69 +2544,82 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-tormentors-r1",
           "nameEn": "Boltgun",
           "nameZh": "爆矢槍",
+          "type": "ranged",
           "range": "24\"",
-          "A": "2",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "PRECISION"
           ]
         },
         {
+          "id": "ec-w-tormentors-r2",
           "nameEn": "Meltagun",
           "nameZh": "熱熔槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "9",
-          "AP": "-4",
-          "D": "D6",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
           "keywords": [
             "MELTA 2",
             "PRECISION"
-          ]
+          ],
+          "fixedCount": 2
         },
         {
+          "id": "ec-w-tormentors-r3",
           "nameEn": "Plasma gun (standard)",
           "nameZh": "電漿槍",
+          "type": "ranged",
           "range": "24\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "7",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "PRECISION",
             "RAPID FIRE 1"
-          ]
+          ],
+          "fixedCount": 2
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-tormentors-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "ec-w-tormentors-m2",
           "nameEn": "Power sword",
           "nameZh": "動力劍（隊長）",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-2",
-          "D": "1",
-          "keywords": []
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
         }
       ],
       "abilities": [
@@ -2327,12 +2646,13 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "6\"",
-        "T": 5,
-        "SV": "3+",
-        "W": 3,
-        "LD": "6+",
-        "OC": 1
+        "m": "6\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "baseSize": "40mm"
       },
       "keywords": [
         "CHAOS",
@@ -2356,81 +2676,97 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-noise-marines-r1",
           "nameEn": "Sonic blaster",
           "nameZh": "音速爆能槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER"
           ]
         },
         {
+          "id": "ec-w-noise-marines-r2",
           "nameEn": "Blastmaster (single frequency)",
           "nameZh": "爆音重砲（單頻反甲）",
+          "type": "ranged",
           "range": "18\"",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "10",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
             "IGNORES COVER"
-          ]
+          ],
+          "fixedCount": 2
         },
         {
+          "id": "ec-w-noise-marines-r3",
           "nameEn": "Blastmaster (varied frequency)",
           "nameZh": "爆音重砲（變頻清兵）",
+          "type": "ranged",
           "range": "18\"",
-          "A": "6",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER"
-          ]
+          ],
+          "fixedCount": 2
         },
         {
+          "id": "ec-w-noise-marines-r4",
           "nameEn": "Screamer pistol",
           "nameZh": "尖嘯手槍（隊長）",
+          "type": "ranged",
           "range": "12\"",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "PISTOL"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-noise-marines-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "ec-w-noise-marines-m2",
           "nameEn": "Power sword",
           "nameZh": "動力劍（隊長）",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-2",
-          "D": "1",
-          "keywords": []
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
         }
       ],
       "abilities": [
@@ -2455,13 +2791,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "8\"",
-        "T": 5,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 3,
-        "LD": "6+",
-        "OC": 1
+        "m": "8\"",
+        "t": 5,
+        "sv": "3+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "CHAOS",
@@ -2485,14 +2822,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-flawless-blades-r1",
           "nameEn": "Bolt pistol",
           "nameZh": "爆矢手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "PISTOL"
           ]
@@ -2500,14 +2839,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-flawless-blades-m1",
           "nameEn": "Blissblade",
           "nameZh": "極樂魔刃",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "-3",
-          "D": "2",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -2533,13 +2874,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "6\"",
-        "T": 6,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 3,
-        "LD": "6+",
-        "OC": 1
+        "m": "6\"",
+        "t": 6,
+        "sv": "2+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "4+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "CHAOS",
@@ -2559,82 +2901,98 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-chaos-terminators-r1",
           "nameEn": "Combi-bolter",
           "nameZh": "複合爆矢槍",
+          "type": "ranged",
           "range": "24\"",
-          "A": "2",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
           ]
         },
         {
+          "id": "ec-w-chaos-terminators-r2",
           "nameEn": "Reaper autocannon",
           "nameZh": "收割者機砲",
+          "type": "ranged",
           "range": "36\"",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "7",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "SUSTAINED HITS 1"
-          ]
+          ],
+          "fixedCount": 1
         },
         {
+          "id": "ec-w-chaos-terminators-r3",
           "nameEn": "Heavy flamer",
           "nameZh": "重型噴火器",
+          "type": "ranged",
           "range": "12\"",
-          "A": "D6",
-          "BS_WS": "-",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "-",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-chaos-terminators-m1",
           "nameEn": "Accursed weapon",
           "nameZh": "詛咒武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "ec-w-chaos-terminators-m2",
           "nameEn": "Power fist",
           "nameZh": "動力拳",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
-          "keywords": []
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 3
         },
         {
+          "id": "ec-w-chaos-terminators-m3",
           "nameEn": "Chainfist",
           "nameZh": "鏈鋸拳",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "ANTI-VEHICLE 3+"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "abilities": [
@@ -2661,12 +3019,13 @@
       "maxCopies": 3,
       "baseSize": "50mm",
       "stats": {
-        "M": "10\"",
-        "T": 5,
-        "SV": "4+",
-        "W": 4,
-        "LD": "7+",
-        "OC": 1
+        "m": "10\"",
+        "t": 5,
+        "sv": "4+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "baseSize": "50mm"
       },
       "keywords": [
         "BEAST",
@@ -2686,14 +3045,16 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "ec-w-chaos-spawn-m1",
           "nameEn": "Hideous mutations",
           "nameZh": "駭人畸變",
+          "type": "melee",
           "range": "Melee",
-          "A": "D6+2",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "D6+2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -2719,12 +3080,13 @@
       "maxCopies": 6,
       "baseSize": "Hull",
       "stats": {
-        "M": "12\"",
-        "T": 9,
-        "SV": "3+",
-        "W": 10,
-        "LD": "6+",
-        "OC": 2
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 2,
+        "baseSize": "Hull"
       },
       "keywords": [
         "CHAOS",
@@ -2753,27 +3115,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-chaos-rhino-r1",
           "nameEn": "Combi-bolter",
           "nameZh": "複合爆矢槍",
+          "type": "ranged",
           "range": "24\"",
-          "A": "2",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
           ]
         },
         {
+          "id": "ec-w-chaos-rhino-r2",
           "nameEn": "Havoc launcher",
           "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
           "range": "48\"",
-          "A": "D6",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "BLAST"
           ]
@@ -2781,14 +3147,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-chaos-rhino-m1",
           "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2832,12 +3200,13 @@
       "maxCopies": 3,
       "baseSize": "Hull",
       "stats": {
-        "M": "10\"",
-        "T": 12,
-        "SV": "2+",
-        "W": 16,
-        "LD": "6+",
-        "OC": 5
+        "m": "10\"",
+        "t": 12,
+        "sv": "2+",
+        "w": 16,
+        "ld": "6+",
+        "oc": 5,
+        "baseSize": "Hull"
       },
       "keywords": [
         "CHAOS",
@@ -2864,39 +3233,45 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-chaos-land-raider-r1",
           "nameEn": "Soulshatter lascannon (×2)",
           "nameZh": "碎魂雷射砲（×2）",
+          "type": "ranged",
           "range": "48\"",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "12",
-          "AP": "-3",
-          "D": "D6+1",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": []
         },
         {
+          "id": "ec-w-chaos-land-raider-r2",
           "nameEn": "Twin heavy bolter",
           "nameZh": "雙聯重爆矢",
+          "type": "ranged",
           "range": "36\"",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
           ]
         },
         {
+          "id": "ec-w-chaos-land-raider-r3",
           "nameEn": "Havoc launcher",
           "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
           "range": "48\"",
-          "A": "D6",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "BLAST"
           ]
@@ -2904,14 +3279,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-chaos-land-raider-m1",
           "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "0",
-          "D": "1",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2967,13 +3344,14 @@
       "maxCopies": 3,
       "baseSize": "120x92mm",
       "stats": {
-        "M": "10\"",
-        "T": 10,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 12,
-        "LD": "6+",
-        "OC": 3
+        "m": "10\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 12,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "5+",
+        "baseSize": "120x92mm"
       },
       "keywords": [
         "CHAOS",
@@ -2999,14 +3377,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-maulerfiend-r1",
           "nameEn": "Magma cutters",
           "nameZh": "岩漿切割器（替換觸手）",
+          "type": "ranged",
           "range": "6\"",
-          "A": "2",
-          "BS_WS": "3+",
-          "S": "9",
-          "AP": "-4",
-          "D": "D6",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
           "keywords": [
             "MELTA 2"
           ]
@@ -3014,25 +3394,29 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-maulerfiend-m1",
           "nameEn": "Maulerfiend fists",
           "nameZh": "撕裂魔拳",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "3+",
-          "S": "14",
-          "AP": "-2",
-          "D": "D6+1",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -2,
+          "damage": "D6+1",
           "keywords": []
         },
         {
+          "id": "ec-w-maulerfiend-m2",
           "nameEn": "Lasher tendrils",
           "nameZh": "鞭打觸手",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "3+",
-          "S": "7",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "EXTRA ATTACKS"
           ]
@@ -3062,13 +3446,14 @@
       "maxCopies": 3,
       "baseSize": "160mm",
       "stats": {
-        "M": "12\"",
-        "T": 11,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 18,
-        "LD": "6+",
-        "OC": 5
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "w": 18,
+        "ld": "6+",
+        "oc": 5,
+        "invuln": "5+",
+        "baseSize": "160mm"
       },
       "keywords": [
         "CHAOS",
@@ -3093,49 +3478,57 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-defiler-r1",
           "nameEn": "Hades battle cannon",
           "nameZh": "冥界戰砲",
+          "type": "ranged",
           "range": "48\"",
-          "A": "D6+3",
-          "BS_WS": "3+",
-          "S": "10",
-          "AP": "-1",
-          "D": "3",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
           "keywords": [
             "BLAST"
           ]
         },
         {
+          "id": "ec-w-defiler-r2",
           "nameEn": "Excruciator cannon (×2)",
           "nameZh": "酷刑機砲（×2）",
+          "type": "ranged",
           "range": "36\"",
-          "A": "12",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": []
         },
         {
+          "id": "ec-w-defiler-r3",
           "nameEn": "Heavy missile launcher (krak)",
           "nameZh": "重飛彈（穿甲）",
+          "type": "ranged",
           "range": "48\"",
-          "A": "2",
-          "BS_WS": "3+",
-          "S": "10",
-          "AP": "-2",
-          "D": "D6+1",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D6+1",
           "keywords": []
         },
         {
+          "id": "ec-w-defiler-r4",
           "nameEn": "Heavy baleflamer",
           "nameZh": "重型禍焰噴射器",
+          "type": "ranged",
           "range": "12\"",
-          "A": "D6+3",
-          "BS_WS": "-",
-          "S": "7",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "D6+3",
+          "skill": "-",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
@@ -3144,27 +3537,31 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-defiler-m1",
           "nameEn": "Shearing Claws (strike)",
           "nameZh": "剪裂巨螯（重擊）",
+          "type": "melee",
           "range": "Melee",
-          "A": "5",
-          "BS_WS": "3+",
-          "S": "16",
-          "AP": "-3",
-          "D": "D6+1",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": [
             "PRECISION"
           ]
         },
         {
+          "id": "ec-w-defiler-m2",
           "nameEn": "Shearing Claws (sweep)",
           "nameZh": "剪裂巨螯（橫掃）",
+          "type": "melee",
           "range": "Melee",
-          "A": "10",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -3192,13 +3589,14 @@
       "maxCopies": 3,
       "baseSize": "120x92mm",
       "stats": {
-        "M": "12\"",
-        "T": 10,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 14,
-        "LD": "7+",
-        "OC": 0
+        "m": "12\"",
+        "t": 10,
+        "sv": "3+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 0,
+        "invuln": "5+",
+        "baseSize": "120x92mm"
       },
       "keywords": [
         "CHAOS",
@@ -3219,25 +3617,29 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-heldrake-r1",
           "nameEn": "Hades autocannon",
           "nameZh": "冥界機砲",
+          "type": "ranged",
           "range": "36\"",
-          "A": "6",
-          "BS_WS": "3+",
-          "S": "8",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
           "keywords": []
         },
         {
+          "id": "ec-w-heldrake-r2",
           "nameEn": "Baleflamer",
           "nameZh": "禍焰噴射器",
+          "type": "ranged",
           "range": "12\"",
-          "A": "D6+3",
-          "BS_WS": "-",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "D6+3",
+          "skill": "-",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
@@ -3246,14 +3648,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-heldrake-m1",
           "nameEn": "Heldrake claws",
           "nameZh": "魔龍利爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "5",
-          "BS_WS": "3+",
-          "S": "7",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "ANTI-FLY 2+",
             "DEVASTATING WOUNDS"
@@ -3284,13 +3688,14 @@
       "maxCopies": 3,
       "baseSize": "100mm",
       "stats": {
-        "M": "14\"",
-        "T": 10,
-        "SV": "5+",
-        "INV": "4+",
-        "W": 18,
-        "LD": "6+",
-        "OC": 5
+        "m": "14\"",
+        "t": 10,
+        "sv": "5+",
+        "w": 18,
+        "ld": "6+",
+        "oc": 5,
+        "invuln": "4+",
+        "baseSize": "100mm"
       },
       "keywords": [
         "CHAOS",
@@ -3318,14 +3723,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-keeper-of-secrets-r1",
           "nameEn": "Phantasmagoria",
           "nameZh": "幻象折磨",
+          "type": "ranged",
           "range": "18\"",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "PSYCHIC"
@@ -3334,14 +3741,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-keeper-of-secrets-m1",
           "nameEn": "Witstealer sword & Snapping claws",
           "nameZh": "奪智巨劍與利螯",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
           "keywords": []
         }
       ],
@@ -3369,13 +3778,14 @@
       "maxCopies": 1,
       "baseSize": "100mm",
       "stats": {
-        "M": "14\"",
-        "T": 10,
-        "SV": "5+",
-        "INV": "4+",
-        "W": 20,
-        "LD": "6+",
-        "OC": 5
+        "m": "14\"",
+        "t": 10,
+        "sv": "5+",
+        "w": 20,
+        "ld": "6+",
+        "oc": 5,
+        "invuln": "4+",
+        "baseSize": "100mm"
       },
       "keywords": [
         "CHAOS",
@@ -3400,14 +3810,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ec-w-shalaxi-helbane-r1",
           "nameEn": "Lash of Slaanesh",
           "nameZh": "色孽魔鞭",
+          "type": "ranged",
           "range": "12\"",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "ASSAULT"
           ]
@@ -3415,14 +3827,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "ec-w-shalaxi-helbane-m1",
           "nameEn": "Soulpiercer",
           "nameZh": "穿魂長矛",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "12",
-          "AP": "-3",
-          "D": "D6+2",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
           "keywords": [
             "PRECISION"
           ]
@@ -3452,13 +3866,14 @@
       "maxCopies": 6,
       "baseSize": "25mm",
       "stats": {
-        "M": "9\"",
-        "T": 3,
-        "SV": "7+",
-        "INV": "5+",
-        "W": 1,
-        "LD": "7+",
-        "OC": 2
+        "m": "9\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "25mm"
       },
       "keywords": [
         "BATTLELINE",
@@ -3482,14 +3897,16 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "ec-w-daemonettes-m1",
           "nameEn": "Slashing claws",
           "nameZh": "撕裂利爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "4",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
@@ -3519,13 +3936,14 @@
       "maxCopies": 3,
       "baseSize": "75x42mm",
       "stats": {
-        "M": "12\"",
-        "T": 5,
-        "SV": "7+",
-        "INV": "5+",
-        "W": 4,
-        "LD": "7+",
-        "OC": 2
+        "m": "12\"",
+        "t": 5,
+        "sv": "7+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "75x42mm"
       },
       "keywords": [
         "BEAST",
@@ -3552,14 +3970,16 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "ec-w-fiends-m1",
           "nameEn": "Barbed tail and dissecting claws",
           "nameZh": "倒刺尾與解剖爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "5",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
@@ -3589,13 +4009,14 @@
       "maxCopies": 3,
       "baseSize": "60x35.5mm",
       "stats": {
-        "M": "14\"",
-        "T": 4,
-        "SV": "7+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 1
+        "m": "14\"",
+        "t": 4,
+        "sv": "7+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "60x35.5mm"
       },
       "keywords": [
         "CHAOS",
@@ -3622,27 +4043,31 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "ec-w-seekers-m1",
           "nameEn": "Slashing claws",
           "nameZh": "撕裂利爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "4",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
         },
         {
+          "id": "ec-w-seekers-m2",
           "nameEn": "Lashing tongue",
           "nameZh": "鞭打長舌",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "EXTRA ATTACKS",
             "LETHAL HITS"

@@ -5,6 +5,7 @@ import { AELDARI_FACTION_CONFIG } from '../factions/aeldari/config.ts';
 import { ASTRA_MILITARUM_FACTION_CONFIG } from '../factions/astra-militarum/config.ts';
 import { BLACK_TEMPLARS_FACTION_CONFIG } from '../factions/black-templars/config.ts';
 import { BLOOD_ANGELS_FACTION_CONFIG } from '../factions/blood-angels/config.ts';
+import { CK_FACTION_CONFIG } from '../factions/chaos-knights/config.ts';
 import { CSM_FACTION_CONFIG } from '../factions/chaos-space-marines/config.ts';
 import { CUSTODES_FACTION_CONFIG } from '../factions/custodes/config.ts';
 import { DARK_ANGELS_FACTION_CONFIG } from '../factions/dark-angels/config.ts';
@@ -14,6 +15,7 @@ import { DRUKHARI_FACTION_CONFIG } from '../factions/drukhari/config.ts';
 import { EC_FACTION_CONFIG } from '../factions/emperors-children/config.ts';
 import { GSC_FACTION_CONFIG } from '../factions/genestealer-cults/config.ts';
 import { GREY_KNIGHTS_FACTION_CONFIG } from '../factions/grey-knights/config.ts';
+import { IK_FACTION_CONFIG } from '../factions/imperial-knights/config.ts';
 import { VOTANN_FACTION_CONFIG } from '../factions/leagues-of-votann/config.ts';
 import { NECRONS_FACTION_CONFIG } from '../factions/necrons/config.ts';
 import { ORKS_FACTION_CONFIG } from '../factions/orks/config.ts';
@@ -157,6 +159,8 @@ export const FACTION_CONFIG_REGISTRY: Record<string, FactionConfig> = {
   'leagues-of-votann': VOTANN_FACTION_CONFIG,
   'adeptus-mechanicus': ADMECH_FACTION_CONFIG,
   'emperors-children': EC_FACTION_CONFIG,
+  'imperial-knights': IK_FACTION_CONFIG,
+  'chaos-knights': CK_FACTION_CONFIG,
 };
 
 export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
@@ -184,6 +188,8 @@ export const FACTION_REGISTRY: Record<string, FactionBaselineData> = {
   'leagues-of-votann': VOTANN_FACTION_CONFIG.baseline,
   'adeptus-mechanicus': ADMECH_FACTION_CONFIG.baseline,
   'emperors-children': EC_FACTION_CONFIG.baseline,
+  'imperial-knights': IK_FACTION_CONFIG.baseline,
+  'chaos-knights': CK_FACTION_CONFIG.baseline,
 };
 
 export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
@@ -211,6 +217,8 @@ export const FACTION_PLUGIN_REGISTRY: Record<string, FactionPlugin> = {
   'leagues-of-votann': VOTANN_FACTION_CONFIG.plugin,
   'adeptus-mechanicus': ADMECH_FACTION_CONFIG.plugin,
   'emperors-children': EC_FACTION_CONFIG.plugin,
+  'imperial-knights': IK_FACTION_CONFIG.plugin,
+  'chaos-knights': CK_FACTION_CONFIG.plugin,
 };
 
 const SHOOTING_WIDGET_REGISTRY: Record<string, React.ComponentType> = {};
@@ -237,6 +245,8 @@ const ARMY_RULE_WIDGET_REGISTRY: Record<string, ArmyRuleWidgetRegistration[]> = 
   'leagues-of-votann': [...VOTANN_FACTION_CONFIG.armyRuleWidgets],
   'adeptus-mechanicus': [...ADMECH_FACTION_CONFIG.armyRuleWidgets],
   'emperors-children': [...EC_FACTION_CONFIG.armyRuleWidgets],
+  'imperial-knights': [...IK_FACTION_CONFIG.armyRuleWidgets],
+  'chaos-knights': [...CK_FACTION_CONFIG.armyRuleWidgets],
 };
 
 function mergeById<T extends { id: string }>(

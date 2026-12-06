@@ -1652,7 +1652,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1669,7 +1670,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1737,7 +1739,8 @@
             "ANTI-MONSTER 3+",
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "lov-w-ber-plas",
@@ -1750,7 +1753,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "lov-w-ber-gaunt",
@@ -1765,7 +1769,8 @@
           "keywords": [
             "EXTRA ATTACKS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1829,7 +1834,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1844,7 +1850,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1902,7 +1909,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1917,7 +1925,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1980,7 +1989,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1995,7 +2005,8 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2059,7 +2070,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-gri-bolter",
@@ -2072,7 +2084,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2089,7 +2102,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2153,7 +2167,8 @@
             "ANTI-MONSTER 3+",
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-im-las",
@@ -2166,7 +2181,8 @@
           "ap": -3,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2184,7 +2200,8 @@
             "ANTI-MONSTER 3+",
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2247,7 +2264,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2262,7 +2280,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2326,7 +2345,8 @@
             "HAZARDOUS",
             "RAPID FIRE 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-ae-over",
@@ -2342,7 +2362,8 @@
             "HAZARDOUS",
             "RAPID FIRE 3"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2357,7 +2378,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2416,7 +2438,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 8
+          "defaultCount": 8,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hw-rail",
@@ -2432,7 +2455,8 @@
             "DEVASTATING WOUNDS",
             "HEAVY"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hw-hylas",
@@ -2448,7 +2472,8 @@
             "ASSAULT",
             "RAPID FIRE 3"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2463,7 +2488,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 10
+          "defaultCount": 10,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2537,7 +2563,8 @@
           "keywords": [
             "RAPID FIRE 1"
           ],
-          "defaultCount": 5
+          "defaultCount": 5,
+          "type": "ranged"
         },
         {
           "id": "lov-w-ehg-gl",
@@ -2552,7 +2579,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 5
+          "defaultCount": 5,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2567,7 +2595,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 5
+          "defaultCount": 5,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2644,7 +2673,8 @@
             "ANTI-MONSTER 3+",
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         },
         {
           "id": "lov-w-btk-bolt",
@@ -2659,7 +2689,8 @@
           "keywords": [
             "SUSTAINED HITS 2"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2674,7 +2705,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2738,7 +2770,8 @@
             "BLAST",
             "INDIRECT FIRE"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2753,7 +2786,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 4
+          "defaultCount": 4,
+          "type": "melee"
         },
         {
           "id": "lov-w-cb-maul",
@@ -2769,7 +2803,8 @@
             "ANTI-MONSTER 3+",
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2831,7 +2866,8 @@
             "HEAVY",
             "INDIRECT FIRE"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         },
         {
           "id": "lov-w-ce-tremor",
@@ -2848,7 +2884,8 @@
             "HEAVY",
             "INDIRECT FIRE"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2863,7 +2900,8 @@
           "ap": -2,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2923,7 +2961,8 @@
           "keywords": [
             "ASSAULT"
           ],
-          "defaultCount": 8
+          "defaultCount": 8,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hy-apm",
@@ -2939,7 +2978,8 @@
             "ANTI-MONSTER 3+",
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hy-coil",
@@ -2955,7 +2995,8 @@
             "IGNORES COVER",
             "PRECISION"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2970,7 +3011,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 10
+          "defaultCount": 10,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3045,7 +3087,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3060,7 +3103,8 @@
           "ap": -2,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3133,7 +3177,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3150,7 +3195,8 @@
           "keywords": [
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "melee"
         },
         {
           "id": "lov-w-sjm-gaunt",
@@ -3165,7 +3211,8 @@
           "keywords": [
             "LETHAL HITS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3238,7 +3285,8 @@
           "ap": -1,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hp-shot",
@@ -3253,7 +3301,8 @@
           "keywords": [
             "ASSAULT"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hp-rot",
@@ -3268,7 +3317,8 @@
           "keywords": [
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3283,7 +3333,8 @@
           "ap": -2,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3350,7 +3401,8 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-sag-bolt",
@@ -3366,7 +3418,8 @@
             "SUSTAINED HITS 2",
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3381,7 +3434,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3466,7 +3520,8 @@
           "ap": -1,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-kc-tac",
@@ -3481,7 +3536,8 @@
           "keywords": [
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3496,7 +3552,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3580,7 +3637,8 @@
             "DEVASTATING WOUNDS",
             "HEAVY"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hlf-matr",
@@ -3596,7 +3654,8 @@
             "ASSAULT",
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-hlf-bolt",
@@ -3612,7 +3671,8 @@
             "SUSTAINED HITS 2",
             "TWIN-LINKED"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3627,7 +3687,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3735,7 +3796,8 @@
             "DEVASTATING WOUNDS",
             "HEAVY"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "lov-w-kd-tac",
@@ -3750,7 +3812,8 @@
           "keywords": [
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3765,7 +3828,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [

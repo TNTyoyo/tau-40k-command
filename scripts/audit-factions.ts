@@ -14,6 +14,8 @@ export interface AuditFinding {
   unitId?: string;
   unitName?: string;
   category:
+    | 'invalid-unit-stats'
+    | 'invalid-weapon-schema'
     | 'empty-weapon-list'
     | 'weapon-count-anomaly'
     | 'wargear-sync-error'
@@ -33,6 +35,8 @@ export interface FactionAuditSummary {
   legendsUnits: number;
   totalUnits: number;
   detachments: number;
+  invalidStats: number;
+  invalidWeapons: number;
   emptyWeaponLists: number;
   weaponCountAnomalies: number;
   wargearSyncErrors: number;
@@ -106,6 +110,8 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
     const findings: AuditFinding[] = [];
     const unitIdSet = new Set(faction.units.map((u) => u.id));
 
+    let invalidStats = 0;
+    let invalidWeapons = 0;
     let emptyWeaponLists = 0;
     let weaponCountAnomalies = 0;
     let wargearSyncErrors = 0;
@@ -117,6 +123,12 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
       findings.push(finding);
       allFindings.push(finding);
       switch (finding.category) {
+        case 'invalid-unit-stats':
+          invalidStats += 1;
+          break;
+        case 'invalid-weapon-schema':
+          invalidWeapons += 1;
+          break;
         case 'empty-weapon-list':
           emptyWeaponLists += 1;
           break;
@@ -143,6 +155,125 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
 
     for (const unit of faction.units) {
       const unitName = unit.nameZh ?? unit.nameEn;
+
+      // 0. Strict UnitStats schema validation (prevent undefined/blank M/T/Sv/W/Ld/OC)
+      const st = unit.stats as unknown as Record<string, unknown> | undefined;
+      if (!st || typeof st !== 'object') {
+        record({
+          factionId: fid,
+          unitId: unit.id,
+          unitName,
+          category: 'invalid-unit-stats',
+          message: `${unit.id} 缺少 stats 物件`,
+        });
+      } else {
+        const strFields: Array<['m' | 'sv' | 'ld', string]> = [
+          ['m', 'M'],
+          ['sv', 'Sv'],
+          ['ld', 'Ld'],
+        ];
+        for (const [k, label] of strFields) {
+          if (typeof st[k] !== 'string' || String(st[k]).trim() === '') {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-unit-stats',
+              message: `${unit.id} stats.${k} (${label}) 缺失或為空字串`,
+            });
+          }
+        }
+        const numFields: Array<['t' | 'w' | 'oc', string, number]> = [
+          ['t', 'T', 1],
+          ['w', 'W', 1],
+          ['oc', 'OC', 0],
+        ];
+        for (const [k, label, minVal] of numFields) {
+          const val = st[k];
+          if (typeof val !== 'number' || !Number.isFinite(val) || val < minVal) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-unit-stats',
+              message: `${unit.id} stats.${k} (${label}) 數值無效：${String(val)}`,
+            });
+          }
+        }
+      }
+
+      // 0.5. Strict WeaponProfile schema validation (unique id, valid type, non-empty A/BS/WS/S/AP/D)
+      const seenWeaponIds = new Set<string>();
+      const weaponGroups: Array<['ranged' | 'melee', typeof unit.rangedWeapons]> = [
+        ['ranged', unit.rangedWeapons],
+        ['melee', unit.meleeWeapons],
+      ];
+      for (const [expectedType, wList] of weaponGroups) {
+        for (let wi = 0; wi < wList.length; wi++) {
+          const w = wList[wi] as unknown as Record<string, unknown>;
+          const wid = typeof w.id === 'string' ? w.id.trim() : '';
+          if (!wid) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-weapon-schema',
+              message: `${unit.id} ${expectedType}[${wi}] (${String(w.nameEn ?? '?')}) 缺少 weapon.id`,
+            });
+          } else if (seenWeaponIds.has(wid)) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-weapon-schema',
+              message: `${unit.id} 武器 id="${wid}" 重複（將導致武器合併與數量倍增）`,
+            });
+          } else {
+            seenWeaponIds.add(wid);
+          }
+
+          if (w.type !== expectedType) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-weapon-schema',
+              message: `${unit.id} 武器 "${String(w.nameEn ?? wid)}" type="${String(w.type)}" 與欄位不符（應為 "${expectedType}"）`,
+            });
+          }
+
+          for (const fk of ['nameEn', 'range', 'attacks', 'skill', 'damage']) {
+            if (typeof w[fk] !== 'string' || String(w[fk]).trim() === '') {
+              record({
+                factionId: fid,
+                unitId: unit.id,
+                unitName,
+                category: 'invalid-weapon-schema',
+                message: `${unit.id} 武器 "${String(w.nameEn ?? wid)}" 缺少 ${fk}`,
+              });
+            }
+          }
+          if (typeof w.strength !== 'number' || !Number.isFinite(w.strength) || w.strength < 0) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-weapon-schema',
+              message: `${unit.id} 武器 "${String(w.nameEn ?? wid)}" strength 無效：${String(w.strength)}`,
+            });
+          }
+          if (typeof w.ap !== 'number' || !Number.isFinite(w.ap) || w.ap > 0) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-weapon-schema',
+              message: `${unit.id} 武器 "${String(w.nameEn ?? wid)}" ap 無效：${String(w.ap)}`,
+            });
+          }
+        }
+      }
+
       const allWeaponMap = new Map(
         [...unit.rangedWeapons, ...unit.meleeWeapons].map((w) => [w.id, w])
       );
@@ -195,14 +326,19 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
           });
         }
 
+        const maxReasonableWeaponCount = Math.max(4, modelCount * 4);
         for (const entry of [...res.rangedWeapons, ...res.meleeWeapons]) {
-          if (!Number.isFinite(entry.equippedCount) || entry.equippedCount <= 0) {
+          if (
+            !Number.isFinite(entry.equippedCount) ||
+            entry.equippedCount <= 0 ||
+            entry.equippedCount > maxReasonableWeaponCount
+          ) {
             record({
               factionId: fid,
               unitId: unit.id,
               unitName,
               category: 'weapon-count-anomaly',
-              message: `${unit.id} (${modelCount}m) 武器 ${entry.weapon.id} 數量異常：${entry.equippedCount}`,
+              message: `${unit.id} (${modelCount}m) 武器 ${entry.weapon.id} 數量異常：×${entry.equippedCount}（合理上限 ${maxReasonableWeaponCount}）`,
             });
           }
 
@@ -449,6 +585,8 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
       legendsUnits,
       totalUnits: faction.units.length,
       detachments: faction.detachments.length,
+      invalidStats,
+      invalidWeapons,
       emptyWeaponLists,
       weaponCountAnomalies,
       wargearSyncErrors,
@@ -484,6 +622,8 @@ if (isMain) {
       傳奇單位: f.legendsUnits,
       總單位數: f.totalUnits,
       分遣隊: f.detachments,
+      體質異常: f.invalidStats,
+      武器異常: f.invalidWeapons,
       空白武器表: f.emptyWeaponLists,
       數量異常: f.weaponCountAnomalies,
       同步異常: f.wargearSyncErrors,
@@ -504,6 +644,6 @@ if (isMain) {
     }
     process.exit(1);
   } else {
-    console.log('\n✅ 全站所有陣營健康度掃描 100% 通過（0 空白武器表 / 0 數量異常 / 0 詞彙斷鏈 / 0 範本違規）！\n');
+    console.log('\n✅ 全站所有陣營健康度掃描 100% 通過（0 體質異常 / 0 武器異常 / 0 空白武器表 / 0 數量異常 / 0 詞彙斷鏈 / 0 範本違規）！\n');
   }
 }

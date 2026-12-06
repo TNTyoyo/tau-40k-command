@@ -43,9 +43,9 @@ const necConfig = getFactionConfig('necrons');
 const tyrById = new Map(tyrConfig.units.map((u) => [u.id, u]));
 const necById = new Map(necConfig.units.map((u) => [u.id, u]));
 
-test('FACTION_CATALOG reaches 24 / 29 ready factions with Tyranids & Necrons live', () => {
+test('FACTION_CATALOG reaches 26 / 29 ready factions with Tyranids & Necrons live', () => {
   const ready = FACTION_CATALOG.filter((e) => e.status === 'ready');
-  assert.equal(ready.length, 24);
+  assert.equal(ready.length, 26);
   assert.equal(FACTION_CATALOG.length, 29);
   assert.equal(isFactionReady('tyranids'), true);
   assert.equal(isFactionReady('necrons'), true);

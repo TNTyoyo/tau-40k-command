@@ -120,8 +120,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '帝國騎士',
     nameEn: 'Imperial Knights',
-    accentColor: '#3B82F6',
-    status: 'coming_soon',
+    accentColor: '#2563EB',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M6 4h12l-1 11-5 5-5-5L6 4z' } },
       { tag: 'path', attrs: { d: 'M9 9h6M12 9v8' } },
@@ -338,8 +338,8 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '混沌騎士',
     nameEn: 'Chaos Knights',
-    accentColor: '#F97316',
-    status: 'coming_soon',
+    accentColor: '#991B1B',
+    status: 'ready',
     iconElements: [
       { tag: 'path', attrs: { d: 'M5 6l4 2 3-4 3 4 4-2-1 10-6 5-6-5-1-10z' } },
       { tag: 'path', attrs: { d: 'M9 11l3 2 3-2M12 13v5' } },

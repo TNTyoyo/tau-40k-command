@@ -1467,7 +1467,8 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-mag-fire",
@@ -1484,7 +1485,8 @@
             "IGNORES COVER",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1502,7 +1504,8 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-mag-sweep",
@@ -1517,7 +1520,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1600,7 +1604,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-ahr-blast",
@@ -1616,7 +1621,8 @@
             "BLAST",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1633,7 +1639,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1702,7 +1709,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-dpt-ic",
@@ -1715,7 +1723,8 @@
           "ap": -1,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1730,7 +1739,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-dpt-sweep",
@@ -1743,7 +1753,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1809,7 +1820,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-dptw-ic",
@@ -1822,7 +1834,8 @@
           "ap": -1,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1837,7 +1850,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-dptw-sweep",
@@ -1850,7 +1864,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1919,7 +1934,8 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-es-bp",
@@ -1934,7 +1950,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1951,7 +1968,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-es-khopesh",
@@ -1964,7 +1982,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2035,7 +2054,8 @@
             "PSYCHIC",
             "TORRENT"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-esd-bp",
@@ -2050,7 +2070,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2067,7 +2088,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-esd-khopesh",
@@ -2080,7 +2102,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2150,7 +2173,8 @@
             "PSYCHIC",
             "TORRENT"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-im-fwf",
@@ -2167,7 +2191,8 @@
             "PSYCHIC",
             "TORRENT"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-im-bp",
@@ -2182,7 +2207,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2199,7 +2225,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2267,7 +2294,8 @@
             "PSYCHIC",
             "SUSTAINED HITS 3"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-sor-bp",
@@ -2282,7 +2310,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2299,7 +2328,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2370,7 +2400,8 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-st-cb",
@@ -2385,7 +2416,8 @@
           "keywords": [
             "RAPID FIRE 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2402,7 +2434,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2476,7 +2509,8 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2493,7 +2527,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2564,7 +2599,8 @@
           "ap": -2,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-rm-wf",
@@ -2580,7 +2616,8 @@
             "IGNORES COVER",
             "TORRENT"
           ],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "ranged"
         },
         {
           "id": "ts-w-rm-src",
@@ -2595,7 +2632,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-rm-mc",
@@ -2612,7 +2650,8 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2629,7 +2668,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-rm-ccw",
@@ -2642,7 +2682,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2742,7 +2783,8 @@
           "keywords": [
             "RAPID FIRE 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-rh-hl",
@@ -2757,7 +2799,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2772,7 +2815,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2856,7 +2900,8 @@
           "keywords": [
             "RAPID FIRE 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-sot-src",
@@ -2871,7 +2916,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-sot-hmr",
@@ -2884,7 +2930,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-sot-mc",
@@ -2901,7 +2948,8 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2916,7 +2964,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-sot-fw",
@@ -2931,7 +2980,8 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3005,7 +3055,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3020,7 +3071,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3092,7 +3144,8 @@
             "LANCE",
             "PRECISION"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3161,7 +3214,8 @@
             "LETHAL HITS",
             "PRECISION"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3176,7 +3230,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3238,7 +3293,8 @@
           "ap": -1,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3303,7 +3359,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-mvb-blast",
@@ -3318,7 +3375,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-mvb-tor",
@@ -3334,7 +3392,8 @@
             "IGNORES COVER",
             "TORRENT"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3349,7 +3408,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-mvb-maw",
@@ -3362,7 +3422,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3435,7 +3496,8 @@
             "IGNORES COVER",
             "TORRENT"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-sr-hmr",
@@ -3448,7 +3510,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-sr-pm",
@@ -3463,7 +3526,8 @@
           "keywords": [
             "MELTA 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3478,7 +3542,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "ts-w-sr-claw",
@@ -3491,7 +3556,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3593,7 +3659,8 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         },
         {
           "id": "ts-w-tlr-hb",
@@ -3609,7 +3676,8 @@
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3624,7 +3692,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3708,7 +3777,8 @@
           "keywords": [
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-tpa-las",
@@ -3721,7 +3791,8 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3736,7 +3807,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3799,7 +3871,8 @@
           "keywords": [
             "RAPID FIRE 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "ts-w-tpd-hb",
@@ -3814,7 +3887,8 @@
           "keywords": [
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3829,7 +3903,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3892,7 +3967,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3907,7 +3983,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3972,7 +4049,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3987,7 +4065,8 @@
           "ap": 0,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -4052,7 +4131,8 @@
           "keywords": [
             "MELTA 2"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -4067,7 +4147,8 @@
           "ap": -2,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -4129,7 +4210,8 @@
           "keywords": [
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -4144,7 +4226,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -4210,7 +4293,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -4225,7 +4309,8 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -4292,7 +4377,8 @@
             "IGNORES COVER",
             "TORRENT"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -4310,7 +4396,8 @@
             "ANTI-FLY 2+",
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [

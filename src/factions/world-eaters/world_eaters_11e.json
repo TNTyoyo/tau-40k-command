@@ -1292,7 +1292,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-angron-sweep",
@@ -1307,7 +1308,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1388,7 +1390,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-kharn-pp-sup",
@@ -1404,7 +1407,8 @@
             "HAZARDOUS",
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1419,7 +1423,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1501,7 +1506,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1518,7 +1524,8 @@
           "keywords": [
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-invo-horn",
@@ -1534,7 +1541,8 @@
             "EXTRA ATTACKS",
             "LANCE"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1612,7 +1620,8 @@
           "keywords": [
             "RAPID FIRE 1"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1627,7 +1636,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-dp-sweep",
@@ -1640,7 +1650,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1712,7 +1723,8 @@
           "keywords": [
             "RAPID FIRE 1"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1727,7 +1739,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-dpw-sweep",
@@ -1740,7 +1753,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1805,7 +1819,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-loj-pp-sup",
@@ -1821,7 +1836,8 @@
             "HAZARDOUS",
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1836,7 +1852,8 @@
           "ap": -1,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-loj-horn",
@@ -1852,7 +1869,8 @@
             "EXTRA ATTACKS",
             "LANCE"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -1925,7 +1943,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -1943,7 +1962,8 @@
             "DEVASTATING WOUNDS",
             "PRECISION"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2018,7 +2038,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2099,7 +2120,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-kb-pp-std",
@@ -2114,7 +2136,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "ranged"
         },
         {
           "id": "we-w-kb-pp-sup",
@@ -2130,7 +2153,8 @@
             "HAZARDOUS",
             "PISTOL"
           ],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2145,7 +2169,8 @@
           "ap": -1,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-kb-ev",
@@ -2158,7 +2183,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2283,7 +2309,8 @@
           "keywords": [
             "RAPID FIRE 4"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-rhino-hl",
@@ -2298,7 +2325,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2313,7 +2341,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2393,7 +2422,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2408,7 +2438,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-jak-dish",
@@ -2421,7 +2452,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2483,7 +2515,8 @@
           "keywords": [
             "PISTOL"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-gm-hp",
@@ -2499,7 +2532,8 @@
             "ASSAULT",
             "SUSTAINED HITS D3"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2516,7 +2550,8 @@
           "keywords": [
             "LANCE"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2586,7 +2621,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2659,7 +2695,8 @@
             "ANTI-MONSTER 3+",
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2733,7 +2770,8 @@
           "keywords": [
             "RAPID FIRE 4"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-term-rac",
@@ -2750,7 +2788,8 @@
             "RAPID FIRE 2",
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -2765,7 +2804,8 @@
           "ap": -2,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-term-pf",
@@ -2778,7 +2818,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "melee"
         },
         {
           "id": "we-w-term-cf",
@@ -2793,7 +2834,8 @@
           "keywords": [
             "ANTI-VEHICLE 3+"
           ],
-          "defaultCount": 0
+          "defaultCount": 0,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2915,7 +2957,8 @@
           "ap": -1,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -2982,7 +3025,8 @@
           "keywords": [
             "RAPID FIRE 2"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         },
         {
           "id": "we-w-lr-hb",
@@ -2999,7 +3043,8 @@
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3014,7 +3059,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3105,7 +3151,8 @@
             "BLAST",
             "RAPID FIRE 1"
           ],
-          "defaultCount": 3
+          "defaultCount": 3,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3120,7 +3167,8 @@
           "ap": 0,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3185,7 +3233,8 @@
           "keywords": [
             "MELTA 2"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3200,7 +3249,8 @@
           "ap": -2,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-mf-lash",
@@ -3215,7 +3265,8 @@
           "keywords": [
             "EXTRA ATTACKS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3276,7 +3327,8 @@
           "keywords": [
             "MELTA 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3291,7 +3343,8 @@
           "ap": -2,
           "damage": "3",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3354,7 +3407,8 @@
           "keywords": [
             "TWIN-LINKED"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-pa-las",
@@ -3367,7 +3421,8 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3382,7 +3437,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3445,7 +3501,8 @@
           "keywords": [
             "RAPID FIRE 2"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-pd-hb",
@@ -3460,7 +3517,8 @@
           "keywords": [
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 2
+          "defaultCount": 2,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3475,7 +3533,8 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3541,7 +3600,8 @@
           "keywords": [
             "BLAST"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3556,7 +3616,8 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3623,7 +3684,8 @@
             "IGNORES COVER",
             "TORRENT"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3641,7 +3703,8 @@
             "ANTI-FLY 2+",
             "DEVASTATING WOUNDS"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [
@@ -3708,7 +3771,8 @@
             "BLAST",
             "RAPID FIRE 3"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         },
         {
           "id": "we-w-klos-skull",
@@ -3723,7 +3787,8 @@
           "keywords": [
             "RAPID FIRE 3"
           ],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "ranged"
         }
       ],
       "meleeWeapons": [
@@ -3738,7 +3803,8 @@
           "ap": -4,
           "damage": "8",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         },
         {
           "id": "we-w-klos-sweep",
@@ -3751,7 +3817,8 @@
           "ap": -2,
           "damage": "2",
           "keywords": [],
-          "defaultCount": 1
+          "defaultCount": 1,
+          "type": "melee"
         }
       ],
       "abilities": [

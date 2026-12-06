@@ -3341,6 +3341,129 @@
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Emperor's Children Faction Pack (GW MFM v1.6)",
     "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "weapon-conversion",
+    "terms": [
+      "轉化光束 (Conversion)",
+      "CONVERSION",
+      "Conversion"
+    ],
+    "category": "weapon",
+    "plainZh": "遠距增幅型雷射武器特性：當目標距離超過 12\"（12\" 外）時，此武器攻擊擲出未修正 4+ 即視為「暴擊命中 (Critical Hit)」，可輕鬆觸發 [連擊命中] 或 [致命命中]！",
+    "coreRule": "具 [CONVERSION] 詞條的武器攻擊距離 >12\" 的目標時，每次命中骰擲出未修正 4+ 即視為暴擊命中（Critical Hit）。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Core Rules",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "ik-code-chivalric",
+    "terms": [
+      "騎士道準則 (Code Chivalric · 功績＋美德／榮耀狀態)",
+      "CODE CHIVALRIC",
+      "Code Chivalric",
+      "HONOURED",
+      "Honoured",
+      "BONDSMAN",
+      "Bondsman",
+      "SUPER-HEAVY WALKER",
+      "Super-heavy Walker",
+      "IMPERIAL KNIGHTS",
+      "帝國騎士"
+    ],
+    "category": "faction",
+    "factionId": "imperial-knights",
+    "plainZh": "帝國騎士 11 版核心軍團規則：①部署後先決定 1 項「功績 (Deed)」與 1 項「美德 (Quality)」（可各擲 D6 隨機或自行挑選）；②全場享有美德增益（如武勇卓絕：每隊重擲 1 命中＋1 致傷）；③達成功績立即進入「榮耀 (Honoured)」狀態並額外獲得 +2 CP（若功績為隨機擲出則 +3 CP，且不受每輪 +1 CP 上限限制）！",
+    "coreRule": "①Bondsman 連結：指揮階段大騎士可為 12\" 內（戒律騎士 15\"）1 具 [ARMIGER] 侍從附加專屬光環；②超重型步行機甲 (Super-heavy Walker)：大騎士移動可跨過 ≤4\" 地形與非泰坦單位，突破大型廢墟時才須擲 D6 判斷是否戰鬥震懾。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Imperial Knights Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "ik-chassis-and-armigers",
+    "terms": [
+      "帝國騎士機體級別與侍從 (Questoris / Bellatus / Dominus / Cerastus / Acastus / Armiger)",
+      "QUESTORIS",
+      "BELLATUS",
+      "CERASTUS",
+      "ACASTUS",
+      "ARMIGER",
+      "CANIS REX",
+      "KNIGHT PALADIN",
+      "KNIGHT ERRANT",
+      "KNIGHT GALLANT",
+      "KNIGHT WARDEN",
+      "KNIGHT CRUSADER",
+      "KNIGHT PRECEPTOR",
+      "KNIGHT DEFENDER",
+      "KNIGHT DESTRIER",
+      "KNIGHT CASTELLAN",
+      "KNIGHT VALIANT",
+      "KNIGHT LANCER",
+      "KNIGHT CASTIGATOR",
+      "KNIGHT ACHERON",
+      "KNIGHT ATRAPOS",
+      "KNIGHT MAGAERA",
+      "KNIGHT STYRIX",
+      "KNIGHT ASTERIUS",
+      "KNIGHT PORPHYRION",
+      "HELVERIN",
+      "WARGLAIVE",
+      "MOIRAX"
+    ],
+    "category": "faction",
+    "factionId": "imperial-knights",
+    "plainZh": "帝國騎士依體型與火力分為五大機體家族：①探索級 (Questoris，含傳奇自由刃卡尼斯・雷克斯與 11 版新銳捍衛者騎士)；②11 版新級戰馬級 (Bellatus · 戰馬騎士 Destrier)；③統御級 (Dominus · 堡壘／英勇重砲堡壘)；④角龍級 (Cerastus · 高速槍騎兵／懲戒／阿刻戎／阿特羅波斯) 與阿卡斯圖斯超重砲台；⑤侍從級 (Armiger · 海格林防空長射／戰刃熱熔突擊／莫拉克斯)！",
+    "coreRule": "11 版帝國騎士共 8 個分遣隊，其中「先鋒侍從陣 (Spearhead-at-Arms · 2DP)」與「皇座誓約先遣隊 (Throne-bonded Outriders · 1DP)」共享 [ARMIGERS] 互斥標籤不可同時選用；卡尼斯・雷克斯機甲擊毀後會彈出孤獨特工「海克圖爾爵士」繼續作戰！",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Imperial Knights Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "ck-harbingers-of-dread",
+    "terms": [
+      "恐懼使者 (Harbingers of Dread · 死亡恐怖＋R1/R3/R5 疊加恐懼)",
+      "HARBINGERS OF DREAD",
+      "Harbingers of Dread",
+      "DEATHLY TERROR",
+      "Deathly Terror",
+      "CHAOS KNIGHTS",
+      "混沌騎士"
+    ],
+    "category": "faction",
+    "factionId": "chaos-knights",
+    "plainZh": "混沌騎士 11 版核心軍團規則：①全場常駐「死亡恐怖 (Deathly Terror)」光環，我方騎士周圍 9\" 內（或戰犬專屬 9\"／大騎士 12\"）敵軍戰鬥震懾檢定一律 -1；②於第 1、3、5 戰輪開始時，可自選 1 項「恐懼能力 (Dread)」或擲 2D6 隨機獲得 2 項不重複能力，並永久疊加至對戰結束！",
+    "coreRule": "六大恐懼能力：①絕望 (Despair)：敵戰震再 -1；②厄運 (Doom)：攻擊震懾敵軍致傷 +1；③黑暗 (Darkness)：18\" 外獲得 [隱匿]；④驚駭 (Dismay)：戰犬光環內半血敵軍強制戰震；⑤譫妄 (Delirium)：敵軍戰震失敗受 D3 致命傷；⑥統御 (Dominion)：我方騎士移動 +1\" 且 OC +1。",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Knights Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "ck-abhorrent-and-war-dogs",
+    "terms": [
+      "混沌騎士機體與戰犬獵群 (Abhorrent / Tyrant / War Dog)",
+      "ABHORRENT",
+      "WAR DOG",
+      "KNIGHT ABOMINANT",
+      "KNIGHT DESECRATOR",
+      "KNIGHT DESPOILER",
+      "KNIGHT RAMPAGER",
+      "KNIGHT RUINATOR",
+      "KNIGHT TYRANT",
+      "BRIGAND",
+      "KARNIVORE",
+      "STALKER",
+      "EXECUTIONER",
+      "HUNTSMAN"
+    ],
+    "category": "faction",
+    "factionId": "chaos-knights",
+    "plainZh": "混沌騎士由巨型墮落泰坦機甲與高速戰犬獵群組成：①憎惡級 (Abhorrent) 含靈能逼震懾的憎惡騎士、11 版新銳近戰鑽頭「毀滅者騎士 (Knight Ruinator)」、遠程重火劫掠／褻瀆與純近戰狂暴者；②暴君騎士 (Knight Tyrant) 具 12\" 禁深打重火壓制；③戰犬級 (War Dog) 含掠奪者、嗜肉者、追蹤者、劊子手、獵手與莫拉克斯！",
+    "coreRule": "11 版混沌騎士共 8 個分遣隊，其中「獵犬群矛陣 (Houndpack Lance · 2DP)」與「狩獵戰犬群 (Hunting Warpack · 1DP)」共享 [WAR DOGS] 互斥標籤不可同時選用；選用「獵犬群矛陣」時可將至多 3 具 [WAR DOG] 升格為 [CHARACTER] 角色以擔任戰帥與裝備強化！",
+    "is11eChanged": true,
+    "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Knights Faction Pack (GW MFM v1.6)",
+    "updatedAt": "2026-12-06"
   }
 ]
+
 

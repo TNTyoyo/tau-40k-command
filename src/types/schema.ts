@@ -682,6 +682,41 @@ export interface ThrillSeekersState {
   lastSettledRound?: number;
 }
 
+export type IkDeedId = 'lay-low' | 'reclaim' | 'reap-tally';
+export type IkQualityId = 'martial-valour' | 'eager-challenge' | 'unsullied-legacy';
+
+export interface CodeChivalricState {
+  /** Selected Deed for the current Oath */
+  selectedDeed: IkDeedId;
+  /** Selected Quality (always active army-wide from battle start) */
+  selectedQuality: IkQualityId;
+  /** Whether Deed or Quality was rolled randomly (+3 CP instead of +2 CP upon fulfilling Oath!) */
+  wasRandomized: boolean;
+  /** Whether the Oath has been fulfilled (army is Honoured for rest of battle) */
+  isHonoured: boolean;
+  /** Round when Honoured was triggered */
+  honouredRound?: number;
+  /** Extra CP rewarded on fulfilling the Oath (+2 or +3, exempt from 1 CP/round cap) */
+  bonusCpAwarded: number;
+}
+
+export type CkDreadId =
+  | 'despair'
+  | 'doom'
+  | 'darkness'
+  | 'dismay'
+  | 'delirium'
+  | 'dominion';
+
+export interface HarbingersOfDreadState {
+  /** Active Dread abilities (persist until end of battle; Deathly Terror is always active passively) */
+  activeDreadIds: CkDreadId[];
+  /** Battle Rounds (1, 3, 5) already resolved for Dread activation */
+  resolvedRounds: number[];
+  /** Optional last random 2D6 roll log */
+  lastRandomRoll?: [number, number];
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -716,6 +751,8 @@ export interface BattlePlayerSlot {
   prioritisedEfficiency?: PrioritisedEfficiencyState;
   doctrinaImperatives?: DoctrinaImperativesState;
   thrillSeekers?: ThrillSeekersState;
+  codeChivalric?: CodeChivalricState;
+  harbingersOfDread?: HarbingersOfDreadState;
 }
 
 export interface BattleMissionSetup {
@@ -786,6 +823,8 @@ export interface ActiveBattleState {
   prioritisedEfficiency?: PrioritisedEfficiencyState;
   doctrinaImperatives?: DoctrinaImperativesState;
   thrillSeekers?: ThrillSeekersState;
+  codeChivalric?: CodeChivalricState;
+  harbingersOfDread?: HarbingersOfDreadState;
   cpLedger: CpLedgerEntry[];
   logs: BattleLogEntry[];
   analytics?: BattleAnalytics;

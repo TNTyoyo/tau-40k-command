@@ -35,9 +35,10 @@
           "nameZh": "認知強化",
           "points": 30,
           "detachmentId": "admech-haloscreed-battle-clade",
-          "eligibilityZh": "機械修會角色（排除資料鐵匠）",
           "textEn": "Both Conqueror and Protector Imperatives are active for the bearer's unit.",
-          "textZh": "裝備者小隊同時享有「護衛指令」與「征服指令」雙重效果！（排除資料鐵匠）"
+          "textZh": "裝備者小隊同時享有「護衛指令」與「征服指令」雙重效果！（排除資料鐵匠）",
+          "restrictionZh": "機械修會角色（排除資料鐵匠）",
+          "restrictionEn": "機械修會角色（排除資料鐵匠）"
         },
         {
           "id": "admech-enh-hbc-leth",
@@ -45,9 +46,10 @@
           "nameZh": "載入致死程式",
           "points": 15,
           "detachmentId": "admech-haloscreed-battle-clade",
-          "eligibilityZh": "僅限統治者大賢者或操弄者大賢者",
           "textEn": "Add 3 to Attacks and 1 to Damage of the bearer's melee weapons.",
-          "textZh": "裝備者近戰武器攻擊次數 +3、傷害 +1！"
+          "textZh": "裝備者近戰武器攻擊次數 +3、傷害 +1！",
+          "restrictionZh": "僅限統治者大賢者或操弄者大賢者",
+          "restrictionEn": "僅限統治者大賢者或操弄者大賢者"
         },
         {
           "id": "admech-enh-hbc-ord",
@@ -55,9 +57,10 @@
           "nameZh": "聖化軍械",
           "points": 10,
           "detachmentId": "admech-haloscreed-battle-clade",
-          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
           "textEn": "Add 6\" to Range of ranged weapons in bearer's unit and re-roll Hazardous tests.",
-          "textZh": "裝備者小隊遠程武器射程 +6\"，且危險檢定 (Hazardous) 可重擲！"
+          "textZh": "裝備者小隊遠程武器射程 +6\"，且危險檢定 (Hazardous) 可重擲！",
+          "restrictionZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "restrictionEn": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)"
         },
         {
           "id": "admech-enh-hbc-dyad",
@@ -65,9 +68,10 @@
           "nameZh": "跨神諭雙晶圓",
           "points": 15,
           "detachmentId": "admech-haloscreed-battle-clade",
-          "eligibilityZh": "僅限資料鐵匠 (Cybernetica Datasmith)",
           "textEn": "While attached to Kastelan Robots, that unit permanently has HALO OVERRIDE.",
-          "textZh": "附掛卡斯特蘭機器人時，該隊整場常駐 [HALO OVERRIDE] 且不佔指揮階段名額！"
+          "textZh": "附掛卡斯特蘭機器人時，該隊整場常駐 [HALO OVERRIDE] 且不佔指揮階段名額！",
+          "restrictionZh": "僅限資料鐵匠 (Cybernetica Datasmith)",
+          "restrictionEn": "僅限資料鐵匠 (Cybernetica Datasmith)"
         }
       ],
       "stratagems": [
@@ -83,10 +87,14 @@
           "turn": "either",
           "detachmentId": "admech-haloscreed-battle-clade",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段或近戰階段",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Re-roll Wound rolls of 1; if HALO OVERRIDE, also re-roll Hit rolls of 1.",
-          "effectZh": "攻擊重擲致傷 1；若具 [HALO OVERRIDE] 同時重擲命中 1！"
+          "effectZh": "攻擊重擲致傷 1；若具 [HALO OVERRIDE] 同時重擲命中 1！",
+          "whenZh": "我方射擊階段或近戰階段",
+          "whenEn": "我方射擊階段或近戰階段",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-hbc-targ",
@@ -100,10 +108,14 @@
           "turn": "either",
           "detachmentId": "admech-haloscreed-battle-clade",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段或近戰階段",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Unmodified Hit rolls of 5+ score Critical Hits.",
-          "effectZh": "本階段未修正命中 5+ 即視為暴擊命中！"
+          "effectZh": "本階段未修正命中 5+ 即視為暴擊命中！",
+          "whenZh": "我方射擊階段或近戰階段",
+          "whenEn": "我方射擊階段或近戰階段",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-hbc-neur",
@@ -116,10 +128,14 @@
           "turn": "your",
           "detachmentId": "admech-haloscreed-battle-clade",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Select 1 Override ability until next Command phase (suffers D3 MW if already HALO OVERRIDE to stack multiple).",
-          "effectZh": "替單位額外套用 1 項覆寫能力（若已有光環則吃 D3 致命傷並同時疊加雙覆寫！）。"
+          "effectZh": "替單位額外套用 1 項覆寫能力（若已有光環則吃 D3 致命傷並同時疊加雙覆寫！）。",
+          "whenZh": "我方移動階段",
+          "whenEn": "我方移動階段",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-hbc-aggr",
@@ -132,10 +148,14 @@
           "turn": "your",
           "detachmentId": "admech-haloscreed-battle-clade",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段",
           "targetZh": "1 輛天蠍沙丘突擊艇",
           "effectEn": "Units disembarking after a Normal move can still declare a charge this turn.",
-          "effectZh": "本回合沙丘突擊艇常規移動後下車之友軍仍可宣告衝鋒！"
+          "effectZh": "本回合沙丘突擊艇常規移動後下車之友軍仍可宣告衝鋒！",
+          "whenZh": "我方移動階段",
+          "whenEn": "我方移動階段",
+          "targetEn": "1 輛天蠍沙丘突擊艇",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-hbc-guid",
@@ -148,10 +168,14 @@
           "turn": "your",
           "detachmentId": "admech-haloscreed-battle-clade",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段（撤退後）",
           "targetZh": "1 隊撤退的機械修會單位",
           "effectEn": "Unit can shoot and charge after Falling Back (HALO OVERRIDE re-rolls Hazard/Desperate Escape).",
-          "effectZh": "撤退後仍可射擊與衝鋒（具光環覆寫可重擲危險檢定）。"
+          "effectZh": "撤退後仍可射擊與衝鋒（具光環覆寫可重擲危險檢定）。",
+          "whenZh": "我方移動階段（撤退後）",
+          "whenEn": "我方移動階段（撤退後）",
+          "targetEn": "1 隊撤退的機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-hbc-div",
@@ -164,10 +188,14 @@
           "turn": "opponent",
           "detachmentId": "admech-haloscreed-battle-clade",
           "isCounterPlay": true,
-          "timingZh": "對手移動階段（敵停 8\" 內）",
           "targetZh": "1 隊非卡塔弗隆步兵",
           "effectEn": "Make a Normal move of up to D6\" (or 6\" if HALO OVERRIDE).",
-          "effectZh": "立即反應移動至多 D6\"（若具光環覆寫則固定至多 6\"）！"
+          "effectZh": "立即反應移動至多 D6\"（若具光環覆寫則固定至多 6\"）！",
+          "whenZh": "對手移動階段（敵停 8\" 內）",
+          "whenEn": "對手移動階段（敵停 8\" 內）",
+          "targetEn": "1 隊非卡塔弗隆步兵",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -194,9 +222,10 @@
           "nameZh": "高壓滅菌譴責",
           "points": 15,
           "detachmentId": "admech-rad-zone-corps",
-          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
           "textEn": "Bearer's ranged weapons have [ANTI-INFANTRY 2+] and [ANTI-MONSTER 4+].",
-          "textZh": "裝備者遠程武器獲得 [反步兵 2+] 與 [反怪獸 4+]！"
+          "textZh": "裝備者遠程武器獲得 [反步兵 2+] 與 [反怪獸 4+]！",
+          "restrictionZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "restrictionEn": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)"
         },
         {
           "id": "admech-enh-rz-mal",
@@ -204,9 +233,10 @@
           "nameZh": "噪音低語",
           "points": 20,
           "detachmentId": "admech-rad-zone-corps",
-          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
           "textEn": "While leading, models in bearer's unit have Stealth.",
-          "textZh": "領袖附掛期間，全隊獲得 [隱匿 Stealth]！"
+          "textZh": "領袖附掛期間，全隊獲得 [隱匿 Stealth]！",
+          "restrictionZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "restrictionEn": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)"
         },
         {
           "id": "admech-enh-rz-peer",
@@ -214,9 +244,10 @@
           "nameZh": "無雙根除者",
           "points": 20,
           "detachmentId": "admech-rad-zone-corps",
-          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
           "textEn": "While leading, ranged weapons in bearer's unit have [SUSTAINED HITS 1].",
-          "textZh": "領袖附掛期間，全隊遠程武器獲得 [連擊 1]！"
+          "textZh": "領袖附掛期間，全隊遠程武器獲得 [連擊 1]！",
+          "restrictionZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "restrictionEn": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)"
         },
         {
           "id": "admech-enh-rz-rad",
@@ -224,9 +255,10 @@
           "nameZh": "輻射擴散",
           "points": 25,
           "detachmentId": "admech-rad-zone-corps",
-          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
           "textEn": "Round 2+, Fallout also affects enemies within 6\" of opponent's DZ.",
-          "textZh": "第 2 輪起在場時，輻射落塵範圍向外擴張至敵部署區外 6\"！"
+          "textZh": "第 2 輪起在場時，輻射落塵範圍向外擴張至敵部署區外 6\"！",
+          "restrictionZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "restrictionEn": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)"
         }
       ],
       "stratagems": [
@@ -241,10 +273,14 @@
           "turn": "either",
           "detachmentId": "admech-rad-zone-corps",
           "isCounterPlay": true,
-          "timingZh": "近戰階段（敵選目標後）",
           "targetZh": "1 隊非載具單位（戰線可連 6\" 護教軍）",
           "effectEn": "Subtract 1 from Wound rolls against targeted unit(s).",
-          "effectZh": "本階段敵軍近戰對我方致傷檢定 -1！"
+          "effectZh": "本階段敵軍近戰對我方致傷檢定 -1！",
+          "whenZh": "近戰階段（敵選目標後）",
+          "whenEn": "近戰階段（敵選目標後）",
+          "targetEn": "1 隊非載具單位（戰線可連 6\" 護教軍）",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-rz-ext",
@@ -257,10 +293,14 @@
           "turn": "your",
           "detachmentId": "admech-rad-zone-corps",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 名科技神甫 24\" 內據點",
           "effectEn": "Each enemy unit on that objective rolls D6: 4+ suffers 1 MW and Battle-shock test.",
-          "effectZh": "該據點上每支敵軍 4+ 受 1 致命傷並強制戰鬥震懾測試！"
+          "effectZh": "該據點上每支敵軍 4+ 受 1 致命傷並強制戰鬥震懾測試！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 名科技神甫 24\" 內據點",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-rz-aggr",
@@ -273,10 +313,14 @@
           "turn": "your",
           "detachmentId": "admech-rad-zone-corps",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段",
           "targetZh": "1 隊護教軍（戰線可連 6\" 護教軍）",
           "effectEn": "Auto-Advance 6\" instead of rolling.",
-          "effectZh": "突進免擲骰，直接固定移動 +6\"！"
+          "effectZh": "突進免擲骰，直接固定移動 +6\"！",
+          "whenZh": "我方移動階段",
+          "whenEn": "我方移動階段",
+          "targetEn": "1 隊護教軍（戰線可連 6\" 護教軍）",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-rz-purge",
@@ -289,10 +333,14 @@
           "turn": "your",
           "detachmentId": "admech-rad-zone-corps",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊機械修會（戰線可連 6\" 護教軍）",
           "effectEn": "Re-roll all Hit rolls against targets inside opponent's DZ.",
-          "effectZh": "射擊位於敵方部署區內的目標時，全重擲命中骰！"
+          "effectZh": "射擊位於敵方部署區內的目標時，全重擲命中骰！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊機械修會（戰線可連 6\" 護教軍）",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-rz-leth",
@@ -305,10 +353,14 @@
           "turn": "your",
           "detachmentId": "admech-rad-zone-corps",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Ranged weapons gain [LETHAL HITS].",
-          "effectZh": "本階段遠程武器獲得 [致命命中]！"
+          "effectZh": "本階段遠程武器獲得 [致命命中]！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-rz-bul",
@@ -321,10 +373,14 @@
           "turn": "opponent",
           "detachmentId": "admech-rad-zone-corps",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段（敵選目標後）",
           "targetZh": "1 隊護教軍（戰線可連 6\" 護教軍）",
           "effectEn": "Models gain a 4+ invulnerable save.",
-          "effectZh": "本階段我方目標小隊獲得 4+ 無敵豁免！"
+          "effectZh": "本階段我方目標小隊獲得 4+ 無敵豁免！",
+          "whenZh": "對手射擊階段（敵選目標後）",
+          "whenEn": "對手射擊階段（敵選目標後）",
+          "targetEn": "1 隊護教軍（戰線可連 6\" 護教軍）",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -350,9 +406,10 @@
           "nameZh": "戰域上鏈",
           "points": 25,
           "detachmentId": "admech-skitarii-hunter-cohort",
-          "eligibilityZh": "僅限護教軍角色",
           "textEn": "After shooting, bearer's unit can make a 6\" Normal move (cannot charge).",
-          "textZh": "射擊後若未接戰，可免費移動至多 6\"（本回合不可衝鋒）！"
+          "textZh": "射擊後若未接戰，可免費移動至多 6\"（本回合不可衝鋒）！",
+          "restrictionZh": "僅限護教軍角色",
+          "restrictionEn": "僅限護教軍角色"
         },
         {
           "id": "admech-enh-shc-thrall",
@@ -360,9 +417,10 @@
           "nameZh": "讚歌奴網",
           "points": 25,
           "detachmentId": "admech-skitarii-hunter-cohort",
-          "eligibilityZh": "僅限護教軍元帥 (Skitarii Marshal)",
           "textEn": "Start of battle round, 1 SKITARII unit within 12\" benefits from both Protector and Conqueror Imperatives.",
-          "textZh": "每戰輪開始令 12\" 內 1 隊護教軍同時啟動護衛＋征服雙指令！"
+          "textZh": "每戰輪開始令 12\" 內 1 隊護教軍同時啟動護衛＋征服雙指令！",
+          "restrictionZh": "僅限護教軍元帥 (Skitarii Marshal)",
+          "restrictionEn": "僅限護教軍元帥 (Skitarii Marshal)"
         },
         {
           "id": "admech-enh-shc-inf",
@@ -370,9 +428,10 @@
           "nameZh": "秘密滲透者",
           "points": 15,
           "detachmentId": "admech-skitarii-hunter-cohort",
-          "eligibilityZh": "僅限護教軍角色",
           "textEn": "Bearer's unit gains Infiltrators and Scouts 6\".",
-          "textZh": "裝備者與所率小隊獲得 [滲透部署] 與 [斥候 6\"]！"
+          "textZh": "裝備者與所率小隊獲得 [滲透部署] 與 [斥候 6\"]！",
+          "restrictionZh": "僅限護教軍角色",
+          "restrictionEn": "僅限護教軍角色"
         },
         {
           "id": "admech-enh-shc-veil",
@@ -380,9 +439,10 @@
           "nameZh": "蒙面獵手",
           "points": 10,
           "detachmentId": "admech-skitarii-hunter-cohort",
-          "eligibilityZh": "僅限護教軍元帥 (Skitarii Marshal)",
           "textEn": "Redeploy up to 3 SKITARII INFANTRY units (can enter Strategic Reserves).",
-          "textZh": "部署完成後可重新部署至多 3 隊護教軍步兵（可進戰略預備隊）！"
+          "textZh": "部署完成後可重新部署至多 3 隊護教軍步兵（可進戰略預備隊）！",
+          "restrictionZh": "僅限護教軍元帥 (Skitarii Marshal)",
+          "restrictionEn": "僅限護教軍元帥 (Skitarii Marshal)"
         }
       ],
       "stratagems": [
@@ -398,10 +458,14 @@
           "turn": "either",
           "detachmentId": "admech-skitarii-hunter-cohort",
           "isCounterPlay": true,
-          "timingZh": "對手射擊或近戰階段",
           "targetZh": "1 隊西卡里／翼人／西多尼亞單位",
           "effectEn": "Models gain Feel No Pain 5+.",
-          "effectZh": "本階段目標單位獲得 5+ 無懼傷痛 (FNP 5+)！"
+          "effectZh": "本階段目標單位獲得 5+ 無懼傷痛 (FNP 5+)！",
+          "whenZh": "對手射擊或近戰階段",
+          "whenEn": "對手射擊或近戰階段",
+          "targetEn": "1 隊西卡里／翼人／西多尼亞單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-shc-binh",
@@ -415,10 +479,14 @@
           "turn": "either",
           "detachmentId": "admech-skitarii-hunter-cohort",
           "isCounterPlay": false,
-          "timingZh": "我方射擊或近戰階段開始",
           "targetZh": "2 隊護教軍鎖定同 1 支敵軍",
           "effectEn": "Improve AP of weapons in both units by 1 against that enemy.",
-          "effectZh": "指定 2 隊護教軍集火同一敵軍，雙方所有武器 AP 額外改善 1！"
+          "effectZh": "指定 2 隊護教軍集火同一敵軍，雙方所有武器 AP 額外改善 1！",
+          "whenZh": "我方射擊或近戰階段開始",
+          "whenEn": "我方射擊或近戰階段開始",
+          "targetEn": "2 隊護教軍鎖定同 1 支敵軍",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-shc-exp",
@@ -431,10 +499,14 @@
           "turn": "your",
           "detachmentId": "admech-skitarii-hunter-cohort",
           "isCounterPlay": false,
-          "timingZh": "我方衝鋒階段",
           "targetZh": "1 隊護教軍",
           "effectEn": "Eligible to declare a charge after Advancing.",
-          "effectZh": "本回合突進後仍可宣告衝鋒！"
+          "effectZh": "本回合突進後仍可宣告衝鋒！",
+          "whenZh": "我方衝鋒階段",
+          "whenEn": "我方衝鋒階段",
+          "targetEn": "1 隊護教軍",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-shc-iso",
@@ -447,10 +519,14 @@
           "turn": "your",
           "detachmentId": "admech-skitarii-hunter-cohort",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊西卡里／翼人／西多尼亞／鐵行者／騎兵",
           "effectEn": "+1 to Wound if no other enemy units within 6\" of target.",
-          "effectZh": "若目標敵軍 6\" 內無其他敵軍，本階段射擊致傷 +1！"
+          "effectZh": "若目標敵軍 6\" 內無其他敵軍，本階段射擊致傷 +1！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊西卡里／翼人／西多尼亞／鐵行者／騎兵",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-shc-shroud",
@@ -463,10 +539,14 @@
           "turn": "opponent",
           "detachmentId": "admech-skitarii-hunter-cohort",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段",
           "targetZh": "1 隊護教軍步兵",
           "effectEn": "Can only be targeted by ranged attacks within 18\".",
-          "effectZh": "本階段僅能被 18\" 內的敵軍遠程瞄準（18\" 外免疫射擊）！"
+          "effectZh": "本階段僅能被 18\" 內的敵軍遠程瞄準（18\" 外免疫射擊）！",
+          "whenZh": "對手射擊階段",
+          "whenEn": "對手射擊階段",
+          "targetEn": "1 隊護教軍步兵",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-shc-with",
@@ -479,10 +559,14 @@
           "turn": "opponent",
           "detachmentId": "admech-skitarii-hunter-cohort",
           "isCounterPlay": true,
-          "timingZh": "對手近戰階段結束",
           "targetZh": "至多 2 隊西卡里或 1 隊護教軍步兵／騎兵（>3\"）",
           "effectEn": "Remove from battlefield into Strategic Reserves.",
-          "effectZh": "將目標單位收回戰略預備隊重新進場！"
+          "effectZh": "將目標單位收回戰略預備隊重新進場！",
+          "whenZh": "對手近戰階段結束",
+          "whenEn": "對手近戰階段結束",
+          "targetEn": "至多 2 隊西卡里或 1 隊護教軍步兵／騎兵（>3\"）",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -509,9 +593,10 @@
           "nameZh": "資料祝聖自動佈道",
           "points": 15,
           "detachmentId": "admech-data-psalm-conclave",
-          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
           "textEn": "Once per battle in Command phase, bearer's unit gains the other Benediction until next Command phase. (15 pts verified in 11E lists).",
-          "textZh": "每場 1 次於指揮階段讓小隊同時享有雙重祝福（11 版 15 分已核對）。"
+          "textZh": "每場 1 次於指揮階段讓小隊同時享有雙重祝福（11 版 15 分已核對）。",
+          "restrictionZh": "僅限科技神甫 (TECH-PRIEST)",
+          "restrictionEn": "僅限科技神甫 (TECH-PRIEST)"
         },
         {
           "id": "admech-enh-dpc-locum",
@@ -519,9 +604,10 @@
           "nameZh": "機械代理官",
           "points": 5,
           "detachmentId": "admech-data-psalm-conclave",
-          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
           "textEn": "Bearer gains Ld 6+ and once per battle clears Battle-shock on a CULT MECHANICUS unit within 12\". (5 pts verified in 11E lists).",
-          "textZh": "裝備者 Ld 升至 6+，每場 1 次解除 12\" 內機械教派單位的戰鬥震懾（11 版 5 分已核對）。"
+          "textZh": "裝備者 Ld 升至 6+，每場 1 次解除 12\" 內機械教派單位的戰鬥震懾（11 版 5 分已核對）。",
+          "restrictionZh": "僅限科技神甫 (TECH-PRIEST)",
+          "restrictionEn": "僅限科技神甫 (TECH-PRIEST)"
         },
         {
           "id": "admech-enh-dpc-mantle",
@@ -529,9 +615,10 @@
           "nameZh": "靈知主宰披風",
           "points": 15,
           "detachmentId": "admech-data-psalm-conclave",
-          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
           "textEn": "Change Damage of attacks allocated to bearer to 1. // TODO: 待勘誤核對 (11E) 完整條文與點數",
-          "textZh": "裝備者承受攻擊傷害改為 1。（// TODO: 待勘誤核對 (11E) 完整條文與點數）"
+          "textZh": "裝備者承受攻擊傷害改為 1。（// TODO: 待勘誤核對 (11E) 完整條文與點數）",
+          "restrictionZh": "僅限科技神甫 (TECH-PRIEST)",
+          "restrictionEn": "僅限科技神甫 (TECH-PRIEST)"
         },
         {
           "id": "admech-enh-dpc-temp",
@@ -539,9 +626,10 @@
           "nameZh": "時序聖匣",
           "points": 25,
           "detachmentId": "admech-data-psalm-conclave",
-          "eligibilityZh": "僅限科技神甫 (TECH-PRIEST)",
           "textEn": "Bearer's unit has Fights First. // TODO: 待勘誤核對 (11E) 完整條文與點數",
-          "textZh": "裝備者所率小隊獲得 [先攻 Fights First]！（// TODO: 待勘誤核對 (11E) 完整條文與點數）"
+          "textZh": "裝備者所率小隊獲得 [先攻 Fights First]！（// TODO: 待勘誤核對 (11E) 完整條文與點數）",
+          "restrictionZh": "僅限科技神甫 (TECH-PRIEST)",
+          "restrictionEn": "僅限科技神甫 (TECH-PRIEST)"
         }
       ],
       "stratagems": [
@@ -560,10 +648,14 @@
           "turn": "either",
           "detachmentId": "admech-data-psalm-conclave",
           "isCounterPlay": true,
-          "timingZh": "任一階段（承受致命傷時）",
           "targetZh": "1 隊機械教派單位",
           "effectEn": "Feel No Pain 4+ against mortal wounds. // TODO: 待勘誤核對 (11E) 完整條文",
-          "effectZh": "本階段對致命傷獲得 4+ 無懼傷痛。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "effectZh": "本階段對致命傷獲得 4+ 無懼傷痛。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "whenZh": "任一階段（承受致命傷時）",
+          "whenEn": "任一階段（承受致命傷時）",
+          "targetEn": "1 隊機械教派單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-dpc-fist",
@@ -576,10 +668,14 @@
           "turn": "either",
           "detachmentId": "admech-data-psalm-conclave",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊機械教派單位",
           "effectEn": "+1 to melee Wound rolls. // TODO: 待勘誤核對 (11E) 完整條文",
-          "effectZh": "本階段近戰致傷 +1。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "effectZh": "本階段近戰致傷 +1。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊機械教派單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-dpc-veng",
@@ -592,10 +688,14 @@
           "turn": "either",
           "detachmentId": "admech-data-psalm-conclave",
           "isCounterPlay": true,
-          "timingZh": "近戰階段（被選目標後）",
           "targetZh": "1 隊機械教派單位",
           "effectEn": "Destroyed models fight on death (4+). // TODO: 待勘誤核對 (11E) 完整條文",
-          "effectZh": "陣亡模型可觸發死前反擊。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "effectZh": "陣亡模型可觸發死前反擊。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "whenZh": "近戰階段（被選目標後）",
+          "whenEn": "近戰階段（被選目標後）",
+          "targetEn": "1 隊機械教派單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-dpc-trib",
@@ -608,10 +708,14 @@
           "turn": "your",
           "detachmentId": "admech-data-psalm-conclave",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段開始",
           "targetZh": "1 隊機械教派與 18\" 內敵軍",
           "effectEn": "Target enemy takes Battle-shock and -1 to Hit. // TODO: 待勘誤核對 (11E) 完整條文",
-          "effectZh": "令 18\" 內敵軍震懾測試並命中 -1。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "effectZh": "令 18\" 內敵軍震懾測試並命中 -1。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "whenZh": "我方移動階段開始",
+          "whenEn": "我方移動階段開始",
+          "targetEn": "1 隊機械教派與 18\" 內敵軍",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-dpc-lit",
@@ -624,10 +728,14 @@
           "turn": "your",
           "detachmentId": "admech-data-psalm-conclave",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊機械教派單位",
           "effectEn": "Deals mortal wounds to nearby enemy units. // TODO: 待勘誤核對 (11E) 完整條文",
-          "effectZh": "向鄰近敵軍釋放電弧致命傷。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "effectZh": "向鄰近敵軍釋放電弧致命傷。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊機械教派單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-dpc-lum",
@@ -640,10 +748,14 @@
           "turn": "opponent",
           "detachmentId": "admech-data-psalm-conclave",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段",
           "targetZh": "1 隊機械教派單位",
           "effectEn": "Unit gains 4+ invulnerable save. // TODO: 待勘誤核對 (11E) 完整條文",
-          "effectZh": "本階段獲得 4+ 無敵豁免。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "effectZh": "本階段獲得 4+ 無敵豁免。（// TODO: 待勘誤核對 (11E) 完整條文）",
+          "whenZh": "對手射擊階段",
+          "whenEn": "對手射擊階段",
+          "targetEn": "1 隊機械教派單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -669,9 +781,10 @@
           "nameZh": "工匠大賢者",
           "points": 10,
           "detachmentId": "admech-explorator-maniple",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "While on Acquisition objective, once per phase change 1 Hit, Wound or Save roll to unmodified 6.",
-          "textZh": "位於採集據點時，每階段 1 次將 1 顆命中／致傷／豁免改為未修正 6！"
+          "textZh": "位於採集據點時，每階段 1 次將 1 顆命中／致傷／豁免改為未修正 6！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-em-gen",
@@ -679,9 +792,10 @@
           "nameZh": "基因學大賢者",
           "points": 20,
           "detachmentId": "admech-explorator-maniple",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "While on Acquisition objective, bearer's unit has 4+ invulnerable save.",
-          "textZh": "位於採集據點時，小隊獲得 4+ 無敵豁免！"
+          "textZh": "位於採集據點時，小隊獲得 4+ 無敵豁免！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-em-log",
@@ -689,9 +803,10 @@
           "nameZh": "邏輯大賢者",
           "points": 15,
           "detachmentId": "admech-explorator-maniple",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Bearer's unit adds 1 to Hit rolls against enemies on Acquisition objective.",
-          "textZh": "攻擊採集據點上的敵軍時，命中檢定 +1！"
+          "textZh": "攻擊採集據點上的敵軍時，命中檢定 +1！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-em-mag",
@@ -699,9 +814,10 @@
           "nameZh": "大賢者",
           "points": 10,
           "detachmentId": "admech-explorator-maniple",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "End of Command phase on Acquisition objective, 4+ gain 1CP.",
-          "textZh": "指揮階段末站在採集據點時，4+ 額外獲得 +1 CP！"
+          "textZh": "指揮階段末站在採集據點時，4+ 額外獲得 +1 CP！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         }
       ],
       "stratagems": [
@@ -720,10 +836,14 @@
           "turn": "either",
           "detachmentId": "admech-explorator-maniple",
           "isCounterPlay": true,
-          "timingZh": "任一階段（控點單位陣亡時）",
           "targetZh": "剛在據點上陣亡的機械修會單位",
           "effectEn": "Objective remains sticky under your control.",
-          "effectZh": "該據點仍保留為我方黏點控制！"
+          "effectZh": "該據點仍保留為我方黏點控制！",
+          "whenZh": "任一階段（控點單位陣亡時）",
+          "whenEn": "任一階段（控點單位陣亡時）",
+          "targetEn": "剛在據點上陣亡的機械修會單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-em-rec",
@@ -736,10 +856,14 @@
           "turn": "either",
           "detachmentId": "admech-explorator-maniple",
           "isCounterPlay": false,
-          "timingZh": "近戰鞏固前",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Consolidate up to 6\" onto Acquisition objective.",
-          "effectZh": "鞏固移動增至 6\"（須踏入採集據點範圍）。"
+          "effectZh": "鞏固移動增至 6\"（須踏入採集據點範圍）。",
+          "whenZh": "近戰鞏固前",
+          "whenEn": "近戰鞏固前",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-em-skull",
@@ -752,10 +876,14 @@
           "turn": "your",
           "detachmentId": "admech-explorator-maniple",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 名科技神甫 24\" 內另 1 據點",
           "effectEn": "Designate an additional Acquisition objective marker.",
-          "effectZh": "本輪額外增加第 2 個「採集據點」！"
+          "effectZh": "本輪額外增加第 2 個「採集據點」！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 名科技神甫 24\" 內另 1 據點",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-em-auto",
@@ -768,10 +896,14 @@
           "turn": "your",
           "detachmentId": "admech-explorator-maniple",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "本回合下車的機械修會單位",
           "effectEn": "+1 to Wound against enemies on Acquisition objective.",
-          "effectZh": "本回合下車後射擊採集據點敵軍致傷 +1！"
+          "effectZh": "本回合下車後射擊採集據點敵軍致傷 +1！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "本回合下車的機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-em-inc",
@@ -784,10 +916,14 @@
           "turn": "opponent",
           "detachmentId": "admech-explorator-maniple",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段",
           "targetZh": "1 隊步兵 ＋ 6\" 內煙霧單位",
           "effectEn": "Both units gain Stealth and Benefit of Cover.",
-          "effectZh": "雙方本階段同時獲得隱匿 (-1 命中) 與掩體！"
+          "effectZh": "雙方本階段同時獲得隱匿 (-1 命中) 與掩體！",
+          "whenZh": "對手射擊階段",
+          "whenEn": "對手射擊階段",
+          "targetEn": "1 隊步兵 ＋ 6\" 內煙霧單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-em-reac",
@@ -800,10 +936,14 @@
           "turn": "opponent",
           "detachmentId": "admech-explorator-maniple",
           "isCounterPlay": true,
-          "timingZh": "對手衝鋒階段（被宣衝時）",
           "targetZh": "採集據點上 1 隊步兵 ＋ 3\" 內運輸車",
           "effectEn": "Unit immediately embarks into the Transport.",
-          "effectZh": "被敵方宣告衝鋒時，立即全員撤回 3\" 內運輸車！"
+          "effectZh": "被敵方宣告衝鋒時，立即全員撤回 3\" 內運輸車！",
+          "whenZh": "對手衝鋒階段（被宣衝時）",
+          "whenEn": "對手衝鋒階段（被宣衝時）",
+          "targetEn": "採集據點上 1 隊步兵 ＋ 3\" 內運輸車",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -829,9 +969,10 @@
           "nameZh": "貝利科薩電容葉片",
           "points": 25,
           "detachmentId": "admech-eradication-cohort",
-          "eligibilityZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
           "textEn": "Add 6\" Range and +1 Strength to ranged weapons in bearer's unit.",
-          "textZh": "裝備者小隊遠程武器射程 +6\"、力量 +1！"
+          "textZh": "裝備者小隊遠程武器射程 +6\"、力量 +1！",
+          "restrictionZh": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)",
+          "restrictionEn": "僅限機械修會角色 (ADEPTUS MECHANICUS CHARACTER)"
         },
         {
           "id": "admech-enh-ec-sig",
@@ -839,9 +980,10 @@
           "nameZh": "武裝印記放大器",
           "points": 15,
           "detachmentId": "admech-eradication-cohort",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Models in bearer's unit gain the SKITARII keyword.",
-          "textZh": "裝備者所率小隊全體獲得 [SKITARII] 關鍵字（讓卡塔弗隆也能吃殺戮指令！）。"
+          "textZh": "裝備者所率小隊全體獲得 [SKITARII] 關鍵字（讓卡塔弗隆也能吃殺戮指令！）。",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-ec-omni",
@@ -849,9 +991,10 @@
           "nameZh": "全知思維機",
           "points": 25,
           "detachmentId": "admech-eradication-cohort",
-          "eligibilityZh": "僅限護教軍元帥",
           "textEn": "Both Conqueror and Protector Imperatives are active for bearer's unit.",
-          "textZh": "裝備者小隊常駐雙重教條指令（同時重擲命中 1＋致傷 1！）！"
+          "textZh": "裝備者小隊常駐雙重教條指令（同時重擲命中 1＋致傷 1！）！",
+          "restrictionZh": "僅限護教軍元帥",
+          "restrictionEn": "僅限護教軍元帥"
         },
         {
           "id": "admech-enh-ec-fury",
@@ -859,9 +1002,10 @@
           "nameZh": "歐姆彌賽亞之怒",
           "points": 10,
           "detachmentId": "admech-eradication-cohort",
-          "eligibilityZh": "僅限護教軍元帥",
           "textEn": "+2 A, +1 AP and +1 D to bearer's melee weapons.",
-          "textZh": "裝備者近戰武器 +2 攻擊、AP 改善 1、傷害 +1！"
+          "textZh": "裝備者近戰武器 +2 攻擊、AP 改善 1、傷害 +1！",
+          "restrictionZh": "僅限護教軍元帥",
+          "restrictionEn": "僅限護教軍元帥"
         }
       ],
       "stratagems": [
@@ -876,10 +1020,14 @@
           "turn": "either",
           "detachmentId": "admech-eradication-cohort",
           "isCounterPlay": false,
-          "timingZh": "近戰階段",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Melee weapons gain [LANCE].",
-          "effectZh": "本階段近戰武器獲得 [長矛 LANCE]（衝鋒致傷 +1）！"
+          "effectZh": "本階段近戰武器獲得 [長矛 LANCE]（衝鋒致傷 +1）！",
+          "whenZh": "近戰階段",
+          "whenEn": "近戰階段",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-ec-unrel",
@@ -892,10 +1040,14 @@
           "turn": "your",
           "detachmentId": "admech-eradication-cohort",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段（撤退後）",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Eligible to shoot after Fall Back (SKITARII can shoot and charge).",
-          "effectZh": "撤退後仍可射擊（護教軍更可同時射擊與衝鋒）！"
+          "effectZh": "撤退後仍可射擊（護教軍更可同時射擊與衝鋒）！",
+          "whenZh": "我方移動階段（撤退後）",
+          "whenEn": "我方移動階段（撤退後）",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-ec-wrath",
@@ -908,10 +1060,14 @@
           "turn": "your",
           "detachmentId": "admech-eradication-cohort",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊護教軍單位",
           "effectEn": "Ranged weapons gain [SUSTAINED HITS 1] or [LETHAL HITS] (or both + [HAZARDOUS]).",
-          "effectZh": "遠程武器擇一獲得 [連擊 1] 或 [致命命中]，或超載雙開＋[危險]！"
+          "effectZh": "遠程武器擇一獲得 [連擊 1] 或 [致命命中]，或超載雙開＋[危險]！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊護教軍單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-ec-threat",
@@ -924,10 +1080,14 @@
           "turn": "your",
           "detachmentId": "admech-eradication-cohort",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊護教軍載具",
           "effectEn": "Re-roll Damage rolls against MONSTER or VEHICLE targets.",
-          "effectZh": "射擊怪獸或載具時可重擲傷害骰！"
+          "effectZh": "射擊怪獸或載具時可重擲傷害骰！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊護教軍載具",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-ec-prec",
@@ -940,10 +1100,14 @@
           "turn": "your",
           "detachmentId": "admech-eradication-cohort",
           "isCounterPlay": false,
-          "timingZh": "我方衝鋒階段",
           "targetZh": "1 隊西卡里單位",
           "effectEn": "End of Charge move, roll 1 D6 per engaged model: 4+ deals 1 MW.",
-          "effectZh": "西卡里衝鋒接戰後，每名接戰模型 4+ 造成 1 致命傷！"
+          "effectZh": "西卡里衝鋒接戰後，每名接戰模型 4+ 造成 1 致命傷！",
+          "whenZh": "我方衝鋒階段",
+          "whenEn": "我方衝鋒階段",
+          "targetEn": "1 隊西卡里單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-ec-rep",
@@ -956,10 +1120,14 @@
           "turn": "opponent",
           "detachmentId": "admech-eradication-cohort",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段（減員後）",
           "targetZh": "1 隊減員的護教軍步兵",
           "effectEn": "Shoot back at the attacking enemy unit.",
-          "effectZh": "遭射擊減員後立刻免費回射該敵方單位！"
+          "effectZh": "遭射擊減員後立刻免費回射該敵方單位！",
+          "whenZh": "對手射擊階段（減員後）",
+          "whenEn": "對手射擊階段（減員後）",
+          "targetEn": "1 隊減員的護教軍步兵",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -985,9 +1153,10 @@
           "nameZh": "實驗重砲 TL-4ø9",
           "points": 30,
           "detachmentId": "admech-lords-of-the-forge",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Bearer gains TL-4ø9 ranged weapon (24\" A3 BS2+ S11 AP-2 D3+2 [Devastating Wounds, Hazardous]).",
-          "textZh": "裝備者獲得強力實驗武器 TL-4ø9（24\" A3 BS2+ S11 AP-2 D3+2 [毀滅創傷][危險]）！"
+          "textZh": "裝備者獲得強力實驗武器 TL-4ø9（24\" A3 BS2+ S11 AP-2 D3+2 [毀滅創傷][危險]）！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-lotf-vingh",
@@ -995,9 +1164,10 @@
           "nameZh": "溫格動能晶圓",
           "points": 25,
           "detachmentId": "admech-lords-of-the-forge",
-          "eligibilityZh": "僅限資料鐵匠",
           "textEn": "If attached, bearer's unit gains the MOBILE keyword for the battle.",
-          "textZh": "附掛卡斯特蘭機器人時，整隊永久獲得 [靈動 MOBILE] 關鍵字！"
+          "textZh": "附掛卡斯特蘭機器人時，整隊永久獲得 [靈動 MOBILE] 關鍵字！",
+          "restrictionZh": "僅限資料鐵匠",
+          "restrictionEn": "僅限資料鐵匠"
         }
       ],
       "stratagems": [
@@ -1013,10 +1183,14 @@
           "turn": "either",
           "detachmentId": "admech-lords-of-the-forge",
           "isCounterPlay": true,
-          "timingZh": "對手射擊或近戰階段",
           "targetZh": "位於據點上的科技神甫單位",
           "effectEn": "Worsen AP of incoming attacks by 1.",
-          "effectZh": "本次攻擊對我方 AP 惡化 1（防禦強化）！"
+          "effectZh": "本次攻擊對我方 AP 惡化 1（防禦強化）！",
+          "whenZh": "對手射擊或近戰階段",
+          "whenEn": "對手射擊或近戰階段",
+          "targetEn": "位於據點上的科技神甫單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-lotf-over",
@@ -1029,10 +1203,14 @@
           "turn": "your",
           "detachmentId": "admech-lords-of-the-forge",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段（撤退時）",
           "targetZh": "1 隊科技神甫單位",
           "effectEn": "Unit can shoot and charge after Falling Back.",
-          "effectZh": "撤退後仍可射擊與宣告衝鋒！"
+          "effectZh": "撤退後仍可射擊與宣告衝鋒！",
+          "whenZh": "我方移動階段（撤退時）",
+          "whenEn": "我方移動階段（撤退時）",
+          "targetEn": "1 隊科技神甫單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-lotf-holy",
@@ -1045,10 +1223,14 @@
           "turn": "your",
           "detachmentId": "admech-lords-of-the-forge",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段（開始行動時）",
           "targetZh": "1 隊科技神甫單位",
           "effectEn": "Action does not prevent unit from shooting.",
-          "effectZh": "執行任務行動同時仍可照常射擊！"
+          "effectZh": "執行任務行動同時仍可照常射擊！",
+          "whenZh": "我方射擊階段（開始行動時）",
+          "whenEn": "我方射擊階段（開始行動時）",
+          "targetEn": "1 隊科技神甫單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         }
       ],
       "unlockedDispositions": [
@@ -1074,9 +1256,10 @@
           "nameZh": "反載具終結者",
           "points": 5,
           "detachmentId": "admech-cohort-cybernetica",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Bearer's ranged weapons gain [ANTI-VEHICLE 4+].",
-          "textZh": "裝備者遠程武器獲得 [反載具 4+]！"
+          "textZh": "裝備者遠程武器獲得 [反載具 4+]！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-cc-emo",
@@ -1084,9 +1267,10 @@
           "nameZh": "無情清明",
           "points": 10,
           "detachmentId": "admech-cohort-cybernetica",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Once per turn, friendly LEGIO CYBERNETICA/VEHICLE within 12\" auto-triggers Deadly Demise.",
-          "textZh": "12\" 內友軍載具陣亡時可手動必爆致命毀滅！"
+          "textZh": "12\" 內友軍載具陣亡時可手動必爆致命毀滅！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-cc-lord",
@@ -1094,9 +1278,10 @@
           "nameZh": "機械領主",
           "points": 15,
           "detachmentId": "admech-cohort-cybernetica",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Start of opponent Shooting phase, enemy VEHICLE within 12\" takes Ld test: pass = -1 Hit, fail = cannot shoot!",
-          "textZh": "對手射擊開始令 12\" 內敵載具測領導：過則命中 -1，沒過本階段禁止射擊！"
+          "textZh": "對手射擊開始令 12\" 內敵載具測領導：過則命中 -1，沒過本階段禁止射擊！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-cc-necro",
@@ -1104,9 +1289,10 @@
           "nameZh": "死靈技師（傷害歸零）",
           "points": 20,
           "detachmentId": "admech-cohort-cybernetica",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Once per battle round, change Damage of 1 failed save on friendly VEHICLE within 12\" to 0.",
-          "textZh": "每戰輪 1 次將 12\" 內友軍機僕／載具 1 次豁免失敗的傷害改為 0！"
+          "textZh": "每戰輪 1 次將 12\" 內友軍機僕／載具 1 次豁免失敗的傷害改為 0！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         }
       ],
       "stratagems": [
@@ -1121,10 +1307,14 @@
           "turn": "your",
           "detachmentId": "admech-cohort-cybernetica",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 隊機械修會載具",
           "effectEn": "+3\" Move and +1 to Advance and Charge rolls.",
-          "effectZh": "本輪移動 +3\"，突進與衝鋒擲骰 +1！"
+          "effectZh": "本輪移動 +3\"，突進與衝鋒擲骰 +1！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 隊機械修會載具",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-cc-auto",
@@ -1137,10 +1327,14 @@
           "turn": "your",
           "detachmentId": "admech-cohort-cybernetica",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 隊機僕／載具 ＋ 1 個據點",
           "effectEn": "Ranged weapons gain BS 3+ and [IGNORES COVER] when targeting units on that objective.",
-          "effectZh": "鎖定指定據點內敵軍時，遠程武器 BS 變 3+ 且獲 [忽略掩體]！"
+          "effectZh": "鎖定指定據點內敵軍時，遠程武器 BS 變 3+ 且獲 [忽略掩體]！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 隊機僕／載具 ＋ 1 個據點",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-cc-res",
@@ -1153,10 +1347,14 @@
           "turn": "your",
           "detachmentId": "admech-cohort-cybernetica",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 隊受損機僕／載具",
           "effectEn": "Re-roll Hit rolls (and Wound rolls if Below Half-strength).",
-          "effectZh": "未滿編時全重擲命中；半血以下同時全重擲致傷！"
+          "effectZh": "未滿編時全重擲命中；半血以下同時全重擲致傷！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 隊受損機僕／載具",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-cc-sup",
@@ -1169,10 +1367,14 @@
           "turn": "your",
           "detachmentId": "admech-cohort-cybernetica",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 隊機僕／載具",
           "effectEn": "Can shoot after Falling Back and ignore all modifiers (except saves).",
-          "effectZh": "撤退可射擊，並無視所有非豁免類負面修正！"
+          "effectZh": "撤退可射擊，並無視所有非豁免類負面修正！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 隊機僕／載具",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-cc-cog",
@@ -1185,10 +1387,14 @@
           "turn": "your",
           "detachmentId": "admech-cohort-cybernetica",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 隊機僕／載具",
           "effectEn": "Both Protector and Conqueror Imperatives are active until next Command phase.",
-          "effectZh": "該機僕／載具本輪同時享有「護衛＋征服」雙重教條指令！"
+          "effectZh": "該機僕／載具本輪同時享有「護衛＋征服」雙重教條指令！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 隊機僕／載具",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-cc-ben",
@@ -1201,10 +1407,14 @@
           "turn": "your",
           "detachmentId": "admech-cohort-cybernetica",
           "isCounterPlay": false,
-          "timingZh": "我方指揮階段",
           "targetZh": "1 隊機僕／載具",
           "effectEn": "Feel No Pain 6+ (5+ against mortal wounds).",
-          "effectZh": "本輪獲得 6+ 無懼傷痛（對致命傷升至 5+）！"
+          "effectZh": "本輪獲得 6+ 無懼傷痛（對致命傷升至 5+）！",
+          "whenZh": "我方指揮階段",
+          "whenEn": "我方指揮階段",
+          "targetEn": "1 隊機僕／載具",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         }
       ],
       "unlockedDispositions": [
@@ -1230,9 +1440,10 @@
           "nameZh": "探索者特許",
           "points": 20,
           "detachmentId": "admech-cohort-acquisitus",
-          "eligibilityZh": "僅限護教軍元帥",
           "textEn": "Bearer's unit gains Infiltrators.",
-          "textZh": "裝備者與所率小隊獲得 [滲透部署 Infiltrators]！"
+          "textZh": "裝備者與所率小隊獲得 [滲透部署 Infiltrators]！",
+          "restrictionZh": "僅限護教軍元帥",
+          "restrictionEn": "僅限護教軍元帥"
         },
         {
           "id": "admech-enh-ca-canid",
@@ -1240,9 +1451,10 @@
           "nameZh": "隱匿屏護機械獵犬",
           "points": 15,
           "detachmentId": "admech-cohort-acquisitus",
-          "eligibilityZh": "僅限塞伯里斯突襲騎兵單位",
           "textEn": "Serberys Raiders unit upgrade: gains Lone Operative 15\".",
-          "textZh": "塞伯里斯突襲騎兵小隊升級：獲得 15\" 獨行特工！"
+          "textZh": "塞伯里斯突襲騎兵小隊升級：獲得 15\" 獨行特工！",
+          "restrictionZh": "僅限塞伯里斯突襲騎兵單位",
+          "restrictionEn": "僅限塞伯里斯突襲騎兵單位"
         }
       ],
       "stratagems": [
@@ -1257,10 +1469,14 @@
           "turn": "opponent",
           "detachmentId": "admech-cohort-acquisitus",
           "isCounterPlay": true,
-          "timingZh": "對手移動階段開始",
           "targetZh": "1 隊未接戰偵察單位",
           "effectEn": "Unit has -3\" detection range until end of turn.",
-          "effectZh": "本回合敵軍偵測我方距離縮短 3\"！"
+          "effectZh": "本回合敵軍偵測我方距離縮短 3\"！",
+          "whenZh": "對手移動階段開始",
+          "whenEn": "對手移動階段開始",
+          "targetEn": "1 隊未接戰偵察單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-ca-clan",
@@ -1273,10 +1489,14 @@
           "turn": "opponent",
           "detachmentId": "admech-cohort-acquisitus",
           "isCounterPlay": true,
-          "timingZh": "對手近戰階段結束",
           "targetZh": "1 隊未接戰滲透者或翼人",
           "effectEn": "Place unit into Strategic Reserves.",
-          "effectZh": "將滲透者或翼人收回戰略預備隊！"
+          "effectZh": "將滲透者或翼人收回戰略預備隊！",
+          "whenZh": "對手近戰階段結束",
+          "whenEn": "對手近戰階段結束",
+          "targetEn": "1 隊未接戰滲透者或翼人",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         },
         {
           "id": "admech-st-ca-def",
@@ -1289,10 +1509,14 @@
           "turn": "your",
           "detachmentId": "admech-cohort-acquisitus",
           "isCounterPlay": false,
-          "timingZh": "我方射擊階段",
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Ranged attacks against an enemy within 12\" of a RECON AUGURY unit gain [IGNORES COVER].",
-          "effectZh": "射擊偵察單位 12\" 內的敵軍時獲得 [忽略掩體]！"
+          "effectZh": "射擊偵察單位 12\" 內的敵軍時獲得 [忽略掩體]！",
+          "whenZh": "我方射擊階段",
+          "whenEn": "我方射擊階段",
+          "targetEn": "1 隊機械修會單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         }
       ],
       "unlockedDispositions": [
@@ -1319,9 +1543,10 @@
           "nameZh": "電瘴火盆",
           "points": 10,
           "detachmentId": "admech-luminen-auto-choir",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Bearer's unit has Stealth.",
-          "textZh": "裝備者與所率小隊獲得 [隱匿 Stealth]！"
+          "textZh": "裝備者與所率小隊獲得 [隱匿 Stealth]！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         },
         {
           "id": "admech-enh-lac-rel",
@@ -1329,9 +1554,10 @@
           "nameZh": "伏特幽魂聖匣",
           "points": 15,
           "detachmentId": "admech-luminen-auto-choir",
-          "eligibilityZh": "僅限科技神甫",
           "textEn": "Enemy units cannot target bearer's unit with snap shooting attacks.",
-          "textZh": "敵軍無法對裝備者小隊發動倉促射擊／警戒攻擊！"
+          "textZh": "敵軍無法對裝備者小隊發動倉促射擊／警戒攻擊！",
+          "restrictionZh": "僅限科技神甫",
+          "restrictionEn": "僅限科技神甫"
         }
       ],
       "stratagems": [
@@ -1346,10 +1572,14 @@
           "turn": "your",
           "detachmentId": "admech-luminen-auto-choir",
           "isCounterPlay": false,
-          "timingZh": "我方移動階段（突進時）",
           "targetZh": "1 隊電僧單位",
           "effectEn": "Unit is eligible to declare a charge after Advancing.",
-          "effectZh": "電僧小隊本回合突進後仍可宣告衝鋒！"
+          "effectZh": "電僧小隊本回合突進後仍可宣告衝鋒！",
+          "whenZh": "我方移動階段（突進時）",
+          "whenEn": "我方移動階段（突進時）",
+          "targetEn": "1 隊電僧單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-lac-echo",
@@ -1363,10 +1593,14 @@
           "turn": "either",
           "detachmentId": "admech-luminen-auto-choir",
           "isCounterPlay": false,
-          "timingZh": "射擊或近戰階段",
           "targetZh": "1 隊電僧單位",
           "effectEn": "Re-roll Hit rolls of 1 and Wound rolls of 1 against targets on objectives.",
-          "effectZh": "攻擊據點範圍內敵軍時，同時重擲命中 1 與致傷 1！"
+          "effectZh": "攻擊據點範圍內敵軍時，同時重擲命中 1 與致傷 1！",
+          "whenZh": "射擊或近戰階段",
+          "whenEn": "射擊或近戰階段",
+          "targetEn": "1 隊電僧單位",
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術"
         },
         {
           "id": "admech-st-lac-mom",
@@ -1379,10 +1613,14 @@
           "turn": "opponent",
           "detachmentId": "admech-luminen-auto-choir",
           "isCounterPlay": true,
-          "timingZh": "對手射擊階段（被射後）",
           "targetZh": "1 隊未接戰電僧單位",
           "effectEn": "Make a surge move of up to D6\".",
-          "effectZh": "遭射擊後立即向敵衝刺移動至多 D6\"！"
+          "effectZh": "遭射擊後立即向敵衝刺移動至多 D6\"！",
+          "whenZh": "對手射擊階段（被射後）",
+          "whenEn": "對手射擊階段（被射後）",
+          "targetEn": "1 隊未接戰電僧單位",
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀"
         }
       ],
       "unlockedDispositions": [
@@ -1400,13 +1638,14 @@
       "maxCopies": 1,
       "baseSize": "105x70mm",
       "stats": {
-        "M": "8\"",
-        "T": 8,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 10,
-        "LD": "6+",
-        "OC": 3
+        "m": "8\"",
+        "t": 8,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "4+",
+        "baseSize": "105x70mm"
       },
       "keywords": [
         "BELISARIUS CAWL",
@@ -1429,14 +1668,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-belisarius-cawl-r1",
           "nameEn": "Solar atomiser",
           "nameZh": "太陽原子化砲",
+          "type": "ranged",
           "range": "18\"",
-          "A": "3",
-          "BS_WS": "2+",
-          "S": "14",
-          "AP": "-4",
-          "D": "D6",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D6",
           "keywords": [
             "MELTA 3"
           ]
@@ -1444,25 +1685,29 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-belisarius-cawl-m1",
           "nameEn": "Cawl's Omnissian axe",
           "nameZh": "考爾歐姆彌賽亞之斧",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "2+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
           "keywords": []
         },
         {
+          "id": "admech-w-belisarius-cawl-m2",
           "nameEn": "Arc scourge",
           "nameZh": "電弧長鞭",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "2+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "ANTI-VEHICLE 4+",
             "DEVASTATING WOUNDS",
@@ -1470,14 +1715,16 @@
           ]
         },
         {
+          "id": "admech-w-belisarius-cawl-m3",
           "nameEn": "Mechadendrite hive",
           "nameZh": "機觸巢群",
+          "type": "melee",
           "range": "Melee",
-          "A": "2D6",
-          "BS_WS": "3+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "EXTRA ATTACKS"
           ]
@@ -1505,13 +1752,14 @@
       "maxCopies": 1,
       "baseSize": "80mm",
       "stats": {
-        "M": "8\"",
-        "T": 8,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 10,
-        "LD": "6+",
-        "OC": 3
+        "m": "8\"",
+        "t": 8,
+        "sv": "2+",
+        "w": 10,
+        "ld": "6+",
+        "oc": 3,
+        "invuln": "4+",
+        "baseSize": "80mm"
       },
       "keywords": [
         "CHARACTER",
@@ -1534,27 +1782,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-thulia-ghuld-r1",
           "nameEn": "Jericho-class conversion resonator (titanic impact)",
           "nameZh": "耶利哥轉換諧振砲（聚能）",
+          "type": "ranged",
           "range": "24\"",
-          "A": "2",
-          "BS_WS": "2+",
-          "S": "12",
-          "AP": "-3",
-          "D": "D6+2",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
         },
         {
+          "id": "admech-w-thulia-ghuld-r2",
           "nameEn": "Jericho-class conversion resonator (shockwave)",
           "nameZh": "耶利哥轉換諧振砲（衝擊波）",
+          "type": "ranged",
           "range": "24\"",
-          "A": "D6+2",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "D6+2",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "BLAST",
             "SUSTAINED HITS 1"
@@ -1563,25 +1815,29 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-thulia-ghuld-m1",
           "nameEn": "Rod of the War Forge (strike)",
           "nameZh": "戰爐權杖（重擊）",
+          "type": "melee",
           "range": "Melee",
-          "A": "6",
-          "BS_WS": "2+",
-          "S": "10",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
           "keywords": []
         },
         {
+          "id": "admech-w-thulia-ghuld-m2",
           "nameEn": "Rod of the War Forge (sweep)",
           "nameZh": "戰爐權杖（橫掃）",
+          "type": "melee",
           "range": "Melee",
-          "A": "12",
-          "BS_WS": "2+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -1607,13 +1863,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "6\"",
-        "T": 4,
-        "SV": "2+",
-        "INV": "5+",
-        "W": 3,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 4,
+        "sv": "2+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "CHARACTER",
@@ -1635,14 +1892,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-cybernetica-datasmith-r1",
           "nameEn": "Mechanicus pistol",
           "nameZh": "機械修會手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "PISTOL"
@@ -1651,14 +1910,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-cybernetica-datasmith-m1",
           "nameEn": "Power fist",
           "nameZh": "動力拳",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "3+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -1687,13 +1948,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "6\"",
-        "T": 3,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 3,
-        "LD": "6+",
-        "OC": 1
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 3,
+        "ld": "6+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "CHARACTER",
@@ -1714,14 +1976,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-skitarii-marshal-r1",
           "nameEn": "Mechanicus pistol",
           "nameZh": "機械修會手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "PISTOL"
@@ -1730,14 +1994,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-skitarii-marshal-m1",
           "nameEn": "Control stave",
           "nameZh": "控制權杖",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -1769,13 +2035,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "8\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 4,
-        "LD": "7+",
-        "OC": 1
+        "m": "8\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "CHARACTER",
@@ -1796,14 +2063,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-sydonian-skatros-r1",
           "nameEn": "Radium jezzail",
           "nameZh": "鐳射長槍",
+          "type": "ranged",
           "range": "36\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
             "ANTI-INFANTRY 3+",
             "HEAVY",
@@ -1811,14 +2080,16 @@
           ]
         },
         {
+          "id": "admech-w-sydonian-skatros-r2",
           "nameEn": "Skatros transuranic arquebus",
           "nameZh": "超鈾火繩狙擊槍",
+          "type": "ranged",
           "range": "36\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "7",
-          "AP": "-2",
-          "D": "D3",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "D3",
           "keywords": [
             "ANTI-MONSTER 4+",
             "ANTI-VEHICLE 4+",
@@ -1827,14 +2098,16 @@
           ]
         },
         {
+          "id": "admech-w-sydonian-skatros-r3",
           "nameEn": "Mechanicus pistol",
           "nameZh": "機械修會手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "PISTOL"
@@ -1843,14 +2116,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-sydonian-skatros-m1",
           "nameEn": "Sydonian feet",
           "nameZh": "高蹺足擊",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -1876,13 +2151,14 @@
       "maxCopies": 3,
       "baseSize": "50mm",
       "stats": {
-        "M": "6\"",
-        "T": 4,
-        "SV": "2+",
-        "INV": "5+",
-        "W": 4,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 4,
+        "sv": "2+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "50mm"
       },
       "keywords": [
         "CHARACTER",
@@ -1903,27 +2179,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-tech-priest-dominus-r1",
           "nameEn": "Volkite blaster",
           "nameZh": "沃爾卡爆能槍",
+          "type": "ranged",
           "range": "24\"",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "0",
-          "D": "2",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "2",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
         },
         {
+          "id": "admech-w-tech-priest-dominus-r2",
           "nameEn": "Macrostubber",
           "nameZh": "大型重機槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "5",
-          "BS_WS": "3+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "PISTOL"
           ]
@@ -1931,14 +2211,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-tech-priest-dominus-m1",
           "nameEn": "Omnissian axe",
           "nameZh": "歐姆彌賽亞之斧",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -1975,13 +2257,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "6\"",
-        "T": 4,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 3,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "CHARACTER",
@@ -2002,14 +2285,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-tech-priest-enginseer-r1",
           "nameEn": "Mechanicus pistol",
           "nameZh": "機械修會手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "PISTOL"
@@ -2018,25 +2303,29 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-tech-priest-enginseer-m1",
           "nameEn": "Omnissian axe",
           "nameZh": "歐姆彌賽亞之斧",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
           "keywords": []
         },
         {
+          "id": "admech-w-tech-priest-enginseer-m2",
           "nameEn": "Servo-arm",
           "nameZh": "伺服機械臂",
+          "type": "melee",
           "range": "Melee",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "EXTRA ATTACKS"
           ]
@@ -2073,13 +2362,14 @@
       "maxCopies": 3,
       "baseSize": "50mm",
       "stats": {
-        "M": "6\"",
-        "T": 4,
-        "SV": "2+",
-        "INV": "5+",
-        "W": 4,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 4,
+        "sv": "2+",
+        "w": 4,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "50mm"
       },
       "keywords": [
         "CHARACTER",
@@ -2100,27 +2390,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-tech-priest-manipulus-r1",
           "nameEn": "Magnarail lance",
           "nameZh": "磁軌長矛",
+          "type": "ranged",
           "range": "36\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "7",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
             "HEAVY"
           ]
         },
         {
+          "id": "admech-w-tech-priest-manipulus-r2",
           "nameEn": "Transonic cannon",
           "nameZh": "超音速加農砲",
+          "type": "ranged",
           "range": "12\"",
-          "A": "D6",
-          "BS_WS": "-",
-          "S": "4",
-          "AP": "0",
-          "D": "2",
+          "attacks": "D6",
+          "skill": "-",
+          "strength": 4,
+          "ap": 0,
+          "damage": "2",
           "keywords": [
             "DEVASTATING WOUNDS",
             "TORRENT"
@@ -2129,14 +2423,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-tech-priest-manipulus-m1",
           "nameEn": "Omnissian staff",
           "nameZh": "歐姆彌賽亞法杖",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": []
         }
       ],
@@ -2173,13 +2469,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "6\"",
-        "T": 4,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 3,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "CHARACTER",
@@ -2201,14 +2498,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-technoarcheologist-r1",
           "nameEn": "Mechanicus pistol",
           "nameZh": "機械修會手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "PISTOL"
@@ -2217,14 +2516,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-technoarcheologist-m1",
           "nameEn": "Servo-arc claw",
           "nameZh": "伺服電弧爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "ANTI-VEHICLE 4+",
             "DEVASTATING WOUNDS"
@@ -2264,13 +2565,14 @@
       "maxCopies": 6,
       "baseSize": "25mm",
       "stats": {
-        "M": "6\"",
-        "T": 3,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 1,
-        "LD": "7+",
-        "OC": 2
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "25mm"
       },
       "keywords": [
         "BATTLELINE",
@@ -2290,67 +2592,80 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-skitarii-rangers-r1",
           "nameEn": "Galvanic rifle",
           "nameZh": "電化步槍",
+          "type": "ranged",
           "range": "30\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "admech-w-skitarii-rangers-r2",
           "nameEn": "Arc rifle",
           "nameZh": "電弧步槍",
+          "type": "ranged",
           "range": "30\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-1",
-          "D": "D3",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "D3",
           "keywords": [
             "ANTI-VEHICLE 4+",
             "DEVASTATING WOUNDS",
             "RAPID FIRE 1"
-          ]
+          ],
+          "fixedCount": 1
         },
         {
+          "id": "admech-w-skitarii-rangers-r3",
           "nameEn": "Plasma caliver (standard)",
           "nameZh": "電漿卡賓槍（標準）",
+          "type": "ranged",
           "range": "30\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "7",
-          "AP": "-2",
-          "D": "1",
-          "keywords": []
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
         },
         {
+          "id": "admech-w-skitarii-rangers-r4",
           "nameEn": "Transuranic arquebus",
           "nameZh": "超鈾火繩槍",
+          "type": "ranged",
           "range": "36\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "7",
-          "AP": "-2",
-          "D": "D3",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "D3",
           "keywords": [
             "HEAVY",
             "PRECISION"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-skitarii-rangers-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2378,13 +2693,14 @@
       "maxCopies": 6,
       "baseSize": "25mm",
       "stats": {
-        "M": "6\"",
-        "T": 3,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 1,
-        "LD": "7+",
-        "OC": 2
+        "m": "6\"",
+        "t": 3,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "25mm"
       },
       "keywords": [
         "BATTLELINE",
@@ -2404,55 +2720,65 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-skitarii-vanguard-r1",
           "nameEn": "Radium carbine",
           "nameZh": "鐳射卡賓槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "ANTI-INFANTRY 4+"
           ]
         },
         {
+          "id": "admech-w-skitarii-vanguard-r2",
           "nameEn": "Arc rifle",
           "nameZh": "電弧步槍",
+          "type": "ranged",
           "range": "30\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-1",
-          "D": "D3",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "D3",
           "keywords": [
             "ANTI-VEHICLE 4+",
             "DEVASTATING WOUNDS",
             "RAPID FIRE 1"
-          ]
+          ],
+          "fixedCount": 1
         },
         {
+          "id": "admech-w-skitarii-vanguard-r3",
           "nameEn": "Plasma caliver (standard)",
           "nameZh": "電漿卡賓槍（標準）",
+          "type": "ranged",
           "range": "30\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "7",
-          "AP": "-2",
-          "D": "1",
-          "keywords": []
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-skitarii-vanguard-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2478,13 +2804,14 @@
       "maxCopies": 3,
       "baseSize": "60x35.5mm",
       "stats": {
-        "M": "12\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 2
+        "m": "12\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "60x35.5mm"
       },
       "keywords": [
         "IMPERIUM",
@@ -2507,14 +2834,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-serberys-raiders-r1",
           "nameEn": "Galvanic carbine",
           "nameZh": "電化卡賓槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
@@ -2522,14 +2851,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-serberys-raiders-m1",
           "nameEn": "Cavalry sabre and clawed limbs",
           "nameZh": "騎兵軍刀與機械爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2557,13 +2888,14 @@
       "maxCopies": 3,
       "baseSize": "60x35.5mm",
       "stats": {
-        "M": "12\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 2
+        "m": "12\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "60x35.5mm"
       },
       "keywords": [
         "IMPERIUM",
@@ -2586,14 +2918,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-serberys-sulphurhounds-r1",
           "nameEn": "Sulphur breath",
           "nameZh": "硫磺吐息",
+          "type": "ranged",
           "range": "9\"",
-          "A": "D6",
-          "BS_WS": "-",
-          "S": "3",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "-",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER",
             "PISTOL",
@@ -2601,44 +2935,51 @@
           ]
         },
         {
+          "id": "admech-w-serberys-sulphurhounds-r2",
           "nameEn": "Phosphor pistol",
           "nameZh": "磷火手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER",
             "PISTOL"
           ]
         },
         {
+          "id": "admech-w-serberys-sulphurhounds-r3",
           "nameEn": "Phosphor blast carbine",
           "nameZh": "磷火爆能卡賓槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "D6",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "BLAST",
             "IGNORES COVER"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-serberys-sulphurhounds-m1",
           "nameEn": "Clawed limbs",
           "nameZh": "機械利爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2664,13 +3005,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "6\"",
-        "T": 3,
-        "SV": "7+",
-        "INV": "5+",
-        "W": 1,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "CORPUSCARII",
@@ -2694,14 +3036,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-corpuscarii-electro-priests-r1",
           "nameEn": "Electrostatic gauntlets",
           "nameZh": "靜電護手",
+          "type": "ranged",
           "range": "12\"",
-          "A": "3",
-          "BS_WS": "3+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "SUSTAINED HITS 2"
           ]
@@ -2709,14 +3053,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-corpuscarii-electro-priests-m1",
           "nameEn": "Electrostatic gauntlets (melee)",
           "nameZh": "靜電護手（近戰）",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "SUSTAINED HITS 2"
           ]
@@ -2744,13 +3090,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "6\"",
-        "T": 3,
-        "SV": "7+",
-        "INV": "5+",
-        "W": 1,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 3,
+        "sv": "7+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "CULT MECHANICUS",
@@ -2775,14 +3122,16 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "admech-w-fulgurite-electro-priests-m1",
           "nameEn": "Electroleech stave",
           "nameZh": "噬電長杖",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "3+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "DEVASTATING WOUNDS"
           ]
@@ -2810,13 +3159,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "5\"",
-        "T": 4,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 1
+        "m": "5\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "EXTERMINATORS",
@@ -2841,56 +3191,65 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-hastarii-exterminators-r1",
           "nameEn": "Eradication caster (dissipated)",
           "nameZh": "根除投射器（擴散）",
+          "type": "ranged",
           "range": "30\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "ANTI-INFANTRY 4+"
           ]
         },
         {
+          "id": "admech-w-hastarii-exterminators-r2",
           "nameEn": "Eradication caster (focused)",
           "nameZh": "根除投射器（聚能）",
+          "type": "ranged",
           "range": "15\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "ANTI-INFANTRY 4+"
           ]
         },
         {
+          "id": "admech-w-hastarii-exterminators-r3",
           "nameEn": "Hastarii arc blaster",
           "nameZh": "哈斯塔里電弧爆能槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "7",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "ANTI-VEHICLE 4+",
             "DEVASTATING WOUNDS"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-hastarii-exterminators-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -2916,13 +3275,14 @@
       "maxCopies": 3,
       "baseSize": "32mm",
       "stats": {
-        "M": "5\"",
-        "T": 4,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 1
+        "m": "5\"",
+        "t": 4,
+        "sv": "3+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "32mm"
       },
       "keywords": [
         "FUSILIERS",
@@ -2947,25 +3307,29 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-hastarii-fusiliers-r1",
           "nameEn": "Neutron fusil",
           "nameZh": "中子步槍",
+          "type": "ranged",
           "range": "24\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "12",
-          "AP": "-3",
-          "D": "D6+1",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": []
         },
         {
+          "id": "admech-w-hastarii-fusiliers-r2",
           "nameEn": "Hastarii phosphor blaster",
           "nameZh": "哈斯塔里磷火槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER"
           ]
@@ -2973,26 +3337,31 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-hastarii-fusiliers-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "admech-w-hastarii-fusiliers-m2",
           "nameEn": "Power weapon",
           "nameZh": "動力武器（小隊長）",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-2",
-          "D": "1",
-          "keywords": []
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
         }
       ],
       "abilities": [
@@ -3017,13 +3386,14 @@
       "maxCopies": 3,
       "baseSize": "60mm",
       "stats": {
-        "M": "5\"",
-        "T": 7,
-        "SV": "3+",
-        "INV": "6+",
-        "W": 3,
-        "LD": "7+",
-        "OC": 1
+        "m": "5\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "6+",
+        "baseSize": "60mm"
       },
       "keywords": [
         "BREACHERS",
@@ -3047,28 +3417,32 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-kataphron-breachers-r1",
           "nameEn": "Heavy arc rifle",
           "nameZh": "重型電弧步槍",
+          "type": "ranged",
           "range": "30\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
             "ANTI-VEHICLE 4+",
             "RAPID FIRE 2"
           ]
         },
         {
+          "id": "admech-w-kataphron-breachers-r2",
           "nameEn": "Torsion cannon",
           "nameZh": "扭力加農砲",
+          "type": "ranged",
           "range": "36\"",
-          "A": "D3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "D3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "ANTI-INFANTRY 2+",
             "BLAST"
@@ -3077,25 +3451,29 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-kataphron-breachers-m1",
           "nameEn": "Hydraulic claw",
           "nameZh": "液壓巨爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
           "keywords": []
         },
         {
+          "id": "admech-w-kataphron-breachers-m2",
           "nameEn": "Arc claw",
           "nameZh": "電弧爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "ANTI-VEHICLE 4+"
           ]
@@ -3123,13 +3501,14 @@
       "maxCopies": 3,
       "baseSize": "60mm",
       "stats": {
-        "M": "5\"",
-        "T": 6,
-        "SV": "3+",
-        "INV": "6+",
-        "W": 3,
-        "LD": "7+",
-        "OC": 1
+        "m": "5\"",
+        "t": 6,
+        "sv": "3+",
+        "w": 3,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "6+",
+        "baseSize": "60mm"
       },
       "keywords": [
         "CULT MECHANICUS",
@@ -3153,51 +3532,59 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-kataphron-destroyers-r1",
           "nameEn": "Heavy grav-cannon",
           "nameZh": "重型重力砲",
+          "type": "ranged",
           "range": "30\"",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "ANTI-VEHICLE 2+"
           ]
         },
         {
+          "id": "admech-w-kataphron-destroyers-r2",
           "nameEn": "Kataphron plasma culverin (standard)",
           "nameZh": "電漿長蛇砲（標準）",
+          "type": "ranged",
           "range": "36\"",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "7",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "admech-w-kataphron-destroyers-r3",
           "nameEn": "Kataphron plasma culverin (supercharge)",
           "nameZh": "電漿長蛇砲（超載）",
+          "type": "ranged",
           "range": "36\"",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-3",
-          "D": "2",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
           "keywords": [
             "HAZARDOUS"
           ]
         },
         {
+          "id": "admech-w-kataphron-destroyers-r4",
           "nameEn": "Cognis flamer",
           "nameZh": "機魂噴火器",
+          "type": "ranged",
           "range": "12\"",
-          "A": "D6",
-          "BS_WS": "-",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "-",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
@@ -3206,14 +3593,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-kataphron-destroyers-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -3239,13 +3628,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "12\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 1
+        "m": "12\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "FLY",
@@ -3282,54 +3672,64 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-pteraxii-skystalkers-r1",
           "nameEn": "Flechette carbine",
           "nameZh": "飛鏢卡賓槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "6",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "admech-w-pteraxii-skystalkers-r2",
           "nameEn": "Flechette blaster",
           "nameZh": "飛鏢手槍（隊長）",
+          "type": "ranged",
           "range": "12\"",
-          "A": "5",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "PISTOL"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-pteraxii-skystalkers-m1",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "admech-w-pteraxii-skystalkers-m2",
           "nameEn": "Taser goad",
           "nameZh": "電擊棍（隊長）",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "SUSTAINED HITS 2"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "abilities": [
@@ -3356,13 +3756,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "12\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 1
+        "m": "12\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "FLY",
@@ -3398,57 +3799,67 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-pteraxii-sterylizors-r1",
           "nameEn": "Phosphor torch",
           "nameZh": "磷火噴射器",
+          "type": "ranged",
           "range": "12\"",
-          "A": "D6",
-          "BS_WS": "-",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "-",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
           ]
         },
         {
+          "id": "admech-w-pteraxii-sterylizors-r2",
           "nameEn": "Flechette blaster",
           "nameZh": "飛鏢手槍（隊長）",
+          "type": "ranged",
           "range": "12\"",
-          "A": "5",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "PISTOL"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-pteraxii-sterylizors-m1",
           "nameEn": "Pteraxii talons",
           "nameZh": "翼人利爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "admech-w-pteraxii-sterylizors-m2",
           "nameEn": "Taser goad",
           "nameZh": "電擊棍（隊長）",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "SUSTAINED HITS 2"
-          ]
+          ],
+          "fixedCount": 1
         }
       ],
       "abilities": [
@@ -3475,13 +3886,14 @@
       "maxCopies": 3,
       "baseSize": "25mm/32mm",
       "stats": {
-        "M": "6\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 1,
-        "LD": "7+",
-        "OC": 1
+        "m": "6\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 1,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "25mm/32mm"
       },
       "keywords": [
         "CULT MECHANICUS",
@@ -3505,27 +3917,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-servitor-battleclade-r1",
           "nameEn": "Heavy bolter / Multi-melta / Phosphor blaster",
           "nameZh": "重機僕火力群",
+          "type": "ranged",
           "range": "24\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": []
         }
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-servitor-battleclade-m1",
           "nameEn": "Servo-claw",
           "nameZh": "伺服機械爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -3551,13 +3967,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "8\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 1
+        "m": "8\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "IMPERIUM",
@@ -3591,27 +4008,31 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-sicarian-infiltrators-r1",
           "nameEn": "Stubcarbine",
           "nameZh": "短管衝鋒槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "PISTOL"
           ]
         },
         {
+          "id": "admech-w-sicarian-infiltrators-r2",
           "nameEn": "Flechette blaster",
           "nameZh": "飛鏢手槍",
+          "type": "ranged",
           "range": "12\"",
-          "A": "5",
-          "BS_WS": "4+",
-          "S": "3",
-          "AP": "0",
-          "D": "1",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "PISTOL"
           ]
@@ -3619,25 +4040,29 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-sicarian-infiltrators-m1",
           "nameEn": "Power weapon",
           "nameZh": "動力武器",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
           "keywords": []
         },
         {
+          "id": "admech-w-sicarian-infiltrators-m2",
           "nameEn": "Taser goad",
           "nameZh": "電擊棍",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "SUSTAINED HITS 2"
           ]
@@ -3667,13 +4092,14 @@
       "maxCopies": 3,
       "baseSize": "40mm",
       "stats": {
-        "M": "8\"",
-        "T": 4,
-        "SV": "4+",
-        "INV": "5+",
-        "W": 2,
-        "LD": "7+",
-        "OC": 1
+        "m": "8\"",
+        "t": 4,
+        "sv": "4+",
+        "w": 2,
+        "ld": "7+",
+        "oc": 1,
+        "invuln": "5+",
+        "baseSize": "40mm"
       },
       "keywords": [
         "IMPERIUM",
@@ -3708,28 +4134,32 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "admech-w-sicarian-ruststalkers-m1",
           "nameEn": "Transonic blades",
           "nameZh": "超音速雙刃",
+          "type": "melee",
           "range": "Melee",
-          "A": "5",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "DEVASTATING WOUNDS",
             "PRECISION"
           ]
         },
         {
+          "id": "admech-w-sicarian-ruststalkers-m2",
           "nameEn": "Transonic razor and chordclaw",
           "nameZh": "超音速剃刀與弦爪",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "ANTI-INFANTRY 3+",
             "PRECISION"
@@ -3758,12 +4188,13 @@
       "maxCopies": 6,
       "baseSize": "Hull",
       "stats": {
-        "M": "12\"",
-        "T": 9,
-        "SV": "3+",
-        "W": 11,
-        "LD": "7+",
-        "OC": 2
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 11,
+        "ld": "7+",
+        "oc": 2,
+        "baseSize": "Hull"
       },
       "keywords": [
         "DEDICATED TRANSPORT",
@@ -3792,14 +4223,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-skorpius-dunerider-r1",
           "nameEn": "Cognis heavy stubber array",
           "nameZh": "機魂重機槍陣列",
+          "type": "ranged",
           "range": "36\"",
-          "A": "9",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "9",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 9",
             "SUSTAINED HITS 1",
@@ -3809,14 +4242,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-skorpius-dunerider-m1",
           "nameEn": "Armoured hull",
           "nameZh": "裝甲船體",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -3860,12 +4295,13 @@
       "maxCopies": 3,
       "baseSize": "170x109mm",
       "stats": {
-        "M": "14\"",
-        "T": 9,
-        "SV": "3+",
-        "W": 10,
-        "LD": "7+",
-        "OC": 0
+        "m": "14\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 0,
+        "baseSize": "170x109mm"
       },
       "keywords": [
         "ARCHAEOPTER TRANSVECTOR",
@@ -3886,14 +4322,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-archaeopter-transvector-r1",
           "nameEn": "Cognis heavy stubber array",
           "nameZh": "機魂重機槍陣列",
+          "type": "ranged",
           "range": "36\"",
-          "A": "9",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "9",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 9",
             "SUSTAINED HITS 1",
@@ -3903,14 +4341,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-archaeopter-transvector-m1",
           "nameEn": "Armoured hull",
           "nameZh": "裝甲船體",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -3960,12 +4400,13 @@
       "maxCopies": 3,
       "baseSize": "170x109mm",
       "stats": {
-        "M": "20+\"",
-        "T": 9,
-        "SV": "3+",
-        "W": 10,
-        "LD": "7+",
-        "OC": 0
+        "m": "20+\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 0,
+        "baseSize": "170x109mm"
       },
       "keywords": [
         "AIRCRAFT",
@@ -3986,14 +4427,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-archaeopter-fusilave-r1",
           "nameEn": "Cognis heavy stubber array",
           "nameZh": "機魂重機槍陣列",
+          "type": "ranged",
           "range": "36\"",
-          "A": "9",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "9",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 9",
             "SUSTAINED HITS 1",
@@ -4003,14 +4446,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-archaeopter-fusilave-m1",
           "nameEn": "Armoured hull",
           "nameZh": "裝甲船體",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -4036,12 +4481,13 @@
       "maxCopies": 3,
       "baseSize": "170x109mm",
       "stats": {
-        "M": "20+\"",
-        "T": 9,
-        "SV": "3+",
-        "W": 10,
-        "LD": "7+",
-        "OC": 0
+        "m": "20+\"",
+        "t": 9,
+        "sv": "3+",
+        "w": 10,
+        "ld": "7+",
+        "oc": 0,
+        "baseSize": "170x109mm"
       },
       "keywords": [
         "AIRCRAFT",
@@ -4062,41 +4508,47 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-archaeopter-stratoraptor-r1",
           "nameEn": "Twin cognis lascannon",
           "nameZh": "雙聯機魂雷射砲",
+          "type": "ranged",
           "range": "48\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "12",
-          "AP": "-3",
-          "D": "D6+1",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": [
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
           ]
         },
         {
+          "id": "admech-w-archaeopter-stratoraptor-r2",
           "nameEn": "Heavy phosphor blaster",
           "nameZh": "重型磷火砲（×2）",
+          "type": "ranged",
           "range": "36\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER"
           ]
         },
         {
+          "id": "admech-w-archaeopter-stratoraptor-r3",
           "nameEn": "Cognis heavy stubber",
           "nameZh": "機魂重機槍（×2）",
+          "type": "ranged",
           "range": "36\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 3",
             "SUSTAINED HITS 1"
@@ -4105,14 +4557,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-archaeopter-stratoraptor-m1",
           "nameEn": "Armoured hull",
           "nameZh": "裝甲船體",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -4138,13 +4592,14 @@
       "maxCopies": 3,
       "baseSize": "105x70mm",
       "stats": {
-        "M": "10\"",
-        "T": 7,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 7,
-        "LD": "7+",
-        "OC": 2
+        "m": "10\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "105x70mm"
       },
       "keywords": [
         "IMPERIUM",
@@ -4188,28 +4643,32 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-ironstrider-ballistarii-r1",
           "nameEn": "Twin cognis autocannon",
           "nameZh": "雙聯機魂機砲",
+          "type": "ranged",
           "range": "48\"",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "9",
-          "AP": "-1",
-          "D": "3",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
           "keywords": [
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
           ]
         },
         {
+          "id": "admech-w-ironstrider-ballistarii-r2",
           "nameEn": "Twin cognis lascannon",
           "nameZh": "雙聯機魂雷射砲（+10分）",
+          "type": "ranged",
           "range": "48\"",
-          "A": "2",
-          "BS_WS": "4+",
-          "S": "12",
-          "AP": "-3",
-          "D": "D6+1",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": [
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
@@ -4218,14 +4677,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-ironstrider-ballistarii-m1",
           "nameEn": "Ironstrider feet",
           "nameZh": "鐵行者踏擊",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -4251,13 +4712,14 @@
       "maxCopies": 3,
       "baseSize": "60mm",
       "stats": {
-        "M": "6\"",
-        "T": 9,
-        "SV": "2+",
-        "INV": "5+",
-        "W": 7,
-        "LD": "7+",
-        "OC": 2
+        "m": "6\"",
+        "t": 9,
+        "sv": "2+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "60mm"
       },
       "keywords": [
         "IMPERIUM",
@@ -4291,41 +4753,47 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-kastelan-robots-r1",
           "nameEn": "Incendine combustor",
           "nameZh": "燃燒噴火器",
+          "type": "ranged",
           "range": "12\"",
-          "A": "D6",
-          "BS_WS": "-",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "D6",
+          "skill": "-",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
           ]
         },
         {
+          "id": "admech-w-kastelan-robots-r2",
           "nameEn": "Heavy phosphor blaster",
           "nameZh": "肩掛重型磷火砲",
+          "type": "ranged",
           "range": "36\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER"
           ]
         },
         {
+          "id": "admech-w-kastelan-robots-r3",
           "nameEn": "Kastelan phosphor blaster",
           "nameZh": "卡斯特蘭磷火砲",
+          "type": "ranged",
           "range": "24\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
             "IGNORES COVER"
           ]
@@ -4333,27 +4801,31 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-kastelan-robots-m1",
           "nameEn": "Twin Kastelan fist",
           "nameZh": "雙聯卡斯特蘭重拳",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "12",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
             "TWIN-LINKED"
           ]
         },
         {
+          "id": "admech-w-kastelan-robots-m2",
           "nameEn": "Kastelan fist",
           "nameZh": "卡斯特蘭重拳",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "12",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "3",
           "keywords": []
         }
       ],
@@ -4379,13 +4851,14 @@
       "maxCopies": 3,
       "baseSize": "130mm",
       "stats": {
-        "M": "8\"",
-        "T": 10,
-        "SV": "2+",
-        "INV": "4+",
-        "W": 11,
-        "LD": "7+",
-        "OC": 3
+        "m": "8\"",
+        "t": 10,
+        "sv": "2+",
+        "w": 11,
+        "ld": "7+",
+        "oc": 3,
+        "invuln": "4+",
+        "baseSize": "130mm"
       },
       "keywords": [
         "IMPERIUM",
@@ -4406,69 +4879,79 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-onager-dunecrawler-r1",
           "nameEn": "Neutron laser",
           "nameZh": "中子雷射砲",
+          "type": "ranged",
           "range": "48\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "16",
-          "AP": "-4",
-          "D": "D6+2",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "D6+2",
           "keywords": [
             "HEAVY"
           ]
         },
         {
+          "id": "admech-w-onager-dunecrawler-r2",
           "nameEn": "Eradication beamer (focused)",
           "nameZh": "根除光束砲（聚能）",
+          "type": "ranged",
           "range": "18\"",
-          "A": "3D3",
-          "BS_WS": "4+",
-          "S": "10",
-          "AP": "-3",
-          "D": "3",
+          "attacks": "3D3",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
           "keywords": [
             "BLAST",
             "SUSTAINED HITS 1"
           ]
         },
         {
+          "id": "admech-w-onager-dunecrawler-r3",
           "nameEn": "Twin Onager heavy phosphor blaster",
           "nameZh": "雙聯重型磷火砲",
+          "type": "ranged",
           "range": "36\"",
-          "A": "12",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "12",
+          "skill": "4+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "TWIN-LINKED"
           ]
         },
         {
+          "id": "admech-w-onager-dunecrawler-r4",
           "nameEn": "Icarus array",
           "nameZh": "伊卡洛斯防空陣列",
+          "type": "ranged",
           "range": "48\"",
-          "A": "6",
-          "BS_WS": "4+",
-          "S": "8",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "ANTI-FLY 4+",
             "TWIN-LINKED"
           ]
         },
         {
+          "id": "admech-w-onager-dunecrawler-r5",
           "nameEn": "Cognis heavy stubber",
           "nameZh": "機魂重機槍",
+          "type": "ranged",
           "range": "36\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 3",
             "SUSTAINED HITS 1"
@@ -4477,14 +4960,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-onager-dunecrawler-m1",
           "nameEn": "Dunecrawler legs",
           "nameZh": "爬行機械足",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -4512,12 +4997,13 @@
       "maxCopies": 3,
       "baseSize": "Hull",
       "stats": {
-        "M": "10\"",
-        "T": 10,
-        "SV": "2+",
-        "W": 12,
-        "LD": "7+",
-        "OC": 3
+        "m": "10\"",
+        "t": 10,
+        "sv": "2+",
+        "w": 12,
+        "ld": "7+",
+        "oc": 3,
+        "baseSize": "Hull"
       },
       "keywords": [
         "FRAME",
@@ -4538,52 +5024,60 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-skorpius-disintegrator-r1",
           "nameEn": "Belleros energy cannon",
           "nameZh": "貝勒羅斯曲射能量砲",
+          "type": "ranged",
           "range": "36\"",
-          "A": "2D6",
-          "BS_WS": "4+",
-          "S": "7",
-          "AP": "-2",
-          "D": "1",
+          "attacks": "2D6",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
           "keywords": [
             "BLAST",
             "INDIRECT FIRE"
           ]
         },
         {
+          "id": "admech-w-skorpius-disintegrator-r2",
           "nameEn": "Ferrumite cannon",
           "nameZh": "鐵素體反甲主砲（+10分）",
+          "type": "ranged",
           "range": "48\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "12",
-          "AP": "-3",
-          "D": "D6+1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": []
         },
         {
+          "id": "admech-w-skorpius-disintegrator-r3",
           "nameEn": "Disruptor missile launcher",
           "nameZh": "干擾飛彈發射器",
+          "type": "ranged",
           "range": "36\"",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "9",
-          "AP": "-2",
-          "D": "D6",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
           "keywords": [
             "TWIN-LINKED"
           ]
         },
         {
+          "id": "admech-w-skorpius-disintegrator-r4",
           "nameEn": "Cognis heavy stubber (×3)",
           "nameZh": "機魂重機槍（×3）",
+          "type": "ranged",
           "range": "36\"",
-          "A": "9",
-          "BS_WS": "4+",
-          "S": "4",
-          "AP": "0",
-          "D": "1",
+          "attacks": "9",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
             "RAPID FIRE 9",
             "SUSTAINED HITS 1"
@@ -4592,14 +5086,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-skorpius-disintegrator-m1",
           "nameEn": "Armoured hull",
           "nameZh": "裝甲船體",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "6",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -4627,13 +5123,14 @@
       "maxCopies": 3,
       "baseSize": "105x70mm",
       "stats": {
-        "M": "10\"",
-        "T": 7,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 7,
-        "LD": "7+",
-        "OC": 2
+        "m": "10\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "105x70mm"
       },
       "keywords": [
         "DRAGOONS WITH RADIUM JEZZAILS",
@@ -4663,14 +5160,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-sydonian-dragoons-jezzails-r1",
           "nameEn": "Radium jezzail",
           "nameZh": "鐳射長槍",
+          "type": "ranged",
           "range": "36\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-2",
-          "D": "3",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
             "ANTI-INFANTRY 3+",
             "HEAVY",
@@ -4678,14 +5177,16 @@
           ]
         },
         {
+          "id": "admech-w-sydonian-dragoons-jezzails-r2",
           "nameEn": "Phosphor serpenta",
           "nameZh": "磷火蛇槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "PISTOL"
@@ -4694,14 +5195,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-sydonian-dragoons-jezzails-m1",
           "nameEn": "Ironstrider feet",
           "nameZh": "鐵行者踏擊",
+          "type": "melee",
           "range": "Melee",
-          "A": "3",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "0",
-          "D": "1",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
           "keywords": []
         }
       ],
@@ -4727,13 +5230,14 @@
       "maxCopies": 3,
       "baseSize": "105x70mm",
       "stats": {
-        "M": "10\"",
-        "T": 7,
-        "SV": "3+",
-        "INV": "5+",
-        "W": 7,
-        "LD": "7+",
-        "OC": 2
+        "m": "10\"",
+        "t": 7,
+        "sv": "3+",
+        "w": 7,
+        "ld": "7+",
+        "oc": 2,
+        "invuln": "5+",
+        "baseSize": "105x70mm"
       },
       "keywords": [
         "DRAGOONS WITH TASER LANCES",
@@ -4763,14 +5267,16 @@
       ],
       "rangedWeapons": [
         {
+          "id": "admech-w-sydonian-dragoons-taser-r1",
           "nameEn": "Phosphor serpenta",
           "nameZh": "磷火蛇槍",
+          "type": "ranged",
           "range": "18\"",
-          "A": "1",
-          "BS_WS": "4+",
-          "S": "5",
-          "AP": "-1",
-          "D": "2",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "PISTOL"
@@ -4779,14 +5285,16 @@
       ],
       "meleeWeapons": [
         {
+          "id": "admech-w-sydonian-dragoons-taser-m1",
           "nameEn": "Taser lance",
           "nameZh": "電擊長矛",
+          "type": "melee",
           "range": "Melee",
-          "A": "4",
-          "BS_WS": "4+",
-          "S": "7",
-          "AP": "-2",
-          "D": "2",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
           "keywords": [
             "ANTI-WALKER 2+",
             "LANCE",

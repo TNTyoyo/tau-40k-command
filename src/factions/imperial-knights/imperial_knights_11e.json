@@ -1,0 +1,5042 @@
+{
+  "factionId": "imperial-knights",
+  "ruleset_version": "11e",
+  "nameEn": "Imperial Knights",
+  "nameZh": "帝國騎士",
+  "armyRuleName": "Code Chivalric & Bondsman & Super-heavy Walker",
+  "armyRuleNameZh": "騎士法典（誓言與榮耀 ＋ 侍從誓約 ＋ 超重型步行機甲）",
+  "armyRuleText": "At battle start select (or roll D6 for) 1 Deed and 1 Quality. Quality applies army-wide immediately. Completing your Deed makes your army Honoured and grants +2 CP (+3 CP if Deed/Quality was random, exempt from 1 CP/round cap).",
+  "armyRuleTextZh": "開局選定（或擲 D6 隨機決定）1 項「功績 (Deed)」與 1 項「美德 (Quality)」：美德開局即全軍常駐生效；達成功績後全軍進入「榮耀狀態 (Honoured)」並立刻獲得 +2 CP（若隨機擲骰則 +3 CP，不受每回合 +1 CP 上限限制）！大騎士並具「超重型步行機甲」與指揮階段 12\"「侍從誓約 (Bondsman)」。",
+  "detachments": [
+    {
+      "id": "ik-freeblade-company",
+      "nameEn": "Freeblade Company",
+      "nameZh": "自由之刃戰團",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "priority-assets",
+        "purge-the-foe"
+      ],
+      "ruleName": "Knights of Legend",
+      "ruleNameZh": "傳奇騎士（全軍 6+ 無懼傷痛 ＋ 指揮階段自回 1 血）",
+      "ruleText": "IMPERIAL KNIGHTS models from your army have the Feel No Pain 6+ ability. In addition, at the start of your Command phase, each IMPERIAL KNIGHTS model from your army regains 1 lost wound.",
+      "ruleTextZh": "全軍帝國騎士模型常駐獲得 [無懼傷痛 6+]；且我方指揮階段開始時，每名帝國騎士模型自動回復 1 點已損失生命！",
+      "enhancements": [
+        {
+          "id": "ik-enh-fc-justice",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Bringer of Justice",
+          "nameZh": "正義使者",
+          "points": 30,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "Improve the Attacks characteristic of melee weapons equipped by the bearer by 2, and each time the bearer makes a melee attack, add 1 to the Hit roll.",
+          "textZh": "裝備者近戰武器攻擊次數 +2，且近戰命中 +1！"
+        },
+        {
+          "id": "ik-enh-fc-hunter",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Hunter's Eye",
+          "nameZh": "獵手之眼",
+          "points": 25,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "Ranged weapons equipped by the bearer have the [IGNORES COVER] ability.",
+          "textZh": "裝備者全遠程武器獲得 [無視掩體]！"
+        },
+        {
+          "id": "ik-enh-fc-myst",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Mysterious Guardian",
+          "nameZh": "神秘守護者",
+          "points": 35,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "(Once per battle, per army) End of opponent's turn if unengaged: place in Strategic Reserves with Deep Strike, must ingress next Movement phase (including Turn 1).",
+          "textZh": "每場限一次：對手回合結束未接戰可收回戰略預備隊並獲 [深打]，下回合必須空降（含第一回合）！"
+        },
+        {
+          "id": "ik-enh-fc-sanc",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Sanctuary",
+          "nameZh": "庇護力場",
+          "points": 20,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "The bearer has a 5+ invulnerable save.",
+          "textZh": "裝備者獲得遠近戰通用 5+ 無敵豁免（5++）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-fc-1",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Noble Sacrifice",
+          "nameZh": "高貴犧牲",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when an IMPERIAL KNIGHTS unit is destroyed.",
+          "whenZh": "任一階段（騎士陣亡時）",
+          "targetEn": "One destroyed IMPERIAL KNIGHTS unit.",
+          "targetZh": "剛陣亡的 1 支帝國騎士單位",
+          "effectEn": "Deadly Demise triggers on 4+ (add 1 if ARMIGER) instead of 6.",
+          "effectZh": "死亡殉爆改為 4+ 觸發（侍從騎士額外 +1，即 3+ 爆）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ik-st-fc-2",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Strength from Exile",
+          "nameZh": "流亡之力",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段",
+          "targetEn": "One IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 支帝國騎士單位",
+          "effectEn": "If no other friendly units within 9\", re-roll Hit rolls of 1 and Wound rolls of 1.",
+          "effectZh": "若 9\" 內無其他友軍單位，本階段攻擊重擲命中 1 與致傷 1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-fc-3",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Full Tilt",
+          "nameZh": "全速衝鋒",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段",
+          "targetEn": "One IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 支帝國騎士單位",
+          "effectEn": "If it Advances, do not roll; add 6\" to Move (9\" if ARMIGER or DESTRIER).",
+          "effectZh": "本階段突進免擲骰，直接固定 +6\" 移動（侍從或駿馬騎士固定 +9\"）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-fc-4",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Point-Blank Barrage",
+          "nameZh": "抵近齊射",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段",
+          "targetEn": "One IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 支帝國騎士單位",
+          "effectEn": "Blast weapons can target engaged enemies (if no other friendly engaged) with no engaged Hit penalty; unmodified Hit 1 with Blast suffers 1 mortal wound.",
+          "effectZh": "近戰中可使用 [爆炸] 武器貼臉射擊且免 -1 命中（爆炸擲 1 扣 1 致命傷）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-fc-5",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Survivor of Strife",
+          "nameZh": "百戰倖存者",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after targets selected.",
+          "whenZh": "對手射擊階段（被鎖定時）",
+          "targetEn": "One targeted IMPERIAL KNIGHTS unit.",
+          "targetZh": "被鎖定的 1 支帝國騎士單位",
+          "effectEn": "If attack S > unit T, subtract 1 from Wound roll.",
+          "effectZh": "敵軍射擊力量 S 高於我方韌性 T 時，致傷擲骰 -1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ik-st-fc-6",
+          "detachmentId": "ik-freeblade-company",
+          "nameEn": "Flanking Manoeuvres",
+          "nameZh": "側翼包抄",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時",
+          "targetEn": "One unengaged ARMIGER within 9\" of a battlefield edge.",
+          "targetZh": "距桌邊 9\" 內未接戰的 1 支侍從騎士",
+          "effectEn": "Remove unit and place into Strategic Reserves.",
+          "effectZh": "將該侍從騎士收回戰略預備隊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ik-questoris-companions",
+      "nameEn": "Questoris Companions",
+      "nameZh": "任務騎士同伴團",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "take-and-hold",
+        "reconnaissance"
+      ],
+      "ruleName": "Heroes of Legend & Valour's Reward",
+      "ruleNameZh": "傳奇英雄（連環誓言疊加美德 ＋ 達標重置強化）",
+      "ruleText": "Start of your turn if current Oath fulfilled: determine an additional Oath (no duplicates; Qualities stack; additional Deeds grant +1CP). Detachment Enhancements become expended on use and refresh each time you fulfil an Oath.",
+      "ruleTextZh": "達成誓言後於下回合開始可繼續立下新誓言（美德全數永久疊加！後續功績再給 +1 CP）；本分遣隊一次性強化於每次達成誓言時全部重置！",
+      "enhancements": [
+        {
+          "id": "ik-enh-qc-crush",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Crushing Condemnation",
+          "nameZh": "粉碎審判",
+          "points": 10,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "After fighting and destroying 1+ enemy unit (expended): select visible unengaged enemy within 12\", roll 6D6; each 4+ deals 1 mortal wound.",
+          "textZh": "近戰殲敵後發動（可重置）：對 12\" 內敵軍擲 6D6，每顆 4+ 造成 1 點致命傷！"
+        },
+        {
+          "id": "ik-enh-qc-herald",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Herald of Triumph",
+          "nameZh": "凱旋先驅",
+          "points": 15,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "After ending a Charge move (expended): each enemy within Engagement Range takes a Battle-shock test at -1.",
+          "textZh": "衝鋒結束發動（可重置）：接戰敵軍立即進行 -1 戰鬥震懾測試！"
+        },
+        {
+          "id": "ik-enh-qc-pennant",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Pennant of Silvered Fury",
+          "nameZh": "銀怒戰旗",
+          "points": 15,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "When selected to fight (expended): melee weapons have [SUSTAINED HITS 2] until end of phase.",
+          "textZh": "近戰啟動（可重置）：本階段近戰武器獲得 [連擊 2]！"
+        },
+        {
+          "id": "ik-enh-qc-wyrm",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Wyrmslayer Divination",
+          "nameZh": "屠龍占卜",
+          "points": 10,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "When selected to shoot (expended): re-roll Hit rolls vs units that can FLY.",
+          "textZh": "射擊啟動（可重置）：本階段對 [飛行] 單位全重擲命中！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-qc-1",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Courageous Stand",
+          "nameZh": "無畏堅守",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase.",
+          "whenZh": "對手射擊階段或近戰階段",
+          "targetEn": "One targeted TITANIC IMPERIAL KNIGHTS unit.",
+          "targetZh": "被鎖定的 1 名泰坦騎士",
+          "effectEn": "Until end of phase, models have Feel No Pain 6+.",
+          "effectZh": "本階段獲得 [無懼傷痛 6+]！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ik-st-qc-2",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Titanic Duel",
+          "nameZh": "泰坦決鬥",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段",
+          "targetEn": "One TITANIC IMPERIAL KNIGHTS model.",
+          "targetZh": "1 名泰坦騎士",
+          "effectEn": "Against MONSTER, TITANIC or WALKER targets, add 1 to Hit and Wound rolls.",
+          "effectZh": "攻擊 [怪獸]/[泰坦]/[步行機甲] 時命中 +1 且致傷 +1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-qc-3",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Moment of Glory",
+          "nameZh": "榮耀時刻",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, just before Consolidating.",
+          "whenZh": "近戰階段（重整陣型前）",
+          "targetEn": "One TITANIC IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 名泰坦騎士",
+          "effectEn": "Consolidate an additional 3\" (if ending within Engagement Range).",
+          "effectZh": "重整陣型距離額外 +3\"（須進入敵軍接戰範圍）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-qc-4",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Hero's Tread",
+          "nameZh": "英雄足跡",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "End of your Command phase.",
+          "whenZh": "我方指揮階段結束時",
+          "targetEn": "One TITANIC IMPERIAL KNIGHTS model on controlled objective.",
+          "targetZh": "位於我方控制據點的 1 名泰坦騎士",
+          "effectEn": "Objective remains under your control with Level of Control 5 (sticky).",
+          "effectZh": "將該據點鎖定為黏著控制（控制等級 5）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-qc-5",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Unstoppable Warrior",
+          "nameZh": "無可阻擋戰士",
+          "cp": 2,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, after Falling Back.",
+          "whenZh": "我方移動階段（撤退後）",
+          "targetEn": "That TITANIC IMPERIAL KNIGHTS unit.",
+          "targetZh": "剛撤退的泰坦騎士",
+          "effectEn": "Eligible to shoot and declare a charge this turn.",
+          "effectZh": "本回合撤退後仍可射擊與宣告衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-qc-6",
+          "detachmentId": "ik-questoris-companions",
+          "nameEn": "Driven By The Past",
+          "nameZh": "往昔驅動",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Charge phase.",
+          "whenZh": "我方衝鋒階段",
+          "targetEn": "One TITANIC IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 名泰坦騎士",
+          "effectEn": "Eligible to declare a charge in a turn in which it Advanced.",
+          "effectZh": "本回合突進後仍可宣告衝鋒！",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "ik-valourstrike-lance",
+      "nameEn": "Valourstrike Lance",
+      "nameZh": "英勇打擊矛陣",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleName": "Bold Gallantry",
+      "ruleNameZh": "無畏豪勇（全軍突進獲 [突擊 ASSAULT]！）",
+      "ruleText": "Each time an IMPERIAL KNIGHTS unit from your army Advances, until the end of the turn, ranged weapons equipped by IMPERIAL KNIGHTS models from your army have the [ASSAULT] ability.",
+      "ruleTextZh": "全軍帝國騎士單位於突進當回合，所有遠程武器自動獲得 [突擊 ASSAULT]（大騎士衝刺全火力傾瀉）！",
+      "enhancements": [
+        {
+          "id": "ik-enh-vl-ion",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Bearer of the Evanescent Ion",
+          "nameZh": "消逝離子護盾持者",
+          "points": 15,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "End of your Movement phase, select 1 other friendly IMPERIAL KNIGHTS within 12\" and visible: gains Stealth until your next Movement phase.",
+          "textZh": "移動結束指定 12\" 內另 1 名友軍騎士：獲得 [隱匿 Stealth] 至下回合！"
+        },
+        {
+          "id": "ik-enh-vl-chalice",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Bearer of the Iron Chalice",
+          "nameZh": "鐵聖杯持者",
+          "points": 20,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "End of your Movement phase, select 1 other friendly IMPERIAL KNIGHTS within 12\" and visible: heals D3 wounds (3 wounds if Honoured).",
+          "textZh": "移動結束指定 12\" 內另 1 名友軍騎士回復 D3 血（榮耀狀態直接回 3 血）！"
+        },
+        {
+          "id": "ik-enh-vl-helm",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Bearer of the Judicant's Helm",
+          "nameZh": "裁決頭盔持者",
+          "points": 25,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "Start of your Shooting phase, select 1 other friendly IMPERIAL KNIGHTS within 12\" and visible: ranged weapons gain [IGNORES COVER].",
+          "textZh": "射擊開始指定 12\" 內另 1 名友軍騎士：遠程獲得 [無視掩體]！"
+        },
+        {
+          "id": "ik-enh-vl-sigil",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Bearer of the Lancer's Sigil",
+          "nameZh": "槍騎兵聖印持者",
+          "points": 25,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "Start of your Charge phase, select 1 other friendly IMPERIAL KNIGHTS within 12\" and visible: re-roll Charge rolls.",
+          "textZh": "衝鋒開始指定 12\" 內另 1 名友軍騎士：可重擲衝鋒骰！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-vl-1",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Run Them Through!",
+          "nameZh": "貫穿敵陣！",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段",
+          "targetEn": "One IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 支帝國騎士單位",
+          "effectEn": "Melee weapons have [LANCE] until end of phase.",
+          "effectZh": "本階段近戰武器獲得 [長槍 LANCE]（衝鋒致傷 +1）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-vl-2",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Thunderstomp",
+          "nameZh": "雷霆踐踏",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段",
+          "targetEn": "One IMPERIAL KNIGHTS model.",
+          "targetZh": "1 名帝國騎士",
+          "effectEn": "Armoured Feet A=8, Titanic Feet A=12, and improve AP by 1.",
+          "effectZh": "裝甲足改為 8 擊、泰坦巨足改為 12 擊且穿甲 AP 額外改善 1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-vl-3",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Full Tilt",
+          "nameZh": "全速推進",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段",
+          "targetEn": "One IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 支帝國騎士單位",
+          "effectEn": "Add 2\" to Move and add 2 to Advance rolls.",
+          "effectZh": "本階段移動 +2\" 且突進擲骰 +2！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-vl-4",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Vow of Retribution",
+          "nameZh": "復仇誓言",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段",
+          "targetEn": "One IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 支帝國騎士單位",
+          "effectEn": "Ranged weapons have [LETHAL HITS] until end of phase.",
+          "effectZh": "本階段所有遠程武器獲得 [致命命中]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-vl-5",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Tactical Foil",
+          "nameZh": "戰術迴避",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase, after enemy ends a move.",
+          "whenZh": "對手移動階段（敵軍移動後）",
+          "targetEn": "One IMPERIAL KNIGHTS model within 8\" of that enemy.",
+          "targetZh": "距該敵軍 8\" 內的 1 名帝國騎士",
+          "effectEn": "Make a Normal move of up to D6\".",
+          "effectZh": "立即進行至多 D6\" 反應移動！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ik-st-vl-6",
+          "detachmentId": "ik-valourstrike-lance",
+          "nameEn": "Rotate Ion Shields",
+          "nameZh": "旋轉離子護盾",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after targets selected.",
+          "whenZh": "對手射擊階段（被鎖定時）",
+          "targetEn": "One targeted IMPERIAL KNIGHTS unit.",
+          "targetZh": "被鎖定的 1 支帝國騎士單位",
+          "effectEn": "Until end of phase, models have a 4+ invulnerable save.",
+          "effectZh": "本階段獲得 4+ 無敵豁免（4++）！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ik-gate-warden-lance",
+      "nameEn": "Gate Warden Lance",
+      "nameZh": "城門守望矛陣",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Dauntless Defenders",
+      "ruleNameZh": "無畏守衛（雙據點防線無視命中減益 ＋ [連擊 1]）",
+      "ruleText": "Start of R1 select 2 objectives as foundations; units crossing the line between them are on your defensive line and ignore Hit modifiers + gain [SUSTAINED HITS 1] against visible targets.",
+      "ruleTextZh": "第一輪指定 2 處據點連成防禦線：位於防線上的騎士無視命中修正並獲 [連擊 1]！",
+      "enhancements": [
+        {
+          "id": "ik-enh-gw-acq",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Acquisitor-at-Arms",
+          "nameZh": "武裝收復者",
+          "points": 15,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While on defensive line with no enemies on it, add bearer's OC to models affected by bearer's Bondsman.",
+          "textZh": "身處純淨防線時，受裝備者從騎士誓約加成的侍從額外加上裝備者 OC！"
+        },
+        {
+          "id": "ik-enh-gw-halo",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Augury Halo",
+          "nameZh": "占卜光環",
+          "points": 20,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While on defensive line, ranged weapons have [IGNORES COVER].",
+          "textZh": "位於防線上時，遠程武器獲 [無視掩體]！"
+        },
+        {
+          "id": "ik-enh-gw-purg",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Purgation's Hand",
+          "nameZh": "淨化之手",
+          "points": 20,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While on defensive line, re-roll melee Hit rolls of 1 and Wound rolls of 1.",
+          "textZh": "位於防線上時，近戰重擲命中 1 與致傷 1！"
+        },
+        {
+          "id": "ik-enh-gw-tread",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Vengeful Tread",
+          "nameZh": "復仇履步",
+          "points": 15,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "Once per turn, target bearer with Tank Shock for 0CP.",
+          "textZh": "每回合一次免費 0 CP 發動「裝甲衝撞 (Tank Shock)」！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-gw-1",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Drive Them Out!",
+          "nameZh": "驅逐出境！",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段",
+          "targetEn": "One IMPERIAL KNIGHTS unit.",
+          "targetZh": "1 支帝國騎士單位",
+          "effectEn": "Against enemy on your defensive line, unmodified Hit 5+ is Critical Hit.",
+          "effectZh": "攻擊位於防線上的敵軍時，未修正 5+ 即暴擊命中！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-gw-2",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Lancebreaker",
+          "nameZh": "破矛防線",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, after enemy selects targets.",
+          "whenZh": "近戰階段（被鎖定時）",
+          "targetEn": "One targeted IMPERIAL KNIGHTS unit on defensive line.",
+          "targetZh": "防線上被鎖定的 1 支帝國騎士",
+          "effectEn": "If attack S > unit T, subtract 1 from Wound roll.",
+          "effectZh": "防線上受近戰高 S 攻擊時，敵方致傷 -1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ik-st-gw-3",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Steadfast Superiority",
+          "nameZh": "堅定優勢",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段",
+          "targetEn": "One engaged IMPERIAL KNIGHTS unit on defensive line.",
+          "targetZh": "防線上接戰的 1 支帝國騎士",
+          "effectEn": "Re-roll Hit rolls until end of phase.",
+          "effectZh": "本階段近戰全重擲命中！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-gw-4",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Marshal the Defence",
+          "nameZh": "集結防線",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase.",
+          "whenZh": "我方移動階段",
+          "targetEn": "Up to two IMPERIAL KNIGHTS units.",
+          "targetZh": "至多 2 支帝國騎士單位",
+          "effectEn": "Add 3\" to Move characteristic.",
+          "effectZh": "本階段移動 +3\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-gw-5",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Titanic Bombardment",
+          "nameZh": "泰坦齊射轟炸",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段",
+          "targetEn": "One stationary TITANIC IMPERIAL KNIGHTS unit on defensive line.",
+          "targetZh": "防線上站定的 1 名泰坦騎士",
+          "effectEn": "Ranged weapons have [SUSTAINED HITS 2].",
+          "effectZh": "本階段遠程武器獲 [連擊 2]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-gw-6",
+          "detachmentId": "ik-gate-warden-lance",
+          "nameEn": "Fortress of Intimidation",
+          "nameZh": "威懾堡壘",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "charge"
+          ],
+          "turn": "opponent",
+          "whenEn": "Start of opponent's Charge phase.",
+          "whenZh": "對手衝鋒階段開始時",
+          "targetEn": "One TITANIC IMPERIAL KNIGHTS unit on defensive line.",
+          "targetZh": "防線上的 1 名泰坦騎士",
+          "effectEn": "Enemies declaring a charge against this unit must take a Battle-shock test at -1.",
+          "effectZh": "對該騎士宣告衝鋒的敵軍須進行 -1 戰鬥震懾測試！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ik-spearhead-at-arms",
+      "nameEn": "Spearhead-at-Arms",
+      "nameZh": "侍從先鋒矛陣",
+      "dpCost": 2,
+      "exclusiveTag": "ARMIGERS",
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Knightly Teachings (ARMIGER Battleline)",
+      "ruleNameZh": "騎士教誨（侍從獲戰線 ＋ 誓約一次罩 3 台侍從！）",
+      "ruleText": "ARMIGER models gain BATTLELINE. Each time a model uses a Bondsman ability (first time per turn), select up to 3 friendly ARMIGER models within 12\" (15\" while Honoured). Mutually exclusive with ARMIGERS detachments.",
+      "ruleTextZh": "全軍侍從騎士 (ARMIGER) 獲得 [戰線 BATTLELINE]；大騎士發動 Bondsman 時可一次連結至多 3 台侍從（12\" 內，榮耀狀態擴至 15\"）！與 [ARMIGERS] 分遣隊互斥。",
+      "enhancements": [
+        {
+          "id": "ik-enh-sa-fables",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Fables of Nightmare",
+          "nameZh": "夢魘寓言",
+          "points": 10,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While 2+ ARMIGERS affected by bearer's Bondsman, their melee weapons gain [PRECISION].",
+          "textZh": "同時連結 2+ 台侍從時，受加成侍從近戰獲 [精準]！"
+        },
+        {
+          "id": "ik-enh-sa-tuition",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Martial Tuition",
+          "nameZh": "武藝教導",
+          "points": 15,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While 2+ ARMIGERS affected by bearer's Bondsman, once per turn target one with Counter-offensive for 0CP.",
+          "textZh": "同時連結 2+ 台侍從時，每回合一次 0 CP 對其發動「反擊」！"
+        },
+        {
+          "id": "ik-enh-sa-mentor",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Mentor's Pride",
+          "nameZh": "導師榮譽",
+          "points": 20,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While 2+ ARMIGERS affected by bearer's Bondsman, those ARMIGERS re-roll Hit rolls of 1.",
+          "textZh": "同時連結 2+ 台侍從時，受加成侍從所有攻擊重擲命中 1！"
+        },
+        {
+          "id": "ik-enh-sa-tales",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Tales of Heroism",
+          "nameZh": "英雄傳說",
+          "points": 10,
+          "restrictionEn": "IMPERIAL KNIGHTS model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While 2+ ARMIGERS affected by bearer's Bondsman, those ARMIGERS ignore Hit/Wound modifiers in melee.",
+          "textZh": "同時連結 2+ 台侍從時，受加成侍從近戰無視命中／致傷修正！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-sa-1",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Virtue of Courage",
+          "nameZh": "勇氣美德",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of the Fight phase.",
+          "whenZh": "近戰階段開始時",
+          "targetEn": "One ARMIGER or TITANIC + Bondsman-linked ARMIGERS.",
+          "targetZh": "1 台侍從或泰坦＋受誓約連結之侍從",
+          "effectEn": "Select 1 enemy unit; affected ARMIGERS get +1 to Hit against it.",
+          "effectZh": "選定 1 支敵軍，目標侍從本階段打它近戰命中 +1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-sa-2",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Exemplar's Wisdom",
+          "nameZh": "楷模智慧",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, after TITANIC shoots.",
+          "whenZh": "我方射擊階段（泰坦射擊後）",
+          "targetEn": "That TITANIC + its Bondsman-linked ARMIGERS.",
+          "targetZh": "剛射擊的泰坦＋其誓約連結侍從",
+          "effectEn": "Select 1 enemy hit by the TITANIC; affected ARMIGERS improve AP by 1 vs it.",
+          "effectZh": "鎖定泰坦命中的敵軍，連結侍從本階段射它穿甲 AP 額外改善 1！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-sa-3",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Mantle of the Mentor",
+          "nameZh": "導師披風",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始時",
+          "targetEn": "One ARMIGER or TITANIC + Bondsman-linked ARMIGERS.",
+          "targetZh": "1 台侍從或泰坦＋連結侍從",
+          "effectEn": "Affected ARMIGERS can shoot after Falling Back.",
+          "effectZh": "目標侍從撤退後本階段仍可射擊！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-sa-4",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Thin Their Ranks",
+          "nameZh": "削薄敵陣",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始時",
+          "targetEn": "One ARMIGER or TITANIC + Bondsman-linked ARMIGERS.",
+          "targetZh": "1 台侍從或泰坦＋連結侍從",
+          "effectEn": "Ranged weapons of affected ARMIGERS gain [RAPID FIRE 1].",
+          "effectZh": "目標侍從所有遠程武器本階段獲 [速射 1]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-sa-5",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Let Duty Be Your Shield",
+          "nameZh": "以職責為盾",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after targets selected.",
+          "whenZh": "對手射擊階段（被鎖定時）",
+          "targetEn": "One targeted ARMIGER unit.",
+          "targetZh": "被鎖定的 1 台侍從騎士",
+          "effectEn": "Worsen AP of incoming attacks by 1.",
+          "effectZh": "本階段敵軍射擊穿甲 AP 惡化 1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ik-st-sa-6",
+          "detachmentId": "ik-spearhead-at-arms",
+          "nameEn": "Squires of the Hunt",
+          "nameZh": "狩獵扈從",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時",
+          "targetEn": "One ARMIGER or TITANIC + Bondsman-linked ARMIGERS.",
+          "targetZh": "1 台侍從或泰坦＋連結侍從",
+          "effectEn": "Each affected unengaged ARMIGER within 9\" of battlefield edge goes to Strategic Reserves.",
+          "effectZh": "距桌邊 9\" 內未接戰的連結侍從可全數收回戰略預備隊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ik-dominus-foebreakers",
+      "nameEn": "Dominus Foebreakers",
+      "nameZh": "統御級破敵重砲團",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleName": "Rain of Devastation",
+      "ruleNameZh": "毀滅彈雨（統御級打地形敵軍命中 +1！）",
+      "ruleText": "Friendly Imperial Knights Dominus units' attacks that target a unit in a terrain area have +1 to hit rolls.",
+      "ruleTextZh": "友軍統御級騎士（城主 Castellan / 勇武 Valiant）攻擊地形區域內敵軍時命中 +1！",
+      "enhancements": [
+        {
+          "id": "ik-enh-df-auto",
+          "detachmentId": "ik-dominus-foebreakers",
+          "nameEn": "Archeotech Autoloaders",
+          "nameZh": "古科技自動裝填機",
+          "points": 25,
+          "restrictionEn": "Imperial Knights Dominus model only.",
+          "restrictionZh": "限統御級騎士 (DOMINUS)",
+          "textEn": "This unit can re-roll rolls to determine the A of a weapon.",
+          "textZh": "裝備者可重擲決定武器攻擊次數 (A) 的隨機骰！"
+        },
+        {
+          "id": "ik-enh-df-plate",
+          "detachmentId": "ik-dominus-foebreakers",
+          "nameEn": "Blessed Plate",
+          "nameZh": "祝聖重甲",
+          "points": 30,
+          "restrictionEn": "Imperial Knights Dominus model only.",
+          "restrictionZh": "限統御級騎士 (DOMINUS)",
+          "textEn": "This model has +1 T.",
+          "textZh": "裝備者韌性 T +1（提升至 T13）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-df-1",
+          "detachmentId": "ik-dominus-foebreakers",
+          "nameEn": "Ground-shaking Strides",
+          "nameZh": "撼地重步",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, when a Dominus unit is selected to move.",
+          "whenZh": "我方移動階段（統御級移動時）",
+          "targetEn": "That Imperial Knights Dominus unit.",
+          "targetZh": "該統御級騎士",
+          "effectEn": "Your unit has +2\" M.",
+          "effectZh": "本階段移動距離 +2\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-df-2",
+          "detachmentId": "ik-dominus-foebreakers",
+          "nameEn": "Foebreaker Firestorm",
+          "nameZh": "破敵烈焰風暴",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, when an engaged Dominus unit shoots.",
+          "whenZh": "我方射擊階段（統御級接戰射擊時）",
+          "targetEn": "That engaged Dominus unit.",
+          "targetZh": "接戰中的統御級騎士",
+          "effectEn": "[Blast] ranged attacks lose [Blast] and gain +1 A.",
+          "effectZh": "本階段 [爆炸] 遠程武器移除爆炸限制（可貼臉開火）並獲 +1 攻擊次數！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-df-3",
+          "detachmentId": "ik-dominus-foebreakers",
+          "nameEn": "Fire Shocked",
+          "nameZh": "烈火震懾",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, after a Dominus unit has shot.",
+          "whenZh": "我方射擊階段（統御級射擊後）",
+          "targetEn": "That Dominus unit.",
+          "targetZh": "剛射擊的統御級騎士",
+          "effectEn": "Select 1 enemy hit; it takes a Battle-shock roll at -1.",
+          "effectZh": "令被命中的 1 支敵軍立即進行 -1 戰鬥震懾測試！",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "ik-questor-forgepact",
+      "nameEn": "Questor Forgepact",
+      "nameZh": "鑄造盟約遠征團（機械修會混編）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleName": "Cogbound Alliance",
+      "ruleNameZh": "齒輪盟約（最多 500 分機械修會盟軍 ＋ 6\" 輔助瞄準 ＋ 神甫回血）",
+      "ruleText": "Knights have Assisted Targeting (6\" Aura: AdMech ranged +1 BS and [Heavy]). Tech-Priests heal a Knight within 3\" D3W in Command phase. May include up to 500 pts of Tech-Priest Dominus/Manipulus/Marshal/Rangers/Vanguard allies.",
+      "ruleTextZh": "騎士 6\" 內機械修會盟軍遠程 +1 BS 並獲 [重型]；科技神甫指揮階段可為 3\" 內騎士回 D3 血（可混編至多 500 分機械修會盟軍）！",
+      "enhancements": [
+        {
+          "id": "ik-enh-qf-opus",
+          "detachmentId": "ik-questor-forgepact",
+          "nameEn": "Knight of the Opus Machina (Aura)",
+          "nameZh": "機械萬能聖徽騎士",
+          "points": 15,
+          "restrictionEn": "Imperial Knights model only.",
+          "restrictionZh": "限帝國騎士角色",
+          "textEn": "While friendly AdMech unit is within 6\", its melee attacks have +1 WS and AP.",
+          "textZh": "6\" 內友軍機械修會近戰 WS +1 且穿甲 AP 改善 1！"
+        },
+        {
+          "id": "ik-enh-qf-magos",
+          "detachmentId": "ik-questor-forgepact",
+          "nameEn": "Magos Questoris",
+          "nameZh": "騎士團大賢者",
+          "points": 20,
+          "restrictionEn": "Tech-Priest model only.",
+          "restrictionZh": "限科技神甫盟軍",
+          "textEn": "When using Sacristan Pledge, selected Knight heals 2 additional wounds.",
+          "textZh": "發動聖器師誓約修復騎士時額外多回 2 血（D3+2）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-qf-1",
+          "detachmentId": "ik-questor-forgepact",
+          "nameEn": "In the Shadow of Giants",
+          "nameZh": "巨人庇蔭下",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, when AdMech Advances/Falls Back.",
+          "whenZh": "我方移動階段（機械修會突進／撤退時）",
+          "targetEn": "That Adeptus Mechanicus unit.",
+          "targetZh": "該機械修會盟軍單位",
+          "effectEn": "Move does not prevent unit from starting an action.",
+          "effectZh": "突進或撤退後仍可執行任務動作！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-qf-2",
+          "detachmentId": "ik-questor-forgepact",
+          "nameEn": "Vengeance of the Machine Cult",
+          "nameZh": "機械教派復仇",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when a friendly TITANIC Knight is destroyed.",
+          "whenZh": "任一階段（泰坦騎士陣亡時）",
+          "targetEn": "One friendly Adeptus Mechanicus unit.",
+          "targetZh": "1 支機械修會盟軍單位",
+          "effectEn": "Killer enemy is marked until end of battle; AdMech re-roll Wound rolls vs it.",
+          "effectZh": "標記擊殺泰坦之敵軍至終局：全軍機械修會打它全重擲致傷！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ik-st-qf-3",
+          "detachmentId": "ik-questor-forgepact",
+          "nameEn": "Omnissiah's Grace",
+          "nameZh": "歐姆彌賽亞恩典",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when a Knight suffers a mortal wound.",
+          "whenZh": "任一階段（騎士承受致命傷時）",
+          "targetEn": "That Imperial Knights unit.",
+          "targetZh": "承受致命傷的帝國騎士",
+          "effectEn": "Feel No Pain 5+ against mortal wounds.",
+          "effectZh": "本階段對致命傷獲得 [無懼傷痛 5+]！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ik-throne-bonded-outriders",
+      "nameEn": "Throne-bonded Outriders",
+      "nameZh": "王座羈絆先驅騎團",
+      "dpCost": 1,
+      "exclusiveTag": "ARMIGERS",
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Driven from their Lairs",
+      "ruleNameZh": "驅離巢穴（受誓約侍從遠程獲 [無視掩體]！）",
+      "ruleText": "While a friendly ARMIGER unit is affected by a Bondsman ability, that unit's ranged attacks have [Ignores Cover]. Mutually exclusive with ARMIGERS detachments.",
+      "ruleTextZh": "受 Bondsman 誓約連結的友軍侍從騎士，遠程武器全面獲得 [無視掩體]！與 [ARMIGERS] 分遣隊互斥。",
+      "enhancements": [
+        {
+          "id": "ik-enh-to-over",
+          "detachmentId": "ik-throne-bonded-outriders",
+          "nameEn": "Ancestral Overbleed (Upgrade)",
+          "nameZh": "先祖超載（升級）",
+          "points": 10,
+          "restrictionEn": "Armiger unit only (Upgrade).",
+          "restrictionZh": "限侍從騎士（升級，至多 3 隊）",
+          "textEn": "When targeted with Fire Overwatch or Heroic Intervention, that use is -1 CP.",
+          "textZh": "發動火力警戒或英雄干預時 CP 消耗 -1！"
+        },
+        {
+          "id": "ik-enh-to-gyro",
+          "detachmentId": "ik-throne-bonded-outriders",
+          "nameEn": "Gyro-optimised Actuators (Upgrade)",
+          "nameZh": "陀螺儀優化致動器（升級）",
+          "points": 15,
+          "restrictionEn": "Armiger unit only (Upgrade).",
+          "restrictionZh": "限侍從騎士（升級，至多 3 隊）",
+          "textEn": "This unit has Mobile.",
+          "textZh": "獲得 [靈動 MOBILE] 關鍵字！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ik-st-to-1",
+          "detachmentId": "ik-throne-bonded-outriders",
+          "nameEn": "Neural Lash",
+          "nameZh": "神經鞭策",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command"
+          ],
+          "turn": "either",
+          "whenEn": "Command phase.",
+          "whenZh": "指揮階段",
+          "targetEn": "One friendly TITANIC Imperial Knight.",
+          "targetZh": "1 名友軍泰坦騎士",
+          "effectEn": "Select 1 battle-shocked ARMIGER within 12\"; it is no longer battle-shocked.",
+          "effectZh": "立即解除 12\" 內 1 台侍從騎士的戰鬥震懾狀態！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-to-2",
+          "detachmentId": "ik-throne-bonded-outriders",
+          "nameEn": "Helm Conditioning",
+          "nameZh": "王座頭盔調諧",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase, when using Bondsman.",
+          "whenZh": "我方指揮階段（發動誓約時）",
+          "targetEn": "That Imperial Knights unit.",
+          "targetZh": "發動誓約的大騎士",
+          "effectEn": "Select an ARMIGER within 18\" (instead of 12\").",
+          "effectZh": "本次 Bondsman 連結距離擴展至 18\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ik-st-to-3",
+          "detachmentId": "ik-throne-bonded-outriders",
+          "nameEn": "Honoured to Serve",
+          "nameZh": "榮幸效勞",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, after an ARMIGER shoots.",
+          "whenZh": "我方射擊階段（侍從射擊後）",
+          "targetEn": "That ARMIGER unit.",
+          "targetZh": "剛射擊的侍從騎士",
+          "effectEn": "Attacks do not prevent unit from starting an action.",
+          "effectZh": "射擊後本回合仍可執行任務動作！",
+          "isCounterPlay": false
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ik-canis-rex",
+      "nameEn": "Canis Rex",
+      "nameZh": "犬王雷克斯（傳奇自由之刃 · 每回合 0 CP 計謀！）",
+      "role": "Epic Hero",
+      "isLegends": false,
+      "maxCopies": 1,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CANIS REX",
+        "CHARACTER",
+        "EPIC HERO",
+        "IMPERIUM",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 415
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-canis-las-hi",
+          "nameEn": "Las-impulsor (high intensity)",
+          "nameZh": "脈衝雷射砲（高能）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "BLAST",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-canis-las-lo",
+          "nameEn": "Las-impulsor (low intensity)",
+          "nameZh": "脈衝雷射砲（低能掃射）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2D6",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-canis-ml",
+          "nameEn": "Chainbreaker multi-laser",
+          "nameZh": "斷鏈者多管雷射",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-canis-fh-s",
+          "nameEn": "Freedom's Hand (strike)",
+          "nameZh": "自由之手（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "9",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-canis-fh-w",
+          "nameEn": "Freedom's Hand (sweep)",
+          "nameZh": "自由之手（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-canis-fb",
+          "nameEn": "Legendary Freeblade",
+          "nameZh": "傳奇自由之刃（每回合 0 CP 計謀！）",
+          "type": "datasheet",
+          "textEn": "Once per turn, target this model with a Stratagem for 0CP (even if another unit already used it this phase). Chainbreaker (1/battle): clear Battle-shock within 12\".",
+          "textZh": "每回合一次免費 0 CP 對自己施放計謀（可無視重複施放限制）！每場一次可解除 12\" 內帝國單位震懾。"
+        },
+        {
+          "id": "ik-ab-canis-hekhtur",
+          "nameEn": "Using Sir Hekhtur",
+          "nameZh": "赫克托爵士緊急逃生（免費伴隨英雄）",
+          "type": "datasheet",
+          "textEn": "When Canis Rex is destroyed, Sir Hekhtur (M6\" T3 Sv4+ W3 Ld5+ OC1, Lone Operative, Pistol A1 BS2+ S5 AP-1 D2) disembarks; unit isn't destroyed until Sir Hekhtur falls.",
+          "textZh": "雷克斯被毀時赫克托爵士（3血獨行特工，25mm 底盤）自動彈射登場，須連爵士一起擊殺才算全滅！"
+        },
+        {
+          "id": "ik-ab-canis-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "Moves through non-TITANIC models and <=4\" terrain (4\"+ terrain: D6 on 1 Battle-shocked). 5++ vs ranged attacks.",
+          "textZh": "可直接跨越非泰坦模型與 ≤4\" 地形；5+ 離子護盾僅對遠程生效。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-paladin",
+      "nameEn": "Knight Paladin",
+      "nameZh": "聖騎士（戰砲主力 · Bondsman 致命命中＋長槍）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT PALADIN",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 375,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-pal-rfbc",
+          "nameEn": "Rapid-fire battle cannon",
+          "nameZh": "速射戰鬥加農砲",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "RAPID FIRE D6+3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-iron",
+          "nameEn": "Ironstorm missile pod",
+          "nameZh": "鐵風暴飛彈莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-storm",
+          "nameEn": "Stormspear rocket pod",
+          "nameZh": "風暴長矛火箭莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-icarus",
+          "nameEn": "Twin Icarus autocannon",
+          "nameZh": "雙聯伊卡洛斯機砲（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-pal-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-tsg-s",
+          "nameEn": "Thunderstrike gauntlet (strike)",
+          "nameZh": "雷擊拳套（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pal-tsg-w",
+          "nameEn": "Thunderstrike gauntlet (sweep)",
+          "nameZh": "雷擊拳套（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-pal-bond",
+          "nameEn": "Paladin's Duty (Bondsman)",
+          "nameZh": "聖騎士誓約（12\" 侍從獲 [致命命中]＋近戰 [長槍]）",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): weapons gain [LETHAL HITS] and melee weapons gain [LANCE]. Seasoned Noble: ranged attacks vs closest eligible target improve AP by 1.",
+          "textZh": "指揮階段連結 12\" 內侍從：全武器 [致命命中] 且近戰獲 [長槍]！自身射擊最近敵軍 AP 改善 1。"
+        },
+        {
+          "id": "ik-ab-pal-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks; crosses <=4\" terrain freely.",
+          "textZh": "5+ 離子護盾（僅限遠程）；跨越 ≤4\" 地形。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-errant",
+      "nameEn": "Knight Errant",
+      "nameZh": "遊俠騎士（熱熔重砲 · Bondsman 突進重擲＋突擊）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT ERRANT",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 355,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-err-therm",
+          "nameEn": "Thermal cannon",
+          "nameZh": "熱能大砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2D3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "BLAST",
+            "MELTA 6"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-iron",
+          "nameEn": "Ironstorm missile pod",
+          "nameZh": "鐵風暴飛彈莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-storm",
+          "nameEn": "Stormspear rocket pod",
+          "nameZh": "風暴長矛火箭莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-icarus",
+          "nameEn": "Twin Icarus autocannon",
+          "nameZh": "雙聯伊卡洛斯機砲（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-err-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-tsg-s",
+          "nameEn": "Thunderstrike gauntlet (strike)",
+          "nameZh": "雷擊拳套（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-err-tsg-w",
+          "nameEn": "Thunderstrike gauntlet (sweep)",
+          "nameZh": "雷擊拳套（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-err-bond",
+          "nameEn": "Errant's Duty (Bondsman)",
+          "nameZh": "遊俠誓約（12\" 侍從重擲突進＋遠程 [突擊]）",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): re-roll Advance rolls and ranged weapons gain [ASSAULT]. Aggressive Assault: +1 to Hit vs closest eligible target when shooting.",
+          "textZh": "連結 12\" 內侍從獲重擲突進＋遠程 [突擊]！自身射擊最近合法目標命中 +1。"
+        },
+        {
+          "id": "ik-ab-err-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks; crosses <=4\" terrain freely.",
+          "textZh": "5+ 離子護盾（僅限遠程）；跨越 ≤4\" 地形。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-gallant",
+      "nameEn": "Knight Gallant",
+      "nameZh": "勇猛騎士（雙近戰 2+ WS · Bondsman 重擲衝鋒與近戰命中）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT GALLANT",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 355,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-gal-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-gal-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-gal-iron",
+          "nameEn": "Ironstorm missile pod",
+          "nameZh": "鐵風暴飛彈莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-gal-storm",
+          "nameEn": "Stormspear rocket pod",
+          "nameZh": "風暴長矛火箭莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-gal-icarus",
+          "nameEn": "Twin Icarus autocannon",
+          "nameZh": "雙聯伊卡洛斯機砲（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-gal-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-gal-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "18",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-gal-tsg-s",
+          "nameEn": "Thunderstrike gauntlet (strike)",
+          "nameZh": "雷擊拳套（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-gal-tsg-w",
+          "nameEn": "Thunderstrike gauntlet (sweep)",
+          "nameZh": "雷擊拳套（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-gal-bond",
+          "nameEn": "Gallant's Duty (Bondsman)",
+          "nameZh": "勇猛誓約（12\" 侍從重擲衝鋒＋近戰全重擲命中！）",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): re-roll Charge rolls and re-roll melee Hit rolls. Martial Pride: Consolidate +3\" into engagement.",
+          "textZh": "連結 12\" 內侍從全重擲衝鋒與近戰命中！自身重整陣型 +3\"，重擊自帶 [毀滅創傷]、橫掃自帶 [致命命中]。"
+        },
+        {
+          "id": "ik-ab-gal-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks; M12\".",
+          "textZh": "5+ 離子護盾（僅限遠程）；12\" 高速推進。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-warden",
+      "nameEn": "Knight Warden",
+      "nameZh": "守望騎士（18 發復仇者機砲 · Bondsman 連擊 1＋無視掩體）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT WARDEN",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 365,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-war-gat",
+          "nameEn": "Avenger gatling cannon",
+          "nameZh": "復仇者加特林機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "18",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-flm",
+          "nameEn": "Heavy flamer",
+          "nameZh": "重型火焰噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-iron",
+          "nameEn": "Ironstorm missile pod",
+          "nameZh": "鐵風暴飛彈莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-storm",
+          "nameEn": "Stormspear rocket pod",
+          "nameZh": "風暴長矛火箭莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-icarus",
+          "nameEn": "Twin Icarus autocannon",
+          "nameZh": "雙聯伊卡洛斯機砲（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-war-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-tsg-s",
+          "nameEn": "Thunderstrike gauntlet (strike)",
+          "nameZh": "雷擊拳套（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-war-tsg-w",
+          "nameEn": "Thunderstrike gauntlet (sweep)",
+          "nameZh": "雷擊拳套（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-war-bond",
+          "nameEn": "Warden's Duty (Bondsman)",
+          "nameZh": "守望誓約（12\" 侍從獲 [連擊 1]＋遠程 [無視掩體]）",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): weapons gain [SUSTAINED HITS 1] and ranged gain [IGNORES COVER]. Thin Their Ranks: ranged attacks vs non-MONSTER/VEHICLE gain [DEVASTATING WOUNDS].",
+          "textZh": "連結 12\" 內侍從獲 [連擊 1]＋遠程 [無視掩體]！自身遠程打非怪獸/載具獲 [毀滅創傷]。"
+        },
+        {
+          "id": "ik-ab-war-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks.",
+          "textZh": "5+ 離子護盾（僅限遠程）。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-crusader",
+      "nameEn": "Knight Crusader",
+      "nameZh": "十字軍騎士（雙重火砲台 · Bondsman 遠程命中 +1）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT CRUSADER",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 395,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-cru-gat",
+          "nameEn": "Avenger gatling cannon",
+          "nameZh": "復仇者加特林機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "18",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-flm",
+          "nameEn": "Heavy flamer",
+          "nameZh": "重型火焰噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-therm",
+          "nameEn": "Thermal cannon",
+          "nameZh": "熱能大砲（預設）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2D3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "BLAST",
+            "MELTA 6"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-rfbc",
+          "nameEn": "Rapid-fire battle cannon",
+          "nameZh": "速射戰鬥加農砲（+15 分選配）",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "RAPID FIRE D6+3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-iron",
+          "nameEn": "Ironstorm missile pod",
+          "nameZh": "鐵風暴飛彈莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-storm",
+          "nameEn": "Stormspear rocket pod",
+          "nameZh": "風暴長矛火箭莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cru-icarus",
+          "nameEn": "Twin Icarus autocannon",
+          "nameZh": "雙聯伊卡洛斯機砲（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-cru-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-cru-bond",
+          "nameEn": "Crusader's Duty (Bondsman)",
+          "nameZh": "十字軍誓約（12\" 侍從遠程命中 +1！）",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): +1 to ranged Hit rolls. Punishing Salvoes: if Remained Stationary, ranged weapons gain [SUSTAINED HITS 1]. (RFBC swap +15 pts in MFM v1.6).",
+          "textZh": "連結 12\" 內侍從遠程命中 +1！自身站定射擊全遠程獲 [連擊 1]（換裝速射戰鬥砲 +15 分）。"
+        },
+        {
+          "id": "ik-ab-cru-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks.",
+          "textZh": "5+ 離子護盾（僅限遠程）。"
+        }
+      ],
+      "wargearOptions": [
+        {
+          "id": "ik-opt-cru-arm",
+          "nameEn": "Right Arm Main Cannon",
+          "nameZh": "右臂主砲選擇（11E MFM v1.6 計分）",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "thermal",
+          "choices": [
+            {
+              "id": "thermal",
+              "labelEn": "Thermal cannon (0 pts)",
+              "labelZh": "熱能大砲（預設 0 分）",
+              "replacesWeaponIds": [
+                "ik-w-cru-rfbc"
+              ],
+              "addsWeaponIds": [
+                "ik-w-cru-therm"
+              ],
+              "pointsDelta": 0
+            },
+            {
+              "id": "rfbc",
+              "labelEn": "Rapid-fire battle cannon (+15 pts)",
+              "labelZh": "速射戰鬥加農砲（+15 分）",
+              "replacesWeaponIds": [
+                "ik-w-cru-therm"
+              ],
+              "addsWeaponIds": [
+                "ik-w-cru-rfbc"
+              ],
+              "pointsDelta": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ik-knight-preceptor",
+      "nameEn": "Knight Preceptor",
+      "nameZh": "導師騎士（獵物指定 · Bondsman 對獵物全重擲致傷）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT PRECEPTOR",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 365,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-pre-las-hi",
+          "nameEn": "Las-impulsor (high intensity)",
+          "nameZh": "脈衝雷射砲（高能）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-las-lo",
+          "nameEn": "Las-impulsor (low intensity)",
+          "nameZh": "脈衝雷射砲（低能）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-ml",
+          "nameEn": "Questoris multi-laser",
+          "nameZh": "任務級多管雷射",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-iron",
+          "nameEn": "Ironstorm missile pod",
+          "nameZh": "鐵風暴飛彈莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-storm",
+          "nameEn": "Stormspear rocket pod",
+          "nameZh": "風暴長矛火箭莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-icarus",
+          "nameEn": "Twin Icarus autocannon",
+          "nameZh": "雙聯伊卡洛斯機砲（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-pre-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-tsg-s",
+          "nameEn": "Thunderstrike gauntlet (strike)",
+          "nameZh": "雷擊拳套（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-pre-tsg-w",
+          "nameEn": "Thunderstrike gauntlet (sweep)",
+          "nameZh": "雷擊拳套（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-pre-bond",
+          "nameEn": "Mentor (Bondsman) & Exemplar of the Code",
+          "nameZh": "導師誓約（打指定獵物全重擲致傷！）",
+          "type": "datasheet",
+          "textEn": "Select 1 enemy quarry at start of battle (re-select when destroyed). This model and its Bondsman-linked ARMIGER re-roll Wound rolls vs the quarry.",
+          "textZh": "開局指定 1 支敵軍獵物（消滅後改指）：自身與 12\" 連結侍從打獵物全重擲致傷！"
+        },
+        {
+          "id": "ik-ab-pre-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks.",
+          "textZh": "5+ 離子護盾（僅限遠程）。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-defender",
+      "nameEn": "Knight Defender",
+      "nameZh": "守護者騎士（4++ 遠程盾 · Bondsman 減傷 -1D）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT DEFENDER",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 385,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-def-conv",
+          "nameEn": "Conversion beam obliterator",
+          "nameZh": "轉換光束湮滅砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "4",
+          "keywords": [
+            "CONVERSION",
+            "SUSTAINED HITS D3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-def-pl-std",
+          "nameEn": "Plasma executor (standard)",
+          "nameZh": "電漿處決砲（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-def-pl-ov",
+          "nameEn": "Plasma executor (supercharge)",
+          "nameZh": "電漿處決砲（超載）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-def-flm",
+          "nameEn": "Twin incendine combustor",
+          "nameZh": "雙聯熾焰燃燒器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-def-phos",
+          "nameEn": "Phosphor blaster",
+          "nameZh": "磷光爆能槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "RAPID FIRE 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-def-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-def-bond",
+          "nameEn": "Defender's Duty (Bondsman) & Selfless Protector",
+          "nameZh": "守護誓約（侍從承受傷害 -1D ＋ 掩護後方友軍 4++！）",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): -1 Damage on incoming attacks. Selfless Protector: friendly Knights partially obscured behind this model gain Cover and 4++ vs ranged.",
+          "textZh": "連結 12\" 內侍從全傷害 -1D！自身內建 4++ 遠程盾，被本機遮擋視線的友軍騎士同步享掩體＋4++！"
+        },
+        {
+          "id": "ik-ab-def-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "4++ vs ranged attacks.",
+          "textZh": "4+ 遠程離子護盾。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-destrier",
+      "nameEn": "Knight Destrier",
+      "nameZh": "駿馬騎士（11E 全新貝拉圖斯級中量騎士 · 265 分！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 10,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 18,
+        "ld": "6+",
+        "oc": 8,
+        "baseSize": "150mm",
+        "damagedThreshold": 6,
+        "damagedText": "剩 1–6 血：OC -4、命中 -1"
+      },
+      "keywords": [
+        "BELLATUS",
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT DESTRIER",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 265,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-des-gat",
+          "nameEn": "Chastiser gatling cannon",
+          "nameZh": "懲戒者加特林機砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-des-frag",
+          "nameEn": "Frag bombard",
+          "nameZh": "破片轟擊砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "BLAST",
+            "RAPID FIRE D6+3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-des-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-des-rcs-s",
+          "nameEn": "Bellatus reaper chainsword (Strike)",
+          "nameZh": "貝拉圖斯鏈鋸劍（重劈選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-des-rcs-w",
+          "nameEn": "Bellatus reaper chainsword (Sweep)",
+          "nameZh": "貝拉圖斯鏈鋸劍（橫掃選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-des-sp-s",
+          "nameEn": "Thundershock spear (Strike)",
+          "nameZh": "雷震長矛（重刺選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "LANCE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-des-sp-w",
+          "nameEn": "Thundershock spear (Sweep)",
+          "nameZh": "雷震長矛（橫掃選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "LANCE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-des-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-des-jets",
+          "nameEn": "Ram Jets & Saturation Fire & Thundercharge",
+          "nameZh": "衝壓噴射 (+D3\" 移動) · 據點無視掩體 · 雙近戰 +2A",
+          "type": "datasheet",
+          "textEn": "Ram Jets: +D3\" Move on Normal/Advance. Saturation Fire: ranged attacks vs enemies on objectives gain [IGNORES COVER]. Thundercharge: +2A melee if equipped with both spear & chainsword.",
+          "textZh": "11 版全新中量泰坦騎士！移動/突進 +D3\"、射據點敵軍無視掩體，雙近戰配裝額外 +2 攻擊！"
+        },
+        {
+          "id": "ik-ab-des-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks.",
+          "textZh": "5+ 離子護盾（僅限遠程）。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-castellan",
+      "nameEn": "Knight Castellan",
+      "nameZh": "城主騎士（統御級超重砲台 · 火山長矛 D6+8 傷！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "8\"",
+        "t": 12,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "DOMINUS",
+        "IMPERIUM",
+        "KNIGHT CASTELLAN",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 425,
+          "repetitionTax": [
+            0,
+            25,
+            25
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-cas-volc",
+          "nameEn": "Volcano lance",
+          "nameZh": "火山長矛",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 18,
+          "ap": -5,
+          "damage": "D6+8",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cas-pl-std",
+          "nameEn": "Plasma decimator (standard)",
+          "nameZh": "電漿殲滅砲（標準）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cas-pl-ov",
+          "nameEn": "Plasma decimator (supercharge)",
+          "nameZh": "電漿殲滅砲（超載）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cas-sbm",
+          "nameEn": "Shieldbreaker missile launcher",
+          "nameZh": "破盾飛彈發射器（×2）",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -6,
+          "damage": "D6+1",
+          "keywords": [
+            "ANTI-TITANIC 4+",
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-cas-melta",
+          "nameEn": "Twin meltagun",
+          "nameZh": "雙聯熱熔槍（×2）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-cas-sbc",
+          "nameEn": "Twin siegebreaker cannon",
+          "nameZh": "雙聯破城加農砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-cas-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-cas-th",
+          "nameEn": "Titan Hunter & Ion Aegis",
+          "nameZh": "泰坦獵手（打怪獸／載具重擲傷害！）· 6\" 侍從掩體光環",
+          "type": "datasheet",
+          "textEn": "Titan Hunter: re-roll Damage rolls vs MONSTER or VEHICLE. Ion Aegis (6\" Aura): friendly ARMIGERS gain Benefit of Cover vs ranged.",
+          "textZh": "射擊 [怪獸]/[載具] 可重擲傷害骰（火山砲 D6+8 超穩）！6\" 內友軍侍從獲掩體保護。"
+        },
+        {
+          "id": "ik-ab-cas-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6+2",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6+2",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks; T12 W28.",
+          "textZh": "T12 / 28 血重甲堡壘，5+ 遠程離子護盾。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-knight-valiant",
+      "nameEn": "Knight Valiant",
+      "nameZh": "勇武騎士（雷霆魚叉 S24 D10 毀滅創傷 ＋ 3D6 噴火！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "8\"",
+        "t": 12,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "DOMINUS",
+        "IMPERIUM",
+        "KNIGHT VALIANT",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 390,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-val-harp",
+          "nameEn": "Thundercoil harpoon",
+          "nameZh": "雷霆線圈魚叉",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 24,
+          "ap": -6,
+          "damage": "10",
+          "keywords": [
+            "BLAST",
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-val-conf",
+          "nameEn": "Conflagration cannon",
+          "nameZh": "焚天烈焰砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3D6",
+          "skill": "N/A",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-val-sbm",
+          "nameEn": "Shieldbreaker missile launcher",
+          "nameZh": "破盾飛彈發射器（×2）",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -6,
+          "damage": "D6+1",
+          "keywords": [
+            "ANTI-TITANIC 4+",
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-val-melta",
+          "nameEn": "Twin meltagun",
+          "nameZh": "雙聯熱熔槍（×2）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-val-sbc",
+          "nameEn": "Twin siegebreaker cannon",
+          "nameZh": "雙聯破城加農砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-val-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-val-ts",
+          "nameEn": "Thundershock & Ion Aegis",
+          "nameZh": "雷震連鎖電弧（4+ 範圍 D3 致命傷）· 6\" 侍從掩體光環",
+          "type": "datasheet",
+          "textEn": "Thundershock: when targeting with Thundercoil harpoon, roll D6 for target & each enemy within 6\"; on 4+ suffers D3 mortal wounds. Ion Aegis: 6\" Armiger Cover aura.",
+          "textZh": "雷霆魚叉開火時對目標及周圍 6\" 敵軍擲骰 4+ 連鎖炸 D3 致命傷！6\" 內侍從獲掩體。"
+        },
+        {
+          "id": "ik-ab-val-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6+2",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6+2",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks; T12 W28.",
+          "textZh": "T12 / 28 血近距清場堡壘。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-cerastus-knight-lancer",
+      "nameEn": "Cerastus Knight Lancer",
+      "nameZh": "角龍槍騎兵（M14\" 全向 4++ · 免費裝甲衝撞！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "14\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT LANCER",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 415,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-lan-r",
+          "nameEn": "Cerastus shock lance",
+          "nameZh": "角龍震盪騎槍（射擊）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-lan-s",
+          "nameEn": "Cerastus shock lance (strike)",
+          "nameZh": "角龍震盪騎槍（重刺 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [
+            "LANCE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-lan-w",
+          "nameEn": "Cerastus shock lance (sweep)",
+          "nameZh": "角龍震盪騎槍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-lan-bond",
+          "nameEn": "Lancer's Duty (Bondsman) & Shock Charge",
+          "nameZh": "槍騎誓約（侍從突進可衝鋒）· 0 CP 裝甲衝撞！",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): eligible to Charge after Advancing. Shock Charge: use Tank Shock for 0CP (even if used elsewhere). Has 4++ in both shooting & melee!",
+          "textZh": "連結 12\" 內侍從獲「突進可衝鋒」；每回合免費 0 CP 裝甲衝撞，遠近通用 4++ 無敵盾！"
+        },
+        {
+          "id": "ik-ab-lan-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6+2",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6+2",
+          "type": "core",
+          "textEn": "4++ universal invulnerable save; M14\" W28.",
+          "textZh": "14\" 超高速衝陣，遠近通用 4++！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-cerastus-knight-castigator",
+      "nameEn": "Cerastus Knight Castigator",
+      "nameZh": "角龍懲戒者騎士（18 發雙聯爆彈砲 · Bondsman 連擊 1＋AP+1）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT CASTIGATOR",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 380,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-cst-bc",
+          "nameEn": "Castigator bolt cannon",
+          "nameZh": "懲戒者爆彈加農砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "18",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-cst-s",
+          "nameEn": "Tempest warblade (strike)",
+          "nameZh": "風暴戰刃（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-cst-w",
+          "nameEn": "Tempest warblade (sweep)",
+          "nameZh": "風暴戰刃（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-cst-bond",
+          "nameEn": "Castigator's Duty (Bondsman) & Storm of Bolts",
+          "nameZh": "懲戒誓約（侍從遠程連擊 1＋AP 改善 1）· 壓制敵軍 -1 命中",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): ranged gains [SUSTAINED HITS 1] and improves AP by 1. Storm of Bolts: suppresses 1 non-MONSTER/VEHICLE unit hit (-1 to Hit).",
+          "textZh": "連結 12\" 內侍從遠程獲 [連擊 1] 且 AP 改善 1！命中步兵使其壓制命中 -1。"
+        },
+        {
+          "id": "ik-ab-cst-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6+2",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6+2",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks.",
+          "textZh": "5+ 遠程離子護盾。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-cerastus-knight-acheron",
+      "nameEn": "Cerastus Knight Acheron",
+      "nameZh": "角龍阿刻戎騎士（2D6 S8 烈焰砲 · 剝掩體＋接戰震懾）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT ACHERON",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 380,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-ach-flm",
+          "nameEn": "Acheron flame cannon",
+          "nameZh": "阿刻戎烈焰砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-ach-hb",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "雙聯重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-ach-s",
+          "nameEn": "Reaper chainfist (strike)",
+          "nameZh": "收割者鏈鋸拳（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-ach-w",
+          "nameEn": "Reaper chainfist (sweep)",
+          "nameZh": "收割者鏈鋸拳（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-ach-bond",
+          "nameEn": "Acheron's Duty (Bondsman) & Searing Flames",
+          "nameZh": "阿刻戎誓約（接戰逼震懾 -1）· 炙焰剝掩體",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): enemies engaged with it take Battle-shock at -1 at start of Fight. Searing Flames: enemy hit by flame cannon loses Benefit of Cover for the phase.",
+          "textZh": "連結侍從近戰開打逼敵 -1 震懾；烈焰砲命中剝除該敵軍本階段掩體！"
+        },
+        {
+          "id": "ik-ab-ach-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6+2",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6+2",
+          "type": "core",
+          "textEn": "5++ vs ranged attacks.",
+          "textZh": "5+ 遠程離子護盾。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-cerastus-knight-atrapos",
+      "nameEn": "Cerastus Knight Atrapos",
+      "nameZh": "角龍阿特羅波斯（反泰坦專家 · 通用 5++ · 打大物 +1 命中致傷）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT ATRAPOS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 420,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-atr-las-lo",
+          "nameEn": "Atrapos lascutter (low intensity)",
+          "nameZh": "阿特羅波斯雷射切割砲（低能）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-atr-las-hi",
+          "nameEn": "Atrapos lascutter (high intensity)",
+          "nameZh": "阿特羅波斯雷射切割砲（高能）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-atr-grav-c",
+          "nameEn": "Graviton singularity cannon (contained)",
+          "nameZh": "引力奇點砲（約束模式）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-atr-grav-s",
+          "nameEn": "Graviton singularity cannon (singularity)",
+          "nameZh": "引力奇點砲（奇點超載）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "BLAST",
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-atr-m-lo",
+          "nameEn": "Atrapos lascutter (low intensity)",
+          "nameZh": "雷射切割近戰（掃蕩）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-atr-m-hi",
+          "nameEn": "Atrapos lascutter (high intensity)",
+          "nameZh": "雷射切割近戰（高能重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-atr-bond",
+          "nameEn": "Atrapos' Duty (Bondsman) & Macro-extinction Protocols",
+          "nameZh": "宏觀滅絕協議（打怪獸／載具 +1 命中、打泰坦再 +1 致傷！）",
+          "type": "datasheet",
+          "textEn": "Macro-extinction: +1 to Hit vs MONSTER/VEHICLE (+1 to Wound too vs TITANIC/TOWERING). Bondsman (12\" ARMIGER): full Hit & Wound re-rolls vs TITANIC/TOWERING. Universal 5++.",
+          "textZh": "遠近通用 5++！打怪獸/載具命中 +1、打泰坦/高聳致傷再 +1；連結侍從打泰坦全重擲命中致傷。"
+        },
+        {
+          "id": "ik-ab-atr-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6+2",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6+2",
+          "type": "core",
+          "textEn": "Universal 5++ invulnerable save.",
+          "textZh": "遠近戰皆享 5+ 無敵豁免。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-questoris-knight-magaera",
+      "nameEn": "Questoris Knight Magaera",
+      "nameZh": "機械教派墨蓋拉騎士（閃電砲連擊 2 · 通用 5++ 自回 D3 血）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT MAGAERA",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 385,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-mag-lc",
+          "nameEn": "Lightning cannon",
+          "nameZh": "閃電加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-mag-pp",
+          "nameEn": "Phased plasma-fusil",
+          "nameZh": "相位電漿步槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-mag-rad",
+          "nameEn": "Twin rad cleanser",
+          "nameZh": "雙聯輻射淨化器（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-mag-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-mag-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-mag-claw-s",
+          "nameEn": "Hekaton siege claw (strike)",
+          "nameZh": "赫卡通攻城巨爪（重擊選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-mag-claw-w",
+          "nameEn": "Hekaton siege claw (sweep)",
+          "nameZh": "赫卡通攻城巨爪（橫掃選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-mag-bond",
+          "nameEn": "Magaera's Duty (Bondsman) & Repair Auto-simulacra",
+          "nameZh": "墨蓋拉誓約（近距 +1S/+1AP）· 每回合自回 D3 血",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): ranged attacks vs closest target +1S and improve AP by 1. Repair Auto-simulacra: heal D3W at end of Command phase. Universal 5++.",
+          "textZh": "遠近通用 5++，我方指揮結束自回 D3 血！連結侍從打最近敵軍遠程 +1S 且 AP 改善 1。"
+        },
+        {
+          "id": "ik-ab-mag-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "Universal 5++.",
+          "textZh": "遠近戰通用 5+ 無敵豁免。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-questoris-knight-styrix",
+      "nameEn": "Questoris Knight Styrix",
+      "nameZh": "機械教派斯提里克斯騎士（沃卡巨砲 12 發毀滅創傷 · 通用 5++）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHARACTER",
+        "IMPERIUM",
+        "KNIGHT STYRIX",
+        "QUESTORIS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 375,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-sty-volk",
+          "nameEn": "Volkite chierovile",
+          "nameZh": "沃卡巨型熱射砲",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 12,
+          "ap": 0,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-sty-grav",
+          "nameEn": "Graviton crusher",
+          "nameZh": "引力粉碎砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-VEHICLE 2+",
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-sty-rad",
+          "nameEn": "Twin rad cleanser",
+          "nameZh": "雙聯輻射淨化器（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-sty-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-sty-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-sty-claw-s",
+          "nameEn": "Hekaton siege claw (strike)",
+          "nameZh": "赫卡通攻城巨爪（重擊選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-sty-claw-w",
+          "nameEn": "Hekaton siege claw (sweep)",
+          "nameZh": "赫卡通攻城巨爪（橫掃選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-sty-bond",
+          "nameEn": "Styrix's Duty (Bondsman) & Grav-pinned",
+          "nameZh": "斯提里克斯誓約（逼敵 -1 震懾）· 引力壓制 -2\" 移動衝鋒",
+          "type": "datasheet",
+          "textEn": "Bondsman (12\" ARMIGER): forces 1 hit enemy unit to take Battle-shock at -1. Grav-pinned: enemy INFANTRY hit by graviton crusher suffers -2\" Move and -2 Charge. Universal 5++.",
+          "textZh": "遠近通用 5++！引力砲命中敵步兵使其移動 -2\"、衝鋒 -2；連結侍從攻擊逼敵 -1 震懾。"
+        },
+        {
+          "id": "ik-ab-sty-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "Universal 5++.",
+          "textZh": "遠近戰通用 5+ 無敵豁免。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-acastus-knight-asterius",
+      "nameEn": "Acastus Knight Asterius",
+      "nameZh": "阿卡斯圖斯・阿斯特里烏斯重騎士（T13 30 血超重砲艦）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "8\"",
+        "t": 13,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 30,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "Hull",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ACASTUS",
+        "FRAME",
+        "IMPERIUM",
+        "KNIGHT ASTERIUS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 785,
+          "repetitionTax": [
+            0,
+            75,
+            75
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-ast-conv",
+          "nameEn": "Twin conversion beam cannon",
+          "nameZh": "雙聯轉換光束砲（×2）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -2,
+          "damage": "6",
+          "keywords": [
+            "CONVERSION",
+            "SUSTAINED HITS D3",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-ast-volk",
+          "nameEn": "Asterius volkite culverin",
+          "nameZh": "沃卡熱射砲（×2）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-ast-mort",
+          "nameEn": "Karacnos mortar battery",
+          "nameZh": "卡拉克諾斯迫擊砲群",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "BLAST",
+            "IGNORES COVER",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-ast-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-ast-sf",
+          "nameEn": "Sunderer of Fortresses",
+          "nameZh": "堡壘碎裂者（打載具 +1S/+1D、打工事 +2S/+2D！）",
+          "type": "datasheet",
+          "textEn": "Against VEHICLE: +1S and +1D (+2S and +2D vs FORTIFICATION). Deadly Demise 2D6; Super-heavy Walker.",
+          "textZh": "攻擊 [載具] 力量與傷害各 +1（打防禦工事各 +2）；T13 / 2+ 甲 / 30 血！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-acastus-knight-porphyrion",
+      "nameEn": "Acastus Knight Porphyrion",
+      "nameZh": "阿卡斯圖斯・波菲里翁重騎士（雙聯熔岩雷射砲 D6+6 傷！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "8\"",
+        "t": 13,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 30,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "Hull",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ACASTUS",
+        "FRAME",
+        "IMPERIUM",
+        "KNIGHT PORPHYRION",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 725,
+          "repetitionTax": [
+            0,
+            75,
+            75
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-por-magna",
+          "nameEn": "Twin magna lascannon",
+          "nameZh": "雙聯巨型雷射砲（×2）",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 18,
+          "ap": -4,
+          "damage": "D6+6",
+          "keywords": [
+            "BLAST",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-por-ac",
+          "nameEn": "Acastus autocannon",
+          "nameZh": "阿卡斯圖斯機砲（×2）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-por-iron",
+          "nameEn": "Acastus ironstorm missile pod",
+          "nameZh": "阿卡斯圖斯鐵風暴飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "HEAVY",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-por-hel",
+          "nameEn": "Helios defence missiles",
+          "nameZh": "赫利俄斯防空飛彈（選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "HEAVY"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-por-las",
+          "nameEn": "Lascannon",
+          "nameZh": "雷射加農砲（選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-por-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-por-bof",
+          "nameEn": "Bastion of Firepower",
+          "nameZh": "火力堡壘（站定全遠程獲 [致命命中]！）",
+          "type": "datasheet",
+          "textEn": "If this model Remains Stationary, ranged weapons gain [LETHAL HITS]. Deadly Demise 2D6; Super-heavy Walker.",
+          "textZh": "站定射擊全遠程武器獲得 [致命命中]！T13 / 2+ 甲 / 30 血重砲帝王。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-armiger-helverin",
+      "nameEn": "Armiger Helverin",
+      "nameZh": "侍從騎士・長戟（48\" 雙機砲火力壓制 · 140 分）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "ARMIGER",
+        "HELVERIN",
+        "IMPERIUM",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 140
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-hel-ac",
+          "nameEn": "Armiger autocannon",
+          "nameZh": "侍從機砲（×2）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "ik-w-hel-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-hel-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-hel-feet",
+          "nameEn": "Armoured feet",
+          "nameZh": "裝甲機械足",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-hel-sup",
+          "nameEn": "Suppression Protocols",
+          "nameZh": "火力壓制協議（命中敵步兵使其命中 -1！）",
+          "type": "datasheet",
+          "textEn": "After shooting, 1 non-MONSTER/VEHICLE enemy hit by Armiger autocannon is suppressed (-1 to Hit until your next turn). Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "機砲命中敵方步兵/騎乘/野獸後令其壓制（至我方下回合命中 -1）！OC 6 高速搶點遠程支援。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-armiger-warglaive",
+      "nameEn": "Armiger Warglaive",
+      "nameZh": "侍從騎士・戰刃（熱熔長矛＋衝鋒加攻鏈鋸刃 · 140 分）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "ARMIGER",
+        "IMPERIUM",
+        "VEHICLE",
+        "WALKER",
+        "WARGLAIVE"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 140
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-wg-spear",
+          "nameEn": "Thermal spear",
+          "nameZh": "熱熔長矛",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 4"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-wg-stub",
+          "nameEn": "Questoris heavy stubber",
+          "nameZh": "任務級重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-wg-melta",
+          "nameEn": "Meltagun",
+          "nameZh": "熱熔槍（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-wg-rc-s",
+          "nameEn": "Reaper chain-cleaver (strike)",
+          "nameZh": "收割者鏈鋸大砍刀（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-wg-rc-w",
+          "nameEn": "Reaper chain-cleaver (sweep)",
+          "nameZh": "收割者鏈鋸大砍刀（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-wg-glory",
+          "nameEn": "Impetuous Glory",
+          "nameZh": "無畏榮耀（衝鋒重劈 +1A、橫掃 +2A！）",
+          "type": "datasheet",
+          "textEn": "On Charge: +1A to reaper chain-cleaver strike (5A) and +2A to sweep (10A). Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "衝鋒回合鏈鋸大砍刀重劈升為 5 擊、橫掃升為 10 擊！帝國騎士最泛用主力先鋒。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ik-armiger-moirax",
+      "nameEn": "Armiger Moirax",
+      "nameZh": "侍從騎士・摩伊拉克斯（-1 CP 英雄干預 · 機械教派古武）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "ARMIGER",
+        "IMPERIUM",
+        "MOIRAX",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "IMPERIAL KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ik-w-moi-volk",
+          "nameEn": "Volkite veuglaire",
+          "nameZh": "沃卡熱射槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-moi-grav",
+          "nameEn": "Graviton pulsar",
+          "nameZh": "引力脈衝砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-VEHICLE 2+",
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-moi-ll",
+          "nameEn": "Lightning lock",
+          "nameZh": "閃電鎖鏈槍（選配）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-moi-conv",
+          "nameEn": "Conversion beam cannon",
+          "nameZh": "轉換光束砲（選配）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "CONVERSION",
+            "SUSTAINED HITS D3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-moi-rad",
+          "nameEn": "Rad cleanser",
+          "nameZh": "輻射淨化器（隨巨爪選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ik-w-moi-feet",
+          "nameEn": "Armoured feet",
+          "nameZh": "裝甲機械足",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ik-w-moi-claw",
+          "nameEn": "Siege claw",
+          "nameZh": "攻城巨爪（選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ik-ab-moi-pp",
+          "nameEn": "Protection Protocols",
+          "nameZh": "防護協議（英雄干預 -1 CP 且無視階段重複限制！）",
+          "type": "datasheet",
+          "textEn": "Target with Heroic Intervention for -1CP regardless of other uses this phase. Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "發動「英雄干預」減免 1 CP（免費 0 CP）且不佔用階段次數！"
+        }
+      ],
+      "wargearOptions": []
+    }
+  ]
+}

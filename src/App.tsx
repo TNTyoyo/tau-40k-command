@@ -31,6 +31,7 @@ import { registerAdeptaSororitasUiPlugin } from './factions/adepta-sororitas/ind
 import { registerAdmechUiPlugin } from './factions/adeptus-mechanicus/index.ts';
 import { registerAeldariUiPlugin } from './factions/aeldari/index.ts';
 import { registerAstraMilitarumUiPlugin } from './factions/astra-militarum/index.ts';
+import { registerCkUiPlugin } from './factions/chaos-knights/index.ts';
 import { registerCsmUiPlugin } from './factions/chaos-space-marines/index.ts';
 import { registerCustodesUiPlugin } from './factions/custodes/index.ts';
 import { registerDeathGuardUiPlugin } from './factions/death-guard/index.ts';
@@ -38,6 +39,7 @@ import { registerDrukhariUiPlugin } from './factions/drukhari/index.ts';
 import { registerEcUiPlugin } from './factions/emperors-children/index.ts';
 import { registerGscUiPlugin } from './factions/genestealer-cults/index.ts';
 import { registerGreyKnightsUiPlugin } from './factions/grey-knights/index.ts';
+import { registerIkUiPlugin } from './factions/imperial-knights/index.ts';
 import { registerVotannUiPlugin } from './factions/leagues-of-votann/index.ts';
 import { registerNecronsUiPlugin } from './factions/necrons/index.ts';
 import { registerOrksUiPlugin } from './factions/orks/index.ts';
@@ -67,6 +69,8 @@ registerGscUiPlugin();
 registerVotannUiPlugin();
 registerAdmechUiPlugin();
 registerEcUiPlugin();
+registerIkUiPlugin();
+registerCkUiPlugin();
 
 const PRIMARY_NAV: {
   id: AppNavTab;

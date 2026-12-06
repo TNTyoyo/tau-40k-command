@@ -1,0 +1,4240 @@
+{
+  "factionId": "chaos-knights",
+  "ruleset_version": "11e",
+  "nameEn": "Chaos Knights",
+  "nameZh": "混沌騎士",
+  "armyRuleName": "Harbingers of Dread & Super-heavy Walker",
+  "armyRuleNameZh": "恐懼使者（致命恐懼 ＋ R1/R3/R5 恐懼覺醒 ＋ 超重型步行機甲）",
+  "armyRuleText": "Deathly Terror (9\" Aura: enemy Ld worsened by 1) is active from battle start. At start of Battle Rounds 1, 3, and 5, select 1 Dread ability OR roll 2D6 for 2 random Dread abilities (Despair, Doom, Darkness, Dismay, Delirium, Dominion). Active Dread abilities stack until end of battle.",
+  "armyRuleTextZh": "開局即常駐「致命恐懼 (9\" 光環：敵軍 Ld -1)」；於第 1、3、5 戰輪開始時，可選擇「自選 1 項」或「擲 2D6 隨機拿 2 項」恐懼能力（絕望／厄運／黑暗／沮喪／譫妄／支配，不重複疊加並持續生效至終局）！大騎士並具「超重型步行機甲」。",
+  "detachments": [
+    {
+      "id": "ck-infernal-lance",
+      "nameEn": "Infernal Lance",
+      "nameZh": "煉獄矛陣（惡意湧動）",
+      "dpCost": 3,
+      "unlockedDispositions": [
+        "purge-the-foe",
+        "priority-assets"
+      ],
+      "ruleName": "Malefic Surge",
+      "ruleNameZh": "惡意湧動（過 Ld 檢定賦能：+3\" M ／ 致命或連擊 1 ／ 5++ 或 6+ FNP！）",
+      "ruleText": "In your Command phase, CHAOS KNIGHTS units can make a Malefic Surge (Ld test; fail = D3 MW) to become Empowered and spend it for +3\" Move, [LETHAL HITS]/[SUSTAINED HITS 1], or 5++ / FNP 6+.",
+      "ruleTextZh": "我方指揮階段可發動「惡意湧動」（測 Ld，失敗扣 D3 致命傷）獲得賦能標記，單回合三選一爆發：①移動 +3\"、②射擊或近戰 [致命命中]/[連擊 1]、③防禦 5++ 或 6+ FNP！",
+      "enhancements": [
+        {
+          "id": "ck-enh-il-best",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Bestial Aspect",
+          "nameZh": "野獸相貌",
+          "points": 30,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Ranged weapons have [ASSAULT]. While using Unholy Hunger, ignore modifiers to Move and Advance rolls.",
+          "textZh": "遠程獲得 [突擊 ASSAULT]；啟動邪穢飢渴時無視移動／突進減益！"
+        },
+        {
+          "id": "ck-enh-il-eng",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Blasphemous Engine",
+          "nameZh": "褻瀆引擎",
+          "points": 35,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Add 2 to Wounds. Re-roll Leadership tests for Malefic Surge.",
+          "textZh": "生命值 W +2，且惡意湧動 Ld 檢定可重擲！"
+        },
+        {
+          "id": "ck-enh-il-flesh",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Fleshmetal Fusion",
+          "nameZh": "血肉金屬融合",
+          "points": 35,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Add 1 to Toughness. While using Unnatural Fortitude, +1 armour save vs Damage 1 attacks.",
+          "textZh": "韌性 T +1；啟動非自然堅韌時對 D1 攻擊護甲豁免 +1！"
+        },
+        {
+          "id": "ck-enh-il-diab",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Knight Diabolus",
+          "nameZh": "魔鬼騎士",
+          "points": 25,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Improve melee WS by 1. While using Diabolic Power, melee weapons gain [LANCE].",
+          "textZh": "近戰 WS 改善 1；啟動惡魔之力時近戰再獲 [長槍 LANCE]！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-il-1",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Profane Symbiosis",
+          "nameZh": "褻瀆共生",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "End of any phase.",
+          "whenZh": "任一階段結束時",
+          "targetEn": "One non-Empowered CHAOS KNIGHTS unit.",
+          "targetZh": "1 支未賦能的混沌騎士單位",
+          "effectEn": "Unit makes a Malefic Surge (once per round per unit).",
+          "effectZh": "立即補發動一次「惡意湧動」取得賦能標記！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-il-2",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Hellforged Construction",
+          "nameZh": "地獄鍛造裝甲",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, after enemy selects targets.",
+          "whenZh": "近戰階段（被鎖定時）",
+          "targetEn": "One targeted CHAOS KNIGHTS unit.",
+          "targetZh": "被鎖定的 1 支混沌騎士單位",
+          "effectEn": "Worsen incoming AP by 1 against that attacker.",
+          "effectZh": "本回合該敵軍近戰穿甲 AP 惡化 1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-il-3",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Corrupting Taint",
+          "nameZh": "腐化污染",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase, after CHARACTER Malefic Surge.",
+          "whenZh": "我方指揮階段（角色惡意湧動後）",
+          "targetEn": "That CHAOS KNIGHTS CHARACTER unit.",
+          "targetZh": "剛惡意湧動的混沌騎士角色",
+          "effectEn": "One controlled objective within range becomes sticky.",
+          "effectZh": "將腳下我方據點腐化為黏著控制！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-il-4",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Unleash Balefire",
+          "nameZh": "釋放邪火",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段",
+          "targetEn": "One CHAOS KNIGHTS unit.",
+          "targetZh": "1 支混沌騎士單位",
+          "effectEn": "After shooting, 1 hit enemy takes Battle-shock; if failed, -2\" Move and -2 Charge until end of opponent's next turn.",
+          "effectZh": "射擊後令命中敵軍測震懾，失敗則燃燒（移動 -2\"、衝鋒 -2）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-il-5",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Warp Vision",
+          "nameZh": "亞空間視界",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase.",
+          "whenZh": "我方射擊階段",
+          "targetEn": "One CHAOS KNIGHTS unit.",
+          "targetZh": "1 支混沌騎士單位",
+          "effectEn": "Ranged weapons gain [IGNORES COVER].",
+          "effectZh": "本階段所有遠程武器獲 [無視掩體]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-il-6",
+          "detachmentId": "ck-infernal-lance",
+          "nameEn": "Diabolic Bulwark",
+          "nameZh": "魔鬼壁壘",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after targets selected.",
+          "whenZh": "對手射擊階段（被鎖定時）",
+          "targetEn": "One targeted CHAOS KNIGHTS unit.",
+          "targetZh": "被鎖定的 1 支混沌騎士單位",
+          "effectEn": "Models gain 4+ invulnerable save until end of phase.",
+          "effectZh": "本階段獲得 4+ 無敵豁免（4++）！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ck-traitoris-lance",
+      "nameEn": "Traitoris Lance",
+      "nameZh": "叛徒矛陣（恐懼典範）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "purge-the-foe"
+      ],
+      "ruleName": "Paragons of Terror",
+      "ruleNameZh": "恐懼典範（R1 額外自選 +1 項恐懼能力！）",
+      "ruleText": "At the start of the first battle round, after selecting one or more Dread abilities to be active for your army, you can select one additional Dread ability to be active for your army (cannot be random).",
+      "ruleTextZh": "第一戰輪開始選完恐懼能力後，額外自選 +1 項不重複的「恐懼使者」能力立即生效至終局！",
+      "enhancements": [
+        {
+          "id": "ck-enh-tl-herald",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Malevolent Heraldry",
+          "nameZh": "惡毒紋章",
+          "points": 30,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "While bearer is on battlefield, re-roll one or both dice when rolling randomly for Dread abilities.",
+          "textZh": "在場時隨機擲 2D6 決定恐懼能力可重擲其中 1 顆或全部 2 顆！"
+        },
+        {
+          "id": "ck-enh-tl-nm",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Nightmare's Master",
+          "nameZh": "夢魘主宰",
+          "points": 20,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Start of Fight phase, each enemy within Engagement Range takes a Battle-shock test.",
+          "textZh": "近戰階段開始時，接戰敵軍全數強制戰鬥震懾測試！"
+        },
+        {
+          "id": "ck-enh-tl-shadow",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Tyrant's Shadow",
+          "nameZh": "暴君陰影",
+          "points": 25,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "End of Command phase, sticky 1 controlled objective within range; until lost it radiates Deathly Terror (Aura).",
+          "textZh": "指揮結束將腳下據點黏著控制，且該據點同步散發 9\" 致命恐懼 (-1 Ld) 光環！"
+        },
+        {
+          "id": "ck-enh-tl-veil",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Veil of Medrengard",
+          "nameZh": "梅德倫加德紗幕",
+          "points": 35,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Bearer has 4+ invulnerable save vs ranged and 5+ invulnerable save vs melee.",
+          "textZh": "裝備者常駐獲得遠程 4++、近戰 5++ 無敵豁免！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-tl-1",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Pterrorshades",
+          "nameZh": "恐翼暗影",
+          "cp": 1,
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, just after an enemy fails Battle-shock.",
+          "whenZh": "任一階段（敵軍震懾失敗時）",
+          "targetEn": "One CHAOS KNIGHTS unit within 12\" of that enemy.",
+          "targetZh": "距震懾失敗敵軍 12\" 內的混沌騎士",
+          "effectEn": "Roll 6D6: each 4+ deals 1 mortal wound and heals 1W (once per round).",
+          "effectZh": "擲 6D6：每顆 4+ 炸敵 1 點致命傷並同步回復自身 1 血（每戰輪限一次）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-tl-2",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Conquerors Without Mercy",
+          "nameZh": "無情征服者",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase.",
+          "whenZh": "近戰階段",
+          "targetEn": "One CHAOS KNIGHTS model that Charged this turn.",
+          "targetZh": "本回合衝鋒過的 1 名混沌騎士",
+          "effectEn": "Improve melee AP by 1; if it destroys an enemy unit, enemies within 6\" take Battle-shock.",
+          "effectZh": "衝鋒近戰穿甲 AP 改善 1；殲敵後 6\" 內敵軍強制震懾測試！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-tl-3",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Disdain for the Weak",
+          "nameZh": "藐視弱者",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, after enemy selects targets.",
+          "whenZh": "近戰階段（被鎖定時）",
+          "targetEn": "One targeted CHAOS KNIGHTS unit.",
+          "targetZh": "被鎖定的混沌騎士",
+          "effectEn": "Feel No Pain 6+ (5+ against Battle-shocked models).",
+          "effectZh": "本階段獲 [無懼傷痛 6+]（對震懾敵軍升為 5+）！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-tl-4",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "A Long Leash",
+          "nameZh": "長鏈御犬",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段",
+          "targetEn": "One ABHORRENT + up to two WAR DOG units.",
+          "targetZh": "1 名憎惡級大騎士＋至多 2 台戰犬",
+          "effectEn": "Those WAR DOG units count as within range of the ABHORRENT's Auras until next Command phase.",
+          "effectZh": "全場無視距離！2 台戰犬直接享受大騎士光環增益至下回合！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-tl-5",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Imperious Advance",
+          "nameZh": "傲慢推進",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "movement",
+            "charge"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement or Charge phase.",
+          "whenZh": "我方移動階段或衝鋒階段",
+          "targetEn": "Up to two WAR DOGS or one TITANIC CHAOS KNIGHT.",
+          "targetZh": "至多 2 台戰犬或 1 名泰坦騎士",
+          "effectEn": "Move/Charge through models and terrain features; auto-pass Desperate Escape.",
+          "effectZh": "可無視模型與高牆地形直接穿行／穿牆衝鋒，絕望逃生自動通過！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-tl-6",
+          "detachmentId": "ck-traitoris-lance",
+          "nameEn": "Storm of Darkness",
+          "nameZh": "黑暗風暴",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase.",
+          "whenZh": "對手射擊階段或近戰階段",
+          "targetEn": "One targeted CHAOS KNIGHTS unit.",
+          "targetZh": "被鎖定的混沌騎士",
+          "effectEn": "Unit has Stealth; melee attacks targeting it suffer -1 to Hit.",
+          "effectZh": "本階段獲得 [隱匿 Stealth] 且敵方近戰打它命中 -1！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ck-lords-of-dread",
+      "nameEn": "Lords of Dread",
+      "nameZh": "恐懼領主宮廷（大騎士特化）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Tyrannical Court",
+      "ruleNameZh": "暴君宮廷（大騎士 OC +2 ＋ 每輪免費 0 CP 黏著據點！）",
+      "ruleText": "Improve OC of CHAOS KNIGHTS CHARACTER models by 2. Once per battle round, if your WARLORD is on the battlefield, use Claimed for the Dark Gods for 0CP.",
+      "ruleTextZh": "全軍混沌騎士角色 OC +2（大騎士達 OC 12！）；戰帥在場每戰輪免費 0 CP 發動「獻予暗神」黏著據點！",
+      "enhancements": [
+        {
+          "id": "ck-enh-ld-cel",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Blade of Celerity",
+          "nameZh": "迅捷之刃",
+          "points": 35,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Ranged weapons have [ASSAULT]. Once per battle in Fight phase: gain Fights First.",
+          "textZh": "遠程獲 [突擊]；每場一次近戰階段獲得 [先攻 Fights First]！"
+        },
+        {
+          "id": "ck-enh-ld-dark",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Blessing of the Dark Master",
+          "nameZh": "暗黑之主賜福",
+          "points": 20,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Bearer has Stealth. Once per battle, after a save, change Damage of an attack to 0.",
+          "textZh": "常駐 [隱匿 Stealth]；每場一次將 1 發攻擊傷害直接改為 0！"
+        },
+        {
+          "id": "ck-enh-ld-mirr",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Mirror of Fates",
+          "nameZh": "命運之鏡",
+          "points": 30,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Once per turn, enemy Stratagem targeting a unit within 12\" costs +1CP.",
+          "textZh": "12\" 內敵軍施放計謀時使其 CP 消耗 +1（每回合一次）！"
+        },
+        {
+          "id": "ck-enh-ld-putr",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Putrid Carapace",
+          "nameZh": "腐敗重甲",
+          "points": 30,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Save characteristic becomes 2+. Once per battle in Command phase, heal D6 wounds.",
+          "textZh": "護甲豁免升級為 2+！每場一次指揮階段自回 D6 血！"
+        },
+        {
+          "id": "ck-enh-ld-throne",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Throne Mechanicum of Skulls",
+          "nameZh": "顱骨機械王座",
+          "points": 25,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Re-roll Charge rolls. Once per battle, eligible to Charge after Advancing.",
+          "textZh": "常駐重擲衝鋒；每場一次突進後照樣衝鋒！"
+        },
+        {
+          "id": "ck-enh-ld-warp",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Warp-borne Stalker",
+          "nameZh": "亞空間潛行者",
+          "points": 25,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Bearer has Deep Strike. Once per battle at end of opponent's turn (unengaged), pick up to Strategic Reserves.",
+          "textZh": "獲得 [深打 Deep Strike]！每場一次對手回合結束收回戰略預備隊重降！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-ld-1",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Claimed for the Dark Gods",
+          "nameZh": "獻予暗神",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Command phase.",
+          "whenZh": "我方指揮階段開始時",
+          "targetEn": "One CHAOS KNIGHTS CHARACTER on controlled objective.",
+          "targetZh": "位於我方據點的混沌騎士角色",
+          "effectEn": "Objective becomes sticky with Level of Control 5.",
+          "effectZh": "將該據點鎖定為黏著控制（控制等級 5；戰帥在場每輪免費 0 CP）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-ld-2",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Spiteful Demise",
+          "nameZh": "怨毒殉爆",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when a CHAOS KNIGHTS CHARACTER is destroyed.",
+          "whenZh": "任一階段（大騎士陣亡時）",
+          "targetEn": "That destroyed CHARACTER.",
+          "targetZh": "剛陣亡的混沌騎士角色",
+          "effectEn": "Deadly Demise triggers on 4+ instead of 6.",
+          "effectZh": "死亡殉爆改為 4+ 觸發！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-ld-3",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Runes of Disdain",
+          "nameZh": "輕蔑符文",
+          "cp": 2,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting phase or Fight phase.",
+          "whenZh": "對手射擊階段或近戰階段",
+          "targetEn": "One targeted CHAOS KNIGHTS CHARACTER.",
+          "targetZh": "被鎖定的混沌騎士角色",
+          "effectEn": "Subtract 1 from Damage of attacks allocated this phase.",
+          "effectZh": "本階段承受所有攻擊傷害 -1D！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-ld-4",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Titanic Duel",
+          "nameZh": "泰坦決鬥",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Your Shooting phase or Fight phase.",
+          "whenZh": "我方射擊階段或近戰階段",
+          "targetEn": "One CHAOS KNIGHTS CHARACTER.",
+          "targetZh": "1 名混沌騎士角色",
+          "effectEn": "Select 1 enemy MONSTER/VEHICLE: re-roll Hit 1 & Wound 1 (full Hit & Wound re-rolls if TITANIC).",
+          "effectZh": "指定敵方怪獸/載具重擲命中與致傷 1（打泰坦全重擲命中與致傷）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-ld-5",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Trophy Hunter",
+          "nameZh": "戰利品獵手",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, before Consolidating.",
+          "whenZh": "近戰階段（重整陣型前）",
+          "targetEn": "That CHAOS KNIGHTS CHARACTER.",
+          "targetZh": "該混沌騎士角色",
+          "effectEn": "Consolidate an additional 3\" into engagement.",
+          "effectZh": "重整陣型距離額外 +3\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-ld-6",
+          "detachmentId": "ck-lords-of-dread",
+          "nameEn": "Crushed Like Vermin",
+          "nameZh": "碾碎害蟲",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, after Normal move.",
+          "whenZh": "我方移動階段（普通移動後）",
+          "targetEn": "That CHAOS KNIGHTS CHARACTER.",
+          "targetZh": "跨過敵軍的混沌騎士角色",
+          "effectEn": "Select 1 non-MONSTER/VEHICLE moved over; roll 6D6 (4+ = 1 MW); if models killed, Battle-shock test.",
+          "effectZh": "對跨過的步兵擲 6D6（4+ 炸 1 致命傷），擊殺模型逼震懾！",
+          "isCounterPlay": false
+        }
+      ]
+    },
+    {
+      "id": "ck-houndpack-lance",
+      "nameEn": "Houndpack Lance",
+      "nameZh": "獵犬群矛陣（全戰犬特化）",
+      "dpCost": 2,
+      "exclusiveTag": "WAR DOGS",
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Marked Prey (WAR DOG Battleline + 3 Characters)",
+      "ruleNameZh": "標記獵物（戰犬獲戰線、3 台升角色 ＋ 打獵物全獲 [連擊 1]！）",
+      "ruleText": "Requires 3+ WAR DOG units. WAR DOG units gain BATTLELINE; choose 3 WAR DOGS to gain CHARACTER. Start of Command phase, mark 1 enemy unit: WAR DOGS gain [SUSTAINED HITS 1] against it. Mutually exclusive with WAR DOGS detachments.",
+      "ruleTextZh": "須含 3+ 台戰犬，全軍戰犬獲 [戰線] 且指定 3 台升級 [角色]（可任戰帥與配強化）！指揮階段標記 1 敵軍，全軍戰犬打它獲 [連擊 1]！與 [WAR DOGS] 分遣隊互斥。",
+      "enhancements": [
+        {
+          "id": "ck-enh-hp-howl",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Final Howl (Aura)",
+          "nameZh": "終末嗥叫",
+          "points": 20,
+          "restrictionEn": "WAR DOG model only.",
+          "restrictionZh": "限戰犬角色",
+          "textEn": "Friendly WAR DOGS within 6\" re-roll Wound rolls of 1.",
+          "textZh": "6\" 內友軍戰犬所有攻擊重擲致傷 1！"
+        },
+        {
+          "id": "ck-enh-hp-lope",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Loping Predator",
+          "nameZh": "疾步掠食者",
+          "points": 10,
+          "restrictionEn": "WAR DOG model only.",
+          "restrictionZh": "限戰犬角色",
+          "textEn": "Bearer's ranged weapons have [ASSAULT].",
+          "textZh": "遠程武器獲得 [突擊 ASSAULT]！"
+        },
+        {
+          "id": "ck-enh-hp-pano",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Panoply of the Cursed Knights",
+          "nameZh": "詛咒騎士重鎧",
+          "points": 15,
+          "restrictionEn": "WAR DOG model only.",
+          "restrictionZh": "限戰犬角色",
+          "textEn": "Worsen AP of incoming attacks by 1.",
+          "textZh": "承受攻擊穿甲 AP 惡化 1！"
+        },
+        {
+          "id": "ck-enh-hp-prey",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Preyslayer's Mantle",
+          "nameZh": "屠獵者斗篷",
+          "points": 15,
+          "restrictionEn": "WAR DOG model only.",
+          "restrictionZh": "限戰犬角色",
+          "textEn": "Bearer gains Super-heavy Walker.",
+          "textZh": "裝備者戰犬獲得 [超重型步行機甲]（可穿牆跨模）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-hp-1",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Vox-Howl",
+          "nameZh": "擴音嚎叫",
+          "cp": 2,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of Shooting or Fight phase.",
+          "whenZh": "射擊或近戰階段開始時",
+          "targetEn": "One WAR DOG CHARACTER.",
+          "targetZh": "1 台戰犬角色",
+          "effectEn": "Enemies within 6\" take Battle-shock; friendly battle-shocked WAR DOGS within 6\" test Ld to clear it.",
+          "effectZh": "6\" 內敵軍強制震懾測試，友軍戰犬可檢定解除震懾！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-hp-2",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Hungry for Combat",
+          "nameZh": "嗜戰如渴",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of Fight phase.",
+          "whenZh": "近戰階段開始時",
+          "targetEn": "Two or more WAR DOGS engaged with same enemy.",
+          "targetZh": "圍攻同一敵軍的 2+ 台戰犬",
+          "effectEn": "Those WAR DOGS score Critical Hits on unmodified 5+ against that enemy.",
+          "effectZh": "圍攻目標敵軍時，未修正 5+ 即暴擊命中！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-hp-3",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Cunning Hunter",
+          "nameZh": "狡詐獵手",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, after Falling Back.",
+          "whenZh": "我方移動階段（撤退後）",
+          "targetEn": "That WAR DOG unit.",
+          "targetZh": "剛撤退的戰犬",
+          "effectEn": "Eligible to shoot and charge after Falling Back.",
+          "effectZh": "本回合撤退後照樣射擊與衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-hp-4",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Animalistic Rage",
+          "nameZh": "獸性狂怒",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase, when WAR DOG destroyed.",
+          "whenZh": "對手射擊或近戰階段（戰犬被毀時）",
+          "targetEn": "That destroyed WAR DOG.",
+          "targetZh": "剛陣亡的戰犬",
+          "effectEn": "Before Deadly Demise, shoot or fight back at the unit that destroyed it.",
+          "effectZh": "死前必定朝擊殺者反射或反打一輪再結算殉爆！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-hp-5",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Harrying Hounds",
+          "nameZh": "緊逼獵犬",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Movement phase, after enemy ends a move.",
+          "whenZh": "對手移動階段（敵軍移動後）",
+          "targetEn": "One WAR DOG within 8\" of that enemy.",
+          "targetZh": "距該敵軍 8\" 內的 1 台戰犬",
+          "effectEn": "Make a Normal move of up to 6\".",
+          "effectZh": "立即進行至多 6\" 反應移動！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-hp-6",
+          "detachmentId": "ck-houndpack-lance",
+          "nameEn": "Encircling Pack",
+          "nameZh": "包圍狼群",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "fight"
+          ],
+          "turn": "opponent",
+          "whenEn": "End of opponent's Fight phase.",
+          "whenZh": "對手近戰階段結束時",
+          "targetEn": "One unengaged WAR DOG wholly within 12\" of edge.",
+          "targetZh": "完全位於桌邊 12\" 內未接戰的戰犬",
+          "effectEn": "Place into Strategic Reserves.",
+          "effectZh": "收回戰略預備隊！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ck-helhunt-lance",
+      "nameEn": "Helhunt Lance",
+      "nameZh": "地獄狩獵矛陣（大騎士戰犬協同）",
+      "dpCost": 2,
+      "unlockedDispositions": [
+        "disruption"
+      ],
+      "ruleName": "Masters of the Pack",
+      "ruleNameZh": "狼群主宰（2+ 台戰犬在光環內時，大騎士自己也吃光環！）",
+      "ruleText": "While 2+ friendly WAR DOG models are within range of a TITANIC CHAOS KNIGHT's War Dog Aura ability, that TITANIC CHAOS KNIGHT is affected by that Aura ability as well.",
+      "ruleTextZh": "只要有 2+ 台友軍戰犬在泰坦騎士的戰犬光環內，大騎士本身也同步享有自己的光環（如褻瀆者自己重擲命中 1、狂暴者近戰重擲命中 1）！",
+      "enhancements": [
+        {
+          "id": "ck-enh-hh-asp",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Aspect of the Beast",
+          "nameZh": "野獸化身",
+          "points": 30,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Start of your Command phase, pick 1 extra Dread ability active for bearer until next Command phase.",
+          "textZh": "指揮階段為自己額外啟用 1 項恐懼能力至下回合！"
+        },
+        {
+          "id": "ck-enh-hh-helm",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Hunter's Helm",
+          "nameZh": "獵手頭盔",
+          "points": 15,
+          "restrictionEn": "CHAOS KNIGHTS model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Re-roll Advance and Charge rolls.",
+          "textZh": "常駐重擲突進與衝鋒骰！"
+        },
+        {
+          "id": "ck-enh-hh-oct",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Octagram of Conjuration",
+          "nameZh": "八芒召喚陣",
+          "points": 40,
+          "restrictionEn": "KNIGHT ABOMINANT model only.",
+          "restrictionZh": "限憎惡騎士 (KNIGHT ABOMINANT)",
+          "textEn": "9\" Aura: after a friendly WAR DOG shoots, 1 enemy hit takes a Battle-shock test.",
+          "textZh": "9\" 光環：友軍戰犬射擊後可逼 1 支命中敵軍測震懾！"
+        },
+        {
+          "id": "ck-enh-hh-thr",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Throne Tyrannicus",
+          "nameZh": "暴君王座",
+          "points": 25,
+          "restrictionEn": "TITANIC CHAOS KNIGHTS model only.",
+          "restrictionZh": "限泰坦混沌騎士",
+          "textEn": "Command phase: share bearer's War Dog Auras with another CHAOS KNIGHTS CHARACTER within 9\".",
+          "textZh": "指揮階段將自身戰犬光環共享給 9\" 內另 1 名大騎士！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-hh-1",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Feral Arrogance",
+          "nameZh": "野蠻傲慢",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when suffering a mortal wound.",
+          "whenZh": "任一階段（承受致命傷時）",
+          "targetEn": "That CHAOS KNIGHTS unit.",
+          "targetZh": "承受致命傷的混沌騎士",
+          "effectEn": "Feel No Pain 5+ vs mortal wounds.",
+          "effectZh": "本階段對致命傷獲 [無懼傷痛 5+]！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-hh-2",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Merciless Fusillade",
+          "nameZh": "無情齊射",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Start of Shooting or Fight phase.",
+          "whenZh": "射擊或近戰階段開始時",
+          "targetEn": "One TITANIC + up to two WAR DOGS.",
+          "targetZh": "1 名泰坦＋至多 2 台戰犬",
+          "effectEn": "Focus fire 1 enemy unit; attacks gain [SUSTAINED HITS 1].",
+          "effectZh": "鎖定同一目標集火，所有攻擊獲 [連擊 1]！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-hh-3",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Beasthide Manifestation",
+          "nameZh": "獸皮顯現",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Opponent's Shooting or Fight phase.",
+          "whenZh": "對手射擊或近戰階段",
+          "targetEn": "One targeted CHAOS KNIGHTS unit.",
+          "targetZh": "被鎖定的混沌騎士",
+          "effectEn": "Worsen incoming AP by 1.",
+          "effectZh": "該攻擊者穿甲 AP 惡化 1！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-hh-4",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Flush the Quarry",
+          "nameZh": "驅趕獵物",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Movement phase.",
+          "whenZh": "我方移動階段開始時",
+          "targetEn": "One TITANIC + up to three WAR DOGS within 6\".",
+          "targetZh": "1 名泰坦＋6\" 內至多 3 台戰犬",
+          "effectEn": "Those WAR DOGS move through models & terrain; auto-pass Desperate Escape.",
+          "effectZh": "目標戰犬本階段直接穿模穿牆、絕望逃生自動通過！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-hh-5",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Contemptuous Volleys",
+          "nameZh": "輕蔑齊射",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, after Falling Back.",
+          "whenZh": "我方移動階段（撤退後）",
+          "targetEn": "That CHAOS KNIGHTS unit.",
+          "targetZh": "剛撤退的混沌騎士",
+          "effectEn": "Eligible to shoot and charge after Falling Back.",
+          "effectZh": "撤退後本回合仍可射擊與衝鋒！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-hh-6",
+          "detachmentId": "ck-helhunt-lance",
+          "nameEn": "Goaded Beast",
+          "nameZh": "激怒巨獸",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, after losing wounds.",
+          "whenZh": "對手射擊階段（掉血後）",
+          "targetEn": "That CHAOS KNIGHTS unit.",
+          "targetZh": "剛掉血的混沌騎士",
+          "effectEn": "Make a surge move of up to D6\".",
+          "effectZh": "遭射擊掉血後立即朝敵衝刺至多 D6\"！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ck-bastions-of-tyranny",
+      "nameEn": "Bastions of Tyranny",
+      "nameZh": "暴政堡壘（暴君騎士特化）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "priority-assets"
+      ],
+      "ruleName": "Annihilate the Unworthy",
+      "ruleNameZh": "殲滅不配者（暴君騎士打震懾敵軍命中 +1！）",
+      "ruleText": "Friendly Knight Tyrant units' attacks that target a battle-shocked unit have +1 to the hit roll.",
+      "ruleTextZh": "友軍暴君騎士 (Knight Tyrant) 攻擊處於戰鬥震懾的敵軍時命中 +1！",
+      "enhancements": [
+        {
+          "id": "ck-enh-bt-dom",
+          "detachmentId": "ck-bastions-of-tyranny",
+          "nameEn": "Hate-filled Dominion",
+          "nameZh": "滿懷憎恨統治",
+          "points": 20,
+          "restrictionEn": "Knight Tyrant model only.",
+          "restrictionZh": "限暴君騎士 (KNIGHT TYRANT)",
+          "textEn": "Re-roll rolls to determine Attacks (A) of a weapon.",
+          "textZh": "可重擲決定武器攻擊次數 (A) 的隨機骰！"
+        },
+        {
+          "id": "ck-enh-bt-rook",
+          "detachmentId": "ck-bastions-of-tyranny",
+          "nameEn": "Pterrorshade Rookery",
+          "nameZh": "恐翼群巢",
+          "points": 20,
+          "restrictionEn": "Knight Tyrant model only.",
+          "restrictionZh": "限暴君騎士 (KNIGHT TYRANT)",
+          "textEn": "When selected to shoot, 1 enemy within 24\" has +6\" detection range until done shooting.",
+          "textZh": "射擊時令 24\" 內 1 支敵軍偵測距離 +6\"（破孤獨/隱蔽）！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-bt-1",
+          "detachmentId": "ck-bastions-of-tyranny",
+          "nameEn": "Pitiless Focus",
+          "nameZh": "冷酷專注",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "movement"
+          ],
+          "turn": "your",
+          "whenEn": "Your Movement phase, when Knight Tyrant Falls Back.",
+          "whenZh": "我方移動階段（暴君撤退時）",
+          "targetEn": "That Knight Tyrant unit.",
+          "targetZh": "該暴君騎士",
+          "effectEn": "Eligible to shoot after Falling Back.",
+          "effectZh": "暴君騎士撤退後仍可全火力射擊！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-bt-2",
+          "detachmentId": "ck-bastions-of-tyranny",
+          "nameEn": "Intimidating Reminder",
+          "nameZh": "威懾警訊",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, after Knight Tyrant shoots.",
+          "whenZh": "我方射擊階段（暴君射擊後）",
+          "targetEn": "That Knight Tyrant unit.",
+          "targetZh": "剛射擊的暴君騎士",
+          "effectEn": "1 enemy hit is suppressed (-1 to Hit until your next Command phase).",
+          "effectZh": "令命中的 1 支敵軍遭壓制（命中 -1 至我方下回合）！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-bt-3",
+          "detachmentId": "ck-bastions-of-tyranny",
+          "nameEn": "Rune-cursed Stronghold",
+          "nameZh": "符咒要塞",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when Knight Tyrant suffers a mortal wound.",
+          "whenZh": "任一階段（暴君受致命傷時）",
+          "targetEn": "That Knight Tyrant unit.",
+          "targetZh": "該暴君騎士",
+          "effectEn": "Feel No Pain 5+ vs mortal wounds.",
+          "effectZh": "本階段對致命傷獲 [無懼傷痛 5+]！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ck-hunting-warpack",
+      "nameEn": "Hunting Warpack",
+      "nameZh": "狩獵戰群（1DP 戰犬輕騎）",
+      "dpCost": 1,
+      "exclusiveTag": "WAR DOGS",
+      "unlockedDispositions": [
+        "reconnaissance"
+      ],
+      "ruleName": "Scenting Fear",
+      "ruleNameZh": "嗅出恐懼（戰犬 12\" 內敵軍偵測距離 +6\"）",
+      "ruleText": "(Once per battle round) In your Shooting phase, select 1 visible enemy within 12\" of a friendly War Dog: +6\" detection range. Mutually exclusive with WAR DOGS detachments.",
+      "ruleTextZh": "每戰輪一次射擊階段令戰犬 12\" 內可見敵軍偵測距離 +6\"（破獨行特工）！與 [WAR DOGS] 分遣隊互斥。",
+      "enhancements": [
+        {
+          "id": "ck-enh-hw-snarl",
+          "detachmentId": "ck-hunting-warpack",
+          "nameEn": "Snarling Rivalry (Upgrade)",
+          "nameZh": "咆哮競爭（升級）",
+          "points": 10,
+          "restrictionEn": "Executioner unit only (Upgrade).",
+          "restrictionZh": "限劊子手戰犬（升級）",
+          "textEn": "Ranged attacks have [Ignores Cover].",
+          "textZh": "劊子手戰犬遠程獲 [無視掩體]！"
+        },
+        {
+          "id": "ck-enh-hw-soul",
+          "detachmentId": "ck-hunting-warpack",
+          "nameEn": "Soul-spoor Auspicator (Upgrade)",
+          "nameZh": "靈蹤占卜儀（升級）",
+          "points": 15,
+          "restrictionEn": "Huntsman unit only (Upgrade).",
+          "restrictionZh": "限獵手戰犬（升級）",
+          "textEn": "Ranged attacks have +6\" Range.",
+          "textZh": "獵手戰犬遠程射程 +6\"！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-hw-1",
+          "detachmentId": "ck-hunting-warpack",
+          "nameEn": "Insensate Bloodthirst",
+          "nameZh": "麻木嗜血",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Fight phase, when enemy targets a War Dog.",
+          "whenZh": "近戰階段（戰犬被鎖定時）",
+          "targetEn": "That War Dog unit.",
+          "targetZh": "被鎖定的戰犬",
+          "effectEn": "Unit has Feel No Pain 5+.",
+          "effectZh": "本階段近戰獲得 [無懼傷痛 5+]！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-hw-2",
+          "detachmentId": "ck-hunting-warpack",
+          "nameEn": "Leash of the Masters",
+          "nameZh": "主宰枷鎖",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Your Shooting phase, after War Dog shoots.",
+          "whenZh": "我方射擊階段（戰犬射擊後）",
+          "targetEn": "That War Dog unit.",
+          "targetZh": "剛射擊的戰犬",
+          "effectEn": "Attacks do not prevent starting an action.",
+          "effectZh": "射擊後仍可執行任務動作！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-hw-3",
+          "detachmentId": "ck-hunting-warpack",
+          "nameEn": "Stalking Focus",
+          "nameZh": "潛行專注",
+          "cp": 1,
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "opponent",
+          "whenEn": "Opponent's Shooting phase, targeting War Dog on objective.",
+          "whenZh": "對手射擊階段（據點戰犬被射時）",
+          "targetEn": "That War Dog unit.",
+          "targetZh": "據點上的戰犬",
+          "effectEn": "Incoming ranged attacks worsen AP by 1.",
+          "effectZh": "敵軍射擊穿甲 AP 惡化 1！",
+          "isCounterPlay": true
+        }
+      ]
+    },
+    {
+      "id": "ck-iconoclast-fiefdom",
+      "nameEn": "Iconoclast Fiefdom",
+      "nameZh": "破像領地（混沌凡人奴僕混編）",
+      "dpCost": 1,
+      "unlockedDispositions": [
+        "take-and-hold"
+      ],
+      "ruleName": "Wretched Thralls",
+      "ruleNameZh": "卑微奴僕（可混編至多 500 分 DAMNED 凡人炮灰並重擲 Ld）",
+      "ruleText": "You can include up to 500 pts of Damned units (Codex: CSM) in your army. Friendly Damned units re-roll Leadership rolls.",
+      "ruleTextZh": "可混編至多 500 分 [DAMNED] 混沌凡人／邪教徒（見 CSM 軍書）搶點與獻祭，且凡人可重擲 Ld 骰！",
+      "enhancements": [
+        {
+          "id": "ck-enh-if-lash",
+          "detachmentId": "ck-iconoclast-fiefdom",
+          "nameEn": "Cruel Lashmaster (Aura)",
+          "nameZh": "殘酷鞭策主宰",
+          "points": 25,
+          "restrictionEn": "Chaos Knights model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Friendly Damned units within 6\" gain +2\" Move.",
+          "textZh": "6\" 內友軍凡人移動 +2\"！"
+        },
+        {
+          "id": "ck-enh-if-idol",
+          "detachmentId": "ck-iconoclast-fiefdom",
+          "nameEn": "Iconoclast Idol (Aura)",
+          "nameZh": "破像神像",
+          "points": 20,
+          "restrictionEn": "Chaos Knights model only.",
+          "restrictionZh": "限混沌騎士角色",
+          "textEn": "Friendly Damned within 6\" pay -1 CP for Heroic Intervention.",
+          "textZh": "6\" 內友軍凡人發動英雄干預減免 1 CP！"
+        }
+      ],
+      "stratagems": [
+        {
+          "id": "ck-st-if-1",
+          "detachmentId": "ck-iconoclast-fiefdom",
+          "nameEn": "Avenge the Masters!",
+          "nameZh": "為主宰復仇！",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
+            "fight"
+          ],
+          "turn": "either",
+          "whenEn": "Any phase, when a Chaos Knight is destroyed.",
+          "whenZh": "任一階段（混沌騎士陣亡時）",
+          "targetEn": "That enemy unit.",
+          "targetZh": "擊殺騎士的敵軍",
+          "effectEn": "Marked enemy: friendly Damned attacks gain [LETHAL HITS] against it.",
+          "effectZh": "標記兇手至終局：全軍凡人攻擊它獲得 [致命命中]！",
+          "isCounterPlay": true
+        },
+        {
+          "id": "ck-st-if-2",
+          "detachmentId": "ck-iconoclast-fiefdom",
+          "nameEn": "Coursing Thralls",
+          "nameZh": "追獵奴僕",
+          "cp": 1,
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略計謀",
+          "phases": [
+            "shooting"
+          ],
+          "turn": "your",
+          "whenEn": "Start of your Shooting phase.",
+          "whenZh": "我方射擊階段開始時",
+          "targetEn": "One friendly Damned unit.",
+          "targetZh": "1 支凡人單位",
+          "effectEn": "1 visible enemy within 12\" gains +6\" detection range.",
+          "effectZh": "令 12\" 內敵軍偵測距離 +6\"！",
+          "isCounterPlay": false
+        },
+        {
+          "id": "ck-st-if-3",
+          "detachmentId": "ck-iconoclast-fiefdom",
+          "nameEn": "Dark Sacrifice",
+          "nameZh": "黑暗獻祭",
+          "cp": 1,
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩壯舉",
+          "phases": [
+            "command"
+          ],
+          "turn": "your",
+          "whenEn": "Your Command phase.",
+          "whenZh": "我方指揮階段",
+          "targetEn": "One friendly Damned unit (excl. Accursed Cultists) within 9\" of a Chaos Knight.",
+          "targetZh": "距混沌騎士 9\" 內的凡人單位",
+          "effectEn": "Roll D3+3: Damned suffers that many mortal wounds, Chaos Knight heals that many wounds.",
+          "effectZh": "獻祭凡人承受 D3+3 致命傷，讓混沌騎士直接狂回 D3+3 血！",
+          "isCounterPlay": false
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ck-knight-abominant",
+      "nameEn": "Knight Abominant",
+      "nameZh": "憎惡騎士（靈能大騎士 · 24\" 逼震懾 ＋ 9\" 亞空間風暴）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ABHORRENT",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT ABOMINANT",
+        "PSYKER",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 350,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-abo-volk",
+          "nameEn": "Volkite combustor",
+          "nameZh": "沃卡燃燒巨砲",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 12,
+          "ap": 0,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "IGNORES COVER"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-abo-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-abo-elec",
+          "nameEn": "Electroscourge",
+          "nameZh": "電擊天譴長鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "9",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-abo-bale",
+          "nameEn": "Balemace",
+          "nameZh": "災厄尾錘",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-abo-vt",
+          "nameEn": "Vortex Terrors & Warp Storms",
+          "nameZh": "漩渦恐懼（24\" 逼震懾）· 亞空間風暴（9\" 3+ 炸 D3 致命傷！）",
+          "type": "datasheet",
+          "textEn": "Vortex Terrors: start of Shooting phase, 1 enemy within 24\" takes Battle-shock. Warp Storms: end of Movement phase, each enemy within 9\" takes D3 MW on 3+. Deadly Demise D6.",
+          "textZh": "射擊開始逼 24\" 敵軍震懾；移動結束對 9\" 內所有敵軍擲骰 3+ 炸 D3 致命傷！"
+        },
+        {
+          "id": "ck-ab-abo-shw",
+          "nameEn": "Super-heavy Walker & Harbingers of Dread",
+          "nameZh": "超重型步行機甲 · 恐懼使者",
+          "type": "core",
+          "textEn": "5++ vs ranged; crosses <=4\" terrain.",
+          "textZh": "5+ 遠程離子護盾；跨 ≤4\" 地形。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-knight-desecrator",
+      "nameEn": "Knight Desecrator",
+      "nameZh": "褻瀆者騎士（72\" BS2+ 反載具毀滅雷射砲 · 戰犬重擲命中 1 光環）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ABHORRENT",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT DESECRATOR",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 350,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-des-las",
+          "nameEn": "Desecrator laser destructor",
+          "nameZh": "褻瀆者雷射毀滅砲",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 18,
+          "ap": -4,
+          "damage": "D6+3",
+          "keywords": [
+            "DEVASTATING WOUNDS: MONSTER/VEHICLE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-des-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-des-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-des-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-des-wsc-s",
+          "nameEn": "Warpstrike claw (strike)",
+          "nameZh": "亞空間裂爪（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-des-wsc-w",
+          "nameEn": "Warpstrike claw (sweep)",
+          "nameZh": "亞空間裂爪（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-des-tm",
+          "nameEn": "Taskmaster (Aura) & Obsessive Ruthlessness",
+          "nameZh": "監工光環（9\" 戰犬遠程重擲命中 1）· 無視打大物減益",
+          "type": "datasheet",
+          "textEn": "Taskmaster (9\" Aura): friendly WAR DOGS re-roll ranged Hit 1s. Obsessive Ruthlessness: ranged attacks vs MONSTER/VEHICLE ignore BS/Hit/Wound modifiers. Deadly Demise D6.",
+          "textZh": "9\" 內戰犬遠程重擲命中 1；自身射怪獸/載具無視一切 BS/命中/致傷減益！"
+        },
+        {
+          "id": "ck-ab-des-shw",
+          "nameEn": "Super-heavy Walker & Harbingers of Dread",
+          "nameZh": "超重型步行機甲 · 恐懼使者",
+          "type": "core",
+          "textEn": "5++ vs ranged.",
+          "textZh": "5+ 遠程離子護盾。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-knight-despoiler",
+      "nameEn": "Knight Despoiler",
+      "nameZh": "掠奪者騎士（全能武器庫 · 9\" 戰犬 +1 OC/+1 Ld 光環）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ABHORRENT",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT DESPOILER",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 360,
+          "repetitionTax": [
+            0,
+            30,
+            30
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-dsp-melta",
+          "nameEn": "Daemonbreath meltagun",
+          "nameZh": "魔息熱熔槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍（選配）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-therm",
+          "nameEn": "Daemonbreath thermal cannon",
+          "nameZh": "魔息熱能大砲（0 分選配）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2D3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "BLAST",
+            "MELTA 6"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-bc",
+          "nameEn": "Despoiler battle cannon",
+          "nameZh": "掠奪者戰鬥加農砲（+10 分選配）",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "RAPID FIRE D6+3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-gat",
+          "nameEn": "Despoiler gatling cannon",
+          "nameZh": "掠奪者加特林機砲（+25 分選配）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "18",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-flm",
+          "nameEn": "Heavy darkflamer",
+          "nameZh": "重型暗焰噴射器（隨機砲）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-hav",
+          "nameEn": "Havoc missile pod",
+          "nameZh": "浩劫飛彈莢艙（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-ruin",
+          "nameEn": "Ruinspear rocket pod",
+          "nameZh": "毀滅長矛火箭（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-hell",
+          "nameEn": "Hellstorm autocannons",
+          "nameZh": "地獄風暴防空機砲（頂部選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-dsp-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-wsc-s",
+          "nameEn": "Warpstrike claw (strike)",
+          "nameZh": "亞空間裂爪（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-wsc-w",
+          "nameEn": "Warpstrike claw (sweep)",
+          "nameZh": "亞空間裂爪（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-dsp-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-dsp-dd",
+          "nameEn": "Dread Dominion (Aura) & Seething Hatred",
+          "nameZh": "恐懼領地（9\" 戰犬 +1 OC/+1 Ld）· 每次攻擊免費重擲 1 顆命中或致傷",
+          "type": "datasheet",
+          "textEn": "Dread Dominion (9\" Aura): friendly WAR DOGS improve Ld and OC by 1. Seething Hatred: re-roll 1 Hit or 1 Wound roll each time selected to shoot/fight. (MFM v1.6: Battle cannon +10, Gatling +25).",
+          "textZh": "9\" 內戰犬 OC +1、Ld 改善 1；每次射擊/近戰免費重擲 1 顆命中或致傷！"
+        },
+        {
+          "id": "ck-ab-dsp-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged.",
+          "textZh": "5+ 遠程離子護盾。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-knight-rampager",
+      "nameEn": "Knight Rampager",
+      "nameZh": "狂暴者騎士（M12\" 2+ WS 連擊 1 · 衝鋒毀滅創傷！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ABHORRENT",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT RAMPAGER",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 350,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-ram-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-ram-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-ram-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "18",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-ram-wsc-s",
+          "nameEn": "Warpstrike claw (strike)",
+          "nameZh": "亞空間裂爪（重擊 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-ram-wsc-w",
+          "nameEn": "Warpstrike claw (sweep)",
+          "nameZh": "亞空間裂爪（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-ram-bl",
+          "nameEn": "Bloodlust & Frenzied Rampage (Aura)",
+          "nameZh": "嗜血衝鋒（近戰獲 [毀滅創傷]！）· 9\" 戰犬近戰重擲命中 1",
+          "type": "datasheet",
+          "textEn": "Bloodlust: on Charge, melee weapons gain [DEVASTATING WOUNDS]. Frenzied Rampage (9\" Aura): friendly WAR DOGS re-roll melee Hit 1s. Deadly Demise D6.",
+          "textZh": "衝鋒回合雙 2+ 近戰武器（連擊 1）同步獲得 [毀滅創傷]！9\" 內戰犬近戰重擲命中 1。"
+        },
+        {
+          "id": "ck-ab-ram-shw",
+          "nameEn": "Super-heavy Walker & Harbingers of Dread",
+          "nameZh": "超重型步行機甲 · 恐懼使者",
+          "type": "core",
+          "textEn": "5++ vs ranged; M12\".",
+          "textZh": "5+ 遠程離子護盾；12\" 疾速突擊。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-knight-ruinator",
+      "nameEn": "Knight Ruinator",
+      "nameZh": "毀滅者騎士（11E 暗焰＋鑽頭反大物 2+ · 戰犬近距 AP+1 · 325 分！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ABHORRENT",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT RUINATOR",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 325,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-rui-flm",
+          "nameEn": "Darkflame lance",
+          "nameZh": "暗焰長矛噴射器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6+6",
+          "skill": "N/A",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-rui-mis",
+          "nameEn": "Terrorpulse missiles",
+          "nameZh": "恐懼脈衝飛彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-rui-fb-s",
+          "nameEn": "Fellbore (strike)",
+          "nameZh": "邪惡攻城鑽頭（重鑽 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "6",
+          "keywords": [
+            "ANTI-MONSTER 2+",
+            "ANTI-VEHICLE 2+"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-rui-fb-w",
+          "nameEn": "Fellbore (sweep)",
+          "nameZh": "邪惡攻城鑽頭（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-rui-md",
+          "nameEn": "Methodical Destruction & Close-range Killers (Aura)",
+          "nameZh": "系統毀滅（打指定祭品全重擲致傷！）· 9\" 戰犬打最近敵軍 AP+1",
+          "type": "datasheet",
+          "textEn": "Methodical Destruction: mark 1 enemy victim at battle start (re-mark when destroyed); re-roll Wound rolls vs victim. Close-range Killers (9\" Aura): WAR DOGS attacking closest target improve AP by 1.",
+          "textZh": "325 分超高性價比！開局標記獵物全重擲致傷，9\" 內戰犬打最近目標穿甲 AP 改善 1。"
+        },
+        {
+          "id": "ck-ab-rui-shw",
+          "nameEn": "Super-heavy Walker & Deadly Demise D6",
+          "nameZh": "超重型步行機甲 · 死亡殉爆 D6",
+          "type": "core",
+          "textEn": "5++ vs ranged.",
+          "textZh": "5+ 遠程離子護盾。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-knight-tyrant",
+      "nameEn": "Knight Tyrant",
+      "nameZh": "暴君騎士（T12 28 血超重堡壘 · 12\" 禁深打結界！）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "8\"",
+        "t": 12,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT TYRANT",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 390,
+          "repetitionTax": [
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-tyr-volc",
+          "nameEn": "Brimstone volcano lance",
+          "nameZh": "硫磺火山長矛",
+          "type": "ranged",
+          "range": "60\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -5,
+          "damage": "D6+8",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-tyr-pl-std",
+          "nameEn": "Ectoplasma decimator (standard)",
+          "nameZh": "靈質殲滅砲（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-tyr-pl-ov",
+          "nameEn": "Ectoplasma decimator (supercharge)",
+          "nameZh": "靈質殲滅砲（超載）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-tyr-harp",
+          "nameEn": "Warpshock harpoon",
+          "nameZh": "亞空間震盪魚叉（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 24,
+          "ap": -6,
+          "damage": "12",
+          "keywords": [
+            "BLAST",
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-tyr-flm",
+          "nameEn": "Darkflame cannon",
+          "nameZh": "暗焰巨砲（選配）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3D6",
+          "skill": "N/A",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-tyr-mis",
+          "nameEn": "Gheiststrike missile launcher",
+          "nameZh": "幽魂破盾飛彈（×2）",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -6,
+          "damage": "D6+1",
+          "keywords": [
+            "ANTI-TITANIC 4+",
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ck-w-tyr-melta",
+          "nameEn": "Twin daemonbreath meltagun",
+          "nameZh": "雙聯魔息熱熔槍（×2）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ck-w-tyr-des",
+          "nameEn": "Twin Desecrator cannon",
+          "nameZh": "雙聯褻瀆者加農砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-tyr-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-tyr-boc",
+          "nameEn": "Bastion of Corruption & Infernal Aegis",
+          "nameZh": "腐化堡壘（12\" 禁止敵軍深打降落！）· 6\" 戰犬掩體光環",
+          "type": "datasheet",
+          "textEn": "Bastion of Corruption: enemy Reinforcements cannot set up within 12\". Infernal Aegis (6\" Aura): friendly WAR DOGS gain Benefit of Cover. Deadly Demise D6+2.",
+          "textZh": "神級後場防空結界：敵軍預備隊/深打禁止於 12\" 內降落！6\" 內戰犬獲掩體保護。"
+        },
+        {
+          "id": "ck-ab-tyr-shw",
+          "nameEn": "Super-heavy Walker & Harbingers of Dread",
+          "nameZh": "超重型步行機甲 · 恐懼使者",
+          "type": "core",
+          "textEn": "5++ vs ranged; T12 W28.",
+          "textZh": "T12 / 28 血重裝要塞。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-cerastus-lancer",
+      "nameEn": "Chaos Cerastus Knight Lancer",
+      "nameZh": "混沌角龍槍騎兵（M14\" 通用 4++ · 0 CP 裝甲衝撞 · 6\" 戰犬突擊）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "14\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "4+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT LANCER",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 385,
+          "repetitionTax": [
+            0,
+            30,
+            30
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-clan-r",
+          "nameEn": "Cerastus shock lance",
+          "nameZh": "角龍震盪騎槍（射擊）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "ASSAULT",
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-clan-s",
+          "nameEn": "Cerastus shock lance (strike)",
+          "nameZh": "角龍震盪騎槍（重刺 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [
+            "LANCE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-clan-w",
+          "nameEn": "Cerastus shock lance (sweep)",
+          "nameZh": "角龍震盪騎槍（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-clan-sc",
+          "nameEn": "Shock Charge & Dark Fervour (Aura)",
+          "nameZh": "免費 0 CP 裝甲衝撞 · 6\" 戰犬遠程獲 [突擊]",
+          "type": "datasheet",
+          "textEn": "Shock Charge: Tank Shock for 0CP (even if already used). Dark Fervour (6\" Aura): friendly WAR DOGS ranged weapons gain [ASSAULT]. Universal 4++.",
+          "textZh": "遠近通用 4++！免費 0 CP 裝甲衝撞；6\" 內友軍戰犬遠程獲 [突擊]！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-cerastus-castigator",
+      "nameEn": "Chaos Cerastus Knight Castigator",
+      "nameZh": "混沌角龍懲戒者（18 發雙聯爆彈砲 · 6\" 戰犬連擊 1）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT CASTIGATOR",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 370,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-ccst-bc",
+          "nameEn": "Castigator bolt cannon",
+          "nameZh": "懲戒者爆彈加農砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "18",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-ccst-s",
+          "nameEn": "Tempest warblade (strike)",
+          "nameZh": "風暴戰刃（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-ccst-w",
+          "nameEn": "Tempest warblade (sweep)",
+          "nameZh": "風暴戰刃（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-ccst-off",
+          "nameEn": "Storm of Bolts & Offerings for the Dark Gods (Aura)",
+          "nameZh": "壓制敵軍 -1 命中 · 6\" 戰犬遠程獲 [連擊 1]",
+          "type": "datasheet",
+          "textEn": "Storm of Bolts: suppresses 1 non-MONSTER/VEHICLE hit (-1 to Hit). Offerings (6\" Aura): friendly WAR DOGS ranged gain [SUSTAINED HITS 1].",
+          "textZh": "壓制命中步兵命中 -1；6\" 內戰犬遠程全面獲得 [連擊 1]！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-cerastus-acheron",
+      "nameEn": "Chaos Cerastus Knight Acheron",
+      "nameZh": "混沌角龍阿刻戎（2D6 烈焰剝掩體 · 6\" 戰犬接戰逼震懾）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT ACHERON",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 370,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-cach-flm",
+          "nameEn": "Acheron flame cannon",
+          "nameZh": "阿刻戎烈焰砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cach-hb",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "雙聯重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-cach-s",
+          "nameEn": "Reaper chainfist (strike)",
+          "nameZh": "收割者鏈鋸拳（重擊）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cach-w",
+          "nameEn": "Reaper chainfist (sweep)",
+          "nameZh": "收割者鏈鋸拳（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-cach-ut",
+          "nameEn": "Searing Flames & Unrestrained Terror (Aura)",
+          "nameZh": "烈焰剝掩體 · 6\" 戰犬接戰逼震懾",
+          "type": "datasheet",
+          "textEn": "Searing Flames: enemy hit by flame cannon loses Benefit of Cover. Unrestrained Terror (6\" Aura): enemies engaged with affected WAR DOGS take Battle-shock at start of Fight.",
+          "textZh": "烈焰砲命中剝除掩體；6\" 內戰犬近戰開打逼敵軍震懾測試！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-cerastus-atrapos",
+      "nameEn": "Chaos Cerastus Knight Atrapos",
+      "nameZh": "混沌角龍阿特羅波斯（反泰坦專家 · 通用 5++ · 385 分）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 28,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "CERASTUS",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT ATRAPOS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 385,
+          "repetitionTax": [
+            0,
+            30,
+            30
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-catr-las-lo",
+          "nameEn": "Atrapos lascutter (low intensity)",
+          "nameZh": "阿特羅波斯雷射切割砲（低能）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-catr-las-hi",
+          "nameEn": "Atrapos lascutter (high intensity)",
+          "nameZh": "阿特羅波斯雷射切割砲（高能）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-catr-grav-c",
+          "nameEn": "Graviton singularity cannon (contained)",
+          "nameZh": "引力奇點砲（約束模式）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-catr-grav-s",
+          "nameEn": "Graviton singularity cannon (singularity)",
+          "nameZh": "引力奇點砲（奇點超載）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "BLAST",
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-catr-m-lo",
+          "nameEn": "Atrapos lascutter (low intensity)",
+          "nameZh": "雷射切割近戰（掃蕩）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-catr-m-hi",
+          "nameEn": "Atrapos lascutter (high intensity)",
+          "nameZh": "雷射切割近戰（高能重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "4",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-catr-me",
+          "nameEn": "Macro-extinction Protocols & Consumed with Hunger",
+          "nameZh": "反怪獸載具 +1 命中、反泰坦再 +1 致傷 · 6\" 戰犬打泰坦全重擲命中",
+          "type": "datasheet",
+          "textEn": "Macro-extinction: +1 Hit vs MONSTER/VEHICLE (+1 Wound vs TITANIC/TOWERING). Consumed with Hunger (6\" Aura): WAR DOGS re-roll Hits vs TITANIC/TOWERING. Universal 5++.",
+          "textZh": "遠近通用 5++！打怪獸/載具 +1 命中、打泰坦再 +1 致傷。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-questoris-magaera",
+      "nameEn": "Chaos Questoris Knight Magaera",
+      "nameZh": "混沌墨蓋拉騎士（閃電砲連擊 2 · 通用 5++ 自回 D3 血）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ABHORRENT",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT MAGAERA",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 375,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-cmag-lc",
+          "nameEn": "Lightning cannon",
+          "nameZh": "閃電加農砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cmag-pp",
+          "nameEn": "Phased plasma-fusil",
+          "nameZh": "相位電漿步槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cmag-rad",
+          "nameEn": "Twin rad cleanser",
+          "nameZh": "雙聯輻射淨化器（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-cmag-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cmag-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cmag-claw-s",
+          "nameEn": "Hekaton siege claw (strike)",
+          "nameZh": "赫卡通攻城巨爪（重擊選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cmag-claw-w",
+          "nameEn": "Hekaton siege claw (sweep)",
+          "nameZh": "赫卡通攻城巨爪（橫掃選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-cmag-hm",
+          "nameEn": "Huntmaster (Aura) & Repair Auto-simulacra",
+          "nameZh": "狩獵主宰（6\" 戰犬遠程 [突擊]）· 每輪自回 D3 血",
+          "type": "datasheet",
+          "textEn": "Huntmaster (6\" Aura): WAR DOGS ranged gain [ASSAULT]. Repair Auto-simulacra: heal D3W at end of Command phase. Universal 5++.",
+          "textZh": "遠近通用 5++，指揮結束自回 D3 血；6\" 內戰犬遠程獲 [突擊]！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-questoris-styrix",
+      "nameEn": "Chaos Questoris Knight Styrix",
+      "nameZh": "混沌斯提里克斯騎士（沃卡巨砲 12 發毀滅創傷 · 6\" 戰犬無視掩體）",
+      "role": "Character",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "10\"",
+        "t": 11,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 26,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "170x109mm",
+        "damagedThreshold": 9,
+        "damagedText": "剩 1–9 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ABHORRENT",
+        "CHAOS",
+        "CHARACTER",
+        "KNIGHT STYRIX",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 365,
+          "repetitionTax": [
+            0,
+            15,
+            15
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-csty-volk",
+          "nameEn": "Volkite chierovile",
+          "nameZh": "沃卡巨型熱射砲",
+          "type": "ranged",
+          "range": "30\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 12,
+          "ap": 0,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-csty-grav",
+          "nameEn": "Graviton crusher",
+          "nameZh": "引力粉碎砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-VEHICLE 2+",
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-csty-rad",
+          "nameEn": "Twin rad cleanser",
+          "nameZh": "雙聯輻射淨化器（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-csty-rcs-s",
+          "nameEn": "Reaper chainsword (strike)",
+          "nameZh": "收割者鏈鋸劍（重劈）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "6",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-csty-rcs-w",
+          "nameEn": "Reaper chainsword (sweep)",
+          "nameZh": "收割者鏈鋸劍（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-csty-claw-s",
+          "nameEn": "Hekaton siege claw (strike)",
+          "nameZh": "赫卡通攻城巨爪（重擊選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -3,
+          "damage": "8",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-csty-claw-w",
+          "nameEn": "Hekaton siege claw (sweep)",
+          "nameZh": "赫卡通攻城巨爪（橫掃選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-csty-ps",
+          "nameEn": "Preysight (Aura) & Grav-pinned",
+          "nameZh": "獵視光環（6\" 戰犬遠程 [無視掩體]）· 引力壓制 -2\" 移動衝鋒",
+          "type": "datasheet",
+          "textEn": "Preysight (6\" Aura): WAR DOGS ranged gain [IGNORES COVER]. Grav-pinned: INFANTRY hit by graviton crusher suffers -2\" Move & -2 Charge. Universal 5++.",
+          "textZh": "遠近通用 5++！6\" 內戰犬遠程無視掩體，引力砲壓制敵步兵 -2\" 移動衝鋒。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-acastus-asterius",
+      "nameEn": "Chaos Acastus Knight Asterius",
+      "nameZh": "混沌阿卡斯圖斯・阿斯特里烏斯（T13 30 血超重砲艦）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "8\"",
+        "t": 13,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 30,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "Hull",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ACASTUS",
+        "CHAOS",
+        "FRAME",
+        "KNIGHT ASTERIUS",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 785,
+          "repetitionTax": [
+            0,
+            75,
+            75
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-cast-conv",
+          "nameEn": "Twin conversion beam cannon",
+          "nameZh": "雙聯轉換光束砲（×2）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 16,
+          "ap": -2,
+          "damage": "6",
+          "keywords": [
+            "CONVERSION",
+            "SUSTAINED HITS D3",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ck-w-cast-volk",
+          "nameEn": "Asterius volkite culverin",
+          "nameZh": "沃卡熱射砲（×2）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ck-w-cast-mort",
+          "nameEn": "Karacnos mortar battery",
+          "nameZh": "卡拉克諾斯迫擊砲群",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "BLAST",
+            "IGNORES COVER",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-cast-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-cast-sf",
+          "nameEn": "Sunderer of Fortresses",
+          "nameZh": "堡壘碎裂者（打載具 +1S/+1D、打工事 +2S/+2D！）",
+          "type": "datasheet",
+          "textEn": "Against VEHICLE: +1S/+1D (+2S/+2D vs FORTIFICATION). Deadly Demise 2D6; Super-heavy Walker.",
+          "textZh": "打 [載具] 力量與傷害 +1（防禦工事 +2）；T13 / 2+ 甲 / 30 血！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-chaos-acastus-porphyrion",
+      "nameEn": "Chaos Acastus Knight Porphyrion",
+      "nameZh": "混沌阿卡斯圖斯・波菲里翁（雙聯巨型雷射砲 D6+6 傷！）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "8\"",
+        "t": 13,
+        "sv": "2+",
+        "invuln": "5+",
+        "w": 30,
+        "ld": "6+",
+        "oc": 10,
+        "baseSize": "Hull",
+        "damagedThreshold": 10,
+        "damagedText": "剩 1–10 血：OC -5、命中 -1"
+      },
+      "keywords": [
+        "ACASTUS",
+        "CHAOS",
+        "FRAME",
+        "KNIGHT PORPHYRION",
+        "TITANIC",
+        "TOWERING",
+        "VEHICLE",
+        "WALKER"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 725,
+          "repetitionTax": [
+            0,
+            75,
+            75
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-cpor-magna",
+          "nameEn": "Twin magna lascannon",
+          "nameZh": "雙聯巨型雷射砲（×2）",
+          "type": "ranged",
+          "range": "72\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 18,
+          "ap": -4,
+          "damage": "D6+6",
+          "keywords": [
+            "BLAST",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
+          "id": "ck-w-cpor-ac",
+          "nameEn": "Acastus autocannon",
+          "nameZh": "阿卡斯圖斯機砲（×2）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "ck-w-cpor-iron",
+          "nameEn": "Acastus ironstorm missile pod",
+          "nameZh": "阿卡斯圖斯鐵風暴飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "HEAVY",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cpor-hel",
+          "nameEn": "Helios defence missiles",
+          "nameZh": "赫利俄斯防空飛彈（選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [
+            "ANTI-FLY 2+",
+            "HEAVY"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-cpor-las",
+          "nameEn": "Lascannon",
+          "nameZh": "雷射加農砲（選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-cpor-feet",
+          "nameEn": "Titanic feet",
+          "nameZh": "泰坦巨足踐踏",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 10,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-cpor-bof",
+          "nameEn": "Bastion of Firepower",
+          "nameZh": "火力堡壘（站定全遠程獲 [致命命中]！）",
+          "type": "datasheet",
+          "textEn": "If Remained Stationary, ranged weapons gain [LETHAL HITS]. Deadly Demise 2D6; Super-heavy Walker.",
+          "textZh": "站定射擊全遠程武器獲得 [致命命中]！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-war-dog-brigand",
+      "nameEn": "War Dog Brigand",
+      "nameZh": "戰犬・土匪（遠程雙主砲 · 打據點無視掩體 · 135 分）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "BRIGAND",
+        "CHAOS",
+        "VEHICLE",
+        "WALKER",
+        "WAR DOG"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-brg-ac",
+          "nameEn": "Avenger chaincannon",
+          "nameZh": "復仇者鏈式機砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-brg-spear",
+          "nameEn": "Daemonbreath spear",
+          "nameZh": "魔息熱熔長矛",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 4"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-brg-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-brg-hav",
+          "nameEn": "Havoc multi-launcher",
+          "nameZh": "浩劫多管飛彈（選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-brg-feet",
+          "nameEn": "Armoured feet",
+          "nameZh": "裝甲機械足",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-brg",
+          "nameEn": "Brigand",
+          "nameZh": "土匪射擊（打據點敵軍獲 [無視掩體]！）",
+          "type": "datasheet",
+          "textEn": "Ranged attacks targeting an enemy within range of an objective marker gain [IGNORES COVER]. Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "射擊據點範圍內敵軍全遠程獲 [無視掩體]！135 分超值火力戰犬。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-war-dog-karnivore",
+      "nameEn": "War Dog Karnivore",
+      "nameZh": "戰犬・噬肉者（M14\" 重擲突進衝鋒 · 連擊 1 雙近戰 · 145 分）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "14\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "CHAOS",
+        "KARNIVORE",
+        "VEHICLE",
+        "WALKER",
+        "WAR DOG"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 145
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-kar-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-kar-hav",
+          "nameEn": "Havoc multi-launcher",
+          "nameZh": "浩劫多管飛彈（選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-kar-claw",
+          "nameEn": "Slaughterclaw",
+          "nameZh": "屠戮巨爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-kar-talon",
+          "nameEn": "Reaper chaintalon",
+          "nameZh": "收割者鏈鋸爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-kar",
+          "nameEn": "Karnivore",
+          "nameZh": "噬肉狂奔（免費重擲突進與衝鋒骰！）",
+          "type": "datasheet",
+          "textEn": "Re-roll Advance and Charge rolls for this unit. Deadly Demise D3; 5++ vs ranged; M14\".",
+          "textZh": "14\" 移動＋常駐重擲突進與衝鋒，雙近戰皆帶 [連擊 1]，混沌騎士第一近戰王牌！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-war-dog-stalker",
+      "nameEn": "War Dog Stalker",
+      "nameZh": "戰犬・潛行者（斥候 6\" · 獵殺孤立敵軍致傷 +1 · 135 分）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "CHAOS",
+        "STALKER",
+        "VEHICLE",
+        "WALKER",
+        "WAR DOG"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-stk-ac",
+          "nameEn": "Avenger chaincannon",
+          "nameZh": "復仇者鏈式機砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-stk-spear",
+          "nameEn": "Daemonbreath spear",
+          "nameZh": "魔息熱熔長矛（選配）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 4"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-stk-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-stk-hav",
+          "nameEn": "Havoc multi-launcher",
+          "nameZh": "浩劫多管飛彈（選配）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "INDIRECT FIRE"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-stk-claw",
+          "nameEn": "Slaughterclaw",
+          "nameZh": "屠戮巨爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-stk-tal-s",
+          "nameEn": "Reaper chaintalon (strike)",
+          "nameZh": "收割者鏈鋸爪（重劈選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-stk-tal-w",
+          "nameEn": "Reaper chaintalon (sweep)",
+          "nameZh": "收割者鏈鋸爪（橫掃選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-stk",
+          "nameEn": "Stalker & Scouts 6\"",
+          "nameZh": "斥候 6\" · 獵殺孤立目標（致傷 +1！）",
+          "type": "datasheet",
+          "textEn": "Scouts 6\". If no other enemy units within 6\" of target, +1 to Wound roll. Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "開局前推 [斥候 6\"]！攻擊周圍 6\" 無友軍支援的孤立敵人時致傷 +1。"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-war-dog-executioner",
+      "nameEn": "War Dog Executioner",
+      "nameZh": "戰犬・劊子手（48\" 雙機砲 · 打半血 +1 命中＋斬殺震懾 · 130 分）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "CHAOS",
+        "EXECUTIONER",
+        "VEHICLE",
+        "WALKER",
+        "WAR DOG"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 130
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-exe-ac",
+          "nameEn": "War Dog autocannon",
+          "nameZh": "戰犬機砲（×2）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "ck-w-exe-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-exe-melta",
+          "nameEn": "Daemonbreath meltagun",
+          "nameZh": "魔息熱熔槍（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-exe-feet",
+          "nameEn": "Armoured feet",
+          "nameZh": "裝甲機械足",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-exe",
+          "nameEn": "Executioner",
+          "nameZh": "劊子手處決（打低於半血 +1 命中 ＋ 擊殺引發 3\" 連鎖震懾）",
+          "type": "datasheet",
+          "textEn": "+1 to Hit vs Below Half-strength targets. When destroying an enemy unit, enemies within 3\" take Battle-shock. Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "130 分最便宜長程火力！打半血敵軍命中 +1，殲敵後 3\" 內鄰敵強制震懾！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-war-dog-huntsman",
+      "nameEn": "War Dog Huntsman",
+      "nameZh": "戰犬・獵手（反怪獸／載具全重擲致傷 · 135 分）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "CHAOS",
+        "HUNTSMAN",
+        "VEHICLE",
+        "WALKER",
+        "WAR DOG"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 135
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-hnt-spear",
+          "nameEn": "Daemonbreath spear",
+          "nameZh": "魔息熱熔長矛",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 4"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-hnt-stub",
+          "nameEn": "Diabolus heavy stubber",
+          "nameZh": "魔鬼重型機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-hnt-melta",
+          "nameEn": "Daemonbreath meltagun",
+          "nameZh": "魔息熱熔槍（選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-hnt-tal-s",
+          "nameEn": "Reaper chaintalon (strike)",
+          "nameZh": "收割者鏈鋸爪（重劈 Strike）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-hnt-tal-w",
+          "nameEn": "Reaper chaintalon (sweep)",
+          "nameZh": "收割者鏈鋸爪（橫掃 Sweep）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-hnt",
+          "nameEn": "Huntsman",
+          "nameZh": "巨獸獵手（打怪獸／載具遠近全重擲致傷！）",
+          "type": "datasheet",
+          "textEn": "Re-roll Wound rolls against MONSTER or VEHICLE units. Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "無論熱熔射擊或近戰鏈鋸，打 [怪獸]/[載具] 全重擲致傷！"
+        }
+      ],
+      "wargearOptions": []
+    },
+    {
+      "id": "ck-war-dog-moirax",
+      "nameEn": "War Dog Moirax",
+      "nameZh": "戰犬・摩伊拉克斯（-1 CP 英雄干預 · 黑暗機械教古武）",
+      "role": "Other",
+      "isLegends": false,
+      "maxCopies": 3,
+      "stats": {
+        "m": "12\"",
+        "t": 9,
+        "sv": "3+",
+        "invuln": "5+",
+        "w": 14,
+        "ld": "7+",
+        "oc": 6,
+        "baseSize": "100mm",
+        "damagedThreshold": 5,
+        "damagedText": "剩 1–5 血：OC -3、命中 -1"
+      },
+      "keywords": [
+        "CHAOS",
+        "MOIRAX",
+        "VEHICLE",
+        "WALKER",
+        "WAR DOG"
+      ],
+      "factionKeywords": [
+        "CHAOS KNIGHTS"
+      ],
+      "pointsTiers": [
+        {
+          "models": 1,
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "rangedWeapons": [
+        {
+          "id": "ck-w-moi-volk",
+          "nameEn": "Volkite veuglaire",
+          "nameZh": "沃卡熱射槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-moi-grav",
+          "nameEn": "Graviton pulsar",
+          "nameZh": "引力脈衝砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-VEHICLE 2+",
+            "BLAST"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-moi-ll",
+          "nameEn": "Lightning lock",
+          "nameZh": "閃電鎖鏈槍（選配）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-moi-conv",
+          "nameEn": "Conversion beam cannon",
+          "nameZh": "轉換光束砲（選配）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "CONVERSION",
+            "SUSTAINED HITS D3"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-moi-rad",
+          "nameEn": "Rad cleanser",
+          "nameZh": "輻射淨化器（隨巨爪選配）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "IGNORES COVER",
+            "TORRENT"
+          ],
+          "fixedCount": 1
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "ck-w-moi-feet",
+          "nameEn": "Armoured feet",
+          "nameZh": "裝甲機械足",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
+        },
+        {
+          "id": "ck-w-moi-claw",
+          "nameEn": "Siege claw",
+          "nameZh": "攻城巨爪（選配）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "fixedCount": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ck-ab-moi-pp",
+          "nameEn": "Protection Protocols",
+          "nameZh": "防護協議（英雄干預 -1 CP 且不佔階段次數！）",
+          "type": "datasheet",
+          "textEn": "Target with Heroic Intervention for -1CP regardless of other uses this phase. Deadly Demise D3; 5++ vs ranged.",
+          "textZh": "免費 0 CP 發動英雄干預且無視重複限制！"
+        }
+      ],
+      "wargearOptions": []
+    }
+  ]
+}
