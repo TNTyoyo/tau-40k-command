@@ -1,13 +1,51 @@
 import type { FactionRosterValidator } from '../../core/faction-config.ts';
+import { SM_NON_ULTRAMARINES_CHAPTER_UNIT_IDS } from '../space-marines/chapter-shared.ts';
+
+const NON_ULTRAMARINES_CHAPTER_KEYWORDS = new Set([
+  'BLOOD ANGELS',
+  'DARK ANGELS',
+  'SPACE WOLVES',
+  'BLACK TEMPLARS',
+  'DEATHWATCH',
+  'IMPERIAL FISTS',
+  'IRON HANDS',
+  'SALAMANDERS',
+  'RAVEN GUARD',
+  'WHITE SCARS',
+]);
+const NON_UM_ID_SET = new Set(SM_NON_ULTRAMARINES_CHAPTER_UNIT_IDS);
+const NON_UM_CHAPTER_PREFIX_RE = /^(ba|da|sw|bt|dw)-/i;
 
 /**
  * 11th Edition Ultramarines Roster Validators:
  * - Roboute Guilliman (Supreme Commander): must be Warlord if included.
+ * - Cross-Chapter restriction (v1.7): Ultramarines rosters cannot include Adeptus Astartes units from any other Chapter.
  * - Blade of Ultramar detachment reminder: Mastered Doctrines (+1 reuse to all 3 Combat Doctrines) requires Marneus Calgar in your army.
  */
 export const ULTRAMARINES_ROSTER_VALIDATORS: FactionRosterValidator[] = [
-  ({ roster }) => {
+  ({ roster, unitMap }) => {
     const issues = [];
+
+    for (const ru of roster.units) {
+      const ds = unitMap.get(ru.unitId);
+      const hasOtherChapterKw = ds
+        ? [...ds.keywords, ...ds.factionKeywords].some((kw) =>
+            NON_ULTRAMARINES_CHAPTER_KEYWORDS.has(kw.toUpperCase())
+          )
+        : false;
+      if (
+        NON_UM_ID_SET.has(ru.unitId) ||
+        NON_UM_CHAPTER_PREFIX_RE.test(ru.unitId) ||
+        hasOtherChapterKw
+      ) {
+        const label = ds?.nameZh ?? ds?.nameEn ?? ru.unitId;
+        issues.push({
+          severity: 'error' as const,
+          code: 'UM_NO_OTHER_CHAPTER_UNITS',
+          messageZh: `違規（v1.7 規則）：極限戰士軍表不可混帶其他戰團的阿斯塔特修會單位（「${label}」）！`,
+        });
+      }
+    }
 
     const guilliman = roster.units.find((u) => u.unitId === 'sm-roboute-guilliman');
     if (guilliman && !guilliman.isWarlord) {

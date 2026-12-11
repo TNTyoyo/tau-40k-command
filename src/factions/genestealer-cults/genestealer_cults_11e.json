@@ -10,15 +10,22 @@
   "lastSyncedAt": "2026-12-05",
   "armyRuleNameEn": "Cult Ambush",
   "armyRuleNameZh": "教派伏擊 (Cult Ambush · 復甦點數池)",
-  "armyRuleTextEn": "Start with Resurgence Points by battle size (Incursion: 6, Strike Force: 10, Onslaught: 14). When a Cult Ambush unit is destroyed, spend its Resurgence cost to return an identical unit into Cult Ambush reserves and place a 32mm Cult Ambush marker >9\" from enemies (removed if enemy ends within 8\"). At end of opponent's next Movement phase, deploy wholly within 3\" (1st Battle Round ingress allowed in 11E!).",
-  "armyRuleTextZh": "開局依對戰規模獲得復甦點數（1,000 分 6 點／2,000 分 10 點／3,000 分 14 點）！教派單位全滅時可消耗對應點數滿員復活至教派伏擊並放置 32mm 伏擊標記（放置距敵 >9\"、敵結束移動於 8\" 內移除），對手下個移動階段末可於標記 3\" 內降落（11 版明確允許第 1 戰輪即可降落！）",
+  "armyRuleTextEn": "Start with Resurgence Points by battle size (Incursion: 6, Strike Force: 10, Onslaught: 14). Spend RP to return destroyed Cult Ambush units with a 32mm marker (>9\" placement, removed if enemy ends within 8\"). v1.7: Units can deploy from Strategic Reserves in Battle Round 1 and are NOT destroyed at end of Battle Round 3!",
+  "armyRuleTextZh": "開局依對戰規模獲得復甦點數（1k=6 / 2k=10 / 3k=14）！單位全滅扣點復活並放置 32mm 伏擊標記（距敵 >9\" 放置、敵 8\" 內踩除）。v1.7 明確確認：教派伏擊單位第 1 回合即可從戰略預備隊部署，且第 3 輪結束不會被摧毀！",
   "armyRules": [
     {
       "id": "gsc-cult-ambush",
       "nameEn": "Cult Ambush",
       "nameZh": "教派伏擊 (Cult Ambush · 復甦點數池)",
-      "textEn": "Start with Resurgence Points (Incursion: 6, Strike Force: 10, Onslaught: 14). Spend RP when eligible units are destroyed to return them at full strength into Cult Ambush with a marker (>9\" placement, removed if enemy ends within 8\"). First battle round ingress is explicitly permitted in 11E.",
-      "textZh": "11 版核心軍團規則：開局持有復甦點數（1k=6 / 2k=10 / 3k=14），可於單位陣亡時扣點滿員復活至伏擊並放置 32mm 伏擊標記（距敵 >9\" 放置、敵 8\" 內踩掉），且第 1 戰輪即可從伏擊標記降落！"
+      "textEn": "Start with Resurgence Points by battle size (Incursion: 6, Strike Force: 10, Onslaught: 14). Spend RP to return destroyed Cult Ambush units with a 32mm marker (>9\" placement, removed if enemy ends within 8\"). v1.7: Units can deploy from Strategic Reserves in Battle Round 1 and are NOT destroyed at end of Battle Round 3!",
+      "textZh": "開局依對戰規模獲得復甦點數（1k=6 / 2k=10 / 3k=14）！單位全滅扣點復活並放置 32mm 伏擊標記（距敵 >9\" 放置、敵 8\" 內踩除）。v1.7 明確確認：教派伏擊單位第 1 回合即可從戰略預備隊部署，且第 3 輪結束不會被摧毀！"
+    },
+    {
+      "id": "genestealer-cults-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [

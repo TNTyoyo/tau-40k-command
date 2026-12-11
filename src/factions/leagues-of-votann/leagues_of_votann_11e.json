@@ -19,6 +19,13 @@
       "nameZh": "效率優先 (Prioritised Efficiency · YP 與雙姿態)",
       "textEn": "Start battle in Hostile Acquisition (0–6 YP: +1 Hit vs enemies on objectives, re-roll Advance & Charge). At the end of your Command phase, if you have 7+ YP, switch to Fortify Takeover (+1 Hit while on controlled objectives, non-VEHICLE -1 to be Wounded when S > T). Replaces 10E Judgement Tokens.",
       "textZh": "11 版全面取代審判標記！透過控點與技能累積產出點數 (YP)，於我方指揮階段末依 0–6 YP（敵意收購）或 7+ YP（鞏固接管）自動切換全軍核心戰術姿態！"
+    },
+    {
+      "id": "leagues-of-votann-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [

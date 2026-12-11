@@ -188,34 +188,34 @@ test('Imperial Knights enforces ARMIGERS detachment mutex (Spearhead-at-Arms <->
   assert.ok(errs.some((m) => m.includes('ARMIGERS')), `Expected ARMIGERS mutex error, got: ${JSON.stringify(errs)}`);
 });
 
-test('Code Chivalric engine awards +2 CP on chosen oath, +3 CP on randomized oath, and marks Honoured once', () => {
+test('Code Chivalric engine awards +1 CP on chosen oath, +2 CP on randomized oath, and marks Honoured once (v1.7)', () => {
   const ik = getFactionById('imperial-knights');
   let battle = createBattleFromRoster(DEFAULT_IK_ROSTER, ik);
   assert.ok(battle.codeChivalric);
   assert.equal(battle.codeChivalric!.isHonoured, false);
 
-  // Chosen oath -> +2 CP
+  // Chosen oath -> +1 CP (v1.7)
   battle = selectCodeChivalricDeed(battle, 'reclaim');
   battle = selectCodeChivalricQuality(battle, 'eager-challenge');
   assert.equal(battle.codeChivalric!.wasRandomized, false);
   const startCp = battle.myCp;
   const chosenResult = fulfilCodeChivalricOath(battle);
-  assert.equal(chosenResult.cpGained, 2);
-  assert.equal(chosenResult.nextBattle.myCp, startCp + 2);
+  assert.equal(chosenResult.cpGained, 1);
+  assert.equal(chosenResult.nextBattle.myCp, startCp + 1);
   assert.equal(chosenResult.nextBattle.codeChivalric!.isHonoured, true);
   // Idempotent if called again
   const duplicateResult = fulfilCodeChivalricOath(chosenResult.nextBattle);
   assert.equal(duplicateResult.cpGained, 0);
 
-  // Randomized oath -> +3 CP
+  // Randomized oath -> +2 CP (v1.7)
   const battle2 = createBattleFromRoster(DEFAULT_IK_ROSTER, ik);
   const rolled = rollRandomCodeChivalricOath(battle2, 5, 6);
   assert.equal(rolled.deed.id, 'reap-tally');
   assert.equal(rolled.quality.id, 'unsullied-legacy');
   assert.equal(rolled.nextBattle.codeChivalric!.wasRandomized, true);
   const randFulfil = fulfilCodeChivalricOath(rolled.nextBattle);
-  assert.equal(randFulfil.cpGained, 3);
-  assert.equal(randFulfil.nextBattle.myCp, battle2.myCp + 3);
+  assert.equal(randFulfil.cpGained, 2);
+  assert.equal(randFulfil.nextBattle.myCp, battle2.myCp + 2);
 });
 
 // =============================================================================
@@ -276,14 +276,15 @@ test('Chaos Knights enforces WAR DOGS detachment mutex and Houndpack Lance >= 3 
   );
 });
 
-test('Harbingers of Dread engine activates R1/R3/R5 abilities, toggles manually, and deduplicates 2D6 random rolls', () => {
+test('Harbingers of Dread engine activates R1/R2/R4 abilities, toggles manually, and deduplicates 2D6 random rolls (v1.7)', () => {
   const ck = getFactionById('chaos-knights');
   let battle = createBattleFromRoster(DEFAULT_CK_ROSTER, ck);
   assert.ok(battle.harbingersOfDread);
   assert.equal(isDreadActivationRound(1), true);
-  assert.equal(isDreadActivationRound(2), false);
-  assert.equal(isDreadActivationRound(3), true);
-  assert.equal(isDreadActivationRound(5), true);
+  assert.equal(isDreadActivationRound(2), true);
+  assert.equal(isDreadActivationRound(3), false);
+  assert.equal(isDreadActivationRound(4), true);
+  assert.equal(isDreadActivationRound(5), false);
 
   battle = toggleDreadAbility(battle, 'despair');
   assert.deepEqual(battle.harbingersOfDread!.activeDreadIds, ['despair']);
@@ -296,7 +297,7 @@ test('Harbingers of Dread engine activates R1/R3/R5 abilities, toggles manually,
   assert.deepEqual(roll1.nextBattle.harbingersOfDread!.lastRandomRoll, [1, 2]);
 
   // Roll 2D6 -> (3=darkness, 6=dominion) -> both added (stacking!)
-  const roll2 = rollRandomDreadPair({ ...roll1.nextBattle, round: 3 }, 3, 6);
+  const roll2 = rollRandomDreadPair({ ...roll1.nextBattle, round: 2 }, 3, 6);
   assert.equal(roll2.added.length, 2);
   assert.deepEqual(roll2.nextBattle.harbingersOfDread!.activeDreadIds, ['despair', 'doom', 'darkness', 'dominion']);
 });

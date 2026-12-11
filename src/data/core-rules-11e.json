@@ -1,4 +1,6 @@
 {
+  "version": "11E Core Rules & Balance Update v1.7 (2026-12-09)",
+  "updatedAt": "2026-12-09",
   "battleSizes": {
     "incursion": {
       "id": "incursion",
@@ -43,12 +45,12 @@
       "nameZh": "指揮階段",
       "nameEn": "Command",
       "myChecklist": [
-        "點擊「+1 CP」領取本回合指揮點",
+        "點擊「+1 CP」領取本回合核心 CP（v1.7 規則：戰帥 WARLORD 若已陣亡，戰輪開始不獲得戰帥額外 +1 CP）",
         "檢查紅框標示「低於半數（Below Half-strength）」單位，執行戰鬥震懾測試（11版不自動解除！）",
         "結算主要任務分數（第 2–5 回合）與抽取次要任務牌"
       ],
       "oppChecklist": [
-        "對手指揮階段：確認雙方各得 +1 核心 CP",
+        "對手指揮階段：確認雙方各得 +1 核心 CP（戰帥已陣亡則無法領取戰略指揮官 +1 CP）",
         "留意可於指揮階段觸發的派系或核心計謀"
       ]
     },
@@ -238,10 +240,10 @@
       "categoryZh": "戰略詭計",
       "whenEn": "Opponent's Charge phase after an enemy finishes a Charge move.",
       "whenZh": "對手衝鋒階段，敵方單位完成衝鋒移動後。",
-      "targetEn": "One unit within 6\" of that enemy.",
-      "targetZh": "6\" 內的己方單位。",
+      "targetEn": "One unit within 6\" of that enemy (v1.7 FAQ: a unit that used Shock Disembark cannot be selected).",
+      "targetZh": "6\" 內的己方單位（v1.7 FAQ：透過『迅速脫離 Shock Disembark』下車之單位不可成為目標）。",
       "effectEn": "Intervene / counter-charge (+1CP option for Into the Fray).",
-      "effectZh": "立即反衝鋒介入戰團（可加付 +1 CP 強化切入接戰）。",
+      "effectZh": "立即反衝鋒介入戰團（可加付 +1 CP 強化切入接戰；v1.7 FAQ 迅速脫離單位不可被指定）。",
       "isCounterPlay": true
     },
     {

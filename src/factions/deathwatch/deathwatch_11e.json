@@ -539,21 +539,53 @@
           ]
         },
         {
-          "id": "dw-vet-combi",
-          "nameEn": "Combi-weapon",
-          "nameZh": "複合武器",
+          "id": "dw-vet-combi-damnatus",
+          "nameEn": "Combi-weapon - Damnatus",
+          "nameZh": "複合武器・處刑",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1,
+          "sourceNote": "v1.7 更新：處刑模式加上 [熱熔 2]"
+        },
+        {
+          "id": "dw-vet-combi-purgatus",
+          "nameEn": "Combi-weapon - Purgatus",
+          "nameZh": "複合武器・淨化",
           "type": "ranged",
           "range": "24\"",
-          "attacks": "1",
-          "skill": "4+",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1,
+          "sourceNote": "v1.7 更新：淨化模式移除 [熱熔 2]"
+        },
+        {
+          "id": "dw-vet-combi-infernus",
+          "nameEn": "Combi-weapon - Infernus",
+          "nameZh": "複合武器・煉獄",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
           "strength": 4,
-          "ap": -1,
+          "ap": 0,
           "damage": "1",
           "keywords": [
-            "ANTI-INFANTRY 4+",
-            "DEVASTATING WOUNDS",
-            "RAPID FIRE 1"
-          ]
+            "BLAST",
+            "TORRENT"
+          ],
+          "fixedCount": 1
         }
       ],
       "meleeWeapons": [
@@ -1127,7 +1159,7 @@
           "range": "36\"",
           "attacks": "3",
           "skill": "3+",
-          "strength": 9,
+          "strength": 7,
           "ap": -2,
           "damage": "2",
           "keywords": [
@@ -1143,7 +1175,7 @@
           "range": "36\"",
           "attacks": "3",
           "skill": "3+",
-          "strength": 10,
+          "strength": 8,
           "ap": -3,
           "damage": "3",
           "keywords": [
@@ -2013,7 +2045,9 @@
         "GRENADES",
         "IMPERIUM",
         "KILL TEAM",
-        "TALONSTRIKE KILL TEAM"
+        "TALONSTRIKE KILL TEAM",
+        "TACTICUS",
+        "GRAVIS"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",

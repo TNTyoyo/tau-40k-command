@@ -12,7 +12,7 @@ import {
 /**
  * Interactive 11th Edition Chaos Knights Battle HUD Widget:
  * - Always highlights permanent Deathly Terror (9" Aura: enemy Ld -1; 12" if Dominion active).
- * - Prompts at Battle Rounds 1, 3, 5 to either pick 1 Dread ability manually OR roll 2D6 for 2 random abilities.
+ * - Prompts at Battle Rounds 1, 2, 4 to either pick 1 Dread ability manually OR roll 2D6 for 2 random abilities.
  * - Displays all 6 Dread abilities (Despair/Doom/Darkness/Dismay/Delirium/Dominion) illuminated until end of battle.
  */
 export const HarbingersOfDreadWidget: React.FC = () => {
@@ -74,7 +74,7 @@ export const HarbingersOfDreadWidget: React.FC = () => {
               )}
             </div>
             <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-              於 <b>R1、R3、R5</b> 戰輪開始時，選擇「點擊卡片自選 1 項」或「隨機擲 2D6 拿 2 項」恐懼能力，亮燈後持續生效至終局（不重複疊加）！
+              於 <b>R1、R2、R4</b> 戰輪開始時，選擇「點擊卡片自選 1 項」或「隨機擲 2D6 拿 2 項」恐懼能力，亮燈後持續生效至終局（不重複疊加）！
             </p>
           </div>
         </div>

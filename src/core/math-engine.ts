@@ -9,6 +9,7 @@ export interface AttackCalcInput {
   targetWounds: number;
   targetModels: number;
   hasCover: boolean; // 11e: -1 BS unless IGNORES COVER!
+  targetHasStealth?: boolean; // 11e v1.7 rule 24.18: Stealth gives Cover (-1 BS) and nullifies [IGNORES COVER]
   isGuided: boolean; // FTGG: improves BS by 1
   observerHasMarkerlight: boolean; // FTGG: grants IGNORES COVER
   withinHalfRange: boolean;
@@ -30,6 +31,7 @@ export interface AttackCalcOutput {
   expectedKills: number;
   hazardousRiskPerWeapon: string | null;
   activeTags: string[];
+  ignoresCoverNegatedByStealth: boolean;
 }
 
 export function expectedDiceValue(expr: string): number {
@@ -73,13 +75,20 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
   const kws = [...input.weapon.keywords, ...(input.extraKeywords ?? [])];
   const activeTags: string[] = [];
 
+  const isMelee =
+    input.weapon.type === 'melee' || input.weapon.range.trim().toLowerCase() === 'melee';
   const isTorrent = hasKw(kws, 'TORRENT');
   const isLethal = hasKw(kws, 'LETHAL HITS');
   const isDevastating = hasKw(kws, 'DEVASTATING WOUNDS');
   const isTwinLinked = hasKw(kws, 'TWIN-LINKED');
   const isHeavy = hasKw(kws, 'HEAVY');
   const isHazardous = hasKw(kws, 'HAZARDOUS');
-  const ignoresCover = hasKw(kws, 'IGNORES COVER') || (input.isGuided && input.observerHasMarkerlight);
+  const rawIgnoresCover =
+    hasKw(kws, 'IGNORES COVER') || (input.isGuided && input.observerHasMarkerlight);
+  const targetStealthActive = !isMelee && Boolean(input.targetHasStealth);
+  const ignoresCoverNegatedByStealth = rawIgnoresCover && targetStealthActive;
+  const effectiveIgnoresCover = rawIgnoresCover && !targetStealthActive;
+  const effectiveHasCover = !isMelee && (input.hasCover || targetStealthActive);
   const sustainedX = getKwNum(kws, 'SUSTAINED HITS');
   const rapidFireX = getKwNum(kws, 'RAPID FIRE');
   const meltaX = getKwNum(kws, 'MELTA');
@@ -93,10 +102,16 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
       skillNum = Math.max(2, skillNum - 1);
       activeTags.push('FTGG 引導 (BS 改善 1)');
     }
-    if (input.weapon.type === 'ranged' && input.hasCover && !ignoresCover) {
+    if (!isMelee && effectiveHasCover && !effectiveIgnoresCover) {
       skillNum = Math.min(6, skillNum + 1);
-      activeTags.push('11版掩體 (-1 BS)');
-    } else if (input.weapon.type === 'ranged' && input.hasCover && ignoresCover) {
+      if (ignoresCoverNegatedByStealth) {
+        activeTags.push('v1.7 規則 24.18：目標具 [隱匿 Stealth]，[無視掩體] 無效（維持 -1 BS 掩體減益）');
+      } else if (targetStealthActive && !input.hasCover) {
+        activeTags.push('目標具 [隱匿 Stealth · 12"外]：遠程 BS -1');
+      } else {
+        activeTags.push('11版掩體 (-1 BS)');
+      }
+    } else if (!isMelee && effectiveHasCover && effectiveIgnoresCover) {
       activeTags.push('無視掩體 [IGNORES COVER]');
     }
     if (input.weapon.type === 'ranged' && isHeavy && input.moved3OrLess) {
@@ -183,5 +198,6 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
       ? '11版危險檢定 (1–2 觸發，機率 33.3% / 把)：普模 1 傷，載具/怪獸/角色 3 傷'
       : null,
     activeTags,
+    ignoresCoverNegatedByStealth,
   };
 }

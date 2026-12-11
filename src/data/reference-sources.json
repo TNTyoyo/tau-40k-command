@@ -2,10 +2,10 @@
   {
     "id": "warhammer-community-downloads",
     "name": "Warhammer Community 40K Downloads",
-    "nameZh": "Warhammer Community 官方下載頁",
+    "nameZh": "Warhammer Community 官方下載與 11E 規則頁",
     "url": "https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/?hl=zh-TW",
     "category": "official",
-    "noteZh": "Games Workshop 官方核心規則、軍需手冊點數表 (MFM)、平衡更新 (Balance Dataslate) 與 FAQ 下載基準。"
+    "noteZh": "Games Workshop 官方 11E 核心規則（40k-rules.warhammer-community.com/zh）、Balance Update v1.7 (2026-12-09)、軍需手冊點數表 (MFM) 與 FAQ 基準。"
   },
   {
     "id": "wahapedia",

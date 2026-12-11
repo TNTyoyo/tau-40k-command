@@ -10,14 +10,17 @@
   "armyRules": [
     {
       "id": "gk-gate-of-infinity",
-      "titleEn": "Gate of Infinity (11E Army Rule)",
-      "titleZh": "無限之門（11 版軍團規則）",
-      "summaryZh": "每回合對手近戰階段結束時，可收起最多 2／3／4 支未接戰灰騎士單位進戰略預備隊，下個我方移動階段立即空降奇襲（含第 1 回合）。",
-      "bulletsZh": [
-        "【規模上限】突襲 1,000 分：最多 2 隊｜打擊部隊 2,000 分：最多 3 隊｜猛攻 3,000 分：最多 4 隊（裝備「禁忌途徑法典」再 +1 隊）。",
-        "【全軍靈能與 2+ 重甲】11 版灰騎士動力甲全面升級為 T5 / Sv 2+，終結者與聖騎士為 T6 / Sv 2+ / 4++，風暴爆彈槍為 S5 AP-1！",
-        "【無互斥標籤】9 個 11 版灰騎士分遣隊在 MFM v1.6 均無 Unique Tag 互斥，只要總 DP 不超標即可自由混搭（1,000 分可單選 3 DP 的亞空間災厄特遣隊）。"
-      ]
+      "nameEn": "Gate of Infinity (11E Army Rule)",
+      "nameZh": "無限之門（11 版軍團規則）",
+      "textEn": "每回合對手近戰階段結束時，可收起最多 2／3／4 支未接戰灰騎士單位進戰略預備隊，下個我方移動階段立即空降奇襲（含第 1 回合）。",
+      "textZh": "每回合對手近戰階段結束時，可收起最多 2／3／4 支未接戰灰騎士單位進戰略預備隊，下個我方移動階段立即空降奇襲（含第 1 回合）。 【規模上限】突襲 1,000 分：最多 2 隊｜打擊部隊 2,000 分：最多 3 隊｜猛攻 3,000 分：最多 4 隊（裝備「禁忌途徑法典」再 +1 隊）。 【全軍靈能與 2+ 重甲】11 版灰騎士動力甲全面升級為 T5 / Sv 2+，終結者與聖騎士為 T6 / Sv 2+ / 4++，風暴爆彈槍為 S5 AP-1！ 【無互斥標籤】9 個 11 版灰騎士分遣隊在 MFM v1.6 均無 Unique Tag 互斥，只要總 DP 不超標即可自由混搭（1,000 分可單選 3 DP 的亞空間災厄特遣隊）。"
+    },
+    {
+      "id": "grey-knights-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [

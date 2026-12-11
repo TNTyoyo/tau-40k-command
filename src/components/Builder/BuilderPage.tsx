@@ -732,16 +732,19 @@ export const BuilderPage: React.FC = () => {
               <div className="space-y-2.5 text-xs pt-1 border-t border-[var(--border-main)]">
                 {faction.armyRules && faction.armyRules.length > 0 ? (
                   <div className="space-y-2">
-                    {faction.armyRules.map((rule, idx) => (
-                      <div key={rule.id} className="tac-inset p-2.5 space-y-1">
-                        <div className="font-bold text-[var(--accent-gold)]">
-                          軍團規則 {idx + 1}：{rule.nameZh}
+                    {faction.armyRules.map((rule, idx) => {
+                      const r = rule as typeof rule & { titleZh?: string; titleEn?: string; summaryZh?: string };
+                      return (
+                        <div key={rule.id} className="tac-inset p-2.5 space-y-1">
+                          <div className="font-bold text-[var(--accent-gold)]">
+                            軍團規則 {idx + 1}：{rule.nameZh || r.titleZh || rule.nameEn || r.titleEn}
+                          </div>
+                          <div className="leading-relaxed">
+                            <RuleText text={rule.textZh || r.summaryZh || rule.textEn} />
+                          </div>
                         </div>
-                        <div className="leading-relaxed">
-                          <RuleText text={rule.textZh || rule.textEn} />
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 ) : (
                   <div className="tac-inset p-2.5">

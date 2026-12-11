@@ -40,7 +40,7 @@ export const CK_DREAD_ABILITIES: CkDreadDef[] = [
     nameZh: '黑暗',
     nameEn: 'Darkness',
     isAura: false,
-    effectZh: '全軍混沌騎士模型獲得 [隱匿 Stealth]（敵方遠程命中 -1）！',
+    effectZh: '敵方從 12" 外射擊我方混沌騎士單位時，該單位擁有 [隱匿 Stealth]（遠程 BS -1，且依 v1.7 規則 24.18 令敵方 [無視掩體] 無效）！',
   },
   {
     id: 'dismay',
@@ -76,11 +76,11 @@ export function createInitialHarbingersState(): HarbingersOfDreadState {
 }
 
 export function isDreadActivationRound(round: number): boolean {
-  return round === 1 || round === 3 || round === 5;
+  return round === 1 || round === 2 || round === 4;
 }
 
 /**
- * Toggles a Dread ability manually (for manual 1-pick at R1/R3/R5 or Traitoris Lance R1 bonus pick).
+ * Toggles a Dread ability manually (for manual 1-pick at R1/R2/R4 or Traitoris Lance R1 bonus pick).
  * Duplicates are never added; active Dread abilities persist until end of battle.
  */
 export function toggleDreadAbility(

@@ -42,12 +42,13 @@ export const AGILE_MANOEUVRES: AgileManoeuvreDef[] = [
   },
   {
     id: 'star-engines',
-    nameZh: '星辰引擎',
+    nameZh: '星光引擎',
     nameEn: 'Star Engines',
-    shortEffectZh: '載具突進 [突擊]',
-    triggerZh: '我方 [載具 (VEHICLE)] 單位進行突進移動時（每階段限 1 次）',
-    effectZh: '本回合結束前，該載具所有遠程武器獲得 [突擊 (ASSAULT)] 能力！',
+    shortEffectZh: '載具移動 +D6+1"',
+    triggerZh: '我方 [載具 (VEHICLE)] 單位進行移動或突進時（每階段限 1 次）',
+    effectZh: '（v1.7 更新）本階段該艾達載具移動距離額外 +D6+1"（方舟戰幫 +1）！',
     repeatableInPhase: false,
+    usesD6Roll: true,
   },
   {
     id: 'sudden-strike',

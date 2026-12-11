@@ -27,6 +27,10 @@ import {
 import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionConfig } from './core/faction-registry.ts';
+import {
+  SITE_RULESET_DISPLAY_VERSION,
+  SITE_RULESET_UPDATED_AT,
+} from './data/ruleset-meta.ts';
 import { registerAdeptaSororitasUiPlugin } from './factions/adepta-sororitas/index.ts';
 import { registerAdmechUiPlugin } from './factions/adeptus-mechanicus/index.ts';
 import { registerAeldariUiPlugin } from './factions/aeldari/index.ts';
@@ -582,8 +586,8 @@ export function App() {
 
       <LegalFooterBar
         activeTab={currentTab}
-        rulesetVersion={activeFaction.rulesetVersion}
-        dataUpdatedAt={activeFaction.baseline.updatedAt ?? '2026-11-29'}
+        rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
+        dataUpdatedAt={SITE_RULESET_UPDATED_AT}
       />
 
       {/* Mobile Floating Glassmorphic Bottom Navigation Dock (4 Core Tabs) */}

@@ -1762,7 +1762,7 @@
         "m": "8\"",
         "t": 10,
         "sv": "2+",
-        "invuln": "3+",
+        "invuln": "4+",
         "w": 16,
         "ld": "5+",
         "oc": 4,
@@ -1882,10 +1882,11 @@
         {
           "id": "da-lion-shield",
           "nameEn": "The Emperor's Shield",
-          "nameZh": "帝皇之盾（11 版更新）",
+          "nameZh": "帝皇之盾（v1.7 更新）",
           "type": "datasheet",
-          "textEn": "3+ Invulnerable Save, permanent Feel No Pain 4+ against Psychic Attacks and mortal wounds, and -1 to Wound rolls against Lion when S > T (or reflects MW on 6s to save — verify exact 11E reflect wording, TODO: 待勘誤核對 (11E)).",
-          "textZh": "11 版更新體質 T10 W16 2+/3++ 並常駐對靈能／致命傷 4+ 無懼傷痛（反傷條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than its Toughness characteristic, subtract 1 from the Wound roll. Once per battle, at the start of any phase, this model can activate The Emperor's Shield to gain a 3+ Invulnerable Save until the end of that phase (v1.7: base InSv lowered to 4+ and Watchers 4+ FNP vs Psychic/MW removed).",
+          "textZh": "【v1.7 更新】① 敵軍攻擊此模型且 S > T 時，致傷擲骰 -1；② 每場限一次，於任一階段開始時可啟動帝皇之盾，該階段內獲得 3+ 無敵豁免（原常駐 3++ 下調為 4++，並移除守望者 4+ 無懼傷痛技能）！",
+          "oncePerBattle": true
         },
         {
           "id": "da-lion-master-strat",
@@ -1903,6 +1904,9 @@
           "textEn": "At the start of your Command phase, select 2 of 3: (1) Mist-Wreathed Shadow Realms (teleport/Deep Strike redeploy); (2) Martial Exemplar (6\" aura re-roll 1s to Hit & Wound in melee); (3) No Hiding From the Watchers (6\" aura Feel No Pain 5+ vs Psychic & MW).",
           "textZh": "我方指揮階段三選二：① 迷霧影界（傳送再部署）；② 武藝楷模（6\" 友軍近戰重骰命中與致傷 1）；③ 看守者庇佑（6\" 友軍對靈能與致命傷 5+ 無懼傷痛）。"
         }
+      ],
+      "oncePerBattleAbilities": [
+        "帝皇之盾 (The Emperor's Shield · 單階段 3+ InSv)"
       ]
     },
     {

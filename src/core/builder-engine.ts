@@ -247,6 +247,15 @@ export function evaluateRoster(
       else counts.other += 1;
     }
 
+    const legacyUpgradeId = (ru as RosterUnit & { upgradeId?: string }).upgradeId;
+    if (legacyUpgradeId && ru.enhancementId) {
+      issues.push({
+        severity: 'error',
+        code: 'UPGRADE_ENHANCEMENT_MUTEX',
+        messageZh: `「${ds?.nameZh ?? ru.unitId}」違規（v1.7 FAQ）：同一單位不可同時裝配 [UPGRADE] 升級與一般強化 (Enhancement)！`,
+      });
+    }
+
     if (ru.enhancementId) {
       const enh = enhMap.get(ru.enhancementId);
       if (enh) {

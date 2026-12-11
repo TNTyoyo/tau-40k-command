@@ -3,6 +3,7 @@ import { Map as MapIcon, Sparkles, Swords, X } from 'lucide-react';
 import {
   BATTLEFIELD_LAYOUTS_11E,
   FORCE_DISPOSITION_MAP,
+  MISSION_FAQ_V1_7_NOTES,
   PRIMARY_MISSION_BY_ID,
   TWIST_CARDS_11E,
 } from '../../data/mission-deck-11e.ts';
@@ -214,6 +215,14 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
                   <p className="text-[11px] text-[var(--text-muted)]">
                     {layoutSpec.summaryZh}（細部賽事地形尺寸請對照官方 Warhammer 40,000 App 對應配置）
                   </p>
+                  <div className="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-[11px] space-y-1">
+                    <div className="font-black text-amber-300">v1.7 任務牌組 FAQ 備忘</div>
+                    <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-main)]">
+                      {MISSION_FAQ_V1_7_NOTES.map((note, idx) => (
+                        <li key={idx}>{note}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               )}
             </>

@@ -5,6 +5,10 @@ import {
   getGlossaryEntriesForFaction,
   getGlossaryTipForFaction,
 } from '../../core/glossary-parser.tsx';
+import {
+  SITE_RULESET_DISPLAY_VERSION,
+  SITE_RULESET_UPDATED_AT,
+} from '../../data/ruleset-meta.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
@@ -119,9 +123,9 @@ export const GlossaryPage: React.FC = () => {
           </div>
         ) : (
           <ProvenanceBadge
-            rulesetVersion="11e"
-            source={`社群整理 11 版通用核心規則＋${factionConfig.nameZh}專屬戰術提示（獨立撰寫，非官方出版物）`}
-            updatedAt={factionConfig.baseline.updatedAt ?? '2026-11-29'}
+            rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
+            source={`社群整理 11 版通用核心規則＋${factionConfig.nameZh}專屬戰術提示（對照官方 40K App 與 Balance Update v1.7）`}
+            updatedAt={SITE_RULESET_UPDATED_AT}
           />
         )}
 
@@ -216,8 +220,9 @@ export const GlossaryPage: React.FC = () => {
       <footer className="tac-card px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
         <ProvenanceBadge
           compact
-          source="社群整理 11 版文本（對齊官方 40K App 11E）"
-          updatedAt="2026-11-29"
+          rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
+          source="社群整理 11 版文本（對齊官方 40K App 11E 與 v1.7 勘誤）"
+          updatedAt={SITE_RULESET_UPDATED_AT}
         />
         <span>共收錄 {factionEntries.length} 條 11 版核心與陣營詞條</span>
       </footer>

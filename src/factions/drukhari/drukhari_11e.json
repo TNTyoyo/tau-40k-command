@@ -26,6 +26,13 @@
       "nameZh": "星盜與巡遊小丑盟軍（250 / 500 / 750 分上限）",
       "textEn": "You may include up to 250/500/750 pts of HARLEQUINS and/or ANHRATHE units (or up to 500/1000/1500 Harlequins in Reaper's Wager). Allied units cannot be Warlord or take Enhancements.",
       "textZh": "軍表可編入 250/500/750 分小丑或星盜盟軍（收割者賭局放寬至 500/1000/1500 分小丑）；盟軍不可為戰帥或裝備強化。"
+    },
+    {
+      "id": "drukhari-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [

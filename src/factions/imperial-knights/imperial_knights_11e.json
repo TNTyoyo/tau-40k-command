@@ -4,9 +4,9 @@
   "nameEn": "Imperial Knights",
   "nameZh": "帝國騎士",
   "armyRuleName": "Code Chivalric & Bondsman & Super-heavy Walker",
-  "armyRuleNameZh": "騎士法典（誓言與榮耀 ＋ 侍從誓約 ＋ 超重型步行機甲）",
+  "armyRuleNameZh": "騎士法典（誓言與榮耀 +1/+2 CP ＋ 侍從誓約 ＋ 超重型機甲）",
   "armyRuleText": "At battle start select (or roll D6 for) 1 Deed and 1 Quality. Quality applies army-wide immediately. Completing your Deed makes your army Honoured and grants +2 CP (+3 CP if Deed/Quality was random, exempt from 1 CP/round cap).",
-  "armyRuleTextZh": "開局選定（或擲 D6 隨機決定）1 項「功績 (Deed)」與 1 項「美德 (Quality)」：美德開局即全軍常駐生效；達成功績後全軍進入「榮耀狀態 (Honoured)」並立刻獲得 +2 CP（若隨機擲骰則 +3 CP，不受每回合 +1 CP 上限限制）！大騎士並具「超重型步行機甲」與指揮階段 12\"「侍從誓約 (Bondsman)」。",
+  "armyRuleTextZh": "開局選定（或擲 D6 隨機決定）1 項「功績 (Deed)」與 1 項「美德 (Quality)」：美德開局常駐生效；v1.7 更新：達成功績進入「榮耀狀態 (Honoured)」並獲得 +1 CP（隨機誓言 +2 CP，不受每回合 +1 CP 上限限制）！大騎士具 12\"「侍從誓約」與超重型機甲（選機動結束擲 1 受 D3 致命傷）。",
   "detachments": [
     {
       "id": "ik-freeblade-company",
@@ -5037,6 +5037,24 @@
         }
       ],
       "wargearOptions": []
+    }
+  ],
+  "armyRuleNameEn": "Code Chivalric & Super-heavy Walker (v1.7)",
+  "armyRuleTextEn": "Select or roll 1 Deed and 1 Quality at battle start. Quality applies immediately; completing Deed grants Honoured (+1 CP, or +2 CP if randomized in v1.7, exempt from 1 CP/round cap). Big Knights have 12\" Bondsman and Super-heavy Walker (24.35 v1.7: roll of 1 -> D3 MW).",
+  "armyRules": [
+    {
+      "id": "imperial-knights-army-rule-primary",
+      "nameEn": "Code Chivalric & Super-heavy Walker (v1.7)",
+      "nameZh": "騎士法典（誓言與榮耀 +1/+2 CP ＋ 侍從誓約 ＋ 超重型機甲）",
+      "textEn": "Select or roll 1 Deed and 1 Quality at battle start. Quality applies immediately; completing Deed grants Honoured (+1 CP, or +2 CP if randomized in v1.7, exempt from 1 CP/round cap). Big Knights have 12\" Bondsman and Super-heavy Walker (24.35 v1.7: roll of 1 -> D3 MW).",
+      "textZh": "開局選定（或擲 D6 隨機決定）1 項「功績 (Deed)」與 1 項「美德 (Quality)」：美德開局常駐生效；v1.7 更新：達成功績進入「榮耀狀態 (Honoured)」並獲得 +1 CP（隨機誓言 +2 CP，不受每回合 +1 CP 上限限制）！大騎士具 12\"「侍從誓約」與超重型機甲（選機動結束擲 1 受 D3 致命傷）。"
+    },
+    {
+      "id": "imperial-knights-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ]
 }

@@ -1119,8 +1119,8 @@
           "whenZh": "我方指揮階段。",
           "targetEn": "One friendly ADEPTUS CUSTODES TERMINATOR unit containing 2+ models.",
           "targetZh": "含 2 名以上模型之 1 支友軍【帝皇禁軍】【終結者】單位。",
-          "effectEn": "Your unit is split into separate units, each containing 1 model with a starting strength of 1.",
-          "effectZh": "本單位拆分為數支各含 1 名模型的獨立單位（各初始兵力為 1），利於多點控場與做動作。"
+          "effectEn": "Your unit is split into separate units, each containing 1 model with a Starting Strength of 1. Split units cannot re-use any once-per-battle abilities that have already been used (v1.7).",
+          "effectZh": "【v1.7 更新】本單位分離為數支起始兵力為 1 的獨立單位，且分離後不可復用「每場限一次」技能。"
         },
         {
           "id": "strat-cust-le-vigil-unending",

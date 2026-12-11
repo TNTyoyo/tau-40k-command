@@ -14,7 +14,7 @@ import {
 /**
  * Interactive 11th Edition Imperial Knights Battle HUD Widget:
  * - Select or D6-roll 1 Deed + 1 Quality (Quality is always active army-wide).
- * - One-click "Fulfil Oath -> Honoured" button granting +2 CP (+3 CP if randomized, exempt from +1 CP/round cap).
+ * - One-click "Fulfil Oath -> Honoured" button granting +1 CP (+2 CP if randomized, exempt from +1 CP/round cap, v1.7).
  * - Command-phase Bondsman (12", or 15" up to 3 Armigers in Spearhead-at-Arms) quick reminder.
  */
 export const CodeChivalricWidget: React.FC = () => {
@@ -26,13 +26,13 @@ export const CodeChivalricWidget: React.FC = () => {
   const activeDeed = IK_DEEDS.find((d) => d.id === state.selectedDeed) ?? IK_DEEDS[0];
   const activeQuality = IK_QUALITIES.find((q) => q.id === state.selectedQuality) ?? IK_QUALITIES[0];
   const isSpearhead = battle.selectedDetachmentIds.includes('ik-spearhead-at-arms');
-  const expectedCp = state.wasRandomized ? 3 : 2;
+  const expectedCp = state.wasRandomized ? 2 : 1;
 
   const handleRandomRoll = () => {
     let summary = '';
     updateBattleWithUndo((cur) => {
       const res = rollRandomCodeChivalricOath(cur);
-      summary = `功績【${res.deed.nameZh}】＋ 美德【${res.quality.nameZh}】（達標 +3 CP！）`;
+      summary = `功績【${res.deed.nameZh}】＋ 美德【${res.quality.nameZh}】（達標 +2 CP！）`;
       return res.nextBattle;
     });
     showToast(`🎲 已隨機擲出騎士誓言：${summary}`, 'success');
@@ -88,7 +88,7 @@ export const CodeChivalricWidget: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-              開局決定 <b>1 項功績 (Deed)</b> ＋ <b>1 項美德 (Quality)</b>（美德常駐全軍；隨機擲骰達標可獲 <b>+3 CP</b>，自選 <b>+2 CP</b>，皆豁免每輪 +1 CP 上限）。
+              開局決定 <b>1 項功績 (Deed)</b> ＋ <b>1 項美德 (Quality)</b>（美德常駐全軍；v1.7 隨機擲骰達標可獲 <b>+2 CP</b>，自選 <b>+1 CP</b>，皆豁免每輪 +1 CP 上限）。
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@ export const CodeChivalricWidget: React.FC = () => {
               onClick={handleRandomRoll}
               className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:border-[#60A5FA] border border-[var(--border-main)] text-xs font-bold text-[#BFDBFE] inline-flex items-center gap-1 cursor-pointer"
             >
-              <Dices className="w-3.5 h-3.5" /> 隨機擲誓言 (+3 CP)
+              <Dices className="w-3.5 h-3.5" /> 隨機擲誓言 (+2 CP)
             </button>
           )}
           <button
@@ -135,7 +135,7 @@ export const CodeChivalricWidget: React.FC = () => {
           <div className="text-[11px] font-black text-[#93C5FD] flex items-center justify-between">
             <span>⚔️ 功績 (Deed · 達標觸發榮耀)</span>
             <span className="text-[10px] text-[var(--text-muted)]">
-              {state.wasRandomized ? '🎲 隨機（+3 CP）' : '自選（+2 CP）'}
+              {state.wasRandomized ? '🎲 隨機（+2 CP）' : '自選（+1 CP）'}
             </span>
           </div>
           <div className="flex flex-wrap gap-1.5">

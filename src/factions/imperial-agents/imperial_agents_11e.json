@@ -14,13 +14,22 @@
       "id": "ia-army-assigned",
       "nameEn": "Assigned Agents",
       "nameZh": "特派探員（獨立編軍 ＋ 帝國盟友外掛額度）",
-      "summaryZh": "以【帝國特勤 (AGENTS OF THE IMPERIUM)】為主陣營時可自由搭配 5 大審判庭／艦隊／刺客分遣隊；外掛至其他帝國陣營時依對戰規模上限：1,000 分 1 隨從＋1 角色＋1 徵調；2,000 分 2＋2＋2；3,000 分 3＋3＋3。"
+      "textEn": "以【帝國特勤 (AGENTS OF THE IMPERIUM)】為主陣營時可自由搭配 5 大審判庭／艦隊／刺客分遣隊；外掛至其他帝國陣營時依對戰規模上限：1,000 分 1 隨從＋1 角色＋1 徵調；2,000 分 2＋2＋2；3,000 分 3＋3＋3。",
+      "textZh": "以【帝國特勤 (AGENTS OF THE IMPERIUM)】為主陣營時可自由搭配 5 大審判庭／艦隊／刺客分遣隊；外掛至其他帝國陣營時依對戰規模上限：1,000 分 1 隨從＋1 角色＋1 徵調；2,000 分 2＋2＋2；3,000 分 3＋3＋3。"
     },
     {
       "id": "ia-army-shadow",
       "nameEn": "Shadow Assignment",
       "nameZh": "暗影調派（開戰前刺客即時互換）",
-      "summaryZh": "主陣營為帝國特勤時，於「宣告戰鬥編組」步驟可將任一刺客替換為另一名點數不超過原刺客的刺客廳刺客（全軍四名刺客各限 1 名，且刺客不可任戰帥）。"
+      "textEn": "主陣營為帝國特勤時，於「宣告戰鬥編組」步驟可將任一刺客替換為另一名點數不超過原刺客的刺客廳刺客（全軍四名刺客各限 1 名，且刺客不可任戰帥）。",
+      "textZh": "主陣營為帝國特勤時，於「宣告戰鬥編組」步驟可將任一刺客替換為另一名點數不超過原刺客的刺客廳刺客（全軍四名刺客各限 1 名，且刺客不可任戰帥）。"
+    },
+    {
+      "id": "imperial-agents-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [

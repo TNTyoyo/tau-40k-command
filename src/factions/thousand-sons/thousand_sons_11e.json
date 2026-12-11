@@ -26,6 +26,13 @@
       "nameZh": "導引亞空間（+1D6 衝強化門檻與反噬風險）",
       "textEn": "After rolling 2D6, you may optionally roll a 3rd D6. If ANY double or triple appears among the 3 dice (~44.4% chance), the caster's unit suffers D3 mortal wounds — if it survives, add all 3 dice (+Magnus +2 / Ahriman +1 / Mutalith +1) to hit the enhanced Ritual threshold!",
       "textZh": "擲完 2D6 後可決定是否加擲第 3 顆 D6 衝高強化門檻（約 44.4% 機率出現對子／三條吃 D3 致命傷）；若搭配瑪格努斯 (+2)、阿爾曼 (+1) 或變異漩渦巨獸 6\" 光環 (+1)，極易觸發 10+/11+/12+ 強化版效果！"
+    },
+    {
+      "id": "thousand-sons-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1762,8 +1769,8 @@
           "id": "ts-ab-dpt-stealth",
           "nameEn": "Stealth Aura (6\") & Lone Operative (3\")",
           "nameZh": "6\" 步兵隱匿光環 ＋ 儀式增益",
-          "textEn": "Within 3\" of TS Infantry: Lone Operative; 6\" friendly TS Infantry gains [STEALTH]; nearby Psyker death grants +1 Ritual test (max +2). // TODO: 待勘誤核對 (11E) 武器精確數值",
-          "textZh": "6\" 內友軍千子步兵享 [隱匿]；距步兵 3\" 內享 [孤獨特工]；9\" 內友軍靈能陣亡時自身儀式檢定永久 +1（上限 +2）！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+          "textEn": "Within 3\" of TS Infantry: Lone Operative; 6\" aura grants friendly TS Infantry [STEALTH] outside 12\" (v1.7); nearby Psyker death grants +1 Ritual test (max +2). // TODO: 待勘誤核對 (11E) 武器精確數值",
+          "textZh": "【v1.7 更新】6\" 內友軍千子步兵於 12\" 外擁有 [隱匿 Stealth]；距步兵 3\" 內享 [孤獨特工]；9\" 內友軍靈能陣亡時自身儀式檢定永久 +1（上限 +2）！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
         }
       ],
       "wargearOptions": [],

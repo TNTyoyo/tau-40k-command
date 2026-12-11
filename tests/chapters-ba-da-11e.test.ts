@@ -243,12 +243,12 @@ test('Part 3 — Dark Angels (`extends: "space-marines"`): inheritance, DEATHWIN
   assert.ok(daById.get('sm-lieutenant')?.leaderTargets?.includes('da-inner-circle-companions'));
   assert.ok(daById.get('sm-captain-on-bike')?.leaderTargets?.includes('da-ravenwing-black-knights'));
 
-  // Lion El'Jonson 11E stats & points (415 pts, T10, W16, 2+/3++)
+  // Lion El'Jonson 11E v1.7 stats & points (415 pts, T10, W16, 2+/4++)
   const lion = daById.get('da-lion-eljonson')!;
   assert.equal(lion.pointsTiers[0].basePoints, 415);
   assert.equal(lion.stats.t, 10);
   assert.equal(lion.stats.w, 16);
-  assert.equal(lion.stats.invuln, '3+');
+  assert.equal(lion.stats.invuln, '4+');
 
   // UNIQUE: TERMINATOR mutex between Wrath of the Rock (2DP) and Terminator Storm Force (1DP)!
   const mutexRoster: ArmyRoster = {

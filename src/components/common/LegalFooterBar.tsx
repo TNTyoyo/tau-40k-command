@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Bug, Check, Copy, ExternalLink, ShieldAlert } from 'lucide-react';
+import { OFFICIAL_RULES_URL_ZH } from '../../data/ruleset-meta.ts';
 import type { AppNavTab } from '../../store/useAppStore.ts';
 
 interface LegalFooterBarProps {
@@ -80,7 +81,18 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-main)] text-[11px] font-mono-hud text-[var(--text-muted)]">
-          <span>資料版本：{rulesetVersion}</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>資料版本：{rulesetVersion}</span>
+            <a
+              href={OFFICIAL_RULES_URL_ZH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--accent-cyan)] hover:underline inline-flex items-center gap-1"
+            >
+              官方 11E 繁中規則參照
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
           <span>最後更新：{dataUpdatedAt}</span>
         </div>
       </div>

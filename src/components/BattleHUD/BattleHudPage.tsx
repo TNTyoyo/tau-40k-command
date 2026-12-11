@@ -10,6 +10,7 @@ import {
   ChevronUp,
   ClipboardList,
   Crosshair,
+  Crown,
   Eye,
   Flame,
   Lock,
@@ -182,6 +183,13 @@ export const BattleHudPage: React.FC = () => {
     : 0;
 
   const isOpponentTurn = battle.activeTurn === 'opponent';
+  const warlordLiveUnit = battle.liveUnits.find((u) => u.isWarlord);
+  const isWarlordDestroyed = Boolean(
+    warlordLiveUnit && warlordLiveUnit.deploymentStatus === 'destroyed'
+  );
+  const isWarlordAlive = Boolean(
+    warlordLiveUnit && warlordLiveUnit.deploymentStatus !== 'destroyed'
+  );
 
   const unitsInReserves = battle.liveUnits.filter(
     (u) => u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
@@ -764,26 +772,57 @@ export const BattleHudPage: React.FC = () => {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {battle.phase === 'command' && (
-                <button
-                  type="button"
-                  disabled={Boolean(checkedSteps['opp-cp'])}
-                  onClick={() =>
-                    guardTouch(() => {
-                      if (checkedSteps['opp-cp']) return;
-                      adjustCp('mine', 1, '對手指揮階段 +1 核心 CP');
-                      adjustCp('opponent', 1, '對手 +1 CP');
-                      setCheckedSteps((p) => ({ ...p, 'opp-cp': true }));
-                      notify('已為雙方各領取 +1 核心 CP', 'success');
-                    })
-                  }
-                  className={`touch-btn px-3.5 py-2 rounded-xl font-black text-xs transition ${
-                    checkedSteps['opp-cp']
-                      ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
-                      : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
-                  }`}
-                >
-                  {checkedSteps['opp-cp'] ? '已領取 ✓' : '雙方各領 +1 核心 CP'}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    disabled={Boolean(checkedSteps['opp-cp'])}
+                    onClick={() =>
+                      guardTouch(() => {
+                        if (checkedSteps['opp-cp']) return;
+                        adjustCp('mine', 1, '對手指揮階段 +1 核心 CP');
+                        adjustCp('opponent', 1, '對手 +1 CP');
+                        setCheckedSteps((p) => ({ ...p, 'opp-cp': true }));
+                        notify('已為雙方各領取 +1 核心 CP', 'success');
+                      })
+                    }
+                    className={`touch-btn px-3.5 py-2 rounded-xl font-black text-xs transition ${
+                      checkedSteps['opp-cp']
+                        ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
+                        : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
+                    }`}
+                  >
+                    {checkedSteps['opp-cp'] ? '已領取 ✓' : '雙方各領 +1 核心 CP'}
+                  </button>
+                  {warlordLiveUnit && (
+                    <button
+                      type="button"
+                      data-testid="warlord-cp-guard-opp"
+                      disabled={isWarlordDestroyed || Boolean(checkedSteps['opp-warlord-cp'])}
+                      onClick={() =>
+                        guardTouch(() => {
+                          if (!isWarlordAlive || checkedSteps['opp-warlord-cp']) return;
+                          adjustCp('mine', 1, `戰帥（${warlordLiveUnit.nameZh}）存活：領取戰輪 +1 CP`);
+                          setCheckedSteps((p) => ({ ...p, 'opp-warlord-cp': true }));
+                          notify('已領取戰帥戰輪 +1 CP（v1.7）', 'success');
+                        })
+                      }
+                      className={`touch-btn px-3 py-2 rounded-xl font-black text-xs inline-flex items-center gap-1.5 transition ${
+                        isWarlordDestroyed
+                          ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-55 cursor-not-allowed'
+                          : checkedSteps['opp-warlord-cp']
+                            ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
+                            : 'border border-[var(--accent-gold)]/70 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] cursor-pointer hover:brightness-110'
+                      }`}
+                    >
+                      <Crown className="w-3.5 h-3.5 shrink-0" />
+                      {isWarlordDestroyed
+                        ? '戰帥已陣亡，無法領取'
+                        : checkedSteps['opp-warlord-cp']
+                          ? '已領取戰帥 CP ✓'
+                          : '戰帥存活 +1 CP'}
+                    </button>
+                  )}
+                </>
               )}
               <button
                 type="button"
@@ -937,26 +976,58 @@ export const BattleHudPage: React.FC = () => {
                   'cmd-cp',
                   1,
                   '領取本回合 +1 核心 CP（雙方各得 +1）',
-                  <button
-                    type="button"
-                    disabled={Boolean(checkedSteps['cmd-cp'])}
-                    onClick={() =>
-                      guardTouch(() => {
-                        if (checkedSteps['cmd-cp']) return;
-                        adjustCp('mine', 1, '我方指揮階段 +1 核心 CP');
-                        adjustCp('opponent', 1, '對手 +1 CP');
-                        setCheckedSteps((p) => ({ ...p, 'cmd-cp': true }));
-                        notify('已領取 +1 核心 CP');
-                      })
-                    }
-                    className={`px-3 py-1.5 rounded-lg font-black text-xs transition ${
-                      checkedSteps['cmd-cp']
-                        ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
-                        : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
-                    }`}
-                  >
-                    {checkedSteps['cmd-cp'] ? '已領取 ✓' : '+1 核心 CP'}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={Boolean(checkedSteps['cmd-cp'])}
+                      onClick={() =>
+                        guardTouch(() => {
+                          if (checkedSteps['cmd-cp']) return;
+                          adjustCp('mine', 1, '我方指揮階段 +1 核心 CP');
+                          adjustCp('opponent', 1, '對手 +1 CP');
+                          setCheckedSteps((p) => ({ ...p, 'cmd-cp': true }));
+                          notify('已領取 +1 核心 CP');
+                        })
+                      }
+                      className={`px-3 py-1.5 rounded-lg font-black text-xs transition ${
+                        checkedSteps['cmd-cp']
+                          ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
+                          : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
+                      }`}
+                    >
+                      {checkedSteps['cmd-cp'] ? '已領取 ✓' : '+1 核心 CP'}
+                    </button>
+                    {warlordLiveUnit && (
+                      <button
+                        type="button"
+                        data-testid="warlord-cp-guard"
+                        disabled={isWarlordDestroyed || Boolean(checkedSteps['cmd-warlord-cp'])}
+                        onClick={() =>
+                          guardTouch(() => {
+                            if (!isWarlordAlive || checkedSteps['cmd-warlord-cp']) return;
+                            adjustCp('mine', 1, `戰帥（${warlordLiveUnit.nameZh}）存活：戰輪開始 +1 CP`);
+                            setCheckedSteps((p) => ({ ...p, 'cmd-warlord-cp': true }));
+                            notify('已領取戰帥戰輪 +1 CP（v1.7）', 'success');
+                          })
+                        }
+                        title="v1.7 規則：戰帥存活於戰場或預備隊時戰輪開始 +1 CP；若戰帥已陣亡則無法領取"
+                        className={`px-2.5 py-1.5 rounded-lg font-black text-xs inline-flex items-center gap-1 transition ${
+                          isWarlordDestroyed
+                            ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-55 cursor-not-allowed'
+                            : checkedSteps['cmd-warlord-cp']
+                              ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
+                              : 'border border-[var(--accent-gold)]/70 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] cursor-pointer hover:brightness-110'
+                        }`}
+                      >
+                        <Crown className="w-3.5 h-3.5 shrink-0" />
+                        {isWarlordDestroyed
+                          ? '戰帥已陣亡，無法領取'
+                          : checkedSteps['cmd-warlord-cp']
+                            ? '戰帥 +1 CP 已領 ✓'
+                            : '戰帥存活 +1 CP'}
+                      </button>
+                    )}
+                  </div>
                 )}
 
                 {renderCheckStep(

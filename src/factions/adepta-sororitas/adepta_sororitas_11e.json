@@ -26,6 +26,13 @@
       "nameZh": "11 版修女雙重附掛（主領袖＋4 大輔助角色）",
       "textEn": "Hospitaller, Imagifier, Dialogus, and Dogmata have the 11E SUPPORT role and can co-attach alongside Canoness, Palatine, Junith Eruita, or Aestred Thurga on the same Sisters unit!",
       "textZh": "救護修女、聖像修女、傳道修女與教義訓誡官皆為 11 版 SUPPORT 副領袖，可與修女長／帕拉丁／朱妮絲同時雙重附掛在同一隊修女上！"
+    },
+    {
+      "id": "adepta-sororitas-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [

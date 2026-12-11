@@ -182,13 +182,13 @@ export const PRIMARY_MISSIONS_11E: PrimaryMission11e[] = [
   {
     id: 'determined-acquisition',
     nameEn: 'Determined Acquisition',
-    nameZh: '堅決奪取',
+    nameZh: '堅定攻占 (堅決奪取)',
     myDisposition: 'take-and-hold',
     oppDisposition: 'disruption',
-    summaryZh: '主動搶奪新據點並推進至敵方半場，壓縮對手干擾空間。',
+    summaryZh: '主動搶奪敵控據點並維持非己方領地據點控制權，壓縮對手干擾空間。',
     scoringBulletsZh: [
-      'R1–R5 回合結束：每奪取 1 個本回合開始時未控制的非本陣據點 → 2 VP',
-      'R2–R5 指揮階段結束（R5 改回合結束）：每控制 1 個據點 → 3 VP；位於敵方領地內額外 +3 VP',
+      '任意戰鬥輪次：控制 1 個或更多在回合開始時不由您控制的目標（己方領地目標除外）',
+      '第二戰鬥輪次起：每控制 1 個目標（己方領地目標除外）',
     ],
   },
   {
@@ -252,9 +252,9 @@ export const PRIMARY_MISSIONS_11E: PrimaryMission11e[] = [
     nameZh: '懲戒處決',
     myDisposition: 'purge-the-foe',
     oppDisposition: 'disruption',
-    summaryZh: '回合開始點名「定罪」目標並將其逐出戰場，同時壓制據點數。',
+    summaryZh: '回合開始點名「定罪」目標並將其逐出戰場（v1.7 FAQ：可譴責飛行器 Aircraft）。',
     scoringBulletsZh: [
-      '回合開始：指定 1–3 支位於據點上或上回合擊殺過友軍的敵方單位為「定罪 (Condemned)」',
+      '回合開始：指定 1–3 支位於據點上或上回合擊殺過友軍的敵方單位為「定罪 (Condemned)」（v1.7 FAQ：Punishment 主線可譴責飛行器 AIRCRAFT）',
       'R1–R5 任一回合結束：至少 1 支定罪單位離開戰場 → 5 VP',
       'R2–R5 指揮階段結束（R5 改回合結束）：控制 1+ 非本陣據點 → 4 VP；控制據點多於對手 → 5 VP',
       '對局結束：控制對手本陣據點 → 8 VP',
@@ -687,3 +687,9 @@ export const BATTLEFIELD_LAYOUTS_11E: Record<BattleLayoutId, BattlefieldLayoutSp
     ],
   },
 };
+
+export const MISSION_FAQ_V1_7_NOTES: string[] = [
+  '6" 邊緣地形布局可從 6" 處進場執行行動／爭奪目標',
+  'Punishment 主線可譴責飛行器 (AIRCRAFT)',
+];
+

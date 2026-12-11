@@ -272,13 +272,16 @@
       "IGNORES COVER",
       "[IGNORES COVER]"
     ],
-    "category": "weapon",
-    "plainZh": "完全無視對手的掩體增益（包含 [隱匿] 給予的掩體，不吃 11 版 -1 BS）！",
-    "coreRule": "攻擊結算時，目標單位無法享有任何來源的掩體增益（含地形與隱匿規則）。",
-    "is11eChanged": false,
+    "category": "11e-change",
+    "plainZh": "無視敵方「地形掩體」增益；但依 v1.7 規則 24.18，對具 [隱匿 Stealth] 的目標時，[無視掩體] 直接無效！",
+    "coreRule": "攻擊結算時可無視地形給予的掩體增益；但依 11E Balance Update v1.7 核心規則 24.18，若目標單位具備 [隱匿 STEALTH]，則本次攻擊的 [IGNORES COVER] 無效，目標仍維持 -1 BS 減益。",
+    "is11eChanged": true,
     "factionTips": {
-      "tau": "只要 FTGG 觀測單位具 [標記光] 關鍵字，引導單位整輪射擊直接獲得 [無視掩體]！"
-    }
+      "tau": "v1.7 重要提醒：FTGG 觀測單位具 [標記光] 所給予的 [無視掩體] 可抵銷地形掩體，但無法抵銷敵方單位的 [隱匿 Stealth]（如 12\" 外生效之隱匿光環）！"
+    },
+    "changeNote11e": "11 版 v1.7 條文 24.18：當 [無視掩體] 攻擊擁有 [隱匿 Stealth] 之目標時，[無視掩體] 直接無效，無法抵銷掩體 -1 BS 減益！",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "pistol",
@@ -458,13 +461,22 @@
       "Stealth",
       "隱蔽"
     ],
-    "category": "core",
-    "plainZh": "敵人遠程射擊這支單位時，自動視為享有掩體增益（對手 BS 惡化 1）！",
-    "coreRule": "單位中所有模型均具 [隱匿] 時，敵方遠程攻擊一律視為該單位享有掩體增益（BS -1；會被 [無視掩體] 抵消）。",
-    "is11eChanged": false,
+    "category": "11e-change",
+    "plainZh": "敵人遠程射擊這支單位時視為享有掩體增益（對手 BS -1），且依 v1.7 規則 24.18 令敵方 [無視掩體] 直接無效！",
+    "coreRule": "單位中所有模型均具 [隱匿] 時，敵方遠程攻擊一律視為該單位享有掩體增益（BS -1）；且依 Balance Update v1.7（24.18），目標具 [隱匿] 時，攻擊方之 [IGNORES COVER] 無效（目前多數陣營隱匿光環統一改為 12\" 外生效）。",
+    "is11eChanged": true,
     "factionTips": {
-      "tau": "隱形戰鬥服與鬼船戰鬥服核心防禦，逼迫對手拉近距離或交出無視掩體資源。"
-    }
+      "tau": "隱形戰鬥服與鬼船戰鬥服於 v1.7 價值大幅上升：就算對面帶標記光或噴火 [無視掩體]，依舊吃 -1 BS！",
+      "space-marines": "v1.7 更新：暗鴉守衛「影標之爪 (Shadowmark Talon)」隱匿規則統一標註為 12\" 外生效。",
+      "adeptus-mechanicus": "v1.7 更新：「護教軍獵手大隊」友軍隱匿改為 12\" 外生效。",
+      "astra-militarum": "v1.7 更新：「偵察部隊 (Recon Element)」全軍隱匿改為 12\" 外生效。",
+      "chaos-daemons": "v1.7 更新：比拉克／惡魔親王之隱匿保護光環統一標註為 12\" 外生效。",
+      "thousand-sons": "v1.7 更新：奸奇惡魔親王 6\" 隱匿光環改為 12\" 外擁有 [隱匿]。",
+      "chaos-knights": "v1.7 更新：恐懼使者「[3] 黑暗」改為 12\" 外擁有 [隱匿]。"
+    },
+    "changeNote11e": "11 版 v1.7 重大強化：[隱匿] 現在會令攻擊方 [無視掩體] 完全無效；同時多個分遣隊與光環統一規範為「12\" 外生效」。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "feel-no-pain",
@@ -626,10 +638,13 @@
       "運輸載具",
       "TRANSPORT"
     ],
-    "category": "core",
-    "plainZh": "可保護內部步兵免受射擊、高速前推下車；車爆時乘客需擲緊急下車危險骰。",
-    "coreRule": "具 [運輸載具] 關鍵字的單位可依其運載容量乘載友軍步兵；乘客位於車內時不在戰場上，運輸車被毀時須執行緊急下車並陷入戰鬥震懾。",
-    "is11eChanged": false
+    "category": "11e-change",
+    "plainZh": "保護內部步兵高速推進；車爆時乘客完全部屬於 3\" 內（即使必須進入交戰區仍可部署，放不下才摧毀）。",
+    "coreRule": "具 [運輸載具] 關鍵字的單位可依容量載運友軍；依 v1.7 規則 18.05（緊急脫離移動）：運輸工具被摧毀時，模型完全部屬於 3\" 內；若無法避開敵方交戰區，仍可於 3\" 內處於交戰狀態部署，僅在完全放不下時才被摧毀。",
+    "is11eChanged": true,
+    "changeNote11e": "v1.7 規則 18.05：運輸車爆車下車 3\" 內即使無法避開敵軍交戰區仍可處於交戰狀態部署（放不下才摧毀）。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "grenades",
@@ -1223,19 +1238,20 @@
     "terms": [
       "強化上限",
       "Enhancements",
-      "強化名額"
+      "強化名額",
+      "UPGRADE"
     ],
     "category": "core",
     "plainZh": "只有非史詩英雄的 [角色] 才能裝分遣隊強化，且全軍名額有上限（1,000 分 2 個、2,000 分 4 個），每個強化不可重複選！",
-    "coreRule": "每名具 [角色] (CHARACTER) 且非 [史詩英雄] (EPIC HERO) 關鍵字的單位至多裝備 1 項所屬已啟用分遣隊之強化；全軍總強化名額上限依規模決定（突襲 2／打擊部隊 4／猛攻 6），同名強化限帶 1 份（具 [Upgrade] 標籤者除外）。",
+    "coreRule": "每名具 [角色] (CHARACTER) 且非 [史詩英雄] 單位至多裝備 1 項所屬已啟用分遣隊之強化；依 v1.7 FAQ：同一單位不可同時裝配 [UPGRADE] 升級與一般強化 (Enhancement)。全軍強化名額依規模決定（突襲 2／打擊 4／猛攻 6）。",
     "is11eChanged": true,
-    "changeNote11e": "11 版依戰鬥規模調整強化上限（2,000 分提高至 4 個），並允許跨多個已啟用分遣隊選配強化。",
+    "changeNote11e": "11 版依戰鬥規模調整強化上限（2,000 分 4 個）；v1.7 FAQ 明確禁止同一單位同時裝配 [UPGRADE] 升級與一般強化。",
     "factionTips": {
       "tau": "冷星／執法者指揮官與火刃首領皆可裝備強化；指揮官遠見與影陽為史詩英雄，不可裝備強化。",
       "adeptus-custodes": "劍刃冠軍與各式盾牌連長皆可裝備強化；圖拉真・瓦洛里斯為史詩英雄不可裝強化。"
     },
-    "sourceLabel": "Warhammer 40,000 第 11 版核心組軍規則",
-    "updatedAt": "2026-11-30"
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "orks-waaagh",
@@ -2878,12 +2894,12 @@
     ],
     "category": "faction",
     "factionId": "aeldari",
-    "plainZh": "艾達靈族 11 版全新重製軍團規則（全面取消 10 版命運骰 Strands of Fate！）：每個戰輪開始按規模獲得戰鬥專注標記（1k=2 / 2k=4 / 3k=6 枚；方舟戰幫 +1 枚），於移動／射擊／衝鋒／對手階段消耗標記啟動六大「靈敏機動 (Agile Manoeuvres)」：①疾風迅步 +2\" M（每階段可重複）、②閃影避擊免受警戒射擊、③星辰引擎載具突進獲 [突擊]、④突襲迅擊 6\" 聚攏鞏固、⑤伺機而動敵撤退反應移 D6+1\"、⑥隱遁後撤挨打反應移 D6+1\"！",
-    "coreRule": "除「疾風迅步 (Swift as the Wind)」外，其餘 5 種靈敏機動每階段各限使用 1 次，且未消耗標記於戰輪結束時歸零重補。防衛者 (GUARDIANS) 觸發隱遁後撤免耗標記！",
+    "plainZh": "艾達靈族 11 版核心軍團規則：每個戰輪開始按規模獲得戰鬥專注標記（1k=2 / 2k=4 / 3k=6 枚；方舟戰幫 +1 枚），消耗標記啟動六大「靈敏機動」：①疾風迅步 +2\" M、②閃影避擊免受警戒射擊、③星光引擎 (v1.7) 載具移動 +D6+1\"、④突襲迅擊 6\" 聚攏鞏固、⑤伺機而動敵撤退移 D6+1\"、⑥隱遁後撤被射移 D6+1\"！",
+    "coreRule": "除「疾風迅步 (Swift as the Wind)」外，其餘 5 種靈敏機動每階段各限使用 1 次，且未消耗標記於戰輪結束時歸零重補。v1.7 更新：「星光引擎 (Star Engines)」改回載具移動距離 +D6+1\"。",
     "is11eChanged": true,
-    "changeNote11e": "11 版已全面移除舊版 Strands of Fate 命運骰池，改以戰輪刷新之「戰鬥專注標記 (Battle Focus)」驅動 6 種靈敏機動。",
-    "sourceLabel": "Warhammer 40,000 第 11 版 Aeldari Faction Pack (GW MFM v1.6)",
-    "updatedAt": "2026-12-02"
+    "changeNote11e": "11 版移除舊版 Strands of Fate 命運骰池；v1.7 更新星光引擎為載具移動 +D6+1\"。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "ae-aspect-warriors-and-phoenix-lords",
@@ -3058,12 +3074,12 @@
     ],
     "category": "faction",
     "factionId": "genestealer-cults",
-    "plainZh": "基因竊取者教派 11 版核心軍團規則：依戰場規模開局獲得「復甦點數 (Resurgence Points)」（1k=6 / 2k=10 / 3k=14），每當具備教派伏擊的單位全滅時可消耗對應點數，免費在距敵 >9\" 處放置 1 枚 32mm 教派伏擊標記，讓全滅小隊源源不絕從地道重返戰場！",
-    "coreRule": "11 版兩大重要修正：① 敵方移動於教派伏擊標記 8\" 內即移除該標記（不再是舊版 9\"）；② 【第 1 輪起】即可於對手移動階段末或我方增援步驟，將該全滅單位完整編制部屬於標記 3\" 內且距敵 >9\" 處！若「異端信徒集會 (Xenocreed Congregation)」攜帶「先烈事蹟 (Deeds That Speak to the Masses)」強化，開局復甦點額外 +2。",
+    "plainZh": "基因竊取者教派 11 版核心軍團規則：依戰場規模開局獲得「復甦點數 (Resurgence Points)」（1k=6 / 2k=10 / 3k=14），單位全滅時可消耗對應點數放置 32mm 伏擊標記；v1.7 明確規定第 1 回合即可從戰略預備隊部署，且第 3 輪結束不會被摧毀！",
+    "coreRule": "① 敵方移動於教派伏擊標記 8\" 內即移除該標記；② v1.7 明確確認：教派伏擊單位第 1 回合即可從戰略預備隊進場，且第 3 輪結束不會因為未進場而被摧毀！",
     "is11eChanged": true,
-    "changeNote11e": "11 版正式採用穩定的「復甦點數池」取代舊版隨機 4+/5+ 復活擲骰，且明確允許第 1 輪即從教派伏擊標記進場並將敵軍移除距離縮為 8\"。",
-    "sourceLabel": "Warhammer 40,000 第 11 版 Genestealer Cults Faction Pack (GW MFM v1.6)",
-    "updatedAt": "2026-12-05"
+    "changeNote11e": "11 版採用「復甦點數池」取代隨機復活骰；v1.7 明確補充第 1 回合即可進場且第 3 輪結束不會被摧毀。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "gsc-command-and-support",
@@ -3373,11 +3389,11 @@
     ],
     "category": "faction",
     "factionId": "imperial-knights",
-    "plainZh": "帝國騎士 11 版核心軍團規則：①部署後先決定 1 項「功績 (Deed)」與 1 項「美德 (Quality)」（可各擲 D6 隨機或自行挑選）；②全場享有美德增益（如武勇卓絕：每隊重擲 1 命中＋1 致傷）；③達成功績立即進入「榮耀 (Honoured)」狀態並額外獲得 +2 CP（若功績為隨機擲出則 +3 CP，且不受每輪 +1 CP 上限限制）！",
-    "coreRule": "①Bondsman 連結：指揮階段大騎士可為 12\" 內（戒律騎士 15\"）1 具 [ARMIGER] 侍從附加專屬光環；②超重型步行機甲 (Super-heavy Walker)：大騎士移動可跨過 ≤4\" 地形與非泰坦單位，突破大型廢墟時才須擲 D6 判斷是否戰鬥震懾。",
+    "plainZh": "帝國騎士 11 版核心軍團規則：①開局決定 1 項「功績 (Deed)」與 1 項「美德 (Quality)」；②全場享有美德增益；③v1.7 下調：達成功績進入「榮耀 (Honoured)」改為獲得 +1 CP（隨機誓言 +2 CP，不受每輪 +1 CP 上限限制）！",
+    "coreRule": "①Bondsman 連結：指揮階段大騎士可為 12\" 內（戒律 15\"）1 具 [ARMIGER] 侍從附加光環；②超重型機甲 (24.35 v1.7)：大騎士移動可跨過敵方模型（含載具／凶獸，泰坦除外）與 ≤4\" 地形；可選獲得「機動」，移動結束擲 1D6 若為 1 承受 D3 致命傷。",
     "is11eChanged": true,
-    "sourceLabel": "Warhammer 40,000 第 11 版 Imperial Knights Faction Pack (GW MFM v1.6)",
-    "updatedAt": "2026-12-06"
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "ik-chassis-and-armigers",
@@ -3422,7 +3438,7 @@
   {
     "id": "ck-harbingers-of-dread",
     "terms": [
-      "恐懼使者 (Harbingers of Dread · 死亡恐怖＋R1/R3/R5 疊加恐懼)",
+      "恐懼使者 (Harbingers of Dread · 死亡恐怖＋R1/R2/R4 疊加恐懼)",
       "HARBINGERS OF DREAD",
       "Harbingers of Dread",
       "DEATHLY TERROR",
@@ -3432,11 +3448,11 @@
     ],
     "category": "faction",
     "factionId": "chaos-knights",
-    "plainZh": "混沌騎士 11 版核心軍團規則：①全場常駐「死亡恐怖 (Deathly Terror)」光環，我方騎士周圍 9\" 內（或戰犬專屬 9\"／大騎士 12\"）敵軍戰鬥震懾檢定一律 -1；②於第 1、3、5 戰輪開始時，可自選 1 項「恐懼能力 (Dread)」或擲 2D6 隨機獲得 2 項不重複能力，並永久疊加至對戰結束！",
-    "coreRule": "六大恐懼能力：①絕望 (Despair)：敵戰震再 -1；②厄運 (Doom)：攻擊震懾敵軍致傷 +1；③黑暗 (Darkness)：18\" 外獲得 [隱匿]；④驚駭 (Dismay)：戰犬光環內半血敵軍強制戰震；⑤譫妄 (Delirium)：敵軍戰震失敗受 D3 致命傷；⑥統御 (Dominion)：我方騎士移動 +1\" 且 OC +1。",
+    "plainZh": "混沌騎士 11 版核心軍團規則：①全場常駐「致命恐懼 (Deathly Terror)」9\" 光環敵軍 Ld -1；②v1.7 改動：於第 1、2、4 戰輪開始時，自選 1 項「恐懼能力」或擲 2D6 隨機拿 2 項並永久疊加至終局！",
+    "coreRule": "六大恐懼能力：①絕望 (Despair)：敵戰震再 -1；②厄運 (Doom)：攻擊震懾敵軍致傷 +1；③黑暗 (Darkness · v1.7)：敵軍從 12\" 外射擊時擁有 [隱匿]；④沮喪 (Dismay)：光環內未滿血強制戰震；⑤譫妄 (Delirium)：戰震失敗受 D3 致命傷；⑥支配 (Dominion)：光環範圍 +3\"。",
     "is11eChanged": true,
-    "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Knights Faction Pack (GW MFM v1.6)",
-    "updatedAt": "2026-12-06"
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "ck-abhorrent-and-war-dogs",
@@ -3654,8 +3670,113 @@
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines / Ultramarines (GW MFM v1.6)",
     "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "super-heavy-walker",
+    "terms": [
+      "超重型機甲",
+      "超重型步行機甲",
+      "SUPER-HEAVY WALKER",
+      "Super-heavy Walker"
+    ],
+    "category": "11e-change",
+    "plainZh": "大騎士專用移動規則：可跨過非泰坦模型與 ≤4\" 地形；v1.7 可選獲得「機動」，結束擲 1D6 若為 1 承受 D3 致命傷！",
+    "coreRule": "v1.7 核心規則 24.35：具 [超重型機甲] 的模型可穿過敵方模型（含載具／凶獸，僅巨型 TITANIC 模型除外）及 ≤ 4\" 地形；可選獲得「機動 (MOBILE)」，移動結束擲 1D6、擲出 1 時承受 D3 致命傷（已取代舊版戰鬥震懾懲罰）。",
+    "is11eChanged": true,
+    "changeNote11e": "11 版 v1.7（24.35）：可穿過敵方載具／凶獸，並將移動結束擲出 1 的懲罰由「陷入戰鬥震懾」改為「承受 D3 致命傷」。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "monster-vehicle-move-v1-7",
+    "terms": [
+      "凶獸／載具移動 (v1.7 · 17.01)",
+      "Monster/Vehicle Movement",
+      "17.01"
+    ],
+    "category": "11e-change",
+    "plainZh": "v1.7 規則 17.01：凶獸與載具在常規或突進移動時可穿過己方與敵方模型，僅敵方凶獸／載具除外！",
+    "coreRule": "核心規則 17.01（v1.7）：[MONSTER] 與 [VEHICLE] 單位進行常規移動或突進移動時，可穿過己方全部模型（含己方載具與凶獸）以及敵方非凶獸／非載具模型（敵方 MONSTER / VEHICLE 不可穿過）。",
+    "is11eChanged": true,
+    "changeNote11e": "v1.7 新增 17.01 規則：開放載具／凶獸在常規與突進移動時直接穿過己方同型單位與敵方步兵等非載具／非凶獸模型，大幅緩解卡路問題！",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "warlord-cp-v1-7",
+    "terms": [
+      "戰帥 CP 規定 (v1.7)",
+      "WARLORD CP",
+      "戰帥陣亡"
+    ],
+    "category": "11e-change",
+    "plainZh": "戰帥若已處於「被摧毀 (Destroyed)」狀態，每個戰鬥輪次開始時就不再獲得戰帥額外 +1 CP！",
+    "coreRule": "11 版 v1.7 戰帥 CP 規定：當具備戰略指揮官（或同等戰帥額外產點技能）的 WARLORD 模型已處於被摧毀狀態時，玩家於戰鬥輪次開始時不會獲得該 +1 CP（注意：雙人每回合核心 +1 CP 仍照常獲得）。",
+    "is11eChanged": true,
+    "changeNote11e": "v1.7 統一各陣營條文：戰帥陣亡即失去戰輪額外產 CP，保護戰帥生存至關重要！",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "strategic-tactical-commander-v1-7",
+    "terms": [
+      "戰略指揮官 / 戰術指揮官",
+      "STRATEGIC COMMANDER",
+      "TACTICAL COMMANDER",
+      "Strategic Commander",
+      "Tactical Commander"
+    ],
+    "category": "core",
+    "plainZh": "v1.7 為全部 18 個 Faction Pack 陣營補齊的通用指揮機制：戰帥存活每戰輪 +1 CP、指揮官每輪一次核心計謀 -1 CP！",
+    "coreRule": "【戰略指揮官 (Strategic Commander)】每戰鬥輪次開始時，若你的 WARLORD 存活（未被摧毀），獲得 +1 CP；【戰術指揮官 (Tactical Commander)】每軍每戰鬥輪次限一次，對應指揮官角色可使指定其單位之核心計謀 CP 消耗減少 1（最低 0 CP）。",
+    "is11eChanged": true,
+    "changeNote11e": "v1.7（2026-12-09）全面為尚未發行 11 版新聖典之 Faction Pack 陣營統一補齊這兩條核心指揮規則。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "dense-tight-terrain-v1-7",
+    "terms": [
+      "嚴密地形 (≤3\" 封閉門窗 FAQ)",
+      "Tight Terrain",
+      "封閉門窗"
+    ],
+    "category": "core",
+    "plainZh": "v1.7 FAQ：嚴密地形若高度 ≤ 3\" 且為「封閉門窗」架構，模型不可穿牆停止在上面或卡在牆內！",
+    "coreRule": "Balance Update v1.7 FAQ：具有封閉門窗之 ≤ 3\" 嚴密地形牆面不可穿停（模型移動底座不可橫跨穿過並停於封閉門窗地形之內或之牆基處）。",
+    "is11eChanged": true,
+    "changeNote11e": "v1.7 FAQ 明確補充 ≤3\" 封閉門窗嚴密地形之通行與落腳限制。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "shock-disembark-v1-7",
+    "terms": [
+      "迅速脫離不可被英勇介入 (v1.7 FAQ)",
+      "Shock Disembark",
+      "迅速脫離"
+    ],
+    "category": "core",
+    "plainZh": "v1.7 FAQ：使用「迅速脫離 (Shock Disembark)」下車的單位，不能成為「英勇介入 (Heroic Intervention)」的目標！",
+    "coreRule": "Balance Update v1.7 FAQ：透過迅速脫離下車之單位視同不可成為對手「英勇介入」計謀之指定目標。",
+    "is11eChanged": true,
+    "changeNote11e": "v1.7 FAQ 補充迅速脫離與英勇介入的互動限制。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "fallback-desperate-escape-v1-7",
+    "terms": [
+      "後撤穿過全部模型免測狼狽逃亡 (v1.7 FAQ)",
+      "Desperate Escape Exempt",
+      "狼狽逃亡免測"
+    ],
+    "category": "core",
+    "plainZh": "v1.7 FAQ：後撤時若該單位具備「可穿過全部模型」的技能，直接免除狼狽逃亡 (Desperate Escape) 測試！",
+    "coreRule": "Balance Update v1.7 FAQ：任何擁有「移動時可穿過全部模型（例如飛行或靈動穿模型技能）」規則之單位，在執行撤退 (Fall Back) 移動穿過敵方模型時，無須進行狼狽逃亡測試。",
+    "is11eChanged": true,
+    "changeNote11e": "v1.7 FAQ 明確豁免具全模型穿行能力者後撤之狼狽逃亡測試。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   }
 ]
-
-
-

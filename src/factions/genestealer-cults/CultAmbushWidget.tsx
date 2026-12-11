@@ -81,7 +81,7 @@ export const CultAmbushWidget: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
-              開局自動給點（1k 6 點／2k 10 點／3k 14 點）；標記距敵 <b>&gt;9"</b> 放置、敵停 <b>8"</b> 內踩除，<b>11 版第 1 戰輪即可降落！</b>
+              開局自動給點（1k 6 點／2k 10 點／3k 14 點）；標記距敵 <b>&gt;9"</b> 放置、敵停 <b>8"</b> 內踩除，<b>v1.7：第 1 回合即可從戰略預備隊部署，且第 3 輪結束不會被摧毀！</b>
             </p>
           </div>
         </div>
@@ -158,7 +158,7 @@ export const CultAmbushWidget: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#9333EA]/40 bg-[#9333EA]/10 px-3 py-2 text-[11px]">
         <div className="text-[#E9D5FF]">
           場上留存標記 <b className="font-mono-hud text-white">{state.activeMarkers}</b> 枚 · 待降落伏擊隊伍{' '}
-          <b className="font-mono-hud text-white">{state.unitsInAmbush}</b> 隊（對手移動階段末於 3" 內進場，R1 可降落！）
+          <b className="font-mono-hud text-white">{state.unitsInAmbush}</b> 隊（第 1 回合可從戰略預備隊進場，第 3 輪結束不會被摧毀）
         </div>
         <button
           type="button"

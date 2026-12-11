@@ -14,13 +14,22 @@
       "id": "cd-army-shadow",
       "nameEn": "The Shadow of Chaos",
       "nameZh": "混沌陰影（惡魔顯現 ＋ 惡魔恐懼）",
-      "summaryZh": "①我方部署區恆為混沌陰影；②任一階段開始時控過半無主之地／敵部署區據點，該區即成陰影（大惡魔 6\" 光環亦為陰影）；③惡魔顯現：陰影內我方戰震 +1，通過回復 D3 血（戰線改為復活 D3 模）；④惡魔恐懼：陰影內或大惡魔 6\" 內敵軍戰震 -1，失敗吃 D3 致命傷！"
+      "textEn": "①我方部署區恆為混沌陰影；②任一階段開始時控過半無主之地／敵部署區據點，該區即成陰影（大惡魔 6\" 光環亦為陰影）；③惡魔顯現：陰影內我方戰震 +1，通過回復 D3 血（戰線改為復活 D3 模）；④惡魔恐懼：陰影內或大惡魔 6\" 內敵軍戰震 -1，失敗吃 D3 致命傷！",
+      "textZh": "①我方部署區恆為混沌陰影；②任一階段開始時控過半無主之地／敵部署區據點，該區即成陰影（大惡魔 6\" 光環亦為陰影）；③惡魔顯現：陰影內我方戰震 +1，通過回復 D3 血（戰線改為復活 D3 模）；④惡魔恐懼：陰影內或大惡魔 6\" 內敵軍戰震 -1，失敗吃 D3 致命傷！"
     },
     {
       "id": "cd-army-pact",
       "nameEn": "Daemonic Pact",
       "nameZh": "惡魔盟約（混沌陣營外掛規則）",
-      "summaryZh": "混沌星際戰士與混沌騎士可外掛惡魔盟友（1k≤250、2k≤500、3k≤750），同神非戰線數不可多於戰線數，且不可為戰帥或配強化。"
+      "textEn": "混沌星際戰士與混沌騎士可外掛惡魔盟友（1k≤250、2k≤500、3k≤750），同神非戰線數不可多於戰線數，且不可為戰帥或配強化。",
+      "textZh": "混沌星際戰士與混沌騎士可外掛惡魔盟友（1k≤250、2k≤500、3k≤750），同神非戰線數不可多於戰線數，且不可為戰帥或配強化。"
+    },
+    {
+      "id": "chaos-daemons-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1295,8 +1304,8 @@
           "nameEn": "The Dark Master & Shadow Form",
           "nameZh": "黑暗之主（6\" 陰影光環 ＋ 每輪三選一暗影型態）",
           "type": "datasheet",
-          "textEn": "Area within 6\" is always Shadow of Chaos. Each battle round select 1 Shadow Form: Wreathed in Shadows (6\" 18\" Lone Op), Pall of Despair (9\" force Battle-shock & heal D3), or Shadow Lord (6\" reroll Hit 1s). Supreme Commander (must be Warlord).",
-          "textZh": "周圍 6\" 恆定視為【混沌陰影】！每戰輪開始三選一光環：①暗影庇護（6\" 內友軍 18\" 外不可射）；②絕望帷幕（9\" 內殘血敵軍逼震懾並自回 D3）；③暗影領主（6\" 內全友軍重擲命中 1）。最高統帥（必為戰帥）。"
+          "textEn": "Area within 6\" is always Shadow of Chaos. Each battle round select 1 Shadow Form: Wreathed in Shadows (6\" allies untargetable >18\" & >12\" Stealth note v1.7), Pall of Despair (9\" force Battle-shock & heal D3), or Shadow Lord (6\" reroll Hit 1s). Supreme Commander (must be Warlord).",
+          "textZh": "周圍 6\" 恆定視為【混沌陰影】！每戰輪開始三選一光環：①暗影庇護（6\" 內友軍 18\" 外不可射；v1.7 隱匿類光環均為 12\" 外生效）；②絕望帷幕（9\" 內殘血敵軍逼震懾並自回 D3）；③暗影領主（6\" 內全友軍重擲命中 1）。最高統帥（必為戰帥）。"
         }
       ],
       "wargearOptions": [],
@@ -3159,8 +3168,8 @@
           "nameEn": "Daemonic Lord · Prince of Darkness · Unholy Vigour · Daemonic Allegiance",
           "nameZh": "步兵旁獨行特工 ＋ 6\" 隱匿光環 ＋ 每場一次 3++ 無敵 ＋ 四神效忠加成",
           "type": "datasheet",
-          "textEn": "Lone Operative within 3\" of Daemons Infantry. 6\" Stealth aura. 1/battle 3++ for a phase. Pick God: Khorne (+2S), Tzeentch (+3A gun), Nurgle (+1T), Slaanesh (+2\"M).",
-          "textZh": "距友軍惡魔步兵 3\" 內獲獨行特工！6\" 內友軍全享 [隱匿]；每場一次開 3++ 無敵；編組選四神獲得專屬加成。"
+          "textEn": "Lone Operative within 3\" of Daemons Infantry. 6\" aura grants Stealth outside 12\" (v1.7). 1/battle 3++ for a phase. Pick God: Khorne (+2S), Tzeentch (+3A gun), Nurgle (+1T), Slaanesh (+2\"M).",
+          "textZh": "距友軍惡魔步兵 3\" 內獲獨行特工！6\" 內友軍於 12\" 外擁有 [隱匿 Stealth]（v1.7）；每場一次開 3++ 無敵；編組選四神獲得專屬加成。"
         }
       ],
       "wargearOptions": [],

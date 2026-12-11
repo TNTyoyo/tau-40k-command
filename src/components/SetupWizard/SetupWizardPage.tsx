@@ -47,6 +47,7 @@ import {
   getPrimaryMissionForPairing,
   getUnlockedDispositionsForRoster,
   MIRROR_PRIMARY_MISSION_IDS,
+  MISSION_FAQ_V1_7_NOTES,
   PRIMARY_MISSION_BY_ID,
   TWIST_CARDS_11E,
 } from '../../data/mission-deck-11e.ts';
@@ -896,6 +897,14 @@ export const SetupWizardPage: React.FC = () => {
               <p className="text-xs text-[var(--text-muted)]">
                 {BATTLEFIELD_LAYOUTS_11E[layout].summaryZh}
               </p>
+              <div className="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-[11px] space-y-1">
+                <div className="font-black text-amber-300">v1.7 任務牌組 FAQ 備忘</div>
+                <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-main)]">
+                  {MISSION_FAQ_V1_7_NOTES.map((note, idx) => (
+                    <li key={idx}>{note}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Optional Twist Panel (Default OFF in Novice Mode) */}

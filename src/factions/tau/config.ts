@@ -32,6 +32,24 @@ function buildTauBaseline(): FactionBaselineData {
     nameZh: overlay.factionNameZh,
     armyRuleNameZh: TAU_ARMY_RULE_DISPLAY,
     armyRuleTextZh: overlay.armyRuleTextZh,
+    armyRules: [
+      {
+        id: 'tau-ftgg-army-rule',
+        nameEn: baseline.armyRuleNameEn,
+        nameZh: TAU_ARMY_RULE_DISPLAY,
+        textEn: baseline.armyRuleTextEn,
+        textZh: overlay.armyRuleTextZh,
+      },
+      {
+        id: 'tau-v1-7-commanders',
+        nameEn: 'Strategic Commander & Tactical Commander (v1.7)',
+        nameZh: '戰略指揮官 / 戰術指揮官（v1.7 通用新規）',
+        textEn:
+          'Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.',
+        textZh:
+          '【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。',
+      },
+    ],
     droneGlobalNoteZh: overlay.droneGlobalNoteZh,
     detachments: baseline.detachments.map((det) => {
       const detOv = overlay.detachments[det.id];

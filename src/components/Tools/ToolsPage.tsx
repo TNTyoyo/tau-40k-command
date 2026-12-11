@@ -68,6 +68,7 @@ export const ToolsPage: React.FC = () => {
   const [targetSv, setTargetSv] = useState(3);
   const [targetInvuln, setTargetInvuln] = useState<number | undefined>(undefined);
   const [hasCover, setHasCover] = useState(true);
+  const [targetHasStealth, setTargetHasStealth] = useState(false);
   const [isGuided, setIsGuided] = useState(calcSeed?.isGuided ?? (factionConfig.id === 'tau'));
   const [obsMarkerlight, setObsMarkerlight] = useState(
     calcSeed?.observerHasMarkerlight ?? (factionConfig.id === 'tau')
@@ -89,8 +90,11 @@ export const ToolsPage: React.FC = () => {
     [selectedWeapon]
   );
   const effectiveHasCover = !isMeleeWeapon && hasCover;
+  const effectiveTargetHasStealth = !isMeleeWeapon && targetHasStealth;
+  const hasIgnoresCoverSource = obsMarkerlight || weaponHasIgnoresCover;
+  const ignoresCoverBlockedByStealth = effectiveTargetHasStealth && hasIgnoresCoverSource;
   const coverNegatedByMarkerlight =
-    effectiveHasCover && (obsMarkerlight || weaponHasIgnoresCover);
+    effectiveHasCover && hasIgnoresCoverSource && !effectiveTargetHasStealth;
 
   // When switching factions, reset calculator weapon to first weapon of the active faction
   useEffect(() => {
@@ -111,6 +115,7 @@ export const ToolsPage: React.FC = () => {
         calcSeed.weapon.range.trim().toLowerCase() === 'melee'
       ) {
         setHasCover(false);
+        setTargetHasStealth(false);
       }
       if (typeof calcSeed.isGuided === 'boolean') setIsGuided(calcSeed.isGuided);
       if (typeof calcSeed.observerHasMarkerlight === 'boolean') {
@@ -121,10 +126,11 @@ export const ToolsPage: React.FC = () => {
   }, [calcSeed]);
 
   useEffect(() => {
-    if (isMeleeWeapon && hasCover) {
-      setHasCover(false);
+    if (isMeleeWeapon && (hasCover || targetHasStealth)) {
+      if (hasCover) setHasCover(false);
+      if (targetHasStealth) setTargetHasStealth(false);
     }
-  }, [isMeleeWeapon, hasCover]);
+  }, [isMeleeWeapon, hasCover, targetHasStealth]);
 
   useEffect(() => {
     if (!weaponHasHeavy && moved3) {
@@ -143,6 +149,7 @@ export const ToolsPage: React.FC = () => {
         targetWounds: 2,
         targetModels: 5,
         hasCover: effectiveHasCover,
+        targetHasStealth: effectiveTargetHasStealth,
         isGuided,
         observerHasMarkerlight: obsMarkerlight,
         withinHalfRange: false,
@@ -151,7 +158,7 @@ export const ToolsPage: React.FC = () => {
         rerollWounds: 'none',
         extraKeywords: obsMarkerlight ? ['IGNORES COVER'] : undefined,
       }),
-    [selectedWeapon, targetT, targetSv, targetInvuln, effectiveHasCover, isGuided, obsMarkerlight, weaponHasHeavy, moved3]
+    [selectedWeapon, targetT, targetSv, targetInvuln, effectiveHasCover, effectiveTargetHasStealth, isGuided, obsMarkerlight, weaponHasHeavy, moved3]
   );
 
   // Multi-D6 Roller
@@ -410,7 +417,7 @@ export const ToolsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 4 Clean Toggle Chips (Solid+Check Active vs Hollow Inactive + Markerlight×Cover Negation) */}
+          {/* 5 Clean Toggle Chips (Solid+Check Active vs Hollow Inactive + Markerlight×Cover×Stealth v1.7 Rule 24.18) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             {(
               [
@@ -422,17 +429,25 @@ export const ToolsPage: React.FC = () => {
                   sub: factionConfig.phaseCoach?.calculatorBonusSubZh ?? 'BS 改善 1',
                   disabled: false,
                   negated: false,
+                  negatedTone: 'positive' as const,
                   negatedNote: '',
+                  span2: false,
                 },
                 {
                   id: 'markerlight',
                   active: obsMarkerlight,
                   toggle: () => setObsMarkerlight((v) => !v),
                   title: factionConfig.id === 'tau' ? '標記光（無視掩體）' : '無視掩體效果',
-                  sub: '無視敵方地形／隱匿掩體',
+                  sub: ignoresCoverBlockedByStealth
+                    ? 'v1.7：對隱匿目標無效'
+                    : '無視敵方地形掩體',
                   disabled: false,
-                  negated: false,
-                  negatedNote: '',
+                  negated: ignoresCoverBlockedByStealth,
+                  negatedTone: 'warning' as const,
+                  negatedNote: ignoresCoverBlockedByStealth
+                    ? '目標具 [隱匿]，[無視掩體] 無效'
+                    : '',
+                  span2: false,
                 },
                 {
                   id: 'cover',
@@ -442,12 +457,28 @@ export const ToolsPage: React.FC = () => {
                   sub: isMeleeWeapon ? '近戰攻擊不受掩體影響' : '11版 -1 BS',
                   disabled: isMeleeWeapon,
                   negated: coverNegatedByMarkerlight,
+                  negatedTone: 'positive' as const,
                   negatedNote:
                     factionConfig.id === 'tau' && obsMarkerlight
                       ? '已由標記光無視掩體'
                       : weaponHasIgnoresCover
                         ? '武器自帶 [無視掩體]'
                         : '已由無視掩體效果抵銷',
+                  span2: false,
+                },
+                {
+                  id: 'stealth',
+                  active: effectiveTargetHasStealth,
+                  toggle: () => !isMeleeWeapon && setTargetHasStealth((v) => !v),
+                  title: '敵方有隱匿 (Stealth · 12"外)',
+                  sub: isMeleeWeapon
+                    ? '近戰攻擊不受隱匿影響'
+                    : '11E v1.7：遠程 BS -1，且令 [無視掩體] 無效',
+                  disabled: isMeleeWeapon,
+                  negated: false,
+                  negatedTone: 'positive' as const,
+                  negatedNote: '',
+                  span2: false,
                 },
                 {
                   id: 'heavy',
@@ -457,7 +488,9 @@ export const ToolsPage: React.FC = () => {
                   sub: weaponHasHeavy ? '重型 +1 命中' : '此武器無 [重型]',
                   disabled: !weaponHasHeavy,
                   negated: false,
+                  negatedTone: 'positive' as const,
                   negatedNote: '',
+                  span2: true,
                 },
               ] as const
             ).map((chip) => {
@@ -466,14 +499,15 @@ export const ToolsPage: React.FC = () => {
                 <button
                   key={chip.id}
                   type="button"
+                  data-testid={`tools-chip-${chip.id}`}
                   disabled={chip.disabled}
                   aria-pressed={chip.active}
                   onClick={chip.toggle}
-                  className={`text-left px-3 py-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
+                  className={`${chip.span2 ? 'sm:col-span-2 ' : ''}text-left px-3 py-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
                     chip.disabled
                       ? 'border-dashed border-[var(--border-main)] bg-[var(--bg-inset)]/40 text-[var(--text-muted)] opacity-55 cursor-not-allowed'
                       : chip.negated
-                        ? 'border-dashed border-[var(--border-strong)] bg-[var(--bg-inset)]/60 text-[var(--text-muted)] opacity-75 cursor-pointer'
+                        ? 'border-dashed border-[var(--border-strong)] bg-[var(--bg-inset)]/60 text-[var(--text-muted)] opacity-85 cursor-pointer'
                         : isSolidActive
                           ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black shadow-sm cursor-pointer'
                           : 'border-dashed border-[var(--border-strong)] bg-transparent text-[var(--text-muted)] hover:border-[var(--accent-cyan)]/60 hover:text-[var(--text-main)] cursor-pointer'
@@ -495,8 +529,14 @@ export const ToolsPage: React.FC = () => {
                       {chip.sub}
                     </div>
                     {chip.negated && chip.negatedNote && (
-                      <div className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/40 text-[var(--accent-cyan)] text-[10px] font-black no-underline">
-                        ✓ {chip.negatedNote}
+                      <div
+                        className={`mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-black no-underline ${
+                          chip.negatedTone === 'warning'
+                            ? 'bg-amber-500/15 border border-amber-400/50 text-amber-300'
+                            : 'bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/40 text-[var(--accent-cyan)]'
+                        }`}
+                      >
+                        {chip.negatedTone === 'warning' ? '⚠' : '✓'} {chip.negatedNote}
                       </div>
                     )}
                   </div>
@@ -516,6 +556,23 @@ export const ToolsPage: React.FC = () => {
               );
             })}
           </div>
+
+          {(ignoresCoverBlockedByStealth || calcResult.ignoresCoverNegatedByStealth) && (
+            <div
+              data-testid="tools-v17-stealth-ignores-cover-alert"
+              className="rounded-xl border border-amber-400/60 bg-amber-500/14 px-3 py-2.5 text-xs text-amber-200 font-semibold flex items-start gap-2"
+            >
+              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="space-y-0.5">
+                <div className="font-black text-amber-300">
+                  v1.7 規則：目標具 [隱匿] 時，[無視掩體] 無效
+                </div>
+                <div className="text-[11px] opacity-90 leading-relaxed">
+                  依核心規則 24.18，當具 [無視掩體 Ignores Cover] 的攻擊指定擁有「隱匿 (Stealth · 12&quot; 外)」的目標時，[無視掩體] 直接失效，目標仍維持 -1 BS 掩體減益。
+                </div>
+              </div>
+            </div>
+          )}
 
           {calcResult.hazardousRiskPerWeapon && (
             <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400 font-semibold flex items-center gap-2">

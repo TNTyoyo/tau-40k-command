@@ -10,15 +10,15 @@
   "lastSyncedAt": "2026-12-02",
   "armyRuleNameEn": "Battle Focus",
   "armyRuleNameZh": "戰鬥專注 (Battle Focus · 靈敏機動)",
-  "armyRuleTextEn": "At the start of each battle round, receive Battle Focus tokens by battle size (Incursion: 2, Strike Force: 4, Onslaught: 6; +1 in Warhost). Spend 1 token to trigger one of 6 Agile Manoeuvres (each max once/phase except Swift as the Wind). All unspent tokens are lost at the end of the battle round!",
-  "armyRuleTextZh": "11 版已全面改為「戰鬥專注 (Battle Focus)」取代舊版命運骰！每戰輪開始依規模獲得標記（1,000 分 2 枚 / 2,000 分 4 枚 / 3,000 分 6 枚；方舟戰幫 +1），消耗 1 枚發動 6 大靈敏機動（除疾風迅步外每階段限 1 次），戰輪結束未用完歸零！",
+  "armyRuleTextEn": "At the start of each battle round, receive Battle Focus tokens by battle size (Incursion: 2, Strike Force: 4, Onslaught: 6; +1 in Warhost). Spend 1 token to trigger one of 6 Agile Manoeuvres (v1.7: Star Engines gives Vehicle +D6+1\" Move). Unspent tokens are lost at round end.",
+  "armyRuleTextZh": "11 版核心「戰鬥專注 (Battle Focus)」取代命運骰！每戰輪依規模獲得標記（1,000 分 2 枚 / 2,000 分 4 枚 / 3,000 分 6 枚；方舟戰幫 +1），消耗 1 枚發動 6 大靈敏機動（v1.7 星光引擎更新為載具移動 +D6+1\"），戰輪結束未用完歸零！",
   "armyRules": [
     {
       "id": "ae-battle-focus",
       "nameEn": "Battle Focus & 6 Agile Manoeuvres (11E)",
       "nameZh": "11 版戰鬥專注與六大靈敏機動 (Agile Manoeuvres)",
-      "textEn": "Receive 2/4/6 Battle Focus tokens per battle round (1k/2k/3k; unspent lost at round end). Spend 1 token for: Swift as the Wind (+2\" M, repeatable), Flitting Shadows (no Overwatch), Star Engines (Vehicle Advance -> [ASSAULT]), Sudden Strike (6\" Pile-in/Consolidate), Opportunity Seized (D6+1\" when enemy Falls Back), Fade Back (D6+1\" after being shot).",
-      "textZh": "每戰輪開始獲得 2/4/6 枚標記（1k/2k/3k，戰輪末歸零），消耗 1 枚發動：①疾風迅步（+2\" M，可重複）；②閃影避擊（免疫警戒射擊）；③星辰引擎（載具突進得 [突擊]）；④突襲迅擊（6\" 聚攏／鞏固）；⑤伺機而動（敵撤退移動 D6+1\"）；⑥隱遁後撤（被射後移動 D6+1\"）！"
+      "textEn": "Receive 2/4/6 Battle Focus tokens per battle round (1k/2k/3k; unspent lost at round end). Spend 1 token for: Swift as the Wind (+2\" M, repeatable), Flitting Shadows (no Overwatch), Star Engines (v1.7: Vehicle +D6+1\" Move), Sudden Strike (6\" Pile-in/Consolidate), Opportunity Seized (D6+1\" when enemy Falls Back), Fade Back (D6+1\" after being shot).",
+      "textZh": "每戰輪開始獲得 2/4/6 枚標記（1k/2k/3k，戰輪末歸零），消耗 1 枚發動：①疾風迅步（+2\" M，可重複）；②閃影避擊（免疫警戒射擊）；③星光引擎（v1.7：載具移動 +D6+1\"）；④突襲迅擊（6\" 聚攏／鞏固）；⑤伺機而動（敵撤退移動 D6+1\"）；⑥隱遁後撤（被射後移動 D6+1\"）！"
     },
     {
       "id": "ae-disparate-paths",
@@ -26,6 +26,13 @@
       "nameZh": "殊途同歸（可編入小丑劇團單位）",
       "textEn": "You can include HARLEQUINS units in your ASURYANI army (Troupe Master / Shadowseer / Death Jester max 1 each unless using Ghosts of the Webway / Serpent's Brood).",
       "textZh": "方舟靈族軍表可直接編入小丑 (HARLEQUINS) 單位協同作戰（一般分遣隊小丑角色各限 1 名，網道幽靈／巨蛇之嗣放寬至 3 名且劇團轉戰線）！"
+    },
+    {
+      "id": "aeldari-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [

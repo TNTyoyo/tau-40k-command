@@ -324,11 +324,25 @@ export const CombatDoctrinesWidget: React.FC = () => {
                 : '死亡守望・黑矛任務戰術：毀滅 [持續命中 1]／戰術 [致命命中]／突擊 9" 內 [精準]'}
             </span>
           )}
-          {strategistActive && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/45 text-[var(--accent-gold)] font-black">
-              <Crown className="w-3.5 h-3.5 shrink-0" /> 超人戰略家：戰帥存活，每戰輪開始 +1 CP
-            </span>
-          )}
+          {(() => {
+            const wl = battle.liveUnits.find((u) => u.isWarlord);
+            const wlDestroyed = Boolean(wl && wl.deploymentStatus === 'destroyed');
+            if (strategistActive) {
+              return (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/45 text-[var(--accent-gold)] font-black">
+                  <Crown className="w-3.5 h-3.5 shrink-0" /> 超人戰略家：戰帥存活，每戰輪開始 +1 CP
+                </span>
+              );
+            }
+            if (wlDestroyed) {
+              return (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--text-muted)] opacity-70 font-bold">
+                  <Crown className="w-3.5 h-3.5 shrink-0" /> 超人戰略家：戰帥已陣亡，無法領取 +1 CP（v1.7）
+                </span>
+              );
+            }
+            return null;
+          })()}
         </div>
       </div>
     </section>

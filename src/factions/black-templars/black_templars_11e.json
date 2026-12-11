@@ -706,6 +706,14 @@
           "type": "datasheet",
           "textEn": "In your Command phase, choose 1 of 3 Relic buffs for Grimaldus's unit: (1) Advance & Charge, (2) +1 AP in melee, or (3) Feel No Pain 5+ (TODO: 待勘誤核對 (11E)).",
           "textZh": "我方指揮階段三選一：① 突進後可衝鋒；② 近戰 AP 改善 1；③ 全隊 5+ 無懼傷痛（確切 11 版數值待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+        },
+        {
+          "id": "bt-grim-loyal-servitors",
+          "nameEn": "Loyal Servitors (v1.7)",
+          "nameZh": "忠誠奴工（v1.7 勘誤）",
+          "type": "datasheet",
+          "textEn": "If Chaplain Grimaldus is destroyed, any remaining Cenobyte Servitor models in this unit are also destroyed. (v1.7: first bullet point removed.)",
+          "textZh": "【v1.7 勘誤】移除原第一點效果：當牧師・格里馬爾杜斯陣亡時，本單位剩餘的傳教士奴工 (Cenobyte Servitors) 一併被摧毀。"
         }
       ],
       "leaderTargets": [

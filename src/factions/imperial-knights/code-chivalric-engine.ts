@@ -138,7 +138,7 @@ export function rollRandomCodeChivalricOath(
           round: battle.round,
           turn: battle.activeTurn,
           phase: battle.phase,
-          message: `🎲 騎士法典隨機誓言：功績【${deed.nameZh} (D6=${d1})】＋ 美德【${quality.nameZh} (D6=${d2})】（達標可獲 +3 CP！）`,
+          message: `🎲 騎士法典隨機誓言：功績【${deed.nameZh} (D6=${d1})】＋ 美德【${quality.nameZh} (D6=${d2})】（達標可獲 +2 CP！）`,
         },
         ...battle.logs.slice(0, 49),
       ],
@@ -147,8 +147,8 @@ export function rollRandomCodeChivalricOath(
 }
 
 /**
- * Marks the Imperial Knights Oath as fulfilled -> Honoured state + awards +2 CP (+3 CP if randomized),
- * exempt from the 1 extra CP per battle round limit.
+ * Marks the Imperial Knights Oath as fulfilled -> Honoured state + awards +1 CP (+2 CP if randomized),
+ * exempt from the 1 extra CP per battle round limit (11E Balance Update v1.7).
  */
 export function fulfilCodeChivalricOath(
   battle: ActiveBattleState
@@ -157,7 +157,7 @@ export function fulfilCodeChivalricOath(
   if (cur.isHonoured) {
     return { cpGained: 0, nextBattle: battle };
   }
-  const cpGained = cur.wasRandomized ? 3 : 2;
+  const cpGained = cur.wasRandomized ? 2 : 1;
   const deedDef = IK_DEEDS.find((d) => d.id === cur.selectedDeed);
   return {
     cpGained,

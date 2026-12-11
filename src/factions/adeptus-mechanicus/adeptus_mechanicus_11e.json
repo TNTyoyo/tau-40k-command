@@ -12,6 +12,13 @@
       "nameZh": "教條指令（護衛指令／征服指令每輪自由二選一）",
       "textEn": "At the start of each battle round, select Protector Imperative (ranged [HEAVY] & BS improved by 1; BATTLELINE / within 6\" of BATTLELINE imposes -1 Hit to enemy melee) or Conqueror Imperative (ranged [ASSAULT] & melee WS improved by 1; BATTLELINE / within 6\" of BATTLELINE improves AP by 1).",
       "textZh": "每個戰輪開始時自由二選一（無次數限制）：①【護衛指令 Protector】全軍遠程武器獲 [重型] 且 BS 改善 1；具戰線或於友軍戰線 6\" 內時敵軍近戰命中 -1。②【征服指令 Conqueror】全軍遠程武器獲 [突擊] 且近戰 WS 改善 1；具戰線或於友軍戰線 6\" 內時所有攻擊 AP 改善 1！"
+    },
+    {
+      "id": "adeptus-mechanicus-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -397,8 +404,8 @@
       ],
       "ruleNameEn": "Stealth Optimisation",
       "ruleNameZh": "隱匿最佳化（護教軍全面隱匿！）",
-      "ruleText": "Friendly SKITARII INFANTRY, SKITARII MOUNTED and IRONSTRIDER BALLISTARII units have Stealth.",
-      "ruleTextZh": "全軍友軍「護教軍步兵」、「護教軍騎兵」與「鐵行者弩砲」常駐 [隱匿 Stealth]（遠程被射 -1 命中）！",
+      "ruleText": "Friendly SKITARII INFANTRY, SKITARII MOUNTED and IRONSTRIDER BALLISTARII units have Stealth against ranged attacks made from more than 12\" away (v1.7).",
+      "ruleTextZh": "【v1.7 更新】全軍友軍「護教軍步兵」、「護教軍騎兵」與「鐵行者弩砲」被 12\" 外敵軍遠程射擊時擁有 [隱匿 Stealth]（遠程 BS -1，且令敵方 [無視掩體] 無效）！",
       "enhancements": [
         {
           "id": "admech-enh-shc-uplink",

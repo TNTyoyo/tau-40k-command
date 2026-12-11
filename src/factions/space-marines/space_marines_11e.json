@@ -2793,6 +2793,7 @@
           "ap": -1,
           "damage": "1",
           "keywords": [
+            "ASSAULT",
             "TWIN-LINKED"
           ]
         },
@@ -9175,6 +9176,23 @@
             "TWIN-LINKED"
           ],
           "fixedCount": 1
+        },
+        {
+          "id": "lrc-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔（v1.7 傷害 D3+2）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 2"
+          ],
+          "fixedCount": 1,
+          "sourceNote": "v1.7 更新傷害為 D3+2（其餘 S/AP/Melta 細節待 App 複核，TODO: 待勘誤核對 (11E)）"
         }
       ],
       "meleeWeapons": [
@@ -11198,8 +11216,8 @@
           "nameEn": "Shadow Captain",
           "nameZh": "暗影連長",
           "type": "datasheet",
-          "textEn": "Raven Guard 11E Epic Hero with Lone Operative, Stealth and Deep Strike.",
-          "textZh": "暗鴉守衛 11E 史詩英雄（孤獨特工＋隱匿＋深打）。"
+          "textEn": "Raven Guard 11E Epic Hero with Lone Operative, Stealth (outside 12\" in Shadowmark Talon, v1.7), and Deep Strike.",
+          "textZh": "暗鴉守衛 11E 史詩英雄（孤獨特工＋隱匿＋深打；v1.7 暗鴉守衛「影標之爪」隱匿效果統一改為 12\" 外生效）。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
@@ -11313,8 +11331,8 @@
           "nameEn": "Shadowmaster",
           "nameZh": "暗影主宰",
           "type": "datasheet",
-          "textEn": "Raven Guard Chapter Master. Unit cannot be targeted from outside 12\" and can return to Strategic Reserves at end of opponent's turn.",
-          "textZh": "暗鴉守衛戰團長：所屬跳躍單位 12\" 外不可被射擊，且對手回合結束可回預備隊。"
+          "textEn": "Raven Guard Chapter Master. Unit cannot be targeted from outside 12\" and can return to Strategic Reserves at end of opponent's turn (v1.7 note: Raven Guard Shadowmark Talon detachment Stealth aura now applies outside 12\").",
+          "textZh": "暗鴉守衛戰團長：所屬跳躍單位 12\" 外不可被射擊，且對手回合結束可回預備隊（v1.7 同步：暗鴉守衛「影標之爪 Shadowmark Talon」分遣隊隱匿效果統一為 12\" 外擁有隱匿）。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",

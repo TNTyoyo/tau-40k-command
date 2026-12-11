@@ -4,9 +4,9 @@
   "nameEn": "Chaos Knights",
   "nameZh": "混沌騎士",
   "armyRuleName": "Harbingers of Dread & Super-heavy Walker",
-  "armyRuleNameZh": "恐懼使者（致命恐懼 ＋ R1/R3/R5 恐懼覺醒 ＋ 超重型步行機甲）",
+  "armyRuleNameZh": "恐懼使者（致命恐懼 ＋ R1/R2/R4 恐懼覺醒 ＋ 超重型機甲）",
   "armyRuleText": "Deathly Terror (9\" Aura: enemy Ld worsened by 1) is active from battle start. At start of Battle Rounds 1, 3, and 5, select 1 Dread ability OR roll 2D6 for 2 random Dread abilities (Despair, Doom, Darkness, Dismay, Delirium, Dominion). Active Dread abilities stack until end of battle.",
-  "armyRuleTextZh": "開局即常駐「致命恐懼 (9\" 光環：敵軍 Ld -1)」；於第 1、3、5 戰輪開始時，可選擇「自選 1 項」或「擲 2D6 隨機拿 2 項」恐懼能力（絕望／厄運／黑暗／沮喪／譫妄／支配，不重複疊加並持續生效至終局）！大騎士並具「超重型步行機甲」。",
+  "armyRuleTextZh": "開局常駐「致命恐懼 (9\" 光環：敵軍 Ld -1)」；v1.7 更新：於第 1、2、4 戰輪開始時「自選 1 項」或「擲 2D6 隨機拿 2 項」恐懼能力（[3] 黑暗改為 12\" 外擁有 [隱匿]），並持續疊加至終局！超重型機甲可跨 ≤4\" 地形與非泰坦模型，選獲機動結束擲 1D6 擲 1 受 D3 致命傷。",
   "detachments": [
     {
       "id": "ck-infernal-lance",
@@ -4235,6 +4235,24 @@
         }
       ],
       "wargearOptions": []
+    }
+  ],
+  "armyRuleNameEn": "Harbingers of Dread & Super-heavy Walker (v1.7)",
+  "armyRuleTextEn": "Deathly Terror (9\" Aura: enemy Ld -1) is always active. At the start of Battle Rounds 1, 2, and 4, select 1 Dread ability or roll 2D6 for 2 random non-duplicate abilities (Darkness [3] grants Stealth when shot from >12\"). Super-heavy Walker (24.35 v1.7): optionally gain MOBILE, suffer D3 MW on roll of 1.",
+  "armyRules": [
+    {
+      "id": "chaos-knights-army-rule-primary",
+      "nameEn": "Harbingers of Dread & Super-heavy Walker (v1.7)",
+      "nameZh": "恐懼使者（致命恐懼 ＋ R1/R2/R4 恐懼覺醒 ＋ 超重型機甲）",
+      "textEn": "Deathly Terror (9\" Aura: enemy Ld -1) is always active. At the start of Battle Rounds 1, 2, and 4, select 1 Dread ability or roll 2D6 for 2 random non-duplicate abilities (Darkness [3] grants Stealth when shot from >12\"). Super-heavy Walker (24.35 v1.7): optionally gain MOBILE, suffer D3 MW on roll of 1.",
+      "textZh": "開局常駐「致命恐懼 (9\" 光環：敵軍 Ld -1)」；v1.7 更新：於第 1、2、4 戰輪開始時「自選 1 項」或「擲 2D6 隨機拿 2 項」恐懼能力（[3] 黑暗改為 12\" 外擁有 [隱匿]），並持續疊加至終局！超重型機甲可跨 ≤4\" 地形與非泰坦模型，選獲機動結束擲 1D6 擲 1 受 D3 致命傷。"
+    },
+    {
+      "id": "chaos-knights-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ]
 }

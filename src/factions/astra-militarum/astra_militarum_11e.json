@@ -26,6 +26,13 @@
       "nameZh": "戰線雙領袖編組（軍官＋指揮小隊 24\" 主通訊）",
       "textEn": "Cadian Shock Troops, Death Korps of Krieg, Catachan Jungle Fighters, and Tempestus Scions can attach up to 2 Leaders (max 1 Command Squad), extending Officer Orders up to 24\" via Master Vox!",
       "textZh": "卡迪安／克里格／卡塔昌／暴風兵可同時附掛 1 名軍官＋1 支指揮小隊，透過主通訊器將號令距離從 6\" 延伸至全場 24\"！"
+    },
+    {
+      "id": "astra-militarum-v1-7-commanders",
+      "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
+      "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
+      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -763,8 +770,8 @@
       ],
       "ruleName": "Masters of Camouflage",
       "ruleNameZh": "偽裝大師 (Masters of Camouflage)",
-      "ruleText": "Friendly ASTRA MILITARUM units (excluding TITANIC units) have Stealth. Has RECON tag.",
-      "ruleTextZh": "全軍非泰坦星界軍單位一律常駐 **[隱匿]**（敵遠程命中 -1）！具 `[RECON]` 互斥標籤（不可與標定部隊同選）。",
+      "ruleText": "Friendly ASTRA MILITARUM units (excluding TITANIC units) have Stealth against ranged attacks made from more than 12\" away (v1.7). Has RECON tag.",
+      "ruleTextZh": "【v1.7 更新】全軍非泰坦星界軍單位被 12\" 外敵軍遠程射擊時一律擁有 [隱匿 Stealth]（且依 24.18 令敵方 [無視掩體] 無效）！具 `[RECON]` 互斥標籤（不可與標定部隊同選）。",
       "enhancements": [
         {
           "id": "am-enh-re-scare-gas",

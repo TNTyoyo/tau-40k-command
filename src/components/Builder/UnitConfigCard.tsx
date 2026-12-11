@@ -396,6 +396,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                 onUpdateUnit((ru) => ({ ...ru, enhancementId: e.target.value || undefined }))
               }
               aria-label="分遣隊強化選擇"
+              title="v1.7 FAQ：同一單位不可同時裝配 [UPGRADE] 升級與一般強化"
               className={`tac-input px-2 py-1.5 text-xs max-w-[280px] ${
                 isAssignedEnhancementInactive
                   ? 'border-red-500/75 bg-red-500/12 text-red-400 font-bold'
@@ -415,6 +416,12 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                 </option>
               ))}
             </select>
+            {eligibleEnhancements.some((e) => e.isUpgrade) &&
+              eligibleEnhancements.some((e) => !e.isUpgrade) && (
+                <span className="text-[10px] text-[var(--text-muted)]">
+                  v1.7 FAQ：[Upgrade] 與一般強化二擇一
+                </span>
+              )}
             {isAssignedEnhancementInactive && (
               <button
                 type="button"
