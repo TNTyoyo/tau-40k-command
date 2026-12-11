@@ -168,7 +168,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One HERETIC ASTARTES INFANTRY or MOUNTED unit.",
@@ -187,7 +187,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One HERETIC ASTARTES unit (excluding TZEENTCH).",
@@ -345,7 +345,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One HERETIC ASTARTES unit.",
@@ -364,7 +364,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One HERETIC ASTARTES unit.",
@@ -522,7 +522,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One TRANSPORT or MOUNTED unit.",
@@ -542,7 +542,7 @@
             "shooting",
             "fight"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting or Fight phase.",
           "whenZh": "我方射擊或近戰階段。",
           "targetEn": "One unit that disembarked from a TRANSPORT this turn.",
@@ -561,7 +561,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase.",
           "whenZh": "我方衝鋒階段。",
           "targetEn": "One INFANTRY or MOUNTED unit.",
@@ -700,7 +700,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One non-DAMNED INFANTRY unit.",
@@ -719,7 +719,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One non-DAMNED INFANTRY unit.",
@@ -738,7 +738,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Charge phase.",
           "whenZh": "我方衝鋒階段開始時。",
           "targetEn": "One HERETIC ASTARTES INFANTRY unit.",
@@ -819,7 +819,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One DAMNED unit.",
@@ -838,7 +838,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One non-MONSTER/VEHICLE unit.",
@@ -857,7 +857,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One non-MONSTER/VEHICLE unit Advancing.",
@@ -876,7 +876,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Fight phase.",
           "whenZh": "我方近戰階段。",
           "targetEn": "One unit that Charged this turn.",
@@ -1033,7 +1033,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One non-DAEMON VEHICLE.",
@@ -1053,7 +1053,7 @@
             "movement",
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement or Charge phase.",
           "whenZh": "我方移動或衝鋒階段。",
           "targetEn": "One VEHICLE or VASHTORR.",
@@ -1209,7 +1209,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One HERETIC ASTARTES unit.",
@@ -1228,7 +1228,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One engaged HERETIC ASTARTES unit.",
@@ -1369,7 +1369,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Charge phase.",
           "whenZh": "我方衝鋒階段開始時。",
           "targetEn": "One HERETIC ASTARTES unit.",
@@ -1388,7 +1388,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One HERETIC ASTARTES unit.",
@@ -1407,7 +1407,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase after Falling Back.",
           "whenZh": "我方移動階段撤退後。",
           "targetEn": "That HERETIC ASTARTES unit.",
@@ -1563,7 +1563,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One INFANTRY unit.",
@@ -1582,7 +1582,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase after Falling Back.",
           "whenZh": "我方移動階段撤退後。",
           "targetEn": "That INFANTRY unit.",
@@ -1601,7 +1601,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Reinforcements step (Round 2+).",
           "whenZh": "R2+ 增援步驟。",
           "targetEn": "One JUMP PACK unit in Reserves.",
@@ -1758,7 +1758,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One DAMNED unit.",
@@ -1777,7 +1777,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase.",
           "whenZh": "我方衝鋒階段。",
           "targetEn": "One DAMNED unit.",
@@ -1936,7 +1936,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One non-DAMNED unit.",
@@ -1955,7 +1955,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase after Advancing.",
           "whenZh": "我方移動階段推進後。",
           "targetEn": "That HERETIC ASTARTES unit.",
@@ -2114,7 +2114,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase.",
           "whenZh": "我方衝鋒階段。",
           "targetEn": "One INFANTRY unit.",
@@ -2133,7 +2133,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase after Falling Back.",
           "whenZh": "我方移動階段撤退後。",
           "targetEn": "That INFANTRY unit.",
@@ -2152,7 +2152,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase after arriving from Reserves.",
           "whenZh": "我方移動階段自預備隊進場後。",
           "targetEn": "One unit arrived from Reserves.",
@@ -2291,7 +2291,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One unit on controlled objective.",
@@ -2310,7 +2310,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One HERETIC ASTARTES unit.",
@@ -2448,7 +2448,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One TERMINATOR/OBLITERATORS/MUTILATORS unit.",
@@ -2467,7 +2467,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One TERMINATOR/OBLITERATORS/MUTILATORS on objective.",
@@ -2486,7 +2486,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "Up to two units that Deep Struck this turn.",
@@ -2505,7 +2505,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase.",
           "whenZh": "我方衝鋒階段。",
           "targetEn": "One unit that Deep Struck this turn.",
@@ -2563,7 +2563,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Shooting phase.",
           "whenZh": "我方射擊階段開始時。",
           "targetEn": "One PSYKER unit.",
@@ -2582,7 +2582,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One non-KHORNE PSYKER/DAEMON unit.",
@@ -2601,7 +2601,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One PSYKER unit.",
@@ -2659,7 +2659,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One HAVOCS or OBLITERATORS unit.",
@@ -2756,7 +2756,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Fight phase after charging.",
           "whenZh": "近戰階段衝鋒後。",
           "targetEn": "One INFANTRY FLY unit.",
@@ -2775,7 +2775,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase when Falling Back.",
           "whenZh": "我方移動階段撤退時。",
           "targetEn": "One INFANTRY FLY unit.",
@@ -2794,7 +2794,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase after moving.",
           "whenZh": "我方移動階段移動後。",
           "targetEn": "One WARP TALONS unit.",

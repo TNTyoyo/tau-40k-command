@@ -38,147 +38,174 @@
       "nameEn": "Imperialis Fleet",
       "nameZh": "帝國艦隊（主力全能）",
       "dpCost": 2,
+      "ruleName": "At All Costs",
+      "ruleNameZh": "不惜一切代價（每輪二選一：集火命中 +1 或據點 5++/OC+1/Ld+1！）",
+      "ruleText": "At the start of your Command phase, choose until next turn: Eliminate At All Costs (+1 to Hit against 1 selected enemy unit) or Acquire At All Costs (+1 OC, +1 Ld, and 5+ Invulnerable Save within 1 selected objective).",
+      "ruleTextZh": "我方指揮階段開始二選一生效至下回合：①【不惜代價殲滅 (Eliminate)】：指定 1 支敵軍，全軍攻擊它命中 +1；②【不惜代價奪取 (Acquire)】：指定 1 個據點，據點內全軍 OC +1、Ld 改善 1 且獲 5+ 無敵豁免！",
       "unlockedDispositions": [
         "reconnaissance"
       ],
-      "ruleNameEn": "At All Costs",
-      "ruleNameZh": "不惜一切代價（每輪二選一：集火命中 +1 或據點 5++/OC+1/Ld+1！）",
-      "ruleSummaryZh": "我方指揮階段開始二選一生效至下回合：①【不惜代價殲滅 (Eliminate)】：指定 1 支敵軍，全軍攻擊它命中 +1；②【不惜代價奪取 (Acquire)】：指定 1 個據點，據點內全軍 OC +1、Ld 改善 1 且獲 5+ 無敵豁免！",
       "enhancements": [
         {
           "id": "ia-enh-if-cland",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Clandestine Operation",
           "nameZh": "秘密行動",
           "points": 15,
           "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
           "restrictionZh": "僅限帝國特勤角色",
-          "summaryZh": "開局前指定至多 3 支帝國特勤步兵（禁灰騎士終結者）獲得【滲透部署 (Infiltrators)】！"
+          "textEn": "Before battle, select up to 3 IMPERIAL AGENTS INFANTRY units (excluding Grey Knights Terminators) to gain Infiltrators.",
+          "textZh": "開局前指定至多 3 支帝國特勤步兵（禁灰騎士終結者）獲得【滲透部署 (Infiltrators)】！"
         },
         {
           "id": "ia-enh-if-land",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Combat Landers",
           "nameZh": "突擊登陸艇",
           "points": 10,
           "restrictionEn": "VOIDFARERS model only.",
           "restrictionZh": "僅限星海航行者角色",
-          "summaryZh": "開局前指定至多 3 支星海航行者單位獲得【深度打擊 (Deep Strike)】！"
+          "textEn": "Before battle, select up to 3 VOIDFARERS units to gain Deep Strike.",
+          "textZh": "開局前指定至多 3 支星海航行者單位獲得【深度打擊 (Deep Strike)】！"
         },
         {
           "id": "ia-enh-if-dig",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Digital Weapons",
           "nameZh": "指環數位武器",
           "points": 10,
           "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
           "restrictionZh": "僅限帝國特勤角色",
-          "summaryZh": "每次近戰擲 3D6，每個 4+ 對接戰敵軍造成 1 點帶 [精準] 之致命傷。"
+          "textEn": "In the Fight phase, roll 3D6; each 4+ inflicts 1 mortal wound with [PRECISION] on an engaged enemy unit.",
+          "textZh": "每次近戰擲 3D6，每個 4+ 對接戰敵軍造成 1 點帶 [精準] 之致命傷。"
         },
         {
           "id": "ia-enh-if-fm",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Fleetmaster",
           "nameZh": "艦隊大師",
           "points": 20,
           "restrictionEn": "VOIDFARERS model only.",
           "restrictionZh": "僅限星海航行者角色",
-          "summaryZh": "每戰輪 1 次免費 0 CP 對本隊施放「暴力奪取／虛空主宰／近距齊射」計謀！"
+          "textEn": "Once per battle round, target bearer's unit with Violent Acquisition, Masters of the Void, or Close-Quarters Barrage for 0 CP.",
+          "textZh": "每戰輪 1 次免費 0 CP 對本隊施放「暴力奪取／虛空主宰／近距齊射」計謀！"
         }
       ],
       "stratagems": [
         {
           "id": "ia-st-if-violent",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Violent Acquisition",
           "nameZh": "暴力奪取",
-          "cpCost": 2,
+          "cp": 2,
           "turn": "either",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Your Shooting or Fight phase",
           "whenZh": "我方射擊或近戰階段",
           "targetEn": "1 AGENTS OF THE IMPERIUM unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支帝國特勤 (AGENTS OF THE IMPERIUM) 單位",
+          "effectEn": "Attacks targeting enemies within objectives gain [SUSTAINED HITS 1], [LANCE], and [IGNORES COVER].",
           "effectZh": "攻擊據點內敵軍時，全武器同時獲得 [連擊 1]、[長矛] 與 [無視掩體]！"
         },
         {
           "id": "ia-st-if-void",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Masters of the Void",
           "nameZh": "虛空主宰",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "movement"
           ],
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩事蹟",
           "whenEn": "Your Movement phase",
           "whenZh": "我方移動階段",
           "targetEn": "1 VOIDFARERS CHARACTER",
-          "categoryEn": "Epic Deed",
-          "categoryZh": "史詩事蹟",
+          "targetZh": "1 名星海航行者角色 (VOIDFARERS CHARACTER) 單位",
+          "effectEn": "IMPERIAL AGENTS units arriving from Strategic Reserves this turn may set up in Opponent's Deployment Zone.",
           "effectZh": "本回合從戰略預備隊進場的所有帝國特勤單位可直接部署於對手部署區！"
         },
         {
           "id": "ia-st-if-cqb",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Close-quarters Barrage",
           "nameZh": "近距齊射",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
           "whenEn": "Your Shooting phase",
           "whenZh": "我方射擊階段",
           "targetEn": "1 VOIDFARERS unit",
-          "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術",
+          "targetZh": "1 支星海航行者 (VOIDFARERS) 單位",
+          "effectEn": "Ranged weapons targeting enemies within 12\" gain +1 S and improve AP by 1.",
           "effectZh": "射擊 12\" 內敵軍時，遠程武器力量 +1S 且 AP 改善 1！"
         },
         {
           "id": "ia-st-if-will",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Emperor's Will",
           "nameZh": "帝皇意志",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "movement"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Your Movement phase",
           "whenZh": "我方移動階段",
           "targetEn": "1 AGENTS OF THE IMPERIUM unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支帝國特勤 (AGENTS OF THE IMPERIUM) 單位",
+          "effectEn": "Target unit may shoot this turn even after Advancing or Falling Back.",
           "effectZh": "該單位本回合突進或撤退後仍可直接射擊！"
         },
         {
           "id": "ia-st-if-disp",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Displacer Field",
           "nameZh": "置換力場",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Opponent's Shooting phase",
           "whenZh": "對手射擊階段選定目標後",
           "targetEn": "1 non-Assassin CHARACTER",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 名非刺客之帝國特勤角色單位",
+          "effectEn": "Gain 4+ Invulnerable Save this phase; after enemy finishes shooting, if unengaged, move up to 6\" as if FLY.",
           "effectZh": "本階段獲 4++ 無敵豁免，敵方射完後若未接戰可如飛行單位般位移 6\"！"
         },
         {
           "id": "ia-st-if-body",
+          "detachmentId": "ia-imperialis-fleet",
           "nameEn": "Selfless Bodyguard",
           "nameZh": "無私護衛",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩事蹟",
           "whenEn": "Opponent's Shooting or Fight phase",
           "whenZh": "對手射擊或近戰階段",
           "targetEn": "1 Attached unit",
-          "categoryEn": "Epic Deed",
-          "categoryZh": "史詩事蹟",
+          "targetZh": "1 支附有領袖之合編單位 (Attached unit)",
+          "effectEn": "When an enemy [PRECISION] attack targets a Character, roll D6: on 2+ allocate to Bodyguard instead.",
           "effectZh": "對手 [精準] 攻擊指向角色時擲 2+ 改由護衛隊模型承傷！"
         }
       ]
@@ -188,147 +215,174 @@
       "nameEn": "Veiled Blade Elimination Force",
       "nameZh": "隱刃刺殺特遣隊（1DP 刺客廳特化）",
       "dpCost": 1,
+      "ruleName": "Extremis Sanction",
+      "ruleNameZh": "極限批准（四大刺客一次性神技皆可施放 2 次 ＋ 專屬升級！）",
+      "ruleText": "Officio Assassinorum operatives may use their once-per-battle ability twice per battle (max once per battle round), and unlock Assassin-specific Enhancements.",
+      "ruleTextZh": "刺客廳四大刺客之一次性技能（超載屠殺／無魂恐懼／破盾彈）每場皆可使用 2 次（同戰輪限 1 次）！且可配帶四大專屬刺客強化（卡利杜斯替身換位 +15、庫萊克蘇斯 3+ 手雷 +10、艾弗索免費干預 +15、文迪卡爾反怪載 4+ 狙擊 +20）。",
       "unlockedDispositions": [
         "disruption"
       ],
-      "ruleNameEn": "Extremis Sanction",
-      "ruleNameZh": "極限批准（四大刺客一次性神技皆可施放 2 次 ＋ 專屬升級！）",
-      "ruleSummaryZh": "刺客廳四大刺客之一次性技能（超載屠殺／無魂恐懼／破盾彈）每場皆可使用 2 次（同戰輪限 1 次）！且可配帶四大專屬刺客強化（卡利杜斯替身換位 +15、庫萊克蘇斯 3+ 手雷 +10、艾弗索免費干預 +15、文迪卡爾反怪載 4+ 狙擊 +20）。",
       "enhancements": [
         {
           "id": "ia-enh-vb-decoy",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Decoy Targets",
           "nameZh": "誘餌替身（卡利杜斯）",
           "points": 15,
           "restrictionEn": "CALLIDUS ASSASSIN only.",
           "restrictionZh": "僅限卡利杜斯刺客",
-          "summaryZh": "每場 2 次於移動階段將 1 名友軍步兵獻祭替換為卡利杜斯瞬間傳送到位！"
+          "textEn": "Twice per battle in Movement phase, sacrifice 1 friendly Infantry unit to teleport Callidus Assassin to its position.",
+          "textZh": "每場 2 次於移動階段將 1 名友軍步兵獻祭替換為卡利杜斯瞬間傳送到位！"
         },
         {
           "id": "ia-enh-vb-exp",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Esoteric Explosives",
           "nameZh": "秘法爆裂手雷（庫萊克蘇斯）",
           "points": 10,
           "restrictionEn": "CULEXUS ASSASSIN only.",
           "restrictionZh": "僅限庫萊克蘇斯刺客",
-          "summaryZh": "使用手雷計謀時改為擲 3+ 即造成 1 點致命傷！"
+          "textEn": "When using the Grenades Stratagem, inflict 1 mortal wound on each roll of 3+.",
+          "textZh": "使用手雷計謀時改為擲 3+ 即造成 1 點致命傷！"
         },
         {
           "id": "ia-enh-vb-bio",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Intraneural Biotech",
           "nameZh": "神經內生技（艾弗索）",
           "points": 15,
           "restrictionEn": "EVERSOR ASSASSIN only.",
           "restrictionZh": "僅限艾弗索刺客",
-          "summaryZh": "每戰輪 1 次免費 0 CP 發動英勇干預或反擊計謀（無視重複施放限制）！"
+          "textEn": "Once per battle round, use Heroic Intervention or Counter-Offensive on bearer for 0 CP even if already used.",
+          "textZh": "每戰輪 1 次免費 0 CP 發動英勇干預或反擊計謀（無視重複施放限制）！"
         },
         {
           "id": "ia-enh-vb-melta",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Micromelta Rounds",
           "nameZh": "微熱熔狙擊彈（文迪卡爾）",
           "points": 20,
           "restrictionEn": "VINDICARE ASSASSIN only.",
           "restrictionZh": "僅限文迪卡爾刺客",
-          "summaryZh": "絕命狙擊步槍永久獲得 [反怪獸 4+] 與 [反載具 4+]！"
+          "textEn": "Bearer's Exitus rifle permanently gains [ANTI-MONSTER 4+] and [ANTI-VEHICLE 4+].",
+          "textZh": "絕命狙擊步槍永久獲得 [反怪獸 4+] 與 [反載具 4+]！"
         }
       ],
       "stratagems": [
         {
           "id": "ia-st-vb-prime",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Prime Target",
           "nameZh": "首要目標",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "either",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
           "whenEn": "Your Shooting or Fight phase",
           "whenZh": "我方射擊或近戰階段",
           "targetEn": "1 AGENTS unit",
-          "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術",
+          "targetZh": "1 支帝國特勤 (AGENTS) 單位",
+          "effectEn": "Re-roll Wound rolls of 1 vs CHARACTER units; Assassins vs enemy WARLORD re-roll all Wound rolls.",
           "effectZh": "打敵方角色重擲致傷 1；刺客打敵方戰帥改為全重擲致傷！"
         },
         {
           "id": "ia-st-vb-stim",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Hyperstimms",
           "nameZh": "超載興奮劑",
-          "cpCost": 2,
+          "cp": 2,
           "turn": "opponent",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
           "whenEn": "Opponent's Shooting or Fight phase",
           "whenZh": "對手射擊或近戰階段",
           "targetEn": "1 CHARACTER unit",
-          "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術",
+          "targetZh": "1 名角色 (CHARACTER) 單位",
+          "effectEn": "Add 1 to Toughness this phase; Eversor Assassin also gains Feel No Pain 4+.",
           "effectZh": "本階段耐力 T +1；若為艾弗索刺客額外獲 4+ 無懼傷痛！"
         },
         {
           "id": "ia-st-vb-salvo",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Will-sapping Salvo",
           "nameZh": "奪志齊射",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Your Shooting phase",
           "whenZh": "我方射擊階段",
           "targetEn": "1 INFANTRY unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支步兵 (INFANTRY) 單位",
+          "effectEn": "Ranged attacks gain [SUSTAINED HITS 1]; Culexus Assassin ranged Damage becomes fixed 3.",
           "effectZh": "遠程獲 [連擊 1]；若為庫萊克蘇斯刺客遠程傷害直接變為固定 3 傷！"
         },
         {
           "id": "ia-st-vb-orbit",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Orbital Oversight",
           "nameZh": "軌道監控",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Opponent's Shooting phase",
           "whenZh": "對手射擊階段",
           "targetEn": "1 INFANTRY unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支步兵 (INFANTRY) 單位",
+          "effectEn": "Enemies must be within 18\" to shoot this unit (reduced to 6\" if unit has Lone Operative).",
           "effectZh": "本階段敵軍須 18\" 內才可射擊該單位（若具獨行特工縮減為 6\" 內！）。"
         },
         {
           "id": "ia-st-vb-blind",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Blind Grenades",
           "nameZh": "致盲手雷",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "charge"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Opponent's Charge phase",
           "whenZh": "對手衝鋒階段宣告衝鋒後",
           "targetEn": "1 GRENADES or VINDICARE unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支具 [手榴彈] 或文迪卡爾刺客單位",
+          "effectEn": "Enemy units suffer -1 to Charge rolls against target (-2 vs Vindicare Assassin).",
           "effectZh": "敵軍衝鋒擲骰 -1（對文迪卡爾改為衝鋒 -2！）。"
         },
         {
           "id": "ia-st-vb-trap",
+          "detachmentId": "ia-veiled-blade",
           "nameEn": "Ensnaring Trap",
           "nameZh": "誘捕陷阱",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "charge"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "End of opponent's Charge phase",
           "whenZh": "對手衝鋒階段結束",
           "targetEn": "1 INFANTRY unit within 6\"",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支距敵軍 6\" 內之步兵 (INFANTRY) 單位",
+          "effectEn": "Declare a counter-charge in opponent's turn; Callidus Assassin also gets +1 to Wound in melee.",
           "effectZh": "於對手回合反手宣告衝鋒！若為卡利杜斯刺客本回合近戰再致傷 +1！"
         }
       ]
@@ -338,56 +392,66 @@
       "nameEn": "Ordo Hereticus, Purgation Force",
       "nameZh": "異端審判庭・淨化部隊",
       "dpCost": 2,
+      "ruleName": "Root out Heresy",
+      "ruleNameZh": "根除異端（法務部／審判官／特務／異端庭全遠程 [無視掩體]，打 5+ 模混沌獲 [連擊 1]）",
+      "ruleText": "Adeptus Arbites, Inquisitor, Inquisitorial Agents, and Ordo Hereticus units gain [IGNORES COVER] on ranged weapons and [SUSTAINED HITS 1] against CHAOS units of 5+ models.",
+      "ruleTextZh": "法務部、審判官、審判庭特務與異端審判庭單位全遠程武器獲得 [無視掩體]，且攻擊 5 模以上之 [CHAOS] 敵軍時額外獲得 [連擊 1]！",
       "unlockedDispositions": [
         "take-and-hold"
       ],
-      "ruleNameEn": "Root out Heresy",
-      "ruleNameZh": "根除異端（法務部／審判官／特務／異端庭全遠程 [無視掩體]，打 5+ 模混沌獲 [連擊 1]）",
-      "ruleSummaryZh": "法務部、審判官、審判庭特務與異端審判庭單位全遠程武器獲得 [無視掩體]，且攻擊 5 模以上之 [CHAOS] 敵軍時額外獲得 [連擊 1]！",
       "enhancements": [
         {
           "id": "ia-enh-oh-ignis",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Ignis Judicium",
           "nameZh": "審判之火",
           "points": 10,
           "restrictionEn": "INQUISITOR or MINISTORUM PRIEST only.",
           "restrictionZh": "僅限審判官或國教牧師",
-          "summaryZh": "裝備者遠程武器獲得 [毀滅創傷]、[熱熔 1] 與 [精準]！"
+          "textEn": "Bearer's ranged weapons gain [DEVASTATING WOUNDS], [MELTA 1], and [PRECISION].",
+          "textZh": "裝備者遠程武器獲得 [毀滅創傷]、[熱熔 1] 與 [精準]！"
         },
         {
           "id": "ia-enh-oh-liber",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Liber Heresius",
           "nameZh": "異端典籍",
           "points": 10,
           "restrictionEn": "INQUISITOR or MINISTORUM PRIEST only.",
           "restrictionZh": "僅限審判官或國教牧師",
-          "summaryZh": "雙方部署完畢後重部署至多 3 支帝國特勤單位（可無視上限進預備隊）。"
+          "textEn": "After deployment, redeploy up to 3 AGENTS OF THE IMPERIUM units (ignoring Strategic Reserves cap).",
+          "textZh": "雙方部署完畢後重部署至多 3 支帝國特勤單位（可無視上限進預備隊）。"
         },
         {
           "id": "ia-enh-oh-escape",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "No Escape (Aura)",
           "nameZh": "無路可逃",
           "points": 25,
           "restrictionEn": "INQUISITOR only.",
           "restrictionZh": "僅限審判官",
-          "summaryZh": "6\" 內敵軍欲撤退須先通過領導力檢定，失敗直接原地不動！"
+          "textEn": "Enemy units within 6\" must pass a Leadership test before Falling Back or remain stationary.",
+          "textZh": "6\" 內敵軍欲撤退須先通過領導力檢定，失敗直接原地不動！"
         },
         {
           "id": "ia-enh-oh-witch",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Witch Hunter",
           "nameZh": "獵巫人",
           "points": 15,
           "restrictionEn": "INQUISITOR or MINISTORUM PRIEST only.",
           "restrictionZh": "僅限審判官或國教牧師",
-          "summaryZh": "率領單位攻擊敵方 [靈能者] 時全重擲命中！"
+          "textEn": "Attacks made by bearer's unit against [PSYKER] units re-roll all Hit rolls.",
+          "textZh": "率領單位攻擊敵方 [靈能者] 時全重擲命中！"
         }
       ],
       "stratagems": [
         {
           "id": "ia-st-oh-stun",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Stun Grenades",
           "nameZh": "震撼手雷",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "either",
           "phases": [
             "movement",
@@ -395,93 +459,110 @@
             "charge",
             "fight"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Start of any phase (excl. Command)",
           "whenZh": "任一階段開始（指揮除外）",
           "targetEn": "1 Arbites/Agents/Hereticus Grenades unit",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 支法務部／審判庭特務／異端審判庭 [手榴彈] 單位",
+          "effectEn": "Enemy non-MONSTER/VEHICLE unit within 8\" becomes Battle-shocked and suffers -1 to Hit.",
           "effectZh": "8\" 內敵軍（非怪獸/載具）強制戰震且本階段命中 -1！"
         },
         {
           "id": "ia-st-oh-disp",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Dispense Justice",
           "nameZh": "伸張正義",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "either",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
           "whenEn": "Your Shooting or Fight phase",
           "whenZh": "我方射擊或近戰階段",
           "targetEn": "1 Arbites/Agents/Hereticus unit",
-          "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術",
+          "targetZh": "1 支法務部／審判庭特務／異端審判庭單位",
+          "effectEn": "Weapons equipped by target unit gain [LETHAL HITS] until end of phase.",
           "effectZh": "本階段該單位武器獲得 [致命命中]！"
         },
         {
           "id": "ia-st-oh-inviol",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Inviolate Jurisdiction",
           "nameZh": "不可侵犯司法權",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Opponent's Shooting or Fight phase",
           "whenZh": "對手射擊或近戰階段",
           "targetEn": "1 unit on objective",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支位於據點範圍內之友軍步兵單位",
+          "effectEn": "Friendly INFANTRY unit on objective gains Feel No Pain 5+ until end of phase.",
           "effectZh": "據點內我方步兵本階段獲得 5+ 無懼傷痛！"
         },
         {
           "id": "ia-st-oh-exec",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Execution Order",
           "nameZh": "處決令",
-          "cpCost": 2,
+          "cp": 2,
           "turn": "your",
           "phases": [
             "command"
           ],
+          "categoryEn": "Epic Deed",
+          "categoryZh": "史詩事蹟",
           "whenEn": "Your Command phase",
           "whenZh": "我方指揮階段",
           "targetEn": "1 INFANTRY unit",
-          "categoryEn": "Epic Deed",
-          "categoryZh": "史詩事蹟",
+          "targetZh": "1 支步兵 (INFANTRY) 單位",
+          "effectEn": "Select 1 enemy CHARACTER; until next turn, all attacks against it gain [PRECISION].",
           "effectZh": "指定 1 名敵方角色，至下回合前本隊打它所有武器獲 [精準]！"
         },
         {
           "id": "ia-st-oh-line",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Line of Fire",
           "nameZh": "射擊火線",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Your Shooting phase",
           "whenZh": "我方射擊階段",
           "targetEn": "1 Arbites/Agents/Hereticus unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支法務部／審判庭特務／異端審判庭單位",
+          "effectEn": "Unit may shoot non-[BLAST] weapons at engaged enemy units within 12\".",
           "effectZh": "允許對 12\" 內正與我方接戰的敵軍直接開火射擊（禁爆炸武器）！"
         },
         {
           "id": "ia-st-oh-exact",
+          "detachmentId": "ia-ordo-hereticus",
           "nameEn": "Exact Punishment",
           "nameZh": "嚴厲懲罰",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Opponent's Shooting after unit destroyed",
           "whenZh": "對手射擊殲滅我方單位後",
           "targetEn": "1 unit within 6\" of destroyed unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支位於剛遭摧毀友軍 6\" 內之友軍單位",
+          "effectEn": "Target unit immediately shoots back at the attacking enemy unit.",
           "effectZh": "立即對該開火敵軍反手回射一輪！"
         }
       ]
@@ -491,148 +572,175 @@
       "nameEn": "Ordo Malleus, Daemon Hunters",
       "nameZh": "惡魔審判庭・獵魔部隊",
       "dpCost": 2,
+      "ruleName": "Destroy the Daemonic",
+      "ruleNameZh": "摧毀惡魔（全軍重擲命中 1，打 [DAEMON] 再重擲致傷 1！）",
+      "ruleText": "Inquisitor, Inquisitorial Agents, and Ordo Malleus (including Grey Knights Terminators) re-roll Hit rolls of 1, and also re-roll Wound rolls of 1 against DAEMON targets.",
+      "ruleTextZh": "審判官、審判庭特務與惡魔審判庭（含灰騎士終結者）全攻擊重擲命中 1；目標為 [惡魔 DAEMON] 時再同步重擲致傷 1！",
       "unlockedDispositions": [
         "priority-assets"
       ],
-      "ruleNameEn": "Destroy the Daemonic",
-      "ruleNameZh": "摧毀惡魔（全軍重擲命中 1，打 [DAEMON] 再重擲致傷 1！）",
-      "ruleSummaryZh": "審判官、審判庭特務與惡魔審判庭（含灰騎士終結者）全攻擊重擲命中 1；目標為 [惡魔 DAEMON] 時再同步重擲致傷 1！",
       "enhancements": [
         {
           "id": "ia-enh-om-slayer",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Daemon Slayer",
           "nameZh": "屠魔者",
           "points": 10,
           "restrictionEn": "INQUISITOR only.",
           "restrictionZh": "僅限審判官",
-          "summaryZh": "裝備者近戰 +1A 且獲 [反惡魔 3+]！"
+          "textEn": "Bearer gains +1 A and [ANTI-DAEMON 3+] on melee weapons.",
+          "textZh": "裝備者近戰 +1A 且獲 [反惡魔 3+]！"
         },
         {
           "id": "ia-enh-om-res",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Formidable Resolve",
           "nameZh": "堅定意志",
           "points": 5,
           "restrictionEn": "INQUISITOR only.",
           "restrictionZh": "僅限審判官",
-          "summaryZh": "Ld 改善 1、W +1；每場一次解除 12\" 內友軍戰鬥震懾。"
+          "textEn": "Improve Leadership by 1, add 1 W, and once per battle clear Battle-shock from a friendly unit within 12\".",
+          "textZh": "Ld 改善 1、W +1；每場一次解除 12\" 內友軍戰鬥震懾。"
         },
         {
           "id": "ia-enh-om-gift",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Gift of the Prescient",
           "nameZh": "先見之禮",
           "points": 20,
           "restrictionEn": "INQUISITOR only.",
           "restrictionZh": "僅限審判官",
-          "summaryZh": "每場一次免費 0 CP 對灰騎士終結者用快速進場，且可距敵 >6\" 貼臉落地！"
+          "textEn": "Once per battle, target a Grey Knights Terminator Squad with Rapid Ingress for 0 CP and set up >6\" from enemies.",
+          "textZh": "每場一次免費 0 CP 對灰騎士終結者用快速進場，且可距敵 >6\" 貼臉落地！"
         },
         {
           "id": "ia-enh-om-grim",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Grimoire of True Names (Aura)",
           "nameZh": "真名魔典",
           "points": 10,
           "restrictionEn": "INQUISITOR only.",
           "restrictionZh": "僅限審判官",
-          "summaryZh": "9\" 內敵軍 Ld -1；9\" 內敵方惡魔攻擊命中 -1 且致傷 -1！"
+          "textEn": "Enemy units within 9\" worsen Ld by 1; enemy DAEMON units within 9\" suffer -1 to Hit and -1 to Wound.",
+          "textZh": "9\" 內敵軍 Ld -1；9\" 內敵方惡魔攻擊命中 -1 且致傷 -1！"
         }
       ],
       "stratagems": [
         {
           "id": "ia-st-om-ward",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Ritual of Warding",
           "nameZh": "結界儀式",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "either",
           "phases": [
             "command"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Start of any Command phase",
           "whenZh": "任一方指揮階段開始",
           "targetEn": "1 Malleus/Inquisitor unit on objective",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支位於據點上之惡魔審判庭或審判官單位",
+          "effectEn": "Objective becomes sticky and enemy DAEMON units cannot set up within 6\" of it from Reserves.",
           "effectZh": "黏點控場且禁止敵方惡魔於該據點 6\" 內增援落地！"
         },
         {
           "id": "ia-st-om-exor",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Rites of Exorcism",
           "nameZh": "驅魔儀式",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "either",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Your Shooting or Fight phase",
           "whenZh": "我方射擊或近戰階段",
           "targetEn": "1 Malleus/Inquisitor unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支惡魔審判庭或審判官單位",
+          "effectEn": "Force enemy DAEMON within 12\" to test Battle-shock; if failed, friendly attacks against it gain [DEVASTATING WOUNDS].",
           "effectZh": "逼 12\" 內敵方惡魔測戰震，失敗時本階段全軍打它獲 [毀滅創傷]！"
         },
         {
           "id": "ia-st-om-steel",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Steel Heart",
           "nameZh": "鋼鐵之心",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "movement"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Your Movement after Falling Back",
           "whenZh": "我方移動階段終結者撤退後",
           "targetEn": "1 GREY KNIGHTS TERMINATOR SQUAD",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支灰騎士終結者小隊 (GREY KNIGHTS TERMINATOR SQUAD)",
+          "effectEn": "Target Grey Knights Terminator Squad may shoot and declare a charge after Falling Back.",
           "effectZh": "灰騎士終結者撤退後本回合仍可射擊與衝鋒！"
         },
         {
           "id": "ia-st-om-true",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Truesilver Armour",
           "nameZh": "真銀護甲",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Opponent's Shooting or Fight phase",
           "whenZh": "對手射擊或近戰階段",
           "targetEn": "1 GREY KNIGHTS TERMINATOR SQUAD",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 支灰騎士終結者小隊 (GREY KNIGHTS TERMINATOR SQUAD)",
+          "effectEn": "Worsen AP of attacking enemy weapons by 1 against target Grey Knights Terminator Squad.",
           "effectZh": "本波攻擊對灰騎士終結者之 AP 惡化 1（類蔑視裝甲）！"
         },
         {
           "id": "ia-st-om-hex",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Hexagrammic Wards",
           "nameZh": "六芒星護符",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Opponent's Shooting or Fight phase",
           "whenZh": "對手射擊或近戰階段",
           "targetEn": "1 ORDO MALLEUS unit",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 支惡魔審判庭 (ORDO MALLEUS) 單位",
+          "effectEn": "Enemy [PSYCHIC] attacks targeting this unit gain the [HAZARDOUS] ability.",
           "effectZh": "攻擊我方的敵方所有 [靈能] 武器強制附上 [危險]！"
         },
         {
           "id": "ia-st-om-psy",
+          "detachmentId": "ia-ordo-malleus",
           "nameEn": "Psybolt Ammunition",
           "nameZh": "靈能爆矢彈",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Your Shooting phase",
           "whenZh": "我方射擊階段",
           "targetEn": "1 GREY KNIGHTS TERMINATOR SQUAD",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 支灰騎士終結者小隊 (GREY KNIGHTS TERMINATOR SQUAD)",
+          "effectEn": "Ranged weapons equipped by Grey Knights Terminator Squad gain [LETHAL HITS] and [PSYCHIC].",
           "effectZh": "灰騎士終結者本階段遠程武器獲 [致命命中] 與 [靈能]！"
         }
       ]
@@ -642,146 +750,173 @@
       "nameEn": "Ordo Xenos, Alien Hunters",
       "nameZh": "異星審判庭・獵異部隊",
       "dpCost": 2,
+      "ruleName": "Deathwatch Mission Tactics",
+      "ruleNameZh": "死亡守望任務戰術（每場各一次：狂怒連擊 1／重錘致命／淨化精準！）",
+      "ruleText": "At the start of your Command phase, activate 1 Deathwatch Mission Tactic army-wide for DEATHWATCH units (once per battle each: Furor [SUSTAINED HITS 1], Malleus [LETHAL HITS], Purgatus [PRECISION] on Critical Wounds).",
+      "ruleTextZh": "我方指揮階段可啟動 1 項任務戰術套用至全軍 [DEATHWATCH] 單位（每項每場限 1 次）：①狂怒戰術 [連擊 1]、②重錘戰術 [致命命中]、③淨化戰術（暴擊致傷獲 [精準]）！",
       "unlockedDispositions": [
         "purge-the-foe"
       ],
-      "ruleNameEn": "Deathwatch Mission Tactics",
-      "ruleNameZh": "死亡守望任務戰術（每場各一次：狂怒連擊 1／重錘致命／淨化精準！）",
-      "ruleSummaryZh": "我方指揮階段可啟動 1 項任務戰術套用至全軍 [DEATHWATCH] 單位（每項每場限 1 次）：①狂怒戰術 [連擊 1]、②重錘戰術 [致命命中]、③淨化戰術（暴擊致傷獲 [精準]）！",
       "enhancements": [
         {
           "id": "ia-enh-ox-amulet",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Amulet of Auto-chastisement",
           "nameZh": "自律懲戒護符",
           "points": 25,
           "restrictionEn": "WATCH MASTER only.",
           "restrictionZh": "僅限守望大師",
-          "summaryZh": "對手射擊階段開始迫 12\" 內敵非泰坦載具測 Ld：過則命中 -1，敗則禁射！"
+          "textEn": "Start of opponent Shooting phase, force non-TITANIC enemy VEHICLE within 12\" to test Ld: pass gives -1 to Hit, fail prevents shooting.",
+          "textZh": "對手射擊階段開始迫 12\" 內敵非泰坦載具測 Ld：過則命中 -1，敗則禁射！"
         },
         {
           "id": "ia-enh-ox-beacon",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Beacon Angelis",
           "nameZh": "天使信標",
           "points": 30,
           "restrictionEn": "WATCH MASTER only.",
           "restrictionZh": "僅限守望大師",
-          "summaryZh": "全隊獲【深度打擊】且免費 0 CP 發動快速進場！"
+          "textEn": "Bearer's unit gains Deep Strike and can use Rapid Ingress for 0 CP.",
+          "textZh": "全隊獲【深度打擊】且免費 0 CP 發動快速進場！"
         },
         {
           "id": "ia-enh-ox-shroud",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Blackweave Shroud",
           "nameZh": "黑織壽衣",
           "points": 15,
           "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
           "restrictionZh": "僅限帝國特勤角色",
-          "summaryZh": "裝備者獲得【無懼傷痛 4+ (Feel No Pain 4+)】！"
+          "textEn": "Bearer gains Feel No Pain 4+.",
+          "textZh": "裝備者獲得【無懼傷痛 4+ (Feel No Pain 4+)】！"
         },
         {
           "id": "ia-enh-ox-anath",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Universal Anathema",
           "nameZh": "萬物厭棄",
           "points": 10,
           "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
           "restrictionZh": "僅限帝國特勤角色",
-          "summaryZh": "裝備者近戰武器獲 [反步兵 2+] 與 [反怪獸 4+]！"
+          "textEn": "Bearer's melee weapons gain [ANTI-INFANTRY 2+] and [ANTI-MONSTER 4+].",
+          "textZh": "裝備者近戰武器獲 [反步兵 2+] 與 [反怪獸 4+]！"
         }
       ],
       "stratagems": [
         {
           "id": "ia-st-ox-aoc",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Armour of Contempt",
           "nameZh": "蔑視裝甲",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "shooting",
             "fight"
           ],
+          "categoryEn": "Battle Tactic",
+          "categoryZh": "戰鬥戰術",
           "whenEn": "Opponent's Shooting or Fight phase",
           "whenZh": "對手射擊或近戰階段",
           "targetEn": "1 DEATHWATCH unit",
-          "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術",
+          "targetZh": "1 支死亡守望 (DEATHWATCH) 單位",
+          "effectEn": "Worsen AP of enemy attacks targeting this DEATHWATCH unit by 1.",
           "effectZh": "敵軍對該單位攻擊之 AP 惡化 1！"
         },
         {
           "id": "ia-st-ox-adapt",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Adaptive Tactics",
           "nameZh": "適應性戰術",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "command"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "Your Command phase",
           "whenZh": "我方指揮階段",
           "targetEn": "1 DEATHWATCH unit",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支死亡守望 (DEATHWATCH) 單位",
+          "effectEn": "Select any Deathwatch Mission Tactic to apply to this unit even if already used this battle.",
           "effectZh": "為該單位單獨切換任一項死亡守望任務戰術（即便本場已用過）！"
         },
         {
           "id": "ia-st-ox-hellfire",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Hellfire Rounds",
           "nameZh": "地獄火彈藥",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Your Shooting phase",
           "whenZh": "我方射擊階段",
           "targetEn": "1 DEATHWATCH INFANTRY",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 支死亡守望步兵 (DEATHWATCH INFANTRY) 單位",
+          "effectEn": "Non-[DEVASTATING WOUNDS] ranged weapons gain [ANTI-INFANTRY 2+] and [ANTI-MONSTER 5+].",
           "effectZh": "非毀滅創傷遠程武器獲 [反步兵 2+] 與 [反怪獸 5+]！"
         },
         {
           "id": "ia-st-ox-dragon",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Dragonfire Rounds",
           "nameZh": "龍焰彈藥",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Your Shooting phase",
           "whenZh": "我方射擊階段",
           "targetEn": "1 DEATHWATCH INFANTRY",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 支死亡守望步兵 (DEATHWATCH INFANTRY) 單位",
+          "effectEn": "Ranged weapons gain [ASSAULT] and [IGNORES COVER].",
           "effectZh": "遠程武器獲得 [突擊] 與 [無視掩體]！"
         },
         {
           "id": "ia-st-ox-kraken",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Kraken Rounds",
           "nameZh": "克拉肯穿甲彈",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "your",
           "phases": [
             "shooting"
           ],
+          "categoryEn": "Wargear",
+          "categoryZh": "裝備計謀",
           "whenEn": "Your Shooting phase",
           "whenZh": "我方射擊階段",
           "targetEn": "1 DEATHWATCH INFANTRY",
-          "categoryEn": "Wargear",
-          "categoryZh": "裝備計謀",
+          "targetZh": "1 支死亡守望步兵 (DEATHWATCH INFANTRY) 單位",
+          "effectEn": "Ranged weapons improve AP by 1 and add 6\" to Range.",
           "effectZh": "遠程武器 AP 改善 1 且射程延長 +6\"！"
         },
         {
           "id": "ia-st-ox-reloc",
+          "detachmentId": "ia-ordo-xenos",
           "nameEn": "Rapid Tactical Relocation",
           "nameZh": "快速戰術轉移",
-          "cpCost": 1,
+          "cp": 1,
           "turn": "opponent",
           "phases": [
             "fight"
           ],
+          "categoryEn": "Strategic Ploy",
+          "categoryZh": "戰略詭計",
           "whenEn": "End of opponent's Fight phase",
           "whenZh": "對手近戰階段結束",
           "targetEn": "1 INQUISITOR or DEATHWATCH INFANTRY",
-          "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略詭計",
+          "targetZh": "1 支審判官或死亡守望步兵單位",
+          "effectEn": "Remove unengaged unit into Reserves and Deep Strike >8\" from enemies in next Movement phase.",
           "effectZh": "將未接戰單位移出場外，下個我方移動階段增援距敵 >8\" 空降！"
         }
       ]
@@ -793,6 +928,7 @@
       "nameEn": "Callidus Assassin",
       "nameZh": "卡利杜斯刺客（千面變形刺客）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -890,6 +1026,7 @@
       "nameEn": "Vindicare Assassin",
       "nameZh": "文迪卡爾刺客（超距狙擊刺客）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1005,6 +1142,7 @@
       "nameEn": "Eversor Assassin",
       "nameZh": "艾弗索刺客（狂戰突擊刺客）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1104,6 +1242,7 @@
       "nameEn": "Culexus Assassin",
       "nameZh": "庫萊克蘇斯刺客（反靈能空洞刺客）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1202,6 +1341,7 @@
       "nameEn": "Inquisitor Coteaz",
       "nameZh": "審判官科特茲（惡魔審判庭大君）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1314,6 +1454,7 @@
       "nameEn": "Inquisitor Draxus",
       "nameZh": "審判官德拉克斯（異星審判庭大君）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1426,6 +1567,7 @@
       "nameEn": "Inquisitor Greyfax",
       "nameZh": "審判官格雷法克斯（異端審判庭大君）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1541,6 +1683,7 @@
       "nameEn": "Inquisitor Kroyle",
       "nameZh": "審判官克羅伊爾（11E 騎乘新角）",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1668,6 +1811,7 @@
       "nameEn": "Watch Captain Artemis",
       "nameZh": "守望連長阿爾忒彌斯",
       "role": "Epic Hero",
+      "maxCopies": 1,
       "isEpicHero": true,
       "isLegends": false,
       "maxInArmy": 1,
@@ -1759,6 +1903,7 @@
       "nameEn": "Inquisitor",
       "nameZh": "審判官（通用領袖）",
       "role": "Character",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -1874,6 +2019,7 @@
       "nameEn": "Ministorum Priest",
       "nameZh": "國教牧師（輔助領袖）",
       "role": "Character",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -1966,6 +2112,7 @@
       "nameEn": "Navigator",
       "nameZh": "星炬導航員（12\" 禁深打神角）",
       "role": "Character",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -2053,6 +2200,7 @@
       "nameEn": "Rogue Trader Entourage",
       "nameZh": "行商浪人隨從團（4 模指揮組）",
       "role": "Character",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -2190,6 +2338,7 @@
       "nameEn": "Watch Master",
       "nameZh": "守望大師（死亡守望指揮官）",
       "role": "Character",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -2276,6 +2425,7 @@
       "nameEn": "Aquila Kill Team",
       "nameZh": "天鷹殺戮小隊（11E 混合老兵）",
       "role": "Battleline",
+      "maxCopies": 6,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 6,
@@ -2467,6 +2617,7 @@
       "nameEn": "Deathwatch Kill Team",
       "nameZh": "死亡守望殺戮小隊",
       "role": "Battleline",
+      "maxCopies": 6,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 6,
@@ -2589,6 +2740,7 @@
       "nameEn": "Imperial Navy Breachers",
       "nameZh": "帝國海軍破艦兵",
       "role": "Battleline",
+      "maxCopies": 6,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 6,
@@ -2736,6 +2888,7 @@
       "nameEn": "Vigilant Squad",
       "nameZh": "帝國法務部警戒小隊（11 模）",
       "role": "Battleline",
+      "maxCopies": 6,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 6,
@@ -2846,6 +2999,7 @@
       "nameEn": "Exaction Squad",
       "nameZh": "帝國法務部執行小隊（11 模）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -2969,6 +3123,7 @@
       "nameEn": "Subductor Squad",
       "nameZh": "帝國法務部鎮壓盾衛小隊（11 模 · 4++）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -3062,6 +3217,7 @@
       "nameEn": "Inquisitorial Agents",
       "nameZh": "審判庭隨從特務（含重砲機僕）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -3180,6 +3336,7 @@
       "nameEn": "Voidsmen-at-Arms",
       "nameZh": "星艦水兵隊（6 模）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -3307,6 +3464,7 @@
       "nameEn": "Sanctifiers",
       "nameZh": "聖火淨化者（9 模國教狂信團）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -3422,6 +3580,7 @@
       "nameEn": "Sisters of Battle Squad",
       "nameZh": "戰鬥修女小隊（徵調單位 · 10 模）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -3534,6 +3693,7 @@
       "nameEn": "Grey Knights Terminator Squad",
       "nameZh": "灰騎士終結者小隊（徵調單位 · 5 模）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,
@@ -3641,6 +3801,7 @@
       "nameEn": "Imperial Rhino",
       "nameZh": "帝國犀牛裝甲運兵車",
       "role": "Dedicated Transport",
+      "maxCopies": 6,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 6,
@@ -3765,6 +3926,7 @@
       "nameEn": "Inquisitorial Chimera",
       "nameZh": "審判庭奇美拉步兵戰車",
       "role": "Dedicated Transport",
+      "maxCopies": 6,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 6,
@@ -3900,6 +4062,7 @@
       "nameEn": "Sisters of Battle Immolator",
       "nameZh": "戰鬥修女焚化者裝甲車",
       "role": "Dedicated Transport",
+      "maxCopies": 6,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 6,
@@ -4032,6 +4195,7 @@
       "nameEn": "Corvus Blackstar",
       "nameZh": "黑星突擊砲艇（死亡守望專屬）",
       "role": "Other",
+      "maxCopies": 3,
       "isEpicHero": false,
       "isLegends": false,
       "maxInArmy": 3,

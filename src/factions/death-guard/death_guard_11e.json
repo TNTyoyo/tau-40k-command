@@ -150,7 +150,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "Your DEATH GUARD WARLORD on battlefield.",
@@ -169,7 +169,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One wounded DEATH GUARD model.",
@@ -188,7 +188,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Shooting phase.",
           "whenZh": "我方射擊階段開始時。",
           "targetEn": "One DEATH GUARD CHARACTER unit.",
@@ -207,7 +207,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One DEATH GUARD INFANTRY unit.",
@@ -366,7 +366,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase before Reinforcements.",
           "whenZh": "我方移動階段增援前。",
           "targetEn": "One unattached DEATH GUARD CHARACTER.",
@@ -385,7 +385,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One unengaged BIOLOGUS PUTRIFIER.",
@@ -526,7 +526,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One LORD OF VIRULENCE.",
@@ -545,7 +545,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One TERMINATOR unit.",
@@ -564,7 +564,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase after charging.",
           "whenZh": "我方衝鋒完成後。",
           "targetEn": "That TERMINATOR unit.",
@@ -644,7 +644,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束時。",
           "targetEn": "One DEATH GUARD VEHICLE.",
@@ -664,7 +664,7 @@
             "movement",
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement or Charge phase.",
           "whenZh": "我方移動或衝鋒階段。",
           "targetEn": "One DEATH GUARD VEHICLE.",
@@ -683,7 +683,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One DEATH GUARD unit.",
@@ -702,7 +702,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One DEATH GUARD VEHICLE.",
@@ -858,7 +858,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One POXWALKERS unit.",
@@ -877,7 +877,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Reinforcements step.",
           "whenZh": "我方增援步驟。",
           "targetEn": "One unattached POXWALKERS in Reserves.",
@@ -896,7 +896,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase after charging.",
           "whenZh": "衝鋒結束後。",
           "targetEn": "That DEATH GUARD unit.",
@@ -1037,7 +1037,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One engaged PLAGUE LEGIONS unit.",
@@ -1057,7 +1057,7 @@
             "movement",
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement or Charge phase.",
           "whenZh": "我方移動或衝鋒階段。",
           "targetEn": "One PLAGUE LEGIONS MONSTER.",
@@ -1076,7 +1076,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One PLAGUE LEGIONS unit.",
@@ -1173,7 +1173,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "That CONTAGION ENGINE unit.",
@@ -1252,7 +1252,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "That PLAGUE MARINES unit.",
@@ -1271,7 +1271,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "That PLAGUE MARINES unit.",
@@ -1348,7 +1348,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of Command phase.",
           "whenZh": "指揮階段開始。",
           "targetEn": "One DEATH GUARD CHARACTER unit.",
@@ -1367,7 +1367,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase when starting an action.",
           "whenZh": "我方射擊階段執行任務動作時。",
           "targetEn": "That DEATH GUARD CHARACTER unit.",
@@ -1386,7 +1386,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Shooting phase.",
           "whenZh": "我方射擊階段開始。",
           "targetEn": "One DEATH GUARD CHARACTER unit.",

@@ -2148,6 +2148,11 @@ export const BattleHudPage: React.FC = () => {
                         <div className="text-xs text-[var(--text-muted)]">
                           時機：{st.whenZh ?? st.whenEn}
                         </div>
+                        {(st.targetZh || st.targetEn) && (
+                          <div className="text-xs text-[var(--text-muted)]">
+                            目標：<RuleText text={st.targetZh ?? st.targetEn} />
+                          </div>
+                        )}
                         <div className="leading-relaxed text-xs">
                           <RuleText text={st.effectZh ?? st.effectEn} />
                         </div>

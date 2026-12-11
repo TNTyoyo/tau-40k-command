@@ -34,11 +34,6 @@
       "nameEn": "Coterie of the Conceited",
       "nameZh": "傲慢秘會",
       "dpCost": 3,
-      "forceDispositions": [
-        "Priority Assets",
-        "Purge the Foe"
-      ],
-      "ruleNameEn": "Pledges to the Dark Prince",
       "ruleNameZh": "向黑暗王子立誓（誓約數 Pledge ＋ 累積契約點數 Pact Points！）",
       "ruleText": "Start of each battle round (if WARLORD is on battlefield), pledge how many enemy units will be destroyed this round. At end of round: if met, gain Pact Points equal to pledge; else 0 Pact Points & WARLORD takes D3 MW. Cumulative Pact Point buffs: 1+=RR Hit 1; 3+=RR Wound 1; 5+=Melee [LETHAL HITS] & [SUSTAINED HITS 1]; 7+=Crit Hit on 5+!",
       "ruleTextZh": "每戰輪開始（戰帥在場）立下本輪殲滅敵軍數之「誓約 (Pledge)」：達標即獲等量「契約點數 (Pact Points)」，未達標則戰帥受 D3 致命傷！累積增益：1+ 重擲命中 1 → 3+ 重擲致傷 1 → 5+ 近戰獲 [致命命中]＋[連擊 1] → 7+ 全軍 5+ 暴擊！",
@@ -218,18 +213,14 @@
       ],
       "unlockedDispositions": [
         "purge-the-foe"
-      ]
+      ],
+      "ruleName": "Pledges to the Dark Prince"
     },
     {
       "id": "ec-carnival-of-excess",
       "nameEn": "Carnival of Excess",
       "nameZh": "極樂狂歡節（色孽惡魔混編）",
       "dpCost": 2,
-      "forceDispositions": [
-        "Priority Assets",
-        "Disruption"
-      ],
-      "ruleNameEn": "Daemonic Empowerment & Legion of Excess",
       "ruleNameZh": "惡魔賦能（星戰與惡魔互距 6\" 內全獲連擊 1／5+ 暴擊！）",
       "ruleText": "Include up to 500/1000/1500 pts (1k/2k/3k) of LEGIONS OF EXCESS Slaanesh Daemons (cannot be Warlord). While an EC unit is within 6\" of a friendly LEGIONS OF EXCESS unit (and vice versa), it is Empowered: weapons gain [SUSTAINED HITS 1] (or Crit Hit on 5+ if already [SUSTAINED HITS 1])!",
       "ruleTextZh": "可混編至多 500／1,000／1,500 分色孽惡魔（不可任戰帥）！當帝皇之子與色孽惡魔互距 6\" 內時雙方「賦能」：全武器獲 [連擊 1]（原已有連擊 1 者升為 5+ 暴擊）！",
@@ -403,17 +394,14 @@
       ],
       "unlockedDispositions": [
         "priority-assets"
-      ]
+      ],
+      "ruleName": "Daemonic Empowerment & Legion of Excess"
     },
     {
       "id": "ec-court-of-the-phoenician",
       "nameEn": "Court of the Phoenician",
       "nameZh": "鳳凰宮廷",
       "dpCost": 2,
-      "forceDispositions": [
-        "Purge the Foe"
-      ],
-      "ruleNameEn": "Sensational Performance & Master of the Pageant",
       "ruleNameZh": "華麗演繹（衝鋒近戰 +1 S / +1 AP！）＋福格瑞姆減 CP",
       "ruleText": "Charging EC units may choose Sensational Performance (follows Thrill Seekers targeting restriction for +1 S and +1 AP in melee!). Once per round, Fulgrim reduces Sinuous Breach or Prideful Superiority by 1 CP.",
       "ruleTextZh": "衝鋒的帝皇之子單位可遵守單挑目標限制以換取近戰力量 +1、AP 改善 1！福格瑞姆每輪 1 次使用穿牆或反角色計謀 -1 CP！",
@@ -589,17 +577,14 @@
       ],
       "unlockedDispositions": [
         "purge-the-foe"
-      ]
+      ],
+      "ruleName": "Sensational Performance & Master of the Pageant"
     },
     {
       "id": "ec-mercurial-host",
       "nameEn": "Mercurial Host",
       "nameZh": "水銀疾速戰幫",
       "dpCost": 2,
-      "forceDispositions": [
-        "Reconnaissance"
-      ],
-      "ruleNameEn": "Quicksilver Grace",
       "ruleNameZh": "水銀優雅（全軍免費重擲突進骰！）",
       "ruleText": "You can re-roll Advance rolls made for EMPEROR'S CHILDREN units from your army.",
       "ruleTextZh": "全軍所有帝皇之子單位全面重擲突進骰 (Advance)，配合快感追尋者全軍高速突進射擊兼衝鋒！",
@@ -773,17 +758,14 @@
       ],
       "unlockedDispositions": [
         "reconnaissance"
-      ]
+      ],
+      "ruleName": "Quicksilver Grace"
     },
     {
       "id": "ec-peerless-bladesmen",
       "nameEn": "Peerless Bladesmen",
       "nameZh": "無雙劍士團",
       "dpCost": 2,
-      "forceDispositions": [
-        "Priority Assets"
-      ],
-      "ruleNameEn": "Exquisite Swordsmanship",
       "ruleNameZh": "絕倫劍術（衝鋒近戰二選一：[致命命中] 或 [連擊 1]！）",
       "ruleText": "Each time a charging EC unit fights, choose [LETHAL HITS] or [SUSTAINED HITS 1] for its melee weapons.",
       "ruleTextZh": "每支衝鋒的帝皇之子單位進近戰時，自由擇一獲得全近戰武器 [致命命中] 或 [連擊 1]！",
@@ -957,17 +939,14 @@
       ],
       "unlockedDispositions": [
         "priority-assets"
-      ]
+      ],
+      "ruleName": "Exquisite Swordsmanship"
     },
     {
       "id": "ec-rapid-evisceration",
       "nameEn": "Rapid Evisceration",
       "nameZh": "疾速開膛裝甲團",
       "dpCost": 2,
-      "forceDispositions": [
-        "Disruption"
-      ],
-      "ruleNameEn": "Mechanised Murder",
       "ruleNameZh": "機械化屠殺（運輸車與下車部隊重擲命中 1＋致傷 1！）",
       "ruleText": "TRANSPORT models and units that disembarked from a TRANSPORT this turn re-roll Hit rolls of 1 and Wound rolls of 1.",
       "ruleTextZh": "所有運輸載具以及當回合剛下車的帝皇之子小隊，全部攻擊皆可重擲命中 1 與致傷 1！",
@@ -1141,17 +1120,14 @@
       ],
       "unlockedDispositions": [
         "disruption"
-      ]
+      ],
+      "ruleName": "Mechanised Murder"
     },
     {
       "id": "ec-slaaneshs-chosen",
       "nameEn": "Slaanesh's Chosen",
       "nameZh": "色孽天選者",
       "dpCost": 2,
-      "forceDispositions": [
-        "Purge the Foe"
-      ],
-      "ruleNameEn": "Internal Rivalries",
       "ruleNameZh": "內部競逐（天選冠軍全重擲致傷＋角色無視減速！）",
       "ruleText": "CHARACTER units ignore Move/Advance/Charge modifiers. Warlord's unit starts as Favoured Champions (full Wound re-rolls!); transfers to the first CHARACTER unit to destroy an enemy each turn.",
       "ruleTextZh": "全軍角色小隊無視一切減速修正；戰帥小隊開局即為「天選冠軍」享全攻擊「全重擲致傷」，他隊角色殲敵可搶奪此頭銜！",
@@ -1327,17 +1303,14 @@
       ],
       "unlockedDispositions": [
         "purge-the-foe"
-      ]
+      ],
+      "ruleName": "Internal Rivalries"
     },
     {
       "id": "ec-elegant-brutes",
       "nameEn": "Elegant Brutes",
       "nameZh": "優雅暴徒（終結者特化）",
       "dpCost": 1,
-      "forceDispositions": [
-        "Take and Hold"
-      ],
-      "ruleNameEn": "Eager to Kill",
       "ruleNameZh": "嗜殺如渴（終結者進場當回合衝鋒 +1！）",
       "ruleText": "When a friendly Emperor's Children Terminator unit is set up, it gains +1 to Charge rolls until end of turn.",
       "ruleTextZh": "友軍混沌終結者部署／深打進場的當回合，衝鋒擲骰全面 +1！",
@@ -1431,17 +1404,14 @@
       ],
       "unlockedDispositions": [
         "take-and-hold"
-      ]
+      ],
+      "ruleName": "Eager to Kill"
     },
     {
       "id": "ec-frenzied-host",
       "nameEn": "Frenzied Host",
       "nameZh": "狂熱戰幫（戰線步兵特化）",
       "dpCost": 1,
-      "forceDispositions": [
-        "Reconnaissance"
-      ],
-      "ruleNameEn": "Frantic Focus",
       "ruleNameZh": "狂亂專注（戰線突進／撤退後全獲 [連擊 1]！）",
       "ruleText": "When a friendly EC BATTLELINE unit Advances or Falls Back, its BATTLELINE models' attacks gain [SUSTAINED HITS 1] until end of turn.",
       "ruleTextZh": "友軍違規者／折磨者戰線只要突進或撤退，當回合全體攻擊立即獲得 [連擊 1]！",
@@ -1534,17 +1504,14 @@
       ],
       "unlockedDispositions": [
         "disruption"
-      ]
+      ],
+      "ruleName": "Frantic Focus"
     },
     {
       "id": "ec-spectacle-of-slaughter",
       "nameEn": "Spectacle of Slaughter",
       "nameZh": "屠戮奇觀（無瑕劍客特化）",
       "dpCost": 1,
-      "forceDispositions": [
-        "Disruption"
-      ],
-      "ruleNameEn": "Entitled to Victory",
       "ruleNameZh": "天命必勝（全軍無瑕劍客常駐先攻 Fights First！）",
       "ruleText": "Friendly Flawless Blades units have the Fights First ability.",
       "ruleTextZh": "全軍所有「無瑕劍客 (Flawless Blades)」常駐 [先攻 Fights First]，反衝鋒威懾力極強！",
@@ -1636,7 +1603,8 @@
       ],
       "unlockedDispositions": [
         "purge-the-foe"
-      ]
+      ],
+      "ruleName": "Entitled to Victory"
     }
   ],
   "units": [

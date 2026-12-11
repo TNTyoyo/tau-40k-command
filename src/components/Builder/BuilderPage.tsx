@@ -38,11 +38,17 @@ import { isWargearIssue } from '../../core/wargear-engine.ts';
 import {
   FORCE_DISPOSITION_MAP,
   getUnlockedDispositionsForRoster,
+  normalizeDispositionId,
 } from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
 import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
+
+function formatDispositionZh(raw: string): string {
+  const id = normalizeDispositionId(raw);
+  return id ? FORCE_DISPOSITION_MAP[id].nameZh : raw;
+}
 
 export const BuilderPage: React.FC = () => {
   const {
@@ -671,9 +677,11 @@ export const BuilderPage: React.FC = () => {
                       ) : (
                         <span
                           className="inline-flex items-center px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-semibold whitespace-nowrap bg-black/15 text-[var(--text-muted)]"
-                          title={`無互斥標籤 · 態勢：${(det.unlockedDispositions ?? []).join(' / ') || '可混搭'}`}
+                          title={`無互斥標籤 · 態勢：${(det.unlockedDispositions ?? []).map(formatDispositionZh).join(' / ') || '可混搭'}`}
                         >
-                          {(det.unlockedDispositions ?? [])[0] ?? '可混搭'}
+                          {det.unlockedDispositions?.[0]
+                            ? formatDispositionZh(det.unlockedDispositions[0])
+                            : '可混搭'}
                         </span>
                       )}
                     </div>
@@ -774,7 +782,7 @@ export const BuilderPage: React.FC = () => {
                     </div>
                     <RuleText text={det.ruleTextZh ?? det.ruleText} />
                     <div className="text-xs text-[var(--text-muted)]">
-                      解鎖部隊態勢：{(det.unlockedDispositions ?? []).join('、') || '通用'}
+                      解鎖部隊態勢：{(det.unlockedDispositions ?? []).map(formatDispositionZh).join('、') || '通用'}
                     </div>
                     {det.stratagems.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">

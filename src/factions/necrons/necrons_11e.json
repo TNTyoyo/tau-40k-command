@@ -170,7 +170,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One NECRONS unit.",
@@ -189,7 +189,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One NECRONS unit.",
@@ -329,7 +329,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One non-TITANIC VEHICLE/MOUNTED.",
@@ -348,7 +348,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One non-TITANIC VEHICLE/MOUNTED.",
@@ -367,7 +367,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "End of your Fight phase.",
           "whenZh": "我方近戰階段結束。",
           "targetEn": "One unit on controlled objective.",
@@ -487,7 +487,7 @@
             "shooting",
             "fight"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of Shooting or Fight phase.",
           "whenZh": "我方射擊或近戰開始。",
           "targetEn": "One CRYPTEK/CANOPTEK in Power Matrix.",
@@ -506,7 +506,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Shooting phase.",
           "whenZh": "我方射擊階段開始。",
           "targetEn": "One CRYPTEK.",
@@ -684,7 +684,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "Your WARLORD.",
@@ -703,7 +703,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One non-MONSTER arriving from Reserves.",
@@ -722,7 +722,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase.",
           "whenZh": "我方衝鋒階段。",
           "targetEn": "Unit set up via Monolith Eternity Gate.",
@@ -1099,7 +1099,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One LYCHGUARD or TRIARCH unit.",
@@ -1239,7 +1239,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Shooting phase.",
           "whenZh": "我方射擊階段開始。",
           "targetEn": "One CRYPTEK unit.",
@@ -1258,7 +1258,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One CRYPTEK unit.",
@@ -1418,7 +1418,7 @@
             "shooting",
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting or Charge phase.",
           "whenZh": "我方射擊或衝鋒階段。",
           "targetEn": "One DESTROYER CULT unit.",
@@ -1437,7 +1437,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase.",
           "whenZh": "我方衝鋒階段。",
           "targetEn": "One non-Monster/Vehicle unit.",
@@ -1559,7 +1559,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Command phase.",
           "whenZh": "指揮階段。",
           "targetEn": "One MONSTER.",
@@ -1715,7 +1715,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Command phase.",
           "whenZh": "指揮階段。",
           "targetEn": "One IMMORTALS unit.",
@@ -1734,7 +1734,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束。",
           "targetEn": "One Warriors/Immortals on objective.",
@@ -1792,7 +1792,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "When MOUNTED Falls Back.",
           "whenZh": "騎乘單位撤退時。",
           "targetEn": "That MOUNTED unit.",
@@ -1889,7 +1889,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "Obelisk or Tesseract Vault.",
@@ -1928,7 +1928,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Shooting phase.",
           "whenZh": "我方射擊階段開始。",
           "targetEn": "One TITANIC FLY unit.",

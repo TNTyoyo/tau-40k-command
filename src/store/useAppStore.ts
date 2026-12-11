@@ -702,6 +702,9 @@ export const useAppStore = create<AppStoreState>()(
       castStratagem: (strat, targetInstanceId) => {
         const b = get().battle;
         if (!b) return { ok: false, error: '尚未開始對戰' };
+        if (!Number.isFinite(strat.cp) || strat.cp < 0) {
+          return { ok: false, error: '計謀 CP 資料異常，無法扣除' };
+        }
         if (b.myCp < strat.cp) {
           return { ok: false, error: `CP 不足（需要 ${strat.cp} CP，目前僅有 ${b.myCp} CP）` };
         }

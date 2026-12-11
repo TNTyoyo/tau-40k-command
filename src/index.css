@@ -93,70 +93,72 @@ html[data-theme="parchment"] body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Elevated tactile ceramic card */
-.tac-card {
-  position: relative;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-main);
-  box-shadow: var(--shadow-card);
-  border-radius: 1rem;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-}
+@layer components {
+  /* Elevated tactile ceramic card */
+  .tac-card {
+    position: relative;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    box-shadow: var(--shadow-card);
+    border-radius: 1rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
 
-/* Subtle top ochre highlight line for featured section cards (replaces boxy corner ticks) */
-.tac-card-accent {
-  background-image: linear-gradient(
-    to bottom,
-    rgba(229, 169, 60, 0.04),
-    transparent 72px
-  );
-}
+  /* Subtle top ochre highlight line for featured section cards (replaces boxy corner ticks) */
+  .tac-card-accent {
+    background-image: linear-gradient(
+      to bottom,
+      rgba(229, 169, 60, 0.04),
+      transparent 72px
+    );
+  }
 
-html[data-theme="parchment"] .tac-card-accent {
-  background-image: linear-gradient(
-    to bottom,
-    rgba(182, 118, 16, 0.04),
-    transparent 64px
-  );
-}
+  html[data-theme="parchment"] .tac-card-accent {
+    background-image: linear-gradient(
+      to bottom,
+      rgba(182, 118, 16, 0.04),
+      transparent 64px
+    );
+  }
 
-.tac-inset {
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-main);
-  border-radius: 0.75rem;
-}
+  .tac-inset {
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-main);
+    border-radius: 0.75rem;
+  }
 
-.tac-input {
-  background-color: var(--bg-inset);
-  border: 1px solid var(--border-strong);
-  color: var(--text-main);
-  border-radius: 0.65rem;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
+  .tac-input {
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-strong);
+    color: var(--text-main);
+    border-radius: 0.65rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
 
-.tac-input:focus {
-  outline: none;
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px var(--accent-gold-bg);
-}
+  .tac-input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-bg);
+  }
 
-.touch-btn {
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: 0.65rem;
-  transition: transform 110ms ease, background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
-}
+  .touch-btn {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 0.65rem;
+    transition: transform 110ms ease, background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
+  }
 
-.touch-btn:active {
-  transform: scale(0.98);
-}
+  .touch-btn:active {
+    transform: scale(0.98);
+  }
 
-.floating-dock {
-  background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-dock);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  .floating-dock {
+    background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-dock);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
 }
 
 @media print {

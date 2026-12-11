@@ -1167,12 +1167,12 @@
       "nameZh": "聖化宣道團（1 DP・角色 +1 Ld＋不佔強化上限）",
       "dpCost": 1,
       "unlockedDispositions": [
-        "Disruption"
+        "Purge the Foe"
       ],
       "ruleName": "Hymns of Battle",
       "ruleNameZh": "戰場聖歌 (Hymns of Battle)",
       "ruleText": "Enhancements selected from this detachment do not count towards the total number of enhancements in your army. Friendly ADEPTA SORORITAS CHARACTER units have +1 Ld.",
-      "ruleTextZh": "本分遣隊選取的強化**不計入全軍 3 個強化上限**，且全軍修女角色領導力 +1！非常適合搭配 2 DP 分遣隊使用。",
+      "ruleTextZh": "本分遣隊選取的強化**不計入全軍強化數量上限**，且全軍修女角色領導力 +1！非常適合搭配 2 DP 分遣隊使用。",
       "enhancements": [
         {
           "id": "as-enh-so-hagiomnifex",

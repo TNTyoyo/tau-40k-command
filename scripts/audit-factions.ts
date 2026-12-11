@@ -7,6 +7,7 @@ import {
   formatRoleZh,
 } from '../src/core/glossary-dict.ts';
 import { resolveUnitLoadout } from '../src/core/wargear-engine.ts';
+import { normalizeDispositionId } from '../src/data/mission-deck-11e.ts';
 import type { RosterUnit, UnitDatasheet } from '../src/types/schema.ts';
 
 export interface AuditFinding {
@@ -22,7 +23,11 @@ export interface AuditFinding {
     | 'missing-translation'
     | 'missing-glossary'
     | 'invalid-leader-target'
+    | 'duplicate-id'
+    | 'invalid-max-copies'
     | 'detachment-schema-error'
+    | 'enhancement-schema-error'
+    | 'stratagem-schema-error'
     | 'starter-roster-error';
   message: string;
 }
@@ -43,6 +48,11 @@ export interface FactionAuditSummary {
   brokenGlossaryLinks: number;
   missingTranslations: number;
   invalidLeaderTargets: number;
+  duplicateIds: number;
+  invalidMaxCopies: number;
+  invalidDetachments: number;
+  invalidEnhancements: number;
+  invalidStratagems: number;
   defaultRosterPoints: number;
   defaultRosterLimit: number;
   defaultRosterErrors: number;
@@ -99,6 +109,17 @@ const SQUAD_WIDE_ELITE_WEAPON_EXEMPTIONS = new Set<string>([
   'ork-lootas',
 ]);
 
+// Official 11th Edition 1-DP detachments that intentionally contain 0 stratagems (double-size enhancements/rules only).
+const OFFICIAL_ZERO_STRATAGEM_DETACHMENTS = new Set<string>([
+  'orks-brute-bosses',
+  'orks-wurrband',
+  'as-sanctified-orators',
+]);
+
+const VALID_STRATAGEM_PHASES = new Set(['command', 'movement', 'shooting', 'charge', 'fight']);
+const VALID_STRATAGEM_TURNS = new Set(['your', 'opponent', 'either']);
+const CJK_RE = /[\u4e00-\u9fff]/;
+
 export function runSitewideFactionAudit(): SitewideAuditReport {
   const configs = listFactionConfigs();
   const summaries: FactionAuditSummary[] = [];
@@ -118,6 +139,11 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
     let brokenGlossaryLinks = 0;
     let missingTranslations = 0;
     let invalidLeaderTargets = 0;
+    let duplicateIds = 0;
+    let invalidMaxCopies = 0;
+    let invalidDetachments = 0;
+    let invalidEnhancements = 0;
+    let invalidStratagems = 0;
 
     const record = (finding: AuditFinding) => {
       findings.push(finding);
@@ -147,14 +173,80 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
         case 'invalid-leader-target':
           invalidLeaderTargets += 1;
           break;
+        case 'duplicate-id':
+          duplicateIds += 1;
+          break;
+        case 'invalid-max-copies':
+          invalidMaxCopies += 1;
+          break;
+        case 'detachment-schema-error':
+          invalidDetachments += 1;
+          break;
+        case 'enhancement-schema-error':
+          invalidEnhancements += 1;
+          break;
+        case 'stratagem-schema-error':
+          invalidStratagems += 1;
+          break;
       }
     };
 
     const checkedTranslation = new Set<string>();
     const checkedGlossary = new Set<string>();
+    const seenUnitIds = new Set<string>();
 
     for (const unit of faction.units) {
       const unitName = unit.nameZh ?? unit.nameEn;
+
+      if (seenUnitIds.has(unit.id)) {
+        record({
+          factionId: fid,
+          unitId: unit.id,
+          unitName,
+          category: 'duplicate-id',
+          message: `單位 ID "${unit.id}" 重複`,
+        });
+      } else {
+        seenUnitIds.add(unit.id);
+      }
+
+      const kwsUpper = new Set((unit.keywords ?? []).map((k) => k.toUpperCase()));
+      if (typeof unit.maxCopies !== 'number' || !Number.isInteger(unit.maxCopies)) {
+        record({
+          factionId: fid,
+          unitId: unit.id,
+          unitName,
+          category: 'invalid-max-copies',
+          message: `${unit.id} 缺少有效的整數 maxCopies（目前為 ${String(unit.maxCopies)}）`,
+        });
+      } else if ((unit.role === 'Epic Hero' || kwsUpper.has('EPIC HERO')) && unit.maxCopies !== 1) {
+        record({
+          factionId: fid,
+          unitId: unit.id,
+          unitName,
+          category: 'invalid-max-copies',
+          message: `${unit.id} 為 Epic Hero，maxCopies 應為 1（目前為 ${unit.maxCopies}）`,
+        });
+      } else if (
+        (unit.role === 'Battleline' || unit.role === 'Dedicated Transport' || kwsUpper.has('BATTLELINE')) &&
+        unit.maxCopies !== 6
+      ) {
+        record({
+          factionId: fid,
+          unitId: unit.id,
+          unitName,
+          category: 'invalid-max-copies',
+          message: `${unit.id} 為 ${unit.role}，maxCopies 應為 6（目前為 ${unit.maxCopies}）`,
+        });
+      } else if (unit.maxCopies < 1 || unit.maxCopies > 6) {
+        record({
+          factionId: fid,
+          unitId: unit.id,
+          unitName,
+          category: 'invalid-max-copies',
+          message: `${unit.id} maxCopies 超出合理範圍 1..6：${unit.maxCopies}`,
+        });
+      }
 
       // 0. Strict UnitStats schema validation (prevent undefined/blank M/T/Sv/W/Ld/OC)
       const st = unit.stats as unknown as Record<string, unknown> | undefined;
@@ -532,14 +624,225 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
       }
     }
 
-    // 4.5. Detachment schema integrity (prevent runtime crashes like missing unlockedDispositions)
+    // 4.5. Detachment, Enhancement & Stratagem schema integrity + duplicate ID checks
+    const seenDetIds = new Set<string>();
+    const seenEnhIds = new Set<string>();
+    const seenStratIds = new Set<string>();
+
     for (const det of faction.detachments) {
+      const detRaw = det as unknown as Record<string, unknown>;
+      if (seenDetIds.has(det.id)) {
+        record({
+          factionId: fid,
+          category: 'duplicate-id',
+          message: `分遣隊 ID "${det.id}" 重複`,
+        });
+      } else {
+        seenDetIds.add(det.id);
+      }
+
+      if (![1, 2, 3].includes(det.dpCost)) {
+        record({
+          factionId: fid,
+          category: 'detachment-schema-error',
+          message: `分遣隊 ${det.id} dpCost="${String(det.dpCost)}" 無效（應為 1/2/3）`,
+        });
+      }
+      if ('ruleSummaryZh' in detRaw || 'ruleNameEn' in detRaw) {
+        record({
+          factionId: fid,
+          category: 'detachment-schema-error',
+          message: `分遣隊 ${det.id} 仍含有過時欄位（ruleSummaryZh / ruleNameEn）`,
+        });
+      }
+      if (
+        typeof det.nameEn !== 'string' ||
+        !det.nameEn.trim() ||
+        typeof det.nameZh !== 'string' ||
+        !CJK_RE.test(det.nameZh) ||
+        typeof det.ruleName !== 'string' ||
+        !det.ruleName.trim() ||
+        typeof det.ruleNameZh !== 'string' ||
+        !CJK_RE.test(det.ruleNameZh) ||
+        typeof det.ruleText !== 'string' ||
+        !det.ruleText.trim() ||
+        typeof det.ruleTextZh !== 'string' ||
+        !CJK_RE.test(det.ruleTextZh)
+      ) {
+        record({
+          factionId: fid,
+          category: 'detachment-schema-error',
+          message: `分遣隊 ${det.id} 缺少完整雙語名稱或規則內文（nameEn/nameZh/ruleName/ruleNameZh/ruleText/ruleTextZh）`,
+        });
+      }
+
       if (!Array.isArray(det.unlockedDispositions) || det.unlockedDispositions.length === 0) {
         record({
           factionId: fid,
           category: 'detachment-schema-error',
           message: `分遣隊 ${det.id} (${det.nameZh ?? det.nameEn}) 缺少有效的 unlockedDispositions 陣列`,
         });
+      } else {
+        for (const rawDisp of det.unlockedDispositions) {
+          if (!normalizeDispositionId(rawDisp)) {
+            record({
+              factionId: fid,
+              category: 'detachment-schema-error',
+              message: `分遣隊 ${det.id} 含有無法辨識的部隊態勢 "${String(rawDisp)}"`,
+            });
+          }
+        }
+      }
+
+      if (det.stratagems.length === 0 && !OFFICIAL_ZERO_STRATAGEM_DETACHMENTS.has(det.id)) {
+        record({
+          factionId: fid,
+          category: 'detachment-schema-error',
+          message: `分遣隊 ${det.id} (${det.nameZh ?? det.nameEn}) 計謀為空（0 個）且非官方豁免之純強化分遣隊`,
+        });
+      }
+
+      for (const enh of det.enhancements ?? []) {
+        const enhRaw = enh as unknown as Record<string, unknown>;
+        if (seenEnhIds.has(enh.id)) {
+          record({
+            factionId: fid,
+            category: 'duplicate-id',
+            message: `強化 ID "${enh.id}" 重複`,
+          });
+        } else {
+          seenEnhIds.add(enh.id);
+        }
+        if (enh.detachmentId !== det.id) {
+          record({
+            factionId: fid,
+            category: 'enhancement-schema-error',
+            message: `強化 ${enh.id} detachmentId="${String(enh.detachmentId)}" 與所屬分遣隊 "${det.id}" 不符`,
+          });
+        }
+        if ('summaryZh' in enhRaw) {
+          record({
+            factionId: fid,
+            category: 'enhancement-schema-error',
+            message: `強化 ${enh.id} 仍含有過時欄位 summaryZh`,
+          });
+        }
+        if (typeof enh.points !== 'number' || !Number.isFinite(enh.points) || enh.points <= 0 || enh.points % 5 !== 0) {
+          record({
+            factionId: fid,
+            category: 'enhancement-schema-error',
+            message: `強化 ${enh.id} 點數 points="${String(enh.points)}" 無效`,
+          });
+        }
+        if (
+          typeof enh.nameEn !== 'string' ||
+          !enh.nameEn.trim() ||
+          typeof enh.nameZh !== 'string' ||
+          !CJK_RE.test(enh.nameZh) ||
+          typeof enh.textEn !== 'string' ||
+          !enh.textEn.trim() ||
+          typeof enh.textZh !== 'string' ||
+          !CJK_RE.test(enh.textZh)
+        ) {
+          record({
+            factionId: fid,
+            category: 'enhancement-schema-error',
+            message: `強化 ${enh.id} 缺少完整雙語名稱或效果說明（nameEn/nameZh/textEn/textZh）`,
+          });
+        }
+        for (const uid of enh.eligibleUnitIds ?? []) {
+          if (!unitIdSet.has(uid)) {
+            record({
+              factionId: fid,
+              category: 'enhancement-schema-error',
+              message: `強化 ${enh.id} 的 eligibleUnitIds 包含無效單位 ID "${uid}"`,
+            });
+          }
+        }
+        for (const uid of enh.grantsDeepStrikeToUnitIds ?? []) {
+          if (!unitIdSet.has(uid)) {
+            record({
+              factionId: fid,
+              category: 'enhancement-schema-error',
+              message: `強化 ${enh.id} 的 grantsDeepStrikeToUnitIds 包含無效單位 ID "${uid}"`,
+            });
+          }
+        }
+      }
+
+      for (const strat of det.stratagems ?? []) {
+        const stratRaw = strat as unknown as Record<string, unknown>;
+        if (seenStratIds.has(strat.id)) {
+          record({
+            factionId: fid,
+            category: 'duplicate-id',
+            message: `計謀 ID "${strat.id}" 重複`,
+          });
+        } else {
+          seenStratIds.add(strat.id);
+        }
+        if (strat.detachmentId !== det.id) {
+          record({
+            factionId: fid,
+            category: 'stratagem-schema-error',
+            message: `計謀 ${strat.id} detachmentId="${String(strat.detachmentId)}" 與所屬分遣隊 "${det.id}" 不符`,
+          });
+        }
+        if ('cpCost' in stratRaw) {
+          record({
+            factionId: fid,
+            category: 'stratagem-schema-error',
+            message: `計謀 ${strat.id} 仍含有過時欄位 cpCost（應為 cp）`,
+          });
+        }
+        if (
+          typeof strat.cp !== 'number' ||
+          !Number.isInteger(strat.cp) ||
+          strat.cp < 0 ||
+          strat.cp > 3
+        ) {
+          record({
+            factionId: fid,
+            category: 'stratagem-schema-error',
+            message: `計謀 ${strat.id} 的 cp="${String(strat.cp)}" 無效（應為 0..3 整數）`,
+          });
+        }
+        if (!VALID_STRATAGEM_TURNS.has(strat.turn)) {
+          record({
+            factionId: fid,
+            category: 'stratagem-schema-error',
+            message: `計謀 ${strat.id} 的 turn="${String(strat.turn)}" 無效（應為 your/opponent/either）`,
+          });
+        }
+        if (
+          !Array.isArray(strat.phases) ||
+          strat.phases.length === 0 ||
+          strat.phases.some((p) => !VALID_STRATAGEM_PHASES.has(p))
+        ) {
+          record({
+            factionId: fid,
+            category: 'stratagem-schema-error',
+            message: `計謀 ${strat.id} 的 phases=${JSON.stringify(strat.phases)} 無效`,
+          });
+        }
+        if (
+          typeof strat.nameEn !== 'string' ||
+          !strat.nameEn.trim() ||
+          typeof strat.nameZh !== 'string' ||
+          !CJK_RE.test(strat.nameZh) ||
+          typeof strat.whenZh !== 'string' ||
+          !CJK_RE.test(strat.whenZh) ||
+          typeof strat.targetZh !== 'string' ||
+          !CJK_RE.test(strat.targetZh) ||
+          typeof strat.effectZh !== 'string' ||
+          !CJK_RE.test(strat.effectZh)
+        ) {
+          record({
+            factionId: fid,
+            category: 'stratagem-schema-error',
+            message: `計謀 ${strat.id} 缺少完整中文名稱、時機、目標或效果（nameEn/nameZh/whenZh/targetZh/effectZh）`,
+          });
+        }
       }
     }
 
@@ -593,6 +896,11 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
       brokenGlossaryLinks,
       missingTranslations,
       invalidLeaderTargets,
+      duplicateIds,
+      invalidMaxCopies,
+      invalidDetachments,
+      invalidEnhancements,
+      invalidStratagems,
       defaultRosterPoints: defEval.totalPoints,
       defaultRosterLimit: defLimit,
       defaultRosterErrors: defErrors.length,
@@ -627,6 +935,12 @@ if (isMain) {
       空白武器表: f.emptyWeaponLists,
       數量異常: f.weaponCountAnomalies,
       同步異常: f.wargearSyncErrors,
+      規則結構異常:
+        f.duplicateIds +
+        f.invalidMaxCopies +
+        f.invalidDetachments +
+        f.invalidEnhancements +
+        f.invalidStratagems,
       詞彙斷鏈: f.brokenGlossaryLinks,
       缺中文譯: f.missingTranslations,
       '2000分範本': `${f.defaultRosterPoints}/${f.defaultRosterLimit} (err:${f.defaultRosterErrors})`,
@@ -644,6 +958,6 @@ if (isMain) {
     }
     process.exit(1);
   } else {
-    console.log('\n✅ 全站所有陣營健康度掃描 100% 通過（0 體質異常 / 0 武器異常 / 0 空白武器表 / 0 數量異常 / 0 詞彙斷鏈 / 0 範本違規）！\n');
+    console.log('\n✅ 全站所有陣營健康度掃描 100% 通過（0 體質異常 / 0 武器異常 / 0 空白武器表 / 0 數量異常 / 0 規則結構異常 / 0 詞彙斷鏈 / 0 範本違規）！\n');
   }
 }

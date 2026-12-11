@@ -177,7 +177,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "Up to 2 units in Synapse Range (or 1 other).",
@@ -196,7 +196,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "Up to 2 ENDLESS MULTITUDE units in Synapse (or 1).",
@@ -277,7 +277,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Command phase.",
           "whenZh": "指揮階段。",
           "targetEn": "One MAWLOC or TRYGON.",
@@ -296,7 +296,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One unit within 9\" of Tunnel Marker.",
@@ -315,7 +315,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束。",
           "targetEn": "One unit arrived as Reinforcements.",
@@ -334,7 +334,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束。",
           "targetEn": "One unengaged unit within 9\" of Tunnel.",
@@ -353,7 +353,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Charge phase.",
           "whenZh": "我方衝鋒階段。",
           "targetEn": "One MONSTER arrived as Reinforcements.",
@@ -510,7 +510,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One TYRANIDS MONSTER.",
@@ -529,7 +529,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One TYRANIDS MONSTER.",
@@ -548,7 +548,7 @@
           "phases": [
             "charge"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "After MONSTER ends a Charge move.",
           "whenZh": "巨獸衝鋒完成後。",
           "targetEn": "That MONSTER.",
@@ -629,7 +629,7 @@
             "shooting",
             "fight"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Shooting or Fight phase.",
           "whenZh": "我方射擊或近戰階段。",
           "targetEn": "That VANGUARD INVADER unit.",
@@ -667,7 +667,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "Up to 2 VANGUARD INVADERS (or 1 other) in Reserves.",
@@ -850,7 +850,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Command phase.",
           "whenZh": "指揮階段。",
           "targetEn": "One HARVESTER on controlled objective.",
@@ -908,7 +908,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "After destroying an enemy in Fight phase.",
           "whenZh": "近戰消滅敵軍後。",
           "targetEn": "That TYRANIDS unit.",
@@ -1011,7 +1011,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Command phase.",
           "whenZh": "指揮階段。",
           "targetEn": "One SYNAPSE unit.",
@@ -1070,7 +1070,7 @@
           "phases": [
             "command"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Command phase.",
           "whenZh": "我方指揮階段。",
           "targetEn": "One unit in Synapse Range.",
@@ -1089,7 +1089,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase after Falling Back.",
           "whenZh": "我方移動階段撤退後。",
           "targetEn": "One unit in Synapse Range.",
@@ -1251,7 +1251,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Movement phase.",
           "whenZh": "我方移動階段。",
           "targetEn": "One ENDLESS MULTITUDE unit.",
@@ -1366,7 +1366,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Start of your Shooting phase.",
           "whenZh": "我方射擊階段開始。",
           "targetEn": "Deathleaper/Lictor/Neurolictor/Leapers.",
@@ -1466,7 +1466,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "After Norn Assimilator shoots.",
           "whenZh": "諾恩同化者射擊後。",
           "targetEn": "That Norn Assimilator.",
@@ -1544,7 +1544,7 @@
           "phases": [
             "shooting"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
           "targetEn": "One TYRANID WARRIORS unit.",
@@ -1563,7 +1563,7 @@
           "phases": [
             "movement"
           ],
-          "turn": "mine",
+          "turn": "your",
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束。",
           "targetEn": "One TYRANID WARRIORS unit on objective.",

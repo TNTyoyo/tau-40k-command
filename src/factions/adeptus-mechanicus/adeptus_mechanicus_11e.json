@@ -27,11 +27,6 @@
       "nameEn": "Haloscreed Battle Clade",
       "nameZh": "光環信條戰鬥支隊",
       "dpCost": 3,
-      "forceDispositions": [
-        "Priority Assets",
-        "Purge the Foe"
-      ],
-      "ruleNameEn": "Noospheric Transference",
       "ruleNameZh": "靈能網傳輸（光環覆寫 HALO OVERRIDE）",
       "ruleText": "In your Command phase, select up to 1/2/3 (Incursion/Strike Force/Onslaught) ADEPTUS MECHANICUS units to gain HALO OVERRIDE until your next Command phase, and choose 1 Override ability (+2\" Move, +1 Toughness, Advance & Charge, or Stealth).",
       "ruleTextZh": "我方指揮階段可指定至多 1／2／3 隊（1k／2k／3k，含車內）獲得 [HALO OVERRIDE] 並全軍擇一啟動覆寫模組：移動 +2\"、韌性 +1、突進後可衝鋒、或隱匿 (Stealth)！",
@@ -208,17 +203,14 @@
       "unlockedDispositions": [
         "priority-assets",
         "purge-the-foe"
-      ]
+      ],
+      "ruleName": "Noospheric Transference"
     },
     {
       "id": "admech-rad-zone-corps",
       "nameEn": "Rad-Zone Corps",
       "nameZh": "輻射區軍團",
       "dpCost": 2,
-      "forceDispositions": [
-        "Take and Hold"
-      ],
-      "ruleNameEn": "Rad-Bombardment",
       "ruleNameZh": "輻射轟炸與落塵（開局轟敵方部署區！）",
       "ruleText": "Round 1: Enemy units in their DZ choose Stand Firm (3+ D3 MW) or Take Cover (Battle-shocked, 5+ D3 MW). Round 2+: Start of Command phase, 3+ deals 1 MW + Battle-shock test to enemies in their DZ.",
       "ruleTextZh": "第 1 輪開局轟炸敵部署區（硬扛 3+ 吃 D3 致命傷／躲掩體必震懾且 5+ 吃 D3 致命傷）；第 2 輪起我方指揮開始 3+ 對敵部署區敵軍造成 1 致命傷並震懾測試！",
@@ -392,17 +384,14 @@
       ],
       "unlockedDispositions": [
         "take-and-hold"
-      ]
+      ],
+      "ruleName": "Rad-Bombardment"
     },
     {
       "id": "admech-skitarii-hunter-cohort",
       "nameEn": "Skitarii Hunter Cohort",
       "nameZh": "護教軍獵手大隊",
       "dpCost": 2,
-      "forceDispositions": [
-        "Reconnaissance"
-      ],
-      "ruleNameEn": "Stealth Optimisation",
       "ruleNameZh": "隱匿最佳化（護教軍全面隱匿！）",
       "ruleText": "Friendly SKITARII INFANTRY, SKITARII MOUNTED and IRONSTRIDER BALLISTARII units have Stealth against ranged attacks made from more than 12\" away (v1.7).",
       "ruleTextZh": "【v1.7 更新】全軍友軍「護教軍步兵」、「護教軍騎兵」與「鐵行者弩砲」被 12\" 外敵軍遠程射擊時擁有 [隱匿 Stealth]（遠程 BS -1，且令敵方 [無視掩體] 無效）！",
@@ -578,7 +567,8 @@
       ],
       "unlockedDispositions": [
         "reconnaissance"
-      ]
+      ],
+      "ruleName": "Stealth Optimisation"
     },
     {
       "id": "admech-data-psalm-conclave",
@@ -586,10 +576,6 @@
       "nameZh": "資料聖詠秘會",
       "dpCost": 2,
       "exclusiveTag": "DATA-PSALM",
-      "forceDispositions": [
-        "Disruption"
-      ],
-      "ruleNameEn": "Benediction of the Omnissiah",
       "ruleNameZh": "歐姆彌賽亞祝福（近戰衝鋒 +1A/+1S 或半程射擊 AP+1）",
       "ruleText": "Start of battle, choose Panegyric Procession (+1 AP within half range for CULT MECHANICUS) or Citation in Savagery (+1 A and +1 S on charge for CULT MECHANICUS). Mutually exclusive with DATA-PSALM detachments. // TODO: 待勘誤核對 (11E) 完整條文",
       "ruleTextZh": "開局為所有機械教派 (CULT MECHANICUS) 擇一常駐祝福：半程射擊 AP+1 或衝鋒近戰 +1A/+1S！與 [DATA-PSALM] 分遣隊互斥。（// TODO: 待勘誤核對 (11E) 完整條文）",
@@ -767,17 +753,14 @@
       ],
       "unlockedDispositions": [
         "disruption"
-      ]
+      ],
+      "ruleName": "Benediction of the Omnissiah"
     },
     {
       "id": "admech-explorator-maniple",
       "nameEn": "Explorator Maniple",
       "nameZh": "探索者大隊",
       "dpCost": 2,
-      "forceDispositions": [
-        "Priority Assets"
-      ],
-      "ruleNameEn": "Acquisition at any Cost",
       "ruleNameZh": "不計代價採集（鎖定採集據點重擲致傷 1！）",
       "ruleText": "Start of Command phase, select 1 Acquisition objective marker. Attacks made by units on it or targeting enemies on it re-roll Wound rolls of 1.",
       "ruleTextZh": "每回合指揮階段鎖定 1 個「採集據點」：站在該據點上的我軍，或攻擊該據點上敵軍時，全面重擲致傷 1！",
@@ -955,17 +938,14 @@
       ],
       "unlockedDispositions": [
         "priority-assets"
-      ]
+      ],
+      "ruleName": "Acquisition at any Cost"
     },
     {
       "id": "admech-eradication-cohort",
       "nameEn": "Eradication Cohort",
       "nameZh": "殲滅大隊",
       "dpCost": 2,
-      "forceDispositions": [
-        "Purge the Foe"
-      ],
-      "ruleNameEn": "Murderous Imperative",
       "ruleNameZh": "殺戮指令（護衛重擲命中 1／征服重擲致傷 1）",
       "ruleText": "For SKITARII units: Protector Imperative re-rolls Hit rolls of 1; Conqueror Imperative re-rolls Wound rolls of 1.",
       "ruleTextZh": "全軍護教軍 (SKITARII) 依當前教條指令獲得額外重擲：護衛指令重擲命中 1；征服指令重擲致傷 1！",
@@ -1139,17 +1119,14 @@
       ],
       "unlockedDispositions": [
         "purge-the-foe"
-      ]
+      ],
+      "ruleName": "Murderous Imperative"
     },
     {
       "id": "admech-lords-of-the-forge",
       "nameEn": "Lords of the Forge",
       "nameZh": "鑄造領主團",
       "dpCost": 2,
-      "forceDispositions": [
-        "Priority Assets"
-      ],
-      "ruleNameEn": "War-form Mantles",
       "ruleNameZh": "戰形態披風（科技神甫 4++/5+FNP ＋ 12\" 干擾載具）",
       "ruleText": "Friendly TECH-PRIEST models have 4++ and Feel No Pain 5+, plus Baffling Data Screed (2+ Battle-shock -1 enemy VEHICLE within 12\" or stay hidden when shooting).",
       "ruleTextZh": "所有科技神甫獲得 4+ 無敵與 5+ 無懼傷痛，且射擊階段 2+ 令 12\" 內敵載具 -1 震懾測試或開火不破隱！",
@@ -1242,17 +1219,14 @@
       ],
       "unlockedDispositions": [
         "priority-assets"
-      ]
+      ],
+      "ruleName": "War-form Mantles"
     },
     {
       "id": "admech-cohort-cybernetica",
       "nameEn": "Cohort Cybernetica",
       "nameZh": "機僕大隊",
       "dpCost": 1,
-      "forceDispositions": [
-        "Take and Hold"
-      ],
-      "ruleNameEn": "Cyber-psalm Programming",
       "ruleNameZh": "機僕聖詠編程（機器人 +2\" M、+1 OC）",
       "ruleText": "Add 2\" to Move and (unless Battle-shocked) +1 to OC of LEGIO CYBERNETICA units.",
       "ruleTextZh": "全軍機僕軍團 (LEGIO CYBERNETICA) 單位移動 +2\"，且未震懾時目標控制 OC +1！",
@@ -1426,17 +1400,14 @@
       ],
       "unlockedDispositions": [
         "take-and-hold"
-      ]
+      ],
+      "ruleName": "Cyber-psalm Programming"
     },
     {
       "id": "admech-cohort-acquisitus",
       "nameEn": "Cohort Acquisitus",
       "nameZh": "偵蒐採集大隊",
       "dpCost": 1,
-      "forceDispositions": [
-        "Reconnaissance"
-      ],
-      "ruleNameEn": "Noospheric Recon",
       "ruleNameZh": "靈能網偵察（強化探測與揭隱）",
       "ruleText": "Friendly Pteraxii, Infiltrators, Rangers, and Serberys units gain Recon Augury (analyse visible enemy within 12\" for +3\" detection range).",
       "ruleTextZh": "翼人、滲透者、遊俠與機械犬騎兵獲得「偵察占卜」，射擊階段標記 12\" 內敵軍令其偵測距離 +3\"！",
@@ -1528,7 +1499,8 @@
       ],
       "unlockedDispositions": [
         "reconnaissance"
-      ]
+      ],
+      "ruleName": "Noospheric Recon"
     },
     {
       "id": "admech-luminen-auto-choir",
@@ -1536,10 +1508,6 @@
       "nameZh": "光能自動聖詠團",
       "dpCost": 1,
       "exclusiveTag": "DATA-PSALM",
-      "forceDispositions": [
-        "Disruption"
-      ],
-      "ruleNameEn": "Cyber-static Canticles",
       "ruleNameZh": "靜電聖歌（電僧遠程致命＋近戰回血 D3）",
       "ruleText": "Friendly CORPUSCARII ranged attacks gain [LETHAL HITS]; FULGURITE units heal D3 wounds after fighting. Mutually exclusive with DATA-PSALM detachments.",
       "ruleTextZh": "友軍電流電僧遠程武器獲得 [致命命中]；電杖電僧每次近戰結束回復 D3 血量！與 [DATA-PSALM] 互斥。",
@@ -1632,7 +1600,8 @@
       ],
       "unlockedDispositions": [
         "disruption"
-      ]
+      ],
+      "ruleName": "Cyber-static Canticles"
     }
   ],
   "units": [
