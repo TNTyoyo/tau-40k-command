@@ -345,6 +345,28 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
               });
             }
           }
+          const skillStr = typeof w.skill === 'string' ? w.skill.trim() : '';
+          if (skillStr && !/^(?:[2-6]\+|N\/A)$/.test(skillStr)) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-weapon-schema',
+              message: `${unit.id} 武器 "${String(w.nameEn ?? wid)}" skill="${skillStr}" 格式無效（應為 2+~6+ 或 N/A）`,
+            });
+          }
+          const hasTorrentKw =
+            Array.isArray(w.keywords) &&
+            w.keywords.some((kw) => typeof kw === 'string' && /torrent|洪流/i.test(kw));
+          if (hasTorrentKw && skillStr !== 'N/A') {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'invalid-weapon-schema',
+              message: `${unit.id} Torrent 武器 "${String(w.nameEn ?? wid)}" 的 skill 應為 "N/A"（目前為 "${skillStr}"）`,
+            });
+          }
           if (typeof w.strength !== 'number' || !Number.isFinite(w.strength) || w.strength < 0) {
             record({
               factionId: fid,
@@ -621,6 +643,46 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
             });
           }
         }
+      }
+    }
+
+    // 4.4. Standard ArmyRuleSection schema validation (forbid legacy chapter keys)
+    const seenArmyRuleIds = new Set<string>();
+    for (const ar of faction.armyRules ?? []) {
+      const arRaw = ar as unknown as Record<string, unknown>;
+      if (seenArmyRuleIds.has(ar.id)) {
+        record({
+          factionId: fid,
+          category: 'duplicate-id',
+          message: `軍團規則 ID "${ar.id}" 重複`,
+        });
+      } else {
+        seenArmyRuleIds.add(ar.id);
+      }
+      for (const legacyKey of ['summaryZh', 'detailZh', 'titleEn', 'titleZh', 'bulletsZh', 'isChapterRule']) {
+        if (legacyKey in arRaw) {
+          record({
+            factionId: fid,
+            category: 'detachment-schema-error',
+            message: `軍團規則 ${ar.id} 仍含有過時欄位 "${legacyKey}"`,
+          });
+        }
+      }
+      if (
+        typeof ar.nameEn !== 'string' ||
+        !ar.nameEn.trim() ||
+        typeof ar.nameZh !== 'string' ||
+        !CJK_RE.test(ar.nameZh) ||
+        typeof ar.textEn !== 'string' ||
+        !ar.textEn.trim() ||
+        typeof ar.textZh !== 'string' ||
+        !CJK_RE.test(ar.textZh)
+      ) {
+        record({
+          factionId: fid,
+          category: 'detachment-schema-error',
+          message: `軍團規則 ${ar.id} 缺少標準雙語欄位（id/nameEn/nameZh/textEn/textZh）`,
+        });
       }
     }
 

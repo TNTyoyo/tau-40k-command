@@ -16,8 +16,8 @@
       "id": "ba-chapter-restriction",
       "nameEn": "Sons of Sanguinius",
       "nameZh": "聖吉列斯之子（戰團互斥規則）",
-      "summaryZh": "自動繼承 69 支通用星際戰士單位與 15 個核心分遣隊，外加 14 支聖血天使專屬單位與 3 個戰團分遣隊；不可混帶其他初創戰團具名英雄或專屬單位。",
-      "detailZh": "血天使屬於高機動近戰特化戰團：可自由搭配「天使繼承者 (3DP)」、「緋紅矛尖 (1DP)」與「末路狂怒 (1DP)」，亦可與星際戰士通用分遣隊（如突擊兄弟會、短劍特遣隊）混搭組合。"
+      "textEn": "Inherits 69 core Space Marines datasheets and 15 core detachments, plus 14 Blood Angels datasheets and 3 Chapter detachments. Cannot include Heroes or Chapter-specific units from other First Founding Chapters.",
+      "textZh": "自動繼承 69 支通用星際戰士單位與 15 個核心分遣隊，外加 14 支聖血天使專屬單位與 3 個戰團分遣隊；不可混帶其他初創戰團具名英雄或專屬單位。\n血天使屬於高機動近戰特化戰團：可自由搭配「天使繼承者 (3DP)」、「緋紅矛尖 (1DP)」與「末路狂怒 (1DP)」，亦可與星際戰士通用分遣隊（如突擊兄弟會、短劍特遣隊）混搭組合。"
     }
   ],
   "detachments": [

@@ -11,14 +11,10 @@
   "armyRules": [
     {
       "id": "dw-kill-teams-rule",
-      "titleEn": "Kill Teams & Mixed Armour",
-      "titleZh": "殺戮小隊與混編裝甲規則",
-      "summaryZh": "德西姆斯／堅盾／不屈／幽影／利爪等殺戮小隊具 KILL TEAM 關鍵字，可完整觸發黑矛特遣隊「任務戰術」與三種特種彈藥計謀；混編小隊受擊時取多數模型韌性（平手取高）。",
-      "bulletsZh": [
-        "【黑矛任務戰術聯動】毀滅準則 → [持續命中 1]；戰術準則 → [致命命中]；突擊準則 → 9\" 內 [精準]。",
-        "【混編登車防呆】德西姆斯 (Decimus) 與不屈 (Indomitor) 具 GRAVIS 關鍵字，不可搭衝擊者／犀牛／空降艙；渡鴉黑星戰機專載 12 名死亡守望步兵（重甲／終結者／跳躍背包佔 2 格）。",
-        "【外掛備註】11 版 MFM 的 Deathwatch Support (1 DP) 僅供其他星際戰士戰團外掛最多 500 分死亡守望使用。"
-      ]
+      "nameEn": "Kill Teams & Mixed Armour",
+      "nameZh": "殺戮小隊與混編裝甲規則",
+      "textEn": "Decimus, Fortis, Indomitor, Spectrus and Talon Kill Teams carry the KILL TEAM keyword to trigger Black Spear Task Force Mission Tactics (Devastator: [SUSTAINED HITS 1]; Tactical: [LETHAL HITS]; Assault: [PRECISION] within 9\") and Special-Issue Ammunition, using majority Toughness (highest on tie). Decimus/Indomitor carry GRAVIS (excluded from Impulsor/Rhino/Drop Pod); Corvus Blackstar transports 12 Deathwatch Infantry (Gravis/Terminator/Jump Pack take 2 slots). Note: Deathwatch Support (1 DP) lets other Chapters ally up to 500 pts.",
+      "textZh": "德西姆斯／堅盾／不屈／幽影／利爪等殺戮小隊具 KILL TEAM 關鍵字，可完整觸發黑矛特遣隊「任務戰術」與三種特種彈藥計謀；混編小隊受擊時取多數模型韌性（平手取高）。\n• 【黑矛任務戰術聯動】毀滅準則 → [持續命中 1]；戰術準則 → [致命命中]；突擊準則 → 9\" 內 [精準]。\n• 【混編登車防呆】德西姆斯 (Decimus) 與不屈 (Indomitor) 具 GRAVIS 關鍵字，不可搭衝擊者／犀牛／空降艙；渡鴉黑星戰機專載 12 名死亡守望步兵（重甲／終結者／跳躍背包佔 2 格）。\n• 【外掛備註】11 版 MFM 的 Deathwatch Support (1 DP) 僅供其他星際戰士戰團外掛最多 500 分死亡守望使用。"
     }
   ],
   "detachments": [

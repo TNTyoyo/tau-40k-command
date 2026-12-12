@@ -126,7 +126,8 @@
     "is11eChanged": true,
     "changeNote11e": "11版新增系統關鍵字，針對船體／浮空載具、戰機、防禦工事與特定超重型單位規範地形區域與懸伸判定。",
     "factionTips": {
-      "tau": "鈦帝國中僅魔鬼魚、錘頭鯊、天魟、食人魚、飛行器、泰坦級塔烏納、潮牆系列及部分傳奇載具／砲塔具備 [框架]，步行戰鬥服不含此關鍵字；停靠建築地形時留意船體懸伸部分同樣計入邊界。"
+      "tau": "鈦帝國中僅魔鬼魚、錘頭鯊、天魟、食人魚、飛行器、泰坦級塔烏納、潮牆系列及部分傳奇載具／砲塔具備 [框架]，步行戰鬥服不含此關鍵字；停靠建築地形時留意船體懸伸部分同樣計入邊界。",
+      "grey-knights": "灰騎士在 11 版 Pack v1.0 新增載具 [FRAME] 關鍵字（包含 Razorback、Stormhawk / Stormtalon / Stormraven / Thunderhawk 等載具與戰機），停靠建築地形與判定遮蔽時同樣計入船體懸伸邊界。"
     }
   },
   {
@@ -943,18 +944,20 @@
       "劈斬",
       "CLEAVE",
       "[CLEAVE",
-      "Cleave 1"
+      "Cleave 1",
+      "Cleave"
     ],
     "category": "weapon",
-    "plainZh": "近戰武器進階溢出殺傷詞條：單次致命擊殺目標模型後，多餘傷害可依規則順劈溢出至同單位其他模型。",
+    "plainZh": "近戰武器掃蕩與溢傷特性 [劈斬 X]：單擊造成過量傷害擊殺目標模型後，多餘傷害可依 11 版規則順劈溢出至同目標單位其餘模型，強化清場效率！",
     "coreRule": "具備 [劈斬 X] (CLEAVE X) 的武器在近戰攻擊造成溢出傷害或觸發順劈條件時，依第 11 版武器能力條文將額外傷害延伸至同目標單位的其餘模型。",
     "is11eChanged": true,
     "changeNote11e": "11 版新增／標準化近戰武器詞條，強化菁英近戰單位對多模型步兵單位的清場效率。",
     "factionTips": {
-      "adeptus-custodes": "「恐懼軍團 (Dread Host)」強化「金甲典範 (Auric Exemplar, 15 pts)」賦予角色近戰武器 [劈斬 1] (Cleave 1)。"
+      "adeptus-custodes": "「恐懼軍團 (Dread Host)」強化「金甲典範 (Auric Exemplar, 15 pts)」賦予角色近戰武器 [劈斬 1] (Cleave 1)。",
+      "orks": "戰爭部落 1 CP「碾壓過去」還能幫非步行機甲載具加上 [劈斬 1]！"
     },
     "sourceLabel": "11 版核心與禁軍聖典詞條",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "fights-first",
@@ -1504,24 +1507,6 @@
     "updatedAt": "2026-11-30"
   },
   {
-    "id": "cleave-weapon",
-    "terms": [
-      "劈斬",
-      "CLEAVE",
-      "Cleave"
-    ],
-    "category": "weapon",
-    "plainZh": "11 版超強近戰掃蕩特性 [劈斬 X]：武器單擊造成過量傷害擊殺模型時，可將剩餘傷害溢傷劈死同隊其他敵人（至多 X 次）！",
-    "coreRule": "具 [劈斬 X] (CLEAVE X) 的武器造成傷害擊殺目標模型後，溢出的傷害不會浪費，可依 11 版劈斬規則傳導擊殺同單位其他模型。",
-    "is11eChanged": true,
-    "changeNote11e": "11 版全新武器關鍵字，大幅強化重型單擊武器（如加茲庫爾高克巨爪、踐踏巨神機巨神斬首刀）清理步兵人海的效率。",
-    "factionTips": {
-      "orks": "戰爭部落 1 CP「碾壓過去」還能幫非步行機甲載具加上 [劈斬 1]！"
-    },
-    "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
-    "updatedAt": "2026-11-30"
-  },
-  {
     "id": "hunter-weapon",
     "terms": [
       "巨獸獵殺",
@@ -1937,11 +1922,11 @@
     ],
     "category": "faction",
     "factionId": "dark-angels",
-    "plainZh": "暗黑天使基因原體「雄獅・萊恩艾爾莊森」(415 pts)：11 版升級為 T10、W16、2+/3++ 並常駐對靈能／致命傷 4+ 無懼傷痛，且每回合能額外替自己開 1 項戰術準則！",
+    "plainZh": "暗黑天使基因原體「雄獅・萊恩艾爾莊森」(415 pts)：11 版 v1.7 體質為 T10、W16、2+/4++；「帝皇之盾」改為遭 S > T 攻擊致傷 -1，且每場限一次階段可開啟 3+ 無敵豁免（已移除守望者常駐 4+ 無懼傷痛），每回合仍能額外替自己開 1 項戰術準則！",
     "coreRule": "Lion El'Jonson 在 11 版具「Master Strategist」（額外啟動 1 項 Combat Doctrine）與「Primarch of the First Legion」（指揮階段三選二：傳送再部署／6\" 近戰重骰 1／6\" 抗靈能與致命傷 5+ FNP）。",
     "is11eChanged": true,
-    "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack (GW MFM v1.6)",
-    "updatedAt": "2026-12-01"
+    "sourceLabel": "Warhammer 40,000 11E Dark Angels Faction Pack & Balance Update v1.7 (2026-12-09)",
+    "updatedAt": "2026-12-09"
   },
   {
     "id": "sw-saga-of-the-great-wolf",
@@ -2129,8 +2114,7 @@
       "STORMHAWK INTERCEPTOR",
       "STORMTALON GUNSHIP",
       "STORMRAVEN GUNSHIP",
-      "THUNDERHAWK GUNSHIP",
-      "FRAME"
+      "THUNDERHAWK GUNSHIP"
     ],
     "category": "faction",
     "factionId": "grey-knights",
@@ -3343,12 +3327,7 @@
     "terms": [
       "極樂色孽軍團盟友 (Legions of Excess · 僅極樂狂歡節分遣隊)",
       "LEGIONS OF EXCESS",
-      "SUMMONED",
-      "KEEPER OF SECRETS",
-      "SHALAXI HELBANE",
-      "DAEMONETTES",
-      "FIENDS",
-      "SEEKERS"
+      "SUMMONED"
     ],
     "category": "faction",
     "factionId": "emperors-children",
@@ -3382,8 +3361,6 @@
       "Honoured",
       "BONDSMAN",
       "Bondsman",
-      "SUPER-HEAVY WALKER",
-      "Super-heavy Walker",
       "IMPERIAL KNIGHTS",
       "帝國騎士"
     ],
@@ -3552,7 +3529,10 @@
       "INFERNAL ENRAPTURESS",
       "TRANCEWEAVER",
       "TORMENTBRINGER",
-      "HELLFLAYERS"
+      "HELLFLAYERS",
+      "DAEMONETTES",
+      "FIENDS",
+      "SEEKERS"
     ],
     "category": "faction",
     "factionId": "chaos-daemons",
@@ -3560,7 +3540,10 @@
     "coreRule": "四神定位鮮明：恐虐（嗜血狂魔／斯卡布蘭德／放血鬼／碎血騎）極致近戰破甲、奸奇（萬變魔君／卡洛斯／粉藍恐魔／烈焰惡魔）靈能與遠程火力＋流變標記、納垢（大不淨者／羅提格斯／行瘟者／納垢靈）高韌回血佔點、色孽（守密者／沙拉西／魔姬／剝皮車）高速先攻與反擊！",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Daemons Faction Pack (GW MFM v1.6)",
-    "updatedAt": "2026-12-06"
+    "updatedAt": "2026-12-06",
+    "factionTips": {
+      "emperors-children": "帝皇之子僅能在選用「極樂狂歡節 (Carnival of Excess · 2DP)」分遣隊時混編色孽惡魔盟友（守密者、莎拉希、魔姬、魔獸、追獵騎兵）；EC 與惡魔互在 6\" 內時雙方皆獲 [連擊 1]，且盟友不可任戰帥（上限 1k≤500 / 2k≤1000 / 3k≤1500 分）。"
+    }
   },
   {
     "id": "ia-assigned-agents",
@@ -3685,7 +3668,11 @@
     "is11eChanged": true,
     "changeNote11e": "11 版 v1.7（24.35）：可穿過敵方載具／凶獸，並將移動結束擲出 1 的懲罰由「陷入戰鬥震懾」改為「承受 D3 致命傷」。",
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "factionTips": {
+      "imperial-knights": "帝國騎士所有大騎士（Questoris / Dominus / Cerastus 等）皆具 [超重型機甲]，可跨過非巨型敵模與 ≤ 4\" 地形，可選啟用「機動」（移動結束擲出 1 承受 D3 致命傷）；Armiger 侍從無需承擔此擲骰風險。",
+      "chaos-knights": "混沌騎士所有大騎士（Abhorrent / Tyrant / Cerastus）皆具 [超重型機甲]，可跨過非巨型敵模與 ≤ 4\" 地形推進壓迫戰線；若於 v1.7 啟用「機動」，移動結束擲出 1 承受 D3 致命傷。"
+    }
   },
   {
     "id": "monster-vehicle-move-v1-7",

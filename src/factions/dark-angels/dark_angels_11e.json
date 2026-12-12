@@ -16,15 +16,15 @@
       "id": "da-the-deathwing",
       "nameEn": "The Deathwing",
       "nameZh": "第一連・死翼 (The Deathwing)",
-      "summaryZh": "全軍所有 TERMINATOR、劍衛老兵、堅衛老兵、噴射先鋒老兵、無畏機甲、蘭德爾襲擊車與斥力裝甲車自動獲得 DEATHWING 關鍵字。",
-      "detailZh": "依 11 版官方暗黑天使軍團規則：上述繼承自星際戰士本體的單位已自動注入 DEATHWING 關鍵字，可直接觸發「巨石之怒」、「內環特遣隊」之強化與計謀。"
+      "textEn": "All TERMINATOR, Bladeguard Veteran, Sternguard Veteran, Vanguard Veteran with Jump Packs, Dreadnought, Land Raider and Repulsor units gain the DEATHWING keyword (compatible with Wrath of the Rock & Inner Circle Task Force).",
+      "textZh": "全軍所有 TERMINATOR、劍衛老兵、堅衛老兵、噴射先鋒老兵、無畏機甲、蘭德爾襲擊車與斥力裝甲車自動獲得 DEATHWING 關鍵字。\n依 11 版官方暗黑天使軍團規則：上述繼承自星際戰士本體的單位已自動注入 DEATHWING 關鍵字，可直接觸發「巨石之怒」、「內環特遣隊」之強化與計謀。"
     },
     {
       "id": "da-the-ravenwing",
       "nameEn": "The Ravenwing",
       "nameZh": "第二連・鴉翼 (The Ravenwing)",
-      "summaryZh": "全軍所有騎乘 (MOUNTED) 與飛行載具 (VEHICLE FLY) 自動獲得 RAVENWING 關鍵字。",
-      "detailZh": "依 11 版官方暗黑天使軍團規則：摩托連長、摩托牧師、前驅騎士、入侵者全地形車與各式高速艇皆已自動注入 RAVENWING 關鍵字，可無縫搭配「暗翼追擊」分遣隊。"
+      "textEn": "All MOUNTED and VEHICLE FLY units (Outriders, Invader ATV, Chaplains/Captains on Bike, Storm Speeders, Land Speeders & aircraft) gain the RAVENWING keyword for Company of Hunters synergy.",
+      "textZh": "全軍所有騎乘 (MOUNTED) 與飛行載具 (VEHICLE FLY) 自動獲得 RAVENWING 關鍵字。\n依 11 版官方暗黑天使軍團規則：摩托連長、摩托牧師、前驅騎士、入侵者全地形車與各式高速艇皆已自動注入 RAVENWING 關鍵字，可無縫搭配「暗翼追擊」分遣隊。"
     }
   ],
   "detachments": [

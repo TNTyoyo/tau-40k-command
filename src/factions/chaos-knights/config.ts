@@ -22,7 +22,7 @@ export const CK_FACTION_CONFIG: FactionConfig = {
     primary: '#991B1B',
     secondary: '#9333EA',
   },
-  hqSummaryZh: '混沌騎士作戰總部（恐懼使者 R1/R3/R5 疊加追蹤 · 8 分遣隊含 WAR DOGS 互斥）',
+  hqSummaryZh: '混沌騎士作戰總部（恐懼使者 R1/R2/R4 疊加追蹤 · 8 分遣隊含 WAR DOGS 互斥）',
   coverageSummaryZh:
     '已上線：20 完整非傳奇單位＋8 分遣隊＋恐懼使者互動面板＋2,000/1,000 分範本',
   defaultRoster: DEFAULT_CK_ROSTER,
@@ -41,7 +41,7 @@ export const CK_FACTION_CONFIG: FactionConfig = {
   armyRuleWidgets: [],
   phaseCoach: {
     movementNextCtaZh:
-      'R1/R3/R5 戰輪開始記得點亮「恐懼使者」恐懼能力！大騎士具「超重型步行機甲」可跨過 ≤4" 地形 → 進入射擊階段',
+      'R1/R2/R4 戰輪開始記得點亮「恐懼使者」恐懼能力！大騎士具「超重型步行機甲」可跨過 ≤4" 地形 → 進入射擊階段',
     shootingChecklistStep1Zh:
       '【先逼震懾再集火】先由「憎惡騎士」漩渦恐懼 (24") 或「劊子手戰犬」逼敵戰鬥震懾，再觸發「厄運 (Doom)」致傷 +1！',
     shootingChecklistStep2Zh:
@@ -53,7 +53,7 @@ export const CK_FACTION_CONFIG: FactionConfig = {
       const reminders: { unitName: string; note: string }[] = [
         {
           unitName: '死亡恐怖光環（全場 9" / 12" 敵軍戰鬥震懾檢定 -1！）',
-          note: '敵方在混沌騎士光環內半血以下或被技能逼測時，領導力強制 -1；若已點亮「黑暗 (Darkness)」，全軍 18" 外更獲得 [隱匿] 敵方命中 -1！',
+          note: '敵方在混沌騎士光環內半血以下或被技能逼測時，領導力強制 -1；若已點亮「黑暗 (Darkness)」，全軍 12" 外更獲得 [隱匿] 敵方命中 -1！',
         },
       ];
       let hasTyrant = false;

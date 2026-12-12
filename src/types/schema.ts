@@ -690,13 +690,13 @@ export interface CodeChivalricState {
   selectedDeed: IkDeedId;
   /** Selected Quality (always active army-wide from battle start) */
   selectedQuality: IkQualityId;
-  /** Whether Deed or Quality was rolled randomly (+3 CP instead of +2 CP upon fulfilling Oath!) */
+  /** Whether Deed or Quality was rolled randomly (+2 CP instead of +1 CP upon fulfilling Oath!) */
   wasRandomized: boolean;
   /** Whether the Oath has been fulfilled (army is Honoured for rest of battle) */
   isHonoured: boolean;
   /** Round when Honoured was triggered */
   honouredRound?: number;
-  /** Extra CP rewarded on fulfilling the Oath (+2 or +3, exempt from 1 CP/round cap) */
+  /** Extra CP rewarded on fulfilling the Oath (+1 or +2, exempt from 1 CP/round cap) */
   bonusCpAwarded: number;
 }
 
@@ -711,7 +711,7 @@ export type CkDreadId =
 export interface HarbingersOfDreadState {
   /** Active Dread abilities (persist until end of battle; Deathly Terror is always active passively) */
   activeDreadIds: CkDreadId[];
-  /** Battle Rounds (1, 3, 5) already resolved for Dread activation */
+  /** Battle Rounds (1, 2, 4) already resolved for Dread activation */
   resolvedRounds: number[];
   /** Optional last random 2D6 roll log */
   lastRandomRoll?: [number, number];

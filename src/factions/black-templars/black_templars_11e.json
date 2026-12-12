@@ -16,8 +16,8 @@
       "id": "bt-no-psykers",
       "nameEn": "Abhor the Witch (No Psykers)",
       "nameZh": "憎恨巫術（嚴禁智庫靈能者）",
-      "summaryZh": "依黑色聖殿鐵律，單位庫已自動排除全數 3 支星際戰士智庫 (PSYKER) 與他團英雄，並以 6 輛黑色聖殿專屬多管熱熔裝甲取代通用型號（共 75 單位）。",
-      "detailZh": "脈衝星、角鬥士全系列與斥力全系列皆採用黑色聖殿專屬版本（可加購 +10 pts 多管熱熔砲），且開戰編組與軍表檢查全程禁止任何 PSYKER 進入軍表。"
+      "textEn": "Strict Chapter restriction: excludes all 3 Space Marines PSYKER Librarians and replaces 6 core vehicles with Black Templars Multi-melta variants (75 units total). PSYKER units are blocked from rosters and formations.",
+      "textZh": "依黑色聖殿鐵律，單位庫已自動排除全數 3 支星際戰士智庫 (PSYKER) 與他團英雄，並以 6 輛黑色聖殿專屬多管熱熔裝甲取代通用型號（共 75 單位）。\n脈衝星、角鬥士全系列與斥力全系列皆採用黑色聖殿專屬版本（可加購 +10 pts 多管熱熔砲），且開戰編組與軍表檢查全程禁止任何 PSYKER 進入軍表。"
     }
   ],
   "detachments": [

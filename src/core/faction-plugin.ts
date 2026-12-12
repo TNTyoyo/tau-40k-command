@@ -15,7 +15,7 @@ export interface FactionUnitSynthesis {
 
 /**
  * Standard extension point for faction-specific mechanics (e.g. T'au FTGG & Drone Tokens,
- * Space Marines Oath of Moment, Aeldari Strands of Fate).
+ * Space Marines Combat Doctrines, Aeldari Battle Focus).
  * Core engines (CP, phases, wounds, undo, scoring, roster evaluation) interact with factions
  * exclusively through this interface.
  */

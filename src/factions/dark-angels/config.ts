@@ -150,7 +150,7 @@ export const DARK_ANGELS_FACTION_CONFIG: FactionConfig = {
       if (hasLion) {
         reminders.push({
           unitName: '雄獅・萊恩艾爾莊森',
-          note: '11 版 T10 W16 2+/3++、先攻 (Fights First) 與常駐對靈能／致命傷 4+ 無懼傷痛！',
+          note: '11 版 T10 W16 2+/4++、先攻 (Fights First)，「帝皇之盾」為 S > T 致傷 -1 與每場限一次 3++（v1.7 移除守望者 FNP）！',
         });
       }
       if (hasDarkshroud) {

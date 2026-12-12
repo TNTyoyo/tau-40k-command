@@ -16,8 +16,8 @@
       "id": "sw-sons-of-russ",
       "nameEn": "Sons of Russ",
       "nameZh": "魯斯之子（戰團編制規則）",
-      "summaryZh": "自動繼承 67 支星際戰士通用單位（排除 18 支他團單位與 2 支藥劑師）＋ 21 支太空野狼專屬單位（共 88 單位），搭配 3 專屬＋15 核心共 18 分遣隊。",
-      "detailZh": "狼化戰士 (WULFEN) 搭乘蘭德爾／斥力裝甲時每模佔 2 格（禁乘脈衝星／犀牛／空降倉）；雷狼騎兵與芬里斯巨狼不可登車。灰獵手可於開戰前拆為 2 支 5 人小隊。"
+      "textEn": "Inherits 67 core Space Marines datasheets (excluding 18 Chapter units & 2 Apothecaries) plus 21 Space Wolves datasheets (88 total) across 3 Chapter + 15 core detachments. Wulfen occupy 2 slots in Land Raiders/Repulsors; Cavalry & Fenrisian Wolves cannot embark; Grey Hunters may Combat Squad into 5-model units.",
+      "textZh": "自動繼承 67 支星際戰士通用單位（排除 18 支他團單位與 2 支藥劑師）＋ 21 支太空野狼專屬單位（共 88 單位），搭配 3 專屬＋15 核心共 18 分遣隊。\n狼化戰士 (WULFEN) 搭乘蘭德爾／斥力裝甲時每模佔 2 格（禁乘脈衝星／犀牛／空降倉）；雷狼騎兵與芬里斯巨狼不可登車。灰獵手可於開戰前拆為 2 支 5 人小隊。"
     }
   ],
   "detachments": [

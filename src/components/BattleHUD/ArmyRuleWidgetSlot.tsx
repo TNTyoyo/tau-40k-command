@@ -10,7 +10,7 @@ interface ArmyRuleWidgetSlotProps {
 
 /**
  * Pluggable slot for faction-specific Army Rule Widgets (e.g. T'au FTGG in Shooting,
- * Space Marines Oath of Moment in Command, Orks Waaagh! in Command).
+ * Space Marines Combat Doctrines in Command, Orks Waaagh! in Command).
  * Adding a new faction's army rule panel requires zero changes to BattleHudPage.
  */
 export const ArmyRuleWidgetSlot: React.FC<ArmyRuleWidgetSlotProps> = ({

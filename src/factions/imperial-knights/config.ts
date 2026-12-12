@@ -45,7 +45,7 @@ export const IK_FACTION_CONFIG: FactionConfig = {
     shootingChecklistStep1Zh:
       '【美德 (Quality) 檢查】若為「武勇卓絕」每隊射擊可免費重擲 1 命中＋1 致傷；英勇打擊矛陣全軍突進享 [突擊]！',
     shootingChecklistStep2Zh:
-      '【功績 (Deed) 進度】擊毀關鍵目標達成功績後，立即於騎士道準則面板點擊「達成誓言 → 榮耀」領取 +2/+3 CP！',
+      '【功績 (Deed) 進度】擊毀關鍵目標達成功績後，立即於騎士道準則面板點擊「達成誓言 → 榮耀」領取 +1/+2 CP！',
     chargeEmptyNoteZh:
       '點選下方騎士標記本回合成功衝鋒！大騎士重劈 (Strike) 拆大物、橫掃 (Sweep) 清人海，角龍槍騎兵可免費 0 CP 發動裝甲衝撞！',
     chargeEmptyNextCtaZh: '衝鋒到位 → 進入近戰階段（為了榮耀與皇座！）',
