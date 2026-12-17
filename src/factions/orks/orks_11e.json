@@ -1896,8 +1896,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打",
           "type": "core",
-          "textEn": "Can be set up in Reserves and arrive >9\" from enemy models.",
-          "textZh": "可置入預備隊並於敵軍 9\" 外空降登場。"
+          "textEn": "Can be set up in Reserves and arrive >8\" from enemy models.",
+          "textZh": "可置入預備隊並於敵軍 8\" 外空降登場。"
         },
         {
           "id": "naz-daboss",
@@ -2205,8 +2205,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打",
           "type": "core",
-          "textEn": "Can arrive from Reserves >9\" from enemies.",
-          "textZh": "可從預備隊於敵軍 9\" 外空降進場。"
+          "textEn": "Can arrive from Reserves >8\" from enemies.",
+          "textZh": "可從預備隊於敵軍 8\" 外空降進場。"
         },
         {
           "id": "waz-loneop",
@@ -6248,8 +6248,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打",
           "type": "core",
-          "textEn": "Can deploy from Reserves >9\" from enemy models.",
-          "textZh": "可置入預備隊並於敵軍 9\" 外空降登場。"
+          "textEn": "Can deploy from Reserves >8\" from enemy models.",
+          "textZh": "可置入預備隊並於敵軍 8\" 外空降登場。"
         },
         {
           "id": "storm-waaagh",

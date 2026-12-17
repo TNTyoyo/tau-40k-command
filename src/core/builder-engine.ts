@@ -129,7 +129,7 @@ export function isUnitEligibleForEnhancement(ds?: UnitDatasheet, enh?: Enhanceme
  */
 export function canUnitDeepStrike(ds?: UnitDatasheet): boolean {
   if (!ds) return false;
-  if (ds.preGameTags?.some((t) => t.toLowerCase() === 'deep strike')) return true;
+  if (ds.preGameTags?.some((t) => /^deep[\s_-]*strike$/i.test(t.trim()))) return true;
   if (ds.keywords.some((k) => k.toUpperCase() === 'DEEP STRIKE' || k.toUpperCase() === 'CRISIS')) {
     return true;
   }

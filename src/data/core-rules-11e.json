@@ -277,7 +277,7 @@
       "targetEn": "One unit failing Battle-shock.",
       "targetZh": "即將失敗戰鬥震懾 [Battle-shock] 的單位。",
       "effectEn": "Automatically pass the Battle-shock test.",
-      "effectZh": "直接自動通過本次戰鬥震懾測試，避免喪失 OC 與 FTGG 觀測資格。"
+      "effectZh": "直接自動通過本次戰鬥震懾測試，避免喪失目標控制 (OC) 與關鍵陣營規則／計謀目標資格。"
     },
     {
       "id": "core-epic-challenge",

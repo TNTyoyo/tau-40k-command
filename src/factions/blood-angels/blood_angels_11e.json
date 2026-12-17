@@ -464,8 +464,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打 (Deep Strike)",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 9\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 9\" 以外處。"
+          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
+          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
         },
         {
           "id": "ba-astorath-doctrines",
@@ -1223,8 +1223,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打 (Deep Strike)",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 9\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 9\" 以外處。"
+          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
+          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
         },
         {
           "id": "ba-dante-doctrines",
@@ -1645,8 +1645,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打 (Deep Strike)",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 9\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 9\" 以外處。"
+          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
+          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
         },
         {
           "id": "ba-dccj-fnp",
@@ -2321,8 +2321,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打 (Deep Strike)",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 9\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 9\" 以外處。"
+          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
+          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
         },
         {
           "id": "ba-dcj-fnp",
@@ -2436,8 +2436,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打 (Deep Strike)",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 9\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 9\" 以外處。"
+          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
+          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
         },
         {
           "id": "ba-lem-fnp",
@@ -2666,8 +2666,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打 (Deep Strike)",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 9\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 9\" 以外處。"
+          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
+          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
         },
         {
           "id": "ba-sanguinary-guard-doctrines",
@@ -2867,8 +2867,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深打 (Deep Strike)",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 9\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 9\" 以外處。"
+          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
+          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
         },
         {
           "id": "ba-sang-ff",
@@ -2913,5 +2913,6 @@
         }
       ]
     }
-  ]
+  ],
+  "sourceLabel": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack（GW MFM v1.6 · App v2.8.1）"
 }

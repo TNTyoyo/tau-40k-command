@@ -1723,7 +1723,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ],
       "damagedThreshold": 6,
       "damagedTextZh": "剩餘 1–6 血時：所有攻擊命中檢定 -1。"
@@ -2341,7 +2341,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -2476,7 +2476,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "SCOUTS"
+        "Scouts"
       ]
     },
     {
@@ -2609,7 +2609,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "INFILTRATORS"
+        "Infiltrators"
       ]
     },
     {
@@ -2982,7 +2982,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -3741,7 +3741,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -3829,7 +3829,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -3899,7 +3899,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -3972,7 +3972,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -4061,9 +4061,10 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE",
-        "SCOUTS"
+        "Deep Strike",
+        "Scouts"
       ]
     }
-  ]
+  ],
+  "updatedAt": "2026-12-06"
 }

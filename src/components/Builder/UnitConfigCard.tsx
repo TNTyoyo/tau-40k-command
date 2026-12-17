@@ -253,7 +253,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                 ? 'border-[var(--accent-gold)]/70 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                 : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)]/60 text-[var(--text-muted)] hover:text-[var(--text-main)]'
             }`}
-            title="展開武器選擇、裝備限制與無人機設定"
+            title={
+              datasheet.droneRule
+                ? '展開武器選擇、裝備限制與無人機設定'
+                : '展開武器清單、裝備選項與單位能力'
+            }
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{hasWargearControls ? '裝備' : '詳情'}</span>

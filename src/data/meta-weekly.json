@@ -43,11 +43,11 @@
   "winrates": [
     {
       "faction": "Aeldari",
-      "factionZh": "靈族",
+      "factionZh": "艾達靈族",
       "winrate": 53.8,
       "games": 142,
       "delta": 1.2,
-      "codexVersion": "11e Codex",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"
@@ -58,7 +58,7 @@
       "winrate": 52.4,
       "games": 168,
       "delta": 0.6,
-      "codexVersion": "11e Codex",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"
@@ -69,7 +69,7 @@
       "winrate": 51.6,
       "games": 155,
       "delta": -0.4,
-      "codexVersion": "11e Codex",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"
@@ -80,7 +80,7 @@
       "winrate": 50.8,
       "games": 118,
       "delta": 1.5,
-      "codexVersion": "11e Codex / MFM v1.4",
+      "codexVersion": "11e Faction Pack / MFM v1.6",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"
@@ -102,7 +102,7 @@
       "winrate": 49.1,
       "games": 126,
       "delta": -0.9,
-      "codexVersion": "11e Codex",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"
@@ -135,14 +135,14 @@
       "winrate": 47.6,
       "games": 94,
       "delta": 0.8,
-      "codexVersion": "11e Codex",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Listhammer",
       "sourceUrl": "https://www.list-hammer.com/"
     },
     {
       "faction": "Adeptus Custodes",
-      "factionZh": "帝國禁軍",
+      "factionZh": "帝皇禁軍",
       "winrate": 46.8,
       "games": 88,
       "delta": -0.5,
@@ -157,7 +157,7 @@
       "winrate": 45.9,
       "games": 76,
       "delta": -1.4,
-      "codexVersion": "11e Codex",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"
@@ -168,7 +168,7 @@
       "winrate": 44.3,
       "games": 67,
       "delta": -0.7,
-      "codexVersion": "11e Index / 待更新",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Warhammer Community Metawatch",
       "sourceUrl": "https://www.warhammer-community.com/en-gb/topics/metawatch/"
@@ -179,18 +179,18 @@
       "winrate": 56.5,
       "games": 23,
       "delta": 2.1,
-      "codexVersion": "11e Index",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"
     },
     {
       "faction": "Imperial Agents",
-      "factionZh": "帝國特務",
+      "factionZh": "帝國特勤",
       "winrate": 41.2,
       "games": 17,
       "delta": -1.8,
-      "codexVersion": "11e Index",
+      "codexVersion": "11e Faction Pack",
       "window": "近 4 週 GT（手動維護參考）",
       "source": "Goonhammer 40K Stats",
       "sourceUrl": "https://40kstats.goonhammer.com/"

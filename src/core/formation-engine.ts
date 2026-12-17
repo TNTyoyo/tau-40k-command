@@ -435,7 +435,7 @@ export function getTransportOptionsForUnit(
  */
 export function hasIntrinsicDeepStrike(ds?: UnitDatasheet): boolean {
   if (!ds) return false;
-  if (ds.preGameTags?.some((t) => t.toLowerCase() === 'deep strike')) return true;
+  if (ds.preGameTags?.some((t) => /^deep[\s_-]*strike$/i.test(t.trim()))) return true;
   if (ds.keywords.some((k) => k.trim().toUpperCase() === 'DEEP STRIKE')) return true;
   if (ds.abilities.some((a) => a.nameEn.toLowerCase().includes('deep strike'))) return true;
   return false;

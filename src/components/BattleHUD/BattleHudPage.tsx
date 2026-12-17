@@ -2229,7 +2229,7 @@ export const BattleHudPage: React.FC = () => {
               </button>
             </div>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-              此操作將清空【{factionConfig.nameZh}】目前的回合進度、單位傷口、武藝／FTGG 標記與計分板（不會影響其他陣營的進行中對戰）。
+              此操作將清空【{factionConfig.nameZh}】目前的回合進度、單位傷口、陣營規則標記與計分板（不會影響其他陣營的進行中對戰）。
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button

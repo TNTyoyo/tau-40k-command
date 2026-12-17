@@ -147,7 +147,9 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
       severity: 'tip',
       category: 'scoring',
       titleZh: `主線任務得分偏低（僅 ${totalMyPrimary} 分）`,
-      detailZh: `對手主線拿到 ${totalOppPrimary} 分。建議用魔鬼魚攻堅小隊、幽靈龍骨或克魯特提早佔點施壓，避免只顧遠程交火卻讓出中場控制權。`,
+      detailZh: isTau
+        ? `對手主線拿到 ${totalOppPrimary} 分。建議用魔鬼魚攻堅小隊、幽靈龍骨或克魯特提早佔點施壓，避免只顧遠程交火卻讓出中場控制權。`
+        : `對手主線拿到 ${totalOppPrimary} 分。建議提早派出高機動前線單位、滲透／斥候部隊或高 OC 戰線搶佔中場目標，避免只顧交火卻讓出主線分數。`,
     });
   }
 
@@ -157,7 +159,9 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
       severity: 'strength',
       category: 'scoring',
       titleZh: '本場整體節奏均衡',
-      detailZh: 'CP 運用、標記配合與目標點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。',
+      detailZh: isTau
+        ? 'CP 運用、標記配合與目標點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。'
+        : 'CP 運用、陣營規則節奏與目標點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。',
     });
   }
 

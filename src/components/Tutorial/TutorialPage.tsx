@@ -9,17 +9,20 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import { TUTORIAL_STAGES } from '../../data/tutorial-missions.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 
 export const TutorialPage: React.FC = () => {
   const {
+    activeFactionId,
     completedTutorialIds,
     markTutorialStageDone,
     resetTutorialProgress,
     launchCoachMatch,
     roster,
   } = useAppStore();
+  const factionConfig = getFactionConfig(activeFactionId);
 
   const [activeStageIdx, setActiveStageIdx] = useState(() => {
     const firstIncomplete = TUTORIAL_STAGES.findIndex(
@@ -65,7 +68,9 @@ export const TutorialPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-              BEGINNER COACH // 40K 第11版・鈦帝國新手實戰教學
+              {activeFactionId === 'tau'
+                ? 'BEGINNER COACH // 40K 第11版・鈦帝國新手實戰教學'
+                : `BEGINNER COACH // 40K 第11版新手實戰教學（以鈦帝國為範例演練通用核心規則 · 目前陣營：${factionConfig.nameZh}）`}
             </div>
             <h1 className="text-xl font-black mt-0.5 flex items-center gap-2">
               <GraduationCap className="w-6 h-6 text-[var(--accent-gold)]" />
@@ -140,7 +145,7 @@ export const TutorialPage: React.FC = () => {
           <Award className="w-12 h-12 text-[var(--accent-gold)] mx-auto" />
           <h2 className="text-2xl font-black text-[var(--accent-gold)]">{stage.titleZh}</h2>
           <p className="text-sm text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed">
-            你已經熟悉 11 版射擊掩體（-1 BS）、FTGG 觀測引導、魔鬼魚下車突擊、隱藏偵測距離與五階段流程！點擊下方按鈕將自動開啟「<b>實戰 HUD 新手教練模式</b>」，使用你的軍表「<b>{roster.name}</b>」上場，每個階段畫面只會告訴你「現在做這 1 件事」。
+            你已經熟悉 11 版射擊掩體（-1 BS）、FTGG 觀測引導、魔鬼魚下車突擊、隱藏偵測距離與五階段流程！點擊下方按鈕將自動開啟「<b>實戰 HUD 新手教練模式</b>」，使用你目前的【<b>{factionConfig.nameZh}</b>】軍表「<b>{roster.name}</b>」上場，每個階段畫面只會告訴你「現在做這 1 件事」。
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <button

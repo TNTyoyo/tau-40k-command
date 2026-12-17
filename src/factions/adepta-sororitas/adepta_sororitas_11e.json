@@ -1475,8 +1475,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深度打擊",
           "type": "core",
-          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
-          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+          "textEn": "Deploy in Reserves and arrive >8\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >8\" 空降。"
         },
         {
           "id": "as-ab-leader",
@@ -2117,8 +2117,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深度打擊",
           "type": "core",
-          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
-          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+          "textEn": "Deploy in Reserves and arrive >8\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >8\" 空降。"
         },
         {
           "id": "as-ab-lone-op",
@@ -2357,8 +2357,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深度打擊",
           "type": "core",
-          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
-          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+          "textEn": "Deploy in Reserves and arrive >8\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >8\" 空降。"
         },
         {
           "id": "as-ab-leader",
@@ -3930,8 +3930,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深度打擊",
           "type": "core",
-          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
-          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+          "textEn": "Deploy in Reserves and arrive >8\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >8\" 空降。"
         },
         {
           "id": "as-ab-angelic-ascent",
@@ -4039,8 +4039,8 @@
           "nameEn": "Deep Strike",
           "nameZh": "深度打擊",
           "type": "core",
-          "textEn": "Deploy in Reserves and arrive >9\" from enemies.",
-          "textZh": "可部署於預備隊並於增援步驟距敵 >9\" 空降。"
+          "textEn": "Deploy in Reserves and arrive >8\" from enemies.",
+          "textZh": "可部署於預備隊並於增援步驟距敵 >8\" 空降。"
         },
         {
           "id": "as-ab-embodied-proph",

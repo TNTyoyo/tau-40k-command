@@ -3355,7 +3355,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "Scouts 9\""
+        "Scouts"
       ]
     },
     {
@@ -3574,7 +3574,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "Scouts 9\""
+        "Scouts"
       ],
       "transportCapacity": 5,
       "transportRules": {
@@ -3850,7 +3850,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "Scouts 9\""
+        "Scouts"
       ]
     }
   ]

@@ -154,10 +154,10 @@ function collectPreBattleUnits(roster: ArmyRoster | null): {
         tags.push('Redeploy（重部署）');
       }
     }
-    if (ds.preGameTags?.includes('Scouts') && !tags.includes('Scouts（先遣移動）')) {
+    if (ds.preGameTags?.some((t) => /^scouts\b/i.test(t.trim())) && !tags.includes('Scouts（先遣移動）')) {
       tags.push('Scouts（先遣移動）');
     }
-    if (ds.preGameTags?.includes('Infiltrators') && !tags.includes('Infiltrators（滲透部署）')) {
+    if (ds.preGameTags?.some((t) => /^infiltrators\b/i.test(t.trim())) && !tags.includes('Infiltrators（滲透部署）')) {
       tags.push('Infiltrators（滲透部署）');
     }
     if (ru.enhancementId) {

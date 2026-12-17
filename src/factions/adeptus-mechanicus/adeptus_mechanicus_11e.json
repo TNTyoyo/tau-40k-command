@@ -2657,7 +2657,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "SCOUTS"
+        "Scouts"
       ]
     },
     {
@@ -2852,7 +2852,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "SCOUTS"
+        "Scouts"
       ]
     },
     {
@@ -3720,7 +3720,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -3850,7 +3850,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ]
     },
     {
@@ -4056,7 +4056,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "INFILTRATORS"
+        "Infiltrators"
       ]
     },
     {
@@ -4342,7 +4342,7 @@
       ],
       "wargearOptions": [],
       "preGameTags": [
-        "DEEP_STRIKE"
+        "Deep Strike"
       ],
       "transportCapacity": 11,
       "transportRules": {
@@ -5291,5 +5291,6 @@
       "wargearOptions": [],
       "preGameTags": []
     }
-  ]
+  ],
+  "updatedAt": "2026-12-06"
 }

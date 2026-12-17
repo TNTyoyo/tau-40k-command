@@ -118,6 +118,7 @@ const OFFICIAL_ZERO_STRATAGEM_DETACHMENTS = new Set<string>([
 
 const VALID_STRATAGEM_PHASES = new Set(['command', 'movement', 'shooting', 'charge', 'fight']);
 const VALID_STRATAGEM_TURNS = new Set(['your', 'opponent', 'either']);
+const VALID_PRE_GAME_TAGS = new Set(['Deep Strike', 'Scouts', 'Infiltrators']);
 const CJK_RE = /[\u4e00-\u9fff]/;
 
 export function runSitewideFactionAudit(): SitewideAuditReport {
@@ -289,6 +290,32 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
               unitName,
               category: 'invalid-unit-stats',
               message: `${unit.id} stats.${k} (${label}) 數值無效：${String(val)}`,
+            });
+          }
+        }
+      }
+
+      // 0.3. Canonical preGameTags & generic Deep Strike 11E (>8") check
+      for (const tag of unit.preGameTags ?? []) {
+        if (!VALID_PRE_GAME_TAGS.has(tag)) {
+          record({
+            factionId: fid,
+            unitId: unit.id,
+            unitName,
+            category: 'invalid-unit-stats',
+            message: `${unit.id} 含有非標準 preGameTags "${tag}"（僅允許 Deep Strike / Scouts / Infiltrators）`,
+          });
+        }
+      }
+      for (const ab of unit.abilities ?? []) {
+        if ((ab.nameEn ?? '').trim().toLowerCase() === 'deep strike') {
+          if (/9"/.test(ab.textEn ?? '') || /9"/.test(ab.textZh ?? '')) {
+            record({
+              factionId: fid,
+              unitId: unit.id,
+              unitName,
+              category: 'detachment-schema-error',
+              message: `${unit.id} 通用 Deep Strike 能力仍含 10 版 9" 舊文案（11 版應為 8"）`,
             });
           }
         }
@@ -644,6 +671,31 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
           }
         }
       }
+    }
+
+    // 4.35. Faction-level metadata & stale duplicate armyRule field guard
+    const factionRaw = faction as unknown as Record<string, unknown>;
+    if (
+      ('armyRuleName' in factionRaw && 'armyRuleNameEn' in factionRaw) ||
+      ('armyRuleText' in factionRaw && 'armyRuleTextEn' in factionRaw)
+    ) {
+      record({
+        factionId: fid,
+        category: 'detachment-schema-error',
+        message: `陣營 ${fid} 仍同時含有過時重複欄位（armyRuleName / armyRuleText 與 En 欄位並存）`,
+      });
+    }
+    if (
+      typeof faction.updatedAt !== 'string' ||
+      !faction.updatedAt.trim() ||
+      typeof faction.sourceLabel !== 'string' ||
+      !faction.sourceLabel.trim()
+    ) {
+      record({
+        factionId: fid,
+        category: 'detachment-schema-error',
+        message: `陣營 ${fid} 缺少頂層 updatedAt 或 sourceLabel 欄位`,
+      });
     }
 
     // 4.4. Standard ArmyRuleSection schema validation (forbid legacy chapter keys)

@@ -100,7 +100,9 @@ export const MetaPage: React.FC = () => {
                 各陣營 11 版資料覆蓋開發看板（已上線 {readyFactions.length} / {FACTION_CATALOG.length}）
               </div>
               <div className="text-[11px] text-[var(--text-muted)]">
-                其餘 {plannedCount} 陣營規劃建置中 · 點此{coverageOpen ? '收合' : '展開明細'}
+                {plannedCount === 0
+                  ? `全 ${FACTION_CATALOG.length} 陣營已完成 11 版上線 · 點此${coverageOpen ? '收合' : '展開明細'}`
+                  : `其餘 ${plannedCount} 陣營規劃建置中 · 點此${coverageOpen ? '收合' : '展開明細'}`}
               </div>
             </div>
           </div>
