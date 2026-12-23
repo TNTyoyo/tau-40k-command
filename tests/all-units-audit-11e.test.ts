@@ -334,9 +334,9 @@ test('11e Full Audit (Batches 5 & 6): All 14 Legends non-Character units', () =>
   assert.ok(tow.abilities.some((a) => a.nameEn === 'Orbital Comms Array (Aura)'));
 });
 
-test('100% Traditional Chinese overlay coverage across ALL 62 T\'au units, byte-for-byte mirror sync, and legal Meta lists', () => {
+test('100% Traditional Chinese overlay coverage across ALL 62 T\'au units and legal Meta lists', () => {
   assert.equal(tau.units.length, 62);
-  const overlayRaw = fs.readFileSync('src/data/factions/tau.zh-tw-overlay.json', 'utf8');
+  const overlayRaw = fs.readFileSync('src/factions/tau/zh-tw-overlay.json', 'utf8');
   const overlay = JSON.parse(overlayRaw);
 
   for (const u of tau.units) {
@@ -350,15 +350,9 @@ test('100% Traditional Chinese overlay coverage across ALL 62 T\'au units, byte-
     }
   }
 
-  // Mirrors must be byte-for-byte identical
-  assert.equal(
-    fs.readFileSync('src/data/factions/tau.json', 'utf8'),
-    fs.readFileSync('src/factions/tau/tau_11e.json', 'utf8')
-  );
-  assert.equal(
-    overlayRaw,
-    fs.readFileSync('src/factions/tau/zh-tw-overlay.json', 'utf8')
-  );
+  // Ensure baseline file exists and parses cleanly
+  const baselineFromDisk = JSON.parse(fs.readFileSync('src/factions/tau/tau_11e.json', 'utf8'));
+  assert.equal(baselineFromDisk.units.length, 62);
 
   // All 6 Meta reference lists must evaluate with 0 errors and match listed points
   for (const entry of metaData.lists) {

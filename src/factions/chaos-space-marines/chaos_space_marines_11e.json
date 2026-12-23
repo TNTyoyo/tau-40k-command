@@ -31,8 +31,8 @@
       "id": "chaos-space-marines-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -2933,6 +2933,14 @@
           "type": "datasheet",
           "textEn": "Must be Warlord if included. TODO: 待勘誤核對 (11E) — 確認 11 版阿巴頓體質與光環條文。",
           "textZh": "若編入軍表則必須擔任戰帥 (Warlord)。TODO: 待勘誤核對 (11E) — 確認 11 版阿巴頓細部光環數值。"
+        },
+        {
+          "id": "csm-abaddon-the-despoiler-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -3303,6 +3311,14 @@
           "type": "datasheet",
           "textEn": "After charging, roll D6 per Raptor model in unit: 4+ = 1 MW (max 6).",
           "textZh": "所屬猛禽小隊衝鋒後，每名模型擲 4+ 造成 1 致命傷（最多 6 點）。"
+        },
+        {
+          "id": "csm-haarken-worldclaimer-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -3412,6 +3428,14 @@
           "type": "datasheet",
           "textEn": "Redeploy up to 3 HERETIC ASTARTES INFANTRY units after both players deploy. TODO: 待勘誤核對 (11E) — 確認 11 版休倫新模型體質。",
           "textZh": "雙方部署後可重新部署最多 3 個叛變阿斯塔特步兵單位。TODO: 待勘誤核對 (11E) — 確認 11 版黑心休倫更新體質。"
+        },
+        {
+          "id": "csm-huron-blackheart-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -3523,6 +3547,14 @@
           "type": "datasheet",
           "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
           "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        },
+        {
+          "id": "csm-kravek-morne-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -3745,6 +3777,14 @@
           "type": "datasheet",
           "textEn": "Friendly DAEMON VEHICLE models within 6\" add +2 Strength to weapons.",
           "textZh": "6\" 內友軍惡魔載具武器力量 S +2！"
+        },
+        {
+          "id": "csm-vashtorr-the-arkifane-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -3895,6 +3935,14 @@
           "textEn": "Once per battle in Fight phase: +1 A, S, AP, D on bearer's melee weapons.",
           "textZh": "每場限 1 次，近戰階段爆發令裝備者近戰武器 A/S/AP/D 全部 +1！",
           "oncePerBattle": true
+        },
+        {
+          "id": "csm-chaos-lord-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -4001,6 +4049,14 @@
           "type": "datasheet",
           "textEn": "Once per battle round, -1CP on a Stratagem targeting this unit.",
           "textZh": "每輪 1 次對本小隊計謀減 1 CP；裝備者本身承受攻擊傷害減半。"
+        },
+        {
+          "id": "csm-chaos-lord-in-terminator-armour-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -4107,6 +4163,14 @@
           "type": "datasheet",
           "textEn": "Once per battle round, -1CP on a Stratagem targeting this unit; Pile-in/Consolidate 6\".",
           "textZh": "每輪 1 次對本小隊計謀減 1 CP；本隊接戰擁擠與鞏固距離可達 6\"。"
+        },
+        {
+          "id": "csm-chaos-lord-with-jump-pack-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -4539,6 +4603,14 @@
           "type": "datasheet",
           "textEn": "Friendly INFANTRY within 6\" gain Benefit of Cover.",
           "textZh": "6\" 內友軍步兵獲得掩體優勢。"
+        },
+        {
+          "id": "csm-heretic-astartes-daemon-prince-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -4651,6 +4723,14 @@
           "type": "datasheet",
           "textEn": "After charging, roll 6D6: each 4+ inflicts 1 mortal wound.",
           "textZh": "衝鋒結束後擲 6D6，每個 4+ 對目標造成 1 致命傷。"
+        },
+        {
+          "id": "csm-heretic-astartes-daemon-prince-with-wings-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -4753,6 +4833,14 @@
           "type": "datasheet",
           "textEn": "Start of Shooting phase: corrupt an enemy VEHICLE within 12\" for D3 MW or -1 to Hit.",
           "textZh": "射擊階段開始可干擾 12\" 內敵方載具造成 D3 致命傷或命中 -1。"
+        },
+        {
+          "id": "csm-lord-discordant-on-helstalker-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -5050,6 +5138,14 @@
           "type": "datasheet",
           "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
           "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        },
+        {
+          "id": "csm-red-corsairs-reave-captain-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [

@@ -1685,6 +1685,14 @@
           "type": "datasheet",
           "textEn": "Start of your Command phase: gain 1CP! Plus 12\" aura makes opponent Stratagems cost +1CP!",
           "textZh": "每回合我方指揮階段穩定 +1 CP，且 12\" 光環令敵軍計謀額外 +1 CP！"
+        },
+        {
+          "id": "tyr-the-swarmlord-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2044,6 +2052,14 @@
           "type": "datasheet",
           "textEn": "Once per battle round, reduce a Stratagem targeting a unit within 12\" by -1CP! Friendly ranged weapons within 6\" gain [ASSAULT] and [LETHAL HITS]!",
           "textZh": "每輪 1 次對 12\" 內友軍計謀 -1 CP，且 6\" 光環賦予友軍遠程武器 [突擊] 與 [致命命中]！"
+        },
+        {
+          "id": "tyr-hive-tyrant-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2161,6 +2177,14 @@
           "type": "datasheet",
           "textEn": "Once per battle round -1CP Stratagem within 12\"; in Fight phase force an engaged enemy to lose -1 Attack!",
           "textZh": "每輪 1 次 12\" 內計謀 -1 CP；近戰階段令 1 接戰敵軍攻擊次數 -1！"
+        },
+        {
+          "id": "tyr-winged-hive-tyrant-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -2652,6 +2676,14 @@
           "type": "datasheet",
           "textEn": "Command phase: return D3+3 Termagants within 6\"; Termagants within 6\" gain [LETHAL HITS]!",
           "textZh": "指揮階段免費復活 6\" 內 D3+3 名槍蟲，且 6\" 內槍蟲射擊獲 [致命命中]！"
+        },
+        {
+          "id": "tyr-tervigon-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },

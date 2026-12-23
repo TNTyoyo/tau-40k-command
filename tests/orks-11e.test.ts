@@ -47,7 +47,7 @@ test('Part A #1: T\u0027au 2,000-pt default starter roster is 1,950-2,000 pts wi
   );
   assert.equal(summary.dpUsed, 3);
   assert.equal(summary.dpLimit, 3);
-  assert.equal(summary.totalPoints, 1995);
+  assert.equal(summary.totalPoints, 1955);
 });
 
 test('Part A #2: Battle HUD one-click switchToOpponentTurn mirrors switchToMyTurn with accurate round progression & Battle-shock preservation', () => {

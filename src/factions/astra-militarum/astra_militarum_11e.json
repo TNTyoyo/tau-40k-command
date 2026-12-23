@@ -31,8 +31,8 @@
       "id": "astra-militarum-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1890,6 +1890,14 @@
           "type": "datasheet",
           "textEn": "Start of your Command phase: +1 CP. Redeploy up to 3 units after deployment. Issues up to 3 Orders to REGIMENT, SQUADRON, or TITANIC units! Supreme Commander (must be Warlord).",
           "textZh": "我方指揮階段 +1 CP、開局重部 3 隊、每輪對步兵／坦克／超重坦發 **3 道號令**！最高統帥（入隊必為戰帥）。"
+        },
+        {
+          "id": "am-lord-solar-leontus-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -1991,6 +1999,14 @@
           "type": "datasheet",
           "textEn": "Issues up to 3 Orders to REGIMENT units; led unit can hold 2 Orders simultaneously; once per round reduce a Stratagem within 12\" by 1 CP.",
           "textZh": "每輪發 **3 道步兵號令**、帶隊可同時吃 2 道號令，每戰輪 1 次讓 12\" 內步兵團計謀 **-1 CP**！"
+        },
+        {
+          "id": "am-ursula-creed-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2130,6 +2146,14 @@
           "type": "datasheet",
           "textEn": "First death revives on 2+ with 3W; issues 2 Orders to REGIMENT/SQUADRON/TITANIC; pick 1 Hero ability each Command phase (12\"+6\" AOE Order, Counterstrategist, or 6\" Battle-shock re-roll).",
           "textZh": "11 版榮耀回歸！首次陣亡 2+ 以 3 血復活、發 **2 道全兵種號令**，每輪三選一英雄光環（含首道號令 6\" 群發擴散）！"
+        },
+        {
+          "id": "am-commissar-yarrick-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2629,6 +2653,14 @@
           "type": "datasheet",
           "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
           "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+        },
+        {
+          "id": "am-lord-marshal-dreir-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2996,6 +3028,14 @@
           "type": "datasheet",
           "textEn": "Re-roll 1 Hit, 1 Wound, and 1 Damage roll each time it shoots; issues up to 2 Orders to SQUADRON units within 12\"!",
           "textZh": "星界軍裝甲核心王牌！每次開火免費重擲 1 命中、1 致傷、1 傷害，並於 12\" 內下達 **2 道裝甲中隊號令**！"
+        },
+        {
+          "id": "am-rogal-dorn-commander-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -3313,6 +3353,14 @@
           "type": "datasheet",
           "textEn": "When destroyed by shooting, on 2+ shoot back before removal; issues up to 2 Orders to SQUADRON within 12\".",
           "textZh": "被射爆時 2+ 臨終還擊開砲，並於 12\" 內下達 **2 道裝甲中隊號令**！"
+        },
+        {
+          "id": "am-leman-russ-commander-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -3405,6 +3453,14 @@
           "type": "datasheet",
           "textEn": "Issues 2 Orders to REGIMENT; led unit gains [SUSTAINED HITS 1] on ranged attacks and can Fall Back and shoot.",
           "textZh": "55 分超值軍官！發 2 道步兵號令，並讓帶隊單位遠程獲 **[連擊 1]** 且撤退後仍可射擊！"
+        },
+        {
+          "id": "am-cadian-castellan-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [

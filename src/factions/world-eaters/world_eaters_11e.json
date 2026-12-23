@@ -1333,6 +1333,14 @@
           "nameZh": "最高統帥",
           "textEn": "If this model is in your army, it must be your WARLORD.",
           "textZh": "入隊時必須指定為戰帥！"
+        },
+        {
+          "id": "we-angron-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1559,6 +1567,14 @@
           "nameZh": "血腥踐踏",
           "textEn": "On charge end roll D6: 2-3 = 1 MW, 4-5 = D3 MW, 6 = D3+3 MW.",
           "textZh": "衝鋒結束擲 D6 撞擊致命傷（2-3: 1、4-5: D3、6: D3+3）！"
+        },
+        {
+          "id": "we-lord-invocatus-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1668,6 +1684,14 @@
           "nameZh": "衝鋒毀滅創傷 ＋ 每輪 12\" 減 1 CP",
           "textEn": "On Charge, Hellforged weapons gain [DEVASTATING WOUNDS]; once per battle round reduce a Stratagem CP cost by 1 within 12\". // TODO: 待勘誤核對 (11E) 武器精確數值",
           "textZh": "衝鋒回合武器獲 [毀滅創傷]；每戰輪 1 次為 12\" 內友軍計謀 -1 CP！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+        },
+        {
+          "id": "we-daemon-prince-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1764,6 +1788,14 @@
           "nameZh": "飛越致命傷 ＋ 接戰迫測震懾",
           "textEn": "End of Normal move over enemy: 6D6 4+ = 1 MW each; start of Fight phase engaged enemies test Battle-shock (-1 if below half). // TODO: 待勘誤核對 (11E) 武器精確數值",
           "textZh": "普通移動飛越敵軍擲 6D6（每顆 4+ 造 1 致命傷）；近戰開始迫使接戰敵軍測震懾！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+        },
+        {
+          "id": "we-daemon-prince-wings-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1887,6 +1919,14 @@
           "nameZh": "3\" 距離近戰揮砍",
           "textEn": "Models in unit within 3\" of enemy models can fight.",
           "textZh": "全隊距敵 3\" 內模型皆可參與近戰揮砍（20 人狂戰士超強！）"
+        },
+        {
+          "id": "we-lord-on-juggernaut-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],

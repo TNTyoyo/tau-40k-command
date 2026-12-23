@@ -69,7 +69,7 @@ test('11e Character Audit: Commander Shadowsun weapons, S5 fists, 5 abilities & 
 test('11e Character Audit: The Twin Lance official 2-model loadout, Scouts + Deep Strike, and 4 abilities', () => {
   const tl = getUnit('tau-twin-lance');
   assert.equal(tl.pointsTiers[0].models, 2);
-  assert.equal(tl.pointsTiers[0].basePoints, 240);
+  assert.equal(tl.pointsTiers[0].basePoints, 250);
   assert.deepEqual(tl.preGameTags, ['Deep Strike', 'Scouts']);
 
   const ru = createDefaultRosterUnit(tl);

@@ -16,7 +16,7 @@ import {
 import { createFactionPluginSkeleton } from '../src/factions/_template/plugin-template.ts';
 import type { ArmyRoster, FactionBaselineData, FactionZhOverlay } from '../src/types/schema.ts';
 
-test('P5 T\u0027au faction data loads from data/factions/tau.json with ruleset_version 11e, zh-tw overlay, and plugin', () => {
+test('P5 T\u0027au faction data loads from src/factions/tau/tau_11e.json with ruleset_version 11e, zh-tw overlay, and plugin', () => {
   const tau = getFactionById('tau');
   assert.equal(tau.ruleset_version, '11e');
   assert.equal(tau.nameZh, '鈦帝國');

@@ -17,8 +17,8 @@
       "id": "adeptus-mechanicus-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1714,6 +1714,14 @@
           "type": "datasheet",
           "textEn": "Start of Command phase choose: Invocation of Machine Vengeance (army re-rolls Hits vs 1 enemy), Mantra of Discipline (gains BATTLELINE + 6\" aura +1 OC/+1 Ld), or Shroudpsalm (6\" aura Stealth). Self-repair D3W; Lone Op within 3\" of friendly AdMech; Supreme Commander.",
           "textZh": "最高統帥！指揮階段三選一：指定 1 支敵軍全軍全重擲命中／化為戰線並給予 6\" 內 +1 OC／或 6\" 隱匿光環；自回 D3 血、友軍 3\" 內獨行特工！"
+        },
+        {
+          "id": "admech-belisarius-cawl-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1825,6 +1833,14 @@
           "type": "datasheet",
           "textEn": "Command phase select 1 Icon of War for 1 friendly SKITARII/THULIA unit within 6\": Advance shoot+charge, Fall Back shoot+charge, or BOTH Doctrina Imperatives active! Shooting start: 2+ deals D3+1 MW to enemy VEHICLE within 12\". Lone Op within 3\" of friendly AdMech; Supreme Commander.",
           "textZh": "11 版新登場最高統帥！指揮令 6\" 內護教軍享「雙指令齊開／突進射衝／撤退射衝」三選一；射擊開始 2+ 轟 12\" 內敵載具 D3+1 致命傷！"
+        },
+        {
+          "id": "admech-thulia-ghuld-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -2208,6 +2224,14 @@
           "type": "datasheet",
           "textEn": "Led unit gains Feel No Pain 5+ (4+ if ELECTRO-PRIESTS). Start of Fight phase: 4+ deals D6 MW and -1 WS to engaged enemy VEHICLE.",
           "textZh": "帶領小隊獲得 5+ 無懼傷痛（帶電僧更升至 4+ FNP！），近戰開始 4+ 對接戰敵載具砸 D6 致命傷並 -1 WS！"
+        },
+        {
+          "id": "admech-tech-priest-dominus-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -2420,6 +2444,14 @@
           "type": "datasheet",
           "textEn": "Led unit's weapons gain [LETHAL HITS]. Once per battle at start of any phase, led unit gains 4+ invulnerable save!",
           "textZh": "主力輸出神甫！賦予所率小隊全武器 [致命命中]，並於關鍵階段開 1 次全隊 4+ 無敵豁免！"
+        },
+        {
+          "id": "admech-tech-priest-manipulus-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],

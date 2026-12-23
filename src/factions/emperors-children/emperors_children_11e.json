@@ -24,8 +24,8 @@
       "id": "emperors-children-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1719,6 +1719,14 @@
           "type": "datasheet",
           "textEn": "Deep Strike, Deadly Demise D6, Supreme Commander (MUST be Warlord). Hit enemies are permanently poisoned (each Command phase 4+ D3 MW). Start of opponent Command phase choose: -1 Hit vs Fulgrim, Fights First, or 6\" aura enemies fail Ld cannot Fall Back!",
           "textZh": "最高統帥（編入必任戰帥）！16\" 飛行靈動深打；命中敵軍永久中毒每指揮 4+ 掉 D3 致命傷，對手指揮開始三選一：被攻 -1 命中／先攻／6\" 禁撤退！"
+        },
+        {
+          "id": "ec-fulgrim-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1804,6 +1812,14 @@
           "type": "datasheet",
           "textEn": "Feel No Pain 5+, Lone Operative. When solo, gains Fights First! Re-rolls all Hit and Wound rolls vs CHARACTER, MONSTER or WALKER units! Can lead Flawless Blades.",
           "textZh": "130 分頂級單挑劍聖！可單走享獨行特工＋先攻，或率領無瑕劍客；砍角色／怪獸／步行機甲全重擲命中與致傷！"
+        },
+        {
+          "id": "ec-lucius-the-eternal-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1938,6 +1954,14 @@
           "type": "datasheet",
           "textEn": "Led unit's weapons gain [LETHAL HITS]. Once per battle: +3 melee A and +1 AP! Gains Infiltrators & Scouts 6\" when attached to BATTLELINE.",
           "textZh": "帝皇之子最核心主力領袖！帶違規者／折磨者全隊獲 [致命命中] 並同步滲透／斥候，爆發回合單人 8 刀鳳凰長矛 AP-3！"
+        },
+        {
+          "id": "ec-lord-exultant-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],

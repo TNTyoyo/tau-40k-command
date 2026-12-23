@@ -31,8 +31,8 @@
       "id": "necrons-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -2066,6 +2066,14 @@
           "type": "datasheet",
           "textEn": "Battle round start choose 1 of 3 6\" auras: Re-roll Hit 1s & Wound 1s / Ignore modifiers / Re-roll Charge & +2\" Move! Must be Warlord!",
           "textZh": "每輪三選一 6\" 光環：①重擲命中 1 與致傷 1；②無視所有修正；③重擲衝鋒且 M +2\"！編入時必為戰帥！"
+        },
+        {
+          "id": "nec-the-silent-king-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -2161,6 +2169,14 @@
           "type": "datasheet",
           "textEn": "Start of your Command phase: gain 1CP! Plus once-per-battle 12\" Lord of the Storm mortal wound blast!",
           "textZh": "每回合我方指揮階段穩定產出 +1 CP，每場還能引爆 12\" 閃電風暴致命傷！"
+        },
+        {
+          "id": "nec-imotekh-the-stormlord-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2424,6 +2440,14 @@
           "type": "datasheet",
           "textEn": "Sticky objectives and can take over another Infantry Character when destroyed!",
           "textZh": "帶領單位佔領黏點，陣亡時可轉移至另 1 名步兵角色繼續作戰。"
+        },
+        {
+          "id": "nec-trazyn-the-infinite-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2965,6 +2989,14 @@
           "type": "datasheet",
           "textEn": "Once per battle round, reduce a Stratagem on this unit by 1CP; -1 Damage self; optional Resurrection Orb heals D6W once per battle!",
           "textZh": "每輪 1 次對本隊計謀減 1 CP、自身減傷 1，並可攜帶復生寶珠單次爆發回復 D6 血！"
+        },
+        {
+          "id": "nec-overlord-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -3047,6 +3079,14 @@
           "type": "datasheet",
           "textEn": "Unit auto-Advances +6\" through terrain and models! Includes Resurrection Orb (once per battle D6 Reanimation) & -1CP Stratagem!",
           "textZh": "全隊推進免擲骰固定 +6\" 並可直接穿牆穿模型，且內建復生寶珠與每輪計謀 -1 CP！"
+        },
+        {
+          "id": "nec-overlord-translocation-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -3434,6 +3474,14 @@
           "type": "datasheet",
           "textEn": "Friendly units within 6\" gain +1 OC; once per battle heal D6W to a unit within 6\"!",
           "textZh": "6\" 內友軍 OC +1，且可遠距對 6\" 內友軍開啟復生寶珠回復 D6 血！"
+        },
+        {
+          "id": "nec-catacomb-command-barge-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },

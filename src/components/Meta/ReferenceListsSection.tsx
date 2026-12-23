@@ -93,7 +93,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
         </div>
         <ProvenanceBadge
           compact
-          rulesetVersion="11e"
+          rulesetVersion="11E"
           source="內建 11 版零紅字新手範本＋手動整理賽事參考軍表（附 Listhammer / Goonhammer / Metawatch 出處）"
           updatedAt={data.updated}
           pendingNote={`最新點數基準日 ${data.latestPointsVersion}；舊於此日期之軍表將顯示過期警示`}

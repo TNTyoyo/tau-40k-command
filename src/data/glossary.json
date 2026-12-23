@@ -9,12 +9,14 @@
     ],
     "category": "11e-change",
     "plainZh": "躲在輕型／密集地形裡還沒開火時，敵人必須靠到 15\" 內才看得到你（隔密集地形臥倒縮為 12\"）！",
-    "coreRule": "位於輕型或密集地形內且本回合與上回合皆未遠程射擊的步兵／野獸／蟲群單位進入隱藏 (Hidden) 狀態，僅於 15\" 偵測距離內可見（中間隔著密集地形臥倒時為 12\"）。",
+    "coreRule": "位於輕型（Light）或密集／茂密（Dense）地形區域內，且本回合與上回合皆未遠程射擊的 INFANTRY（步兵）／BEASTS（野獸）／SWARM（蟲群）模型進入隱藏 (Hidden) 狀態，僅於 15\" 偵測距離內可見（中間隔著密集地形臥倒時為 12\"）。",
     "is11eChanged": true,
     "changeNote11e": "11版全新核心潛行機制！開局與射擊階段務必確認哪些單位仍維持隱藏。",
     "factionTips": {
       "tau": "隱形戰鬥服與探路者小隊搭配「先進偵察核心隊 (Advanced Acquisition Cadre)」甚至可以『射擊不破隱』，安全白嫖 FTGG 觀測！"
-    }
+    },
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 / App v2.9.0",
+    "updatedAt": "2026-12-10"
   },
   {
     "id": "cover",

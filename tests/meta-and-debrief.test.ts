@@ -22,7 +22,6 @@ test('P3 Meta Weekly JSON validates 6 T\u0027au reference lists, role classifica
   assert.ok(metaData.winrates.some((w) => w.faction.includes("T'au")));
   assert.ok(metaData.winrates.some((w) => w.games < (metaData.minSampleGames ?? 30)));
 
-  let outdatedCount = 0;
   const decodedRosters = metaData.lists.map((entry) => {
     const roster = decodeRosterShareCode(entry.shareCode);
     assert.equal(roster.factionId, 'tau');
@@ -35,13 +34,11 @@ test('P3 Meta Weekly JSON validates 6 T\u0027au reference lists, role classifica
     assert.ok(roles.buckets.spotter.points > 0, `${entry.id} should have spotter points`);
     assert.ok(roles.buckets['guided-fire'].points > 0, `${entry.id} should have guided-fire points`);
 
-    if (isPointsVersionOutdated(entry.pointsVersion, metaData.latestPointsVersion)) {
-      outdatedCount += 1;
-    }
+    assert.equal(isPointsVersionOutdated(entry.pointsVersion, metaData.latestPointsVersion), false);
     return roster;
   });
 
-  assert.ok(outdatedCount >= 1, 'Should include at least one outdated pointsVersion list for warning check');
+  assert.equal(isPointsVersionOutdated('2026-11-20', metaData.latestPointsVersion), true);
 
   const cmp = compareRosters(decodedRosters[0], decodedRosters[1], tau);
   assert.equal(cmp.pointsDelta, cmp.refPoints - cmp.myPoints);

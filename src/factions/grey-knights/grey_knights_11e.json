@@ -19,8 +19,8 @@
       "id": "grey-knights-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1526,6 +1526,14 @@
           "type": "datasheet",
           "textEn": "Re-roll Hit rolls for attacks made by this model targeting a CHARACTER unit.",
           "textZh": "克羅威攻擊敵方角色單位時可全重擲命中。"
+        },
+        {
+          "id": "gk-castellan-crowe-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "maxCopies": 1,
@@ -1653,6 +1661,14 @@
           "type": "datasheet",
           "textEn": "Each time this unit fights, roll 1D6 against one engaged enemy unit: 2-3 = 1 MW, 4-5 = D3 MW, 6 = D3+3 MW.",
           "textZh": "每次近戰時指定 1 支交戰敵軍擲 1D6：2-3 造成 1、4-5 造成 D3、6 造成 D3+3 致命傷！"
+        },
+        {
+          "id": "gk-grand-master-voldus-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "maxCopies": 1,
@@ -2611,6 +2627,14 @@
           "type": "datasheet",
           "textEn": "Once per battle, start of the Fight phase: add +3 Attacks and +3 Strength to this model's melee weapons until end of phase.",
           "textZh": "每場限 1 次，近戰階段開始令自身近戰武器攻擊次數 +3 且力量 +3！"
+        },
+        {
+          "id": "gk-grand-master-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "maxCopies": 3,
@@ -2952,6 +2976,14 @@
           "type": "datasheet",
           "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1 CP.",
           "textZh": "每戰輪限 1 次，對本單位使用計謀費用 -1 CP。"
+        },
+        {
+          "id": "gk-grand-master-dreadknight-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "maxCopies": 3,

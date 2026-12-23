@@ -364,7 +364,8 @@
       },
       "abilitiesZh": {
         "ab-fs-way": "領軍時，所領單位對 9\" 內目標致傷擲骰 +1。",
-        "ab-fs-puretide": "每戰輪一次，對本單位施放計謀時 CP 消耗 -1。"
+        "ab-fs-puretide": "每戰輪一次，對本單位施放計謀時 CP 消耗 -1。",
+        "tau-farsight-strategic-commander": "戰略指揮官：每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
       }
     },
     "tau-shadowsun": {
@@ -381,7 +382,8 @@
         "ab-ss-aura": "光環：6\" 內己方鈦帝國單位遠程攻擊可重擲命中 1。",
         "ab-ss-guardian": "進階護衛無人機：針對本模型的遠程攻擊，致傷擲骰 -1。",
         "ab-ss-cmd-drone": "指揮鏈接無人機（光環）：對 6\" 內己方鈦帝國單位施放計謀時擲 D6，5+ 獲得 1 CP。",
-        "ab-ss-supreme": "最高指揮官：若軍隊中包含本模型，必須由其擔任戰帥 (Warlord)。"
+        "ab-ss-supreme": "最高指揮官：若軍隊中包含本模型，必須由其擔任戰帥 (Warlord)。",
+        "tau-shadowsun-strategic-commander": "戰略指揮官：每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
       }
     },
     "tau-darkstrider": {
@@ -511,7 +513,8 @@
         "cs-w-cyclic-std": "循環離子槍（標準）"
       },
       "abilitiesZh": {
-        "ab-cs-lead": "帶領危機戰鬥服時，全隊移動改為 12\" 且遠程武器獲得 [突擊]。"
+        "ab-cs-lead": "帶領危機戰鬥服時，全隊移動改為 12\" 且遠程武器獲得 [突擊]。",
+        "tau-coldstar-strategic-commander": "戰略指揮官：每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
       }
     },
     "tau-enforcer": {
@@ -528,7 +531,8 @@
         "enf-w-cyclic-std": "循環離子槍（標準）"
       },
       "abilitiesZh": {
-        "ab-enf-lead": "帶領危機戰鬥服時，針對本單位的遠程攻擊 AP 惡化 1 點。"
+        "ab-enf-lead": "帶領危機戰鬥服時，針對本單位的遠程攻擊 AP 惡化 1 點。",
+        "tau-enforcer-strategic-commander": "戰略指揮官：每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
       }
     },
     "tau-breachers": {

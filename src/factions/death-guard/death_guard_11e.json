@@ -31,8 +31,8 @@
       "id": "death-guard-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1548,6 +1548,14 @@
           "type": "datasheet",
           "textEn": "Once per battle round, trigger one reactive ability for friendly units within 6\" (shoot back at -1BS / move 5\" after enemy move within 8\" / fight on death!).",
           "textZh": "每輪 1 次對 6\" 內友軍發動強大反應技（敵移入 8\" 反應移動 5\"／遭射擊反射／近戰反擊）！"
+        },
+        {
+          "id": "dg-mortarion-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -1660,6 +1668,14 @@
           "type": "datasheet",
           "textEn": "Shooting phase: select visible enemy within 18\" and roll D6: 1=D3 MW self, 2-5=D6 MW enemy, 6=D3+3 MW enemy!",
           "textZh": "射擊階段對 18\" 內敵軍擲 1D6：2-5 造成 D6 致命傷、6 造成 D3+3 致命傷（1 自損 D3）！"
+        },
+        {
+          "id": "dg-typhus-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -1889,6 +1905,14 @@
           "type": "core",
           "textEn": "5+ FNP.",
           "textZh": "5+ 無懼傷痛，且 12\" 內可令友軍計謀減 1 CP！"
+        },
+        {
+          "id": "dg-daemon-prince-of-nurgle-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -2008,6 +2032,14 @@
           "type": "core",
           "textEn": "5+ FNP.",
           "textZh": "5+ 無懼傷痛與高速空中奇襲。"
+        },
+        {
+          "id": "dg-daemon-prince-of-nurgle-with-wings-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ]
     },
@@ -2291,6 +2323,14 @@
           "type": "datasheet",
           "textEn": "Leading unit's melee weapons gain [SUSTAINED HITS 1] and [LANCE]!",
           "textZh": "所屬終結者小隊近戰武器獲得 [持續命中 1] 與 [長槍]（衝鋒致傷 +1）！"
+        },
+        {
+          "id": "dg-lord-of-contagion-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2392,6 +2432,14 @@
           "type": "datasheet",
           "textEn": "While leading, unit cannot be targeted beyond 18\" and bearer adds +3\" Contagion Range! TODO: 待勘誤核對 (11E) — 複核痘瘡領主細部數值。",
           "textZh": "帶領瘟疫陸戰隊時 18\" 外不可被遠程瞄準，且自帶 +3\" 光環距離！TODO: 待勘誤核對 (11E) — 複核痘瘡領主武器數值。"
+        },
+        {
+          "id": "dg-lord-of-poxes-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [
@@ -2501,6 +2549,14 @@
           "type": "datasheet",
           "textEn": "Select 1 visible enemy within 30\": friendly DEATH GUARD Blast weapons targeting it re-roll Hit rolls!",
           "textZh": "指定 30\" 內 1 可見敵軍，我軍所有 [爆破 (BLAST)] 武器射擊該目標皆全重擲命中！"
+        },
+        {
+          "id": "dg-lord-of-virulence-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "leaderTargets": [

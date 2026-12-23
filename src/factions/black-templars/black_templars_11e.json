@@ -934,6 +934,20 @@
           "damage": "2",
           "keywords": [],
           "fixedCount": 1
+        },
+        {
+          "id": "cs-knives-fists",
+          "nameEn": "Knives and Fists",
+          "nameZh": "匕首與拳腳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "fixedCount": 1
         }
       ],
       "wargearOptions": [

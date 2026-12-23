@@ -86,7 +86,7 @@ export const WinrateSection: React.FC<WinrateSectionProps> = ({ data }) => {
         </div>
         <ProvenanceBadge
           compact
-          rulesetVersion="11e"
+          rulesetVersion="11E"
           source="手動維護單一 JSON（無自動爬蟲）"
           updatedAt={data.updated}
           pendingNote={

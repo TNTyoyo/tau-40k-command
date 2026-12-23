@@ -91,7 +91,7 @@ test('Builder Engine enforces exclusiveTag mutex ([Battlesuit] / [AUXILIARY]), D
   assert.equal(summary.unitPricing['r1'].repetitionTax, 0);
   assert.equal(summary.unitPricing['r2'].repetitionTax, 0);
   assert.equal(summary.unitPricing['r3'].repetitionTax, 30);
-  assert.equal(summary.totalPoints, 95 + 95 + 190 + 190 + 220);
+  assert.equal(summary.totalPoints, 95 + 95 + 180 + 180 + 210);
 });
 
 test('Drone Engine auto-synthesizes Shield (+1W), Marker (MARKERLIGHT), Gun/Missile weapons, and Guardian badge', () => {

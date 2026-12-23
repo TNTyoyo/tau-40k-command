@@ -24,8 +24,8 @@
       "id": "leagues-of-votann-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1688,6 +1688,14 @@
           "nameZh": "冷酷效率（12\" -1 CP）＋花 1 YP 直改 6！",
           "textEn": "Rampart Crest (unit 5++). Once/round reduce Stratagem cost within 12\" by 1CP; once/turn spend 1YP to set 1 Hit/Wound/Save roll to unmodified 6!",
           "textZh": "帶隊賜予 5++ 無敵；每戰輪 12\" 內減免 1 CP，每回合花 1 YP 可把自身 1 顆命中／致傷／豁免骰直接改成 6！"
+        },
+        {
+          "id": "lov-uthar-the-destined-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1787,6 +1795,14 @@
           "nameZh": "破敵連擊 1＋免費英雄干預（4+++！）",
           "textEn": "Feel No Pain 4+. Unit melee weapons gain [SUSTAINED HITS 1]; Heroic Intervention is -1 CP and ignores once/phase limit.",
           "textZh": "自帶 4+ 無懼傷痛！帶領克蘇尼亞狂戰士全隊近戰獲 [連擊 1]，且 -1 CP 無限次英雄干預！"
+        },
+        {
+          "id": "lov-berehk-stornbrow-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1868,6 +1884,14 @@
           "nameZh": "11 版布里・艾格尼森傳奇技能",
           "textEn": "11th Edition Leagues of Votann Epic Hero (85 pts verified in MFM v1.6). // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
           "textZh": "11 版沃坦新登場史詩英雄（MFM v1.6 點數 85 分已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+        },
+        {
+          "id": "lov-buri-aegnirssen-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1943,6 +1967,14 @@
           "nameZh": "親族英雄（致命命中）＋殺敵 +1 YP！",
           "textEn": "While leading, unit weapons gain [LETHAL HITS] + 5++ (Rampart) or Deep Strike (Teleport Crest). Once/phase when unit destroys an enemy, gain +1YP!",
           "textZh": "沃坦核心領袖！賜予全隊 [致命命中] 及 5++/深打二選一，且每次殲滅敵軍立即 +1 YP！"
+        },
+        {
+          "id": "lov-kahl-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],

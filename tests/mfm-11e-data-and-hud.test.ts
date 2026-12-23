@@ -104,11 +104,11 @@ test('MFM v1.4 Category 1: Pulse Onslaught 2 CP, repetitionTax, and wargear extr
   assert.equal(s.unitPricing['cs3'].totalPoints, 95);
 
   assert.equal(s.unitPricing['rip1'].wargearPoints, 25);
-  assert.equal(s.unitPricing['rip1'].totalPoints, 215);
-  assert.equal(s.unitPricing['rip2'].totalPoints, 190);
+  assert.equal(s.unitPricing['rip1'].totalPoints, 205);
+  assert.equal(s.unitPricing['rip2'].totalPoints, 180);
   assert.equal(s.unitPricing['rip3'].repetitionTax, 30);
   assert.equal(s.unitPricing['rip3'].wargearPoints, 25);
-  assert.equal(s.unitPricing['rip3'].totalPoints, 245);
+  assert.equal(s.unitPricing['rip3'].totalPoints, 235);
 
   assert.equal(s.unitPricing['fk1'].wargearPoints, 30);
   assert.equal(s.unitPricing['fk1'].totalPoints, 130);

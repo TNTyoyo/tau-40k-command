@@ -31,8 +31,8 @@
       "id": "thousand-sons-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1552,6 +1552,14 @@
           "nameZh": "最高統帥",
           "textEn": "If this model is in your army, it must be your WARLORD.",
           "textZh": "入隊時必須指定為戰帥！"
+        },
+        {
+          "id": "ts-magnus-the-red-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1657,6 +1665,14 @@
           "nameZh": "命運占卜（重部署 3 隊）＋ 儀式 +1",
           "textEn": "After deployment redeploy up to 3 THOUSAND SONS units (may enter Strategic Reserves); +1 to Psychic test when attempting a Ritual!",
           "textZh": "雙方部署後可重部署最多 3 支千子單位（可進戰略預備隊）；施放四大儀式時檢定 +1！（注意阿爾曼騎乘飛盤含 MOUNTED，不可上犀牛車！）"
+        },
+        {
+          "id": "ts-ahriman-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1771,6 +1787,14 @@
           "nameZh": "6\" 步兵隱匿光環 ＋ 儀式增益",
           "textEn": "Within 3\" of TS Infantry: Lone Operative; 6\" aura grants friendly TS Infantry [STEALTH] outside 12\" (v1.7); nearby Psyker death grants +1 Ritual test (max +2). // TODO: 待勘誤核對 (11E) 武器精確數值",
           "textZh": "【v1.7 更新】6\" 內友軍千子步兵於 12\" 外擁有 [隱匿 Stealth]；距步兵 3\" 內享 [孤獨特工]；9\" 內友軍靈能陣亡時自身儀式檢定永久 +1（上限 +2）！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+        },
+        {
+          "id": "ts-daemon-prince-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1882,6 +1906,14 @@
           "nameZh": "乙太步 6\" 深打 ＋ 獵殺角色回血",
           "textEn": "Can Deep Strike >6\" away with Dark Blessing [SUSTAINED HITS D3] (no charge); re-rolls vs Characters & heals on kill. // TODO: 待勘誤核對 (11E) 武器精確數值",
           "textZh": "深打可選 6\" 貼臉降落且黑暗賜福獲 [連擊 D3]（當回合不可衝鋒）；獵殺角色重擲並回血！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+        },
+        {
+          "id": "ts-daemon-prince-wings-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -2000,6 +2032,14 @@
           "nameZh": "全隊 4+ 無敵 ＋ 指揮階段復活紅字！",
           "textEn": "While leading: unit gains 4+ invulnerable save; Command phase roll D6: 2-5 return 1 Rubric, 6 return 2 Rubrics (1 = D3 MW).",
           "textZh": "帶隊賦予紅字戰士 4+ 無敵豁免；我方指揮階段擲 D6（2-5 復活 1 名、6 復活 2 名紅字戰士）！"
+        },
+        {
+          "id": "ts-exalted-sorcerer-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -2120,6 +2160,14 @@
           "nameZh": "全隊 18\" 外禁射 ＋ 命中緩速 -2\"",
           "textEn": "While leading, enemy must be within 18\" to shoot this unit; Arcane Fire hits snare enemy Infantry (-2\" M & -2 Charge)!",
           "textZh": "帶隊全隊 18\" 外免疫遠程鎖定；奧術烈焰命中步兵使對手下回合移動 -2\"、衝鋒 -2！（飛盤含 MOUNTED 不可上犀牛車！）"
+        },
+        {
+          "id": "ts-exalted-sorcerer-disc-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],

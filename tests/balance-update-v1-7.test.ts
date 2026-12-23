@@ -216,7 +216,8 @@ test('Balance Update v1.7 #4: All 18 Faction Pack factions include unified Strat
     const cmdRule = rules.find((r) => r.id.endsWith('-v1-7-commanders'));
     assert.ok(cmdRule, `${fid} must have v1.7 Strategic/Tactical Commander armyRule`);
     assert.ok(cmdRule.nameZh.includes('戰略指揮官') && cmdRule.nameZh.includes('戰術指揮官'));
-    assert.ok(cmdRule.textZh.includes('戰帥陣亡則無法領取'));
+    assert.ok(cmdRule.textZh.includes('僅當具備此能力之模型為你的戰帥'));
+    assert.ok(cmdRule.textZh.includes('已陣亡則無法領取'));
     assert.ok(cmdRule.textZh.includes('核心計謀消耗 -1 CP'));
   }
 });

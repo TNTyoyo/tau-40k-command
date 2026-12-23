@@ -135,7 +135,7 @@ test('P2 #4: Clean CK/IK stale armyRule fields, complete faction metadata, and M
   assert.equal(byFaction.get('Aeldari')?.factionZh, '艾達靈族');
   assert.equal(byFaction.get('Adeptus Custodes')?.factionZh, '帝皇禁軍');
   assert.equal(byFaction.get('Imperial Agents')?.factionZh, '帝國特勤');
-  assert.equal(byFaction.get("T'au Empire")?.codexVersion, '11e Faction Pack / MFM v1.6');
+  assert.equal(byFaction.get("T'au Empire")?.codexVersion, '11E Faction Pack / MFM v1.6');
   assert.equal(
     metaWeeklyRaw.winrates.some((w) => /MFM v1\.4|11e Index/i.test(w.codexVersion)),
     false

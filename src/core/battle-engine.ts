@@ -8,6 +8,7 @@ import type {
   LiveUnitState,
   PhaseId,
   Stratagem,
+  UnitDatasheet,
 } from '../types/schema.ts';
 import {
   FORCE_DISPOSITION_MAP,
@@ -1275,4 +1276,47 @@ export function applyMatchSyncSnapshot(
     missionSetup: snapshot.missionSetup ?? battle.missionSetup,
   };
 }
+
+const WARLORD_BONUS_CP_ABILITY_LABELS: Record<string, string> = {
+  'strategic commander': '戰略指揮官',
+  'transhuman strategist': '超人戰略家',
+  'aquila commander': '鷹徽指揮官',
+  'da boss': '老大 (Da Boss)',
+};
+
+/**
+ * Dynamically checks whether a unit datasheet carries a battle-round Warlord +1 CP ability
+ * (Strategic Commander / Transhuman Strategist / Aquila Commander / Da Boss, or matching official wording).
+ */
+export function getWarlordBonusCpAbility(
+  ds?: UnitDatasheet | null
+): { nameEn: string; nameZh: string } | null {
+  if (!ds?.abilities?.length) return null;
+  for (const ab of ds.abilities) {
+    const rawName = (ab.nameEn ?? '').trim();
+    const key = rawName.toLowerCase();
+    if (key in WARLORD_BONUS_CP_ABILITY_LABELS) {
+      return {
+        nameEn: rawName,
+        nameZh: ab.nameZh?.trim() || WARLORD_BONUS_CP_ABILITY_LABELS[key],
+      };
+    }
+    const textEn = (ab.textEn ?? '').toLowerCase();
+    if (
+      textEn.includes('if a model with this ability is your warlord, gain 1cp') ||
+      textEn.includes('if this model is your warlord, gain 1cp')
+    ) {
+      return {
+        nameEn: rawName || 'Strategic Commander',
+        nameZh: ab.nameZh?.trim() || '戰略指揮官',
+      };
+    }
+  }
+  return null;
+}
+
+export function unitHasStrategicCommanderAbility(ds?: UnitDatasheet | null): boolean {
+  return Boolean(getWarlordBonusCpAbility(ds));
+}
+
 

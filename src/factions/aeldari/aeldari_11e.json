@@ -31,8 +31,8 @@
       "id": "aeldari-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -2601,6 +2601,14 @@
           "type": "datasheet",
           "textEn": "End of Movement: 1 visible enemy within 18\"; friendly AELDARI get +1 to Wound vs it.",
           "textZh": "移動階段結束鎖定 18\" 內敵軍，全軍艾達對其攻擊 +1 致傷！"
+        },
+        {
+          "id": "ae-eldrad-ulthran-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "baseSize": "32mm",
@@ -3313,6 +3321,14 @@
           "type": "datasheet",
           "textEn": "Leads Corsair Voidreavers / Voidscarred. // TODO: 待勘誤核對 (11E) 完整條文與技能",
           "textZh": "帶領星盜虛空掠奪者／虛空疤痕小隊。（// TODO: 待勘誤核對 (11E) 完整條文與技能）"
+        },
+        {
+          "id": "ae-prince-yriel-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "baseSize": "32mm",
@@ -3499,6 +3515,14 @@
           "type": "datasheet",
           "textEn": "While leading: re-roll Advance & Agile Manoeuvre rolls; gains Fights First w/ Banshees or Infiltrators/Scouts w/ Scorpions.",
           "textZh": "帶隊重擲突進與靈敏機動骰；帶女妖獲先攻、帶毒蠍獲滲透＋斥候 7\"！"
+        },
+        {
+          "id": "ae-autarch-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "baseSize": "32mm",
@@ -3593,6 +3617,14 @@
           "type": "datasheet",
           "textEn": "Deep Strike. Reduces Stratagem cost by 1CP once/round; leads Warp Spiders & Swooping Hawks. // TODO: 待勘誤核對 (11E) 完整條文",
           "textZh": "深打跳包獨裁官，每戰輪 -1 CP，可附掛次元蜘蛛與俯衝飛鷹！（// TODO: 待勘誤核對 (11E) 完整條文）"
+        },
+        {
+          "id": "ae-autarch-wayleaper-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "baseSize": "32mm",

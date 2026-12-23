@@ -1379,6 +1379,14 @@
           "type": "core",
           "textEn": "Moves through non-TITANIC models and <=4\" terrain (4\"+ terrain: D6 on 1 Battle-shocked). 5++ vs ranged attacks.",
           "textZh": "可直接跨越非泰坦模型與 ≤4\" 地形；5+ 離子護盾僅對遠程生效。"
+        },
+        {
+          "id": "ik-canis-rex-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -1599,6 +1607,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks; crosses <=4\" terrain freely.",
           "textZh": "5+ 離子護盾（僅限遠程）；跨越 ≤4\" 地形。"
+        },
+        {
+          "id": "ik-knight-paladin-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -1819,6 +1835,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks; crosses <=4\" terrain freely.",
           "textZh": "5+ 離子護盾（僅限遠程）；跨越 ≤4\" 地形。"
+        },
+        {
+          "id": "ik-knight-errant-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -2030,6 +2054,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks; M12\".",
           "textZh": "5+ 離子護盾（僅限遠程）；12\" 高速推進。"
+        },
+        {
+          "id": "ik-knight-gallant-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -2264,6 +2296,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks.",
           "textZh": "5+ 離子護盾（僅限遠程）。"
+        },
+        {
+          "id": "ik-knight-warden-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -2490,6 +2530,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks.",
           "textZh": "5+ 離子護盾（僅限遠程）。"
+        },
+        {
+          "id": "ik-knight-crusader-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [
@@ -2774,6 +2822,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks.",
           "textZh": "5+ 離子護盾（僅限遠程）。"
+        },
+        {
+          "id": "ik-knight-preceptor-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -2940,6 +2996,14 @@
           "type": "core",
           "textEn": "4++ vs ranged attacks.",
           "textZh": "4+ 遠程離子護盾。"
+        },
+        {
+          "id": "ik-knight-defender-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -3313,6 +3377,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks; T12 W28.",
           "textZh": "T12 / 28 血重甲堡壘，5+ 遠程離子護盾。"
+        },
+        {
+          "id": "ik-knight-castellan-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -3479,6 +3551,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks; T12 W28.",
           "textZh": "T12 / 28 血近距清場堡壘。"
+        },
+        {
+          "id": "ik-knight-valiant-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -3593,6 +3673,14 @@
           "type": "core",
           "textEn": "4++ universal invulnerable save; M14\" W28.",
           "textZh": "14\" 超高速衝陣，遠近通用 4++！"
+        },
+        {
+          "id": "ik-cerastus-knight-lancer-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -3704,6 +3792,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks.",
           "textZh": "5+ 遠程離子護盾。"
+        },
+        {
+          "id": "ik-cerastus-knight-castigator-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -3833,6 +3929,14 @@
           "type": "core",
           "textEn": "5++ vs ranged attacks.",
           "textZh": "5+ 遠程離子護盾。"
+        },
+        {
+          "id": "ik-cerastus-knight-acheron-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -3998,6 +4102,14 @@
           "type": "core",
           "textEn": "Universal 5++ invulnerable save.",
           "textZh": "遠近戰皆享 5+ 無敵豁免。"
+        },
+        {
+          "id": "ik-cerastus-knight-atrapos-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -4172,6 +4284,14 @@
           "type": "core",
           "textEn": "Universal 5++.",
           "textZh": "遠近戰通用 5+ 無敵豁免。"
+        },
+        {
+          "id": "ik-questoris-knight-magaera-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -4347,6 +4467,14 @@
           "type": "core",
           "textEn": "Universal 5++.",
           "textZh": "遠近戰通用 5+ 無敵豁免。"
+        },
+        {
+          "id": "ik-questoris-knight-styrix-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -4473,6 +4601,14 @@
           "type": "datasheet",
           "textEn": "Against VEHICLE: +1S and +1D (+2S and +2D vs FORTIFICATION). Deadly Demise 2D6; Super-heavy Walker.",
           "textZh": "攻擊 [載具] 力量與傷害各 +1（打防禦工事各 +2）；T13 / 2+ 甲 / 30 血！"
+        },
+        {
+          "id": "ik-acastus-knight-asterius-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -4626,6 +4762,14 @@
           "type": "datasheet",
           "textEn": "If this model Remains Stationary, ranged weapons gain [LETHAL HITS]. Deadly Demise 2D6; Super-heavy Walker.",
           "textZh": "站定射擊全遠程武器獲得 [致命命中]！T13 / 2+ 甲 / 30 血重砲帝王。"
+        },
+        {
+          "id": "ik-acastus-knight-porphyrion-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": []
@@ -5051,8 +5195,8 @@
       "id": "imperial-knights-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "updatedAt": "2026-12-09",

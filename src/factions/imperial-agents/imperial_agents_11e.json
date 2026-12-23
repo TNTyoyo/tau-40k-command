@@ -28,8 +28,8 @@
       "id": "imperial-agents-v1-7-commanders",
       "nameEn": "Strategic Commander & Tactical Commander (v1.7)",
       "nameZh": "戰略指揮官 / 戰術指揮官（v1.7 通用新規）",
-      "textEn": "Strategic Commander: At the start of each battle round, if your WARLORD is on the battlefield or in Reserves (not destroyed), gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
-      "textZh": "【戰略指揮官】每戰輪開始時，若你的戰帥 (WARLORD) 存活（未被摧毀），額外獲得 +1 CP（戰帥陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
+      "textEn": "Strategic Commander: At the start of each battle round, if a model with this ability is your WARLORD and is not destroyed, gain 1CP. Tactical Commander: Once per battle round per army, an eligible Commander/Character can reduce the CP cost of a Core Stratagem targeting their unit by 1CP.",
+      "textZh": "【戰略指揮官】每戰輪開始時，僅當具備此能力之模型為你的戰帥 (WARLORD) 且未陣亡時，方額外獲得 +1 CP（非具此能力或已陣亡則無法領取）；【戰術指揮官】對應指揮官角色每軍每戰輪限一次，可令指定其單位的核心計謀消耗 -1 CP。"
     }
   ],
   "detachments": [
@@ -1424,6 +1424,14 @@
           "type": "datasheet",
           "textEn": "Command phase: strip Cover from 1 enemy within 18\". Unit gets 6++ (4++ vs Psychic/Daemon). Whenever opponent gains CP from an ability, 2+ gain +1 CP.",
           "textZh": "2+/4++ 強硬領袖！每回合 18\" 剝掩體，且對手用技能賺 CP 時擲 2+ 我方同步白嫖 +1 CP！"
+        },
+        {
+          "id": "ia-inquisitor-coteaz-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1535,6 +1543,14 @@
           "type": "datasheet",
           "textEn": "Unit gets +1 to Hit vs non-IMPERIUM/CHAOS. Command phase: on 2+, unit cannot be targeted by ranged attacks from >18\" away.",
           "textZh": "75 分最強射擊輔助審判官！指揮階段擲 2+ 令全隊獲 18\" 孤狼保護，且自身手握連擊 2 靈能風暴與反步兵 4+ 毀滅傷！"
+        },
+        {
+          "id": "ia-inquisitor-draxus-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1651,6 +1667,14 @@
           "type": "datasheet",
           "textEn": "While leading a unit, ranged weapons gain [ANTI-PSYKER 4+] and +1 to Hit vs Below Half-strength targets.",
           "textZh": "65 分超值反靈能領袖，賦予整隊戰鬥修女或破艦兵 [反靈能 4+] 並對殘血敵軍命中 +1。"
+        },
+        {
+          "id": "ia-inquisitor-greyfax-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1787,6 +1811,14 @@
           "type": "datasheet",
           "textEn": "After shooting, mark 1 hit enemy: AGENTS OF THE IMPERIUM & IMPERIUM INFANTRY BATTLELINE re-roll Hits against it! Each hit permanently adds +2S/+2D (max D6) to tox-cycler.",
           "textZh": "11E 帝國特勤王牌新角！射中敵軍即賦予全軍【全重擲命中】，劇毒槍越打越痛直衝 D6 傷害！"
+        },
+        {
+          "id": "ia-inquisitor-kroyle-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1876,6 +1908,14 @@
           "type": "datasheet",
           "textEn": "Feel No Pain 6+. Unit attacks have [SUSTAINED HITS 1]. First time destroyed: on 2+ stand back up with 3 wounds.",
           "textZh": "率領天鷹／死亡守望殺戮小隊全獲 [連擊 1]，首次陣亡擲 2+ 直接 3 血起立再戰！"
+        },
+        {
+          "id": "ia-watch-captain-artemis-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -1987,6 +2027,14 @@
           "type": "datasheet",
           "textEn": "May embark in Bodyguard's Transport. Whenever you target this unit with a Stratagem, on 3+ gain +1 CP!",
           "textZh": "55 分 CP 永動機！對其率領小隊施放計謀時擲 3+ 即退回 1 CP，幾乎可帶領所有帝國特勤步兵！"
+        },
+        {
+          "id": "ia-inquisitor-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -2400,6 +2448,14 @@
           "type": "datasheet",
           "textEn": "While leading a unit, eligible to shoot and charge after Advancing or Falling Back. Once per battle round: -1 CP on a Stratagem targeting this unit.",
           "textZh": "率領死亡守望／天鷹殺戮小隊突進撤退皆可打衝，每戰輪再減免 1 CP 計謀！"
+        },
+        {
+          "id": "ia-watch-master-strategic-commander",
+          "nameEn": "Strategic Commander",
+          "nameZh": "戰略指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
       "wargearOptions": [],
@@ -3646,6 +3702,24 @@
           "keywords": [
             "HEAVY",
             "MELTA 2"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "ia-w-sob-combi",
+          "nameEn": "Combi-weapon",
+          "nameZh": "複合武器（修女隊長）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
           ],
           "fixedCount": 1
         }
