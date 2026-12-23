@@ -95,7 +95,7 @@ export const ReanimationProtocolsWidget: React.FC = () => {
             </span>
           )}
           {isAwakened && (
-            <span className="px-2 py-0.5 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-bold">
+            <span className="px-2 py-0.5 rounded-lg bg-[#10B981]/15 border border-[#10B981]/40 text-[#A7F3D0] font-bold">
               ✦ 覺醒王朝：1 CP「不死軍團協議」可於敵方射擊/近戰後立刻復生！
             </span>
           )}

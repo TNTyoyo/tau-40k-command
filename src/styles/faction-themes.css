@@ -1,0 +1,724 @@
+/* ============================================================================
+ * 40K Tactical Data-Slate — 29-Faction Dynamic Theme Palette
+ * Each faction defines WCAG-checked tokens for both Obsidian Dark & Ceramic
+ * Parchment (light) modes, injected via `html[data-faction="<id>"]`.
+ * ============================================================================ */
+
+:root,
+html[data-theme="dark"] {
+  --faction-primary: #E8872A;
+  --faction-text: #F4A24E;
+  --faction-secondary: #2DD4BF;
+  --faction-glow: rgba(232, 135, 42, 0.13);
+  --faction-glow-sec: rgba(45, 212, 191, 0.07);
+  --faction-soft: rgba(232, 135, 42, 0.15);
+  --faction-border: rgba(232, 135, 42, 0.50);
+  --faction-on-primary: #0B0D11;
+}
+
+html[data-theme="parchment"] {
+  --faction-primary: #C25E0C;
+  --faction-text: #9A3412;
+  --faction-secondary: #0F766E;
+  --faction-glow: rgba(194, 94, 12, 0.08);
+  --faction-glow-sec: rgba(15, 118, 110, 0.05);
+  --faction-soft: rgba(194, 94, 12, 0.11);
+  --faction-border: rgba(194, 94, 12, 0.48);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. T'au Empire (陶土橘 + 全息青)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="tau"] {
+  --faction-primary: #E8872A;
+  --faction-text: #F4A24E;
+  --faction-secondary: #2DD4BF;
+  --faction-glow: rgba(232, 135, 42, 0.13);
+  --faction-glow-sec: rgba(45, 212, 191, 0.07);
+  --faction-soft: rgba(232, 135, 42, 0.15);
+  --faction-border: rgba(232, 135, 42, 0.50);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="tau"] {
+  --faction-primary: #C25E0C;
+  --faction-text: #9A3412;
+  --faction-secondary: #0F766E;
+  --faction-glow: rgba(194, 94, 12, 0.08);
+  --faction-glow-sec: rgba(15, 118, 110, 0.05);
+  --faction-soft: rgba(194, 94, 12, 0.11);
+  --faction-border: rgba(194, 94, 12, 0.48);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Ultramarines (帝國藍 + 榮耀金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="ultramarines"] {
+  --faction-primary: #3B82F6;
+  --faction-text: #60A5FA;
+  --faction-secondary: #F59E0B;
+  --faction-glow: rgba(59, 130, 246, 0.14);
+  --faction-glow-sec: rgba(245, 158, 11, 0.07);
+  --faction-soft: rgba(59, 130, 246, 0.16);
+  --faction-border: rgba(59, 130, 246, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="ultramarines"] {
+  --faction-primary: #1D4ED8;
+  --faction-text: #1E40AF;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(29, 78, 216, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(29, 78, 216, 0.10);
+  --faction-border: rgba(29, 78, 216, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Blood Angels (猩紅 + 金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="blood-angels"] {
+  --faction-primary: #DC2626;
+  --faction-text: #F87171;
+  --faction-secondary: #F59E0B;
+  --faction-glow: rgba(220, 38, 38, 0.14);
+  --faction-glow-sec: rgba(245, 158, 11, 0.07);
+  --faction-soft: rgba(220, 38, 38, 0.16);
+  --faction-border: rgba(220, 38, 38, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="blood-angels"] {
+  --faction-primary: #B91C1C;
+  --faction-text: #991B1B;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(185, 28, 28, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(185, 28, 28, 0.10);
+  --faction-border: rgba(185, 28, 28, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Dark Angels (卡利班深綠 + 骨白)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="dark-angels"] {
+  --faction-primary: #16A34A;
+  --faction-text: #4ADE80;
+  --faction-secondary: #E7DFC8;
+  --faction-glow: rgba(21, 128, 61, 0.16);
+  --faction-glow-sec: rgba(231, 223, 200, 0.06);
+  --faction-soft: rgba(22, 163, 74, 0.16);
+  --faction-border: rgba(34, 197, 94, 0.48);
+  --faction-on-primary: #052E16;
+}
+html[data-theme="parchment"][data-faction="dark-angels"] {
+  --faction-primary: #15803D;
+  --faction-text: #166534;
+  --faction-secondary: #78716C;
+  --faction-glow: rgba(21, 128, 61, 0.08);
+  --faction-glow-sec: rgba(120, 113, 108, 0.05);
+  --faction-soft: rgba(21, 128, 61, 0.10);
+  --faction-border: rgba(21, 128, 61, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Orks (廢鐵綠 + 血紅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="orks"] {
+  --faction-primary: #84CC16;
+  --faction-text: #A3E635;
+  --faction-secondary: #DC2626;
+  --faction-glow: rgba(101, 163, 13, 0.15);
+  --faction-glow-sec: rgba(220, 38, 38, 0.07);
+  --faction-soft: rgba(132, 204, 22, 0.15);
+  --faction-border: rgba(132, 204, 22, 0.50);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="orks"] {
+  --faction-primary: #4D7C0F;
+  --faction-text: #3F6212;
+  --faction-secondary: #B91C1C;
+  --faction-glow: rgba(77, 124, 15, 0.08);
+  --faction-glow-sec: rgba(185, 28, 28, 0.05);
+  --faction-soft: rgba(77, 124, 15, 0.11);
+  --faction-border: rgba(77, 124, 15, 0.46);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. Necrons (高斯螢光綠)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="necrons"] {
+  --faction-primary: #10B981;
+  --faction-text: #34D399;
+  --faction-secondary: #6EE7B7;
+  --faction-glow: rgba(16, 185, 129, 0.14);
+  --faction-glow-sec: rgba(110, 231, 183, 0.07);
+  --faction-soft: rgba(16, 185, 129, 0.15);
+  --faction-border: rgba(16, 185, 129, 0.52);
+  --faction-on-primary: #052E16;
+}
+html[data-theme="parchment"][data-faction="necrons"] {
+  --faction-primary: #047857;
+  --faction-text: #065F46;
+  --faction-secondary: #0D9488;
+  --faction-glow: rgba(4, 120, 87, 0.08);
+  --faction-glow-sec: rgba(13, 148, 136, 0.05);
+  --faction-soft: rgba(4, 120, 87, 0.10);
+  --faction-border: rgba(4, 120, 87, 0.46);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 7. Emperor's Children (霓虹紫粉 + 璀璨金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="emperors-children"] {
+  --faction-primary: #D946EF;
+  --faction-text: #E879F9;
+  --faction-secondary: #F59E0B;
+  --faction-glow: rgba(217, 70, 239, 0.13);
+  --faction-glow-sec: rgba(245, 158, 11, 0.07);
+  --faction-soft: rgba(217, 70, 239, 0.15);
+  --faction-border: rgba(217, 70, 239, 0.52);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="emperors-children"] {
+  --faction-primary: #A21CAF;
+  --faction-text: #86198F;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(162, 28, 175, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(162, 28, 175, 0.10);
+  --faction-border: rgba(162, 28, 175, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 8. Adeptus Custodes (奧拉姆金 + 深紅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="adeptus-custodes"] {
+  --faction-primary: #F59E0B;
+  --faction-text: #FBBF24;
+  --faction-secondary: #DC2626;
+  --faction-glow: rgba(245, 158, 11, 0.13);
+  --faction-glow-sec: rgba(220, 38, 38, 0.07);
+  --faction-soft: rgba(245, 158, 11, 0.15);
+  --faction-border: rgba(245, 158, 11, 0.52);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="adeptus-custodes"] {
+  --faction-primary: #B45309;
+  --faction-text: #92400E;
+  --faction-secondary: #991B1B;
+  --faction-glow: rgba(180, 83, 9, 0.08);
+  --faction-glow-sec: rgba(153, 27, 27, 0.05);
+  --faction-soft: rgba(180, 83, 9, 0.10);
+  --faction-border: rgba(180, 83, 9, 0.46);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 9. Grey Knights (銀藍靈能 + 紫)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="grey-knights"] {
+  --faction-primary: #38BDF8;
+  --faction-text: #7DD3FC;
+  --faction-secondary: #A855F7;
+  --faction-glow: rgba(56, 189, 248, 0.13);
+  --faction-glow-sec: rgba(168, 85, 247, 0.07);
+  --faction-soft: rgba(56, 189, 248, 0.15);
+  --faction-border: rgba(56, 189, 248, 0.50);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="grey-knights"] {
+  --faction-primary: #0369A1;
+  --faction-text: #075985;
+  --faction-secondary: #7E22CE;
+  --faction-glow: rgba(3, 105, 161, 0.08);
+  --faction-glow-sec: rgba(126, 34, 206, 0.05);
+  --faction-soft: rgba(3, 105, 161, 0.10);
+  --faction-border: rgba(3, 105, 161, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 10. Adepta Sororitas (聖堂緋紅 + 金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="adepta-sororitas"] {
+  --faction-primary: #E11D48;
+  --faction-text: #FB7185;
+  --faction-secondary: #F59E0B;
+  --faction-glow: rgba(225, 29, 72, 0.14);
+  --faction-glow-sec: rgba(245, 158, 11, 0.07);
+  --faction-soft: rgba(225, 29, 72, 0.16);
+  --faction-border: rgba(225, 29, 72, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="adepta-sororitas"] {
+  --faction-primary: #BE123C;
+  --faction-text: #9F1239;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(190, 18, 60, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(190, 18, 60, 0.10);
+  --faction-border: rgba(190, 18, 60, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 11. Astra Militarum (卡迪安軍綠 + 沙黃)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="astra-militarum"] {
+  --faction-primary: #84CC16;
+  --faction-text: #A3E635;
+  --faction-secondary: #D97706;
+  --faction-glow: rgba(132, 204, 22, 0.12);
+  --faction-glow-sec: rgba(217, 119, 6, 0.07);
+  --faction-soft: rgba(132, 204, 22, 0.14);
+  --faction-border: rgba(132, 204, 22, 0.48);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="astra-militarum"] {
+  --faction-primary: #4D7C0F;
+  --faction-text: #3F6212;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(77, 124, 15, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(77, 124, 15, 0.10);
+  --faction-border: rgba(77, 124, 15, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 12. Imperial Knights (聖潔皇家藍 + 白金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="imperial-knights"] {
+  --faction-primary: #2563EB;
+  --faction-text: #60A5FA;
+  --faction-secondary: #EAB308;
+  --faction-glow: rgba(37, 99, 235, 0.14);
+  --faction-glow-sec: rgba(234, 179, 8, 0.07);
+  --faction-soft: rgba(37, 99, 235, 0.16);
+  --faction-border: rgba(59, 130, 246, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="imperial-knights"] {
+  --faction-primary: #1D4ED8;
+  --faction-text: #1E40AF;
+  --faction-secondary: #A16207;
+  --faction-glow: rgba(29, 78, 216, 0.08);
+  --faction-glow-sec: rgba(161, 98, 7, 0.05);
+  --faction-soft: rgba(29, 78, 216, 0.10);
+  --faction-border: rgba(29, 78, 216, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 13. Adeptus Mechanicus (火星緋紅 + 齒輪銅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="adeptus-mechanicus"] {
+  --faction-primary: #DC2626;
+  --faction-text: #F87171;
+  --faction-secondary: #D97706;
+  --faction-glow: rgba(220, 38, 38, 0.14);
+  --faction-glow-sec: rgba(217, 119, 6, 0.07);
+  --faction-soft: rgba(220, 38, 38, 0.16);
+  --faction-border: rgba(220, 38, 38, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="adeptus-mechanicus"] {
+  --faction-primary: #B91C1C;
+  --faction-text: #991B1B;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(185, 28, 28, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(185, 28, 28, 0.10);
+  --faction-border: rgba(185, 28, 28, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 14. Imperial Agents (審判庭赤紅 + 暗金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="imperial-agents"] {
+  --faction-primary: #DC2626;
+  --faction-text: #F87171;
+  --faction-secondary: #EAB308;
+  --faction-glow: rgba(185, 28, 28, 0.15);
+  --faction-glow-sec: rgba(234, 179, 8, 0.07);
+  --faction-soft: rgba(220, 38, 38, 0.15);
+  --faction-border: rgba(220, 38, 38, 0.50);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="imperial-agents"] {
+  --faction-primary: #991B1B;
+  --faction-text: #7F1D1D;
+  --faction-secondary: #A16207;
+  --faction-glow: rgba(153, 27, 27, 0.08);
+  --faction-glow-sec: rgba(161, 98, 7, 0.05);
+  --faction-soft: rgba(153, 27, 27, 0.10);
+  --faction-border: rgba(153, 27, 27, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 15. Space Wolves (芬里斯冰藍 + 琥珀金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="space-wolves"] {
+  --faction-primary: #38BDF8;
+  --faction-text: #7DD3FC;
+  --faction-secondary: #F59E0B;
+  --faction-glow: rgba(56, 189, 248, 0.13);
+  --faction-glow-sec: rgba(245, 158, 11, 0.07);
+  --faction-soft: rgba(56, 189, 248, 0.15);
+  --faction-border: rgba(56, 189, 248, 0.50);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="space-wolves"] {
+  --faction-primary: #0284C7;
+  --faction-text: #0369A1;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(2, 132, 199, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(2, 132, 199, 0.10);
+  --faction-border: rgba(2, 132, 199, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 16. Black Templars (十字軍銀白 + 聖殿紅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="black-templars"] {
+  --faction-primary: #CBD5E1;
+  --faction-text: #F1F5F9;
+  --faction-secondary: #EF4444;
+  --faction-glow: rgba(203, 213, 225, 0.11);
+  --faction-glow-sec: rgba(239, 68, 68, 0.07);
+  --faction-soft: rgba(203, 213, 225, 0.14);
+  --faction-border: rgba(203, 213, 225, 0.48);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="black-templars"] {
+  --faction-primary: #334155;
+  --faction-text: #1E293B;
+  --faction-secondary: #B91C1C;
+  --faction-glow: rgba(51, 65, 85, 0.07);
+  --faction-glow-sec: rgba(185, 28, 28, 0.05);
+  --faction-soft: rgba(51, 65, 85, 0.10);
+  --faction-border: rgba(51, 65, 85, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 17. Deathwatch (審判銀鋼 + 警紅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="deathwatch"] {
+  --faction-primary: #CBD5E1;
+  --faction-text: #E2E8F0;
+  --faction-secondary: #DC2626;
+  --faction-glow: rgba(148, 163, 184, 0.12);
+  --faction-glow-sec: rgba(220, 38, 38, 0.07);
+  --faction-soft: rgba(203, 213, 225, 0.14);
+  --faction-border: rgba(148, 163, 184, 0.50);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="deathwatch"] {
+  --faction-primary: #334155;
+  --faction-text: #1E293B;
+  --faction-secondary: #991B1B;
+  --faction-glow: rgba(51, 65, 85, 0.07);
+  --faction-glow-sec: rgba(153, 27, 27, 0.05);
+  --faction-soft: rgba(51, 65, 85, 0.10);
+  --faction-border: rgba(51, 65, 85, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 18. Space Marines (阿斯塔特藍 + 精鋼銀)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="space-marines"] {
+  --faction-primary: #3B82F6;
+  --faction-text: #60A5FA;
+  --faction-secondary: #94A3B8;
+  --faction-glow: rgba(59, 130, 246, 0.14);
+  --faction-glow-sec: rgba(148, 163, 184, 0.06);
+  --faction-soft: rgba(59, 130, 246, 0.16);
+  --faction-border: rgba(59, 130, 246, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="space-marines"] {
+  --faction-primary: #1D4ED8;
+  --faction-text: #1E40AF;
+  --faction-secondary: #475569;
+  --faction-glow: rgba(29, 78, 216, 0.08);
+  --faction-glow-sec: rgba(71, 85, 105, 0.04);
+  --faction-soft: rgba(29, 78, 216, 0.10);
+  --faction-border: rgba(29, 78, 216, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 19. Chaos Space Marines (黑金深紅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="chaos-space-marines"] {
+  --faction-primary: #DC2626;
+  --faction-text: #F87171;
+  --faction-secondary: #EAB308;
+  --faction-glow: rgba(220, 38, 38, 0.14);
+  --faction-glow-sec: rgba(234, 179, 8, 0.07);
+  --faction-soft: rgba(220, 38, 38, 0.16);
+  --faction-border: rgba(220, 38, 38, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="chaos-space-marines"] {
+  --faction-primary: #B91C1C;
+  --faction-text: #991B1B;
+  --faction-secondary: #A16207;
+  --faction-glow: rgba(185, 28, 28, 0.08);
+  --faction-glow-sec: rgba(161, 98, 7, 0.05);
+  --faction-soft: rgba(185, 28, 28, 0.10);
+  --faction-border: rgba(185, 28, 28, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 20. Death Guard (瘟疫墨綠 + 銅金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="death-guard"] {
+  --faction-primary: #84CC16;
+  --faction-text: #A3E635;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(132, 204, 22, 0.13);
+  --faction-glow-sec: rgba(180, 83, 9, 0.08);
+  --faction-soft: rgba(132, 204, 22, 0.15);
+  --faction-border: rgba(132, 204, 22, 0.48);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="death-guard"] {
+  --faction-primary: #4D7C0F;
+  --faction-text: #3F6212;
+  --faction-secondary: #92400E;
+  --faction-glow: rgba(77, 124, 15, 0.08);
+  --faction-glow-sec: rgba(146, 64, 14, 0.05);
+  --faction-soft: rgba(77, 124, 15, 0.10);
+  --faction-border: rgba(77, 124, 15, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 21. Thousand Sons (奸奇寶藍 + 璀璨金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="thousand-sons"] {
+  --faction-primary: #3B82F6;
+  --faction-text: #60A5FA;
+  --faction-secondary: #F59E0B;
+  --faction-glow: rgba(59, 130, 246, 0.14);
+  --faction-glow-sec: rgba(245, 158, 11, 0.08);
+  --faction-soft: rgba(59, 130, 246, 0.16);
+  --faction-border: rgba(59, 130, 246, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="thousand-sons"] {
+  --faction-primary: #1D4ED8;
+  --faction-text: #1E40AF;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(29, 78, 216, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(29, 78, 216, 0.10);
+  --faction-border: rgba(29, 78, 216, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 22. World Eaters (恐虐血紅 + 黃銅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="world-eaters"] {
+  --faction-primary: #DC2626;
+  --faction-text: #F87171;
+  --faction-secondary: #D97706;
+  --faction-glow: rgba(220, 38, 38, 0.14);
+  --faction-glow-sec: rgba(217, 119, 6, 0.07);
+  --faction-soft: rgba(220, 38, 38, 0.16);
+  --faction-border: rgba(220, 38, 38, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="world-eaters"] {
+  --faction-primary: #B91C1C;
+  --faction-text: #991B1B;
+  --faction-secondary: #B45309;
+  --faction-glow: rgba(185, 28, 28, 0.08);
+  --faction-glow-sec: rgba(180, 83, 9, 0.05);
+  --faction-soft: rgba(185, 28, 28, 0.10);
+  --faction-border: rgba(185, 28, 28, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 23. Chaos Daemons (亞空間裂隙紫 + 魅紅)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="chaos-daemons"] {
+  --faction-primary: #8B5CF6;
+  --faction-text: #A78BFA;
+  --faction-secondary: #EC4899;
+  --faction-glow: rgba(139, 92, 246, 0.14);
+  --faction-glow-sec: rgba(236, 72, 153, 0.07);
+  --faction-soft: rgba(139, 92, 246, 0.16);
+  --faction-border: rgba(139, 92, 246, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="chaos-daemons"] {
+  --faction-primary: #6D28D9;
+  --faction-text: #5B21B6;
+  --faction-secondary: #BE185D;
+  --faction-glow: rgba(109, 40, 217, 0.08);
+  --faction-glow-sec: rgba(190, 24, 93, 0.05);
+  --faction-soft: rgba(109, 40, 217, 0.10);
+  --faction-border: rgba(109, 40, 217, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 24. Chaos Knights (恐懼暗紅 + 黑紫)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="chaos-knights"] {
+  --faction-primary: #DC2626;
+  --faction-text: #F87171;
+  --faction-secondary: #7C3AED;
+  --faction-glow: rgba(220, 38, 38, 0.13);
+  --faction-glow-sec: rgba(124, 58, 237, 0.08);
+  --faction-soft: rgba(220, 38, 38, 0.15);
+  --faction-border: rgba(220, 38, 38, 0.50);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="chaos-knights"] {
+  --faction-primary: #991B1B;
+  --faction-text: #7F1D1D;
+  --faction-secondary: #6D28D9;
+  --faction-glow: rgba(153, 27, 27, 0.08);
+  --faction-glow-sec: rgba(109, 40, 217, 0.05);
+  --faction-soft: rgba(153, 27, 27, 0.10);
+  --faction-border: rgba(153, 27, 27, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 25. Aeldari (方舟靈藍 + 靈骨金)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="aeldari"] {
+  --faction-primary: #0EA5E9;
+  --faction-text: #38BDF8;
+  --faction-secondary: #EAB308;
+  --faction-glow: rgba(14, 165, 233, 0.14);
+  --faction-glow-sec: rgba(234, 179, 8, 0.07);
+  --faction-soft: rgba(14, 165, 233, 0.15);
+  --faction-border: rgba(14, 165, 233, 0.52);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="aeldari"] {
+  --faction-primary: #0369A1;
+  --faction-text: #075985;
+  --faction-secondary: #A16207;
+  --faction-glow: rgba(3, 105, 161, 0.08);
+  --faction-glow-sec: rgba(161, 98, 7, 0.05);
+  --faction-soft: rgba(3, 105, 161, 0.10);
+  --faction-border: rgba(3, 105, 161, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 26. Drukhari (科摩羅暗紫 + 毒綠)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="drukhari"] {
+  --faction-primary: #A855F7;
+  --faction-text: #C084FC;
+  --faction-secondary: #10B981;
+  --faction-glow: rgba(168, 85, 247, 0.14);
+  --faction-glow-sec: rgba(16, 185, 129, 0.07);
+  --faction-soft: rgba(168, 85, 247, 0.16);
+  --faction-border: rgba(168, 85, 247, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="drukhari"] {
+  --faction-primary: #7E22CE;
+  --faction-text: #6B21A8;
+  --faction-secondary: #047857;
+  --faction-glow: rgba(126, 34, 206, 0.08);
+  --faction-glow-sec: rgba(4, 120, 87, 0.05);
+  --faction-soft: rgba(126, 34, 206, 0.10);
+  --faction-border: rgba(126, 34, 206, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 27. Tyranids (蟲巢紫甲 + 骨白)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="tyranids"] {
+  --faction-primary: #C026D3;
+  --faction-text: #E879F9;
+  --faction-secondary: #E7DFC8;
+  --faction-glow: rgba(192, 38, 211, 0.14);
+  --faction-glow-sec: rgba(231, 223, 200, 0.06);
+  --faction-soft: rgba(192, 38, 211, 0.16);
+  --faction-border: rgba(192, 38, 211, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="tyranids"] {
+  --faction-primary: #A21CAF;
+  --faction-text: #86198F;
+  --faction-secondary: #78716C;
+  --faction-glow: rgba(162, 28, 175, 0.08);
+  --faction-glow-sec: rgba(120, 113, 108, 0.05);
+  --faction-soft: rgba(162, 28, 175, 0.10);
+  --faction-border: rgba(162, 28, 175, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 28. Genestealer Cults (礦工橘 + 蟲族紫)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="genestealer-cults"] {
+  --faction-primary: #EA580C;
+  --faction-text: #FB923C;
+  --faction-secondary: #A855F7;
+  --faction-glow: rgba(234, 88, 12, 0.14);
+  --faction-glow-sec: rgba(168, 85, 247, 0.07);
+  --faction-soft: rgba(234, 88, 12, 0.16);
+  --faction-border: rgba(234, 88, 12, 0.52);
+  --faction-on-primary: #FFFFFF;
+}
+html[data-theme="parchment"][data-faction="genestealer-cults"] {
+  --faction-primary: #C2410C;
+  --faction-text: #9A3412;
+  --faction-secondary: #7E22CE;
+  --faction-glow: rgba(194, 65, 12, 0.08);
+  --faction-glow-sec: rgba(126, 34, 206, 0.05);
+  --faction-soft: rgba(194, 65, 12, 0.10);
+  --faction-border: rgba(194, 65, 12, 0.45);
+  --faction-on-primary: #FFFFFF;
+}
+
+/* ----------------------------------------------------------------------------
+ * 29. Leagues of Votann (星際礦業青銅橘 + 科技藍)
+ * ---------------------------------------------------------------------------- */
+html[data-theme="dark"][data-faction="leagues-of-votann"] {
+  --faction-primary: #F59E0B;
+  --faction-text: #FBBF24;
+  --faction-secondary: #0EA5E9;
+  --faction-glow: rgba(245, 158, 11, 0.13);
+  --faction-glow-sec: rgba(14, 165, 233, 0.07);
+  --faction-soft: rgba(245, 158, 11, 0.15);
+  --faction-border: rgba(245, 158, 11, 0.52);
+  --faction-on-primary: #0B0D11;
+}
+html[data-theme="parchment"][data-faction="leagues-of-votann"] {
+  --faction-primary: #B45309;
+  --faction-text: #92400E;
+  --faction-secondary: #0369A1;
+  --faction-glow: rgba(180, 83, 9, 0.08);
+  --faction-glow-sec: rgba(3, 105, 161, 0.05);
+  --faction-soft: rgba(180, 83, 9, 0.10);
+  --faction-border: rgba(180, 83, 9, 0.46);
+  --faction-on-primary: #FFFFFF;
+}

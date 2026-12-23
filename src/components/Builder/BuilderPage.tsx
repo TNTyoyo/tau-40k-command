@@ -229,7 +229,7 @@ export const BuilderPage: React.FC = () => {
       )}
 
       {/* Sticky Top Roster Status Bar */}
-      <section className="lg:sticky lg:top-14 z-30 tac-card tac-card-accent p-3.5 space-y-3 bg-[var(--bg-surface)]">
+      <section className="lg:sticky lg:top-14 z-30 tac-card tac-card-accent dataslate-stripe dataslate-brackets p-3.5 space-y-3 bg-[var(--bg-surface)]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
           <input
             type="text"
@@ -277,8 +277,8 @@ export const BuilderPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-hud">
             <div className="flex flex-wrap items-center gap-2.5">
               <span
-                className={`text-base font-black ${
-                  isOverPoints ? 'text-red-500' : 'text-[var(--accent-emerald)]'
+                className={`font-display text-lg font-bold tracking-wide ${
+                  isOverPoints ? 'text-red-500' : 'text-[var(--faction-text)]'
                 }`}
               >
                 {summary.totalPoints} / {summary.sizeRules.pointsLimit} pts
@@ -342,14 +342,17 @@ export const BuilderPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="h-2 w-full rounded-full bg-[var(--bg-inset)] overflow-hidden">
+          <div className="h-2.5 w-full rounded-full bg-[var(--bg-inset)] border border-[var(--border-main)] overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all ${
-                isOverPoints
-                  ? 'bg-red-500'
-                  : 'bg-gradient-to-r from-[var(--accent-gold)] to-[var(--accent-cyan)]'
+              className={`h-full rounded-full transition-all duration-300 ${
+                isOverPoints ? 'bg-red-500' : ''
               }`}
-              style={{ width: `${ptsPercent}%` }}
+              style={{
+                width: `${ptsPercent}%`,
+                backgroundImage: isOverPoints
+                  ? undefined
+                  : 'linear-gradient(90deg, var(--faction-primary), var(--faction-secondary))',
+              }}
             />
           </div>
         </div>
@@ -612,7 +615,7 @@ export const BuilderPage: React.FC = () => {
 
       {/* Collapsible 7 T'au Detachments Multi-DP Picker */}
       {detOpen && (
-        <section className="tac-card p-4 space-y-3">
+        <section className="tac-card dataslate-stripe p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="text-xs font-bold text-[var(--accent-gold)]">
               選擇分遣隊（{summary.dpUsed} / {summary.dpLimit} DP · 同標籤互斥）
@@ -892,9 +895,9 @@ export const BuilderPage: React.FC = () => {
 
         {/* Right Column: Unit Catalog */}
         <div className={`lg:col-span-5 space-y-3 ${mobilePane === 'roster' ? 'hidden lg:block' : ''}`}>
-          <div className="tac-card p-3 space-y-2.5">
+          <div className="tac-card dataslate-stripe p-3 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-cyan)]">
+              <div className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--faction-text)]">
                 {factionConfig.nameZh}單位庫 ({filteredCatalog.length} / {effectiveShowLegends ? standardUnitCount + legendsUnitCount : standardUnitCount})
               </div>
               {!noviceMode && legendsUnitCount > 0 && (

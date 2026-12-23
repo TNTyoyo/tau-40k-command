@@ -481,10 +481,10 @@ export const SetupWizardPage: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Header + 5-Step Progress Stepper */}
-      <section className="tac-card tac-card-accent p-4 space-y-3">
+      <section className="tac-card tac-card-accent dataslate-stripe dataslate-brackets p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div className="text-[11px] font-mono-hud font-bold text-[var(--accent-cyan)]">
+            <div className="text-[11px] font-display font-bold uppercase tracking-wider text-[var(--faction-text)]">
               CHAPTER APPROVED 2026-27 · 11E 官方開戰流程
             </div>
             <h1 className="text-base sm:text-lg font-black text-[var(--text-main)]">
@@ -513,18 +513,24 @@ export const SetupWizardPage: React.FC = () => {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setStep(s.num)}
-                className={`min-h-[42px] px-1.5 py-1.5 rounded-xl border text-center transition cursor-pointer ${
+                className={`min-h-[44px] px-1.5 py-1.5 rounded-xl border text-center transition cursor-pointer relative overflow-hidden ${
                   isActive
-                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-black'
+                    ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] font-black shadow-[0_0_12px_var(--faction-glow)]'
                     : isDone
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 font-bold'
-                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] font-semibold'
+                      ? 'border-emerald-500/45 bg-emerald-500/10 text-emerald-300 font-bold'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] font-semibold hover:border-[var(--border-strong)]'
                 }`}
               >
-                <div className="text-[10px] font-mono-hud leading-none">
-                  {isDone ? '✓' : `STEP ${s.num}`}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--faction-primary)]"
+                  />
+                )}
+                <div className="text-[10px] font-display font-bold tracking-wider leading-none">
+                  {isDone ? '✓ DONE' : `0${s.num}`}
                 </div>
-                <div className="text-[11px] truncate mt-0.5">{s.short}</div>
+                <div className="text-[11px] truncate mt-1">{s.short}</div>
               </button>
             );
           })}

@@ -107,21 +107,21 @@ const CommandEmblem: React.FC = () => (
       width="30"
       height="30"
       rx="9"
-      fill="var(--accent-gold-bg)"
-      stroke="var(--accent-gold)"
-      strokeWidth="1.25"
-      strokeOpacity="0.65"
+      fill="var(--faction-soft)"
+      stroke="var(--faction-primary)"
+      strokeWidth="1.35"
+      strokeOpacity="0.72"
     />
     <path
       d="M16 5.5L24.5 9.2V16.5C24.5 21.3 20.9 25 16 26.8C11.1 25 7.5 21.3 7.5 16.5V9.2L16 5.5Z"
-      stroke="var(--accent-gold)"
+      stroke="var(--faction-primary)"
       strokeWidth="2"
       strokeLinejoin="round"
     />
-    <circle cx="16" cy="15.5" r="3" fill="var(--accent-cyan)" />
+    <circle cx="16" cy="15.5" r="3" fill="var(--faction-secondary)" />
     <path
       d="M16 9.5V11.5M16 19.5V21.5M10 15.5H12M20 15.5H22"
-      stroke="var(--accent-gold)"
+      stroke="var(--faction-primary)"
       strokeWidth="1.8"
       strokeLinecap="round"
     />
@@ -139,6 +139,7 @@ export function App() {
     activeTab,
     setActiveTab,
     activeFactionId,
+    battle,
     matchHistory,
     showToast,
   } = useAppStore();
@@ -175,6 +176,17 @@ export function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-font-size', fontSize);
   }, [fontSize]);
+
+  const visualFactionId =
+    activeTab === 'battle' &&
+    battle &&
+    (battle.hostFactionId ?? battle.factionId) === activeFactionId
+      ? battle.factionId
+      : activeFactionId;
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-faction', visualFactionId);
+  }, [visualFactionId]);
 
   // Redirect persisted legacy 'tutorial' -> 'builder' and merged 'score' -> 'battle'
   useEffect(() => {
@@ -311,21 +323,30 @@ export function App() {
             aria-label="主導覽列"
             className="hidden lg:flex items-center gap-1 bg-[var(--bg-surface)] p-1 rounded-xl border border-[var(--border-main)]"
           >
-            {PRIMARY_NAV.map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActiveTab(id)}
-                className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
-                  currentTab === id
-                    ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-2)]/60'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                {label}
-              </button>
-            ))}
+            {PRIMARY_NAV.map(({ id, label, icon: Icon }) => {
+              const active = currentTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setActiveTab(id)}
+                  className={`relative min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap overflow-hidden ${
+                    active
+                      ? 'bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-2)]/60'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[var(--faction-primary)]"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </nav>
 
           {/* Right Controls: More Tools Dropdown + Global Novice/Advanced Toggle + Font Size + Theme */}
@@ -607,12 +628,18 @@ export function App() {
                   key={id}
                   type="button"
                   onClick={() => setActiveTab(id)}
-                  className={`min-h-[48px] rounded-xl flex flex-col items-center justify-center py-1.5 text-[11px] font-bold transition cursor-pointer ${
+                  className={`relative min-h-[48px] rounded-xl flex flex-col items-center justify-center py-1.5 text-[11px] font-bold transition cursor-pointer overflow-hidden ${
                     active
-                      ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
+                      ? 'bg-[var(--faction-soft)] text-[var(--faction-text)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                   }`}
                 >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3 top-0 h-[2px] rounded-full bg-[var(--faction-primary)]"
+                    />
+                  )}
                   <Icon className={`w-4 h-4 mb-0.5 ${active ? 'scale-105' : ''}`} />
                   <span>{mobileLabel}</span>
                 </button>

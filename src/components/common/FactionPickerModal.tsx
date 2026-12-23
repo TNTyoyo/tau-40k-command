@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Sparkles, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
 import {
   FACTION_CATALOG,
   FACTION_GROUPS,
@@ -93,7 +93,7 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
       onClick={onClick}
       aria-label="開啟陣營選擇面板"
       aria-haspopup="dialog"
-      className="min-h-[36px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-gold)] transition inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0 max-w-[155px] sm:max-w-[200px]"
+      className="min-h-[36px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] transition inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0 max-w-[155px] sm:max-w-[200px]"
       title="切換操作陣營（全 29 陣營 11 版完整總覽）"
     >
       <span
@@ -174,12 +174,12 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
               <h2 className="text-base sm:text-lg font-black tracking-tight text-[var(--text-main)]">
                 選擇操作陣營
               </h2>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-mono-hud font-bold bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] border border-[var(--accent-gold)]/35">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-mono-hud font-bold bg-[var(--faction-soft)] text-[var(--faction-text)] border border-[var(--faction-border)]">
                 已上線 {readyEntries.length} / {FACTION_CATALOG.length}
               </span>
             </div>
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5">
-              優先顯示目前已開放完整 11 版資料的陣營，點擊立即切換並自動隔離軍表與實戰進度。
+              優先顯示目前已開放完整 11 版資料的陣營，點擊卡片即可切換並自動隔離軍表與實戰進度。
             </p>
           </div>
           <button
@@ -194,11 +194,11 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
 
         {/* Scrollable Content: Ready Factions Hero Cards + Collapsible Coming Soon */}
         <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
-          {/* 1. Ready Factions — Large Hero Cards */}
+          {/* 1. Ready Factions — Clean Clickable Cards with 4px Faction Stripe */}
           <section aria-label="已上線可用陣營" className="space-y-2.5">
             <div className="flex items-center gap-2.5">
               <div className="flex items-baseline gap-1.5 shrink-0">
-                <h3 className="text-xs sm:text-sm font-black tracking-wide text-[var(--accent-gold)]">
+                <h3 className="text-xs sm:text-sm font-black tracking-wide text-[var(--faction-text)]">
                   已上線完整陣營 ({readyEntries.length})
                 </h3>
                 <span className="text-[10px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
@@ -212,8 +212,27 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
               {readyEntries.map((entry) => {
                 const isSelected = activeFactionId === entry.id;
                 const cfg = getFactionConfig(entry.id);
-                const chipBg = `color-mix(in srgb, ${entry.accentColor} 16%, transparent)`;
-                const chipBorder = `color-mix(in srgb, ${entry.accentColor} 48%, transparent)`;
+                const isVeryLightAccent =
+                  entry.accentColor.toUpperCase() === '#E2E8F0' ||
+                  entry.accentColor.toUpperCase() === '#CBD5E1';
+                const cardAccent =
+                  theme === 'parchment' && isVeryLightAccent ? '#334155' : entry.accentColor;
+                const isLightFill =
+                  entry.accentColor.toUpperCase() === '#E5A93C' ||
+                  entry.accentColor.toUpperCase() === '#E2E8F0' ||
+                  entry.accentColor.toUpperCase() === '#CBD5E1' ||
+                  entry.accentColor.toUpperCase() === '#84CC16' ||
+                  entry.accentColor.toUpperCase() === '#38BDF8' ||
+                  entry.accentColor.toUpperCase() === '#D4AF37' ||
+                  entry.accentColor.toUpperCase() === '#22C55E';
+                const activeOnColor =
+                  theme === 'parchment' && isVeryLightAccent
+                    ? '#FFFFFF'
+                    : isLightFill
+                      ? '#0B0D11'
+                      : '#FFFFFF';
+                const chipBg = `color-mix(in srgb, ${cardAccent} 15%, transparent)`;
+                const chipBorder = `color-mix(in srgb, ${cardAccent} 48%, transparent)`;
                 const standardUnits = cfg.units.filter((u) => !u.isLegends).length;
 
                 return (
@@ -222,38 +241,63 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
                     type="button"
                     onClick={() => handleCardClick(entry)}
                     aria-pressed={isSelected}
-                    className={`group relative rounded-2xl border p-3.5 text-left flex flex-col gap-2.5 transition cursor-pointer ${
+                    style={
+                      {
+                        '--card-accent': cardAccent,
+                        borderLeftColor: cardAccent,
+                        ...(isSelected
+                          ? {
+                              borderColor: cardAccent,
+                              backgroundColor: `color-mix(in srgb, ${cardAccent} ${
+                                theme === 'parchment' ? '10%' : '14%'
+                              }, var(--bg-surface))`,
+                              boxShadow: `0 0 0 1px ${cardAccent}, 0 10px 24px -10px color-mix(in srgb, ${cardAccent} 45%, transparent)`,
+                            }
+                          : {}),
+                      } as React.CSSProperties
+                    }
+                    className={`faction-picker-card group relative rounded-2xl border p-3.5 text-left flex flex-col gap-2.5 cursor-pointer hover:-translate-y-0.5 ${
                       isSelected
-                        ? 'bg-[var(--accent-gold-bg)] border-[var(--accent-gold)] ring-2 ring-[var(--accent-gold)]/40 shadow-sm'
-                        : 'bg-[var(--bg-surface)] border-[var(--border-strong)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-surface-2)]/70'
+                        ? ''
+                        : 'bg-[var(--bg-surface)] border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)]/70'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+                        className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
                         style={{
                           backgroundColor: chipBg,
                           borderColor: chipBorder,
                         }}
                       >
-                        <FactionEmblem entry={entry} size={24} />
+                        <FactionEmblem entry={entry} size={22} />
                       </span>
-                      {isSelected ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-gold)] text-black text-[11px] font-black shrink-0">
+                      {isSelected && (
+                        <span
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-black shrink-0"
+                          style={{
+                            backgroundColor: cardAccent,
+                            color: activeOnColor,
+                          }}
+                        >
                           <Check className="w-3 h-3" /> 使用中
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-[11px] font-bold shrink-0">
-                          <Sparkles className="w-3 h-3" /> 立即切換
                         </span>
                       )}
                     </div>
 
                     <div className="space-y-0.5">
                       <div
-                        className={`text-base font-black leading-tight ${
-                          isSelected ? 'text-[var(--accent-gold)]' : 'text-[var(--text-main)]'
-                        }`}
+                        className="text-base font-black leading-tight text-[var(--text-main)]"
+                        style={
+                          isSelected
+                            ? {
+                                color:
+                                  theme === 'parchment'
+                                    ? `color-mix(in srgb, ${cardAccent} 82%, #000000)`
+                                    : `color-mix(in srgb, ${cardAccent} 82%, #FFFFFF)`,
+                              }
+                            : undefined
+                        }
                       >
                         {entry.nameZh}
                       </div>
@@ -262,8 +306,8 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-main)] font-mono-hud">
-                      {standardUnits} 現行單位 · {cfg.detachments.length} 分遣隊 · 含 1,000/2,000 分範本
+                    <div className="text-[11px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-main)] font-mono-hud">
+                      {standardUnits} 現行單位 · {cfg.detachments.length} 分遣隊 · 1k/2k 範本
                     </div>
                   </button>
                 );

@@ -1,16 +1,17 @@
 @import "tailwindcss";
+@import "./styles/faction-themes.css";
 
-/* Theme 1: T'au Vior'la Obsidian & Ochre (Default Dark — Tactile Ceramic Slate) */
+/* Theme 1: Tactical Data-Slate Obsidian (Default Dark) */
 :root,
 html[data-theme="dark"] {
   --bg-page: #0B0D11;
   --bg-surface: #131720;
   --bg-surface-2: #1A202C;
   --bg-inset: #0E1118;
-  --border-main: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-main: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
   --text-main: #F3F4F6;
-  --text-muted: #94A0B4;
+  --text-muted: #98A4B8;
   --accent-gold: #E5A93C;
   --accent-gold-bg: rgba(229, 169, 60, 0.14);
   --accent-cyan: #2DD4BF;
@@ -26,37 +27,47 @@ html[data-theme="dark"] {
   --status-ok-text: #6EE7B7;
   --status-ok-bg: rgba(16, 185, 129, 0.12);
   --status-ok-border: rgba(52, 211, 153, 0.45);
-  --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --shadow-dock: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --stat-hdr-bg: rgba(255, 255, 255, 0.055);
+  --stat-def-bg: rgba(56, 189, 248, 0.14);
+  --stat-def-text: #7DD3FC;
+  --stat-w-bg: rgba(245, 158, 11, 0.14);
+  --stat-w-text: #FCD34D;
+  --shadow-card: 0 12px 28px -8px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Theme 2: Vior'la Ceramic Ivory (High-Contrast Daylight Tabletop Mode) */
+/* Theme 2: Ceramic Ivory Parchment (High-Contrast Daylight Tabletop Mode) */
 html[data-theme="parchment"] {
   --bg-page: #F4F3EE;
   --bg-surface: #FFFFFF;
   --bg-surface-2: #EFECE5;
   --bg-inset: #F7F5F0;
-  --border-main: rgba(20, 24, 30, 0.09);
-  --border-strong: rgba(20, 24, 30, 0.18);
+  --border-main: rgba(20, 24, 30, 0.10);
+  --border-strong: rgba(20, 24, 30, 0.20);
   --text-main: #16191F;
-  --text-muted: #5C6574;
-  --accent-gold: #B67610;
-  --accent-gold-bg: rgba(182, 118, 16, 0.11);
-  --accent-cyan: #0D8578;
-  --accent-cyan-bg: rgba(13, 133, 120, 0.10);
-  --accent-emerald: #059669;
-  --accent-danger: #DC2626;
+  --text-muted: #515B69;
+  --accent-gold: #A16207;
+  --accent-gold-bg: rgba(161, 98, 7, 0.10);
+  --accent-cyan: #0F766E;
+  --accent-cyan-bg: rgba(15, 118, 110, 0.10);
+  --accent-emerald: #047857;
+  --accent-danger: #B91C1C;
   --status-warn-text: #92400E;
-  --status-warn-bg: rgba(217, 119, 6, 0.11);
-  --status-warn-border: rgba(180, 83, 9, 0.38);
+  --status-warn-bg: rgba(217, 119, 6, 0.12);
+  --status-warn-border: rgba(180, 83, 9, 0.42);
   --status-info-text: #0F5E59;
-  --status-info-bg: rgba(13, 133, 120, 0.10);
-  --status-info-border: rgba(15, 118, 110, 0.36);
+  --status-info-bg: rgba(13, 133, 120, 0.11);
+  --status-info-border: rgba(15, 118, 110, 0.40);
   --status-ok-text: #065F46;
-  --status-ok-bg: rgba(5, 150, 105, 0.10);
-  --status-ok-border: rgba(4, 120, 87, 0.36);
-  --shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-dock: 0 10px 28px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --status-ok-bg: rgba(5, 150, 105, 0.11);
+  --status-ok-border: rgba(4, 120, 87, 0.40);
+  --stat-hdr-bg: rgba(15, 23, 42, 0.06);
+  --stat-def-bg: rgba(3, 105, 161, 0.12);
+  --stat-def-text: #075985;
+  --stat-w-bg: rgba(180, 83, 9, 0.12);
+  --stat-w-text: #92400E;
+  --shadow-card: 0 8px 22px -6px rgba(15, 23, 42, 0.10), 0 2px 5px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-dock: 0 12px 30px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 html[data-font-size="normal"] { font-size: 15px; }
@@ -69,56 +80,135 @@ body {
   color: var(--text-main);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 220ms ease, color 180ms ease;
 }
 
+/* Dark theme: dynamic faction ambient glow (11-14%) + subtle 24px micro tactical grid (<= 4%) */
 html[data-theme="dark"] body {
   background-image:
-    radial-gradient(ellipse 70% 35% at 15% -5%, rgba(229, 169, 60, 0.07), transparent 65%),
-    radial-gradient(ellipse 60% 30% at 85% 0%, rgba(45, 212, 191, 0.05), transparent 60%);
+    radial-gradient(ellipse 72% 38% at 14% -6%, var(--faction-glow), transparent 65%),
+    radial-gradient(ellipse 56% 30% at 88% -2%, var(--faction-glow-sec), transparent 62%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+  background-attachment: fixed;
 }
 
+/* Parchment theme: clean daylight surface with subtle faction ambient tint only */
 html[data-theme="parchment"] body {
   background-image:
-    radial-gradient(ellipse 70% 35% at 15% -5%, rgba(182, 118, 16, 0.06), transparent 65%);
+    radial-gradient(ellipse 72% 36% at 14% -6%, var(--faction-glow), transparent 65%),
+    radial-gradient(ellipse 52% 28% at 88% -2%, var(--faction-glow-sec), transparent 60%);
+}
+
+/* Display numerals & tactical headings (Chakra Petch + CJK crisp fallback) */
+.font-display {
+  font-family: "Chakra Petch", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .font-hud {
-  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-family: "Chakra Petch", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   letter-spacing: 0.015em;
 }
 
 .font-mono-hud {
-  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: "Chakra Petch", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
+/* Keep data tables, rule prose, and 100-pt matrix clean & high-contrast */
+table,
+.rule-prose {
+  background-image: none;
+}
+
 @layer components {
-  /* Elevated tactile ceramic card */
+  /* Elevated tactical data-slate card */
   .tac-card {
     position: relative;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-main);
     box-shadow: var(--shadow-card);
     border-radius: 1rem;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 
-  /* Subtle top ochre highlight line for featured section cards (replaces boxy corner ticks) */
+  /* Dynamic faction top sheen */
   .tac-card-accent {
     background-image: linear-gradient(
       to bottom,
-      rgba(229, 169, 60, 0.04),
-      transparent 72px
+      color-mix(in srgb, var(--faction-primary) 7%, transparent),
+      transparent 78px
     );
   }
 
   html[data-theme="parchment"] .tac-card-accent {
     background-image: linear-gradient(
       to bottom,
-      rgba(182, 118, 16, 0.04),
-      transparent 64px
+      color-mix(in srgb, var(--faction-primary) 5.5%, transparent),
+      transparent 68px
     );
+  }
+
+  /* 3px military identification stripe on left edge of primary cards */
+  .dataslate-stripe {
+    border-left: 3px solid var(--faction-primary);
+  }
+
+  /* 45-degree chamfered corner cut (for contained badges/readouts without popovers) */
+  .dataslate-chamfer {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 9px) 0,
+      100% 9px,
+      100% 100%,
+      9px 100%,
+      0 calc(100% - 9px)
+    );
+  }
+
+  /* Subtle HUD corner positioning brackets (popover-safe, pointer-events none) */
+  .dataslate-brackets {
+    position: relative;
+  }
+
+  .dataslate-brackets::before,
+  .dataslate-brackets::after {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    z-index: 2;
+    border-color: color-mix(in srgb, var(--faction-primary) 62%, transparent);
+    border-style: solid;
+  }
+
+  .dataslate-brackets::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: 0.35rem;
+  }
+
+  .dataslate-brackets::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+    border-bottom-right-radius: 0.35rem;
+  }
+
+  /* Dynamic faction frame applied to all 29 Battle HUD exclusive army rule widgets */
+  .dataslate-army-widget-shell > .tac-card,
+  .dataslate-army-widget-shell > section {
+    border-color: var(--faction-border);
+    border-left: 3px solid var(--faction-primary);
+    box-shadow:
+      var(--shadow-card),
+      0 0 0 1px color-mix(in srgb, var(--faction-primary) 12%, transparent),
+      0 10px 28px -12px var(--faction-glow);
   }
 
   .tac-inset {
@@ -137,8 +227,8 @@ html[data-theme="parchment"] body {
 
   .tac-input:focus {
     outline: none;
-    border-color: var(--accent-gold);
-    box-shadow: 0 0 0 3px var(--accent-gold-bg);
+    border-color: var(--faction-primary);
+    box-shadow: 0 0 0 3px var(--faction-soft);
   }
 
   .touch-btn {
@@ -153,15 +243,277 @@ html[data-theme="parchment"] body {
   }
 
   .floating-dock {
-    background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+    background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-dock);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
+
+  /* Theme-aware Force Disposition Pills (WCAG contrast in both dark & parchment) */
+  .disp-pill-take-and-hold {
+    border-color: rgba(52, 211, 153, 0.50);
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #6EE7B7;
+  }
+  .disp-pill-take-and-hold.is-active {
+    border-color: #34D399;
+    background-color: rgba(16, 185, 129, 0.24);
+    color: #A7F3D0;
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.48);
+  }
+
+  .disp-pill-purge-the-foe {
+    border-color: rgba(251, 113, 133, 0.50);
+    background-color: rgba(244, 63, 94, 0.14);
+    color: #FDA4AF;
+  }
+  .disp-pill-purge-the-foe.is-active {
+    border-color: #FB7185;
+    background-color: rgba(244, 63, 94, 0.24);
+    color: #FECDD3;
+    box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.48);
+  }
+
+  .disp-pill-disruption {
+    border-color: rgba(192, 132, 252, 0.50);
+    background-color: rgba(168, 85, 247, 0.14);
+    color: #D8B4FE;
+  }
+  .disp-pill-disruption.is-active {
+    border-color: #C084FC;
+    background-color: rgba(168, 85, 247, 0.24);
+    color: #E9D5FF;
+    box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.48);
+  }
+
+  .disp-pill-reconnaissance {
+    border-color: rgba(34, 211, 238, 0.50);
+    background-color: rgba(6, 182, 212, 0.14);
+    color: #67E8F9;
+  }
+  .disp-pill-reconnaissance.is-active {
+    border-color: #22D3EE;
+    background-color: rgba(6, 182, 212, 0.24);
+    color: #A5F3FC;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.48);
+  }
+
+  .disp-pill-priority-assets {
+    border-color: rgba(251, 191, 36, 0.50);
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #FCD34D;
+  }
+  .disp-pill-priority-assets.is-active {
+    border-color: #FBBF24;
+    background-color: rgba(245, 158, 11, 0.24);
+    color: #FDE68A;
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.48);
+  }
+
+  /* Parchment daylight-safe Force Disposition pill overrides */
+  html[data-theme="parchment"] .disp-pill-take-and-hold {
+    border-color: #059669;
+    background-color: rgba(5, 150, 105, 0.12);
+    color: #065F46;
+  }
+  html[data-theme="parchment"] .disp-pill-take-and-hold.is-active {
+    border-color: #047857;
+    background-color: rgba(5, 150, 105, 0.20);
+    color: #064E3B;
+    box-shadow: 0 0 0 1px rgba(4, 120, 87, 0.45);
+  }
+
+  html[data-theme="parchment"] .disp-pill-purge-the-foe {
+    border-color: #E11D48;
+    background-color: rgba(225, 29, 72, 0.10);
+    color: #9F1239;
+  }
+  html[data-theme="parchment"] .disp-pill-purge-the-foe.is-active {
+    border-color: #BE123C;
+    background-color: rgba(225, 29, 72, 0.18);
+    color: #881337;
+    box-shadow: 0 0 0 1px rgba(190, 18, 60, 0.42);
+  }
+
+  html[data-theme="parchment"] .disp-pill-disruption {
+    border-color: #9333EA;
+    background-color: rgba(147, 51, 234, 0.10);
+    color: #6B21A8;
+  }
+  html[data-theme="parchment"] .disp-pill-disruption.is-active {
+    border-color: #7E22CE;
+    background-color: rgba(147, 51, 234, 0.18);
+    color: #581C87;
+    box-shadow: 0 0 0 1px rgba(126, 34, 206, 0.42);
+  }
+
+  html[data-theme="parchment"] .disp-pill-reconnaissance {
+    border-color: #0891B2;
+    background-color: rgba(8, 145, 178, 0.12);
+    color: #0E7490;
+  }
+  html[data-theme="parchment"] .disp-pill-reconnaissance.is-active {
+    border-color: #0E7490;
+    background-color: rgba(8, 145, 178, 0.20);
+    color: #155E75;
+    box-shadow: 0 0 0 1px rgba(14, 116, 144, 0.45);
+  }
+
+  html[data-theme="parchment"] .disp-pill-priority-assets {
+    border-color: #D97706;
+    background-color: rgba(217, 119, 6, 0.12);
+    color: #92400E;
+  }
+  html[data-theme="parchment"] .disp-pill-priority-assets.is-active {
+    border-color: #B45309;
+    background-color: rgba(217, 119, 6, 0.20);
+    color: #78350F;
+    box-shadow: 0 0 0 1px rgba(180, 83, 9, 0.45);
+  }
+
+  /* Faction Picker card hover tint without inline event handlers */
+  .faction-picker-card {
+    border-left-width: 4px;
+    border-left-color: var(--card-accent, var(--border-strong));
+    transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+  .faction-picker-card:hover {
+    border-color: color-mix(in srgb, var(--card-accent, var(--faction-primary)) 65%, transparent);
+    border-left-color: var(--card-accent, var(--faction-primary));
+    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--card-accent, var(--faction-primary)) 32%, transparent);
+  }
+}
+
+/* Defensive parchment-mode contrast darkening for bright dark-mode Tailwind utility classes */
+html[data-theme="parchment"] .text-cyan-200,
+html[data-theme="parchment"] .text-cyan-300,
+html[data-theme="parchment"] .text-cyan-400 {
+  color: #0E7490;
+}
+html[data-theme="parchment"] .text-sky-200,
+html[data-theme="parchment"] .text-sky-300,
+html[data-theme="parchment"] .text-sky-400 {
+  color: #0369A1;
+}
+html[data-theme="parchment"] .text-emerald-200,
+html[data-theme="parchment"] .text-emerald-300,
+html[data-theme="parchment"] .text-emerald-400 {
+  color: #047857;
+}
+html[data-theme="parchment"] .text-amber-200,
+html[data-theme="parchment"] .text-amber-300,
+html[data-theme="parchment"] .text-amber-400 {
+  color: #92400E;
+}
+html[data-theme="parchment"] .text-red-300,
+html[data-theme="parchment"] .text-red-400,
+html[data-theme="parchment"] .text-rose-300,
+html[data-theme="parchment"] .text-rose-400 {
+  color: #B91C1C;
+}
+html[data-theme="parchment"] .text-purple-200,
+html[data-theme="parchment"] .text-purple-300,
+html[data-theme="parchment"] .text-purple-400 {
+  color: #6D28D9;
+}
+html[data-theme="parchment"] .text-orange-300,
+html[data-theme="parchment"] .text-orange-400 {
+  color: #C2410C;
+}
+html[data-theme="parchment"] .text-\[\#6EE7B7\] {
+  color: #047857;
+}
+
+/* Parchment daylight-safe contrast for hard-coded pastel hex text inside faction army-rule widgets */
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#ECFDF5]"],
+  [class~="text-[#A7F3D0]"],
+  [class~="text-[#86EFAC]"],
+  [class~="text-[#6EE7B7]"],
+  [class~="text-[#34D399]"],
+  [class~="text-[#10B981]"],
+  [class~="text-[#22C55E]"],
+  [class~="text-[#16A34A]"]
+) {
+  color: #065F46;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#ECFCCB]"],
+  [class~="text-[#D9F99D]"],
+  [class~="text-[#BEF264]"],
+  [class~="text-[#A3E635]"]
+) {
+  color: #3F6212;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#99F6E4]"],
+  [class~="text-[#5EEAD4]"]
+) {
+  color: #0F766E;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#E0F2FE]"],
+  [class~="text-[#BAE6FD]"],
+  [class~="text-[#7DD3FC]"],
+  [class~="text-[#38BDF8]"]
+) {
+  color: #0369A1;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#DBEAFE]"],
+  [class~="text-[#BFDBFE]"],
+  [class~="text-[#93C5FD]"],
+  [class~="text-[#60A5FA]"]
+) {
+  color: #1E40AF;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#FEF3C7]"],
+  [class~="text-[#FEF08A]"],
+  [class~="text-[#FDE68A]"],
+  [class~="text-[#FCD34D]"],
+  [class~="text-[#D6C08A]"],
+  [class~="text-[#D4AF37]"],
+  [class~="text-[#F59E0B]"],
+  [class~="text-[#D97706]"]
+):not([class~="bg-[#1D4ED8]"]) {
+  color: #92400E;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#FFEDD5]"],
+  [class~="text-[#FED7AA]"],
+  [class~="text-[#FDBA74]"]
+) {
+  color: #9A3412;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#FFE4E6]"],
+  [class~="text-[#FEE2E2]"],
+  [class~="text-[#FECACA]"],
+  [class~="text-[#FDA4AF]"],
+  [class~="text-[#FCA5A5]"],
+  [class~="text-[#F87171]"]
+) {
+  color: #991B1B;
+}
+html[data-theme="parchment"] .dataslate-army-widget-shell :is(
+  [class~="text-[#FAE8FF]"],
+  [class~="text-[#F3E8FF]"],
+  [class~="text-[#EDE9FE]"],
+  [class~="text-[#E9D5FF]"],
+  [class~="text-[#F5D0FE]"],
+  [class~="text-[#DDD6FE]"],
+  [class~="text-[#D8B4FE]"],
+  [class~="text-[#F0ABFC]"],
+  [class~="text-[#C4B5FD]"],
+  [class~="text-[#E879F9]"],
+  [class~="text-[#C084FC]"]
+) {
+  color: #6B21A8;
 }
 
 @media print {
   .no-print { display: none !important; }
-  body { background: #fff !important; color: #000 !important; }
+  body { background: #fff !important; color: #000 !important; background-image: none !important; }
 }

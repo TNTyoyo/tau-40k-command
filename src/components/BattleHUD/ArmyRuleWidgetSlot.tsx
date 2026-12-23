@@ -11,7 +11,7 @@ interface ArmyRuleWidgetSlotProps {
 /**
  * Pluggable slot for faction-specific Army Rule Widgets (e.g. T'au FTGG in Shooting,
  * Space Marines Combat Doctrines in Command, Orks Waaagh! in Command).
- * Adding a new faction's army rule panel requires zero changes to BattleHudPage.
+ * Wraps each widget in a Data-Slate frame tinted by the active faction theme tokens.
  */
 export const ArmyRuleWidgetSlot: React.FC<ArmyRuleWidgetSlotProps> = ({
   factionId,
@@ -25,7 +25,11 @@ export const ArmyRuleWidgetSlot: React.FC<ArmyRuleWidgetSlotProps> = ({
     <>
       {registrations.map((reg) => {
         const Widget = reg.component;
-        return <Widget key={reg.id} />;
+        return (
+          <div key={reg.id} className="dataslate-army-widget-shell dataslate-brackets rounded-2xl">
+            <Widget />
+          </div>
+        );
       })}
     </>
   );

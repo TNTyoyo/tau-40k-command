@@ -29,6 +29,7 @@ import type {
   WeaponProfile,
 } from '../../types/schema.ts';
 import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
+import { UnitStatNameplate } from '../common/UnitStatNameplate.tsx';
 
 interface UnitConfigCardProps {
   factionId?: string;
@@ -180,12 +181,12 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
 
   return (
     <div
-      className={`tac-card p-4 space-y-3 transition-colors ${
+      className={`tac-card dataslate-stripe p-4 space-y-3 transition-colors ${
         loadout.issues.length > 0 ? 'border-red-500/80 ring-1 ring-red-500/40' : ''
       }`}
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex items-start justify-between gap-2 border-b border-[var(--border-main)]/75 pb-2.5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/25 text-[var(--accent-cyan)]">
@@ -241,7 +242,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="font-mono-hud font-bold text-sm px-2.5 py-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--accent-gold)]">
+          <span className="font-display font-bold text-sm px-2.5 py-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-strong)] text-[var(--faction-text)]">
             {pricing.totalPoints}
             <span className="text-[10px] font-normal text-[var(--text-muted)] ml-0.5">pts</span>
           </span>
@@ -274,34 +275,20 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
         </div>
       </div>
 
-      {/* 7-Stat Strip with Dynamic Wargear & Drone Synthesis */}
-      <div className="grid grid-cols-7 divide-x divide-[var(--border-main)] text-center tac-inset py-2 px-1 font-mono-hud">
-        {[
-          { k: 'M', v: loadout.effectiveMove, hl: loadout.effectiveMove !== datasheet.stats.m },
-          { k: 'T', v: String(datasheet.stats.t), hl: false },
-          { k: 'Sv', v: datasheet.stats.sv, hl: false },
-          {
-            k: 'InSv',
-            v: loadout.effectiveInvuln ?? '—',
-            hl: Boolean(loadout.effectiveInvuln && loadout.effectiveInvuln !== datasheet.stats.invuln),
-          },
-          { k: 'W', v: String(loadout.effectiveWounds), hl: loadout.woundsBonus > 0 },
-          { k: 'Ld', v: datasheet.stats.ld, hl: false },
-          { k: 'OC', v: String(datasheet.stats.oc), hl: false },
-        ].map((st) => (
-          <div key={st.k} className="px-0.5">
-            <div className="text-[10px] text-[var(--text-muted)] font-medium">{st.k}</div>
-            <div
-              className={`text-xs font-bold mt-0.5 ${
-                st.hl ? 'text-[var(--accent-gold)]' : 'text-[var(--text-main)]'
-              }`}
-              title={st.k === 'W' ? loadout.woundsSourceNote : undefined}
-            >
-              {st.v}
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* Official 40K App-Style 7-Stat Nameplate */}
+      <UnitStatNameplate
+        m={loadout.effectiveMove}
+        t={datasheet.stats.t}
+        sv={datasheet.stats.sv}
+        invuln={loadout.effectiveInvuln}
+        w={loadout.effectiveWounds}
+        ld={datasheet.stats.ld}
+        oc={datasheet.stats.oc}
+        moveBuffed={loadout.effectiveMove !== datasheet.stats.m}
+        invulnBuffed={Boolean(loadout.effectiveInvuln && loadout.effectiveInvuln !== datasheet.stats.invuln)}
+        woundsBuffed={loadout.woundsBonus > 0}
+        woundsTitle={loadout.woundsSourceNote}
+      />
 
       {/* Equipment Synthesis Notes */}
       {(loadout.woundsSourceNote || loadout.extraNotes.length > 0) && (
