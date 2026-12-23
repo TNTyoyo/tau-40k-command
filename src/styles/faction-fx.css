@@ -1,0 +1,580 @@
+/* ============================================================================
+ * 40K Faction Ritual FX — Pure CSS Keyframe Primitives & Ambient Edges
+ * Strictly GPU-composited (transform / opacity), pointer-events: none,
+ * auto-dismissed in 0.7s–1.4s, and silenced under data-fx="off" or
+ * prefers-reduced-motion: reduce.
+ * ============================================================================ */
+
+/* --- 0. Ritual Callout Banner (compact, non-blocking, high contrast) --- */
+@keyframes fx-banner-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(0) scale(1.03);
+  }
+  26% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+
+.fx-banner {
+  background: color-mix(in srgb, #0B0D11 86%, var(--fx-primary, #E8872A) 14%);
+  border: 1.5px solid var(--fx-primary, #E8872A);
+  box-shadow:
+    0 12px 36px -8px color-mix(in srgb, var(--fx-primary, #E8872A) 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--fx-secondary, #2DD4BF) 30%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  animation: fx-banner-pop var(--fx-duration, 1000ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --- 1. impact-shake (Orks WAAAGH! / World Eaters Blessings) --- */
+@keyframes fx-screen-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  14% { transform: translate3d(-4px, 2px, 0); }
+  28% { transform: translate3d(4px, -2px, 0); }
+  42% { transform: translate3d(-3px, -2px, 0); }
+  58% { transform: translate3d(3px, 2px, 0); }
+  74% { transform: translate3d(-2px, 1px, 0); }
+  88% { transform: translate3d(1px, -1px, 0); }
+}
+
+.fx-screen-shake {
+  animation: fx-screen-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes fx-impact-wave {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.22);
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+.fx-impact-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.22);
+  border-radius: 9999px;
+  border: 3px solid var(--fx-primary);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--fx-primary) 65%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--fx-secondary) 35%, transparent);
+  animation: fx-impact-wave var(--fx-duration, 1000ms) ease-out both;
+}
+
+.fx-impact-ring-sec {
+  animation-delay: 110ms;
+  border-color: var(--fx-secondary);
+}
+
+/* --- 2. warp-ripple (Tyranids Shadow in the Warp) --- */
+@keyframes fx-warp-dim {
+  0% { opacity: 0; }
+  20% { opacity: 0.62; }
+  65% { opacity: 0.42; }
+  100% { opacity: 0; }
+}
+
+@keyframes fx-warp-ring {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.45);
+  }
+}
+
+.fx-warp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    color-mix(in srgb, var(--fx-primary) 28%, transparent) 0%,
+    rgba(9, 4, 18, 0.72) 72%
+  );
+  animation: fx-warp-dim var(--fx-duration, 1150ms) ease-out both;
+}
+
+.fx-warp-ring {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.15);
+  border-radius: 9999px;
+  border: 2.5px solid var(--fx-primary);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--fx-secondary) 60%, transparent);
+  animation: fx-warp-ring var(--fx-duration, 1150ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fx-warp-ring-2 {
+  animation-delay: 150ms;
+  border-color: var(--fx-secondary);
+}
+
+.fx-warp-ring-3 {
+  animation-delay: 300ms;
+  border-width: 1.5px;
+}
+
+/* --- 3. target-lock (T'au FTGG / GSC / Imperial Agents) --- */
+@keyframes fx-target-reticle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65) rotate(24deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.95) rotate(-4deg);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  80% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.86) rotate(0deg);
+  }
+}
+
+@keyframes fx-target-scanline {
+  0% {
+    opacity: 0;
+    transform: translateY(-48vh);
+  }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.7; }
+  100% {
+    opacity: 0;
+    transform: translateY(48vh);
+  }
+}
+
+.fx-target-reticle {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 210px;
+  height: 210px;
+  animation: fx-target-reticle var(--fx-duration, 950ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.fx-target-scanline {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--fx-primary) 20%,
+    var(--fx-secondary) 50%,
+    var(--fx-primary) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px var(--fx-primary);
+  animation: fx-target-scanline var(--fx-duration, 950ms) ease-in-out forwards;
+}
+
+@keyframes fx-bs-shimmer {
+  0%, 100% { box-shadow: 0 0 0 rgba(45, 212, 191, 0); }
+  50% { box-shadow: 0 0 14px rgba(45, 212, 191, 0.75); }
+}
+
+.fx-bs-shimmer {
+  animation: fx-bs-shimmer 0.85s ease-in-out;
+}
+
+/* --- 4. gauss-scan (Necrons Reanimation Protocols) --- */
+@keyframes fx-gauss-sweep-overlay {
+  0% {
+    opacity: 0;
+    transform: translateY(55vh);
+  }
+  18% { opacity: 0.9; }
+  82% { opacity: 0.8; }
+  100% {
+    opacity: 0;
+    transform: translateY(-55vh);
+  }
+}
+
+.fx-gauss-overlay-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 110px;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    color-mix(in srgb, var(--fx-primary) 22%, transparent) 42%,
+    color-mix(in srgb, var(--fx-secondary) 78%, transparent) 50%,
+    color-mix(in srgb, var(--fx-primary) 16%, transparent) 60%,
+    transparent 100%
+  );
+  animation: fx-gauss-sweep-overlay var(--fx-duration, 1050ms) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes fx-unit-gauss-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  18% { opacity: 0.95; }
+  85% { opacity: 0.88; }
+  100% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+
+.fx-unit-gauss-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-unit-gauss-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(16, 185, 129, 0.16) 44%,
+    rgba(110, 231, 183, 0.72) 50%,
+    rgba(16, 185, 129, 0.12) 58%,
+    transparent 100%
+  );
+  animation: fx-unit-gauss-scan 0.95s ease-out forwards;
+}
+
+/* --- 5. tactical-sweep (SM & 6 Chapters / Aeldari / Astra / AdMech / Votann) --- */
+@keyframes fx-tactical-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-115%) skewX(-18deg);
+  }
+  16% { opacity: 0.92; }
+  84% { opacity: 0.85; }
+  100% {
+    opacity: 0;
+    transform: translateX(135%) skewX(-18deg);
+  }
+}
+
+.fx-tactical-band {
+  position: absolute;
+  inset: -10% 0;
+  width: 55vw;
+  min-width: 240px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--fx-primary) 12%, transparent) 22%,
+    color-mix(in srgb, var(--fx-primary) 34%, transparent) 47%,
+    color-mix(in srgb, var(--fx-secondary) 55%, white 18%) 50%,
+    color-mix(in srgb, var(--fx-primary) 26%, transparent) 54%,
+    transparent 100%
+  );
+  animation: fx-tactical-sweep var(--fx-duration, 920ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --- 6. gold-flare (Custodes / Imperial Knights / Sororitas / Black Templars) --- */
+@keyframes fx-gold-flare {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  65% {
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.38);
+  }
+}
+
+@keyframes fx-gold-cross {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(0.15) scaleY(0.4);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scaleX(1) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(1.3) scaleY(0.8);
+  }
+}
+
+.fx-gold-halo {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--fx-primary) 34%, white 18%) 0%,
+    color-mix(in srgb, var(--fx-primary) 16%, transparent) 42%,
+    transparent 70%
+  );
+  border: 2px solid color-mix(in srgb, var(--fx-primary) 75%, white 15%);
+  animation: fx-gold-flare var(--fx-duration, 1100ms) ease-out forwards;
+}
+
+.fx-gold-beam-h,
+.fx-gold-beam-v {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--fx-primary) 85%, white 20%),
+    transparent
+  );
+  animation: fx-gold-cross var(--fx-duration, 1100ms) ease-out forwards;
+}
+
+.fx-gold-beam-h {
+  width: 90vw;
+  max-width: 760px;
+  height: 3px;
+}
+
+.fx-gold-beam-v {
+  width: 3px;
+  height: 62vh;
+  max-height: 460px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--fx-primary) 85%, white 20%),
+    transparent
+  );
+}
+
+/* --- 7. plague-aura (Death Guard / Chaos Knights) --- */
+@keyframes fx-plague-wave {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  10% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.3);
+  }
+}
+
+.fx-plague-ring {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    transparent 35%,
+    color-mix(in srgb, var(--fx-primary) 26%, transparent) 62%,
+    color-mix(in srgb, var(--fx-secondary) 16%, transparent) 78%,
+    transparent 100%
+  );
+  border: 2px dashed color-mix(in srgb, var(--fx-primary) 75%, transparent);
+  animation: fx-plague-wave var(--fx-duration, 1120ms) ease-out both;
+}
+
+.fx-plague-ring-2 {
+  animation-delay: 200ms;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--fx-secondary) 65%, transparent);
+}
+
+/* --- 8. electric-surge (Thousand Sons / Daemons / GK / CSM / Drukhari / EC) --- */
+@keyframes fx-electric-flash {
+  0% { opacity: 0; }
+  12% { opacity: 0.42; }
+  22% { opacity: 0.08; }
+  36% { opacity: 0.36; }
+  56% { opacity: 0.10; }
+  100% { opacity: 0; }
+}
+
+@keyframes fx-electric-arc {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75) rotate(-14deg);
+  }
+  18% { opacity: 1; }
+  38% { opacity: 0.35; }
+  52% { opacity: 0.95; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.22) rotate(-10deg);
+  }
+}
+
+.fx-electric-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 44%,
+    color-mix(in srgb, var(--fx-primary) 30%, transparent) 0%,
+    color-mix(in srgb, var(--fx-secondary) 16%, transparent) 46%,
+    transparent 76%
+  );
+  box-shadow: inset 0 0 64px color-mix(in srgb, var(--fx-primary) 42%, transparent);
+  animation: fx-electric-flash var(--fx-duration, 980ms) ease-out forwards;
+}
+
+.fx-variant-backlash .fx-electric-wash {
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(220, 38, 38, 0.42) 0%,
+    rgba(168, 85, 247, 0.28) 48%,
+    transparent 80%
+  );
+  box-shadow: inset 0 0 90px rgba(220, 38, 38, 0.55);
+}
+
+.fx-electric-svg {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(86vw, 480px);
+  height: 180px;
+  animation: fx-electric-arc var(--fx-duration, 980ms) ease-out forwards;
+}
+
+/* --- Restrained Persistent Ambient Strips (when mechanisms stay active) --- */
+@keyframes fx-ambient-pulse {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.fx-ambient-waaagh {
+  box-shadow:
+    inset 0 3px 0 #F97316,
+    0 0 20px -6px rgba(249, 115, 22, 0.45);
+}
+.fx-ambient-waaagh::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 1rem 1rem 0 0;
+  background: linear-gradient(90deg, #F97316, #22C55E, #F97316);
+  pointer-events: none;
+  animation: fx-ambient-pulse 2.2s ease-in-out infinite;
+}
+
+.fx-ambient-doctrine {
+  box-shadow:
+    inset 0 2px 0 var(--faction-primary),
+    0 0 18px -6px var(--faction-glow);
+}
+
+.fx-ambient-honoured {
+  box-shadow:
+    inset 0 3px 0 #F59E0B,
+    0 0 22px -6px rgba(245, 158, 11, 0.45);
+}
+
+.fx-ambient-shadow {
+  box-shadow:
+    inset 0 2px 0 #A855F7,
+    0 0 20px -6px rgba(139, 92, 246, 0.4);
+}
+
+/* --- Accessibility & User Toggle Guards --- */
+html[data-fx="off"] .fx-screen-shake,
+html[data-fx="off"] .fx-bs-shimmer,
+html[data-fx="off"] .fx-unit-gauss-scan::after,
+html[data-fx="off"] .fx-ambient-waaagh::before {
+  animation: none !important;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-screen-shake,
+  .fx-banner,
+  .fx-impact-ring,
+  .fx-warp-backdrop,
+  .fx-warp-ring,
+  .fx-target-reticle,
+  .fx-target-scanline,
+  .fx-bs-shimmer,
+  .fx-gauss-overlay-beam,
+  .fx-unit-gauss-scan::after,
+  .fx-tactical-band,
+  .fx-gold-halo,
+  .fx-gold-beam-h,
+  .fx-gold-beam-v,
+  .fx-plague-ring,
+  .fx-electric-wash,
+  .fx-electric-svg,
+  .fx-ambient-waaagh::before {
+    animation: none !important;
+  }
+}

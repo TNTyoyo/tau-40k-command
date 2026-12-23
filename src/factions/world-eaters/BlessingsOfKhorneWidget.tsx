@@ -25,7 +25,7 @@ import {
  *   on the next Battle Round while preserving newly earned Bloodshed points.
  */
 export const BlessingsOfKhorneWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [manualTabletopMode, setManualTabletopMode] = useState(false);
 
   if (!battle || battle.factionId !== 'world-eaters') return null;
@@ -60,6 +60,13 @@ export const BlessingsOfKhorneWidget: React.FC = () => {
       return res.nextBattle;
     });
     setManualTabletopMode(false);
+    triggerFactionFx({
+      primitive: 'impact-shake',
+      primary: '#DC2626',
+      secondary: '#F59E0B',
+      titleZh: '恐虐賜福擲骰',
+      subtitleEn: 'BLESSINGS OF KHORNE',
+    });
     showToast(summary || '🎲 已擲出本戰輪恐虐賜福！', 'success');
   };
 
@@ -78,6 +85,13 @@ export const BlessingsOfKhorneWidget: React.FC = () => {
       showToast(errMsg, 'error');
     } else {
       const def = KHORNE_BLESSING_MAP[blessingId];
+      triggerFactionFx({
+        primitive: 'impact-shake',
+        primary: '#DC2626',
+        secondary: '#F59E0B',
+        titleZh: `恐虐賜福：${def.nameZh}`,
+        subtitleEn: 'BLESSINGS OF KHORNE',
+      });
       showToast(`🔥 已啟動恐虐賜福：【${def.nameZh}】！`, 'success');
     }
   };
@@ -96,6 +110,13 @@ export const BlessingsOfKhorneWidget: React.FC = () => {
     if (errMsg) {
       showToast(errMsg, 'error');
     } else {
+      triggerFactionFx({
+        primitive: 'impact-shake',
+        primary: '#DC2626',
+        secondary: '#F59E0B',
+        titleZh: '安格朗・血中重生',
+        subtitleEn: 'REBORN IN BLOOD',
+      });
       showToast('🩸 血中重生發動！安格朗以 8W 返回深打預備！', 'success');
     }
   };

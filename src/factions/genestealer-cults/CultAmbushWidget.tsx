@@ -17,7 +17,7 @@ import {
  * - Active 32mm Cult Ambush Marker counter (>9" placement, enemy >8" guard, 11E Round 1 ingress allowed!).
  */
 export const CultAmbushWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'genestealer-cults') return null;
 
@@ -36,6 +36,13 @@ export const CultAmbushWidget: React.FC = () => {
     if (errMsg) {
       showToast(errMsg, 'error');
     } else {
+      triggerFactionFx({
+        primitive: 'target-lock',
+        primary: '#EA580C',
+        secondary: '#A855F7',
+        titleZh: `伏擊標記部署：${labelZh}`,
+        subtitleEn: 'CULT AMBUSH',
+      });
       showToast(`🧬 消耗 ${cost} 點復甦【${labelZh}】並放置 1 枚伏擊標記！`, 'success');
     }
   };
@@ -53,6 +60,13 @@ export const CultAmbushWidget: React.FC = () => {
     if (errMsg) {
       showToast(errMsg, 'error');
     } else {
+      triggerFactionFx({
+        primitive: 'target-lock',
+        primary: '#EA580C',
+        secondary: '#A855F7',
+        titleZh: '教派伏擊降落！',
+        subtitleEn: 'CULT AMBUSH · DEPLOY',
+      });
       showToast(`⚡ 已自伏擊標記 3" 內部署 1 隊（11 版第 1 戰輪即可降落！）`, 'success');
     }
   };

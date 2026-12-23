@@ -17,7 +17,7 @@ import {
  * - Quick buttons for all 6 Agile Manoeuvres (deducts 1 token, locks per-phase except Swift as the Wind, logs to Battle Events).
  */
 export const BattleFocusWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'aeldari') return null;
 
@@ -54,6 +54,13 @@ export const BattleFocusWidget: React.FC = () => {
       showToast(errMsg, 'error');
     } else {
       const def = AGILE_MANOEUVRE_MAP[id];
+      triggerFactionFx({
+        primitive: 'tactical-sweep',
+        primary: '#0EA5E9',
+        secondary: '#EAB308',
+        titleZh: `戰鬥專注：${def.nameZh}`,
+        subtitleEn: 'BATTLE FOCUS',
+      });
       showToast(`✨ 發動靈敏機動：【${def.nameZh}】${def.shortEffectZh}！`, 'success');
     }
   };

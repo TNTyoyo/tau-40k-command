@@ -17,7 +17,7 @@ import {
  * - Contextual Haloscreed Battle Clade Override quick bar when that detachment is active.
  */
 export const DoctrinaImperativesWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'adeptus-mechanicus') return null;
 
@@ -30,13 +30,29 @@ export const DoctrinaImperativesWidget: React.FC = () => {
     if (state.activeImperative === id && state.selectedRound === battle.round) return;
     updateBattleWithUndo((cur) => selectDoctrinaImperative(cur, id));
     const def = ADMECH_DOCTRINAS[id];
+    triggerFactionFx({
+      primitive: 'tactical-sweep',
+      primary: '#DC2626',
+      secondary: '#D97706',
+      titleZh: `教條指令：${def.nameZh}`,
+      subtitleEn: `DOCTRINA IMPERATIVES · ${def.nameEn}`,
+    });
     showToast(`⚙️ 已切換至【${def.nameZh} (${def.nameEn})】！`, 'success');
   };
 
   const handleHalo = (oid: AdmechHaloOverrideId) => {
     updateBattleWithUndo((cur) => selectHaloOverride(cur, oid));
     const def = ADMECH_HALO_OVERRIDES.find((o) => o.id === oid);
-    if (def) showToast(`🔆 光環覆寫已啟動：${def.nameZh} (${def.shortEffectZh})！`, 'success');
+    if (def) {
+      triggerFactionFx({
+        primitive: 'tactical-sweep',
+        primary: '#D97706',
+        secondary: '#DC2626',
+        titleZh: `光環覆寫：${def.nameZh}`,
+        subtitleEn: 'HALOSCREED OVERRIDE',
+      });
+      showToast(`🔆 光環覆寫已啟動：${def.nameZh} (${def.shortEffectZh})！`, 'success');
+    }
   };
 
   return (

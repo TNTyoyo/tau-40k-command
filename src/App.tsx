@@ -24,6 +24,7 @@ import {
   FactionPickerModal,
   FactionTriggerButton,
 } from './components/common/FactionPickerModal.tsx';
+import { FactionFxOverlay } from './components/common/FactionFxOverlay.tsx';
 import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { getFactionConfig } from './core/faction-registry.ts';
@@ -140,6 +141,9 @@ export function App() {
     setActiveTab,
     activeFactionId,
     battle,
+    factionFxEnabled,
+    toggleFactionFx,
+    activeFx,
     matchHistory,
     showToast,
   } = useAppStore();
@@ -176,6 +180,10 @@ export function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-font-size', fontSize);
   }, [fontSize]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-fx', factionFxEnabled ? 'on' : 'off');
+  }, [factionFxEnabled]);
 
   const visualFactionId =
     activeTab === 'battle' &&
@@ -232,10 +240,17 @@ export function App() {
     );
   };
 
+  const isShaking = Boolean(factionFxEnabled && activeFx?.primitive === 'impact-shake');
+
   return (
-    <div className="min-h-screen flex flex-col pb-24 lg:pb-6">
+    <div
+      key={isShaking ? `shake-${activeFx!.id}` : 'app-shell'}
+      className={`min-h-screen flex flex-col pb-24 lg:pb-6 ${isShaking ? 'fx-screen-shake' : ''}`}
+    >
       {/* Global Floating Toast (outside main layout flow -> zero layout shift) */}
       <GlobalToast />
+      {/* Non-blocking Pure CSS Faction Ritual FX Overlay */}
+      <FactionFxOverlay />
 
       {/* Streamlined Faction Picker Modal */}
       <FactionPickerModal
@@ -462,6 +477,46 @@ export function App() {
                         </button>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Faction Ritual FX Toggle (persisted in localStorage) */}
+                  <div className="pt-1.5 mt-1 border-t border-[var(--border-main)]">
+                    <button
+                      type="button"
+                      role="menuitemcheckbox"
+                      aria-checked={factionFxEnabled}
+                      data-testid="toggle-faction-fx"
+                      onClick={() => {
+                        const next = !factionFxEnabled;
+                        toggleFactionFx();
+                        showToast(
+                          next
+                            ? '已開啟「陣營專屬實戰特效」（自動尊重 reduced-motion）'
+                            : '已關閉「陣營專屬實戰特效」',
+                          'info'
+                        );
+                      }}
+                      className="w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 hover:bg-[var(--bg-surface-2)] text-[var(--text-main)] transition cursor-pointer"
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <Sparkles className="w-4 h-4 mt-0.5 shrink-0 text-[var(--faction-text)]" />
+                        <div className="min-w-0">
+                          <div className="text-xs font-black">陣營特效</div>
+                          <div className="text-[11px] text-[var(--text-muted)]">
+                            實戰儀式感微動畫（純 CSS）
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-black shrink-0 border ${
+                          factionFxEnabled
+                            ? 'bg-[var(--status-ok-bg)] border-[var(--status-ok-border)] text-[var(--status-ok-text)]'
+                            : 'bg-[var(--bg-inset)] border-[var(--border-main)] text-[var(--text-muted)]'
+                        }`}
+                      >
+                        {factionFxEnabled ? '開啟' : '關閉'}
+                      </span>
+                    </button>
                   </div>
 
                   {/* Factory Reset (Clear localStorage & restore default templates) */}

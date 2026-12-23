@@ -12,7 +12,7 @@ type DarkPactChoice = 'lethal' | 'sustained';
  * - Context-aware detachment strip (Veterans Focus of Hatred / Pactbound 5+ Crits / Renegade Warband notice).
  */
 export const DarkPactsWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [selectedPact, setSelectedPact] = useState<DarkPactChoice>('sustained');
 
   if (!battle || battle.factionId !== 'chaos-space-marines') return null;
@@ -44,6 +44,13 @@ export const DarkPactsWidget: React.FC = () => {
         ...cur.logs,
       ],
     }));
+    triggerFactionFx({
+      primitive: 'electric-surge',
+      primary: '#DC2626',
+      secondary: '#F59E0B',
+      titleZh: `黑暗契約啟動：${selectedPact === 'lethal' ? '致命命中' : '持續命中 1'}`,
+      subtitleEn: 'DARK PACTS',
+    });
     showToast(`🔥 已於戰報記錄黑暗契約：${label}`, 'success');
   };
 
@@ -103,7 +110,16 @@ export const DarkPactsWidget: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <button
           type="button"
-          onClick={() => setSelectedPact('lethal')}
+          onClick={() => {
+            setSelectedPact('lethal');
+            triggerFactionFx({
+              primitive: 'electric-surge',
+              primary: '#DC2626',
+              secondary: '#F59E0B',
+              titleZh: '黑暗契約：致命命中',
+              subtitleEn: 'DARK PACTS · LETHAL HITS',
+            });
+          }}
           aria-pressed={selectedPact === 'lethal'}
           className={`p-3 rounded-xl border-2 text-left transition cursor-pointer ${
             selectedPact === 'lethal'
@@ -129,7 +145,16 @@ export const DarkPactsWidget: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => setSelectedPact('sustained')}
+          onClick={() => {
+            setSelectedPact('sustained');
+            triggerFactionFx({
+              primitive: 'electric-surge',
+              primary: '#DC2626',
+              secondary: '#F59E0B',
+              titleZh: '黑暗契約：持續命中 1',
+              subtitleEn: 'DARK PACTS · SUSTAINED HITS 1',
+            });
+          }}
           aria-pressed={selectedPact === 'sustained'}
           className={`p-3 rounded-xl border-2 text-left transition cursor-pointer ${
             selectedPact === 'sustained'

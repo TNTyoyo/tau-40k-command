@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/faction-themes.css";
+@import "./styles/faction-fx.css";
 
 /* Theme 1: Tactical Data-Slate Obsidian (Default Dark) */
 :root,
@@ -313,63 +314,73 @@ table,
 
   /* Parchment daylight-safe Force Disposition pill overrides */
   html[data-theme="parchment"] .disp-pill-take-and-hold {
-    border-color: #059669;
+    border-color: #047857;
     background-color: rgba(5, 150, 105, 0.12);
-    color: #065F46;
+    color: #064E3B;
   }
   html[data-theme="parchment"] .disp-pill-take-and-hold.is-active {
     border-color: #047857;
-    background-color: rgba(5, 150, 105, 0.20);
-    color: #064E3B;
-    box-shadow: 0 0 0 1px rgba(4, 120, 87, 0.45);
+    background-color: rgba(5, 150, 105, 0.18);
+    color: #052E16;
+    box-shadow: 0 0 0 1.5px rgba(4, 120, 87, 0.55);
   }
 
   html[data-theme="parchment"] .disp-pill-purge-the-foe {
-    border-color: #E11D48;
+    border-color: #BE123C;
     background-color: rgba(225, 29, 72, 0.10);
-    color: #9F1239;
+    color: #881337;
   }
   html[data-theme="parchment"] .disp-pill-purge-the-foe.is-active {
     border-color: #BE123C;
-    background-color: rgba(225, 29, 72, 0.18);
-    color: #881337;
-    box-shadow: 0 0 0 1px rgba(190, 18, 60, 0.42);
+    background-color: rgba(225, 29, 72, 0.16);
+    color: #4C0519;
+    box-shadow: 0 0 0 1.5px rgba(190, 18, 60, 0.55);
   }
 
   html[data-theme="parchment"] .disp-pill-disruption {
-    border-color: #9333EA;
+    border-color: #7E22CE;
     background-color: rgba(147, 51, 234, 0.10);
-    color: #6B21A8;
+    color: #581C87;
   }
   html[data-theme="parchment"] .disp-pill-disruption.is-active {
     border-color: #7E22CE;
-    background-color: rgba(147, 51, 234, 0.18);
-    color: #581C87;
-    box-shadow: 0 0 0 1px rgba(126, 34, 206, 0.42);
+    background-color: rgba(147, 51, 234, 0.16);
+    color: #3B0764;
+    box-shadow: 0 0 0 1.5px rgba(126, 34, 206, 0.52);
   }
 
   html[data-theme="parchment"] .disp-pill-reconnaissance {
-    border-color: #0891B2;
+    border-color: #0E7490;
     background-color: rgba(8, 145, 178, 0.12);
-    color: #0E7490;
+    color: #155E75;
   }
   html[data-theme="parchment"] .disp-pill-reconnaissance.is-active {
     border-color: #0E7490;
-    background-color: rgba(8, 145, 178, 0.20);
-    color: #155E75;
-    box-shadow: 0 0 0 1px rgba(14, 116, 144, 0.45);
+    background-color: rgba(8, 145, 178, 0.18);
+    color: #083344;
+    box-shadow: 0 0 0 1.5px rgba(14, 116, 144, 0.55);
   }
 
   html[data-theme="parchment"] .disp-pill-priority-assets {
-    border-color: #D97706;
+    border-color: #B45309;
     background-color: rgba(217, 119, 6, 0.12);
-    color: #92400E;
+    color: #78350F;
   }
   html[data-theme="parchment"] .disp-pill-priority-assets.is-active {
     border-color: #B45309;
-    background-color: rgba(217, 119, 6, 0.20);
-    color: #78350F;
-    box-shadow: 0 0 0 1px rgba(180, 83, 9, 0.45);
+    background-color: rgba(217, 119, 6, 0.18);
+    color: #451A03;
+    box-shadow: 0 0 0 1.5px rgba(180, 83, 9, 0.55);
+  }
+
+  html[data-theme="parchment"] :is(
+    .disp-pill-take-and-hold,
+    .disp-pill-purge-the-foe,
+    .disp-pill-disruption,
+    .disp-pill-reconnaissance,
+    .disp-pill-priority-assets
+  ).is-active .opacity-80 {
+    opacity: 0.94;
   }
 
   /* Faction Picker card hover tint without inline event handlers */
@@ -396,30 +407,51 @@ html[data-theme="parchment"] .text-sky-300,
 html[data-theme="parchment"] .text-sky-400 {
   color: #0369A1;
 }
+html[data-theme="parchment"] .text-blue-200,
+html[data-theme="parchment"] .text-blue-300,
+html[data-theme="parchment"] .text-blue-400 {
+  color: #1E40AF;
+}
+html[data-theme="parchment"] .text-teal-200,
+html[data-theme="parchment"] .text-teal-300,
+html[data-theme="parchment"] .text-teal-400 {
+  color: #0F766E;
+}
 html[data-theme="parchment"] .text-emerald-200,
 html[data-theme="parchment"] .text-emerald-300,
 html[data-theme="parchment"] .text-emerald-400 {
   color: #047857;
 }
+html[data-theme="parchment"] .text-lime-200,
+html[data-theme="parchment"] .text-lime-300,
+html[data-theme="parchment"] .text-lime-400 {
+  color: #3F6212;
+}
 html[data-theme="parchment"] .text-amber-200,
 html[data-theme="parchment"] .text-amber-300,
-html[data-theme="parchment"] .text-amber-400 {
+html[data-theme="parchment"] .text-amber-400,
+html[data-theme="parchment"] .text-yellow-200,
+html[data-theme="parchment"] .text-yellow-300,
+html[data-theme="parchment"] .text-yellow-400 {
   color: #92400E;
 }
+html[data-theme="parchment"] .text-red-200,
 html[data-theme="parchment"] .text-red-300,
 html[data-theme="parchment"] .text-red-400,
+html[data-theme="parchment"] .text-rose-200,
 html[data-theme="parchment"] .text-rose-300,
 html[data-theme="parchment"] .text-rose-400 {
-  color: #B91C1C;
+  color: #9F1239;
 }
 html[data-theme="parchment"] .text-purple-200,
 html[data-theme="parchment"] .text-purple-300,
 html[data-theme="parchment"] .text-purple-400 {
   color: #6D28D9;
 }
+html[data-theme="parchment"] .text-orange-200,
 html[data-theme="parchment"] .text-orange-300,
 html[data-theme="parchment"] .text-orange-400 {
-  color: #C2410C;
+  color: #9A3412;
 }
 html[data-theme="parchment"] .text-\[\#6EE7B7\] {
   color: #047857;
@@ -464,9 +496,10 @@ html[data-theme="parchment"] .dataslate-army-widget-shell :is(
   [class~="text-[#DBEAFE]"],
   [class~="text-[#BFDBFE]"],
   [class~="text-[#93C5FD]"],
-  [class~="text-[#60A5FA]"]
+  [class~="text-[#60A5FA]"],
+  [class~="text-[#3B82F6]"]
 ) {
-  color: #1E40AF;
+  color: #1D4ED8;
 }
 html[data-theme="parchment"] .dataslate-army-widget-shell :is(
   [class~="text-[#FEF3C7]"],

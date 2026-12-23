@@ -16,7 +16,7 @@ import {
  *   Neurotyrant -1 detection, used-state dimming, battle log entry, and accidental-tap reset.
  */
 export const SynapseShadowWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const factionConfig = useMemo(() => getFactionConfig('tyranids'), []);
 
   const synapseUnitIds = useMemo(
@@ -49,6 +49,13 @@ export const SynapseShadowWidget: React.FC = () => {
     updateBattleWithUndo((cur) => {
       const next = unleashShadowInTheWarp(cur, hasNeurotyrant);
       return next.ok ? next.nextBattle : cur;
+    });
+    triggerFactionFx({
+      primitive: 'warp-ripple',
+      primary: '#C026D3',
+      secondary: '#A855F7',
+      titleZh: '亞空間陰影降臨',
+      subtitleEn: 'SHADOW IN THE WARP',
     });
     showToast(
       `🧠 已於 R${battle.round} 釋放「亞空間陰影」！全場敵軍立即進行戰鬥震懾測試！`,

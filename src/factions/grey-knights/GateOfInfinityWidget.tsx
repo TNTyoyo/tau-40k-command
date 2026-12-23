@@ -26,7 +26,7 @@ import {
  * - When Warpbane Task Force is active: displays concise Hallowed Ground (聖化之地) reminder strip.
  */
 export const GateOfInfinityWidget: React.FC = () => {
-  const { battle, roster, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, roster, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const factionConfig = useMemo(() => getFactionConfig('grey-knights'), []);
   const faction = factionConfig.baseline;
 
@@ -61,6 +61,13 @@ export const GateOfInfinityWidget: React.FC = () => {
       return next.ok ? next.nextBattle : cur;
     });
     const u = battle.liveUnits.find((lu) => lu.instanceId === instanceId);
+    triggerFactionFx({
+      primitive: 'electric-surge',
+      primary: '#38BDF8',
+      secondary: '#A855F7',
+      titleZh: `無限之門收起：${u?.nameZh ?? '單位'}`,
+      subtitleEn: 'GATE OF INFINITY',
+    });
     showToast(`🌀 「${u?.nameZh ?? '單位'}」已透過無限之門收起進戰略預備隊`, 'success');
   };
 
@@ -69,6 +76,13 @@ export const GateOfInfinityWidget: React.FC = () => {
     updateBattleWithUndo((cur) => {
       const next = deployUnitFromGateOfInfinity(cur, instanceId);
       return next.ok ? next.nextBattle : cur;
+    });
+    triggerFactionFx({
+      primitive: 'electric-surge',
+      primary: '#38BDF8',
+      secondary: '#A855F7',
+      titleZh: `無限之門傳送：${u?.nameZh ?? '單位'}`,
+      subtitleEn: 'GATE OF INFINITY · DEPLOY',
     });
     showToast(`✨ 「${u?.nameZh ?? '單位'}」已由無限之門降落重返戰場！`, 'success');
   };

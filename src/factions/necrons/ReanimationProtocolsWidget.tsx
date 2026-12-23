@@ -15,7 +15,7 @@ import {
  *   and `🎲 擲 D3 復生` buttons that heal wounds / resurrect models directly on Live Units and log events.
  */
 export const ReanimationProtocolsWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, activeFx, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'necrons') return null;
 
@@ -37,6 +37,14 @@ export const ReanimationProtocolsWidget: React.FC = () => {
     updateBattleWithUndo((cur) => {
       const next = applyReanimationHealing(cur, instanceId, amount, isRolledD3);
       return next.ok ? next.nextBattle : cur;
+    });
+    triggerFactionFx({
+      primitive: 'gauss-scan',
+      primary: '#10B981',
+      secondary: '#6EE7B7',
+      titleZh: `復生協議：${preview.unitNameZh} +${preview.healedWounds}W`,
+      subtitleEn: 'REANIMATION PROTOCOLS',
+      targetUnitInstanceId: instanceId,
     });
     const resMsg =
       preview.resurrectedModels > 0 ? `，復活 ${preview.resurrectedModels} 名模型！` : '！';
@@ -119,11 +127,16 @@ export const ReanimationProtocolsWidget: React.FC = () => {
             const curW = getUnitTotalCurrentWounds(u);
             const missingW = u.totalMaxWounds - curW;
             const isWarriors = u.unitId === 'nec-necron-warriors';
+            const isScanning =
+              activeFx?.primitive === 'gauss-scan' &&
+              activeFx.targetUnitInstanceId === u.instanceId;
             return (
               <div
                 key={u.instanceId}
                 data-testid={`nec-reanim-unit-${u.instanceId}`}
-                className="rounded-xl border border-[#10B981]/45 bg-[var(--bg-surface)] p-2.5 flex flex-wrap items-center justify-between gap-2"
+                className={`rounded-xl border border-[#10B981]/45 bg-[var(--bg-surface)] p-2.5 flex flex-wrap items-center justify-between gap-2 ${
+                  isScanning ? 'fx-unit-gauss-scan' : ''
+                }`}
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">

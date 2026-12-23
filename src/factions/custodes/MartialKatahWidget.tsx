@@ -30,7 +30,7 @@ import {
  * - Tracks per-unit Readied vs Consumed state, logs activations, and supports Superhuman Focus (-1 CP) / manual re-ready.
  */
 export const MartialKatahWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [selectedUnitId, setSelectedUnitId] = useState<string>('');
 
   const factionConfig = useMemo(() => getFactionConfig('adeptus-custodes'), []);
@@ -93,6 +93,13 @@ export const MartialKatahWidget: React.FC = () => {
     });
     const stanceDef = phaseStances.find((s) => s.id === stanceId);
     const fav = favouredMap.get(stanceId);
+    triggerFactionFx({
+      primitive: 'gold-flare',
+      primary: '#F59E0B',
+      secondary: '#DC2626',
+      titleZh: `武藝型態：${stanceDef?.nameZh ?? stanceId}`,
+      subtitleEn: "MARTIAL KA'TAH",
+    });
     showToast(
       `「${selectedUnit.nameZh}」發動【${stanceDef?.nameZh ?? stanceId}】${
         fav ? '（觸發偏好武藝！）' : ''

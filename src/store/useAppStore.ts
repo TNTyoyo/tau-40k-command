@@ -16,6 +16,12 @@ import {
 } from '../core/battle-engine.ts';
 import { createDefaultRosterUnit, evaluateRoster } from '../core/builder-engine.ts';
 import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
+import {
+  clampFxDuration,
+  FX_DEFAULT_DURATION_MS,
+  prefersReducedMotion,
+  type FactionFxEvent,
+} from '../core/faction-fx.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
 import { sanitizeRosterIllegalWargear } from '../core/wargear-engine.ts';
 import type {
@@ -74,10 +80,20 @@ interface AppStoreState {
   calcSeed: CalcWeaponSeed | null;
   toast: GlobalToastMessage | null;
   glossarySearchQuery: string;
+  factionFxEnabled: boolean;
+  activeFx: FactionFxEvent | null;
 
   // Global Toast
   showToast: (message: string, kind?: ToastKind, durationMs?: number) => void;
   dismissToast: () => void;
+
+  // Faction Ritual FX
+  setFactionFxEnabled: (enabled: boolean) => void;
+  toggleFactionFx: () => void;
+  triggerFactionFx: (
+    payload: Omit<FactionFxEvent, 'id' | 'durationMs'> & { durationMs?: number }
+  ) => void;
+  clearFactionFx: (id?: number) => void;
 
   // Glossary Quick Jump
   setGlossarySearchQuery: (q: string) => void;
@@ -204,6 +220,40 @@ export const useAppStore = create<AppStoreState>()(
       calcSeed: null,
       toast: null,
       glossarySearchQuery: '',
+      factionFxEnabled: true,
+      activeFx: null,
+
+      setFactionFxEnabled: (enabled) =>
+        set({ factionFxEnabled: enabled, ...(enabled ? {} : { activeFx: null }) }),
+
+      toggleFactionFx: () =>
+        set((s) => {
+          const next = !s.factionFxEnabled;
+          return { factionFxEnabled: next, ...(next ? {} : { activeFx: null }) };
+        }),
+
+      triggerFactionFx: (payload) => {
+        if (!get().factionFxEnabled || prefersReducedMotion()) return;
+        const durationMs = clampFxDuration(
+          payload.durationMs ?? FX_DEFAULT_DURATION_MS[payload.primitive]
+        );
+        const id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
+        set({
+          activeFx: {
+            ...payload,
+            id,
+            durationMs,
+          },
+        });
+      },
+
+      clearFactionFx: (id) =>
+        set((s) => {
+          if (id === undefined || s.activeFx?.id === id) {
+            return { activeFx: null };
+          }
+          return s;
+        }),
 
       showToast: (message, kind = 'info', durationMs = 3200) => {
         if (toastTimer) {
@@ -1263,6 +1313,7 @@ export const useAppStore = create<AppStoreState>()(
         rostersByFaction: state.rostersByFaction,
         battlesByFaction: state.battlesByFaction,
         noviceMode: state.noviceMode,
+        factionFxEnabled: state.factionFxEnabled,
         completedTutorialIds: state.completedTutorialIds,
         roster: state.roster,
         opponentRoster: state.opponentRoster,

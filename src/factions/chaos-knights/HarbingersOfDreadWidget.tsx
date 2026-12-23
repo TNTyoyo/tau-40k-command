@@ -16,7 +16,7 @@ import {
  * - Displays all 6 Dread abilities (Despair/Doom/Darkness/Dismay/Delirium/Dominion) illuminated until end of battle.
  */
 export const HarbingersOfDreadWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'chaos-knights') return null;
 
@@ -38,6 +38,13 @@ export const HarbingersOfDreadWidget: React.FC = () => {
           : '重複項目（無額外效果）';
       summary = `2D6=${res.rolls[0]}, ${res.rolls[1]} → ${names}`;
       return res.nextBattle;
+    });
+    triggerFactionFx({
+      primitive: 'plague-aura',
+      primary: '#7C3AED',
+      secondary: '#DC2626',
+      titleZh: '恐懼使者降臨',
+      subtitleEn: 'HARBINGERS OF DREAD',
     });
     showToast(`🎲 恐懼使者隨機覺醒：${summary}`, 'success');
   };
@@ -120,7 +127,18 @@ export const HarbingersOfDreadWidget: React.FC = () => {
               type="button"
               data-testid={`ck-dread-${dread.id}`}
               data-active={active ? 'true' : 'false'}
-              onClick={() => updateBattleWithUndo((cur) => toggleDreadAbility(cur, dread.id))}
+              onClick={() => {
+                updateBattleWithUndo((cur) => toggleDreadAbility(cur, dread.id));
+                if (!active) {
+                  triggerFactionFx({
+                    primitive: 'plague-aura',
+                    primary: '#7C3AED',
+                    secondary: '#DC2626',
+                    titleZh: `恐懼覺醒：${dread.nameZh}`,
+                    subtitleEn: `HARBINGERS OF DREAD · ${dread.nameEn}`,
+                  });
+                }
+              }}
               className={`text-left rounded-xl p-2.5 border-2 transition-all cursor-pointer ${
                 active
                   ? 'border-[#C084FC] bg-gradient-to-br from-[#7E22CE]/25 to-[#991B1B]/20 ring-1 ring-[#C084FC]/40 shadow-sm'

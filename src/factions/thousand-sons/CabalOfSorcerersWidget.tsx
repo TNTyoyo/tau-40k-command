@@ -28,7 +28,7 @@ const MODIFIER_OPTIONS = [
  * - Resets automatically at the start of the Thousand Sons player's next turn.
  */
 export const CabalOfSorcerersWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'thousand-sons') return null;
 
@@ -58,7 +58,17 @@ export const CabalOfSorcerersWidget: React.FC = () => {
       }
       return res.nextBattle;
     });
-    if (errMsg) showToast(errMsg, 'error');
+    if (errMsg) {
+      showToast(errMsg, 'error');
+    } else {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#3B82F6',
+        secondary: '#F59E0B',
+        titleZh: `巫師儀式：${TS_RITUAL_MAP[ritualId].nameZh}`,
+        subtitleEn: 'CABAL OF SORCERERS',
+      });
+    }
   };
 
   const handleChannelWarp = () => {
@@ -76,8 +86,23 @@ export const CabalOfSorcerersWidget: React.FC = () => {
     if (errMsg) {
       showToast(errMsg, 'error');
     } else if (mwAlert) {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#DC2626',
+        secondary: '#A855F7',
+        variant: 'backlash',
+        titleZh: '⚠️ 亞空間反噬！D3 致命傷',
+        subtitleEn: 'PERILS OF THE WARP',
+      });
       showToast('⚠️ 導引亞空間擲出對子／三條！施法單位承受 D3 致命傷！', 'error');
     } else {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#3B82F6',
+        secondary: '#F59E0B',
+        titleZh: '導引亞空間成功',
+        subtitleEn: 'CHANNEL THE WARP',
+      });
       showToast('⚡ 導引亞空間成功加擲 +1D6，安全未觸發反噬！', 'success');
     }
   };
@@ -95,6 +120,13 @@ export const CabalOfSorcerersWidget: React.FC = () => {
     if (errMsg) {
       showToast(errMsg, 'error');
     } else {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#3B82F6',
+        secondary: '#F59E0B',
+        titleZh: `儀式完成：${TS_RITUAL_MAP[ritualId].nameZh}`,
+        subtitleEn: 'CABAL OF SORCERERS',
+      });
       showToast(`🔮 已記錄【${TS_RITUAL_MAP[ritualId].nameZh}】施放結果並寫入事件流！`, 'success');
     }
   };

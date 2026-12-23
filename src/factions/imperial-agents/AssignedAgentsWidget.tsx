@@ -18,7 +18,7 @@ import {
  * - Ordo Xenos Alien Hunters Mission Tactics 1/battle buttons when `ia-ordo-xenos` is active.
  */
 export const AssignedAgentsWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'imperial-agents') return null;
 
@@ -30,6 +30,15 @@ export const AssignedAgentsWidget: React.FC = () => {
   const handleToggleShadow = () => {
     const nextUsed = !state.shadowAssignmentUsed;
     updateBattleWithUndo((cur) => toggleShadowAssignment(cur));
+    if (nextUsed) {
+      triggerFactionFx({
+        primitive: 'target-lock',
+        primary: '#DC2626',
+        secondary: '#EAB308',
+        titleZh: '暗影指派・刺客替換',
+        subtitleEn: 'SHADOW ASSIGNMENT',
+      });
+    }
     showToast(
       nextUsed
         ? '🗡️ 已記錄「暗影指派 (Shadow Assignment)」戰前刺客替換'
@@ -123,7 +132,16 @@ export const AssignedAgentsWidget: React.FC = () => {
               type="button"
               data-testid="ia-aac-eliminate-btn"
               data-active={state.atAllCostsMode === 'eliminate' ? 'true' : 'false'}
-              onClick={() => updateBattleWithUndo((cur) => setAtAllCostsMode(cur, 'eliminate'))}
+              onClick={() => {
+                updateBattleWithUndo((cur) => setAtAllCostsMode(cur, 'eliminate'));
+                triggerFactionFx({
+                  primitive: 'target-lock',
+                  primary: '#DC2626',
+                  secondary: '#EAB308',
+                  titleZh: '審判庭鎖定：殲滅目標',
+                  subtitleEn: 'AT ALL COSTS · ELIMINATE',
+                });
+              }}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 state.atAllCostsMode === 'eliminate'
                   ? 'bg-[#B91C1C] border-[#F87171] text-white'
@@ -136,7 +154,16 @@ export const AssignedAgentsWidget: React.FC = () => {
               type="button"
               data-testid="ia-aac-acquire-btn"
               data-active={state.atAllCostsMode === 'acquire' ? 'true' : 'false'}
-              onClick={() => updateBattleWithUndo((cur) => setAtAllCostsMode(cur, 'acquire'))}
+              onClick={() => {
+                updateBattleWithUndo((cur) => setAtAllCostsMode(cur, 'acquire'));
+                triggerFactionFx({
+                  primitive: 'target-lock',
+                  primary: '#EAB308',
+                  secondary: '#DC2626',
+                  titleZh: '審判庭鎖定：奪取據點',
+                  subtitleEn: 'AT ALL COSTS · ACQUIRE',
+                });
+              }}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 state.atAllCostsMode === 'acquire'
                   ? 'bg-[#D97706] border-[#FBBF24] text-white'
@@ -180,7 +207,16 @@ export const AssignedAgentsWidget: React.FC = () => {
                   type="button"
                   data-testid={`ia-ox-${t.id}`}
                   disabled={isUsed}
-                  onClick={() => updateBattleWithUndo((cur) => activateOrdoXenosTactic(cur, t.id))}
+                  onClick={() => {
+                    updateBattleWithUndo((cur) => activateOrdoXenosTactic(cur, t.id));
+                    triggerFactionFx({
+                      primitive: 'target-lock',
+                      primary: '#EAB308',
+                      secondary: '#DC2626',
+                      titleZh: `任務戰術：${t.nameZh}`,
+                      subtitleEn: `ORDO XENOS · ${t.nameEn}`,
+                    });
+                  }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer disabled:cursor-default ${
                     isActive
                       ? 'bg-[#D97706] border-[#FBBF24] text-white'

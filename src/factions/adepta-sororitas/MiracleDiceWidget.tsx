@@ -19,7 +19,7 @@ const DIE_VALUES: (1 | 2 | 3 | 4 | 5 | 6)[] = [1, 2, 3, 4, 5, 6];
  *   immediately consume the die and log to Battle Events (with Undo support).
  */
 export const MiracleDiceWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'adepta-sororitas') return null;
 
@@ -47,6 +47,13 @@ export const MiracleDiceWidget: React.FC = () => {
     updateBattleWithUndo((cur) => {
       const res = spendMiracleDie(cur, dieId);
       return res.ok ? res.nextBattle : cur;
+    });
+    triggerFactionFx({
+      primitive: 'gold-flare',
+      primary: '#F59E0B',
+      secondary: '#E11D48',
+      titleZh: `信仰奇蹟 [${value}]`,
+      subtitleEn: 'ACT OF FAITH · MIRACLE DIE',
     });
     showToast(`🔥 已消耗奇蹟骰【${value}】發動信仰奇蹟！`, 'success');
   };

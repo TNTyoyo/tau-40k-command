@@ -15,7 +15,7 @@ import {
  *   Live Unit Cards & Battle Events, and auto-clears when advancing to the next phase!).
  */
 export const PowerFromPainWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'drukhari') return null;
 
@@ -68,6 +68,13 @@ export const PowerFromPainWidget: React.FC = () => {
     if (errMsg) {
       showToast(errMsg, 'error');
     } else if (nowEmpowered) {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#A855F7',
+        secondary: '#10B981',
+        titleZh: `痛苦賦能：${nameZh}`,
+        subtitleEn: 'POWER FROM PAIN',
+      });
       showToast(`⚡ 【${nameZh}】本階段已賦能 (Empowered)！`, 'success');
     } else {
       showToast(`已取消【${nameZh}】賦能標記`, 'info');

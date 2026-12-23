@@ -25,7 +25,7 @@ import {
  * - Highlights active Riled Up buffs (5+ InSv, ranged [ASSAULT], Advance & Charge) + always-on re-roll Advance & Da Boss +1 CP reminder.
  */
 export const WaaaghWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [confirmingCall, setConfirmingCall] = useState(false);
 
   const factionConfig = useMemo(() => getFactionConfig('orks'), []);
@@ -50,6 +50,13 @@ export const WaaaghWidget: React.FC = () => {
       return next.ok ? next.nextBattle : cur;
     });
     setConfirmingCall(false);
+    triggerFactionFx({
+      primitive: 'impact-shake',
+      primary: '#F97316',
+      secondary: '#22C55E',
+      titleZh: 'WAAAGH!!!',
+      subtitleEn: '激昂啟動 · RILED UP',
+    });
     showToast(
       `WAAAGH! 已宣告（R${battle.round}）！全軍進入「激昂 (Riled Up)」持續至下回合結束！`,
       'success'
@@ -67,7 +74,7 @@ export const WaaaghWidget: React.FC = () => {
       aria-label="歐克蠻人 Waaagh! 狂潮互動面板"
       className={`tac-card p-4 space-y-3 border-2 transition ${
         waaagh.active
-          ? 'border-[#22C55E] bg-[#22C55E]/10 ring-2 ring-[#22C55E]/35'
+          ? 'border-[#22C55E] bg-[#22C55E]/10 ring-2 ring-[#22C55E]/35 fx-ambient-waaagh'
           : 'border-[#22C55E]/45'
       }`}
     >

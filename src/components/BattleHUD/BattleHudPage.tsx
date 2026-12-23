@@ -92,6 +92,7 @@ export const BattleHudPage: React.FC = () => {
     startQuickBattle,
     resetCurrentBattle,
     showToast,
+    activeFx,
   } = useAppStore();
 
   // Strictly isolate Battle HUD to the active host faction (while allowing single-device A↔B perspective switching!)
@@ -1745,11 +1746,16 @@ export const BattleHudPage: React.FC = () => {
                 ];
                 const showMoreWeapons = Boolean(expandedMoreWeapons[lu.instanceId]);
                 const activeGuardOrder = getEffectiveGuardOrder(battle, lu.instanceId);
+                const isGaussScanning =
+                  activeFx?.primitive === 'gauss-scan' &&
+                  activeFx.targetUnitInstanceId === lu.instanceId;
 
                 return (
                   <div
                     key={lu.instanceId}
                     className={`tac-card p-3.5 space-y-3 transition ${
+                      isGaussScanning ? 'fx-unit-gauss-scan' : ''
+                    } ${
                       destroyed
                         ? 'opacity-45 grayscale'
                         : belowHalf || damaged

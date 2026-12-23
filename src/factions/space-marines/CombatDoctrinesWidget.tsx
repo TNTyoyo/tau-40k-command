@@ -8,6 +8,7 @@ import {
   Sparkles,
   Swords,
 } from 'lucide-react';
+import { getFactionFxPalette } from '../../core/faction-fx.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { CombatDoctrineId } from '../../types/schema.ts';
@@ -70,7 +71,7 @@ const BT_TEMPLAR_VOWS = [
  * - Displays Transhuman Strategist (+1 CP when Warlord alive) reminder strip.
  */
 export const CombatDoctrinesWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [selectedVowId, setSelectedVowId] = useState<'accept' | 'uphold' | 'abhor'>('accept');
 
   const factionConfig = useMemo(
@@ -109,6 +110,14 @@ export const CombatDoctrinesWidget: React.FC = () => {
       return next.ok ? next.nextBattle : cur;
     });
     const meta = COMBAT_DOCTRINE_MAP[doctrineId];
+    const pal = getFactionFxPalette(battle.factionId);
+    triggerFactionFx({
+      primitive: 'tactical-sweep',
+      primary: pal.primary,
+      secondary: pal.secondary,
+      titleZh: `戰術準則：${meta.nameZh}`,
+      subtitleEn: `COMBAT DOCTRINES · ${meta.nameEn}`,
+    });
     showToast(`已啟動「${meta.nameZh}」：${meta.shortBenefitZh}`, 'success');
   };
 
@@ -123,8 +132,8 @@ export const CombatDoctrinesWidget: React.FC = () => {
       className={`tac-card p-3.5 sm:p-4 space-y-3 border-2 transition ${
         activeMeta
           ? isPhaseHighlighted
-            ? 'border-[#3B82F6] bg-[#3B82F6]/10 ring-2 ring-[#3B82F6]/30'
-            : 'border-[#3B82F6]/60 bg-[#3B82F6]/5'
+            ? 'border-[#3B82F6] bg-[#3B82F6]/10 ring-2 ring-[#3B82F6]/30 fx-ambient-doctrine'
+            : 'border-[#3B82F6]/60 bg-[#3B82F6]/5 fx-ambient-doctrine'
           : 'border-[#3B82F6]/40'
       }`}
     >
@@ -267,6 +276,13 @@ export const CombatDoctrinesWidget: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setSelectedVowId(vow.id);
+                    triggerFactionFx({
+                      primitive: 'gold-flare',
+                      primary: '#E2E8F0',
+                      secondary: '#EF4444',
+                      titleZh: `聖殿誓言：${vow.nameZh}`,
+                      subtitleEn: 'TEMPLAR VOW',
+                    });
                     showToast(`已切換聖殿誓言「${vow.nameZh}」：${vow.effectZh}`, 'info');
                   }}
                   className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition cursor-pointer ${

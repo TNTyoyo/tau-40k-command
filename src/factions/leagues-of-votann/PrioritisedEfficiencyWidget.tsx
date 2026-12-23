@@ -19,7 +19,7 @@ import {
  * - Auto-illuminating Dual Stance cards: 0–6 YP Hostile Acquisition vs 7+ YP Fortify Takeover.
  */
 export const PrioritisedEfficiencyWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [chkDz, setChkDz] = useState(true);
   const [chkOut1, setChkOut1] = useState(false);
   const [chkOut2, setChkOut2] = useState(false);
@@ -48,7 +48,17 @@ export const PrioritisedEfficiencyWidget: React.FC = () => {
     if (isR2Plus && chkOut2) reasons.push('場外 2+ 點');
     if (isR2Plus && chkMore) reasons.push('多於對手');
     const detail = reasons.length > 0 ? reasons.join('＋') : '無控點進帳';
+    const prevYp = state.yieldPoints;
     updateBattleWithUndo((cur) => settleCommandPhaseYieldPoints(cur, plannedGain, detail));
+    if (prevYp < VOTANN_FORTIFY_YP_THRESHOLD && prevYp + plannedGain >= VOTANN_FORTIFY_YP_THRESHOLD) {
+      triggerFactionFx({
+        primitive: 'tactical-sweep',
+        primary: '#0EA5E9',
+        secondary: '#F59E0B',
+        titleZh: '效率姿態：鞏固接管 (7+ YP)',
+        subtitleEn: 'FORTIFY TAKEOVER',
+      });
+    }
     showToast(`⛏️ 指揮結算 +${plannedGain} YP（${detail}）！`, 'success');
   };
 
@@ -67,6 +77,13 @@ export const PrioritisedEfficiencyWidget: React.FC = () => {
     if (errMsg) {
       showToast(errMsg, 'error');
     } else {
+      triggerFactionFx({
+        primitive: 'tactical-sweep',
+        primary: target === 'fortify-takeover' ? '#0EA5E9' : '#F59E0B',
+        secondary: target === 'fortify-takeover' ? '#F59E0B' : '#0EA5E9',
+        titleZh: `效率姿態：${VOTANN_STANCES[target].nameZh}`,
+        subtitleEn: 'PRIORITISED EFFICIENCY',
+      });
       showToast(`🛡️ 已切換全軍姿態：【${VOTANN_STANCES[target].nameZh}】！`, 'success');
     }
   };
@@ -128,7 +145,19 @@ export const PrioritisedEfficiencyWidget: React.FC = () => {
           <button
             type="button"
             data-testid="lov-yp-plus"
-            onClick={() => updateBattleWithUndo((cur) => adjustYieldPoints(cur, 1, '控點／殺敵獲得'))}
+            onClick={() => {
+              const prev = state.yieldPoints;
+              updateBattleWithUndo((cur) => adjustYieldPoints(cur, 1, '控點／殺敵獲得'));
+              if (prev < VOTANN_FORTIFY_YP_THRESHOLD && prev + 1 >= VOTANN_FORTIFY_YP_THRESHOLD) {
+                triggerFactionFx({
+                  primitive: 'tactical-sweep',
+                  primary: '#0EA5E9',
+                  secondary: '#F59E0B',
+                  titleZh: '效率姿態：鞏固接管 (7+ YP)',
+                  subtitleEn: 'FORTIFY TAKEOVER',
+                });
+              }
+            }}
             aria-label="獲得 1 點 YP"
             className="w-6 h-6 rounded-md bg-[#D97706] hover:bg-[#B45309] text-white flex items-center justify-center text-xs cursor-pointer"
           >

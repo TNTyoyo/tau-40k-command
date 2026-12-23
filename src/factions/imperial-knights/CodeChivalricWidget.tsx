@@ -18,7 +18,7 @@ import {
  * - Command-phase Bondsman (12", or 15" up to 3 Armigers in Spearhead-at-Arms) quick reminder.
  */
 export const CodeChivalricWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'imperial-knights') return null;
 
@@ -46,6 +46,13 @@ export const CodeChivalricWidget: React.FC = () => {
       gained = res.cpGained;
       return res.nextBattle;
     });
+    triggerFactionFx({
+      primitive: 'gold-flare',
+      primary: '#F59E0B',
+      secondary: '#3B82F6',
+      titleZh: '誓言達成・榮耀降臨',
+      subtitleEn: 'CODE CHIVALRIC · HONOURED',
+    });
     showToast(`🏆 誓言達成！全軍進入【榮耀狀態 Honoured】，已自動加發 +${gained} CP！`, 'success');
   };
 
@@ -54,7 +61,7 @@ export const CodeChivalricWidget: React.FC = () => {
       aria-label="帝國騎士騎士法典互動面板"
       className={`tac-card p-3.5 sm:p-4 space-y-3 border-2 transition-all ${
         state.isHonoured
-          ? 'border-[#F59E0B] bg-gradient-to-br from-[#F59E0B]/20 via-transparent to-[#2563EB]/14 ring-2 ring-[#F59E0B]/35'
+          ? 'border-[#F59E0B] bg-gradient-to-br from-[#F59E0B]/20 via-transparent to-[#2563EB]/14 ring-2 ring-[#F59E0B]/35 fx-ambient-honoured'
           : 'border-[#2563EB] bg-gradient-to-br from-[#2563EB]/16 via-transparent to-[#EAB308]/10 ring-2 ring-[#2563EB]/20'
       }`}
     >

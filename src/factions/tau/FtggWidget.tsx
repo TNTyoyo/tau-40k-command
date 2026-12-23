@@ -48,6 +48,8 @@ export const FtggWidget: React.FC = () => {
     clearFtggState,
     recordGuidedShot,
     showToast,
+    activeFx,
+    triggerFactionFx,
   } = useAppStore();
 
   const [selectedQuickTarget, setSelectedQuickTarget] = useState<string>(QUICK_ENEMY_TARGETS[0].label);
@@ -153,6 +155,13 @@ export const FtggWidget: React.FC = () => {
     });
     setCustomTargetInput('');
     setActiveSpotId('');
+    triggerFactionFx({
+      primitive: 'target-lock',
+      primary: '#2DD4BF',
+      secondary: '#E8872A',
+      titleZh: `標記光鎖定：${label}`,
+      subtitleEn: 'FOR THE GREATER GOOD',
+    });
     showToast(`「${cand.displayNameZh}」已標記「${label}」`, 'success');
   };
 
@@ -629,7 +638,11 @@ export const FtggWidget: React.FC = () => {
                       <Crosshair className="w-3.5 h-3.5 text-[var(--accent-cyan)] shrink-0" />
                     )}
                     <span>{item.displayNameZh}</span>
-                    <span className="px-1.5 py-0.5 rounded bg-black/25 font-mono-hud text-[10px] font-black text-[var(--accent-cyan)]">
+                    <span
+                      className={`px-1.5 py-0.5 rounded bg-black/25 font-mono-hud text-[10px] font-black text-[var(--accent-cyan)] ${
+                        activeFx?.primitive === 'target-lock' ? 'fx-bs-shimmer' : ''
+                      }`}
+                    >
                       {item.bsSummaryZh}
                     </span>
                     {hasIgnoresCover && (

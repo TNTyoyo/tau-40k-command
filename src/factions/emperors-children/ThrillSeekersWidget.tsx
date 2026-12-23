@@ -30,7 +30,7 @@ import {
  *   with auto-illuminating 1+ / 3+ / 5+ / 7+ cumulative buff tiers!
  */
 export const ThrillSeekersWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [targetInput, setTargetInput] = useState('');
 
   if (!battle || battle.factionId !== 'emperors-children') return null;
@@ -45,11 +45,25 @@ export const ThrillSeekersWidget: React.FC = () => {
     if (!label) return;
     updateBattleWithUndo((cur) => addTargetedEnemyThisPhase(cur, label));
     setTargetInput('');
+    triggerFactionFx({
+      primitive: 'electric-surge',
+      primary: '#D946EF',
+      secondary: '#F59E0B',
+      titleZh: `快感追尋鎖定：${label}`,
+      subtitleEn: 'THRILL SEEKERS',
+    });
   };
 
   const handleQuickMark = () => {
     const idx = state.targetedEnemiesThisPhase.length + 1;
     updateBattleWithUndo((cur) => addTargetedEnemyThisPhase(cur, `敵軍目標 #${idx}`));
+    triggerFactionFx({
+      primitive: 'electric-surge',
+      primary: '#D946EF',
+      secondary: '#F59E0B',
+      titleZh: `快感追尋鎖定 #${idx}`,
+      subtitleEn: 'THRILL SEEKERS',
+    });
   };
 
   const handleSettleCoterie = () => {
@@ -65,8 +79,23 @@ export const ThrillSeekersWidget: React.FC = () => {
     if (pledgeSnap <= 0) {
       showToast('本輪尚未設定誓約數（請先按 ＋ 設定本輪立誓殲滅數）！', 'info');
     } else if (met) {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#D946EF',
+        secondary: '#F59E0B',
+        titleZh: `色孽誓約達成 +${gained}`,
+        subtitleEn: 'COTERIE · PACT POINTS',
+      });
       showToast(`💜 誓約達成！獲得 +${gained} 契約點數 (Pact Points)！`, 'success');
     } else {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#DC2626',
+        secondary: '#D946EF',
+        variant: 'backlash',
+        titleZh: '誓約未達標！D3 致命傷',
+        subtitleEn: 'SLAANESH DISPLEASED',
+      });
       showToast('💀 誓約未達標！戰帥承受 D3 致命傷（記得於下方活卡扣血）！', 'error');
     }
   };

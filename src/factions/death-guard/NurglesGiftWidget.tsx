@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Biohazard, CheckCircle2, Radio, Sparkles } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { NurglesGiftPlagueId } from '../../types/schema.ts';
@@ -18,13 +18,29 @@ import {
  * - 1-click Plague selector (Rattlejoint Ague / Skullsquirm Blight / Scabrous Soulrot).
  */
 export const NurglesGiftWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
+  const prevRoundRef = useRef<number | null>(battle?.round ?? null);
+  const ng = battle?.nurglesGift ?? createInitialNurglesGiftState();
+  const hasSurgeThisRound = Boolean(battle && ng.plaguesurgeBonusRound === battle.round);
+  const rangeInfo = getContagionRangeInches(battle?.round ?? 1, hasSurgeThisRound ? 3 : 0);
+
+  useEffect(() => {
+    if (!battle || battle.factionId !== 'death-guard') return;
+    if (prevRoundRef.current !== null && prevRoundRef.current !== battle.round) {
+      const nextRange = getContagionRangeInches(battle.round, hasSurgeThisRound ? 3 : 0);
+      triggerFactionFx({
+        primitive: 'plague-aura',
+        primary: '#84CC16',
+        secondary: '#65A30D',
+        titleZh: `納垢瘟疫光環擴散 (${nextRange.totalInches}")`,
+        subtitleEn: "NURGLE'S GIFT · CONTAGION",
+      });
+    }
+    prevRoundRef.current = battle.round;
+  }, [battle?.round, battle?.factionId, hasSurgeThisRound, triggerFactionFx]);
 
   if (!battle || battle.factionId !== 'death-guard') return null;
 
-  const ng = battle.nurglesGift ?? createInitialNurglesGiftState();
-  const hasSurgeThisRound = ng.plaguesurgeBonusRound === battle.round;
-  const rangeInfo = getContagionRangeInches(battle.round, hasSurgeThisRound ? 3 : 0);
   const activePlague = getPlagueDefinition(ng.selectedPlague);
 
   const isVirulent = battle.selectedDetachmentIds.includes('dg-virulent-vectorium');
@@ -36,11 +52,27 @@ export const NurglesGiftWidget: React.FC = () => {
     if (ng.selectedPlague === plagueId) return;
     const def = getPlagueDefinition(plagueId);
     updateBattleWithUndo((cur) => selectNurglesGiftPlague(cur, plagueId));
+    triggerFactionFx({
+      primitive: 'plague-aura',
+      primary: '#84CC16',
+      secondary: '#65A30D',
+      titleZh: `納垢瘟疫：${def.nameZh}`,
+      subtitleEn: `NURGLE'S GIFT · ${def.nameEn}`,
+    });
     showToast(`☣️ 已切換納垢瘟疫：${def.nameZh} (${def.shortTagZh})`, 'success');
   };
 
   const handleToggleSurge = () => {
     updateBattleWithUndo((cur) => togglePlaguesurgeForRound(cur));
+    if (!hasSurgeThisRound) {
+      triggerFactionFx({
+        primitive: 'plague-aura',
+        primary: '#84CC16',
+        secondary: '#65A30D',
+        titleZh: `瘟疫湧動 +3" (${Math.min(12, rangeInfo.totalInches + 3)}")`,
+        subtitleEn: "NURGLE'S GIFT · PLAGUESURGE",
+      });
+    }
     showToast(
       hasSurgeThisRound ? '已關閉本輪 +3" 瘟疫光環加成' : '☣️ 已啟動 +3" 瘟疫湧動光環加成！',
       'info'

@@ -19,7 +19,7 @@ import {
  *   so active Orders remain visible during rolls, with 1-click expand for disembark/reinforcement Orders.
  */
 export const VoiceOfCommandWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
   const [selectedOrderId, setSelectedOrderId] = useState<GuardOrderId>('take-aim');
   const [expandedOutsideCommand, setExpandedOutsideCommand] = useState(false);
 
@@ -66,6 +66,13 @@ export const VoiceOfCommandWidget: React.FC = () => {
       return res.ok ? res.nextBattle : cur;
     });
     const unit = battle.liveUnits.find((u) => u.instanceId === instanceId);
+    triggerFactionFx({
+      primitive: 'tactical-sweep',
+      primary: '#84CC16',
+      secondary: '#D97706',
+      titleZh: `指揮號令：${selectedMeta.nameZh}`,
+      subtitleEn: 'VOICE OF COMMAND',
+    });
     showToast(
       `📢 已對「${unit?.nameZh ?? instanceId}」下達【${selectedMeta.nameZh} (${selectedMeta.shortZh})】`,
       'success'

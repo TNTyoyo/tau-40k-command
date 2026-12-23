@@ -16,7 +16,7 @@ import {
  * - Scintillating Legion Flux token tracker when `cd-scintillating-legion` is active.
  */
 export const ShadowOfChaosWidget: React.FC = () => {
-  const { battle, updateBattleWithUndo, showToast } = useAppStore();
+  const { battle, updateBattleWithUndo, showToast, triggerFactionFx } = useAppStore();
 
   if (!battle || battle.factionId !== 'chaos-daemons') return null;
 
@@ -25,11 +25,21 @@ export const ShadowOfChaosWidget: React.FC = () => {
   const isDaemonicIncursion = battle.selectedDetachmentIds.includes('cd-daemonic-incursion');
   const activeZonesCount =
     1 + (state.noMansLandActive ? 1 : 0) + (state.opponentDeploymentActive ? 1 : 0);
+  const hasExpandedShadow = state.noMansLandActive || state.opponentDeploymentActive;
 
   const handleToggleZone = (zone: 'no-mans-land' | 'opponent-deployment') => {
     const turningOn =
       zone === 'no-mans-land' ? !state.noMansLandActive : !state.opponentDeploymentActive;
     updateBattleWithUndo((cur) => toggleShadowZone(cur, zone));
+    if (turningOn) {
+      triggerFactionFx({
+        primitive: 'electric-surge',
+        primary: '#8B5CF6',
+        secondary: '#EC4899',
+        titleZh: `混沌陰影蔓延：${zone === 'no-mans-land' ? '無主之地' : '敵方部署區'}`,
+        subtitleEn: 'THE SHADOW OF CHAOS',
+      });
+    }
     showToast(
       `🌑 ${zone === 'no-mans-land' ? '無主之地' : '敵方部署區'} 混沌之影已${
         turningOn ? '開啟 (ON)' : '關閉 (OFF)'
@@ -41,7 +51,9 @@ export const ShadowOfChaosWidget: React.FC = () => {
   return (
     <section
       aria-label="混沌惡魔混沌之影互動面板"
-      className="tac-card p-3.5 sm:p-4 space-y-3 border-2 border-[#7C3AED] bg-gradient-to-br from-[#7C3AED]/18 via-transparent to-[#DC2626]/12 ring-2 ring-[#7C3AED]/20"
+      className={`tac-card p-3.5 sm:p-4 space-y-3 border-2 border-[#7C3AED] bg-gradient-to-br from-[#7C3AED]/18 via-transparent to-[#DC2626]/12 ring-2 ring-[#7C3AED]/20 ${
+        hasExpandedShadow ? 'fx-ambient-shadow' : ''
+      }`}
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-2">
