@@ -7,7 +7,7 @@
   "ruleset_version": "11e",
   "nameEn": "Chaos Daemons",
   "nameZh": "混沌惡魔",
-  "source": "Warhammer 40,000 11th Edition Chaos Daemons Faction Pack · GW MFM v1.6 (40k.app verified)",
+  "source": "Warhammer 40,000 第 11 版 Chaos Daemons Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "updated_at": "2026-12-06",
   "armyRules": [
     {
@@ -1667,7 +1667,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 305
+          "basePoints": 285
         }
       ],
       "stats": {
@@ -1793,7 +1793,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 280
+          "basePoints": 270
         }
       ],
       "stats": {
@@ -2252,7 +2252,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 105
+          "basePoints": 95
         }
       ],
       "stats": {
@@ -2767,7 +2767,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 95
+          "basePoints": 85
         }
       ],
       "stats": {
@@ -2845,7 +2845,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 320,
+          "basePoints": 310,
           "repetitionTax": [
             0,
             0,
@@ -2966,7 +2966,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 265,
+          "basePoints": 255,
           "repetitionTax": [
             0,
             0,
@@ -3106,7 +3106,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 320,
+          "basePoints": 310,
           "repetitionTax": [
             0,
             0,
@@ -3390,7 +3390,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 165
+          "basePoints": 190
         }
       ],
       "stats": {
@@ -3491,7 +3491,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 190
+          "basePoints": 175
         }
       ],
       "stats": {
@@ -3593,7 +3593,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 65
+          "basePoints": 55
         }
       ],
       "stats": {
@@ -4554,11 +4554,11 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 115,
+          "basePoints": 100,
           "repetitionTax": [
             0,
             0,
-            15
+            10
           ]
         }
       ],
@@ -4938,7 +4938,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 110
+          "basePoints": 100
         }
       ],
       "stats": {
@@ -5010,7 +5010,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 115
+          "basePoints": 105
         }
       ],
       "stats": {
@@ -5174,7 +5174,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 125
+          "basePoints": 115
         }
       ],
       "stats": {
@@ -5265,7 +5265,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 100
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -5340,7 +5340,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 45
+          "basePoints": 40
         },
         {
           "models": 6,
@@ -5617,7 +5617,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 115
+          "basePoints": 105
         }
       ],
       "stats": {
@@ -5729,11 +5729,11 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 110
+          "basePoints": 100
         },
         {
           "models": 6,
-          "basePoints": 220
+          "basePoints": 200
         }
       ],
       "stats": {
@@ -6409,7 +6409,7 @@
         },
         {
           "models": 6,
-          "basePoints": 190,
+          "basePoints": 180,
           "repetitionTax": [
             0,
             0,
@@ -6738,6 +6738,6 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06",
-  "sourceLabel": "Warhammer 40,000 11th Edition Chaos Daemons Faction Pack · GW MFM v1.6 (40k.app verified)"
+  "updatedAt": "2026-12-09",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Daemons Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

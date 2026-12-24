@@ -9,7 +9,7 @@ import { DEATH_GUARD_ROSTER_VALIDATORS } from './validators.ts';
 const DEATH_GUARD_BASELINE = deathGuardBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Death Guard (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Death Guard (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (NurglesGiftWidget) is attached at boot via factions/death-guard/index.ts.
  */
 export const DEATH_GUARD_FACTION_CONFIG: FactionConfig = {

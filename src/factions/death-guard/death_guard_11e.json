@@ -1,12 +1,12 @@
 {
   "factionId": "death-guard",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-01",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Death Guard Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Death Guard",
   "nameZh": "死亡守衛",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-01",
   "armyRuleNameEn": "Nurgle's Gift (Aura)",
   "armyRuleNameZh": "納垢之賜 (Nurgle's Gift)",
@@ -235,7 +235,7 @@
           "detachmentId": "dg-champions-of-contagion",
           "nameEn": "Cornucophagus",
           "nameZh": "疫角吞噬者",
-          "points": 35,
+          "points": 20,
           "restrictionEn": "LORD OF POXES only.",
           "restrictionZh": "僅限痘瘡領主。",
           "textEn": "Select an extra Plague that applies within bearer's Contagion Range all game.",
@@ -1318,7 +1318,7 @@
           "detachmentId": "dg-paragons-of-putrescence",
           "nameEn": "Host of the Hybridised Pox",
           "nameZh": "雜交痘瘡宿主",
-          "points": 40,
+          "points": 25,
           "restrictionEn": "DEATH GUARD INFANTRY only.",
           "restrictionZh": "僅限死亡守衛步兵。",
           "textEn": "Once per battle Command phase: pick a 2nd Plague active within this unit's Contagion Range all game!",
@@ -1329,7 +1329,7 @@
           "detachmentId": "dg-paragons-of-putrescence",
           "nameEn": "Rejuvenating Swarm",
           "nameZh": "再生蟲群",
-          "points": 20,
+          "points": 30,
           "restrictionEn": "Non-TERMINATOR INFANTRY only.",
           "restrictionZh": "僅限非終結者步兵。",
           "textEn": "Incoming S > T attacks suffer -1 to Wound.",
@@ -1407,7 +1407,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 375
+          "basePoints": 390
         }
       ],
       "stats": {
@@ -1568,7 +1568,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 90
+          "basePoints": 105
         }
       ],
       "stats": {
@@ -1807,7 +1807,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 185
+          "basePoints": 170
         }
       ],
       "stats": {
@@ -2573,7 +2573,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 60
+          "basePoints": 75
         }
       ],
       "stats": {
@@ -2964,7 +2964,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 90
+          "basePoints": 100
         },
         {
           "models": 7,
@@ -2972,7 +2972,7 @@
         },
         {
           "models": 10,
-          "basePoints": 175
+          "basePoints": 190
         }
       ],
       "stats": {
@@ -3208,7 +3208,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75,
+          "basePoints": 85,
           "repetitionTax": [
             0,
             0,
@@ -3366,7 +3366,7 @@
         },
         {
           "models": 10,
-          "basePoints": 370,
+          "basePoints": 390,
           "repetitionTax": [
             0,
             0,
@@ -3746,7 +3746,7 @@
         },
         {
           "models": 20,
-          "basePoints": 130
+          "basePoints": 140
         }
       ],
       "stats": {
@@ -4273,8 +4273,8 @@
       "wargearOptions": [
         {
           "id": "dg-defiler-arm",
-          "nameEn": "Secondary Armament (MFM v1.6 Wargear Pts)",
-          "nameZh": "副武器升級（MFM v1.6 裝備加點）",
+          "nameEn": "Secondary Armament (MFM v1.7 Wargear Pts)",
+          "nameZh": "副武器升級（MFM v1.7 裝備加點）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "reaper",
@@ -4307,8 +4307,8 @@
             },
             {
               "id": "hades",
-              "labelEn": "Hades lascannon (+15 pts)",
-              "labelZh": "冥王雷射砲（+15 分）",
+              "labelEn": "Hades lascannon (+10 pts)",
+              "labelZh": "冥王雷射砲（+10 分）",
               "addsWeaponIds": [
                 "dg-w-def-hades"
               ],
@@ -4316,7 +4316,7 @@
                 "dg-w-def-reaper",
                 "dg-w-def-heavy-reaper"
               ],
-              "pointsDelta": 15
+              "pointsDelta": 10
             }
           ]
         }
@@ -4694,7 +4694,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 95
+          "basePoints": 105
         },
         {
           "models": 2,

@@ -72,13 +72,13 @@ test('FACTION_CATALOG reaches 29 / 29 ready factions with World Eaters & Thousan
   }
 });
 
-test('World Eaters 11E: 0-error 2k (1995) & 1k (980) starters, ONSLAUGHT mutex & Angron Supreme Commander validator', () => {
+test('World Eaters 11E: 0-error 2k (2000) & 1k (1000) starters, ONSLAUGHT mutex & Angron Supreme Commander validator', () => {
   const eval2k = evaluateRoster(weConfig.defaultRoster, weConfig.baseline);
-  assert.equal(eval2k.totalPoints, 1995);
+  assert.equal(eval2k.totalPoints, 2000);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(weConfig.starter1000Roster!, weConfig.baseline);
-  assert.equal(eval1k.totalPoints, 980);
+  assert.equal(eval1k.totalPoints, 1000);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
   // ONSLAUGHT mutex: Goretrack Onslaught (2DP) + Brazen Engines (1DP) blocked
@@ -281,13 +281,13 @@ test('World Eaters 11E Blessings of Khorne Engine: Bloodshed +8D6, auto-eligibil
   assert.equal(battle.blessingsOfKhorne?.angronRebornTriggered, true);
 });
 
-test('Thousand Sons 11E: 0-error 2k (1990) & 1k (970) starters, MUTANT mutex & Magnus Supreme Commander validator', () => {
+test('Thousand Sons 11E: 0-error 2k (1990) & 1k (995) starters, MUTANT mutex & Magnus Supreme Commander validator', () => {
   const eval2k = evaluateRoster(tsConfig.defaultRoster, tsConfig.baseline);
   assert.equal(eval2k.totalPoints, 1990);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(tsConfig.starter1000Roster!, tsConfig.baseline);
-  assert.equal(eval1k.totalPoints, 970);
+  assert.equal(eval1k.totalPoints, 995);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
   // MUTANT mutex: Warpmeld Pact (2DP) + Servants of Change (1DP) blocked

@@ -9,7 +9,7 @@ import { THOUSAND_SONS_ROSTER_VALIDATORS } from './validators.ts';
 const THOUSAND_SONS_BASELINE = thousandSonsBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Thousand Sons (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Thousand Sons (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (CabalOfSorcerersWidget) is attached at boot via factions/thousand-sons/index.ts.
  */
 export const THOUSAND_SONS_FACTION_CONFIG: FactionConfig = {

@@ -9,7 +9,7 @@ import { CK_ROSTER_VALIDATORS } from './validators.ts';
 export const CK_BASELINE_DATA: FactionBaselineData = ckRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Chaos Knights (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Chaos Knights (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (HarbingersOfDreadWidget) is attached at boot via factions/chaos-knights/index.ts.
  */
 export const CK_FACTION_CONFIG: FactionConfig = {

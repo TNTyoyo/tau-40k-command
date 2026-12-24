@@ -1,12 +1,12 @@
 {
   "factionId": "chaos-space-marines",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-01",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Space Marines Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Chaos Space Marines",
   "nameZh": "混沌星際戰士",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-01",
   "armyRuleNameEn": "Dark Pacts",
   "armyRuleNameZh": "黑暗契約 (Dark Pacts)",
@@ -2957,7 +2957,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 95
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -3202,7 +3202,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 95
+          "basePoints": 85
         }
       ],
       "stats": {
@@ -3545,8 +3545,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         },
         {
           "id": "csm-kravek-morne-strategic-commander",
@@ -3572,7 +3572,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 150
+          "basePoints": 140
         }
       ],
       "stats": {
@@ -4072,7 +4072,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 85
+          "basePoints": 75
         }
       ],
       "stats": {
@@ -4853,7 +4853,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 65
         }
       ],
       "stats": {
@@ -5136,8 +5136,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         },
         {
           "id": "csm-red-corsairs-reave-captain-strategic-commander",
@@ -5684,11 +5684,11 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 95
+          "basePoints": 85
         },
         {
           "models": 10,
-          "basePoints": 180
+          "basePoints": 165
         }
       ],
       "stats": {
@@ -5880,7 +5880,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 65,
+          "basePoints": 75,
           "repetitionTax": [
             0,
             0,
@@ -6111,7 +6111,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 80
+          "basePoints": 75
         },
         {
           "models": 6,
@@ -6274,16 +6274,16 @@
           "repetitionTax": [
             0,
             0,
-            30
+            40
           ]
         },
         {
           "models": 10,
-          "basePoints": 370,
+          "basePoints": 390,
           "repetitionTax": [
             0,
             0,
-            30
+            40
           ]
         }
       ],
@@ -6471,7 +6471,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 140,
+          "basePoints": 130,
           "repetitionTax": [
             0,
             0,
@@ -6480,7 +6480,7 @@
         },
         {
           "models": 10,
-          "basePoints": 280,
+          "basePoints": 260,
           "repetitionTax": [
             0,
             0,
@@ -6720,7 +6720,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 135,
+          "basePoints": 125,
           "repetitionTax": [
             0,
             0,
@@ -6935,8 +6935,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },
@@ -7057,7 +7057,7 @@
       "pointsTiers": [
         {
           "models": 2,
-          "basePoints": 160,
+          "basePoints": 150,
           "repetitionTax": [
             0,
             0,
@@ -7184,7 +7184,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 130,
+          "basePoints": 120,
           "repetitionTax": [
             0,
             0,
@@ -7274,7 +7274,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 115,
+          "basePoints": 105,
           "repetitionTax": [
             0,
             0,
@@ -7283,7 +7283,7 @@
         },
         {
           "models": 10,
-          "basePoints": 225,
+          "basePoints": 210,
           "repetitionTax": [
             0,
             0,
@@ -7380,7 +7380,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 120,
+          "basePoints": 110,
           "repetitionTax": [
             0,
             0,
@@ -7389,7 +7389,7 @@
         },
         {
           "models": 10,
-          "basePoints": 220,
+          "basePoints": 200,
           "repetitionTax": [
             0,
             0,
@@ -7470,8 +7470,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },
@@ -7567,7 +7567,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 130,
+          "basePoints": 115,
           "repetitionTax": [
             0,
             0,
@@ -7809,7 +7809,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 140,
+          "basePoints": 130,
           "repetitionTax": [
             0,
             0,
@@ -7921,7 +7921,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 145,
+          "basePoints": 135,
           "repetitionTax": [
             0,
             0,
@@ -8033,7 +8033,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 180,
+          "basePoints": 170,
           "repetitionTax": [
             0,
             0,
@@ -8245,8 +8245,8 @@
       "wargearOptions": [
         {
           "id": "defiler-arm",
-          "nameEn": "Secondary Armament (MFM v1.6 Wargear Pts)",
-          "nameZh": "副武器升級（MFM v1.6 裝備加點）",
+          "nameEn": "Secondary Armament (MFM v1.7 Wargear Pts)",
+          "nameZh": "副武器升級（MFM v1.7 裝備加點）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "reaper",
@@ -8279,8 +8279,8 @@
             },
             {
               "id": "hades",
-              "labelEn": "Hades lascannon (+15 pts)",
-              "labelZh": "冥王雷射砲（+15 分）",
+              "labelEn": "Hades lascannon (+10 pts)",
+              "labelZh": "冥王雷射砲（+10 分）",
               "addsWeaponIds": [
                 "csm-w-defiler-hades"
               ],
@@ -8288,7 +8288,7 @@
                 "csm-w-defiler-reaper",
                 "csm-w-defiler-heavy-reaper"
               ],
-              "pointsDelta": 15
+              "pointsDelta": 10
             }
           ]
         }
@@ -8409,7 +8409,7 @@
       "wargearOptions": [
         {
           "id": "ff-guns",
-          "nameEn": "Main Weapons (MFM v1.6: +5 pts per Ectoplasma)",
+          "nameEn": "Main Weapons (MFM v1.7: +5 pts per Ectoplasma)",
           "nameZh": "主砲配置（靈質電漿砲每門 +5 分）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -8568,7 +8568,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 175
+          "basePoints": 155
         }
       ],
       "stats": {

@@ -9,7 +9,7 @@ import { WORLD_EATERS_ROSTER_VALIDATORS } from './validators.ts';
 const WORLD_EATERS_BASELINE = worldEatersBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for World Eaters (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for World Eaters (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (BlessingsOfKhorneWidget) is attached at boot via factions/world-eaters/index.ts.
  */
 export const WORLD_EATERS_FACTION_CONFIG: FactionConfig = {

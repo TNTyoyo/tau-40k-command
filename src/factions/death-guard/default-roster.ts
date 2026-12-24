@@ -1,22 +1,22 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Death Guard 2,000-pt Strike Force Starter Roster (GW MFM v1.6).
- * Total: 2,000 / 2,000 pts (0 errors, 3 / 3 DP: Virulent Vectorium).
- * - Mortarion (Warlord, 375) + Typhus (90)
+ * 11th Edition Death Guard 2,000-pt Strike Force Starter Roster (GW MFM v1.7).
+ * Total: 1,980 / 2,000 pts (0 errors, 3 / 3 DP: Virulent Vectorium).
+ * - Mortarion (Warlord, 390) + Typhus (105)
  * - Lord of Contagion (110 + Furnace of Plagues 25 = 135) + Lord of Virulence (90)
- * - Biologus Putrifier (60) + Malignant Plaguecaster (60) [Dual Leaders on 10m Plague Marines!]
- * - Plague Marines 10m (175) + Plague Marines 5m (90) + Chaos Rhino (75)
+ * - Biologus Putrifier (60) + Malignant Plaguecaster (75) [Dual Leaders on 10m Plague Marines!]
+ * - Plague Marines 10m (190) + Chaos Rhino (85)
  * - 2× Deathshroud Terminators 3m (150×2 = 300) + 2× Poxwalkers 10m (65×2 = 130)
  * - 2× Foetid Bloat-Drone w/ Heavy Blight Launcher (125×2 = 250) + Plagueburst Crawler (170)
  */
 export const DEFAULT_DG_ROSTER: ArmyRoster = {
   id: 'dg-starter-2000-11e',
-  name: '死亡守衛・劇毒病媒主力軍 (11E · 2,000 分)',
+  name: '死亡守衛・劇毒病媒主力軍 (11E · 1,980 分)',
   factionId: 'death-guard',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['dg-virulent-vectorium'],
-  updatedAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'dg-2k-mortarion',
@@ -92,21 +92,6 @@ export const DEFAULT_DG_ROSTER: ArmyRoster = {
                 : i < 8
                   ? 'blight-launcher'
                   : 'plasma',
-        },
-      })),
-    },
-    {
-      instanceId: 'dg-2k-pm-5',
-      unitId: 'dg-plague-marines',
-      modelCount: 5,
-      isWarlord: false,
-      selectedDrones: [],
-      unitWideChoices: {},
-      modelSelections: Array.from({ length: 5 }, (_, i) => ({
-        modelIndex: i + 1,
-        label: i === 0 ? '瘟疫冠軍' : `瘟疫陸戰隊 #${i + 1}`,
-        choices: {
-          'pm-special': i < 2 ? 'heavy-plague' : i === 2 ? 'spewer' : i === 3 ? 'blight-launcher' : 'bolter',
         },
       })),
     },
@@ -202,20 +187,20 @@ export const DEFAULT_DG_ROSTER: ArmyRoster = {
 };
 
 /**
- * 11th Edition Death Guard 1,000-pt Incursion Novice Starter Roster (GW MFM v1.6).
- * Total: 990 / 1,000 pts (0 errors, 3 / 3 DP: Virulent Vectorium).
- * - Typhus (Warlord, 90) + Lord of Contagion (110 + Daemon Weapon of Nurgle 10 = 120)
- * - Biologus Putrifier (60) + Foul Blightspawn (60) [Dual Leaders on 10m Plague Marines!]
- * - Plague Marines 10m (175) + Chaos Rhino (75) + Deathshroud Terminators 3m (150)
- * - Poxwalkers 10m (65) + Foetid Bloat-Drone (100) + Myphitic Blight-haulers 1m (95)
+ * 11th Edition Death Guard 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7).
+ * Total: 980 / 1,000 pts (0 errors, 3 / 3 DP: Virulent Vectorium).
+ * - Typhus (Warlord, 105) + Lord of Contagion (110 + Daemon Weapon of Nurgle 10 = 120)
+ * - Biologus Putrifier (60)
+ * - Plague Marines 10m (190) + Chaos Rhino (85) + Deathshroud Terminators 3m (150)
+ * - Poxwalkers 10m (65) + Foetid Bloat-Drone (100) + Myphitic Blight-haulers 1m (105)
  */
 export const STARTER_1000_DG_ROSTER: ArmyRoster = {
   id: 'dg-starter-1000-11e',
-  name: '死亡守衛・新手瘟疫先遣隊 (11E · 1,000 分)',
+  name: '死亡守衛・新手瘟疫先遣隊 (11E · 980 分)',
   factionId: 'death-guard',
   battleSize: 'incursion',
   selectedDetachmentIds: ['dg-virulent-vectorium'],
-  updatedAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'dg-1k-typhus',
@@ -244,15 +229,6 @@ export const STARTER_1000_DG_ROSTER: ArmyRoster = {
       selectedDrones: [],
       unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '生物腐化師', choices: {} }],
-    },
-    {
-      instanceId: 'dg-1k-blightspawn',
-      unitId: 'dg-foul-blightspawn',
-      modelCount: 1,
-      isWarlord: false,
-      selectedDrones: [],
-      unitWideChoices: {},
-      modelSelections: [{ modelIndex: 1, label: '污穢瘟疫使', choices: {} }],
     },
     {
       instanceId: 'dg-1k-pm',

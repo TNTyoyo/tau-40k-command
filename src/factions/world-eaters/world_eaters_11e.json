@@ -1,12 +1,12 @@
 {
   "factionId": "world-eaters",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-02",
+  "sourceLabel": "Warhammer 40,000 第 11 版 World Eaters Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "World Eaters",
   "nameZh": "吞世者",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-02",
   "armyRuleNameEn": "Blessings of Khorne",
   "armyRuleNameZh": "恐虐賜福 (Blessings of Khorne)",
@@ -1260,7 +1260,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 330
+          "basePoints": 350
         }
       ],
       "keywords": [
@@ -1610,7 +1610,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 200
+          "basePoints": 180
         }
       ],
       "keywords": [
@@ -1826,7 +1826,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 95
+          "basePoints": 105
         }
       ],
       "keywords": [
@@ -2130,11 +2130,11 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 170
+          "basePoints": 180
         },
         {
           "models": 20,
-          "basePoints": 330
+          "basePoints": 340
         }
       ],
       "keywords": [
@@ -2322,7 +2322,13 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -2702,11 +2708,21 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 130
+          "basePoints": 135,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         },
         {
           "models": 6,
-          "basePoints": 260
+          "basePoints": 270,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         }
       ],
       "keywords": [
@@ -3164,7 +3180,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 140
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         }
       ],
       "keywords": [
@@ -3696,7 +3717,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 175
+          "basePoints": 155
         }
       ],
       "keywords": [

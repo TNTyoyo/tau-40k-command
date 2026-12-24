@@ -1,12 +1,12 @@
 {
   "factionId": "thousand-sons",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-02",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Thousand Sons Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Thousand Sons",
   "nameZh": "千子",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-02",
   "armyRuleNameEn": "Cabal of Sorcerers",
   "armyRuleNameZh": "巫師秘會 (Cabal of Sorcerers · 四大儀式)",
@@ -77,7 +77,7 @@
           "detachmentId": "ts-grand-coven",
           "nameEn": "Lord of Forbidden Lore",
           "nameZh": "禁忌知識領主",
-          "points": 20,
+          "points": 15,
           "restrictionEn": "THOUSAND SONS model only.",
           "restrictionZh": "僅限千子模型。",
           "textEn": "Add 6\" to the range of Rituals manifested by bearer.",
@@ -274,7 +274,7 @@
           "detachmentId": "ts-rubricae-phalanx",
           "nameEn": "Stave Abominus",
           "nameZh": "憎惡法杖",
-          "points": 20,
+          "points": 15,
           "restrictionEn": "THOUSAND SONS INFANTRY model only.",
           "restrictionZh": "僅限千子步兵。",
           "textEn": "Bearer's melee weapons gain [SUSTAINED HITS D3] and [DEVASTATING WOUNDS].",
@@ -596,7 +596,7 @@
           "detachmentId": "ts-changehost-of-deceit",
           "nameEn": "Diabolic Savant",
           "nameZh": "魔性學者",
-          "points": 20,
+          "points": 15,
           "restrictionEn": "THOUSAND SONS INFANTRY model only.",
           "restrictionZh": "僅限千子步兵。",
           "textEn": "Within 6\" of Scintillating Legions, +1 to Psychic test when Channelling the Warp.",
@@ -1139,7 +1139,7 @@
           "detachmentId": "ts-ritual-of-regeneration",
           "nameEn": "Curse of Life",
           "nameZh": "生命詛咒（回血 +3！）",
-          "points": 20,
+          "points": 30,
           "restrictionEn": "Infantry/Mounted Thousand Sons Psyker model only.",
           "restrictionZh": "步兵／騎乘千子靈能模型。",
           "textEn": "Add 3 to wounds healed by Sorcerous Invigoration.",
@@ -1441,7 +1441,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 455
+          "basePoints": 440
         }
       ],
       "keywords": [
@@ -1590,7 +1590,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 105
+          "basePoints": 95
         }
       ],
       "keywords": [
@@ -1705,7 +1705,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 170
+          "basePoints": 185
         }
       ],
       "keywords": [
@@ -1822,7 +1822,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 170
+          "basePoints": 160,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -2070,7 +2075,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 95
+          "basePoints": 85
         }
       ],
       "keywords": [
@@ -2200,7 +2205,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 105
+          "basePoints": 100
         }
       ],
       "keywords": [
@@ -2321,7 +2326,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 100
+          "basePoints": 95,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -2625,11 +2635,21 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 115
+          "basePoints": 105,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 10,
-          "basePoints": 210
+          "basePoints": 190,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -2923,7 +2943,12 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 200
+          "basePoints": 190,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
         },
         {
           "models": 10,
@@ -3997,7 +4022,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 185
+          "basePoints": 175,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -4240,7 +4270,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 110
+          "basePoints": 100
         }
       ],
       "keywords": [
@@ -4404,7 +4434,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 175
+          "basePoints": 160
         }
       ],
       "keywords": [

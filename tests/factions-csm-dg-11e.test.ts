@@ -72,12 +72,12 @@ test('Chaos Space Marines 11E: 54 non-Legends units, 17 detachments, NIGHTMARE m
   // 2,000-pt & 1,000-pt starters are 0-error legal
   const eval2k = evaluateRoster(DEFAULT_CSM_ROSTER, csmConfig.baseline);
   assert.equal(eval2k.isValid, true);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1995);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(STARTER_1000_CSM_ROSTER, csmConfig.baseline);
   assert.equal(eval1k.isValid, true);
-  assert.equal(eval1k.totalPoints, 1000);
+  assert.equal(eval1k.totalPoints, 980);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
   // NIGHTMARE exclusiveTag mutex blocks Nightmare Hunt (2DP) + Murdertalon Raiders (1DP)
@@ -178,12 +178,12 @@ test('Death Guard 11E: 30 core units, 9 detachments, Plague Marines dual-leader,
 
   const eval2k = evaluateRoster(DEFAULT_DG_ROSTER, dgConfig.baseline);
   assert.equal(eval2k.isValid, true);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1980);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(STARTER_1000_DG_ROSTER, dgConfig.baseline);
   assert.equal(eval1k.isValid, true);
-  assert.equal(eval1k.totalPoints, 990);
+  assert.equal(eval1k.totalPoints, 980);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
   // Plague Marines dual-leader rule: Biologus Putrifier + Malignant Plaguecaster can BOTH attach!

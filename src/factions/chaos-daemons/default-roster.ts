@@ -1,8 +1,8 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Chaos Daemons 2,000-pt Starter Roster (MFM v1.6):
- * Daemonic Incursion (3 DP) — Be'lakor + 3 Greater Daemons (GUO/Bloodthirster/LoC) + Battleline & Skirmishers = 2,000 / 2,000 pts.
+ * 11th Edition Chaos Daemons 2,000-pt Starter Roster (MFM v1.7):
+ * Daemonic Incursion (3 DP) — Be'lakor + 3 Greater Daemons (GUO/Bloodthirster/LoC) + Bloodmaster + Battleline & Skirmishers = 2,000 / 2,000 pts.
  */
 export const DEFAULT_CD_ROSTER: ArmyRoster = {
   id: 'cd-default-2000',
@@ -115,13 +115,22 @@ export const DEFAULT_CD_ROSTER: ArmyRoster = {
       modelSelections: [],
       selectedDrones: [],
     },
+    {
+      instanceId: 'cd-2k-bloodmaster',
+      unitId: 'cd-bloodmaster',
+      modelCount: 1,
+      isWarlord: false,
+      unitWideChoices: {},
+      modelSelections: [],
+      selectedDrones: [],
+    },
   ],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };
 
 /**
- * 11th Edition Chaos Daemons 1,000-pt Starter Roster (MFM v1.6):
- * Daemonic Incursion (3 DP) — GUO + Bloodthirster + Battleline + Flamers + Flesh Hounds = 990 / 1,000 pts.
+ * 11th Edition Chaos Daemons 1,000-pt Starter Roster (MFM v1.7):
+ * Daemonic Incursion (3 DP) — GUO + Bloodthirster + Battleline + Flamers + Flesh Hounds + Nurglings = 990 / 1,000 pts.
  */
 export const STARTER_1000_CD_ROSTER: ArmyRoster = {
   id: 'cd-starter-1000',
@@ -188,6 +197,15 @@ export const STARTER_1000_CD_ROSTER: ArmyRoster = {
       modelSelections: [],
       selectedDrones: [],
     },
+    {
+      instanceId: 'cd-1k-nurg',
+      unitId: 'cd-nurglings',
+      modelCount: 3,
+      isWarlord: false,
+      unitWideChoices: {},
+      modelSelections: [],
+      selectedDrones: [],
+    },
   ],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };

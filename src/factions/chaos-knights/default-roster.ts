@@ -20,7 +20,7 @@ function makeUnit(
 
 /**
  * 11th Edition Chaos Knights 2,000-pt Starter (Infernal Lance · 3DP)
- * Exact MFM v1.6 points: 2,000 / 2,000 pts, 0 errors!
+ * Exact MFM v1.7 points: 2,000 / 2,000 pts, 0 errors!
  */
 export const DEFAULT_CK_ROSTER: ArmyRoster = {
   id: 'ck-starter-2000-11e',
@@ -28,7 +28,7 @@ export const DEFAULT_CK_ROSTER: ArmyRoster = {
   factionId: 'chaos-knights',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['ck-infernal-lance'],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ck-2k-dsp', 'ck-knight-despoiler', 1, { isWarlord: true, enhancementId: 'ck-enh-il-eng' }), // 360 + 35 = 395
     makeUnit('ck-2k-ram', 'ck-knight-rampager', 1, { enhancementId: 'ck-enh-il-diab' }), // 350 + 25 = 375
@@ -42,7 +42,7 @@ export const DEFAULT_CK_ROSTER: ArmyRoster = {
 
 /**
  * 11th Edition Chaos Knights 1,000-pt Novice Starter (Traitoris Lance · 2DP)
- * Exact MFM v1.6 points: 1,000 / 1,000 pts, 0 errors!
+ * Exact MFM v1.7 points: 1,000 / 1,000 pts, 0 errors!
  */
 export const STARTER_1000_CK_ROSTER: ArmyRoster = {
   id: 'ck-starter-1000-11e',
@@ -50,7 +50,7 @@ export const STARTER_1000_CK_ROSTER: ArmyRoster = {
   factionId: 'chaos-knights',
   battleSize: 'incursion',
   selectedDetachmentIds: ['ck-traitoris-lance'],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ck-1k-abo', 'ck-knight-abominant', 1, { isWarlord: true, enhancementId: 'ck-enh-tl-veil' }), // 350 + 35 = 385
     makeUnit('ck-1k-rui', 'ck-knight-ruinator', 1, { enhancementId: 'ck-enh-tl-nm' }), // 325 + 20 = 345

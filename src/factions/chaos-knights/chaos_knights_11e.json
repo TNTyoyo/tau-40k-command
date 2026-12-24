@@ -36,7 +36,7 @@
           "detachmentId": "ck-infernal-lance",
           "nameEn": "Blasphemous Engine",
           "nameZh": "褻瀆引擎",
-          "points": 35,
+          "points": 25,
           "restrictionEn": "CHAOS KNIGHTS model only.",
           "restrictionZh": "限混沌騎士角色",
           "textEn": "Add 2 to Wounds. Re-roll Leadership tests for Malefic Surge.",
@@ -210,7 +210,7 @@
           "detachmentId": "ck-traitoris-lance",
           "nameEn": "Malevolent Heraldry",
           "nameZh": "惡毒紋章",
-          "points": 30,
+          "points": 20,
           "restrictionEn": "CHAOS KNIGHTS model only.",
           "restrictionZh": "限混沌騎士角色",
           "textEn": "While bearer is on battlefield, re-roll one or both dice when rolling randomly for Dread abilities.",
@@ -397,7 +397,7 @@
           "detachmentId": "ck-lords-of-dread",
           "nameEn": "Blade of Celerity",
           "nameZh": "迅捷之刃",
-          "points": 35,
+          "points": 25,
           "restrictionEn": "CHAOS KNIGHTS model only.",
           "restrictionZh": "限混沌騎士角色",
           "textEn": "Ranged weapons have [ASSAULT]. Once per battle in Fight phase: gain Fights First.",
@@ -408,7 +408,7 @@
           "detachmentId": "ck-lords-of-dread",
           "nameEn": "Blessing of the Dark Master",
           "nameZh": "暗黑之主賜福",
-          "points": 20,
+          "points": 30,
           "restrictionEn": "CHAOS KNIGHTS model only.",
           "restrictionZh": "限混沌騎士角色",
           "textEn": "Bearer has Stealth. Once per battle, after a save, change Damage of an attack to 0.",
@@ -1839,7 +1839,7 @@
           "nameEn": "Dread Dominion (Aura) & Seething Hatred",
           "nameZh": "恐懼領地（9\" 戰犬 +1 OC/+1 Ld）· 每次攻擊免費重擲 1 顆命中或致傷",
           "type": "datasheet",
-          "textEn": "Dread Dominion (9\" Aura): friendly WAR DOGS improve Ld and OC by 1. Seething Hatred: re-roll 1 Hit or 1 Wound roll each time selected to shoot/fight. (MFM v1.6: Battle cannon +10, Gatling +25).",
+          "textEn": "Dread Dominion (9\" Aura): friendly WAR DOGS improve Ld and OC by 1. Seething Hatred: re-roll 1 Hit or 1 Wound roll each time selected to shoot/fight. (MFM v1.7: Battle cannon +10, Gatling +25).",
           "textZh": "9\" 內戰犬 OC +1、Ld 改善 1；每次射擊/近戰免費重擲 1 顆命中或致傷！"
         },
         {
@@ -2189,7 +2189,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 390,
+          "basePoints": 400,
           "repetitionTax": [
             0,
             20,
@@ -4366,5 +4366,5 @@
     }
   ],
   "updatedAt": "2026-12-09",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Knights Faction Pack (App v2.8.1 · GW MFM v1.6 · Update v1.7)"
+  "sourceLabel": "Warhammer 40,000 第 11 版 Chaos Knights Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

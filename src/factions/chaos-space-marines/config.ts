@@ -9,7 +9,7 @@ import { CSM_ROSTER_VALIDATORS } from './validators.ts';
 const CSM_BASELINE = csmBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Chaos Space Marines (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Chaos Space Marines (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (DarkPactsWidget) is attached at boot via factions/chaos-space-marines/index.ts.
  */
 export const CSM_FACTION_CONFIG: FactionConfig = {

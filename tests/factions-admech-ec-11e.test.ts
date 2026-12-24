@@ -292,12 +292,12 @@ test('Emperor’s Children 2,000-pt & 1,000-pt 11E starters evaluate cleanly wit
   const ec = getFactionById('emperors-children');
   const eval2k = evaluateRoster(DEFAULT_EC_ROSTER, ec);
   const errs2k = getErrorMessages(eval2k);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1970);
   assert.equal(errs2k.length, 0, JSON.stringify(errs2k));
 
   const eval1k = evaluateRoster(STARTER_1000_EC_ROSTER, ec);
   const errs1k = getErrorMessages(eval1k);
-  assert.equal(eval1k.totalPoints, 1000);
+  assert.equal(eval1k.totalPoints, 990);
   assert.equal(errs1k.length, 0, JSON.stringify(errs1k));
 });
 

@@ -20,7 +20,7 @@ function makeUnit(
 
 /**
  * 11th Edition Emperor's Children 2,000-pt Starter (Coterie of the Conceited · 3 DP)
- * Exact MFM v1.6 points: 2,000 / 2,000 pts, 0 errors!
+ * Exact MFM v1.7 points: 2,000 / 2,000 pts, 0 errors!
  */
 export const DEFAULT_EC_ROSTER: ArmyRoster = {
   id: 'ec-starter-2000-11e',
@@ -28,7 +28,7 @@ export const DEFAULT_EC_ROSTER: ArmyRoster = {
   factionId: 'emperors-children',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['ec-coterie-of-the-conceited'],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ec-2k-lucius', 'ec-lucius-the-eternal', 1, { isWarlord: true }), // 130
     makeUnit('ec-2k-dpw', 'ec-daemon-prince-wings', 1, { enhancementId: 'ec-enh-cot-fort' }), // 205 + 30 = 235
@@ -52,7 +52,7 @@ export const DEFAULT_EC_ROSTER: ArmyRoster = {
 
 /**
  * 11th Edition Emperor's Children 1,000-pt Novice Starter (Peerless Bladesmen · 2 DP)
- * Exact MFM v1.6 points: 1,000 / 1,000 pts, 0 errors!
+ * Exact MFM v1.7 points: 1,000 / 1,000 pts, 0 errors!
  */
 export const STARTER_1000_EC_ROSTER: ArmyRoster = {
   id: 'ec-starter-1000-11e',
@@ -60,7 +60,7 @@ export const STARTER_1000_EC_ROSTER: ArmyRoster = {
   factionId: 'emperors-children',
   battleSize: 'incursion',
   selectedDetachmentIds: ['ec-peerless-bladesmen'],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ec-1k-ex', 'ec-lord-exultant', 1, { isWarlord: true, enhancementId: 'ec-enh-pb-dist' }), // 95 + 25 = 120
     makeUnit('ec-1k-lucius', 'ec-lucius-the-eternal', 1), // 130

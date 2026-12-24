@@ -9,7 +9,7 @@ import { EC_ROSTER_VALIDATORS } from './validators.ts';
 const EC_BASELINE = ecBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Emperor's Children (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Emperor's Children (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (ThrillSeekersWidget) is attached at boot via factions/emperors-children/index.ts.
  */
 export const EC_FACTION_CONFIG: FactionConfig = {

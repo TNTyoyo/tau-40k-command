@@ -3,7 +3,7 @@
   "ruleset_version": "11e",
   "nameEn": "Emperor's Children",
   "nameZh": "帝皇之子",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Emperor's Children Faction Pack (App v2.8.1 · GW MFM v1.6)",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Emperor's Children Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "lastSyncedAt": "2026-12-06",
   "armyRules": [
     {
@@ -1644,7 +1644,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 340
+          "basePoints": 315
         }
       ],
       "rangedWeapons": [
@@ -2303,7 +2303,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 205,
+          "basePoints": 190,
           "repetitionTax": [
             0,
             20
@@ -2399,7 +2399,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 95
+          "basePoints": 90
         },
         {
           "models": 10,
@@ -2665,7 +2665,7 @@
       "pointsTiers": [
         {
           "models": 6,
-          "basePoints": 160,
+          "basePoints": 150,
           "repetitionTax": [
             0,
             0,
@@ -3103,7 +3103,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 70,
+          "basePoints": 75,
           "repetitionTax": [
             0,
             0,
@@ -3611,7 +3611,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 175
+          "basePoints": 155
         }
       ],
       "rangedWeapons": [
@@ -4090,5 +4090,5 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-06"
+  "updatedAt": "2026-12-09"
 }

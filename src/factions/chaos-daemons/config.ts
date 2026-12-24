@@ -9,7 +9,7 @@ import { CD_ROSTER_VALIDATORS } from './validators.ts';
 export const CD_BASELINE_DATA: FactionBaselineData = cdRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Chaos Daemons (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Chaos Daemons (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (ShadowOfChaosWidget) is attached at boot via factions/chaos-daemons/index.ts.
  */
 export const CD_FACTION_CONFIG: FactionConfig = {
