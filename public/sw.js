@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tau-tactical-command-v3';
+const CACHE_VERSION = 'tau-tactical-command-v4';
 const PRECACHE_URLS = [
   './',
   './index.html',
