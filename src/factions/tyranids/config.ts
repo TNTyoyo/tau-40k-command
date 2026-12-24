@@ -9,7 +9,7 @@ import { TYRANIDS_ROSTER_VALIDATORS } from './validators.ts';
 const TYRANIDS_BASELINE = tyranidsBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Tyranids (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Tyranids (11th Edition Faction Pack · GW MFM v1.7 (2026-12-09) / App v2.9.0).
  * Browser UI widget (SynapseShadowWidget) is attached at boot via factions/tyranids/index.ts.
  */
 export const TYRANIDS_FACTION_CONFIG: FactionConfig = {

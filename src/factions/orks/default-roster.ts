@@ -9,7 +9,7 @@ function makeModels(count: number, leaderLabel: string, memberPrefix: string, ch
 }
 
 /**
- * 2,000-pt Strike Force default starter roster for Orks (11th Edition Codex, MFM v1.6):
+ * 2,000-pt Strike Force default starter roster for Orks (11th Edition Codex, MFM v1.7):
  * - Detachment: War Horde (3 / 3 DP)
  * - Exact total: 1,990 / 2,000 pts, 0 errors, 0 repetition tax penalties, Ghazghkull Thraka as Warlord
  */
@@ -51,7 +51,6 @@ export function createDefaultOrksRoster(): ArmyRoster {
         unitId: 'ork-warboss-mega-armour',
         modelCount: 1,
         isWarlord: false,
-        enhancementId: 'enh-ork-kunnin-brutal',
         unitWideChoices: {},
         modelSelections: [{ modelIndex: 1, label: '兆甲戰爭老大 #1', choices: {} }],
         selectedDrones: [],
@@ -199,7 +198,7 @@ export function createDefaultOrksRoster(): ArmyRoster {
 /**
  * 1,000-pt Incursion novice quick-start roster for Orks:
  * - Showcases 11e Incursion single 3-DP detachment exemption (War Horde solo = 0 errors!)
- * - Exact total: 975 / 1,000 pts, 0 errors, balanced Boyz + Trukks + Nobz + Meganobz + Scoring
+ * - Exact total: 985 / 1,000 pts, 0 errors, balanced Boyz + Trukks + Nobz + Meganobz + Scoring
  */
 export function createStarter1000OrksRoster(): ArmyRoster {
   return {

@@ -1,12 +1,12 @@
 {
   "factionId": "leagues-of-votann",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Leagues of Votann Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-05",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Leagues of Votann Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Leagues of Votann",
   "nameZh": "沃坦聯盟",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-05",
   "armyRuleNameEn": "Prioritised Efficiency",
   "armyRuleNameZh": "效率優先 (Prioritised Efficiency · YP 與雙姿態)",
@@ -801,7 +801,7 @@
           "detachmentId": "lov-hearthfyre-arsenal",
           "nameEn": "Mantle of Elders",
           "nameZh": "長老披風（花 YP 2+ 返還！）",
-          "points": 10,
+          "points": 15,
           "restrictionEn": "MEMNYR STRATEGIST only.",
           "restrictionZh": "僅限記憶智者。",
           "textEn": "When spending YP on Optimal Application, roll 2+ to regain 1YP.",
@@ -812,7 +812,7 @@
           "detachmentId": "lov-hearthfyre-arsenal",
           "nameEn": "Graviton Vault",
           "nameZh": "重力寶庫（壓制巨獸載具）",
-          "points": 5,
+          "points": 10,
           "restrictionEn": "IRON-MASTER only.",
           "restrictionZh": "僅限鐵匠大師。",
           "textEn": "Hit enemy MONSTER/VEHICLE is suppressed (-1 Hit until your next turn).",
@@ -1175,7 +1175,7 @@
           "detachmentId": "lov-persecution-prospect",
           "nameEn": "Writ of Acquisition",
           "nameZh": "收購令狀（射中受襲敵賺 YP！）",
-          "points": 10,
+          "points": 20,
           "restrictionEn": "LEAGUES OF VOTANN model only.",
           "restrictionZh": "僅限沃坦角色。",
           "textEn": "After shooting, gain 1YP per Assailed enemy hit (max 3YP).",
@@ -1642,7 +1642,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 100
+          "basePoints": 80
         }
       ],
       "rangedWeapons": [
@@ -1882,8 +1882,8 @@
           "id": "lov-ab-bur-todo",
           "nameEn": "Buri Aegnirssen (11E Datasheet)",
           "nameZh": "11 版布里・艾格尼森傳奇技能",
-          "textEn": "11th Edition Leagues of Votann Epic Hero (85 pts verified in MFM v1.6). // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
-          "textZh": "11 版沃坦新登場史詩英雄（MFM v1.6 點數 85 分已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+          "textEn": "11th Edition Leagues of Votann Epic Hero (85 pts verified in MFM v1.7). // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
+          "textZh": "11 版沃坦新登場史詩英雄（MFM v1.7 點數 85 分已核對）。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
         },
         {
           "id": "lov-buri-aegnirssen-strategic-commander",
@@ -1925,7 +1925,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 65
+          "basePoints": 75
         }
       ],
       "rangedWeapons": [

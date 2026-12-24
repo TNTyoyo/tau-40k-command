@@ -132,7 +132,7 @@ test('Part B #2: Orks 11e MFM v1.6 repetition taxes and wargear surcharges compu
     m.choices['opt-mnobz-loadout'] = 'ch-mnobz-tksaw';
   }
 
-  const nobz = makeUnit('ork-nobz', 1, 5); // 115 + 2*5 = 125 (2 models with Paired Krumpas)
+  const nobz = makeUnit('ork-nobz', 1, 5); // 110 + 2*5 = 120 (2 models with Paired Krumpas)
   nobz.modelSelections[0].choices['opt-nobz-melee'] = 'ch-nobz-krumpas';
   nobz.modelSelections[1].choices['opt-nobz-melee'] = 'ch-nobz-krumpas';
 
@@ -146,7 +146,7 @@ test('Part B #2: Orks 11e MFM v1.6 repetition taxes and wargear surcharges compu
 
   const roster: ArmyRoster = {
     id: 'test-orks-mfm',
-    name: 'MFM v1.6 驗證',
+    name: 'MFM v1.7 驗證',
     factionId: 'orks',
     battleSize: 'strike-force',
     selectedDetachmentIds: ['orks-green-tide', 'orks-bully-boyz', 'orks-wreckas'],
@@ -162,7 +162,7 @@ test('Part B #2: Orks 11e MFM v1.6 repetition taxes and wargear surcharges compu
   assert.equal(summary.unitPricing[meganobz.instanceId].wargearPoints, 15);
   assert.equal(summary.unitPricing[meganobz.instanceId].totalPoints, 120);
   assert.equal(summary.unitPricing[nobz.instanceId].wargearPoints, 10);
-  assert.equal(summary.unitPricing[nobz.instanceId].totalPoints, 125);
+  assert.equal(summary.unitPricing[nobz.instanceId].totalPoints, 120);
   assert.equal(summary.unitPricing[boyz3.instanceId].repetitionTax, 0);
   assert.equal(summary.unitPricing[boyz4.instanceId].repetitionTax, 10);
   assert.equal(summary.unitPricing[sag1.instanceId].repetitionTax, 0);
@@ -181,7 +181,7 @@ test('Part B #3: Orks starter rosters (2,000 & 1,000 pts) are 0-error; Incursion
   const s1k = evaluateRoster(STARTER_1000_ORKS_ROSTER, orks);
   assert.equal(s1k.isValid, true, `1000pt starter errors: ${JSON.stringify(s1k.issues)}`);
   assert.equal(s1k.issues.length, 0);
-  assert.equal(s1k.totalPoints, 975);
+  assert.equal(s1k.totalPoints, 985);
   assert.equal(s1k.dpUsed, 3);
   assert.equal(s1k.dpLimit, 2);
 

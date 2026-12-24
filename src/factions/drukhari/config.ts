@@ -9,7 +9,7 @@ import { DRUKHARI_ROSTER_VALIDATORS } from './validators.ts';
 const DRUKHARI_BASELINE = drukhariBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Drukhari (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Drukhari (11th Edition Faction Pack · GW MFM v1.7 (2026-12-09) / App v2.9.0).
  * Browser UI widget (PowerFromPainWidget) is attached at boot via factions/drukhari/index.ts.
  */
 export const DRUKHARI_FACTION_CONFIG: FactionConfig = {

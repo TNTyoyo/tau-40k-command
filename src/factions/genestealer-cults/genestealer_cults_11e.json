@@ -1,12 +1,12 @@
 {
   "factionId": "genestealer-cults",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Genestealer Cults Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-05",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Genestealer Cults Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Genestealer Cults",
   "nameZh": "基因竊取者教派",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-05",
   "armyRuleNameEn": "Cult Ambush",
   "armyRuleNameZh": "教派伏擊 (Cult Ambush · 復甦點數池)",
@@ -1473,7 +1473,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 80
+          "basePoints": 85
         }
       ],
       "rangedWeapons": [],
@@ -1565,7 +1565,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 60
+          "basePoints": 75
         }
       ],
       "rangedWeapons": [
@@ -1780,7 +1780,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 85,
+          "basePoints": 95,
           "repetitionTax": [
             0,
             0,
@@ -3268,7 +3268,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 140,
+          "basePoints": 150,
           "repetitionTax": [
             0,
             0,
@@ -3277,7 +3277,7 @@
         },
         {
           "models": 10,
-          "basePoints": 280,
+          "basePoints": 300,
           "repetitionTax": [
             0,
             0,
@@ -3344,7 +3344,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 75,
+          "basePoints": 80,
           "repetitionTax": [
             0,
             0,
@@ -3353,7 +3353,7 @@
         },
         {
           "models": 10,
-          "basePoints": 140,
+          "basePoints": 150,
           "repetitionTax": [
             0,
             0,

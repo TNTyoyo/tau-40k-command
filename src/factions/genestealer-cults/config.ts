@@ -9,7 +9,7 @@ import { GSC_ROSTER_VALIDATORS } from './validators.ts';
 const GSC_BASELINE = gscBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Genestealer Cults (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Genestealer Cults (11th Edition Faction Pack · GW MFM v1.7 (2026-12-09) / App v2.9.0).
  * Browser UI widget (CultAmbushWidget) is attached at boot via factions/genestealer-cults/index.ts.
  */
 export const GSC_FACTION_CONFIG: FactionConfig = {

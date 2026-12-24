@@ -263,9 +263,9 @@ test('Genestealer Cults 11E Cult Ambush engine: 1k=6 / 2k=10 / 3k=14 (+2 Deeds),
   assert.equal(battle.cultAmbush?.activeMarkers, 1);
 });
 
-test('Leagues of Votann 11E: 0-error 2k (1990) & 1k (1000) starters, HEARTHBAND mutex, NO 10E Judgement Tokens', () => {
+test('Leagues of Votann 11E: 0-error 2k (1980) & 1k (1000) starters, HEARTHBAND mutex, NO 10E Judgement Tokens', () => {
   const eval2k = evaluateRoster(lovConfig.defaultRoster, lovConfig.baseline);
-  assert.equal(eval2k.totalPoints, 1990, `Votann 2k expected 1990, got ${eval2k.totalPoints}`);
+  assert.equal(eval2k.totalPoints, 1980, `Votann 2k expected 1980, got ${eval2k.totalPoints}`);
   assert.equal(
     eval2k.issues.filter((i) => i.severity === 'error').length,
     0,

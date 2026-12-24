@@ -1,12 +1,12 @@
 {
   "factionId": "drukhari",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-02",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Drukhari Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Drukhari",
   "nameZh": "黑暗靈族",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-02",
   "armyRuleNameEn": "Power from Pain",
   "armyRuleNameZh": "痛苦之力 (Power from Pain · 痛苦標記賦能)",
@@ -1449,7 +1449,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 85
+          "basePoints": 80
         }
       ],
       "stats": {
@@ -1997,7 +1997,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 110
+          "basePoints": 100
         }
       ],
       "stats": {
@@ -2539,7 +2539,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 115
+          "basePoints": 110
         }
       ],
       "stats": {
@@ -2726,11 +2726,21 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 80
+          "basePoints": 75,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 10,
-          "basePoints": 160
+          "basePoints": 150,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -2916,7 +2926,12 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 75
+          "basePoints": 70,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -3455,7 +3470,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 170
+          "basePoints": 155
         }
       ],
       "stats": {
@@ -3552,7 +3567,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 245
+          "basePoints": 225
         }
       ],
       "stats": {

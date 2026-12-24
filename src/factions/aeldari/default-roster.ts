@@ -19,16 +19,16 @@ function makeUnit(
 }
 
 /**
- * 2,000-pt 11th Edition Strike Force Starter Roster for Aeldari (1,990 / 2,000 pts, 0 errors).
+ * 2,000-pt 11th Edition Strike Force Starter Roster for Aeldari (MFM v1.7: 1,955 / 2,000 pts, 0 errors).
  * Detachments: Warhost (2 DP) + Armoured Warhost (1 DP) = 3 / 3 DP.
  */
 export const DEFAULT_AELDARI_ROSTER: ArmyRoster = {
   id: 'ae-starter-2000-11e',
-  name: '艾達靈族・方舟戰幫機動遠征軍 (11E · 1,990 分)',
+  name: '艾達靈族・方舟戰幫機動遠征軍 (11E · 1,955 分)',
   factionId: 'aeldari',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['aeldari-warhost', 'aeldari-armoured-warhost'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ae-2k-eldrad', 'ae-eldrad-ulthran', 1, { isWarlord: true }),
     makeUnit('ae-2k-avatar', 'ae-avatar-of-khaine', 1),
@@ -56,16 +56,16 @@ export const DEFAULT_AELDARI_ROSTER: ArmyRoster = {
 };
 
 /**
- * 1,000-pt 11th Edition Incursion Starter Roster for Aeldari (1,000 / 1,000 pts, 0 errors).
+ * 1,000-pt 11th Edition Incursion Starter Roster for Aeldari (MFM v1.7: 995 / 1,000 pts, 0 errors).
  * Detachment: Warhost (2 DP) = 2 / 2 DP; 2 Enhancements (Incursion max = 2).
  */
 export const STARTER_1000_AELDARI_ROSTER: ArmyRoster = {
   id: 'ae-starter-1000-11e',
-  name: '艾達靈族・方舟先鋒新手表 (11E · 1,000 分)',
+  name: '艾達靈族・方舟先鋒新手表 (11E · 995 分)',
   factionId: 'aeldari',
   battleSize: 'incursion',
   selectedDetachmentIds: ['aeldari-warhost'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ae1k-farseer', 'ae-farseer', 1, {
       isWarlord: true,

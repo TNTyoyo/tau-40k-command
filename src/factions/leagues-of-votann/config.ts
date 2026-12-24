@@ -9,7 +9,7 @@ import { VOTANN_ROSTER_VALIDATORS } from './validators.ts';
 const VOTANN_BASELINE = votannBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Leagues of Votann (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Leagues of Votann (11th Edition Faction Pack · GW MFM v1.7 (2026-12-09) / App v2.9.0).
  * Browser UI widget (PrioritisedEfficiencyWidget) is attached at boot via factions/leagues-of-votann/index.ts.
  */
 export const VOTANN_FACTION_CONFIG: FactionConfig = {

@@ -22,7 +22,7 @@ export const ORKS_GLOSSARY_TIPS: Record<string, string> = {
   'detachment-points':
     '歐克 15 個分遣隊皆無互斥標籤！2,000 分可單選「戰爭部落 (3 DP)」，或自由混搭任意 3 個 1 DP 主題分遣隊（例如綠色狂潮＋惡霸老大團＋屁精大群）；1,000 分突襲規模則可享單選 1 個 3 DP「戰爭部落」特例合法。',
   'repetition-tax':
-    '11 版 MFM v1.6：歐克小子與歐克卡車第 4 隊起 +10 pts；兆甲老大／閃耀闊佬／殺戮鐵罐第 3 隊起 +40 pts；大隻佬／史奎格豬騎兵第 3 隊起 +30 pts；震盪攻擊砲大技霸第 2 隻起 +15 pts。',
+    '11 版 MFM v1.7：歐克小子與歐克卡車第 4 隊起 +10 pts；兆甲老大／閃耀闊佬／殺戮鐵罐第 3 隊起 +40 pts；大隻佬第 3 隊起 +20 pts、史奎格豬騎兵第 3 隊起 +30 pts；震盪攻擊砲大技霸第 2 隻起 +15 pts。',
   'supreme-commander':
     '加茲庫爾・斯拉卡 (Ghazghkull Thraka) 具備 [最高指揮官]，只要編入軍表就必須擔任全軍戰帥，同時觸發「老大威權 (Da Boss)」每戰輪穩定 +1 CP！',
   'cleave':

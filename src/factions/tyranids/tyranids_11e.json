@@ -1,12 +1,12 @@
 {
   "factionId": "tyranids",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-01",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Tyranids Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Tyranids",
   "nameZh": "泰倫蟲族",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-01",
   "armyRuleNameEn": "Synapse & Shadow in the Warp",
   "armyRuleNameZh": "突觸網路 (Synapse) ＋ 亞空間陰影 (Shadow in the Warp)",
@@ -1802,7 +1802,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 130
+          "basePoints": 140
         }
       ],
       "stats": {
@@ -1939,8 +1939,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.7 (2026-12-09) & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },
@@ -2306,7 +2306,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 80
+          "basePoints": 85
         }
       ],
       "stats": {
@@ -2472,8 +2472,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.7 (2026-12-09) & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -2781,8 +2781,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader targets & detachment rules verified against GW MFM v1.7 (2026-12-09) & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數與領袖附掛已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -3456,7 +3456,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 75,
+          "basePoints": 80,
           "repetitionTax": [
             0,
             0,
@@ -3465,7 +3465,7 @@
         },
         {
           "models": 10,
-          "basePoints": 140,
+          "basePoints": 150,
           "repetitionTax": [
             0,
             0,
@@ -4353,11 +4353,11 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 55
+          "basePoints": 85
         },
         {
           "models": 6,
-          "basePoints": 110
+          "basePoints": 140
         }
       ],
       "stats": {
@@ -4698,7 +4698,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 135,
+          "basePoints": 145,
           "repetitionTax": [
             0,
             0,
@@ -4786,7 +4786,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 185
+          "basePoints": 175
         }
       ],
       "stats": {
@@ -5530,8 +5530,8 @@
           "basePoints": 250,
           "repetitionTax": [
             0,
-            20,
-            20
+            40,
+            40
           ]
         }
       ],
@@ -5649,8 +5649,8 @@
           "basePoints": 250,
           "repetitionTax": [
             0,
-            20,
-            20
+            30,
+            30
           ]
         }
       ],
@@ -6300,8 +6300,8 @@
       "wargearOptions": [
         {
           "id": "tfex-gun",
-          "nameEn": "Primary Bio-cannon (MFM v1.6 Wargear Pts)",
-          "nameZh": "主砲配置（MFM v1.6 裝備加點）",
+          "nameEn": "Primary Bio-cannon (MFM v1.7 Wargear Pts)",
+          "nameZh": "主砲配置（MFM v1.7 裝備加點）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "rupture",

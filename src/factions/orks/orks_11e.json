@@ -1,12 +1,12 @@
 {
   "factionId": "orks",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-  "updatedAt": "2026-11-30",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Orks",
   "nameZh": "歐克蠻人",
   "isMockSample": false,
-  "dataVersion": "11e-codex-2026.10-mfm-v1.6",
+  "dataVersion": "11e-codex-2026.12-mfm-v1.7",
   "lastSyncedAt": "2026-11-30T05:05:00Z",
   "armyRuleNameEn": "Waaagh! & Orks Army Rules",
   "armyRuleNameZh": "Waaagh! 狂潮與歐克軍團規則",
@@ -761,7 +761,7 @@
           "detachmentId": "orks-wreckas",
           "nameEn": "Kaptin's Hat",
           "nameZh": "船長大帽",
-          "points": 25,
+          "points": 35,
           "triggersRedeploy": true,
           "restrictionEn": "BIG MEK or WARBOSS INFANTRY model only",
           "restrictionZh": "限大技霸或戰爭老大步兵",
@@ -1159,7 +1159,7 @@
           "detachmentId": "orks-blitz-brigade",
           "nameEn": "Targetin' Gizmos",
           "nameZh": "瞄準小玩意",
-          "points": 25,
+          "points": 35,
           "isUpgrade": true,
           "maxCopies": 3,
           "eligibleKeywords": [
@@ -1765,8 +1765,8 @@
       "oncePerBattleAbilities": [
         "馬卡里戰旗（使至多等同戰輪數友軍激昂）"
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-nazdreg",
@@ -1777,7 +1777,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 165
+          "basePoints": 175
         }
       ],
       "stats": {
@@ -1932,8 +1932,8 @@
           "textZh": "敵方移動接近時可執行反應移動 D6\"（或 5\"）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-mozrog-skragbad",
@@ -2067,8 +2067,8 @@
           "textZh": "對怪獸／載具重擲致傷骰；鄰近友軍野獸獵手 3\" 內具 [孤獨特工]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-wazdakka-gutsmek",
@@ -2233,8 +2233,8 @@
           "textZh": "極速突擊英雄，結合深打與孤獨特工快速側翼獵殺。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-boss-snikrot",
@@ -2346,8 +2346,8 @@
           "textZh": "可重擲突進擲骰；處於「激昂 (Riled Up)」時獲 5+ 無敵豁免、遠程武器獲 [突擊]、且突進後仍可衝鋒。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-zodgrod-wortsnagga",
@@ -2436,8 +2436,8 @@
           "textZh": "帶領屁精單位時全面強化屁精的移動、命中與生存力。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-warboss",
@@ -2646,8 +2646,8 @@
       "oncePerBattleAbilities": [
         "彈藥屁精 (Ammo Runt)"
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-warboss-mega-armour",
@@ -2750,8 +2750,8 @@
           "textZh": "帶領兆甲老大時強化近戰壓制力與衝鋒破陣能力。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-beastboss",
@@ -2849,8 +2849,8 @@
           "textZh": "可重擲突進擲骰；處於「激昂 (Riled Up)」時獲 5+ 無敵豁免、遠程武器獲 [突擊]、且突進後仍可衝鋒。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-beastboss-squigosaur",
@@ -3030,8 +3030,8 @@
           "textZh": "位於友軍野獸獵手 3\" 內時獲 [孤獨特工]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-big-mek",
@@ -3211,8 +3211,8 @@
           "textZh": "強化所屬單位移動與穿障機動，並提供遠程支援。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-big-mek-mega-armour",
@@ -3425,8 +3425,8 @@
           "textZh": "指揮階段可修復／復活所屬兆甲單位模型，搭配改裝力場極為耐打。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-big-mek-sag",
@@ -3520,8 +3520,8 @@
           "textZh": "鄰近友軍歐克步兵 3\" 內獲 [孤獨特工]，超長程 60\" S12 AP-4 砲火核心。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-big-mek-dakkarig",
@@ -3532,11 +3532,11 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 160,
+          "basePoints": 165,
           "repetitionTax": [
             0,
             0,
-            20
+            25
           ]
         }
       ],
@@ -3627,8 +3627,8 @@
           "textZh": "可重擲突進擲骰；處於「激昂 (Riled Up)」時獲 5+ 無敵豁免、遠程武器獲 [突擊]、且突進後仍可衝鋒。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-deffkilla-wartrike",
@@ -3770,8 +3770,8 @@
           "textZh": "可重擲突進擲骰；處於「激昂 (Riled Up)」時獲 5+ 無敵豁免、遠程武器獲 [突擊]、且突進後仍可衝鋒。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-bannernob",
@@ -3782,7 +3782,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 30
+          "basePoints": 25
         }
       ],
       "stats": {
@@ -3858,8 +3858,8 @@
           "textZh": "支援型角色（可與主領袖共同附掛至小子／大隻佬），賦予所屬單位衝鋒擲骰 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -3949,8 +3949,8 @@
           "textZh": "支援型角色，賦予所屬單位近戰命中 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -3962,7 +3962,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 55
+          "basePoints": 65
         }
       ],
       "stats": {
@@ -4041,8 +4041,8 @@
           "textZh": "支援型角色；每回合可修復鄰近友軍歐克載具 D3 血並賦予該載具命中 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -4121,8 +4121,8 @@
           "textZh": "支援型角色；敵軍力量 S > 我方韌性 T 時對所屬單位致傷擲骰 -1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -4212,8 +4212,8 @@
           "textZh": "支援型角色，可為所屬單位回復至多 3 點生命值。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -4299,8 +4299,8 @@
           "textZh": "支援型角色，可附掛至屁精單位強化防禦與士氣。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -4408,8 +4408,8 @@
           "textZh": "支援型靈能角色（靈能等級 1）：可施放「大跳躍 (Da Jump)」傳送全隊或「戰爭之路 (Warpath)」強化近戰。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -4680,8 +4680,8 @@
           "textZh": "小隊老大具備 W3；指揮階段結束時可鎖定我方控制目標點（黏著控制）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "dualLeaderRule": {
         "minModels": 20,
         "maxRegularLeaders": 2,
@@ -4879,8 +4879,8 @@
           "textZh": "對怪獸與載具目標攻擊時可重擲命中骰。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-gretchin",
@@ -4895,7 +4895,7 @@
         },
         {
           "models": 20,
-          "basePoints": 80
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -4957,8 +4957,8 @@
           "textZh": "極低點數佔點／篩選單位，具黏著控點能力（選用「屁精大群」分遣隊時升級為 [戰線]）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-nobz",
@@ -4969,20 +4969,20 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 115,
+          "basePoints": 110,
           "repetitionTax": [
             0,
             0,
-            30
+            20
           ]
         },
         {
           "models": 10,
-          "basePoints": 230,
+          "basePoints": 220,
           "repetitionTax": [
             0,
             0,
-            30
+            20
           ]
         }
       ],
@@ -5113,8 +5113,8 @@
           "textZh": "可重擲突進擲骰；處於「激昂 (Riled Up)」時獲 5+ 無敵豁免、遠程武器獲 [突擊]、且突進後仍可衝鋒。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-meganobz",
@@ -5297,8 +5297,8 @@
           "textZh": "承受敵方攻擊時，對手武器穿甲 (AP) 減弱 1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-trukk",
@@ -5309,7 +5309,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 60,
+          "basePoints": 70,
           "repetitionTax": [
             0,
             0,
@@ -5422,8 +5422,8 @@
           "textZh": "可運載至多 12 名歐克步兵（兆甲／跳躍背包佔 2 格）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -5457,7 +5457,7 @@
       "pointsTiers": [
         {
           "models": 6,
-          "basePoints": 120,
+          "basePoints": 110,
           "repetitionTax": [
             0,
             0,
@@ -5674,8 +5674,8 @@
         "炸彈史奎格 #1",
         "炸彈史奎格 #2"
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-flash-gitz",
@@ -5802,8 +5802,8 @@
           "textZh": "位於目標點上或射擊目標點上敵軍時，遠程武器穿甲 (AP) 改善 1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-kommandos",
@@ -5814,7 +5814,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 125
+          "basePoints": 115
         }
       ],
       "stats": {
@@ -6086,8 +6086,8 @@
       "oncePerBattleAbilities": [
         "炸彈史奎格 (Bomb Squig)"
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-stormboyz",
@@ -6098,11 +6098,11 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 70
+          "basePoints": 65
         },
         {
           "models": 10,
-          "basePoints": 140
+          "basePoints": 130
         }
       ],
       "stats": {
@@ -6268,8 +6268,8 @@
           "textZh": "執行衝鋒的回合，近戰武器獲 A +1、S +1 但附帶 [危險]（選用「戰術旅團」時升級為 [戰線]）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-tankbustas",
@@ -6280,7 +6280,7 @@
       "pointsTiers": [
         {
           "models": 6,
-          "basePoints": 160,
+          "basePoints": 170,
           "repetitionTax": [
             0,
             0,
@@ -6455,8 +6455,8 @@
         "炸彈史奎格 #1",
         "炸彈史奎格 #2"
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-deffkoptas",
@@ -6662,8 +6662,8 @@
           "textZh": "進場移動後射擊命中 +1；對手近戰階段結束可收回戰略預備隊。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-squighog-boyz",
@@ -6674,7 +6674,7 @@
       "pointsTiers": [
         {
           "models": 4,
-          "basePoints": 130,
+          "basePoints": 120,
           "repetitionTax": [
             0,
             0,
@@ -6683,7 +6683,7 @@
         },
         {
           "models": 8,
-          "basePoints": 260,
+          "basePoints": 240,
           "repetitionTax": [
             0,
             0,
@@ -6884,8 +6884,8 @@
       "oncePerBattleAbilities": [
         "炸彈史奎格 (Bomb Squig)"
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-warbikers",
@@ -7050,8 +7050,8 @@
           "textZh": "衝鋒回合近戰武器 S +1、D +1（老大 W4；選用「速度狂教派」時升級為 [戰線]）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-wartrakks",
@@ -7151,8 +7151,8 @@
           "textZh": "鄰近極速狂徒 3\" 內具孤獨特工；擊中之敵軍令友軍極速狂徒對其攻擊獲 [致命命中]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-battlewagon",
@@ -7163,7 +7163,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 160,
+          "basePoints": 170,
           "repetitionTax": [
             0,
             0,
@@ -7294,8 +7294,8 @@
           "textZh": "承受敵方遠程攻擊時傷害 -1；可運載 22 人（兆甲／跳躍背包佔 2 格，加茲庫爾佔 4 格）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 22,
         "allowedKeywords": [
@@ -7576,8 +7576,8 @@
           "textZh": "射擊時可重擲命中 1；運載量 12。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -7768,8 +7768,8 @@
           "textZh": "車上每載 1 人令車載屠夫小子攻擊 +2A（至多 +22A）；碾壓衝擊計謀 -1 CP；運載 22 名野獸獵手步兵。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 22,
         "allowedKeywords": [
@@ -7790,7 +7790,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 175,
+          "basePoints": 185,
           "repetitionTax": [
             0,
             0,
@@ -7964,8 +7964,8 @@
           "textZh": "靈能等級 1：可施放「獸息追蹤」（下車單位對怪獸／載具致傷 +1）或「戰爭之路」；運載 12 名野獸獵手步兵。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -8216,8 +8216,8 @@
           "textZh": "承受攻擊時傷害 -1（最低 1）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-killa-kans",
@@ -8237,7 +8237,7 @@
         },
         {
           "models": 6,
-          "basePoints": 275,
+          "basePoints": 285,
           "repetitionTax": [
             0,
             0,
@@ -8353,8 +8353,8 @@
           "textZh": "攻擊不含 T7 以上模型之敵軍單位時命中 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-mek-gunz",
@@ -8543,8 +8543,8 @@
           "textZh": "不同砲型命中後施加專屬減益（粉碎砲 -2\" 移動／兆能砲 -1 領導／牽引砲迫降飛行目標）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-rukkatrukk-squigbuggies",
@@ -8657,8 +8657,8 @@
           "textZh": "被史奎格發射器擊中的非怪獸／載具敵軍承受命中 -1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-warbuggies",
@@ -8855,8 +8855,8 @@
           "textZh": "6\" 內非怪獸／載具敵軍無法發動火力警戒 (Fire Overwatch)。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-blitza-bommer",
@@ -8967,8 +8967,8 @@
           "textZh": "對手近戰階段結束時對 24\" 內 1 支非孤獨特工敵軍投彈擲 D6：1-3 造成 D3 致命傷；4-5 造成 3 致命傷；6 造成 D3+3 致命傷。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-burna-bommer",
@@ -9095,8 +9095,8 @@
           "textZh": "對手近戰階段結束對 36\" 內非怪獸載具敵軍擲 2+：造成 D3 致命傷、破除隱藏並令友軍對其射擊無視掩體。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-dakkajet",
@@ -9191,8 +9191,8 @@
           "textZh": "攻擊不具 [飛行] 關鍵字之地面目標時命中 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-wazbom-blastajet",
@@ -9398,8 +9398,8 @@
           "textZh": "攻擊怪獸與載具目標時致傷擲骰 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "ork-gorkanaut",
@@ -9410,7 +9410,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 325,
+          "basePoints": 305,
           "repetitionTax": [
             0,
             0,
@@ -9585,8 +9585,8 @@
           "textZh": "乘客可執行突擊下車；近戰重擲命中 1；運載量 12。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -9622,7 +9622,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 345,
+          "basePoints": 325,
           "repetitionTax": [
             0,
             0,
@@ -9782,8 +9782,8 @@
           "textZh": "乘客可執行突擊下車；射擊重擲命中 1；運載量 12。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -9982,8 +9982,8 @@
           "textZh": "本體常駐「激昂」狀態，且下車友軍立即激昂；運載量 22。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 22,
         "allowedKeywords": [
@@ -10187,8 +10187,8 @@
           "textZh": "無視對 BS／WS 與命中擲骰之負修正；運載量 22。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 22,
         "allowedKeywords": [
@@ -10323,8 +10323,8 @@
           "textZh": "為後方友軍提供掩體增益；可運載 11 名步兵。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（Wahapedia 11e App v2.8.1 · GW MFM v1.6）",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 11,
         "allowedKeywords": [

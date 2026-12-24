@@ -19,7 +19,7 @@ function makeUnit(
 }
 
 /**
- * 2,000-pt 11th Edition Strike Force Starter Roster for Genestealer Cults (2,000 / 2,000 pts, 0 errors).
+ * 2,000-pt 11th Edition Strike Force Starter Roster for Genestealer Cults (MFM v1.7: 2,000 / 2,000 pts, 0 errors).
  * Detachment: Host of Ascension (3 DP) = 3 / 3 DP.
  */
 export const DEFAULT_GSC_ROSTER: ArmyRoster = {
@@ -28,13 +28,12 @@ export const DEFAULT_GSC_ROSTER: ArmyRoster = {
   factionId: 'genestealer-cults',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['gsc-host-of-ascension'],
-  updatedAt: '2026-12-05T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('gsc-2k-pat', 'gsc-patriarch', 1, { isWarlord: true }),
     makeUnit('gsc-2k-pri', 'gsc-primus', 1, { enhancementId: 'gsc-enh-hoa-chink' }),
     makeUnit('gsc-2k-ben', 'gsc-benefictus', 1),
     makeUnit('gsc-2k-abo', 'gsc-abominant', 1, { enhancementId: 'gsc-enh-hoa-our-time' }),
-    makeUnit('gsc-2k-ico', 'gsc-acolyte-iconward', 1),
     makeUnit('gsc-2k-bio', 'gsc-biophagus', 1),
     makeUnit('gsc-2k-red', 'gsc-reductus-saboteur', 1),
     makeUnit('gsc-2k-kel', 'gsc-kelermorph', 1),
@@ -55,8 +54,8 @@ export const DEFAULT_GSC_ROSTER: ArmyRoster = {
 };
 
 /**
- * 1,000-pt 11th Edition Incursion Starter Roster for Genestealer Cults (995 / 1,000 pts, 0 errors).
- * Detachment: Outlander Claw (2 DP) = 2 / 2 DP; 2 Enhancements (Incursion max = 2).
+ * 1,000-pt 11th Edition Incursion Starter Roster for Genestealer Cults (MFM v1.7: 995 / 1,000 pts, 0 errors).
+ * Detachment: Outlander Claw (2 DP) = 2 / 2 DP.
  */
 export const STARTER_1000_GSC_ROSTER: ArmyRoster = {
   id: 'gsc-starter-1000-11e',
@@ -64,11 +63,11 @@ export const STARTER_1000_GSC_ROSTER: ArmyRoster = {
   factionId: 'genestealer-cults',
   battleSize: 'incursion',
   selectedDetachmentIds: ['gsc-outlander-claw'],
-  updatedAt: '2026-12-05T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('gsc-1k-pat', 'gsc-patriarch', 1, { isWarlord: true }),
-    makeUnit('gsc-1k-pri', 'gsc-primus', 1, { enhancementId: 'gsc-enh-oc-commando' }),
-    makeUnit('gsc-1k-ja', 'gsc-jackal-alphus', 1, { enhancementId: 'gsc-enh-oc-serpentine' }),
+    makeUnit('gsc-1k-pri', 'gsc-primus', 1),
+    makeUnit('gsc-1k-ja', 'gsc-jackal-alphus', 1),
     makeUnit('gsc-1k-nex', 'gsc-nexos', 1),
     makeUnit('gsc-1k-neo', 'gsc-neophyte-hybrids', 10),
     makeUnit('gsc-1k-aca', 'gsc-acolyte-autopistols', 5),

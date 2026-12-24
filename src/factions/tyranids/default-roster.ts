@@ -1,20 +1,20 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Tyranids 2,000-pt Strike Force Starter Roster (GW MFM v1.6).
- * Total: 2,000 / 2,000 pts (0 errors, 3 / 3 DP: Invasion Fleet).
- * - Hive Tyrant (Warlord, 195 + Adaptive Biology 25 = 220) + Neurotyrant (120) + Broodlord (80)
+ * 11th Edition Tyranids 2,000-pt Strike Force Starter Roster (GW MFM v1.7 (2026-12-09)).
+ * Total: 1,995 / 2,000 pts (0 errors, 3 / 3 DP: Invasion Fleet).
+ * - Hive Tyrant (Warlord, 195 + Adaptive Biology 25 = 220) + Neurotyrant (120) + Broodlord (85)
  * - Termagants 10m (55) + Hormagaunts 10m (70) + Gargoyles 10m (75)
- * - Genestealers 10m (140) + Zoanthropes 6m (190) + Lictor (60) + Biovores 1m (60) + Pyrovores 1m (40)
- * - 2× Exocrine (135×2 = 270) + Maleceptor (180) + Norn Emissary (250) + Tyrannofex w/ Rupture cannon (170+20 = 190)
+ * - Genestealers 10m (150) + Zoanthropes 6m (190) + Lictor (60) + Biovores 1m (60)
+ * - 2× Exocrine (145×2 = 290) + Maleceptor (180) + Norn Emissary (250) + Tyrannofex w/ Rupture cannon (170+20 = 190)
  */
 export const DEFAULT_TYR_ROSTER: ArmyRoster = {
   id: 'tyr-starter-2000-11e',
-  name: '泰倫蟲族・利維坦入侵艦隊 (11E · 2,000 分)',
+  name: '泰倫蟲族・利維坦入侵艦隊 (11E · 1,995 分)',
   factionId: 'tyranids',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['tyr-invasion-fleet'],
-  updatedAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'tyr-2k-ht',
@@ -128,15 +128,6 @@ export const DEFAULT_TYR_ROSTER: ArmyRoster = {
       modelSelections: [{ modelIndex: 1, label: '生體迫擊砲蟲', choices: {} }],
     },
     {
-      instanceId: 'tyr-2k-pyrovore',
-      unitId: 'tyr-pyrovores',
-      modelCount: 1,
-      isWarlord: false,
-      selectedDrones: [],
-      unitWideChoices: {},
-      modelSelections: [{ modelIndex: 1, label: '火口蟲', choices: {} }],
-    },
-    {
       instanceId: 'tyr-2k-exo-1',
       unitId: 'tyr-exocrine',
       modelCount: 1,
@@ -185,26 +176,26 @@ export const DEFAULT_TYR_ROSTER: ArmyRoster = {
 };
 
 /**
- * 11th Edition Tyranids 1,000-pt Incursion Novice Starter Roster (GW MFM v1.6).
+ * 11th Edition Tyranids 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7 (2026-12-09)).
  * Total: 995 / 1,000 pts (0 errors, 3 / 3 DP: Invasion Fleet).
- * - Hive Tyrant (Warlord, 195 + Adaptive Biology 25 = 220) + Neurotyrant (120)
+ * - Hive Tyrant (Warlord, 195 + Perfectly Adapted 15 = 210) + Neurotyrant (120)
  * - Termagants 10m (55) + Hormagaunts 10m (70) + Gargoyles 10m (75)
- * - Zoanthropes 3m (90) + Lictor (60) + Biovores 1m (60) + Exocrine (135) + Psychophage (110)
+ * - Zoanthropes 3m (90) + Lictor (60) + Biovores 1m (60) + Exocrine (145) + Psychophage (110)
  */
 export const STARTER_1000_TYR_ROSTER: ArmyRoster = {
   id: 'tyr-starter-1000-11e',
-  name: '泰倫蟲族・新手先鋒蟲群 (11E · 1,000 分)',
+  name: '泰倫蟲族・新手先鋒蟲群 (11E · 995 分)',
   factionId: 'tyranids',
   battleSize: 'incursion',
   selectedDetachmentIds: ['tyr-invasion-fleet'],
-  updatedAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'tyr-1k-ht',
       unitId: 'tyr-hive-tyrant',
       modelCount: 1,
       isWarlord: true,
-      enhancementId: 'tyr-enh-adaptive-biology',
+      enhancementId: 'tyr-enh-perfectly-adapted',
       selectedDrones: [],
       unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '蟲巢暴君（戰帥）', choices: {} }],

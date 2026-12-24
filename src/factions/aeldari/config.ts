@@ -9,7 +9,7 @@ import { AELDARI_ROSTER_VALIDATORS } from './validators.ts';
 const AELDARI_BASELINE = aeldariBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Aeldari (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Aeldari (11th Edition Faction Pack · GW MFM v1.7 (2026-12-09) / App v2.9.0).
  * Browser UI widget (BattleFocusWidget) is attached at boot via factions/aeldari/index.ts.
  */
 export const AELDARI_FACTION_CONFIG: FactionConfig = {

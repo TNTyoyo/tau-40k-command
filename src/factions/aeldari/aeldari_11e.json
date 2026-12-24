@@ -1,12 +1,12 @@
 {
   "factionId": "aeldari",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 11th Edition Faction Pack & Official GW MFM v1.6",
-  "updatedAt": "2026-12-02",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Aeldari Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Aeldari",
   "nameZh": "艾達靈族",
   "isMockSample": false,
-  "dataVersion": "11E-MFM-v1.6",
+  "dataVersion": "11E-MFM-v1.7",
   "lastSyncedAt": "2026-12-02",
   "armyRuleNameEn": "Battle Focus",
   "armyRuleNameZh": "戰鬥專注 (Battle Focus · 靈敏機動)",
@@ -2504,7 +2504,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 120
+          "basePoints": 110
         }
       ],
       "stats": {
@@ -2629,7 +2629,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 135
+          "basePoints": 125
         }
       ],
       "stats": {
@@ -3158,7 +3158,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 100
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -3349,7 +3349,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 105
+          "basePoints": 95
         }
       ],
       "stats": {
@@ -4257,7 +4257,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 65
+          "basePoints": 60
         }
       ],
       "stats": {
@@ -5350,11 +5350,11 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 75
+          "basePoints": 70
         },
         {
           "models": 10,
-          "basePoints": 145
+          "basePoints": 130
         }
       ],
       "stats": {
@@ -5440,17 +5440,21 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 105,
-          "repetitionTax": {
-            "3": 20
-          }
+          "basePoints": 100,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
         },
         {
           "models": 10,
-          "basePoints": 200,
-          "repetitionTax": {
-            "3": 20
-          }
+          "basePoints": 190,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
         }
       ],
       "stats": {
@@ -5535,17 +5539,21 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 95,
-          "repetitionTax": {
-            "3": 15
-          }
+          "basePoints": 90,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         },
         {
           "models": 10,
           "basePoints": 190,
-          "repetitionTax": {
-            "3": 15
-          }
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         }
       ],
       "stats": {
@@ -5821,7 +5829,7 @@
         },
         {
           "models": 10,
-          "basePoints": 140
+          "basePoints": 125
         }
       ],
       "stats": {
@@ -5901,19 +5909,19 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 85
+          "basePoints": 75
         },
         {
           "models": 6,
-          "basePoints": 100
+          "basePoints": 90
         },
         {
           "models": 11,
-          "basePoints": 190
+          "basePoints": 175
         },
         {
           "models": 12,
-          "basePoints": 205
+          "basePoints": 180
         }
       ],
       "stats": {
@@ -6338,7 +6346,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 90
+          "basePoints": 85
         },
         {
           "models": 6,
@@ -6440,11 +6448,11 @@
       "pointsTiers": [
         {
           "models": 2,
-          "basePoints": 90
+          "basePoints": 80
         },
         {
           "models": 4,
-          "basePoints": 180
+          "basePoints": 160
         }
       ],
       "stats": {
@@ -6842,7 +6850,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 150
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -6957,7 +6970,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 165
+          "basePoints": 155,
+          "repetitionTax": [
+            0,
+            0,
+            30
+          ]
         }
       ],
       "stats": {
@@ -7246,7 +7264,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 115
+          "basePoints": 105
         }
       ],
       "stats": {
@@ -7423,7 +7441,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 160
+          "basePoints": 145
         }
       ],
       "stats": {

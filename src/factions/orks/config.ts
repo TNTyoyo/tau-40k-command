@@ -13,7 +13,7 @@ import { ORKS_ROSTER_VALIDATORS } from './validators.ts';
 const ORKS_BASELINE = orksBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Orks (11th Edition Codex, App v2.8.1 · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Orks (11th Edition Codex · GW MFM v1.7 (2026-12-09) / App v2.9.0).
  * Browser UI widget (WaaaghWidget) is attached at boot via factions/orks/index.ts.
  */
 export const ORKS_FACTION_CONFIG: FactionConfig = {

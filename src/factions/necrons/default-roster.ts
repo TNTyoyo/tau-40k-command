@@ -1,23 +1,23 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Necrons 2,000-pt Strike Force Starter Roster (GW MFM v1.6).
- * Total: 2,000 / 2,000 pts (0 errors, 3 / 3 DP: Awakened Dynasty, 3/3 Enhancements).
+ * 11th Edition Necrons 2,000-pt Strike Force Starter Roster (GW MFM v1.7 (2026-12-09)).
+ * Total: 1,970 / 2,000 pts (0 errors, 3 / 3 DP: Awakened Dynasty, 3/3 Enhancements).
  * Showcases 11E Leader + Support co-attachment:
- * - Imotekh the Stormlord (Warlord, 100) + Plasmancer (SUPPORT, 60) -> Immortals 10m (130)
- * - Overlord w/ Translocation Shroud (90 + Nether-realm Casket 20 = 110) + Orikan the Diviner (SUPPORT, 90) -> Necron Warriors 20m (190)
+ * - Imotekh the Stormlord (Warlord, 100) + Plasmancer (SUPPORT, 60) -> Immortals 10m (120)
+ * - Overlord w/ Translocation Shroud (90 + Nether-realm Casket 20 = 110) + Orikan the Diviner (SUPPORT, 90) -> Necron Warriors 20m (180)
  * - Technomancer (SUPPORT, 80 + Veil of Darkness 20 = 100) -> Canoptek Wraiths 6m (220)
  * - Skorpekh Lord (95 + Enaegic Dermal Bond 30 = 125) -> Skorpekh Destroyers 3m (85)
  * - Canoptek Reanimator (75) + 2x Doomsday Ark (200x2 = 400) + Lokhust Heavy Destroyers 2m (100)
- * - Hexmark Destroyer (75) + Ophydian Destroyers 3m (80) + Deathmarks 5m (60)
+ * - Hexmark Destroyer (65) + Ophydian Destroyers 3m (80) + Deathmarks 5m (60)
  */
 export const DEFAULT_NEC_ROSTER: ArmyRoster = {
   id: 'nec-starter-2000-11e',
-  name: '太空死靈・覺醒王朝復生大陣 (11E · 2,000 分)',
+  name: '太空死靈・覺醒王朝復生大陣 (11E · 1,970 分)',
   factionId: 'necrons',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['nec-awakened-dynasty'],
-  updatedAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'nec-2k-imotekh',
@@ -206,20 +206,20 @@ export const DEFAULT_NEC_ROSTER: ArmyRoster = {
 };
 
 /**
- * 11th Edition Necrons 1,000-pt Incursion Novice Starter Roster (GW MFM v1.6).
- * Total: 990 / 1,000 pts (0 errors, 3 / 3 DP: Awakened Dynasty).
+ * 11th Edition Necrons 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7 (2026-12-09)).
+ * Total: 960 / 1,000 pts (0 errors, 3 / 3 DP: Awakened Dynasty).
  * - Overlord w/ Translocation Shroud (Warlord, 90 + Nether-realm Casket 20 = 110) + Orikan (SUPPORT, 90)
  * - Royal Warden (50) + Plasmancer (SUPPORT, 60)
- * - Necron Warriors 10m (85) + Immortals 10m (130) + Ghost Ark (100)
- * - Canoptek Reanimator (75) + Canoptek Doomstalker (130) + Skorpekh Destroyers 3m (85) + Hexmark Destroyer (75)
+ * - Necron Warriors 10m (80) + Immortals 10m (120) + Ghost Ark (100)
+ * - Canoptek Reanimator (75) + Canoptek Doomstalker (125) + Skorpekh Destroyers 3m (85) + Hexmark Destroyer (65)
  */
 export const STARTER_1000_NEC_ROSTER: ArmyRoster = {
   id: 'nec-starter-1000-11e',
-  name: '太空死靈・新手千分覺醒軍團 (11E · 990 分)',
+  name: '太空死靈・新手千分覺醒軍團 (11E · 960 分)',
   factionId: 'necrons',
   battleSize: 'incursion',
   selectedDetachmentIds: ['nec-awakened-dynasty'],
-  updatedAt: '2026-12-01T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'nec-1k-overlord-ts',

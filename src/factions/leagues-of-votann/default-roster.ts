@@ -19,16 +19,16 @@ function makeUnit(
 }
 
 /**
- * 2,000-pt 11th Edition Strike Force Starter Roster for Leagues of Votann (1,990 / 2,000 pts, 0 errors).
+ * 2,000-pt 11th Edition Strike Force Starter Roster for Leagues of Votann (MFM v1.7: 1,980 / 2,000 pts, 0 errors).
  * Detachments: Needgaârd Oathband (2 DP) + Farseekers (1 DP) = 3 / 3 DP.
  */
 export const DEFAULT_VOTANN_ROSTER: ArmyRoster = {
   id: 'lov-starter-2000-11e',
-  name: '沃坦聯盟・需求守衛誓約遠征軍 (11E · 1,990 分)',
+  name: '沃坦聯盟・需求守衛誓約遠征軍 (11E · 1,980 分)',
   factionId: 'leagues-of-votann',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['lov-needgaard-oathband', 'lov-farseekers'],
-  updatedAt: '2026-12-05T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('lov-2k-uthar', 'lov-uthar-the-destined', 1, { isWarlord: true }),
     makeUnit('lov-2k-kahl', 'lov-kahl', 1, { enhancementId: 'lov-enh-no-speculator' }),
@@ -53,8 +53,8 @@ export const DEFAULT_VOTANN_ROSTER: ArmyRoster = {
 };
 
 /**
- * 1,000-pt 11th Edition Incursion Starter Roster for Leagues of Votann (1,000 / 1,000 pts, 0 errors).
- * Detachment: Needgaârd Oathband (2 DP) = 2 / 2 DP; 2 Enhancements (Incursion max = 2).
+ * 1,000-pt 11th Edition Incursion Starter Roster for Leagues of Votann (MFM v1.7: 1,000 / 1,000 pts, 0 errors).
+ * Detachment: Needgaârd Oathband (2 DP) = 2 / 2 DP.
  */
 export const STARTER_1000_VOTANN_ROSTER: ArmyRoster = {
   id: 'lov-starter-1000-11e',
@@ -62,15 +62,13 @@ export const STARTER_1000_VOTANN_ROSTER: ArmyRoster = {
   factionId: 'leagues-of-votann',
   battleSize: 'incursion',
   selectedDetachmentIds: ['lov-needgaard-oathband'],
-  updatedAt: '2026-12-05T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('lov-1k-kahl', 'lov-kahl', 1, {
       isWarlord: true,
       enhancementId: 'lov-enh-no-speculator',
     }),
-    makeUnit('lov-1k-champ', 'lov-einhyr-champion', 1, {
-      enhancementId: 'lov-enh-no-reckoning',
-    }),
+    makeUnit('lov-1k-champ', 'lov-einhyr-champion', 1),
     makeUnit('lov-1k-mem', 'lov-memnyr-strategist', 1),
     makeUnit('lov-1k-hw', 'lov-hearthkyn-warriors', 10),
     makeUnit('lov-1k-hg', 'lov-einhyr-hearthguard', 5),

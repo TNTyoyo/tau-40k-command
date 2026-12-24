@@ -65,7 +65,7 @@ test('Tyranids 11E: 52 non-Legends units, 10 detachments, Tyrannofex wargear cos
   // 2,000-pt & 1,000-pt starters are 0-error legal
   const eval2k = evaluateRoster(DEFAULT_TYR_ROSTER, tyrConfig.baseline);
   assert.equal(eval2k.isValid, true);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1995);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(STARTER_1000_TYR_ROSTER, tyrConfig.baseline);
@@ -218,12 +218,12 @@ test('Necrons 11E: 52 non-Legends units, 12 detachments, DYNASTY & HYPERCRYPT mu
   // 2,000-pt & 1,000-pt starters are 0-error legal
   const eval2k = evaluateRoster(DEFAULT_NEC_ROSTER, necConfig.baseline);
   assert.equal(eval2k.isValid, true);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1970);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(STARTER_1000_NEC_ROSTER, necConfig.baseline);
   assert.equal(eval1k.isValid, true);
-  assert.equal(eval1k.totalPoints, 990);
+  assert.equal(eval1k.totalPoints, 960);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
   // DYNASTY mutex: Awakened Dynasty (3DP) + Hand of the Dynasty (1DP) -> DETACHMENT_TAG_CONFLICT

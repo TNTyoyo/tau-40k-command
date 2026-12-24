@@ -9,7 +9,7 @@ import { NECRONS_ROSTER_VALIDATORS } from './validators.ts';
 const NECRONS_BASELINE = necronsBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Necrons (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Necrons (11th Edition Faction Pack · GW MFM v1.7 (2026-12-09) / App v2.9.0).
  * Browser UI widget (ReanimationProtocolsWidget) is attached at boot via factions/necrons/index.ts.
  */
 export const NECRONS_FACTION_CONFIG: FactionConfig = {

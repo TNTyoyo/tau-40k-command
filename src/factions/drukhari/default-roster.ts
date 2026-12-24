@@ -19,16 +19,16 @@ function makeUnit(
 }
 
 /**
- * 2,000-pt 11th Edition Strike Force Starter Roster for Drukhari (1,995 / 2,000 pts, 0 errors).
+ * 2,000-pt 11th Edition Strike Force Starter Roster for Drukhari (MFM v1.7: 1,960 / 2,000 pts, 0 errors).
  * Detachments: Skysplinter Assault (2 DP) + Kabalite Agonysts (1 DP) = 3 / 3 DP.
  */
 export const DEFAULT_DRUKHARI_ROSTER: ArmyRoster = {
   id: 'dr-starter-2000-11e',
-  name: '黑暗靈族・破空突擊劫掠艦隊 (11E · 1,995 分)',
+  name: '黑暗靈族・破空突擊劫掠艦隊 (11E · 1,960 分)',
   factionId: 'drukhari',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['drukhari-skysplinter-assault', 'drukhari-kabalite-agonysts'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('dr-2k-archon-1', 'dr-archon', 1, {
       isWarlord: true,
@@ -61,16 +61,16 @@ export const DEFAULT_DRUKHARI_ROSTER: ArmyRoster = {
 };
 
 /**
- * 1,000-pt 11th Edition Incursion Starter Roster for Drukhari (1,000 / 1,000 pts, 0 errors).
+ * 1,000-pt 11th Edition Incursion Starter Roster for Drukhari (MFM v1.7: 985 / 1,000 pts, 0 errors).
  * Detachment: Realspace Raiders (2 DP) = 2 / 2 DP -> includes ALL 3 Alliance of Agony pairs (+6 Pain Tokens!).
  */
 export const STARTER_1000_DRUKHARI_ROSTER: ArmyRoster = {
   id: 'dr-starter-1000-11e',
-  name: '黑暗靈族・實空間三派劫掠表 (11E · 1,000 分)',
+  name: '黑暗靈族・實空間三派劫掠表 (11E · 985 分)',
   factionId: 'drukhari',
   battleSize: 'incursion',
   selectedDetachmentIds: ['drukhari-realspace-raiders'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('dr1k-archon', 'dr-archon', 1, {
       isWarlord: true,
