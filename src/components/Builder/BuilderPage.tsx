@@ -18,6 +18,7 @@ import {
   Sparkles,
   Upload,
   Users,
+  X,
   Zap,
 } from 'lucide-react';
 import { CORE_RULES, evaluateRoster, getActiveDetachments, getAvailableEnhancements } from '../../core/builder-engine.ts';
@@ -78,7 +79,10 @@ export const BuilderPage: React.FC = () => {
 
   const factionConfig = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
   const faction = factionConfig.baseline;
-  const summary = useMemo(() => evaluateRoster(roster, faction), [roster, faction]);
+  const summary = useMemo(
+    () => evaluateRoster(roster, faction, factionConfig.validators),
+    [roster, faction, factionConfig.validators]
+  );
   const activeDetachments = useMemo(() => getActiveDetachments(roster, faction), [roster, faction]);
   const unlockedDispositions = useMemo(
     () => getUnlockedDispositionsForRoster(roster, faction),
@@ -102,6 +106,22 @@ export const BuilderPage: React.FC = () => {
   const [detOpen, setDetOpen] = useState(false);
   const [ioOpen, setIoOpen] = useState(false);
   const [shareInput, setShareInput] = useState('');
+  const [noviceGuideDismissed, setNoviceGuideDismissed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('tau-tactical-command-novice-3step-dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleDismissNoviceGuide = () => {
+    setNoviceGuideDismissed(true);
+    try {
+      window.localStorage.setItem('tau-tactical-command-novice-3step-dismissed', '1');
+    } catch {
+      // Ignore storage access errors
+    }
+  };
 
   const notify = (msg: string, kind: 'info' | 'success' | 'warn' | 'error' = 'info') => {
     showToast(msg, kind);
@@ -219,6 +239,33 @@ export const BuilderPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
+      {/* Dismissible Novice 3-Step Quickstart Strip */}
+      {!noviceGuideDismissed && (
+        <div
+          role="region"
+          aria-label="新手 3 步起手提示"
+          data-testid="novice-3step-guide"
+          className="rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] px-3.5 py-2 flex items-center justify-between gap-2 text-xs"
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--faction-text)] shrink-0" />
+            <span className="font-bold text-[var(--text-main)] leading-snug">
+              新手 3 步：① 選陣營 → ② 點「1,000 分新手開局」 → ③ 按「開始對戰精靈」開打
+            </span>
+          </div>
+          <button
+            type="button"
+            data-testid="dismiss-novice-guide"
+            aria-label="關閉新手 3 步起手條"
+            onClick={handleDismissNoviceGuide}
+            className="min-h-[30px] px-2 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
+          >
+            <span>我知道了</span>
+            <X className="w-3 h-3" />
+          </button>
+        </div>
+      )}
+
       {/* Mock Sample Data Pipeline Notice */}
       {faction.isMockSample && (
         <div className="rounded-lg border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-bg)] px-3.5 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
@@ -257,14 +304,14 @@ export const BuilderPage: React.FC = () => {
             <button
               type="button"
               onClick={startNewBattleWizard}
-              className="touch-btn flex-1 md:flex-none px-3.5 py-2 rounded font-black text-xs bg-[var(--accent-gold)] text-black hover:brightness-110 transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="touch-btn flex-1 md:flex-none px-3.5 py-2 rounded-xl font-black text-xs bg-[var(--faction-primary)] text-[var(--faction-on-primary)] hover:brightness-110 transition inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
             >
               <Play className="w-4 h-4" /> 開始對戰精靈
             </button>
             <button
               type="button"
               onClick={startQuickBattle}
-              className="touch-btn px-3 py-2 rounded font-bold text-xs border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 inline-flex items-center gap-1 cursor-pointer"
+              className="touch-btn px-3 py-2 rounded-xl font-bold text-xs border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] inline-flex items-center gap-1 cursor-pointer transition"
               title="跳過開局精靈直接進五階段實戰儀表板"
             >
               <Zap className="w-4 h-4" /> 跳過精靈直接開打

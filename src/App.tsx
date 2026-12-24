@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Moon,
   RotateCcw,
+  Settings,
   Shield,
   SlidersHorizontal,
   Sparkles,
@@ -150,8 +151,10 @@ export function App() {
 
   const [factionPickerOpen, setFactionPickerOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
   const [confirmFactoryResetOpen, setConfirmFactoryResetOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
+  const settingsMenuRef = useRef<HTMLDivElement | null>(null);
 
   const handleFactoryReset = () => {
     try {
@@ -168,6 +171,7 @@ export function App() {
     }
     setConfirmFactoryResetOpen(false);
     setMoreMenuOpen(false);
+    setSettingsMenuOpen(false);
     window.location.reload();
   };
 
@@ -205,16 +209,22 @@ export function App() {
     }
   }, [activeTab, setActiveTab]);
 
-  // Close More Tools dropdown on outside click or Escape
+  // Close header dropdowns on outside click or Escape
   useEffect(() => {
-    if (!moreMenuOpen) return;
+    if (!moreMenuOpen && !settingsMenuOpen) return;
     const onPointerDown = (e: MouseEvent) => {
       if (moreMenuRef.current && !moreMenuRef.current.contains(e.target as Node)) {
         setMoreMenuOpen(false);
       }
+      if (settingsMenuRef.current && !settingsMenuRef.current.contains(e.target as Node)) {
+        setSettingsMenuOpen(false);
+      }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMoreMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMoreMenuOpen(false);
+        setSettingsMenuOpen(false);
+      }
     };
     window.addEventListener('mousedown', onPointerDown);
     window.addEventListener('keydown', onKeyDown);
@@ -222,7 +232,7 @@ export function App() {
       window.removeEventListener('mousedown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [moreMenuOpen]);
+  }, [moreMenuOpen, settingsMenuOpen]);
 
   const currentTab: AppNavTab =
     activeTab === 'tutorial' ? 'builder' : activeTab === 'score' ? 'battle' : activeTab;
@@ -243,13 +253,9 @@ export function App() {
   const isShaking = Boolean(factionFxEnabled && activeFx?.primitive === 'impact-shake');
 
   return (
-    <div
-      key={isShaking ? `shake-${activeFx!.id}` : 'app-shell'}
-      className={`min-h-screen flex flex-col pb-24 lg:pb-6 ${isShaking ? 'fx-screen-shake' : ''}`}
-    >
-      {/* Global Floating Toast (outside main layout flow -> zero layout shift) */}
+    <>
+      {/* Global Floating Toast & Non-blocking Fixed FX Overlay (outside shake container -> exact viewport centering & zero remounts) */}
       <GlobalToast />
-      {/* Non-blocking Pure CSS Faction Ritual FX Overlay */}
       <FactionFxOverlay />
 
       {/* Streamlined Faction Picker Modal */}
@@ -284,14 +290,14 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setConfirmFactoryResetOpen(false)}
-                className="px-4 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] hover:border-[var(--accent-cyan)] cursor-pointer transition"
+                className="px-4 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
               >
                 取消保留
               </button>
               <button
                 type="button"
                 onClick={handleFactoryReset}
-                className="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> 確認清空並重載
               </button>
@@ -300,371 +306,394 @@ export function App() {
         </div>
       )}
 
-      {/* Sleek Single-Row Top Header */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/85 backdrop-blur-xl no-print">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-          {/* Brand + Faction Picker Trigger */}
-          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <button
-              type="button"
-              onClick={() => setActiveTab('builder')}
-              className="flex items-center gap-2 min-w-0 cursor-pointer text-left shrink-0"
-            >
-              <CommandEmblem />
-              <div className="min-w-0 hidden xs:block sm:block">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
-                    40K對戰助手
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-mono-hud text-[10px] font-bold shrink-0">
-                    11E
-                  </span>
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)] truncate leading-none mt-0.5 hidden md:block">
-                  第 11 版建軍與對戰助手 · 非官方
-                </div>
-              </div>
-            </button>
-
-            <FactionTriggerButton
-              factionId={activeFaction.id}
-              fallbackNameZh={activeFaction.nameZh}
-              onClick={() => setFactionPickerOpen(true)}
-            />
-          </div>
-
-          {/* Streamlined Desktop Primary Navigation (4 Core Tabs) */}
-          <nav
-            aria-label="主導覽列"
-            className="hidden lg:flex items-center gap-1 bg-[var(--bg-surface)] p-1 rounded-xl border border-[var(--border-main)]"
-          >
-            {PRIMARY_NAV.map(({ id, label, icon: Icon }) => {
-              const active = currentTab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setActiveTab(id)}
-                  className={`relative min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap overflow-hidden ${
-                    active
-                      ? 'bg-[var(--faction-soft)] text-[var(--faction-text)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-2)]/60'
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  {label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[var(--faction-primary)]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right Controls: More Tools Dropdown + Global Novice/Advanced Toggle + Font Size + Theme */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {/* More Tools Dropdown (Tools + Match Reports + Mobile Font Size) */}
-            <div ref={moreMenuRef} className="relative">
+      <div className="min-h-screen flex flex-col pb-24 lg:pb-6">
+        {/* Clean De-cluttered Single-Row Top Header */}
+        <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+            {/* Brand + Faction Picker Trigger */}
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
                 type="button"
-                onClick={() => setMoreMenuOpen((v) => !v)}
-                aria-expanded={moreMenuOpen}
-                aria-haspopup="menu"
-                aria-label="開啟更多工具選單"
-                className={`min-h-[36px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
-                  isMoreTabActive || moreMenuOpen
-                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                    : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]'
-                }`}
+                onClick={() => setActiveTab('builder')}
+                className="flex items-center gap-2 min-w-0 cursor-pointer text-left shrink-0"
               >
-                <Wrench className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">
-                  {currentTab === 'tools'
-                    ? '工具箱'
-                    : currentTab === 'report'
-                      ? '戰報'
-                      : '更多工具'}
-                </span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                    moreMenuOpen ? 'rotate-180' : ''
-                  }`}
-                />
+                <CommandEmblem />
+                <div className="min-w-0 hidden sm:block">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
+                      40K對戰助手
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded-md bg-[var(--faction-soft)] text-[var(--faction-text)] font-mono-hud text-[10px] font-bold shrink-0">
+                      11E
+                    </span>
+                  </div>
+                </div>
               </button>
 
-              {moreMenuOpen && (
-                <div
-                  role="menu"
-                  aria-label="更多輔助工具"
-                  className="absolute right-0 mt-1.5 w-60 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
-                >
+              <FactionTriggerButton
+                factionId={activeFaction.id}
+                fallbackNameZh={activeFaction.nameZh}
+                onClick={() => setFactionPickerOpen(true)}
+              />
+            </div>
+
+            {/* Streamlined Desktop Primary Navigation (4 Core Tabs) */}
+            <nav
+              aria-label="主導覽列"
+              className="hidden lg:flex items-center gap-1 bg-[var(--bg-surface)] p-1 rounded-xl border border-[var(--border-main)]"
+            >
+              {PRIMARY_NAV.map(({ id, label, icon: Icon }) => {
+                const active = currentTab === id;
+                return (
                   <button
+                    key={id}
                     type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setActiveTab('tools');
-                      setMoreMenuOpen(false);
-                    }}
-                    className={`w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer ${
-                      currentTab === 'tools'
-                        ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                        : 'hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]'
+                    onClick={() => setActiveTab(id)}
+                    className={`relative min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap overflow-hidden ${
+                      active
+                        ? 'bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface-2)]/60'
                     }`}
                   >
-                    <Wrench className="w-4 h-4 mt-0.5 shrink-0" />
-                    <div className="min-w-0">
-                      <div className="text-xs font-black">工具箱</div>
-                      <div className="text-[11px] text-[var(--text-muted)]">
-                        擲骰門檻速查 · D6 擲骰 · 比賽棋鐘
-                      </div>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setActiveTab('report');
-                      setMoreMenuOpen(false);
-                    }}
-                    className={`w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer ${
-                      currentTab === 'report'
-                        ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                        : 'hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]'
-                    }`}
-                  >
-                    <Trophy className="w-4 h-4 mt-0.5 shrink-0" />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-black flex items-center justify-between gap-2">
-                        <span>戰報紀錄</span>
-                        {matchHistory.length > 0 && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-inset)] font-mono-hud text-[10px] text-[var(--accent-cyan)]">
-                            {matchHistory.length} 場
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-[11px] text-[var(--text-muted)]">
-                        歷史對戰封存與戰後復盤建議
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* Font size quick picker inside menu for smaller screens */}
-                  <div className="xl:hidden pt-1.5 mt-1 border-t border-[var(--border-main)] px-2 pb-1 space-y-1.5">
-                    <div className="text-[10px] font-bold text-[var(--text-muted)]">字體大小</div>
-                    <div className="grid grid-cols-3 gap-1 bg-[var(--bg-inset)] p-0.5 rounded-lg">
-                      {(
-                        [
-                          ['normal', '標準'],
-                          ['large', '大'],
-                          ['xlarge', '特大'],
-                        ] as [FontSizeMode, string][]
-                      ).map(([fs, lbl]) => (
-                        <button
-                          key={fs}
-                          type="button"
-                          onClick={() => setFontSize(fs)}
-                          className={`py-1 rounded-md text-[11px] font-bold cursor-pointer transition ${
-                            fontSize === fs
-                              ? 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                              : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                          }`}
-                        >
-                          {lbl}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Faction Ritual FX Toggle (persisted in localStorage) */}
-                  <div className="pt-1.5 mt-1 border-t border-[var(--border-main)]">
-                    <button
-                      type="button"
-                      role="menuitemcheckbox"
-                      aria-checked={factionFxEnabled}
-                      data-testid="toggle-faction-fx"
-                      onClick={() => {
-                        const next = !factionFxEnabled;
-                        toggleFactionFx();
-                        showToast(
-                          next
-                            ? '已開啟「陣營專屬實戰特效」（自動尊重 reduced-motion）'
-                            : '已關閉「陣營專屬實戰特效」',
-                          'info'
-                        );
-                      }}
-                      className="w-full px-3 py-2 rounded-xl text-left flex items-center justify-between gap-2 hover:bg-[var(--bg-surface-2)] text-[var(--text-main)] transition cursor-pointer"
-                    >
-                      <div className="flex items-start gap-2.5 min-w-0">
-                        <Sparkles className="w-4 h-4 mt-0.5 shrink-0 text-[var(--faction-text)]" />
-                        <div className="min-w-0">
-                          <div className="text-xs font-black">陣營特效</div>
-                          <div className="text-[11px] text-[var(--text-muted)]">
-                            實戰儀式感微動畫（純 CSS）
-                          </div>
-                        </div>
-                      </div>
+                    <Icon className="w-4 h-4 shrink-0" />
+                    {label}
+                    {active && (
                       <span
-                        className={`px-2 py-0.5 rounded-md text-[10px] font-black shrink-0 border ${
-                          factionFxEnabled
-                            ? 'bg-[var(--status-ok-bg)] border-[var(--status-ok-border)] text-[var(--status-ok-text)]'
-                            : 'bg-[var(--bg-inset)] border-[var(--border-main)] text-[var(--text-muted)]'
-                        }`}
-                      >
-                        {factionFxEnabled ? '開啟' : '關閉'}
-                      </span>
-                    </button>
-                  </div>
+                        aria-hidden="true"
+                        className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-[var(--faction-primary)]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
 
-                  {/* Factory Reset (Clear localStorage & restore default templates) */}
-                  <div className="pt-1.5 mt-1 border-t border-[var(--border-main)]">
+            {/* Right Controls: Tools/Reports + Unified Settings Popover */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              {/* Tools / Match Reports Popover */}
+              <div ref={moreMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSettingsMenuOpen(false);
+                    setMoreMenuOpen((v) => !v);
+                  }}
+                  aria-expanded={moreMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label="開啟工具與戰報選單"
+                  className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                    isMoreTabActive || moreMenuOpen
+                      ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                      : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  <Wrench className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">
+                    {currentTab === 'tools'
+                      ? '工具箱'
+                      : currentTab === 'report'
+                        ? '戰報'
+                        : '工具／戰報'}
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                      moreMenuOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {moreMenuOpen && (
+                  <div
+                    role="menu"
+                    aria-label="工具與戰報"
+                    className="absolute right-0 mt-1.5 w-60 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
+                  >
                     <button
                       type="button"
                       role="menuitem"
                       onClick={() => {
+                        setActiveTab('tools');
                         setMoreMenuOpen(false);
-                        setConfirmFactoryResetOpen(true);
                       }}
-                      className="w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
+                      className={`w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer ${
+                        currentTab === 'tools'
+                          ? 'bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                          : 'hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]'
+                      }`}
                     >
-                      <RotateCcw className="w-4 h-4 mt-0.5 shrink-0" />
+                      <Wrench className="w-4 h-4 mt-0.5 shrink-0" />
                       <div className="min-w-0">
-                        <div className="text-xs font-black">恢復出廠預設（清空本機紀錄）</div>
+                        <div className="text-xs font-black">工具箱</div>
                         <div className="text-[11px] text-[var(--text-muted)]">
-                          清除本機快取並載入最新 11E 預設範本
+                          擲骰門檻速查 · D6 擲骰 · 比賽棋鐘
+                        </div>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setActiveTab('report');
+                        setMoreMenuOpen(false);
+                      }}
+                      className={`w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer ${
+                        currentTab === 'report'
+                          ? 'bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                          : 'hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]'
+                      }`}
+                    >
+                      <Trophy className="w-4 h-4 mt-0.5 shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-black flex items-center justify-between gap-2">
+                          <span>戰報紀錄</span>
+                          {matchHistory.length > 0 && (
+                            <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-inset)] font-mono-hud text-[11px] text-[var(--faction-text)]">
+                              {matchHistory.length} 場
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[11px] text-[var(--text-muted)]">
+                          歷史對戰封存與戰後復盤建議
                         </div>
                       </div>
                     </button>
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
 
-            {/* Global Novice / Advanced Mode Switch (persisted in localStorage) */}
-            <div
-              role="group"
-              aria-label="介面模式切換"
-              className="hidden md:flex items-center bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-xl p-0.5 text-[11px]"
-              title="新手精簡模式會隱藏 10→11 版差異、逐模型微調與 100 分矩陣等進階資訊"
-            >
-              <button
-                type="button"
-                aria-pressed={noviceMode}
-                onClick={() => handleSwitchMode(true)}
-                className={`min-h-[32px] px-2 py-0.5 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition whitespace-nowrap ${
-                  noviceMode
-                    ? 'bg-emerald-500/20 text-emerald-400'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                }`}
-              >
-                <Sparkles className="w-3 h-3 shrink-0" />
-                新手精簡
-              </button>
-              <button
-                type="button"
-                aria-pressed={!noviceMode}
-                onClick={() => handleSwitchMode(false)}
-                className={`min-h-[32px] px-2 py-0.5 rounded-lg font-bold inline-flex items-center gap-1 cursor-pointer transition whitespace-nowrap ${
-                  !noviceMode
-                    ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-                }`}
-              >
-                <SlidersHorizontal className="w-3 h-3 shrink-0" />
-                完整進階
-              </button>
-            </div>
-
-            {/* Compact Single-Tap Novice/Advanced Toggle for Mobile (< md) */}
-            <button
-              type="button"
-              onClick={() => handleSwitchMode(!noviceMode)}
-              aria-label={noviceMode ? '目前為新手精簡模式，點擊切至完整進階' : '目前為完整進階模式，點擊切至新手精簡'}
-              className={`md:hidden min-h-[36px] px-2 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition ${
-                noviceMode
-                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-400'
-                  : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-              }`}
-            >
-              {noviceMode ? (
-                <>
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>新手</span>
-                </>
-              ) : (
-                <>
-                  <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-                  <span>進階</span>
-                </>
-              )}
-            </button>
-
-            {/* Desktop Font Size Picker */}
-            <div className="hidden xl:flex items-center bg-[var(--bg-surface)] border border-[var(--border-main)] rounded-xl p-0.5 text-xs">
-              {(
-                [
-                  ['normal', '標準'],
-                  ['large', '大'],
-                  ['xlarge', '特大'],
-                ] as [FontSizeMode, string][]
-              ).map(([fs, lbl]) => (
+              {/* Unified Display & Settings Popover */}
+              <div ref={settingsMenuRef} className="relative">
                 <button
-                  key={fs}
                   type="button"
-                  onClick={() => setFontSize(fs)}
-                  aria-label={`切換字體大小：${lbl}`}
-                  className={`min-h-[32px] px-2 py-0.5 rounded-lg font-bold cursor-pointer transition ${
-                    fontSize === fs
-                      ? 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                  data-testid="settings-menu-btn"
+                  onClick={() => {
+                    setMoreMenuOpen(false);
+                    setSettingsMenuOpen((v) => !v);
+                  }}
+                  aria-expanded={settingsMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label="開啟顯示與設定選單"
+                  className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                    settingsMenuOpen
+                      ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                      : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  {lbl}
+                  <Settings className="w-4 h-4 shrink-0" />
+                  <span className="hidden sm:inline">設定</span>
                 </button>
-              ))}
+
+                {settingsMenuOpen && (
+                  <div
+                    role="menu"
+                    aria-label="顯示與設定"
+                    className="absolute right-0 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl p-3 space-y-3 z-50"
+                  >
+                    <div className="flex items-center justify-between border-b border-[var(--border-main)] pb-2">
+                      <span className="text-xs font-black text-[var(--text-main)] inline-flex items-center gap-1.5">
+                        <Settings className="w-3.5 h-3.5 text-[var(--faction-text)]" />
+                        顯示與設定
+                      </span>
+                      <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
+                        自動儲存偏好
+                      </span>
+                    </div>
+
+                    {/* 1. Interface Mode */}
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                        介面模式
+                      </div>
+                      <div className="grid grid-cols-2 gap-1 bg-[var(--bg-inset)] p-1 rounded-xl border border-[var(--border-main)]">
+                        <button
+                          type="button"
+                          aria-pressed={noviceMode}
+                          onClick={() => handleSwitchMode(true)}
+                          className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
+                            noviceMode
+                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                          }`}
+                        >
+                          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                          新手精簡
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={!noviceMode}
+                          onClick={() => handleSwitchMode(false)}
+                          className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
+                            !noviceMode
+                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                          }`}
+                        >
+                          <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+                          完整進階
+                        </button>
+                      </div>
+                      <p className="text-[11px] text-[var(--text-muted)] leading-snug">
+                        新手精簡會隱藏 10→11 版差異與傳奇單位，專注組軍與打完對局。
+                      </p>
+                    </div>
+
+                    {/* 2. Font Size */}
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                        字級大小
+                      </div>
+                      <div className="grid grid-cols-3 gap-1 bg-[var(--bg-inset)] p-1 rounded-xl border border-[var(--border-main)]">
+                        {(
+                          [
+                            ['normal', '標準'],
+                            ['large', '大'],
+                            ['xlarge', '特大'],
+                          ] as [FontSizeMode, string][]
+                        ).map(([fs, lbl]) => (
+                          <button
+                            key={fs}
+                            type="button"
+                            aria-pressed={fontSize === fs}
+                            onClick={() => setFontSize(fs)}
+                            className={`min-h-[34px] rounded-lg text-xs font-bold cursor-pointer transition ${
+                              fontSize === fs
+                                ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                                : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                            }`}
+                          >
+                            {lbl}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* 3. Theme */}
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-bold text-[var(--text-muted)]">
+                        外觀主題
+                      </div>
+                      <div className="grid grid-cols-2 gap-1 bg-[var(--bg-inset)] p-1 rounded-xl border border-[var(--border-main)]">
+                        <button
+                          type="button"
+                          aria-pressed={theme === 'dark'}
+                          onClick={() => {
+                            if (theme !== 'dark') toggleTheme();
+                          }}
+                          className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
+                            theme === 'dark'
+                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                          }`}
+                        >
+                          <Moon className="w-3.5 h-3.5 shrink-0" />
+                          曜石暗黑
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={theme === 'parchment'}
+                          onClick={() => {
+                            if (theme !== 'parchment') toggleTheme();
+                          }}
+                          className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
+                            theme === 'parchment'
+                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                          }`}
+                        >
+                          <Sun className="w-3.5 h-3.5 shrink-0" />
+                          羊皮紙亮色
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* 4. Faction Ritual FX Toggle */}
+                    <div className="pt-2 border-t border-[var(--border-main)]">
+                      <button
+                        type="button"
+                        role="menuitemcheckbox"
+                        aria-checked={factionFxEnabled}
+                        data-testid="toggle-faction-fx"
+                        onClick={() => {
+                          const next = !factionFxEnabled;
+                          toggleFactionFx();
+                          showToast(
+                            next
+                              ? '已開啟「陣營專屬實戰特效」（自動尊重 reduced-motion）'
+                              : '已關閉「陣營專屬實戰特效」',
+                            'info'
+                          );
+                        }}
+                        className="w-full px-2.5 py-2 rounded-xl text-left flex items-center justify-between gap-2 hover:bg-[var(--bg-surface-2)] text-[var(--text-main)] transition cursor-pointer"
+                      >
+                        <div className="flex items-start gap-2 min-w-0">
+                          <Sparkles className="w-4 h-4 mt-0.5 shrink-0 text-[var(--faction-text)]" />
+                          <div className="min-w-0">
+                            <div className="text-xs font-black">陣營特效</div>
+                            <div className="text-[11px] text-[var(--text-muted)]">
+                              實戰儀式感微動畫（純 CSS）
+                            </div>
+                          </div>
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-black shrink-0 border ${
+                            factionFxEnabled
+                              ? 'bg-[var(--status-ok-bg)] border-[var(--status-ok-border)] text-[var(--status-ok-text)]'
+                              : 'bg-[var(--bg-inset)] border-[var(--border-main)] text-[var(--text-muted)]'
+                          }`}
+                        >
+                          {factionFxEnabled ? '開啟' : '關閉'}
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* 5. Factory Reset */}
+                    <div className="pt-2 border-t border-[var(--border-main)]">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setSettingsMenuOpen(false);
+                          setConfirmFactoryResetOpen(true);
+                        }}
+                        className="w-full px-2.5 py-2 rounded-xl text-left flex items-start gap-2 text-red-400 hover:bg-red-500/10 transition cursor-pointer"
+                      >
+                        <RotateCcw className="w-4 h-4 mt-0.5 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="text-xs font-black">恢復出廠預設</div>
+                          <div className="text-[11px] text-[var(--text-muted)]">
+                            清空本機紀錄並重載 11E 預設範本
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
-
-            {/* Theme Switch */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? '切換為陶瓷淺色主題' : '切換為曜石暗黑主題'}
-              className="min-h-[36px] px-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="w-4 h-4 text-[var(--accent-gold)]" />
-                  <span className="hidden xl:inline">淺色</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-4 h-4 text-[var(--accent-cyan)]" />
-                  <span className="hidden xl:inline">暗黑</span>
-                </>
-              )}
-            </button>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4">
-        {currentTab === 'builder' && <BuilderPage />}
-        {currentTab === 'battle' && <BattleHudPage />}
-        {currentTab === 'meta' && <MetaPage />}
-        {currentTab === 'glossary' && <GlossaryPage />}
-        {currentTab === 'tools' && <ToolsPage />}
-        {currentTab === 'report' && <ReportPage />}
-      </main>
+        {/* Main Content (only <main> shakes on impact-shake, zero React key remounts) */}
+        <main
+          className={`flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 ${
+            isShaking ? 'fx-screen-shake' : ''
+          }`}
+        >
+          {currentTab === 'builder' && <BuilderPage />}
+          {currentTab === 'battle' && <BattleHudPage />}
+          {currentTab === 'meta' && <MetaPage />}
+          {currentTab === 'glossary' && <GlossaryPage />}
+          {currentTab === 'tools' && <ToolsPage />}
+          {currentTab === 'report' && <ReportPage />}
+        </main>
 
-      <LegalFooterBar
-        activeTab={currentTab}
-        rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
-        dataUpdatedAt={SITE_RULESET_UPDATED_AT}
-      />
+        <LegalFooterBar
+          activeTab={currentTab}
+          rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
+          dataUpdatedAt={SITE_RULESET_UPDATED_AT}
+        />
+      </div>
 
       {/* Mobile Floating Glassmorphic Bottom Navigation Dock (4 Core Tabs) */}
       <div
@@ -703,7 +732,7 @@ export function App() {
           </div>
         </nav>
       </div>
-    </div>
+    </>
   );
 }
 

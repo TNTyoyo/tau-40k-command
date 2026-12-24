@@ -43,10 +43,10 @@ html[data-theme="parchment"] {
   --bg-surface: #FFFFFF;
   --bg-surface-2: #EFECE5;
   --bg-inset: #F7F5F0;
-  --border-main: rgba(20, 24, 30, 0.10);
-  --border-strong: rgba(20, 24, 30, 0.20);
+  --border-main: rgba(20, 24, 30, 0.13);
+  --border-strong: rgba(20, 24, 30, 0.24);
   --text-main: #16191F;
-  --text-muted: #515B69;
+  --text-muted: #3E4756;
   --accent-gold: #A16207;
   --accent-gold-bg: rgba(161, 98, 7, 0.10);
   --accent-cyan: #0F766E;
@@ -544,6 +544,29 @@ html[data-theme="parchment"] .dataslate-army-widget-shell :is(
   [class~="text-[#C084FC]"]
 ) {
   color: #6B21A8;
+}
+
+/* Deepen slate/zinc/gray muted utility text in parchment daylight theme */
+html[data-theme="parchment"] .text-slate-300,
+html[data-theme="parchment"] .text-slate-400,
+html[data-theme="parchment"] .text-slate-500,
+html[data-theme="parchment"] .text-zinc-300,
+html[data-theme="parchment"] .text-zinc-400,
+html[data-theme="parchment"] .text-gray-300,
+html[data-theme="parchment"] .text-gray-400 {
+  color: #3E4756;
+}
+
+/* Enforce mobile minimum legible font size (>= 12px) */
+@media (max-width: 767px) {
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+  .text-xs {
+    font-size: max(0.75rem, 12px) !important;
+  }
 }
 
 @media print {

@@ -24,7 +24,12 @@ import {
   calculateReservesStatus,
 } from '../../core/battle-engine.ts';
 import { CORE_RULES, evaluateRoster } from '../../core/builder-engine.ts';
-import { getFactionConfig } from '../../core/faction-registry.ts';
+import {
+  FACTION_GROUPS,
+  getFactionCatalogByGroup,
+  getFactionConfig,
+  isFactionReady,
+} from '../../core/faction-registry.ts';
 import {
   applyLeaderAttachmentChange,
   applyUnitDeploymentStatusChange,
@@ -59,38 +64,6 @@ import type {
   LiveUnitState,
 } from '../../types/schema.ts';
 import { BattlefieldLayoutSvg } from './BattlefieldLayoutSvg.tsx';
-
-const READY_FACTION_IDS = [
-  'tau',
-  'adeptus-custodes',
-  'orks',
-  'space-marines',
-  'blood-angels',
-  'dark-angels',
-  'space-wolves',
-  'black-templars',
-  'deathwatch',
-  'grey-knights',
-  'chaos-space-marines',
-  'death-guard',
-  'tyranids',
-  'necrons',
-  'astra-militarum',
-  'adepta-sororitas',
-  'world-eaters',
-  'thousand-sons',
-  'aeldari',
-  'drukhari',
-  'genestealer-cults',
-  'leagues-of-votann',
-  'adeptus-mechanicus',
-  'emperors-children',
-  'imperial-knights',
-  'chaos-knights',
-  'chaos-daemons',
-  'imperial-agents',
-  'ultramarines',
-] as const;
 
 const STEP_LABELS = [
   { num: 1, short: '軍表與方針', title: '步驟 1｜雙方軍表與部隊方針 (Force Disposition)' },
@@ -192,7 +165,10 @@ export const SetupWizardPage: React.FC = () => {
 
   // Player A data
   const cfgA = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
-  const summaryA = useMemo(() => evaluateRoster(roster, cfgA.baseline), [roster, cfgA]);
+  const summaryA = useMemo(
+    () => evaluateRoster(roster, cfgA.baseline, cfgA.validators),
+    [roster, cfgA]
+  );
   const unlockedA = useMemo(
     () => getUnlockedDispositionsForRoster(roster, cfgA.baseline),
     [roster, cfgA]
@@ -208,13 +184,19 @@ export const SetupWizardPage: React.FC = () => {
   const [oppCodeInput, setOppCodeInput] = useState('');
   const [oppCodeError, setOppCodeError] = useState<string | null>(null);
   const [oppManualName, setOppManualName] = useState('對手陣營');
+  const [oppTemplateFactionId, setOppTemplateFactionId] = useState<string>(() =>
+    roster.factionId === 'space-marines' ? 'orks' : 'space-marines'
+  );
 
   const cfgB = useMemo(
     () => (opponentRoster ? getFactionConfig(opponentRoster.factionId) : null),
     [opponentRoster]
   );
   const summaryB = useMemo(
-    () => (opponentRoster && cfgB ? evaluateRoster(opponentRoster, cfgB.baseline) : null),
+    () =>
+      opponentRoster && cfgB
+        ? evaluateRoster(opponentRoster, cfgB.baseline, cfgB.validators)
+        : null,
     [opponentRoster, cfgB]
   );
   const unlockedB = useMemo(
@@ -578,19 +560,29 @@ export const SetupWizardPage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Player A Card */}
-          <div className="tac-card p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
+          <div className="tac-card dataslate-stripe p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="px-2 py-0.5 rounded-md bg-[var(--accent-gold)] text-black text-[11px] font-black shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-[11px] font-black shrink-0">
                   玩家 A（我方）
                 </span>
                 <span className="text-sm font-black text-[var(--text-main)] truncate">
                   {formatFactionRosterTitle(cfgA.nameZh, roster.name)}
                 </span>
               </div>
-              <span className="text-xs font-mono-hud font-bold text-[var(--accent-emerald)] shrink-0">
-                {summaryA.totalPoints} / {summaryA.sizeRules.pointsLimit} pts
-              </span>
+              {summaryA.remainingPoints < 0 ? (
+                <span
+                  data-testid="step1-player-a-overpoints"
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-red-500/60 bg-red-500/15 text-red-400 text-xs font-mono-hud font-black shrink-0"
+                >
+                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                  {summaryA.totalPoints} / {summaryA.sizeRules.pointsLimit} pts · 超分 +{Math.abs(summaryA.remainingPoints)}
+                </span>
+              ) : (
+                <span className="text-xs font-mono-hud font-bold text-[var(--status-ok-text)] shrink-0">
+                  {summaryA.totalPoints} / {summaryA.sizeRules.pointsLimit} pts
+                </span>
+              )}
             </div>
 
             <div className="text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-x-2 gap-y-0.5">
@@ -633,7 +625,7 @@ export const SetupWizardPage: React.FC = () => {
                           ? d.activeClass
                           : unlocked
                             ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--border-strong)] cursor-pointer'
-                            : 'border-[var(--border-main)] bg-[var(--bg-inset)]/40 text-[var(--text-muted)] opacity-40 cursor-not-allowed'
+                            : 'border-[var(--border-main)] bg-[var(--bg-inset)]/40 text-[var(--text-muted)] opacity-45 cursor-not-allowed'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
@@ -652,10 +644,10 @@ export const SetupWizardPage: React.FC = () => {
           </div>
 
           {/* Player B Card */}
-          <div className="tac-card p-4 space-y-3">
+          <div className="tac-card border-l-[3px] border-l-red-500 p-4 space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="px-2 py-0.5 rounded-md bg-[var(--accent-cyan)] text-black text-[11px] font-black shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-red-600 text-white text-[11px] font-black shrink-0">
                   玩家 B（對手）
                 </span>
                 {opponentRoster && cfgB ? (
@@ -669,17 +661,27 @@ export const SetupWizardPage: React.FC = () => {
                 )}
               </div>
               {opponentRoster && summaryB && (
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-mono-hud font-bold text-[var(--accent-cyan)]">
-                    {summaryB.totalPoints} / {summaryB.sizeRules.pointsLimit} pts
-                  </span>
+                <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+                  {summaryB.remainingPoints < 0 ? (
+                    <span
+                      data-testid="step1-player-b-overpoints"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-red-500/60 bg-red-500/15 text-red-400 text-xs font-mono-hud font-black shrink-0"
+                    >
+                      <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                      {summaryB.totalPoints} / {summaryB.sizeRules.pointsLimit} pts · 超分 +{Math.abs(summaryB.remainingPoints)}
+                    </span>
+                  ) : (
+                    <span className="text-xs font-mono-hud font-bold text-[var(--status-ok-text)]">
+                      {summaryB.totalPoints} / {summaryB.sizeRules.pointsLimit} pts
+                    </span>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
                       setOpponentRoster(null);
                       setLiveUnitsB([]);
                     }}
-                    className="text-[11px] text-red-400 hover:underline cursor-pointer"
+                    className="text-xs font-bold text-red-400 hover:underline cursor-pointer"
                   >
                     清除
                   </button>
@@ -688,9 +690,9 @@ export const SetupWizardPage: React.FC = () => {
             </div>
 
             {/* Paste Opponent Roster Code */}
-            <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3 space-y-2">
-              <div className="text-xs font-black text-[var(--accent-cyan)] flex items-center gap-1.5">
-                <Upload className="w-3.5 h-3.5" />
+            <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3 space-y-2.5">
+              <div className="text-xs font-black text-[var(--text-main)] flex items-center gap-1.5">
+                <Upload className="w-3.5 h-3.5 text-[var(--faction-text)]" />
                 貼上對手軍表代碼（40K11E:...）
               </div>
               <div className="flex gap-2">
@@ -709,7 +711,7 @@ export const SetupWizardPage: React.FC = () => {
                   type="button"
                   onClick={handleImportOpponentCode}
                   disabled={!oppCodeInput.trim()}
-                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--accent-cyan)] text-black font-black text-xs disabled:opacity-40 cursor-pointer shrink-0"
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-xs disabled:opacity-40 cursor-pointer shrink-0 hover:brightness-110 transition"
                 >
                   匯入代碼
                 </button>
@@ -718,33 +720,51 @@ export const SetupWizardPage: React.FC = () => {
                 <div className="text-xs font-bold text-red-400">{oppCodeError}</div>
               )}
 
-              {/* Quick Load Templates for Ready Factions */}
-              <div className="pt-1.5 border-t border-[var(--border-main)] space-y-1.5">
-                <div className="text-[11px] text-[var(--text-muted)]">
-                  或一鍵載入全 29 陣營範本軍表（適合新手試打／單機雙人體驗）：
+              {/* Grouped Dropdown + 2 Load Buttons (replaces 58-button wall) */}
+              <div className="pt-2.5 border-t border-[var(--border-main)] space-y-2">
+                <div className="text-xs font-bold text-[var(--text-muted)]">
+                  或選取陣營快速載入對手範本（29 陣營 · 零重複）：
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {READY_FACTION_IDS.map((fid) => {
-                    const fc = getFactionConfig(fid);
+                <select
+                  aria-label="選擇對手陣營範本"
+                  data-testid="opp-template-faction-select"
+                  value={oppTemplateFactionId}
+                  onChange={(e) => setOppTemplateFactionId(e.target.value)}
+                  className="tac-input w-full min-h-[42px] px-3 py-2 text-xs sm:text-sm font-bold"
+                >
+                  {FACTION_GROUPS.map((grp) => {
+                    const readyInGroup = getFactionCatalogByGroup(grp.id).filter((e) =>
+                      isFactionReady(e.id)
+                    );
+                    if (readyInGroup.length === 0) return null;
                     return (
-                      <React.Fragment key={fid}>
-                        <button
-                          type="button"
-                          onClick={() => handleLoadQuickTemplateB(fid, '1000')}
-                          className="min-h-[32px] px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] hover:border-[var(--accent-cyan)] text-[11px] font-bold text-[var(--text-main)] cursor-pointer"
-                        >
-                          {fc.nameZh} 1000分
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleLoadQuickTemplateB(fid, '2000')}
-                          className="min-h-[32px] px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] hover:border-[var(--accent-gold)] text-[11px] font-bold text-[var(--text-main)] cursor-pointer"
-                        >
-                          {fc.nameZh} 2000分
-                        </button>
-                      </React.Fragment>
+                      <optgroup key={grp.id} label={`${grp.nameZh} (${grp.nameEn})`}>
+                        {readyInGroup.map((entry) => (
+                          <option key={entry.id} value={entry.id}>
+                            {entry.nameZh} ({entry.nameEn})
+                          </option>
+                        ))}
+                      </optgroup>
                     );
                   })}
+                </select>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-testid="opp-load-1000-btn"
+                    onClick={() => handleLoadQuickTemplateB(oppTemplateFactionId, '1000')}
+                    className="min-h-[40px] px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] text-xs font-black text-[var(--text-main)] cursor-pointer transition"
+                  >
+                    載入 1,000 分
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="opp-load-2000-btn"
+                    onClick={() => handleLoadQuickTemplateB(oppTemplateFactionId, '2000')}
+                    className="min-h-[40px] px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] text-xs font-black text-[var(--text-main)] cursor-pointer transition"
+                  >
+                    載入 2,000 分
+                  </button>
                 </div>
               </div>
             </div>
@@ -1637,7 +1657,7 @@ export const SetupWizardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setStep((s) => (s < 5 ? ((s + 1) as 1 | 2 | 3 | 4 | 5) : 5))}
-            className="min-h-[42px] px-5 py-2 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black hover:brightness-110 transition inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[42px] px-5 py-2 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black hover:brightness-110 transition inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
           >
             下一步：{(STEP_LABELS as readonly { short: string }[])[step]?.short ?? '下一步'}
             <ArrowRight className="w-4 h-4" />
@@ -1646,7 +1666,7 @@ export const SetupWizardPage: React.FC = () => {
           <button
             type="button"
             onClick={handleLaunchBattle}
-            className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[var(--accent-gold)] text-black text-sm font-black hover:brightness-110 transition inline-flex items-center gap-2 cursor-pointer shadow-lg"
+            className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black hover:brightness-110 transition inline-flex items-center gap-2 cursor-pointer shadow-lg"
           >
             <Swords className="w-4 h-4" />
             正式進入 Round 1

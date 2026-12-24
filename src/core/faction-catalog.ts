@@ -11,6 +11,7 @@ export interface FactionCatalogEntry {
   group: FactionGroupId;
   nameZh: string;
   nameEn: string;
+  playstyleTagZh: string;
   accentColor: string;
   iconSvg: string;
   iconElements: FactionSvgElement[];
@@ -66,6 +67,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '灰騎士',
     nameEn: 'Grey Knights',
+    playstyleTagZh: '靈能傳送精英',
     accentColor: '#38BDF8',
     status: 'ready',
     iconElements: [
@@ -79,6 +81,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '帝皇禁軍',
     nameEn: 'Adeptus Custodes',
+    playstyleTagZh: '高防精英',
     accentColor: '#D4AF37',
     status: 'ready',
     iconElements: [
@@ -93,6 +96,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '戰鬥修女',
     nameEn: 'Adepta Sororitas',
+    playstyleTagZh: '奇蹟骰控場',
     accentColor: '#E11D48',
     status: 'ready',
     iconElements: [
@@ -107,6 +111,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '星界軍',
     nameEn: 'Astra Militarum',
+    playstyleTagZh: '人海裝甲砲兵',
     accentColor: '#65A30D',
     status: 'ready',
     iconElements: [
@@ -120,6 +125,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '帝國騎士',
     nameEn: 'Imperial Knights',
+    playstyleTagZh: '巨型機甲',
     accentColor: '#2563EB',
     status: 'ready',
     iconElements: [
@@ -133,6 +139,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '機械修會',
     nameEn: 'Adeptus Mechanicus',
+    playstyleTagZh: '遠程火力陣線',
     accentColor: '#DC2626',
     status: 'ready',
     iconElements: [
@@ -146,6 +153,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'imperium',
     nameZh: '帝國特勤',
     nameEn: 'Imperial Agents',
+    playstyleTagZh: '特勤刺客混編',
     accentColor: '#B91C1C',
     status: 'ready',
     iconElements: [
@@ -163,6 +171,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '極限戰士',
     nameEn: 'Ultramarines',
+    playstyleTagZh: '全能均衡首選',
     accentColor: '#1D4ED8',
     status: 'ready',
     extends: 'space-marines',
@@ -177,6 +186,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '聖血天使',
     nameEn: 'Blood Angels',
+    playstyleTagZh: '高速跳包近戰',
     accentColor: '#EF4444',
     status: 'ready',
     extends: 'space-marines',
@@ -191,6 +201,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '暗黑天使',
     nameEn: 'Dark Angels',
+    playstyleTagZh: '重裝高防精英',
     accentColor: '#16A34A',
     status: 'ready',
     extends: 'space-marines',
@@ -205,6 +216,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '太空野狼',
     nameEn: 'Space Wolves',
+    playstyleTagZh: '衝鋒近戰突擊',
     accentColor: '#38BDF8',
     status: 'ready',
     extends: 'space-marines',
@@ -218,6 +230,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '黑色聖殿',
     nameEn: 'Black Templars',
+    playstyleTagZh: '狂熱近戰人海',
     accentColor: '#E2E8F0',
     status: 'ready',
     extends: 'space-marines',
@@ -230,6 +243,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '死亡守望',
     nameEn: 'Deathwatch',
+    playstyleTagZh: '反異形特遣隊',
     accentColor: '#CBD5E1',
     status: 'ready',
     extends: 'space-marines',
@@ -243,6 +257,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'space-marines',
     nameZh: '星際戰士',
     nameEn: 'Space Marines',
+    playstyleTagZh: '全能均衡首選',
     accentColor: '#3B82F6',
     status: 'ready',
     iconElements: [
@@ -260,6 +275,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '混沌星際戰士',
     nameEn: 'Chaos Space Marines',
+    playstyleTagZh: '契約爆發混戰',
     accentColor: '#DC2626',
     status: 'ready',
     iconElements: [
@@ -272,6 +288,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '死亡守衛',
     nameEn: 'Death Guard',
+    playstyleTagZh: '高韌瘟疫推進',
     accentColor: '#84CC16',
     status: 'ready',
     iconElements: [
@@ -286,6 +303,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '千子',
     nameEn: 'Thousand Sons',
+    playstyleTagZh: '靈能法術火力',
     accentColor: '#2563EB',
     status: 'ready',
     iconElements: [
@@ -299,6 +317,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '吞世者',
     nameEn: 'World Eaters',
+    playstyleTagZh: '極致近戰狂攻',
     accentColor: '#DC2626',
     status: 'ready',
     iconElements: [
@@ -312,6 +331,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '帝皇之子',
     nameEn: "Emperor's Children",
+    playstyleTagZh: '極速突擊決鬥',
     accentColor: '#C026D3',
     status: 'ready',
     iconElements: [
@@ -325,6 +345,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '混沌惡魔',
     nameEn: 'Chaos Daemons',
+    playstyleTagZh: '深打惡魔突襲',
     accentColor: '#7C3AED',
     status: 'ready',
     iconElements: [
@@ -338,6 +359,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'chaos',
     nameZh: '混沌騎士',
     nameEn: 'Chaos Knights',
+    playstyleTagZh: '恐懼巨型機甲',
     accentColor: '#991B1B',
     status: 'ready',
     iconElements: [
@@ -354,6 +376,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '艾達靈族',
     nameEn: 'Aeldari',
+    playstyleTagZh: '高速機動精準',
     accentColor: '#0284C7',
     status: 'ready',
     iconElements: [
@@ -367,6 +390,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '黑暗靈族',
     nameEn: 'Drukhari',
+    playstyleTagZh: '極速載具奇襲',
     accentColor: '#9333EA',
     status: 'ready',
     iconElements: [
@@ -378,6 +402,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '泰倫蟲族',
     nameEn: 'Tyranids',
+    playstyleTagZh: '蟲海怪獸聯動',
     accentColor: '#C026D3',
     status: 'ready',
     iconElements: [
@@ -391,6 +416,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '歐克蠻人',
     nameEn: 'Orks',
+    playstyleTagZh: '近戰人海',
     accentColor: '#22C55E',
     status: 'ready',
     iconElements: [
@@ -405,6 +431,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '太空死靈',
     nameEn: 'Necrons',
+    playstyleTagZh: '不死復生陣線',
     accentColor: '#10B981',
     status: 'ready',
     iconElements: [
@@ -418,6 +445,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '鈦帝國',
     nameEn: "T'au Empire",
+    playstyleTagZh: '遠程火力',
     accentColor: '#E5A93C',
     status: 'ready',
     iconElements: [
@@ -431,6 +459,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '基因竊取者教派',
     nameEn: 'Genestealer Cults',
+    playstyleTagZh: '伏擊游擊人海',
     accentColor: '#EA580C',
     status: 'ready',
     iconElements: [
@@ -443,6 +472,7 @@ export const FACTION_CATALOG: FactionCatalogEntry[] = [
     group: 'xenos',
     nameZh: '沃坦聯盟',
     nameEn: 'Leagues of Votann',
+    playstyleTagZh: '高韌中距重火',
     accentColor: '#D97706',
     status: 'ready',
     iconElements: [

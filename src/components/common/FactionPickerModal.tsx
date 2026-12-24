@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Check, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import {
   FACTION_CATALOG,
   FACTION_GROUPS,
@@ -8,6 +8,7 @@ import {
   getFactionConfig,
   isFactionReady,
   type FactionCatalogEntry,
+  type FactionGroupId,
 } from '../../core/faction-registry.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 
@@ -122,10 +123,14 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
 }) => {
   const { activeFactionId, setActiveFactionId, showToast, theme } = useAppStore();
   const [showPlanned, setShowPlanned] = useState(false);
+  const [search, setSearch] = useState('');
+  const [activeGroup, setActiveGroup] = useState<'all' | FactionGroupId>('all');
 
   useEffect(() => {
     if (!isOpen) return;
     setShowPlanned(false);
+    setSearch('');
+    setActiveGroup('all');
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -135,11 +140,59 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  const readyEntries = useMemo(
+    () => FACTION_CATALOG.filter((e) => isFactionReady(e.id)),
+    []
+  );
+  const groupNameMap = useMemo(
+    () => new Map(FACTION_GROUPS.map((g) => [g.id, g.nameZh])),
+    []
+  );
+  const categoryTabs: { id: 'all' | FactionGroupId; label: string; count: number }[] = useMemo(
+    () => [
+      { id: 'all', label: '全部', count: readyEntries.length },
+      {
+        id: 'space-marines',
+        label: '星際戰士',
+        count: readyEntries.filter((e) => e.group === 'space-marines').length,
+      },
+      {
+        id: 'imperium',
+        label: '帝國',
+        count: readyEntries.filter((e) => e.group === 'imperium').length,
+      },
+      {
+        id: 'chaos',
+        label: '混沌',
+        count: readyEntries.filter((e) => e.group === 'chaos').length,
+      },
+      {
+        id: 'xenos',
+        label: '異星',
+        count: readyEntries.filter((e) => e.group === 'xenos').length,
+      },
+    ],
+    [readyEntries]
+  );
+
+  const filteredReadyEntries = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return readyEntries.filter((e) => {
+      if (activeGroup !== 'all' && e.group !== activeGroup) return false;
+      if (!q) return true;
+      const groupZh = (groupNameMap.get(e.group) ?? '').toLowerCase();
+      return (
+        e.nameZh.toLowerCase().includes(q) ||
+        e.nameEn.toLowerCase().includes(q) ||
+        e.playstyleTagZh.toLowerCase().includes(q) ||
+        groupZh.includes(q)
+      );
+    });
+  }, [readyEntries, activeGroup, search, groupNameMap]);
+
   if (!isOpen) return null;
 
-  const readyEntries = FACTION_CATALOG.filter((e) => isFactionReady(e.id));
   const plannedCount = FACTION_CATALOG.length - readyEntries.length;
-  const groupNameMap = new Map(FACTION_GROUPS.map((g) => [g.id, g.nameZh]));
 
   const handleCardClick = (entry: FactionCatalogEntry) => {
     const ready = isFactionReady(entry.id);
@@ -164,7 +217,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="tac-card tac-card-accent w-full sm:max-w-3xl rounded-t-2xl sm:rounded-2xl max-h-[86vh] flex flex-col overflow-hidden border-[var(--border-strong)]"
+        className="tac-card tac-card-accent w-full sm:max-w-3xl rounded-t-2xl sm:rounded-2xl max-h-[88vh] flex flex-col overflow-hidden border-[var(--border-strong)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Modal Header */}
@@ -178,8 +231,8 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
                 已上線 {readyEntries.length} / {FACTION_CATALOG.length}
               </span>
             </div>
-            <p className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5">
-              優先顯示目前已開放完整 11 版資料的陣營，點擊卡片即可切換並自動隔離軍表與實戰進度。
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
+              可搜尋名稱或玩法風格，點擊卡片立即切換並自動隔離軍表與對戰進度。
             </p>
           </div>
           <button
@@ -192,127 +245,223 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
           </button>
         </div>
 
-        {/* Scrollable Content: Ready Factions Hero Cards + Collapsible Coming Soon */}
+        {/* Sticky Search + 5 Category Filter Tabs */}
+        <div className="px-4 sm:px-5 py-3 border-b border-[var(--border-main)] bg-[var(--bg-surface)]/95 space-y-2.5 shrink-0">
+          <div className="relative">
+            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label="搜尋陣營名稱或風格"
+              data-testid="faction-picker-search"
+              placeholder="搜尋陣營名稱或風格（如 鈦帝國、近戰、機甲）"
+              className="tac-input w-full min-h-[42px] pl-9 pr-9 py-2 text-xs sm:text-sm font-medium"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                aria-label="清除搜尋文字"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="陣營分類篩選"
+            className="flex flex-wrap gap-1.5"
+          >
+            {categoryTabs.map((tab) => {
+              const isActive = activeGroup === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  data-testid={`faction-tab-${tab.id}`}
+                  onClick={() => setActiveGroup(tab.id)}
+                  className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                    isActive
+                      ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-sm'
+                      : 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`text-[11px] font-mono-hud px-1.5 py-0.2 rounded-md ${
+                      isActive ? 'bg-black/20' : 'bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Scrollable Content: Filtered Ready Factions + Optional Planned */}
         <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
           {/* 1. Ready Factions — Clean Clickable Cards with 4px Faction Stripe */}
           <section aria-label="已上線可用陣營" className="space-y-2.5">
             <div className="flex items-center gap-2.5">
               <div className="flex items-baseline gap-1.5 shrink-0">
                 <h3 className="text-xs sm:text-sm font-black tracking-wide text-[var(--faction-text)]">
-                  已上線完整陣營 ({readyEntries.length})
+                  {activeGroup === 'all' && !search.trim()
+                    ? `全部陣營 (${filteredReadyEntries.length})`
+                    : `篩選結果 (${filteredReadyEntries.length})`}
                 </h3>
-                <span className="text-[10px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
-                  READY TO PLAY · 11E
+                <span className="text-[11px] font-mono-hud uppercase tracking-wider text-[var(--text-muted)]">
+                  11E
                 </span>
               </div>
-              <div className="flex-1 h-px bg-[var(--border-strong)]" />
+              <div className="flex-1 h-px bg-[var(--border-main)]" />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {readyEntries.map((entry) => {
-                const isSelected = activeFactionId === entry.id;
-                const cfg = getFactionConfig(entry.id);
-                const isVeryLightAccent =
-                  entry.accentColor.toUpperCase() === '#E2E8F0' ||
-                  entry.accentColor.toUpperCase() === '#CBD5E1';
-                const cardAccent =
-                  theme === 'parchment' && isVeryLightAccent ? '#334155' : entry.accentColor;
-                const isLightFill =
-                  entry.accentColor.toUpperCase() === '#E5A93C' ||
-                  entry.accentColor.toUpperCase() === '#E2E8F0' ||
-                  entry.accentColor.toUpperCase() === '#CBD5E1' ||
-                  entry.accentColor.toUpperCase() === '#84CC16' ||
-                  entry.accentColor.toUpperCase() === '#38BDF8' ||
-                  entry.accentColor.toUpperCase() === '#D4AF37' ||
-                  entry.accentColor.toUpperCase() === '#22C55E';
-                const activeOnColor =
-                  theme === 'parchment' && isVeryLightAccent
-                    ? '#FFFFFF'
-                    : isLightFill
-                      ? '#0B0D11'
-                      : '#FFFFFF';
-                const chipBg = `color-mix(in srgb, ${cardAccent} 15%, transparent)`;
-                const chipBorder = `color-mix(in srgb, ${cardAccent} 48%, transparent)`;
-                const standardUnits = cfg.units.filter((u) => !u.isLegends).length;
+            {filteredReadyEntries.length === 0 ? (
+              <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-8 text-center space-y-3">
+                <p className="text-sm font-bold text-[var(--text-main)]">
+                  找不到符合「{search.trim()}」的陣營
+                </p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  可嘗試搜尋陣營中文／英文名，或風格關鍵字（例如：遠程、近戰、高防、機甲、靈能）。
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch('');
+                    setActiveGroup('all');
+                  }}
+                  className="min-h-[38px] px-4 py-1.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black cursor-pointer hover:brightness-110 transition"
+                >
+                  清除篩選
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {filteredReadyEntries.map((entry) => {
+                  const isSelected = activeFactionId === entry.id;
+                  const cfg = getFactionConfig(entry.id);
+                  const isVeryLightAccent =
+                    entry.accentColor.toUpperCase() === '#E2E8F0' ||
+                    entry.accentColor.toUpperCase() === '#CBD5E1';
+                  const cardAccent =
+                    theme === 'parchment' && isVeryLightAccent ? '#334155' : entry.accentColor;
+                  const isLightFill =
+                    entry.accentColor.toUpperCase() === '#E5A93C' ||
+                    entry.accentColor.toUpperCase() === '#E2E8F0' ||
+                    entry.accentColor.toUpperCase() === '#CBD5E1' ||
+                    entry.accentColor.toUpperCase() === '#84CC16' ||
+                    entry.accentColor.toUpperCase() === '#38BDF8' ||
+                    entry.accentColor.toUpperCase() === '#D4AF37' ||
+                    entry.accentColor.toUpperCase() === '#22C55E';
+                  const activeOnColor =
+                    theme === 'parchment' && isVeryLightAccent
+                      ? '#FFFFFF'
+                      : isLightFill
+                        ? '#0B0D11'
+                        : '#FFFFFF';
+                  const chipBg = `color-mix(in srgb, ${cardAccent} 15%, transparent)`;
+                  const chipBorder = `color-mix(in srgb, ${cardAccent} 48%, transparent)`;
+                  const tagTextColor =
+                    theme === 'parchment'
+                      ? `color-mix(in srgb, ${cardAccent} 80%, #0B0D11)`
+                      : `color-mix(in srgb, ${cardAccent} 78%, #FFFFFF)`;
+                  const standardUnits = cfg.units.filter((u) => !u.isLegends).length;
 
-                return (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    onClick={() => handleCardClick(entry)}
-                    aria-pressed={isSelected}
-                    style={
-                      {
-                        '--card-accent': cardAccent,
-                        borderLeftColor: cardAccent,
-                        ...(isSelected
-                          ? {
-                              borderColor: cardAccent,
-                              backgroundColor: `color-mix(in srgb, ${cardAccent} ${
-                                theme === 'parchment' ? '10%' : '14%'
-                              }, var(--bg-surface))`,
-                              boxShadow: `0 0 0 1px ${cardAccent}, 0 10px 24px -10px color-mix(in srgb, ${cardAccent} 45%, transparent)`,
-                            }
-                          : {}),
-                      } as React.CSSProperties
-                    }
-                    className={`faction-picker-card group relative rounded-2xl border p-3.5 text-left flex flex-col gap-2.5 cursor-pointer hover:-translate-y-0.5 ${
-                      isSelected
-                        ? ''
-                        : 'bg-[var(--bg-surface)] border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)]/70'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
-                        style={{
-                          backgroundColor: chipBg,
-                          borderColor: chipBorder,
-                        }}
-                      >
-                        <FactionEmblem entry={entry} size={22} />
-                      </span>
-                      {isSelected && (
+                  return (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      onClick={() => handleCardClick(entry)}
+                      aria-pressed={isSelected}
+                      style={
+                        {
+                          '--card-accent': cardAccent,
+                          borderLeftColor: cardAccent,
+                          ...(isSelected
+                            ? {
+                                borderColor: cardAccent,
+                                backgroundColor: `color-mix(in srgb, ${cardAccent} ${
+                                  theme === 'parchment' ? '10%' : '14%'
+                                }, var(--bg-surface))`,
+                                boxShadow: `0 0 0 1px ${cardAccent}, 0 10px 24px -10px color-mix(in srgb, ${cardAccent} 45%, transparent)`,
+                              }
+                            : {}),
+                        } as React.CSSProperties
+                      }
+                      className={`faction-picker-card group relative rounded-2xl border p-3.5 text-left flex flex-col gap-2 cursor-pointer hover:-translate-y-0.5 ${
+                        isSelected
+                          ? ''
+                          : 'bg-[var(--bg-surface)] border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)]/70'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
                         <span
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-black shrink-0"
+                          className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
                           style={{
-                            backgroundColor: cardAccent,
-                            color: activeOnColor,
+                            backgroundColor: chipBg,
+                            borderColor: chipBorder,
                           }}
                         >
-                          <Check className="w-3 h-3" /> 使用中
+                          <FactionEmblem entry={entry} size={22} />
                         </span>
-                      )}
-                    </div>
-
-                    <div className="space-y-0.5">
-                      <div
-                        className="text-base font-black leading-tight text-[var(--text-main)]"
-                        style={
-                          isSelected
-                            ? {
-                                color:
-                                  theme === 'parchment'
-                                    ? `color-mix(in srgb, ${cardAccent} 82%, #000000)`
-                                    : `color-mix(in srgb, ${cardAccent} 82%, #FFFFFF)`,
-                              }
-                            : undefined
-                        }
-                      >
-                        {entry.nameZh}
+                        <div className="flex flex-col items-end gap-1 min-w-0">
+                          {isSelected && (
+                            <span
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-black shrink-0"
+                              style={{
+                                backgroundColor: cardAccent,
+                                color: activeOnColor,
+                              }}
+                            >
+                              <Check className="w-3 h-3" /> 使用中
+                            </span>
+                          )}
+                          <span
+                            className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border max-w-full truncate"
+                            style={{
+                              backgroundColor: chipBg,
+                              borderColor: chipBorder,
+                              color: tagTextColor,
+                            }}
+                          >
+                            {entry.playstyleTagZh}
+                          </span>
+                        </div>
                       </div>
-                      <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
-                        {entry.nameEn} · {groupNameMap.get(entry.group) ?? ''}
-                      </div>
-                    </div>
 
-                    <div className="text-[11px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-main)] font-mono-hud">
-                      {standardUnits} 現行單位 · {cfg.detachments.length} 分遣隊 · 1k/2k 範本
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                      <div className="space-y-0.5">
+                        <div
+                          className="text-base font-black leading-tight text-[var(--text-main)]"
+                          style={
+                            isSelected
+                              ? {
+                                  color: tagTextColor,
+                                }
+                              : undefined
+                          }
+                        >
+                          {entry.nameZh}
+                        </div>
+                        <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
+                          {entry.nameEn} · {groupNameMap.get(entry.group) ?? ''}
+                        </div>
+                      </div>
+
+                      <div className="text-[11px] text-[var(--text-muted)] pt-1.5 border-t border-[var(--border-main)] font-mono-hud mt-auto">
+                        {standardUnits} 單位 · {cfg.detachments.length} 分遣隊 · 1k/2k 範本
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </section>
 
           {/* 2. Collapsible Coming Soon Factions — hidden once all 29/29 factions are live */}

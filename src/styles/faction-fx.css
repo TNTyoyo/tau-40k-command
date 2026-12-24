@@ -124,7 +124,7 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    circle at 50% 45%,
+    circle at 50% 50%,
     color-mix(in srgb, var(--fx-primary) 28%, transparent) 0%,
     rgba(9, 4, 18, 0.72) 72%
   );
@@ -133,7 +133,7 @@
 
 .fx-warp-ring {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   width: 320px;
   height: 320px;
@@ -194,7 +194,7 @@
 
 .fx-target-reticle {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   width: 210px;
   height: 210px;
@@ -361,7 +361,7 @@
 
 .fx-gold-halo {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   width: 300px;
   height: 300px;
@@ -379,7 +379,7 @@
 .fx-gold-beam-h,
 .fx-gold-beam-v {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   background: linear-gradient(
     90deg,
@@ -425,7 +425,7 @@
 
 .fx-plague-ring {
   position: absolute;
-  top: 48%;
+  top: 50%;
   left: 50%;
   width: 300px;
   height: 300px;
@@ -477,7 +477,7 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    circle at 50% 44%,
+    circle at 50% 50%,
     color-mix(in srgb, var(--fx-primary) 30%, transparent) 0%,
     color-mix(in srgb, var(--fx-secondary) 16%, transparent) 46%,
     transparent 76%
@@ -488,7 +488,7 @@
 
 .fx-variant-backlash .fx-electric-wash {
   background: radial-gradient(
-    circle at 50% 44%,
+    circle at 50% 50%,
     rgba(220, 38, 38, 0.42) 0%,
     rgba(168, 85, 247, 0.28) 48%,
     transparent 80%
@@ -498,7 +498,7 @@
 
 .fx-electric-svg {
   position: absolute;
-  top: 46%;
+  top: 50%;
   left: 50%;
   width: min(86vw, 480px);
   height: 180px;

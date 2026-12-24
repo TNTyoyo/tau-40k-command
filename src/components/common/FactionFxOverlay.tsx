@@ -35,7 +35,7 @@ export const FactionFxOverlay: React.FC = () => {
       data-fx-primitive={activeFx.primitive}
       data-fx-variant={activeFx.variant ?? 'default'}
       style={styleVars}
-      className={`fixed inset-0 z-[60] pointer-events-none overflow-hidden flex items-start justify-center pt-20 sm:pt-24 px-4 ${
+      className={`fixed inset-0 z-[60] pointer-events-none overflow-hidden ${
         isBacklash ? 'fx-variant-backlash' : ''
       }`}
     >
@@ -125,22 +125,24 @@ export const FactionFxOverlay: React.FC = () => {
         </>
       )}
 
-      {/* Non-blocking bilingual ritual banner */}
-      <div className="fx-banner relative z-10 px-5 py-2.5 text-center max-w-[92vw]">
-        <div
-          className="font-display text-base sm:text-xl font-bold tracking-wide leading-tight"
-          style={{ color: isBacklash ? '#FECACA' : '#FFFFFF' }}
-        >
-          {activeFx.titleZh}
-        </div>
-        {activeFx.subtitleEn && (
+      {/* Non-blocking bilingual ritual banner fixed cleanly below top navbar */}
+      <div className="fixed top-[72px] inset-x-0 z-10 flex justify-center px-4 pointer-events-none">
+        <div className="fx-banner px-5 py-2.5 text-center max-w-[92vw]">
           <div
-            className="font-display text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] mt-0.5"
-            style={{ color: isBacklash ? '#E9D5FF' : 'var(--fx-primary)' }}
+            className="font-display text-base sm:text-xl font-bold tracking-wide leading-tight"
+            style={{ color: isBacklash ? '#FECACA' : '#FFFFFF' }}
           >
-            {activeFx.subtitleEn}
+            {activeFx.titleZh}
           </div>
-        )}
+          {activeFx.subtitleEn && (
+            <div
+              className="font-display text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] mt-0.5"
+              style={{ color: isBacklash ? '#E9D5FF' : 'var(--fx-primary)' }}
+            >
+              {activeFx.subtitleEn}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

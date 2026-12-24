@@ -1346,6 +1346,15 @@ export const useAppStore = create<AppStoreState>()(
               return structuredClone(custodesDefault);
             }
           }
+          if (r.id === 'da-11e-starter-2000') {
+            const daCfg = getFactionConfig('dark-angels');
+            const isStaleDa2k =
+              r.units.every((u) => u.instanceId.startsWith('da2k-')) &&
+              evaluateRoster(r, daCfg.baseline, daCfg.validators).totalPoints > 2000;
+            if (isStaleDa2k) {
+              return structuredClone(daCfg.defaultRoster);
+            }
+          }
           return r;
         };
 
