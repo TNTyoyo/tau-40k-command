@@ -16,7 +16,8 @@
       "tau": "隱形戰鬥服與探路者小隊搭配「先進偵察核心隊 (Advanced Acquisition Cadre)」甚至可以『射擊不破隱』，安全白嫖 FTGG 觀測！"
     },
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 / App v2.9.0",
-    "updatedAt": "2026-12-10"
+    "updatedAt": "2026-12-10",
+    "tableExampleZh": "例如：開局把步兵放在廢墟裡先不開火，對手射擊前必須先推進到 15\" 內才看得到你。"
   },
   {
     "id": "cover",
@@ -34,7 +35,8 @@
     "changeNote11e": "10版原本是「護甲豁免 +1」；11版全面改為「攻擊方 BS -1」，連高穿甲武器都受影響！",
     "factionTips": {
       "tau": "正因 11 版掩體會扣 BS，鈦帝國帶「標記光」賦予的 [無視掩體] 價值翻倍！"
-    }
+    },
+    "tableExampleZh": "例如：對手星際戰士站在廢墟裡，你原本 BS 3+ 開槍，這一發要改成擲 4+ 才算命中（11 版不再幫對手加護甲！）。"
   },
   {
     "id": "battle-shock",
@@ -51,7 +53,8 @@
     "changeNote11e": "10版會在下回合指揮階段自動解除；11版「不會自動解除」，必須再次通過檢定或靠技能解除！",
     "factionTips": {
       "tau": "陷入戰鬥震懾的鈦單位無法當 FTGG 觀測單位，關鍵回合別吝嗇用「無畏英勇」保住觀測位。"
-    }
+    },
+    "tableExampleZh": "例如：原本 10 人的小隊被打到剩 4 人（低於半數），指揮階段要測領導力；失敗後這個單位 OC 歸 0 且不能吃你的計謀。"
   },
   {
     "id": "hazardous",
@@ -67,7 +70,8 @@
     "changeNote11e": "10版只有擲出 1 才炸且普模直接陣亡；11版改為「1–2 觸發」，一般單位扣 1 點致命傷，全載具／怪獸單位扣 3 點致命傷！",
     "factionTips": {
       "tau": "激流戰鬥服超載離子砲與指揮官循環離子槍超載務必留意 1–2 過熱風險，可用護盾無人機撐高耐傷值。"
-    }
+    },
+    "tableExampleZh": "例如：激流戰鬥服開超載模式射擊後，另擲 1 顆 D6；擲出 1 或 2 就觸發過熱，載具／怪獸單位受 3 點致命傷。"
   },
   {
     "id": "indirect-fire",
@@ -83,7 +87,8 @@
     "changeNote11e": "11版大幅收緊間接射擊：必須同時滿足「保持靜止＋友軍可見」才享 4+ 命中（否則一律 6+），且不可重擲命中並必定給予掩體。",
     "factionTips": {
       "tau": "智慧飛彈系統、DS8 支援砲塔與空爆破片發射器欲隔牆盲射時，務必先停步靜止並由前線探路者或隱形戰鬥服拉視野，否則只能 6+ 命中。"
-    }
+    },
+    "tableExampleZh": "例如：迫擊砲躲在牆後盲射；若本回合沒移動且有友軍看得到目標才 4+ 命中，否則要擲 6+。"
   },
   {
     "id": "charge",
@@ -98,7 +103,8 @@
     "changeNote11e": "10版是先宣告目標再擲骰；11版改為「先擲距離再選目標」，且水平交戰範圍調整為 2\"。",
     "factionTips": {
       "tau": "對手擲出高衝鋒距離時可改衝附近單位，務必留意 2\" 交戰距離與克魯特卡位防線。"
-    }
+    },
+    "tableExampleZh": "例如：衝鋒階段先拿 2D6 擲出 8\"，確認離哪支敵人夠近（≤ 8\" 能進 1\" 內）再決定要撞上去。"
   },
   {
     "id": "stratagem-lock",
@@ -114,7 +120,8 @@
     "changeNote11e": "11版大幅簡化計謀堆疊，實戰 HUD 會自動幫你把本階段用過計謀的單位鎖定標記！",
     "factionTips": {
       "tau": "危機戰鬥服或攻堅小隊在同一射擊階段只能在增傷計謀中擇一施放，請先想好最優解。"
-    }
+    },
+    "tableExampleZh": "例如：在射擊階段已經對某支步兵用了「煙霧彈」，同一階段就不能再對這支步兵開第二個防禦計謀。"
   },
   {
     "id": "frame",
@@ -145,7 +152,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "蒙特卡分遣隊第 1–3 回合全軍遠程獲得 [突擊]，搭配冷星指揮官 12\" 移動搶射線極強！"
-    }
+    },
+    "tableExampleZh": "例如：突擊步槍雖然宣告了突進（Advance）多跑 4\"，這個階段一樣可以舉槍開火！"
   },
   {
     "id": "heavy",
@@ -161,7 +169,8 @@
     "changeNote11e": "10版要求完全靜止；11版放寬為「移動 ≤ 3\"」即可享有 +1 命中！",
     "factionTips": {
       "tau": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍可微移 3\" 探頭再吃 [重型] +1 與引導 BS 改善！"
-    }
+    },
+    "tableExampleZh": "例如：狙擊槍或重型砲本回合移動 ≤ 3\"，原本 BS 4+ 就會改善成 3+ 才命中。"
   },
   {
     "id": "rapid-fire",
@@ -176,7 +185,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "火刃首領帶領突擊小隊／攻堅小隊時可額外 +1 攻擊，搭配速射火力驚人。"
-    }
+    },
+    "tableExampleZh": "例如：射程 24\" 的爆矢槍帶 [Rapid Fire 1]，敵人走到 12\" 內（半距）時，每把槍多射 1 顆骰子。"
   },
   {
     "id": "blast",
@@ -191,7 +201,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "記得：鈦帝國的無人機屬於裝備指示物 (Token)，不計入敵我 [爆炸] 人數！"
-    }
+    },
+    "tableExampleZh": "例如：對 10 人小隊開 [Blast] 榴彈砲，人數每滿 5 人就多 +1 發，對 10 人直接額外 +2 發攻擊骰。"
   },
   {
     "id": "melta",
@@ -206,7 +217,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "冷星四熱熔或危機陽鍛戰鬥服貼進 6\" 內觸發 [熱熔 2]，每發保底 3–8 傷專融重甲！"
-    }
+    },
+    "tableExampleZh": "例如：射程 12\" 的熱熔槍帶 [Melta 2]，貼到 6\" 內打坦克時，每顆沒擋下的傷口除了原傷害再多 +2 傷。"
   },
   {
     "id": "twin-linked",
@@ -221,7 +233,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "槍械無人機的雙聯脈衝卡賓槍自帶 [雙聯]，補刀殘血步兵意外穩定。"
-    }
+    },
+    "tableExampleZh": "例如：雙聯武器沒造傷成功的骰子，全部抓起來重擲一次，對付高韌性坦克超穩。"
   },
   {
     "id": "lethal-hits",
@@ -236,7 +249,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "蒙特卡分遣隊第 1–3 回合引導單位自動獲得 [致命命中]，高發數低力量武器也能打穿大載具！"
-    }
+    },
+    "tableExampleZh": "例如：你擲 20 顆命中骰，有 3 顆擲出 6；這 3 顆直接跳過造傷骰，直接交給對手擲豁免！"
   },
   {
     "id": "sustained-hits",
@@ -251,7 +265,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "考雍分遣隊第 3–5 回合全軍遠程爆發 [連擊 1]，搭配高攻擊數武器輸出暴漲！"
-    }
+    },
+    "tableExampleZh": "例如：[Sustained Hits 1] 武器擲出 2 顆 6，除了原本 2 次命中外，會額外多生出 2 顆命中一起擲造傷。"
   },
   {
     "id": "devastating-wounds",
@@ -266,7 +281,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍搭配 [毀滅創傷]，專剋 4++ 絕對豁免重甲目標。"
-    }
+    },
+    "tableExampleZh": "例如：造傷骰擲出 6 時直接轉成致命傷，對手就算有 2+ 護甲或無敵豁免也不能擋。"
   },
   {
     "id": "ignores-cover",
@@ -284,7 +300,8 @@
     },
     "changeNote11e": "11 版 v1.7 條文 24.18：當 [無視掩體] 攻擊擁有 [隱匿 Stealth] 之目標時，[無視掩體] 直接無效，無法抵銷掩體 -1 BS 減益！",
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "tableExampleZh": "例如：標記光引導後射躲在廢墟的敵軍，可以抵銷掩體 BS -1（但 v1.7 注意：目標若有 [Stealth] 則無效！）。"
   },
   {
     "id": "pistol",
@@ -299,7 +316,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "戰鬥服具 [載具] 關鍵字本來就能在近戰中開槍，步兵小隊則靠手槍或撤退技能脫身。"
-    }
+    },
+    "tableExampleZh": "例如：小隊跟敵軍貼在一起近戰時，輪到我方射擊階段仍可以用手槍朝接戰對象開火。"
   },
   {
     "id": "precision",
@@ -311,7 +329,8 @@
     "category": "weapon",
     "plainZh": "成功致傷時，可直接把傷害指定分配給可見的敵方 [角色] 模型！",
     "coreRule": "對附著單位造成成功致傷時，攻擊方可選擇將該傷害直接分配給可見的 [角色] 模型。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：刺客用 [Precision] 狙擊槍射擊有角色附掛的小隊，可以直接把傷口指定砸到對手指揮官身上。"
   },
   {
     "id": "torrent",
@@ -327,7 +346,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "危機星鐮戰鬥服配雙噴火器，火力警戒直接燒穿衝鋒步兵！"
-    }
+    },
+    "tableExampleZh": "例如：噴火器擲出 1D6 得 5 發，這 5 發直接全部自動命中，跳過命中骰直接擲造傷。"
   },
   {
     "id": "anti-x",
@@ -342,7 +362,8 @@
     "category": "weapon",
     "plainZh": "打中指定關鍵字敵人時，只要未修正致傷骰達 Y+ 就直接算暴擊致傷！",
     "coreRule": "針對具備指定關鍵字的目標，致傷擲骰未修正達 Y+ 即視為暴擊致傷（可直接觸發 [毀滅創傷]）。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：[Anti-Vehicle 4+] 的武器打坦克時，就算力量不高，造傷骰只要擲出 4+ 就直接成功並觸發暴擊造傷。"
   },
   {
     "id": "one-shot",
@@ -357,7 +378,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "魔鬼魚、錘頭、天光與食人魚都配有單發追蹤飛彈，建議在獲得引導＋重擲 1 的關鍵回合一口氣齊射！"
-    }
+    },
+    "tableExampleZh": "例如：追蹤者導彈整場遊戲只能發射一次，打完記得在活卡上劃掉「已使用」。"
   },
   {
     "id": "extra-attacks",
@@ -369,7 +391,8 @@
     "category": "weapon",
     "plainZh": "近戰時除了主武器之外，可以額外多揮這把武器（但攻擊數不可被其他規則增加）。",
     "coreRule": "模型於近戰階段除了正常選擇一把近戰武器外，可額外使用具有 [額外攻擊] 的武器進行攻擊。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：騎乘角色的座騎爪牙帶 [Extra Attacks]，揮完主武器後還能額外把座騎攻擊骰完整揮完。"
   },
   {
     "id": "lance",
@@ -381,7 +404,8 @@
     "category": "weapon",
     "plainZh": "這回合衝鋒成功後，使用此武器近戰時致傷骰 +1！",
     "coreRule": "若持有者的單位於本回合完成了衝鋒移動，使用具 [長槍] 的武器攻擊時致傷骰 +1。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：騎兵成功衝鋒當回合用長槍砍人，造傷骰門檻 +1（原本 4+ 變 3+）。"
   },
   {
     "id": "hooked",
@@ -409,7 +433,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "隱形戰鬥服與偵察無人機探路者必搶中場掩體，第一回合就能開 FTGG 觀測！"
-    }
+    },
+    "tableExampleZh": "例如：開局部署時可直接把斥候／隱形單位放在無主之地的據點旁，只要距離敵方部署區 > 9\"。"
   },
   {
     "id": "scouts",
@@ -424,7 +449,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "探路者小隊與克魯特肉食者具備 7\" 斥候，先攻搶點、後攻縮回掩體。"
-    }
+    },
+    "tableExampleZh": "例如：開戰前（決定先攻後）可免費先走一段 Scouts 距離，搶占地形或退回掩體。"
   },
   {
     "id": "deep-strike",
@@ -439,7 +465,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "危機戰鬥服＋冷星指揮官搭配「快速介入」，在對手移動結束後安全空降抓側翼！"
-    }
+    },
+    "tableExampleZh": "例如：終結者開局先放預備隊，第 2 回合移動階段可空降到對手背後任何離敵人 > 8\" 的空位。"
   },
   {
     "id": "lone-operative",
@@ -454,7 +481,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "影陽指揮官與火眼小隊靠孤獨特工安全站在前線提供重擲光環與標記光。"
-    }
+    },
+    "tableExampleZh": "例如：獨行刺客自己站在據點上，對手必須靠到 12\" 內才選得到它當射擊目標。"
   },
   {
     "id": "stealth",
@@ -479,7 +507,8 @@
     },
     "changeNote11e": "11 版 v1.7 重大強化：[隱匿] 現在會令攻擊方 [無視掩體] 完全無效；同時多個分遣隊與光環統一規範為「12\" 外生效」。",
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "tableExampleZh": "例如：目標帶 [Stealth]，你從 12\" 外射他會套用掩體 BS -1，而且 v1.7 起就算你的武器有 [Ignores Cover] 也會失效！"
   },
   {
     "id": "feel-no-pain",
@@ -491,7 +520,8 @@
     "category": "core",
     "plainZh": "每掉 1 點耐傷都能再擲一次特赦骰（連致命傷都能擋）！",
     "coreRule": "每當模型即將損失 1 點耐傷值時擲 1 顆 D6，達到 X+ 即忽略該點傷害。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：對手造成 2 點傷害，你擁有 [Feel No Pain 5+] 就擲 2 顆骰，每擲出 5+ 就能再擋掉 1 點傷。"
   },
   {
     "id": "invulnerable-save",
@@ -508,7 +538,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "危機陽鍛戰鬥服、激流戰鬥服與裝備護盾產生器的指揮官皆具 4++ 絕對豁免。"
-    }
+    },
+    "tableExampleZh": "例如：就算對手拿 AP-4 重砲打你，有 4++ 絕對豁免的模型永遠至少可以擲 4+ 擋下。"
   },
   {
     "id": "mortal-wounds",
@@ -519,7 +550,8 @@
     "category": "core",
     "plainZh": "直接扣血且溢出傷害會傳給小隊下一個人，護甲與絕對豁免都不能擋（僅無懼傷痛可擋）。",
     "coreRule": "每 1 點致命傷直接對目標單位造成 1 點傷害且不可被護甲／絕對豁免抵擋，逐點依序分配給模型。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：手榴彈造成 3 點致命傷，對手無法擲一般護甲或無敵豁免（僅 [Feel No Pain] 可試著抵擋），溢出也會傳給下一位隊員。"
   },
   {
     "id": "leader",
@@ -533,7 +565,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "火刃首領附掛攻堅小隊＋魔鬼魚＝鈦帝國最經典近距高發數核彈！"
-    }
+    },
+    "tableExampleZh": "例如：把「火刃首領」附掛到「突擊小隊」後，兩者視為同一支單位一起移動、享受光環與保命。"
   },
   {
     "id": "vehicle",
@@ -547,7 +580,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "鈦帝國多數中型／大型戰鬥服均具 [載具] 關鍵字，被敵人貼身時仍能開槍反擊！"
-    }
+    },
+    "tableExampleZh": "例如：坦克屬於 [Vehicle]，移動時可穿過其他單位但不能穿牆；記得留意半血以下的受損減益提示。"
   },
   {
     "id": "walker",
@@ -575,7 +609,8 @@
     "is11eChanged": false,
     "factionTips": {
       "tau": "冷星指揮官帶領危機小隊獲得 12\" 飛行移動，能輕鬆翻越矮牆切角輸出。"
-    }
+    },
+    "tableExampleZh": "例如：跳躍背包或反重力艇帶 [Fly]，可以飛越敵人與矮障礙，量移動距離時記得考量地形高度斜線。"
   },
   {
     "id": "character",
@@ -586,7 +621,8 @@
     "category": "core",
     "plainZh": "軍隊指揮官與英雄關鍵字：可擔任戰帥、裝備強化，並受 [精準] 武器與暗殺任務針對。",
     "coreRule": "具 [角色] 關鍵字的模型可被指定為戰帥、選配分遣隊強化，且在附著單位中會受 [精準] 武器指定狙擊。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：只有非史詩英雄的 [Character] 才能擔任一般強化（Enhancement）的攜帶者，也可指定為戰帥。"
   },
   {
     "id": "epic-hero",
@@ -597,7 +633,8 @@
     "category": "core",
     "plainZh": "具名傳奇英雄：全軍限帶 1 名，且無法裝備分遣隊強化。",
     "coreRule": "具 [史詩英雄] 關鍵字的單位於同一軍隊中最多僅能編入 1 份，且不可選取任何分遣隊強化 (Enhancement)。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：命名英雄如加茲庫爾或阿巴頓，全軍同款只能編 1 位，且不可裝備任何強化。"
   },
   {
     "id": "infantry",
@@ -619,7 +656,8 @@
     "category": "core",
     "plainZh": "主力核心部隊：建軍上限翻倍（打擊部隊最多可帶 6 隊），並享有特定任務加分。",
     "coreRule": "具 [戰線] 關鍵字的資料表在同規模軍表中享有多倍同名編制上限（例：2000 分可帶 6 隊），且部分任務規則會額外獎勵戰線單位。",
-    "is11eChanged": false
+    "is11eChanged": false,
+    "tableExampleZh": "例如：一般單位在 1,000 分最多帶 2 隊，但 [Battleline] 核心步兵可以帶到 4 隊幫忙穩搶據點。"
   },
   {
     "id": "dedicated-transport",
@@ -976,7 +1014,8 @@
       "adeptus-custodes": "「帝國使節 (Emissaries Imperatus)」分遣隊讓全軍友軍禁軍單位獲得 [先攻]，在對手回合能搶在敵方衝鋒單位前先手反擊！"
     },
     "sourceLabel": "11 版核心規則",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "tableExampleZh": "例如：剛衝鋒成功的單位在本回合近戰階段擁有 [Fights First]，會在對手一般單位之前先出手揮刀。"
   },
   {
     "id": "terminator",
@@ -1217,7 +1256,8 @@
       "adeptus-custodes": "帝皇禁軍新手推薦單選「王座守護者 (3 DP)」，或於 1,000 分突襲規模改選 1 DP 的 [Shield Host] 分遣隊（如帝皇選民）。"
     },
     "sourceLabel": "Warhammer 40,000 第 11 版核心組軍規則",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "tableExampleZh": "例如：1,000 分突襲局有 2 DP 上限，可選兩個 1 DP 分遣隊或一個 2 DP（或單選一個 3 DP 特例放行）。"
   },
   {
     "id": "repetition-tax",
@@ -1236,7 +1276,8 @@
       "adeptus-custodes": "例：盾牌連長／看守者／維圖斯騎士第 2 隊起即收累進稅 (+20/+30 pts)，衛隊則是第 4 隊起 +30 pts。"
     },
     "sourceLabel": "Warhammer 40,000 第 11 版 MFM v1.6",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "tableExampleZh": "例如：同一款強力單位第 1、2 隊照原價，但第 3 隊起可能會多收 +10～+40 分累進稅，系統會自動幫你算。"
   },
   {
     "id": "enhancement-cap",
@@ -1256,7 +1297,8 @@
       "adeptus-custodes": "劍刃冠軍與各式盾牌連長皆可裝備強化；圖拉真・瓦洛里斯為史詩英雄不可裝強化。"
     },
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "tableExampleZh": "例如：1,000 分突襲局全軍最多帶 2 個強化，500 分入門練習局最多帶 1 個強化。"
   },
   {
     "id": "orks-waaagh",
@@ -3704,7 +3746,8 @@
     "is11eChanged": true,
     "changeNote11e": "v1.7 統一各陣營條文：戰帥陣亡即失去戰輪額外產 CP，保護戰帥生存至關重要！",
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "tableExampleZh": "例如：若你的戰帥沒有「戰略指揮官」能力，或戰帥已經陣亡，戰輪開始時就不會多領那 1 點額外 CP。"
   },
   {
     "id": "strategic-tactical-commander-v1-7",

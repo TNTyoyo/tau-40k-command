@@ -202,15 +202,26 @@ export const GlossarySheet: React.FC<{
         </div>
 
         {/* 1. Plain 2-second explanation */}
-        <div className="tac-inset p-3">
-          <div className="text-xs font-bold text-[var(--accent-cyan)] mb-1">一句話白話（2秒速懂）</div>
+        <div className="tac-inset p-3.5 space-y-1">
+          <div className="text-xs font-bold text-[var(--accent-cyan)]">一句白話（2 秒速懂）</div>
           <p className="text-sm font-semibold leading-relaxed">{entry.plainZh}</p>
         </div>
 
+        {/* 1b. Concrete tabletop example */}
+        {entry.tableExampleZh && (
+          <div
+            data-testid="glossary-table-example"
+            className="rounded-xl border border-[var(--faction-primary)]/45 bg-[var(--faction-soft)] p-3.5 space-y-1"
+          >
+            <div className="text-xs font-bold text-[var(--faction-text)]">桌上實際例子</div>
+            <p className="text-sm leading-relaxed text-[var(--text-main)]">{entry.tableExampleZh}</p>
+          </div>
+        )}
+
         {/* 2. Universal 11e Core Rule */}
-        <div>
-          <div className="text-xs font-bold text-[var(--text-muted)] mb-1">11 版通用核心規則</div>
-          <p className="text-xs leading-relaxed text-[var(--text-main)]">
+        <div className="space-y-1">
+          <div className="text-xs font-bold text-[var(--text-muted)]">11 版通用核心規則</div>
+          <p className="text-sm leading-relaxed text-[var(--text-main)]">
             {entry.coreRule || entry.exactRule}
           </p>
         </div>
@@ -219,7 +230,7 @@ export const GlossarySheet: React.FC<{
         {!noviceMode && entry.is11eChanged && entry.changeNote11e && (
           <div className="rounded border border-red-500/60 bg-red-500/12 p-3">
             <div className="text-xs font-black text-red-400 mb-0.5">10版 → 11版差異警示</div>
-            <p className="text-xs leading-relaxed text-red-300">{entry.changeNote11e}</p>
+            <p className="text-sm leading-relaxed text-red-300">{entry.changeNote11e}</p>
           </div>
         )}
 
@@ -229,7 +240,7 @@ export const GlossarySheet: React.FC<{
             <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent-gold)] mb-0.5">
               <Sparkles className="w-3.5 h-3.5" /> {factionConfig.nameZh}實戰提示
             </div>
-            <p className="text-xs leading-relaxed">{factionTip}</p>
+            <p className="text-sm leading-relaxed">{factionTip}</p>
           </div>
         )}
       </div>

@@ -4,6 +4,7 @@ import {
   BarChart3,
   BookOpen,
   ChevronDown,
+  Compass,
   Moon,
   RotateCcw,
   Settings,
@@ -19,6 +20,7 @@ import { BattleHudPage } from './components/BattleHUD/BattleHudPage.tsx';
 import { BuilderPage } from './components/Builder/BuilderPage.tsx';
 import { GlossaryPage } from './components/Glossary/GlossaryPage.tsx';
 import { MetaPage } from './components/Meta/MetaPage.tsx';
+import { OnboardingGate } from './components/Onboarding/OnboardingGate.tsx';
 import { ReportPage } from './components/Report/ReportPage.tsx';
 import { ToolsPage } from './components/Tools/ToolsPage.tsx';
 import {
@@ -147,6 +149,7 @@ export function App() {
     activeFx,
     matchHistory,
     showToast,
+    openOnboardingHome,
   } = useAppStore();
 
   const [factionPickerOpen, setFactionPickerOpen] = useState(false);
@@ -257,6 +260,7 @@ export function App() {
       {/* Global Floating Toast & Non-blocking Fixed FX Overlay (outside shake container -> exact viewport centering & zero remounts) */}
       <GlobalToast />
       <FactionFxOverlay />
+      <OnboardingGate />
 
       {/* Streamlined Faction Picker Modal */}
       <FactionPickerModal
@@ -607,7 +611,24 @@ export function App() {
                       </div>
                     </div>
 
-                    {/* 4. Faction Ritual FX Toggle */}
+                    {/* 4. Return to Beginner Onboarding Home */}
+                    <div className="pt-2 border-t border-[var(--border-main)]">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        data-testid="open-onboarding-home"
+                        onClick={() => {
+                          setSettingsMenuOpen(false);
+                          openOnboardingHome();
+                        }}
+                        className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[var(--faction-primary)]/40 bg-[var(--faction-soft)] text-left flex items-center gap-2 text-xs font-bold text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
+                      >
+                        <Compass className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
+                        <span>返回新手首頁（重新選擇開始方式）</span>
+                      </button>
+                    </div>
+
+                    {/* 5. Faction Ritual FX Toggle */}
                     <div className="pt-2 border-t border-[var(--border-main)]">
                       <button
                         type="button"

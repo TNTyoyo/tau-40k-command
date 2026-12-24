@@ -1,0 +1,355 @@
+import type { WeaponProfile } from '../types/schema.ts';
+import {
+  calculateQuickAttack11e,
+  expectedDiceValue,
+  getWoundRollNeeded,
+} from './math-engine.ts';
+
+export interface TargetPreset {
+  id: string;
+  labelZh: string;
+  shortSpecZh: string;
+  toughness: number;
+  save: number;
+  invuln?: number;
+  wounds: number;
+  models: number;
+}
+
+export const TARGET_PRESETS: TargetPreset[] = [
+  {
+    id: 'light-infantry',
+    labelZh: '輕步兵',
+    shortSpecZh: 'T3 · Sv5+ · W1',
+    toughness: 3,
+    save: 5,
+    wounds: 1,
+    models: 10,
+  },
+  {
+    id: 'space-marine',
+    labelZh: '星際戰士',
+    shortSpecZh: 'T4 · Sv3+ · W2',
+    toughness: 4,
+    save: 3,
+    wounds: 2,
+    models: 5,
+  },
+  {
+    id: 'heavy-elite',
+    labelZh: '重甲精英',
+    shortSpecZh: 'T5 · Sv2+/4++ · W3',
+    toughness: 5,
+    save: 2,
+    invuln: 4,
+    wounds: 3,
+    models: 5,
+  },
+  {
+    id: 'vehicle-monster',
+    labelZh: '坦克／巨獸',
+    shortSpecZh: 'T10 · Sv3+ · W12',
+    toughness: 10,
+    save: 3,
+    wounds: 12,
+    models: 1,
+  },
+];
+
+export interface DiceCoachInput {
+  weapon: WeaponProfile;
+  weaponCount: number;
+  targetToughness: number;
+  targetSave: number;
+  targetInvuln?: number;
+  targetWounds: number;
+  targetModels: number;
+  hasCover: boolean;
+  targetHasStealth?: boolean;
+  isGuided?: boolean;
+  observerHasMarkerlight?: boolean;
+  withinHalfRange?: boolean;
+  moved3OrLess?: boolean;
+  extraKeywords?: string[];
+  /** Actual dice results entered by player during tabletop play (optional override for next step's dice count). */
+  actualHits?: number;
+  actualWounds?: number;
+  actualFailedSaves?: number;
+}
+
+export type DiceCoachStepId = 'hit' | 'wound' | 'save' | 'damage';
+
+export interface DiceCoachStep {
+  id: DiceCoachStepId;
+  stepNum: number;
+  titleZh: string;
+  titleEn: string;
+  diceCountLabel: string;
+  thresholdLabel: string;
+  plainExplainZh: string;
+  remindersZh: string[];
+  isAutoSuccess?: boolean;
+  isUnmodifiableFail?: boolean;
+}
+
+export interface DiceCoachPlan {
+  isMelee: boolean;
+  effectiveSkill: string;
+  woundNeeded: number;
+  effectiveSave: number;
+  ignoresCoverNegatedByStealth: boolean;
+  suggestedAttackCount: number;
+  damagePerHitLabel: string;
+  steps: [DiceCoachStep, DiceCoachStep, DiceCoachStep, DiceCoachStep];
+}
+
+function hasKw(kws: string[], target: string): boolean {
+  const u = target.toUpperCase();
+  return kws.some((k) => k.toUpperCase() === u || k.toUpperCase().startsWith(u + ' '));
+}
+
+function getKwNum(kws: string[], prefix: string): number {
+  const u = prefix.toUpperCase();
+  for (const k of kws) {
+    const n = k.toUpperCase();
+    if (n === u) return 1;
+    if (n.startsWith(u + ' ')) {
+      const parsed = parseInt(n.slice(u.length).trim(), 10);
+      return Number.isFinite(parsed) ? parsed : 1;
+    }
+  }
+  return 0;
+}
+
+/**
+ * Produces a beginner-friendly 4-step tabletop dice plan (Hit -> Wound -> Save -> Damage)
+ * strictly aligned with Warhammer 40,000 11th Edition & Balance Update v1.7.
+ */
+export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
+  const kws = [...input.weapon.keywords, ...(input.extraKeywords ?? [])];
+  const isMelee =
+    input.weapon.type === 'melee' || input.weapon.range.trim().toLowerCase() === 'melee';
+  const count = Math.max(1, input.weaponCount);
+  const isTorrent = hasKw(kws, 'TORRENT');
+  const isLethal = hasKw(kws, 'LETHAL HITS');
+  const isDevastating = hasKw(kws, 'DEVASTATING WOUNDS');
+  const isTwinLinked = hasKw(kws, 'TWIN-LINKED');
+  const isHeavy = hasKw(kws, 'HEAVY');
+  const isHazardous = hasKw(kws, 'HAZARDOUS');
+  const sustainedX = getKwNum(kws, 'SUSTAINED HITS');
+  const rapidFireX = getKwNum(kws, 'RAPID FIRE');
+  const meltaX = getKwNum(kws, 'MELTA');
+  const blastX = getKwNum(kws, 'BLAST');
+
+  const calc = calculateQuickAttack11e({
+    weapon: input.weapon,
+    weaponCount: count,
+    targetToughness: input.targetToughness,
+    targetSave: input.targetSave,
+    targetInvuln: input.targetInvuln,
+    targetWounds: input.targetWounds,
+    targetModels: input.targetModels,
+    hasCover: isMelee ? false : input.hasCover,
+    targetHasStealth: isMelee ? false : input.targetHasStealth,
+    isGuided: Boolean(input.isGuided),
+    observerHasMarkerlight: Boolean(input.observerHasMarkerlight),
+    withinHalfRange: Boolean(input.withinHalfRange),
+    moved3OrLess: Boolean(input.moved3OrLess),
+    rerollHits: 'none',
+    rerollWounds: 'none',
+    extraKeywords: input.extraKeywords,
+  });
+
+  const baseAtkExpr = input.weapon.attacks.trim().toUpperCase();
+  const isFixedNumeric = /^\d+$/.test(baseAtkExpr);
+  const bonusPerWeapon =
+    (rapidFireX > 0 && input.withinHalfRange ? rapidFireX : 0) +
+    (blastX > 0 && input.targetModels >= 5 ? Math.floor(input.targetModels / 5) * blastX : 0);
+
+  let diceCountLabel: string;
+  let suggestedAttackCount: number;
+  if (isFixedNumeric) {
+    suggestedAttackCount = (parseInt(baseAtkExpr, 10) + bonusPerWeapon) * count;
+    diceCountLabel = `${suggestedAttackCount} 顆`;
+  } else {
+    suggestedAttackCount = Math.max(1, Math.round(calc.expectedAttacks));
+    const bonusSuffix = bonusPerWeapon > 0 ? ` + ${bonusPerWeapon * count}` : '';
+    diceCountLabel = `${count}×(${baseAtkExpr})${bonusSuffix}`;
+  }
+
+  // Step 1: Hit
+  const hitReminders: string[] = [];
+  if (bonusPerWeapon > 0) {
+    if (rapidFireX > 0 && input.withinHalfRange) {
+      hitReminders.push(`速射 [Rapid Fire ${rapidFireX}] 半距內已自動加攻擊骰`);
+    }
+    if (blastX > 0 && input.targetModels >= 5) {
+      hitReminders.push(`爆破 [Blast] 目標 ${input.targetModels} 模，已自動加攻擊骰`);
+    }
+  }
+  if (isLethal) {
+    hitReminders.push('致命命中 [Lethal Hits]：擲出 6 直接跳過造傷，視為成功造傷！');
+  }
+  if (sustainedX > 0) {
+    hitReminders.push(`連擊命中 [Sustained Hits ${sustainedX}]：每顆 6 額外多 +${sustainedX} 顆命中！`);
+  }
+  if (calc.ignoresCoverNegatedByStealth) {
+    hitReminders.push('v1.7 規則 24.18：目標具 [隱匿 Stealth]，[無視掩體] 直接無效，維持 BS -1！');
+  }
+  if (!isMelee && isHeavy && input.moved3OrLess) {
+    hitReminders.push('重型 [Heavy]：本回合移動 ≤ 3"，BS 改善 1 點。');
+  }
+  if (isTorrent) {
+    hitReminders.push('噴射 [Torrent]：直接全部命中，不用擲命中骰！');
+  }
+
+  const rawSkillMatch = input.weapon.skill.match(/(\d)\+/);
+  const rawSkillLabel = rawSkillMatch ? `${rawSkillMatch[1]}+` : input.weapon.skill;
+  let hitExplainZh: string;
+  if (isTorrent) {
+    hitExplainZh = `此武器具備 [Torrent]，${diceCountLabel} 攻擊全部自動命中，直接進入下一步「造傷」。`;
+  } else if (isMelee) {
+    hitExplainZh = `近戰不受掩體影響，使用武器技巧 WS ${calc.effectiveSkill}，擲出 ${calc.effectiveSkill} 以上算命中。`;
+  } else if (calc.ignoresCoverNegatedByStealth) {
+    hitExplainZh = `原始 BS ${rawSkillLabel}，目標具 [隱匿 Stealth] 使 [無視掩體] 失效，套用 11 版掩體減益改擲 ${calc.effectiveSkill}。`;
+  } else if (input.hasCover && rawSkillLabel !== calc.effectiveSkill && !input.isGuided) {
+    hitExplainZh = `原始 BS ${rawSkillLabel}，已套用 11 版掩體（攻擊方 BS -1），改為擲 ${calc.effectiveSkill} 才算命中。`;
+  } else if (input.isGuided && input.observerHasMarkerlight && input.hasCover) {
+    hitExplainZh = `已受 FTGG 引導（BS 改善 1）且標記光無視掩體，命中門檻為 ${calc.effectiveSkill}。`;
+  } else if (input.isGuided) {
+    hitExplainZh = `已套用 FTGG 引導修正，最終命中門檻為 ${calc.effectiveSkill}。`;
+  } else {
+    hitExplainZh = `原始 BS ${rawSkillLabel}，無掩體減益，最終命中門檻為 ${calc.effectiveSkill}。`;
+  }
+
+  const hitStep: DiceCoachStep = {
+    id: 'hit',
+    stepNum: 1,
+    titleZh: '命中檢定',
+    titleEn: 'Hit Roll',
+    diceCountLabel,
+    thresholdLabel: isTorrent ? '自動命中' : calc.effectiveSkill,
+    plainExplainZh: hitExplainZh,
+    remindersZh: hitReminders,
+    isAutoSuccess: isTorrent,
+  };
+
+  // Step 2: Wound
+  const woundNeeded = getWoundRollNeeded(input.weapon.strength, input.targetToughness);
+  const s = input.weapon.strength;
+  const t = input.targetToughness;
+  let woundRelationZh = '';
+  if (s >= t * 2) woundRelationZh = `力量 S${s} 達目標韌性 T${t} 兩倍以上，2+ 造傷`;
+  else if (s > t) woundRelationZh = `力量 S${s} 大於目標韌性 T${t}，3+ 造傷`;
+  else if (s === t) woundRelationZh = `力量 S${s} 等於目標韌性 T${t}，4+ 造傷`;
+  else if (s * 2 <= t) woundRelationZh = `力量 S${s} 不到目標韌性 T${t} 一半，6+ 造傷`;
+  else woundRelationZh = `力量 S${s} 小於目標韌性 T${t}，5+ 造傷`;
+
+  const woundReminders: string[] = [];
+  if (isTwinLinked) {
+    woundReminders.push('雙聯 [Twin-linked]：沒造傷成功的骰子可全部重擲一次！');
+  }
+  if (isDevastating) {
+    woundReminders.push('毀滅傷口 [Devastating Wounds]：擲出 6 直接變致命傷，對手不能擲豁免！');
+  }
+  if (isLethal) {
+    woundReminders.push('提示：命中階段擲出的 6 已自動算造傷，不用再擲這一步！');
+  }
+
+  const woundInputCount = input.actualHits ?? Math.max(0, Math.round(calc.expectedHits));
+  const woundStep: DiceCoachStep = {
+    id: 'wound',
+    stepNum: 2,
+    titleZh: '造傷檢定',
+    titleEn: 'Wound Roll',
+    diceCountLabel: `${woundInputCount} 顆`,
+    thresholdLabel: `${woundNeeded}+`,
+    plainExplainZh: `${woundRelationZh}。把剛才命中的骰子拿起來重擲，沒過的骰子移開。`,
+    remindersZh: woundReminders,
+  };
+
+  // Step 3: Save
+  const saveAfterAp = input.targetSave - input.weapon.ap;
+  const usingInvuln = Boolean(input.targetInvuln && input.targetInvuln < saveAfterAp);
+  const effectiveSave = Math.min(saveAfterAp, input.targetInvuln ?? 7);
+  const isUnmodifiableFail = effectiveSave >= 7;
+  const saveInputCount = input.actualWounds ?? Math.max(0, Math.round(calc.expectedWounds));
+  const saveReminders: string[] = [];
+  if (!isMelee) {
+    saveReminders.push('11 版重點：掩體改扣攻擊方 BS，這裡不再幫對手加護甲豁免！');
+  }
+  if (usingInvuln) {
+    saveReminders.push(`已改用較佳的無敵豁免 ${input.targetInvuln}++（無視 AP 貫穿）。`);
+  }
+  if (isDevastating) {
+    saveReminders.push('剛才造傷擲出 6 的 [Devastating Wounds] 直接跳過豁免，記到第 4 步！');
+  }
+
+  const saveStep: DiceCoachStep = {
+    id: 'save',
+    stepNum: 3,
+    titleZh: '對手豁免',
+    titleEn: 'Saving Throw',
+    diceCountLabel: `${saveInputCount} 顆`,
+    thresholdLabel: isUnmodifiableFail ? '無法豁免' : `${effectiveSave}+`,
+    plainExplainZh: isUnmodifiableFail
+      ? `對手護甲 ${input.targetSave}+ 被 AP${input.weapon.ap} 完全貫穿且無更佳無敵豁免，全部直接算受傷！`
+      : usingInvuln
+        ? `原護甲經 AP${input.weapon.ap} 變成 ${saveAfterAp}+，因此對手改擲無敵豁免 ${effectiveSave}+。`
+        : `輪到對手擲骰：護甲 ${input.targetSave}+ 經 AP${input.weapon.ap} 修正後，要擲出 ${effectiveSave}+ 才擋得下。`,
+    remindersZh: saveReminders,
+    isUnmodifiableFail,
+  };
+
+  // Step 4: Damage
+  const meltaBonus = meltaX > 0 && input.withinHalfRange ? meltaX : 0;
+  const baseDmg = input.weapon.damage.trim().toUpperCase();
+  const damagePerHitLabel = meltaBonus > 0 ? `${baseDmg}+${meltaBonus}` : baseDmg;
+  const failedSaveCount =
+    input.actualFailedSaves ??
+    Math.max(
+      0,
+      Math.round(
+        isUnmodifiableFail
+          ? saveInputCount
+          : saveInputCount * ((effectiveSave - 1) / 6)
+      )
+    );
+  const dmgIsFixed = /^\d+$/.test(baseDmg);
+  const totalFixedDmg = dmgIsFixed ? failedSaveCount * (parseInt(baseDmg, 10) + meltaBonus) : null;
+  const avgDmgEach = expectedDiceValue(baseDmg) + meltaBonus;
+
+  const damageReminders: string[] = [];
+  if (meltaBonus > 0) {
+    damageReminders.push(`熱熔 [Melta ${meltaX}] 半距內已自動 +${meltaBonus} 點傷害！`);
+  }
+  if (isHazardous) {
+    damageReminders.push('危險 [Hazardous]：射完後每把武器擲 1D6，擲出 1–2 過熱（普模 1 傷，載具／怪獸／角色 3 傷）！');
+  }
+  damageReminders.push('多出來的溢出傷害不會轉移到同隊其他模型身上。');
+
+  const damageStep: DiceCoachStep = {
+    id: 'damage',
+    stepNum: 4,
+    titleZh: '傷害結算',
+    titleEn: 'Damage',
+    diceCountLabel: `${failedSaveCount} 次`,
+    thresholdLabel: totalFixedDmg !== null ? `共 ${totalFixedDmg} 傷` : `每次 ${damagePerHitLabel}`,
+    plainExplainZh:
+      totalFixedDmg !== null
+        ? `對手沒擋下 ${failedSaveCount} 顆，每次 ${damagePerHitLabel} 點，合計扣減 ${totalFixedDmg} 點血量（目標每模 ${input.targetWounds} 血）。`
+        : `對手沒擋下 ${failedSaveCount} 顆，每顆擲 ${damagePerHitLabel}（平均約 ${avgDmgEach.toFixed(1)} 點）決定傷害。`,
+    remindersZh: damageReminders,
+  };
+
+  return {
+    isMelee,
+    effectiveSkill: isTorrent ? 'AUTO' : calc.effectiveSkill,
+    woundNeeded,
+    effectiveSave,
+    ignoresCoverNegatedByStealth: calc.ignoresCoverNegatedByStealth,
+    suggestedAttackCount,
+    damagePerHitLabel,
+    steps: [hitStep, woundStep, saveStep, damageStep],
+  };
+}

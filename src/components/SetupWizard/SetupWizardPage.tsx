@@ -525,7 +525,8 @@ export const SetupWizardPage: React.FC = () => {
           rosterName.startsWith(factionName) ? rosterName : `${factionName} · ${rosterName}`;
         const battleSizeMismatch =
           Boolean(opponentRoster && cfgB && roster.battleSize !== opponentRoster.battleSize);
-        const targetOppSize: '1000' | '2000' = roster.battleSize === 'incursion' ? '1000' : '2000';
+        const targetOppSize: '1000' | '2000' =
+          roster.battleSize === 'incursion' || roster.battleSize === 'practice-500' ? '1000' : '2000';
         const canQuickSyncOpp = Boolean(
           opponentRoster &&
             cfgB &&

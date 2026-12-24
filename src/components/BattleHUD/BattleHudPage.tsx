@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ChevronUp,
   ClipboardList,
+  Compass,
   Crosshair,
   Crown,
   Eye,
@@ -52,6 +53,7 @@ import { ScoreboardPage } from '../Scoreboard/ScoreboardPage.tsx';
 import { SetupWizardPage } from '../SetupWizard/SetupWizardPage.tsx';
 import { UnitStatNameplate } from '../common/UnitStatNameplate.tsx';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
+import { GuidedBattleView } from './GuidedBattleView.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 
@@ -94,6 +96,8 @@ export const BattleHudPage: React.FC = () => {
     resetCurrentBattle,
     showToast,
     activeFx,
+    hudViewMode,
+    setHudViewMode,
   } = useAppStore();
 
   // Strictly isolate Battle HUD to the active host faction (while allowing single-device A↔B perspective switching!)
@@ -189,6 +193,16 @@ export const BattleHudPage: React.FC = () => {
 
   if (!battle.setupCompleted) {
     return <SetupWizardPage />;
+  }
+
+  if (hudViewMode === 'guided') {
+    return (
+      <GuidedBattleView
+        battle={battle}
+        roster={roster}
+        onSwitchToClassic={() => setHudViewMode('classic')}
+      />
+    );
   }
 
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
@@ -554,6 +568,15 @@ export const BattleHudPage: React.FC = () => {
             <div className="hidden sm:flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
+                data-testid="switch-hud-guided"
+                onClick={() => setHudViewMode('guided')}
+                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
+              >
+                <Compass className="w-3.5 h-3.5 shrink-0 text-[var(--faction-text)]" />
+                單步引導
+              </button>
+              <button
+                type="button"
                 onClick={() => setOppDrawerOpen(true)}
                 className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
               >
@@ -709,6 +732,15 @@ export const BattleHudPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-1.5">
               {/* Mobile-only primary drawer buttons */}
+              <button
+                type="button"
+                data-testid="switch-hud-guided-mobile"
+                onClick={() => setHudViewMode('guided')}
+                className="sm:hidden min-h-[40px] px-2.5 py-1 rounded-xl border border-[var(--faction-primary)]/60 bg-[var(--faction-soft)] text-[var(--faction-text)] font-black inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Compass className="w-3.5 h-3.5 shrink-0" />
+                單步引導
+              </button>
               <button
                 type="button"
                 onClick={() => setOppDrawerOpen(true)}

@@ -2,6 +2,19 @@
   "version": "11E Core Rules & Balance Update v1.7 (2026-12-09)",
   "updatedAt": "2026-12-09",
   "battleSizes": {
+    "practice-500": {
+      "id": "practice-500",
+      "nameZh": "500 分入門練習局（新手練習）",
+      "nameEn": "500pt Beginner Practice",
+      "pointsLimit": 500,
+      "dpLimit": 2,
+      "maxEnhancements": 1,
+      "maxUnitCopies": 2,
+      "maxBattlelineCopies": 4,
+      "strategicReservesCapRatio": 0.25,
+      "totalReservesCapRatio": 0.5,
+      "isPracticeMode": true
+    },
     "incursion": {
       "id": "incursion",
       "nameZh": "突襲規模 (Incursion)",

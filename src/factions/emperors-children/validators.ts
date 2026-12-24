@@ -54,7 +54,9 @@ export const EC_ROSTER_VALIDATORS: FactionRosterValidator[] = [
       }
 
       const cap =
-        roster.battleSize === 'incursion'
+        roster.battleSize === 'practice-500'
+          ? 250
+          : roster.battleSize === 'incursion'
           ? 500
           : roster.battleSize === 'onslaught'
           ? 1500

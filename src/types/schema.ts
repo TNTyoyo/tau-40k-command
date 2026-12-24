@@ -1,4 +1,4 @@
-export type BattleSizeId = 'incursion' | 'strike-force' | 'onslaught';
+export type BattleSizeId = 'practice-500' | 'incursion' | 'strike-force' | 'onslaught';
 
 export interface BattleSizeRules {
   id: BattleSizeId;
@@ -11,6 +11,7 @@ export interface BattleSizeRules {
   maxBattlelineCopies: number;
   strategicReservesCapRatio: number; // 0.25 (25%)
   totalReservesCapRatio: number; // 0.50 (50%)
+  isPracticeMode?: boolean;
 }
 
 export type UnitRole =
@@ -286,6 +287,7 @@ export interface GlossaryEntry {
   category: 'weapon' | 'core' | 'faction' | 'tau' | '11e-change';
   factionId?: string; // If set, this term is specific to a single faction (e.g. 'tau')
   plainZh: string;
+  tableExampleZh?: string; // Concrete tabletop example for beginners
   coreRule: string; // Universal 11th Edition core rule text
   exactRule?: string; // Backwards-compatible alias of coreRule
   is11eChanged: boolean;
@@ -829,6 +831,7 @@ export interface ActiveBattleState {
   extraCpEarnedRounds?: number[];
   oppExtraCpEarnedRounds?: number[];
   isSample?: boolean;
+  isPracticePresetBattle?: boolean;
   activeSecondaries: string[];
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];

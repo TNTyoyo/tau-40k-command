@@ -100,7 +100,7 @@ export function computeBattleFocusTokensPerRound(
   hasTimelessStrategist = false
 ): number {
   const base =
-    battleSize === 'incursion' ? 2 : battleSize === 'onslaught' ? 6 : 4;
+    battleSize === 'incursion' || battleSize === 'practice-500' ? 2 : battleSize === 'onslaught' ? 6 : 4;
   const warhostBonus = selectedDetachmentIds.includes('aeldari-warhost') ? 1 : 0;
   const enhBonus = hasTimelessStrategist ? 1 : 0;
   return base + warhostBonus + enhBonus;

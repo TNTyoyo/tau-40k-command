@@ -1,0 +1,381 @@
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  Moon,
+  Play,
+  Search,
+  Sparkles,
+  Sun,
+} from 'lucide-react';
+import { evaluateRoster } from '../../core/builder-engine.ts';
+import {
+  FACTION_CATALOG,
+  FACTION_GROUPS,
+  type FactionGroupId,
+} from '../../core/faction-catalog.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
+import { useAppStore } from '../../store/useAppStore.ts';
+
+const PHASE_LABEL_ZH: Record<string, string> = {
+  command: '指揮階段',
+  movement: '移動階段',
+  shooting: '射擊階段',
+  charge: '衝鋒階段',
+  fight: '近戰階段',
+};
+
+type GateIntent = 'menu' | 'pick-owned' | 'pick-preset';
+
+export const OnboardingGate: React.FC = () => {
+  const {
+    hasCompletedOnboarding,
+    onboardingOpen,
+    completeOnboarding,
+    closeOnboardingHome,
+    startOwnedModelsBuilder,
+    startPracticeFromPreset,
+    setActiveFactionId,
+    setActiveTab,
+    theme,
+    toggleTheme,
+    activeFactionId,
+    battle,
+    battlesByFaction,
+    rostersByFaction,
+  } = useAppStore();
+
+  const [intent, setIntent] = useState<GateIntent>('menu');
+  const [groupFilter, setGroupFilter] = useState<'all' | FactionGroupId>('all');
+  const [search, setSearch] = useState('');
+
+  // Detect any real (non-practice) saved battle to show Option 3 conditionally
+  const resumableBattle = useMemo(() => {
+    if (battle && !battle.isPracticePresetBattle && battle.setupCompleted) {
+      return battle;
+    }
+    for (const candidate of Object.values(battlesByFaction)) {
+      if (candidate && !candidate.isPracticePresetBattle && candidate.setupCompleted) {
+        return candidate;
+      }
+    }
+    return null;
+  }, [battle, battlesByFaction]);
+
+  const savedRosterCount = Object.keys(rostersByFaction).length;
+
+  const filteredFactions = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return FACTION_CATALOG.filter((f) => {
+      if (f.status !== 'ready') return false;
+      if (groupFilter !== 'all' && f.group !== groupFilter) return false;
+      if (!q) return true;
+      return (
+        f.nameZh.toLowerCase().includes(q) ||
+        f.nameEn.toLowerCase().includes(q) ||
+        f.playstyleTagZh.toLowerCase().includes(q)
+      );
+    });
+  }, [groupFilter, search]);
+
+  if (hasCompletedOnboarding && !onboardingOpen) {
+    return null;
+  }
+
+  const handleResume = () => {
+    if (!resumableBattle) return;
+    const fid = resumableBattle.hostFactionId ?? resumableBattle.factionId;
+    setActiveFactionId(fid);
+    setActiveTab('battle');
+    completeOnboarding();
+  };
+
+  const handlePickFaction = (factionId: string) => {
+    if (intent === 'pick-owned') {
+      startOwnedModelsBuilder(factionId);
+    } else if (intent === 'pick-preset') {
+      startPracticeFromPreset(factionId);
+    }
+    setIntent('menu');
+    setSearch('');
+  };
+
+  const resumableMeta = resumableBattle
+    ? (() => {
+        const fid = resumableBattle.hostFactionId ?? resumableBattle.factionId;
+        const cfg = getFactionConfig(fid);
+        const phaseZh = PHASE_LABEL_ZH[resumableBattle.phase] ?? resumableBattle.phase;
+        return `${cfg.nameZh} · 第 ${resumableBattle.round} 回合 ${phaseZh}`;
+      })()
+    : '';
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="新手首頁分流"
+      data-testid="onboarding-gate"
+      className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] overflow-y-auto"
+    >
+      {/* Slim Header */}
+      <header className="sticky top-0 z-10 flex items-center justify-between px-4 h-16 border-b border-[var(--border-main)] bg-[var(--bg-surface)]/95 backdrop-blur-md shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {intent !== 'menu' ? (
+            <button
+              type="button"
+              onClick={() => setIntent('menu')}
+              className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
+              aria-label="返回上一題"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+          ) : (
+            <span className="w-9 h-9 rounded-xl bg-[var(--faction-soft)] border border-[var(--faction-primary)]/70 flex items-center justify-center text-xs font-black font-mono-hud text-[var(--faction-text)] shrink-0">
+              40K
+            </span>
+          )}
+          <div className="min-w-0">
+            <div className="text-sm font-black truncate">
+              {intent === 'menu'
+                ? '40K 新手對戰助手'
+                : intent === 'pick-owned'
+                  ? '選你要組的陣營'
+                  : '選要練習的陣營'}
+            </div>
+            <div className="text-xs text-[var(--text-muted)] truncate">
+              11E · MFM v1.7 · 離線可用
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label="切換暗黑或羊皮紙主題"
+          className="min-h-[44px] px-3 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] inline-flex items-center gap-1.5 cursor-pointer hover:border-[var(--faction-primary)] transition shrink-0"
+        >
+          {theme === 'dark' ? (
+            <>
+              <Sun className="w-4 h-4 text-[var(--faction-text)]" />
+              <span>亮色</span>
+            </>
+          ) : (
+            <>
+              <Moon className="w-4 h-4 text-[var(--faction-text)]" />
+              <span>暗黑</span>
+            </>
+          )}
+        </button>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 w-full max-w-lg mx-auto px-5 py-6 flex flex-col justify-between gap-6">
+        {intent === 'menu' ? (
+          <>
+            <div className="space-y-6">
+              <div className="space-y-2 pt-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--faction-soft)] text-[var(--faction-text)] border border-[var(--faction-primary)]/40">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  不覆蓋已存軍表
+                </span>
+                <h1 className="text-2xl font-black tracking-tight text-[var(--text-main)]">
+                  你現在想做什麼？
+                </h1>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  第一次玩戰鎚 40K 第 11 版也沒關係，照著一步步操作就能獨立完成建軍與對戰。
+                </p>
+              </div>
+
+              <div className="space-y-3.5">
+                {/* Primary Option 1 */}
+                <button
+                  type="button"
+                  data-testid="onboarding-owned-models"
+                  onClick={() => setIntent('pick-owned')}
+                  className="w-full min-h-[92px] text-left rounded-2xl p-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-md hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-base font-black">1. 用我手上的模型組軍隊</span>
+                    <ArrowRight className="w-5 h-5 shrink-0" />
+                  </div>
+                  <p className="text-sm mt-1.5 opacity-95 leading-snug">
+                    勾選你擁有的單位與人數，自動算分、白話糾錯，還有 500 分入門練習局。
+                  </p>
+                </button>
+
+                {/* Secondary Option 2 */}
+                <button
+                  type="button"
+                  data-testid="onboarding-preset-practice"
+                  onClick={() => setIntent('pick-preset')}
+                  className="w-full min-h-[84px] text-left rounded-2xl p-4 border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-base font-bold flex items-center gap-2">
+                      <Play className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
+                      2. 先用現成軍表直接練習
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
+                  </div>
+                  <p className="text-sm mt-1.5 text-[var(--text-muted)] leading-snug">
+                    選陣營即載入 1,000 分零錯誤範本開打（僅暫存於對戰中，不覆蓋已存軍表）。
+                  </p>
+                </button>
+
+                {/* Conditional Option 3 */}
+                {resumableBattle && (
+                  <button
+                    type="button"
+                    data-testid="onboarding-resume-battle"
+                    onClick={handleResume}
+                    className="w-full min-h-[78px] text-left rounded-2xl p-4 border border-[var(--faction-primary)]/50 bg-[var(--bg-surface-2)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-base font-bold flex items-center gap-2">
+                        <Compass className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
+                        3. 繼續上次對戰
+                      </span>
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--faction-soft)] text-[var(--faction-text)]">
+                        偵測到存檔
+                      </span>
+                    </div>
+                    <p className="text-sm mt-1 text-[var(--text-muted)]">{resumableMeta}</p>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="pt-4 space-y-2 text-center">
+              <button
+                type="button"
+                data-testid="onboarding-skip-veteran"
+                onClick={() => {
+                  if (onboardingOpen && hasCompletedOnboarding) {
+                    closeOnboardingHome();
+                  } else {
+                    completeOnboarding();
+                  }
+                }}
+                className="min-h-[44px] w-full rounded-xl text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer transition"
+              >
+                {onboardingOpen && hasCompletedOnboarding
+                  ? '返回目前畫面 →'
+                  : '熟手直接進入完整介面 →'}
+              </button>
+              <p className="text-xs text-[var(--text-muted)]">
+                {savedRosterCount > 0
+                  ? `已偵測到 ${savedRosterCount} 份本機陣營軍表，所有選項皆不會覆蓋`
+                  : '隨時可從右上角 ⚙️ 設定重回「新手首頁」'}
+              </p>
+            </div>
+          </>
+        ) : (
+          <div className="space-y-4">
+            <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3.5 text-sm text-[var(--text-muted)] leading-relaxed">
+              {intent === 'pick-owned'
+                ? '選好陣營後，會進入「勾選手上模型」清單；若該陣營已有存檔軍表會直接保留。'
+                : '點選陣營後，會立即以該陣營 1,000 分零錯誤範本進入「單步引導對戰」，不會覆蓋你的自訂軍表。'}
+            </div>
+
+            {/* Search */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="搜尋陣營名稱或風格（如 遠程、近戰）"
+                className="w-full min-h-[44px] pl-10 pr-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--faction-primary)]"
+              />
+            </div>
+
+            {/* Alliance Filter Pills */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <button
+                type="button"
+                onClick={() => setGroupFilter('all')}
+                className={`min-h-[40px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
+                  groupFilter === 'all'
+                    ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
+                    : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-main)]'
+                }`}
+              >
+                全部 29
+              </button>
+              {FACTION_GROUPS.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setGroupFilter(g.id)}
+                  className={`min-h-[40px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
+                    groupFilter === g.id
+                      ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-main)]'
+                  }`}
+                >
+                  {g.nameZh}
+                </button>
+              ))}
+            </div>
+
+            {/* Faction Cards */}
+            <div className="space-y-2">
+              {filteredFactions.map((f) => {
+                const isSaved = Boolean(rostersByFaction[f.id]);
+                const savedPts = isSaved
+                  ? (() => {
+                      const cfg = getFactionConfig(f.id);
+                      return evaluateRoster(rostersByFaction[f.id], cfg.baseline, cfg.validators)
+                        .totalPoints;
+                    })()
+                  : null;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    data-testid={`onboarding-faction-${f.id}`}
+                    onClick={() => handlePickFaction(f.id)}
+                    style={{ borderLeftColor: f.accentColor, borderLeftWidth: 4 }}
+                    className={`w-full min-h-[60px] rounded-xl border bg-[var(--bg-surface)] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:border-[var(--faction-primary)] transition ${
+                      f.id === activeFactionId
+                        ? 'border-[var(--faction-primary)]/70'
+                        : 'border-[var(--border-main)]'
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-black text-[var(--text-main)]">
+                          {f.nameZh}
+                        </span>
+                        <span className="text-xs text-[var(--text-muted)] font-mono-hud truncate">
+                          {f.nameEn}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                        <span className="text-xs text-[var(--text-muted)]">{f.playstyleTagZh}</span>
+                        {isSaved && (
+                          <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-500">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            已存 {savedPts} 分
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
+                  </button>
+                );
+              })}
+              {filteredFactions.length === 0 && (
+                <div className="text-center py-8 text-sm text-[var(--text-muted)]">
+                  找不到符合「{search}」的陣營
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};

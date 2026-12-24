@@ -7,7 +7,7 @@ export const MAX_IMPORTED_UNITS = 150;
 export const MAX_MODEL_COUNT = 50;
 export const MAX_DRONES_PER_UNIT = 20;
 
-const ALLOWED_BATTLE_SIZES = new Set<BattleSizeId>(['incursion', 'strike-force', 'onslaught']);
+const ALLOWED_BATTLE_SIZES = new Set<BattleSizeId>(['practice-500', 'incursion', 'strike-force', 'onslaught']);
 const ALLOWED_DRONE_TYPES = new Set<DroneType>(['shield', 'marker', 'gun', 'missile', 'guardian']);
 const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 

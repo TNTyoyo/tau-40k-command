@@ -34,9 +34,9 @@ export function getGateOfInfinityLimit(
 
   let baseLimit = 3;
   let sizeLabelZh = '打擊部隊 2,000 分';
-  if (effectiveSize === 'incursion') {
+  if (effectiveSize === 'incursion' || effectiveSize === 'practice-500') {
     baseLimit = 2;
-    sizeLabelZh = '突襲規模 1,000 分';
+    sizeLabelZh = effectiveSize === 'practice-500' ? '500 分入門練習局' : '突襲規模 1,000 分';
   } else if (effectiveSize === 'onslaught') {
     baseLimit = 4;
     sizeLabelZh = '猛攻規模 3,000 分';

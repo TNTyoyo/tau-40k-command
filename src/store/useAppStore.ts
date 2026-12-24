@@ -82,6 +82,10 @@ interface AppStoreState {
   glossarySearchQuery: string;
   factionFxEnabled: boolean;
   activeFx: FactionFxEvent | null;
+  hasCompletedOnboarding: boolean;
+  onboardingOpen: boolean;
+  builderViewMode: 'checklist' | 'classic';
+  hudViewMode: 'guided' | 'classic';
 
   // Global Toast
   showToast: (message: string, kind?: ToastKind, durationMs?: number) => void;
@@ -98,6 +102,16 @@ interface AppStoreState {
   // Glossary Quick Jump
   setGlossarySearchQuery: (q: string) => void;
   openGlossaryTerm: (term: string) => void;
+
+  // Onboarding & Guided UX
+  completeOnboarding: () => void;
+  openOnboardingHome: () => void;
+  closeOnboardingHome: () => void;
+  setBuilderViewMode: (mode: 'checklist' | 'classic') => void;
+  setHudViewMode: (mode: 'guided' | 'classic') => void;
+  startOwnedModelsBuilder: (factionId: string) => void;
+  startPracticeFromPreset: (factionId: string) => void;
+  exitPracticeBattle: () => void;
 
   // Faction Switching
   setActiveFactionId: (factionId: string) => void;
@@ -222,6 +236,10 @@ export const useAppStore = create<AppStoreState>()(
       glossarySearchQuery: '',
       factionFxEnabled: true,
       activeFx: null,
+      hasCompletedOnboarding: false,
+      onboardingOpen: false,
+      builderViewMode: 'checklist',
+      hudViewMode: 'guided',
 
       setFactionFxEnabled: (enabled) =>
         set({ factionFxEnabled: enabled, ...(enabled ? {} : { activeFx: null }) }),
@@ -279,6 +297,145 @@ export const useAppStore = create<AppStoreState>()(
       setGlossarySearchQuery: (glossarySearchQuery) => set({ glossarySearchQuery }),
       openGlossaryTerm: (term) => set({ glossarySearchQuery: term, activeTab: 'glossary' }),
 
+      completeOnboarding: () => set({ hasCompletedOnboarding: true, onboardingOpen: false }),
+      openOnboardingHome: () => set({ onboardingOpen: true }),
+      closeOnboardingHome: () => set({ onboardingOpen: false }),
+      setBuilderViewMode: (builderViewMode) => set({ builderViewMode }),
+      setHudViewMode: (hudViewMode) => set({ hudViewMode }),
+
+      startOwnedModelsBuilder: (factionId) => {
+        const cur = get();
+        const targetConfig = getFactionConfig(factionId);
+        const curBattleHost = cur.battle?.hostFactionId ?? cur.battle?.factionId;
+        const curCfg = getFactionConfig(cur.roster.factionId);
+        const isUntouchedInitialDefault =
+          !cur.rostersByFaction[cur.roster.factionId] &&
+          cur.roster.id === curCfg.defaultRoster.id;
+        const savedRosters: Record<string, ArmyRoster> = {
+          ...cur.rostersByFaction,
+          ...(cur.battle?.isPracticePresetBattle || isUntouchedInitialDefault
+            ? {}
+            : { [cur.roster.factionId]: cur.roster }),
+        };
+        const savedBattles: Record<string, ActiveBattleState | null> = {
+          ...cur.battlesByFaction,
+          ...(cur.battle?.isPracticePresetBattle
+            ? {}
+            : cur.battle
+              ? { [curBattleHost ?? cur.activeFactionId]: cur.battle }
+              : { [cur.activeFactionId]: null }),
+        };
+
+        const existingRoster = savedRosters[targetConfig.id];
+        let nextRoster: ArmyRoster;
+        if (existingRoster) {
+          nextRoster = existingRoster;
+        } else {
+          const primaryDet =
+            targetConfig.baseline.detachments.find((d) => d.dpCost <= 2) ??
+            targetConfig.baseline.detachments[0];
+          nextRoster = {
+            id: `owned-${targetConfig.id}-${Date.now()}`,
+            name: `${targetConfig.nameZh}・我的模型軍表`,
+            factionId: targetConfig.id,
+            battleSize: 'incursion',
+            selectedDetachmentIds: primaryDet ? [primaryDet.id] : [],
+            units: [],
+            updatedAt: new Date().toISOString(),
+          };
+        }
+        const nextBattleCandidate = savedBattles[targetConfig.id] ?? null;
+        const nextBattleHost = nextBattleCandidate?.hostFactionId ?? nextBattleCandidate?.factionId;
+        const nextBattle =
+          nextBattleCandidate && nextBattleHost === targetConfig.id ? nextBattleCandidate : null;
+
+        set({
+          activeFactionId: targetConfig.id,
+          rostersByFaction: savedRosters,
+          roster: nextRoster,
+          battlesByFaction: savedBattles,
+          battle: nextBattle,
+          battleUndoStack: cur.battleUndoStackByFaction[targetConfig.id] ?? [],
+          builderViewMode: 'checklist',
+          noviceMode: true,
+          activeTab: 'builder',
+          hasCompletedOnboarding: true,
+          onboardingOpen: false,
+        });
+        if (existingRoster) {
+          get().showToast('已保留您原本的自訂軍表，可直接在清單增減模型', 'info', 3500);
+        }
+      },
+
+      startPracticeFromPreset: (factionId) => {
+        const cur = get();
+        const targetConfig = getFactionConfig(factionId);
+        const curBattleHost = cur.battle?.hostFactionId ?? cur.battle?.factionId;
+        const savedRosters: Record<string, ArmyRoster> = {
+          ...cur.rostersByFaction,
+        };
+        const savedBattles: Record<string, ActiveBattleState | null> = {
+          ...cur.battlesByFaction,
+          ...(cur.battle && !cur.battle.isPracticePresetBattle
+            ? { [curBattleHost ?? cur.activeFactionId]: cur.battle }
+            : {}),
+        };
+        const preset = structuredClone(targetConfig.starter1000Roster ?? targetConfig.defaultRoster);
+        const freshBattle = createBattleFromRoster(preset, targetConfig.baseline);
+        freshBattle.hostFactionId = targetConfig.id;
+        freshBattle.setupCompleted = true;
+        freshBattle.isSample = false;
+        freshBattle.isPracticePresetBattle = true;
+
+        const hasExistingCustom = Boolean(savedRosters[targetConfig.id]);
+        const nextRoster =
+          savedRosters[targetConfig.id] ??
+          (cur.roster.factionId === targetConfig.id
+            ? cur.roster
+            : structuredClone(targetConfig.defaultRoster));
+        set({
+          activeFactionId: targetConfig.id,
+          // NEVER write the practice preset into rostersByFaction or overwrite saved custom roster!
+          rostersByFaction: savedRosters,
+          roster: nextRoster,
+          // NEVER write the temporary practice battle into battlesByFaction!
+          battlesByFaction: savedBattles,
+          battle: freshBattle,
+          battleUndoStack: [],
+          hudViewMode: 'guided',
+          noviceMode: true,
+          activeTab: 'battle',
+          hasCompletedOnboarding: true,
+          onboardingOpen: false,
+        });
+        get().showToast(
+          hasExistingCustom
+            ? `已用「${targetConfig.nameZh} 1,000 分範本」開啟練習（未覆蓋您的自訂軍表）`
+            : `已用「${targetConfig.nameZh} 1,000 分範本」開啟練習（僅暫存於對戰中）`,
+          'success',
+          4000
+        );
+      },
+
+      exitPracticeBattle: () => {
+        const cur = get();
+        const fid = cur.activeFactionId;
+        const savedBattle = cur.battlesByFaction[fid] ?? null;
+        const savedBattleHost = savedBattle?.hostFactionId ?? savedBattle?.factionId;
+        const restoredBattle =
+          savedBattle && savedBattleHost === fid ? savedBattle : null;
+        const restoredRoster =
+          cur.rostersByFaction[fid] ??
+          (cur.roster.factionId === fid ? cur.roster : structuredClone(getFactionConfig(fid).defaultRoster));
+        set({
+          battle: restoredBattle,
+          roster: restoredRoster,
+          battleUndoStack: cur.battleUndoStackByFaction[fid] ?? [],
+          activeTab: 'builder',
+        });
+        get().showToast('已結束練習對戰，原本的自訂軍表完全保留', 'info');
+      },
+
       setActiveFactionId: (factionId) => {
         const cur = get();
         const curBattleHost = cur.battle?.hostFactionId ?? cur.battle?.factionId;
@@ -296,11 +453,17 @@ export const useAppStore = create<AppStoreState>()(
         };
         const savedBattles: Record<string, ActiveBattleState | null> = {
           ...cur.battlesByFaction,
-          ...(cur.battle ? { [curBattleHost ?? cur.activeFactionId]: cur.battle } : { [cur.activeFactionId]: null }),
+          ...(cur.battle?.isPracticePresetBattle
+            ? {}
+            : cur.battle
+              ? { [curBattleHost ?? cur.activeFactionId]: cur.battle }
+              : { [cur.activeFactionId]: null }),
         };
         const savedUndoStacks: Record<string, ActiveBattleState[]> = {
           ...cur.battleUndoStackByFaction,
-          [curBattleHost ?? cur.activeFactionId]: cur.battleUndoStack,
+          ...(cur.battle?.isPracticePresetBattle
+            ? {}
+            : { [curBattleHost ?? cur.activeFactionId]: cur.battleUndoStack }),
         };
 
         const nextRoster =
@@ -650,6 +813,12 @@ export const useAppStore = create<AppStoreState>()(
           const nextBattle = syncTopLevelToPlayerSlots(updater(s.battle));
           const hostKey = nextBattle.hostFactionId ?? nextBattle.factionId;
           const nextStack = [prevSnapshot, ...s.battleUndoStack].slice(0, 10);
+          if (nextBattle.isPracticePresetBattle) {
+            return {
+              battle: nextBattle,
+              battleUndoStack: nextStack,
+            };
+          }
           return {
             battle: nextBattle,
             battlesByFaction: { ...s.battlesByFaction, [hostKey]: nextBattle },
@@ -666,6 +835,12 @@ export const useAppStore = create<AppStoreState>()(
           if (s.battleUndoStack.length === 0) return s;
           const [latest, ...rest] = s.battleUndoStack;
           const hostKey = latest.hostFactionId ?? latest.factionId;
+          if (latest.isPracticePresetBattle) {
+            return {
+              battle: latest,
+              battleUndoStack: rest,
+            };
+          }
           return {
             battle: latest,
             battlesByFaction: { ...s.battlesByFaction, [hostKey]: latest },
@@ -1315,9 +1490,14 @@ export const useAppStore = create<AppStoreState>()(
         noviceMode: state.noviceMode,
         factionFxEnabled: state.factionFxEnabled,
         completedTutorialIds: state.completedTutorialIds,
+        hasCompletedOnboarding: state.hasCompletedOnboarding,
+        builderViewMode: state.builderViewMode,
+        hudViewMode: state.hudViewMode,
         roster: state.roster,
         opponentRoster: state.opponentRoster,
-        battle: state.battle,
+        battle: state.battle?.isPracticePresetBattle
+          ? state.battlesByFaction[state.activeFactionId] ?? null
+          : state.battle,
         matchHistory: state.matchHistory,
       }),
       merge: (persistedState, currentState) => {

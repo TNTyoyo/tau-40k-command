@@ -44,6 +44,7 @@ import {
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId } from '../../types/schema.ts';
 import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
+import { ModelChecklistBuilder } from './ModelChecklistBuilder.tsx';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
 
 function formatDispositionZh(raw: string): string {
@@ -75,6 +76,8 @@ export const BuilderPage: React.FC = () => {
     openCalculatorWithWeapon,
     showToast,
     noviceMode,
+    builderViewMode,
+    setBuilderViewMode,
   } = useAppStore();
 
   const factionConfig = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
@@ -237,8 +240,29 @@ export const BuilderPage: React.FC = () => {
   );
   const isOverPoints = summary.remainingPoints < 0;
 
+  if (noviceMode && builderViewMode === 'checklist') {
+    return (
+      <ModelChecklistBuilder
+        onSwitchToClassic={() => setBuilderViewMode('classic')}
+      />
+    );
+  }
+
   return (
     <div className="space-y-4">
+      {noviceMode && (
+        <div className="flex items-center justify-end">
+          <button
+            type="button"
+            data-testid="switch-builder-checklist"
+            onClick={() => setBuilderViewMode('checklist')}
+            className="min-h-[40px] px-3 rounded-xl border border-[var(--faction-primary)]/50 bg-[var(--faction-soft)] text-xs font-bold text-[var(--faction-text)] inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>切回新手「勾選手上模型」模式</span>
+          </button>
+        </div>
+      )}
       {/* Dismissible Novice 3-Step Quickstart Strip */}
       {!noviceGuideDismissed && (
         <div

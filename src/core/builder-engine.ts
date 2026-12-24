@@ -169,7 +169,7 @@ export function evaluateRoster(
   }
 
   const incursionSingle3DpOk =
-    roster.battleSize === 'incursion' &&
+    (roster.battleSize === 'incursion' || roster.battleSize === 'practice-500') &&
     selectedDetachments.length === 1 &&
     selectedDetachments[0].dpCost === 3;
 

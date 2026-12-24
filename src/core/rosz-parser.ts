@@ -146,11 +146,13 @@ export function importRoszRoster(
 }
 
 const SIZE_TO_SHORT: Record<BattleSizeId, string> = {
+  'practice-500': 'p',
   incursion: 'i',
   'strike-force': 's',
   onslaught: 'o',
 };
 const SHORT_TO_SIZE: Record<string, BattleSizeId> = {
+  p: 'practice-500',
   i: 'incursion',
   s: 'strike-force',
   o: 'onslaught',

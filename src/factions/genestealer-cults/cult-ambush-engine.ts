@@ -58,7 +58,7 @@ export function computeInitialResurgencePoints(
   battleSize: BattleSizeId | undefined = 'strike-force',
   hasDeedsEnhancement = false
 ): number {
-  const base = battleSize === 'incursion' ? 6 : battleSize === 'onslaught' ? 14 : 10;
+  const base = battleSize === 'incursion' || battleSize === 'practice-500' ? 6 : battleSize === 'onslaught' ? 14 : 10;
   return base + (hasDeedsEnhancement ? 2 : 0);
 }
 
