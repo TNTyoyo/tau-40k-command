@@ -2,7 +2,7 @@ import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
  * Default 2,000-pt Strike Force 11E Deathwatch Roster (Black Spear Task Force · 3/3 DP).
- * Exact MFM v1.6 points:
+ * Exact MFM v1.7 points:
  *   Watch Master (105) + Tome of Ectoclades (15) = 120
  *   Watch Captain Artemis = 75
  *   Captain in Gravis Armour (90) + Beacon Angelis (25) = 115
@@ -12,10 +12,10 @@ import type { ArmyRoster } from '../../types/schema.ts';
  *   Fortis Kill Team (10m) = 210
  *   Indomitor Kill Team (10m) = 280
  *   Spectrus Kill Team (10m) = 185
- *   Deathwatch Terminator Squad (5m=190 + 3x Cyclone +30 + 3x Storm Shield +15) = 235
+ *   Deathwatch Terminator Squad (5m=190 + 3x Cyclone +30 + 2x Storm Shield +20) = 240
  *   Corvus Blackstar = 180
  *   Gladiator Lancer = 160
- *   Total = 1,990 / 2,000 pts (0 errors, 3/4 Enhancements, 3/3 DP).
+ *   Total = 1,995 / 2,000 pts (0 errors, 3/4 Enhancements, 3/3 DP).
  */
 export const DEFAULT_DW_ROSTER: ArmyRoster = {
   id: 'roster-dw-default-2000',
@@ -143,7 +143,7 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '終結者軍士' : `死亡守望終結者 #${idx + 1}`,
-        choices: { 'opt-dw-term-shield': idx < 3 ? 'th-ss' : 'pf-sb' },
+        choices: { 'opt-dw-term-shield': idx < 2 ? 'th-ss' : 'pf-sb' },
       })),
       selectedDrones: [],
     },
@@ -166,20 +166,20 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };
 
 /**
  * Novice-friendly 1,000-pt Incursion 11E Deathwatch Starter (Black Spear Task Force · single 3 DP legal in 11E).
- * Exact MFM v1.6 points:
- *   Watch Master (105) + Tome of Ectoclades (15) = 120
+ * Exact MFM v1.7 points:
+ *   Watch Master = 105
  *   Watch Captain Artemis = 75
  *   Deathwatch Veterans (5m) = 115
  *   Decimus Kill Team (5m) = 110
  *   Deathwatch Terminator Squad (5m=190 + 3x Cyclone +30) = 220
  *   Indomitor Kill Team (10m) = 280
- *   Impulsor = 70
- *   Total = 990 / 1,000 pts (0 errors, 1/2 Enhancements).
+ *   Impulsor = 90
+ *   Total = 995 / 1,000 pts (0 errors, 0/2 Enhancements).
  */
 export const STARTER_1000_DW_ROSTER: ArmyRoster = {
   id: 'roster-dw-starter-1000',
@@ -193,7 +193,6 @@ export const STARTER_1000_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-watch-master',
       modelCount: 1,
       isWarlord: true,
-      enhancementId: 'enh-dw-tome-of-ectoclades',
       unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '守望大師', choices: {} }],
       selectedDrones: [],
@@ -269,5 +268,5 @@ export const STARTER_1000_DW_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };

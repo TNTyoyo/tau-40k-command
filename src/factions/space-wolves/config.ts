@@ -10,7 +10,7 @@ import { SPACE_WOLVES_ROSTER_VALIDATORS } from './validators.ts';
 const SPACE_WOLVES_BASELINE = spaceWolvesBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Official GW MFM v1.6 Space Wolves exclusions:
+ * Official GW MFM v1.7 Space Wolves exclusions:
  * - All 18 non-Space Wolves First Founding Chapter units
  * - Apothecary & Apothecary Biologis (not permitted in Space Wolves; Wolf Priests fill that role)
  */
@@ -28,7 +28,7 @@ const WULFEN_TWO_SLOT_RULES = [
 ];
 
 /**
- * Official GW MFM v1.6 cross-datasheet LEADER/SUPPORT additions + WULFEN transport slot rules
+ * Official GW MFM v1.7 cross-datasheet LEADER/SUPPORT additions + WULFEN transport slot rules
  * applied cleanly onto inherited Space Marines datasheets.
  */
 const SPACE_WOLVES_UNIT_OVERRIDES: UnitDatasheetOverride[] = [

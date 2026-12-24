@@ -10,7 +10,7 @@ import { BLOOD_ANGELS_ROSTER_VALIDATORS } from './validators.ts';
 const BLOOD_ANGELS_BASELINE = bloodAngelsBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Official GW MFM v1.6 cross-datasheet LEADER updates for Blood Angels:
+ * Official GW MFM v1.7 cross-datasheet LEADER updates for Blood Angels:
  * Inherited generic Space Marines leaders gain Blood Angels bodyguard targets automatically.
  */
 const BLOOD_ANGELS_UNIT_OVERRIDES: UnitDatasheetOverride[] = [

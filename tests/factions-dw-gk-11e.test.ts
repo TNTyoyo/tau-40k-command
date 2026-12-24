@@ -85,12 +85,12 @@ test('Deathwatch 11E #1: extends space-marines cleanly (76 units, 16 detachments
   // 0-error 2,000-pt & 1,000-pt starters
   const sum2k = evaluateRoster(DEFAULT_DW_ROSTER, dwConfig.baseline, dwConfig.validators);
   assert.equal(sum2k.isValid, true, JSON.stringify(sum2k.issues));
-  assert.equal(sum2k.totalPoints, 1990);
+  assert.equal(sum2k.totalPoints, 1995);
   assert.equal(sum2k.dpUsed, 3);
 
   const sum1k = evaluateRoster(STARTER_1000_DW_ROSTER, dwConfig.baseline, dwConfig.validators);
   assert.equal(sum1k.isValid, true, JSON.stringify(sum1k.issues));
-  assert.equal(sum1k.totalPoints, 990);
+  assert.equal(sum1k.totalPoints, 995);
   assert.equal(sum1k.dpUsed, 3); // Single 3-DP Black Spear legal in 11E Incursion
 });
 

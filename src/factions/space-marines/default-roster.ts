@@ -34,9 +34,9 @@ function smUnit(
 }
 
 /**
- * 1,000-pt Incursion Novice Starter (11E MFM v1.6 · 995 / 1,000 pts · 2 / 2 DP · 0 Errors).
+ * 1,000-pt Incursion Novice Starter (11E MFM v1.7 · 990 / 1,000 pts · 2 / 2 DP · 0 Errors).
  * Detachments: Assault Brethren (1 DP) + Tacticus Firestorm Force (1 DP) = 2 DP (legal for 1,000 pts!).
- * Showcases Leader + Support co-attachment, Battleline, Terminators (Deep Strike), Redemptor, Impulsor, Scouts & Outriders.
+ * Showcases Leader + Support co-attachment, Battleline, Terminators (Deep Strike), Ballistus, Impulsor, Scouts & Outriders.
  */
 export const STARTER_1000_SM_ROSTER: ArmyRoster = {
   id: 'sm-11e-starter-1000',
@@ -48,38 +48,36 @@ export const STARTER_1000_SM_ROSTER: ArmyRoster = {
   units: [
     smUnit('sm1k-cap', 'sm-captain', 1, {
       isWarlord: true,
-      enhancementId: 'enh-sm-imperiums-sword',
+      enhancementId: 'enh-sm-tempered-in-battle',
       unitWideChoices: { 'opt-cap-melee': 'ch-cap-pfist' },
-    }), // 90 + 20 = 110
+    }), // 90 + 10 = 100
     smUnit('sm1k-lt', 'sm-lieutenant', 1, {
       unitWideChoices: { 'opt-lt-melee': 'ch-lt-mcpw' },
     }), // 50
     smUnit('sm1k-int', 'sm-intercessor-squad', 5, {
       leaderChoice: { 'opt-int-sgt': 'ch-int-sgt-pf' },
-    }), // 85
+    }), // 80
     smUnit('sm1k-aint', 'sm-assault-intercessor-squad', 5, {
       leaderChoice: { 'opt-aint-sgt': 'ch-aint-pf' },
-    }), // 85
-    smUnit('sm1k-bgv', 'sm-bladeguard-veteran-squad', 3), // 90
+    }), // 80
+    smUnit('sm1k-bgv', 'sm-bladeguard-veteran-squad', 3), // 95
     smUnit('sm1k-term', 'sm-terminator-squad', 5, {
       unitWideChoices: { 'opt-term-heavy': 'ch-term-ac' },
     }), // 190
-    smUnit('sm1k-red', 'sm-redemptor-dreadnought', 1, {
-      unitWideChoices: { 'opt-red-main': 'ch-red-hogc' },
-    }), // 170
+    smUnit('sm1k-red', 'sm-ballistus-dreadnought', 1), // 150
     smUnit('sm1k-imp', 'sm-impulsor', 1, {
       unitWideChoices: { 'opt-imp-roof': 'ch-imp-shield' },
-    }), // 70
+    }), // 90
     smUnit('sm1k-sct', 'sm-scout-squad', 5), // 65
     smUnit('sm1k-out', 'sm-outrider-squad', 3, {
       leaderChoice: { 'opt-out-sgt': 'ch-out-th' },
-    }), // 80
+    }), // 90
   ],
-  updatedAt: '2026-12-01T15:20:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
 };
 
 /**
- * 2,000-pt Strike Force Default Roster (11E MFM v1.6 · 1,995 / 2,000 pts · 3 / 3 DP · 0 Errors).
+ * 2,000-pt Strike Force Default Roster (11E MFM v1.7 · 2,000 / 2,000 pts · 3 / 3 DP · 0 Errors).
  * Detachment: Gladius Task Force (3 DP) — balanced all-rounder ideal for learning 11E Space Marines.
  * Showcases Captain + Lieutenant (Support), Gravis Captain + Eradicators, Terminators + Land Raider,
  * Impulsor, Redemptor (Macro Plasma +10), Ballistus, Gladiator Lancer, Infiltrators & Scouts.
@@ -97,22 +95,19 @@ export const DEFAULT_SM_ROSTER: ArmyRoster = {
       enhancementId: 'enh-sm-adept-of-the-codex',
       unitWideChoices: { 'opt-cap-melee': 'ch-cap-pfist' },
     }), // 90 + 20 = 110
-    smUnit('sm2k-capg', 'sm-captain-gravis', 1, {
-      enhancementId: 'enh-sm-artificer-armour',
-    }), // 90 + 15 = 105
+    smUnit('sm2k-capg', 'sm-captain-gravis', 1), // 90
     smUnit('sm2k-lt', 'sm-lieutenant', 1, {
-      enhancementId: 'enh-sm-laurels-of-triumph',
       unitWideChoices: { 'opt-lt-melee': 'ch-lt-mcpw' },
-    }), // 50 + 20 = 70
+    }), // 50
     smUnit('sm2k-int', 'sm-intercessor-squad', 5, {
       leaderChoice: { 'opt-int-sgt': 'ch-int-sgt-pf' },
-    }), // 85
+    }), // 80
     smUnit('sm2k-aint', 'sm-assault-intercessor-squad', 5, {
       leaderChoice: { 'opt-aint-sgt': 'ch-aint-pf' },
-    }), // 85
-    smUnit('sm2k-bgv', 'sm-bladeguard-veteran-squad', 6), // 180
+    }), // 80
+    smUnit('sm2k-bgv', 'sm-bladeguard-veteran-squad', 6), // 190
     smUnit('sm2k-hb', 'sm-hellblaster-squad', 5), // 115
-    smUnit('sm2k-erad', 'sm-eradicator-squad-melta-rifles', 3), // 100
+    smUnit('sm2k-erad', 'sm-eradicator-squad-melta-rifles', 3), // 110
     smUnit('sm2k-term', 'sm-terminator-squad', 5, {
       unitWideChoices: { 'opt-term-heavy': 'ch-term-ac' },
     }), // 190
@@ -120,15 +115,15 @@ export const DEFAULT_SM_ROSTER: ArmyRoster = {
     smUnit('sm2k-sct', 'sm-scout-squad', 5), // 65
     smUnit('sm2k-red', 'sm-redemptor-dreadnought', 1, {
       unitWideChoices: { 'opt-red-main': 'ch-red-mpi' },
-    }), // 170 + 10 = 180
+    }), // 180 + 10 = 190
     smUnit('sm2k-bal', 'sm-ballistus-dreadnought', 1), // 150
     smUnit('sm2k-lan', 'sm-gladiator-lancer', 1), // 160
     smUnit('sm2k-lr', 'sm-land-raider', 1), // 245
     smUnit('sm2k-imp', 'sm-impulsor', 1, {
       unitWideChoices: { 'opt-imp-roof': 'ch-imp-shield' },
-    }), // 70
+    }), // 90
   ],
-  updatedAt: '2026-12-01T15:20:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
 };
 
 /**
@@ -145,5 +140,5 @@ export const VALIDATION_DEMO_SM_ROSTER: ArmyRoster = {
     smUnit('smval-vulk', 'sm-vulkan-hestan', 1),
     smUnit('smval-int', 'sm-intercessor-squad', 5),
   ],
-  updatedAt: '2026-12-01T15:20:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
 };

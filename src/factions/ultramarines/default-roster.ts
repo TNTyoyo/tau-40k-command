@@ -1,8 +1,8 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Ultramarines 2,000-pt Starter Roster (Codex: Space Marines · GW MFM v1.6):
- * Blade of Ultramar (3 DP) — Guilliman + Calgar + Victrix (6) + Titus + Bladeguard (6) + Lt + Hellblasters (10) + Intercessors + Infiltrators + Scouts + Lancer + Ballistus = 1,985 / 2,000 pts.
+ * 11th Edition Ultramarines 2,000-pt Starter Roster (Codex: Space Marines · GW MFM v1.7):
+ * Blade of Ultramar (3 DP) — Guilliman + Calgar + Victrix (6) + Titus + Bladeguard (6) + Lt + Hellblasters (10) + Intercessors (5)x2 + Scouts + Lancer + Ballistus = 2,000 / 2,000 pts.
  */
 export const DEFAULT_UM_ROSTER: ArmyRoster = {
   id: 'um-default-2000',
@@ -49,7 +49,6 @@ export const DEFAULT_UM_ROSTER: ArmyRoster = {
       unitId: 'sm-lieutenant',
       modelCount: 1,
       isWarlord: false,
-      enhancementId: 'um-enh-bou-behemoth',
       unitWideChoices: {},
       modelSelections: [],
       selectedDrones: [],
@@ -92,7 +91,7 @@ export const DEFAULT_UM_ROSTER: ArmyRoster = {
     },
     {
       instanceId: 'um-2k-infiltrators',
-      unitId: 'sm-infiltrator-squad',
+      unitId: 'sm-intercessor-squad',
       modelCount: 5,
       isWarlord: false,
       unitWideChoices: {},
@@ -127,11 +126,11 @@ export const DEFAULT_UM_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };
 
 /**
- * 11th Edition Ultramarines 1,000-pt Starter Roster (Codex: Space Marines · GW MFM v1.6):
+ * 11th Edition Ultramarines 1,000-pt Starter Roster (Codex: Space Marines · GW MFM v1.7):
  * Blade of Ultramar (3 DP) — Calgar (Warlord) + Victrix (3) + Titus + Bladeguard (3) + Lt + Intercessors (5) + Hellblasters (5) + Scouts (5) + Gladiator Lancer = 1,000 / 1,000 pts.
  */
 export const STARTER_1000_UM_ROSTER: ArmyRoster = {
@@ -170,7 +169,6 @@ export const STARTER_1000_UM_ROSTER: ArmyRoster = {
       unitId: 'sm-lieutenant',
       modelCount: 1,
       isWarlord: false,
-      enhancementId: 'um-enh-bou-oath',
       unitWideChoices: {},
       modelSelections: [],
       selectedDrones: [],
@@ -230,5 +228,5 @@ export const STARTER_1000_UM_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };

@@ -4,9 +4,9 @@
   "nameEn": "Black Templars",
   "nameZh": "黑色聖殿",
   "edition": "11th Edition",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-09",
   "lastSyncedAt": "2026-12-01T20:25:00Z",
-  "source": "Warhammer 40,000 第 11 版 Black Templars Faction Pack（GW MFM v1.6 · App v2.8.1）",
+  "source": "Warhammer 40,000 第 11 版 Black Templars Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "armyRuleNameEn": "Combat Doctrines & Abhor the Witch",
   "armyRuleNameZh": "戰術準則 · 憎恨巫術（零靈能者編制）",
   "armyRuleTextEn": "11th Edition Black Templars use Combat Doctrines & Transhuman Strategist (Templar Vows moved to Vow-Sworn Crusaders detachment). Cannot include any PSYKER (Librarian) units or units from another Chapter.",
@@ -175,7 +175,7 @@
           "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
           "targetZh": "該友軍步兵單位。",
           "effectEn": "Increases Pile-in / Consolidation distance up to 6\" (verify exact 11E wording — TODO: 待勘誤核對 (11E)).",
-          "effectZh": "大幅延伸近戰擁擠／鞏固移動距離至最多 6\"（確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "effectZh": "大幅延伸近戰擁擠／鞏固移動距離至最多 6\"（確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         },
         {
           "id": "st-bt-vs-spoor-unholy",
@@ -409,7 +409,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 65
         }
       ],
       "stats": {
@@ -567,7 +567,7 @@
           "nameEn": "Support",
           "nameZh": "支援角色 (Support)",
           "type": "core",
-          "textEn": "Can be attached alongside a Marshal / High Marshal Helbrecht / Captain (Verified MFM v1.6!).",
+          "textEn": "Can be attached alongside a Marshal / High Marshal Helbrecht / Captain (Verified MFM v1.7!).",
           "textZh": "支援角色：可與至高元帥赫爾布雷希特或元帥同時附掛於同一支劍衛兄弟會或十字軍小隊！"
         },
         {
@@ -584,7 +584,7 @@
           "nameZh": "戰術精準",
           "type": "datasheet",
           "textEn": "While attached to a unit, weapons gain [LETHAL HITS] (and re-roll melee Hit rolls of 1 — TODO: 待勘誤核對 (11E)).",
-          "textZh": "附掛時全隊武器獲 [致命命中]（確切 11 版副能力待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "附掛時全隊武器獲 [致命命中]（確切 11 版副能力待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "leaderTargets": [
@@ -607,7 +607,7 @@
       "pointsTiers": [
         {
           "models": 4,
-          "basePoints": 120
+          "basePoints": 110
         }
       ],
       "stats": {
@@ -705,7 +705,7 @@
           "nameZh": "聖殿聖物（三選一）",
           "type": "datasheet",
           "textEn": "In your Command phase, choose 1 of 3 Relic buffs for Grimaldus's unit: (1) Advance & Charge, (2) +1 AP in melee, or (3) Feel No Pain 5+ (TODO: 待勘誤核對 (11E)).",
-          "textZh": "我方指揮階段三選一：① 突進後可衝鋒；② 近戰 AP 改善 1；③ 全隊 5+ 無懼傷痛（確切 11 版數值待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "我方指揮階段三選一：① 突進後可衝鋒；② 近戰 AP 改善 1；③ 全隊 5+ 無懼傷痛（確切 11 版數值待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         },
         {
           "id": "bt-grim-loyal-servitors",
@@ -797,7 +797,7 @@
           "nameEn": "Support",
           "nameZh": "支援角色 (Support)",
           "type": "core",
-          "textEn": "Can attach to Crusader Squad or Sword Brethren Squad alongside a Leader (Verified MFM v1.6!).",
+          "textEn": "Can attach to Crusader Squad or Sword Brethren Squad alongside a Leader (Verified MFM v1.7!).",
           "textZh": "支援角色：可作為第二角色附掛於十字軍或劍衛兄弟會！"
         },
         {
@@ -814,7 +814,7 @@
           "nameZh": "十字軍戰旗",
           "type": "datasheet",
           "textEn": "Adds +1 OC to models in attached unit and Fight-on-Death / melee boost (TODO: 待勘誤核對 (11E)).",
-          "textZh": "附掛時全隊 OC +1 並強化堅守戰意（確切 11 版副能力待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "附掛時全隊 OC +1 並強化堅守戰意（確切 11 版副能力待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "leaderTargets": [
@@ -999,7 +999,7 @@
           "nameZh": "斥候 6\"",
           "type": "core",
           "textEn": "Pre-game Normal move of up to 6\" (check if kept in 11E — TODO: 待勘誤核對 (11E)).",
-          "textZh": "開局前可正常移動最多 6\"（11 版是否保留 Scouts 6\" 待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "開局前可正常移動最多 6\"（11 版是否保留 Scouts 6\" 待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         },
         {
           "id": "bt-crusader-squad-doctrines",
@@ -1217,7 +1217,7 @@
           "nameZh": "詛咒禱文",
           "type": "datasheet",
           "textEn": "11E Black Templars Chaplain specialist: enhances Crusader Squad / Sword Brethren Advance & Charge and enemy Battle-shock (verify exact 11E text — TODO: 待勘誤核對 (11E)).",
-          "textZh": "11 版黑色聖殿專屬牧師：強化十字軍／劍衛突進衝鋒並壓制敵方士氣（確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "11 版黑色聖殿專屬牧師：強化十字軍／劍衛突進衝鋒並壓制敵方士氣（確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "leaderTargets": [
@@ -1234,7 +1234,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 125
+          "basePoints": 115
         }
       ],
       "stats": {
@@ -1338,7 +1338,7 @@
           "nameZh": "至高元帥（開場致命傷）",
           "type": "datasheet",
           "textEn": "At the start of the Fight phase, select an engaged enemy unit and deal mortal wounds (Verified 11E; verify exact D3/D3+3 roll — TODO: 待勘誤核對 (11E)).",
-          "textZh": "近戰階段開始時對交戰敵軍直接造成致命傷（確切骰數待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "近戰階段開始時對交戰敵軍直接造成致命傷（確切骰數待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "leaderTargets": [
@@ -1535,7 +1535,7 @@
       "pointsTiers": [
         {
           "models": 4,
-          "basePoints": 115,
+          "basePoints": 105,
           "repetitionTax": [
             0,
             0,
@@ -1544,7 +1544,7 @@
         },
         {
           "models": 5,
-          "basePoints": 140,
+          "basePoints": 130,
           "repetitionTax": [
             0,
             0,
@@ -1553,7 +1553,7 @@
         },
         {
           "models": 9,
-          "basePoints": 250,
+          "basePoints": 235,
           "repetitionTax": [
             0,
             0,
@@ -1562,7 +1562,7 @@
         },
         {
           "models": 10,
-          "basePoints": 275,
+          "basePoints": 260,
           "repetitionTax": [
             0,
             0,
@@ -1718,7 +1718,7 @@
           "nameZh": "誓言劍士",
           "type": "datasheet",
           "textEn": "When selected to fight, choose +1 Attacks OR +1 Damage for melee weapons in this unit (TODO: 待勘誤核對 (11E)).",
-          "textZh": "近戰作戰時可擇一讓全隊近戰武器 +1 攻擊次數或 +1 傷害（11 版確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "近戰作戰時可擇一讓全隊近戰武器 +1 攻擊次數或 +1 傷害（11 版確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ]
     },
@@ -1731,7 +1731,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 70,
+          "basePoints": 90,
           "repetitionTax": [
             0,
             0,
@@ -1814,7 +1814,7 @@
       "wargearOptions": [
         {
           "id": "opt-bti-roof",
-          "nameEn": "Roof Equipment (MFM v1.6)",
+          "nameEn": "Roof Equipment (MFM v1.7)",
           "nameZh": "車頂裝備（護盾穹頂 0 pts / 軌道通訊陣列 +10 pts）",
           "kind": "wargear-toggle",
           "scope": "unit-wide",
@@ -1837,7 +1837,7 @@
         },
         {
           "id": "opt-bti-pintle",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
           "nameZh": "黑色聖殿專屬多管熱熔砲 (+10 pts)",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -2025,7 +2025,7 @@
       "wargearOptions": [
         {
           "id": "opt-btgl-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
           "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -2185,7 +2185,7 @@
       "wargearOptions": [
         {
           "id": "opt-btgr-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
           "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -2344,7 +2344,7 @@
       "wargearOptions": [
         {
           "id": "opt-btgv-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
           "nameZh": "黑色聖殿車頂多管熱熔砲 (+10 pts)",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -2407,7 +2407,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 190,
+          "basePoints": 200,
           "repetitionTax": [
             0,
             0,
@@ -2506,7 +2506,7 @@
       "wargearOptions": [
         {
           "id": "opt-btr-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
           "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -2596,7 +2596,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 265,
+          "basePoints": 270,
           "repetitionTax": [
             0,
             0,
@@ -2744,7 +2744,7 @@
         },
         {
           "id": "opt-btrx-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.6)",
+          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
           "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -2826,5 +2826,5 @@
       ]
     }
   ],
-  "sourceLabel": "Warhammer 40,000 第 11 版 Black Templars Faction Pack（GW MFM v1.6 · App v2.8.1）"
+  "sourceLabel": "Warhammer 40,000 第 11 版 Black Templars Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

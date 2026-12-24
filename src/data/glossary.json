@@ -1924,7 +1924,7 @@
     ],
     "category": "faction",
     "factionId": "dark-angels",
-    "plainZh": "暗黑天使基因原體「雄獅・萊恩艾爾莊森」(415 pts)：11 版 v1.7 體質為 T10、W16、2+/4++；「帝皇之盾」改為遭 S > T 攻擊致傷 -1，且每場限一次階段可開啟 3+ 無敵豁免（已移除守望者常駐 4+ 無懼傷痛），每回合仍能額外替自己開 1 項戰術準則！",
+    "plainZh": "暗黑天使基因原體「雄獅・萊恩艾爾莊森」(385 pts)：11 版 v1.7 體質為 T10、W16、2+/4++；「帝皇之盾」改為遭 S > T 攻擊致傷 -1，且每場限一次階段可開啟 3+ 無敵豁免（已移除守望者常駐 4+ 無懼傷痛），每回合仍能額外替自己開 1 項戰術準則！",
     "coreRule": "Lion El'Jonson 在 11 版具「Master Strategist」（額外啟動 1 項 Combat Doctrine）與「Primarch of the First Legion」（指揮階段三選二：傳送再部署／6\" 近戰重骰 1／6\" 抗靈能與致命傷 5+ FNP）。",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 11E Dark Angels Faction Pack & Balance Update v1.7 (2026-12-09)",

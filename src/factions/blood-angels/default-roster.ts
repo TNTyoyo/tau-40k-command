@@ -29,9 +29,9 @@ function makeUnit(
 }
 
 /**
- * 0-Error 1,000-pt Novice Starter for Blood Angels (11th Edition · GW MFM v1.6).
+ * 0-Error 1,000-pt Novice Starter for Blood Angels (11th Edition · GW MFM v1.7).
  * Detachments: Encarmine Speartip (1 DP) + Assault Brethren (1 DP) = 2 / 2 DP.
- * Total: 140 + 275 + 90(+20) + 95 + 85 + 135 + 150 = 990 / 1,000 pts.
+ * Total: 130 + 290 + 90(+20) + 90 + 80 + 145 + 150 = 995 / 1,000 pts.
  */
 export const STARTER_1000_BA_ROSTER: ArmyRoster = {
   id: 'ba-11e-starter-1000',
@@ -39,7 +39,7 @@ export const STARTER_1000_BA_ROSTER: ArmyRoster = {
   factionId: 'blood-angels',
   battleSize: 'incursion',
   selectedDetachmentIds: ['ba-encarmine-speartip', 'sm-assault-brethren'],
-  updatedAt: '2026-12-01T20:00:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
   units: [
     makeUnit('ba1k-dante', 'ba-dante', 1, { isWarlord: true }),
     makeUnit('ba1k-sg', 'ba-sanguinary-guard', 6, {
@@ -62,9 +62,9 @@ export const STARTER_1000_BA_ROSTER: ArmyRoster = {
 };
 
 /**
- * 0-Error 2,000-pt Strike Force Starter for Blood Angels (11th Edition · GW MFM v1.6).
+ * 0-Error 2,000-pt Strike Force Starter for Blood Angels (11th Edition · GW MFM v1.7).
  * Detachment: Angelic Inheritors (3 DP) = 3 / 3 DP.
- * Total: 140 + 275 + 110 + 260 + 90(+20) + 60 + 85 + 70 + 120 + 175 + 85 + 65 + 135 + 150 + 160 = 2,000 / 2,000 pts.
+ * Total: 130 + 290 + 110 + 240 + 90(+20) + 60 + 80 + 90 + 110 + 160 + 80 + 65 + 145 + 150 + 160 = 1,980 / 2,000 pts.
  */
 export const DEFAULT_BA_ROSTER: ArmyRoster = {
   id: 'ba-11e-starter-2000',
@@ -72,7 +72,7 @@ export const DEFAULT_BA_ROSTER: ArmyRoster = {
   factionId: 'blood-angels',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['ba-angelic-inheritors'],
-  updatedAt: '2026-12-01T20:00:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
   units: [
     makeUnit('ba2k-dante', 'ba-dante', 1, { isWarlord: true }),
     makeUnit('ba2k-sg', 'ba-sanguinary-guard', 6, {

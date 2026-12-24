@@ -11,7 +11,7 @@ const DARK_ANGELS_BASELINE = darkAngelsBaselineRaw as unknown as FactionBaseline
 
 /**
  * Official 11E Dark Angels Army Rules (`The Deathwing` + `The Ravenwing`)
- * AND GW MFM v1.6 cross-datasheet LEADER/SUPPORT additions applied cleanly onto inherited Space Marines units.
+ * AND GW MFM v1.7 cross-datasheet LEADER/SUPPORT additions applied cleanly onto inherited Space Marines units.
  */
 const DARK_ANGELS_UNIT_OVERRIDES: UnitDatasheetOverride[] = [
   // The Deathwing + Terminator Leader targets (Deathwing Knights & Deathwing Terminator Squad)
@@ -68,7 +68,7 @@ const DARK_ANGELS_UNIT_OVERRIDES: UnitDatasheetOverride[] = [
   { id: 'sm-storm-speeder-hammerstrike', addKeywords: ['RAVENWING'] },
   { id: 'sm-storm-speeder-thunderstrike', addKeywords: ['RAVENWING'] },
   { id: 'sm-thunderhawk-gunship', addKeywords: ['RAVENWING'] },
-  // Inherited generic Space Marines Leaders/Supports that can attach to Inner Circle Companions (GW MFM v1.6)
+  // Inherited generic Space Marines Leaders/Supports that can attach to Inner Circle Companions (GW MFM v1.7)
   { id: 'sm-captain', addLeaderTargets: ['da-inner-circle-companions'] },
   { id: 'sm-chaplain', addLeaderTargets: ['da-inner-circle-companions'] },
   { id: 'sm-librarian', addLeaderTargets: ['da-inner-circle-companions'] },

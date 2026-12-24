@@ -7,7 +7,7 @@
   "ruleset_version": "11e",
   "nameEn": "Ultramarines",
   "nameZh": "極限戰士",
-  "source": "Warhammer 40,000 11th Edition Codex: Space Marines · GW MFM v1.6 (40k.app verified)",
+  "source": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "updated_at": "2026-12-06",
   "armyRules": [
     {
@@ -199,6 +199,6 @@
     }
   ],
   "units": [],
-  "updatedAt": "2026-12-06",
-  "sourceLabel": "Warhammer 40,000 11th Edition Codex: Space Marines · GW MFM v1.6 (40k.app verified)"
+  "updatedAt": "2026-12-09",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

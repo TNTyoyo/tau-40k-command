@@ -4,9 +4,9 @@
   "nameEn": "Blood Angels",
   "nameZh": "聖血天使",
   "edition": "11th Edition",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-09",
   "lastSyncedAt": "2026-12-01T20:00:00Z",
-  "source": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack（GW MFM v1.6 · App v2.8.1）",
+  "source": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "armyRuleNameEn": "Combat Doctrines & Sons of Sanguinius",
   "armyRuleNameZh": "戰術準則 · 聖吉列斯之子（繼承星際戰士核心）",
   "armyRuleTextEn": "Inherits Space Marines Combat Doctrines & Transhuman Strategist. Cannot include ADEPTUS ASTARTES units drawn from any other Chapter.",
@@ -28,8 +28,8 @@
       "dpCost": 3,
       "ruleName": "Legacy of the Angel",
       "ruleNameZh": "天使遺產",
-      "ruleText": "Friendly BLOOD ANGELS CHARACTER units re-roll Hit rolls of 1 and re-roll Wound rolls of 1. (Note: July 2026 Faction Pack v1.1 used 2-of-3 Angelic Legacy picks; Oct 2026 App v2.8.1 streamlined to Character re-roll 1s — TODO: 待勘誤核對 (11E))",
-      "ruleTextZh": "友軍「聖血天使角色 (BLOOD ANGELS CHARACTER)」單位（含其附掛之小隊）攻擊時可重骰命中 1 與致傷 1。（註：請於 App v2.8.1 複核是否為精簡版重骰 1 或三選二遺產，TODO: 待勘誤核對 (11E)）",
+      "ruleText": "Friendly BLOOD ANGELS CHARACTER units re-roll Hit rolls of 1 and re-roll Wound rolls of 1. (Note: July 2026 Faction Pack v1.1 used 2-of-3 Angelic Legacy picks; Oct 2026 App v2.9.0 streamlined to Character re-roll 1s — TODO: 待勘誤核對 (11E))",
+      "ruleTextZh": "友軍「聖血天使角色 (BLOOD ANGELS CHARACTER)」單位（含其附掛之小隊）攻擊時可重骰命中 1 與致傷 1。（註：請於 App v2.9.0 複核是否為精簡版重骰 1 或三選二遺產，TODO: 待勘誤核對 (11E)）",
       "unlockedDispositions": [
         "Priority Assets",
         "Purge the Foe"
@@ -76,8 +76,8 @@
           "points": 15,
           "restrictionEn": "ADEPTUS ASTARTES model only.",
           "restrictionZh": "限星際戰士角色",
-          "textEn": "TODO: 待勘誤核對 (11E) — New 11E App v2.8.1 replacement enhancement (15 pts, verified in MFM v1.6); verify exact fight-on-death / character durability wording in official App.",
-          "textZh": "TODO: 待勘誤核對 (11E) — MFM v1.6 確認為 15 分，為 11 版 App v2.8.1 新增強化，待依官方 App / Wahapedia 補齊完整條文。"
+          "textEn": "TODO: 待勘誤核對 (11E) — New 11E App v2.9.0 replacement enhancement (15 pts, verified in MFM v1.7); verify exact fight-on-death / character durability wording in official App.",
+          "textZh": "TODO: 待勘誤核對 (11E) — MFM v1.7 確認為 15 分，為 11 版 App v2.9.0 新增強化，待依官方 App / Wahapedia 補齊完整條文。"
         }
       ],
       "stratagems": [
@@ -304,8 +304,8 @@
       "exclusiveTag": "Doomed",
       "ruleName": "Fanatical Celerity",
       "ruleNameZh": "狂熱疾行",
-      "ruleText": "When a friendly DEATH COMPANY unit Advances, it can suffer D3+1 mortal wounds to remain eligible to declare a charge (Official v1.1 PDF; note App v2.8.1 may have removed the MW penalty / granted permanent Assault Doctrine — TODO: 待勘誤核對 (11E)).",
-      "ruleTextZh": "友軍「死亡連 (DEATH COMPANY)」單位突進後仍可宣告衝鋒（v1.1 條文須自損 D3+1 致命傷；若 App v2.8.1 已移除自損改常駐突擊準則請勘誤核對，TODO: 待勘誤核對 (11E)）。",
+      "ruleText": "When a friendly DEATH COMPANY unit Advances, it can suffer D3+1 mortal wounds to remain eligible to declare a charge (Official v1.1 PDF; note App v2.9.0 may have removed the MW penalty / granted permanent Assault Doctrine — TODO: 待勘誤核對 (11E)).",
+      "ruleTextZh": "友軍「死亡連 (DEATH COMPANY)」單位突進後仍可宣告衝鋒（v1.1 條文須自損 D3+1 致命傷；若 App v2.9.0 已移除自損改常駐突擊準則請勘誤核對，TODO: 待勘誤核對 (11E)）。",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -514,7 +514,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 135,
+          "basePoints": 145,
           "repetitionTax": [
             0,
             0,
@@ -993,7 +993,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 175
+          "basePoints": 160
         }
       ],
       "stats": {
@@ -1151,7 +1151,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 140
+          "basePoints": 130
         }
       ],
       "stats": {
@@ -1457,8 +1457,8 @@
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.8.1 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.8.1 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
+          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
         },
         {
           "id": "ba-dcc-forlorn",
@@ -1677,8 +1677,8 @@
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.8.1 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.8.1 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
+          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
         },
         {
           "id": "ba-dccj-zealous",
@@ -1953,8 +1953,8 @@
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.8.1 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.8.1 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
+          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
         },
         {
           "id": "ba-dcd-fury",
@@ -2144,8 +2144,8 @@
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.8.1 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.8.1 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
+          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
         },
         {
           "id": "ba-dcm-sustained",
@@ -2166,7 +2166,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 130,
+          "basePoints": 120,
           "repetitionTax": [
             0,
             0,
@@ -2175,7 +2175,7 @@
         },
         {
           "models": 10,
-          "basePoints": 260,
+          "basePoints": 240,
           "repetitionTax": [
             0,
             0,
@@ -2345,8 +2345,8 @@
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.8.1 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.8.1 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
+          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
         },
         {
           "id": "ba-dcj-fury",
@@ -2497,16 +2497,16 @@
           "repetitionTax": [
             0,
             0,
-            15
+            20
           ]
         },
         {
           "models": 6,
-          "basePoints": 275,
+          "basePoints": 290,
           "repetitionTax": [
             0,
             0,
-            15
+            20
           ]
         }
       ],
@@ -2768,7 +2768,7 @@
           "nameEn": "Support",
           "nameZh": "支援角色 (Support)",
           "type": "core",
-          "textEn": "Can be attached to a unit even if one CAPTAIN, CHAPTER MASTER, or LIEUTENANT model has already been attached to it (Verified GW PDF v1.1 & MFM v1.6).",
+          "textEn": "Can be attached to a unit even if one CAPTAIN, CHAPTER MASTER, or LIEUTENANT model has already been attached to it (Verified GW PDF v1.1 & MFM v1.7).",
           "textZh": "可作為第二角色附掛於已有連長／戰團長／副官的單位（11 版官方已核實為 Support）。"
         },
         {
@@ -2816,7 +2816,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 120
+          "basePoints": 110
         }
       ],
       "stats": {
@@ -2914,5 +2914,5 @@
       ]
     }
   ],
-  "sourceLabel": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack（GW MFM v1.6 · App v2.8.1）"
+  "sourceLabel": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

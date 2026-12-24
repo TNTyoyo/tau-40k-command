@@ -103,7 +103,7 @@ test('Part 2 — Space Wolves (`extends: "space-marines"`): 88 units (67+21), 18
 test('Part 2 — Space Wolves 0-error 1k & 2k starters, Step 4 formations (Thunderwolf no-transport, Wulfen/WGT 2-slot Land Raider, Logan Deep Strike), share code', () => {
   const eval1k = evaluateRoster(STARTER_1000_SW_ROSTER, swConfig.baseline);
   assert.equal(eval1k.isValid, true, `SW 1k issues: ${eval1k.issues.map((i) => i.messageZh).join('; ')}`);
-  assert.equal(eval1k.totalPoints, 990);
+  assert.equal(eval1k.totalPoints, 985);
   assert.equal(eval1k.dpUsed, 2);
 
   const eval2k = evaluateRoster(DEFAULT_SW_ROSTER, swConfig.baseline);
@@ -214,7 +214,7 @@ test('Part 3 — Black Templars 0-error 1k & 2k starters, Step 4 Helbrecht + Cas
 
   const eval2k = evaluateRoster(DEFAULT_BT_ROSTER, btConfig.baseline);
   assert.equal(eval2k.isValid, true, `BT 2k issues: ${eval2k.issues.map((i) => i.messageZh).join('; ')}`);
-  assert.equal(eval2k.totalPoints, 1990);
+  assert.equal(eval2k.totalPoints, 1970);
   assert.equal(eval2k.dpUsed, 3);
 
   // Step 4: Helbrecht + Castellan (Support) both legally co-attach to 10-man Sword Brethren Squad!

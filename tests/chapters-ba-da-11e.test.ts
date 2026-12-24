@@ -164,12 +164,12 @@ test('Part 2 — Blood Angels (`extends: "space-marines"`): inheritance, 14 uniq
 test('Part 2 — Blood Angels Step 4 formations, 0-error 1k & 2k starters, and 40K11E share-code roundtrip', () => {
   const eval1k = evaluateRoster(STARTER_1000_BA_ROSTER, baConfig.baseline);
   assert.equal(eval1k.isValid, true, `BA 1k issues: ${eval1k.issues.map((i) => i.messageZh).join('; ')}`);
-  assert.equal(eval1k.totalPoints, 990);
+  assert.equal(eval1k.totalPoints, 995);
   assert.equal(eval1k.dpUsed, 2);
 
   const eval2k = evaluateRoster(DEFAULT_BA_ROSTER, baConfig.baseline);
   assert.equal(eval2k.isValid, true, `BA 2k issues: ${eval2k.issues.map((i) => i.messageZh).join('; ')}`);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1980);
   assert.equal(eval2k.dpUsed, 3);
 
   // Step 4: Dante can ONLY attach to Sanguinary Guard (NOT Impulsor or Baal Predator)
@@ -243,9 +243,9 @@ test('Part 3 — Dark Angels (`extends: "space-marines"`): inheritance, DEATHWIN
   assert.ok(daById.get('sm-lieutenant')?.leaderTargets?.includes('da-inner-circle-companions'));
   assert.ok(daById.get('sm-captain-on-bike')?.leaderTargets?.includes('da-ravenwing-black-knights'));
 
-  // Lion El'Jonson 11E v1.7 stats & points (415 pts, T10, W16, 2+/4++)
+  // Lion El'Jonson 11E v1.7 stats & points (385 pts, T10, W16, 2+/4++)
   const lion = daById.get('da-lion-eljonson')!;
-  assert.equal(lion.pointsTiers[0].basePoints, 415);
+  assert.equal(lion.pointsTiers[0].basePoints, 385);
   assert.equal(lion.stats.t, 10);
   assert.equal(lion.stats.w, 16);
   assert.equal(lion.stats.invuln, '4+');
@@ -300,7 +300,7 @@ test('Part 3 — Dark Angels 0-error 1k & 2k starters, Step 4 formations (Azrael
 
   const eval2k = evaluateRoster(DEFAULT_DA_ROSTER, daConfig.baseline);
   assert.equal(eval2k.isValid, true, `DA 2k issues: ${eval2k.issues.map((i) => i.messageZh).join('; ')}`);
-  assert.equal(eval2k.totalPoints, 1990);
+  assert.equal(eval2k.totalPoints, 1985);
   assert.equal(eval2k.dpUsed, 3);
 
   // Step 4: Terminator Chaplain -> both Deathwing Knights squads

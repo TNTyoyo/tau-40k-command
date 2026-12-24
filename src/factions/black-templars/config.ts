@@ -10,7 +10,7 @@ import { BLACK_TEMPLARS_ROSTER_VALIDATORS } from './validators.ts';
 const BLACK_TEMPLARS_BASELINE = blackTemplarsBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Official GW MFM v1.6 Black Templars exclusions:
+ * Official GW MFM v1.7 Black Templars exclusions:
  * - All 18 non-Black Templars First Founding Chapter units
  * - ALL 3 Space Marines PSYKER (Librarian) units (Abhor the Witch!)
  * - 6 generic Space Marines vehicles replaced by Black Templars Multi-melta variants
@@ -21,7 +21,7 @@ const BLACK_TEMPLARS_EXCLUDED_UNIT_IDS: string[] = [
   'sm-librarian',
   'sm-librarian-phobos',
   'sm-librarian-terminator',
-  // Replaced by Black Templars MFM v1.6 Multi-melta Chapter variants
+  // Replaced by Black Templars MFM v1.7 Multi-melta Chapter variants
   'sm-impulsor',
   'sm-gladiator-lancer',
   'sm-gladiator-reaper',
@@ -31,7 +31,7 @@ const BLACK_TEMPLARS_EXCLUDED_UNIT_IDS: string[] = [
 ];
 
 /**
- * Official GW MFM v1.6 cross-datasheet LEADER/SUPPORT additions onto inherited Space Marines characters.
+ * Official GW MFM v1.7 cross-datasheet LEADER/SUPPORT additions onto inherited Space Marines characters.
  */
 const BLACK_TEMPLARS_UNIT_OVERRIDES: UnitDatasheetOverride[] = [
   { id: 'sm-captain', addLeaderTargets: ['bt-crusader-squad', 'bt-sword-brethren-squad'] },

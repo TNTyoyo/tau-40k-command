@@ -13,7 +13,7 @@ import { SPACE_MARINES_ROSTER_VALIDATORS } from './validators.ts';
 const SPACE_MARINES_BASELINE = spaceMarinesBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Space Marines (11th Edition Codex · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Space Marines (11th Edition Codex · GW MFM v1.7).
  * Also serves as the shared parent base for Space Marine Chapters via `extends: 'space-marines'`.
  * Browser UI widget (CombatDoctrinesWidget) is attached at boot via factions/space-marines/index.ts.
  */

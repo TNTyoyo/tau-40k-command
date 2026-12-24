@@ -29,9 +29,9 @@ function makeUnit(
 }
 
 /**
- * 0-Error 1,000-pt Novice Starter for Black Templars (11th Edition · GW MFM v1.6).
+ * 0-Error 1,000-pt Novice Starter for Black Templars (11th Edition · GW MFM v1.7).
  * Detachment: Vow-Sworn Crusaders (2 DP) = 2 / 2 DP.
- * Total: 100 + 160 + 80(+25) + 140 + 160 + 70(+10) + 90 + 165 = 1,000 / 1,000 pts.
+ * Total: 100 + 160 + 80(+20) + 130 + 160 + 90 + 95 + 165 = 1,000 / 1,000 pts.
  */
 export const STARTER_1000_BT_ROSTER: ArmyRoster = {
   id: 'bt-11e-starter-1000',
@@ -39,14 +39,14 @@ export const STARTER_1000_BT_ROSTER: ArmyRoster = {
   factionId: 'black-templars',
   battleSize: 'incursion',
   selectedDetachmentIds: ['bt-vow-sworn-crusaders'],
-  updatedAt: '2026-12-01T20:25:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
   units: [
     makeUnit('bt1k-ec', 'bt-emperors-champion', 1, { isWarlord: true }),
     makeUnit('bt1k-cs1', 'bt-crusader-squad', 10, {
       unitWideChoices: { 'opt-cs-loadout': 'ch-cs-pf' },
     }),
     makeUnit('bt1k-marshal', 'bt-marshal', 1, {
-      enhancementId: 'enh-bt-zealous-vanguard',
+      enhancementId: 'enh-bt-consecrating-aura',
       unitWideChoices: { 'opt-mar-ranged': 'ch-mar-pp' },
     }),
     makeUnit('bt1k-sb', 'bt-sword-brethren-squad', 5, {
@@ -56,7 +56,7 @@ export const STARTER_1000_BT_ROSTER: ArmyRoster = {
       unitWideChoices: { 'opt-cs-loadout': 'ch-cs-pf' },
     }),
     makeUnit('bt1k-imp', 'bt-impulsor', 1, {
-      unitWideChoices: { 'opt-bti-roof': 'ch-bti-shield', 'opt-bti-pintle': 'ch-bti-mm' },
+      unitWideChoices: { 'opt-bti-roof': 'ch-bti-shield', 'opt-bti-pintle': 'ch-bti-no-mm' },
     }),
     makeUnit('bt1k-bgv', 'sm-bladeguard-veteran-squad', 3),
     makeUnit('bt1k-lancer', 'bt-gladiator-lancer', 1, {
@@ -66,9 +66,9 @@ export const STARTER_1000_BT_ROSTER: ArmyRoster = {
 };
 
 /**
- * 0-Error 2,000-pt Strike Force Starter for Black Templars (11th Edition · GW MFM v1.6).
+ * 0-Error 2,000-pt Strike Force Starter for Black Templars (11th Edition · GW MFM v1.7).
  * Detachments: Vow-Sworn Crusaders (2 DP) + Marshal's Household (1 DP) = 3 / 3 DP.
- * Total: 125 + 75 + 275 + 120 + 305 + 100 + 140 + 80(+25) + 160 + 70(+10) + 245 + 165(+10) + 85 = 1,990 / 2,000 pts.
+ * Total: 115 + 65 + 260 + 110 + 305 + 100 + 130 + 80(+25) + 160 + 90(+10) + 260 + 165(+10) + 85 = 1,970 / 2,000 pts.
  */
 export const DEFAULT_BT_ROSTER: ArmyRoster = {
   id: 'bt-11e-starter-2000',
@@ -76,7 +76,7 @@ export const DEFAULT_BT_ROSTER: ArmyRoster = {
   factionId: 'black-templars',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['bt-vow-sworn-crusaders', 'bt-marshals-household'],
-  updatedAt: '2026-12-01T20:25:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
   units: [
     makeUnit('bt2k-helbrecht', 'bt-high-marshal-helbrecht', 1, { isWarlord: true }),
     makeUnit('bt2k-castellan', 'bt-castellan', 1, {

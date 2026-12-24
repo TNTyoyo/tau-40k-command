@@ -61,12 +61,12 @@ test('Space Marines 11E #1: 87 non-Legends units (0 Legends like Tactical Squad/
   // 1,000-pt Novice Starter & 2,000-pt Gladius Strike Force must both pass with 0 errors
   const eval1k = evaluateRoster(STARTER_1000_SM_ROSTER, sm, smConfig.validators);
   assert.equal(eval1k.isValid, true);
-  assert.equal(eval1k.totalPoints, 995);
+  assert.equal(eval1k.totalPoints, 990);
   assert.equal(eval1k.dpUsed, 2);
 
   const eval2k = evaluateRoster(DEFAULT_SM_ROSTER, sm, smConfig.validators);
   assert.equal(eval2k.isValid, true);
-  assert.equal(eval2k.totalPoints, 1995);
+  assert.equal(eval2k.totalPoints, 2000);
   assert.equal(eval2k.dpUsed, 3);
 
   // Validation demo roster triggers both Unique: Doctrines conflict AND Mixed Chapters guard
@@ -76,7 +76,7 @@ test('Space Marines 11E #1: 87 non-Legends units (0 Legends like Tactical Squad/
   assert.ok(evalDemo.issues.some((i) => i.code === 'SM_MIXED_CHAPTERS'));
 });
 
-test('Space Marines 11E #2: MFM v1.6 progressive repetition tax & wargear points (Redemptor, Terminator, Impulsor)', () => {
+test('Space Marines 11E #2: MFM v1.7 progressive repetition tax & wargear points (Redemptor, Terminator, Impulsor)', () => {
   const redDs = smUnitMap.get('sm-redemptor-dreadnought')!;
   const red1 = createDefaultRosterUnit(redDs);
   const red2 = { ...createDefaultRosterUnit(redDs), instanceId: 'red-2' };
@@ -93,15 +93,15 @@ test('Space Marines 11E #2: MFM v1.6 progressive repetition tax & wargear points
     battleSize: 'strike-force',
     selectedDetachmentIds: ['sm-gladius-task-force'],
     units: [cap, red1, red2, red3],
-    updatedAt: '2026-12-01T00:00:00Z',
+    updatedAt: '2026-12-09T00:00:00Z',
   };
   const summary = evaluateRoster(roster, sm, smConfig.validators);
-  assert.equal(summary.unitPricing[red1.instanceId].totalPoints, 170);
-  assert.equal(summary.unitPricing[red2.instanceId].totalPoints, 170);
-  assert.equal(summary.unitPricing[red3.instanceId].basePoints, 170);
-  assert.equal(summary.unitPricing[red3.instanceId].repetitionTax, 20); // 3rd+ copy = 190
+  assert.equal(summary.unitPricing[red1.instanceId].totalPoints, 180);
+  assert.equal(summary.unitPricing[red2.instanceId].totalPoints, 180);
+  assert.equal(summary.unitPricing[red3.instanceId].basePoints, 180);
+  assert.equal(summary.unitPricing[red3.instanceId].repetitionTax, 20); // 3rd+ copy = 200
   assert.equal(summary.unitPricing[red3.instanceId].wargearPoints, 10); // Macro Plasma +10
-  assert.equal(summary.unitPricing[red3.instanceId].totalPoints, 200);
+  assert.equal(summary.unitPricing[red3.instanceId].totalPoints, 210);
 });
 
 test('Space Marines 11E #3: Step 4 formation guardrails (Gravis Captain targets, Leader+Support, Terminator vs Impulsor/Land Raider, Deep Strike)', () => {

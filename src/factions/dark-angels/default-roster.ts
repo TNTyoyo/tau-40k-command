@@ -29,9 +29,9 @@ function makeUnit(
 }
 
 /**
- * 0-Error 1,000-pt Novice Starter for Dark Angels (11th Edition · GW MFM v1.6).
+ * 0-Error 1,000-pt Novice Starter for Dark Angels (11th Edition · GW MFM v1.7).
  * Detachment: Wrath of the Rock (2 DP, UNIQUE: TERMINATOR) = 2 / 2 DP.
- * Total: 150 + 180 + 255 + 75(+15) + 85 + 80 + 160 = 1,000 / 1,000 pts.
+ * Total: 150 + 180 + 255 + 75(+15) + 80 + 85 + 160 = 1,000 / 1,000 pts.
  */
 export const STARTER_1000_DA_ROSTER: ArmyRoster = {
   id: 'da-11e-starter-1000',
@@ -39,7 +39,7 @@ export const STARTER_1000_DA_ROSTER: ArmyRoster = {
   factionId: 'dark-angels',
   battleSize: 'incursion',
   selectedDetachmentIds: ['da-wrath-of-the-rock'],
-  updatedAt: '2026-12-01T20:00:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
   units: [
     makeUnit('da1k-azrael', 'da-azrael', 1, { isWarlord: true }),
     makeUnit('da1k-icc', 'da-inner-circle-companions', 6),
@@ -53,17 +53,15 @@ export const STARTER_1000_DA_ROSTER: ArmyRoster = {
     makeUnit('da1k-int', 'sm-intercessor-squad', 5, {
       leaderChoice: { 'opt-int-sgt': 'ch-int-sgt-pf' },
     }),
-    makeUnit('da1k-darkshroud', 'da-ravenwing-darkshroud', 1, {
-      unitWideChoices: { 'opt-ds-gun': 'ch-ds-ac' },
-    }),
+    makeUnit('da1k-darkshroud', 'da-ravenwing-black-knights', 3),
     makeUnit('da1k-lancer', 'sm-gladiator-lancer', 1),
   ],
 };
 
 /**
- * 0-Error 2,000-pt Strike Force Starter for Dark Angels (11th Edition · GW MFM v1.6).
+ * 0-Error 2,000-pt Strike Force Starter for Dark Angels (11th Edition · GW MFM v1.7).
  * Detachments: Wrath of the Rock (2 DP, UNIQUE: TERMINATOR) + Inner Circle Task Force (1 DP) = 3 / 3 DP.
- * Total: 415 + 150 + 180 + 255 + 255 + 75(+15) + 85 + 80 + 85 + 85 + 150 + 160 = 1,990 / 2,000 pts.
+ * Total: 385 + 150 + 180 + 255 + 255 + 75(+15) + 85 + 110 + 80 + 85 + 150 + 160 = 1,985 / 2,000 pts.
  */
 export const DEFAULT_DA_ROSTER: ArmyRoster = {
   id: 'da-11e-starter-2000',
@@ -71,7 +69,7 @@ export const DEFAULT_DA_ROSTER: ArmyRoster = {
   factionId: 'dark-angels',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['da-wrath-of-the-rock', 'da-inner-circle-task-force'],
-  updatedAt: '2026-12-01T20:00:00Z',
+  updatedAt: '2026-12-09T00:00:00Z',
   units: [
     makeUnit('da2k-lion', 'da-lion-eljonson', 1, { isWarlord: true }),
     makeUnit('da2k-azrael', 'da-azrael', 1),

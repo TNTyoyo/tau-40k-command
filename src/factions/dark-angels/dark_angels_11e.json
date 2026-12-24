@@ -4,9 +4,9 @@
   "nameEn": "Dark Angels",
   "nameZh": "暗黑天使",
   "edition": "11th Edition",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-09",
   "lastSyncedAt": "2026-12-01T20:00:00Z",
-  "source": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack（GW MFM v1.6 · App v2.8.1）",
+  "source": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "armyRuleNameEn": "Combat Doctrines, The Deathwing & The Ravenwing",
   "armyRuleNameZh": "戰術準則 · 死翼與鴉翼編制（繼承星際戰士核心）",
   "armyRuleTextEn": "Inherits Space Marines Combat Doctrines & Transhuman Strategist, plus Chapter rules The Deathwing and The Ravenwing. Cannot include ADEPTUS ASTARTES units from any other Chapter.",
@@ -185,8 +185,8 @@
           "whenZh": "近戰階段，友軍死翼單位作戰或遭攻擊時。",
           "targetEn": "One friendly DEATHWING unit.",
           "targetZh": "1 個友軍死翼單位。",
-          "effectEn": "Grants melee Vengeance / Fight-on-Death retaliation bonus (TODO: 待勘誤核對 (11E) — verify exact 11E trigger & effect in App v2.8.1).",
-          "effectZh": "賦予死翼近戰反擊／臨死反殺增益（確切 11 版條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。",
+          "effectEn": "Grants melee Vengeance / Fight-on-Death retaliation bonus (TODO: 待勘誤核對 (11E) — verify exact 11E trigger & effect in App v2.9.0).",
+          "effectZh": "賦予死翼近戰反擊／臨死反殺增益（確切 11 版條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。",
           "isCounterPlay": true
         },
         {
@@ -206,7 +206,7 @@
           "targetEn": "One friendly ADEPTUS ASTARTES unit within 6\".",
           "targetZh": "距該敵軍 6\" 內的 1 個友軍星際戰士單位。",
           "effectEn": "Heroic Intervention / counter-charge retaliation; note CP cost is 1CP in Wahapedia vs 2CP in 1d6chan — TODO: 待勘誤核對 (11E).",
-          "effectZh": "反衝鋒攔截計謀（註：1CP 或 2CP 與詳細觸發條件待官方 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。",
+          "effectZh": "反衝鋒攔截計謀（註：1CP 或 2CP 與詳細觸發條件待官方 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。",
           "isCounterPlay": true
         }
       ]
@@ -267,7 +267,7 @@
           "targetEn": "One friendly RAVENWING FLY unit.",
           "targetZh": "1 個友軍鴉翼飛行單位。",
           "effectEn": "Select one visible enemy unit: until end of phase, friendly ADEPTUS ASTARTES units gain +1 to Hit / re-roll 1s against it (TODO: 待勘誤核對 (11E)).",
-          "effectZh": "鎖定 1 個可視敵軍單位，強化友軍對其射擊精度（確切數值待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "effectZh": "鎖定 1 個可視敵軍單位，強化友軍對其射擊精度（確切數值待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         },
         {
           "id": "st-da-dp-we-are-vengeance",
@@ -286,7 +286,7 @@
           "targetEn": "One friendly RAVENWING unit.",
           "targetZh": "1 個友軍鴉翼單位。",
           "effectEn": "Return fire against that enemy unit or counter-manoeuvre (TODO: 待勘誤核對 (11E)).",
-          "effectZh": "鴉翼還擊計謀（確切觸發條件待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。",
+          "effectZh": "鴉翼還擊計謀（確切觸發條件待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。",
           "isCounterPlay": true
         },
         {
@@ -647,7 +647,7 @@
           "nameZh": "戰術宗師",
           "type": "datasheet",
           "textEn": "At the start of your Command phase, if this model is on the battlefield, gain 1 CP (Note: check 11E interaction with Transhuman Strategist — TODO: 待勘誤核對 (11E)).",
-          "textZh": "我方指揮階段在場時額外獲得 +1 CP（註：與超人戰略家 CP 上限互動待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "我方指揮階段在場時額外獲得 +1 CP（註：與超人戰略家 CP 上限互動待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "leaderTargets": [
@@ -771,7 +771,7 @@
           "nameZh": "報復打擊",
           "type": "datasheet",
           "textEn": "Each time a melee attack is allocated to this model, roll 1D6: on 2+, attacking unit suffers 1 mortal wound (4+ on 11E check — TODO: 待勘誤核對 (11E)).",
-          "textZh": "每次遭近戰攻擊時反彈致命傷給攻擊者（確切點數待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "每次遭近戰攻擊時反彈致命傷給攻擊者（確切點數待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "leaderTargets": [
@@ -986,7 +986,7 @@
         },
         {
           "models": 10,
-          "basePoints": 380,
+          "basePoints": 400,
           "repetitionTax": [
             0,
             0,
@@ -1098,7 +1098,7 @@
         {
           "id": "opt-dwt-heavy",
           "nameEn": "Heavy Weapon (1 per 5)",
-          "nameZh": "重武器選項（每 5 人 1 把，MFM v1.6 旋風飛彈 +10 pts）",
+          "nameZh": "重武器選項（每 5 人 1 把，MFM v1.7 旋風飛彈 +10 pts）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "ch-dwt-pc",
@@ -1454,11 +1454,11 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 150,
+          "basePoints": 160,
           "repetitionTax": [
             0,
             0,
-            10
+            15
           ]
         }
       ],
@@ -1755,7 +1755,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 415
+          "basePoints": 385
         }
       ],
       "stats": {
@@ -1918,7 +1918,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 200
+          "basePoints": 210
         }
       ],
       "stats": {
@@ -2234,12 +2234,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 115,
-          "repetitionTax": [
-            0,
-            0,
-            20
-          ]
+          "basePoints": 135
         }
       ],
       "stats": {
@@ -2334,8 +2329,8 @@
           "nameEn": "Support",
           "nameZh": "支援角色 (Support)",
           "type": "core",
-          "textEn": "Can be attached to Outrider Squad or Ravenwing Black Knights even if a Captain/Chaplain on Bike or Sammael is already attached (Verified MFM v1.6!).",
-          "textZh": "11 版 MFM v1.6 核實為支援角色 (Support)：可與薩麥爾或摩托連長同時附掛於前驅騎士或鴉翼黑騎士！"
+          "textEn": "Can be attached to Outrider Squad or Ravenwing Black Knights even if a Captain/Chaplain on Bike or Sammael is already attached (Verified MFM v1.7!).",
+          "textZh": "11 版 MFM v1.7 核實為支援角色 (Support)：可與薩麥爾或摩托連長同時附掛於前驅騎士或鴉翼黑騎士！"
         },
         {
           "id": "da-ravenwing-command-squad-doctrines",
@@ -2368,7 +2363,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 80
+          "basePoints": 110
         }
       ],
       "stats": {
@@ -2755,5 +2750,5 @@
       ]
     }
   ],
-  "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack（GW MFM v1.6 · App v2.8.1）"
+  "sourceLabel": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

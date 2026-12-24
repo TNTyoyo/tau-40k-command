@@ -6,8 +6,8 @@
   "nameZh": "死亡守望",
   "armyRuleNameEn": "Combat Doctrines & Mission Tactics",
   "armyRuleNameZh": "戰術準則與黑矛任務戰術",
-  "armyRuleTextEn": "Inherits Space Marines 11E Combat Doctrines & Transhuman Strategist. Excludes other Chapters' units as well as Scout Squad, Terminator Squad, and Terminator Assault Squad (replaced by Deathwatch Terminator Squad). Note: Deathwatch Support (1 DP) in MFM v1.6 is reserved for other Space Marine Chapters allying up to 500 pts of Deathwatch.",
-  "armyRuleTextZh": "繼承 11 版星際戰士「戰術準則」與「超人戰略家 (+1 CP)」。依 11 版官方 MFM v1.6 規則：禁止混編他團單位，並以死亡守望終結者與各型殺戮小隊取代通用斥候／終結者小隊；另註：MFM 中的「Deathwatch Support (1 DP)」係供其他星際戰士戰團外掛最多 500 分死亡守望使用，本陣不選用。",
+  "armyRuleTextEn": "Inherits Space Marines 11E Combat Doctrines & Transhuman Strategist. Excludes other Chapters' units as well as Scout Squad, Terminator Squad, and Terminator Assault Squad (replaced by Deathwatch Terminator Squad). Note: Deathwatch Support (1 DP) in MFM v1.7 is reserved for other Space Marine Chapters allying up to 500 pts of Deathwatch.",
+  "armyRuleTextZh": "繼承 11 版星際戰士「戰術準則」與「超人戰略家 (+1 CP)」。依 11 版官方 MFM v1.7 規則：禁止混編他團單位，並以死亡守望終結者與各型殺戮小隊取代通用斥候／終結者小隊；另註：MFM 中的「Deathwatch Support (1 DP)」係供其他星際戰士戰團外掛最多 500 分死亡守望使用，本陣不選用。",
   "armyRules": [
     {
       "id": "dw-kill-teams-rule",
@@ -1077,7 +1077,7 @@
         },
         {
           "models": 10,
-          "basePoints": 380,
+          "basePoints": 400,
           "repetitionTax": [
             0,
             0,
@@ -1229,7 +1229,7 @@
       "wargearOptions": [
         {
           "id": "opt-dw-term-heavy",
-          "nameEn": "Heavy Weapons (up to 3 models — MFM v1.6: +10 pts/Cyclone)",
+          "nameEn": "Heavy Weapons (up to 3 models — MFM v1.7: +10 pts/Cyclone)",
           "nameZh": "終結者重火力（最多 3 門；旋風飛彈 +10 分/門）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
@@ -1271,8 +1271,8 @@
         },
         {
           "id": "opt-dw-term-shield",
-          "nameEn": "Thunder Hammer & Storm Shield (+5 pts/model, +1W)",
-          "nameZh": "換裝雷鎚與風暴盾（+5 分／模，+1 血量）",
+          "nameEn": "Thunder Hammer & Storm Shield (+10 pts/model, +1W)",
+          "nameZh": "換裝雷鎚與風暴盾（+10 分／模，+1 血量）",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "pf-sb",
@@ -1284,9 +1284,9 @@
             },
             {
               "id": "th-ss",
-              "labelEn": "Thunder Hammer & Storm Shield (+5 pts, +1W)",
-              "labelZh": "雷鎚＋風暴盾（+5 分，+1 血量）",
-              "pointsDelta": 5,
+              "labelEn": "Thunder Hammer & Storm Shield (+10 pts, +1W)",
+              "labelZh": "雷鎚＋風暴盾（+10 分，+1 血量）",
+              "pointsDelta": 10,
               "addsWeaponIds": [
                 "dw-term-th"
               ],
@@ -2492,6 +2492,6 @@
       "transportCapacity": 12
     }
   ],
-  "updatedAt": "2026-12-02",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Deathwatch Faction Pack (GW MFM v1.6)"
+  "updatedAt": "2026-12-09",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Deathwatch Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

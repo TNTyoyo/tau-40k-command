@@ -1,12 +1,12 @@
 {
   "factionId": "space-marines",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-  "updatedAt": "2026-12-01",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Space Marines",
   "nameZh": "星際戰士",
   "isMockSample": false,
-  "dataVersion": "11e-codex-2026.10-mfm-v1.6",
+  "dataVersion": "11e-codex-2026.12-mfm-v1.7",
   "lastSyncedAt": "2026-12-01T15:15:00Z",
   "armyRuleNameEn": "Combat Doctrines & Transhuman Strategist",
   "armyRuleNameZh": "戰術準則與超人戰略家",
@@ -249,7 +249,7 @@
           "detachmentId": "sm-assault-brethren",
           "nameEn": "Furious Assault",
           "nameZh": "狂怒突擊",
-          "points": 10,
+          "points": 15,
           "isUpgrade": true,
           "maxCopies": 3,
           "eligibleKeywords": [
@@ -265,7 +265,7 @@
           "detachmentId": "sm-assault-brethren",
           "nameEn": "Imperium's Sword",
           "nameZh": "帝國之劍",
-          "points": 20,
+          "points": 30,
           "restrictionEn": "ADEPTUS ASTARTES model only.",
           "restrictionZh": "限星際戰士角色",
           "textEn": "The bearer gains the Imperium's Sword melee weapon profile: Melee, A6, WS 2+, S7, AP -3, D3.",
@@ -469,7 +469,7 @@
           "restrictionEn": "ADEPTUS ASTARTES model only. [TODO: 待勘誤核對 (11E)]",
           "restrictionZh": "限星際戰士角色 [TODO: 待勘誤核對 (11E)]",
           "textEn": "TODO: 待勘誤核對 (11E) — Verify exact Codex: Space Marines 11E wording for Honour of Vigilance (20 pts).",
-          "textZh": "[TODO: 待勘誤核對 (11E)] 點數已核對 GW MFM v1.6（20 pts），詳細強化條文待由 Wahapedia 11E 補齊原文。"
+          "textZh": "[TODO: 待勘誤核對 (11E)] 點數已核對 GW MFM v1.7 (2026-12-09) / App v2.9.0（20 pts），詳細強化條文待由 Wahapedia 11E 補齊原文。"
         }
       ],
       "stratagems": [
@@ -1156,7 +1156,7 @@
           "restrictionEn": "GRAVIS unit only (Upgrade). [TODO: 待勘誤核對 (11E)]",
           "restrictionZh": "限重甲單位 [UPGRADE] [TODO: 待勘誤核對 (11E)]",
           "textEn": "Improves Objective Control (OC) of models in this GRAVIS unit. [TODO: 待勘誤核對 (11E) — 確認 +1 OC 觸發條件與精確原文]",
-          "textZh": "[UPGRADE] 強化此重甲單位的目標控制力 (OC)。[TODO: 待勘誤核對 (11E) — 點數 15 pts 已核對 MFM v1.6，確切條文待勘誤]"
+          "textZh": "[UPGRADE] 強化此重甲單位的目標控制力 (OC)。[TODO: 待勘誤核對 (11E) — 點數 15 pts 已核對 MFM v1.7，確切條文待勘誤]"
         },
         {
           "id": "enh-sm-narthecis-gauntlet",
@@ -1276,7 +1276,7 @@
           "restrictionEn": "SPEEDER / MOUNTED unit only (Upgrade). [TODO: 待勘誤核對 (11E)]",
           "restrictionZh": "限高速艇／騎乘單位 [UPGRADE] [TODO: 待勘誤核對 (11E)]",
           "textEn": "TODO: 待勘誤核對 (11E) — Verify exact Codex: Space Marines 11E wording for Auspex Triangulation Shrines (10 pts Upgrade).",
-          "textZh": "[TODO: 待勘誤核對 (11E)] 點數已核對 GW MFM v1.6（10 pts Upgrade），精確規則原文待由 Wahapedia 11E 補齊。"
+          "textZh": "[TODO: 待勘誤核對 (11E)] 點數已核對 GW MFM v1.7 (2026-12-09) / App v2.9.0（10 pts Upgrade），精確規則原文待由 Wahapedia 11E 補齊。"
         }
       ],
       "stratagems": [
@@ -1793,8 +1793,8 @@
           "textZh": "可額外為所屬單位指定 1 項戰術準則，與全軍準則並存。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -1806,7 +1806,7 @@
         "sm-sternguard-veteran-squad",
         "sm-victrix-honour-guard"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-captain-gravis",
@@ -1915,15 +1915,15 @@
           "textZh": "分配至此模型的攻擊傷害減半。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-aggressor-squad",
         "sm-eradicator-squad-heavy-bolters",
         "sm-eradicator-squad-melta-rifles",
         "sm-heavy-intercessor-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-captain-phobos",
@@ -2040,8 +2040,8 @@
           "textZh": "雙方部署完成後可重新部署最多 3 支恐懼甲或偵察兵單位。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-eliminator-squad",
         "sm-incursor-squad",
@@ -2052,7 +2052,7 @@
       "preGameTags": [
         "Infiltrators"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-captain-terminator",
@@ -2199,8 +2199,8 @@
           "textZh": "所屬終結者單位可重擲衝鋒擲骰。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-terminator-assault-squad",
         "sm-terminator-squad"
@@ -2208,7 +2208,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-captain-on-bike",
@@ -2373,8 +2373,8 @@
           "textZh": "11E 新套件：衝鋒回合賦予所屬單位近戰武器 [劈斬 1] (Cleave 1)。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-outrider-squad"
       ]
@@ -2530,8 +2530,8 @@
           "textZh": "衝鋒回合使所屬跳躍單位近戰武器力量 S +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessors-jump-packs",
         "sm-vanguard-veteran-squad-jump-packs"
@@ -2539,7 +2539,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-chaplain",
@@ -2633,8 +2633,8 @@
           "oncePerBattle": true
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -2644,7 +2644,7 @@
         "sm-intercessor-squad",
         "sm-sternguard-veteran-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-chaplain-terminator",
@@ -2737,8 +2737,8 @@
           "textZh": "帶領終結者時近戰造傷 +1，並對致命傷享 4+ 無懼傷痛。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-terminator-assault-squad",
         "sm-terminator-squad"
@@ -2746,7 +2746,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-chaplain-on-bike",
@@ -2757,7 +2757,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 85
         }
       ],
       "stats": {
@@ -2847,12 +2847,12 @@
           "textZh": "帶領摩托單位時近戰造傷 +1，12\" 內遠程獲 [毀滅創傷]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-outrider-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-chaplain-jump-pack",
@@ -2946,8 +2946,8 @@
           "textZh": "帶領跳躍單位時近戰造傷 +1，衝鋒接戰可觸發致命傷。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessors-jump-packs",
         "sm-vanguard-veteran-squad-jump-packs"
@@ -2955,7 +2955,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-librarian",
@@ -3066,8 +3066,8 @@
           "textZh": "帶領單位時賦予 4+ 無敵豁免與抗靈能 4+ 無懼傷痛。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-desolation-squad",
@@ -3076,7 +3076,7 @@
         "sm-intercessor-squad",
         "sm-sternguard-veteran-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-librarian-phobos",
@@ -3087,7 +3087,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 85
         }
       ],
       "stats": {
@@ -3195,8 +3195,8 @@
           "textZh": "帶領恐懼甲／偵察兵單位時，12\" 外敵軍無法以遠程指定該單位。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-eliminator-squad",
         "sm-incursor-squad",
@@ -3207,7 +3207,7 @@
       "preGameTags": [
         "Infiltrators"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-librarian-terminator",
@@ -3326,8 +3326,8 @@
           "textZh": "帶領終結者單位時，全隊武器獲得 [連擊 1]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-terminator-assault-squad",
         "sm-terminator-squad"
@@ -3335,7 +3335,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-techmarine",
@@ -3449,14 +3449,14 @@
           "textZh": "我方指揮階段修復 3\" 內友軍載具 D3 血並賦予該載具命中 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-desolation-squad",
         "sm-intercessor-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-ancient",
@@ -3543,8 +3543,8 @@
           "textZh": "11E 支援角色：可與 1 名領袖共附掛；使所屬單位全體模型 OC +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-desolation-squad",
@@ -3554,7 +3554,7 @@
         "sm-sternguard-veteran-squad"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-ancient-terminator",
@@ -3565,7 +3565,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 75
+          "basePoints": 95
         }
       ],
       "stats": {
@@ -3648,8 +3648,8 @@
           "textZh": "11E 支援角色：可與終結者領袖共附掛；全隊 OC +1，受損時命中 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-terminator-assault-squad",
         "sm-terminator-squad"
@@ -3658,7 +3658,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-apothecary",
@@ -3759,8 +3759,8 @@
           "textZh": "11E 支援角色：可與 1 名領袖共附掛；我方指揮階段復活 1 名陣亡護衛模型。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -3772,7 +3772,7 @@
         "sm-sternguard-veteran-squad"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-apothecary-biologis",
@@ -3857,8 +3857,8 @@
           "textZh": "11E 支援角色：可與重甲領袖共附掛；賦予所屬重甲單位攻擊 [致命命中]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-aggressor-squad",
         "sm-eradicator-squad-heavy-bolters",
@@ -3866,7 +3866,7 @@
         "sm-heavy-intercessor-squad"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-bladeguard-ancient",
@@ -3954,13 +3954,13 @@
           "oncePerBattle": true
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-bladeguard-veteran-squad"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-judiciar",
@@ -4049,8 +4049,8 @@
           "textZh": "11E 改為支援角色！可與 1 名領袖共附掛，並賦予所屬單位 [先攻] (Fights First)。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -4059,7 +4059,7 @@
         "sm-sternguard-veteran-squad"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-lieutenant",
@@ -4191,8 +4191,8 @@
           "textZh": "11E 支援角色：可與 1 名領袖共附掛；賦予所屬單位攻擊 [致命命中]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -4204,7 +4204,7 @@
         "sm-sternguard-veteran-squad"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-lieutenant-phobos",
@@ -4351,8 +4351,8 @@
           "textZh": "11E 支援角色：可與恐懼甲領袖共附掛；射擊後可移動 D6\"（不可衝鋒）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-eliminator-squad",
         "sm-incursor-squad",
@@ -4363,7 +4363,7 @@
       "preGameTags": [
         "Scouts"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-lieutenant-combi-weapon",
@@ -4471,12 +4471,12 @@
           "textZh": "開戰選定 1 個目標點，友軍攻擊該目標點上敵軍時可重擲造傷 1；具備孤獨特工與隱匿。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Infiltrators"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-intercessor-squad",
@@ -4487,11 +4487,11 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 85
+          "basePoints": 80
         },
         {
           "models": 10,
-          "basePoints": 170
+          "basePoints": 150
         }
       ],
       "stats": {
@@ -4648,9 +4648,9 @@
           "textZh": "11E 新版：即使接戰或戰鬥震懾仍可執行動作，且執行動作期間仍可射擊！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "11E 體質 T5、Bolter Discipline 與 Tactical Mainstay 及 MFM v1.6 點數已核對；爆彈步槍與榴彈細節待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "11E 體質 T5、Bolter Discipline 與 Tactical Mainstay 及 MFM v1.7 點數已核對；爆彈步槍與榴彈細節待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-assault-intercessor-squad",
@@ -4661,11 +4661,11 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 85
+          "basePoints": 80
         },
         {
           "models": 10,
-          "basePoints": 170
+          "basePoints": 160
         }
       ],
       "stats": {
@@ -4782,9 +4782,9 @@
           "textZh": "近戰造傷重擲 1；攻擊目標點範圍內敵軍時可重擲全部近戰造傷骰。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-heavy-intercessor-squad",
@@ -4891,9 +4891,9 @@
           "textZh": "位於目標點範圍內時，對抗傷害 1 的攻擊護甲豁免 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-drop-pod",
@@ -4968,8 +4968,8 @@
           "textZh": "必須由預備隊開局，第 1 回合即可深打降落並強制乘客下車（11E 純運輸載具，無武裝）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 12,
       "transportRules": {
         "capacity": 12,
@@ -4989,7 +4989,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數（60 / 第4+台 70）與 11E 無武器規則已核對；確切容量與體質待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數（60 / 第4+台 70）與 11E 無武器規則已核對；確切容量與體質待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-impulsor",
@@ -5000,7 +5000,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 70,
+          "basePoints": 90,
           "repetitionTax": [
             0,
             0,
@@ -5097,7 +5097,7 @@
             {
               "id": "ch-imp-comms",
               "labelEn": "Orbital Comms Array (+10 pts)",
-              "labelZh": "軌道通訊陣列（+10 pts · MFM v1.6）",
+              "labelZh": "軌道通訊陣列（+10 pts · MFM v1.7）",
               "pointsDelta": 10,
               "grantsAbilityNoteZh": "軌道通訊陣列：使用計謀擲骰回 CP"
             }
@@ -5122,8 +5122,8 @@
           "textZh": "11E 震懾下車：突進後乘客仍可下車（不可衝鋒）；具備射擊甲板 6。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 7,
       "transportRules": {
         "capacity": 7,
@@ -5146,7 +5146,7 @@
         ],
         "summaryZh": "容量 7 名戰術甲／恐懼甲步兵（禁載終結者、重甲 Gravis 與跳躍背包）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-rhino",
@@ -5157,7 +5157,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 70,
+          "basePoints": 75,
           "repetitionTax": [
             0,
             0,
@@ -5239,8 +5239,8 @@
           "textZh": "11E 已取消原鑄／初生限制，可搭載仲裁者等標準步兵；指揮階段回 1 血。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 12,
       "transportRules": {
         "capacity": 12,
@@ -5257,7 +5257,7 @@
         ],
         "summaryZh": "容量 12 名星際戰士步兵（禁載終結者、重甲 Gravis 與跳躍背包）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-aggressor-squad",
@@ -5268,11 +5268,11 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 90
+          "basePoints": 95
         },
         {
           "models": 6,
-          "basePoints": 180
+          "basePoints": 190
         }
       ],
       "stats": {
@@ -5414,9 +5414,9 @@
           "textZh": "射擊最近敵軍目標時遠程武器穿甲 AP 改善 1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-assault-intercessors-jump-packs",
@@ -5427,7 +5427,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 95,
+          "basePoints": 90,
           "repetitionTax": [
             0,
             0,
@@ -5436,7 +5436,7 @@
         },
         {
           "models": 10,
-          "basePoints": 190,
+          "basePoints": 180,
           "repetitionTax": [
             0,
             0,
@@ -5537,12 +5537,12 @@
           "textZh": "衝鋒接戰後依接戰模型數擲 D6，每個 4+ 造成 1 點致命傷。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-bladeguard-veteran-squad",
@@ -5553,7 +5553,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 90,
+          "basePoints": 95,
           "repetitionTax": [
             0,
             0,
@@ -5562,7 +5562,7 @@
         },
         {
           "models": 6,
-          "basePoints": 180,
+          "basePoints": 190,
           "repetitionTax": [
             0,
             0,
@@ -5641,9 +5641,9 @@
           "textZh": "近戰階段開始自選：近戰重擲命中 1，或無敵豁免重擲 1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-company-heroes",
@@ -5654,11 +5654,11 @@
       "pointsTiers": [
         {
           "models": 4,
-          "basePoints": 125,
+          "basePoints": 135,
           "repetitionTax": [
             0,
             0,
-            20
+            10
           ]
         }
       ],
@@ -5768,9 +5768,9 @@
           "textZh": "必須由連長／戰團長附掛；有角色帶領時敵方對本隊造傷 -1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-desolation-squad",
@@ -5923,9 +5923,9 @@
           "textZh": "靜止射擊時間接火力無視懲罰並獲 [無視掩體]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-eliminator-squad",
@@ -6067,12 +6067,12 @@
           "textZh": "靜止射擊時遠程武器獲得 [毀滅創傷]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Infiltrators"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-eradicator-squad-heavy-bolters",
@@ -6171,9 +6171,9 @@
           "textZh": "11E 全新分卡單位：全隊集火同一敵方目標時，遠程武器獲得 [爆炸 1] (Blast 1)。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-eradicator-squad-melta-rifles",
@@ -6184,7 +6184,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 100,
+          "basePoints": 110,
           "repetitionTax": [
             0,
             0,
@@ -6289,9 +6289,9 @@
           "textZh": "射擊怪獸／載具時可重擲命中、造傷與傷害骰。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-hellblaster-squad",
@@ -6406,9 +6406,9 @@
           "textZh": "模型陣亡時擲 D6：3+ 可在移出前立即再射擊一輪！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-inceptor-squad",
@@ -6569,12 +6569,12 @@
           "textZh": "深打降落可壓近至敵軍 6\" 以外（該回合不可衝鋒）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-incursor-squad",
@@ -6585,7 +6585,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 90,
+          "basePoints": 95,
           "repetitionTax": [
             0,
             0,
@@ -6683,12 +6683,12 @@
           "textZh": "射擊命中後標記 1 個敵方單位：本階段其餘友軍射擊該敵軍時命中 +1！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Scouts"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-infernus-squad",
@@ -6786,9 +6786,9 @@
           "textZh": "被本隊射擊命中的 1 支敵方步兵須進行戰鬥震懾檢定。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-infiltrator-squad",
@@ -6884,12 +6884,12 @@
           "textZh": "神級防深打光環：敵軍預備隊／深打不可降落在本單位 12\" 以內！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Infiltrators"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-reiver-squad",
@@ -6996,13 +6996,13 @@
           "textZh": "3\" 內敵軍領導力 -1 且 OC -1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike",
         "Scouts"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-scout-squad",
@@ -7137,13 +7137,13 @@
           "textZh": "對手回合結束時若距敵 6\" 外可自行收回戰略預備隊，絕佳跑分工具兵！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Infiltrators",
         "Scouts"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-sternguard-veteran-squad",
@@ -7262,9 +7262,9 @@
           "textZh": "全隊配備高穿甲與 [毀滅創傷] 肅衛爆彈武器。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-terminator-assault-squad",
@@ -7284,7 +7284,7 @@
         },
         {
           "models": 10,
-          "basePoints": 340,
+          "basePoints": 360,
           "repetitionTax": [
             0,
             0,
@@ -7347,7 +7347,7 @@
         {
           "id": "opt-aterm-gear",
           "nameEn": "Assault Terminator Loadout",
-          "nameZh": "突擊終結者配裝（暴風盾 +5 pts/模 · MFM v1.6）",
+          "nameZh": "突擊終結者配裝（暴風盾 +10 pts/模 · MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "ch-aterm-lc",
@@ -7366,15 +7366,15 @@
             },
             {
               "id": "ch-aterm-thss",
-              "labelEn": "Thunder Hammer & Storm Shield (+5 pts)",
-              "labelZh": "雷霆戰鎚＋暴風盾（+1 W，+5 pts/模）",
+              "labelEn": "Thunder Hammer & Storm Shield (+10 pts)",
+              "labelZh": "雷霆戰鎚＋暴風盾（+1 W，+10 pts/模）",
               "replacesWeaponIds": [
                 "aterm-lc"
               ],
               "addsWeaponIds": [
                 "aterm-th"
               ],
-              "pointsDelta": 5,
+              "pointsDelta": 10,
               "grantsAbilityNoteZh": "暴風盾：模型血量 +1 (W4)"
             }
           ]
@@ -7407,12 +7407,12 @@
           "oncePerBattle": true
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數（170/340；第3+隊 210/380；暴風盾 +5 pts/模）已核對；11E 韌性／近戰數值待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數（170/340；第3+隊 210/380；暴風盾 +5 pts/模）已核對；11E 韌性／近戰數值待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-terminator-squad",
@@ -7432,7 +7432,7 @@
         },
         {
           "models": 10,
-          "basePoints": 380,
+          "basePoints": 400,
           "repetitionTax": [
             0,
             0,
@@ -7524,7 +7524,7 @@
         {
           "id": "opt-term-heavy",
           "nameEn": "Heavy Weapon (1 per 5 models)",
-          "nameZh": "重武器選配（旋風飛彈 +10 pts · MFM v1.6）",
+          "nameZh": "重武器選配（旋風飛彈 +10 pts · MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "ch-term-ac",
@@ -7586,12 +7586,12 @@
           "oncePerBattle": true
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數（190/380；第3+隊 230/420；旋風飛彈 +10 pts）已核對；11E 體質與武器細節待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數（190/380；第3+隊 230/420；旋風飛彈 +10 pts）已核對；11E 體質與武器細節待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-vanguard-veteran-squad-jump-packs",
@@ -7602,7 +7602,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 110,
+          "basePoints": 100,
           "repetitionTax": [
             0,
             0,
@@ -7611,7 +7611,7 @@
         },
         {
           "models": 10,
-          "basePoints": 220,
+          "basePoints": 210,
           "repetitionTax": [
             0,
             0,
@@ -7699,12 +7699,12 @@
           "textZh": "11E 新套件：衝鋒回合近戰攻擊次數 +1；裝備戰鬥盾牌享 5+ 無敵豁免。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-invader-atvs",
@@ -7816,7 +7816,7 @@
         {
           "id": "opt-atv-turret",
           "nameEn": "ATV Turret Weapon",
-          "nameZh": "炮塔武器（多管熱熔 +5 pts/台 · MFM v1.6）",
+          "nameZh": "炮塔武器（多管熱熔 +5 pts/台 · MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "ch-atv-ogc",
@@ -7836,7 +7836,7 @@
             {
               "id": "ch-atv-mm",
               "labelEn": "Multi-melta (+5 pts)",
-              "labelZh": "多管熱熔（+5 pts/台 · MFM v1.6）",
+              "labelZh": "多管熱熔（+5 pts/台 · MFM v1.7）",
               "replacesWeaponIds": [
                 "atv-ogc"
               ],
@@ -7866,9 +7866,9 @@
           "textZh": "每對手射擊階段 1 次，附近友軍騎乘單位遭射擊時可立即還擊。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-outrider-squad",
@@ -7879,11 +7879,11 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 80
+          "basePoints": 90
         },
         {
           "models": 6,
-          "basePoints": 160
+          "basePoints": 180
         }
       ],
       "stats": {
@@ -8001,9 +8001,9 @@
           "textZh": "11E 新套件：突進自動 +6\"，軍士可選配雷霆戰鎚／動力武器。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-ballistus-dreadnought",
@@ -8123,9 +8123,9 @@
           "textZh": "射擊尚未低於半血的敵方目標時可重擲命中骰。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-brutalis-dreadnought",
@@ -8253,9 +8253,9 @@
           "textZh": "衝鋒接戰時擲 D6 對目標造成致命傷。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-redemptor-dreadnought",
@@ -8266,7 +8266,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 170,
+          "basePoints": 180,
           "repetitionTax": [
             0,
             0,
@@ -8380,7 +8380,7 @@
         {
           "id": "opt-red-main",
           "nameEn": "Redemptor Main Cannon",
-          "nameZh": "主砲選擇（巨型電漿 +10 pts · MFM v1.6）",
+          "nameZh": "主砲選擇（巨型電漿 +10 pts · MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "ch-red-hogc",
@@ -8400,7 +8400,7 @@
             {
               "id": "ch-red-mpi",
               "labelEn": "Macro Plasma Incinerator (+10 pts)",
-              "labelZh": "巨型電漿焚燒砲（+10 pts · MFM v1.6）",
+              "labelZh": "巨型電漿焚燒砲（+10 pts · MFM v1.7）",
               "replacesWeaponIds": [
                 "red-hogc"
               ],
@@ -8430,9 +8430,9 @@
           "textZh": "針對本無畏機甲的攻擊傷害 -1（最低 1）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數（170 / 第3+台 190；巨型電漿 +10 pts）已核對；武器數值待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數（170 / 第3+台 190；巨型電漿 +10 pts）已核對；武器數值待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-invictor-tactical-warsuit",
@@ -8443,7 +8443,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 135,
+          "basePoints": 145,
           "repetitionTax": [
             0,
             0,
@@ -8548,12 +8548,12 @@
           "textZh": "6\" 內友軍恐懼甲單位遭敵射擊時可立即回擊！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Scouts"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-firestrike-servo-turrets",
@@ -8688,9 +8688,9 @@
           "textZh": "發動警戒射擊時 4+ 即可命中。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-gladiator-lancer",
@@ -8797,9 +8797,9 @@
           "textZh": "每次射擊可免費重擲 1 顆命中、1 顆造傷與 1 顆傷害骰，極致穩定反裝甲！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-gladiator-reaper",
@@ -8907,9 +8907,9 @@
           "textZh": "對步兵目標時主格林機砲獲得 [連擊 2]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-gladiator-valiant",
@@ -9016,9 +9016,9 @@
           "textZh": "射擊最近怪獸／載具時命中 +1。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-land-raider",
@@ -9124,8 +9124,8 @@
           "textZh": "11E 突擊下車：本車正常移動後下車的單位本回合仍可直接宣告衝鋒！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 12,
       "transportRules": {
         "capacity": 12,
@@ -9154,7 +9154,7 @@
         ],
         "summaryZh": "容量 12 格星際戰士步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-land-raider-crusader",
@@ -9165,7 +9165,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 230,
+          "basePoints": 220,
           "repetitionTax": [
             0,
             20
@@ -9281,8 +9281,8 @@
           "textZh": "11E 突擊下車（16 格大容量）：移動後下車仍可衝鋒！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 16,
       "transportRules": {
         "capacity": 16,
@@ -9311,7 +9311,7 @@
         ],
         "summaryZh": "容量 16 格星際戰士步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-land-raider-redeemer",
@@ -9322,7 +9322,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 245,
+          "basePoints": 260,
           "repetitionTax": [
             0,
             20
@@ -9421,8 +9421,8 @@
           "textZh": "11E 突擊下車（14 格）：移動後下車仍可衝鋒，雙管 S6 AP-2 D2 必中噴火超強警戒！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 14,
       "transportRules": {
         "capacity": 14,
@@ -9451,7 +9451,7 @@
         ],
         "summaryZh": "容量 14 格星際戰士步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-land-speeder",
@@ -9462,7 +9462,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 105
+          "basePoints": 115
         }
       ],
       "stats": {
@@ -9544,12 +9544,12 @@
           "textZh": "11E 新版高速艇：具深打能力，射擊後可移動 D6\"（不可衝鋒）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-repulsor",
@@ -9560,7 +9560,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 190,
+          "basePoints": 200,
           "repetitionTax": [
             0,
             0,
@@ -9669,8 +9669,8 @@
           "textZh": "對手宣告衝鋒時，3\" 內友軍步兵可緊急縮回斥力車內避戰！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 14,
       "transportRules": {
         "capacity": 14,
@@ -9699,7 +9699,7 @@
         ],
         "summaryZh": "容量 14 格星際戰士步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-repulsor-executioner",
@@ -9710,7 +9710,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 260,
+          "basePoints": 270,
           "repetitionTax": [
             0,
             0,
@@ -9823,7 +9823,7 @@
         {
           "id": "opt-repx-main",
           "nameEn": "Executioner Main Cannon",
-          "nameZh": "主砲選擇（重型雷射毀滅砲 +10 pts · MFM v1.6）",
+          "nameZh": "主砲選擇（重型雷射毀滅砲 +10 pts · MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "ch-repx-mpi",
@@ -9843,7 +9843,7 @@
             {
               "id": "ch-repx-hld",
               "labelEn": "Heavy Laser Destroyer (+10 pts)",
-              "labelZh": "重型雷射毀滅砲（+10 pts · MFM v1.6）",
+              "labelZh": "重型雷射毀滅砲（+10 pts · MFM v1.7）",
               "replacesWeaponIds": [
                 "repx-mpi"
               ],
@@ -9873,8 +9873,8 @@
           "textZh": "射擊低於半血目標時命中 +1；兼備 7 格運輸能力。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 7,
       "transportRules": {
         "capacity": 7,
@@ -9903,7 +9903,7 @@
         ],
         "summaryZh": "容量 7 格星際戰士步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數（260 / 第3+台 280；重型雷射毀滅砲 +10 pts）已核對；副武裝細節待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數（270 / 第3+台 290；重型雷射毀滅砲 +10 pts）已核對；副武裝細節待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-storm-speeder-hailstrike",
@@ -10017,12 +10017,12 @@
           "textZh": "射擊命中後標記 1 個敵方單位：本階段其餘友軍對其射擊穿甲 AP 改善 1！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-storm-speeder-hammerstrike",
@@ -10037,7 +10037,7 @@
           "repetitionTax": [
             0,
             0,
-            10
+            15
           ]
         }
       ],
@@ -10134,12 +10134,12 @@
           "textZh": "射擊命中後使目標本階段失去掩體加成！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-storm-speeder-thunderstrike",
@@ -10150,11 +10150,11 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 140,
+          "basePoints": 155,
           "repetitionTax": [
             0,
             0,
-            10
+            15
           ]
         }
       ],
@@ -10266,12 +10266,12 @@
           "textZh": "射擊命中怪獸／載具後，本階段其餘友軍對其射擊造傷 +1！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-astraeus",
@@ -10377,9 +10377,9 @@
           "textZh": "泰坦級反重力主戰坦克，自帶 5+ 無敵豁免與重型壓制火力。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-thunderhawk-gunship",
@@ -10500,8 +10500,8 @@
           "textZh": "泰坦級空中運輸砲艇，可搭載高達 30 格星際戰士步兵。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportCapacity": 30,
       "transportRules": {
         "capacity": 30,
@@ -10530,7 +10530,7 @@
         ],
         "summaryZh": "容量 30 格星際戰士步兵（終結者／重甲 Gravis／跳躍背包每模佔 2 格）"
       },
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-darnath-lysander",
@@ -10620,8 +10620,8 @@
           "oncePerBattle": true
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-terminator-assault-squad",
         "sm-terminator-squad"
@@ -10629,7 +10629,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-tor-garadon",
@@ -10724,15 +10724,15 @@
           "textZh": "帝國之拳史詩英雄：全隊無視掩體，對怪獸／載具／工事大幅強化破壞力。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-aggressor-squad",
         "sm-eradicator-squad-heavy-bolters",
         "sm-eradicator-squad-melta-rifles",
         "sm-heavy-intercessor-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-caanok-var",
@@ -10743,7 +10743,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 100
+          "basePoints": 110
         }
       ],
       "stats": {
@@ -10835,8 +10835,8 @@
           "textZh": "鋼鐵之手 11E 終結者史詩英雄（可帶領終結者小隊）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-terminator-assault-squad",
         "sm-terminator-squad"
@@ -10844,7 +10844,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-iron-father-feirros",
@@ -10855,7 +10855,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 85
+          "basePoints": 105
         }
       ],
       "stats": {
@@ -10930,15 +10930,15 @@
           "textZh": "鋼鐵之手史詩英雄：所屬重甲單位獲 5+ 無懼傷痛，指揮階段固定修復載具 3 血。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-aggressor-squad",
         "sm-eradicator-squad-heavy-bolters",
         "sm-eradicator-squad-melta-rifles",
         "sm-heavy-intercessor-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-adrax-agatone",
@@ -11036,8 +11036,8 @@
           "textZh": "火蜥蜴史詩英雄：所屬單位近戰造傷可全重擲！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -11046,7 +11046,7 @@
         "sm-intercessor-squad",
         "sm-sternguard-veteran-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-vulkan-hestan",
@@ -11144,8 +11144,8 @@
           "textZh": "火蜥蜴史詩英雄：指定 24\" 內敵軍，全軍噴火與熱熔武器對其造傷全重擲！"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -11153,7 +11153,7 @@
         "sm-eradicator-squad-melta-rifles",
         "sm-infernus-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-aethon-shaan",
@@ -11271,12 +11271,12 @@
           "textZh": "暗鴉守衛 11E 史詩英雄（孤獨特工＋隱匿＋深打；v1.7 暗鴉守衛「影標之爪」隱匿效果統一改為 12\" 外生效）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-kayvaan-shrike",
@@ -11386,8 +11386,8 @@
           "textZh": "暗鴉守衛戰團長：所屬跳躍單位 12\" 外不可被射擊，且對手回合結束可回預備隊（v1.7 同步：暗鴉守衛「影標之爪 Shadowmark Talon」分遣隊隱匿效果統一為 12\" 外擁有隱匿）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessors-jump-packs",
         "sm-vanguard-veteran-squad-jump-packs"
@@ -11395,7 +11395,7 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-captain-titus",
@@ -11494,8 +11494,8 @@
           "textZh": "極限戰士史詩英雄：所屬單位近戰獲 [連擊 1]，自身具 5+ 無懼傷痛。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -11504,7 +11504,7 @@
         "sm-intercessor-squad",
         "sm-sternguard-veteran-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-cato-sicarius",
@@ -11603,13 +11603,13 @@
           "textZh": "極限戰士史詩英雄（可作為榮耀衛隊之領袖或支援角色）：賦予斥候 6\"。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-victrix-honour-guard"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-chief-librarian-tigurius",
@@ -11724,8 +11724,8 @@
           "textZh": "極限戰士 3 級靈能史詩英雄：所屬單位被命中 -1，對靈能與致命傷享 4+ FNP。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -11734,7 +11734,7 @@
         "sm-intercessor-squad",
         "sm-sternguard-veteran-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-kaius-konorius",
@@ -11821,8 +11821,8 @@
           "textZh": "11E 新增極限戰士支援型史詩英雄（可與 1 名領袖共附掛）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -11830,7 +11830,7 @@
         "sm-victrix-honour-guard"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-marneus-calgar",
@@ -11841,7 +11841,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 180
+          "basePoints": 200
         }
       ],
       "stats": {
@@ -11946,8 +11946,8 @@
           "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-aggressor-squad",
         "sm-assault-intercessor-squad",
@@ -11963,7 +11963,7 @@
         "sm-terminator-squad",
         "sm-victrix-honour-guard"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-roboute-guilliman",
@@ -11974,7 +11974,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 415
+          "basePoints": 430
         }
       ],
       "stats": {
@@ -12090,9 +12090,9 @@
           "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-victrix-honour-guard",
@@ -12177,7 +12177,7 @@
         {
           "id": "opt-vhg-banner",
           "nameEn": "Banner of Macragge",
-          "nameZh": "馬庫拉格戰旗（+15 pts · MFM v1.6）",
+          "nameZh": "馬庫拉格戰旗（+15 pts · MFM v1.7）",
           "kind": "wargear-toggle",
           "scope": "unit-wide",
           "defaultChoiceId": "ch-vhg-none",
@@ -12191,7 +12191,7 @@
             {
               "id": "ch-vhg-banner",
               "labelEn": "Banner of Macragge (+15 pts)",
-              "labelZh": "馬庫拉格戰旗（+15 pts · MFM v1.6）",
+              "labelZh": "馬庫拉格戰旗（+15 pts · MFM v1.7）",
               "pointsDelta": 15,
               "grantsAbilityNoteZh": "馬庫拉格戰旗：強化榮耀衛隊 OC 與戰意"
             }
@@ -12213,12 +12213,12 @@
           "nameZh": "馬庫拉格榮耀衛隊",
           "type": "datasheet",
           "textEn": "Ultramarines elite 2+/4++ bodyguards; may carry the Banner of Macragge (+15 pts).",
-          "textZh": "極限戰士菁英 2+/4++ 護衛小隊，可選配馬庫拉格戰旗 (+15 pts · MFM v1.6)。"
+          "textZh": "極限戰士菁英 2+/4++ 護衛小隊，可選配馬庫拉格戰旗 (+15 pts · MFM v1.7)。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-wardens-of-ultramar",
@@ -12229,7 +12229,7 @@
       "pointsTiers": [
         {
           "models": 6,
-          "basePoints": 115
+          "basePoints": 135
         }
       ],
       "stats": {
@@ -12300,12 +12300,12 @@
           "nameEn": "Wardens Support Retinue",
           "nameZh": "守望者支援隨從",
           "type": "datasheet",
-          "textEn": "Ultramarines 6-model Support retinue (11E MFM v1.6: 115 pts).",
-          "textZh": "極限戰士 6 模支援編組（MFM v1.6：115 pts）。"
+          "textEn": "Ultramarines 6-model Support retinue (11E MFM v1.7: 135 pts).",
+          "textZh": "極限戰士 6 模支援編組（MFM v1.7：135 pts）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -12313,7 +12313,7 @@
         "sm-sternguard-veteran-squad"
       ],
       "isSupportLeader": true,
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-korsarro-khan",
@@ -12411,8 +12411,8 @@
           "textZh": "白色疤痕史詩英雄：所屬單位遠程獲 [突擊]、近戰獲 [長槍]。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
@@ -12420,7 +12420,7 @@
         "sm-intercessor-squad",
         "sm-sternguard-veteran-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     },
     {
       "id": "sm-suboden-khan",
@@ -12531,12 +12531,12 @@
           "textZh": "白色疤痕 11E 摩托史詩英雄（可帶領先驅摩托小隊）。"
         }
       ],
-      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.6 · 2026.10）",
-      "updatedAt": "2026-12-01",
+      "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "leaderTargets": [
         "sm-outrider-squad"
       ],
-      "pointsPendingNoteZh": "MFM v1.6 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
+      "pointsPendingNoteZh": "MFM v1.7 點數、倍增稅與附掛清單已核對；11E 武器數值與詳細技能條文待 Wahapedia 核對 [TODO: 待勘誤核對 (11E)]"
     }
   ]
 }

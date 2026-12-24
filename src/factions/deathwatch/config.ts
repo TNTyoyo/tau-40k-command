@@ -10,7 +10,7 @@ import { DEATHWATCH_ROSTER_VALIDATORS } from './validators.ts';
 const DEATHWATCH_BASELINE = deathwatchBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Official GW MFM v1.6 Deathwatch exclusions:
+ * Official GW MFM v1.7 Deathwatch exclusions:
  * - All 18 non-Deathwatch First Founding Chapter units
  * - Scout Squad, Terminator Squad, Terminator Assault Squad (replaced by Deathwatch Terminator Squad & Kill Teams)
  */
@@ -22,7 +22,7 @@ const DEATHWATCH_EXCLUDED_UNIT_IDS: string[] = [
 ];
 
 /**
- * Official GW MFM v1.6 cross-datasheet LEADER/SUPPORT additions so inherited Space Marines
+ * Official GW MFM v1.7 cross-datasheet LEADER/SUPPORT additions so inherited Space Marines
  * characters legally attach to Deathwatch Kill Teams in Step 4.
  */
 const DEATHWATCH_UNIT_OVERRIDES: UnitDatasheetOverride[] = [

@@ -4,13 +4,13 @@
   "nameEn": "Space Wolves",
   "nameZh": "太空野狼",
   "edition": "11th Edition",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-09",
   "lastSyncedAt": "2026-12-01T20:25:00Z",
-  "source": "Warhammer 40,000 第 11 版 Space Wolves Faction Pack（GW MFM v1.6 · App v2.8.1）",
+  "source": "Warhammer 40,000 第 11 版 Space Wolves Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "armyRuleNameEn": "Combat Doctrines & Sons of Russ",
   "armyRuleNameZh": "戰術準則 · 魯斯之子（繼承星際戰士核心）",
   "armyRuleTextEn": "Inherits Space Marines Combat Doctrines & Transhuman Strategist. Excludes non-Space Wolves Chapter units as well as Apothecary & Apothecary Biologis (replaced by Wolf Priests).",
-  "armyRuleTextZh": "自動繼承星際戰士「戰術準則」與「超人戰略家 (+1 CP)」，並依 MFM v1.6 自動排除其他戰團單位及藥劑師（改由狼牧師擔任）；支援巨狼傳奇三準則附加野狼加成。",
+  "armyRuleTextZh": "自動繼承星際戰士「戰術準則」與「超人戰略家 (+1 CP)」，並依 MFM v1.7 自動排除其他戰團單位及藥劑師（改由狼牧師擔任）；支援巨狼傳奇三準則附加野狼加成。",
   "armyRules": [
     {
       "id": "sw-sons-of-russ",
@@ -222,8 +222,8 @@
           "points": 15,
           "restrictionEn": "ADEPTUS ASTARTES INFANTRY model only.",
           "restrictionZh": "限星際戰士步兵角色 (INFANTRY)",
-          "textEn": "Enhances bearer's Countercharge / Heroic Intervention threat range to 6\" (verify exact 11E App v2.8.1 wording — TODO: 待勘誤核對 (11E)).",
-          "textZh": "強化裝備者反衝鋒／英勇干預距離至 6\"（確切 11 版條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "Enhances bearer's Countercharge / Heroic Intervention threat range to 6\" (verify exact 11E App v2.9.0 wording — TODO: 待勘誤核對 (11E)).",
+          "textZh": "強化裝備者反衝鋒／英勇干預距離至 6\"（確切 11 版條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         },
         {
           "id": "enh-sw-preyslayer",
@@ -233,8 +233,8 @@
           "points": 15,
           "restrictionEn": "ADEPTUS ASTARTES model only.",
           "restrictionZh": "限星際戰士角色",
-          "textEn": "Melee anti-prey / Desperate Escape punishment enhancement (verify exact 11E App v2.8.1 wording — TODO: 待勘誤核對 (11E)).",
-          "textZh": "強化角色追殺與攔截撤退能力（確切 11 版條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "Melee anti-prey / Desperate Escape punishment enhancement (verify exact 11E App v2.9.0 wording — TODO: 待勘誤核對 (11E)).",
+          "textZh": "強化角色追殺與攔截撤退能力（確切 11 版條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "stratagems": [
@@ -330,10 +330,10 @@
           "detachmentId": "sw-saga-of-the-beastslayer",
           "nameEn": "Wolf-Touched",
           "nameZh": "狼靈附體",
-          "points": 15,
+          "points": 25,
           "restrictionEn": "SPACE WOLVES model only.",
           "restrictionZh": "限太空野狼角色",
-          "textEn": "Bearer's unit gains the WULFEN keyword and +2\" Move, and in Declare Battle Formations can be attached to WULFEN or WULFEN WITH STORM SHIELDS! (Verified MFM v1.6 + 40k.app)",
+          "textEn": "Bearer's unit gains the WULFEN keyword and +2\" Move, and in Declare Battle Formations can be attached to WULFEN or WULFEN WITH STORM SHIELDS! (Verified MFM v1.7 + 40k.app)",
           "textZh": "裝備者所屬單位獲得 WULFEN 關鍵字與移動 +2\"，且開戰編組時可附掛至「狼化戰士」或「盾牌狼化戰士」！（11 版已核實）"
         }
       ],
@@ -745,7 +745,7 @@
           "nameZh": "遠古戰術家與傳奇堅韌",
           "type": "datasheet",
           "textEn": "Halves incoming damage / generates +1 CP in Command phase (verify 11E interaction with Transhuman Strategist — TODO: 待勘誤核對 (11E)).",
-          "textZh": "承受傷害減半並於指揮階段提供戰術增益（11 版確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "承受傷害減半並於指揮階段提供戰術增益（11 版確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ]
     },
@@ -877,7 +877,7 @@
           "nameZh": "狂暴衝鋒",
           "type": "datasheet",
           "textEn": "Eligible to declare a charge in a turn in which it Advanced (or +1A/+1S on charge — TODO: 待勘誤核對 (11E)).",
-          "textZh": "高機動近戰戰線群，突進／衝鋒爆發強（11 版確切條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "高機動近戰戰線群，突進／衝鋒爆發強（11 版確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ]
     },
@@ -1108,7 +1108,7 @@
           "nameZh": "狡黠獵手",
           "type": "datasheet",
           "textEn": "Improves melee Strength and AP while fighting enemies within range of an objective (exact bonus — TODO: 待勘誤核對 (11E)).",
-          "textZh": "在據點附近作戰時提升近戰力量與穿甲（確切數值待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "在據點附近作戰時提升近戰力量與穿甲（確切數值待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ]
     },
@@ -1228,7 +1228,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 150
+          "basePoints": 170
         }
       ],
       "stats": {
@@ -1588,7 +1588,7 @@
           "nameZh": "風暴之怒（靈能）",
           "type": "datasheet",
           "textEn": "Grants Stealth / automatic 6\" Advance and ranged Assault to led unit (verify 11E Librarius wording — TODO: 待勘誤核對 (11E)).",
-          "textZh": "附掛領軍時提供風暴隱蔽與高機動突進射擊（11 版智庫靈能條文待 App v2.8.1 複核，TODO: 待勘誤核對 (11E)）。"
+          "textZh": "附掛領軍時提供風暴隱蔽與高機動突進射擊（11 版智庫靈能條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
         }
       ],
       "leaderTargets": [
@@ -1719,7 +1719,7 @@
         },
         {
           "models": 6,
-          "basePoints": 230,
+          "basePoints": 240,
           "repetitionTax": [
             0,
             0,
@@ -1796,8 +1796,8 @@
       "wargearOptions": [
         {
           "id": "opt-twc-shield",
-          "nameEn": "Storm Shields (+5 pts per model, MFM v1.6)",
-          "nameZh": "風暴盾牌替換（MFM v1.6 每名模型 +5 pts，獲 4+ 無敵）",
+          "nameEn": "Storm Shields (+10 pts per model, MFM v1.7)",
+          "nameZh": "風暴盾牌替換（MFM v1.7 每名模型 +10 pts，獲 4+ 無敵）",
           "kind": "wargear-toggle",
           "scope": "per-model",
           "defaultChoiceId": "ch-twc-pistol",
@@ -1810,13 +1810,13 @@
             },
             {
               "id": "ch-twc-ss",
-              "labelEn": "Storm Shield (+5 pts, 4+ InSv)",
-              "labelZh": "風暴盾牌 (+5 pts，獲 4+ 無敵豁免)",
+              "labelEn": "Storm Shield (+10 pts, 4+ InSv)",
+              "labelZh": "風暴盾牌 (+10 pts，獲 4+ 無敵豁免)",
               "deductsWeaponIds": [
                 "twc-bp"
               ],
               "grantsInvuln": "4+",
-              "pointsDelta": 5
+              "pointsDelta": 10
             }
           ]
         }
@@ -1956,7 +1956,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 130,
+          "basePoints": 140,
           "repetitionTax": [
             0,
             0,
@@ -2355,8 +2355,8 @@
         },
         {
           "id": "opt-wgh-wolves",
-          "nameEn": "Hunting Wolves Pack (MFM v1.6: +30 pts per 3 wolves)",
-          "nameZh": "隨行獵狼（MFM v1.6：3 頭 +30 pts / 6 頭 +60 pts）",
+          "nameEn": "Hunting Wolves Pack (MFM v1.7: +30 pts per 3 wolves)",
+          "nameZh": "隨行獵狼（MFM v1.7：3 頭 +30 pts / 6 頭 +60 pts）",
           "kind": "wargear-toggle",
           "scope": "unit-wide",
           "defaultChoiceId": "ch-wgh-no-wolves",
@@ -2429,7 +2429,7 @@
         },
         {
           "models": 10,
-          "basePoints": 365,
+          "basePoints": 385,
           "repetitionTax": [
             0,
             0,
@@ -2550,8 +2550,8 @@
         },
         {
           "id": "opt-wgt-shields",
-          "nameEn": "Storm Shields (+5 pts per model, MFM v1.6)",
-          "nameZh": "風暴盾牌升級（MFM v1.6 每名模型 +5 pts，+1 血量）",
+          "nameEn": "Storm Shields (+10 pts per model, MFM v1.7)",
+          "nameZh": "風暴盾牌升級（MFM v1.7 每名模型 +10 pts，+1 血量）",
           "kind": "wargear-toggle",
           "scope": "per-model",
           "defaultChoiceId": "ch-wgt-no-ss",
@@ -2564,12 +2564,12 @@
             },
             {
               "id": "ch-wgt-ss",
-              "labelEn": "Storm Shield (+5 pts, +1W)",
-              "labelZh": "風暴盾牌 (+5 pts，替換爆彈槍獲 W4)",
+              "labelEn": "Storm Shield (+10 pts, +1W)",
+              "labelZh": "風暴盾牌 (+10 pts，替換爆彈槍獲 W4)",
               "deductsWeaponIds": [
                 "wgt-sb"
               ],
-              "pointsDelta": 5
+              "pointsDelta": 10
             }
           ]
         },
@@ -3091,7 +3091,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 125,
+          "basePoints": 130,
           "repetitionTax": [
             0,
             0,
@@ -3100,7 +3100,7 @@
         },
         {
           "models": 10,
-          "basePoints": 250,
+          "basePoints": 275,
           "repetitionTax": [
             0,
             0,
@@ -3184,5 +3184,5 @@
       ]
     }
   ],
-  "sourceLabel": "Warhammer 40,000 第 11 版 Space Wolves Faction Pack（GW MFM v1.6 · App v2.8.1）"
+  "sourceLabel": "Warhammer 40,000 第 11 版 Space Wolves Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }
