@@ -9,7 +9,7 @@ import { GREY_KNIGHTS_ROSTER_VALIDATORS } from './validators.ts';
 const GREY_KNIGHTS_BASELINE = greyKnightsBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Grey Knights (11th Edition Faction Pack v1.0 · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Grey Knights (11th Edition Faction Pack v1.0 · GW MFM v1.7).
  * Browser UI widget (GateOfInfinityWidget) is attached at boot via factions/grey-knights/index.ts.
  */
 export const GREY_KNIGHTS_FACTION_CONFIG: FactionConfig = {

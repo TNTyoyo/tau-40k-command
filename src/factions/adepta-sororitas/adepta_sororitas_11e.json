@@ -1,12 +1,12 @@
 {
   "factionId": "adepta-sororitas",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Adepta Sororitas Faction Pack / 官方 App v2.8.1 & GW MFM v1.6",
-  "updatedAt": "2026-12-02",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Adepta Sororitas Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Adepta Sororitas",
   "nameZh": "戰鬥修女",
   "isMockSample": false,
-  "dataVersion": "11e-mfm-1.6-2026-12",
+  "dataVersion": "11e-mfm-1.7-2026-12",
   "lastSyncedAt": "2026-12-02T00:00:00.000Z",
   "armyRuleNameEn": "Acts of Faith (Miracle Dice)",
   "armyRuleNameZh": "信仰奇蹟 (Acts of Faith · 奇蹟骰池)",
@@ -971,7 +971,7 @@
           "detachmentId": "as-chorus-of-condemnation",
           "nameEn": "Symphonic Payload (Upgrade)",
           "nameZh": "交響彈藥（升級強化）",
-          "points": 10,
+          "points": 15,
           "restrictionEn": "Exorcist unit only.",
           "restrictionZh": "僅限驅魔戰車單位。",
           "textEn": "This unit can re-roll rolls to determine the Attacks characteristic of a weapon.",
@@ -1204,7 +1204,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 215
+          "basePoints": 245
         }
       ],
       "stats": {
@@ -1376,7 +1376,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 135
+          "basePoints": 125
         }
       ],
       "stats": {
@@ -1529,7 +1529,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 245
+          "basePoints": 260
         }
       ],
       "stats": {
@@ -1758,7 +1758,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 135
+          "basePoints": 155
         }
       ],
       "stats": {
@@ -2022,8 +2022,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -2165,8 +2165,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "preGameTags": [
@@ -2671,7 +2671,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 55
+          "basePoints": 45
         }
       ],
       "stats": {
@@ -2771,8 +2771,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -2794,7 +2794,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 40
+          "basePoints": 30
         }
       ],
       "stats": {
@@ -2893,7 +2893,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 45
+          "basePoints": 35
         }
       ],
       "stats": {
@@ -2978,8 +2978,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -3086,8 +3086,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -3506,7 +3506,7 @@
             0,
             10
           ],
-          "basePoints": 90
+          "basePoints": 100
         }
       ],
       "stats": {
@@ -3633,8 +3633,8 @@
       "wargearOptions": [
         {
           "id": "dom-special",
-          "nameEn": "4x Special Weapons (MFM v1.6)",
-          "nameZh": "4 挺特殊武器配置（MFM v1.6）",
+          "nameEn": "4x Special Weapons (MFM v1.7)",
+          "nameZh": "4 挺特殊武器配置（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "stormbolter",
@@ -3848,8 +3848,8 @@
       "wargearOptions": [
         {
           "id": "ret-heavy",
-          "nameEn": "4x Heavy Weapons (MFM v1.6)",
-          "nameZh": "4 挺重武器配置（MFM v1.6）",
+          "nameEn": "4x Heavy Weapons (MFM v1.7)",
+          "nameZh": "4 挺重武器配置（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -4162,7 +4162,7 @@
         },
         {
           "models": 10,
-          "basePoints": 140
+          "basePoints": 150
         }
       ],
       "stats": {
@@ -4632,7 +4632,7 @@
             15,
             15
           ],
-          "basePoints": 100
+          "basePoints": 110
         }
       ],
       "stats": {
@@ -4755,8 +4755,8 @@
       "wargearOptions": [
         {
           "id": "imm-turret",
-          "nameEn": "Turret Weapon (MFM v1.6)",
-          "nameZh": "砲塔主武器（MFM v1.6）",
+          "nameEn": "Turret Weapon (MFM v1.7)",
+          "nameZh": "砲塔主武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "flamer",
@@ -4860,7 +4860,7 @@
             10,
             10
           ],
-          "basePoints": 65
+          "basePoints": 75
         }
       ],
       "stats": {
@@ -4989,7 +4989,7 @@
             0,
             10
           ],
-          "basePoints": 165
+          "basePoints": 185
         }
       ],
       "stats": {
@@ -5120,8 +5120,8 @@
       "wargearOptions": [
         {
           "id": "pw-main",
-          "nameEn": "Main Heavy Weapon (MFM v1.6)",
-          "nameZh": "全隊重武器配置（MFM v1.6）",
+          "nameEn": "Main Heavy Weapon (MFM v1.7)",
+          "nameZh": "全隊重武器配置（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "applyToModelCount": true,
@@ -5153,9 +5153,9 @@
             },
             {
               "id": "mm",
-              "labelEn": "3x Multi-meltas (+30 pts · +10 each)",
-              "labelZh": "3 挺多管熱熔砲（+30 分・每架 +10 分）",
-              "pointsDelta": 30,
+              "labelEn": "3x Multi-meltas (+15 pts · +5 each)",
+              "labelZh": "3 挺多管熱熔砲（+15 分・每架 +5 分）",
+              "pointsDelta": 15,
               "addsWeaponIds": [
                 "as-w-pw-mm"
               ],
@@ -5233,7 +5233,7 @@
             0,
             20
           ],
-          "basePoints": 165
+          "basePoints": 175
         }
       ],
       "stats": {
@@ -5425,7 +5425,7 @@
             0,
             40
           ],
-          "basePoints": 175
+          "basePoints": 180
         }
       ],
       "stats": {
@@ -5806,8 +5806,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Leader/Support roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、領袖／支援資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     }

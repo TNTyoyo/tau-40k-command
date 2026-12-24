@@ -20,7 +20,7 @@ function makeUnit(
 
 /**
  * 11th Edition Imperial Knights 2,000-pt Starter (Valourstrike Lance 2DP + Dominus Foebreakers 1DP = 3DP)
- * Exact MFM v1.6 points: 1,990 / 2,000 pts, 0 errors!
+ * Exact MFM v1.7 points: 1,990 / 2,000 pts, 0 errors!
  */
 export const DEFAULT_IK_ROSTER: ArmyRoster = {
   id: 'ik-starter-2000-11e',
@@ -28,7 +28,7 @@ export const DEFAULT_IK_ROSTER: ArmyRoster = {
   factionId: 'imperial-knights',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['ik-valourstrike-lance', 'ik-dominus-foebreakers'],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ik-2k-canis', 'ik-canis-rex', 1, { isWarlord: true }), // 415
     makeUnit('ik-2k-cas', 'ik-knight-castellan', 1, { enhancementId: 'ik-enh-df-plate' }), // 425 + 30 = 455
@@ -41,7 +41,7 @@ export const DEFAULT_IK_ROSTER: ArmyRoster = {
 
 /**
  * 11th Edition Imperial Knights 1,000-pt Novice Starter (Valourstrike Lance · 2DP)
- * Exact MFM v1.6 points: 990 / 1,000 pts, 0 errors!
+ * Exact MFM v1.7 points: 990 / 1,000 pts, 0 errors!
  */
 export const STARTER_1000_IK_ROSTER: ArmyRoster = {
   id: 'ik-starter-1000-11e',
@@ -49,7 +49,7 @@ export const STARTER_1000_IK_ROSTER: ArmyRoster = {
   factionId: 'imperial-knights',
   battleSize: 'incursion',
   selectedDetachmentIds: ['ik-valourstrike-lance'],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     makeUnit('ik-1k-cru', 'ik-knight-crusader', 1, { isWarlord: true, enhancementId: 'ik-enh-vl-helm' }), // 395 + 25 = 420
     makeUnit('ik-1k-wg1', 'ik-armiger-warglaive', 1), // 140

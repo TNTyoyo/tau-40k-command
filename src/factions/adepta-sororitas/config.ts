@@ -9,7 +9,7 @@ import { ADEPTA_SORORITAS_ROSTER_VALIDATORS } from './validators.ts';
 const ADEPTA_SORORITAS_BASELINE = adeptaSororitasBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Adepta Sororitas (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Adepta Sororitas (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (MiracleDiceWidget) is attached at boot via factions/adepta-sororitas/index.ts.
  */
 export const ADEPTA_SORORITAS_FACTION_CONFIG: FactionConfig = {

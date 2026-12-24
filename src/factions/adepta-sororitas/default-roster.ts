@@ -1,24 +1,24 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Adepta Sororitas 2,000-pt Strike Force Starter Roster (GW MFM v1.6).
- * Total: 1,995 / 2,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs).
+ * 11th Edition Adepta Sororitas 2,000-pt Strike Force Starter Roster (GW MFM v1.7).
+ * Total: 1,985 / 2,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs).
  * Showcases 11E Leader + Support co-attachment, Morvenn Vahl + Paragons, Celestine + Zephyrim, Immolator + Rhino:
- * - Morvenn Vahl (Warlord, 215) + Saint Celestine (135) + Junith Eruita (105)
- * - Canoness (60 + Mantle of Ophelia 20 = 80) + Palatine (50 + Through Suffering, Strength 25 = 75)
- * - Hospitaller (SUPPORT, 65) + Dialogus (SUPPORT, 40)
- * - 2x Battle Sisters Squad 10m (100x2 = 200) + Celestian Sacresants 10m (150) + Dominion Squad 10m (90)
+ * - Morvenn Vahl (Warlord, 245) + Saint Celestine (125) + Junith Eruita (105)
+ * - Canoness (60 + Mantle of Ophelia 20 = 80)
+ * - Hospitaller (SUPPORT, 65) + Dialogus (SUPPORT, 30)
+ * - 2x Battle Sisters Squad 10m (100x2 = 200) + Celestian Sacresants 10m (150) + Dominion Squad 10m (100)
  * - Seraphim Squad 5m (75) + Zephyrim Squad 5m (75)
- * - Paragon Warsuits 3m w/ 3x Multi-meltas (165+30 = 195) + 2x Castigator (165x2 = 330)
- * - Immolator (100) + Sororitas Rhino (65)
+ * - Paragon Warsuits 3m w/ 3x Multi-meltas (185+15 = 200) + 2x Castigator (175x2 = 350)
+ * - Immolator (110) + Sororitas Rhino (75)
  */
 export const DEFAULT_AS_ROSTER: ArmyRoster = {
   id: 'as-starter-2000-11e',
-  name: '戰鬥修女・神聖殉道者奇蹟遠征軍 (11E · 1,995 分)',
+  name: '戰鬥修女・神聖殉道者奇蹟遠征軍 (11E · 1,985 分)',
   factionId: 'adepta-sororitas',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['as-hallowed-martyrs'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'as-2k-vahl',
@@ -60,16 +60,6 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       selectedDrones: [],
       unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '戰鬥修女長', choices: {} }],
-    },
-    {
-      instanceId: 'as-2k-palatine',
-      unitId: 'as-palatine',
-      modelCount: 1,
-      isWarlord: false,
-      enhancementId: 'as-enh-hm-through-suffering-strength',
-      selectedDrones: [],
-      unitWideChoices: {},
-      modelSelections: [{ modelIndex: 1, label: '帕拉丁副官', choices: {} }],
     },
     {
       instanceId: 'as-2k-hospitaller',
@@ -220,23 +210,22 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
 };
 
 /**
- * 11th Edition Adepta Sororitas 1,000-pt Incursion Novice Starter Roster (GW MFM v1.6).
- * Total: 990 / 1,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs, 2/2 Enhancements).
+ * 11th Edition Adepta Sororitas 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7).
+ * Total: 995 / 1,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs, 0/2 Enhancements).
  */
 export const STARTER_1000_AS_ROSTER: ArmyRoster = {
   id: 'as-starter-1000-11e',
-  name: '戰鬥修女・新手千分殉道者修會 (11E · 990 分)',
+  name: '戰鬥修女・新手千分殉道者修會 (11E · 995 分)',
   factionId: 'adepta-sororitas',
   battleSize: 'incursion',
   selectedDetachmentIds: ['as-hallowed-martyrs'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'as-1k-canoness',
       unitId: 'as-canoness',
       modelCount: 1,
       isWarlord: true,
-      enhancementId: 'as-enh-hm-mantle-of-ophelia',
       selectedDrones: [],
       unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '戰鬥修女長（戰帥）', choices: {} }],
@@ -246,7 +235,6 @@ export const STARTER_1000_AS_ROSTER: ArmyRoster = {
       unitId: 'as-palatine',
       modelCount: 1,
       isWarlord: false,
-      enhancementId: 'as-enh-hm-through-suffering-strength',
       selectedDrones: [],
       unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '帕拉丁副官', choices: {} }],

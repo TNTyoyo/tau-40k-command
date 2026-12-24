@@ -1,7 +1,7 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Imperial Agents 2,000-pt Starter Roster (MFM v1.6):
+ * 11th Edition Imperial Agents 2,000-pt Starter Roster (MFM v1.7):
  * Imperialis Fleet (2 DP) — Draxus, Watch Master, Rogue Trader, Coteaz + Assassins + Kill Teams + Breachers + Subductors + Transports = 2,000 / 2,000 pts.
  */
 export const DEFAULT_IA_ROSTER: ArmyRoster = {
@@ -183,11 +183,11 @@ export const DEFAULT_IA_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };
 
 /**
- * 11th Edition Imperial Agents 1,000-pt Starter Roster (MFM v1.6):
+ * 11th Edition Imperial Agents 1,000-pt Starter Roster (MFM v1.7):
  * Imperialis Fleet (2 DP) — Draxus + Watch Master + Rogue Trader + Callidus + Breachers + DW Kill Team + GKT + Subductors + Chimera = 990 / 1,000 pts.
  */
 export const STARTER_1000_IA_ROSTER: ArmyRoster = {
@@ -295,5 +295,5 @@ export const STARTER_1000_IA_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-06T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };

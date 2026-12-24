@@ -3,7 +3,7 @@
   "ruleset_version": "11e",
   "nameEn": "Adeptus Mechanicus",
   "nameZh": "機械修會",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Adeptus Mechanicus Faction Pack (App v2.8.1 · GW MFM v1.6)",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Adeptus Mechanicus Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "lastSyncedAt": "2026-12-06",
   "armyRules": [
     {
@@ -1268,7 +1268,7 @@
           "id": "admech-enh-cc-necro",
           "nameEn": "Necromechanic",
           "nameZh": "死靈技師（傷害歸零）",
-          "points": 20,
+          "points": 40,
           "detachmentId": "admech-cohort-cybernetica",
           "textEn": "Once per battle round, change Damage of 1 failed save on friendly VEHICLE within 12\" to 0.",
           "textZh": "每戰輪 1 次將 12\" 內友軍機僕／載具 1 次豁免失敗的傷害改為 0！",
@@ -1639,7 +1639,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 220
+          "basePoints": 245
         }
       ],
       "rangedWeapons": [
@@ -1761,7 +1761,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 180
+          "basePoints": 205
         }
       ],
       "rangedWeapons": [
@@ -1963,7 +1963,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 35
+          "basePoints": 30
         }
       ],
       "rangedWeapons": [
@@ -2280,7 +2280,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 55
+          "basePoints": 65
         }
       ],
       "rangedWeapons": [
@@ -2723,7 +2723,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 85
+          "basePoints": 80
         }
       ],
       "rangedWeapons": [
@@ -3035,11 +3035,11 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 60
+          "basePoints": 50
         },
         {
           "models": 10,
-          "basePoints": 120
+          "basePoints": 100
         }
       ],
       "rangedWeapons": [
@@ -3083,7 +3083,7 @@
           "nameZh": "5+ 無懼傷痛 ＋ 靜電麻痺（// TODO: 待勘誤核對 (11E)）",
           "type": "datasheet",
           "textEn": "Feel No Pain 5+. Points (5=60 / 10=120) verified on 40k.app. // TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文",
-          "textZh": "MFM v1.6 點數（5人 60 分／10人 120 分）已核對；內建 5++／5+ FNP。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
+          "textZh": "MFM v1.7 點數（5人 60 分／10人 120 分）已核對；內建 5++／5+ FNP。（// TODO: 待勘誤核對 (11E) 完整數值、武器與技能條文）"
         }
       ],
       "wargearOptions": [],
@@ -3120,11 +3120,11 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 65
+          "basePoints": 55
         },
         {
           "models": 10,
-          "basePoints": 130
+          "basePoints": 110
         }
       ],
       "rangedWeapons": [],
@@ -3189,7 +3189,7 @@
       "pointsTiers": [
         {
           "models": 5,
-          "basePoints": 100,
+          "basePoints": 90,
           "repetitionTax": [
             0,
             0,
@@ -3416,11 +3416,11 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 140
+          "basePoints": 130
         },
         {
           "models": 6,
-          "basePoints": 290
+          "basePoints": 260
         }
       ],
       "rangedWeapons": [
@@ -4623,7 +4623,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 80,
+          "basePoints": 85,
           "repetitionTax": [
             0,
             0,
@@ -4632,7 +4632,7 @@
         },
         {
           "models": 2,
-          "basePoints": 160,
+          "basePoints": 170,
           "repetitionTax": [
             0,
             0,
@@ -4641,7 +4641,7 @@
         },
         {
           "models": 3,
-          "basePoints": 250,
+          "basePoints": 265,
           "repetitionTax": [
             0,
             0,
@@ -4669,7 +4669,7 @@
         {
           "id": "admech-w-ironstrider-ballistarii-r2",
           "nameEn": "Twin cognis lascannon",
-          "nameZh": "雙聯機魂雷射砲（+10分）",
+          "nameZh": "雙聯機魂雷射砲（+5分）",
           "type": "ranged",
           "range": "48\"",
           "attacks": "2",
@@ -4705,7 +4705,7 @@
           "nameZh": "高架步行者（突進／撤退皆可射擊！）＋5+ 返 CP",
           "type": "datasheet",
           "textEn": "Eligible to shoot after Advancing or Falling Back, re-rolls Desperate Escape tests. 5+ CP refund on Stratagems.",
-          "textZh": "高速反甲機動火力平台！突進與撤退皆可照常開火，雙聯雷射（+10 分）帶連擊 1＋雙聯重擲致傷！"
+          "textZh": "高速反甲機動火力平台！突進與撤退皆可照常開火，雙聯雷射（+5 分）帶連擊 1＋雙聯重擲致傷！"
         }
       ],
       "wargearOptions": [],
@@ -4751,7 +4751,7 @@
         },
         {
           "models": 4,
-          "basePoints": 300,
+          "basePoints": 320,
           "repetitionTax": [
             0,
             0,
@@ -4882,7 +4882,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 150
+          "basePoints": 160
         }
       ],
       "rangedWeapons": [
@@ -5027,7 +5027,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 160
+          "basePoints": 170
         }
       ],
       "rangedWeapons": [
@@ -5155,15 +5155,15 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 55
+          "basePoints": 50
         },
         {
           "models": 2,
-          "basePoints": 95
+          "basePoints": 90
         },
         {
           "models": 3,
-          "basePoints": 140
+          "basePoints": 130
         }
       ],
       "rangedWeapons": [
@@ -5324,5 +5324,5 @@
       "preGameTags": []
     }
   ],
-  "updatedAt": "2026-12-06"
+  "updatedAt": "2026-12-09"
 }

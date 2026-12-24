@@ -159,7 +159,7 @@ test('Grey Knights 11E #1: 26 non-Legends units (0 Legends), 9 detachments (0 Un
   // 0-error 2,000-pt & 1,000-pt starters
   const sum2k = evaluateRoster(DEFAULT_GK_ROSTER, gkConfig.baseline, gkConfig.validators);
   assert.equal(sum2k.isValid, true, JSON.stringify(sum2k.issues));
-  assert.equal(sum2k.totalPoints, 1985);
+  assert.equal(sum2k.totalPoints, 1965);
   assert.equal(sum2k.dpUsed, 3);
 
   const sum1k = evaluateRoster(STARTER_1000_GK_ROSTER, gkConfig.baseline, gkConfig.validators);

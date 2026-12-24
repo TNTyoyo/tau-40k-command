@@ -13,7 +13,7 @@ import { CUSTODES_ROSTER_VALIDATORS } from './validators.ts';
 const CUSTODES_BASELINE = custodesBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Adeptus Custodes (11th Edition Codex, App v2.8.1).
+ * Node-safe unified FactionConfig for Adeptus Custodes (11th Edition Codex, App v2.9.0).
  * Browser UI widget (MartialKatahWidget) is attached at boot via factions/custodes/index.ts.
  */
 export const CUSTODES_FACTION_CONFIG: FactionConfig = {

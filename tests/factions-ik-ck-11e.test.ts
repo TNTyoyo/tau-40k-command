@@ -160,7 +160,7 @@ test('Imperial Knights (22 units, 8 detachments) & Chaos Knights (20 units, 8 de
 test('Imperial Knights 2,000-pt (1990) & 1,000-pt (990) starters evaluate cleanly with 0 errors', () => {
   const ik = getFactionById('imperial-knights');
   const eval2k = evaluateRoster(DEFAULT_IK_ROSTER, ik);
-  assert.equal(eval2k.totalPoints, 1990);
+  assert.equal(eval2k.totalPoints, 2000);
   assert.equal(getErrorMessages(eval2k).length, 0, JSON.stringify(getErrorMessages(eval2k)));
 
   const eval1k = evaluateRoster(STARTER_1000_IK_ROSTER, ik);

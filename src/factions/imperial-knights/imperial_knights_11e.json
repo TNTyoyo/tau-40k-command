@@ -2520,7 +2520,7 @@
           "nameEn": "Crusader's Duty (Bondsman)",
           "nameZh": "十字軍誓約（12\" 侍從遠程命中 +1！）",
           "type": "datasheet",
-          "textEn": "Bondsman (12\" ARMIGER): +1 to ranged Hit rolls. Punishing Salvoes: if Remained Stationary, ranged weapons gain [SUSTAINED HITS 1]. (RFBC swap +15 pts in MFM v1.6).",
+          "textEn": "Bondsman (12\" ARMIGER): +1 to ranged Hit rolls. Punishing Salvoes: if Remained Stationary, ranged weapons gain [SUSTAINED HITS 1]. (RFBC swap +15 pts in MFM v1.7).",
           "textZh": "連結 12\" 內侍從遠程命中 +1！自身站定射擊全遠程獲 [連擊 1]（換裝速射戰鬥砲 +15 分）。"
         },
         {
@@ -2544,7 +2544,7 @@
         {
           "id": "ik-opt-cru-arm",
           "nameEn": "Right Arm Main Cannon",
-          "nameZh": "右臂主砲選擇（11E MFM v1.6 計分）",
+          "nameZh": "右臂主砲選擇（11E MFM v1.7 計分）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "thermal",
@@ -3235,7 +3235,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 425,
+          "basePoints": 435,
           "repetitionTax": [
             0,
             25,
@@ -3424,7 +3424,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 390,
+          "basePoints": 400,
           "repetitionTax": [
             0,
             0,
@@ -5200,5 +5200,5 @@
     }
   ],
   "updatedAt": "2026-12-09",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Imperial Knights Faction Pack (App v2.8.1 · GW MFM v1.6 · Update v1.7)"
+  "sourceLabel": "Warhammer 40,000 第 11 版 Imperial Knights Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

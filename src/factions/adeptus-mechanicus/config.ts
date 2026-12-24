@@ -9,7 +9,7 @@ import { ADMECH_ROSTER_VALIDATORS } from './validators.ts';
 const ADMECH_BASELINE = admechBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Adeptus Mechanicus (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Adeptus Mechanicus (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (DoctrinaImperativesWidget) is attached at boot via factions/adeptus-mechanicus/index.ts.
  */
 export const ADMECH_FACTION_CONFIG: FactionConfig = {

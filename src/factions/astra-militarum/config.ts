@@ -9,7 +9,7 @@ import { ASTRA_MILITARUM_ROSTER_VALIDATORS } from './validators.ts';
 const ASTRA_MILITARUM_BASELINE = astraMilitarumBaselineRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Astra Militarum (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Astra Militarum (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (VoiceOfCommandWidget) is attached at boot via factions/astra-militarum/index.ts.
  */
 export const ASTRA_MILITARUM_FACTION_CONFIG: FactionConfig = {

@@ -21,7 +21,7 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
   const trajann = byId.get('cust-trajann-valoris')!;
   assert.equal(trajann.role, 'Epic Hero');
   assert.equal(trajann.maxCopies, 1);
-  assert.equal(trajann.pointsTiers[0].basePoints, 265);
+  assert.equal(trajann.pointsTiers[0].basePoints, 280);
   assert.deepEqual(
     [trajann.stats.m, trajann.stats.t, trajann.stats.sv, trajann.stats.invuln, trajann.stats.w, trajann.stats.ld, trajann.stats.oc],
     ['8"', 7, '2+', '4+', 10, '5+', 2]
@@ -30,11 +30,11 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
 
   // 2. Blade Champion
   const bc = byId.get('cust-blade-champion')!;
-  assert.equal(bc.pointsTiers[0].basePoints, 175);
+  assert.equal(bc.pointsTiers[0].basePoints, 165);
   assert.deepEqual(bc.pointsTiers[0].repetitionTax, [0, 0, 20]);
   assert.equal(bc.meleeWeapons.length, 3);
 
-  // 3. Shield-Captain (+25 pts Praesidium Shield wargear)
+  // 3. Shield-Captain (+35 pts Praesidium Shield wargear)
   const sc = byId.get('cust-shield-captain')!;
   assert.equal(sc.pointsTiers[0].basePoints, 180);
   assert.deepEqual(sc.pointsTiers[0].repetitionTax, [0, 20]);
@@ -44,7 +44,7 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
     unitWideChoices: { 'opt-cust-sc-loadout': 'ch-sc-pyrithite-shield' },
   };
   assert.equal(resolveUnitLoadout(sc, scDefault, 'adeptus-custodes').wargearPoints, 0);
-  assert.equal(resolveUnitLoadout(sc, scWithShield, 'adeptus-custodes').wargearPoints, 25);
+  assert.equal(resolveUnitLoadout(sc, scWithShield, 'adeptus-custodes').wargearPoints, 35);
 
   // Verify progressive tax + wargear surcharge in evaluateRoster
   const twoScRoster: ArmyRoster = {
@@ -60,13 +60,13 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
     updatedAt: '',
   };
   const twoScEval = evaluateRoster(twoScRoster, custodes);
-  assert.equal(twoScEval.unitPricing['sc-1'].totalPoints, 205); // 180 + 25 shield
+  assert.equal(twoScEval.unitPricing['sc-1'].totalPoints, 215); // 180 + 35 shield
   assert.equal(twoScEval.unitPricing['sc-2'].totalPoints, 200); // 180 + 20 tax
-  assert.equal(twoScEval.totalPoints, 405);
+  assert.equal(twoScEval.totalPoints, 415);
 
   // 4. Allarus Shield-Captain
   const sca = byId.get('cust-shield-captain-allarus')!;
-  assert.equal(sca.pointsTiers[0].basePoints, 185);
+  assert.equal(sca.pointsTiers[0].basePoints, 175);
   assert.deepEqual(sca.pointsTiers[0].repetitionTax, [0, 20]);
   assert.equal(sca.stats.t, 8);
   assert.equal(sca.stats.w, 9);
@@ -78,24 +78,24 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
   assert.equal(scd.stats.m, '12"');
   assert.equal(scd.stats.w, 10);
 
-  // 6 & 7. Custodian Guard & Sentinel Guard (3=240, 4+: 270)
+  // 6 & 7. Custodian Guard & Sentinel Guard (3=230, 4+: 260)
   for (const id of ['cust-custodian-guard', 'cust-sentinel-guard']) {
     const u = byId.get(id)!;
     assert.equal(u.role, 'Battleline');
     assert.equal(u.pointsTiers[0].models, 3);
-    assert.equal(u.pointsTiers[0].basePoints, 240);
+    assert.equal(u.pointsTiers[0].basePoints, 230);
     assert.deepEqual(u.pointsTiers[0].repetitionTax, [0, 0, 0, 30]);
     assert.equal(u.stats.w, 5);
     assert.equal(u.stats.oc, 3);
   }
 
-  // 8. Custodian Wardens (2=200 / 3=295, 2+: +30)
+  // 8. Custodian Wardens (2=190 / 3=285, 3+: +40)
   const wd = byId.get('cust-wardens')!;
   assert.deepEqual(
     wd.pointsTiers.map((t) => [t.models, t.basePoints, t.repetitionTax]),
     [
-      [2, 200, [0, 30]],
-      [3, 295, [0, 30]],
+      [2, 190, [0, 0, 40]],
+      [3, 285, [0, 0, 40]],
     ]
   );
 
@@ -143,12 +143,12 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
   assert.ok(ws.keywords.includes('SCOUTS 7"'));
 });
 
-test('Custodes Stage 2 #2: Default 2,000-pt Guardians of the Throne starter roster is exact 2000/2000 pts with 0 errors', () => {
+test('Custodes Stage 2 #2: Default 2,000-pt Guardians of the Throne starter roster is 1965/2000 pts with 0 errors (MFM v1.7)', () => {
   const starter = custodesConfig.defaultRoster;
   const evalRes = evaluateRoster(starter, custodes);
 
-  assert.equal(evalRes.totalPoints, 2000, `Expected 2000 pts, got ${evalRes.totalPoints}`);
-  assert.equal(evalRes.remainingPoints, 0);
+  assert.equal(evalRes.totalPoints, 1965, `Expected 1965 pts, got ${evalRes.totalPoints}`);
+  assert.equal(evalRes.remainingPoints, 35);
   assert.equal(evalRes.dpUsed, 3);
   assert.equal(evalRes.dpLimit, 3);
   assert.equal(evalRes.enhancementSlotsUsed, 2);

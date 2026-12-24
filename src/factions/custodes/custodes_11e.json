@@ -1,12 +1,12 @@
 {
   "factionId": "adeptus-custodes",
   "ruleset_version": "11e",
-  "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-  "updatedAt": "2026-11-30",
+  "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Adeptus Custodes",
   "nameZh": "帝皇禁軍",
   "isMockSample": false,
-  "dataVersion": "11e-codex-2026.10-full-36u-13d",
+  "dataVersion": "11e-codex-2026.12-mfm-v1.7-36u-13d",
   "lastSyncedAt": "2026-11-30T05:00:00Z",
   "armyRuleNameEn": "Martial Ka'tah & Custodes Army Rules",
   "armyRuleNameZh": "武藝型態 (Martial Ka'tah) 與禁軍軍團規則",
@@ -891,7 +891,7 @@
           "detachmentId": "cust-auric-champions",
           "nameEn": "Superior Creation",
           "nameZh": "至高造物",
-          "points": 30,
+          "points": 35,
           "eligibleKeywords": [
             "ADEPTUS CUSTODES",
             "INFANTRY"
@@ -1182,7 +1182,7 @@
           "detachmentId": "cust-might-of-the-moritoi",
           "nameEn": "Augury Uplink",
           "nameZh": "占卜連線",
-          "points": 30,
+          "points": 40,
           "isUpgrade": true,
           "maxCopies": 1,
           "eligibleKeywords": [
@@ -1495,7 +1495,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 265
+          "basePoints": 280
         }
       ],
       "stats": {
@@ -1621,8 +1621,8 @@
           "textZh": "每場戰鬥限一次，近戰階段開始時擇一發動：守望者戰斧本階段攻擊次數改為 A12，或本模型本階段獲得 2+ 絕對豁免。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-blade-champion",
@@ -1633,7 +1633,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 175,
+          "basePoints": 165,
           "repetitionTax": [
             0,
             0,
@@ -1763,8 +1763,8 @@
           "textZh": "每場戰鬥限一次，我方衝鋒階段中，本模型所率領單位即使本回合執行過突進，依然可宣告衝鋒。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-shield-captain",
@@ -1928,9 +1928,9 @@
         {
           "id": "opt-cust-sc-loadout",
           "nameEn": "Weapon & Shield Loadout",
-          "nameZh": "連長武裝配置（執政盾 +25 pts）",
+          "nameZh": "連長武裝配置（執政盾 +35 pts）",
           "scope": "unit-wide",
-          "ruleSummaryZh": "長矛／戰斧免費互換；改配炎晶矛或典範劍搭「執政盾 (Praesidium Shield)」需 +25 pts（自身承受傷害 -1）。",
+          "ruleSummaryZh": "長矛／戰斧免費互換；改配炎晶矛或典範劍搭「執政盾 (Praesidium Shield)」需 +35 pts（自身承受傷害 -1）。",
           "defaultChoiceId": "ch-sc-spear",
           "choices": [
             {
@@ -1953,9 +1953,9 @@
             },
             {
               "id": "ch-sc-pyrithite-shield",
-              "labelEn": "Pyrithite spear + Praesidium shield (+25 pts)",
-              "labelZh": "炎晶熱熔長矛 ＋ 執政盾 (+25 pts)",
-              "pointsDelta": 25,
+              "labelEn": "Pyrithite spear + Praesidium shield (+35 pts)",
+              "labelZh": "炎晶熱熔長矛 ＋ 執政盾 (+35 pts)",
+              "pointsDelta": 35,
               "addsWeaponIds": [
                 "w-cust-sc-pyrithite-ranged",
                 "w-cust-sc-pyrithite-melee"
@@ -1964,9 +1964,9 @@
             },
             {
               "id": "ch-sc-paragon-shield",
-              "labelEn": "Eternity-pattern paragon blade + Praesidium shield (+25 pts)",
-              "labelZh": "永恆型典範巨劍 ＋ 執政盾 (+25 pts)",
-              "pointsDelta": 25,
+              "labelEn": "Eternity-pattern paragon blade + Praesidium shield (+35 pts)",
+              "labelZh": "永恆型典範巨劍 ＋ 執政盾 (+35 pts)",
+              "pointsDelta": 35,
               "addsWeaponIds": [
                 "w-cust-sc-paragon-melee"
               ],
@@ -2025,8 +2025,8 @@
           "textZh": "若選配執政盾 (+25 pts)，分配給本模型的攻擊傷害 -1（最低為 1）。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-shield-captain-allarus",
@@ -2037,7 +2037,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 185,
+          "basePoints": 175,
           "repetitionTax": [
             0,
             20
@@ -2227,8 +2227,8 @@
           "textZh": "每場戰鬥限一次，對手回合結束時若未與敵軍接戰，可將本模型與所率領終結者小隊收起置入預備隊，下回合重新深打降落。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-shield-captain-dawneagle",
@@ -2391,8 +2391,8 @@
           "textZh": "每場戰鬥限一次，近戰階段結束時可執行額外高速移動拉開距離或搶佔戰略點。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-custodian-guard",
@@ -2403,7 +2403,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 240,
+          "basePoints": 230,
           "repetitionTax": [
             0,
             0,
@@ -2526,8 +2526,8 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-sentinel-guard",
@@ -2538,7 +2538,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 240,
+          "basePoints": 230,
           "repetitionTax": [
             0,
             0,
@@ -2670,8 +2670,8 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-wardens",
@@ -2682,18 +2682,20 @@
       "pointsTiers": [
         {
           "models": 2,
-          "basePoints": 200,
+          "basePoints": 190,
           "repetitionTax": [
             0,
-            30
+            0,
+            40
           ]
         },
         {
           "models": 3,
-          "basePoints": 295,
+          "basePoints": 285,
           "repetitionTax": [
             0,
-            30
+            0,
+            40
           ]
         }
       ],
@@ -2868,8 +2870,8 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-allarus",
@@ -3083,8 +3085,8 @@
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-vertus-praetors",
@@ -3233,8 +3235,8 @@
           "textZh": "每場戰鬥限一次，一般移動或突進飛越敵軍單位後，每台摩托擲 1 顆 D6，每擲出 2+ 造成 2 點致命傷。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-prosecutors",
@@ -3338,8 +3340,8 @@
           "textZh": "遠程射擊敵方 [靈能者] (PSYKER) 單位時，武器獲得 [精準] 與 [毀滅創傷]。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-witchseekers",
@@ -3455,8 +3457,8 @@
           "textZh": "我方射擊階段開火後，指定 1 支被本單位命中的敵軍單位，立即強制進行一次戰鬥震懾檢定。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-knight-centura",
@@ -3631,8 +3633,8 @@
       "preGameTags": [
         "Scouts"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "isSupportLeader": true
     },
     {
@@ -3713,8 +3715,8 @@
           "textZh": "以本單位為目標之敵方近戰攻擊命中擲骰 -1。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-anathema-rhino",
@@ -3850,8 +3852,8 @@
         }
       ],
       "transportCapacity": 12,
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -3873,7 +3875,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 285,
+          "basePoints": 270,
           "repetitionTax": [
             0,
             0,
@@ -3951,8 +3953,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-aquilon-talons",
@@ -3963,7 +3965,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 275,
+          "basePoints": 260,
           "repetitionTax": [
             0,
             0,
@@ -4090,8 +4092,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-venatari-destroyers",
@@ -4102,7 +4104,7 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 255,
+          "basePoints": 230,
           "repetitionTax": [
             0,
             0,
@@ -4200,8 +4202,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-venatari-lances",
@@ -4309,8 +4311,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-gyrfalcon-jetbikes",
@@ -4321,11 +4323,11 @@
       "pointsTiers": [
         {
           "models": 2,
-          "basePoints": 260,
+          "basePoints": 250,
           "repetitionTax": [
             0,
-            20,
-            20
+            0,
+            30
           ]
         }
       ],
@@ -4492,8 +4494,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-coronus-grav-carrier",
@@ -4504,7 +4506,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 225,
+          "basePoints": 210,
           "repetitionTax": [
             0,
             0,
@@ -4659,8 +4661,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 8,
         "allowedKeywords": [
@@ -4831,8 +4833,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-caladius-annihilator",
@@ -4989,8 +4991,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-pallas-grav-attack",
@@ -5001,7 +5003,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 135
+          "basePoints": 125,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -5122,8 +5129,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-contemptor-achillus",
@@ -5298,8 +5305,8 @@
           "textZh": "針對本模型且力量 S > 韌性 T 之攻擊，致傷擲骰 -1。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-contemptor-galatus",
@@ -5310,7 +5317,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 220,
+          "basePoints": 230,
           "repetitionTax": [
             0,
             0,
@@ -5395,8 +5402,8 @@
           "textZh": "針對本模型且力量 S > 韌性 T 之攻擊，致傷擲骰 -1。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-telemon-dreadnought",
@@ -5407,11 +5414,11 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 280,
+          "basePoints": 290,
           "repetitionTax": [
             0,
-            30,
-            30
+            0,
+            20
           ]
         }
       ],
@@ -5615,8 +5622,8 @@
           "textZh": "分配給本模型的遠程攻擊傷害 D -1。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-ares-gunship",
@@ -5721,8 +5728,8 @@
           "textZh": "對手近戰階段結束時鎖定 24\" 內 1 支可見敵軍（非孤狼／飛行器）：直到下個我方回合結束對其射擊獲 [無視掩體]，且每名敵方模型擲 1D6，6 造成 1 致命傷（上限 6）。"
         }
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-orion-dropship",
@@ -5847,8 +5854,8 @@
         }
       ],
       "transportCapacity": 12,
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6)",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -5984,8 +5991,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-leg-aleya",
@@ -6074,8 +6081,8 @@
       "preGameTags": [
         "Scouts"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-leg-land-raider",
@@ -6248,8 +6255,8 @@
         }
       ],
       "transportCapacity": 6,
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30",
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09",
       "transportRules": {
         "capacity": 6,
         "allowedKeywords": [
@@ -6411,8 +6418,8 @@
       "oncePerBattleAbilities": [
         "Unyielding Ancient"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-leg-adrasite-spears",
@@ -6498,8 +6505,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-leg-pyrithite-spears",
@@ -6591,8 +6598,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     },
     {
       "id": "cust-leg-sagittarum",
@@ -6692,8 +6699,8 @@
       "preGameTags": [
         "Deep Strike"
       ],
-      "sourceLabel": "Codex: Adeptus Custodes 11e (App v2.8.1 Oct 2026 / Wahapedia 11e / MFM v1.6) · Legends",
-      "updatedAt": "2026-11-30"
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-09"
     }
   ]
 }

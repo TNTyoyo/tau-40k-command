@@ -1,12 +1,12 @@
 {
   "factionId": "astra-militarum",
   "ruleset_version": "11e",
-  "sourceLabel": "Warhammer 40,000 第 11 版 Astra Militarum Faction Pack / 官方 App v2.8.1 & GW MFM v1.6",
-  "updatedAt": "2026-12-02",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Astra Militarum Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+  "updatedAt": "2026-12-09",
   "nameEn": "Astra Militarum",
   "nameZh": "星界軍",
   "isMockSample": false,
-  "dataVersion": "11e-mfm-1.6-2026-12",
+  "dataVersion": "11e-mfm-1.7-2026-12",
   "lastSyncedAt": "2026-12-02T00:00:00.000Z",
   "armyRuleNameEn": "Voice of Command",
   "armyRuleNameZh": "指揮號令 (Voice of Command)",
@@ -1919,7 +1919,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 85
+          "basePoints": 70
         }
       ],
       "stats": {
@@ -2023,7 +2023,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 110
+          "basePoints": 130
         }
       ],
       "stats": {
@@ -2525,8 +2525,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -2651,8 +2651,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         },
         {
           "id": "am-lord-marshal-dreir-strategic-commander",
@@ -2874,7 +2874,7 @@
             15,
             15
           ],
-          "basePoints": 290
+          "basePoints": 275
         }
       ],
       "stats": {
@@ -3053,7 +3053,7 @@
             0,
             15
           ],
-          "basePoints": 195
+          "basePoints": 180
         }
       ],
       "stats": {
@@ -3217,8 +3217,8 @@
       "wargearOptions": [
         {
           "id": "lrc-turret",
-          "nameEn": "Turret Cannon (MFM v1.6)",
-          "nameZh": "砲塔主砲（MFM v1.6）",
+          "nameEn": "Turret Cannon (MFM v1.7)",
+          "nameZh": "砲塔主砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "bc",
@@ -3264,8 +3264,8 @@
         },
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -3297,8 +3297,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -3867,8 +3867,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ],
       "leaderTargets": [
@@ -3891,9 +3891,9 @@
           "repetitionTax": [
             0,
             0,
-            10
+            20
           ],
-          "basePoints": 85
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -4518,11 +4518,11 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 70
+          "basePoints": 65
         },
         {
           "models": 20,
-          "basePoints": 145
+          "basePoints": 130
         }
       ],
       "stats": {
@@ -4635,11 +4635,11 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 70
+          "basePoints": 65
         },
         {
           "models": 20,
-          "basePoints": 135
+          "basePoints": 130
         }
       ],
       "stats": {
@@ -4752,11 +4752,11 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 70
+          "basePoints": 65
         },
         {
           "models": 20,
-          "basePoints": 135
+          "basePoints": 120
         }
       ],
       "stats": {
@@ -5088,8 +5088,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },
@@ -5246,7 +5246,7 @@
             0,
             10
           ],
-          "basePoints": 75
+          "basePoints": 70
         },
         {
           "models": 10,
@@ -5997,8 +5997,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },
@@ -6387,8 +6387,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },
@@ -7042,7 +7042,7 @@
             0,
             15
           ],
-          "basePoints": 260
+          "basePoints": 245
         }
       ],
       "stats": {
@@ -7335,8 +7335,8 @@
       "wargearOptions": [
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -7368,8 +7368,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -7580,8 +7580,8 @@
       "wargearOptions": [
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -7613,8 +7613,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -7824,8 +7824,8 @@
       "wargearOptions": [
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -7857,8 +7857,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8068,8 +8068,8 @@
       "wargearOptions": [
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8101,8 +8101,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8313,8 +8313,8 @@
       "wargearOptions": [
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8346,8 +8346,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8558,8 +8558,8 @@
       "wargearOptions": [
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8591,8 +8591,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8800,8 +8800,8 @@
       "wargearOptions": [
         {
           "id": "lr-hull",
-          "nameEn": "Hull Weapon (MFM v1.6)",
-          "nameZh": "車體武器（MFM v1.6）",
+          "nameEn": "Hull Weapon (MFM v1.7)",
+          "nameZh": "車體武器（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -8833,8 +8833,8 @@
         },
         {
           "id": "lr-sponsons",
-          "nameEn": "Sponson Pair (MFM v1.6)",
-          "nameZh": "兩側副砲（MFM v1.6）",
+          "nameEn": "Sponson Pair (MFM v1.7)",
+          "nameZh": "兩側副砲（MFM v1.7）",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "hb",
@@ -9108,7 +9108,12 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 115
+          "basePoints": 105,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
@@ -9228,7 +9233,7 @@
         },
         {
           "models": 2,
-          "basePoints": 140
+          "basePoints": 130
         }
       ],
       "stats": {
@@ -9994,8 +9999,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },
@@ -10228,8 +10233,8 @@
           "nameEn": "11E Profile Check Note",
           "nameZh": "11版數值勘誤提示",
           "type": "datasheet",
-          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.6 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.8.1.",
-          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.6；細部武器數值與特殊技條文請以官方 40K App v2.8.1 複核。"
+          "textEn": "TODO: 待勘誤核對 (11E) — Points, unit size, Officer/Leader roles & detachment rules verified against GW MFM v1.7 (2026-12-09) / App v2.9.0 & 11E Faction Pack; verify fine weapon/ability wording against official 40K App v2.9.0.",
+          "textZh": "TODO: 待勘誤核對 (11E) — 點數、人數、軍官／領袖資格與分遣隊已核對官方 MFM v1.7；細部武器數值與特殊技條文請以官方 40K App v2.9.0 複核。"
         }
       ]
     },

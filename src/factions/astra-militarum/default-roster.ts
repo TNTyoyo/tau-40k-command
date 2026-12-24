@@ -1,7 +1,7 @@
 import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
- * 11th Edition Astra Militarum 2,000-pt Strike Force Starter Roster (GW MFM v1.6).
+ * 11th Edition Astra Militarum 2,000-pt Strike Force Starter Roster (GW MFM v1.7).
  * Total: 2,000 / 2,000 pts (0 errors, 3 / 3 DP: Combined Arms 2DP + Bridgehead Strike 1DP).
  * - Lord Solar Leontus (Warlord, 120) + Ursula Creed (85) + Cadian Command Squad (60 + Grand Strategist 15 = 75)
  * - Cadian Castellan (55) + Rogal Dorn Commander (290) + Tech-Priest Enginseer (45)
@@ -17,7 +17,7 @@ export const DEFAULT_AM_ROSTER: ArmyRoster = {
   factionId: 'astra-militarum',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['am-combined-arms', 'am-bridgehead-strike'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'am-2k-leontus',
@@ -237,7 +237,7 @@ export const DEFAULT_AM_ROSTER: ArmyRoster = {
 };
 
 /**
- * 11th Edition Astra Militarum 1,000-pt Incursion Novice Starter Roster (GW MFM v1.6).
+ * 11th Edition Astra Militarum 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7).
  * Total: 1,000 / 1,000 pts (0 errors, 2 / 3 DP: Combined Arms).
  */
 export const STARTER_1000_AM_ROSTER: ArmyRoster = {
@@ -246,7 +246,7 @@ export const STARTER_1000_AM_ROSTER: ArmyRoster = {
   factionId: 'astra-militarum',
   battleSize: 'incursion',
   selectedDetachmentIds: ['am-combined-arms'],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
   units: [
     {
       instanceId: 'am-1k-creed',

@@ -167,7 +167,7 @@ test('Imperial Agents 11E: 29 non-Legends units, 5 detachments, 0-error 2,000 & 
   }
 
   const eval2k = evaluateRoster(DEFAULT_IA_ROSTER, ia);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1960);
   assert.equal(eval2k.issues.filter((v) => v.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(STARTER_1000_IA_ROSTER, ia);

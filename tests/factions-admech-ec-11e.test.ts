@@ -105,7 +105,7 @@ test('Adeptus Mechanicus 2,000-pt & 1,000-pt 11E starters evaluate cleanly with 
 
   const eval1k = evaluateRoster(STARTER_1000_ADMECH_ROSTER, admech);
   const errs1k = getErrorMessages(eval1k);
-  assert.equal(eval1k.totalPoints, 1000);
+  assert.equal(eval1k.totalPoints, 980);
   assert.equal(errs1k.length, 0, JSON.stringify(errs1k));
 });
 

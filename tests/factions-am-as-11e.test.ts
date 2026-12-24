@@ -65,13 +65,13 @@ test('FACTION_CATALOG reaches 29 / 29 ready factions with Astra Militarum & Adep
   }
 });
 
-test('Astra Militarum 11E: 0-error 2k (2000) & 1k (1000) starters, ABHUMAN/RECON mutex tags, wargear costs & validators', () => {
+test('Astra Militarum 11E: 0-error 2k (1950) & 1k (970) starters, ABHUMAN/RECON mutex tags, wargear costs & validators', () => {
   const eval2k = evaluateRoster(amConfig.defaultRoster, amConfig.baseline);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1950);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(amConfig.starter1000Roster!, amConfig.baseline);
-  assert.equal(eval1k.totalPoints, 1000);
+  assert.equal(eval1k.totalPoints, 970);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
   // ABHUMAN mutex: Grizzled Company (3DP) + Abhuman Auxiliaries (1DP) blocked
@@ -355,13 +355,13 @@ test('Astra Militarum 11E Voice of Command Engine: 6 Orders, assign/replace, Bat
   assert.equal(getEffectiveGuardOrder(battle, rogalId), undefined);
 });
 
-test('Adepta Sororitas 11E: 0-error 2k (1995) & 1k (990) starters, REVEREND mutex, Morvenn Vahl Warlord validator, 4 Support characters & Step 4 guardrails', () => {
+test('Adepta Sororitas 11E: 0-error 2k (1985) & 1k (995) starters, REVEREND mutex, Morvenn Vahl Warlord validator, 4 Support characters & Step 4 guardrails', () => {
   const eval2k = evaluateRoster(asConfig.defaultRoster, asConfig.baseline);
-  assert.equal(eval2k.totalPoints, 1995);
+  assert.equal(eval2k.totalPoints, 1985);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(asConfig.starter1000Roster!, asConfig.baseline);
-  assert.equal(eval1k.totalPoints, 990);
+  assert.equal(eval1k.totalPoints, 995);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
   // REVEREND mutex: Champions of Faith (2DP) + Sacred Champions (1DP) blocked

@@ -9,7 +9,7 @@ import { IA_ROSTER_VALIDATORS } from './validators.ts';
 export const IA_BASELINE_DATA: FactionBaselineData = iaRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Imperial Agents (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Imperial Agents (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (AssignedAgentsWidget) is attached at boot via factions/imperial-agents/index.ts.
  */
 export const IA_FACTION_CONFIG: FactionConfig = {

@@ -2,7 +2,7 @@ import type { ArmyRoster } from '../../types/schema.ts';
 
 /**
  * Default 2,000-pt Strike Force 11E Grey Knights Roster (Warpbane Task Force · 3/3 DP).
- * Exact MFM v1.6 points:
+ * Exact MFM v1.7 points:
  *   Castellan Crowe (Warlord) = 105
  *   Grand Master Voldus = 130
  *   Grand Master in Nemesis Dreadknight #1 (210 + Heavy Psycannon 15 + Sublimator 15) + Paragon of Sanctity (10) = 250
@@ -150,12 +150,12 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };
 
 /**
  * Novice-friendly 1,000-pt Incursion 11E Grey Knights Starter (Warpbane Task Force · single 3 DP legal in 11E).
- * Exact MFM v1.6 points:
+ * Exact MFM v1.7 points:
  *   Castellan Crowe (Warlord) = 105
  *   Brother-Captain (100) + Radiant Champion (15) = 115
  *   Purifier Squad (10m) = 290
@@ -239,5 +239,5 @@ export const STARTER_1000_GK_ROSTER: ArmyRoster = {
       selectedDrones: [],
     },
   ],
-  updatedAt: '2026-12-02T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
 };

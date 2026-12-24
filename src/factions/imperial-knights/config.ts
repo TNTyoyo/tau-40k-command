@@ -9,7 +9,7 @@ import { IK_ROSTER_VALIDATORS } from './validators.ts';
 export const IK_BASELINE_DATA: FactionBaselineData = ikRaw as unknown as FactionBaselineData;
 
 /**
- * Node-safe unified FactionConfig for Imperial Knights (11th Edition Faction Pack · GW MFM v1.6).
+ * Node-safe unified FactionConfig for Imperial Knights (11th Edition Faction Pack · GW MFM v1.7).
  * Browser UI widget (CodeChivalricWidget) is attached at boot via factions/imperial-knights/index.ts.
  */
 export const IK_FACTION_CONFIG: FactionConfig = {

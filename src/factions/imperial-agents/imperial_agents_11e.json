@@ -7,7 +7,7 @@
   "ruleset_version": "11e",
   "nameEn": "Imperial Agents",
   "nameZh": "帝國特勤",
-  "source": "Warhammer 40,000 11th Edition Imperial Agents Faction Pack · GW MFM v1.6 (40k.app verified)",
+  "source": "Warhammer 40,000 第 11 版 Imperial Agents Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "updated_at": "2026-12-06",
   "armyRules": [
     {
@@ -935,7 +935,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 100
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -1033,7 +1033,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 110
+          "basePoints": 100
         }
       ],
       "stats": {
@@ -1149,7 +1149,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 100
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -1249,7 +1249,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 85
+          "basePoints": 75
         }
       ],
       "stats": {
@@ -2803,7 +2803,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 90
+          "basePoints": 80
         }
       ],
       "stats": {
@@ -2951,7 +2951,7 @@
       "pointsTiers": [
         {
           "models": 11,
-          "basePoints": 85
+          "basePoints": 75
         }
       ],
       "stats": {
@@ -3062,7 +3062,7 @@
       "pointsTiers": [
         {
           "models": 11,
-          "basePoints": 90
+          "basePoints": 80
         }
       ],
       "stats": {
@@ -3643,7 +3643,7 @@
       "pointsTiers": [
         {
           "models": 10,
-          "basePoints": 100
+          "basePoints": 90
         }
       ],
       "stats": {
@@ -4143,7 +4143,7 @@
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 90,
+          "basePoints": 100,
           "repetitionTax": [
             0,
             0,
@@ -4400,6 +4400,6 @@
       }
     }
   ],
-  "updatedAt": "2026-12-06",
-  "sourceLabel": "Warhammer 40,000 11th Edition Imperial Agents Faction Pack · GW MFM v1.6 (40k.app verified)"
+  "updatedAt": "2026-12-09",
+  "sourceLabel": "Warhammer 40,000 第 11 版 Imperial Agents Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }
