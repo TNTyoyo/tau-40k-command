@@ -2,6 +2,7 @@
 
 戰鎚 40K 第 11 版的新手對戰教練。繁體中文、手機直式優先、零後端、可離線的 PWA。
 線上版：https://tntyoyo.github.io/tau-40k-command/ 。推上 `main` 就會自動測試並上線。
+AI 團隊平常只合併到 `next`，每週六發布到 `main`；緊急更新例外。
 
 ## 指令
 
