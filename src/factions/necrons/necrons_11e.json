@@ -2188,7 +2188,7 @@
     {
       "id": "nec-orikan-the-diviner",
       "nameEn": "Orikan the Diviner",
-      "nameZh": "占星師・奧里坎（副領袖）",
+      "nameZh": "占星師・奧里坎",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -3588,7 +3588,7 @@
     {
       "id": "nec-chronomancer",
       "nameEn": "Chronomancer",
-      "nameZh": "時空靈巫（副領袖）",
+      "nameZh": "時空靈巫",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
@@ -3689,7 +3689,7 @@
     {
       "id": "nec-geomancer",
       "nameEn": "Geomancer",
-      "nameZh": "地質靈巫（副領袖）",
+      "nameZh": "地質靈巫",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
@@ -3786,7 +3786,7 @@
     {
       "id": "nec-plasmancer",
       "nameEn": "Plasmancer",
-      "nameZh": "電漿靈巫（副領袖）",
+      "nameZh": "電漿靈巫",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
@@ -3879,7 +3879,7 @@
     {
       "id": "nec-psychomancer",
       "nameEn": "Psychomancer",
-      "nameZh": "心靈靈巫（副領袖）",
+      "nameZh": "心靈靈巫",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
@@ -3972,7 +3972,7 @@
     {
       "id": "nec-technomancer",
       "nameEn": "Technomancer",
-      "nameZh": "技師靈巫（副領袖）",
+      "nameZh": "技師靈巫",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
@@ -4342,7 +4342,7 @@
     {
       "id": "nec-ghost-ark",
       "nameEn": "Ghost Ark",
-      "nameZh": "幽靈方舟（運兵修復艇）",
+      "nameZh": "幽靈方舟",
       "role": "Dedicated Transport",
       "maxCopies": 6,
       "pointsTiers": [

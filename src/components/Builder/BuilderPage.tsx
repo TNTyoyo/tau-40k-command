@@ -63,6 +63,8 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
     roster,
     opponentRoster,
     setRoster,
+    replacedRoster,
+    restoreReplacedRoster,
     setOpponentRoster,
     setRosterDisposition,
     loadDefaultFactionRoster,
@@ -131,7 +133,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
   const [ioOpen, setIoOpen] = useState(false);
   const [shareInput, setShareInput] = useState('');
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
-  const [clearedBackup, setClearedBackup] = useState<ArmyRoster | null>(null);
+  const canRestore = replacedRoster !== null && replacedRoster.factionId === roster.factionId;
   const [noviceGuideDismissed, setNoviceGuideDismissed] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem('tau-tactical-command-novice-3step-dismissed') === '1';
@@ -150,17 +152,14 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
   }, [confirmClearOpen]);
 
   const handleConfirmClearRoster = () => {
-    setClearedBackup(structuredClone(roster));
     clearRoster();
     setConfirmClearOpen(false);
-    showToast('已清空軍表，可點下方「復原軍表」找回剛才的部隊', 'warn', 5000);
+    showToast('已清空軍表，可按「復原軍表」找回剛才的部隊', 'warn', 5000);
   };
 
   const handleUndoClearRoster = () => {
-    if (!clearedBackup) return;
-    setRoster(clearedBackup);
-    setClearedBackup(null);
-    notify('已復原剛才清空的軍表！', 'success');
+    restoreReplacedRoster();
+    notify('已復原剛才的軍表！', 'success');
   };
 
   const handleDismissNoviceGuide = () => {
@@ -1070,26 +1069,27 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
             </div>
           </div>
 
+          {canRestore && (
+            <div
+              data-testid="undo-clear-banner"
+              className="inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-amber-500/45 bg-amber-500/10 px-3.5 py-2 text-xs text-[var(--text-main)]"
+            >
+              <span>剛才的軍表（{replacedRoster.units.length} 隊）還留著。</span>
+              <button
+                type="button"
+                data-testid="undo-clear-btn"
+                onClick={handleUndoClearRoster}
+                className="min-h-[34px] px-3 rounded-lg bg-[var(--faction-primary)] text-white font-bold inline-flex items-center gap-1 cursor-pointer hover:brightness-110 transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>復原軍表</span>
+              </button>
+            </div>
+          )}
+
           {roster.units.length === 0 ? (
             <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)] space-y-3">
               <div>尚未加入任何單位，請從右側單位庫點擊「加入」、載入推薦範本，或上傳 `.rosz` 檔案。</div>
-              {clearedBackup && clearedBackup.units.length > 0 && (
-                <div
-                  data-testid="undo-clear-banner"
-                  className="inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-amber-500/45 bg-amber-500/10 px-3.5 py-2 text-xs text-[var(--text-main)]"
-                >
-                  <span>已清空剛才的軍表（{clearedBackup.units.length} 隊）。</span>
-                  <button
-                    type="button"
-                    data-testid="undo-clear-btn"
-                    onClick={handleUndoClearRoster}
-                    className="min-h-[34px] px-3 rounded-lg bg-[var(--faction-primary)] text-white font-bold inline-flex items-center gap-1 cursor-pointer hover:brightness-110 transition"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>復原軍表</span>
-                  </button>
-                </div>
-              )}
             </div>
           ) : (
             roster.units.map((ru) => {

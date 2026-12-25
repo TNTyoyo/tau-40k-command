@@ -9456,7 +9456,7 @@
     {
       "id": "sm-land-speeder",
       "nameEn": "Land Speeder",
-      "nameZh": "蘭德爾高速艇（11E 新版）",
+      "nameZh": "蘭德爾高速艇",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -11739,7 +11739,7 @@
     {
       "id": "sm-kaius-konorius",
       "nameEn": "Kaius Konorius",
-      "nameZh": "凱烏斯・科諾里烏斯（極限戰士 · 11E）",
+      "nameZh": "凱烏斯・科諾里烏斯（極限戰士）",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -11835,7 +11835,7 @@
     {
       "id": "sm-marneus-calgar",
       "nameEn": "Marneus Calgar",
-      "nameZh": "馬爾涅斯・卡爾加（極限戰士戰團長）",
+      "nameZh": "馬爾涅斯・卡爾加",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -11968,7 +11968,7 @@
     {
       "id": "sm-roboute-guilliman",
       "nameEn": "Roboute Guilliman",
-      "nameZh": "羅伯特・基里曼（帝國攝政原體）",
+      "nameZh": "羅伯特・基里曼",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -12223,7 +12223,7 @@
     {
       "id": "sm-wardens-of-ultramar",
       "nameEn": "Wardens of Ultramar",
-      "nameZh": "極限星域守望者（極限戰士 · 11E）",
+      "nameZh": "極限星域守望者（極限戰士）",
       "role": "Other",
       "maxCopies": 1,
       "pointsTiers": [
@@ -12425,7 +12425,7 @@
     {
       "id": "sm-suboden-khan",
       "nameEn": "Suboden Khan",
-      "nameZh": "蘇博登・可汗（白色疤痕 · 11E）",
+      "nameZh": "蘇博登・可汗（白色疤痕）",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [

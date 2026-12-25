@@ -524,7 +524,7 @@
     {
       "id": "sw-bjorn-the-fell-handed",
       "nameEn": "Bjorn the Fell-Handed",
-      "nameZh": "斷掌比約恩（遠古無畏）",
+      "nameZh": "斷掌比約恩",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -1115,7 +1115,7 @@
     {
       "id": "sw-iron-priest",
       "nameEn": "Iron Priest",
-      "nameZh": "鐵狼牧師（技術軍士）",
+      "nameZh": "鐵狼牧師",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
@@ -1365,7 +1365,7 @@
     {
       "id": "sw-murderfang",
       "nameEn": "Murderfang",
-      "nameZh": "殺戮之牙（狂暴無畏）",
+      "nameZh": "殺戮之牙",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -1481,7 +1481,7 @@
     {
       "id": "sw-njal-stormcaller",
       "nameEn": "Njal Stormcaller",
-      "nameZh": "喚風者・尼亞爾（符文牧師）",
+      "nameZh": "喚風者・尼亞爾",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -1843,7 +1843,7 @@
     {
       "id": "sw-ulrik-the-slayer",
       "nameEn": "Ulrik the Slayer",
-      "nameZh": "屠戮者・烏爾里克（高階狼牧師）",
+      "nameZh": "屠戮者・烏爾里克",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -3085,7 +3085,7 @@
     {
       "id": "sw-wulfen-storm-shields",
       "nameEn": "Wulfen with Storm Shields",
-      "nameZh": "盾牌狼化戰士（戰鎚盾）",
+      "nameZh": "盾牌狼化戰士",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [

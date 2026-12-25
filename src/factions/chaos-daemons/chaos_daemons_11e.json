@@ -1399,7 +1399,7 @@
     {
       "id": "cd-belakor",
       "nameEn": "Be'lakor",
-      "nameZh": "比拉克（黑暗之主 · 首位惡魔親王）",
+      "nameZh": "比拉克",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1542,7 +1542,7 @@
     {
       "id": "cd-skarbrand",
       "nameEn": "Skarbrand",
-      "nameZh": "斯卡布蘭德（被放逐的恐虐狂怒大魔）",
+      "nameZh": "斯卡布蘭德",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1658,7 +1658,7 @@
     {
       "id": "cd-kairos-fateweaver",
       "nameEn": "Kairos Fateweaver",
-      "nameZh": "凱羅斯・命運編織者（奸奇雙頭大魔）",
+      "nameZh": "凱羅斯・命運編織者",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1784,7 +1784,7 @@
     {
       "id": "cd-rotigus",
       "nameEn": "Rotigus",
-      "nameZh": "羅提古斯（慈父雨主 · 納垢大魔）",
+      "nameZh": "羅提古斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1909,7 +1909,7 @@
     {
       "id": "cd-shalaxi-helbane",
       "nameEn": "Shalaxi Helbane",
-      "nameZh": "莎拉希・地獄災星（色孽獵魔大君）",
+      "nameZh": "莎拉希・地獄災星",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2066,7 +2066,7 @@
     {
       "id": "cd-skulltaker",
       "nameEn": "Skulltaker",
-      "nameZh": "奪顱者（恐虐不敗決鬥勇士）",
+      "nameZh": "奪顱者",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2146,7 +2146,7 @@
     {
       "id": "cd-karanak",
       "nameEn": "Karanak",
-      "nameZh": "卡拉納克（恐虐三頭復仇獵犬）",
+      "nameZh": "卡拉納克",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2243,7 +2243,7 @@
     {
       "id": "cd-the-changeling",
       "nameEn": "The Changeling",
-      "nameZh": "百變魔君（奸奇獨行特工）",
+      "nameZh": "百變魔君",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2360,7 +2360,7 @@
     {
       "id": "cd-the-blue-scribes",
       "nameEn": "The Blue Scribes",
-      "nameZh": "藍色抄寫員（奸奇高速做任務孤行者）",
+      "nameZh": "藍色抄寫員",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2454,7 +2454,7 @@
     {
       "id": "cd-epidemius",
       "nameEn": "Epidemius",
-      "nameZh": "艾皮德米烏斯（納垢疫病計數官）",
+      "nameZh": "艾皮德米烏斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2550,7 +2550,7 @@
     {
       "id": "cd-horticulous-slimux",
       "nameEn": "Horticulous Slimux",
-      "nameZh": "霍提庫勒斯・斯萊穆克斯（納垢花園總管）",
+      "nameZh": "霍提庫勒斯・斯萊穆克斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2646,7 +2646,7 @@
     {
       "id": "cd-syllesske",
       "nameEn": "Syll'Esske",
-      "nameZh": "希爾與艾斯克（色孽雙生復仇者）",
+      "nameZh": "希爾與艾斯克",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2758,7 +2758,7 @@
     {
       "id": "cd-the-masque",
       "nameEn": "The Masque of Slaanesh",
-      "nameZh": "色孽假面舞者（獨行特工）",
+      "nameZh": "色孽假面舞者",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -2836,7 +2836,7 @@
     {
       "id": "cd-bloodthirster",
       "nameEn": "Bloodthirster",
-      "nameZh": "嗜血狂魔（恐虐大魔）",
+      "nameZh": "嗜血狂魔",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -2957,7 +2957,7 @@
     {
       "id": "cd-great-unclean-one",
       "nameEn": "Great Unclean One",
-      "nameZh": "大不淨者（納垢大魔）",
+      "nameZh": "大不淨者",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3097,7 +3097,7 @@
     {
       "id": "cd-lord-of-change",
       "nameEn": "Lord of Change",
-      "nameZh": "萬變魔君（奸奇大魔）",
+      "nameZh": "萬變魔君",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3239,7 +3239,7 @@
     {
       "id": "cd-keeper-of-secrets",
       "nameEn": "Keeper of Secrets",
-      "nameZh": "守密者（色孽大魔）",
+      "nameZh": "守密者",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3584,7 +3584,7 @@
     {
       "id": "cd-bloodmaster",
       "nameEn": "Bloodmaster",
-      "nameZh": "鮮血大師（恐虐使者）",
+      "nameZh": "鮮血大師",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3754,7 +3754,7 @@
     {
       "id": "cd-skullmaster",
       "nameEn": "Skullmaster",
-      "nameZh": "顱骨大師（恐虐碾壓騎兵領袖）",
+      "nameZh": "顱骨大師",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3847,7 +3847,7 @@
     {
       "id": "cd-changecaster",
       "nameEn": "Changecaster",
-      "nameZh": "變幻施法者（奸奇步兵使者）",
+      "nameZh": "變幻施法者",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4057,7 +4057,7 @@
     {
       "id": "cd-fateskimmer",
       "nameEn": "Fateskimmer",
-      "nameZh": "命運掠行者（奸奇戰車使者）",
+      "nameZh": "命運掠行者",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4172,7 +4172,7 @@
     {
       "id": "cd-fluxmaster",
       "nameEn": "Fluxmaster",
-      "nameZh": "流變大師（魔盤使者）",
+      "nameZh": "流變大師",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4270,7 +4270,7 @@
     {
       "id": "cd-poxbringer",
       "nameEn": "Poxbringer",
-      "nameZh": "痘疫使者（納垢步兵領袖）",
+      "nameZh": "痘疫使者",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4372,7 +4372,7 @@
     {
       "id": "cd-sloppity-bilepiper",
       "nameEn": "Sloppity Bilepiper",
-      "nameZh": "邋遢膽汁笛手（納垢增益使者）",
+      "nameZh": "邋遢膽汁笛手",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4450,7 +4450,7 @@
     {
       "id": "cd-spoilpox-scrivener",
       "nameEn": "Spoilpox Scrivener",
-      "nameZh": "腐痘書記官（納垢 OC 強化使者）",
+      "nameZh": "腐痘書記官",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4545,7 +4545,7 @@
     {
       "id": "cd-contorted-epitome",
       "nameEn": "Contorted Epitome",
-      "nameZh": "扭曲魔鏡（色孽法師使者）",
+      "nameZh": "扭曲魔鏡",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4646,7 +4646,7 @@
     {
       "id": "cd-infernal-enrapturess",
       "nameEn": "Infernal Enrapturess",
-      "nameZh": "煉獄豎琴手（色孽復活使者）",
+      "nameZh": "煉獄豎琴手",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4741,7 +4741,7 @@
     {
       "id": "cd-tranceweaver",
       "nameEn": "Tranceweaver",
-      "nameZh": "迷醉織者（色孽步兵領袖）",
+      "nameZh": "迷醉織者",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4820,7 +4820,7 @@
     {
       "id": "cd-tormentbringer",
       "nameEn": "Tormentbringer",
-      "nameZh": "苦痛使者（色孽戰車領袖）",
+      "nameZh": "苦痛使者",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -5165,7 +5165,7 @@
     {
       "id": "cd-blue-horrors",
       "nameEn": "Blue Horrors",
-      "nameZh": "奸奇藍色恐魔（滲透戰線）",
+      "nameZh": "奸奇藍色恐魔",
       "role": "Battleline",
       "maxCopies": 6,
       "isEpicHero": false,
@@ -5331,7 +5331,7 @@
     {
       "id": "cd-nurglings",
       "nameEn": "Nurglings",
-      "nameZh": "納垢靈群（45 分滲透干擾神卡）",
+      "nameZh": "納垢靈群",
       "role": "Battleline",
       "maxCopies": 6,
       "isEpicHero": false,
@@ -6482,7 +6482,7 @@
     {
       "id": "cd-soul-grinder",
       "nameEn": "Soul Grinder",
-      "nameZh": "靈魂碾壓者（惡魔引擎巨蟹）",
+      "nameZh": "靈魂碾壓者",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -6610,7 +6610,7 @@
     {
       "id": "cd-feculent-gnarlmaw",
       "nameEn": "Feculent Gnarlmaw",
-      "nameZh": "腐朽扭曲魔樹（納垢防禦工事）",
+      "nameZh": "腐朽扭曲魔樹",
       "role": "Fortification",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -6676,7 +6676,7 @@
     {
       "id": "cd-skull-altar",
       "nameEn": "Skull Altar",
-      "nameZh": "顱骨祭壇（恐虐防禦工事）",
+      "nameZh": "顱骨祭壇",
       "role": "Fortification",
       "maxCopies": 3,
       "isEpicHero": false,

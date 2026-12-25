@@ -60,6 +60,7 @@ import {
   type FactionPlugin,
   type FactionUnitSynthesis,
 } from './faction-plugin.ts';
+import { withPlainPendingText } from './pending-data.ts';
 
 export {
   FACTION_CATALOG,
@@ -365,6 +366,20 @@ function mergeDetachments(
   return Array.from(map.values());
 }
 
+/** Registered configs with the data files' TODO markers worded for players; built once per faction. */
+const DISPLAY_CONFIGS = new WeakMap<FactionConfig, FactionConfig>();
+
+function getDisplayConfig(factionId: string): FactionConfig | undefined {
+  const source = FACTION_CONFIG_REGISTRY[factionId];
+  if (!source) return undefined;
+  let display = DISPLAY_CONFIGS.get(source);
+  if (!display) {
+    display = withPlainPendingText(source);
+    DISPLAY_CONFIGS.set(source, display);
+  }
+  return display;
+}
+
 /**
  * Resolves a FactionConfig with full `extends` parent inheritance support (e.g. Blood Angels -> Space Marines).
  * Automatically merges parent shared units, detachments, enhancements, stratagems, armyRules/chapterRules,
@@ -375,7 +390,7 @@ export function resolveFactionConfig(
   factionId: string,
   visited = new Set<string>()
 ): FactionConfig {
-  const raw = FACTION_CONFIG_REGISTRY[factionId];
+  const raw = getDisplayConfig(factionId);
   if (!raw) {
     return TAU_FACTION_CONFIG;
   }

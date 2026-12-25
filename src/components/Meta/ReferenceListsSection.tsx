@@ -31,7 +31,7 @@ interface ReferenceListsSectionProps {
 }
 
 export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ data }) => {
-  const { activeFactionId, roster: myRoster, setRoster, setActiveTab, showToast } = useAppStore();
+  const { activeFactionId, roster: myRoster, loadReferenceRoster, setActiveTab, showToast } = useAppStore();
   const factionConfig = useMemo(() => getFactionConfig(activeFactionId), [activeFactionId]);
   const faction = factionConfig.baseline;
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -64,14 +64,21 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
   }, [factionLists, data.latestPointsVersion, faction, factionConfig.id]);
 
   const handleLoadRoster = (targetRoster: ArmyRoster) => {
-    setRoster({
+    const hadRoster = myRoster.units.length > 0;
+    loadReferenceRoster({
       ...targetRoster,
       id: `loaded-${Date.now()}`,
       updatedAt: new Date().toISOString(),
     });
     setCompareState(null);
     setActiveTab('builder');
-    showToast(`已載入參考軍表「${targetRoster.name}」`, 'success');
+    showToast(
+      hadRoster
+        ? `已載入「${targetRoster.name}」。想換回原本的，按「復原剛才的軍表」`
+        : `已載入參考軍表「${targetRoster.name}」`,
+      'success',
+      hadRoster ? 5000 : undefined
+    );
   };
 
   const handleCopyShareCode = async (id: string, code: string) => {

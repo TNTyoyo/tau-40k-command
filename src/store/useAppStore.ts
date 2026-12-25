@@ -71,6 +71,16 @@ export interface CalcWeaponSeed {
   observerHasMarkerlight?: boolean;
 }
 
+/** Browsing several ready-made lists in a row keeps the player's own list as the one to restore. */
+function rememberReplaced(
+  s: Pick<AppStoreState, 'roster' | 'replacedRoster' | 'readyMadeStamp'>
+): Partial<AppStoreState> {
+  if (s.roster.units.length === 0) return {};
+  const untouched = s.roster.updatedAt === s.readyMadeStamp;
+  if (untouched && s.replacedRoster?.factionId === s.roster.factionId) return {};
+  return { replacedRoster: s.roster };
+}
+
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
 interface AppStoreState {
@@ -141,7 +151,13 @@ interface AppStoreState {
   openCalculatorWithWeapon: (seed: CalcWeaponSeed) => void;
 
   // Roster actions
+  /** The player's list that a clear, import or ready-made list last replaced */
+  replacedRoster: ArmyRoster | null;
+  /** updatedAt of the last ready-made list; still equal to the roster's while the player has not edited it */
+  readyMadeStamp: string | null;
   setRoster: (roster: ArmyRoster) => void;
+  loadReferenceRoster: (roster: ArmyRoster) => void;
+  restoreReplacedRoster: () => void;
   setOpponentRoster: (roster: ArmyRoster | null) => void;
   setRosterDisposition: (disposition: ForceDispositionId | undefined) => void;
   /** Replaces the current list with a ready-made one of the given size */
@@ -259,6 +275,8 @@ export const useAppStore = create<AppStoreState>()(
       onboardingOpen: false,
       builderViewMode: 'checklist',
       hudViewMode: 'guided',
+      replacedRoster: null,
+      readyMadeStamp: null,
 
       setFactionFxEnabled: (enabled) =>
         set({ factionFxEnabled: enabled, ...(enabled ? {} : { activeFx: null }) }),
@@ -544,10 +562,13 @@ export const useAppStore = create<AppStoreState>()(
             candidateBattle && candidateBattle.factionId === nextFactionId ? candidateBattle : null;
 
           return {
+            ...rememberReplaced(s),
+            readyMadeStamp: null,
             activeFactionId: nextFactionId,
             roster: updated,
             rostersByFaction: {
               ...s.rostersByFaction,
+              [s.roster.factionId]: s.roster,
               [nextFactionId]: updated,
             },
             battlesByFaction: savedBattles,
@@ -556,6 +577,18 @@ export const useAppStore = create<AppStoreState>()(
             battleUndoStack: switchedFaction ? (savedUndoStacks[nextFactionId] ?? []) : s.battleUndoStack,
           };
         }),
+      loadReferenceRoster: (roster) => {
+        get().setRoster(roster);
+        set((s) => ({ readyMadeStamp: s.roster.updatedAt }));
+      },
+      restoreReplacedRoster: () => {
+        const { replacedRoster, roster, readyMadeStamp } = get();
+        if (!replacedRoster) return;
+        // Swap when the list on screen was edited, so restoring can itself be taken back
+        const edited = roster.units.length > 0 && roster.updatedAt !== readyMadeStamp;
+        get().setRoster(replacedRoster);
+        set({ replacedRoster: edited ? roster : null });
+      },
       loadReadyRoster: (size) => {
         const cfg = getFactionConfig(get().activeFactionId);
         const stamp = new Date().toISOString();
@@ -569,6 +602,8 @@ export const useAppStore = create<AppStoreState>()(
             s.opponentRoster.battleSize !== fresh.battleSize &&
             getReadyRosterSize(oppCfg, s.opponentRoster) !== null;
           return {
+            ...rememberReplaced(s),
+            readyMadeStamp: stamp,
             roster: fresh,
             opponentRoster: resizeOpponent
               ? { ...getReadyRoster(oppCfg, size), updatedAt: stamp }
@@ -592,6 +627,8 @@ export const useAppStore = create<AppStoreState>()(
           updatedAt: new Date().toISOString(),
         };
         set((s) => ({
+          ...rememberReplaced(s),
+          readyMadeStamp: fresh.updatedAt,
           roster: fresh,
           rostersByFaction: {
             ...s.rostersByFaction,
@@ -687,6 +724,7 @@ export const useAppStore = create<AppStoreState>()(
       },
       clearRoster: () =>
         set((s) => ({
+          ...rememberReplaced(s),
           roster: { ...s.roster, units: [], updatedAt: new Date().toISOString() },
         })),
 
@@ -1530,6 +1568,8 @@ export const useAppStore = create<AppStoreState>()(
         builderViewMode: state.builderViewMode,
         hudViewMode: state.hudViewMode,
         roster: state.roster,
+        replacedRoster: state.replacedRoster,
+        readyMadeStamp: state.readyMadeStamp,
         opponentRoster: state.opponentRoster,
         battle: state.battle?.isPracticePresetBattle
           ? state.battlesByFaction[state.activeFactionId] ?? null

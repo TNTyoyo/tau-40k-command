@@ -1401,7 +1401,7 @@
     {
       "id": "dg-mortarion",
       "nameEn": "Mortarion",
-      "nameZh": "莫塔里安（蒼白之王）",
+      "nameZh": "莫塔里安",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -1562,7 +1562,7 @@
     {
       "id": "dg-typhus",
       "nameEn": "Typhus",
-      "nameZh": "泰法斯（疫病先驅）",
+      "nameZh": "泰法斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2958,7 +2958,7 @@
     {
       "id": "dg-plague-marines",
       "nameEn": "Plague Marines",
-      "nameZh": "瘟疫陸戰隊（T6・雙領袖）",
+      "nameZh": "瘟疫陸戰隊",
       "role": "Battleline",
       "maxCopies": 6,
       "pointsTiers": [

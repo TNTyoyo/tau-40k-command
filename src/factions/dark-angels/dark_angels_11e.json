@@ -413,7 +413,7 @@
     {
       "id": "da-asmodai",
       "nameEn": "Asmodai",
-      "nameZh": "阿斯莫代（審訊牧師大師）",
+      "nameZh": "阿斯莫代",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -538,7 +538,7 @@
     {
       "id": "da-azrael",
       "nameEn": "Azrael",
-      "nameZh": "阿茲瑞爾（最高大團長）",
+      "nameZh": "阿茲瑞爾",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -664,7 +664,7 @@
     {
       "id": "da-belial",
       "nameEn": "Belial",
-      "nameZh": "貝利亞爾（死翼大連長）",
+      "nameZh": "貝利亞爾",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -1190,7 +1190,7 @@
     {
       "id": "da-ezekiel",
       "nameEn": "Ezekiel",
-      "nameZh": "以西結（首席智庫大師）",
+      "nameZh": "以西結",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -1633,7 +1633,7 @@
     {
       "id": "da-lazarus",
       "nameEn": "Lazarus",
-      "nameZh": "拉撒路（第五連連長）",
+      "nameZh": "拉撒路",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -1749,7 +1749,7 @@
     {
       "id": "da-lion-eljonson",
       "nameEn": "Lion El'Jonson",
-      "nameZh": "雄獅・萊恩艾爾莊森（基因原體）",
+      "nameZh": "雄獅・萊恩艾爾莊森",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2625,7 +2625,7 @@
     {
       "id": "da-sammael",
       "nameEn": "Sammael",
-      "nameZh": "薩麥爾（鴉翼大連長）",
+      "nameZh": "薩麥爾",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [

@@ -1615,7 +1615,7 @@
     {
       "id": "lov-uthar-the-destined",
       "nameEn": "Ûthar the Destined",
-      "nameZh": "天命烏薩爾（12\" 每戰輪 -1 CP＋花 1 YP 骰面直改 6！）",
+      "nameZh": "天命烏薩爾",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,
@@ -1708,7 +1708,7 @@
     {
       "id": "lov-berehk-stornbrow",
       "nameEn": "Berehk Stornbröw",
-      "nameZh": "貝雷克・斯托布羅（狂戰士傳奇領袖・全隊連擊 1＋免費英雄干預！）",
+      "nameZh": "貝雷克・斯托布羅",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,
@@ -1814,7 +1814,7 @@
     {
       "id": "lov-buri-aegnirssen",
       "nameEn": "Buri Aegnirssen",
-      "nameZh": "布里・艾格尼森（11E 沃坦傳奇孤狼英雄）",
+      "nameZh": "布里・艾格尼森",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,
@@ -1900,7 +1900,7 @@
     {
       "id": "lov-kahl",
       "nameEn": "Kâhl",
-      "nameZh": "卡爾（全隊致命命中＋5++ 或深打＋殺敵 +1 YP！）",
+      "nameZh": "卡爾",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -1987,7 +1987,7 @@
     {
       "id": "lov-einhyr-champion",
       "nameEn": "Einhyr Champion",
-      "nameZh": "埃因赫冠軍（爐衛突進衝鋒 +1＋衝鋒撞傷 D3／D3+3 致命傷！）",
+      "nameZh": "埃因赫冠軍",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2066,7 +2066,7 @@
     {
       "id": "lov-grimnyr",
       "nameEn": "Grimnyr",
-      "nameZh": "格林尼爾（帶戰士 5+++ 無懼傷痛＋12\" 解除震懾！）",
+      "nameZh": "格林尼爾",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2163,7 +2163,7 @@
     {
       "id": "lov-brokhyr-iron-master",
       "nameEn": "Brôkhyr Iron-master",
-      "nameZh": "布羅克希爾鐵匠大師（修車 3W＋雷霆親重擲致傷 1！）",
+      "nameZh": "布羅克希爾鐵匠大師",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2262,7 +2262,7 @@
     {
       "id": "lov-memnyr-strategist",
       "nameEn": "Memnyr Strategist",
-      "nameZh": "記憶智者（11E 新領袖・控點主動加減 1 YP＋0CP 警戒！）",
+      "nameZh": "記憶智者",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2342,7 +2342,7 @@
     {
       "id": "lov-arkanyst-evaluator",
       "nameEn": "Arkanyst Evaluator",
-      "nameZh": "奧秘評估師（11E 新孤狼砲手・花 1 YP 連擊 1・擊殺回賺 2 YP！）",
+      "nameZh": "奧秘評估師",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2436,7 +2436,7 @@
     {
       "id": "lov-hearthkyn-warriors",
       "nameEn": "Hearthkyn Warriors",
-      "nameZh": "爐裔戰士（戰線黏點＋5++＋6+++＋重擲命中 1・射手座可拆 5+5！）",
+      "nameZh": "爐裔戰士",
       "role": "Battleline",
       "isLegends": false,
       "maxCopies": 6,
@@ -2546,7 +2546,7 @@
     {
       "id": "lov-einhyr-hearthguard",
       "nameEn": "Einhyr Hearthguard",
-      "nameZh": "埃因赫爐衛（T5 2+ 精銳重甲・深打電漿／沃卡齊射＋重擲 1！）",
+      "nameZh": "埃因赫爐衛",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -2655,7 +2655,7 @@
     {
       "id": "lov-brokhyr-thunderkyn",
       "nameEn": "Brôkhyr Thunderkyn",
-      "nameZh": "布羅克希爾雷霆親（T6 重火外骨骼・命中即剝除敵方掩體！）",
+      "nameZh": "布羅克希爾雷霆親",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -2763,7 +2763,7 @@
     {
       "id": "lov-cthonian-beserks",
       "nameEn": "Cthonian Beserks",
-      "nameZh": "克蘇尼亞狂戰士（T6 4+++＋4+/3+ 死前反擊＋鼴鼠雷禁警戒！）",
+      "nameZh": "克蘇尼亞狂戰士",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -2861,7 +2861,7 @@
     {
       "id": "lov-cthonian-earthshakers",
       "nameEn": "Cthonian Earthshakers",
-      "nameZh": "克蘇尼亞震撼砲隊（11E 新間接火砲・強迫震懾 -1＋2 次全重擲致傷！）",
+      "nameZh": "克蘇尼亞震撼砲隊",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -2958,7 +2958,7 @@
     {
       "id": "lov-hernkyn-yaegirs",
       "nameEn": "Hernkyn Yaegirs",
-      "nameZh": "赫恩親族耶格爾（滲透先遣隊＋8\" 敵逼近反應走 D6\"・卡普里庫斯拆 5+5！）",
+      "nameZh": "赫恩親族耶格爾",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -3071,7 +3071,7 @@
     {
       "id": "lov-ironkin-steeljacks-volkanite",
       "nameEn": "Ironkin Steeljacks with Heavy Volkanite Disintegrators",
-      "nameZh": "鐵親鋼傑克・重型沃卡型（11E 新重甲步兵・每模 6 發毀滅創傷＋4+/5+ 警戒！）",
+      "nameZh": "鐵親鋼傑克・重型沃卡型",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -3161,7 +3161,7 @@
     {
       "id": "lov-ironkin-steeljacks-melee",
       "nameEn": "Ironkin Steeljacks with Melee Weapons",
-      "nameZh": "鐵親鋼傑克・近戰型（11E 新重甲近戰・連擊電漿劍／致命震盪拳！）",
+      "nameZh": "鐵親鋼傑克・近戰型",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -3269,7 +3269,7 @@
     {
       "id": "lov-hernkyn-pioneers",
       "nameEn": "Hernkyn Pioneers",
-      "nameZh": "赫恩先驅浮空機車（斥候 9\"＋敵末版邊 9\" 免費收回預備隊！）",
+      "nameZh": "赫恩先驅浮空機車",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -3393,7 +3393,7 @@
     {
       "id": "lov-sagitaur",
       "nameEn": "Sagitaur",
-      "nameZh": "射手座突擊車（6 格運輸・拆 10 人戰士 5+5＋突進下車！）",
+      "nameZh": "射手座突擊車",
       "role": "Dedicated Transport",
       "isLegends": false,
       "maxCopies": 6,
@@ -3510,7 +3510,7 @@
     {
       "id": "lov-kapricus-carrier",
       "nameEn": "Kapricus Carrier",
-      "nameZh": "卡普里庫斯運輸艇（11E 新艇・斥候 9\"＋拆 10 耶格爾 5+5＋命中壓制 -1！）",
+      "nameZh": "卡普里庫斯運輸艇",
       "role": "Dedicated Transport",
       "isLegends": false,
       "maxCopies": 6,
@@ -3627,7 +3627,7 @@
     {
       "id": "lov-hekaton-land-fortress",
       "nameEn": "Hekaton Land Fortress",
-      "nameZh": "赫卡通陸上堡壘（T12 2+ 16W・14 格重裝運輸＋無視 BS／命中減益！）",
+      "nameZh": "赫卡通陸上堡壘",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -3777,7 +3777,7 @@
     {
       "id": "lov-kapricus-defenders",
       "nameEn": "Kapricus Defenders",
-      "nameZh": "卡普里庫斯防衛艇（11E 新砲艇・斥候 9\"＋S14 磁軌砲＋射後飛走 D6\"！）",
+      "nameZh": "卡普里庫斯防衛艇",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,

@@ -1243,7 +1243,7 @@
     {
       "id": "we-angron",
       "nameEn": "Angron",
-      "nameZh": "安格隆（吞世者惡魔原體 · 戰帥必選）",
+      "nameZh": "安格隆",
       "role": "Epic Hero",
       "baseSize": "100mm",
       "stats": {
@@ -1356,7 +1356,7 @@
     {
       "id": "we-kharn-the-betrayer",
       "nameEn": "Khârn the Betrayer",
-      "nameZh": "背叛者・卡恩（狂戰士傳奇領袖）",
+      "nameZh": "背叛者・卡恩",
       "role": "Epic Hero",
       "baseSize": "40mm",
       "stats": {
@@ -1471,7 +1471,7 @@
     {
       "id": "we-lord-invocatus",
       "nameEn": "Lord Invocatus",
-      "nameZh": "喚血領主・因沃卡圖斯（賦予深打＋穿牆！）",
+      "nameZh": "喚血領主・因沃卡圖斯",
       "role": "Epic Hero",
       "baseSize": "90x52.5mm",
       "stats": {
@@ -1595,7 +1595,7 @@
     {
       "id": "we-daemon-prince",
       "nameEn": "Daemon Prince of Khorne",
-      "nameZh": "恐虐惡魔親王（徒步・12\" 減免 1 CP！）",
+      "nameZh": "恐虐惡魔親王（徒步）",
       "role": "Character",
       "baseSize": "60mm",
       "stats": {
@@ -1704,7 +1704,7 @@
     {
       "id": "we-daemon-prince-wings",
       "nameEn": "Daemon Prince of Khorne with Wings",
-      "nameZh": "飛翼恐虐惡魔親王（飛越致命傷）",
+      "nameZh": "飛翼恐虐惡魔親王",
       "role": "Character",
       "baseSize": "60mm",
       "stats": {
@@ -1811,7 +1811,7 @@
     {
       "id": "we-lord-on-juggernaut",
       "nameEn": "Lord on Juggernaut",
-      "nameZh": "重碾獸混沌領主（全隊 10\" 穿牆＋3\" 揮砍！）",
+      "nameZh": "重碾獸混沌領主",
       "role": "Character",
       "baseSize": "90x52.5mm",
       "stats": {
@@ -1944,7 +1944,7 @@
     {
       "id": "we-master-of-executions",
       "nameEn": "Master of Executions",
-      "nameZh": "行刑大師（斬首角色＋1 CP！）",
+      "nameZh": "行刑大師",
       "role": "Character",
       "baseSize": "40mm",
       "stats": {
@@ -2035,7 +2035,7 @@
     {
       "id": "we-slaughterbound",
       "nameEn": "Slaughterbound",
-      "nameZh": "屠戮魔主（11E 新・復活八重魔！）",
+      "nameZh": "屠戮魔主",
       "role": "Character",
       "baseSize": "50mm",
       "stats": {
@@ -2116,7 +2116,7 @@
     {
       "id": "we-khorne-berzerkers",
       "nameEn": "Khorne Berzerkers",
-      "nameZh": "恐虐狂戰士（核心戰線・血湧＋流血聖像）",
+      "nameZh": "恐虐狂戰士",
       "role": "Battleline",
       "baseSize": "32mm",
       "stats": {
@@ -2308,7 +2308,7 @@
     {
       "id": "we-chaos-rhino",
       "nameEn": "Chaos Rhino",
-      "nameZh": "混沌犀牛裝甲運兵車（12 格・下車反應！）",
+      "nameZh": "混沌犀牛裝甲運兵車",
       "role": "Dedicated Transport",
       "baseSize": "Hull",
       "stats": {
@@ -2425,7 +2425,7 @@
     {
       "id": "we-jakhals",
       "nameEn": "Jakhals",
-      "nameZh": "恐虐豺狼教徒（黏點神器＋流血聖像）",
+      "nameZh": "恐虐豺狼教徒",
       "role": "Other",
       "baseSize": "28.5mm / 40mm",
       "stats": {
@@ -2521,7 +2521,7 @@
     {
       "id": "we-goremongers",
       "nameEn": "Goremongers",
-      "nameZh": "嗜血狂徒（11E 新・滲透者＋敵近 8\" 反應走！）",
+      "nameZh": "嗜血狂徒",
       "role": "Other",
       "baseSize": "32mm",
       "stats": {
@@ -2622,7 +2622,7 @@
     {
       "id": "we-eightbound",
       "nameEn": "Eightbound",
-      "nameZh": "八重魔（斥候 6\"・近戰重擲致傷光環）",
+      "nameZh": "八重魔",
       "role": "Other",
       "baseSize": "40mm",
       "stats": {
@@ -2693,7 +2693,7 @@
     {
       "id": "we-exalted-eightbound",
       "nameEn": "Exalted Eightbound",
-      "nameZh": "崇高八重魔（深打・反怪獸載具 3+ 巨傷！）",
+      "nameZh": "崇高八重魔",
       "role": "Other",
       "baseSize": "40mm",
       "stats": {
@@ -2781,7 +2781,7 @@
     {
       "id": "we-chaos-terminators",
       "nameEn": "Chaos Terminators",
-      "nameZh": "吞世者終結者（深打・重擲近距射擊與衝鋒）",
+      "nameZh": "吞世者終結者",
       "role": "Other",
       "baseSize": "40mm",
       "stats": {
@@ -2975,7 +2975,7 @@
     {
       "id": "we-chaos-spawn",
       "nameEn": "Chaos Spawn",
-      "nameZh": "混沌魔卵（突進後直接衝鋒！）",
+      "nameZh": "混沌魔卵",
       "role": "Other",
       "baseSize": "50mm",
       "stats": {
@@ -3039,7 +3039,7 @@
     {
       "id": "we-chaos-land-raider",
       "nameEn": "Chaos Land Raider",
-      "nameZh": "混沌蘭德掠奪者（14 格・突擊斜坡！）",
+      "nameZh": "混沌蘭德掠奪者",
       "role": "Other",
       "baseSize": "Hull",
       "stats": {
@@ -3163,7 +3163,7 @@
     {
       "id": "we-forgefiend",
       "nameEn": "Forgefiend",
-      "nameZh": "鍛造魔（三管電漿重火壓制）",
+      "nameZh": "鍛造魔",
       "role": "Other",
       "baseSize": "120x92mm",
       "stats": {
@@ -3251,7 +3251,7 @@
     {
       "id": "we-maulerfiend",
       "nameEn": "Maulerfiend",
-      "nameZh": "碾壓魔（高速攻城惡魔引擎）",
+      "nameZh": "碾壓魔",
       "role": "Other",
       "baseSize": "120x92mm",
       "stats": {
@@ -3349,7 +3349,7 @@
     {
       "id": "we-helbrute",
       "nameEn": "Helbrute",
-      "nameZh": "地獄蠻獸（挨打立刻反擊！）",
+      "nameZh": "地獄蠻獸",
       "role": "Other",
       "baseSize": "60mm",
       "stats": {
@@ -3427,7 +3427,7 @@
     {
       "id": "we-chaos-predator-annihilator",
       "nameEn": "Chaos Predator Annihilator",
-      "nameZh": "混沌掠奪者殲滅型（反裝甲三雷射）",
+      "nameZh": "混沌掠奪者殲滅型",
       "role": "Other",
       "baseSize": "Hull",
       "stats": {
@@ -3521,7 +3521,7 @@
     {
       "id": "we-chaos-predator-destructor",
       "nameEn": "Chaos Predator Destructor",
-      "nameZh": "混沌掠奪者毀滅型（自動砲掃步兵）",
+      "nameZh": "混沌掠奪者毀滅型",
       "role": "Other",
       "baseSize": "Hull",
       "stats": {
@@ -3700,7 +3700,7 @@
     {
       "id": "we-heldrake",
       "nameEn": "Heldrake",
-      "nameZh": "地獄飛龍（防空惡魔戰機）",
+      "nameZh": "地獄飛龍",
       "role": "Other",
       "baseSize": "120x92mm",
       "stats": {
@@ -3787,7 +3787,7 @@
     {
       "id": "we-khorne-lord-of-skulls",
       "nameEn": "Khorne Lord of Skulls",
-      "nameZh": "恐虐血顱領主（泰坦・+1 顆賜福骰！）",
+      "nameZh": "恐虐血顱領主",
       "role": "Other",
       "baseSize": "Hull",
       "stats": {

@@ -1626,7 +1626,7 @@
     {
       "id": "as-junith-eruita",
       "nameEn": "Junith Eruita",
-      "nameZh": "朱妮絲・艾魯伊塔（宣道座駕）",
+      "nameZh": "朱妮絲・艾魯伊塔",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2560,7 +2560,7 @@
     {
       "id": "as-hospitaller",
       "nameEn": "Hospitaller",
-      "nameZh": "救護修女（副領袖 · SUPPORT）",
+      "nameZh": "救護修女",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -2664,7 +2664,7 @@
     {
       "id": "as-imagifier",
       "nameEn": "Imagifier",
-      "nameZh": "聖像修女（副領袖 · SUPPORT）",
+      "nameZh": "聖像修女",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -2787,7 +2787,7 @@
     {
       "id": "as-dialogus",
       "nameEn": "Dialogus",
-      "nameZh": "傳道修女（副領袖 · SUPPORT）",
+      "nameZh": "傳道修女",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -2886,7 +2886,7 @@
     {
       "id": "as-dogmata",
       "nameEn": "Dogmata",
-      "nameZh": "教義訓誡官（副領袖 · SUPPORT）",
+      "nameZh": "教義訓誡官",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -3407,7 +3407,7 @@
     {
       "id": "as-celestian-insidiants",
       "nameEn": "Celestian Insidiants",
-      "nameZh": "聖潔潛行者 (11E 反靈能)",
+      "nameZh": "聖潔潛行者",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -4454,7 +4454,7 @@
     {
       "id": "as-sanctifiers",
       "nameEn": "Sanctifiers",
-      "nameZh": "聖潔淨化團 (11E Kill Team)",
+      "nameZh": "聖潔淨化團",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -4618,7 +4618,7 @@
     {
       "id": "as-immolator",
       "nameEn": "Immolator",
-      "nameZh": "獻祭戰車 (Immolator · 拆隊運輸)",
+      "nameZh": "獻祭戰車 (Immolator)",
       "role": "Dedicated Transport",
       "maxCopies": 6,
       "pointsTiers": [

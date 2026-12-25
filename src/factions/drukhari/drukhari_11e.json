@@ -1444,7 +1444,7 @@
     {
       "id": "dr-drazhar",
       "nameEn": "Drazhar",
-      "nameZh": "德拉札（夢魘劍聖・賦能全隊近戰 +1 致傷＋6\" 聚攏！）",
+      "nameZh": "德拉札",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -1537,7 +1537,7 @@
     {
       "id": "dr-lady-malys",
       "nameEn": "Lady Malys",
-      "nameZh": "瑪莉絲夫人（毒舌女公爵・3 隊重部署＋12\" 計謀加費＋賦能連擊／致命！）",
+      "nameZh": "瑪莉絲夫人",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -1642,7 +1642,7 @@
     {
       "id": "dr-lelith-hesperax",
       "nameEn": "Lelith Hesperax",
-      "nameZh": "莉莉絲・赫斯佩拉克斯（女巫女王・帶隊先攻＋賦能 +1S/+1AP！）",
+      "nameZh": "莉莉絲・赫斯佩拉克斯",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -1722,7 +1722,7 @@
     {
       "id": "dr-archon",
       "nameEn": "Archon",
-      "nameZh": "執政官（2++ 暗影場＋賦能全隊重擲命中＋每輪 -1 CP！）",
+      "nameZh": "執政官",
       "role": "Character",
       "pointsTiers": [
         {
@@ -1827,7 +1827,7 @@
     {
       "id": "dr-succubus",
       "nameEn": "Succubus",
-      "nameZh": "女巫領袖（全隊近戰連擊 1＋賦能重擲突進衝鋒！）",
+      "nameZh": "女巫領袖",
       "role": "Character",
       "pointsTiers": [
         {
@@ -1904,7 +1904,7 @@
     {
       "id": "dr-haemonculus",
       "nameEn": "Haemonculus",
-      "nameZh": "血伶師（指揮 4+ 產痛苦＋賦能復活 D3+1 苦役！）",
+      "nameZh": "血伶師",
       "role": "Character",
       "pointsTiers": [
         {
@@ -1992,7 +1992,7 @@
     {
       "id": "dr-kabalite-warriors",
       "nameEn": "Kabalite Warriors",
-      "nameZh": "陰謀團戰士（黏點＋滿配重特武＋賦能重擲致傷！）",
+      "nameZh": "陰謀團戰士",
       "role": "Battleline",
       "pointsTiers": [
         {
@@ -2140,7 +2140,7 @@
     {
       "id": "dr-wyches",
       "nameEn": "Wyches",
-      "nameZh": "女巫競技士（近戰 4++＋賦能突進／撤退照衝＋困敵！）",
+      "nameZh": "女巫競技士",
       "role": "Battleline",
       "pointsTiers": [
         {
@@ -2237,7 +2237,7 @@
     {
       "id": "dr-wracks",
       "nameEn": "Wracks",
-      "nameZh": "苦役實驗體（2W 苦行肉盾・命中逼震懾＋賦能暴增攻擊！）",
+      "nameZh": "苦役實驗體",
       "role": "Battleline",
       "pointsTiers": [
         {
@@ -2329,7 +2329,7 @@
     {
       "id": "dr-raider",
       "nameEn": "Raider",
-      "nameZh": "劫掠艇（11 格深打運輸艇・射擊甲板 11＋依乘客切換能力！）",
+      "nameZh": "劫掠艇",
       "role": "Dedicated Transport",
       "pointsTiers": [
         {
@@ -2430,7 +2430,7 @@
     {
       "id": "dr-venom",
       "nameEn": "Venom",
-      "nameZh": "劇毒快艇（6 格深打隱匿・開局把 10 人戰士／女巫拆成 5+5！）",
+      "nameZh": "劇毒快艇",
       "role": "Dedicated Transport",
       "pointsTiers": [
         {
@@ -2534,7 +2534,7 @@
     {
       "id": "dr-hand-of-the-archon",
       "nameEn": "Hand of the Archon",
-      "nameZh": "執政官之手（斥候 7\"＋指定據點 OC 3 5++＋賦能致命精準！）",
+      "nameZh": "執政官之手",
       "role": "Other",
       "pointsTiers": [
         {
@@ -2649,7 +2649,7 @@
     {
       "id": "dr-incubi",
       "nameEn": "Incubi",
-      "nameZh": "夢魘武士（近戰迫使震懾＋賦能對步兵毀滅創傷！）",
+      "nameZh": "夢魘武士",
       "role": "Other",
       "pointsTiers": [
         {
@@ -2721,7 +2721,7 @@
     {
       "id": "dr-mandrakes",
       "nameEn": "Mandrakes",
-      "nameZh": "暗影曼德拉（滲透＋隱匿＋回合末暗影傳送！）",
+      "nameZh": "暗影曼德拉",
       "role": "Other",
       "pointsTiers": [
         {
@@ -2817,7 +2817,7 @@
     {
       "id": "dr-scourges-heavy",
       "nameEn": "Scourges with Heavy Weapons",
-      "nameZh": "重火天譴翼人（深打 4 支暗矛＋射後飛 6\"＋賦能全重擲命中！）",
+      "nameZh": "重火天譴翼人",
       "role": "Other",
       "pointsTiers": [
         {
@@ -2921,7 +2921,7 @@
     {
       "id": "dr-scourges-carbines",
       "nameEn": "Scourges with Shardcarbines",
-      "nameZh": "卡賓天譴翼人（命中全軍 AP +1＋賦能 6\" 深打！）",
+      "nameZh": "卡賓天譴翼人",
       "role": "Other",
       "pointsTiers": [
         {
@@ -3011,7 +3011,7 @@
     {
       "id": "dr-hellions",
       "nameEn": "Hellions",
-      "nameZh": "地獄滑板客（深打＋近戰長矛連擊 1＋賦能 +1A/+1S＋反應走 D6\"！）",
+      "nameZh": "地獄滑板客",
       "role": "Other",
       "pointsTiers": [
         {
@@ -3108,7 +3108,7 @@
     {
       "id": "dr-reavers",
       "nameEn": "Reavers",
-      "nameZh": "掠奪噴射機車（16\" 極速＋飛越 4+ 致命傷＋賦能突進 +8\"！）",
+      "nameZh": "掠奪噴射機車",
       "role": "Other",
       "pointsTiers": [
         {
@@ -3201,7 +3201,7 @@
     {
       "id": "dr-cronos",
       "nameEn": "Cronos",
-      "nameZh": "克羅諾斯痛苦引擎（9\" 賦能 4+/5+ 返還痛苦標記！）",
+      "nameZh": "克羅諾斯痛苦引擎",
       "role": "Other",
       "pointsTiers": [
         {
@@ -3288,7 +3288,7 @@
     {
       "id": "dr-talos",
       "nameEn": "Talos",
-      "nameZh": "塔洛斯痛苦引擎（殺敵 +1 痛苦＋賦能 2+ 死前反擊！）",
+      "nameZh": "塔洛斯痛苦引擎",
       "role": "Other",
       "pointsTiers": [
         {
@@ -3382,7 +3382,7 @@
     {
       "id": "dr-ravager",
       "nameEn": "Ravager",
-      "nameZh": "掠奪砲艇（深打三聯暗矛・打滿血重擲命中＋賦能壓制敵 -1 命中！）",
+      "nameZh": "掠奪砲艇",
       "role": "Other",
       "pointsTiers": [
         {
@@ -3465,7 +3465,7 @@
     {
       "id": "dr-razorwing-jetfighter",
       "nameEn": "Razorwing Jetfighter",
-      "nameZh": "剃刀翼戰機（高速防空對地戰機）",
+      "nameZh": "剃刀翼戰機",
       "role": "Other",
       "pointsTiers": [
         {
@@ -3562,7 +3562,7 @@
     {
       "id": "dr-voidraven-bomber",
       "nameEn": "Voidraven Bomber",
-      "nameZh": "虛空鴉轟炸機（暗鐮／虛空矛＋賦能剝掩體＋敵近戰末炸 D6 致命傷！）",
+      "nameZh": "虛空鴉轟炸機",
       "role": "Other",
       "pointsTiers": [
         {

@@ -1233,7 +1233,7 @@
     {
       "id": "ik-canis-rex",
       "nameEn": "Canis Rex",
-      "nameZh": "犬王雷克斯（傳奇自由之刃 · 每回合 0 CP 計謀！）",
+      "nameZh": "犬王雷克斯",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,
@@ -1394,7 +1394,7 @@
     {
       "id": "ik-knight-paladin",
       "nameEn": "Knight Paladin",
-      "nameZh": "聖騎士（戰砲主力 · Bondsman 致命命中＋長槍）",
+      "nameZh": "聖騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -1622,7 +1622,7 @@
     {
       "id": "ik-knight-errant",
       "nameEn": "Knight Errant",
-      "nameZh": "遊俠騎士（熱熔重砲 · Bondsman 突進重擲＋突擊）",
+      "nameZh": "遊俠騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -1850,7 +1850,7 @@
     {
       "id": "ik-knight-gallant",
       "nameEn": "Knight Gallant",
-      "nameZh": "勇猛騎士（雙近戰 2+ WS · Bondsman 重擲衝鋒與近戰命中）",
+      "nameZh": "勇猛騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2069,7 +2069,7 @@
     {
       "id": "ik-knight-warden",
       "nameEn": "Knight Warden",
-      "nameZh": "守望騎士（18 發復仇者機砲 · Bondsman 連擊 1＋無視掩體）",
+      "nameZh": "守望騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2311,7 +2311,7 @@
     {
       "id": "ik-knight-crusader",
       "nameEn": "Knight Crusader",
-      "nameZh": "十字軍騎士（雙重火砲台 · Bondsman 遠程命中 +1）",
+      "nameZh": "十字軍騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2580,7 +2580,7 @@
     {
       "id": "ik-knight-preceptor",
       "nameEn": "Knight Preceptor",
-      "nameZh": "導師騎士（獵物指定 · Bondsman 對獵物全重擲致傷）",
+      "nameZh": "導師騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -2837,7 +2837,7 @@
     {
       "id": "ik-knight-defender",
       "nameEn": "Knight Defender",
-      "nameZh": "守護者騎士（4++ 遠程盾 · Bondsman 減傷 -1D）",
+      "nameZh": "守護者騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3011,7 +3011,7 @@
     {
       "id": "ik-knight-destrier",
       "nameEn": "Knight Destrier",
-      "nameZh": "駿馬騎士（11E 全新貝拉圖斯級中量騎士 · 265 分！）",
+      "nameZh": "駿馬騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3203,7 +3203,7 @@
     {
       "id": "ik-knight-castellan",
       "nameEn": "Knight Castellan",
-      "nameZh": "城主騎士（統御級超重砲台 · 火山長矛 D6+8 傷！）",
+      "nameZh": "城主騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3392,7 +3392,7 @@
     {
       "id": "ik-knight-valiant",
       "nameEn": "Knight Valiant",
-      "nameZh": "勇武騎士（雷霆魚叉 S24 D10 毀滅創傷 ＋ 3D6 噴火！）",
+      "nameZh": "勇武騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3566,7 +3566,7 @@
     {
       "id": "ik-cerastus-knight-lancer",
       "nameEn": "Cerastus Knight Lancer",
-      "nameZh": "角龍槍騎兵（M14\" 全向 4++ · 免費裝甲衝撞！）",
+      "nameZh": "角龍槍騎兵",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3688,7 +3688,7 @@
     {
       "id": "ik-cerastus-knight-castigator",
       "nameEn": "Cerastus Knight Castigator",
-      "nameZh": "角龍懲戒者騎士（18 發雙聯爆彈砲 · Bondsman 連擊 1＋AP+1）",
+      "nameZh": "角龍懲戒者騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3807,7 +3807,7 @@
     {
       "id": "ik-cerastus-knight-acheron",
       "nameEn": "Cerastus Knight Acheron",
-      "nameZh": "角龍阿刻戎騎士（2D6 S8 烈焰砲 · 剝掩體＋接戰震懾）",
+      "nameZh": "角龍阿刻戎騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3944,7 +3944,7 @@
     {
       "id": "ik-cerastus-knight-atrapos",
       "nameEn": "Cerastus Knight Atrapos",
-      "nameZh": "角龍阿特羅波斯（反泰坦專家 · 通用 5++ · 打大物 +1 命中致傷）",
+      "nameZh": "角龍阿特羅波斯",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -4117,7 +4117,7 @@
     {
       "id": "ik-questoris-knight-magaera",
       "nameEn": "Questoris Knight Magaera",
-      "nameZh": "機械教派墨蓋拉騎士（閃電砲連擊 2 · 通用 5++ 自回 D3 血）",
+      "nameZh": "機械教派墨蓋拉騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -4299,7 +4299,7 @@
     {
       "id": "ik-questoris-knight-styrix",
       "nameEn": "Questoris Knight Styrix",
-      "nameZh": "機械教派斯提里克斯騎士（沃卡巨砲 12 發毀滅創傷 · 通用 5++）",
+      "nameZh": "機械教派斯提里克斯騎士",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -4482,7 +4482,7 @@
     {
       "id": "ik-acastus-knight-asterius",
       "nameEn": "Acastus Knight Asterius",
-      "nameZh": "阿卡斯圖斯・阿斯特里烏斯重騎士（T13 30 血超重砲艦）",
+      "nameZh": "阿卡斯圖斯・阿斯特里烏斯重騎士",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -4616,7 +4616,7 @@
     {
       "id": "ik-acastus-knight-porphyrion",
       "nameEn": "Acastus Knight Porphyrion",
-      "nameZh": "阿卡斯圖斯・波菲里翁重騎士（雙聯熔岩雷射砲 D6+6 傷！）",
+      "nameZh": "阿卡斯圖斯・波菲里翁重騎士",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -4777,7 +4777,7 @@
     {
       "id": "ik-armiger-helverin",
       "nameEn": "Armiger Helverin",
-      "nameZh": "侍從騎士・長戟（48\" 雙機砲火力壓制 · 140 分）",
+      "nameZh": "侍從騎士・長戟",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -4888,7 +4888,7 @@
     {
       "id": "ik-armiger-warglaive",
       "nameEn": "Armiger Warglaive",
-      "nameZh": "侍從騎士・戰刃（熱熔長矛＋衝鋒加攻鏈鋸刃 · 140 分）",
+      "nameZh": "侍從騎士・戰刃",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -5015,7 +5015,7 @@
     {
       "id": "ik-armiger-moirax",
       "nameEn": "Armiger Moirax",
-      "nameZh": "侍從騎士・摩伊拉克斯（-1 CP 英雄干預 · 機械教派古武）",
+      "nameZh": "侍從騎士・摩伊拉克斯",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,

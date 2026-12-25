@@ -4,6 +4,7 @@ import { applyAttackDamage } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill, TermLink } from '../../core/glossary-parser.tsx';
+import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData } from '../../types/schema.ts';
 import { WeaponStatRow } from '../common/WeaponStatRow.tsx';
@@ -413,6 +414,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           </select>
         </div>
         {activeWeaponEntry && !needsTarget && <WeaponStatRow weapon={activeWeaponEntry.profile} />}
+        {selectedDatasheet && hasUnverifiedStats(selectedDatasheet) && (
+          <p data-testid="dice-unverified-note" className="text-xs leading-relaxed text-[var(--text-muted)]">
+            <b>資料待核對：</b>{UNVERIFIED_UNIT_NOTE_ZH}
+          </p>
+        )}
 
         {/* Target: real opponent unit first, generic presets as fallback */}
         <div className="space-y-1.5">

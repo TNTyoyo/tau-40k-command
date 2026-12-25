@@ -193,7 +193,7 @@ test('Errata Cleared: Orks 14 enhancements (0 TODOs + exact restrictions), Vital
   // 1. Orks 0 TODOs across all detachments & enhancements + exact restrictions
   const orks = getFactionConfig('orks').baseline;
   for (const det of orks.detachments) {
-    assert.equal(/TODO|待勘誤/.test(JSON.stringify(det)), false, `Found residual TODO in ${det.id}`);
+    assert.equal(/TODO|待勘誤|待官方確認/.test(JSON.stringify(det)), false, `Found residual TODO in ${det.id}`);
   }
   const madcap = orks.detachments.find((d) => d.id === 'orks-madcap-meks')!;
   const runtmaw = madcap.enhancements.find((e) => e.id === 'enh-ork-enhanced-runtmaw')!;

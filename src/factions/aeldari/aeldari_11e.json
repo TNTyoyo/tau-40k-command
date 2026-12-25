@@ -2393,7 +2393,7 @@
     {
       "id": "ae-avatar-of-khaine",
       "nameEn": "Avatar of Khaine",
-      "nameZh": "凱恩化身（血手戰神・傷害減半！）",
+      "nameZh": "凱恩化身",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -2499,7 +2499,7 @@
     {
       "id": "ae-eldrad-ulthran",
       "nameEn": "Eldrad Ulthran",
-      "nameZh": "艾德拉德・烏爾斯蘭（每輪 +1 CP＋18\" 厄運 +1 致傷！）",
+      "nameZh": "艾德拉德・烏爾斯蘭",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -2624,7 +2624,7 @@
     {
       "id": "ae-asurmen",
       "nameEn": "Asurmen",
-      "nameZh": "阿蘇門（復仇者鳳凰領主・射後走 6\"！）",
+      "nameZh": "阿蘇門",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -2722,7 +2722,7 @@
     {
       "id": "ae-fuegan",
       "nameEn": "Fuegan",
-      "nameZh": "富根（炎龍鳳凰領主・熱熔 +6\" 射程＋2+ 復活！）",
+      "nameZh": "富根",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -2836,7 +2836,7 @@
     {
       "id": "ae-jain-zar",
       "nameEn": "Jain Zar",
-      "nameZh": "珍・札爾（女妖鳳凰領主・先攻＋自動突進 6\"！）",
+      "nameZh": "珍・札爾",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -2932,7 +2932,7 @@
     {
       "id": "ae-baharroth",
       "nameEn": "Baharroth",
-      "nameZh": "巴哈羅斯（飛鷹鳳凰領主・6\" 深打＋回合末上天！）",
+      "nameZh": "巴哈羅斯",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -3034,7 +3034,7 @@
     {
       "id": "ae-lhykhis",
       "nameEn": "Lhykhis",
-      "nameZh": "莉基絲（次元蜘蛛鳳凰領主・閃躍後照衝＋5+ 全軍暴擊標記！）",
+      "nameZh": "莉基絲",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -3153,7 +3153,7 @@
     {
       "id": "ae-maugan-ra",
       "nameEn": "Maugan Ra",
-      "nameZh": "毛甘・拉（暗黑收割者鳳凰領主・36\" 毀滅創傷！）",
+      "nameZh": "毛甘・拉",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -3248,7 +3248,7 @@
     {
       "id": "ae-prince-yriel",
       "nameEn": "Prince Yriel",
-      "nameZh": "伊里爾親王（星盜領袖）",
+      "nameZh": "伊里爾親王",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -3344,7 +3344,7 @@
     {
       "id": "ae-solitaire",
       "nameEn": "Solitaire",
-      "nameZh": "孤行者（小丑史詩刺客・不可為戰帥！）",
+      "nameZh": "孤行者",
       "role": "Epic Hero",
       "pointsTiers": [
         {
@@ -3419,7 +3419,7 @@
     {
       "id": "ae-autarch",
       "nameEn": "Autarch",
-      "nameZh": "獨裁官（每輪 -1 CP 計謀＋萬能支派領袖！）",
+      "nameZh": "獨裁官",
       "role": "Character",
       "pointsTiers": [
         {
@@ -3543,7 +3543,7 @@
     {
       "id": "ae-autarch-wayleaper",
       "nameEn": "Autarch Wayleaper",
-      "nameZh": "躍道獨裁官（跳包深打・每輪 -1 CP！）",
+      "nameZh": "躍道獨裁官",
       "role": "Character",
       "pointsTiers": [
         {
@@ -3642,7 +3642,7 @@
     {
       "id": "ae-farseer",
       "nameEn": "Farseer",
-      "nameZh": "先知（每階段改 6 點＋18\" 指引全軍 +1 命中！）",
+      "nameZh": "先知",
       "role": "Character",
       "pointsTiers": [
         {
@@ -3756,7 +3756,7 @@
     {
       "id": "ae-farseer-skyrunner",
       "nameEn": "Farseer Skyrunner",
-      "nameZh": "御風先知（噴射機車・18\" 厄運敵 -1 致傷！）",
+      "nameZh": "御風先知",
       "role": "Character",
       "pointsTiers": [
         {
@@ -3872,7 +3872,7 @@
     {
       "id": "ae-spiritseer",
       "nameEn": "Spiritseer",
-      "nameZh": "靈魂先知（冥骨 3\" 孤行＋復活冥骨＋連擊 1！）",
+      "nameZh": "靈魂先知",
       "role": "Character",
       "pointsTiers": [
         {
@@ -3965,7 +3965,7 @@
     {
       "id": "ae-warlock",
       "nameEn": "Warlock",
-      "nameZh": "術士（SUPPORT 輔助領袖・雙附掛防衛者！）",
+      "nameZh": "術士",
       "role": "Character",
       "pointsTiers": [
         {
@@ -4073,7 +4073,7 @@
     {
       "id": "ae-troupe-master",
       "nameEn": "Troupe Master",
-      "nameZh": "小丑劇團長（6\" 聚攏重整＋毀滅創傷！）",
+      "nameZh": "小丑劇團長",
       "role": "Character",
       "pointsTiers": [
         {
@@ -4162,7 +4162,7 @@
     {
       "id": "ae-shadowseer",
       "nameEn": "Shadowseer",
-      "nameZh": "暗影先知（帶隊 18\" 外不可射＋敵近戰變危險！）",
+      "nameZh": "暗影先知",
       "role": "Character",
       "pointsTiers": [
         {
@@ -4252,7 +4252,7 @@
     {
       "id": "ae-death-jester",
       "nameEn": "Death Jester",
-      "nameZh": "死亡小丑（孤行狙擊・每輪選連擊 3／精準／無視掩體！）",
+      "nameZh": "死亡小丑",
       "role": "Character",
       "pointsTiers": [
         {
@@ -4331,7 +4331,7 @@
     {
       "id": "ae-warlock-skyrunners",
       "nameEn": "Warlock Skyrunners",
-      "nameZh": "御風術士（SUPPORT 輔助領袖・機車雙附掛！）",
+      "nameZh": "御風術士",
       "role": "Character",
       "pointsTiers": [
         {
@@ -4439,7 +4439,7 @@
     {
       "id": "ae-warlock-conclave",
       "nameEn": "Warlock Conclave",
-      "nameZh": "術士議會（SUPPORT 輔助小隊・雙附掛防衛者）",
+      "nameZh": "術士議會",
       "role": "Character",
       "pointsTiers": [
         {
@@ -4550,7 +4550,7 @@
     {
       "id": "ae-guardian-defenders",
       "nameEn": "Guardian Defenders",
-      "nameZh": "防衛者小隊（免費隱遁後撤＋重武器平台！）",
+      "nameZh": "防衛者小隊",
       "role": "Battleline",
       "pointsTiers": [
         {
@@ -4645,7 +4645,7 @@
     {
       "id": "ae-storm-guardians",
       "nameEn": "Storm Guardians",
-      "nameZh": "風暴防衛者（5++ 蛇鱗護盾＋黏點！）",
+      "nameZh": "風暴防衛者",
       "role": "Battleline",
       "pointsTiers": [
         {
@@ -4763,7 +4763,7 @@
     {
       "id": "ae-corsair-voidreavers",
       "nameEn": "Corsair Voidreavers",
-      "nameZh": "星盜虛空掠奪者（戰線斥候星盜）",
+      "nameZh": "星盜虛空掠奪者",
       "role": "Battleline",
       "pointsTiers": [
         {
@@ -4850,7 +4850,7 @@
     {
       "id": "ae-wave-serpent",
       "nameEn": "Wave Serpent",
-      "nameZh": "蛇浪運輸車（12 格・S>T 時敵射擊 -1 致傷！）",
+      "nameZh": "蛇浪運輸車",
       "role": "Dedicated Transport",
       "pointsTiers": [
         {
@@ -4978,7 +4978,7 @@
     {
       "id": "ae-starweaver",
       "nameEn": "Starweaver",
-      "nameZh": "星織快艇（小丑 6 格運輸＋戰後快速上車！）",
+      "nameZh": "星織快艇",
       "role": "Dedicated Transport",
       "pointsTiers": [
         {
@@ -5081,7 +5081,7 @@
     {
       "id": "ae-dire-avengers",
       "nameEn": "Dire Avengers",
-      "nameZh": "兇暴復仇者（半距連擊 1＋神龕改 6！）",
+      "nameZh": "兇暴復仇者",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5166,7 +5166,7 @@
     {
       "id": "ae-howling-banshees",
       "nameEn": "Howling Banshees",
-      "nameZh": "嚎叫女妖（先攻＋突進撤退照衝＋反步兵 3+！）",
+      "nameZh": "嚎叫女妖",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5253,7 +5253,7 @@
     {
       "id": "ae-fire-dragons",
       "nameEn": "Fire Dragons",
-      "nameZh": "炎龍戰士（對怪獸／載具全重擲命中、致傷與傷害！）",
+      "nameZh": "炎龍戰士",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5345,7 +5345,7 @@
     {
       "id": "ae-striking-scorpions",
       "nameEn": "Striking Scorpions",
-      "nameZh": "突襲毒蠍（滲透＋斥候 7\"＋隱匿＋衝鋒 5+ 暴擊！）",
+      "nameZh": "突襲毒蠍",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5435,7 +5435,7 @@
     {
       "id": "ae-warp-spiders",
       "nameEn": "Warp Spiders",
-      "nameZh": "次元蜘蛛（24\" 閃躍＋自動命中噴絲！）",
+      "nameZh": "次元蜘蛛",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5534,7 +5534,7 @@
     {
       "id": "ae-swooping-hawks",
       "nameEn": "Swooping Hawks",
-      "nameZh": "俯衝飛鷹（深打＋飛越 4+ 炸致命傷！）",
+      "nameZh": "俯衝飛鷹",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5634,7 +5634,7 @@
     {
       "id": "ae-dark-reapers",
       "nameEn": "Dark Reapers",
-      "nameZh": "暗黑收割者（48\" 無視掩體＆無視所有命中修正！）",
+      "nameZh": "暗黑收割者",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5734,7 +5734,7 @@
     {
       "id": "ae-rangers",
       "nameEn": "Rangers",
-      "nameZh": "遊俠狙擊隊（滲透＋隱匿＋敵近 8\" 反應走 D6\"！）",
+      "nameZh": "遊俠狙擊隊",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5820,7 +5820,7 @@
     {
       "id": "ae-corsair-voidscarred",
       "nameEn": "Corsair Voidscarred",
-      "nameZh": "星盜虛空疤痕（精銳海盜殺戮小隊）",
+      "nameZh": "星盜虛空疤痕",
       "role": "Other",
       "pointsTiers": [
         {
@@ -5904,7 +5904,7 @@
     {
       "id": "ae-troupe",
       "nameEn": "Troupe",
-      "nameZh": "小丑劇團（4++ 毀滅創傷近戰＋死亡之舞！）",
+      "nameZh": "小丑劇團",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6000,7 +6000,7 @@
     {
       "id": "ae-wraithguard",
       "nameEn": "Wraithguard",
-      "nameZh": "冥骨衛士（T6 2+ 3W・S14 冥骨砲／亞空間鐮刀！）",
+      "nameZh": "冥骨衛士",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6093,7 +6093,7 @@
     {
       "id": "ae-wraithblades",
       "nameEn": "Wraithblades",
-      "nameZh": "冥骨刃衛（T6 2+/4++・3+ 死前反擊！）",
+      "nameZh": "冥骨刃衛",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6170,7 +6170,7 @@
     {
       "id": "ae-windriders",
       "nameEn": "Windriders",
-      "nameZh": "御風騎兵（14\" 噴射機車・打最近敵軍全重擲命中！）",
+      "nameZh": "御風騎兵",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6254,7 +6254,7 @@
     {
       "id": "ae-shining-spears",
       "nameEn": "Shining Spears",
-      "nameZh": "閃耀之矛（噴射長矛突擊騎兵）",
+      "nameZh": "閃耀之矛",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6341,7 +6341,7 @@
     {
       "id": "ae-shroud-runners",
       "nameEn": "Shroud Runners",
-      "nameZh": "匿蹤摩托（斥候 9\"＋標記敵軍 [致命命中]！）",
+      "nameZh": "匿蹤摩托",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6443,7 +6443,7 @@
     {
       "id": "ae-skyweavers",
       "nameEn": "Skyweavers",
-      "nameZh": "天織騎兵（小丑反載具電弧砲機車！）",
+      "nameZh": "天織騎兵",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6530,7 +6530,7 @@
     {
       "id": "ae-war-walkers",
       "nameEn": "War Walkers",
-      "nameZh": "戰爭步行者（斥候 9\"＋命中標記全軍 AP +1！）",
+      "nameZh": "戰爭步行者",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6614,7 +6614,7 @@
     {
       "id": "ae-vyper",
       "nameEn": "Vyper",
-      "nameZh": "毒蛇快艇（高速支援砲艇）",
+      "nameZh": "毒蛇快艇",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6708,7 +6708,7 @@
     {
       "id": "ae-falcon",
       "nameEn": "Falcon",
-      "nameZh": "獵鷹突擊艇（深打＋6 格搭載＋下車全重擲致傷！）",
+      "nameZh": "獵鷹突擊艇",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6845,7 +6845,7 @@
     {
       "id": "ae-fire-prism",
       "nameEn": "Fire Prism",
-      "nameZh": "炎晶坦克（60\" S18 D6 聯動光束＋重擲 1 命中 1 致傷！）",
+      "nameZh": "炎晶坦克",
       "role": "Other",
       "pointsTiers": [
         {
@@ -6965,7 +6965,7 @@
     {
       "id": "ae-night-spinner",
       "nameEn": "Night Spinner",
-      "nameZh": "織夜者間接砲車（48\" 毀滅創傷迫擊砲）",
+      "nameZh": "織夜者間接砲車",
       "role": "Other",
       "pointsTiers": [
         {
@@ -7055,7 +7055,7 @@
     {
       "id": "ae-wraithlord",
       "nameEn": "Wraithlord",
-      "nameZh": "冥骨領主（125 分 T10 2+ 10W・雙光矛＋幽靈大刀！）",
+      "nameZh": "冥骨領主",
       "role": "Other",
       "pointsTiers": [
         {
@@ -7173,7 +7173,7 @@
     {
       "id": "ae-wraithknight",
       "nameEn": "Wraithknight",
-      "nameZh": "冥骨騎士（泰坦巨神機）",
+      "nameZh": "冥骨騎士",
       "role": "Other",
       "pointsTiers": [
         {
@@ -7259,7 +7259,7 @@
     {
       "id": "ae-voidweaver",
       "nameEn": "Voidweaver",
-      "nameZh": "虛空織者（小丑 4++ 孤行反甲快艇）",
+      "nameZh": "虛空織者",
       "role": "Other",
       "pointsTiers": [
         {
@@ -7355,7 +7355,7 @@
     {
       "id": "ae-d-cannon-platform",
       "nameEn": "D-cannon Platform",
-      "nameZh": "次元砲支援平台（24\" 間接毀滅創傷！）",
+      "nameZh": "次元砲支援平台",
       "role": "Other",
       "pointsTiers": [
         {
@@ -7436,7 +7436,7 @@
     {
       "id": "ae-crimson-hunter",
       "nameEn": "Crimson Hunter",
-      "nameZh": "猩紅獵手戰機（制空支派戰機）",
+      "nameZh": "猩紅獵手戰機",
       "role": "Other",
       "pointsTiers": [
         {

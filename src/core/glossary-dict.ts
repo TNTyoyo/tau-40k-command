@@ -2,13 +2,14 @@ import glossaryRaw from '../data/glossary.json' with { type: 'json' };
 import type { GlossaryEntry } from '../types/schema.ts';
 import { getFactionCatalogEntry } from './faction-catalog.ts';
 import { getFactionGlossaryTip } from './faction-registry.ts';
+import { plainPendingText } from './pending-data.ts';
 
 export const GLOSSARY_ENTRIES: GlossaryEntry[] = (
   glossaryRaw as unknown as GlossaryEntry[]
 ).map((entry) => ({
   ...entry,
-  coreRule: entry.coreRule ?? entry.exactRule ?? '',
-  exactRule: entry.exactRule ?? entry.coreRule ?? '',
+  coreRule: plainPendingText(entry.coreRule ?? entry.exactRule ?? ''),
+  exactRule: plainPendingText(entry.exactRule ?? entry.coreRule ?? ''),
 }));
 
 const LINKED_ENTRIES = GLOSSARY_ENTRIES.filter((entry) => !entry.searchOnly);

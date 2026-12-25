@@ -1608,7 +1608,7 @@
     {
       "id": "admech-belisarius-cawl",
       "nameEn": "Belisarius Cawl",
-      "nameZh": "貝利薩留斯・考爾（大賢者）",
+      "nameZh": "貝利薩留斯・考爾",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,
@@ -1730,7 +1730,7 @@
     {
       "id": "admech-thulia-ghuld",
       "nameEn": "Thulia Ghuld",
-      "nameZh": "圖莉亞・古爾德（大賢者・11版新角）",
+      "nameZh": "圖莉亞・古爾德",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,
@@ -3161,7 +3161,7 @@
     {
       "id": "admech-hastarii-exterminators",
       "nameEn": "Hastarii Exterminators",
-      "nameZh": "哈斯塔里殲滅槍兵（11版新單位）",
+      "nameZh": "哈斯塔里殲滅槍兵",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -3277,7 +3277,7 @@
     {
       "id": "admech-hastarii-fusiliers",
       "nameEn": "Hastarii Fusiliers",
-      "nameZh": "哈斯塔里中子槍兵（11版新單位）",
+      "nameZh": "哈斯塔里中子槍兵",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,
@@ -3888,7 +3888,7 @@
     {
       "id": "admech-servitor-battleclade",
       "nameEn": "Servitor Battleclade",
-      "nameZh": "機僕戰鬥小隊（11版新單位）",
+      "nameZh": "機僕戰鬥小隊",
       "role": "Other",
       "isLegends": false,
       "maxCopies": 3,

@@ -1424,7 +1424,7 @@
     {
       "id": "ts-magnus-the-red",
       "nameEn": "Magnus the Red",
-      "nameZh": "赤紅・瑪格努斯（千子惡魔原體 · 戰帥必選）",
+      "nameZh": "赤紅・瑪格努斯",
       "role": "Epic Hero",
       "baseSize": "100mm",
       "stats": {
@@ -1575,7 +1575,7 @@
     {
       "id": "ts-ahriman",
       "nameEn": "Ahriman",
-      "nameZh": "阿爾曼（千子大巫師・開局重部署 3 隊＋檢定 +1）",
+      "nameZh": "阿爾曼",
       "role": "Epic Hero",
       "baseSize": "40mm",
       "stats": {
@@ -1690,7 +1690,7 @@
     {
       "id": "ts-daemon-prince",
       "nameEn": "Daemon Prince of Tzeentch",
-      "nameZh": "奸奇惡魔親王（徒步・6\" 步兵隱匿光環！）",
+      "nameZh": "奸奇惡魔親王（徒步）",
       "role": "Character",
       "baseSize": "60mm",
       "stats": {
@@ -1807,7 +1807,7 @@
     {
       "id": "ts-daemon-prince-wings",
       "nameEn": "Daemon Prince of Tzeentch with Wings",
-      "nameZh": "飛翼奸奇惡魔親王（6\" 乙太深打獵將！）",
+      "nameZh": "飛翼奸奇惡魔親王",
       "role": "Character",
       "baseSize": "60mm",
       "stats": {
@@ -1934,7 +1934,7 @@
     {
       "id": "ts-exalted-sorcerer",
       "nameEn": "Exalted Sorcerer",
-      "nameZh": "崇高巫師（紅字 4++ 無敵＋每輪復活紅字！）",
+      "nameZh": "崇高巫師",
       "role": "Character",
       "baseSize": "32mm",
       "stats": {
@@ -2060,7 +2060,7 @@
     {
       "id": "ts-exalted-sorcerer-disc",
       "nameEn": "Exalted Sorcerer on Disc of Tzeentch",
-      "nameZh": "飛盤崇高巫師（18\" 外禁射＋減速緩兵！）",
+      "nameZh": "飛盤崇高巫師",
       "role": "Character",
       "baseSize": "40mm",
       "stats": {
@@ -2190,7 +2190,7 @@
     {
       "id": "ts-infernal-master",
       "nameEn": "Infernal Master",
-      "nameZh": "煉獄大師（全隊連擊 1＋每輪免費改 6！）",
+      "nameZh": "煉獄大師",
       "role": "Character",
       "baseSize": "40mm",
       "stats": {
@@ -2311,7 +2311,7 @@
     {
       "id": "ts-sorcerer",
       "nameEn": "Sorcerer",
-      "nameZh": "千子巫師（全隊致命命中＋單輪 +3A/+3S 爆發！）",
+      "nameZh": "千子巫師",
       "role": "Character",
       "baseSize": "32mm",
       "stats": {
@@ -2419,7 +2419,7 @@
     {
       "id": "ts-sorcerer-terminator",
       "nameEn": "Sorcerer in Terminator Armour",
-      "nameZh": "終結者裝甲巫師（深打・致命命中＋標記 +1 命中！）",
+      "nameZh": "終結者裝甲巫師",
       "role": "Character",
       "baseSize": "40mm",
       "stats": {
@@ -2528,7 +2528,7 @@
     {
       "id": "ts-tzaangor-shaman",
       "nameEn": "Tzaangor Shaman",
-      "nameZh": "奸角獸薩滿（全隊 +1 命中＋祭品爆發）",
+      "nameZh": "奸角獸薩滿",
       "role": "Character",
       "baseSize": "40mm",
       "stats": {
@@ -2620,7 +2620,7 @@
     {
       "id": "ts-rubric-marines",
       "nameEn": "Rubric Marines",
-      "nameZh": "紅字戰士（核心戰線・全隊靈能巫師＋搶點重擲致傷！）",
+      "nameZh": "紅字戰士",
       "role": "Battleline",
       "baseSize": "32mm",
       "stats": {
@@ -2817,7 +2817,7 @@
     {
       "id": "ts-chaos-rhino",
       "nameEn": "Chaos Rhino",
-      "nameZh": "千子混沌犀牛運兵車（12 格・下車靈能 +1 命中致傷！）",
+      "nameZh": "千子混沌犀牛運兵車",
       "role": "Dedicated Transport",
       "baseSize": "Hull",
       "stats": {
@@ -2928,7 +2928,7 @@
     {
       "id": "ts-scarab-occult-terminators",
       "nameEn": "Scarab Occult Terminators",
-      "nameZh": "聖甲蟲隱秘終結者（深打・T6 2+/4++ 敵致傷 -1！）",
+      "nameZh": "聖甲蟲隱秘終結者",
       "role": "Other",
       "baseSize": "40mm",
       "stats": {
@@ -3090,7 +3090,7 @@
     {
       "id": "ts-tzaangors",
       "nameEn": "Tzaangors",
-      "nameZh": "奸角獸（斥候 6\"＋敵回合結束收回預備隊！）",
+      "nameZh": "奸角獸",
       "role": "Other",
       "baseSize": "32mm",
       "stats": {
@@ -3177,7 +3177,7 @@
     {
       "id": "ts-tzaangor-enlightened",
       "nameEn": "Tzaangor Enlightened",
-      "nameZh": "啟蒙奸角獸（飛盤近戰長槍精準）",
+      "nameZh": "啟蒙奸角獸",
       "role": "Other",
       "baseSize": "40mm",
       "stats": {
@@ -3247,7 +3247,7 @@
     {
       "id": "ts-tzaangor-enlightened-greatbows",
       "nameEn": "Tzaangor Enlightened with Fatecaster Greatbows",
-      "nameZh": "命運巨弓啟蒙奸角獸（11E 獨立分卡・敵近 8\" 反應走！）",
+      "nameZh": "命運巨弓啟蒙奸角獸",
       "role": "Other",
       "baseSize": "40mm",
       "stats": {
@@ -3333,7 +3333,7 @@
     {
       "id": "ts-chaos-spawn",
       "nameEn": "Chaos Spawn",
-      "nameZh": "千子混沌魔卵（65 分廉價卡位）",
+      "nameZh": "千子混沌魔卵",
       "role": "Other",
       "baseSize": "50mm",
       "stats": {
@@ -3396,7 +3396,7 @@
     {
       "id": "ts-mutalith-vortex-beast",
       "nameEn": "Mutalith Vortex Beast",
-      "nameZh": "變異漩渦巨獸（6\" 導引亞空間檢定 +1！）",
+      "nameZh": "變異漩渦巨獸",
       "role": "Other",
       "baseSize": "120x92mm",
       "stats": {
@@ -3529,7 +3529,7 @@
     {
       "id": "ts-sekhetar-robots",
       "nameEn": "Sekhetar Robots",
-      "nameZh": "塞赫塔自動機器人（11E 新・滲透隱匿＋免費警戒！）",
+      "nameZh": "塞赫塔自動機器人",
       "role": "Other",
       "baseSize": "40mm",
       "stats": {
@@ -3699,7 +3699,7 @@
     {
       "id": "ts-chaos-land-raider",
       "nameEn": "Chaos Land Raider",
-      "nameZh": "千子蘭德掠奪者（14 格・突擊斜坡！）",
+      "nameZh": "千子蘭德掠奪者",
       "role": "Other",
       "baseSize": "Hull",
       "stats": {
@@ -3816,7 +3816,7 @@
     {
       "id": "ts-chaos-predator-annihilator",
       "nameEn": "Chaos Predator Annihilator",
-      "nameZh": "千子掠奪者殲滅型（反甲三雷射）",
+      "nameZh": "千子掠奪者殲滅型",
       "role": "Other",
       "baseSize": "Hull",
       "stats": {
@@ -4006,7 +4006,7 @@
     {
       "id": "ts-chaos-vindicator",
       "nameEn": "Chaos Vindicator",
-      "nameZh": "千子辯護者攻城車（S14 攻城巨砲）",
+      "nameZh": "千子辯護者攻城車",
       "role": "Other",
       "baseSize": "Hull",
       "stats": {
@@ -4091,7 +4091,7 @@
     {
       "id": "ts-forgefiend",
       "nameEn": "Forgefiend",
-      "nameZh": "千子鍛造魔（三管電漿壓制）",
+      "nameZh": "千子鍛造魔",
       "role": "Other",
       "baseSize": "120x92mm",
       "stats": {
@@ -4173,7 +4173,7 @@
     {
       "id": "ts-maulerfiend",
       "nameEn": "Maulerfiend",
-      "nameZh": "千子碾壓魔（近戰惡魔攻城）",
+      "nameZh": "千子碾壓魔",
       "role": "Other",
       "baseSize": "120x92mm",
       "stats": {

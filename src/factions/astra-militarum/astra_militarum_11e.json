@@ -1913,7 +1913,7 @@
     {
       "id": "am-ursula-creed",
       "nameEn": "Ursula Creed",
-      "nameZh": "烏蘇拉・克里德（卡迪安總領主）",
+      "nameZh": "烏蘇拉・克里德",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2017,7 +2017,7 @@
     {
       "id": "am-commissar-yarrick",
       "nameEn": "Commissar Yarrick",
-      "nameZh": "傳奇政委・亞瑞克 (11E 回歸！)",
+      "nameZh": "傳奇政委・亞瑞克",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2315,7 +2315,7 @@
     {
       "id": "am-commissar-graves",
       "nameEn": "Commissar Graves",
-      "nameZh": "政委・格蕾芙絲（裝甲指揮車 · 11E 新）",
+      "nameZh": "政委・格蕾芙絲（裝甲指揮車）",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2439,7 +2439,7 @@
     {
       "id": "am-commissar-graves-foot",
       "nameEn": "Commissar Graves on Foot",
-      "nameZh": "政委・格蕾芙絲（徒步 · 11E 新）",
+      "nameZh": "政委・格蕾芙絲（徒步）",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2670,7 +2670,7 @@
     {
       "id": "am-nork-deddog",
       "nameEn": "Nork Deddog",
-      "nameZh": "諾克・戴德多格（歐格林傳奇保鑣）",
+      "nameZh": "諾克・戴德多格",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2755,7 +2755,7 @@
     {
       "id": "am-sly-marbo",
       "nameEn": "Sly Marbo",
-      "nameZh": "史萊・馬爾博（叢林蘭波）",
+      "nameZh": "史萊・馬爾博",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -3471,7 +3471,7 @@
     {
       "id": "am-cadian-command-squad",
       "nameEn": "Cadian Command Squad",
-      "nameZh": "卡迪安指揮小隊（支援雙領袖）",
+      "nameZh": "卡迪安指揮小隊",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -3614,7 +3614,7 @@
     {
       "id": "am-krieg-command-squad",
       "nameEn": "Krieg Command Squad",
-      "nameZh": "克里格指揮小隊（支援雙領袖）",
+      "nameZh": "克里格指揮小隊",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -3742,7 +3742,7 @@
     {
       "id": "am-catachan-command-squad",
       "nameEn": "Catachan Command Squad",
-      "nameZh": "卡塔昌指揮小隊（支援雙領袖）",
+      "nameZh": "卡塔昌指揮小隊",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -3881,7 +3881,7 @@
     {
       "id": "am-militarum-tempestus-command-squad",
       "nameEn": "Militarum Tempestus Command Squad",
-      "nameZh": "暴風兵指揮小隊（深打・支援雙領袖）",
+      "nameZh": "暴風兵指揮小隊",
       "role": "Character",
       "maxCopies": 3,
       "isSupportLeader": true,
@@ -4746,7 +4746,7 @@
     {
       "id": "am-catachan-jungle-fighters",
       "nameEn": "Catachan Jungle Fighters",
-      "nameZh": "卡塔昌叢林戰士 (斥候 6\")",
+      "nameZh": "卡塔昌叢林戰士",
       "role": "Battleline",
       "maxCopies": 6,
       "pointsTiers": [
@@ -5372,7 +5372,7 @@
     {
       "id": "am-tempestus-aquilons",
       "nameEn": "Tempestus Aquilons",
-      "nameZh": "天鷹空降暴風兵 (6\" 精準深打)",
+      "nameZh": "天鷹空降暴風兵",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -5658,7 +5658,7 @@
     {
       "id": "am-cadian-recon-squad",
       "nameEn": "Cadian Recon Squad",
-      "nameZh": "卡迪安偵察小隊 (11E 新單位)",
+      "nameZh": "卡迪安偵察小隊",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -5786,7 +5786,7 @@
     {
       "id": "am-krieg-combat-engineers",
       "nameEn": "Krieg Combat Engineers",
-      "nameZh": "克里格戰鬥工兵 (免費手榴彈)",
+      "nameZh": "克里格戰鬥工兵",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -6005,7 +6005,7 @@
     {
       "id": "am-field-ordnance-battery",
       "nameEn": "Field Ordnance Battery",
-      "nameZh": "野戰砲兵連 (FOB)",
+      "nameZh": "野戰砲兵連",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -6309,7 +6309,7 @@
     {
       "id": "am-krieg-heavy-weapons-squad",
       "nameEn": "Krieg Heavy Weapons Squad",
-      "nameZh": "克里格重武器小隊 (火焰／雙重砲)",
+      "nameZh": "克里格重武器小隊",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -6651,7 +6651,7 @@
     {
       "id": "am-centaur-rsv",
       "nameEn": "Centaur RSV",
-      "nameZh": "半人馬快速突擊車 (11E 新 · 射擊甲板 12！)",
+      "nameZh": "半人馬快速突擊車",
       "role": "Dedicated Transport",
       "maxCopies": 6,
       "pointsTiers": [
@@ -6765,7 +6765,7 @@
     {
       "id": "am-taurox",
       "nameEn": "Taurox",
-      "nameZh": "金牛裝甲運兵車 (突進下車！)",
+      "nameZh": "金牛裝甲運兵車",
       "role": "Dedicated Transport",
       "maxCopies": 6,
       "pointsTiers": [
@@ -6893,7 +6893,7 @@
     {
       "id": "am-taurox-prime",
       "nameEn": "Taurox Prime",
-      "nameZh": "暴風金牛運輸車 (限暴風兵)",
+      "nameZh": "暴風金牛運輸車",
       "role": "Dedicated Transport",
       "maxCopies": 6,
       "pointsTiers": [
@@ -7422,7 +7422,7 @@
     {
       "id": "am-leman-russ-exterminator",
       "nameEn": "Leman Russ Exterminator",
-      "nameZh": "黎曼魯斯・滅絕者（全軍 AP+1！）",
+      "nameZh": "黎曼魯斯・滅絕者",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -7911,7 +7911,7 @@
     {
       "id": "am-leman-russ-vanquisher",
       "nameEn": "Leman Russ Vanquisher",
-      "nameZh": "黎曼魯斯・征服者（130 分狙坦王！）",
+      "nameZh": "黎曼魯斯・征服者",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -8155,7 +8155,7 @@
     {
       "id": "am-leman-russ-executioner",
       "nameEn": "Leman Russ Executioner",
-      "nameZh": "黎曼魯斯・行刑者（電漿砲）",
+      "nameZh": "黎曼魯斯・行刑者",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -8400,7 +8400,7 @@
     {
       "id": "am-leman-russ-eradicator",
       "nameEn": "Leman Russ Eradicator",
-      "nameZh": "黎曼魯斯・根除者（無視掩體）",
+      "nameZh": "黎曼魯斯・根除者",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -8645,7 +8645,7 @@
     {
       "id": "am-leman-russ-punisher",
       "nameEn": "Leman Russ Punisher",
-      "nameZh": "黎曼魯斯・懲罰者（20 發加特林）",
+      "nameZh": "黎曼魯斯・懲罰者",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -8887,7 +8887,7 @@
     {
       "id": "am-scout-sentinels",
       "nameEn": "Scout Sentinels",
-      "nameZh": "偵察哨兵機甲 (全軍重擲命中 1)",
+      "nameZh": "偵察哨兵機甲",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -9102,7 +9102,7 @@
     {
       "id": "am-hellhound",
       "nameEn": "Hellhound",
-      "nameZh": "地獄犬噴火戰車 (剝掩體神車)",
+      "nameZh": "地獄犬噴火戰車",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -9223,7 +9223,7 @@
     {
       "id": "am-hippogriff-afv",
       "nameEn": "Hippogriff AFV",
-      "nameZh": "駿鷹裝甲偵察戰車 (11E 新單位)",
+      "nameZh": "駿鷹裝甲偵察戰車",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -10358,7 +10358,7 @@
     {
       "id": "am-banehammer",
       "nameEn": "Banehammer",
-      "nameZh": "毒鎚超重坦（運輸 26 模）",
+      "nameZh": "毒鎚超重坦",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -10492,7 +10492,7 @@
     {
       "id": "am-banesword",
       "nameEn": "Banesword",
-      "nameZh": "毒劍超重坦（必炸 3+）",
+      "nameZh": "毒劍超重坦",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -10610,7 +10610,7 @@
     {
       "id": "am-doomhammer",
       "nameEn": "Doomhammer",
-      "nameZh": "末日之鎚（熱熔超重坦・運輸 26 模）",
+      "nameZh": "末日之鎚",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -10745,7 +10745,7 @@
     {
       "id": "am-hellhammer",
       "nameEn": "Hellhammer",
-      "nameZh": "地獄之鎚（近距重砲）",
+      "nameZh": "地獄之鎚",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -10858,7 +10858,7 @@
     {
       "id": "am-shadowsword",
       "nameEn": "Shadowsword",
-      "nameZh": "影劍超重坦（泰坦殺手 S24 D12！）",
+      "nameZh": "影劍超重坦",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -10972,7 +10972,7 @@
     {
       "id": "am-stormlord",
       "nameEn": "Stormlord",
-      "nameZh": "風暴領主（運輸 40 模・射擊甲板 24！）",
+      "nameZh": "風暴領主",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [
@@ -11106,7 +11106,7 @@
     {
       "id": "am-stormsword",
       "nameEn": "Stormsword",
-      "nameZh": "風暴之劍（攻城爆破巨砲）",
+      "nameZh": "風暴之劍",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [

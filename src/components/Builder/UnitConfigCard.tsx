@@ -18,6 +18,7 @@ import {
   type ComputedUnitPricing,
 } from '../../core/builder-engine.ts';
 import { formatRoleZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
+import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { getEffectiveChoiceCap, resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
 import type {
@@ -289,6 +290,15 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
         woundsBuffed={loadout.woundsBonus > 0}
         woundsTitle={loadout.woundsSourceNote}
       />
+
+      {hasUnverifiedStats(datasheet) && (
+        <p
+          data-testid="unit-unverified-note"
+          className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed"
+        >
+          <b>資料待核對：</b>{UNVERIFIED_UNIT_NOTE_ZH}
+        </p>
+      )}
 
       {/* Equipment Synthesis Notes */}
       {(loadout.woundsSourceNote || loadout.extraNotes.length > 0) && (

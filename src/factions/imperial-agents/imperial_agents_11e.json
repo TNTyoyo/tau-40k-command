@@ -926,7 +926,7 @@
     {
       "id": "ia-callidus-assassin",
       "nameEn": "Callidus Assassin",
-      "nameZh": "卡利杜斯刺客（千面變形刺客）",
+      "nameZh": "卡利杜斯刺客",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1024,7 +1024,7 @@
     {
       "id": "ia-vindicare-assassin",
       "nameEn": "Vindicare Assassin",
-      "nameZh": "文迪卡爾刺客（超距狙擊刺客）",
+      "nameZh": "文迪卡爾刺客",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1140,7 +1140,7 @@
     {
       "id": "ia-eversor-assassin",
       "nameEn": "Eversor Assassin",
-      "nameZh": "艾弗索刺客（狂戰突擊刺客）",
+      "nameZh": "艾弗索刺客",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1240,7 +1240,7 @@
     {
       "id": "ia-culexus-assassin",
       "nameEn": "Culexus Assassin",
-      "nameZh": "庫萊克蘇斯刺客（反靈能空洞刺客）",
+      "nameZh": "庫萊克蘇斯刺客",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1339,7 +1339,7 @@
     {
       "id": "ia-inquisitor-coteaz",
       "nameEn": "Inquisitor Coteaz",
-      "nameZh": "審判官科特茲（惡魔審判庭大君）",
+      "nameZh": "審判官科特茲",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1460,7 +1460,7 @@
     {
       "id": "ia-inquisitor-draxus",
       "nameEn": "Inquisitor Draxus",
-      "nameZh": "審判官德拉克斯（異星審判庭大君）",
+      "nameZh": "審判官德拉克斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1581,7 +1581,7 @@
     {
       "id": "ia-inquisitor-greyfax",
       "nameEn": "Inquisitor Greyfax",
-      "nameZh": "審判官格雷法克斯（異端審判庭大君）",
+      "nameZh": "審判官格雷法克斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1705,7 +1705,7 @@
     {
       "id": "ia-inquisitor-kroyle",
       "nameEn": "Inquisitor Kroyle",
-      "nameZh": "審判官克羅伊爾（11E 騎乘新角）",
+      "nameZh": "審判官克羅伊爾",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,
@@ -1941,7 +1941,7 @@
     {
       "id": "ia-inquisitor",
       "nameEn": "Inquisitor",
-      "nameZh": "審判官（通用領袖）",
+      "nameZh": "審判官",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -2065,7 +2065,7 @@
     {
       "id": "ia-ministorum-priest",
       "nameEn": "Ministorum Priest",
-      "nameZh": "國教牧師（輔助領袖）",
+      "nameZh": "國教牧師",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -2158,7 +2158,7 @@
     {
       "id": "ia-navigator",
       "nameEn": "Navigator",
-      "nameZh": "星炬導航員（12\" 禁深打神角）",
+      "nameZh": "星炬導航員",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -2246,7 +2246,7 @@
     {
       "id": "ia-rogue-trader-entourage",
       "nameEn": "Rogue Trader Entourage",
-      "nameZh": "行商浪人隨從團（4 模指揮組）",
+      "nameZh": "行商浪人隨從團",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -2384,7 +2384,7 @@
     {
       "id": "ia-watch-master",
       "nameEn": "Watch Master",
-      "nameZh": "守望大師（死亡守望指揮官）",
+      "nameZh": "守望大師",
       "role": "Character",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -2479,7 +2479,7 @@
     {
       "id": "ia-aquila-kill-team",
       "nameEn": "Aquila Kill Team",
-      "nameZh": "天鷹殺戮小隊（11E 混合老兵）",
+      "nameZh": "天鷹殺戮小隊",
       "role": "Battleline",
       "maxCopies": 6,
       "isEpicHero": false,
@@ -2942,7 +2942,7 @@
     {
       "id": "ia-vigilant-squad",
       "nameEn": "Vigilant Squad",
-      "nameZh": "帝國法務部警戒小隊（11 模）",
+      "nameZh": "帝國法務部警戒小隊",
       "role": "Battleline",
       "maxCopies": 6,
       "isEpicHero": false,
@@ -3053,7 +3053,7 @@
     {
       "id": "ia-exaction-squad",
       "nameEn": "Exaction Squad",
-      "nameZh": "帝國法務部執行小隊（11 模）",
+      "nameZh": "帝國法務部執行小隊",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3177,7 +3177,7 @@
     {
       "id": "ia-subductor-squad",
       "nameEn": "Subductor Squad",
-      "nameZh": "帝國法務部鎮壓盾衛小隊（11 模 · 4++）",
+      "nameZh": "帝國法務部鎮壓盾衛小隊",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3271,7 +3271,7 @@
     {
       "id": "ia-inquisitorial-agents",
       "nameEn": "Inquisitorial Agents",
-      "nameZh": "審判庭隨從特務（含重砲機僕）",
+      "nameZh": "審判庭隨從特務",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3390,7 +3390,7 @@
     {
       "id": "ia-voidsmen-at-arms",
       "nameEn": "Voidsmen-at-Arms",
-      "nameZh": "星艦水兵隊（6 模）",
+      "nameZh": "星艦水兵隊",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3518,7 +3518,7 @@
     {
       "id": "ia-sanctifiers",
       "nameEn": "Sanctifiers",
-      "nameZh": "聖火淨化者（9 模國教狂信團）",
+      "nameZh": "聖火淨化者",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3634,7 +3634,7 @@
     {
       "id": "ia-sisters-of-battle-squad",
       "nameEn": "Sisters of Battle Squad",
-      "nameZh": "戰鬥修女小隊（徵調單位 · 10 模）",
+      "nameZh": "戰鬥修女小隊（徵調單位）",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -3765,7 +3765,7 @@
     {
       "id": "ia-grey-knights-terminator-squad",
       "nameEn": "Grey Knights Terminator Squad",
-      "nameZh": "灰騎士終結者小隊（徵調單位 · 5 模）",
+      "nameZh": "灰騎士終結者小隊（徵調單位）",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,
@@ -4267,7 +4267,7 @@
     {
       "id": "ia-corvus-blackstar",
       "nameEn": "Corvus Blackstar",
-      "nameZh": "黑星突擊砲艇（死亡守望專屬）",
+      "nameZh": "黑星突擊砲艇",
       "role": "Other",
       "maxCopies": 3,
       "isEpicHero": false,

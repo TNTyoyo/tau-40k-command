@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { formatKeywordZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
+import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import type { RosterUnit, UnitDatasheet, WeaponProfile } from '../../types/schema.ts';
 import { UnitStatNameplate } from './UnitStatNameplate.tsx';
@@ -74,6 +75,14 @@ export const UnitInfoBody: React.FC<{
           oc={unit.stats.oc}
         />
         <p className="text-xs text-[var(--text-muted)]">看不懂的數字或虛線字，點一下就有說明。</p>
+        {hasUnverifiedStats(unit) && (
+          <p
+            data-testid="unit-unverified-note"
+            className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed"
+          >
+            <b>資料待核對：</b>{UNVERIFIED_UNIT_NOTE_ZH}
+          </p>
+        )}
       </div>
       <WeaponList title={rosterUnit ? '射擊武器' : '可選的射擊武器'} items={ranged} />
       <WeaponList title={rosterUnit ? '近戰武器' : '可選的近戰武器'} items={melee} />

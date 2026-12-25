@@ -4496,7 +4496,7 @@
     {
       "id": "tyr-zoanthropes",
       "nameEn": "Zoanthropes",
-      "nameZh": "腦蟲（靈能蟲群）",
+      "nameZh": "腦蟲",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [

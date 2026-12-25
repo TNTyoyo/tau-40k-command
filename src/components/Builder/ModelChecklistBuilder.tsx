@@ -38,9 +38,10 @@ import {
 } from '../../data/mission-deck-11e.ts';
 import { copyText } from '../../core/clipboard.ts';
 import { getReadyRosterSize, type ReadyRosterSize } from '../../core/ready-rosters.ts';
+import { hasUnverifiedStats } from '../../core/pending-data.ts';
 import { encodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
-import type { ArmyRoster, BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
+import type { BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
 import { UnitInfoSheet } from '../common/UnitInfoSheet.tsx';
 
 interface ModelChecklistBuilderProps {
@@ -70,7 +71,8 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
     fixIllegalWargear,
     loadReadyRoster,
     clearRoster,
-    setRoster,
+    replacedRoster,
+    restoreReplacedRoster,
     startNewBattleWizard,
     showToast,
   } = useAppStore();
@@ -104,15 +106,17 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
   const [detOpen, setDetOpen] = useState(false);
   const [enhOpen, setEnhOpen] = useState(false);
   const [infoUnit, setInfoUnit] = useState<UnitDatasheet | null>(null);
-  // The list that a clear or a ready-made army just replaced, so one tap brings it back
-  const [replaced, setReplaced] = useState<ArmyRoster | null>(null);
-  const canRestore = replaced !== null && replaced.factionId === roster.factionId;
+  const canRestore = replacedRoster !== null && replacedRoster.factionId === roster.factionId;
   const readySize = getReadyRosterSize(factionConfig, roster);
   const fixRef = useRef<HTMLDivElement | null>(null);
 
   const nonLegendsUnits = useMemo(
     () => faction.units.filter((u) => !u.isLegends),
     [faction.units]
+  );
+  const unverifiedCount = useMemo(
+    () => nonLegendsUnits.filter(hasUnverifiedStats).length,
+    [nonLegendsUnits]
   );
 
   const instancesByUnitId = useMemo(() => {
@@ -220,17 +224,13 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
     }
   };
 
-  const rememberCurrent = () => setReplaced(roster.units.length > 0 ? roster : null);
-
   const handleLoadReady = (size: ReadyRosterSize, labelZh: string) => {
-    rememberCurrent();
     loadReadyRoster(size);
     setFilter('SELECTED');
     showToast(`已幫你配好 ${labelZh}，可以直接增減`, 'success');
   };
 
   const handleClear = () => {
-    rememberCurrent();
     clearRoster();
     setFilter('ALL');
   };
@@ -362,6 +362,15 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
         )}
       </section>
 
+      {unverifiedCount > 0 && (
+        <p
+          data-testid="checklist-unverified-note"
+          className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed"
+        >
+          <b>資料待核對：</b>這個陣營有 {unverifiedCount} 種單位的武器數值與技能尚未核對 11 版官方資料（分數已核對）。開打前請以官方 40K App 為準。
+        </p>
+      )}
+
       {/* Ready-made lists: open while the list is empty, one tap away afterwards */}
       <details
         key={roster.units.length === 0 ? 'empty' : 'filled'}
@@ -399,13 +408,10 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
             <button
               type="button"
               data-testid="checklist-restore"
-              onClick={() => {
-                setRoster(replaced);
-                setReplaced(null);
-              }}
+              onClick={restoreReplacedRoster}
               className="min-h-[44px] underline underline-offset-4 cursor-pointer"
             >
-              復原剛才的軍表（{replaced.units.length} 隊）
+              復原剛才的軍表（{replacedRoster.units.length} 隊）
             </button>
           )}
           {roster.units.length > 0 && (

@@ -4306,7 +4306,7 @@
     {
       "id": "ork-weirdboy",
       "nameEn": "Weirdboy",
-      "nameZh": "怪小子（歐克靈能者）",
+      "nameZh": "怪小子",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [

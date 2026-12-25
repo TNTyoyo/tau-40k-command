@@ -6943,7 +6943,7 @@
     {
       "id": "csm-nemesis-claw",
       "nameEn": "Nemesis Claw",
-      "nameZh": "復仇之爪（午夜領主殺戮小隊）",
+      "nameZh": "復仇之爪",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [

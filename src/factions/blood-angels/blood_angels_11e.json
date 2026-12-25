@@ -405,7 +405,7 @@
     {
       "id": "ba-astorath",
       "nameEn": "Astorath",
-      "nameZh": "阿斯托拉斯（死亡連高階牧師）",
+      "nameZh": "阿斯托拉斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [
@@ -2361,7 +2361,7 @@
     {
       "id": "ba-lemartes",
       "nameEn": "Lemartes",
-      "nameZh": "勒馬特斯（失落守護者）",
+      "nameZh": "勒馬特斯",
       "role": "Epic Hero",
       "maxCopies": 1,
       "pointsTiers": [

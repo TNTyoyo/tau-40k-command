@@ -1611,7 +1611,7 @@
     {
       "id": "ec-fulgrim",
       "nameEn": "Fulgrim",
-      "nameZh": "福格瑞姆（色孽惡魔原體）",
+      "nameZh": "福格瑞姆",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,
@@ -3681,7 +3681,7 @@
     {
       "id": "ec-keeper-of-secrets",
       "nameEn": "Keeper of Secrets",
-      "nameZh": "秘密守衛者（色孽大魔・狂歡節盟軍）",
+      "nameZh": "秘密守衛者（狂歡節盟軍）",
       "role": "Character",
       "isLegends": false,
       "maxCopies": 3,
@@ -3771,7 +3771,7 @@
     {
       "id": "ec-shalaxi-helbane",
       "nameEn": "Shalaxi Helbane",
-      "nameZh": "夏拉希・赫爾班（大魔之王・狂歡節盟軍）",
+      "nameZh": "夏拉希・赫爾班（狂歡節盟軍）",
       "role": "Epic Hero",
       "isLegends": false,
       "maxCopies": 1,

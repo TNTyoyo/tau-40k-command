@@ -147,10 +147,10 @@ test('MFM v1.7 Batch 2: Adepta Sororitas, Custodes, AdMech, Guard, GK, IA, IK pr
       ?.enhancements.find((e) => e.id === 'admech-enh-cc-necro')?.points,
     40,
   );
-  // Confirm Data-psalm TODOs preserved
+  // Confirm Data-psalm pending markers still reach the player
   const dpc = admech.detachments.find((d) => d.id === 'admech-data-psalm-conclave');
-  assert.match(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-mantle')?.textZh ?? '', /TODO: 待勘誤核對 \(11E\)/);
-  assert.match(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-temp')?.textZh ?? '', /TODO: 待勘誤核對 \(11E\)/);
+  assert.match(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-mantle')?.textZh ?? '', /待官方確認/);
+  assert.match(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-temp')?.textZh ?? '', /待官方確認/);
 
   // Astra Militarum
   const am = getFactionConfig('astra-militarum');
