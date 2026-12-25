@@ -9,7 +9,7 @@ import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
-import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId } from '../../core/weapon-marks.ts';
+import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getResolvedIds } from '../../core/weapon-marks.ts';
 import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
@@ -83,6 +83,17 @@ function getCoachWeapons(
   }));
 }
 
+/** 射擊打了一部分時還剩幾把；一把都沒結算過（含手動標記）回傳 0。 */
+export function getShotWeaponsLeft(
+  liveUnit: LiveUnitState,
+  roster: ArmyRoster,
+  faction: FactionBaselineData
+): number {
+  if (!liveUnit.resolvedWeaponIds?.length) return 0;
+  const weapons = getCoachWeapons(liveUnit, roster, faction, 'ranged').map((w) => w.profile);
+  return countUnresolvedWeapons(weapons, liveUnit.resolvedWeaponIds);
+}
+
 export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   isOpen,
   mode,
@@ -127,7 +138,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const defaultWeaponIdFor = (unit: LiveUnitState | undefined) =>
     getDefaultWeaponId(
       mode,
-      getCoachWeapons(unit, roster, faction, mode).map((w) => w.profile.id),
+      getCoachWeapons(unit, roster, faction, mode).map((w) => w.profile),
       unit?.resolvedWeaponIds
     );
 
@@ -309,8 +320,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   if (!isOpen) return null;
 
-  const resolvedIds = selectedLiveUnit?.resolvedWeaponIds ?? [];
-  const weaponIds = availableWeapons.map((w) => w.profile.id);
+  const storedIds = selectedLiveUnit?.resolvedWeaponIds ?? [];
+  const weapons = availableWeapons.map((w) => w.profile);
+  const resolvedIds = getResolvedIds(weapons, storedIds);
 
   // With the opponent's army loaded, pick a real target first so nobody rolls against generic numbers
   const needsTarget = oppUnits.length > 0 && !selectedOpp;
@@ -514,7 +526,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         </div>
         {activeWeaponEntry && resolvedIds.includes(activeWeaponEntry.profile.id) && (
           <p data-testid="dice-weapon-resolved-note" className="text-[13px] font-bold text-[var(--status-warn-text)]">
-            {countUnresolvedWeapons(weaponIds, resolvedIds) === 0
+            {countUnresolvedWeapons(weapons, storedIds) === 0
               ? '這隊的武器都打過了，不用再擲。'
               : '這把本階段打過了，別重複結算。'}
           </p>
@@ -777,13 +789,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             }
             asOneStep(() => {
               const nextResolved = activeWeaponEntry
-                ? addResolvedWeapon(resolvedIds, activeWeaponEntry.profile.id)
-                : resolvedIds;
+                ? addResolvedWeapon(storedIds, activeWeaponEntry.profile.id)
+                : storedIds;
               if (canApplyDamage && selectedOpp && damagePreview) {
                 onApplyDamageToOpponent?.(
                   selectedOpp.instanceId,
                   damageList as number[],
-                  countUnresolvedWeapons(weaponIds, nextResolved)
+                  countUnresolvedWeapons(weapons, nextResolved)
                 );
               }
               if (selectedLiveUnit) {

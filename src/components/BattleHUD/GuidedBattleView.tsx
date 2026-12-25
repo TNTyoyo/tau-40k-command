@@ -39,7 +39,7 @@ import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { BattleLookupRow } from './BattleLookupRow.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 import { SwitchRow } from '../common/SwitchRow.tsx';
-import { DiceStepCoachSheet, getAttackingUnits } from './DiceStepCoachSheet.tsx';
+import { DiceStepCoachSheet, getAttackingUnits, getShotWeaponsLeft } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { PhaseUnitList } from './PhaseUnitList.tsx';
 import { ActionHowTo, SecondaryHand } from './SecondaryHand.tsx';
@@ -423,6 +423,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       actedKey={mode === 'melee' ? 'hasFought' : 'hasShot'}
       onRoll={(id) => openDiceCoach(mode, id)}
       onToggleActed={(id, acted) => markActed(mode, id, acted)}
+      weaponsLeft={
+        mode === 'ranged' ? (u) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline) : undefined
+      }
     />
   );
 

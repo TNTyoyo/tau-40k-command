@@ -3,7 +3,7 @@ import { beforeEach, test } from 'node:test';
 
 import { createBattleFromRoster } from '../src/core/battle-engine.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
-import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId } from '../src/core/weapon-marks.ts';
+import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getResolvedIds } from '../src/core/weapon-marks.ts';
 import type { LiveUnitState } from '../src/types/schema.ts';
 
 const mem = new Map<string, string>();
@@ -39,7 +39,7 @@ const finish = (weaponId: string) =>
   });
 
 test('打完第一把後重開，射擊預選第二把而不是又停在第一把', () => {
-  const ids = ['a', 'b', 'c'];
+  const ids = ['a', 'b', 'c'].map((x) => ({ id: x, nameEn: x }));
   assert.equal(getDefaultWeaponId('ranged', ids), 'a');
   finish('a');
   assert.equal(getDefaultWeaponId('ranged', ids, unit().resolvedWeaponIds), 'b');
@@ -49,8 +49,22 @@ test('打完第一把後重開，射擊預選第二把而不是又停在第一�
   assert.deepEqual(unit().resolvedWeaponIds, ['a', 'b']);
   assert.equal(countUnresolvedWeapons(ids, unit().resolvedWeaponIds), 1);
   // 全打過退回第一把；近戰維持現行預設
-  assert.equal(getDefaultWeaponId('ranged', ids, ids), '');
+  assert.equal(getDefaultWeaponId('ranged', ids, ['a', 'b', 'c']), '');
   assert.equal(getDefaultWeaponId('melee', ids, ['a']), '');
+});
+
+test('同一把槍的其他射擊模式一起算打過', () => {
+  const weapons = [
+    { id: 'pistol', nameEn: 'Bolt Pistol' },
+    { id: 'focus', nameEn: 'Bolt Rifle - Focused Fire' },
+    { id: 'sat', nameEn: 'Bolt Rifle - Saturation' },
+    { id: 'ion', nameEn: '2x Twin Ion Rifle (Overcharge)' },
+    { id: 'ion-std', nameEn: '2x Twin Ion Rifle - standard' },
+  ];
+  assert.equal(countUnresolvedWeapons(weapons), 3);
+  assert.deepEqual(getResolvedIds(weapons, ['focus']), ['focus', 'sat']);
+  assert.equal(getDefaultWeaponId('ranged', weapons, ['pistol', 'focus']), 'ion');
+  assert.equal(countUnresolvedWeapons(weapons, ['pistol', 'focus', 'ion-std']), 0);
 });
 
 test('結算紀錄和標記已射擊是同一個復原步驟', () => {
@@ -103,7 +117,7 @@ test('換階段連對手那一軍的紀錄也清掉', () => {
 
 test('紀錄撐得過存檔，沒有這個欄位的舊存檔照常使用', () => {
   assert.equal(unit().resolvedWeaponIds, undefined);
-  assert.equal(getDefaultWeaponId('ranged', ['a'], unit().resolvedWeaponIds), 'a');
+  assert.equal(getDefaultWeaponId('ranged', [{ id: 'a', nameEn: 'a' }], unit().resolvedWeaponIds), 'a');
   finish('a');
   const options = useAppStore.persist.getOptions();
   const saved = JSON.parse(JSON.stringify(options.partialize!(store())));
