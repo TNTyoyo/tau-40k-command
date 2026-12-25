@@ -1359,7 +1359,12 @@ export const useAppStore = create<AppStoreState>()(
       updateLiveUnit: (instanceId, patch) =>
         get().updateBattleWithUndo((b) => ({
           ...b,
-          liveUnits: b.liveUnits.map((u) => (u.instanceId === instanceId ? { ...u, ...patch } : u)),
+          liveUnits: b.liveUnits.map((u) => {
+            if (u.instanceId !== instanceId) return u;
+            // Un-marking a unit means its weapons are to be rolled again
+            const unmarked = patch.hasShot === false || patch.hasFought === false;
+            return { ...u, ...patch, ...(unmarked ? { resolvedWeaponIds: undefined } : {}) };
+          }),
         })),
 
       toggleOncePerBattle: (instanceId, abilityLabel) =>
@@ -1476,7 +1481,9 @@ export const useAppStore = create<AppStoreState>()(
           return {
             ...b,
             liveUnits: b.liveUnits.map((u) =>
-              u.instanceId === instanceId ? { ...u, hasShot: opts.fired } : u
+              u.instanceId === instanceId
+                ? { ...u, hasShot: opts.fired, ...(opts.fired ? {} : { resolvedWeaponIds: undefined }) }
+                : u
             ),
             ftgg: {
               ...b.ftgg,

@@ -1143,7 +1143,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           applyAttacksToOpponent(oppId, damagePerAttack);
           showToast(
             `「${target.nameZh}」扣 ${woundsLost} 血${modelsLost > 0 ? `，陣亡 ${modelsLost} 模` : ''}${
-              otherWeaponsLeft > 0 ? '。同一隊還有別的武器，要打就再點它一次' : ''
+              otherWeaponsLeft > 0 ? `。同一隊還有 ${otherWeaponsLeft} 把武器沒打，要打就再點它一次` : ''
             }`,
             'success'
           );
