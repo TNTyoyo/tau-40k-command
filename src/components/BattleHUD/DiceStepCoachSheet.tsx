@@ -248,7 +248,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       name: '造傷數',
       actual: actualWounds,
       value: plan?.carried.wounds ?? 0,
-      max: plan?.carried.hits ?? 0,
+      // Only limit by numbers the player really entered, never by our pre-filled averages
+      max: actualHits ?? Infinity,
       set: (v: number) => {
         setActualWounds(v);
         setActualFailedSaves(null);
@@ -260,7 +261,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       name: '未擋下數',
       actual: actualFailedSaves,
       value: plan?.carried.failedSaves ?? 0,
-      max: plan?.carried.wounds ?? 0,
+      max: actualWounds ?? actualHits ?? Infinity,
       set: (v: number) => {
         setActualFailedSaves(v);
         setDamageRolls({});
@@ -379,7 +380,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             {availableWeapons.map((w) => (
               <option key={w.profile.id} value={w.profile.id}>
-                {w.profile.nameZh ?? w.profile.nameEn} (A{w.profile.attacks} S{w.profile.strength} AP{w.profile.ap} D{w.profile.damage})
+                {w.profile.nameZh ?? w.profile.nameEn} ({mode === 'ranged' ? `射程${w.profile.range} ` : ''}A{w.profile.attacks} S{w.profile.strength} AP{w.profile.ap} D{w.profile.damage})
               </option>
             ))}
           </select>

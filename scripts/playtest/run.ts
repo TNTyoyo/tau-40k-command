@@ -71,13 +71,13 @@ class Phone {
 const Q: Record<string, [string, RegExp][]> = {
   home: [['我該從哪裡開始？', /你現在想做什麼|新手 3 步/], ['這遊戲怎麼算贏、要準備什麼（骰子、量尺）？', /獲勝|怎麼贏|勝利條件|需要準備|量尺/]],
   deploy: [['我的模型要擺在桌上哪裡？', /部署區/], ['要擺多大的桌子、據點放哪？', /據點.*(放|位置)|60["”]? ?[x×]/]],
-  command: [['CP 可以拿來做什麼？', /CP.{0,12}(可|用來|發動|花)|計謀/], ['這場的任務是什麼？', /主要任務|專屬任務/]],
-  movement: [['每隊能走多遠？', /M \d+/], ['「突進」怎麼擲、有什麼代價？', /突進.{0,16}D6|D6.{0,16}突進/], ['要多近才算佔到據點？', /據點.{0,20}3["”]|3["”].{0,20}據點/]],
+  command: [['CP 可以拿來做什麼？', /CP.{0,12}(可|用來|發動|花)|計謀/], ['這場的任務是什麼？', /主要任務|專屬任務/], ['次要任務是什麼、去哪抽卡？', /抽.{0,12}次要任務/]],
+  movement: [['每隊能走多遠？', /M \d+/], ['「突進」怎麼擲、有什麼代價？', /突進.{0,16}D6|D6.{0,16}突進/], ['要多近才算佔到據點？', /據點.{0,40}地形區/]],
   shooting: [['我要擲幾顆骰、幾點算命中？', /擲 ?\d+ ?顆|命中門檻|\d\+/], ['這把槍打得到嗎（射程）？', /射程/], ['對手怎麼擋、傷害怎麼算？', /豁免/]],
   charge: [['離多近才能衝鋒？', /12["”]/], ['衝鋒要擲什麼骰？', /2D6/]],
   fight: [['近戰先後順序是什麼？', /先打|輪流/]],
   foeTurn: [['現在是對手回合，我要做什麼？', /扣血|防禦|豁免.*(擲|骰)/], ['被打掉的血記在哪裡？', /扣血/]],
-  scoring: [['這回合憑什麼拿分？條件寫在哪？', /回合結束.{0,40}VP|控制.{0,30}VP/], ['次要任務是什麼、去哪抽卡？', /抽/], ['3 分、4 分要怎麼記？', /\+1(?!\d)|\+3/]],
+  scoring: [['這回合憑什麼拿分？條件寫在哪？', /回合結束.{0,40}VP|控制.{0,30}VP/], ['3 分、4 分要怎麼記？', /\+1(?!\d)|\+3/]],
   end: [['打完了嗎？誰贏？', /對戰結束|對局結束|獲勝|勝利|最終比分/]],
 };
 
@@ -96,7 +96,7 @@ async function setup(A: Phone, B: Phone) {
     }
   }));
   for (const p of [A, B]) { // 同一個瀏覽器共用剪貼簿，要輪流複製
-    await p.page.bringToFront(); await p.tap(p.btn('複製軍表代碼'), '複製軍表代碼'); await p.page.waitForTimeout(300);
+    await p.page.bringToFront(); await p.tap(p.btn(/複製.*代碼/), '複製軍表代碼'); await p.page.waitForTimeout(300);
     codes[p.side] = await p.page.evaluate(() => navigator.clipboard.readText());
     if (!/^40K11E:/.test(codes[p.side])) throw new Error(`${p.who}複製不到軍表代碼：剪貼簿「${codes[p.side].slice(0, 30)}」；${p.fails.join('；')}；畫面 ${(await p.text()).slice(0, 200)}`);
     story.push(`${p.who}（${FACTION[p.side]}）套用 1000 分範本，複製出 ${codes[p.side].length} 字的軍表代碼。`);
@@ -150,12 +150,41 @@ async function coach(p: Phone, r: any, melee: boolean) {
     log(VET, `R${(await p.state()).round} 射擊`, 'bug', `換邊後，擲骰卡的「對手單位」清單列的是攻擊方自己的部隊（${names}…），打中的${FACTION[r.def.side as Side]}單位選不到，血扣不了`, 'coach-list');
     await p.snap('coach-wrong-list'); await done(); return;
   }
-  await p.tap(p.id('dice-coach-next-btn'), '擲骰卡→造傷'); await p.tap(p.id('dice-coach-next-btn'), '擲骰卡→豁免');
-  const plus = sheet.getByLabel('增加未擋下數'), minus = sheet.getByLabel('減少未擋下數');
-  for (let i = 0; i < 12; i++) await minus.click({ timeout: 300 }).catch(() => {});
-  for (let i = 0; i < r.unsaved; i++) await p.tap(plus, '增加未擋下數');
-  await p.tap(p.id('dice-coach-next-btn'), '擲骰卡→傷害');
-  if (!(await p.tap(sheet.locator('button').filter({ hasText: '套用扣血' }), '套用扣血', true))) await done();
+  const unit = async () => (await p.state()).units(r.def.side).find((l: any) => l.nameZh === r.def.nameZh);
+  const pre = await unit();
+  for (const [name, n] of [['命中數', r.hits], ['造傷數', r.wnd], ['未擋下數', r.unsaved]] as const) {
+    for (const [label, dir] of [[`減少${name}`, -1], [`增加${name}`, 1]] as const) {
+      const b = sheet.getByLabel(label, { exact: true });
+      const cur = async () => Number(await b.locator('xpath=../span').innerText());
+      for (let i = 0; i < 40 && (n - (await cur())) * dir > 0 && (await b.isEnabled()); i++) await p.tap(b, label);
+    }
+    await p.tap(p.id('dice-coach-next-btn'), `擲骰卡：${name}`);
+  }
+  for (let i = 0; i < r.dmg.length; i++) {
+    const d = sheet.getByLabel(`第 ${i + 1} 顆傷害`, { exact: true });
+    if (await d.count()) { await d.selectOption(String(r.dmg[i])); p.taps += 2; }
+  }
+  if (!(await p.tap(p.id('dice-coach-next-btn'), '扣血，完成', true))) { await done(); return; }
+  await p.page.waitForTimeout(60); const now = await unit(); coachUses++;
+  if (rem(pre) - rem(now) !== Math.min(rem(pre), r.lost)) coachOff.push(`${r.att.nameZh}「${r.w.nameZh}」→${r.def.nameZh}：桌上扣 ${r.lost}，App 扣 ${rem(pre) - rem(now)}`);
+}
+
+let coachUses = 0; const coachOff: string[] = [];
+
+/** 引導模式：用扣血面板把某單位調成和桌上一樣 */
+async function syncGuided(p: Phone, u: Unit) {
+  const st = await p.state(); const l = st.units(u.side).find((x: any) => x.nameZh === u.nameZh); if (!l) return;
+  let n = wounds(u) === 0 ? rem(l) : phoneWounds(l, u) - wounds(u); if (n <= 0) return;
+  const panel = p.id(u.side === p.side ? 'guided-my-wounds' : 'guided-opp-wounds');
+  if (!(await panel.count())) { log(p.who, `R${st.round}`, 'stuck', `${u.nameZh}（${FACTION[u.side]}）掉了血，這一步的引導畫面找不到地方記`, `nopanel-${p.side}-${u.side}`); return; }
+  if ((await panel.getAttribute('open')) === null) await p.tap(panel.locator('summary'), '展開扣血面板');
+  while (n > 0) {
+    const cur = (await p.state()).units(u.side).find((x: any) => x.nameZh === u.nameZh).currentModelWounds;
+    const model = panel.getByLabel(`${u.nameZh} 少 1 個模型`, { exact: true });
+    const whole = n >= cur && (await model.count()) > 0;
+    if (!(await p.tap(whole ? model : panel.getByLabel(`${u.nameZh} 扣 1 血`, { exact: true }), `${u.nameZh} 扣血`))) return;
+    n -= whole ? cur : 1;
+  }
 }
 
 /** 熟手清單：把某單位的血量調成和桌上一樣 */
@@ -207,27 +236,28 @@ async function veteranProbes(browser: any) {
       const t1 = await read(); notes.coachTarget = `預設目標造傷 ${t0}，改選投射無畏機甲（T10）後 ${t1}`;
       if (t0 === t1) { log(VET, '擲骰卡', 'bug', `選了對手的「投射無畏機甲」（T10），造傷門檻仍是預設目標的 ${t1}，沒有跟著換；新手會用錯的點數擲骰`); await page.screenshot({ path: `${OUT}/probe-coach-target.png` }); }
       // 扣血計算：固定攻擊者、武器、目標與未擋下數
-      const strike = async (att: string, wpn: string, def: string, fails: number) => {
+      const strike = async (att: string, wpn: string, def: string, fails: number, rolls: number[] = []) => {
         const val = async (label: string, t: string) => sheet.getByLabel(label).selectOption(await sheet.getByLabel(label).locator('option').filter({ hasText: t }).first().getAttribute('value'));
         await val('選擇攻擊單位', att); await val('選擇武器', wpn); await val('選取對手活卡套用傷害', def);
         await p.tap(p.id('dice-coach-next-btn'), '造傷'); await p.tap(p.id('dice-coach-next-btn'), '豁免');
         for (let i = 0; i < 12; i++) await sheet.getByLabel('減少未擋下數').click({ timeout: 300 }).catch(() => {});
         for (let i = 0; i < fails; i++) await p.tap(sheet.getByLabel('增加未擋下數'), '未擋下 +1');
         await p.tap(p.id('dice-coach-next-btn'), '傷害'); const u = async () => (await p.state()).units('B').find((l: any) => l.nameZh.includes(def));
-        const b = await u(); await p.tap(sheet.locator('button').filter({ hasText: '套用扣血' }), '套用扣血'); await page.waitForTimeout(150); const a = await u();
+        for (let i = 0; i < rolls.length; i++) await sheet.getByLabel(`第 ${i + 1} 顆傷害`, { exact: true }).selectOption(String(rolls[i]));
+        const b = await u(); await p.tap(p.id('dice-coach-next-btn'), '扣血，完成'); await page.waitForTimeout(150); const a = await u();
         return { lostWounds: rem(b) - rem(a), lostModels: b.currentModels - a.currentModels };
       };
-      const rip = await strike('激流戰鬥服', ' D3)', '突擊仲裁者', 2);
+      const rip = await strike('激流戰鬥服', ' D3)', '突擊仲裁者', 2, []);
       notes.coachOverflow = `2 發 3 傷打中每模型 2 血的突擊仲裁者：應死 2 模（4 血），App 扣 ${rip.lostWounds} 血、死 ${rip.lostModels} 模`;
       if (rip.lostWounds !== 4) log(VET, '擲骰卡扣血', 'bug', `${notes.coachOverflow}；一發的多餘傷害不會溢到下一個模型`);
       await p.tap(p.id('open-ranged-dice-coach'), '擲骰卡');
-      const bro = await strike('舷砲戰鬥服', 'DD6+1)', '投射無畏機甲', 2);
-      notes.coachD6 = `重型磁軌步槍（傷害 D6+1）2 發未擋下：至少應扣 4 血，App 只扣 ${bro.lostWounds} 血`;
-      if (bro.lostWounds < 4) log(VET, '擲骰卡扣血', 'bug', `${notes.coachD6}，擲傷害骰的結果沒有地方輸入`);
+      const bro = await strike('舷砲戰鬥服', 'DD6+1)', '投射無畏機甲', 2, [3, 5]);
+      notes.coachD6 = `重型磁軌步槍（傷害 D6+1）2 發未擋下、擲出 3 和 5 傷：應扣 8 血，App 扣 ${bro.lostWounds} 血`;
+      if (bro.lostWounds !== 8) log(VET, '擲骰卡扣血', 'bug', notes.coachD6);
       await p.tap(p.id('switch-hud-classic'), '熟手清單');
       const s0 = await p.state(); await p.tap(p.id('dual-quick-handoff-btn'), '交棒'); await page.waitForTimeout(200); const s1 = await p.state();
-      const toast = (await page.locator('body').innerText()).match(/已交棒給[^\n]*/)?.[0] ?? '';
-      notes.handoff = `射擊階段按上方「交棒B」：提示「${toast}」，實際 ${s1.phase} 階段、輪到${FACTION[s1.turn]}`;
+      const toast = (await page.locator('body').innerText()).match(/第 \d 回合：輪到[^\n]*/)?.[0] ?? '';
+      notes.handoff = `射擊階段按上方「結束回合」：提示「${toast}」，實際 ${s1.phase} 階段、輪到${FACTION[s1.turn]}`;
       if (s0.phase !== 'fight' && s1.turn === s0.turn) { log(VET, '單機雙人交棒', 'bug', `${notes.handoff}。回合沒有結束，只前進了一個階段並換了視角`); await page.screenshot({ path: `${OUT}/probe-handoff.png` }); }
       await ctx.close();
     })(),
@@ -246,7 +276,7 @@ async function veteranProbes(browser: any) {
 const engage = new Set<string>();
 async function main() {
   const t0 = Date.now();
-  const proxy = URL_.includes('localhost') ? undefined : process.env.HTTPS_PROXY;
+  const proxy = /localhost|127\.0\.0\.1/.test(URL_) ? undefined : process.env.HTTPS_PROXY;
   const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
   const phones = {} as Record<Side, Phone>; const errors: string[] = [];
   await Promise.all((['A', 'B'] as const).map(async (s) => {
@@ -286,9 +316,8 @@ async function main() {
     const where = `R${round} ${FACTION[side]}回合`;
     const kills: Unit[] = []; const before = [...table.control];
     if (round === 1 && side === order[0]) { for (const p of both) { p.ask('部署', await p.text(), Q.deploy); } await A.snap('deploy'); await Promise.all(both.map(next)); }
-    // 阿哲第 2 回合起改用熟手清單：引導模式不能記自己的損失，也不能記 3、4 分
+    // 阿哲第 2 回合起改用熟手清單，讓兩種介面都被測到
     if (round === 2 && side === order[0]) {
-      log(B.who, 'R2', 'note', '引導畫面沒有地方記自己被打掉的血，計分也只能一次 5 分，我按「熟手清單」去找，結果一次跳出一大堆按鈕');
       await B.tap(B.id('switch-hud-classic'), '切換熟手清單'); await B.page.waitForTimeout(200); await B.snap('classic');
       for (const u of table.units.filter((x) => x.side === 'B')) await syncClassic(B, u); await closeDrawer(B);
     }
@@ -301,7 +330,8 @@ async function main() {
     cp.A++; cp.B++; if (bonusRound !== round) { bonusRound = round; for (const s of ['A', 'B'] as const) if (hasBonus[s] && table.units.some((u) => u.side === s && u.warlord && alive(u))) cp[s]++; }
     await Promise.all(both.map(async (p) => { await p.tap(p.page.locator('[data-testid=guided-claim-cp-btn]:visible, [data-testid=claim-command-cp-btn]:visible, [data-testid=claim-command-cp-opp-btn]:visible'), '領 CP'); }));
     table.battleShock(side);
-    if (!(await act.guided())) {
+    if (await act.guided()) await act.tap(act.id('guided-draw-secondary'), '抽次要任務', true);
+    else {
       const sb = act.id('toggle-scoreboard-btn'); await act.tap(sb, '展開計分板');
       for (let i = 0; i < 2; i++) await act.tap(act.btn('隨機抽取次要任務牌'), '抽牌', true);
       await act.tap(sb, '收合計分板');
@@ -321,14 +351,9 @@ async function main() {
       const hit = res.filter((r) => r.lost > 0);
       await Promise.all(both.map(async (p) => {
         if (await p.guided()) {
-          if ((await p.state()).view !== side) { // 對手先攻的第一個回合：畫面停在自己視角
-            if (hit.some((r) => r.def.side === p.side)) log(p.who, where, 'stuck', '對手打掉我的模型，引導畫面還是叫我「挑選單位開火」，沒有地方扣自己的血', `foe-first-${p.side}`);
-            return;
-          }
-          for (const r of hit.filter((x) => x.att.side === side)) {
-            await coach(p, r, melee); if (seen.has('coach-list') && (await p.state()).view !== p.side) break;
-          }
-          if (hit.some((r) => r.def.side === side)) log(p.who, where, 'stuck', '我的單位在自己回合被近戰反擊打傷，引導畫面沒有地方可以扣自己的血', `self-${p.side}`);
+          // 自己攻擊時用擲骰卡，其餘（對手打我、近戰反擊）用扣血面板
+          if (p.side === side) for (const r of hit.filter((x) => x.att.side === side)) await coach(p, r, melee);
+          for (const u of new Set<Unit>(hit.map((r) => r.def))) if (u.side === p.side || p.side === side || melee) await syncGuided(p, u);
         } else {
           for (const u of new Set<Unit>(hit.map((r) => r.def))) if (u.side === 'B' || !alive(u)) await syncClassic(p, u); // 阿哲只仔細記自己的血，對手只記陣亡
           await closeDrawer(p);
@@ -360,8 +385,13 @@ async function main() {
     else tr.p = (kills.length ? 3 : 0) + (round >= 2 ? nh * 4 + (captured ? 3 : 0) : 0);
     tr.p = Math.min(15, tr.p);
     act.ask('計分', await act.text(), Q.scoring); if (round === 1 && side === 'A') await act.snap('scoring');
-    if (await act.guided()) log(act.who, where, 'stuck', '計分要填「次要任務」，但整個引導流程沒叫我抽過次要任務卡，也沒告訴我這場的主要任務條件', `sec-${side}`);
-    else { // 熟手清單：用卡片上的按鈕計次要分
+    if (await act.guided()) { // 引導模式：卡片上的「達成 +N 分」
+      for (const card of ((await act.state()).raw.activeSecondaries as string[])) {
+        const v = Math.min(15 - tr.s, table.secondaryVp(card, side, kills, took)); if (v <= 0) continue;
+        const b = act.id('guided-secondary-hand').locator('div').filter({ hasText: card }).getByRole('button', { name: `達成 +${v} 分`, exact: true });
+        if (await act.tap(b, `計分 ${card} +${v}`)) tr.s += v;
+      }
+    } else { // 熟手清單：用卡片上的按鈕計次要分
       const sb = act.id('toggle-scoreboard-btn'); await act.tap(sb, '展開計分板');
       for (const card of ((await act.state()).raw.activeSecondaries as string[])) {
         const v = Math.min(15 - tr.s, table.secondaryVp(card, side, kills, took)); if (v <= 0) continue;
@@ -377,9 +407,8 @@ async function main() {
           log(p.who, where, 'stuck', `任務說明寫 R1 回合結束就能得分，計分畫面卻說「第 1 回合尚不可計主要分」，按鈕是灰的`, `r1-${p.side}`);
           log(VET, where, 'bug', `主要任務寫明「R1–R5 回合結束」得分，但 App 在第 1 回合說「11 版規則：第 1 回合尚不可計主要分」並鎖住按鈕，自相矛盾`, 'r1');
         }
-        if (!mine) { log(p.who, where, 'stuck', '對手回合的計分畫面只能加「我」的分，找不到對手那欄', `opp-score-${p.side}`); return; }
-        for (const [k, v] of [['primary', tr.p], ['secondary', tr.s]] as const) for (let i = 0; i < Math.round(v / 5); i++) await p.tap(p.id(`guided-score-${k}-plus5`), '計分 +5', true);
-        if ((tr.p % 5 || tr.s % 5) && !(round === 1)) log(p.who, where, 'stuck', `這回合主要任務 ${tr.p} 分，但按鈕只有 ±5，只能四捨五入`, `pm5-${p.side}`);
+        const rows = mine ? [['guided-score-primary', tr.p]] : [['guided-score-opp-primary', tr.p], ['guided-score-opp-secondary', tr.s]];
+        for (const [k, v] of rows as [string, number][]) for (let n = v; n > 0; ) { const d = n >= 5 ? 5 : 1; if (!(await p.tap(p.id(`${k}-plus${d}`), `計分 +${d}`))) break; n -= d; }
       } else {
         const who = mine ? '我方' : '對手'; let n = p === act ? tr.p : tr.p + tr.s;
         while (n > 0) { const k = n >= 5 ? 5 : 1; if (!(await p.tap(p.page.getByLabel(`${who} VP 加 ${k}`).locator('visible=true'), `${who} VP+${k}`))) break; n -= k; }
@@ -398,9 +427,8 @@ async function main() {
   // ---- 結算 ----
   const reports: Record<Side, string> = { A: '', B: '' };
   for (const p of [A, B]) {
-    if (await p.guided()) { log(p.who, '結算', 'stuck', '引導畫面沒有「結束對戰／看戰報」按鈕，要先切到熟手清單，再點「操作」才找得到'); await p.tap(p.id('switch-hud-classic'), '切換熟手清單'); }
-    await p.tap(p.id('mobile-hud-tools-toggle'), '展開操作'); await p.tap(p.btn('結算戰報'), '結算戰報');
-    await p.tap(p.page.locator('[role=dialog] button').filter({ hasText: /確認/ }), '確認結算'); await p.page.waitForTimeout(400); await p.snap('report');
+    if (!(await p.tap(p.id('finish-save-report'), '存成戰報'))) log(p.who, '結算', 'stuck', '打完了，找不到存戰報的按鈕');
+    await p.page.waitForTimeout(400); await p.snap('report');
     const rec = (await p.store()).matchHistory?.[0]; reports[p.side] = rec ? `${rec.factionName} ${rec.result}，${rec.myTotalVp}:${rec.oppTotalVp}` : '沒有產生戰報';
     if (rec && rec.factionId !== (p.side === 'A' ? 'tau' : 'space-marines')) log(VET, '戰報', 'bug', `${p.who}的戰報主角變成對手陣營（${rec.factionName}）`);
   }
@@ -408,12 +436,12 @@ async function main() {
   await browser.close();
   const fa = total('A'), fb = total('B');
 
-  const result = { url: URL_, seed: SEED, seconds: Math.round((Date.now() - t0) / 1000), final: { 鈦帝國: fa, 星際戰士: fb }, reports, taps: { A: A.taps, B: B.taps }, failedTaps: { A: A.fails, B: B.fails }, blockedTaps: { A: A.waits, B: B.waits }, pageErrors: errors, probes, unitsOutOfSync: drift, truth, journal, story };
+  const result = { url: URL_, seed: SEED, seconds: Math.round((Date.now() - t0) / 1000), final: { 鈦帝國: fa, 星際戰士: fb }, reports, taps: { A: A.taps, B: B.taps }, failedTaps: { A: A.fails, B: B.fails }, blockedTaps: { A: A.waits, B: B.waits }, pageErrors: errors, probes, unitsOutOfSync: drift, diceCoach: { uses: coachUses, mismatches: coachOff }, truth, journal, story };
   writeFileSync(`${OUT}/result.json`, JSON.stringify(result, null, 2));
   const later = new Set(journal.filter((e) => e.kind === 'deeper').map((e) => e.who + e.where + e.text));
   for (let i = journal.length - 1; i >= 0; i--) { const e = journal[i]; if (e.kind === 'stuck' && later.has(e.who + e.where + e.text)) journal.splice(i, 1); }
   const pick = (who: string, ks: Entry['kind'][]) => journal.filter((e) => e.who === who && ks.includes(e.kind)).map((e) => `- **${e.where}**：${e.text}`).join('\n') || '- 無';
-  writeFileSync(`${OUT}/report.md`, `# 三人實測模擬報告\n\n${URL_}｜種子 ${SEED}｜最終 鈦帝國 ${fa}：${fb} 星際戰士\n\n> 模擬結果，不是真人意見。\n\n## 戰況\n${story.map((s) => `- ${s}`).join('\n')}\n\n## 老手核對表（鈦帝國:星際戰士）\n| 時點 | 實際比分 | 小安手機 | 阿哲手機 | 實際 CP | 小安 CP | 阿哲 CP |\n|---|---|---|---|---|---|---|\n${table_.join('\n')}\n\n戰報：小安 ${reports.A}｜阿哲 ${reports.B}\n\n最後一次核對時血量和桌上不符的單位：小安手機 ${drift.A} 隊、阿哲手機 ${drift.B} 隊（全場 ${table.units.length} 隊）\n\n${(['A', 'B'] as const).map((s) => `## ${NAME[s]}（點擊 ${phones[s].taps} 次）\n### 畫面沒回答的疑問\n${pick(NAME[s], ['stuck'])}\n### 要多點一層或換到熟手清單才找到\n${pick(NAME[s], ['deeper'])}\n### 畫面直接答得出來\n${pick(NAME[s], ['answered'])}\n### 其他\n${pick(NAME[s], ['note'])}`).join('\n\n')}\n\n## 觀賽老手\n### 錯誤\n${pick('觀賽老手', ['bug'])}\n### 容易出錯\n${pick('觀賽老手', ['mistake', 'note'])}\n### 兩支手機對不上\n${pick('觀賽老手', ['mismatch'])}\n`);
+  writeFileSync(`${OUT}/report.md`, `# 三人實測模擬報告\n\n${URL_}｜種子 ${SEED}｜最終 鈦帝國 ${fa}：${fb} 星際戰士\n\n> 模擬結果，不是真人意見。\n\n## 戰況\n${story.map((s) => `- ${s}`).join('\n')}\n\n## 老手核對表（鈦帝國:星際戰士）\n| 時點 | 實際比分 | 小安手機 | 阿哲手機 | 實際 CP | 小安 CP | 阿哲 CP |\n|---|---|---|---|---|---|---|\n${table_.join('\n')}\n\n戰報：小安 ${reports.A}｜阿哲 ${reports.B}\n\n最後一次核對時血量和桌上不符的單位：小安手機 ${drift.A} 隊、阿哲手機 ${drift.B} 隊（全場 ${table.units.length} 隊）\n\n擲骰卡登錄 ${coachUses} 次攻擊，扣血和桌上不同 ${coachOff.length} 次${coachOff.map((x) => `\n- ${x}`).join('')}\n\n${(['A', 'B'] as const).map((s) => `## ${NAME[s]}（點擊 ${phones[s].taps} 次）\n### 畫面沒回答的疑問\n${pick(NAME[s], ['stuck'])}\n### 要多點一層或換到熟手清單才找到\n${pick(NAME[s], ['deeper'])}\n### 畫面直接答得出來\n${pick(NAME[s], ['answered'])}\n### 其他\n${pick(NAME[s], ['note'])}`).join('\n\n')}\n\n## 觀賽老手\n### 錯誤\n${pick('觀賽老手', ['bug'])}\n### 容易出錯\n${pick('觀賽老手', ['mistake', 'note'])}\n### 兩支手機對不上\n${pick('觀賽老手', ['mismatch'])}\n`);
   console.log(`完成：${result.seconds} 秒，${fa}:${fb}，戰報 小安「${reports.A}」阿哲「${reports.B}」，失敗點擊 ${A.fails.length + B.fails.length}，頁面錯誤 ${errors.length}\n報告：${OUT}/report.md`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

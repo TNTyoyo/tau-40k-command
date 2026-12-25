@@ -106,17 +106,17 @@ export class Tabletop {
   }
   /** 回傳目標失去的血量 */
   attack(att: Unit, def: Unit, w: Weapon, hitBonus = 0) {
-    const before = wounds(def); let hits = 0, wnd = 0, unsaved = 0;
+    const before = wounds(def); let hits = 0, wnd = 0, unsaved = 0; const dmg: number[] = [];
     for (let m = 0; m < att.models; m++) for (let a = this.roll(w.attacks); a > 0 && alive(def); a--) {
       const h = this.d6(); if (h === 1 || (h !== 6 && h < w.skill - hitBonus)) continue; hits++;
       const need = w.s >= def.t * 2 ? 2 : w.s > def.t ? 3 : w.s === def.t ? 4 : w.s * 2 <= def.t ? 6 : 5;
       if (this.d6() < need) continue; wnd++;
       const s = this.d6(); if (s !== 1 && s >= Math.min(def.sv + w.ap, def.inv)) continue; unsaved++;
-      def.cur -= this.roll(w.d);
+      const d = this.roll(w.d); dmg.push(d); def.cur -= d;
       if (def.cur <= 0) { def.models--; def.cur = def.models > 0 ? def.wpm : 0; }
     }
     const after = wounds(def);
-    return { att, def, w, hits, wnd, unsaved, before, after, lost: before - after, killed: !alive(def) };
+    return { att, def, w, hits, wnd, unsaved, dmg, before, after, lost: before - after, killed: !alive(def) };
   }
   shoot(side: Side, guided = false) {
     const res = [];

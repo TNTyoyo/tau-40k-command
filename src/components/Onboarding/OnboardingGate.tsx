@@ -186,6 +186,9 @@ export const OnboardingGate: React.FC = () => {
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   第一次玩戰鎚 40K 第 11 版也沒關係，照著一步步操作就能獨立完成建軍與對戰。
                 </p>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  雙方輪流行動，打完 5 回合後任務分數高的人獲勝。請準備模型、一把六面骰和英吋量尺。
+                </p>
               </div>
 
               <div className="space-y-3.5">

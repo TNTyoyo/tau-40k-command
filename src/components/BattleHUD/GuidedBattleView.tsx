@@ -261,6 +261,13 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     </button>
   );
 
+  // TODO: 待勘誤核對 (11E) 待查證 — 據點控制方式目前只有二手來源，需對照官方核心規則原文
+  const objectiveHint = (
+    <p data-testid="guided-objective-hint" className="text-xs text-[var(--text-muted)] leading-relaxed">
+      怎麼佔據點：據點就是地圖上標示的那塊地形區，模型站進去就算數。雙方各自加總區內模型的 OC，總和高的一方控制；戰鬥震懾中的單位不算。細節以官方 App 為準。
+    </p>
+  );
+
   const renderMission = (side: 'mine' | 'opponent') => {
     const mission = side === 'mine' ? myMission : oppMission;
     if (!mission) return null;
@@ -431,7 +438,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   <RuleText text="戰鬥震懾 (Battle-shock)" />。
                 </>
               ) : (
-                '輪到對手。對手的指揮階段，雙方一樣會拿到指揮點（CP）。'
+                '輪到對手，雙方一樣先拿指揮點（CP）。接下來對手攻擊時，由你擲豁免並記錄扣血。'
               )}
             </p>
           </div>
@@ -526,6 +533,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 );
               })}
             </div>
+            {objectiveHint}
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               M 是可移動的距離。想走更遠可以「突進 (Advance)」：擲 1D6 加到移動距離，但這回合不能衝鋒，也只有{' '}
               <RuleText text="突擊 (Assault)" /> 武器能射擊。
