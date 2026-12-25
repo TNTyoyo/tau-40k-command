@@ -13,5 +13,5 @@ test('擲骰卡：沒改預填顆數時，大按鈕講明是照平均算', () =>
   assert.match(src, /\$\{actualFailedSaves === null \? '照平均' : ''\}扣 \$\{damagePreview\.woundsLost\} 血，完成/);
   // 洪流 + 固定攻擊數：全部命中，不是平均值
   assert.match(src, /isEstimate = rollCounters\[stepIdx\]\?\.actual === null && !exactHits/);
-  assert.match(src, /暫定：這是平均值，請改成你擲的/);
+  assert.match(src, /暫定平均值，和你擲的不同就按 −＋/);
 });

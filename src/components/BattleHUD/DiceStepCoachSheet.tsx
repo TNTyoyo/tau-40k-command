@@ -445,7 +445,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           {c.question}
           {isEstimate && (
             <span className="block text-[13px] font-bold text-[var(--status-warn-text)]">
-              暫定：這是平均值，請改成你擲的
+              暫定平均值，和你擲的不同就按 −＋
             </span>
           )}
         </span>
