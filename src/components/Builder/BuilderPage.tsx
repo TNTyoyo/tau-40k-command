@@ -42,6 +42,7 @@ import {
   getUnlockedDispositionsForRoster,
   normalizeDispositionId,
 } from '../../data/mission-deck-11e.ts';
+import { copyText } from '../../core/clipboard.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ArmyRoster, BattleSizeId } from '../../types/schema.ts';
 import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
@@ -585,8 +586,11 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
                   ? { ...roster, selectedDisposition }
                   : roster;
                 const code = encodeRosterShareCode(payload);
-                navigator.clipboard?.writeText(code).catch(() => {});
-                notify(`已複製軍表代碼（${code.length} 字元）！可貼給對手或用於單機雙人對戰`, 'success');
+                void copyText(code).then(
+                  (ok) =>
+                    ok &&
+                    notify(`已複製軍表代碼（${code.length} 字元）！可貼給對手或用於單機雙人對戰`, 'success')
+                );
               }}
               className="px-2.5 py-1.5 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 font-black inline-flex items-center gap-1 cursor-pointer transition"
             >
@@ -695,8 +699,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
                     ? { ...roster, selectedDisposition }
                     : roster;
                   const code = encodeRosterShareCode(payload);
-                  navigator.clipboard?.writeText(code).catch(() => {});
-                  notify(`已複製 40K11E 軍表代碼（${code.length} 字元）！`, 'success');
+                  void copyText(code).then((ok) => ok && notify(`已複製 40K11E 軍表代碼（${code.length} 字元）！`, 'success'));
                 }}
                 className="px-2.5 py-1.5 rounded-xl border border-[var(--accent-cyan)]/50 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 inline-flex items-center gap-1 cursor-pointer font-bold"
               >
@@ -707,8 +710,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
                   <button
                     type="button"
                     onClick={() => {
-                      navigator.clipboard?.writeText(exportRosterMarkdown(roster, faction)).catch(() => {});
-                      notify('已複製 Markdown 軍表！', 'success');
+                      void copyText(exportRosterMarkdown(roster, faction)).then((ok) => ok && notify('已複製 Markdown 軍表！', 'success'));
                     }}
                     className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
                   >
@@ -717,8 +719,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
                   <button
                     type="button"
                     onClick={() => {
-                      navigator.clipboard?.writeText(exportRosterTTS(roster, faction)).catch(() => {});
-                      notify('已複製 TTS (Yellowscribe) 格式！', 'success');
+                      void copyText(exportRosterTTS(roster, faction)).then((ok) => ok && notify('已複製 TTS (Yellowscribe) 格式！', 'success'));
                     }}
                     className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
                   >

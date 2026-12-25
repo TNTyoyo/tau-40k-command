@@ -1481,7 +1481,7 @@ export const useAppStore = create<AppStoreState>()(
             }
           : undefined;
         const record: MatchReportRecord = {
-          id: `rep-${Date.now()}`,
+          id: `rep-${b.id}`,
           isSample: b.isSample,
           finishedAt: new Date().toISOString(),
           rosterName: b.rosterName,
@@ -1499,9 +1499,20 @@ export const useAppStore = create<AppStoreState>()(
           keyLogs: b.logs.slice(0, 12).map((l) => `[R${l.round}] ${l.message}`),
           analytics,
         };
+        const archived = { ...current, archivedAt: record.finishedAt };
         set((s) => ({
-          matchHistory: [record, ...s.matchHistory].slice(0, 30),
+          // Saving the same battle twice updates its report instead of adding a duplicate
+          matchHistory: [record, ...s.matchHistory.filter((r) => r.id !== record.id)].slice(0, 30),
           activeTab: 'report',
+          battle: archived,
+          ...(current.isPracticePresetBattle
+            ? {}
+            : {
+                battlesByFaction: {
+                  ...s.battlesByFaction,
+                  [current.hostFactionId ?? current.factionId]: archived,
+                },
+              }),
         }));
         return record;
       },
@@ -1536,10 +1547,14 @@ export const useAppStore = create<AppStoreState>()(
         battle: state.battle?.isPracticePresetBattle
           ? state.battlesByFaction[state.activeFactionId] ?? null
           : state.battle,
+        // Kept apart from battlesByFaction so practice never replaces a real battle
+        practiceBattle: state.battle?.isPracticePresetBattle ? state.battle : null,
         matchHistory: state.matchHistory,
       }),
       merge: (persistedState, currentState) => {
-        const persisted = (persistedState ?? {}) as Partial<AppStoreState>;
+        const { practiceBattle, ...persisted } = (persistedState ?? {}) as Partial<AppStoreState> & {
+          practiceBattle?: ActiveBattleState | null;
+        };
         const activeFactionId =
           persisted.activeFactionId ?? persisted.roster?.factionId ?? currentState.activeFactionId;
 
@@ -1616,8 +1631,18 @@ export const useAppStore = create<AppStoreState>()(
         const rawActiveBattle =
           battlesByFaction[activeFactionId] ?? healStaleBattle(persisted.battle) ?? null;
         const rawHost = rawActiveBattle?.hostFactionId ?? rawActiveBattle?.factionId;
-        const activeBattle =
+        const savedBattle =
           rawActiveBattle && rawHost === activeFactionId ? rawActiveBattle : null;
+        const activeBattle =
+          practiceBattle && practiceBattle.hostFactionId === activeFactionId
+            ? practiceBattle
+            : savedBattle;
+        // Reopening the app mid-game (reload, phone call, screen off) goes straight back to the battle
+        const isOngoing =
+          activeBattle?.setupCompleted &&
+          !activeBattle.isSample &&
+          !activeBattle.isFinished &&
+          !activeBattle.archivedAt;
 
         return {
           ...currentState,
@@ -1628,6 +1653,7 @@ export const useAppStore = create<AppStoreState>()(
           opponentRoster: persisted.opponentRoster ?? null,
           battlesByFaction,
           battle: activeBattle,
+          ...(isOngoing ? { activeTab: 'battle' as const } : {}),
         };
       },
     }

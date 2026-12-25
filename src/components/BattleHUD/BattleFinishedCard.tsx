@@ -8,7 +8,7 @@ import { ScoreboardPage } from '../Scoreboard/ScoreboardPage.tsx';
 
 /** Shown after the last turn of battle round 5: final score, winner and what to do next. */
 export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ battle }) => {
-  const { archiveCurrentBattle, undoBattleStep, battleUndoStack, showToast } = useAppStore();
+  const { archiveCurrentBattle, startNewBattleWizard, undoBattleStep, battleUndoStack, showToast } = useAppStore();
   const totals = calculateScoreTotals(battle);
   const viewing = battle.viewingPlayer ?? 'A';
   const oppSlot = battle.players?.[viewing === 'A' ? 'B' : 'A'];
@@ -50,8 +50,18 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
           }}
           className="w-full min-h-[52px] rounded-2xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black cursor-pointer"
         >
-          存成戰報
+          {battle.archivedAt ? '更新並查看戰報' : '存成戰報'}
         </button>
+        {battle.archivedAt && (
+          <button
+            type="button"
+            data-testid="finish-new-battle"
+            onClick={startNewBattleWizard}
+            className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer"
+          >
+            再開一局
+          </button>
+        )}
         {battleUndoStack.length > 0 && (
           <button
             type="button"

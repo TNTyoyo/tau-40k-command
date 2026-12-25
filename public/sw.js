@@ -1,20 +1,45 @@
-const CACHE_VERSION = 'tau-tactical-command-v6';
+const CACHE_VERSION = 'tau-tactical-command-v7';
 const PRECACHE_URLS = [
-  './',
-  './index.html',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
 ];
+// Some hosts send "Vary: Origin", which would make cached module scripts never match
+const MATCH = { ignoreVary: true };
+const isHashedAsset = (url) => url.pathname.includes('/assets/');
+
+// Stores index.html only after every hashed JS/CSS file it needs is cached, so an offline
+// start never gets a page whose script is missing. Then drops files from older builds.
+async function cacheAppShell(indexResponse) {
+  const cache = await caches.open(CACHE_VERSION);
+  const html = await indexResponse.clone().text();
+  const assets = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map(
+    (m) => new URL(m[1], self.registration.scope).href
+  );
+  await Promise.all(
+    assets.map(async (href) => {
+      if (!(await cache.match(href, MATCH))) await cache.add(href);
+    })
+  );
+  await cache.put('./index.html', indexResponse);
+  const stale = (await cache.keys()).filter(
+    (req) => isHashedAsset(new URL(req.url)) && !assets.includes(req.url)
+  );
+  await Promise.all(stale.map((req) => cache.delete(req)));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_VERSION)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
+    (async () => {
+      const cache = await caches.open(CACHE_VERSION);
+      await cache.addAll(PRECACHE_URLS);
+      const index = await fetch('./index.html', { cache: 'no-cache' });
+      if (!index.ok) throw new Error('index.html unavailable');
+      await cacheAppShell(index);
+      await self.skipWaiting();
+    })()
   );
 });
 
@@ -42,19 +67,19 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           if (res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put('./index.html', copy));
+            event.waitUntil(cacheAppShell(res.clone()).catch(() => {}));
           }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.match('./index.html', MATCH))
     );
     return;
   }
 
-  // Static assets (JS/CSS/icons/fonts): cache-first with background refresh
+  // Static assets: cache-first; hashed build files never change, others refresh in the background
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, MATCH).then((cached) => {
+      if (cached && isHashedAsset(url)) return cached;
       const networkFetch = fetch(req)
         .then((res) => {
           if (res.ok && res.type === 'basic') {
@@ -63,7 +88,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => cached);
+        .catch(() => cached || Response.error());
       return cached || networkFetch;
     })
   );

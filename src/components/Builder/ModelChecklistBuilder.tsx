@@ -36,6 +36,8 @@ import {
   FORCE_DISPOSITION_MAP,
   getUnlockedDispositionsForRoster,
 } from '../../data/mission-deck-11e.ts';
+import { copyText } from '../../core/clipboard.ts';
+import { encodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
 
@@ -842,13 +844,31 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
             )}
           </button>
           {canStartBattle && (
-            <button
-              type="button"
-              onClick={startNewBattleWizard}
-              className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer self-center py-0.5"
-            >
-              想先挑任務與佈置地圖？改開 11 版開戰精靈 →
-            </button>
+            <div className="flex items-center justify-between gap-3 text-xs font-semibold text-[var(--text-muted)]">
+              <button
+                type="button"
+                data-testid="checklist-copy-code"
+                onClick={async () => {
+                  const code = encodeRosterShareCode({
+                    ...roster,
+                    ...(selectedDisposition ? { selectedDisposition } : {}),
+                  });
+                  if (await copyText(code)) {
+                    showToast('已複製軍表代碼，傳給對手貼到開戰精靈就能對戰', 'success');
+                  }
+                }}
+                className="min-h-[36px] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer"
+              >
+                複製軍表代碼給對手
+              </button>
+              <button
+                type="button"
+                onClick={startNewBattleWizard}
+                className="min-h-[36px] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer"
+              >
+                跟對手開戰：選任務與地圖 →
+              </button>
+            </div>
           )}
         </div>
       </div>

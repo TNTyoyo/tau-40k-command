@@ -834,6 +834,8 @@ export interface ActiveBattleState {
   cpClaimedTurns?: string[];
   /** Set once the last turn of battle round 5 ends */
   isFinished?: boolean;
+  /** Set when this battle was saved as a report; saving again updates that report */
+  archivedAt?: string;
   isSample?: boolean;
   isPracticePresetBattle?: boolean;
   activeSecondaries: string[];
