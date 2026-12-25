@@ -151,5 +151,56 @@
     },
     "faction": "emperors-children",
     "opponent": "ultramarines"
+  },
+  {
+    "id": "1894630269-1",
+    "level": "new",
+    "experience": "常玩電子遊戲和桌遊，但第一次碰戰鎚",
+    "goal": "教旁邊的人玩，邊玩邊解釋",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "astra-militarum",
+    "opponent": "drukhari"
+  },
+  {
+    "id": "1894630269-2",
+    "level": "old",
+    "experience": "從第 5 版玩到現在，規則很熟但不愛用手機",
+    "goal": "從開局打完第一個完整回合",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "網路正常",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "world-eaters",
+    "opponent": "genestealer-cults"
+  },
+  {
+    "id": "1894630269-3",
+    "level": "mid",
+    "experience": "一個月打一場，每次都要重查規則",
+    "goal": "匯入朋友傳來的軍表",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "網路正常",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "blood-angels",
+    "opponent": "orks"
   }
 ]
