@@ -148,15 +148,18 @@ async function coach(p: Phone, r: any, melee: boolean) {
   if (!(await p.tap(open, '開啟擲骰卡'))) return;
   const sheet = p.page.locator('[data-testid=dice-step-coach-sheet]');
   const pick = async (label: string, name: string) => {
-    const o = sheet.getByLabel(label).locator('option').filter({ hasText: new RegExp(`^\\s*${name}(（|\\s)`) });
+    const o = sheet.getByLabel(label).locator('option').filter({ hasText: new RegExp(`(^\\s*|＋)${name}(（|＋|\\s)`) });
     if (!(await o.count())) return false;
     await sheet.getByLabel(label).selectOption(await o.first().getAttribute('value')); p.taps += 2; return true;
   };
   await pick('選擇攻擊單位', r.att.nameZh); if (!(await pick('選擇武器', r.w.nameZh))) coachOff.push(`${r.att.nameZh}：擲骰卡沒有「${r.w.nameZh}」可選`);
   const done = async () => { if (await sheet.count()) await p.tap(sheet.getByLabel('關閉逐步擲骰卡'), '關閉擲骰卡'); };
+  const targets = await sheet.getByLabel('選取對手活卡套用傷害').locator('option').allInnerTexts();
+  // 帶隊角色不能單獨當目標（24.28）；桌上直接打到角色時，改用扣血面板記
+  if (targets.some((t: string) => t.includes(`＋${r.def.nameZh}`))) { await done(); return; }
   if (!(await pick('選取對手活卡套用傷害', r.def.nameZh))) {
     const names = (await sheet.getByLabel('選取對手活卡套用傷害').locator('option').allInnerTexts()).slice(1, 4).join('、');
-    log(VET, `R${(await p.state()).round} 射擊`, 'bug', `換邊後，擲骰卡的「對手單位」清單列的是攻擊方自己的部隊（${names}…），打中的${FACTION[r.def.side as Side]}單位選不到，血扣不了`, 'coach-list');
+    log(VET, `R${(await p.state()).round} 射擊`, 'bug', `擲骰卡的「對手單位」清單找不到${FACTION[r.def.side as Side]}「${r.def.nameZh}」（清單前幾個：${names}），血扣不了`, 'coach-list');
     await p.snap('coach-wrong-list'); await done(); return;
   }
   const unit = async () => (await p.state()).units(r.def.side).find((l: any) => l.nameZh === r.def.nameZh);
@@ -237,7 +240,8 @@ async function veteranProbes(browser: any) {
       const { ctx, page, p } = await open();
       await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('checklist-ready-1000'), '1000'); await p.tap(p.id('checklist-primary-cta'), '下一步'); await p.id('quick-opponent-select').selectOption('space-marines');
       for (const t of ['quick-own-phone', 'quick-attacker-A', 'quick-first-A', 'quick-launch']) await p.tap(p.id(t), t);
-      for (let i = 0; i < 3; i++) await p.tap(p.id('guided-primary-next'), '下一步');
+      await p.tap(p.id('guided-primary-next'), '下一步'); await p.tap(p.id('guided-draw-secondary'), '抽次要任務');
+      for (let i = 0; i < 2; i++) await p.tap(p.id('guided-primary-next'), '下一步');
       await p.tap(p.id('open-ranged-dice-coach'), '擲骰卡'); const sheet = page.locator('[data-testid=dice-step-coach-sheet]');
       if (!(await p.id('dice-coach-next-btn').isDisabled())) log(VET, '擲骰卡', 'bug', '還沒選目標就能往下擲，新手會用錯的點數');
       const aim = async (t: string) => sheet.getByLabel('選取對手活卡套用傷害').selectOption({ label: await sheet.locator('option').filter({ hasText: t }).first().innerText() });
@@ -316,7 +320,9 @@ async function main() {
       if (s.round !== round || s.turn !== turn) log(VET, when, 'mismatch', `${p.who}手機顯示 R${s.round} ${FACTION[s.turn]}回合，桌上是 R${round} ${FACTION[turn]}回合`);
       if (s.vp.A !== total('A') || s.vp.B !== total('B')) log(VET, when, 'mismatch', `從這時起，${p.who}手機的比分是 ${s.vp.A}:${s.vp.B}，桌上是 ${total('A')}:${total('B')}`, `vp-${p.side}`);
       if (s.cp.A !== cp.A || s.cp.B !== cp.B) log(VET, when, 'mismatch', `從這時起，${p.who}手機的 CP 是 ${s.cp.A}/${s.cp.B}，桌上是 ${cp.A}/${cp.B}`, `cp-${p.side}`);
-      drift[p.side] = table.units.filter((u) => phoneWounds(s.units(u.side).find((l: any) => l.nameZh === u.nameZh), u) !== wounds(u)).length;
+      // 阿哲只記自己的血和對手的陣亡，所以對手還活著的單位不算對不上
+      const recorded = table.units.filter((u) => p === A || u.side === p.side || !alive(u));
+      drift[p.side] = recorded.filter((u) => phoneWounds(s.units(u.side).find((l: any) => l.nameZh === u.nameZh), u) !== wounds(u)).length;
     }
   };
 
