@@ -1,0 +1,53 @@
+[
+  {
+    "id": "547072279-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "臨時查一條規則，30 秒內要找到答案",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "捷運上單手操作",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "chaos-daemons",
+    "opponent": "adeptus-mechanicus"
+  },
+  {
+    "id": "547072279-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "只想看看這個 App 值不值得留下",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "aeldari",
+    "opponent": "chaos-daemons"
+  },
+  {
+    "id": "547072279-3",
+    "level": "new",
+    "experience": "昨天才買第一盒模型，沒玩過任何桌遊",
+    "goal": "算錯分數，想改回來",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "tyranids",
+    "opponent": "custodes"
+  }
+]
