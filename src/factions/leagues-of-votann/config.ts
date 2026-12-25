@@ -67,7 +67,7 @@ export const VOTANN_FACTION_CONFIG: FactionConfig = {
       if (hasSteeljacks) {
         reminders.push({
           unitName: '鐵親鋼傑克（4+/5+ 火力警戒 ＋ 記憶智者免費 0 CP！）',
-          note: '鐵親鋼傑克在對手移動／衝鋒時可開出高命中火力警戒，若配記憶智者更能每回合免費 0 CP 發動！',
+          note: '鐵親鋼傑克在對手移動階段結束時可開出高命中火力警戒，若配記憶智者更能每回合免費 0 CP 發動！',
         });
       }
       if (hasYaegirs) {

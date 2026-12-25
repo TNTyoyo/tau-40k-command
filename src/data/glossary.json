@@ -794,11 +794,11 @@
       "激流武器"
     ],
     "category": "weapon",
-    "plainZh": "自動命中！完全不用擲命中骰，火力警戒最強武器！",
-    "coreRule": "使用 [洪流] 武器攻擊時自動命中目標，不受 BS 惡化、掩體或火力警戒 6+ 限制。",
+    "plainZh": "自動命中！完全不用擲命中骰！",
+    "coreRule": "使用 [洪流] 武器攻擊時自動命中目標，不受 BS 惡化或掩體影響。用於火力警戒（快射只有 6 命中）時是否仍自動命中，官方沒有明文說明，開打前先和對手講好。",
     "is11eChanged": false,
     "factionTips": {
-      "tau": "危機星鐮戰鬥服配雙噴火器，火力警戒直接燒穿衝鋒步兵！"
+      "tau": "危機星鐮戰鬥服配雙噴火器，不怕掩體和命中懲罰，近距離清步兵很可靠！"
     },
     "tableExampleZh": "例如：噴火器擲出 1D6 得 5 發，這 5 發直接全部自動命中，跳過命中骰直接擲致傷。"
   },
@@ -1147,8 +1147,8 @@
       "GRENADES"
     ],
     "category": "core",
-    "plainZh": "可花 1 CP 發動手榴彈核心計謀，對 8\" 內敵人直接砸致命傷！",
-    "coreRule": "具 [手榴彈] 關鍵字的單位於射擊階段可成為核心計謀「手榴彈 / 爆裂物」的發動者，擲 6 顆 D6（4+ 造成 1 點致命傷）。",
+    "plainZh": "可花 1 CP 發動「爆裂物 (Explosives)」核心計謀，對 8\" 內敵人直接砸致命傷！",
+    "coreRule": "具 [手榴彈] 關鍵字的單位於射擊階段可成為核心計謀「爆裂物 (Explosives)」的發動者，擲 6 顆 D6（4+ 造成 1 點致命傷）。",
     "is11eChanged": false,
     "factionTips": {
       "tau": "攻堅小隊、探路者、隱形戰鬥服與火刃首領都有 [手榴彈]，打高甲高無敵豁免精英非常補傷害！"
@@ -1549,7 +1549,7 @@
     "coreRule": "所有友軍 [帝皇禁軍] (ADEPTUS CUSTODES) 單位對致命傷 (Mortal Wounds) 享有 [無懼傷痛 5+] (Feel No Pain 5+)。",
     "is11eChanged": false,
     "factionTips": {
-      "adeptus-custodes": "面對毀滅創傷、手榴彈、坦克衝撞或靈能致命傷時別忘了擲 5+ FNP 減傷。"
+      "adeptus-custodes": "面對毀滅創傷、爆裂物、猛烈衝擊或靈能致命傷時別忘了擲 5+ FNP 減傷。"
     },
     "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
     "updatedAt": "2026-11-30"
@@ -1969,8 +1969,8 @@
       "EXPLOSIVES"
     ],
     "category": "core",
-    "plainZh": "11 版手榴彈／爆裂物關鍵字：可於射擊階段花 1 CP 發動爆裂物／手榴彈核心計謀砸出致命傷！",
-    "coreRule": "具 [爆裂物] (EXPLOSIVES) 關鍵字的單位可發動 11 版爆裂物／手榴彈核心計謀，對近距敵軍投擲致命傷攻擊。",
+    "plainZh": "11 版手榴彈／爆裂物關鍵字：可於射擊階段花 1 CP 發動「爆裂物」核心計謀砸出致命傷！",
+    "coreRule": "具 [爆裂物] (EXPLOSIVES) 關鍵字的單位可發動 11 版「爆裂物」核心計謀，對近距敵軍投擲致命傷攻擊。",
     "is11eChanged": true,
     "changeNote11e": "11 版將傳統 GRENADES 統一或對應整合為 EXPLOSIVES 關鍵字。",
     "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
@@ -4237,15 +4237,15 @@
   {
     "id": "shock-disembark-v1-7",
     "terms": [
-      "迅速脫離不可被英勇介入 (v1.7 FAQ)",
-      "Shock Disembark",
+      "迅速脫離不可被英勇干預 (v1.7 FAQ)",
+      "Rapid Disembark",
       "迅速脫離"
     ],
     "category": "core",
-    "plainZh": "v1.7 FAQ：使用「迅速脫離 (Shock Disembark)」下車的單位，不能成為「英勇介入 (Heroic Intervention)」的目標！",
-    "coreRule": "Balance Update v1.7 FAQ：透過迅速脫離下車之單位視同不可成為對手「英勇介入」計謀之指定目標。",
+    "plainZh": "v1.7 FAQ：本回合用「迅速脫離 (Rapid Disembark)」下車的單位，不能成為「英勇干預 (Heroic Intervention)」的目標！",
+    "coreRule": "Balance Update v1.7 FAQ：本回合使用迅速脫離模式下車的單位，不可成為「英勇干預」計謀的目標。",
     "is11eChanged": true,
-    "changeNote11e": "v1.7 FAQ 補充迅速脫離與英勇介入的互動限制。",
+    "changeNote11e": "v1.7 FAQ 補充迅速脫離與英勇干預的互動限制。",
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
     "updatedAt": "2026-12-09"
   },

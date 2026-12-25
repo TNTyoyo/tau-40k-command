@@ -140,7 +140,7 @@ export const TAU_FACTION_CONFIG: FactionConfig = {
     shootingChecklistStep1Zh: '在下方 FTGG 精靈選 1 隊觀測單位開標記光',
     shootingChecklistStep2Zh: '點選被引導單位開火（自動標記已射擊）',
     chargeEmptyNoteZh:
-      '目前場上沒有克魯特或指揮官遠見等近戰特化單位，本軍表此階段通常可直接跳過；若需衝鋒搶點或坦克衝撞，可直接點擊下方單位標記成功衝鋒。',
+      '目前場上沒有克魯特或指揮官遠見等近戰特化單位，本軍表此階段通常可直接跳過；若需衝鋒搶點或猛烈衝擊，可直接點擊下方單位標記成功衝鋒。',
     chargeEmptyNextCtaZh: '無近戰特化單位（通常跳過）→ 進入近戰階段',
     opponentDefenseReminders: (activeUnits) => {
       const reminders: { unitName: string; note: string }[] = [];

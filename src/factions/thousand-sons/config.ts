@@ -62,7 +62,7 @@ export const THOUSAND_SONS_FACTION_CONFIG: FactionConfig = {
       }
       reminders.push({
         unitName: '紅字裝甲 ＋ 全軍無敵豁免提醒',
-        note: '紅字戰士與聖甲蟲終結者皆擁有 5+ 無敵豁免（崇高巫師帶隊升級為 4+ 無敵！），敵方移動靠近時別忘記留 1 CP 讓亞空間火焰槍小隊發動火力警戒（Overwatch）！',
+        note: '紅字戰士與聖甲蟲終結者皆擁有 5+ 無敵豁免（崇高巫師帶隊升級為 4+ 無敵！），對手移動階段結束時，別忘記留 1 CP 讓亞空間火焰槍小隊發動火力警戒（Overwatch）！',
       });
       if (hasExalted) {
         reminders.push({
@@ -79,7 +79,7 @@ export const THOUSAND_SONS_FACTION_CONFIG: FactionConfig = {
       if (hasRubric) {
         reminders.push({
           unitName: '亞空間火焰槍火力警戒（Overwatch 威脅）',
-          note: '10 人亞空間火焰槍紅字小隊搭配煉獄大師／巫師，在敵方移動或衝鋒階段是毀滅級的自動命中火力警戒！',
+          note: '10 人亞空間火焰槍紅字小隊搭配煉獄大師／巫師，可在對手移動階段結束時，對 12" 內看得見的敵軍發動火力警戒！',
         });
       }
       return reminders;

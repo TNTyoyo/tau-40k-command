@@ -1833,7 +1833,7 @@ export const BattleHudPage: React.FC = () => {
                   <div className="space-y-2.5">
                     <div className="tac-inset p-3 text-xs text-[var(--text-muted)] leading-relaxed">
                       {coach?.chargeEmptyNoteZh ??
-                        '目前場上沒有近戰特化單位，本階段通常可直接跳過；若需衝鋒搶點或坦克衝撞，可直接點擊下方單位標記成功衝鋒。'}
+                        '目前場上沒有近戰特化單位，本階段通常可直接跳過；若需衝鋒搶點或猛烈衝擊，可直接點擊下方單位標記成功衝鋒。'}
                     </div>
                     <button
                       type="button"
@@ -1846,7 +1846,7 @@ export const BattleHudPage: React.FC = () => {
                     {showChargeRules && (
                       <div className="space-y-1.5">
                         {renderCheckStep('chg-1', 1, '11 版先擲 2D6 距離，再選定可進入 2" 接戰範圍之敵軍')}
-                        {renderCheckStep('chg-2', 2, '載具衝鋒後可考慮發動 1 CP「坦克衝撞」造成致命傷')}
+                        {renderCheckStep('chg-2', 2, '載具衝鋒後可考慮發動 1 CP「猛烈衝擊」造成致命傷（擲出 1 時自己也會受傷）')}
                       </div>
                     )}
                   </div>

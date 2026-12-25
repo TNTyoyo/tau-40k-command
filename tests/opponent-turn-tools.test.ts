@@ -3,6 +3,7 @@ import { beforeEach, test } from 'node:test';
 
 import { createBattleFromRoster } from '../src/core/battle-engine.ts';
 import { FACTION_CATALOG, getFactionConfig } from '../src/core/faction-registry.ts';
+import { CORE_RULES } from '../src/core/builder-engine.ts';
 import { getOpponentLiveUnits, QUICK_TARGET_TEMPLATES } from '../src/core/quick-targets.ts';
 import { getReactionOptions } from '../src/core/reaction-bar.ts';
 import { createRematchBattle } from '../src/core/rematch.ts';
@@ -132,4 +133,25 @@ test('常見目標跟匯入的活卡用同一套扣血、復原；貼上代碼�
   store().attachOpponentRosterMidBattle(structuredClone(getFactionConfig('orks').starter1000Roster!));
   assert.equal(battle().quickTargets, undefined);
   assert.equal(battle().players!.B.factionId, 'orks');
+});
+
+test('核心計謀的時機、費用與名稱照 11 版官方核心規則 15.02–15.12', () => {
+  const rows = CORE_RULES.coreStratagems.map((s) => [s.id, s.nameEn, s.cp, s.turn, s.phases.join()]);
+  assert.deepEqual(rows, [
+    ['core-command-reroll', 'COMMAND RE-ROLL', 1, 'either', 'command,movement,shooting,charge,fight'],
+    ['core-overwatch', 'FIRE OVERWATCH', 1, 'opponent', 'movement'],
+    ['core-rapid-ingress', 'RAPID INGRESS', 1, 'opponent', 'movement'],
+    ['core-smokescreen', 'SMOKESCREEN', 1, 'opponent', 'shooting'],
+    ['core-grenades', 'EXPLOSIVES', 1, 'your', 'shooting'],
+    ['core-tank-shock', 'CRUSHING IMPACT', 1, 'your', 'charge'],
+    ['core-heroic-intervention', 'HEROIC INTERVENTION', 1, 'opponent', 'charge'],
+    ['core-counter-offensive', 'COUNTEROFFENSIVE', 2, 'opponent', 'fight'],
+    ['core-insane-bravery', 'INSANE BRAVERY', 1, 'your', 'command'],
+    ['core-epic-challenge', 'EPIC CHALLENGE', 1, 'either', 'fight'],
+  ]);
+  const text = (id: string) => JSON.stringify(CORE_RULES.coreStratagems.find((s) => s.id === id));
+  assert.match(text('core-heroic-intervention'), /12\\"/);
+  assert.match(text('core-tank-shock'), /每個 1 則己方單位受 1 點致命傷/);
+  assert.doesNotMatch(text('core-overwatch'), /TORRENT|自動命中/);
+  assert.doesNotMatch(JSON.stringify(CORE_RULES), /坦克衝撞|Shock Disembark/);
 });
