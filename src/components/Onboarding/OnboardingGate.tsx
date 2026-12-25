@@ -312,7 +312,7 @@ export const OnboardingGate: React.FC = () => {
             </div>
           </>
         ) : intent === 'rule-lookup' ? (
-          <GlossaryPage />
+          <GlossaryPage lookupOnly />
         ) : intent === 'confirm-practice' ? (
           <div className="space-y-4" data-testid="onboarding-confirm-practice">
             <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-3">

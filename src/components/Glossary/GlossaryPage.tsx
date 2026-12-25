@@ -12,17 +12,25 @@ import {
 import { useAppStore } from '../../store/useAppStore.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
-export const GlossaryPage: React.FC = () => {
+interface GlossaryPageProps {
+  /** Home-screen lookup: core rules only, no faction content and no settings switches */
+  lookupOnly?: boolean;
+}
+
+export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }) => {
   const activeFactionId = useAppStore((s) => s.activeFactionId);
   const noviceMode = useAppStore((s) => s.noviceMode);
   const setNoviceMode = useAppStore((s) => s.setNoviceMode);
   const glossarySearchQuery = useAppStore((s) => s.glossarySearchQuery);
   const setGlossarySearchQuery = useAppStore((s) => s.setGlossarySearchQuery);
   const factionConfig = useMemo(() => getFactionConfig(activeFactionId), [activeFactionId]);
-  const factionEntries = useMemo(
-    () => getGlossaryEntriesForFaction(activeFactionId),
-    [activeFactionId]
-  );
+  const factionEntries = useMemo(() => {
+    const entries = getGlossaryEntriesForFaction(activeFactionId);
+    if (!lookupOnly) return entries;
+    return entries.filter(
+      (entry) => !entry.factionId && entry.category !== 'tau' && entry.category !== 'faction'
+    );
+  }, [activeFactionId, lookupOnly]);
 
   const [cat, setCat] = useState<'all' | '11e-change' | 'weapon' | 'core' | 'faction'>('all');
   const [prioritizeFaction, setPrioritizeFaction] = useState(true);
@@ -44,7 +52,7 @@ export const GlossaryPage: React.FC = () => {
         return false;
       }
       if (!q) return true;
-      const tip = getGlossaryTipForFaction(entry, activeFactionId) ?? '';
+      const tip = (lookupOnly ? null : getGlossaryTipForFaction(entry, activeFactionId)) ?? '';
       return (
         entry.terms.some((t) => t.toLowerCase().includes(q)) ||
         entry.plainZh.toLowerCase().includes(q) ||
@@ -59,7 +67,7 @@ export const GlossaryPage: React.FC = () => {
         Math.max(...entry.terms.map((t) => (t.toLowerCase() === q ? 2 : t.toLowerCase().includes(q) ? 1 : 0)));
       return [...list].sort((a, b) => hit(b) - hit(a));
     }
-    if (!prioritizeFaction) return list;
+    if (!prioritizeFaction || lookupOnly) return list;
 
     return [...list].sort((a, b) => {
       const rank = (entry: (typeof list)[number]) => {
@@ -70,7 +78,7 @@ export const GlossaryPage: React.FC = () => {
       };
       return rank(b) - rank(a);
     });
-  }, [factionEntries, query, effectiveCat, activeFactionId, prioritizeFaction, noviceMode]);
+  }, [factionEntries, query, effectiveCat, activeFactionId, prioritizeFaction, noviceMode, lookupOnly]);
 
   const categoryButtons = (
     noviceMode
@@ -89,13 +97,17 @@ export const GlossaryPage: React.FC = () => {
         ] as const)
   );
 
+  const visibleCategoryButtons = lookupOnly
+    ? categoryButtons.filter(([id]) => id !== 'faction')
+    : categoryButtons;
+
   return (
     <div className="space-y-4">
       <section className="tac-card tac-card-accent p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-              11TH EDITION INTERACTIVE GLOSSARY // 2秒速懂規則辭典（目前陣營：{factionConfig.nameZh}）
+              11TH EDITION INTERACTIVE GLOSSARY // 2秒速懂規則辭典{lookupOnly ? '' : `（目前陣營：${factionConfig.nameZh}）`}
             </div>
             <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[var(--accent-gold)]" />
@@ -115,7 +127,7 @@ export const GlossaryPage: React.FC = () => {
           </div>
         </div>
 
-        {noviceMode ? (
+        {lookupOnly ? null : noviceMode ? (
           <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] px-3 py-2 text-xs text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
             <span>
               新手精簡模式：聚焦「一句話白話 ＋ 11 版現行規則 ＋ {factionConfig.nameZh}實戰提示」，已隱藏 10→11 版差異警示。
@@ -138,7 +150,7 @@ export const GlossaryPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap gap-1.5">
-            {categoryButtons.map(([id, lbl]) => (
+            {visibleCategoryButtons.map(([id, lbl]) => (
               <button
                 key={id}
                 type="button"
@@ -156,6 +168,7 @@ export const GlossaryPage: React.FC = () => {
             ))}
           </div>
 
+          {!lookupOnly && (
           <button
             type="button"
             onClick={() => setPrioritizeFaction((v) => !v)}
@@ -168,12 +181,13 @@ export const GlossaryPage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>{factionConfig.nameZh}專屬與實戰提示置頂：{prioritizeFaction ? '開啟' : '關閉'}</span>
           </button>
+          )}
         </div>
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {filtered.map((entry) => {
-          const factionTip = getGlossaryTipForFaction(entry, activeFactionId);
+          const factionTip = lookupOnly ? null : getGlossaryTipForFaction(entry, activeFactionId);
           return (
             <article key={entry.id} className="tac-card p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -231,7 +245,7 @@ export const GlossaryPage: React.FC = () => {
           source="社群整理 11 版文本（對齊官方 40K App 11E 與 v1.7 勘誤）"
           updatedAt={SITE_RULESET_UPDATED_AT}
         />
-        <span>共收錄 {factionEntries.length} 條 11 版核心與陣營詞條</span>
+        <span>共收錄 {factionEntries.length} 條 11 版{lookupOnly ? '核心' : '核心與陣營'}詞條</span>
       </footer>
     </div>
   );
