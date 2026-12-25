@@ -14,7 +14,7 @@ export const TeachingStagesPanel: React.FC<{
   return (
     <details
       data-testid="teaching-stages"
-      className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+      className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
     >
       <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
         玩熟了，逐項加回規則（{onCount}/{TEACHING_STAGES.length}）

@@ -38,6 +38,7 @@ import type { ActiveBattleState, ArmyRoster, PhaseId, RoundScore } from '../../t
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { BattleLookupRow } from './BattleLookupRow.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
+import { PhaseHeading, TurnFlare } from '../common/GrimArt.tsx';
 import { SwitchRow } from '../common/SwitchRow.tsx';
 import { DiceStepCoachSheet, getAttackingUnits } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
@@ -307,7 +308,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       key={`${battle.round}-${battle.activeTurn}-${battle.phase}`}
       data-testid="guided-army-rule"
       aria-label="本陣營專屬機制"
-      className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+      className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
     >
       <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
         {guidedArmyRules.length > 0 ? '陣營規則完整面板' : '這一步先看陣營規則'}：
@@ -917,8 +918,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </p>
       )}
 
+      <TurnFlare key={`${battle.round}-${battle.activeTurn}`} />
+
       {/* Compact Top HUD Bar */}
-      <section className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3 space-y-2.5">
+      <section className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3 space-y-2.5">
         {battle.players && (
           <SwitchRow
             testId="guided-shared-phone"
@@ -996,15 +999,12 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </div>
 
         {/* Step Progress Bars */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 h-2.5 px-0.5">
           {STEP_LABELS.map((s, idx) => (
             <span
               key={s.id}
-              className="h-1.5 flex-1 rounded-full transition-colors"
-              style={{
-                backgroundColor:
-                  idx <= activeStepIndex ? 'var(--faction-primary)' : 'var(--bg-inset)',
-              }}
+              className="gd-step"
+              data-state={idx < activeStepIndex ? 'done' : idx === activeStepIndex ? 'now' : 'todo'}
             />
           ))}
         </div>
@@ -1019,15 +1019,13 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 
       {/* Main Single-Step Focus Card */}
       <section
-        className="rounded-2xl border border-[var(--faction-primary)]/60 bg-[var(--bg-surface)] p-4 space-y-4"
-        style={{ borderLeftWidth: 4, borderLeftColor: 'var(--faction-primary)' }}
+        className="gd-plate gd-plate-focus rounded-2xl border border-[var(--faction-primary)]/60 bg-[var(--bg-surface)] p-4 space-y-4"
       >
-        <h2 className="text-2xl font-black text-[var(--text-main)]">
-          {STEP_LABELS[activeStepIndex]?.shortZh}階段{' '}
-          <span className="text-xs font-bold font-mono-hud text-[var(--text-muted)]">
-            {STEP_LABELS[activeStepIndex]?.en}
-          </span>
-        </h2>
+        <PhaseHeading
+          id={activeStep}
+          titleZh={STEP_LABELS[activeStepIndex]?.shortZh}
+          en={STEP_LABELS[activeStepIndex]?.en}
+        />
 
         {renderPhaseContent()}
         {activeStep === 'scoring' && noviceMode && !isSimplified && (
@@ -1082,14 +1080,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       </div>
 
       {/* Fixed Bottom Action Bar: Back + ONE Primary CTA */}
-      <div className="fixed bottom-[76px] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] shadow-[0_-6px_20px_rgba(0,0,0,0.22)] px-4 py-2.5">
+      <div className="gd-bar fixed bottom-[76px] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] shadow-[0_-6px_20px_rgba(0,0,0,0.22)] px-4 py-2.5">
         <div className="max-w-2xl mx-auto flex items-center gap-2.5">
           <button
             type="button"
             disabled={!canGoBack}
             data-testid="guided-back"
             onClick={handleBack}
-            className="min-h-[52px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-bold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="min-h-[52px] px-4 gd-plate rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-bold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>上一步</span>
@@ -1098,7 +1096,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             type="button"
             data-testid="guided-primary-next"
             onClick={handleNext}
-            className="flex-1 min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 shadow-lg hover:brightness-105 cursor-pointer transition"
+            className="flex-1 min-h-[52px] rounded-2xl px-4 gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 shadow-lg hover:brightness-105 cursor-pointer transition"
           >
             <span>
               {activeStep === 'fight' && fightSubStep < 2

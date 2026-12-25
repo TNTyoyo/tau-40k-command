@@ -20,6 +20,7 @@ import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getDefaultPracticeOpponentId } from '../../core/ready-rosters.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { GlossaryPage } from '../Glossary/GlossaryPage.tsx';
+import { CommandEmblem, Embers, Skyline } from '../common/GrimArt.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 
 const PHASE_LABEL_ZH: Record<string, string> = {
@@ -140,8 +141,15 @@ export const OnboardingGate: React.FC = () => {
       data-testid="onboarding-gate"
       className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] overflow-y-auto overscroll-contain"
     >
+      {intent === 'menu' && (
+        <div aria-hidden="true" className="gd-vista">
+          <Skyline />
+          <Embers />
+        </div>
+      )}
+
       {/* Slim Header */}
-      <header className="sticky top-0 z-10 flex items-center justify-between px-4 h-16 border-b border-[var(--border-main)] bg-[var(--bg-surface)] shrink-0">
+      <header className="gd-header sticky top-0 z-10 flex items-center justify-between px-4 h-16 border-b border-[var(--border-main)] bg-[var(--bg-surface)] shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           {intent !== 'menu' ? (
             <button
@@ -153,9 +161,7 @@ export const OnboardingGate: React.FC = () => {
               <ArrowLeft className="w-5 h-5" />
             </button>
           ) : (
-            <span className="w-9 h-9 rounded-xl bg-[var(--faction-soft)] border border-[var(--faction-primary)]/70 flex items-center justify-center text-xs font-black font-mono-hud text-[var(--faction-text)] shrink-0">
-              40K
-            </span>
+            <CommandEmblem className="w-9 h-9 shrink-0" />
           )}
           <div className="min-w-0">
             <div className="text-sm font-black truncate">
@@ -197,7 +203,7 @@ export const OnboardingGate: React.FC = () => {
 
       {/* Main Content */}
       <main
-        className={`flex-1 w-full mx-auto px-5 flex flex-col justify-between gap-6 ${
+        className={`relative flex-1 w-full mx-auto px-5 flex flex-col justify-between gap-6 ${
           intent === 'menu' ? 'py-4' : 'py-6'
         } ${intent === 'rule-lookup' ? 'max-w-3xl' : 'max-w-lg'}`}
       >
@@ -208,6 +214,7 @@ export const OnboardingGate: React.FC = () => {
                 <h1 className="text-2xl font-black tracking-tight text-[var(--text-main)]">
                   你現在想做什麼？
                 </h1>
+                <div aria-hidden="true" className="gd-rule" />
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   雙方輪流行動，打完 5 回合後任務分數高的人獲勝。請準備模型、一把六面骰和英吋量尺。
                 </p>
@@ -219,7 +226,7 @@ export const OnboardingGate: React.FC = () => {
                   type="button"
                   data-testid="onboarding-owned-models"
                   onClick={() => setIntent('pick-owned')}
-                  className="w-full min-h-[92px] text-left rounded-2xl p-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-md hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+                  className="w-full min-h-[92px] text-left rounded-2xl p-4 gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-md hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-base font-black">1. 用我手上的模型組軍隊</span>
@@ -315,7 +322,7 @@ export const OnboardingGate: React.FC = () => {
           <GlossaryPage lookupOnly />
         ) : intent === 'confirm-practice' ? (
           <div className="space-y-4" data-testid="onboarding-confirm-practice">
-            <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-3">
+            <div className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-3">
               <div>
                 <div className="text-xs text-[var(--text-muted)]">我方</div>
                 <div className="text-lg font-black">{getFactionConfig(practice.mine).nameZh}</div>
@@ -344,14 +351,14 @@ export const OnboardingGate: React.FC = () => {
                 setIntent('menu');
                 setSearch('');
               }}
-              className="w-full min-h-[52px] rounded-2xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full min-h-[52px] rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               開始練習 <ArrowRight className="w-5 h-5" />
             </button>
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3.5 text-sm text-[var(--text-muted)] leading-relaxed">
+            <div className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3.5 text-sm text-[var(--text-muted)] leading-relaxed">
               {intent === 'pick-owned'
                 ? '選好陣營後，會進入「勾選手上模型」清單；若該陣營已有存檔軍表會直接保留。'
                 : '選一個陣營，對手和軍表都幫你準備好。不知道選誰，就選星際戰士。'}
@@ -376,7 +383,7 @@ export const OnboardingGate: React.FC = () => {
                 onClick={() => setGroupFilter('all')}
                 className={`min-h-[44px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
                   groupFilter === 'all'
-                    ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
+                    ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-main)]'
                 }`}
               >
@@ -389,7 +396,7 @@ export const OnboardingGate: React.FC = () => {
                   onClick={() => setGroupFilter(g.id)}
                   className={`min-h-[44px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
                     groupFilter === g.id
-                      ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
+                      ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
                       : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-main)]'
                   }`}
                 >

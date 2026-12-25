@@ -253,7 +253,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
       data-testid={`unit-card-${datasheet.id}`}
       data-instance={id}
       ref={cardRef}
-      className={`scroll-mt-[215px] rounded-2xl border bg-[var(--bg-surface)] ${
+      className={`scroll-mt-[215px] gd-plate rounded-2xl border bg-[var(--bg-surface)] ${
         attention
           ? 'border-amber-500/70'
           : open

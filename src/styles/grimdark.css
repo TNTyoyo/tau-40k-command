@@ -1,0 +1,374 @@
+/* ============================================================================
+ * 戰地鑄鐵：全站的材質、邊框、標題與介面特效
+ *
+ * 規則（改這裡之前先看）：
+ * 1. 只改外觀，不改尺寸：按鈕大小、間距、字級由各元件決定。
+ * 2. 特效不蓋住數字和按鈕，pointer-events 一律 none，一次性，1.2 秒內結束。
+ *    會一直動的只有首頁和結算背景的火星。
+ * 3. 只動 transform 和 opacity。純裝飾加 .gd-fx，特效關閉時整個不顯示。
+ * 4. 圖形全部原創，用漸層或 SVG 畫，不用官方標誌。
+ * ============================================================================ */
+
+:root,
+html[data-theme="dark"] {
+  --gd-iron: #14110D;
+  --gd-bone: #E9DEC3;
+  --gd-trim: #7D6538;
+  --gd-trim-hi: #C9A864;
+  --gd-seam: rgba(0, 0, 0, 0.55);
+  --gd-sheen: rgba(255, 236, 200, 0.05);
+  --gd-blood: #D13A26;
+}
+
+html[data-theme="parchment"] {
+  --gd-iron: #2A2015;
+  --gd-bone: #F6EDD6;
+  --gd-trim: #9A7B45;
+  --gd-trim-hi: #7A5A24;
+  --gd-seam: rgba(255, 250, 235, 0.75);
+  --gd-sheen: rgba(255, 255, 255, 0.35);
+  --gd-blood: #A32113;
+}
+
+/* 勢力差異：混沌的鑲邊偏血鏽，異星偏冷 */
+html[data-theme="dark"][data-allegiance="chaos"] { --gd-trim: #7A4030; --gd-trim-hi: #C98A62; }
+html[data-theme="dark"][data-allegiance="xenos"] { --gd-trim: #5C6B5A; --gd-trim-hi: #A9B894; }
+html[data-theme="parchment"][data-allegiance="chaos"] { --gd-trim: #96513C; --gd-trim-hi: #7A2F1C; }
+html[data-theme="parchment"][data-allegiance="xenos"] { --gd-trim: #7C8461; --gd-trim-hi: #4F5B38; }
+
+/* --- 四角零件：帝國＝鉚釘、混沌＝尖刃、異星＝切角線 --- */
+html {
+  --gd-rivet: radial-gradient(circle at 42% 38%, var(--gd-trim-hi) 0 1px, var(--gd-trim) 1.4px 2px, transparent 2.5px);
+  --gd-c1: var(--gd-rivet);
+  --gd-c2: var(--gd-rivet);
+  --gd-c3: var(--gd-rivet);
+  --gd-c4: var(--gd-rivet);
+}
+html[data-allegiance="chaos"] {
+  --gd-c1: linear-gradient(135deg, var(--gd-trim-hi) 0 4px, transparent 4.6px);
+  --gd-c2: linear-gradient(225deg, var(--gd-trim-hi) 0 4px, transparent 4.6px);
+  --gd-c3: linear-gradient(45deg, var(--gd-trim-hi) 0 4px, transparent 4.6px);
+  --gd-c4: linear-gradient(315deg, var(--gd-trim-hi) 0 4px, transparent 4.6px);
+}
+html[data-allegiance="xenos"] {
+  --gd-c1: linear-gradient(135deg, transparent 5px, var(--gd-trim) 5.3px 6.3px, transparent 6.6px);
+  --gd-c2: linear-gradient(225deg, transparent 5px, var(--gd-trim) 5.3px 6.3px, transparent 6.6px);
+  --gd-c3: linear-gradient(45deg, transparent 5px, var(--gd-trim) 5.3px 6.3px, transparent 6.6px);
+  --gd-c4: linear-gradient(315deg, transparent 5px, var(--gd-trim) 5.3px 6.3px, transparent 6.6px);
+}
+
+/* --- 鐵板 --- */
+.gd-plate,
+.tac-card {
+  border-color: color-mix(in srgb, var(--gd-trim) 72%, transparent);
+  background-image:
+    var(--gd-c1), var(--gd-c2), var(--gd-c3), var(--gd-c4),
+    linear-gradient(to bottom, var(--gd-sheen), transparent 46px);
+  background-size: 12px 12px, 12px 12px, 12px 12px, 12px 12px, 100% 100%;
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%, 0 0;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px var(--gd-seam), var(--shadow-card);
+}
+
+.tac-card-accent {
+  background-image:
+    var(--gd-c1), var(--gd-c2), var(--gd-c3), var(--gd-c4),
+    linear-gradient(to bottom, color-mix(in srgb, var(--faction-primary) 13%, transparent), transparent 84px);
+}
+
+/* 目前要做的那一張：陣營色的框，左側有亮條 */
+.gd-plate-focus {
+  border-color: color-mix(in srgb, var(--faction-primary) 70%, var(--gd-trim));
+  box-shadow:
+    inset 0 0 0 1px var(--gd-seam),
+    inset 5px 0 14px -8px var(--faction-primary),
+    var(--shadow-card);
+}
+
+/* --- 標題：刻字 --- */
+h1,
+h2,
+.gd-title {
+  font-family: var(--font-engraved);
+  letter-spacing: 0.035em;
+}
+html[data-theme="dark"] :is(h1, h2, .gd-title) {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.9), 0 0 18px color-mix(in srgb, var(--faction-primary) 22%, transparent);
+}
+
+.gd-rule {
+  position: relative;
+  height: 7px;
+  background: linear-gradient(to right, var(--gd-trim-hi), transparent 88%) 14px 50% / 100% 1px no-repeat;
+}
+.gd-rule::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg) scale(0.86);
+  background: var(--faction-primary);
+}
+
+/* --- 小標籤：不用膠囊形，改成金屬牌 --- */
+[class~="rounded-full"][class*="px-"] { border-radius: 2px; }
+
+/* --- 主按鈕與亮起的選項：打亮的金屬面 --- */
+.gd-lit {
+  background-color: var(--faction-lit);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0) 34%,
+    rgba(0, 0, 0, 0) 66%,
+    rgba(0, 0, 0, 0.16)
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.28),
+    0 4px 14px -6px var(--faction-primary);
+}
+
+.gd-cta {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-engraved);
+  letter-spacing: 0.03em;
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+.gd-cta:focus-visible {
+  outline: 3px solid var(--faction-on-primary);
+  outline-offset: -7px;
+}
+
+/* 按下時從中心亮一下，像槍口火光 */
+.gd-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 60% 120% at 50% 50%, rgba(255, 246, 220, 0.5), transparent 70%);
+  transition: opacity 420ms ease-out;
+}
+.gd-cta:not(:disabled):active::after {
+  opacity: 1;
+  transition-duration: 0ms;
+}
+
+/* --- 頂列、底部操作列、導覽列 --- */
+.gd-header {
+  border-bottom-color: var(--gd-trim);
+  box-shadow: 0 1px 0 var(--gd-seam), 0 3px 0 -1px color-mix(in srgb, var(--gd-trim) 45%, transparent);
+}
+
+.gd-bar { border-top-color: var(--gd-trim); }
+.gd-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0.75;
+  background: repeating-linear-gradient(-45deg, var(--faction-primary) 0 8px, var(--gd-iron) 8px 16px);
+}
+
+.floating-dock {
+  border-color: var(--gd-trim);
+  background-image: linear-gradient(to bottom, var(--gd-sheen), transparent 60%);
+}
+
+/* --- 階段標題 --- */
+.gd-phase-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  overflow: hidden;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--gd-trim) 60%, transparent);
+}
+.gd-phase-sigil {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--faction-text);
+  background: var(--faction-soft);
+  border: 1px solid var(--faction-border);
+  clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%);
+}
+.gd-phase-sigil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle, #FFF1C9, var(--faction-primary) 55%, transparent 90%);
+  mix-blend-mode: screen;
+  animation: gd-brand 900ms ease-out;
+}
+.gd-phase-head::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--faction-primary) 42%, transparent), transparent);
+  animation: gd-sweep 760ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@keyframes gd-brand { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gd-sweep {
+  0% { opacity: 1; transform: translateX(-100%); }
+  100% { opacity: 0; transform: translateX(240%); }
+}
+
+/* 進度刻度：做過的填滿，現在這格更高更亮 */
+.gd-step {
+  height: 6px;
+  flex: 1 1 0%;
+  transform: skewX(-24deg);
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gd-trim) 60%, transparent);
+}
+.gd-step[data-state="done"] { background: color-mix(in srgb, var(--faction-primary) 62%, var(--gd-iron)); }
+.gd-step[data-state="now"] {
+  height: 10px;
+  background: var(--faction-primary);
+  box-shadow: 0 0 10px var(--faction-primary);
+}
+
+/* --- 換邊、換回合：只亮畫面四周 --- */
+.gd-turn-flare {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    inset 0 0 70px -8px var(--faction-primary),
+    inset 0 0 0 2px color-mix(in srgb, var(--faction-primary) 70%, transparent);
+  animation: gd-flare 1100ms ease-out;
+}
+@keyframes gd-flare {
+  0% { opacity: 0; }
+  18% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* --- 扣血：一道斬痕 --- */
+.gd-hit {
+  position: absolute;
+  z-index: -1; /* 墊在文字和按鈕後面，血量永遠看得清楚 */
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(168deg, transparent 47%, var(--gd-blood) 49% 51%, transparent 53%),
+    linear-gradient(90deg, color-mix(in srgb, var(--gd-blood) 34%, transparent), transparent 72%);
+  transform-origin: left center;
+  animation: gd-slash 560ms cubic-bezier(0.15, 0.8, 0.3, 1);
+}
+@keyframes gd-slash {
+  0% { opacity: 1; transform: scaleX(0.1); }
+  30% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* --- 首頁背景：尖塔廢墟與火星 --- */
+.gd-vista {
+  position: fixed;
+  inset: auto 0 0;
+  height: min(46vh, 420px);
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 70% at 50% 100%, color-mix(in srgb, var(--faction-primary) 34%, transparent), transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%);
+  mask-image: linear-gradient(to bottom, transparent, #000 38%);
+}
+.gd-skyline { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gd-skyline-far { fill: color-mix(in srgb, var(--faction-primary) 20%, #0D0B09); }
+.gd-skyline-near { fill: #070504; }
+.gd-fog-top { stop-color: var(--faction-primary); stop-opacity: 0; }
+.gd-fog-low { stop-color: var(--faction-primary); stop-opacity: 0.42; }
+.gd-skyline-lit { fill: var(--faction-primary); opacity: 0.85; }
+html[data-theme="parchment"] .gd-vista {
+  background: none;
+}
+html[data-theme="parchment"] .gd-skyline-far { fill: #DCCB9F; }
+html[data-theme="parchment"] .gd-skyline-near { fill: #CFBB8A; }
+html[data-theme="parchment"] .gd-fog-low { stop-color: #E6DAB9; stop-opacity: 0.8; }
+html[data-theme="parchment"] .gd-skyline-lit { fill: #F3E9CF; opacity: 1; }
+
+.gd-embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.gd-embers i {
+  position: absolute;
+  bottom: -6px;
+  width: 3px;
+  height: 3px;
+  opacity: 0;
+  background: color-mix(in srgb, var(--faction-primary) 55%, #FFD9A0);
+  box-shadow: 0 0 7px 1px var(--faction-primary);
+  animation: gd-ember 7s linear infinite;
+}
+.gd-embers i:nth-child(3n) { width: 2px; height: 2px; }
+@keyframes gd-ember {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  12% { opacity: 0.95; }
+  60% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate3d(26px, -330px, 0) rotate(200deg); }
+}
+
+/* --- 結算：光束與烙印 --- */
+.gd-verdict { position: relative; overflow: hidden; }
+.gd-verdict > :not(.gd-fx) { position: relative; }
+/* 火星只在按鈕上方的區域 */
+.gd-verdict .gd-embers { bottom: auto; height: 210px; }
+.gd-rays {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  width: 620px;
+  height: 620px;
+  margin: -310px 0 0 -310px;
+  pointer-events: none;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--faction-primary) 20%, transparent) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 56%);
+  mask-image: radial-gradient(circle, #000 8%, transparent 56%);
+  animation: gd-rays 1200ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@keyframes gd-rays {
+  0% { opacity: 0; transform: scale(0.4) rotate(-30deg); }
+  100% { opacity: 1; transform: none; }
+}
+.gd-seal {
+  display: inline-flex;
+  color: var(--faction-text);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--faction-primary) 60%, transparent));
+  animation: gd-stamp 520ms cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+@keyframes gd-stamp {
+  0% { opacity: 0; transform: scale(2.1); }
+  60% { opacity: 1; transform: scale(0.94); }
+  100% { transform: none; }
+}
+
+/* --- 關閉特效 --- */
+html[data-fx="off"] .gd-fx { display: none; }
+html[data-fx="off"] :is(.gd-phase-head::after, .gd-phase-sigil::after, .gd-cta::after) { display: none; }
+html[data-fx="off"] .gd-seal { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gd-fx,
+  .gd-phase-head::after,
+  .gd-phase-sigil::after,
+  .gd-cta::after { display: none; }
+  .gd-seal { animation: none; }
+}
+@media print {
+  .gd-fx, .gd-vista { display: none; }
+}

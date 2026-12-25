@@ -59,7 +59,7 @@ export const RematchDialog: React.FC<{
           type="button"
           data-testid="rematch-quick"
           onClick={() => start('quick')}
-          className="w-full min-h-[52px] px-4 py-2 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black cursor-pointer hover:brightness-110 transition"
+          className="w-full min-h-[52px] px-4 py-2 rounded-xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black cursor-pointer hover:brightness-110 transition"
         >
           沿用原設定立即開打
           <span className="block text-xs font-bold opacity-85">對手、任務、地圖和先攻都一樣</span>

@@ -186,7 +186,7 @@ export const BuilderPage: React.FC = () => {
               onClick={() => setBuilderStep(id)}
               className={`min-h-[44px] rounded-lg text-sm font-black cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                 step === id
-                  ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                  ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                   : 'text-[var(--text-muted)]'
               }`}
             >
@@ -268,7 +268,7 @@ export const BuilderPage: React.FC = () => {
             type="button"
             data-testid="checklist-primary-cta"
             onClick={handlePrimary}
-            className="w-full min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-2 shadow-lg hover:brightness-105 cursor-pointer transition"
+            className="w-full min-h-[52px] rounded-2xl px-4 gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-2 shadow-lg hover:brightness-105 cursor-pointer transition"
           >
             {isEmpty ? (
               '先勾選至少 1 個單位'

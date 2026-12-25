@@ -583,7 +583,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               onClick={() => setStepIdx(i)}
               className={`min-h-[44px] rounded-xl text-xs font-black cursor-pointer transition ${
                 stepIdx === i
-                  ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                  ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                   : 'bg-[var(--bg-surface-2)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
               }`}
             >
@@ -595,7 +595,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
         {/* Focused Step Card */}
         {currentStep && activeWeaponEntry && (
-          <div className="rounded-2xl border border-[var(--faction-primary)]/60 bg-[var(--bg-surface)] p-4 space-y-4">
+          <div className="gd-plate rounded-2xl border border-[var(--faction-primary)]/60 bg-[var(--bg-surface)] p-4 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-black font-mono-hud text-[var(--faction-text)]">
                 STEP {currentStep.stepNum} · {currentStep.titleZh} ({currentStep.titleEn})
@@ -717,7 +717,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         )}
 
         {!currentStep && !needsTarget && (
-          <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-muted)]">
+          <div className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-muted)]">
             此單位沒有可用的{mode === 'melee' ? '近戰' : '遠程'}武器，請切換其他單位。
           </div>
         )}
@@ -756,7 +756,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             });
             onClose();
           }}
-          className="flex-1 min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 min-h-[52px] rounded-2xl px-4 gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {canApplyDamage && damagePreview && <CheckCircle2 className="w-5 h-5 shrink-0" />}
           <span>

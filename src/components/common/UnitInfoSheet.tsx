@@ -140,7 +140,7 @@ export const LookupSheet: React.FC<{
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-lg max-h-[88vh] flex flex-col rounded-t-2xl sm:rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] text-left"
+        className="w-full sm:max-w-lg max-h-[88vh] flex flex-col rounded-t-2xl sm:gd-plate rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] text-left"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 p-4 pb-3 border-b border-[var(--border-main)]">

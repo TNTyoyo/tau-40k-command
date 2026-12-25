@@ -48,7 +48,7 @@ export const DetachmentSection: React.FC<{
   return (
     <section
       data-testid="detachment-section"
-      className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+      className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
     >
       <button
         type="button"

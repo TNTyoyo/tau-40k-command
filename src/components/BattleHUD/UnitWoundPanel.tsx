@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { LiveUnitState } from '../../types/schema.ts';
+import { DieSkull, HitFlash } from '../common/GrimArt.tsx';
 
 interface UnitWoundPanelProps {
   title: string;
@@ -39,15 +40,18 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
           return (
             <div
               key={u.instanceId}
-              className={`flex items-center justify-between gap-2 ${dead ? 'opacity-60' : ''}`}
+              className={`relative isolate flex items-center justify-between gap-2 ${dead ? 'opacity-60' : ''}`}
             >
+              <HitFlash
+                total={dead ? 0 : (u.currentModels - 1) * u.woundsPerModel + u.currentModelWounds}
+              />
               <div className="min-w-0">
                 <div className={`text-sm font-semibold ${dead ? 'line-through' : ''}`}>
                   {u.nameZh}
                 </div>
                 <div className="text-xs text-[var(--text-muted)] tabular-nums">
                   {dead
-                    ? '已陣亡'
+                    ? <span className="inline-flex items-center gap-1"><DieSkull className="w-3.5 h-3.5" />已陣亡</span>
                     : u.maxModels > 1
                       ? `剩 ${u.currentModels}/${u.maxModels} 模${
                           u.woundsPerModel > 1 ? `・受傷模型 ${u.currentModelWounds}/${u.woundsPerModel} 血` : ''

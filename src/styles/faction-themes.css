@@ -14,6 +14,7 @@ html[data-theme="dark"] {
   --faction-soft: rgba(232, 135, 42, 0.15);
   --faction-border: rgba(232, 135, 42, 0.50);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 
 html[data-theme="parchment"] {
@@ -25,6 +26,7 @@ html[data-theme="parchment"] {
   --faction-soft: rgba(194, 94, 12, 0.11);
   --faction-border: rgba(194, 94, 12, 0.48);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -39,6 +41,7 @@ html[data-theme="dark"][data-faction="tau"] {
   --faction-soft: rgba(232, 135, 42, 0.15);
   --faction-border: rgba(232, 135, 42, 0.50);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="tau"] {
   --faction-primary: #C25E0C;
@@ -49,6 +52,7 @@ html[data-theme="parchment"][data-faction="tau"] {
   --faction-soft: rgba(194, 94, 12, 0.11);
   --faction-border: rgba(194, 94, 12, 0.48);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -63,6 +67,7 @@ html[data-theme="dark"][data-faction="ultramarines"] {
   --faction-soft: rgba(59, 130, 246, 0.16);
   --faction-border: rgba(59, 130, 246, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="ultramarines"] {
   --faction-primary: #1D4ED8;
@@ -73,6 +78,7 @@ html[data-theme="parchment"][data-faction="ultramarines"] {
   --faction-soft: rgba(29, 78, 216, 0.10);
   --faction-border: rgba(29, 78, 216, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -87,6 +93,7 @@ html[data-theme="dark"][data-faction="blood-angels"] {
   --faction-soft: rgba(220, 38, 38, 0.16);
   --faction-border: rgba(220, 38, 38, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="blood-angels"] {
   --faction-primary: #B91C1C;
@@ -97,6 +104,7 @@ html[data-theme="parchment"][data-faction="blood-angels"] {
   --faction-soft: rgba(185, 28, 28, 0.10);
   --faction-border: rgba(185, 28, 28, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -111,6 +119,7 @@ html[data-theme="dark"][data-faction="dark-angels"] {
   --faction-soft: rgba(22, 163, 74, 0.16);
   --faction-border: rgba(34, 197, 94, 0.48);
   --faction-on-primary: #052E16;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="dark-angels"] {
   --faction-primary: #15803D;
@@ -121,6 +130,7 @@ html[data-theme="parchment"][data-faction="dark-angels"] {
   --faction-soft: rgba(21, 128, 61, 0.10);
   --faction-border: rgba(21, 128, 61, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -135,6 +145,7 @@ html[data-theme="dark"][data-faction="orks"] {
   --faction-soft: rgba(132, 204, 22, 0.15);
   --faction-border: rgba(132, 204, 22, 0.50);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="orks"] {
   --faction-primary: #4D7C0F;
@@ -145,6 +156,7 @@ html[data-theme="parchment"][data-faction="orks"] {
   --faction-soft: rgba(77, 124, 15, 0.11);
   --faction-border: rgba(77, 124, 15, 0.46);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -159,6 +171,7 @@ html[data-theme="dark"][data-faction="necrons"] {
   --faction-soft: rgba(16, 185, 129, 0.15);
   --faction-border: rgba(16, 185, 129, 0.52);
   --faction-on-primary: #052E16;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="necrons"] {
   --faction-primary: #047857;
@@ -169,6 +182,7 @@ html[data-theme="parchment"][data-faction="necrons"] {
   --faction-soft: rgba(4, 120, 87, 0.10);
   --faction-border: rgba(4, 120, 87, 0.46);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -183,6 +197,7 @@ html[data-theme="dark"][data-faction="emperors-children"] {
   --faction-soft: rgba(217, 70, 239, 0.15);
   --faction-border: rgba(217, 70, 239, 0.52);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="emperors-children"] {
   --faction-primary: #A21CAF;
@@ -193,6 +208,7 @@ html[data-theme="parchment"][data-faction="emperors-children"] {
   --faction-soft: rgba(162, 28, 175, 0.10);
   --faction-border: rgba(162, 28, 175, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -207,16 +223,18 @@ html[data-theme="dark"][data-faction="adeptus-custodes"] {
   --faction-soft: rgba(245, 158, 11, 0.15);
   --faction-border: rgba(245, 158, 11, 0.52);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="adeptus-custodes"] {
   --faction-primary: #B45309;
-  --faction-text: #92400E;
+  --faction-text: #863A0C;
   --faction-secondary: #991B1B;
   --faction-glow: rgba(180, 83, 9, 0.08);
   --faction-glow-sec: rgba(153, 27, 27, 0.05);
   --faction-soft: rgba(180, 83, 9, 0.10);
   --faction-border: rgba(180, 83, 9, 0.46);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -231,6 +249,7 @@ html[data-theme="dark"][data-faction="grey-knights"] {
   --faction-soft: rgba(56, 189, 248, 0.15);
   --faction-border: rgba(56, 189, 248, 0.50);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="grey-knights"] {
   --faction-primary: #0369A1;
@@ -241,6 +260,7 @@ html[data-theme="parchment"][data-faction="grey-knights"] {
   --faction-soft: rgba(3, 105, 161, 0.10);
   --faction-border: rgba(3, 105, 161, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -255,6 +275,7 @@ html[data-theme="dark"][data-faction="adepta-sororitas"] {
   --faction-soft: rgba(225, 29, 72, 0.16);
   --faction-border: rgba(225, 29, 72, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="adepta-sororitas"] {
   --faction-primary: #BE123C;
@@ -265,6 +286,7 @@ html[data-theme="parchment"][data-faction="adepta-sororitas"] {
   --faction-soft: rgba(190, 18, 60, 0.10);
   --faction-border: rgba(190, 18, 60, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -279,6 +301,7 @@ html[data-theme="dark"][data-faction="astra-militarum"] {
   --faction-soft: rgba(132, 204, 22, 0.14);
   --faction-border: rgba(132, 204, 22, 0.48);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="astra-militarum"] {
   --faction-primary: #4D7C0F;
@@ -289,6 +312,7 @@ html[data-theme="parchment"][data-faction="astra-militarum"] {
   --faction-soft: rgba(77, 124, 15, 0.10);
   --faction-border: rgba(77, 124, 15, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -303,6 +327,7 @@ html[data-theme="dark"][data-faction="imperial-knights"] {
   --faction-soft: rgba(37, 99, 235, 0.16);
   --faction-border: rgba(59, 130, 246, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="imperial-knights"] {
   --faction-primary: #1D4ED8;
@@ -313,6 +338,7 @@ html[data-theme="parchment"][data-faction="imperial-knights"] {
   --faction-soft: rgba(29, 78, 216, 0.10);
   --faction-border: rgba(29, 78, 216, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -327,6 +353,7 @@ html[data-theme="dark"][data-faction="adeptus-mechanicus"] {
   --faction-soft: rgba(220, 38, 38, 0.16);
   --faction-border: rgba(220, 38, 38, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="adeptus-mechanicus"] {
   --faction-primary: #B91C1C;
@@ -337,6 +364,7 @@ html[data-theme="parchment"][data-faction="adeptus-mechanicus"] {
   --faction-soft: rgba(185, 28, 28, 0.10);
   --faction-border: rgba(185, 28, 28, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -351,6 +379,7 @@ html[data-theme="dark"][data-faction="imperial-agents"] {
   --faction-soft: rgba(220, 38, 38, 0.15);
   --faction-border: rgba(220, 38, 38, 0.50);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="imperial-agents"] {
   --faction-primary: #991B1B;
@@ -361,6 +390,7 @@ html[data-theme="parchment"][data-faction="imperial-agents"] {
   --faction-soft: rgba(153, 27, 27, 0.10);
   --faction-border: rgba(153, 27, 27, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -375,16 +405,18 @@ html[data-theme="dark"][data-faction="space-wolves"] {
   --faction-soft: rgba(56, 189, 248, 0.15);
   --faction-border: rgba(56, 189, 248, 0.50);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="space-wolves"] {
   --faction-primary: #0284C7;
-  --faction-text: #0369A1;
+  --faction-text: #075280;
   --faction-secondary: #B45309;
   --faction-glow: rgba(2, 132, 199, 0.08);
   --faction-glow-sec: rgba(180, 83, 9, 0.05);
   --faction-soft: rgba(2, 132, 199, 0.10);
   --faction-border: rgba(2, 132, 199, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -399,6 +431,7 @@ html[data-theme="dark"][data-faction="black-templars"] {
   --faction-soft: rgba(203, 213, 225, 0.14);
   --faction-border: rgba(203, 213, 225, 0.48);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="black-templars"] {
   --faction-primary: #334155;
@@ -409,6 +442,7 @@ html[data-theme="parchment"][data-faction="black-templars"] {
   --faction-soft: rgba(51, 65, 85, 0.10);
   --faction-border: rgba(51, 65, 85, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -423,6 +457,7 @@ html[data-theme="dark"][data-faction="deathwatch"] {
   --faction-soft: rgba(203, 213, 225, 0.14);
   --faction-border: rgba(148, 163, 184, 0.50);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="deathwatch"] {
   --faction-primary: #334155;
@@ -433,6 +468,7 @@ html[data-theme="parchment"][data-faction="deathwatch"] {
   --faction-soft: rgba(51, 65, 85, 0.10);
   --faction-border: rgba(51, 65, 85, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -447,6 +483,7 @@ html[data-theme="dark"][data-faction="space-marines"] {
   --faction-soft: rgba(59, 130, 246, 0.16);
   --faction-border: rgba(59, 130, 246, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="space-marines"] {
   --faction-primary: #1D4ED8;
@@ -457,6 +494,7 @@ html[data-theme="parchment"][data-faction="space-marines"] {
   --faction-soft: rgba(29, 78, 216, 0.10);
   --faction-border: rgba(29, 78, 216, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -471,6 +509,7 @@ html[data-theme="dark"][data-faction="chaos-space-marines"] {
   --faction-soft: rgba(220, 38, 38, 0.16);
   --faction-border: rgba(220, 38, 38, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="chaos-space-marines"] {
   --faction-primary: #B91C1C;
@@ -481,6 +520,7 @@ html[data-theme="parchment"][data-faction="chaos-space-marines"] {
   --faction-soft: rgba(185, 28, 28, 0.10);
   --faction-border: rgba(185, 28, 28, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -495,6 +535,7 @@ html[data-theme="dark"][data-faction="death-guard"] {
   --faction-soft: rgba(132, 204, 22, 0.15);
   --faction-border: rgba(132, 204, 22, 0.48);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="death-guard"] {
   --faction-primary: #4D7C0F;
@@ -505,6 +546,7 @@ html[data-theme="parchment"][data-faction="death-guard"] {
   --faction-soft: rgba(77, 124, 15, 0.10);
   --faction-border: rgba(77, 124, 15, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -519,6 +561,7 @@ html[data-theme="dark"][data-faction="thousand-sons"] {
   --faction-soft: rgba(59, 130, 246, 0.16);
   --faction-border: rgba(59, 130, 246, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="thousand-sons"] {
   --faction-primary: #1D4ED8;
@@ -529,6 +572,7 @@ html[data-theme="parchment"][data-faction="thousand-sons"] {
   --faction-soft: rgba(29, 78, 216, 0.10);
   --faction-border: rgba(29, 78, 216, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -543,6 +587,7 @@ html[data-theme="dark"][data-faction="world-eaters"] {
   --faction-soft: rgba(220, 38, 38, 0.16);
   --faction-border: rgba(220, 38, 38, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="world-eaters"] {
   --faction-primary: #B91C1C;
@@ -553,6 +598,7 @@ html[data-theme="parchment"][data-faction="world-eaters"] {
   --faction-soft: rgba(185, 28, 28, 0.10);
   --faction-border: rgba(185, 28, 28, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -567,6 +613,7 @@ html[data-theme="dark"][data-faction="chaos-daemons"] {
   --faction-soft: rgba(139, 92, 246, 0.16);
   --faction-border: rgba(139, 92, 246, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="chaos-daemons"] {
   --faction-primary: #6D28D9;
@@ -577,6 +624,7 @@ html[data-theme="parchment"][data-faction="chaos-daemons"] {
   --faction-soft: rgba(109, 40, 217, 0.10);
   --faction-border: rgba(109, 40, 217, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -591,6 +639,7 @@ html[data-theme="dark"][data-faction="chaos-knights"] {
   --faction-soft: rgba(220, 38, 38, 0.15);
   --faction-border: rgba(220, 38, 38, 0.50);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="chaos-knights"] {
   --faction-primary: #991B1B;
@@ -601,6 +650,7 @@ html[data-theme="parchment"][data-faction="chaos-knights"] {
   --faction-soft: rgba(153, 27, 27, 0.10);
   --faction-border: rgba(153, 27, 27, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -615,6 +665,7 @@ html[data-theme="dark"][data-faction="aeldari"] {
   --faction-soft: rgba(14, 165, 233, 0.15);
   --faction-border: rgba(14, 165, 233, 0.52);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="aeldari"] {
   --faction-primary: #0369A1;
@@ -625,6 +676,7 @@ html[data-theme="parchment"][data-faction="aeldari"] {
   --faction-soft: rgba(3, 105, 161, 0.10);
   --faction-border: rgba(3, 105, 161, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -639,6 +691,7 @@ html[data-theme="dark"][data-faction="drukhari"] {
   --faction-soft: rgba(168, 85, 247, 0.16);
   --faction-border: rgba(168, 85, 247, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="drukhari"] {
   --faction-primary: #7E22CE;
@@ -649,6 +702,7 @@ html[data-theme="parchment"][data-faction="drukhari"] {
   --faction-soft: rgba(126, 34, 206, 0.10);
   --faction-border: rgba(126, 34, 206, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -663,6 +717,7 @@ html[data-theme="dark"][data-faction="tyranids"] {
   --faction-soft: rgba(192, 38, 211, 0.16);
   --faction-border: rgba(192, 38, 211, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="tyranids"] {
   --faction-primary: #A21CAF;
@@ -673,6 +728,7 @@ html[data-theme="parchment"][data-faction="tyranids"] {
   --faction-soft: rgba(162, 28, 175, 0.10);
   --faction-border: rgba(162, 28, 175, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -687,6 +743,7 @@ html[data-theme="dark"][data-faction="genestealer-cults"] {
   --faction-soft: rgba(234, 88, 12, 0.16);
   --faction-border: rgba(234, 88, 12, 0.52);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 html[data-theme="parchment"][data-faction="genestealer-cults"] {
   --faction-primary: #C2410C;
@@ -697,6 +754,7 @@ html[data-theme="parchment"][data-faction="genestealer-cults"] {
   --faction-soft: rgba(194, 65, 12, 0.10);
   --faction-border: rgba(194, 65, 12, 0.45);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }
 
 /* ----------------------------------------------------------------------------
@@ -711,14 +769,16 @@ html[data-theme="dark"][data-faction="leagues-of-votann"] {
   --faction-soft: rgba(245, 158, 11, 0.15);
   --faction-border: rgba(245, 158, 11, 0.52);
   --faction-on-primary: #0B0D11;
+  --faction-lit: var(--faction-primary);
 }
 html[data-theme="parchment"][data-faction="leagues-of-votann"] {
   --faction-primary: #B45309;
-  --faction-text: #92400E;
+  --faction-text: #863A0C;
   --faction-secondary: #0369A1;
   --faction-glow: rgba(180, 83, 9, 0.08);
   --faction-glow-sec: rgba(3, 105, 161, 0.05);
   --faction-soft: rgba(180, 83, 9, 0.10);
   --faction-border: rgba(180, 83, 9, 0.46);
   --faction-on-primary: #FFFFFF;
+  --faction-lit: color-mix(in srgb, var(--faction-primary) 84%, #000);
 }

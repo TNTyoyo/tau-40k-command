@@ -517,7 +517,7 @@ export const SetupWizardPage: React.FC = () => {
         ))}
       </div>
     );
-    const cardClass = 'rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-2.5';
+    const cardClass = 'gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-2.5';
     return (
       <div className="space-y-3 max-w-lg mx-auto pb-24" data-testid="quick-start">
         <h1 className="text-xl font-black">開打前，回答幾題就好</h1>
@@ -588,7 +588,7 @@ export const SetupWizardPage: React.FC = () => {
                     type="button"
                     onClick={handleImportOpponentCode}
                     disabled={!oppCodeInput.trim()}
-                    className="min-h-[44px] px-3 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black disabled:opacity-40 cursor-pointer"
+                    className="min-h-[44px] px-3 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black disabled:opacity-40 cursor-pointer"
                   >
                     匯入代碼
                   </button>
@@ -706,7 +706,7 @@ export const SetupWizardPage: React.FC = () => {
             data-testid="quick-launch"
             disabled={missing.length > 0}
             onClick={handleLaunchBattle}
-            className="w-full max-w-lg mx-auto min-h-[52px] rounded-2xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full max-w-lg mx-auto min-h-[52px] rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {missing.length > 0 ? `先${missing[0]}` : '開始對戰'}
           </button>
@@ -820,7 +820,7 @@ export const SetupWizardPage: React.FC = () => {
           <div className="tac-card dataslate-stripe p-4 space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="px-2 py-0.5 rounded-md bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-[11px] font-black shrink-0">
+                <span className="px-2 py-0.5 rounded-md gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-[11px] font-black shrink-0">
                   玩家 A（我方）
                 </span>
                 <span className="text-sm font-black text-[var(--text-main)] truncate">
@@ -968,7 +968,7 @@ export const SetupWizardPage: React.FC = () => {
                   type="button"
                   onClick={handleImportOpponentCode}
                   disabled={!oppCodeInput.trim()}
-                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-xs disabled:opacity-40 cursor-pointer shrink-0 hover:brightness-110 transition"
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-xs disabled:opacity-40 cursor-pointer shrink-0 hover:brightness-110 transition"
                 >
                   匯入代碼
                 </button>
@@ -1921,7 +1921,7 @@ export const SetupWizardPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setStep((s) => (s < 5 ? ((s + 1) as 1 | 2 | 3 | 4 | 5) : 5))}
-            className="min-h-[42px] px-5 py-2 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black hover:brightness-110 transition inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+            className="min-h-[42px] px-5 py-2 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black hover:brightness-110 transition inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
           >
             下一步：{(STEP_LABELS as readonly { short: string }[])[step]?.short ?? '下一步'}
             <ArrowRight className="w-4 h-4" />
@@ -1930,7 +1930,7 @@ export const SetupWizardPage: React.FC = () => {
           <button
             type="button"
             onClick={handleLaunchBattle}
-            className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black hover:brightness-110 transition inline-flex items-center gap-2 cursor-pointer shadow-lg"
+            className="min-h-[46px] px-6 py-2.5 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black hover:brightness-110 transition inline-flex items-center gap-2 cursor-pointer shadow-lg"
           >
             <Swords className="w-4 h-4" />
             正式進入 Round 1

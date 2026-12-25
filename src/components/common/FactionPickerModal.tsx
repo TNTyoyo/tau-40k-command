@@ -295,7 +295,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
                   onClick={() => setActiveGroup(tab.id)}
                   className={`min-h-[44px] px-3 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
                     isActive
-                      ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-sm'
+                      ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-sm'
                       : 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]'
                   }`}
                 >
@@ -345,7 +345,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
                     setSearch('');
                     setActiveGroup('all');
                   }}
-                  className="min-h-[38px] px-4 py-1.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black cursor-pointer hover:brightness-110 transition"
+                  className="min-h-[38px] px-4 py-1.5 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black cursor-pointer hover:brightness-110 transition"
                 >
                   清除篩選
                 </button>

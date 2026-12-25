@@ -118,7 +118,7 @@ export const PickStep: React.FC<{
         key={roster.units.length === 0 ? 'empty' : 'filled'}
         data-testid="checklist-size-panel"
         open={roster.units.length === 0 || undefined}
-        className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+        className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
       >
         <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
           不想自己選？幫我配好一隊
@@ -196,7 +196,7 @@ export const PickStep: React.FC<{
               onClick={() => onFilterChange(pill.id)}
               className={`min-h-[44px] px-3.5 rounded-xl text-xs font-bold shrink-0 border cursor-pointer transition ${
                 filter === pill.id
-                  ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
+                  ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
                   : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-main)] hover:text-[var(--text-main)]'
               }`}
             >
@@ -232,7 +232,7 @@ export const PickStep: React.FC<{
             <div
               key={unit.id}
               data-testid={`pick-row-${unit.id}`}
-              className={`rounded-2xl border p-3 space-y-2.5 bg-[var(--bg-surface)] ${
+              className={`gd-plate rounded-2xl border p-3 space-y-2.5 bg-[var(--bg-surface)] ${
                 count > 0 ? 'border-[var(--faction-primary)]/70' : 'border-[var(--border-main)]'
               }`}
             >
@@ -246,7 +246,7 @@ export const PickStep: React.FC<{
                   onClick={() => (last ? removeUnitFromRoster(last.instanceId) : addUnitToRoster(unit))}
                   className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center shrink-0 border transition cursor-pointer disabled:cursor-not-allowed ${
                     count > 0
-                      ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
+                      ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
                       : canAdd
                         ? 'bg-[var(--bg-inset)] text-transparent border-[var(--border-strong)] hover:border-[var(--faction-primary)]'
                         : 'bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-main)] opacity-60'
@@ -367,7 +367,7 @@ export const PickStep: React.FC<{
         })}
 
         {visibleUnits.length === 0 && (
-          <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] py-8 text-center text-sm text-[var(--text-muted)]">
+          <div className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] py-8 text-center text-sm text-[var(--text-muted)]">
             沒有符合條件的單位，試試清空搜尋或切換「全部」。
           </div>
         )}

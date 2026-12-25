@@ -202,7 +202,7 @@ export const BattleHudPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('builder')}
-            className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-sm cursor-pointer"
+            className="touch-btn px-5 py-2.5 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-sm cursor-pointer"
           >
             去組軍
           </button>
@@ -229,7 +229,7 @@ export const BattleHudPage: React.FC = () => {
           <button
             type="button"
             onClick={startNewBattleWizard}
-            className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-sm hover:brightness-110 transition cursor-pointer"
+            className="touch-btn px-5 py-2.5 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-sm hover:brightness-110 transition cursor-pointer"
           >
             選對手開戰
           </button>
@@ -661,7 +661,7 @@ export const BattleHudPage: React.FC = () => {
                       }}
                       className={`min-h-[44px] sm:min-h-[36px] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-xs font-black transition cursor-pointer truncate max-w-[130px] sm:max-w-none ${
                         active
-                          ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                          ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                           : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                       }`}
                     >
@@ -1023,7 +1023,7 @@ export const BattleHudPage: React.FC = () => {
                     <div
                       role="menu"
                       aria-label="次要與高風險對戰操作"
-                      className="absolute right-0 mt-1.5 w-52 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
+                      className="absolute right-0 mt-1.5 w-52 gd-plate rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
                     >
                       <button
                         type="button"
@@ -1150,7 +1150,7 @@ export const BattleHudPage: React.FC = () => {
                           active
                             ? isOpponentTurn
                               ? 'bg-red-600 text-white font-black shadow-sm'
-                              : 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black shadow-sm'
+                              : 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black shadow-sm'
                             : completed
                               ? 'bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-bold'
                               : 'bg-transparent text-[var(--text-muted)] font-semibold hover:bg-[var(--bg-surface)]/80 hover:text-[var(--text-main)]'
@@ -1282,7 +1282,7 @@ export const BattleHudPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleQuickSwitchToMyTurn}
-                className="touch-btn px-3.5 py-2 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-xs inline-flex items-center gap-1.5 hover:brightness-110 transition cursor-pointer"
+                className="touch-btn px-3.5 py-2 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-xs inline-flex items-center gap-1.5 hover:brightness-110 transition cursor-pointer"
               >
                 <span>一鍵切回我方回合</span>
                 <ArrowRight className="w-4 h-4" />
@@ -2045,7 +2045,7 @@ export const BattleHudPage: React.FC = () => {
         className={`w-full min-h-[48px] px-5 py-3 rounded-xl font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer shadow-md ${
           isOpponentTurn
             ? 'bg-red-600 text-white'
-            : 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+            : 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
         }`}
       >
         <Play className="w-4 h-4" />
@@ -2806,7 +2806,7 @@ export const BattleHudPage: React.FC = () => {
                   archiveCurrentBattle();
                   notify('已封存戰報並切換至戰報頁面！');
                 }}
-                className="touch-btn py-2.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black hover:brightness-110 cursor-pointer transition"
+                className="touch-btn py-2.5 rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-xs font-black hover:brightness-110 cursor-pointer transition"
               >
                 確認結算並產戰報
               </button>

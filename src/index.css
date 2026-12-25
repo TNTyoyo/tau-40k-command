@@ -1,18 +1,34 @@
 @import "tailwindcss";
 @import "./styles/faction-themes.css";
 @import "./styles/faction-fx.css";
+@import "./styles/grimdark.css";
 
-/* Theme 1: Tactical Data-Slate Obsidian (Default Dark) */
+/* 鑄鐵板與羊皮紙沒有大圓角：全站圓角一次收小 */
+@theme {
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 5px;
+}
+
+/* 只用裝置內建字型。標題用襯線體，像刻在石碑上；數字用窄體，像裝備銘牌 */
+:root {
+  --font-engraved: "Palatino Linotype", Palatino, "Book Antiqua", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", "Source Han Serif TC", "Microsoft JhengHei", serif;
+  --font-plate: "DIN Alternate", Bahnschrift, "Roboto Condensed", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+/* Theme 1: 戰地鑄鐵（預設深色） */
 :root,
 html[data-theme="dark"] {
-  --bg-page: #0B0D11;
-  --bg-surface: #131720;
-  --bg-surface-2: #1A202C;
-  --bg-inset: #0E1118;
-  --border-main: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.17);
-  --text-main: #F3F4F6;
-  --text-muted: #98A4B8;
+  --bg-page: #0D0B09;
+  --bg-surface: #1B1814;
+  --bg-surface-2: #27221B;
+  --bg-inset: #110F0C;
+  --border-main: rgba(201, 168, 106, 0.2);
+  --border-strong: rgba(201, 168, 106, 0.42);
+  --text-main: #F1E8D3;
+  --text-muted: #B6AA90;
   --accent-gold: #E5A93C;
   --accent-gold-bg: rgba(229, 169, 60, 0.14);
   --accent-cyan: #2DD4BF;
@@ -28,30 +44,30 @@ html[data-theme="dark"] {
   --status-ok-text: #6EE7B7;
   --status-ok-bg: rgba(16, 185, 129, 0.12);
   --status-ok-border: rgba(52, 211, 153, 0.45);
-  --stat-hdr-bg: rgba(255, 255, 255, 0.055);
+  --stat-hdr-bg: rgba(201, 168, 106, 0.1);
   --stat-def-bg: rgba(56, 189, 248, 0.14);
   --stat-def-text: #7DD3FC;
   --stat-w-bg: rgba(245, 158, 11, 0.14);
   --stat-w-text: #FCD34D;
-  --shadow-card: 0 12px 28px -8px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 10px 22px -10px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 236, 200, 0.07);
+  --shadow-dock: 0 12px 30px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 236, 200, 0.1);
 }
 
-/* Theme 2: Ceramic Ivory Parchment (High-Contrast Daylight Tabletop Mode) */
+/* Theme 2: 羊皮紙與墨（白天桌邊用的高對比亮色） */
 html[data-theme="parchment"] {
-  --bg-page: #F4F3EE;
-  --bg-surface: #FFFFFF;
-  --bg-surface-2: #EFECE5;
-  --bg-inset: #F7F5F0;
-  --border-main: rgba(20, 24, 30, 0.13);
-  --border-strong: rgba(20, 24, 30, 0.24);
-  --text-main: #16191F;
-  --text-muted: #3E4756;
-  --accent-gold: #A16207;
+  --bg-page: #E6DAB9;
+  --bg-surface: #F6EED8;
+  --bg-surface-2: #EADFC2;
+  --bg-inset: #EFE5CA;
+  --border-main: rgba(84, 56, 20, 0.28);
+  --border-strong: rgba(84, 56, 20, 0.5);
+  --text-main: #1F170D;
+  --text-muted: #4A3E2A;
+  --accent-gold: #8A5206;
   --accent-gold-bg: rgba(161, 98, 7, 0.10);
-  --accent-cyan: #0F766E;
+  --accent-cyan: #0C645D;
   --accent-cyan-bg: rgba(15, 118, 110, 0.10);
-  --accent-emerald: #047857;
+  --accent-emerald: #03684B;
   --accent-danger: #B91C1C;
   --status-warn-text: #92400E;
   --status-warn-bg: rgba(217, 119, 6, 0.12);
@@ -62,13 +78,13 @@ html[data-theme="parchment"] {
   --status-ok-text: #065F46;
   --status-ok-bg: rgba(5, 150, 105, 0.11);
   --status-ok-border: rgba(4, 120, 87, 0.40);
-  --stat-hdr-bg: rgba(15, 23, 42, 0.06);
+  --stat-hdr-bg: rgba(84, 56, 20, 0.1);
   --stat-def-bg: rgba(3, 105, 161, 0.12);
   --stat-def-text: #075985;
   --stat-w-bg: rgba(180, 83, 9, 0.12);
   --stat-w-text: #92400E;
-  --shadow-card: 0 8px 22px -6px rgba(15, 23, 42, 0.10), 0 2px 5px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-dock: 0 12px 30px rgba(15, 23, 42, 0.16), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 6px 16px -8px rgba(60, 38, 10, 0.4), 0 1px 3px rgba(60, 38, 10, 0.16);
+  --shadow-dock: 0 10px 26px rgba(60, 38, 10, 0.32), 0 1px 3px rgba(60, 38, 10, 0.14);
 }
 
 html[data-font-size="normal"] { font-size: 15px; }
@@ -84,38 +100,41 @@ body {
   transition: background-color 220ms ease, color 180ms ease;
 }
 
-/* Dark theme: dynamic faction ambient glow (11-14%) + subtle 24px micro tactical grid (<= 4%) */
+/* 深色：陣營微光，加上一塊塊鎖在一起的鐵板接縫 */
 html[data-theme="dark"] body {
   background-image:
     radial-gradient(ellipse 72% 38% at 14% -6%, var(--faction-glow), transparent 65%),
     radial-gradient(ellipse 56% 30% at 88% -2%, var(--faction-glow-sec), transparent 62%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+    radial-gradient(circle at 7px 7px, rgba(201, 168, 106, 0.16) 0 1.2px, transparent 1.8px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.6) 1px, rgba(255, 236, 200, 0.03) 1px 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 1px, rgba(255, 236, 200, 0.03) 1px 2px, transparent 2px);
+  background-size: 100% 100%, 100% 100%, 132px 132px, 132px 132px, 132px 132px;
   background-attachment: fixed;
 }
 
-/* Parchment theme: clean daylight surface with subtle faction ambient tint only */
+/* 亮色：邊緣燻黃的羊皮紙 */
 html[data-theme="parchment"] body {
   background-image:
     radial-gradient(ellipse 72% 36% at 14% -6%, var(--faction-glow), transparent 65%),
-    radial-gradient(ellipse 52% 28% at 88% -2%, var(--faction-glow-sec), transparent 60%);
+    radial-gradient(ellipse 52% 28% at 88% -2%, var(--faction-glow-sec), transparent 60%),
+    radial-gradient(ellipse 90% 75% at 50% 45%, transparent 55%, rgba(122, 84, 30, 0.2));
+  background-attachment: fixed;
 }
 
-/* Display numerals & tactical headings (Chakra Petch + CJK crisp fallback) */
+/* 數字與短標籤 */
 .font-display {
-  font-family: "Chakra Petch", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-family: var(--font-plate);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }
 
 .font-hud {
-  font-family: "Chakra Petch", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-family: var(--font-plate);
   letter-spacing: 0.015em;
 }
 
 .font-mono-hud {
-  font-family: "Chakra Petch", ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: var(--font-plate);
   font-variant-numeric: tabular-nums;
 }
 
@@ -132,25 +151,8 @@ table,
     background-color: var(--bg-surface);
     border: 1px solid var(--border-main);
     box-shadow: var(--shadow-card);
-    border-radius: 1rem;
+    border-radius: 4px;
     transition: border-color 180ms ease, box-shadow 180ms ease;
-  }
-
-  /* Dynamic faction top sheen */
-  .tac-card-accent {
-    background-image: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--faction-primary) 7%, transparent),
-      transparent 78px
-    );
-  }
-
-  html[data-theme="parchment"] .tac-card-accent {
-    background-image: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--faction-primary) 5.5%, transparent),
-      transparent 68px
-    );
   }
 
   /* 3px military identification stripe on left edge of primary cards */
@@ -191,14 +193,14 @@ table,
     top: -1px;
     left: -1px;
     border-width: 2px 0 0 2px;
-    border-top-left-radius: 0.35rem;
+    border-top-left-radius: 2px;
   }
 
   .dataslate-brackets::after {
     bottom: -1px;
     right: -1px;
     border-width: 0 2px 2px 0;
-    border-bottom-right-radius: 0.35rem;
+    border-bottom-right-radius: 2px;
   }
 
   /* Dynamic faction frame applied to all 29 Battle HUD exclusive army rule widgets */
@@ -215,14 +217,14 @@ table,
   .tac-inset {
     background-color: var(--bg-inset);
     border: 1px solid var(--border-main);
-    border-radius: 0.75rem;
+    border-radius: 3px;
   }
 
   .tac-input {
     background-color: var(--bg-inset);
     border: 1px solid var(--border-strong);
     color: var(--text-main);
-    border-radius: 0.65rem;
+    border-radius: 3px;
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
@@ -235,7 +237,7 @@ table,
   .touch-btn {
     min-width: 44px;
     min-height: 44px;
-    border-radius: 0.65rem;
+    border-radius: 3px;
     transition: transform 110ms ease, background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
   }
 
