@@ -6,6 +6,7 @@ import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
+import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
@@ -169,7 +170,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   // The target list is always the OTHER player's army, whoever is currently attacking
   const oppSlot = battle.players?.[(battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A'];
-  const oppArmy = oppSlot?.liveUnits ?? [];
+  const oppArmy = getOpponentLiveUnits(battle);
   // A Leader is part of the unit it leads, so it is no target of its own unless the weapon has [PRECISION] (24.28)
   const isPrecise = Boolean(
     activeWeaponEntry?.profile.keywords.some((k) => k.toUpperCase().startsWith('PRECISION'))
@@ -184,7 +185,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     getAttachedUnitGroup(o, oppArmy).filter((u) => u.currentModels > 0 && u.deploymentStatus !== 'destroyed');
   const selectedOpp = oppUnits.find((o) => o.instanceId === selectedOppId);
   const oppTarget = useMemo(() => {
-    if (!oppSlot || !selectedOpp) return null;
+    if (!selectedOpp) return null;
+    const quick = selectedOpp.quickTarget;
+    if (quick) {
+      return {
+        toughness: quick.toughness,
+        save: parseInt(quick.save, 10) || 7,
+        invuln: quick.invuln ? parseInt(quick.invuln, 10) || undefined : undefined,
+        wounds: selectedOpp.woundsPerModel,
+        stealth: false,
+      };
+    }
+    if (!oppSlot) return null;
     const ds = getFactionConfig(oppSlot.factionId).baseline.units.find(
       (u) => u.id === selectedOpp.unitId
     );

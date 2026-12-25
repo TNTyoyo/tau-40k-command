@@ -1,4 +1,5 @@
 import type { ActiveBattleState, LiveUnitState, PhaseId } from '../types/schema.ts';
+import { getOpponentLiveUnits } from './quick-targets.ts';
 
 const PHASE_ZH: Record<PhaseId, string> = {
   command: '指揮',
@@ -69,10 +70,7 @@ export function describeUndoableChange(prev: ActiveBattleState, next: ActiveBatt
 
   const mine = describeWounds(prev.liveUnits, next.liveUnits, '我方');
   if (mine) return mine;
-  const oppKey = (next.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A';
-  const prevOpp = prev.players?.[oppKey].liveUnits;
-  const nextOpp = next.players?.[oppKey].liveUnits;
-  const theirs = prevOpp && nextOpp ? describeWounds(prevOpp, nextOpp, '對手') : null;
+  const theirs = describeWounds(getOpponentLiveUnits(prev), getOpponentLiveUnits(next), '對手');
   if (theirs) return theirs;
 
   const resourceChanged = FACTION_STATE_KEYS.some(

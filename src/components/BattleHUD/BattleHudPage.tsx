@@ -49,6 +49,7 @@ import {
   isDamagedVehicle,
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
+import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
 import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
@@ -65,6 +66,7 @@ import { BattleFinishedCard } from './BattleFinishedCard.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { sortActedLast } from './DiceStepCoachSheet.tsx';
 import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
+import { ReactionBar } from './ReactionBar.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 
@@ -268,9 +270,8 @@ export const BattleHudPage: React.FC = () => {
 
   const oppSlotKey: 'A' | 'B' = (battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A';
   const oppSlot = battle.players?.[oppSlotKey] ?? null;
-  const oppSurvivingCount = oppSlot
-    ? oppSlot.liveUnits.filter((u) => u.deploymentStatus !== 'destroyed').length
-    : 0;
+  const oppLiveUnits = getOpponentLiveUnits(battle);
+  const oppSurvivingCount = oppLiveUnits.filter((u) => u.deploymentStatus !== 'destroyed').length;
 
   const isOpponentTurn = battle.activeTurn === 'opponent';
   const warlordLiveUnit = battle.liveUnits.find((u) => u.isWarlord);
@@ -747,9 +748,9 @@ export const BattleHudPage: React.FC = () => {
               >
                 <Eye className="w-3.5 h-3.5 shrink-0" />
                 對手活卡
-                {oppSlot && (
+                {oppLiveUnits.length > 0 && (
                   <span className="px-1.5 py-0.5 rounded bg-black/25 font-display text-[11px] leading-none">
-                    {oppSurvivingCount}/{oppSlot.liveUnits.length}
+                    {oppSurvivingCount}/{oppLiveUnits.length}
                   </span>
                 )}
               </button>
@@ -908,9 +909,9 @@ export const BattleHudPage: React.FC = () => {
                 >
                   <Eye className="w-3 h-3 shrink-0" />
                   <span>對手</span>
-                  {oppSlot && (
+                  {oppLiveUnits.length > 0 && (
                     <span className="font-display text-[10px] leading-none">
-                      {oppSurvivingCount}/{oppSlot.liveUnits.length}
+                      {oppSurvivingCount}/{oppLiveUnits.length}
                     </span>
                   )}
                 </button>
@@ -1167,6 +1168,8 @@ export const BattleHudPage: React.FC = () => {
               </div>
             );
           })()}
+
+          <ReactionBar battle={battle} faction={faction} />
         </div>
       </section>
 

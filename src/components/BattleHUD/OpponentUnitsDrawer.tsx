@@ -12,9 +12,11 @@ import {
   X,
 } from 'lucide-react';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { getOpponentLiveUnits, QUICK_TARGET_NAME_MAX, QUICK_TARGET_TEMPLATES, quickTargetSpec } from '../../core/quick-targets.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { FORCE_DISPOSITION_MAP } from '../../data/mission-deck-11e.ts';
+import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster } from '../../types/schema.ts';
 
 interface OpponentUnitsDrawerProps {
@@ -38,6 +40,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
   const [codeInput, setCodeInput] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const [showImportBox, setShowImportBox] = useState(false);
+  const { addQuickTarget, renameQuickTarget, removeQuickTarget } = useAppStore();
 
   const view: 'A' | 'B' = battle.viewingPlayer ?? 'A';
   const oppKey: 'A' | 'B' = view === 'A' ? 'B' : 'A';
@@ -87,9 +90,41 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
     ? oppFaction.detachments.filter((d) => oppSlot.selectedDetachmentIds.includes(d.id))
     : [];
   const oppDispMeta = oppSlot?.disposition ? FORCE_DISPOSITION_MAP[oppSlot.disposition] : null;
-  const survivingCount = oppSlot
-    ? oppSlot.liveUnits.filter((u) => u.deploymentStatus !== 'destroyed').length
-    : 0;
+  const oppUnits = getOpponentLiveUnits(battle);
+  const survivingCount = oppUnits.filter((u) => u.deploymentStatus !== 'destroyed').length;
+
+  const importBox = (!oppSlot || showImportBox) && (
+    <div className="tac-card p-3.5 space-y-2.5 border-[var(--accent-cyan)]/40">
+      <div className="text-xs font-black text-[var(--accent-cyan)] flex items-center gap-1.5">
+        <Upload className="w-3.5 h-3.5" />
+        貼上對手軍表代碼（40K11E:...）
+      </div>
+      <p className="text-[11px] text-[var(--text-muted)]">
+        請對手於「軍表建構」點擊「複製軍表代碼」傳給你，貼上後即可隨時查閱對手全軍 T / Sv / InSv / W 與武器數值並標記扣血。
+      </p>
+      <textarea
+        value={codeInput}
+        onChange={(e) => {
+          setCodeInput(e.target.value);
+          setImportError(null);
+        }}
+        rows={3}
+        placeholder="貼上 40K11E:... 或 TAU11E:... 代碼"
+        className="w-full tac-input p-2.5 text-xs font-mono-hud"
+      />
+      {importError && (
+        <div className="text-xs text-red-400 font-bold">{importError}</div>
+      )}
+      <button
+        type="button"
+        onClick={handleImportCode}
+        disabled={!codeInput.trim()}
+        className="w-full min-h-[44px] rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs disabled:opacity-40 cursor-pointer"
+      >
+        匯入對手軍表
+      </button>
+    </div>
+  );
 
   return (
     <div
@@ -125,7 +160,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
               </div>
             ) : (
               <div className="text-xs text-[var(--text-muted)] mt-0.5">
-                尚未載入對手軍表代碼
+                {oppUnits.length > 0 ? `常見目標・存活 ${survivingCount}/${oppUnits.length} 隊` : '尚未載入對手軍表代碼'}
               </div>
             )}
           </div>
@@ -134,7 +169,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowImportBox((v) => !v)}
-                className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] text-[11px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+                className="min-h-[44px] px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] text-[11px] font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
               >
                 更換代碼
               </button>
@@ -143,7 +178,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
               type="button"
               onClick={onClose}
               aria-label="關閉對手部隊活卡"
-              className="w-9 h-9 rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
+              className="w-[44px] h-[44px] shrink-0 rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-main)] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -152,39 +187,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
-          {/* Import Opponent Code Box */}
-          {(!oppSlot || showImportBox) && (
-            <div className="tac-card p-3.5 space-y-2.5 border-[var(--accent-cyan)]/40">
-              <div className="text-xs font-black text-[var(--accent-cyan)] flex items-center gap-1.5">
-                <Upload className="w-3.5 h-3.5" />
-                貼上對手軍表代碼（40K11E:...）
-              </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
-                請對手於「軍表建構」點擊「複製軍表代碼」傳給你，貼上後即可隨時查閱對手全軍 T / Sv / InSv / W 與武器數值並標記扣血。
-              </p>
-              <textarea
-                value={codeInput}
-                onChange={(e) => {
-                  setCodeInput(e.target.value);
-                  setImportError(null);
-                }}
-                rows={3}
-                placeholder="貼上 40K11E:... 或 TAU11E:... 代碼"
-                className="w-full tac-input p-2.5 text-xs font-mono-hud"
-              />
-              {importError && (
-                <div className="text-xs text-red-400 font-bold">{importError}</div>
-              )}
-              <button
-                type="button"
-                onClick={handleImportCode}
-                disabled={!codeInput.trim()}
-                className="w-full min-h-[40px] rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs disabled:opacity-40 cursor-pointer"
-              >
-                匯入對手軍表
-              </button>
-            </div>
-          )}
+          {!oppSlot && oppUnits.length > 0 ? null : importBox}
 
           {/* Opponent Detachment & Disposition Summary */}
           {oppSlot && (
@@ -217,11 +220,10 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
           )}
 
           {/* Opponent Live Unit Cards */}
-          {oppSlot &&
-            oppSlot.liveUnits.map((lu) => {
+          {oppUnits.map((lu) => {
               const ds = unitMap.get(lu.unitId);
               const ru = rosterUnitMap.get(lu.instanceId);
-              const loadout = ds && ru ? resolveUnitLoadout(ds, ru, oppSlot.factionId) : null;
+              const loadout = ds && ru && oppSlot ? resolveUnitLoadout(ds, ru, oppSlot.factionId) : null;
               const isDead = lu.deploymentStatus === 'destroyed';
               const isExpanded = Boolean(expandedIds[lu.instanceId]);
               const totalRemW = isDead
@@ -241,13 +243,32 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span
-                          className={`font-black text-sm ${
-                            isDead ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-main)]'
-                          }`}
-                        >
-                          {lu.nameZh}
-                        </span>
+                        {lu.quickTarget ? (
+                          <input
+                            key={lu.nameZh}
+                            aria-label={`改名：${lu.nameZh}`}
+                            defaultValue={lu.nameZh}
+                            maxLength={QUICK_TARGET_NAME_MAX}
+                            onBlur={(e) => {
+                              if (!e.target.value.trim()) e.target.value = lu.nameZh;
+                              renameQuickTarget(lu.instanceId, e.target.value);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') e.currentTarget.blur();
+                            }}
+                            className={`w-full min-h-[44px] bg-transparent border-b border-dashed border-[var(--border-strong)] text-sm font-black ${
+                              isDead ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-main)]'
+                            }`}
+                          />
+                        ) : (
+                          <span
+                            className={`font-black text-sm ${
+                              isDead ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-main)]'
+                            }`}
+                          >
+                            {lu.nameZh}
+                          </span>
+                        )}
                         {lu.isWarlord && (
                           <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black">
                             戰帥
@@ -260,7 +281,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                         )}
                       </div>
                       <div className="text-[11px] text-[var(--text-muted)] font-mono-hud">
-                        {lu.nameEn} · 模型 {lu.currentModels}/{lu.maxModels} · 總血 {totalRemW}/
+                        {lu.nameEn && `${lu.nameEn} · `}模型 {lu.currentModels}/{lu.maxModels} · 總血 {totalRemW}/
                         {lu.totalMaxWounds}W
                       </div>
                     </div>
@@ -272,7 +293,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                         onClick={() => onAdjustOpponentWounds(lu.instanceId, -1)}
                         disabled={isDead}
                         aria-label={`${lu.nameZh} 扣 1 傷`}
-                        className="w-8 h-8 rounded-lg border border-red-400/50 bg-red-500/15 text-red-300 hover:bg-red-500/25 disabled:opacity-35 flex items-center justify-center cursor-pointer"
+                        className="w-[44px] h-[44px] rounded-lg border border-red-400/50 bg-red-500/15 text-red-300 hover:bg-red-500/25 disabled:opacity-35 flex items-center justify-center cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
@@ -280,7 +301,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                         type="button"
                         onClick={() => onAdjustOpponentWounds(lu.instanceId, 1)}
                         aria-label={`${lu.nameZh} 回復 1 傷`}
-                        className="w-8 h-8 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 flex items-center justify-center cursor-pointer"
+                        className="w-[44px] h-[44px] rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 flex items-center justify-center cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -290,7 +311,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                           onClick={() => onAdjustOpponentWounds(lu.instanceId, -totalRemW)}
                           aria-label={`標記 ${lu.nameZh} 陣亡`}
                           title="標記整隊陣亡"
-                          className="w-8 h-8 rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-red-400 hover:border-red-400/50 flex items-center justify-center cursor-pointer"
+                          className="w-[44px] h-[44px] rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-red-400 hover:border-red-400/50 flex items-center justify-center cursor-pointer"
                         >
                           <Skull className="w-3.5 h-3.5" />
                         </button>
@@ -300,13 +321,30 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                           onClick={() => onAdjustOpponentWounds(lu.instanceId, lu.totalMaxWounds)}
                           aria-label={`復原 ${lu.nameZh}`}
                           title="復原至滿血"
-                          className="w-8 h-8 rounded-lg border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 flex items-center justify-center cursor-pointer"
+                          className="w-[44px] h-[44px] rounded-lg border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 flex items-center justify-center cursor-pointer"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                         </button>
                       )}
                     </div>
                   </div>
+
+                  {lu.quickTarget && (
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-bold font-mono-hud">
+                        T{lu.quickTarget.toughness}・Sv {lu.quickTarget.save}
+                        {lu.quickTarget.invuln && `・InSv ${lu.quickTarget.invuln}`}・W{lu.woundsPerModel}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`移除 ${lu.nameZh}`}
+                        onClick={() => removeQuickTarget(lu.instanceId)}
+                        className="min-h-[44px] px-2 text-[var(--text-muted)] underline underline-offset-4 cursor-pointer"
+                      >
+                        移除
+                      </button>
+                    </div>
+                  )}
 
                   {/* Core Defensive Stats Bar (T / Sv / InSv / W) */}
                   {ds && (
@@ -431,6 +469,32 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                 </div>
               );
             })}
+
+          {!oppSlot && (
+            <section data-testid="quick-targets" className="tac-card p-3.5 space-y-2.5">
+              <h3 className="text-sm font-black">
+                {oppUnits.length > 0 ? '再加一個常見目標' : '對手沒用本 App？3 秒加入常見目標'}
+              </h3>
+              <div className="grid grid-cols-2 gap-2">
+                {QUICK_TARGET_TEMPLATES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    data-testid={`quick-target-${t.id}`}
+                    onClick={() => addQuickTarget(t.id)}
+                    className="min-h-[56px] px-2.5 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-left text-xs font-black cursor-pointer hover:border-[var(--faction-primary)] transition"
+                  >
+                    + {t.nameZh}
+                    <span className="block text-[11px] font-bold text-[var(--text-muted)]">{quickTargetSpec(t)}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-[var(--text-muted)]">
+                這是概略數值，不是任何陣營的官方資料。加入後可以改名、扣血，擲骰時也能選它當目標。
+              </p>
+            </section>
+          )}
+          {!oppSlot && oppUnits.length > 0 && importBox}
         </div>
       </div>
     </div>

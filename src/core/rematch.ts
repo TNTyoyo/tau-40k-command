@@ -60,6 +60,16 @@ export function createRematchBattle(battle: ActiveBattleState, fallbackRoster: A
     ...fresh,
     hostFactionId: battle.hostFactionId ?? fresh.hostFactionId,
     ...(battle.teachingStages ? { teachingStages: { ...battle.teachingStages } } : {}),
+    ...(battle.quickTargets && !rosterB
+      ? {
+          quickTargets: battle.quickTargets.map((u) => ({
+            ...u,
+            currentModels: u.maxModels,
+            currentModelWounds: u.woundsPerModel,
+            deploymentStatus: 'board' as const,
+          })),
+        }
+      : {}),
     ...(battle.isPracticePresetBattle ? { isPracticePresetBattle: true } : {}),
   };
 }

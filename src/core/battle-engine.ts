@@ -1229,7 +1229,13 @@ function updateOpponentUnit(
   instanceId: string,
   updater: (u: LiveUnitState) => LiveUnitState
 ): ActiveBattleState {
-  if (!battle.players) return battle;
+  if (!battle.players) {
+    if (!battle.quickTargets) return battle;
+    return {
+      ...battle,
+      quickTargets: battle.quickTargets.map((u) => (u.instanceId === instanceId ? updater(u) : u)),
+    };
+  }
   const synced = syncTopLevelToPlayerSlots(battle);
   if (!synced.players) return synced;
 
@@ -1325,6 +1331,7 @@ export function attachOpponentRosterToBattle(
     hostFactionId: battle.hostFactionId ?? slotA.factionId,
     opponentFaction: `${oppSlot.factionNameZh} · ${oppSlot.rosterName}`,
     players: { A: slotA, B: slotB },
+    quickTargets: undefined,
     viewingPlayer: view,
     dualViewMode: battle.dualViewMode ?? 'own-phone',
     ...(battle.openingFormation

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Target, X } from 'lucide-react';
 import { getFactionById } from '../../core/faction-registry.ts';
 import { isLedUnitAlive } from '../../core/formation-engine.ts';
+import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { evaluateObserverCandidates } from './ftgg-engine.ts';
 
@@ -23,7 +24,8 @@ export const FtggQuickMark: React.FC = () => {
     getFactionById('tau')
   ).filter((c) => c.eligible);
   const spots = battle.ftgg.spottedTargets;
-  const oppUnits = battle.players?.[view === 'A' ? 'B' : 'A'].liveUnits;
+  const oppLiveUnits = getOpponentLiveUnits(battle);
+  const oppUnits = oppLiveUnits.length > 0 ? oppLiveUnits : undefined;
   // Each enemy unit can be marked once per phase
   const targets = oppUnits
     ? oppUnits

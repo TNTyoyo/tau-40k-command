@@ -392,6 +392,8 @@ export interface LiveUnitState {
   usedOncePerBattle: string[]; // ability/weapon IDs already spent
   points: number;
   isFortification?: boolean;
+  /** Defensive stats of a stand-in target that has no datasheet */
+  quickTarget?: { toughness: number; save: string; invuln?: string };
 }
 
 export interface SpottedTargetProfile {
@@ -924,6 +926,8 @@ export interface ActiveBattleState {
     A: BattlePlayerSlot;
     B: BattlePlayerSlot;
   };
+  /** Stand-in enemy units, only while no opponent list is loaded */
+  quickTargets?: LiveUnitState[];
   viewingPlayer?: 'A' | 'B';
   dualViewMode?: 'own-phone' | 'single-phone';
   missionSetup?: BattleMissionSetup;

@@ -30,6 +30,7 @@ import {
 } from '../core/faction-fx.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
 import { numberBattleUnits } from '../core/formation-engine.ts';
+import { addQuickTarget, removeQuickTarget, renameQuickTarget } from '../core/quick-targets.ts';
 import { createRematchBattle, getRematchSource } from '../core/rematch.ts';
 import { describeUndoableChange } from '../core/undo-label.ts';
 import {
@@ -220,6 +221,9 @@ interface AppStoreState {
   adjustOpponentUnitWounds: (instanceId: string, delta: number) => void;
   applyAttacksToOpponent: (instanceId: string, damagePerAttack: number[]) => void;
   attachOpponentRosterMidBattle: (oppRoster: ArmyRoster) => void;
+  addQuickTarget: (templateId: string) => void;
+  renameQuickTarget: (instanceId: string, name: string) => void;
+  removeQuickTarget: (instanceId: string) => void;
   resetCurrentBattle: (mode: 'empty' | 'wizard' | 'quick') => void;
   updateBattleWithUndo: (updater: (b: ActiveBattleState) => ActiveBattleState) => void;
   undoBattleStep: () => void;
@@ -898,6 +902,14 @@ export const useAppStore = create<AppStoreState>()(
         set({ opponentRoster: oppRoster });
         get().updateBattleWithUndo((b) => attachOpponentRosterToBattle(b, oppRoster, roster));
       },
+
+      addQuickTarget: (templateId) => get().updateBattleWithUndo((b) => addQuickTarget(b, templateId)),
+
+      renameQuickTarget: (instanceId, name) =>
+        get().updateBattleWithUndo((b) => renameQuickTarget(b, instanceId, name)),
+
+      removeQuickTarget: (instanceId) =>
+        get().updateBattleWithUndo((b) => removeQuickTarget(b, instanceId)),
 
       resetCurrentBattle: (mode) => {
         const cur = get();

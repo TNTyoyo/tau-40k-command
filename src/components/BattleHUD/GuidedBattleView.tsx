@@ -25,6 +25,7 @@ import {
   isRound1PrimaryLocked,
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
+import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getFactionArmyRuleWidgets, getFactionConfig } from '../../core/faction-registry.ts';
 import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { RuleText, TermLink } from '../../core/glossary-parser.tsx';
@@ -393,11 +394,12 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         onAdjust={adjustUnitWounds}
       />
     );
-  const oppWoundPanel = oppSlot && (
+  const oppLiveUnits = getOpponentLiveUnits(battle);
+  const oppWoundPanel = oppLiveUnits.length > 0 && (
     <UnitWoundPanel
       testId="guided-opp-wounds"
       title="已經自己擲好了？直接扣對手的血"
-      units={oppSlot.liveUnits}
+      units={oppLiveUnits}
       onAdjust={adjustOpponentUnitWounds}
     />
   );
@@ -1121,7 +1123,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         onClose={() => setDiceCoachOpen(false)}
         onMarkActed={(id, acted) => markActed(diceCoachMode, id, acted)}
         onApplyDamageToOpponent={(oppId, damagePerAttack, otherWeaponsLeft) => {
-          const target = oppSlot?.liveUnits.find((u) => u.instanceId === oppId);
+          const target = oppLiveUnits.find((u) => u.instanceId === oppId);
           if (!target) return;
           const { woundsLost, modelsLost } = applyAttackDamage(target, damagePerAttack);
           applyAttacksToOpponent(oppId, damagePerAttack);
