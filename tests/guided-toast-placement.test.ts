@@ -17,9 +17,9 @@ test('引導對戰的提示條放在頂列上，其他畫面位置不變', () =>
   );
 });
 
-test('提示條在頂列上時只有按鈕接收點擊，底下的頂列按鈕仍可點', () => {
+test('提示條在頂列上時不讓點擊穿透到看不見的按鈕，點卡片可提早關掉', () => {
   const src = fs.readFileSync(path.resolve('src/components/common/GlobalToast.tsx'), 'utf8');
   assert.ok(src.includes("'top-0 min-h-14 items-center'"));
-  assert.ok(src.includes("inHeader ? 'py-1' : 'pointer-events-auto py-2.5'"));
-  assert.equal(src.match(/<button[\s\S]*?className="pointer-events-auto /g)?.length, 2);
+  assert.ok(src.includes("className={`pointer-events-auto ${inHeader ? 'py-1 cursor-pointer' : 'py-2.5'}"));
+  assert.ok(src.includes("closest('button')) dismissToast();"));
 });

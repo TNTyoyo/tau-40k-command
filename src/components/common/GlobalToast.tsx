@@ -6,8 +6,9 @@ import { getToastPlacement } from './toast-placement.ts';
 /**
  * Site-wide fixed floating Toast mounted at App root (outside document flow / space-y containers)
  * to eliminate layout shift and avoid covering bottom action CTAs, wizard hints, or report cards.
- * Guided battle: on top of the sticky header (h-14) so no teaching text or wound list is hidden; only the
- * card's button takes taps, so the header buttons around it still work.
+ * Guided battle: on top of the sticky header (h-14) so no teaching text or wound list is hidden. The card
+ * covers header buttons while it shows, so it must swallow taps (never pass them to buttons nobody can see);
+ * tapping it closes it early.
  * Desktop and the full battle view: right below the sticky header. Elsewhere on phones: above the bottom bars.
  */
 export const GlobalToast: React.FC = () => {
@@ -52,7 +53,14 @@ export const GlobalToast: React.FC = () => {
       aria-live="polite"
     >
       <div
-        className={`${inHeader ? 'py-1' : 'pointer-events-auto py-2.5'} shadow-2xl rounded-2xl border bg-[var(--bg-surface)]/95 backdrop-blur-xl px-4 text-xs sm:text-sm font-bold flex items-center justify-between gap-2.5 w-full sm:w-auto sm:min-w-[260px] ${styleByKind}`}
+        onClick={
+          inHeader
+            ? (e) => {
+                if (!(e.target as HTMLElement).closest('button')) dismissToast();
+              }
+            : undefined
+        }
+        className={`pointer-events-auto ${inHeader ? 'py-1 cursor-pointer' : 'py-2.5'} shadow-2xl rounded-2xl border bg-[var(--bg-surface)]/95 backdrop-blur-xl px-4 text-xs sm:text-sm font-bold flex items-center justify-between gap-2.5 w-full sm:w-auto sm:min-w-[260px] ${styleByKind}`}
       >
         <span className="flex items-center gap-2 min-w-0">
           <Icon className="w-4 h-4 shrink-0" />
@@ -63,7 +71,7 @@ export const GlobalToast: React.FC = () => {
             type="button"
             data-testid={toast.action === 'undo' ? 'toast-undo' : 'toast-unlock'}
             onClick={toast.action === 'undo' ? undoLastAction : () => setTouchLocked(false)}
-            className="pointer-events-auto min-h-[44px] px-3 -my-1 -mr-2 rounded-xl border border-current text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="min-h-[44px] px-3 -my-1 -mr-2 rounded-xl border border-current text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             {toast.action === 'undo' ? <RotateCcw className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
             {toast.action === 'undo' ? '復原' : '立即解鎖'}
@@ -72,7 +80,7 @@ export const GlobalToast: React.FC = () => {
           <button
             type="button"
             onClick={dismissToast}
-            className="pointer-events-auto p-1 rounded-lg opacity-75 hover:opacity-100 cursor-pointer shrink-0"
+            className="p-1 rounded-lg opacity-75 hover:opacity-100 cursor-pointer shrink-0"
             aria-label="關閉提示"
           >
             <X className="w-4 h-4" />
