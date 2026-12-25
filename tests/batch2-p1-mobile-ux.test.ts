@@ -5,6 +5,7 @@ import test from 'node:test';
 
 import {
   advanceBattlePhase,
+  applyCommandPhaseCpClaim,
   calculateScoreTotals,
   createBattleFromRoster,
   createDualPlayerBattle,
@@ -195,4 +196,86 @@ test('3-persona playtest regressions: next-phase-cta handoff binding, GuidedBatt
     'Novice IO hint must not leak .rosz/TTS jargon'
   );
 });
+
+test('Unified Command Phase CP claim: atomic +2/+1 with eligible Warlord, per-round bonus cap, next-round reset, and single merged HUD button', () => {
+  const tauCfg = getFactionConfig('tau');
+  const base = createBattleFromRoster(
+    tauCfg.starter1000Roster ?? tauCfg.defaultRoster,
+    tauCfg.baseline
+  );
+
+  // Eligible alive Warlord in Round 1 -> +2 mine, +1 opp, marks round 1 in extraCpEarnedRounds
+  const r1First = applyCommandPhaseCpClaim(base, {
+    warlordNameZh: '冷星指揮官',
+    warlordAbilityZh: '戰略指揮官',
+    canClaimWarlordBonus: true,
+    phaseContextZh: '我方指揮階段',
+  });
+  assert.equal(r1First.myAdded, 2);
+  assert.equal(r1First.oppAdded, 1);
+  assert.equal(r1First.warlordBonusAdded, true);
+  assert.equal(r1First.battle.myCp, 2);
+  assert.equal(r1First.battle.oppCp, 1);
+  assert.deepEqual(r1First.battle.extraCpEarnedRounds, [1]);
+  assert.ok(r1First.battle.cpLedger[0].reason.includes('核心 +1'));
+  assert.ok(r1First.battle.cpLedger[0].reason.includes('戰略指揮官'));
+
+  // Claiming again in Round 1 (opponent turn) -> bonus already used, +1 mine, +1 opp
+  const r1Second = applyCommandPhaseCpClaim(r1First.battle, {
+    warlordNameZh: '冷星指揮官',
+    warlordAbilityZh: '戰略指揮官',
+    canClaimWarlordBonus: true,
+    phaseContextZh: '對手指揮階段',
+  });
+  assert.equal(r1Second.myAdded, 1);
+  assert.equal(r1Second.oppAdded, 1);
+  assert.equal(r1Second.warlordBonusAdded, false);
+  assert.equal(r1Second.battle.myCp, 3);
+  assert.equal(r1Second.battle.oppCp, 2);
+
+  // Round 2 -> bonus re-enables (+2 mine, +1 opp)
+  const r2First = applyCommandPhaseCpClaim(
+    { ...r1Second.battle, round: 2 },
+    {
+      warlordNameZh: '冷星指揮官',
+      warlordAbilityZh: '戰略指揮官',
+      canClaimWarlordBonus: true,
+      phaseContextZh: '我方指揮階段',
+    }
+  );
+  assert.equal(r2First.myAdded, 2);
+  assert.equal(r2First.oppAdded, 1);
+  assert.equal(r2First.warlordBonusAdded, true);
+  assert.deepEqual(r2First.battle.extraCpEarnedRounds, [1, 2]);
+
+  // Destroyed / ineligible Warlord -> only core +1 / +1
+  const ineligible = applyCommandPhaseCpClaim(base, {
+    warlordNameZh: '火刃',
+    canClaimWarlordBonus: false,
+    phaseContextZh: '我方指揮階段',
+  });
+  assert.equal(ineligible.myAdded, 1);
+  assert.equal(ineligible.oppAdded, 1);
+  assert.equal(ineligible.warlordBonusAdded, false);
+  assert.deepEqual(ineligible.battle.extraCpEarnedRounds, []);
+
+  // BattleHudPage renders single merged claim buttons and removes legacy split warlord buttons
+  const hudSrc = fs.readFileSync(
+    path.resolve('src/components/BattleHUD/BattleHudPage.tsx'),
+    'utf8'
+  );
+  assert.ok(hudSrc.includes('data-testid="claim-command-cp-btn"'));
+  assert.ok(hudSrc.includes('data-testid="claim-command-cp-opp-btn"'));
+  assert.equal(hudSrc.includes('cmd-warlord-cp'), false);
+  assert.equal(hudSrc.includes('opp-warlord-cp'), false);
+
+  // GuidedBattleView uses applyCommandPhaseCpClaim & unified button
+  const guidedSrc = fs.readFileSync(
+    path.resolve('src/components/BattleHUD/GuidedBattleView.tsx'),
+    'utf8'
+  );
+  assert.ok(guidedSrc.includes('data-testid="guided-claim-cp-btn"'));
+  assert.ok(guidedSrc.includes('applyCommandPhaseCpClaim('));
+});
+
 

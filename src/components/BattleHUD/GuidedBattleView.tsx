@@ -12,6 +12,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import {
+  applyCommandPhaseCpClaim,
   calculateScoreTotals,
   getWarlordBonusCpAbility,
   isBelowHalfStrength,
@@ -52,7 +53,6 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     handoffDualTurn,
     switchViewingPlayer,
     setPhaseDirect,
-    adjustCp,
     updateBattleWithUndo,
     updateRoundScore,
     updateLiveUnit,
@@ -125,27 +125,32 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const turnClaimKey = `${viewingPlayer}-${battle.round}-${battle.activeTurn}`;
   const isCpClaimedThisTurn = Boolean(claimedTurnKeys[turnClaimKey]);
 
+  const isWarlordDestroyed = Boolean(warlordLive && warlordLive.deploymentStatus === 'destroyed');
+  const includeWarlordBonusNow = bonusCpEligible && !cpClaimedThisRound;
+
   const handleClaimCp = () => {
     if (isCpClaimedThisTurn) return;
-    const baseAdd = 1;
-    const bonusAdd = bonusCpEligible && !cpClaimedThisRound ? 1 : 0;
-    const totalAdd = baseAdd + bonusAdd;
-    const reason =
-      bonusAdd > 0
-        ? `R${battle.round} 指揮階段（核心 +1 ＋ 戰帥「${warlordCpAbility?.nameZh}」+1）`
-        : `R${battle.round} 指揮階段核心 +1 CP`;
-    adjustCp('mine', totalAdd, reason);
-    if (bonusAdd > 0) {
-      updateBattleWithUndo((b) => ({
-        ...b,
-        extraCpEarnedRounds: Array.from(new Set([...(b.extraCpEarnedRounds ?? []), b.round])),
-      }));
-    }
+    let addedMine = 1;
+    let bonusAdded = false;
+    updateBattleWithUndo((b) => {
+      const res = applyCommandPhaseCpClaim(b, {
+        warlordNameZh: warlordLive?.nameZh,
+        warlordAbilityZh: warlordCpAbility?.nameZh,
+        canClaimWarlordBonus: bonusCpEligible,
+        phaseContextZh: battle.activeTurn === 'opponent' ? '對手指揮階段' : '我方指揮階段',
+      });
+      addedMine = res.myAdded;
+      bonusAdded = res.warlordBonusAdded;
+      return res.battle;
+    });
     setClaimedTurnKeys((prev) => ({ ...prev, [turnClaimKey]: true }));
-    if (bonusAdd > 0) {
-      showToast(`已領取 +${totalAdd} CP（核心 +1 ＋ 戰帥能力 +1）`, 'success');
+    if (bonusAdded) {
+      showToast(
+        `已領取指揮點：我方 +${addedMine} CP（核心 +1 ＋ ${warlordCpAbility?.nameZh ?? '戰帥能力'} +1）、對手 +1 CP`,
+        'success'
+      );
     } else {
-      showToast('已領取本回合 +1 CP', 'success');
+      showToast('已領取指揮點：雙方各 +1 核心 CP', 'success');
     }
   };
 
@@ -254,15 +259,31 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           <div className="space-y-2.5 pt-2 border-t border-[var(--border-main)]">
             <button
               type="button"
+              disabled={isCpClaimedThisTurn}
+              data-testid="guided-claim-cp-btn"
               onClick={handleClaimCp}
-              className="w-full min-h-[48px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-sm font-black text-[var(--faction-text)] cursor-pointer transition hover:brightness-105"
+              className={`w-full min-h-[48px] rounded-xl border text-sm font-black transition ${
+                isCpClaimedThisTurn
+                  ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
+                  : 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] cursor-pointer hover:brightness-105'
+              }`}
             >
-              {bonusCpEligible && !cpClaimedThisRound
-                ? `領取 +2 CP（核心 +1 ＋ ${warlordCpAbility?.nameZh} +1）`
-                : '領取本回合核心 +1 CP'}
+              {isCpClaimedThisTurn
+                ? '已領取本回合指揮點 ✓'
+                : includeWarlordBonusNow
+                  ? '領取指揮點（我方 +2 CP · 對手 +1）'
+                  : '領取指揮點（雙方各 +1 核心 CP）'}
             </button>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-              v1.7 規則：只有戰帥具備「戰略指揮官／對應能力」且未陣亡時，戰輪開始才會額外獲得 +1 CP。
+              {includeWarlordBonusNow && warlordLive && warlordCpAbility
+                ? `來源：核心 +1 ＋ 戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」+1（每戰輪限 1 次）`
+                : bonusCpEligible && cpClaimedThisRound && warlordLive && warlordCpAbility
+                  ? `來源：核心 +1（戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」本戰輪 +1 CP 已領 ✓）`
+                  : isWarlordDestroyed && warlordCpAbility
+                    ? `戰帥已陣亡，不獲得 ${warlordCpAbility.nameZh} +1 CP（v1.7）`
+                    : warlordLive && !warlordCpAbility
+                      ? `戰帥（${warlordLive.nameZh}）不具戰略指揮官能力，無額外 +1 CP`
+                      : 'v1.7 規則：只有戰帥具備「戰略指揮官／對應能力」且未陣亡時，戰輪開始才會額外獲得 +1 CP。'}
             </p>
 
             {belowHalfUnits.length > 0 ? (

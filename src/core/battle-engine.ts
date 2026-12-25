@@ -1345,4 +1345,89 @@ export function unitHasStrategicCommanderAbility(ds?: UnitDatasheet | null): boo
   return Boolean(getWarlordBonusCpAbility(ds));
 }
 
+export interface ClaimCommandCpOptions {
+  warlordNameZh?: string;
+  warlordAbilityZh?: string;
+  canClaimWarlordBonus: boolean;
+  phaseContextZh: string;
+}
+
+export interface ClaimCommandCpResult {
+  battle: ActiveBattleState;
+  myAdded: number;
+  oppAdded: number;
+  warlordBonusAdded: boolean;
+  reason: string;
+}
+
+/**
+ * Atomically grants core +1 CP to both players and, when eligible and not yet claimed this round,
+ * grants the Warlord's +1 battle-round bonus CP (marking `extraCpEarnedRounds`).
+ */
+export function applyCommandPhaseCpClaim(
+  battle: ActiveBattleState,
+  opts: ClaimCommandCpOptions
+): ClaimCommandCpResult {
+  const prevEarned = battle.extraCpEarnedRounds ?? [];
+  const alreadyClaimedBonusThisRound = prevEarned.includes(battle.round);
+  const warlordBonusAdded = Boolean(opts.canClaimWarlordBonus && !alreadyClaimedBonusThisRound);
+  const myAdded = 1 + (warlordBonusAdded ? 1 : 0);
+  const oppAdded = 1;
+  const nextMyCp = Math.max(0, battle.myCp + myAdded);
+  const nextOppCp = Math.max(0, battle.oppCp + oppAdded);
+
+  const bonusLabel = opts.warlordNameZh && opts.warlordAbilityZh
+    ? `戰帥（${opts.warlordNameZh} · ${opts.warlordAbilityZh}）+1`
+    : opts.warlordAbilityZh
+      ? `戰帥（${opts.warlordAbilityZh}）+1`
+      : '戰帥能力 +1';
+
+  const reason = warlordBonusAdded
+    ? `${opts.phaseContextZh}（核心 +1 ＋ ${bonusLabel}）`
+    : `${opts.phaseContextZh}核心 +1 CP`;
+
+  const curAnalytics = battle.analytics ?? {
+    roundsPlayed: battle.round,
+    cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+    ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+    observerCasualties: [],
+    finalMyCp: nextMyCp,
+  };
+
+  const nextBattle: ActiveBattleState = {
+    ...battle,
+    myCp: nextMyCp,
+    oppCp: nextOppCp,
+    extraCpEarnedRounds: warlordBonusAdded
+      ? Array.from(new Set([...prevEarned, battle.round]))
+      : prevEarned,
+    analytics: {
+      ...curAnalytics,
+      roundsPlayed: Math.max(curAnalytics.roundsPlayed, battle.round),
+      finalMyCp: nextMyCp,
+    },
+    cpLedger: [
+      {
+        id: `cp-cmd-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+        round: battle.round,
+        phase: battle.phase,
+        delta: myAdded,
+        reason,
+        balanceAfter: nextMyCp,
+      },
+      ...battle.cpLedger,
+    ],
+  };
+
+  return {
+    battle: nextBattle,
+    myAdded,
+    oppAdded,
+    warlordBonusAdded,
+    reason,
+  };
+}
+
+
 
