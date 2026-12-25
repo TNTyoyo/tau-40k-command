@@ -32,7 +32,7 @@ export const GlobalToast: React.FC = () => {
   return (
     <div
       data-testid="global-toast"
-      className="fixed top-16 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md pointer-events-none no-print flex justify-center"
+      className="fixed bottom-[156px] lg:bottom-auto lg:top-16 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md pointer-events-none no-print flex justify-center"
       role="status"
       aria-live="polite"
     >

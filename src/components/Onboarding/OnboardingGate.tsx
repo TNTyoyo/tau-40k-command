@@ -17,7 +17,9 @@ import {
   type FactionGroupId,
 } from '../../core/faction-catalog.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { getDefaultPracticeOpponentId } from '../../core/ready-rosters.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
+import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 
 const PHASE_LABEL_ZH: Record<string, string> = {
   command: '指揮階段',
@@ -33,7 +35,7 @@ const BEGINNER_PICKS: Record<string, string> = {
   orks: '有官方入門盒',
 };
 
-type GateIntent = 'menu' | 'pick-owned' | 'pick-preset';
+type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice';
 
 export const OnboardingGate: React.FC = () => {
   const {
@@ -56,6 +58,7 @@ export const OnboardingGate: React.FC = () => {
   const [intent, setIntent] = useState<GateIntent>('menu');
   const [groupFilter, setGroupFilter] = useState<'all' | FactionGroupId>('all');
   const [search, setSearch] = useState('');
+  const [practice, setPractice] = useState({ mine: 'tau', opponent: 'space-marines' });
 
   // Detect any real (non-practice) saved battle to show Option 3 conditionally
   const resumableBattle = useMemo(() => {
@@ -104,7 +107,9 @@ export const OnboardingGate: React.FC = () => {
     if (intent === 'pick-owned') {
       startOwnedModelsBuilder(factionId);
     } else if (intent === 'pick-preset') {
-      startPracticeFromPreset(factionId);
+      setPractice({ mine: factionId, opponent: getDefaultPracticeOpponentId(factionId) });
+      setIntent('confirm-practice');
+      return;
     }
     setIntent('menu');
     setSearch('');
@@ -125,15 +130,15 @@ export const OnboardingGate: React.FC = () => {
       aria-modal="true"
       aria-label="新手首頁分流"
       data-testid="onboarding-gate"
-      className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] overflow-y-auto"
+      className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] overflow-y-auto overscroll-contain"
     >
       {/* Slim Header */}
-      <header className="sticky top-0 z-10 flex items-center justify-between px-4 h-16 border-b border-[var(--border-main)] bg-[var(--bg-surface)]/95 backdrop-blur-md shrink-0">
+      <header className="sticky top-0 z-10 flex items-center justify-between px-4 h-16 border-b border-[var(--border-main)] bg-[var(--bg-surface)] shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           {intent !== 'menu' ? (
             <button
               type="button"
-              onClick={() => setIntent('menu')}
+              onClick={() => setIntent(intent === 'confirm-practice' ? 'pick-preset' : 'menu')}
               className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
               aria-label="返回上一題"
             >
@@ -150,7 +155,9 @@ export const OnboardingGate: React.FC = () => {
                 ? '40K 新手對戰助手'
                 : intent === 'pick-owned'
                   ? '選你要組的陣營'
-                  : '選要練習的陣營'}
+                  : intent === 'confirm-practice'
+                    ? '確認練習對手'
+                    : '選要練習的陣營'}
             </div>
             <div className="text-xs text-[var(--text-muted)] truncate">
               11E · MFM v1.7 · 離線可用
@@ -282,12 +289,48 @@ export const OnboardingGate: React.FC = () => {
               </p>
             </div>
           </>
+        ) : intent === 'confirm-practice' ? (
+          <div className="space-y-4" data-testid="onboarding-confirm-practice">
+            <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-3">
+              <div>
+                <div className="text-xs text-[var(--text-muted)]">我方</div>
+                <div className="text-lg font-black">{getFactionConfig(practice.mine).nameZh}</div>
+              </div>
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-[var(--border-main)]">
+                <div className="min-w-0">
+                  <div className="text-xs text-[var(--text-muted)]">對手</div>
+                  <div className="text-lg font-black" data-testid="practice-opponent-name">
+                    {getFactionConfig(practice.opponent).nameZh}
+                  </div>
+                </div>
+                <PracticeOpponentPicker
+                  opponentId={practice.opponent}
+                  onPick={(opponent) => setPractice((p) => ({ ...p, opponent }))}
+                />
+              </div>
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                朋友桌上擺的是別的軍隊？換成同一個陣營，擲骰時就能選到對的目標。開打後也能再換。
+              </p>
+            </div>
+            <button
+              type="button"
+              data-testid="onboarding-start-practice"
+              onClick={() => {
+                startPracticeFromPreset(practice.mine, practice.opponent);
+                setIntent('menu');
+                setSearch('');
+              }}
+              className="w-full min-h-[52px] rounded-2xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              開始練習 <ArrowRight className="w-5 h-5" />
+            </button>
+          </div>
         ) : (
           <div className="space-y-4">
             <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3.5 text-sm text-[var(--text-muted)] leading-relaxed">
               {intent === 'pick-owned'
                 ? '選好陣營後，會進入「勾選手上模型」清單；若該陣營已有存檔軍表會直接保留。'
-                : '選一個陣營就開始，對手和軍表都幫你準備好。不知道選誰，就選星際戰士。'}
+                : '選一個陣營，對手和軍表都幫你準備好。不知道選誰，就選星際戰士。'}
             </div>
 
             {/* Search */}
@@ -307,7 +350,7 @@ export const OnboardingGate: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setGroupFilter('all')}
-                className={`min-h-[40px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
+                className={`min-h-[44px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
                   groupFilter === 'all'
                     ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-main)]'
@@ -320,7 +363,7 @@ export const OnboardingGate: React.FC = () => {
                   key={g.id}
                   type="button"
                   onClick={() => setGroupFilter(g.id)}
-                  className={`min-h-[40px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
+                  className={`min-h-[44px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer border transition ${
                     groupFilter === g.id
                       ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
                       : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border-[var(--border-main)]'

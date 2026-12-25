@@ -3,10 +3,12 @@ import { BookOpen, Map as MapIcon, Shield, Users } from 'lucide-react';
 import { getRelevantStratagems } from '../../core/battle-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
+import { filterTaughtStratagems, getTeachingStages } from '../../core/teaching-stages.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, LiveUnitState } from '../../types/schema.ts';
 import { LookupSheet, UnitInfoBody } from '../common/UnitInfoSheet.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
+import { UnitWoundPanel } from './UnitWoundPanel.tsx';
 
 type LookupId = 'mine' | 'opponent' | 'stratagems';
 
@@ -48,7 +50,10 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
 const StratagemList: React.FC<{ battle: ActiveBattleState; factionId: string }> = ({ battle, factionId }) => {
   const castStratagem = useAppStore((s) => s.castStratagem);
   const showToast = useAppStore((s) => s.showToast);
-  const strats = getRelevantStratagems(battle, getFactionConfig(factionId).baseline);
+  const strats = filterTaughtStratagems(
+    battle,
+    getRelevantStratagems(battle, getFactionConfig(factionId).baseline)
+  );
   if (strats.length === 0) {
     return <p className="text-sm text-[var(--text-muted)]">這個階段沒有你能用的計謀。</p>;
   }
@@ -96,6 +101,7 @@ export const BattleLookupRow: React.FC<{
 }> = ({ battle, roster, onOpenMap }) => {
   const [open, setOpen] = useState<LookupId | null>(null);
   const adjustOpponentUnitWounds = useAppStore((s) => s.adjustOpponentUnitWounds);
+  const adjustUnitWounds = useAppStore((s) => s.adjustUnitWounds);
   const attachOpponentRosterMidBattle = useAppStore((s) => s.attachOpponentRosterMidBattle);
   const showToast = useAppStore((s) => s.showToast);
   const close = () => setOpen(null);
@@ -105,7 +111,7 @@ export const BattleLookupRow: React.FC<{
     { id: 'mine', label: '我的部隊', icon: Users, run: () => setOpen('mine') },
     { id: 'opponent', label: '對手', icon: Shield, run: () => setOpen('opponent') },
     ...(onOpenMap ? [{ id: 'map', label: '地圖', icon: MapIcon, run: onOpenMap }] : []),
-    ...(battle.simplifiedGame
+    ...(!getTeachingStages(battle).cp
       ? []
       : [{ id: 'stratagems', label: '計謀', icon: BookOpen, run: () => setOpen('stratagems') }]),
   ];
@@ -129,7 +135,17 @@ export const BattleLookupRow: React.FC<{
 
       {open === 'mine' && (
         <LookupSheet title="我的部隊" subtitle="點單位看數值、武器和能力" testId="lookup-mine" onClose={close}>
-          <UnitList units={battle.liveUnits} roster={roster} factionId={battle.factionId} />
+          <div className="space-y-2">
+            {battle.liveUnits.length > 0 && (
+              <UnitWoundPanel
+                testId="lookup-my-wounds"
+                title="我方被打傷了，記錄扣血"
+                units={battle.liveUnits.filter((u) => !u.embarkedInInstanceId)}
+                onAdjust={adjustUnitWounds}
+              />
+            )}
+            <UnitList units={battle.liveUnits} roster={roster} factionId={battle.factionId} />
+          </div>
         </LookupSheet>
       )}
       {open === 'opponent' && oppSlot && (

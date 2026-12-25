@@ -233,8 +233,8 @@ table,
   }
 
   .touch-btn {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 0.65rem;
     transition: transform 110ms ease, background-color 150ms ease, border-color 150ms ease, filter 150ms ease;
   }

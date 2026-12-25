@@ -225,7 +225,7 @@ async function veteranProbes(browser: any) {
   await Promise.all([
     (async () => { // 練習局重新整理
       const { ctx, page, p } = await open();
-      await p.tap(p.id('onboarding-preset-practice'), '練習'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國');
+      await p.tap(p.id('onboarding-preset-practice'), '練習'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('onboarding-start-practice'), '開始練習');
       for (let i = 0; i < 4; i++) await p.tap(p.id('guided-primary-next'), '下一步');
       const before = (await p.text()).match(/第 \d\/7 步/)?.[0]?.replace(/\s+/g, ' ');
       await page.reload(); await page.waitForTimeout(1200);

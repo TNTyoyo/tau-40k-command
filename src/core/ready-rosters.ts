@@ -1,9 +1,16 @@
 import { PRACTICE_500_UNIT_IDS } from '../data/practice-500-lists.ts';
 import type { ArmyRoster, RosterUnit } from '../types/schema.ts';
 import { createDefaultRosterUnit } from './builder-engine.ts';
+import { FACTION_CATALOG } from './faction-catalog.ts';
 import type { FactionConfig } from './faction-config.ts';
 
 export type ReadyRosterSize = '500' | '1000' | '2000';
+
+/** Practice games start against Space Marines; the marine chapters practise against T'au. */
+export function getDefaultPracticeOpponentId(factionId: string): string {
+  const isMarine = FACTION_CATALOG.find((f) => f.id === factionId)?.group === 'space-marines';
+  return isMarine ? 'tau' : 'space-marines';
+}
 
 /** Blank 1,000-point list: every faction starts here until the player picks units or a ready-made army. */
 export function createEmptyRoster(cfg: FactionConfig): ArmyRoster {

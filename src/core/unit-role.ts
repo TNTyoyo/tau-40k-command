@@ -1,0 +1,52 @@
+import type { UnitDatasheet, WeaponProfile } from '../types/schema.ts';
+
+/** Average of a dice expression such as "D6+3", "2D3" or "4". */
+function averageRoll(value: string | number): number {
+  const m = String(value).toUpperCase().replace(/\s/g, '').match(/^(\d*)D(\d+)(?:\+(\d+))?$/);
+  if (!m) return parseInt(String(value), 10) || 0;
+  return (Number(m[1] || 1) * (Number(m[2]) + 1)) / 2 + Number(m[3] || 0);
+}
+
+const bestOutput = (weapons: WeaponProfile[]) =>
+  Math.max(0, ...weapons.map((w) => averageRoll(w.attacks) * averageRoll(w.damage) * Math.max(1, Number(w.strength) || 1)));
+
+/** One plain sentence on what a unit is for, worked out only from its own datasheet numbers and keywords. */
+export function describeUnitRoleZh(unit: UnitDatasheet): string {
+  const has = (k: string) => unit.keywords.some((x) => x.toUpperCase() === k);
+  const toughness = Number(unit.stats.t) || 0;
+  const wounds = Number(unit.stats.w) || 0;
+  const move = parseInt(unit.stats.m, 10) || 0;
+  const reach = Math.max(0, ...unit.rangedWeapons.map((w) => parseInt(w.range, 10) || 0));
+  const shoot = bestOutput(unit.rangedWeapons);
+  const melee = bestOutput(unit.meleeWeapons);
+
+  let what = '部隊';
+  if (unit.isFortification || has('FORTIFICATION')) what = '固定工事';
+  else if (has('AIRCRAFT')) what = '飛行器';
+  else if (unit.role === 'Epic Hero' || unit.role === 'Character') what = '指揮角色';
+  else if (unit.role === 'Battleline') what = '主力部隊';
+  else if (has('TRANSPORT')) what = '運兵載具';
+  else if (has('MONSTER')) what = '大型怪獸';
+  else if (has('WALKER')) what = '步行機';
+  else if (has('VEHICLE')) what = '載具';
+  else if (has('MOUNTED')) what = '騎乘部隊';
+  else if (has('BATTLESUIT')) what = '戰鬥服';
+  else if (has('BEAST')) what = '獸群';
+  else if (has('INFANTRY')) what = '步兵';
+
+  let job = '不靠武器輸出，主要提供支援';
+  if (shoot > 0 && melee > 0) {
+    if (shoot > melee * 2) job = `主要靠射擊，最遠 ${reach}"`;
+    else if (melee > shoot * 2) job = '主要靠衝上去近戰';
+    else job = `能射也能打近戰，最遠射 ${reach}"`;
+  } else if (shoot > 0) job = `只靠射擊，最遠 ${reach}"`;
+  else if (melee > 0) job = '只能近戰，要靠近才有用';
+
+  const traits = [
+    unit.role === 'Battleline' ? '適合站據點拿分' : '',
+    has('TRANSPORT') && what !== '運兵載具' ? '還能載部隊' : '',
+    toughness >= 9 && wounds >= 9 ? '很耐打' : toughness <= 3 && wounds <= 1 ? '比較脆弱' : '',
+    move >= 10 ? '跑得快' : move > 0 && move <= 5 ? '走得慢' : '',
+  ].filter(Boolean);
+  return `${what}：${[job, ...traits].join('，')}。`;
+}

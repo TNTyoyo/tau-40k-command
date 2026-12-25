@@ -5,8 +5,9 @@ import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from 
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
+import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
-import type { ActiveBattleState, ArmyRoster, FactionBaselineData } from '../../types/schema.ts';
+import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
 import { WeaponStatRow } from '../common/WeaponStatRow.tsx';
 
 interface DiceStepCoachSheetProps {
@@ -16,8 +17,34 @@ interface DiceStepCoachSheetProps {
   roster: ArmyRoster;
   faction: FactionBaselineData;
   onClose: () => void;
+  /** Unit the player tapped in the phase list; otherwise the next one that has not acted */
+  initialUnitId?: string;
+  /** Called when an attack is fully resolved, or when the player marks the unit by hand */
+  onMarkActed?: (instanceId: string, acted: boolean) => void;
   /** One entry per unsaved attack; excess damage does not spill over between models. */
-  onApplyDamageToOpponent?: (oppInstanceId: string, damagePerAttack: number[]) => void;
+  onApplyDamageToOpponent?: (oppInstanceId: string, damagePerAttack: number[], otherWeaponsLeft: number) => void;
+}
+
+/** Units that can attack this phase, the ones that already did last. Falls back to everyone when nobody is armed. */
+export function getAttackingUnits(
+  battle: ActiveBattleState,
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  mode: 'ranged' | 'melee'
+): LiveUnitState[] {
+  const alive = battle.liveUnits.filter((lu) => lu.deploymentStatus === 'board' && lu.currentModels > 0);
+  const armed = alive.filter((lu) => {
+    const ds = faction.units.find((u) => u.id === lu.unitId);
+    if (!ds) return false;
+    const ru = roster.units.find((u) => u.instanceId === lu.instanceId);
+    const loadout = ru ? resolveUnitLoadout(ds, ru, faction.factionId) : ds;
+    return (mode === 'melee' ? loadout.meleeWeapons : loadout.rangedWeapons).length > 0;
+  });
+  return sortActedLast(armed.length > 0 ? armed : alive, mode === 'melee' ? 'hasFought' : 'hasShot');
+}
+
+export function sortActedLast<T extends LiveUnitState>(units: T[], key: 'hasShot' | 'hasFought'): T[] {
+  return [...units].sort((a, b) => Number(Boolean(a[key])) - Number(Boolean(b[key])));
 }
 
 export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
@@ -26,26 +53,20 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   battle,
   roster,
   faction,
+  initialUnitId,
   onClose,
+  onMarkActed,
   onApplyDamageToOpponent,
 }) => {
   const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
 
   // Units without a weapon for this phase are left out, so the card never opens on a dead end
-  const aliveUnits = useMemo(() => {
-    const alive = battle.liveUnits.filter(
-      (lu) => lu.deploymentStatus === 'board' && lu.currentModels > 0
-    );
-    const armed = alive.filter((lu) => {
-      const ds = unitMap.get(lu.unitId);
-      if (!ds) return false;
-      const ru = roster.units.find((u) => u.instanceId === lu.instanceId);
-      const loadout = ru ? resolveUnitLoadout(ds, ru, faction.factionId) : ds;
-      const weapons = mode === 'melee' ? loadout.meleeWeapons : loadout.rangedWeapons;
-      return weapons.length > 0;
-    });
-    return armed.length > 0 ? armed : alive;
-  }, [battle.liveUnits, roster.units, unitMap, faction.factionId, mode]);
+  const aliveUnits = useMemo(
+    () => getAttackingUnits(battle, roster, faction, mode),
+    [battle, roster, faction, mode]
+  );
+  const actedKey = mode === 'melee' ? 'hasFought' : 'hasShot';
+  const actedLabel = mode === 'melee' ? '已近戰' : '已射擊';
 
   const [selectedUnitId, setSelectedUnitId] = useState<string>(aliveUnits[0]?.instanceId ?? '');
   const [selectedWeaponId, setSelectedWeaponId] = useState<string>('');
@@ -90,11 +111,16 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       setActualWounds(null);
       setActualFailedSaves(null);
       setDamageRolls({});
-      if (!selectedUnitId && aliveUnits[0]) {
-        setSelectedUnitId(aliveUnits[0].instanceId);
-      }
     }
-  }, [isOpen, mode, selectedUnitId, aliveUnits]);
+  }, [isOpen, mode, selectedUnitId]);
+
+  // Each time the card opens, start from the tapped unit or the next one that has not acted yet
+  useEffect(() => {
+    if (!isOpen) return;
+    setSelectedUnitId(initialUnitId ?? aliveUnits[0]?.instanceId ?? '');
+    setSelectedWeaponId('');
+    // Only on open: marking a unit reorders the list and must not change the selection mid-roll
+  }, [isOpen, mode, initialUnitId]);
 
   const selectedLiveUnit =
     aliveUnits.find((lu) => lu.instanceId === selectedUnitId) ?? aliveUnits[0];
@@ -133,6 +159,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     availableWeapons.find((w) => w.profile.id === selectedWeaponId) ?? availableWeapons[0];
 
   const isTau = battle.factionId === 'tau';
+  const armyRulesOn = getTeachingStages(battle).armyRules;
   const targetPreset =
     TARGET_PRESETS.find((p) => p.id === targetPresetId) ?? TARGET_PRESETS[1];
 
@@ -184,9 +211,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       targetModels: effectiveTarget.models,
       hasCover: mode === 'melee' ? false : hasCover,
       targetHasStealth: mode === 'melee' ? false : targetHasStealth,
-      isGuided: isTau && !battle.simplifiedGame && mode === 'ranged' ? isGuided : false,
+      isGuided: isTau && armyRulesOn && mode === 'ranged' ? isGuided : false,
       observerHasMarkerlight:
-        isTau && !battle.simplifiedGame && mode === 'ranged' && isGuided ? observerHasMarkerlight : false,
+        isTau && armyRulesOn && mode === 'ranged' && isGuided ? observerHasMarkerlight : false,
       withinHalfRange: mode === 'ranged' ? withinHalfRange : false,
       moved3OrLess: mode === 'ranged' ? moved3OrLess : false,
       actualHits: actualHits ?? undefined,
@@ -204,7 +231,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     hasCover,
     targetHasStealth,
     isTau,
-    battle.simplifiedGame,
+    armyRulesOn,
     isGuided,
     observerHasMarkerlight,
     withinHalfRange,
@@ -228,8 +255,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           { label: '目標有隱匿 Stealth', testId: 'dice-toggle-stealth', on: targetHasStealth, toggle: () => setTargetHasStealth((v) => !v), show: targetHasStealth || !oppTarget || oppTarget.stealth },
           { label: '在一半射程內', testId: 'dice-toggle-half-range', on: withinHalfRange, toggle: () => setWithinHalfRange((v) => !v), show: hasWeaponKeyword('RAPID FIRE') || hasWeaponKeyword('MELTA') },
           { label: '這回合移動不超過 3"', testId: 'dice-toggle-stationary', on: moved3OrLess, toggle: () => setMoved3OrLess((v) => !v), show: hasWeaponKeyword('HEAVY') },
-          { label: 'FTGG 引導', testId: 'dice-toggle-guided', on: isGuided, toggle: () => setIsGuided((v) => !v), show: isTau && !battle.simplifiedGame },
-          { label: '標記光無視掩體', testId: 'dice-toggle-markerlight', on: observerHasMarkerlight, toggle: () => setObserverHasMarkerlight((v) => !v), show: isTau && !battle.simplifiedGame && isGuided },
+          { label: 'FTGG 引導', testId: 'dice-toggle-guided', on: isGuided, toggle: () => setIsGuided((v) => !v), show: isTau && armyRulesOn },
+          { label: '標記光無視掩體', testId: 'dice-toggle-markerlight', on: observerHasMarkerlight, toggle: () => setObserverHasMarkerlight((v) => !v), show: isTau && armyRulesOn && isGuided },
         ].filter((m) => m.show);
 
   const currentStep = needsTarget ? undefined : plan?.steps[stepIdx];
@@ -392,7 +419,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             {aliveUnits.map((lu) => (
               <option key={lu.instanceId} value={lu.instanceId}>
-                {lu.nameZh}（{lu.currentModels}模）
+                {lu.nameZh}（{lu.currentModels}模）{lu[actedKey] ? `✓ ${actedLabel}` : ''}
               </option>
             ))}
           </select>
@@ -623,6 +650,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           </div>
         )}
 
+        {onMarkActed && selectedLiveUnit && (
+          <button
+            type="button"
+            data-testid="dice-mark-acted"
+            aria-pressed={Boolean(selectedLiveUnit[actedKey])}
+            onClick={() => onMarkActed(selectedLiveUnit.instanceId, !selectedLiveUnit[actedKey])}
+            className="w-full min-h-[44px] rounded-xl border border-[var(--border-main)] text-sm font-bold text-[var(--text-muted)] cursor-pointer"
+          >
+            {selectedLiveUnit[actedKey] ? `✓ ${actedLabel}，點一下取消` : `不用擲了，標記這隊${actedLabel}`}
+          </button>
+        )}
+
         {needsTarget && (
           <p data-testid="dice-needs-target" className="rounded-2xl bg-[var(--bg-inset)] p-4 text-sm leading-relaxed">
             選好要打的單位，就會告訴你要擲幾顆、幾點成功。
@@ -656,7 +695,14 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               return;
             }
             if (canApplyDamage && selectedOpp && damagePreview) {
-              onApplyDamageToOpponent?.(selectedOpp.instanceId, damageList as number[]);
+              onApplyDamageToOpponent?.(
+                selectedOpp.instanceId,
+                damageList as number[],
+                availableWeapons.length - 1
+              );
+            }
+            if (selectedLiveUnit) {
+              onMarkActed?.(selectedLiveUnit.instanceId, true);
             }
             onClose();
           }}

@@ -62,6 +62,7 @@ import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { GuidedBattleView } from './GuidedBattleView.tsx';
 import { BattleFinishedCard } from './BattleFinishedCard.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
+import { sortActedLast } from './DiceStepCoachSheet.tsx';
 import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 
@@ -244,7 +245,10 @@ export const BattleHudPage: React.FC = () => {
       <GuidedBattleView
         battle={battle}
         roster={roster}
-        onSwitchToClassic={() => setHudViewMode('classic')}
+        onSwitchToClassic={() => {
+          setHudViewMode('classic');
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }}
       />
     );
   }
@@ -622,7 +626,7 @@ export const BattleHudPage: React.FC = () => {
                           );
                         }
                       }}
-                      className={`min-h-[28px] sm:min-h-[30px] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[11px] font-black transition cursor-pointer truncate max-w-[130px] sm:max-w-none ${
+                      className={`min-h-[44px] sm:min-h-[36px] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-xs font-black transition cursor-pointer truncate max-w-[130px] sm:max-w-none ${
                         active
                           ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                           : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -664,7 +668,7 @@ export const BattleHudPage: React.FC = () => {
                   data-testid="dual-quick-handoff-btn"
                   onClick={handleEndTurn}
                   title={isSinglePhone ? '結束整個回合並把手機交給另一位玩家' : '結束整個回合，輪到另一位玩家'}
-                  className={`min-h-[32px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-xl border font-black text-[11px] sm:text-xs inline-flex items-center gap-1 transition cursor-pointer truncate max-w-[235px] sm:max-w-none ${
+                  className={`min-h-[44px] px-2.5 sm:px-3 py-1 rounded-xl border font-black text-xs inline-flex items-center gap-1 transition cursor-pointer truncate max-w-[235px] sm:max-w-none ${
                     isOpponentTurn
                       ? 'border-red-500/80 bg-red-500/18 text-red-300'
                       : 'border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
@@ -680,7 +684,7 @@ export const BattleHudPage: React.FC = () => {
                   type="button"
                   onClick={handleQuickSwitchToMyTurn}
                   title="點擊一鍵切回我方回合（指揮階段）"
-                  className="min-h-[32px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-red-500/80 bg-red-500/18 hover:bg-red-600 hover:text-white text-red-300 font-black text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer"
+                  className="min-h-[44px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-red-500/80 bg-red-500/18 hover:bg-red-600 hover:text-white text-red-300 font-black text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer"
                 >
                   <Shield className="w-3.5 h-3.5 text-sky-300 shrink-0" />
                   <span>對手回合 · 防禦</span>
@@ -693,7 +697,7 @@ export const BattleHudPage: React.FC = () => {
                   type="button"
                   onClick={handleQuickSwitchToOpponentTurn}
                   title="點擊一鍵切至對手回合（防禦反應模式）"
-                  className="min-h-[32px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] hover:brightness-110 font-black text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer"
+                  className="min-h-[44px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] hover:brightness-110 font-black text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer"
                 >
                   <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 fill-current" />
                   <span>我方回合 · 進攻</span>
@@ -710,7 +714,7 @@ export const BattleHudPage: React.FC = () => {
                 type="button"
                 data-testid="switch-hud-guided"
                 onClick={() => setHudViewMode('guided')}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
+                className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
               >
                 <Compass className="w-3.5 h-3.5 shrink-0 text-[var(--faction-text)]" />
                 單步引導
@@ -718,7 +722,7 @@ export const BattleHudPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setOppDrawerOpen(true)}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
+                className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
               >
                 <Eye className="w-3.5 h-3.5 shrink-0" />
                 對手活卡
@@ -731,7 +735,7 @@ export const BattleHudPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMissionModalOpen(true)}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
+                className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
               >
                 <MapIcon className="w-3.5 h-3.5 shrink-0" />
                 任務與地圖
@@ -740,9 +744,9 @@ export const BattleHudPage: React.FC = () => {
           </div>
 
           {/* Row 2: Hero VP & CP Scoreboard Grid (compact 2-col on mobile to save vertical space!) */}
-          <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
             {/* Mine Dashboard Tile */}
-            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-[var(--faction-primary)] bg-[var(--bg-inset)] px-2 sm:px-4 py-1.5 sm:py-2 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-6">
+            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-[var(--faction-primary)] bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex items-center justify-between sm:justify-center gap-1 sm:gap-6">
               <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 min-w-0">
                 <div className="flex items-baseline gap-0.5 sm:flex-col sm:leading-none shrink-0">
                   <span className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)]">我</span>
@@ -753,7 +757,7 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="我方 VP 減 1"
                     onClick={() => adjustQuickVp('mine', -1)}
-                    className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] flex items-center justify-center hover:border-[var(--faction-primary)] cursor-pointer transition active:scale-95"
+                    className="w-[40px] h-[44px] sm:w-[36px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] flex items-center justify-center hover:border-[var(--faction-primary)] cursor-pointer transition active:scale-95"
                   >
                     <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
@@ -764,7 +768,7 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="我方 VP 加 1"
                     onClick={() => adjustQuickVp('mine', 1)}
-                    className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] flex items-center justify-center hover:brightness-110 cursor-pointer transition active:scale-95"
+                    className="w-[40px] h-[44px] sm:w-[36px] rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] flex items-center justify-center hover:brightness-110 cursor-pointer transition active:scale-95"
                   >
                     <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
@@ -772,14 +776,14 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="我方 VP 加 5"
                     onClick={() => adjustQuickVp('mine', 5)}
-                    className="h-6 sm:h-8 px-1.5 sm:px-2 rounded-md sm:rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] font-display font-bold text-[10px] sm:text-xs cursor-pointer hover:brightness-110 transition active:scale-95"
+                    className="w-[40px] h-[44px] rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] font-display font-bold text-xs cursor-pointer hover:brightness-110 transition active:scale-95"
                   >
                     +5
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 pt-1 sm:pt-0 sm:pl-5 border-t sm:border-t-0 sm:border-l border-[var(--border-main)] shrink-0">
+              <div className="flex items-center gap-1 sm:gap-1.5 pl-1.5 sm:pl-5 border-l border-[var(--border-main)] shrink-0">
                 <span className="text-[10px] sm:text-[11px] font-display font-bold text-[var(--accent-cyan)]">CP</span>
                 <div className="flex items-center gap-1">
                   <button
@@ -787,7 +791,7 @@ export const BattleHudPage: React.FC = () => {
                     aria-label="我方 CP 減 1"
                     disabled={battle.myCp <= 0}
                     onClick={() => guardTouch(() => adjustCp('mine', -1, 'HUD 手動 -1 CP'))}
-                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-md sm:rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-center disabled:opacity-30 cursor-pointer transition active:scale-95"
+                    className="w-[36px] h-[44px] sm:w-[32px] rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-center disabled:opacity-30 cursor-pointer transition active:scale-95"
                   >
                     <Minus className="w-3 h-3" />
                   </button>
@@ -798,7 +802,7 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="我方 CP 加 1"
                     onClick={() => guardTouch(() => adjustCp('mine', 1, 'HUD 手動 +1 CP'))}
-                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-md sm:rounded-lg border border-[var(--accent-cyan)]/50 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer transition active:scale-95"
+                    className="w-[36px] h-[44px] sm:w-[32px] rounded-lg border border-[var(--accent-cyan)]/50 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer transition active:scale-95"
                   >
                     <Plus className="w-3 h-3" />
                   </button>
@@ -807,7 +811,7 @@ export const BattleHudPage: React.FC = () => {
             </div>
 
             {/* Opponent Dashboard Tile */}
-            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-red-500 bg-[var(--bg-inset)] px-2 sm:px-4 py-1.5 sm:py-2 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-6">
+            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-red-500 bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex items-center justify-between sm:justify-center gap-1 sm:gap-6">
               <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 min-w-0">
                 <div className="flex items-baseline gap-0.5 sm:flex-col sm:leading-none shrink-0">
                   <span className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)]">敵</span>
@@ -818,7 +822,7 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="對手 VP 減 1"
                     onClick={() => adjustQuickVp('opponent', -1)}
-                    className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] flex items-center justify-center hover:border-red-500/70 cursor-pointer transition active:scale-95"
+                    className="w-[40px] h-[44px] sm:w-[36px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] flex items-center justify-center hover:border-red-500/70 cursor-pointer transition active:scale-95"
                   >
                     <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
@@ -829,7 +833,7 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="對手 VP 加 1"
                     onClick={() => adjustQuickVp('opponent', 1)}
-                    className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg border border-red-400/50 bg-red-500/12 text-red-400 flex items-center justify-center hover:brightness-110 cursor-pointer transition active:scale-95"
+                    className="w-[40px] h-[44px] sm:w-[36px] rounded-lg border border-red-400/50 bg-red-500/12 text-red-400 flex items-center justify-center hover:brightness-110 cursor-pointer transition active:scale-95"
                   >
                     <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
@@ -837,14 +841,14 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="對手 VP 加 5"
                     onClick={() => adjustQuickVp('opponent', 5)}
-                    className="h-6 sm:h-8 px-1.5 sm:px-2 rounded-md sm:rounded-lg border border-red-400/55 bg-red-500/12 text-red-400 font-display font-bold text-[10px] sm:text-xs cursor-pointer hover:brightness-110 transition active:scale-95"
+                    className="w-[40px] h-[44px] rounded-lg border border-red-400/55 bg-red-500/12 text-red-400 font-display font-bold text-xs cursor-pointer hover:brightness-110 transition active:scale-95"
                   >
                     +5
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 pt-1 sm:pt-0 sm:pl-5 border-t sm:border-t-0 sm:border-l border-[var(--border-main)] shrink-0">
+              <div className="flex items-center gap-1 sm:gap-1.5 pl-1.5 sm:pl-5 border-l border-[var(--border-main)] shrink-0">
                 <span className="text-[10px] sm:text-[11px] font-display font-bold text-red-400">CP</span>
                 <div className="flex items-center gap-1">
                   <button
@@ -852,7 +856,7 @@ export const BattleHudPage: React.FC = () => {
                     aria-label="對手 CP 減 1"
                     disabled={battle.oppCp <= 0}
                     onClick={() => guardTouch(() => adjustCp('opponent', -1, 'HUD 手動對手 -1 CP'))}
-                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-md sm:rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-center disabled:opacity-30 cursor-pointer transition active:scale-95"
+                    className="w-[36px] h-[44px] sm:w-[32px] rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-center disabled:opacity-30 cursor-pointer transition active:scale-95"
                   >
                     <Minus className="w-3 h-3" />
                   </button>
@@ -863,7 +867,7 @@ export const BattleHudPage: React.FC = () => {
                     type="button"
                     aria-label="對手 CP 加 1"
                     onClick={() => guardTouch(() => adjustCp('opponent', 1, 'HUD 手動對手 +1 CP'))}
-                    className="w-6 h-6 sm:w-7 sm:h-7 rounded-md sm:rounded-lg border border-red-400/50 bg-red-500/10 text-red-400 flex items-center justify-center cursor-pointer transition active:scale-95"
+                    className="w-[36px] h-[44px] sm:w-[32px] rounded-lg border border-red-400/50 bg-red-500/10 text-red-400 flex items-center justify-center cursor-pointer transition active:scale-95"
                   >
                     <Plus className="w-3 h-3" />
                   </button>
@@ -879,7 +883,7 @@ export const BattleHudPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setOppDrawerOpen(true)}
-                  className="sm:hidden min-h-[32px] px-2 py-1 rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-black text-[11px] inline-flex items-center gap-1 cursor-pointer shrink-0"
+                  className="sm:hidden min-h-[44px] px-2 py-1 rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-black text-[11px] inline-flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <Eye className="w-3 h-3 shrink-0" />
                   <span>對手</span>
@@ -892,7 +896,7 @@ export const BattleHudPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMissionModalOpen(true)}
-                  className="sm:hidden min-h-[32px] px-2 py-1 rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] font-black text-[11px] inline-flex items-center gap-1 cursor-pointer shrink-0"
+                  className="sm:hidden min-h-[44px] px-2 py-1 rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] font-black text-[11px] inline-flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <MapIcon className="w-3 h-3 shrink-0" />
                   <span>地圖</span>
@@ -902,7 +906,7 @@ export const BattleHudPage: React.FC = () => {
                   data-testid="toggle-scoreboard-btn"
                   onClick={() => setScoreboardOpen((v) => !v)}
                   aria-expanded={scoreboardOpen}
-                  className={`min-h-[32px] sm:min-h-[34px] px-2 sm:px-2.5 py-1 rounded-lg sm:rounded-xl border font-bold text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer shrink-0 ${
+                  className={`min-h-[44px] sm:min-h-[34px] px-2 sm:px-2.5 py-1 rounded-lg sm:rounded-xl border font-bold text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer shrink-0 ${
                     scoreboardOpen
                       ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
                       : 'border-[var(--border-main)] bg-transparent text-[var(--text-main)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-inset)]'
@@ -925,7 +929,7 @@ export const BattleHudPage: React.FC = () => {
                 data-testid="mobile-hud-tools-toggle"
                 aria-expanded={mobileHudToolsOpen}
                 onClick={() => setMobileHudToolsOpen((v) => !v)}
-                className={`sm:hidden min-h-[32px] px-2 py-1 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 ${
+                className={`sm:hidden min-h-[44px] px-2 py-1 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0 ${
                   mobileHudToolsOpen
                     ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
                     : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
@@ -1106,7 +1110,7 @@ export const BattleHudPage: React.FC = () => {
                         role="tab"
                         aria-selected={active}
                         onClick={() => guardTouch(() => setPhaseDirect(pid))}
-                        className={`relative flex-1 min-w-0 min-h-[38px] sm:min-h-[44px] py-1 sm:py-1.5 px-0.5 sm:px-1 rounded-lg text-center transition cursor-pointer flex flex-col items-center justify-center ${
+                        className={`relative flex-1 min-w-0 min-h-[44px] sm:min-h-[44px] py-1 sm:py-1.5 px-0.5 sm:px-1 rounded-lg text-center transition cursor-pointer flex flex-col items-center justify-center ${
                           active
                             ? isOpponentTurn
                               ? 'bg-red-600 text-white font-black shadow-sm'
@@ -1294,7 +1298,7 @@ export const BattleHudPage: React.FC = () => {
                         type="button"
                         aria-label={`扣除 ${lu.nameZh} 2 血`}
                         onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -2))}
-                        className="min-h-[36px] px-2 rounded-lg border border-red-500/50 bg-red-500/15 text-red-400 font-mono-hud font-black cursor-pointer"
+                        className="min-h-[44px] px-2 rounded-lg border border-red-500/50 bg-red-500/15 text-red-400 font-mono-hud font-black cursor-pointer"
                       >
                         -2
                       </button>
@@ -1302,7 +1306,7 @@ export const BattleHudPage: React.FC = () => {
                         type="button"
                         aria-label={`扣除 ${lu.nameZh} 1 血`}
                         onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -1))}
-                        className="min-h-[36px] px-2.5 rounded-lg border border-red-500/60 bg-red-500/20 text-red-400 font-mono-hud font-black cursor-pointer"
+                        className="min-h-[44px] px-2.5 rounded-lg border border-red-500/60 bg-red-500/20 text-red-400 font-mono-hud font-black cursor-pointer"
                       >
                         -1
                       </button>
@@ -1310,7 +1314,7 @@ export const BattleHudPage: React.FC = () => {
                         type="button"
                         aria-label={`回復 ${lu.nameZh} 1 血`}
                         onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, 1))}
-                        className="min-h-[36px] px-2 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] font-mono-hud font-bold cursor-pointer"
+                        className="min-h-[44px] px-2 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] font-mono-hud font-bold cursor-pointer"
                       >
                         +1
                       </button>
@@ -1358,7 +1362,7 @@ export const BattleHudPage: React.FC = () => {
                         else notify(`已發動反應計謀「${st.nameZh ?? st.nameEn}」(-${st.cp} CP)`);
                       })
                     }
-                    className="w-full min-h-[38px] py-1.5 rounded-lg border border-orange-500/60 bg-orange-500/15 text-orange-400 font-black text-xs disabled:opacity-40 cursor-pointer"
+                    className="w-full min-h-[44px] py-1.5 rounded-lg border border-orange-500/60 bg-orange-500/15 text-orange-400 font-black text-xs disabled:opacity-40 cursor-pointer"
                   >
                     發動反應計謀 (-{st.cp} CP)
                   </button>
@@ -1487,7 +1491,7 @@ export const BattleHudPage: React.FC = () => {
                           notify('已展開上方計分板，可於次要任務區抽卡／計分', 'info');
                         })
                       }
-                      className="px-2.5 py-1 rounded-lg border border-[var(--accent-gold)]/60 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-bold text-xs cursor-pointer hover:brightness-110"
+                      className="min-h-[44px] px-2.5 py-1 rounded-lg border border-[var(--accent-gold)]/60 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] font-bold text-xs cursor-pointer hover:brightness-110"
                     >
                       {checkedSteps['cmd-tactical-draw'] ? '已展開抽牌 ✓' : '展開計分／抽牌'}
                     </button>
@@ -1505,7 +1509,7 @@ export const BattleHudPage: React.FC = () => {
                           updateLiveUnit(u.instanceId, { isBattleShocked: !u.isBattleShocked })
                         )
                       }
-                      className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+                      className={`min-h-[44px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                         u.isBattleShocked
                           ? 'border-red-500 bg-red-600 text-white'
                           : 'border-red-500/60 bg-red-500/10 text-red-400'
@@ -1619,7 +1623,7 @@ export const BattleHudPage: React.FC = () => {
                       key={lu.instanceId}
                       type="button"
                       onClick={() => cycleMovementChip(lu)}
-                      className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                      className={`min-h-[44px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
                         lu.hasMoved
                           ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
                           : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
@@ -1682,23 +1686,23 @@ export const BattleHudPage: React.FC = () => {
                       <span className="text-[11px] font-bold text-[var(--text-muted)]">
                         盟軍／無 FTGG 射擊狀態：
                       </span>
-                      {nonFtggBoardUnits.map((lu) => (
+                      {sortActedLast(nonFtggBoardUnits, 'hasShot').map((lu) => (
                         <button
                           key={lu.instanceId}
                           type="button"
                           onClick={() =>
                             guardTouch(() => updateLiveUnit(lu.instanceId, { hasShot: !lu.hasShot }))
                           }
-                          className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                          className={`min-h-[44px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
                             lu.hasShot
-                              ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                              ? 'opacity-60 border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
                               : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
                           }`}
                         >
                           {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
                           <span>{lu.nameZh}</span>
                           <span className="text-[10px] font-mono-hud opacity-80">
-                            {lu.hasShot ? '已射' : '未射'}
+                            {lu.hasShot ? '已射擊' : '未射擊'}
                           </span>
                         </button>
                       ))}
@@ -1746,23 +1750,23 @@ export const BattleHudPage: React.FC = () => {
 
                 {/* Compact Shooting Status Chips */}
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  {activeBoardUnits.map((lu) => (
+                  {sortActedLast(activeBoardUnits, 'hasShot').map((lu) => (
                     <button
                       key={lu.instanceId}
                       type="button"
                       onClick={() =>
                         guardTouch(() => updateLiveUnit(lu.instanceId, { hasShot: !lu.hasShot }))
                       }
-                      className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                      className={`min-h-[44px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
                         lu.hasShot
-                          ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                          ? 'opacity-60 border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
                           : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
                       }`}
                     >
                       {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
                       <span>{lu.nameZh}</span>
                       <span className="text-[10px] font-mono-hud opacity-80">
-                        {lu.hasShot ? '已射' : '未射'}
+                        {lu.hasShot ? '已射擊' : '未射擊'}
                       </span>
                     </button>
                   ))}
@@ -1835,7 +1839,7 @@ export const BattleHudPage: React.FC = () => {
                             if (next) notify(`已標記「${lu.nameZh}」本回合成功衝鋒（近戰享有先攻）`);
                           })
                         }
-                        className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                        className={`min-h-[44px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
                           lu.hasCharged
                             ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/40'
                             : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--accent-gold)]/60'
@@ -1885,7 +1889,7 @@ export const BattleHudPage: React.FC = () => {
                             guardTouch(() => updateLiveUnit(lu.instanceId, { hasCharged: false }))
                           }
                           title="點擊取消衝鋒標記"
-                          className="min-h-[36px] px-3 py-1 rounded-xl border border-[var(--accent-gold)] bg-black/20 text-[var(--accent-gold)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                          className="min-h-[44px] px-3 py-1 rounded-xl border border-[var(--accent-gold)] bg-black/20 text-[var(--accent-gold)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <span>⚡ {lu.nameZh}</span>
                           <span className="text-[10px] font-mono-hud px-1.5 py-0.5 rounded bg-[var(--accent-gold)] text-black">
@@ -1933,6 +1937,32 @@ export const BattleHudPage: React.FC = () => {
                   })}
                 </div>
 
+                {/* Who already fought: marked units move to the end and fade */}
+                <div className="space-y-1.5" data-testid="classic-fought-chips">
+                  <div className="text-xs font-bold text-[var(--text-muted)]">打完近戰點一下（再點取消）</div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {sortActedLast(activeBoardUnits, 'hasFought').map((lu) => (
+                      <button
+                        key={lu.instanceId}
+                        type="button"
+                        aria-pressed={Boolean(lu.hasFought)}
+                        onClick={() =>
+                          guardTouch(() => updateLiveUnit(lu.instanceId, { hasFought: !lu.hasFought }))
+                        }
+                        className={`min-h-[44px] px-2.5 py-1 rounded-xl border text-xs font-bold cursor-pointer ${
+                          lu.hasFought
+                            ? 'opacity-60 border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                            : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
+                        }`}
+                      >
+                        {lu.nameZh}
+                        {lu.hasFought && ' ✓ 已近戰'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="text-xs font-bold text-[var(--text-muted)]">標記先攻</div>
                 {/* Lightweight Fight Phase Unit Chips */}
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
                   {activeBoardUnits.map((lu) => (
@@ -1942,7 +1972,7 @@ export const BattleHudPage: React.FC = () => {
                       onClick={() =>
                         guardTouch(() => updateLiveUnit(lu.instanceId, { hasCharged: !lu.hasCharged }))
                       }
-                      className={`min-h-[36px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
+                      className={`min-h-[44px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
                         lu.hasCharged
                           ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                           : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -2247,7 +2277,7 @@ export const BattleHudPage: React.FC = () => {
                             updateLiveUnit(lu.instanceId, { isBattleShocked: !lu.isBattleShocked })
                           )
                         }
-                        className={`min-h-[42px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${
+                        className={`min-h-[44px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${
                           lu.isBattleShocked
                             ? 'border-red-500 bg-red-600 text-white'
                             : 'border-[var(--border-main)] text-[var(--text-muted)]'
@@ -2270,7 +2300,7 @@ export const BattleHudPage: React.FC = () => {
                           onClick={() =>
                             guardTouch(() => updateLiveUnit(lu.instanceId, { [field]: !lu[field] }))
                           }
-                          className={`min-h-[42px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${
+                          className={`min-h-[44px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${
                             lu[field]
                               ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
                               : 'border-[var(--border-main)] text-[var(--text-muted)]'
@@ -2285,7 +2315,7 @@ export const BattleHudPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => toggleGuidedUnit(lu.instanceId)}
-                          className={`ml-auto min-h-[42px] px-3 py-1.5 rounded-xl border font-black cursor-pointer inline-flex items-center gap-1.5 ${
+                          className={`ml-auto min-h-[44px] px-3 py-1.5 rounded-xl border font-black cursor-pointer inline-flex items-center gap-1.5 ${
                             isGuided
                               ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black'
                               : 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
@@ -2308,7 +2338,7 @@ export const BattleHudPage: React.FC = () => {
                               key={ab}
                               type="button"
                               onClick={() => guardTouch(() => toggleOncePerBattle(lu.instanceId, ab))}
-                              className={`min-h-[40px] px-3 py-1 rounded-xl border text-xs font-bold cursor-pointer ${
+                              className={`min-h-[44px] px-3 py-1 rounded-xl border text-xs font-bold cursor-pointer ${
                                 spent
                                   ? 'border-[var(--border-main)] text-[var(--text-muted)] line-through opacity-60'
                                   : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
@@ -2500,7 +2530,7 @@ export const BattleHudPage: React.FC = () => {
                                         <div key={uw.id} className="flex justify-between font-mono-hud">
                                           <span>{uw.nameZh ?? uw.nameEn}</span>
                                           <span>
-                                            {uw.range} A{uw.attacks} {uw.skill} S{uw.strength} AP{uw.ap} D{uw.damage}
+                                            {uw.range} A {uw.attacks} {uw.skill} S {uw.strength} AP {uw.ap} D {uw.damage}
                                           </span>
                                         </div>
                                       ))}
@@ -2590,7 +2620,7 @@ export const BattleHudPage: React.FC = () => {
                               }
                             })
                           }
-                          className="w-full min-h-[42px] py-2 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-black text-xs transition cursor-pointer"
+                          className="w-full min-h-[44px] py-2 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-black text-xs transition cursor-pointer"
                         >
                           發動計謀（-{st.cp} CP）
                         </button>

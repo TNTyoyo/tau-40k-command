@@ -18,7 +18,7 @@ export const OwnPhoneModeRow: React.FC<{
       type="button"
       data-testid="switch-to-single-phone"
       onClick={onSwitchToSinglePhone}
-      className="min-h-[36px] shrink-0 px-2 text-[var(--text-muted)] underline underline-offset-4 cursor-pointer"
+      className="min-h-[44px] shrink-0 px-2 text-[var(--text-muted)] underline underline-offset-4 cursor-pointer"
     >
       改成共用一支手機
     </button>

@@ -347,6 +347,9 @@ export interface ValidationIssue {
   messageZh: string;
 }
 
+export type TeachingStageId = 'cp' | 'armyRules' | 'secondaries';
+export type TeachingStages = Record<TeachingStageId, boolean>;
+
 export interface LiveUnitState {
   instanceId: string;
   unitId: string;
@@ -367,6 +370,8 @@ export interface LiveUnitState {
   isBattleShocked: boolean; // 11e: does NOT auto-clear!
   hasMoved: boolean;
   hasShot: boolean;
+  /** Already fought this Fight phase (cleared on every phase change, like hasShot) */
+  hasFought?: boolean;
   hasCharged?: boolean; // 11e: charged this turn -> Fights First highlight in Fight phase
   hasPerformedAction: boolean;
   stratagemLockedThisPhase: boolean; // 11e: 1 stratagem per unit per phase!
@@ -842,6 +847,8 @@ export interface ActiveBattleState {
   isPracticePresetBattle?: boolean;
   /** Teaching mode: guided view hides CP, stratagems, secondaries, battle-shock and army rules */
   simplifiedGame?: boolean;
+  /** Rule groups already added while teaching; only read while simplifiedGame is on */
+  teachingStages?: TeachingStages;
   activeSecondaries: string[];
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];

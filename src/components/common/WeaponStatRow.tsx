@@ -7,11 +7,11 @@ export const WeaponStatRow: React.FC<{ weapon: WeaponProfile }> = ({ weapon: w }
   const melee = w.type === 'melee';
   const cells: [id: string, label: string, value: string][] = [
     ...(melee ? [] : ([['basic-range', '射程', w.range]] as [string, string, string][])),
-    ['basic-attacks', '攻擊 A', w.attacks],
-    [melee ? 'basic-ws' : 'basic-bs', melee ? '命中 WS' : '命中 BS', w.skill],
-    ['basic-s', '力量 S', String(w.strength)],
-    ['basic-ap', '穿甲 AP', String(w.ap)],
-    ['basic-damage', '傷害 D', w.damage],
+    ['basic-attacks', 'A 攻擊', w.attacks],
+    [melee ? 'basic-ws' : 'basic-bs', melee ? 'WS 命中' : 'BS 命中', w.skill],
+    ['basic-s', 'S 力量', String(w.strength)],
+    ['basic-ap', 'AP 穿甲', String(w.ap)],
+    ['basic-damage', 'D 傷害', w.damage],
   ];
   return (
     <div data-testid="weapon-stat-row" className="flex gap-1">

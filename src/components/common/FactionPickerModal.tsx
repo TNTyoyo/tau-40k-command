@@ -95,7 +95,7 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
       aria-label="切換操作陣營（共 29 陣營）"
       aria-haspopup="dialog"
       data-testid="header-faction-trigger"
-      className="min-h-[40px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] transition inline-flex items-center gap-1.5 text-left text-[var(--text-main)] cursor-pointer shrink-0 max-w-[175px] sm:max-w-[220px]"
+      className="min-h-[44px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] transition inline-flex items-center gap-1.5 text-left text-[var(--text-main)] cursor-pointer shrink-0 max-w-[175px] sm:max-w-[220px]"
       title="切換操作陣營（全 29 陣營 11 版完整總覽）"
     >
       <span
@@ -221,11 +221,11 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="選擇戰鎚 40K 陣營"
-      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print"
+      className="fixed inset-0 z-50 bg-[var(--bg-page)] sm:bg-black/65 sm:backdrop-blur-sm flex items-stretch sm:items-center justify-center p-0 sm:p-4 no-print"
       onClick={onClose}
     >
       <div
-        className="tac-card tac-card-accent w-full sm:max-w-3xl rounded-t-2xl sm:rounded-2xl max-h-[88vh] flex flex-col overflow-hidden border-[var(--border-strong)]"
+        className="tac-card tac-card-accent w-full sm:max-w-3xl rounded-none sm:rounded-2xl sm:max-h-[88vh] flex flex-col overflow-hidden border-[var(--border-strong)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Modal Header */}
@@ -293,7 +293,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
                   aria-selected={isActive}
                   data-testid={`faction-tab-${tab.id}`}
                   onClick={() => setActiveGroup(tab.id)}
-                  className={`min-h-[36px] px-3 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`min-h-[44px] px-3 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
                     isActive
                       ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-sm'
                       : 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]'

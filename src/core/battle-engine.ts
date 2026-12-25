@@ -428,8 +428,29 @@ export function endCurrentTurn(battle: ActiveBattleState): ActiveBattleState {
   return next;
 }
 
-export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState {
-  if (battle.isFinished) return battle;
+/** "Already shot / already fought" marks only live for one phase, for both armies. */
+export function clearPhaseActionMarks(battle: ActiveBattleState): ActiveBattleState {
+  const clear = (units: LiveUnitState[]) =>
+    units.some((u) => u.hasShot || u.hasFought)
+      ? units.map((u) => ({ ...u, hasShot: false, hasFought: false }))
+      : units;
+  return {
+    ...battle,
+    liveUnits: clear(battle.liveUnits),
+    ...(battle.players
+      ? {
+          players: {
+            A: { ...battle.players.A, liveUnits: clear(battle.players.A.liveUnits) },
+            B: { ...battle.players.B, liveUnits: clear(battle.players.B.liveUnits) },
+          },
+        }
+      : {}),
+  };
+}
+
+export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleState {
+  if (current.isFinished) return current;
+  const battle = clearPhaseActionMarks(current);
   if (battle.phase === PHASE_ORDER[PHASE_ORDER.length - 1] && isFinalTurn(battle)) {
     return finishBattle(battle);
   }

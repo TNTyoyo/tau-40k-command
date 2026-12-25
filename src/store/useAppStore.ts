@@ -11,6 +11,7 @@ import {
   applyWoundDelta,
   attachOpponentRosterToBattle,
   calculateScoreTotals,
+  clearPhaseActionMarks,
   createBattleFromRoster,
   createDualPlayerBattle,
   switchBattleViewingPlayer,
@@ -30,11 +31,13 @@ import {
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
 import {
   createEmptyRoster,
+  getDefaultPracticeOpponentId,
   getReadyRoster,
   getReadyRosterSize,
   isUntouchedAutoRoster,
   type ReadyRosterSize,
 } from '../core/ready-rosters.ts';
+import { withSimplifiedGame, withTeachingStage } from '../core/teaching-stages.ts';
 import { sanitizeRosterIllegalWargear } from '../core/wargear-engine.ts';
 import type {
   ActiveBattleState,
@@ -48,6 +51,7 @@ import type {
   RosterUnit,
   SpottedTargetProfile,
   Stratagem,
+  TeachingStageId,
   UnitDatasheet,
   WeaponProfile,
 } from '../types/schema.ts';
@@ -132,7 +136,7 @@ interface AppStoreState {
   setBuilderViewMode: (mode: 'checklist' | 'classic') => void;
   setHudViewMode: (mode: 'guided' | 'classic') => void;
   startOwnedModelsBuilder: (factionId: string) => void;
-  startPracticeFromPreset: (factionId: string) => void;
+  startPracticeFromPreset: (factionId: string, opponentFactionId?: string) => void;
   exitPracticeBattle: () => void;
 
   // Faction Switching
@@ -190,6 +194,9 @@ interface AppStoreState {
   /** Undo back to the end of the previous player's turn; false when that turn is no longer remembered */
   returnToPreviousTurn: () => boolean;
   setSimplifiedGame: (on: boolean) => void;
+  setTeachingStage: (stage: TeachingStageId, on: boolean) => void;
+  /** Practice games only: swap in another faction's ready-made 1,000-point army as the opponent */
+  setPracticeOpponent: (factionId: string) => void;
   completeSetupWizard: () => void;
   advancePhase: () => void;
   handoffDualTurn: () => void;
@@ -385,7 +392,7 @@ export const useAppStore = create<AppStoreState>()(
         }
       },
 
-      startPracticeFromPreset: (factionId) => {
+      startPracticeFromPreset: (factionId, opponentFactionId) => {
         const cur = get();
         const targetConfig = getFactionConfig(factionId);
         const curBattleHost = cur.battle?.hostFactionId ?? cur.battle?.factionId;
@@ -399,9 +406,8 @@ export const useAppStore = create<AppStoreState>()(
             : {}),
         };
         const preset = structuredClone(targetConfig.starter1000Roster ?? targetConfig.defaultRoster);
-        // Practise against a real army so targets and saves are filled in; marines practise against T'au
-        const isMarine = targetConfig.id === 'space-marines' || targetConfig.extends === 'space-marines';
-        const oppConfig = getFactionConfig(isMarine ? 'tau' : 'space-marines');
+        // Practise against a real army so targets and saves are filled in
+        const oppConfig = getFactionConfig(opponentFactionId ?? getDefaultPracticeOpponentId(targetConfig.id));
         const oppPreset = structuredClone(oppConfig.starter1000Roster ?? oppConfig.defaultRoster);
         const freshBattle = attachOpponentRosterToBattle(
           createBattleFromRoster(preset, targetConfig.baseline),
@@ -795,7 +801,8 @@ export const useAppStore = create<AppStoreState>()(
       setDualViewMode: (mode) =>
         get().updateBattleWithUndo((b) => ({
           // On my own phone the view is always the phone owner's army (player A)
-          ...(mode === 'own-phone' ? switchBattleViewingPlayer(b, 'A') : b),
+          // Sharing one phone: whoever is taking their turn holds it
+          ...switchBattleViewingPlayer(b, mode === 'own-phone' ? 'A' : getActivePlayer(b)),
           dualViewMode: mode,
         })),
 
@@ -869,7 +876,28 @@ export const useAppStore = create<AppStoreState>()(
         return true;
       },
 
-      setSimplifiedGame: (on) => get().updateBattleWithUndo((b) => ({ ...b, simplifiedGame: on })),
+      setSimplifiedGame: (on) => get().updateBattleWithUndo((b) => withSimplifiedGame(b, on)),
+
+      setTeachingStage: (stage, on) =>
+        get().updateBattleWithUndo((b) => withTeachingStage(b, stage, on)),
+
+      setPracticeOpponent: (factionId) => {
+        const cur = get().battle;
+        if (!cur?.isPracticePresetBattle || !cur.players) return;
+        const cfg = getFactionConfig(factionId);
+        const oppRoster = structuredClone(cfg.starter1000Roster ?? cfg.defaultRoster);
+        // The practice opponent is always player B, whoever is holding the phone right now
+        get().updateBattleWithUndo((b) => {
+          const view = b.viewingPlayer ?? 'A';
+          const mode = b.dualViewMode;
+          const swapped = attachOpponentRosterToBattle(
+            switchBattleViewingPlayer(b, 'A'),
+            oppRoster,
+            b.players!.A.rosterSnapshot
+          );
+          return { ...switchBattleViewingPlayer(swapped, view), dualViewMode: mode };
+        });
+      },
 
       undoBattleStep: () =>
         set((s) => {
@@ -938,10 +966,10 @@ export const useAppStore = create<AppStoreState>()(
 
       setPhaseDirect: (phase) =>
         get().updateBattleWithUndo((b) => ({
-          ...b,
+          ...(phase === b.phase ? b : clearPhaseActionMarks(b)),
           phase,
           isFinished: false,
-          liveUnits: b.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
+          liveUnits: (phase === b.phase ? b : clearPhaseActionMarks(b)).liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
         })),
 
       adjustCp: (who, delta, reason) =>

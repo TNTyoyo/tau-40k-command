@@ -7,6 +7,7 @@ import {
   ChevronDown,
   ChevronUp,
   Crown,
+  Info,
   Minus,
   Plus,
   Search,
@@ -42,6 +43,7 @@ import { hasUnverifiedStats } from '../../core/pending-data.ts';
 import { encodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
+import { describeUnitRoleZh } from '../../core/unit-role.ts';
 import { UnitInfoSheet } from '../common/UnitInfoSheet.tsx';
 
 interface ModelChecklistBuilderProps {
@@ -105,6 +107,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
   const [filter, setFilter] = useState<FilterKey>('ALL');
   const [detOpen, setDetOpen] = useState(false);
   const [enhOpen, setEnhOpen] = useState(false);
+  const [openHintId, setOpenHintId] = useState<string | null>(null);
   const [infoUnit, setInfoUnit] = useState<UnitDatasheet | null>(null);
   const canRestore = replacedRoster !== null && replacedRoster.factionId === roster.factionId;
   const readySize = getReadyRosterSize(factionConfig, roster);
@@ -339,7 +342,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
               type="button"
               data-testid="size-back-to-1000"
               onClick={() => handleSizeSelect('incursion')}
-              className="min-h-[36px] font-bold text-[var(--faction-text)] underline cursor-pointer shrink-0"
+              className="min-h-[44px] font-bold text-[var(--faction-text)] underline cursor-pointer shrink-0"
             >
               上限改 1,000 分
             </button>
@@ -354,7 +357,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
             <button
               type="button"
               onClick={() => handleSizeSelect('practice-500')}
-              className="min-h-[40px] px-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--faction-primary)]/60 text-xs font-bold text-[var(--faction-text)] cursor-pointer"
+              className="min-h-[44px] px-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--faction-primary)]/60 text-xs font-bold text-[var(--faction-text)] cursor-pointer"
             >
               改用 500 分練習局
             </button>
@@ -575,6 +578,18 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
 
                 {/* Copy Counter (- / +) */}
                 <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    data-testid={`unit-hint-${unit.id}`}
+                    aria-expanded={openHintId === unit.id}
+                    aria-label={`${unit.nameZh ?? unit.nameEn} 是做什麼的`}
+                    onClick={() => setOpenHintId((id) => (id === unit.id ? null : unit.id))}
+                    className={`min-h-[44px] min-w-[36px] flex items-center justify-center cursor-pointer ${
+                      openHintId === unit.id ? 'text-[var(--faction-text)]' : 'text-[var(--text-muted)]'
+                    }`}
+                  >
+                    <Info className="w-5 h-5" />
+                  </button>
                   {copyCount > 0 && (
                     <button
                       type="button"
@@ -604,6 +619,29 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                 </div>
               </div>
 
+              {openHintId === unit.id && (
+                <div data-testid="unit-hint" className="space-y-2 pt-2 border-t border-[var(--border-main)]">
+                  <p className="text-sm font-bold leading-relaxed">{describeUnitRoleZh(unit)}</p>
+                  <dl className="grid grid-cols-4 gap-1.5 text-center">
+                    {(
+                      [
+                        ['M', '移動', unit.stats.m],
+                        ['T', '韌性', unit.stats.t],
+                        ['Sv', '護甲', unit.stats.sv],
+                        ['W', '血量', unit.stats.w],
+                      ] as const
+                    ).map(([key, zh, value]) => (
+                      <div key={key} className="rounded-xl bg-[var(--bg-inset)] py-1.5">
+                        <dt className="text-xs text-[var(--text-muted)]">
+                          {key} {zh}
+                        </dt>
+                        <dd className="text-base font-black tabular-nums">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
               {/* Selected unit quick controls: Model Count Tier + Warlord toggle */}
               {copyCount > 0 && (unit.pointsTiers.length > 1 || isChar) && (
                 <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-main)] pl-[56px]">
@@ -614,7 +652,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                           key={tier.models}
                           type="button"
                           onClick={() => handleTierSwitch(unit, firstInst.instanceId, tier.models)}
-                          className={`min-h-[40px] px-2.5 rounded-lg text-xs font-bold border cursor-pointer transition ${
+                          className={`min-h-[44px] px-2.5 rounded-lg text-xs font-bold border cursor-pointer transition ${
                             firstInst.modelCount === tier.models
                               ? 'bg-[var(--faction-soft)] border-[var(--faction-primary)] text-[var(--faction-text)]'
                               : 'bg-[var(--bg-inset)] border-[var(--border-main)] text-[var(--text-muted)]'
@@ -630,7 +668,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                     <button
                       type="button"
                       onClick={() => setWarlord(firstInst.instanceId)}
-                      className={`min-h-[40px] px-3 rounded-lg text-xs font-bold border inline-flex items-center gap-1 cursor-pointer transition ${
+                      className={`min-h-[44px] px-3 rounded-lg text-xs font-bold border inline-flex items-center gap-1 cursor-pointer transition ${
                         isWarlord
                           ? 'bg-amber-500/20 border-amber-500/60 text-amber-500'
                           : 'bg-[var(--bg-inset)] border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -793,7 +831,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                                   enhancementId: equipped ? undefined : enh.id,
                                 }))
                               }
-                              className={`min-h-[40px] px-2.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                              className={`min-h-[44px] px-2.5 rounded-lg text-xs font-bold border cursor-pointer ${
                                 equipped
                                   ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
                                   : 'bg-[var(--bg-surface)] text-[var(--text-main)] border-[var(--border-strong)]'
@@ -858,7 +896,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                     showToast('已複製軍表代碼，請對手在「選對手開戰」貼上', 'success');
                   }
                 }}
-                className="min-h-[36px] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer"
+                className="min-h-[44px] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer"
               >
                 複製軍表代碼給對手
               </button>

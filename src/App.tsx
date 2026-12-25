@@ -150,7 +150,10 @@ export function App() {
     matchHistory,
     showToast,
     openOnboardingHome,
+    hasCompletedOnboarding,
+    onboardingOpen,
   } = useAppStore();
+  const homeOpen = !hasCompletedOnboarding || onboardingOpen;
 
   const [factionPickerOpen, setFactionPickerOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
@@ -317,7 +320,8 @@ export function App() {
         </div>
       )}
 
-      <div className="min-h-screen flex flex-col pb-32 lg:pb-6">
+      {/* The home screen replaces the app completely; nothing of the page below may show through or be read out */}
+      <div className={`min-h-screen ${homeOpen ? 'hidden' : 'flex'} flex-col pb-32 lg:pb-6`}>
         {/* Clean De-cluttered Single-Row Top Header */}
         <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
@@ -393,7 +397,7 @@ export function App() {
                   aria-expanded={moreMenuOpen}
                   aria-haspopup="menu"
                   aria-label="開啟工具與戰報選單"
-                  className={`min-h-[38px] px-2 sm:px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer ${
+                  className={`min-h-[44px] px-2 sm:px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer ${
                     isMoreTabActive || moreMenuOpen
                       ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
                       : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
@@ -489,7 +493,7 @@ export function App() {
                   aria-expanded={settingsMenuOpen}
                   aria-haspopup="menu"
                   aria-label="開啟顯示與設定選單"
-                  className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`min-h-[44px] min-w-[44px] justify-center px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
                     settingsMenuOpen
                       ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
                       : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
@@ -731,7 +735,7 @@ export function App() {
 
       {/* Mobile Floating Glassmorphic Bottom Navigation Dock (4 Core Tabs) */}
       <div
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-2.5 pt-1 pointer-events-none no-print"
+        className={`${homeOpen ? 'hidden' : 'lg:hidden'} fixed bottom-0 inset-x-0 z-40 px-3 pb-2.5 pt-1 pointer-events-none no-print`}
         style={{ paddingBottom: 'max(0.65rem, env(safe-area-inset-bottom))' }}
       >
         <nav
