@@ -88,7 +88,7 @@ async function setup(A: Phone, B: Phone) {
     await p.tap(p.id('onboarding-owned-models'), '選「用我手上的模型組軍隊」');
     await p.tap(p.id(`onboarding-faction-${p.side === 'A' ? 'tau' : 'space-marines'}`), '選陣營');
     await p.snap('checklist');
-    if (!(await p.tap(p.id('checklist-step-2-starter1k'), '載入 1000 分範本'))) throw new Error('無法載入 1000 分範本');
+    if (!(await p.tap(p.id('checklist-ready-1000'), '載入 1000 分範本'))) throw new Error('無法載入 1000 分範本');
     await p.page.waitForTimeout(400);
     if (!(await p.btn(/複製.*代碼/).count())) {
       log(p.who, '交換軍表', 'stuck', '對方要我的「軍表代碼」，但新手清單頁沒有複製按鈕，要切到「完整軍表編輯」才找得到', `copy-${p.side}`);
@@ -235,7 +235,7 @@ async function veteranProbes(browser: any) {
     })(),
     (async () => { // 擲骰卡目標體質、交棒按鈕
       const { ctx, page, p } = await open();
-      await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('checklist-step-2-starter1k'), '1000'); await p.tap(p.id('checklist-primary-cta'), '下一步'); await p.id('quick-opponent-select').selectOption('space-marines');
+      await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('checklist-ready-1000'), '1000'); await p.tap(p.id('checklist-primary-cta'), '下一步'); await p.id('quick-opponent-select').selectOption('space-marines');
       for (const t of ['quick-own-phone', 'quick-attacker-A', 'quick-first-A', 'quick-launch']) await p.tap(p.id(t), t);
       for (let i = 0; i < 3; i++) await p.tap(p.id('guided-primary-next'), '下一步');
       await p.tap(p.id('open-ranged-dice-coach'), '擲骰卡'); const sheet = page.locator('[data-testid=dice-step-coach-sheet]');

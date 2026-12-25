@@ -16,6 +16,7 @@ Object.defineProperty(globalThis, 'window', {
   value: { localStorage: globalThis.localStorage, matchMedia: () => ({ matches: true }) },
 });
 const { useAppStore } = await import('../src/store/useAppStore.ts');
+const { getFactionConfig } = await import('../src/core/faction-registry.ts');
 
 async function reload() {
   const saved = mem.get('tau-tactical-command-store-v4')!;
@@ -55,4 +56,25 @@ test('Service Worker 安裝時就快取首頁引用的 JS 與 CSS', () => {
   const sw = fs.readFileSync('public/sw.js', 'utf8');
   assert.match(sw, /'install'[\s\S]*cacheAppShell\(index\)/);
   assert.ok(sw.indexOf('cache.add(href)') < sw.indexOf("cache.put('./index.html'"));
+});
+
+test('舊版自動塞入的軍表會清成空的，玩家自己載入或正在對戰的保留', async () => {
+  const auto = structuredClone(getFactionConfig('tau').starter1000Roster!);
+  const start = (roster: typeof auto) =>
+    useAppStore.setState({
+      activeFactionId: 'tau',
+      roster,
+      rostersByFaction: {},
+      battle: null,
+      battlesByFaction: {},
+    });
+  start(auto);
+  assert.equal((await reload()).roster.units.length, 0);
+
+  start({ ...auto, updatedAt: new Date().toISOString() });
+  assert.equal((await reload()).roster.units.length, auto.units.length);
+
+  start(auto);
+  useAppStore.getState().startQuickBattle();
+  assert.equal((await reload()).roster.units.length, auto.units.length);
 });

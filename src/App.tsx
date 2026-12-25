@@ -293,7 +293,7 @@ export function App() {
                   確定要恢復出廠預設嗎？
                 </h2>
                 <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  此操作將清空瀏覽器本機儲存的自訂軍表、進行中的對戰進度與戰報紀錄，並重新載入最新 11 版預設範本（含星際戰士、鈦帝國、帝皇禁軍、歐克蠻人）與新手精簡模式。
+                  這會刪掉這台裝置上所有軍表、進行中的對戰和戰報，回到第一次打開的樣子，無法復原。
                 </p>
               </div>
             </div>
@@ -694,7 +694,7 @@ export function App() {
                         <div className="min-w-0">
                           <div className="text-xs font-black">恢復出廠預設</div>
                           <div className="text-[11px] text-[var(--text-muted)]">
-                            清空本機紀錄並重載 11E 預設範本
+                            刪除所有軍表、對戰和戰報
                           </div>
                         </div>
                       </button>

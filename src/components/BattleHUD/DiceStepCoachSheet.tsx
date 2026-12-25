@@ -30,13 +30,21 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 }) => {
   const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
 
-  const aliveUnits = useMemo(
-    () =>
-      battle.liveUnits.filter(
-        (lu) => lu.deploymentStatus === 'board' && lu.currentModels > 0
-      ),
-    [battle.liveUnits]
-  );
+  // Units without a weapon for this phase are left out, so the card never opens on a dead end
+  const aliveUnits = useMemo(() => {
+    const alive = battle.liveUnits.filter(
+      (lu) => lu.deploymentStatus === 'board' && lu.currentModels > 0
+    );
+    const armed = alive.filter((lu) => {
+      const ds = unitMap.get(lu.unitId);
+      if (!ds) return false;
+      const ru = roster.units.find((u) => u.instanceId === lu.instanceId);
+      const loadout = ru ? resolveUnitLoadout(ds, ru, faction.factionId) : ds;
+      const weapons = mode === 'melee' ? loadout.meleeWeapons : loadout.rangedWeapons;
+      return weapons.length > 0;
+    });
+    return armed.length > 0 ? armed : alive;
+  }, [battle.liveUnits, roster.units, unitMap, faction.factionId, mode]);
 
   const [selectedUnitId, setSelectedUnitId] = useState<string>(aliveUnits[0]?.instanceId ?? '');
   const [selectedWeaponId, setSelectedWeaponId] = useState<string>('');

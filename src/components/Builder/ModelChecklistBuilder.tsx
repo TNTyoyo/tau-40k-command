@@ -37,14 +37,21 @@ import {
   getUnlockedDispositionsForRoster,
 } from '../../data/mission-deck-11e.ts';
 import { copyText } from '../../core/clipboard.ts';
+import { getReadyRosterSize, type ReadyRosterSize } from '../../core/ready-rosters.ts';
 import { encodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
-import type { BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
+import type { ArmyRoster, BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
 import { UnitInfoSheet } from '../common/UnitInfoSheet.tsx';
 
 interface ModelChecklistBuilderProps {
   onSwitchToClassic: () => void;
 }
+
+const READY_SIZES: { size: ReadyRosterSize; labelZh: string; noteZh: string }[] = [
+  { size: '500', labelZh: '500 分', noteZh: '入門練習' },
+  { size: '1000', labelZh: '1,000 分', noteZh: '標準小局' },
+  { size: '2000', labelZh: '2,000 分', noteZh: '正式大局' },
+];
 
 type FilterKey = 'ALL' | 'SELECTED' | 'CHARACTER' | 'BATTLELINE' | 'OTHER';
 
@@ -61,8 +68,9 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
     updateRosterUnit,
     setWarlord,
     fixIllegalWargear,
-    loadStarter1000Roster,
-    loadDefaultFactionRoster,
+    loadReadyRoster,
+    clearRoster,
+    setRoster,
     startNewBattleWizard,
     showToast,
   } = useAppStore();
@@ -96,6 +104,10 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
   const [detOpen, setDetOpen] = useState(false);
   const [enhOpen, setEnhOpen] = useState(false);
   const [infoUnit, setInfoUnit] = useState<UnitDatasheet | null>(null);
+  // The list that a clear or a ready-made army just replaced, so one tap brings it back
+  const [replaced, setReplaced] = useState<ArmyRoster | null>(null);
+  const canRestore = replaced !== null && replaced.factionId === roster.factionId;
+  const readySize = getReadyRosterSize(factionConfig, roster);
   const fixRef = useRef<HTMLDivElement | null>(null);
 
   const nonLegendsUnits = useMemo(
@@ -208,12 +220,22 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
     }
   };
 
-  const handleSizeSelect = (size: BattleSizeId) => {
-    updateRosterMeta({ battleSize: size });
-    if (size === 'practice-500') {
-      showToast('已切換至 500 分入門練習局（新手練習規模，非官方賽事標準）', 'info', 3500);
-    }
+  const rememberCurrent = () => setReplaced(roster.units.length > 0 ? roster : null);
+
+  const handleLoadReady = (size: ReadyRosterSize, labelZh: string) => {
+    rememberCurrent();
+    loadReadyRoster(size);
+    setFilter('SELECTED');
+    showToast(`已幫你配好 ${labelZh}，可以直接增減`, 'success');
   };
+
+  const handleClear = () => {
+    rememberCurrent();
+    clearRoster();
+    setFilter('ALL');
+  };
+
+  const handleSizeSelect = (size: BattleSizeId) => updateRosterMeta({ battleSize: size });
 
   const handleTierSwitch = (unit: UnitDatasheet, instanceId: string, models: number) => {
     updateRosterUnit(instanceId, (ru) => {
@@ -306,21 +328,20 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
           />
         </div>
 
-        {roster.battleSize === 'practice-500' && (
-          <div className="rounded-xl border border-[var(--faction-primary)]/40 bg-[var(--faction-soft)] px-3 py-2 text-xs text-[var(--text-main)] leading-snug">
-            <strong>新手練習規模</strong>（非官方賽事標準）：上限 500 分、最多 1 個強化，不用硬湊到 1,000 分就能先打一場。
-          </div>
-        )}
-
-        {(roster.battleSize === 'strike-force' || roster.battleSize === 'onslaught') && (
+        {roster.battleSize !== 'incursion' && (
           <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--bg-inset)] px-3 py-1.5 text-xs text-[var(--text-muted)]">
-            <span>目前為：{summary.sizeRules.nameZh}</span>
+            <span>
+              {roster.battleSize === 'practice-500'
+                ? '500 分入門練習局（非官方規模）'
+                : `目前為：${summary.sizeRules.nameZh}`}
+            </span>
             <button
               type="button"
+              data-testid="size-back-to-1000"
               onClick={() => handleSizeSelect('incursion')}
-              className="font-bold text-[var(--faction-text)] underline cursor-pointer"
+              className="min-h-[36px] font-bold text-[var(--faction-text)] underline cursor-pointer shrink-0"
             >
-              切回 1,000 分
+              上限改 1,000 分
             </button>
           </div>
         )}
@@ -341,75 +362,64 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
         )}
       </section>
 
-      {/* Size and ready-made lists: one tap away, not in the way */}
+      {/* Ready-made lists: open while the list is empty, one tap away afterwards */}
       <details
+        key={roster.units.length === 0 ? 'empty' : 'filled'}
         data-testid="checklist-size-panel"
         open={roster.units.length === 0 || undefined}
         className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
       >
         <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
-          不想自己選？載入現成軍表，或換規模
+          不想自己選？幫我配好一隊
         </summary>
-        <div className="p-3 pt-0 space-y-2">
-          <div className="text-xs text-[var(--text-muted)]">幫我選好整隊</div>
-          <div className="grid grid-cols-2 gap-1.5">
-            {factionConfig.starter1000Roster && (
-              <button
-                type="button"
-                data-testid="checklist-step-2-starter1k"
-                onClick={() => {
-                  loadStarter1000Roster();
-                  showToast(`已載入「${factionConfig.nameZh}」1,000 分現成軍表`, 'success');
-                }}
-                className="min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-xs font-black text-[var(--faction-text)] cursor-pointer"
-              >
-                1,000 分現成軍表
-              </button>
-            )}
+        <div className="p-3 pt-0 grid grid-cols-3 gap-1.5">
+          {READY_SIZES.map(({ size, labelZh, noteZh }) => (
             <button
+              key={size}
               type="button"
-              data-testid="checklist-step-2-standard2k"
-              onClick={() => {
-                loadDefaultFactionRoster();
-                showToast(`已載入「${factionConfig.nameZh}」2,000 分現成軍表`, 'success');
-              }}
-              className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold cursor-pointer"
-            >
-              2,000 分現成軍表
-            </button>
-          </div>
-          <div className="pt-1 text-xs text-[var(--text-muted)]">自己選，分數上限是</div>
-          {/* 1000 vs 500 Scale Quick Toggle */}
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-main)]">
-            <button
-              type="button"
-              data-testid="size-toggle-incursion"
-              aria-pressed={roster.battleSize === 'incursion'}
-              onClick={() => handleSizeSelect('incursion')}
-              className={`min-h-[44px] px-2 rounded-lg text-xs font-black cursor-pointer transition ${
-                roster.battleSize === 'incursion'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-main)] border border-[var(--border-strong)] shadow-sm'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+              data-testid={`checklist-ready-${size}`}
+              aria-pressed={readySize === size && roster.units.length > 0}
+              onClick={() => handleLoadReady(size, labelZh)}
+              className={`min-h-[52px] rounded-xl border text-sm font-black cursor-pointer ${
+                readySize === size && roster.units.length > 0
+                  ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-inset)]'
               }`}
             >
-              1,000 分（標準）
+              {labelZh}
+              <span className="block text-xs font-semibold text-[var(--text-muted)]">{noteZh}</span>
             </button>
-            <button
-              type="button"
-              data-testid="size-toggle-practice-500"
-              aria-pressed={roster.battleSize === 'practice-500'}
-              onClick={() => handleSizeSelect('practice-500')}
-              className={`min-h-[44px] px-2 rounded-lg text-xs font-black cursor-pointer transition ${
-                roster.battleSize === 'practice-500'
-                  ? 'bg-[var(--faction-soft)] text-[var(--faction-text)] border border-[var(--faction-primary)]/60 shadow-sm'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-              }`}
-            >
-              500 分入門練習局
-            </button>
-          </div>
+          ))}
         </div>
       </details>
+
+      {(roster.units.length > 0 || canRestore) && (
+        <div className="flex items-center justify-end gap-4 text-sm text-[var(--text-muted)]">
+          {canRestore && (
+            <button
+              type="button"
+              data-testid="checklist-restore"
+              onClick={() => {
+                setRoster(replaced);
+                setReplaced(null);
+              }}
+              className="min-h-[44px] underline underline-offset-4 cursor-pointer"
+            >
+              復原剛才的軍表（{replaced.units.length} 隊）
+            </button>
+          )}
+          {roster.units.length > 0 && (
+            <button
+              type="button"
+              data-testid="checklist-clear"
+              onClick={handleClear}
+              className="min-h-[44px] underline underline-offset-4 cursor-pointer"
+            >
+              清空重選
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Plain-Language Error & 1-Tap Fixes */}
       {plainFixes.length > 0 && (

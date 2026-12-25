@@ -28,6 +28,13 @@ import {
   type FactionFxEvent,
 } from '../core/faction-fx.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
+import {
+  createEmptyRoster,
+  getReadyRoster,
+  getReadyRosterSize,
+  isUntouchedAutoRoster,
+  type ReadyRosterSize,
+} from '../core/ready-rosters.ts';
 import { sanitizeRosterIllegalWargear } from '../core/wargear-engine.ts';
 import type {
   ActiveBattleState,
@@ -137,6 +144,8 @@ interface AppStoreState {
   setRoster: (roster: ArmyRoster) => void;
   setOpponentRoster: (roster: ArmyRoster | null) => void;
   setRosterDisposition: (disposition: ForceDispositionId | undefined) => void;
+  /** Replaces the current list with a ready-made one of the given size */
+  loadReadyRoster: (size: ReadyRosterSize) => void;
   loadDefaultFactionRoster: () => void;
   loadStarter1000Roster: () => boolean;
   loadValidationDemoRoster: () => boolean;
@@ -235,7 +244,7 @@ export const useAppStore = create<AppStoreState>()(
       battleUndoStackByFaction: {},
       noviceMode: true,
       completedTutorialIds: [],
-      roster: structuredClone(INITIAL_FACTION.starter1000Roster ?? INITIAL_FACTION.defaultRoster),
+      roster: createEmptyRoster(INITIAL_FACTION),
       opponentRoster: null,
       battle: null,
       battleUndoStack: [],
@@ -317,14 +326,9 @@ export const useAppStore = create<AppStoreState>()(
         const cur = get();
         const targetConfig = getFactionConfig(factionId);
         const curBattleHost = cur.battle?.hostFactionId ?? cur.battle?.factionId;
-        const curCfg = getFactionConfig(cur.roster.factionId);
-        const isUntouchedInitialDefault =
-          !cur.rostersByFaction[cur.roster.factionId] &&
-          (cur.roster.id === curCfg.defaultRoster.id ||
-            cur.roster.id === curCfg.starter1000Roster?.id);
         const savedRosters: Record<string, ArmyRoster> = {
           ...cur.rostersByFaction,
-          ...(cur.battle?.isPracticePresetBattle || isUntouchedInitialDefault
+          ...(cur.battle?.isPracticePresetBattle || cur.roster.units.length === 0
             ? {}
             : { [cur.roster.factionId]: cur.roster }),
         };
@@ -337,24 +341,9 @@ export const useAppStore = create<AppStoreState>()(
               : { [cur.activeFactionId]: null }),
         };
 
-        const existingRoster = savedRosters[targetConfig.id];
-        let nextRoster: ArmyRoster;
-        if (existingRoster) {
-          nextRoster = existingRoster;
-        } else {
-          const primaryDet =
-            targetConfig.baseline.detachments.find((d) => d.dpCost <= 2) ??
-            targetConfig.baseline.detachments[0];
-          nextRoster = {
-            id: `owned-${targetConfig.id}-${Date.now()}`,
-            name: `${targetConfig.nameZh}・我的模型軍表`,
-            factionId: targetConfig.id,
-            battleSize: 'incursion',
-            selectedDetachmentIds: primaryDet ? [primaryDet.id] : [],
-            units: [],
-            updatedAt: new Date().toISOString(),
-          };
-        }
+        const saved = savedRosters[targetConfig.id];
+        const existingRoster = saved && saved.units.length > 0 ? saved : undefined;
+        const nextRoster = existingRoster ?? createEmptyRoster(targetConfig);
         const nextBattleCandidate = savedBattles[targetConfig.id] ?? null;
         const nextBattleHost = nextBattleCandidate?.hostFactionId ?? nextBattleCandidate?.factionId;
         const nextBattle =
@@ -412,7 +401,7 @@ export const useAppStore = create<AppStoreState>()(
           savedRosters[targetConfig.id] ??
           (cur.roster.factionId === targetConfig.id
             ? cur.roster
-            : structuredClone(targetConfig.defaultRoster));
+            : createEmptyRoster(targetConfig));
         set({
           activeFactionId: targetConfig.id,
           // NEVER write the practice preset into rostersByFaction or overwrite saved custom roster!
@@ -444,7 +433,7 @@ export const useAppStore = create<AppStoreState>()(
           savedBattle && savedBattleHost === fid ? savedBattle : null;
         const restoredRoster =
           cur.rostersByFaction[fid] ??
-          (cur.roster.factionId === fid ? cur.roster : structuredClone(getFactionConfig(fid).defaultRoster));
+          (cur.roster.factionId === fid ? cur.roster : createEmptyRoster(getFactionConfig(fid)));
         set({
           battle: restoredBattle,
           roster: restoredRoster,
@@ -485,12 +474,7 @@ export const useAppStore = create<AppStoreState>()(
         };
 
         const nextRoster =
-          savedRosters[targetConfig.id] ??
-          structuredClone(
-            cur.noviceMode
-              ? (targetConfig.starter1000Roster ?? targetConfig.defaultRoster)
-              : targetConfig.defaultRoster
-          );
+          savedRosters[targetConfig.id] ?? createEmptyRoster(targetConfig);
         const candidateBattle = savedBattles[targetConfig.id] ?? null;
         const candidateHost = candidateBattle?.hostFactionId ?? candidateBattle?.factionId;
         const nextBattle =
@@ -572,49 +556,31 @@ export const useAppStore = create<AppStoreState>()(
             battleUndoStack: switchedFaction ? (savedUndoStacks[nextFactionId] ?? []) : s.battleUndoStack,
           };
         }),
-      loadDefaultFactionRoster: () => {
-        const cur = get();
-        const cfg = getFactionConfig(cur.activeFactionId);
-        const fresh = {
-          ...structuredClone(cfg.defaultRoster),
-          updatedAt: new Date().toISOString(),
-        };
-        set((s) => ({
-          roster: fresh,
-          rostersByFaction: {
-            ...s.rostersByFaction,
-            [cfg.id]: fresh,
-          },
-        }));
-      },
-      loadStarter1000Roster: () => {
-        const cur = get();
-        const cfg = getFactionConfig(cur.activeFactionId);
-        if (!cfg.starter1000Roster) return false;
-        const fresh = {
-          ...structuredClone(cfg.starter1000Roster),
-          updatedAt: new Date().toISOString(),
-        };
+      loadReadyRoster: (size) => {
+        const cfg = getFactionConfig(get().activeFactionId);
+        const stamp = new Date().toISOString();
+        const fresh = { ...getReadyRoster(cfg, size), updatedAt: stamp };
         set((s) => {
-          let nextOpp = s.opponentRoster;
-          if (nextOpp && nextOpp.battleSize !== 'incursion') {
-            const oppCfg = getFactionConfig(nextOpp.factionId);
-            if (oppCfg.starter1000Roster) {
-              nextOpp = {
-                ...structuredClone(oppCfg.starter1000Roster),
-                updatedAt: new Date().toISOString(),
-              };
-            }
-          }
+          // Keep a ready-made opponent at the same size; never replace a list the opponent sent
+          const oppCfg = s.opponentRoster ? getFactionConfig(s.opponentRoster.factionId) : null;
+          const resizeOpponent =
+            s.opponentRoster &&
+            oppCfg &&
+            s.opponentRoster.battleSize !== fresh.battleSize &&
+            getReadyRosterSize(oppCfg, s.opponentRoster) !== null;
           return {
             roster: fresh,
-            opponentRoster: nextOpp,
-            rostersByFaction: {
-              ...s.rostersByFaction,
-              [cfg.id]: fresh,
-            },
+            opponentRoster: resizeOpponent
+              ? { ...getReadyRoster(oppCfg, size), updatedAt: stamp }
+              : s.opponentRoster,
+            rostersByFaction: { ...s.rostersByFaction, [cfg.id]: fresh },
           };
         });
+      },
+      loadDefaultFactionRoster: () => get().loadReadyRoster('2000'),
+      loadStarter1000Roster: () => {
+        if (!getFactionConfig(get().activeFactionId).starter1000Roster) return false;
+        get().loadReadyRoster('1000');
         return true;
       },
       loadValidationDemoRoster: () => {
@@ -1582,6 +1548,12 @@ export const useAppStore = create<AppStoreState>()(
         // Safely migrate outdated Stage-1 / Stage-2 or overflowed starter rosters without touching custom user rosters
         const healStarterRoster = (r?: ArmyRoster): ArmyRoster | undefined => {
           if (!r) return undefined;
+          const savedBattleOf = persisted.battlesByFaction?.[r.factionId] ?? persisted.battle;
+          const inUse =
+            (savedBattleOf?.hostFactionId ?? savedBattleOf?.factionId) === r.factionId &&
+            !savedBattleOf?.archivedAt;
+          const cfg = getFactionConfig(r.factionId);
+          if (!inUse && isUntouchedAutoRoster(cfg, r)) return createEmptyRoster(cfg);
           if (r.id === 'custodes-starter-2000') {
             const custodesCfg = getFactionConfig('adeptus-custodes');
             const custodesDefault = custodesCfg.defaultRoster;

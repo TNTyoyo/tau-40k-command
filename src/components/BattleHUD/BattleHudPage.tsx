@@ -104,6 +104,8 @@ export const BattleHudPage: React.FC = () => {
     openCalculatorWithWeapon,
     startNewBattleWizard,
     startQuickBattle,
+    setActiveTab,
+    startPracticeFromPreset,
     resetCurrentBattle,
     showToast,
     activeFx,
@@ -175,17 +177,39 @@ export const BattleHudPage: React.FC = () => {
   );
   const faction = factionConfig.baseline;
 
+  if ((!battle || !battle.setupCompleted) && roster.units.length === 0) {
+    return (
+      <div className="tac-card p-8 text-center space-y-4" data-testid="battle-needs-army">
+        <div className="text-lg font-black">先組一支軍隊，才能開打</div>
+        <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto">
+          你的{factionConfig.nameZh}軍表還是空的。想先玩玩看，可以直接打練習局，軍表和對手都會配好。
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab('builder')}
+            className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-sm cursor-pointer"
+          >
+            去組軍
+          </button>
+          <button
+            type="button"
+            onClick={() => startPracticeFromPreset(activeFactionId)}
+            className="touch-btn px-5 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] font-bold text-sm cursor-pointer"
+          >
+            先打練習局
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (!battle) {
     return (
       <div className="tac-card tac-card-accent dataslate-stripe p-8 text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--faction-border)] bg-[var(--faction-soft)] text-xs font-mono-hud font-bold text-[var(--faction-text)]">
-          {factionConfig.nameZh} · {factionConfig.nameEn}
-        </div>
-        <div className="text-lg font-black text-[var(--text-main)]">
-          尚未啟動【{factionConfig.nameZh}】實戰對戰
-        </div>
+        <div className="text-lg font-black text-[var(--text-main)]">還沒開始對戰</div>
         <p className="text-sm text-[var(--text-muted)] max-w-md mx-auto">
-          各陣營實戰儀表板與計分狀態已完全隔離。從目前【{factionConfig.nameZh}】軍表「{roster.name}」進入 11 版開戰流程精靈，或直接快速開打進入五階段實戰儀表板。
+          會用你的軍表「{roster.name}」開打。
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <button
@@ -193,14 +217,14 @@ export const BattleHudPage: React.FC = () => {
             onClick={startNewBattleWizard}
             className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-sm hover:brightness-110 transition cursor-pointer"
           >
-            開始 11 版開戰精靈
+            選對手開戰
           </button>
           <button
             type="button"
             onClick={startQuickBattle}
             className="touch-btn px-5 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] font-bold text-sm transition cursor-pointer"
           >
-            快速直接開打
+            不設對手，直接開打
           </button>
         </div>
       </div>

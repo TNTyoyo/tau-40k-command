@@ -67,6 +67,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
     setRosterDisposition,
     loadDefaultFactionRoster,
     loadStarter1000Roster,
+    loadReadyRoster,
     loadValidationDemoRoster,
     updateRosterMeta,
     toggleDetachment,
@@ -1031,6 +1032,17 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
                   <Sparkles className="w-3.5 h-3.5" /> 1,000 分新手開局
                 </button>
               )}
+              <button
+                type="button"
+                data-testid="classic-ready-500"
+                onClick={() => {
+                  loadReadyRoster('500');
+                  notify(`已載入「${factionConfig.nameZh}」500 分入門軍表`, 'success');
+                }}
+                className="inline-flex items-center px-2.5 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold cursor-pointer transition hover:border-[var(--faction-primary)]"
+              >
+                500 分入門
+              </button>
               {!noviceMode && factionConfig.validationDemoRoster && (
                 <button
                   type="button"

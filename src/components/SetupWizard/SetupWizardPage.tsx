@@ -44,6 +44,7 @@ import {
   isLeaderDatasheet,
   isSupportCharacter,
 } from '../../core/formation-engine.ts';
+import { getReadyRoster, type ReadyRosterSize } from '../../core/ready-rosters.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import {
   BATTLEFIELD_LAYOUTS_11E,
@@ -60,6 +61,7 @@ import { useAppStore } from '../../store/useAppStore.ts';
 import type {
   ArmyRoster,
   BattleLayoutId,
+  BattleSizeId,
   ForceDispositionId,
   LiveUnitState,
 } from '../../types/schema.ts';
@@ -85,6 +87,11 @@ function DispositionIcon({
   if (iconKey === 'compass') return <Compass className={className} />;
   if (iconKey === 'gem') return <Gem className={className} />;
   return <Shield className={className} />;
+}
+
+function readySizeForBattle(size: BattleSizeId): ReadyRosterSize {
+  if (size === 'practice-500') return '500';
+  return size === 'incursion' ? '1000' : '2000';
 }
 
 function rollOffPair(): { a: number; b: number; winner: 'A' | 'B' } {
@@ -305,11 +312,9 @@ export const SetupWizardPage: React.FC = () => {
     }
   };
 
-  const handleLoadQuickTemplateB = (factionId: string, size: '1000' | '2000') => {
+  const handleLoadQuickTemplateB = (factionId: string, size: ReadyRosterSize) => {
     const cfg = getFactionConfig(factionId);
-    const tpl = size === '1000' && cfg.starter1000Roster ? cfg.starter1000Roster : cfg.defaultRoster;
-    const cloned = structuredClone(tpl);
-    applyOpponentRoster(cloned);
+    applyOpponentRoster(getReadyRoster(cfg, size));
     // The quick start shows the chosen opponent in place, so a toast would only cover it
     if (flow === 'full') showToast(`已為玩家 B 載入 ${cfg.nameZh} ${size} 分範本軍表`, 'success');
   };
@@ -474,8 +479,7 @@ export const SetupWizardPage: React.FC = () => {
   );
 
   if (flow === 'quick') {
-    const size: '1000' | '2000' =
-      roster.battleSize === 'incursion' || roster.battleSize === 'practice-500' ? '1000' : '2000';
+    const size = readySizeForBattle(roster.battleSize);
     const missing = [
       !opponentRoster && '選對手',
       !picked.phones && '選幾支手機',
@@ -771,13 +775,10 @@ export const SetupWizardPage: React.FC = () => {
           rosterName.startsWith(factionName) ? rosterName : `${factionName} · ${rosterName}`;
         const battleSizeMismatch =
           Boolean(opponentRoster && cfgB && roster.battleSize !== opponentRoster.battleSize);
-        const targetOppSize: '1000' | '2000' =
-          roster.battleSize === 'incursion' || roster.battleSize === 'practice-500' ? '1000' : '2000';
-        const canQuickSyncOpp = Boolean(
-          opponentRoster &&
-            cfgB &&
-            (targetOppSize === '1000' ? cfgB.starter1000Roster : cfgB.defaultRoster)
-        );
+        const isSmallGame = roster.battleSize === 'practice-500';
+        const targetOppSize = readySizeForBattle(roster.battleSize);
+        const targetOppLabel = Number(targetOppSize).toLocaleString('en-US');
+        const canQuickSyncOpp = Boolean(opponentRoster && cfgB);
         return (
         <div className="space-y-4">
           {battleSizeMismatch && opponentRoster && cfgB && (
@@ -799,7 +800,7 @@ export const SetupWizardPage: React.FC = () => {
                   onClick={() => handleLoadQuickTemplateB(opponentRoster.factionId, targetOppSize)}
                   className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-xs hover:brightness-110 cursor-pointer shrink-0"
                 >
-                  一鍵切換對手為 {targetOppSize === '1000' ? '1,000' : '2,000'} 分範本
+                  一鍵切換對手為 {targetOppLabel} 分範本
                 </button>
               )}
             </div>
@@ -999,10 +1000,12 @@ export const SetupWizardPage: React.FC = () => {
                   <button
                     type="button"
                     data-testid="opp-load-1000-btn"
-                    onClick={() => handleLoadQuickTemplateB(oppTemplateFactionId, '1000')}
+                    onClick={() =>
+                      handleLoadQuickTemplateB(oppTemplateFactionId, isSmallGame ? '500' : '1000')
+                    }
                     className="min-h-[40px] px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] text-xs font-black text-[var(--text-main)] cursor-pointer transition"
                   >
-                    載入 1,000 分
+                    {isSmallGame ? '載入 500 分' : '載入 1,000 分'}
                   </button>
                   <button
                     type="button"

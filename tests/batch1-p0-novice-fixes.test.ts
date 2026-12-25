@@ -54,29 +54,23 @@ test('Batch 1 P0 (1.1): Scoreboard secondaryCap matches CA 2026-27 (45) and stan
   );
 });
 
-test('Batch 1 P0 (1.2): Fresh store defaults to 1,000-pt zero-error starter roster & novice faction switch uses 1,000-pt starter', () => {
+test('Batch 1 P0 (1.2): Fresh store and first faction switch start with an empty 1,000-pt list', () => {
   const initialState = useAppStore.getState();
-  const tauCfg = getFactionConfig('tau');
   assert.equal(initialState.roster.factionId, 'tau');
   assert.equal(initialState.roster.battleSize, 'incursion');
-  assert.equal(initialState.roster.id, tauCfg.starter1000Roster?.id);
+  assert.equal(initialState.roster.units.length, 0);
 
-  const evalInit = evaluateRoster(initialState.roster, tauCfg.baseline, tauCfg.validators);
-  assert.equal(evalInit.isValid, true);
-  assert.ok(evalInit.totalPoints <= 1000);
-
-  // Untouched faction switch in noviceMode loads 1,000-pt starter roster
-  useAppStore.getState().setNoviceMode(true);
-  useAppStore.getState().setActiveFactionId('necrons');
-  const necronsCfg = getFactionConfig('necrons');
-  const afterSwitch = useAppStore.getState().roster;
-  assert.equal(afterSwitch.factionId, 'necrons');
-  assert.equal(afterSwitch.battleSize, 'incursion');
-  if (necronsCfg.starter1000Roster) {
-    assert.equal(afterSwitch.id, necronsCfg.starter1000Roster.id);
+  for (const novice of [true, false]) {
+    useAppStore.getState().setNoviceMode(novice);
+    useAppStore.getState().setActiveFactionId(novice ? 'necrons' : 'orks');
+    const afterSwitch = useAppStore.getState().roster;
+    assert.equal(afterSwitch.factionId, novice ? 'necrons' : 'orks');
+    assert.equal(afterSwitch.battleSize, 'incursion');
+    assert.equal(afterSwitch.units.length, 0);
   }
 
   // Restore tau for clean shared store state
+  useAppStore.getState().setNoviceMode(true);
   useAppStore.getState().setActiveFactionId('tau');
 
   const builderSrc = fs.readFileSync(
@@ -93,7 +87,7 @@ test('Batch 1 P0 (1.2): Fresh store defaults to 1,000-pt zero-error starter rost
   );
   // Decluttered: the header picks the faction and the single bottom button opens the battle setup
   assert.equal(checklistSrc.includes('checklist-novice-3step-guide'), false);
-  assert.ok(checklistSrc.includes('data-testid="checklist-step-2-starter1k"'));
+  assert.ok(checklistSrc.includes('checklist-ready-${size}'));
   assert.ok(checklistSrc.includes('data-testid="checklist-primary-cta"'));
   assert.ok(checklistSrc.includes('startNewBattleWizard();'));
   assert.equal(checklistSrc.includes('startQuickBattle'), false);
