@@ -39,7 +39,11 @@ import {
   calculateScoreTotals,
   getMeleeSpecialistUnits,
   getRelevantStratagems,
+  getActivePlayer,
   getWarlordBonusCpAbility,
+  isCommandCpClaimed,
+  isFinalTurn,
+  isOpponentWarlordBonusDue,
   isRound1PrimaryLocked,
   isBelowHalfStrength,
   isDamagedVehicle,
@@ -56,7 +60,9 @@ import { SetupWizardPage } from '../SetupWizard/SetupWizardPage.tsx';
 import { UnitStatNameplate } from '../common/UnitStatNameplate.tsx';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { GuidedBattleView } from './GuidedBattleView.tsx';
+import { BattleFinishedCard } from './BattleFinishedCard.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
+import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 
 function improveSkillDisplay(skill: string): string {
@@ -81,6 +87,7 @@ export const BattleHudPage: React.FC = () => {
     switchToMyTurn,
     switchToOpponentTurn,
     switchViewingPlayer,
+    setDualViewMode,
     adjustOpponentUnitWounds,
     attachOpponentRosterMidBattle,
     setPhaseDirect,
@@ -204,6 +211,10 @@ export const BattleHudPage: React.FC = () => {
     return <SetupWizardPage />;
   }
 
+  if (battle.isFinished) {
+    return <BattleFinishedCard battle={battle} />;
+  }
+
   if (hudViewMode === 'guided') {
     return (
       <GuidedBattleView
@@ -291,6 +302,8 @@ export const BattleHudPage: React.FC = () => {
   const montkaOn = battle.selectedDetachmentIds.includes('tau-montka') && battle.round <= 3;
   const kauyonOn = battle.selectedDetachmentIds.includes('tau-kauyon') && battle.round >= 3;
 
+  const cpClaimed = isCommandCpClaimed(battle);
+  const oppCpGain = isOpponentWarlordBonusDue(battle) ? 2 : 1;
   const guardTouch = (fn: () => void) => {
     if (touchLocked) {
       notify('已開啟防誤觸鎖定，請先點擊上方解鎖按鈕', 'warn');
@@ -387,27 +400,41 @@ export const BattleHudPage: React.FC = () => {
   const shotDoneCount = activeBoardUnits.filter((u) => u.hasShot).length;
   const coach = factionConfig.phaseCoach;
 
+  const isSinglePhone = battle.dualViewMode === 'single-phone';
+  const handleEndTurn = () => {
+    guardTouch(() => {
+      handoffDualTurn();
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      const next = useAppStore.getState().battle;
+      if (!next || next.isFinished) return;
+      const slot = next.players?.[getActivePlayer(next)];
+      notify(
+        `${isSinglePhone ? '已交棒，' : ''}第 ${next.round} 回合：輪到${slot?.factionNameZh ?? '對手'}的指揮階段`,
+        'success'
+      );
+    });
+  };
+
   const isDualFightHandoff = Boolean(
     battle.players && battle.phase === 'fight' && !isOpponentTurn
   );
 
   const handlePrimaryAdvance = () => {
+    if (isDualFightHandoff) {
+      handleEndTurn();
+      return;
+    }
     guardTouch(() => {
-      if (isDualFightHandoff && oppSlot) {
-        handoffDualTurn();
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-        notify(`已交棒給【玩家 ${oppSlotKey} · ${oppSlot.factionNameZh}】！進入其指揮階段`, 'success');
-      } else {
-        advancePhase();
-        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-      }
+      advancePhase();
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     });
   };
 
   const handleClaimCommandCp = (stepKey: 'cmd-cp' | 'opp-cp') => {
     guardTouch(() => {
-      if (checkedSteps[stepKey]) return;
+      if (cpClaimed) return;
       let addedMine = 1;
+      let addedOpp = 1;
       let bonusAdded = false;
       updateBattleWithUndo((b) => {
         const res = applyCommandPhaseCpClaim(b, {
@@ -417,22 +444,24 @@ export const BattleHudPage: React.FC = () => {
           phaseContextZh: stepKey === 'opp-cp' ? '對手指揮階段' : '我方指揮階段',
         });
         addedMine = res.myAdded;
+        addedOpp = res.oppAdded;
         bonusAdded = res.warlordBonusAdded;
         return res.battle;
       });
       setCheckedSteps((p) => ({ ...p, [stepKey]: true }));
       if (bonusAdded) {
         notify(
-          `已領取指揮點：我方 +${addedMine} CP（核心 +1 ＋ ${warlordCpAbility?.nameZh ?? '戰帥能力'} +1）、對手 +1 CP`,
+          `已領取指揮點：我方 +${addedMine} CP（核心 +1 ＋ ${warlordCpAbility?.nameZh ?? '戰帥能力'} +1）、對手 +${addedOpp} CP`,
           'success'
         );
       } else {
-        notify('已領取指揮點：雙方各 +1 核心 CP', 'success');
+        notify(`已領取指揮點：我方 +${addedMine} CP、對手 +${addedOpp} CP`, 'success');
       }
     });
   };
 
   const nextPhaseButtonLabel = (() => {
+    if (battle.phase === 'fight' && isFinalTurn(battle)) return '結束第 5 回合 → 看最終比分';
     if (isOpponentTurn) {
       if (battle.phase === 'command') return '對手指揮完成 → 進入對手移動階段';
       if (battle.phase === 'movement') return '對手移動完成 → 進入對手射擊階段';
@@ -449,7 +478,7 @@ export const BattleHudPage: React.FC = () => {
         ? coach?.chargeEmptyNextCtaZh ?? '無近戰特化單位（通常跳過）→ 進入近戰階段'
         : '衝鋒完成 → 進入近戰階段';
     }
-    if (isDualFightHandoff && oppSlot) {
+    if (isDualFightHandoff && oppSlot && isSinglePhone) {
       return `結束我方回合 · 交棒給玩家 ${oppSlotKey}（${oppSlot.factionNameZh}）→`;
     }
     return '結束我方回合 → 切換至對手回合';
@@ -537,7 +566,13 @@ export const BattleHudPage: React.FC = () => {
 
         <div className="p-2.5 sm:p-3.5 space-y-2 sm:space-y-3">
           {/* Lightweight Single-Device Dual-Perspective Switcher (when both rosters loaded) */}
-          {battle.players && (
+          {battle.players && !isSinglePhone && (
+            <OwnPhoneModeRow
+              factionNameZh={battle.players[battle.viewingPlayer ?? 'A'].factionNameZh}
+              onSwitchToSinglePhone={() => setDualViewMode('single-phone')}
+            />
+          )}
+          {battle.players && isSinglePhone && (
             <div className="flex items-center justify-between gap-1.5 pb-1.5 sm:pb-2 border-b border-[var(--border-main)] text-xs">
               <div className="flex items-center gap-1 text-[var(--text-muted)] font-bold shrink-0">
                 <ArrowLeftRight className="w-3.5 h-3.5 text-[var(--faction-text)] shrink-0" />
@@ -603,17 +638,8 @@ export const BattleHudPage: React.FC = () => {
                 <button
                   type="button"
                   data-testid="dual-quick-handoff-btn"
-                  onClick={() => {
-                    guardTouch(() => {
-                      handoffDualTurn();
-                      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-                      notify(
-                        `已交棒給【玩家 ${oppSlotKey} · ${oppSlot.factionNameZh}】！進入其指揮階段`,
-                        'success'
-                      );
-                    });
-                  }}
-                  title={`結束目前回合並一鍵交棒給玩家 ${oppSlotKey}（${oppSlot.factionNameZh}）`}
+                  onClick={handleEndTurn}
+                  title={isSinglePhone ? '結束整個回合並把手機交給另一位玩家' : '結束整個回合，輪到另一位玩家'}
                   className={`min-h-[32px] sm:min-h-[38px] px-2.5 sm:px-3 py-1 rounded-xl border font-black text-[11px] sm:text-xs inline-flex items-center gap-1 transition cursor-pointer truncate max-w-[235px] sm:max-w-none ${
                     isOpponentTurn
                       ? 'border-red-500/80 bg-red-500/18 text-red-300'
@@ -622,7 +648,7 @@ export const BattleHudPage: React.FC = () => {
                 >
                   <ArrowLeftRight className="w-3 h-3 shrink-0" />
                   <span className="truncate">
-                    {isOpponentTurn ? '防禦中' : '我方回合'} · 交棒{oppSlotKey}
+                    {isOpponentTurn ? '對手回合' : '我方回合'} · {isSinglePhone ? '交棒' : '結束'}
                   </span>
                 </button>
               ) : isOpponentTurn ? (
@@ -1123,25 +1149,25 @@ export const BattleHudPage: React.FC = () => {
                   <button
                     type="button"
                     data-testid="claim-command-cp-opp-btn"
-                    disabled={Boolean(checkedSteps['opp-cp'])}
+                    disabled={cpClaimed}
                     onClick={() => handleClaimCommandCp('opp-cp')}
                     className={`touch-btn min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs inline-flex items-center gap-1.5 transition ${
-                      checkedSteps['opp-cp']
+                      cpClaimed
                         ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
                         : includeWarlordBonusNow
                           ? 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110 ring-1 ring-[var(--accent-gold)]/70'
                           : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
                     }`}
                   >
-                    {includeWarlordBonusNow && !checkedSteps['opp-cp'] && (
+                    {includeWarlordBonusNow && !cpClaimed && (
                       <Crown className="w-3.5 h-3.5 shrink-0" />
                     )}
                     <span>
-                      {checkedSteps['opp-cp']
+                      {cpClaimed
                         ? '已領取指揮點 ✓'
                         : includeWarlordBonusNow
-                          ? '領取指揮點（我方 +2 CP · 對手 +1）'
-                          : '領取指揮點（雙方各 +1 核心 CP）'}
+                          ? `領取指揮點（我方 +2 CP · 對手 +${oppCpGain}）`
+                          : `領取指揮點（我方 +1 CP · 對手 +${oppCpGain}）`}
                     </span>
                   </button>
                   {warlordLiveUnit && (
@@ -1345,25 +1371,25 @@ export const BattleHudPage: React.FC = () => {
                     <button
                       type="button"
                       data-testid="claim-command-cp-btn"
-                      disabled={Boolean(checkedSteps['cmd-cp'])}
+                      disabled={cpClaimed}
                       onClick={() => handleClaimCommandCp('cmd-cp')}
                       className={`min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs inline-flex items-center gap-1.5 transition ${
-                        checkedSteps['cmd-cp']
+                        cpClaimed
                           ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
                           : includeWarlordBonusNow
                             ? 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110 ring-1 ring-[var(--accent-gold)]/70'
                             : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
                       }`}
                     >
-                      {includeWarlordBonusNow && !checkedSteps['cmd-cp'] && (
+                      {includeWarlordBonusNow && !cpClaimed && (
                         <Crown className="w-3.5 h-3.5 shrink-0" />
                       )}
                       <span>
-                        {checkedSteps['cmd-cp']
+                        {cpClaimed
                           ? '已領取指揮點 ✓'
                           : includeWarlordBonusNow
-                            ? '領取指揮點（我方 +2 CP · 對手 +1）'
-                            : '領取指揮點（雙方各 +1 核心 CP）'}
+                            ? `領取指揮點（我方 +2 CP · 對手 +${oppCpGain}）`
+                            : `領取指揮點（我方 +1 CP · 對手 +${oppCpGain}）`}
                       </span>
                     </button>
                     {warlordLiveUnit && (

@@ -15,8 +15,12 @@ import {
   applyAttackDamage,
   applyCommandPhaseCpClaim,
   calculateScoreTotals,
+  getActivePlayer,
   getWarlordBonusCpAbility,
   isBelowHalfStrength,
+  isCommandCpClaimed,
+  isFinalTurn,
+  isOpponentWarlordBonusDue,
   isRound1PrimaryLocked,
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
@@ -30,6 +34,7 @@ import type { ActiveBattleState, ArmyRoster, PhaseId, RoundScore } from '../../t
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { DiceStepCoachSheet } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
+import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
 import { UnitWoundPanel } from './UnitWoundPanel.tsx';
 
 interface GuidedBattleViewProps {
@@ -59,6 +64,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     advancePhase,
     handoffDualTurn,
     switchViewingPlayer,
+    setDualViewMode,
     setPhaseDirect,
     updateBattleWithUndo,
     updateRoundScore,
@@ -92,7 +98,6 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const [diceCoachOpen, setDiceCoachOpen] = useState<boolean>(false);
   const [diceCoachMode, setDiceCoachMode] = useState<'ranged' | 'melee'>('ranged');
   const [missionMapOpen, setMissionMapOpen] = useState<boolean>(false);
-  const [claimedTurnKeys, setClaimedTurnKeys] = useState<Record<string, boolean>>({});
 
   const activeStep: VirtualStep = inDeployStep
     ? 'deploy'
@@ -134,8 +139,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const bonusCpEligible = Boolean(warlordAlive && warlordCpAbility);
   const earnedRounds = battle.extraCpEarnedRounds ?? [];
   const cpClaimedThisRound = earnedRounds.includes(battle.round);
-  const turnClaimKey = `${viewingPlayer}-${battle.round}-${battle.activeTurn}`;
-  const isCpClaimedThisTurn = Boolean(claimedTurnKeys[turnClaimKey]);
+  const isCpClaimedThisTurn = isCommandCpClaimed(battle);
+  const oppCpGain = isOpponentWarlordBonusDue(battle) ? 2 : 1;
+  const isSinglePhone = battle.dualViewMode === 'single-phone';
 
   const isWarlordDestroyed = Boolean(warlordLive && warlordLive.deploymentStatus === 'destroyed');
   const includeWarlordBonusNow = bonusCpEligible && !cpClaimedThisRound;
@@ -155,14 +161,13 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       bonusAdded = res.warlordBonusAdded;
       return res.battle;
     });
-    setClaimedTurnKeys((prev) => ({ ...prev, [turnClaimKey]: true }));
     if (bonusAdded) {
       showToast(
-        `已領取指揮點：我方 +${addedMine} CP（核心 +1 ＋ ${warlordCpAbility?.nameZh ?? '戰帥能力'} +1）、對手 +1 CP`,
+        `已領取指揮點：我方 +${addedMine} CP（核心 +1 ＋ ${warlordCpAbility?.nameZh ?? '戰帥能力'} +1）、對手 +${oppCpGain} CP`,
         'success'
       );
     } else {
-      showToast('已領取指揮點：雙方各 +1 核心 CP', 'success');
+      showToast(`已領取指揮點：我方 +${addedMine} CP、對手 +${oppCpGain} CP`, 'success');
     }
   };
 
@@ -180,9 +185,16 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     if (inScoringStep) {
       setInScoringStep(false);
       setFightSubStep(0);
-      if (battle.players && battle.activeTurn === 'mine' && oppSlot) {
+      if (battle.players) {
         handoffDualTurn();
-        showToast(`已交棒給【玩家 ${oppKey} · ${oppSlot.factionNameZh}】！進入其指揮階段`, 'success');
+        const next = useAppStore.getState().battle;
+        if (next && !next.isFinished) {
+          const slot = next.players?.[getActivePlayer(next)];
+          showToast(
+            `${isSinglePhone ? '已交棒，' : ''}第 ${next.round} 回合：輪到${slot?.factionNameZh ?? '對手'}的指揮階段`,
+            'success'
+          );
+        }
       } else {
         advancePhase();
       }
@@ -199,6 +211,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       scrollToTopInstant();
       return;
     }
+    // Core CP is gained automatically in the rules, so never let a beginner skip past it
+    if (battle.phase === 'command' && !isCpClaimedThisTurn) handleClaimCp();
     advancePhase();
     scrollToTopInstant();
   };
@@ -436,8 +450,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               {isCpClaimedThisTurn
                 ? '已領取本回合指揮點 ✓'
                 : includeWarlordBonusNow
-                  ? '領取指揮點（我方 +2 CP · 對手 +1）'
-                  : '領取指揮點（雙方各 +1 核心 CP）'}
+                  ? `領取指揮點（我方 +2 CP · 對手 +${oppCpGain}）`
+                  : `領取指揮點（我方 +1 CP · 對手 +${oppCpGain}）`}
             </button>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               {includeWarlordBonusNow && warlordLive && warlordCpAbility
@@ -769,7 +783,13 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 
       {/* Compact Top HUD Bar */}
       <section className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3 space-y-2.5">
-        {battle.players && (
+        {battle.players && !isSinglePhone && (
+          <OwnPhoneModeRow
+            factionNameZh={factionConfig.nameZh}
+            onSwitchToSinglePhone={() => setDualViewMode('single-phone')}
+          />
+        )}
+        {battle.players && isSinglePhone && (
           <div
             data-testid="guided-dual-switcher"
             className="grid grid-cols-2 gap-1.5 pb-2 border-b border-[var(--border-main)]"
@@ -907,9 +927,13 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   ? '聚攏完成 → 交替戰鬥'
                   : '戰鬥完成 → 全體整隊'
                 : activeStep === 'scoring'
-                  ? battle.players && battle.activeTurn === 'mine' && oppSlot
-                    ? `完成計分 · 交棒給玩家 ${oppKey}（${oppSlot.factionNameZh}）`
-                    : '完成計分，換下一回合'
+                  ? isFinalTurn(battle)
+                    ? '完成計分，看最終比分'
+                    : isSinglePhone && isMyTurn && oppSlot
+                      ? `完成計分 · 交棒給${oppSlot.factionNameZh}`
+                      : isMyTurn
+                        ? '完成計分，換對手回合'
+                        : '完成計分，換我方回合'
                   : '完成，下一步'}
             </span>
             <ArrowRight className="w-5 h-5" />

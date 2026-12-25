@@ -5,6 +5,8 @@ import {
   applyAttacksToOpponentUnit,
   isRound1PrimaryLocked,
   applyOpponentUnitWoundDelta,
+  endCurrentTurn,
+  getActivePlayer,
   applyWoundDelta,
   attachOpponentRosterToBattle,
   calculateScoreTotals,
@@ -777,7 +779,8 @@ export const useAppStore = create<AppStoreState>()(
 
       setDualViewMode: (mode) =>
         get().updateBattleWithUndo((b) => ({
-          ...b,
+          // On my own phone the view is always the phone owner's army (player A)
+          ...(mode === 'own-phone' ? switchBattleViewingPlayer(b, 'A') : b),
           dualViewMode: mode,
         })),
 
@@ -897,10 +900,10 @@ export const useAppStore = create<AppStoreState>()(
 
       handoffDualTurn: () =>
         get().updateBattleWithUndo((b) => {
-          const advanced = advanceBattlePhase(b);
-          if (!advanced.players) return advanced;
-          const target: 'A' | 'B' = (advanced.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A';
-          return switchBattleViewingPlayer(advanced, target);
+          const ended = endCurrentTurn(b);
+          // On two separate phones each player keeps their own view for the whole game
+          if (ended.isFinished || !ended.players || ended.dualViewMode !== 'single-phone') return ended;
+          return switchBattleViewingPlayer(ended, getActivePlayer(ended));
         }),
 
       switchToMyTurn: () => get().updateBattleWithUndo((b) => switchBattleToMyTurn(b)),
@@ -912,6 +915,7 @@ export const useAppStore = create<AppStoreState>()(
         get().updateBattleWithUndo((b) => ({
           ...b,
           phase,
+          isFinished: false,
           liveUnits: b.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
         })),
 
@@ -1463,8 +1467,10 @@ export const useAppStore = create<AppStoreState>()(
         }),
 
       archiveCurrentBattle: () => {
-        const b = get().battle;
-        if (!b) return null;
+        const current = get().battle;
+        if (!current) return null;
+        // The report always belongs to the phone owner, whichever army is on screen
+        const b = switchBattleViewingPlayer(current, 'A');
         const totals = calculateScoreTotals(b);
         const faction = getFactionById(b.factionId);
         const analytics = b.analytics

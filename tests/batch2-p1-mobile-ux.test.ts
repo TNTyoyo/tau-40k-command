@@ -166,7 +166,7 @@ test('3-persona playtest regressions: next-phase-cta handoff binding, GuidedBatt
   );
   assert.ok(guidedSrc.includes('data-testid="guided-dual-switcher"'));
   assert.ok(guidedSrc.includes('handoffDualTurn()'));
-  assert.ok(guidedSrc.includes('`${viewingPlayer}-${battle.round}-${battle.activeTurn}`'));
+  assert.ok(guidedSrc.includes('isCommandCpClaimed(battle)'));
   assert.ok(guidedSrc.includes('roster={activeRoster}'));
 
   // 3. createBattleFromRoster defaults to 11E CA 2026-27 (45 / 45 VP caps)

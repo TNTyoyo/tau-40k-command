@@ -268,8 +268,10 @@ export const SetupWizardPage: React.FC = () => {
         : rawMissionB;
 
   const defender: 'A' | 'B' = attacker === 'A' ? 'B' : 'A';
-  const labelA = `玩家 A（${cfgA.nameZh}）`;
-  const labelB = opponentRoster && cfgB ? `玩家 B（${cfgB.nameZh}）` : `玩家 B（${oppManualName || '對手'}）`;
+  // Two phones both call their owner "player A", so spell out who is who
+  const isOwnPhone = dualViewMode === 'own-phone';
+  const labelA = `玩家 A${isOwnPhone ? '・我' : ''}（${cfgA.nameZh}）`;
+  const labelB = opponentRoster && cfgB ? `玩家 B${isOwnPhone ? '・對手' : ''}（${cfgB.nameZh}）` : `玩家 B（${oppManualName || '對手'}）`;
 
   const applyOpponentRoster = (next: ArmyRoster) => {
     const nextCfg = getFactionConfig(next.factionId);
@@ -1598,7 +1600,7 @@ export const SetupWizardPage: React.FC = () => {
                     選擇對戰操作模式（雙軍表已載入）
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
-                    兩者皆可隨時查閱「對手部隊活卡」並可在實戰頁頂部自由切換單機雙人視角。
+                    兩者皆可隨時查閱「對手部隊活卡」並可在實戰頁頂部改成共用一支手機。
                   </div>
                 </div>
                 <div className="inline-flex rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-1">
@@ -1637,6 +1639,11 @@ export const SetupWizardPage: React.FC = () => {
                 進攻方：<b>{attacker === 'A' ? labelA : labelB}</b> · 先手：
                 <b className="text-[var(--accent-gold)]">{firstTurn === 'A' ? labelA : labelB}</b>
               </div>
+              {opponentRoster && isOwnPhone && (
+                <div className="font-bold text-[var(--text-main)]">
+                  開打前先跟對手的手機核對：進攻方和先手的「陣營」要一樣。
+                </div>
+              )}
             </div>
           </div>
         </div>

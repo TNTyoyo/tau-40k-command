@@ -382,7 +382,51 @@ export function applyAttackDamage(
   return { unit: next, woundsLost, modelsLost: unit.currentModels - next.currentModels };
 }
 
+/** Which player ('A' / 'B') is taking the current turn, independent of the current view. */
+export function getActivePlayer(battle: ActiveBattleState): 'A' | 'B' {
+  const view = battle.viewingPlayer ?? 'A';
+  return battle.activeTurn === 'mine' ? view : view === 'A' ? 'B' : 'A';
+}
+
+/** True while the second player is taking the final turn of battle round 5. */
+export function isFinalTurn(battle: ActiveBattleState): boolean {
+  return battle.round >= 5 && (battle.activeTurn === 'mine') !== battle.goingFirst;
+}
+
+function finishBattle(battle: ActiveBattleState): ActiveBattleState {
+  if (battle.isFinished) return battle;
+  return {
+    ...battle,
+    isFinished: true,
+    logs: [
+      {
+        id: `log-finish-${Date.now()}`,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+        round: battle.round,
+        turn: battle.activeTurn,
+        phase: battle.phase,
+        message: '第 5 回合結束，對局完成',
+      },
+      ...battle.logs.slice(0, 49),
+    ],
+  };
+}
+
+/** Ends the whole current turn from any phase (or finishes the battle after the final turn). */
+export function endCurrentTurn(battle: ActiveBattleState): ActiveBattleState {
+  let next = battle;
+  for (let i = 0; i <= PHASE_ORDER.length; i++) {
+    next = advanceBattlePhase(next);
+    if (next.isFinished || next.activeTurn !== battle.activeTurn) break;
+  }
+  return next;
+}
+
 export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState {
+  if (battle.isFinished) return battle;
+  if (battle.phase === PHASE_ORDER[PHASE_ORDER.length - 1] && isFinalTurn(battle)) {
+    return finishBattle(battle);
+  }
   const idx = PHASE_ORDER.indexOf(battle.phase);
   // Clear 11e per-phase stratagem locks and FTGG state on phase transition
   const unlockedUnits = battle.liveUnits.map((u) => ({
@@ -512,6 +556,7 @@ export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState
  */
 export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
   if (battle.activeTurn === 'mine') return battle;
+  if (isFinalTurn(battle)) return finishBattle(battle);
 
   const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
   const nextTurnUnits = battle.liveUnits.map((u) => ({
@@ -599,6 +644,7 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
  */
 export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleState {
   if (battle.activeTurn === 'opponent') return battle;
+  if (isFinalTurn(battle)) return finishBattle(battle);
 
   const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
   const nextTurnUnits = battle.liveUnits.map((u) => ({
@@ -1390,6 +1436,31 @@ export function unitHasStrategicCommanderAbility(ds?: UnitDatasheet | null): boo
   return Boolean(getWarlordBonusCpAbility(ds));
 }
 
+/** The living Warlord's "+1 CP at the start of the battle round" ability, if any. */
+export function getActiveWarlordCpAbility(
+  liveUnits: LiveUnitState[],
+  factionId: string
+): { nameEn: string; nameZh: string } | null {
+  const warlord = liveUnits.find((u) => u.isWarlord);
+  if (!warlord || warlord.deploymentStatus === 'destroyed' || warlord.currentModels <= 0) return null;
+  return getWarlordBonusCpAbility(
+    getFactionById(factionId).units.find((u) => u.id === warlord.unitId)
+  );
+}
+
+/** The bonus is gained at the start of the battle round, so the opponent's is due at the same time as mine. */
+export function isOpponentWarlordBonusDue(battle: ActiveBattleState): boolean {
+  const oppSlot = battle.players?.[(battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A'];
+  if (!oppSlot || (battle.oppExtraCpEarnedRounds ?? []).includes(battle.round)) return false;
+  return Boolean(getActiveWarlordCpAbility(oppSlot.liveUnits, oppSlot.factionId));
+}
+
+const cpTurnKey = (battle: ActiveBattleState) => `${battle.round}-${getActivePlayer(battle)}`;
+
+export function isCommandCpClaimed(battle: ActiveBattleState): boolean {
+  return (battle.cpClaimedTurns ?? []).includes(cpTurnKey(battle));
+}
+
 export interface ClaimCommandCpOptions {
   warlordNameZh?: string;
   warlordAbilityZh?: string;
@@ -1407,7 +1478,8 @@ export interface ClaimCommandCpResult {
 
 /**
  * Atomically grants core +1 CP to both players and, when eligible and not yet claimed this round,
- * grants the Warlord's +1 battle-round bonus CP (marking `extraCpEarnedRounds`).
+ * grants each living Warlord's +1 battle-round bonus CP (marking `extraCpEarnedRounds` /
+ * `oppExtraCpEarnedRounds`) and records that this turn's CP was claimed.
  */
 export function applyCommandPhaseCpClaim(
   battle: ActiveBattleState,
@@ -1417,7 +1489,8 @@ export function applyCommandPhaseCpClaim(
   const alreadyClaimedBonusThisRound = prevEarned.includes(battle.round);
   const warlordBonusAdded = Boolean(opts.canClaimWarlordBonus && !alreadyClaimedBonusThisRound);
   const myAdded = 1 + (warlordBonusAdded ? 1 : 0);
-  const oppAdded = 1;
+  const oppBonusAdded = isOpponentWarlordBonusDue(battle);
+  const oppAdded = 1 + (oppBonusAdded ? 1 : 0);
   const nextMyCp = Math.max(0, battle.myCp + myAdded);
   const nextOppCp = Math.max(0, battle.oppCp + oppAdded);
 
@@ -1446,6 +1519,10 @@ export function applyCommandPhaseCpClaim(
     extraCpEarnedRounds: warlordBonusAdded
       ? Array.from(new Set([...prevEarned, battle.round]))
       : prevEarned,
+    oppExtraCpEarnedRounds: oppBonusAdded
+      ? [...(battle.oppExtraCpEarnedRounds ?? []), battle.round]
+      : battle.oppExtraCpEarnedRounds,
+    cpClaimedTurns: Array.from(new Set([...(battle.cpClaimedTurns ?? []), cpTurnKey(battle)])),
     analytics: {
       ...curAnalytics,
       roundsPlayed: Math.max(curAnalytics.roundsPlayed, battle.round),

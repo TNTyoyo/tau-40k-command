@@ -2,7 +2,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-import { applyAttackDamage, applyAttacksToOpponentUnit, createDualPlayerBattle, isRound1PrimaryLocked } from '../src/core/battle-engine.ts';
+import {
+  applyAttackDamage,
+  applyAttacksToOpponentUnit,
+  applyCommandPhaseCpClaim,
+  createDualPlayerBattle,
+  endCurrentTurn,
+  getActivePlayer,
+  isCommandCpClaimed,
+  isRound1PrimaryLocked,
+  switchToMyTurn,
+} from '../src/core/battle-engine.ts';
 import { buildDiceCoachPlan, getDamageRange, scaleWeaponCountToSurvivors } from '../src/core/dice-coach.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
 import { getEffectivePrimaryMissions, PRIMARY_MISSIONS_11E } from '../src/data/mission-deck-11e.ts';
@@ -127,4 +137,79 @@ test('接戰範圍統一為 11 版的 2"', () => {
   const guided = fs.readFileSync('src/components/BattleHUD/GuidedBattleView.tsx', 'utf8');
   assert.ok(guided.includes('接戰範圍（2&quot; 內）'));
   assert.equal(guided.includes('接戰範圍（1&quot;'), false);
+});
+
+function load(b: ActiveBattleState) {
+  useAppStore.setState({ battle: b, activeFactionId: 'tau', battlesByFaction: {}, battleUndoStack: [] });
+  return () => useAppStore.getState().battle!;
+}
+
+test('各自手機：整局都停在機主視角', () => {
+  const cur = load(newBattle('own-phone'));
+  for (let turn = 0; turn < 9; turn++) {
+    useAppStore.getState().handoffDualTurn();
+    assert.equal(cur().viewingPlayer, 'A');
+    assert.equal(cur().factionId, 'tau');
+    assert.equal(cur().dualViewMode, 'own-phone');
+    assert.equal(cur().activeTurn, turn % 2 === 0 ? 'opponent' : 'mine');
+  }
+  assert.equal(cur().round, 5);
+});
+
+test('共用手機：任何階段交棒都直接進入對方的指揮階段', () => {
+  const cur = load(newBattle('single-phone'));
+  useAppStore.getState().setPhaseDirect('shooting');
+  useAppStore.getState().handoffDualTurn();
+  assert.equal(cur().phase, 'command');
+  assert.equal(cur().viewingPlayer, 'B');
+  assert.equal(cur().activeTurn, 'mine');
+  assert.equal(cur().round, 1);
+  useAppStore.getState().handoffDualTurn();
+  assert.equal(cur().viewingPlayer, 'A');
+  assert.equal(cur().round, 2);
+});
+
+test('第 5 回合最後一個回合結束後宣告對局完成，不會繞回去', () => {
+  for (const first of ['A', 'B'] as const) {
+    let b = newBattle('own-phone', first);
+    for (let i = 0; i < 9; i++) b = endCurrentTurn(b);
+    assert.equal(b.round, 5);
+    assert.ok(!b.isFinished);
+    const done = endCurrentTurn(b);
+    assert.equal(done.isFinished, true);
+    assert.equal(done.round, 5);
+    assert.deepEqual(endCurrentTurn(done), done);
+  }
+  let b = newBattle('own-phone', 'A');
+  for (let i = 0; i < 9; i++) b = endCurrentTurn(b);
+  assert.equal(switchToMyTurn(b).isFinished, true);
+});
+
+test('戰帥額外 CP：戰輪開始時雙方同時拿，且換視角不會重領', () => {
+  const opts = { canClaimWarlordBonus: true, phaseContextZh: '指揮階段' };
+  let b = applyCommandPhaseCpClaim(newBattle(), opts).battle;
+  assert.deepEqual([b.myCp, b.oppCp], [2, 2]);
+  assert.equal(isCommandCpClaimed(b), true);
+  b = endCurrentTurn(b);
+  assert.equal(isCommandCpClaimed(b), false);
+  b = applyCommandPhaseCpClaim(b, opts).battle;
+  assert.deepEqual([b.myCp, b.oppCp], [3, 3]);
+  // 對手戰帥陣亡後不再拿額外 CP
+  const dead = newBattle();
+  dead.players!.B.liveUnits = dead.players!.B.liveUnits.map((u) =>
+    u.isWarlord ? { ...u, currentModels: 0, deploymentStatus: 'destroyed' as const } : u
+  );
+  assert.equal(applyCommandPhaseCpClaim(dead, opts).oppAdded, 1);
+});
+
+test('戰報永遠以機主陣營為主角', () => {
+  const b = newBattle('single-phone');
+  b.roundScores[1] = { round: 2, myPrimary: 10, mySecondary: 0, oppPrimary: 4, oppSecondary: 0 };
+  load(b);
+  useAppStore.getState().switchViewingPlayer('B');
+  const rec = useAppStore.getState().archiveCurrentBattle()!;
+  assert.equal(rec.factionId, 'tau');
+  assert.deepEqual([rec.myTotalVp, rec.oppTotalVp, rec.result], [10, 4, 'WIN']);
+  assert.equal(getActivePlayer(useAppStore.getState().battle!), 'A');
+  useAppStore.getState().resetCurrentBattle('empty');
 });

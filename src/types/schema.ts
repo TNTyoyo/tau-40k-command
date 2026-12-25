@@ -830,6 +830,10 @@ export interface ActiveBattleState {
   secondaryMode?: 'tactical' | 'fixed';
   extraCpEarnedRounds?: number[];
   oppExtraCpEarnedRounds?: number[];
+  /** Turns ("round-player") whose core Command phase CP was already claimed */
+  cpClaimedTurns?: string[];
+  /** Set once the last turn of battle round 5 ends */
+  isFinished?: boolean;
   isSample?: boolean;
   isPracticePresetBattle?: boolean;
   activeSecondaries: string[];
