@@ -40,6 +40,7 @@ import {
   getMeleeSpecialistUnits,
   getRelevantStratagems,
   getWarlordBonusCpAbility,
+  isRound1PrimaryLocked,
   isBelowHalfStrength,
   isDamagedVehicle,
   PHASE_ORDER,
@@ -322,8 +323,8 @@ export const BattleHudPage: React.FC = () => {
       const secondaryKey = side === 'mine' ? 'mySecondary' : 'oppSecondary';
       const sideLabel = side === 'mine' ? '我方' : '對手';
 
-      // Round 1 locks Primary to 0 per 11e rules -> apply quick VP directly to Secondary
-      if (battle.round === 1) {
+      // Decks without round 1 primary scoring: apply quick VP directly to Secondary
+      if (battle.round === 1 && isRound1PrimaryLocked(battle)) {
         const curSec = rs[secondaryKey];
         const nextSec = Math.max(0, Math.min(15, curSec + delta));
         if (nextSec === curSec) {

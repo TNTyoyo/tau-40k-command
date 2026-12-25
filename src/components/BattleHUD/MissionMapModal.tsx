@@ -4,7 +4,7 @@ import {
   BATTLEFIELD_LAYOUTS_11E,
   FORCE_DISPOSITION_MAP,
   MISSION_FAQ_V1_7_NOTES,
-  PRIMARY_MISSION_BY_ID,
+  getEffectivePrimaryMissions,
   TWIST_CARDS_11E,
 } from '../../data/mission-deck-11e.ts';
 import type { ActiveBattleState } from '../../types/schema.ts';
@@ -39,23 +39,11 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
   const dispA = setup ? FORCE_DISPOSITION_MAP[setup.dispositionA] : null;
   const dispB = setup ? FORCE_DISPOSITION_MAP[setup.dispositionB] : null;
 
-  const rawMissionA = setup ? PRIMARY_MISSION_BY_ID[setup.primaryMissionIdA] : null;
-  const rawMissionB = setup ? PRIMARY_MISSION_BY_ID[setup.primaryMissionIdB] : null;
   const twist = setup?.twistEnabled && setup.twistId
     ? TWIST_CARDS_11E.find((t) => t.id === setup.twistId) ?? null
     : null;
 
-  const mirroredMission =
-    twist?.specialEffect === 'mirror-primary' && setup?.mirroredMissionId
-      ? PRIMARY_MISSION_BY_ID[setup.mirroredMissionId] ?? null
-      : null;
-
-  const effectiveMissionA =
-    mirroredMission ??
-    (twist?.specialEffect === 'swap-primaries' ? rawMissionB : rawMissionA);
-  const effectiveMissionB =
-    mirroredMission ??
-    (twist?.specialEffect === 'swap-primaries' ? rawMissionA : rawMissionB);
+  const { A: effectiveMissionA, B: effectiveMissionB } = getEffectivePrimaryMissions(setup);
 
   const layoutSpec = setup ? BATTLEFIELD_LAYOUTS_11E[setup.layout] : null;
   const labelA = slotA ? `玩家 A（${slotA.factionNameZh}）` : '玩家 A（我方）';

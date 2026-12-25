@@ -1,5 +1,6 @@
 import type {
   ArmyRoster,
+  BattleMissionSetup,
   BattleLayoutId,
   FactionBaselineData,
   ForceDispositionId,
@@ -693,3 +694,18 @@ export const MISSION_FAQ_V1_7_NOTES: string[] = [
   'Punishment 主線可譴責飛行器 (AIRCRAFT)',
 ];
 
+
+/** Primary missions both players actually score this game, after any Twist swap / mirror effect. */
+export function getEffectivePrimaryMissions(
+  setup: BattleMissionSetup | undefined
+): { A: PrimaryMission11e | null; B: PrimaryMission11e | null } {
+  if (!setup) return { A: null, B: null };
+  const rawA = PRIMARY_MISSION_BY_ID[setup.primaryMissionIdA] ?? null;
+  const rawB = PRIMARY_MISSION_BY_ID[setup.primaryMissionIdB] ?? null;
+  const twist = setup.twistEnabled ? TWIST_CARDS_11E.find((t) => t.id === setup.twistId) : undefined;
+  if (twist?.specialEffect === 'mirror-primary' && setup.mirroredMissionId) {
+    const mirrored = PRIMARY_MISSION_BY_ID[setup.mirroredMissionId];
+    if (mirrored) return { A: mirrored, B: mirrored };
+  }
+  return twist?.specialEffect === 'swap-primaries' ? { A: rawB, B: rawA } : { A: rawA, B: rawB };
+}

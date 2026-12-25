@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import {
   advanceBattlePhase,
   applyAttacksToOpponentUnit,
+  isRound1PrimaryLocked,
   applyOpponentUnitWoundDelta,
   applyWoundDelta,
   attachOpponentRosterToBattle,
@@ -1266,8 +1267,8 @@ export const useAppStore = create<AppStoreState>()(
 
       updateRoundScore: (round, field, value) =>
         get().updateBattleWithUndo((b) => {
-          // Rule guardrail: Round 1 does not score Primary Objectives
-          if (round === 1 && (field === 'myPrimary' || field === 'oppPrimary')) {
+          // Only decks without round 1 scoring keep Primary locked at 0
+          if (round === 1 && isRound1PrimaryLocked(b) && (field === 'myPrimary' || field === 'oppPrimary')) {
             return {
               ...b,
               roundScores: b.roundScores.map((rs) =>

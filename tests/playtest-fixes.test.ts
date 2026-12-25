@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 
-import { applyAttackDamage, applyAttacksToOpponentUnit, createDualPlayerBattle } from '../src/core/battle-engine.ts';
+import { applyAttackDamage, applyAttacksToOpponentUnit, createDualPlayerBattle, isRound1PrimaryLocked } from '../src/core/battle-engine.ts';
 import { buildDiceCoachPlan, getDamageRange, scaleWeaponCountToSurvivors } from '../src/core/dice-coach.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
+import { getEffectivePrimaryMissions, PRIMARY_MISSIONS_11E } from '../src/data/mission-deck-11e.ts';
+import { useAppStore } from '../src/store/useAppStore.ts';
 import type { ActiveBattleState, LiveUnitState, WeaponProfile } from '../src/types/schema.ts';
 
 const tau = getFactionConfig('tau');
@@ -95,4 +98,33 @@ test('擲骰卡：武器數會隨陣亡減少', () => {
   assert.equal(scaleWeaponCountToSurvivors(2, 10, 5), 2);
   assert.equal(scaleWeaponCountToSurvivors(2, 10, 1), 1);
   assert.equal(scaleWeaponCountToSurvivors(1, 1, 1), 1);
+});
+
+test('第 1 回合主要分：2026-27 任務牌可以計分，其他任務牌仍鎖 0', () => {
+  // 任務資料本身就有第 1 回合得分條件，鎖住會自相矛盾
+  assert.ok(PRIMARY_MISSIONS_11E.some((m) => m.scoringBulletsZh.some((b) => b.startsWith('R1'))));
+  const store = useAppStore.getState();
+  const b = newBattle();
+  useAppStore.setState({ battle: b, activeFactionId: 'tau' });
+  store.updateRoundScore(1, 'myPrimary', 6);
+  assert.equal(useAppStore.getState().battle!.roundScores[0].myPrimary, 6);
+  assert.equal(isRound1PrimaryLocked(b), false);
+  const legacy = { ...b, missionSetup: undefined };
+  assert.equal(isRound1PrimaryLocked(legacy), true);
+  useAppStore.setState({ battle: legacy });
+  store.updateRoundScore(1, 'myPrimary', 6);
+  assert.equal(useAppStore.getState().battle!.roundScores[0].myPrimary, 0);
+  useAppStore.getState().resetCurrentBattle('empty');
+});
+
+test('任務條件：交換與鏡像變體會反映到雙方任務', () => {
+  const setup = newBattle().missionSetup!;
+  assert.equal(getEffectivePrimaryMissions(setup).A?.id, 'reconnaissance-sweep');
+  assert.equal(getEffectivePrimaryMissions(undefined).A, null);
+});
+
+test('接戰範圍統一為 11 版的 2"', () => {
+  const guided = fs.readFileSync('src/components/BattleHUD/GuidedBattleView.tsx', 'utf8');
+  assert.ok(guided.includes('接戰範圍（2&quot; 內）'));
+  assert.equal(guided.includes('接戰範圍（1&quot;'), false);
 });

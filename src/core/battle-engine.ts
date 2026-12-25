@@ -660,6 +660,14 @@ export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleSta
   return nextState;
 }
 
+/**
+ * Chapter Approved 2026-27 primaries can score from battle round 1 ("any battle round" cards),
+ * so only battles saved with another mission deck keep the old round 1 lock.
+ */
+export function isRound1PrimaryLocked(battle: ActiveBattleState): boolean {
+  return battle.missionSetup?.missionDeck !== 'chapter-approved-2026-27';
+}
+
 export interface ScoreTotalsResult {
   myPrimary: number;
   mySecondary: number;

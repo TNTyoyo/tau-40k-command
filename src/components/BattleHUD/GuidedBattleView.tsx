@@ -7,7 +7,7 @@ import {
   Crosshair,
   LayoutList,
   LogOut,
-  Plus,
+  Map as MapIcon,
   Swords,
   Trophy,
 } from 'lucide-react';
@@ -17,14 +17,20 @@ import {
   calculateScoreTotals,
   getWarlordBonusCpAbility,
   isBelowHalfStrength,
+  isRound1PrimaryLocked,
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
+import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
+import { getSecondaryObjectiveMeta } from '../../data/battle-presets.ts';
+import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
-import type { ActiveBattleState, ArmyRoster, PhaseId } from '../../types/schema.ts';
+import type { ActiveBattleState, ArmyRoster, PhaseId, RoundScore } from '../../types/schema.ts';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { DiceStepCoachSheet } from './DiceStepCoachSheet.tsx';
+import { MissionMapModal } from './MissionMapModal.tsx';
+import { UnitWoundPanel } from './UnitWoundPanel.tsx';
 
 interface GuidedBattleViewProps {
   battle: ActiveBattleState;
@@ -57,6 +63,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     updateBattleWithUndo,
     updateRoundScore,
     updateLiveUnit,
+    adjustUnitWounds,
+    adjustOpponentUnitWounds,
+    drawRandomSecondary,
+    scoreSecondaryCard,
     applyAttacksToOpponent,
     exitPracticeBattle,
     showToast,
@@ -81,6 +91,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const [fightSubStep, setFightSubStep] = useState<0 | 1 | 2>(0);
   const [diceCoachOpen, setDiceCoachOpen] = useState<boolean>(false);
   const [diceCoachMode, setDiceCoachMode] = useState<'ranged' | 'melee'>('ranged');
+  const [missionMapOpen, setMissionMapOpen] = useState<boolean>(false);
   const [claimedTurnKeys, setClaimedTurnKeys] = useState<Record<string, boolean>>({});
 
   const activeStep: VirtualStep = inDeployStep
@@ -217,7 +228,152 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     scrollToTopInstant();
   };
 
+  const isMyTurn = battle.activeTurn === 'mine';
+  const missions = getEffectivePrimaryMissions(battle.missionSetup);
+  const myMission = missions[viewingPlayer];
+  const oppMission = missions[oppKey];
+  const isTactical = (battle.secondaryMode ?? 'tactical') === 'tactical';
+  const hasMyWounds = battle.liveUnits.length > 0;
+
+  const mapButton = battle.missionSetup && (
+    <button
+      type="button"
+      data-testid="guided-open-map"
+      onClick={() => setMissionMapOpen(true)}
+      className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+    >
+      <MapIcon className="w-4 h-4 text-[var(--faction-text)]" />
+      <span>看本場地圖：部署區與據點位置</span>
+    </button>
+  );
+
+  const renderMission = (side: 'mine' | 'opponent') => {
+    const mission = side === 'mine' ? myMission : oppMission;
+    if (!mission) return null;
+    return (
+      <div data-testid={`guided-mission-${side}`} className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-1.5">
+        <div className="text-sm font-bold">
+          {side === 'mine' ? '我的' : '對手的'}主要任務：{mission.nameZh}
+          <span className="ml-1 text-xs font-normal text-[var(--text-muted)]">{mission.nameEn}</span>
+        </div>
+        <ul className="space-y-1 text-xs leading-relaxed text-[var(--text-main)]">
+          {mission.scoringBulletsZh.map((line) => (
+            <li key={line}>• {line}</li>
+          ))}
+          {mission.actionZh && <li className="text-[var(--text-muted)]">動作：{mission.actionZh}</li>}
+        </ul>
+      </div>
+    );
+  };
+
+  const renderSecondaryHand = (scoring: boolean) => {
+    const hand = battle.activeSecondaries;
+    if (!scoring && !isTactical && hand.length > 0) return null;
+    if (scoring && hand.length === 0) return null;
+    return (
+      <div className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2" data-testid="guided-secondary-hand">
+        <div className="text-sm font-bold">我的次要任務（手牌 {hand.length}/2）</div>
+        {hand.map((name) => {
+          const meta = getSecondaryObjectiveMeta(name);
+          return (
+            <div key={name} className="space-y-1 border-t border-[var(--border-main)] pt-2">
+              <div className="text-sm font-semibold">{name}</div>
+              <p className="text-xs leading-relaxed">{meta.conditionZh}</p>
+              {scoring ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {meta.vpTiers.map((vp) => (
+                    <button
+                      key={vp}
+                      type="button"
+                      onClick={() => {
+                        scoreSecondaryCard(name, vp, isTactical);
+                        showToast(`「${name}」+${vp} VP`, 'success');
+                      }}
+                      className="min-h-[44px] px-3 rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer"
+                    >
+                      達成 +{vp} 分
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-[var(--text-muted)]">得分：{meta.vpSummaryZh}</p>
+              )}
+            </div>
+          );
+        })}
+        {!scoring && isTactical && hand.length < 2 && (
+          <button
+            type="button"
+            data-testid="guided-draw-secondary"
+            onClick={() => {
+              for (let i = hand.length; i < 2; i++) drawRandomSecondary(CORE_RULES.secondaryDeck);
+            }}
+            className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer"
+          >
+            抽次要任務（補到 2 張）
+          </button>
+        )}
+        {!scoring && !isTactical && (
+          <p className="text-xs text-[var(--text-muted)]">
+            你選了固定模式，請先到「熟手清單」的計分板選 2 張。
+          </p>
+        )}
+      </div>
+    );
+  };
+
+  const myWoundPanel = (defaultOpen: boolean) =>
+    hasMyWounds && (
+      <UnitWoundPanel
+        key={`mine-${battle.round}-${battle.activeTurn}-${battle.phase}`}
+        testId="guided-my-wounds"
+        title="我方被打傷了，記錄扣血"
+        units={battle.liveUnits.filter((u) => !u.embarkedInInstanceId)}
+        defaultOpen={defaultOpen}
+        onAdjust={adjustUnitWounds}
+      />
+    );
+  const oppWoundPanel = oppSlot && (
+    <UnitWoundPanel
+      testId="guided-opp-wounds"
+      title="已經自己擲好了？直接扣對手的血"
+      units={oppSlot.liveUnits}
+      onAdjust={adjustOpponentUnitWounds}
+    />
+  );
+
+  const renderIntro = (text: React.ReactNode) => (
+    <div className="space-y-1.5">
+      <div className="text-xs font-black tracking-wide text-[var(--text-muted)]">這一步做什麼</div>
+      <p className="text-base font-bold leading-relaxed">{text}</p>
+    </div>
+  );
+
+  /** Opponent's turn on my own phone: I defend instead of attacking. */
+  const renderDefensePhase = () => {
+    if (activeStep === 'movement') {
+      return renderIntro('對手在移動。看清楚誰靠近你的據點和部隊，等對手移動完再按下一步。');
+    }
+    if (activeStep === 'shooting') {
+      return (
+        <>
+          {renderIntro('對手在射擊。被打中時由你擲豁免，沒擋下的就扣血。')}
+          <ol className="space-y-1.5 pt-2 border-t border-[var(--border-main)] text-sm leading-relaxed">
+            <li>1. 問對手：造傷幾顆？武器 AP 多少？每顆幾點傷害？</li>
+            <li>2. 有幾顆造傷就擲幾顆 D6，達到護甲值就擋下。AP 會讓護甲變差，例如 AP-1 讓 3+ 變成 4+；有無敵豁免時可改用它，不受 AP 影響。</li>
+            <li>3. 沒擋下的在下面扣血。一顆只傷一個模型，多的傷害不會轉給下一個。</li>
+          </ol>
+          {myWoundPanel(true)}
+        </>
+      );
+    }
+    return renderIntro('對手在宣告衝鋒。衝鋒成功的單位會跟你近戰，下一步再處理扣血。');
+  };
+
   const renderPhaseContent = () => {
+    if (!isMyTurn && ['movement', 'shooting', 'charge'].includes(activeStep)) {
+      return renderDefensePhase();
+    }
     if (activeStep === 'deploy') {
       return (
         <>
@@ -243,6 +399,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 <span>全部放好後，擲骰決定誰先攻（First Turn），就可以開始第 1 回合。</span>
               </li>
             </ol>
+            {mapButton}
           </div>
         </>
       );
@@ -254,7 +411,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           <div className="space-y-1.5">
             <div className="text-xs font-black tracking-wide text-[var(--text-muted)]">這一步做什麼</div>
             <p className="text-base font-bold leading-relaxed">
-              領取本回合指揮點（CP），並檢查半血單位有沒有陷入 <RuleText text="戰鬥震懾 (Battle-shock)" />。
+              {isMyTurn ? (
+                <>
+                  領取指揮點（CP）、抽次要任務，並檢查半血單位有沒有陷入{' '}
+                  <RuleText text="戰鬥震懾 (Battle-shock)" />。
+                </>
+              ) : (
+                '輪到對手。對手的指揮階段，雙方一樣會拿到指揮點（CP）。'
+              )}
             </p>
           </div>
           <div className="space-y-2.5 pt-2 border-t border-[var(--border-main)]">
@@ -287,7 +451,15 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                       : 'v1.7 規則：只有戰帥具備「戰略指揮官／對應能力」且未陣亡時，戰輪開始才會額外獲得 +1 CP。'}
             </p>
 
-            {belowHalfUnits.length > 0 ? (
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              CP 用來發動 <RuleText text="計謀 (Stratagem)" />，按右上「熟手清單」可看到現在能用哪些。
+            </p>
+
+            {isMyTurn && renderMission('mine')}
+            {isMyTurn && renderSecondaryHand(false)}
+            {isMyTurn && mapButton}
+
+            {!isMyTurn ? null : belowHalfUnits.length > 0 ? (
               <div className="rounded-xl border border-red-500/50 bg-red-500/10 p-3 space-y-1.5 text-sm">
                 <div className="font-bold text-red-500">以下單位低於半數，須測 Battle-shock：</div>
                 {belowHalfUnits.map((u) => (
@@ -341,6 +513,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               })}
             </div>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              M 是可移動的距離。想走更遠可以「突進 (Advance)」：擲 1D6 加到移動距離，但這回合不能衝鋒，也只有{' '}
+              <RuleText text="突擊 (Assault)" /> 武器能射擊。
+            </p>
+            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               提示：第 2 回合起可降落 <RuleText text="深打 (Deep Strike)" /> 單位（距離所有敵人 &gt; 8&quot;）。
             </p>
           </div>
@@ -374,6 +550,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               • 11 版 <RuleText text="掩體 (Cover)" />：攻擊方遠程 <strong>BS -1</strong>（不是幫對手加護甲）。<br />
               • 武器有 <RuleText text="危險 (Hazardous)" /> 時，射完記得擲 1D6（<strong>1–2</strong> 過熱）。
             </div>
+            {oppWoundPanel}
+            {myWoundPanel(false)}
           </div>
         </>
       );
@@ -392,11 +570,11 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <ol className="space-y-2">
               <li className="flex gap-2">
                 <span className="w-6 h-6 rounded-full bg-[var(--bg-inset)] text-[var(--faction-text)] text-xs font-black flex items-center justify-center shrink-0">1</span>
-                <span>先選 1 支單位擲 <strong>2D6</strong> 決定可衝鋒距離。</span>
+                <span>選 1 支離敵人 12&quot; 內的單位，擲 <strong>2D6</strong> 決定可衝鋒距離。</span>
               </li>
               <li className="flex gap-2">
                 <span className="w-6 h-6 rounded-full bg-[var(--bg-inset)] text-[var(--faction-text)] text-xs font-black flex items-center justify-center shrink-0">2</span>
-                <span>距離夠進入敵軍接戰範圍（1&quot; 內）才宣告成功衝鋒，並標記「先攻」。</span>
+                <span>距離夠進入敵軍接戰範圍（2&quot; 內）才宣告成功衝鋒，並標記「先攻」。</span>
               </li>
             </ol>
             <p className="text-xs text-[var(--text-muted)]">
@@ -464,99 +642,103 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               <span>開啟近戰逐步擲骰卡</span>
             </button>
           )}
+          {fightSubStep === 1 && oppWoundPanel}
+          {fightSubStep === 1 && myWoundPanel(!isMyTurn)}
         </>
       );
     }
 
-    // Scoring step
-    const primaryLockedR1 = battle.round === 1;
+    // Scoring step: the player whose turn just ended scores first
+    const primaryLockedR1 = battle.round === 1 && isRound1PrimaryLocked(battle);
+    const renderScoreRow = (
+      field: keyof Omit<RoundScore, 'round'>,
+      kind: 'primary' | 'secondary',
+      owner: '我方' | '對手'
+    ) => {
+      const locked = kind === 'primary' && primaryLockedR1;
+      const value = roundScore[field];
+      const label = kind === 'primary' ? '主要任務' : '次要任務';
+      const testPrefix = owner === '我方' ? `guided-score-${kind}` : `guided-score-opp-${kind}`;
+      return (
+        <div
+          className={`rounded-xl bg-[var(--bg-inset)] p-3 flex items-center justify-between gap-2 ${locked ? 'opacity-60' : ''}`}
+        >
+          <div className="min-w-0">
+            <div className="text-sm font-bold">
+              {owner}
+              {label}
+            </div>
+            <div className="text-xs text-[var(--text-muted)]">
+              {locked ? '這副任務牌第 1 回合不計主要分' : '每回合最多 15 分'}
+            </div>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            {([-1, 0, 1, 5] as const).map((delta) =>
+              delta === 0 ? (
+                <span
+                  key="value"
+                  className="w-8 text-center text-base font-black font-mono-hud tabular-nums"
+                >
+                  {value}
+                </span>
+              ) : (
+                <button
+                  key={delta}
+                  type="button"
+                  disabled={locked || (delta < 0 ? value <= 0 : value >= 15)}
+                  data-testid={`${testPrefix}-${delta < 0 ? 'minus' : 'plus'}${Math.abs(delta)}`}
+                  aria-label={`${owner}${label}${delta < 0 ? '減' : '加'} ${Math.abs(delta)} 分`}
+                  onClick={() =>
+                    updateRoundScore(battle.round, field, Math.max(0, Math.min(15, value + delta)))
+                  }
+                  className={`min-h-[44px] min-w-[44px] rounded-xl border text-sm font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                    delta < 0
+                      ? 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
+                      : 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                  }`}
+                >
+                  {delta > 0 ? `+${delta}` : `−${Math.abs(delta)}`}
+                </button>
+              )
+            )}
+          </div>
+        </div>
+      );
+    };
+    const mineRows = (
+      <>
+        {renderMission('mine')}
+        {renderScoreRow('myPrimary', 'primary', '我方')}
+        {renderSecondaryHand(true)}
+        {renderScoreRow('mySecondary', 'secondary', '我方')}
+      </>
+    );
+    const oppRows = (
+      <>
+        {renderMission('opponent')}
+        {renderScoreRow('oppPrimary', 'primary', '對手')}
+        {renderScoreRow('oppSecondary', 'secondary', '對手')}
+      </>
+    );
     return (
       <>
         <div className="space-y-1.5">
           <div className="text-xs font-black tracking-wide text-[var(--text-muted)]">這一步做什麼</div>
           <p className="text-base font-bold leading-relaxed flex items-center gap-1.5">
             <Trophy className="w-5 h-5 text-[var(--faction-text)] shrink-0" />
-            <span>記錄第 {battle.round} 回合拿到的分數（VP）</span>
+            <span>
+              {isMyTurn ? '我方' : '對手'}回合結束，對照任務條件記錄{isMyTurn ? '我方' : '對手'}分數（VP）
+            </span>
           </p>
         </div>
         <div className="space-y-2.5 pt-2 border-t border-[var(--border-main)]">
-          <div className={`rounded-xl bg-[var(--bg-inset)] p-3 flex items-center justify-between gap-2 ${primaryLockedR1 ? 'opacity-60' : ''}`}>
-            <div>
-              <div className="text-sm font-bold">主要任務 (Primary)</div>
-              <div className="text-xs text-[var(--text-muted)]">
-                {primaryLockedR1 ? '11 版規則：第 1 回合尚不可計主要分' : '單回合上限 15 VP（第 2 回合起）'}
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                disabled={primaryLockedR1}
-                aria-label="主要任務減 5 分"
-                onClick={() =>
-                  updateRoundScore(battle.round, 'myPrimary', Math.max(0, roundScore.myPrimary - 5))
-                }
-                className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                -5
-              </button>
-              <span className="w-8 text-center text-base font-black font-mono-hud tabular-nums">
-                {roundScore.myPrimary}
-              </span>
-              <button
-                type="button"
-                disabled={primaryLockedR1}
-                data-testid="guided-score-primary-plus5"
-                aria-label="主要任務加 5 分"
-                onClick={() =>
-                  updateRoundScore(battle.round, 'myPrimary', Math.min(15, roundScore.myPrimary + 5))
-                }
-                className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer inline-flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                <Plus className="w-4 h-4" />5
-              </button>
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-[var(--bg-inset)] p-3 flex items-center justify-between gap-2">
-            <div>
-              <div className="text-sm font-bold">次要任務 (Secondary)</div>
-              <div className="text-xs text-[var(--text-muted)]">單回合上限 15 VP</div>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                aria-label="次要任務減 5 分"
-                onClick={() =>
-                  updateRoundScore(
-                    battle.round,
-                    'mySecondary',
-                    Math.max(0, roundScore.mySecondary - 5)
-                  )
-                }
-                className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-black cursor-pointer"
-              >
-                -5
-              </button>
-              <span className="w-8 text-center text-base font-black font-mono-hud tabular-nums">
-                {roundScore.mySecondary}
-              </span>
-              <button
-                type="button"
-                data-testid="guided-score-secondary-plus5"
-                aria-label="次要任務加 5 分"
-                onClick={() =>
-                  updateRoundScore(
-                    battle.round,
-                    'mySecondary',
-                    Math.min(15, roundScore.mySecondary + 5)
-                  )
-                }
-                className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer inline-flex items-center justify-center"
-              >
-                <Plus className="w-4 h-4" />5
-              </button>
-            </div>
-          </div>
+          {isMyTurn ? mineRows : oppRows}
+          <details className="rounded-xl border border-[var(--border-main)]" data-testid="guided-score-other-side">
+            <summary className="min-h-[44px] px-3 py-2.5 text-sm font-bold cursor-pointer">
+              {isMyTurn ? '對手' : '我方'}這回合也有得分？
+            </summary>
+            <div className="p-2 pt-0 space-y-2.5">{isMyTurn ? oppRows : mineRows}</div>
+          </details>
         </div>
       </>
     );
@@ -734,6 +916,12 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           </button>
         </div>
       </div>
+
+      <MissionMapModal
+        isOpen={missionMapOpen}
+        onClose={() => setMissionMapOpen(false)}
+        battle={battle}
+      />
 
       {/* 4-Step Dice Coach Sheet */}
       <DiceStepCoachSheet

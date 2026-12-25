@@ -14,7 +14,7 @@ import {
   Trophy,
   X,
 } from 'lucide-react';
-import { calculateScoreTotals } from '../../core/battle-engine.ts';
+import { calculateScoreTotals, isRound1PrimaryLocked } from '../../core/battle-engine.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import {
@@ -730,7 +730,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                 </td>
                 {(['myPrimary', 'mySecondary', 'oppPrimary', 'oppSecondary'] as const).map((field) => {
                   const lockedR1Primary =
-                    battle.missionSetup?.missionDeck !== 'chapter-approved-2026-27' &&
+                    isRound1PrimaryLocked(battle) &&
                     rs.round === 1 &&
                     (field === 'myPrimary' || field === 'oppPrimary');
                   return (
