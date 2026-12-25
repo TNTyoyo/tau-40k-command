@@ -406,6 +406,8 @@ export interface SpottedTargetProfile {
 export interface FtggSpottedTarget {
   id: string;
   enemyName: string;
+  /** Set when the target was picked from the opponent's loaded army */
+  enemyInstanceId?: string;
   observerInstanceId: string;
   observerNameZh: string;
   observerUnitId?: string;
@@ -764,6 +766,20 @@ export interface AssignedAgentsState {
   usedOrdoXenosTactics?: IaOrdoXenosTacticId[];
 }
 
+/** Tactical mode bookkeeping; the deck is not reshuffled during a battle. */
+export interface SecondaryDeckState {
+  /** Achieved or discarded cards, no longer in the deck */
+  used: string[];
+  /** Battle round of the last Command phase draw */
+  drawnRound: number;
+  /** Cards drawn in that Command phase, still open to their "when drawn" rule */
+  fresh: string[];
+  /** The once-per-battle 1CP swap */
+  cpSwapUsed?: boolean;
+  /** Round in which discarding at the end of my turn already gave its 1CP */
+  cpDiscardRound?: number;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -780,6 +796,7 @@ export interface BattlePlayerSlot {
   cp: number;
   paintedBonus: boolean;
   activeSecondaries: string[];
+  secondaryDeckState?: SecondaryDeckState;
   extraCpEarnedRounds: number[];
   ftgg: FtggState;
   katah?: MartialKatahState;
@@ -851,6 +868,8 @@ export interface ActiveBattleState {
   secondaryMode?: 'tactical' | 'fixed';
   extraCpEarnedRounds?: number[];
   oppExtraCpEarnedRounds?: number[];
+  /** Round in which the opponent last got 1CP for discarding secondary missions */
+  oppCpDiscardRound?: number;
   /** Turns ("round-player") whose core Command phase CP was already claimed */
   cpClaimedTurns?: string[];
   /** Set once the last turn of battle round 5 ends */
@@ -864,6 +883,7 @@ export interface ActiveBattleState {
   /** Rule groups already added while teaching; only read while simplifiedGame is on */
   teachingStages?: TeachingStages;
   activeSecondaries: string[];
+  secondaryDeckState?: SecondaryDeckState;
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];
   ftgg: FtggState;
@@ -930,7 +950,6 @@ export interface CoreRulesData {
     myChecklist: string[];
     oppChecklist: string[];
   }[];
-  missionPacks: string[];
   secondaryDeck: string[];
   coreStratagems: Stratagem[];
 }

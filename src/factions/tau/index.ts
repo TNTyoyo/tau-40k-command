@@ -3,6 +3,7 @@ import {
   registerFactionShootingWidget,
 } from '../../core/faction-registry.ts';
 import { TAU_FACTION_CONFIG } from './config.ts';
+import { FtggQuickMark } from './FtggQuickMark.tsx';
 import { FtggWidget } from './FtggWidget.tsx';
 import { TAU_LOGIC_PLUGIN } from './plugin-logic.ts';
 
@@ -18,6 +19,7 @@ export function registerTauUiPlugin(): void {
     phases: ['shooting'],
     turn: 'mine',
     component: FtggWidget,
+    guidedComponent: FtggQuickMark,
   });
 }
 

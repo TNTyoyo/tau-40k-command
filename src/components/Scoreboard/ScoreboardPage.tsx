@@ -15,14 +15,19 @@ import {
   X,
 } from 'lucide-react';
 import { calculateScoreTotals, isRound1PrimaryLocked } from '../../core/battle-engine.ts';
-import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import {
+  canDiscardForCp,
+  getAllSecondaryVp,
+  getSecondaryVpSummaryZh,
+  hasDrawnSecondariesThisTurn,
+} from '../../core/secondary-deck.ts';
 import {
   ALL_OPPONENT_OPTIONS,
   CUSTOM_OPPONENT_VALUE,
+  FIXED_SECONDARY_CATALOG,
   getSecondaryObjectiveMeta,
   OPPONENT_FACTION_GROUPS,
-  SECONDARY_OBJECTIVE_CATALOG,
 } from '../../data/battle-presets.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 
@@ -40,7 +45,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
     updateBattleWithUndo,
     setSecondaryMode,
     toggleFixedSecondary,
-    drawRandomSecondary,
+    drawTurnSecondaries,
     discardSecondaryForCp,
     discardOppSecondaryForCp,
     scoreSecondaryCard,
@@ -109,9 +114,9 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
 
   const totals = calculateScoreTotals(battle);
   const secondaryMode = battle.secondaryMode ?? 'tactical';
-  const handFull = battle.activeSecondaries.length >= 2;
-  const extraCpUsedThisRound = (battle.extraCpEarnedRounds ?? []).includes(battle.round);
-  const oppExtraCpUsedThisRound = (battle.oppExtraCpEarnedRounds ?? []).includes(battle.round);
+  const drawnThisTurn = hasDrawnSecondariesThisTurn(battle);
+  const extraCpUsedThisRound = !canDiscardForCp(battle);
+  const oppExtraCpUsedThisRound = battle.oppCpDiscardRound === battle.round;
   const isKnownOpponent = ALL_OPPONENT_OPTIONS.some((o) => o.value === battle.opponentFaction);
   const opponentSelectValue = isKnownOpponent ? battle.opponentFaction : CUSTOM_OPPONENT_VALUE;
 
@@ -252,10 +257,10 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                     ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
                     : 'border-red-400/50 bg-red-500/10 text-red-400 hover:bg-red-500/20'
                 }`}
-                title="記錄對手棄置次要任務換取本戰輪 +1 CP（每戰輪限 1 次）"
+                title="記錄對手在自己回合結束棄牌換 1 CP（每回合 1 次）"
               >
                 <RefreshCw className="w-3 h-3" />
-                {oppExtraCpUsedThisRound ? '對手棄牌 CP 已滿 (1/1)' : '對手棄牌換 +1 CP'}
+                {oppExtraCpUsedThisRound ? '對手棄牌 CP 已換過' : '對手棄牌換 +1 CP'}
               </button>
             )}
           </div>
@@ -359,10 +364,10 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                       ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
                       : 'border-red-400/50 bg-red-500/10 text-red-400 hover:bg-red-500/20'
                   }`}
-                  title="記錄對手棄置次要任務換取本戰輪 +1 CP（每戰輪限 1 次）"
+                  title="記錄對手在自己回合結束棄牌換 1 CP（每回合 1 次）"
                 >
                   <RefreshCw className="w-3 h-3" />
-                  {oppExtraCpUsedThisRound ? '對手棄牌 CP 已滿 (1/1)' : '對手棄牌換 +1 CP'}
+                  {oppExtraCpUsedThisRound ? '對手棄牌 CP 已換過' : '對手棄牌換 +1 CP'}
                 </button>
               )}
               <button
@@ -427,8 +432,8 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
             </div>
             <div className="text-[11px] text-[var(--text-muted)] mt-1">
               {noviceMode
-                ? '手牌上限 2 張；完成條件後點擊下方按鈕直接計入當前回合分數。'
-                : `手牌上限 2 張；每戰輪透過棄牌獲得額外 CP 上限 +1（本戰輪：${extraCpUsedThisRound ? '1/1 已達上限' : '0/1 可領取'}）`}
+                ? '每回合抽 2 張，沒完成的可以留著；完成條件後點擊下方按鈕直接計入當前回合分數。'
+                : `每回合抽 2 張，沒完成的可保留；我方回合結束可棄牌換 1 CP（本回合${extraCpUsedThisRound ? '已換過' : '還沒換'}）`}
             </div>
           </div>
 
@@ -464,42 +469,34 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
-                disabled={handFull}
-                onClick={() => {
-                  const res = drawRandomSecondary(CORE_RULES.secondaryDeck);
-                  if (!res.ok && res.error) showNotice(res.error, 'warn');
-                }}
+                disabled={drawnThisTurn}
+                onClick={drawTurnSecondaries}
                 className={`touch-btn px-3.5 py-2 rounded-xl border font-bold text-xs inline-flex items-center gap-1.5 transition ${
-                  handFull
+                  drawnThisTurn
                     ? 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-60 cursor-not-allowed'
                     : 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] cursor-pointer'
                 }`}
               >
-                <Shuffle className="w-4 h-4" /> 隨機抽取次要任務牌 ({battle.activeSecondaries.length}/2)
+                <Shuffle className="w-4 h-4" /> {drawnThisTurn ? '本回合已抽 2 張' : '抽 2 張次要任務牌'}
               </button>
-              {handFull && (
-                <span className="text-xs font-bold text-[var(--status-warn-text)] inline-flex items-center gap-1">
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  手牌已滿（上限 2 張），請先計分或棄牌
-                </span>
-              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               {battle.activeSecondaries.length === 0 ? (
                 <div className="md:col-span-2 tac-inset p-4 text-xs text-[var(--text-muted)] text-center">
-                  尚未抽取手牌，點擊「隨機抽取次要任務牌」抽出 1–2 張次要任務。
+                  手上沒有次要任務，指揮階段按「抽 2 張次要任務牌」。
                 </div>
               ) : (
                 battle.activeSecondaries.map((sec) => {
                   const meta = getSecondaryObjectiveMeta(sec);
+                  if (!meta) return null;
                   return (
                     <div key={sec} className="tac-inset p-3 space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="font-black text-sm text-[var(--text-main)]">{sec}</div>
                           <div className="text-[11px] text-[var(--status-info-text)] font-bold mt-0.5">
-                            得分：{meta.vpSummaryZh}
+                            得分：{getSecondaryVpSummaryZh(battle, meta)}
                           </div>
                         </div>
                         <button
@@ -520,11 +517,14 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                       <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                         {meta.conditionZh}
                       </p>
+                      {meta.actionZh && (
+                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">動作：{meta.actionZh}</p>
+                      )}
 
                       {/* 1-Tap Score into Current Round + Discard for CP */}
                       <div className="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[var(--border-main)]">
                         <div className="flex flex-wrap items-center gap-1">
-                          {meta.vpTiers.map((vp) => (
+                          {getAllSecondaryVp(battle, meta).map((vp) => (
                             <button
                               key={vp}
                               type="button"
@@ -552,7 +552,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                             }`}
                           >
                             <RefreshCw className="w-3.5 h-3.5" />
-                            {extraCpUsedThisRound ? '棄牌（本輪 CP 已滿）' : '棄牌換 +1 CP'}
+                            {extraCpUsedThisRound ? '棄牌（CP 已換過）' : '棄牌換 +1 CP'}
                           </button>
                         )}
                       </div>
@@ -569,6 +569,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {battle.activeSecondaries.map((sec) => {
                   const meta = getSecondaryObjectiveMeta(sec);
+                  if (!meta) return null;
                   return (
                     <div
                       key={sec}
@@ -578,7 +579,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                         <div>
                           <div className="font-black text-sm">{sec}</div>
                           <div className="text-[11px] font-bold text-[var(--status-info-text)]">
-                            {meta.vpSummaryZh}
+                            {getSecondaryVpSummaryZh(battle, meta)}
                           </div>
                         </div>
                         <button
@@ -591,7 +592,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                       </div>
                       <p className="text-xs text-[var(--text-muted)]">{meta.conditionZh}</p>
                       <div className="flex flex-wrap gap-1.5 pt-1">
-                        {meta.vpTiers.map((vp) => (
+                        {getAllSecondaryVp(battle, meta).map((vp) => (
                           <button
                             key={vp}
                             type="button"
@@ -613,10 +614,10 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
 
             <div className="space-y-1.5">
               <div className="text-xs font-bold text-[var(--text-muted)]">
-                從下方選擇 2 張固定次要任務（已選 {battle.activeSecondaries.length} / 2）：
+                從下方選擇 2 張固定次要任務，每張整場最多 20 分（已選 {battle.activeSecondaries.length} / 2）：
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {SECONDARY_OBJECTIVE_CATALOG.map((item) => {
+                {FIXED_SECONDARY_CATALOG.map((item) => {
                   const picked = battle.activeSecondaries.includes(item.name);
                   const blocked = !picked && battle.activeSecondaries.length >= 2;
                   return (
@@ -641,7 +642,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                         {picked && <Check className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />}
                       </div>
                       <div className="text-[11px] text-[var(--status-info-text)] font-semibold">
-                        {item.vpSummaryZh}
+                        {item.fixed?.vpSummaryZh}
                       </div>
                       <div className="text-[11px] text-[var(--text-muted)] leading-snug">
                         {item.conditionZh}

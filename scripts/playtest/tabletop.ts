@@ -172,21 +172,21 @@ export class Tabletop {
   /** 依手牌條件判斷可得幾分；需要「任務動作」的卡片新手沒有執行，一律 0 分 */
   secondaryVp(card: string, side: Side, kills: Unit[], tookFromEnemy: boolean) {
     const foe: Side = side === 'A' ? 'B' : 'A';
-    if (/Area Denial/.test(card)) {
-      const c = { x: 30, y: 22 };
-      if (!this.of(side).some((u) => this.dist(u, c) <= 3)) return 0;
-      const near = Math.min(99, ...this.of(foe).map((u) => this.dist(u, c)));
-      return near > 6 ? 5 : near > 3 ? 2 : 0;
+    const cards = this.of(side); const foes = this.of(foe);
+    const c = { x: 30, y: 22 };
+    if (/Centre Ground/.test(card)) {
+      if (!cards.some((u) => this.dist(u, c) <= 3)) return 0;
+      const near = Math.min(99, ...foes.map((u) => this.dist(u, c)));
+      return near > 6 ? 5 : near > 3 ? 3 : 0;
     }
-    if (/Assassination/.test(card)) return kills.some((k) => k.character) ? 4 : 0;
-    if (/Bring It Down/.test(card)) { const v = kills.find((k) => k.vehicle); return v ? (maxWounds(v) >= 13 ? 4 : 2) : 0; }
-    if (/Engage/.test(card)) { const q = this.quadrants(side); return q >= 4 ? 4 : q === 3 ? 2 : 0; }
-    if (/No Man/.test(card)) {
-      const n = [1, 2, 3].filter((i) => this.control[i] === side).length; return n >= 2 ? 5 : n === 1 ? 2 : 0;
-    }
-    if (/Storm Hostile/.test(card)) return tookFromEnemy ? 4 : 0;
+    if (/No Prisoners/.test(card)) return Math.min(5, kills.length * 2);
+    if (/Assassination/.test(card)) return kills.some((k) => k.character) ? 5 : 0;
+    if (/Bring It Down/.test(card)) return kills.some((k) => k.vehicle && maxWounds(k) >= 10) ? 5 : 0;
+    if (/Engage/.test(card)) { const q = this.quadrants(side); return q >= 4 ? 5 : q === 3 ? 3 : 0; }
+    if (/Secure No Man/.test(card)) return [1, 2, 3].filter((i) => this.control[i] === side).length >= 2 ? 5 : 0;
+    if (/Forward Position/.test(card)) return this.control[HOME[foe]] === side ? 5 : 0;
     if (/Behind Enemy/.test(card)) {
-      const n = this.of(side).filter((u) => (side === 'A' ? u.y > 34 : u.y < 10)).length; return n >= 2 ? 4 : n === 1 ? 3 : 0;
+      const n = cards.filter((u) => (side === 'A' ? u.y > 34 : u.y < 10)).length; return Math.min(5, n * 3);
     }
     return 0;
   }

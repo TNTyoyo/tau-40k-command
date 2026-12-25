@@ -1482,7 +1482,7 @@ export const BattleHudPage: React.FC = () => {
                   renderCheckStep(
                     'cmd-tactical-draw',
                     3,
-                    '抽本回合戰術次要任務卡（維持手中 2 張；11 版未得分可保留至下回合）',
+                    '抽 2 張戰術次要任務卡（11 版每回合抽 2 張，還沒得分的可保留）',
                     <button
                       type="button"
                       onClick={() =>

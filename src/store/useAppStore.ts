@@ -20,7 +20,7 @@ import {
   syncTopLevelToPlayerSlots,
   type CreateDualPlayerBattleInput,
 } from '../core/battle-engine.ts';
-import { createDefaultRosterUnit, evaluateRoster } from '../core/builder-engine.ts';
+import { CORE_RULES, createDefaultRosterUnit, evaluateRoster } from '../core/builder-engine.ts';
 import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
 import {
   clampFxDuration,
@@ -30,6 +30,15 @@ import {
 } from '../core/faction-fx.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
 import { numberBattleUnits } from '../core/formation-engine.ts';
+import {
+  canDiscardForCp,
+  discardSecondary,
+  drawTurnSecondaries,
+  dropRetiredSecondaries,
+  replaceSecondary,
+  retireSecondary,
+} from '../core/secondary-deck.ts';
+import { getSecondaryObjectiveMeta } from '../data/battle-presets.ts';
 import {
   createEmptyRoster,
   getDefaultPracticeOpponentId,
@@ -232,6 +241,7 @@ interface AppStoreState {
       isPathfinderSelfUpload?: boolean;
       targetVisible?: boolean;
       targetProfile?: SpottedTargetProfile;
+      enemyInstanceId?: string;
     }
   ) => void;
   removeFtggSpot: (spotId: string) => void;
@@ -256,7 +266,10 @@ interface AppStoreState {
   ) => void;
   setSecondaryMode: (mode: 'tactical' | 'fixed') => void;
   toggleFixedSecondary: (secName: string) => { ok: boolean; error?: string };
-  drawRandomSecondary: (deck: string[]) => { ok: boolean; error?: string };
+  /** Draws this Command phase's two cards; does nothing when already drawn this turn */
+  drawTurnSecondaries: () => void;
+  /** Swaps one card, by its own "when drawn" rule or with the once-per-battle 1CP option */
+  replaceSecondary: (secName: string, pay: 'free' | 'cp') => void;
   discardSecondaryForCp: (secName: string) => { cpGranted: boolean; message: string };
   discardOppSecondaryForCp: () => { cpGranted: boolean; message: string };
   scoreSecondaryCard: (secName: string, vp: number, removeAfterScore?: boolean) => void;
@@ -1221,6 +1234,7 @@ export const useAppStore = create<AppStoreState>()(
           const spot = {
             id: `spot-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
             enemyName: enemyName.trim() || '敵方目標',
+            enemyInstanceId: opts?.enemyInstanceId,
             observerInstanceId,
             observerNameZh: displayObsName,
             observerUnitId: obs.unitId,
@@ -1387,7 +1401,10 @@ export const useAppStore = create<AppStoreState>()(
         get().updateBattleWithUndo((b) => ({
           ...b,
           secondaryMode: mode,
-          activeSecondaries: b.activeSecondaries.slice(0, 2),
+          activeSecondaries:
+            mode === 'fixed'
+              ? b.activeSecondaries.filter((s) => getSecondaryObjectiveMeta(s)?.fixed).slice(0, 2)
+              : b.activeSecondaries,
         })),
 
       toggleFixedSecondary: (secName) => {
@@ -1407,34 +1424,40 @@ export const useAppStore = create<AppStoreState>()(
         return { ok: true };
       },
 
-      drawRandomSecondary: (deck) => {
+      drawTurnSecondaries: () =>
+        get().updateBattleWithUndo((b) => drawTurnSecondaries(b, CORE_RULES.secondaryDeck)),
+
+      replaceSecondary: (secName, pay) => {
         const cur = get().battle;
-        if (!cur) return { ok: false, error: '尚未開始對戰' };
-        if (cur.activeSecondaries.length >= 2) {
-          return { ok: false, error: '手牌已滿（上限 2 張），請先計分或棄牌。' };
-        }
-        const remaining = deck.filter((d) => !cur.activeSecondaries.includes(d));
-        if (remaining.length === 0) {
-          return { ok: false, error: '牌庫已抽完。' };
-        }
-        const picked = remaining[Math.floor(Math.random() * remaining.length)];
-        get().updateBattleWithUndo((b) => ({
-          ...b,
-          activeSecondaries: [...b.activeSecondaries, picked],
-        }));
-        return { ok: true };
+        if (!cur) return;
+        get().updateBattleWithUndo((b) => {
+          const next = replaceSecondary(b, secName, CORE_RULES.secondaryDeck, pay);
+          if (next === b || pay === 'free') return next;
+          return {
+            ...next,
+            cpLedger: [
+              {
+                id: `cp-sec-swap-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: b.round,
+                phase: b.phase,
+                delta: -1,
+                reason: `花 1 CP 換掉次要任務「${secName}」（整場限 1 次）`,
+                balanceAfter: next.myCp,
+              },
+              ...b.cpLedger,
+            ],
+          };
+        });
       },
 
       discardSecondaryForCp: (secName) => {
         const cur = get().battle;
         if (!cur) return { cpGranted: false, message: '尚未開始對戰' };
-        const earnedRounds = cur.extraCpEarnedRounds ?? [];
-        const alreadyEarnedThisRound = earnedRounds.includes(cur.round);
 
-        if (alreadyEarnedThisRound) {
+        if (!canDiscardForCp(cur)) {
           get().updateBattleWithUndo((b) => ({
-            ...b,
-            activeSecondaries: b.activeSecondaries.filter((s) => s !== secName),
+            ...discardSecondary(b, secName),
             logs: [
               {
                 id: `log-sec-cap-${Date.now()}`,
@@ -1442,27 +1465,21 @@ export const useAppStore = create<AppStoreState>()(
                 round: b.round,
                 turn: b.activeTurn,
                 phase: b.phase,
-                message: `第 ${b.round} 戰輪額外 CP 已達上限 (+1)，僅棄置次要任務「${secName}」`,
+                message: `棄掉次要任務「${secName}」（這回合棄牌的 1 CP 已經拿過）`,
               },
               ...b.logs.slice(0, 49),
             ],
           }));
           return {
             cpGranted: false,
-            message: '本戰輪額外 CP 已達上限 (+1)，僅移除卡片不增加 CP',
+            message: `已棄掉「${secName}」。這回合棄牌的 1 CP 已經拿過了`,
           };
         }
 
         get().updateBattleWithUndo((b) => {
-          const nextCp = b.myCp + 1;
-          const prevEarned = b.extraCpEarnedRounds ?? [];
+          const next = discardSecondary(b, secName);
           return {
-            ...b,
-            myCp: nextCp,
-            extraCpEarnedRounds: prevEarned.includes(b.round)
-              ? prevEarned
-              : [...prevEarned, b.round],
-            activeSecondaries: b.activeSecondaries.filter((s) => s !== secName),
+            ...next,
             cpLedger: [
               {
                 id: `cp-sec-${Date.now()}`,
@@ -1471,7 +1488,7 @@ export const useAppStore = create<AppStoreState>()(
                 phase: b.phase,
                 delta: 1,
                 reason: `棄置次要任務「${secName}」換取 +1 CP`,
-                balanceAfter: nextCp,
+                balanceAfter: next.myCp,
               },
               ...b.cpLedger,
             ],
@@ -1479,29 +1496,25 @@ export const useAppStore = create<AppStoreState>()(
         });
         return {
           cpGranted: true,
-          message: `已棄置「${secName}」並獲得 +1 CP（本戰輪額外 CP 已滿）`,
+          message: `已棄掉「${secName}」，獲得 1 CP`,
         };
       },
 
       discardOppSecondaryForCp: () => {
         const cur = get().battle;
         if (!cur) return { cpGranted: false, message: '尚未開始對戰' };
-        const oppEarned = cur.oppExtraCpEarnedRounds ?? [];
-        if (oppEarned.includes(cur.round)) {
+        if (cur.oppCpDiscardRound === cur.round) {
           return {
             cpGranted: false,
-            message: `對手第 ${cur.round} 戰輪棄牌額外 CP 已達上限 (+1)`,
+            message: `對手第 ${cur.round} 回合已經用棄牌換過 1 CP`,
           };
         }
         get().updateBattleWithUndo((b) => {
           const nextOppCp = b.oppCp + 1;
-          const prevEarned = b.oppExtraCpEarnedRounds ?? [];
           return {
             ...b,
             oppCp: nextOppCp,
-            oppExtraCpEarnedRounds: prevEarned.includes(b.round)
-              ? prevEarned
-              : [...prevEarned, b.round],
+            oppCpDiscardRound: b.round,
             cpLedger: [
               {
                 id: `cp-opp-sec-${Date.now()}`,
@@ -1529,7 +1542,7 @@ export const useAppStore = create<AppStoreState>()(
         });
         return {
           cpGranted: true,
-          message: `已為對手記錄棄牌換 +1 CP（第 ${cur.round} 戰輪額外 CP 1/1）`,
+          message: `已為對手記錄棄牌換 1 CP`,
         };
       },
 
@@ -1539,13 +1552,10 @@ export const useAppStore = create<AppStoreState>()(
           const currentRow = b.roundScores.find((rs) => rs.round === targetRound);
           const nextVal = Math.min(15, (currentRow?.mySecondary ?? 0) + vp);
           return {
-            ...b,
+            ...(removeAfterScore ? retireSecondary(b, secName) : b),
             roundScores: b.roundScores.map((rs) =>
               rs.round === targetRound ? { ...rs, mySecondary: nextVal } : rs
             ),
-            activeSecondaries: removeAfterScore
-              ? b.activeSecondaries.filter((s) => s !== secName)
-              : b.activeSecondaries,
             logs: [
               {
                 id: `log-sec-score-${Date.now()}`,
@@ -1706,7 +1716,7 @@ export const useAppStore = create<AppStoreState>()(
             freshBattle.isSample = b.isSample;
             return freshBattle;
           }
-          return numberBattleUnits(b);
+          return dropRetiredSecondaries(numberBattleUnits(b));
         };
 
         const healedRostersByFaction: Record<string, ArmyRoster> = {};

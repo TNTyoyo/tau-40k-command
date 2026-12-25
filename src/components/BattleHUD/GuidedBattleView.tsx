@@ -24,10 +24,10 @@ import {
   isRound1PrimaryLocked,
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
-import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getFactionArmyRuleWidgets, getFactionConfig } from '../../core/faction-registry.ts';
 import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { RuleText, TermLink } from '../../core/glossary-parser.tsx';
+import { getSecondaryVpOptions } from '../../core/secondary-deck.ts';
 import { getSecondaryObjectiveMeta } from '../../data/battle-presets.ts';
 import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
 import { getTeachingStages, TEACHING_STAGES } from '../../core/teaching-stages.ts';
@@ -40,6 +40,7 @@ import { SwitchRow } from '../common/SwitchRow.tsx';
 import { DiceStepCoachSheet, getAttackingUnits } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { PhaseUnitList } from './PhaseUnitList.tsx';
+import { ActionHowTo, SecondaryHand } from './SecondaryHand.tsx';
 import { TeachingStagesPanel } from './TeachingStagesPanel.tsx';
 import { UnitWoundPanel } from './UnitWoundPanel.tsx';
 
@@ -82,11 +83,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     updateLiveUnit,
     adjustUnitWounds,
     adjustOpponentUnitWounds,
-    drawRandomSecondary,
-    scoreSecondaryCard,
     applyAttacksToOpponent,
     exitPracticeBattle,
     showToast,
+    dismissToast,
   } = useAppStore();
 
   const viewingPlayer: 'A' | 'B' = battle.viewingPlayer ?? 'A';
@@ -272,16 +272,38 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   };
 
   const isMyTurn = battle.activeTurn === 'mine';
+  const firstTurnSlot = battle.players?.[battle.goingFirst ? viewingPlayer : oppKey];
   const missions = getEffectivePrimaryMissions(battle.missionSetup);
   const myMission = missions[viewingPlayer];
   const oppMission = missions[oppKey];
-  const isTactical = (battle.secondaryMode ?? 'tactical') === 'tactical';
   const hasMyWounds = battle.liveUnits.length > 0;
 
-  const armyRuleNames =
+  const armyRules =
     !stages.armyRules || activeStep === 'deploy' || activeStep === 'scoring'
       ? []
-      : getFactionArmyRuleWidgets(battle.factionId, battle.phase, battle.activeTurn).map((w) => w.nameZh);
+      : getFactionArmyRuleWidgets(battle.factionId, battle.phase, battle.activeTurn);
+  const guidedArmyRules = armyRules.filter((w) => w.guidedComponent);
+  /** Rules come before the step they change; one with a short version already sits inside the step. */
+  const armyRulePanel = armyRules.length > 0 && (
+    <details
+      key={`${battle.round}-${battle.activeTurn}-${battle.phase}`}
+      data-testid="guided-army-rule"
+      aria-label="本陣營專屬機制"
+      className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+    >
+      <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
+        {guidedArmyRules.length > 0 ? '陣營規則完整面板' : '這一步先看陣營規則'}：
+        {armyRules.map((w) => w.nameZh).join('、')}
+      </summary>
+      <div className="p-2 pt-0">
+        <ArmyRuleWidgetSlot
+          factionId={battle.factionId}
+          phase={battle.phase}
+          activeTurn={battle.activeTurn}
+        />
+      </div>
+    </details>
+  );
 
   const mapButton = battle.missionSetup && (
     <button
@@ -317,64 +339,33 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           ))}
           {mission.actionZh && <li className="text-[var(--text-muted)]">動作：{mission.actionZh}</li>}
         </ul>
+        {side === 'mine' && mission.actionZh && activeStep === 'command' && <ActionHowTo />}
       </div>
     );
   };
 
-  const renderSecondaryHand = (scoring: boolean) => {
-    if (!stages.secondaries) return null;
-    const hand = battle.activeSecondaries;
-    if (!scoring && !isTactical && hand.length > 0) return null;
-    if (scoring && hand.length === 0) return null;
+  /** Mission actions are declared in my Shooting phase, before that unit shoots. */
+  const renderActionReminder = () => {
+    const actions = [
+      ...(myMission?.actionZh ? [{ id: 'primary', text: myMission.actionZh }] : []),
+      ...(stages.secondaries ? battle.activeSecondaries : []).flatMap((name) => {
+        const text = getSecondaryObjectiveMeta(name)?.actionZh;
+        return text ? [{ id: name, text: `${name}：${text}` }] : [];
+      }),
+    ];
+    if (actions.length === 0) return null;
     return (
-      <div className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2" data-testid="guided-secondary-hand">
-        <div className="text-sm font-bold">我的次要任務（手牌 {hand.length}/2）</div>
-        {hand.map((name) => {
-          const meta = getSecondaryObjectiveMeta(name);
-          return (
-            <div key={name} className="space-y-1 border-t border-[var(--border-main)] pt-2">
-              <div className="text-sm font-semibold">{name}</div>
-              <p className="text-xs leading-relaxed">{meta.conditionZh}</p>
-              {scoring ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {meta.vpTiers.map((vp) => (
-                    <button
-                      key={vp}
-                      type="button"
-                      onClick={() => {
-                        scoreSecondaryCard(name, vp, isTactical);
-                        showToast(`「${name}」+${vp} VP`, 'success');
-                      }}
-                      className="min-h-[44px] px-3 rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer"
-                    >
-                      達成 +{vp} 分
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-xs text-[var(--text-muted)]">得分：{meta.vpSummaryZh}</p>
-              )}
-            </div>
-          );
-        })}
-        {!scoring && isTactical && hand.length < 2 && (
-          <button
-            type="button"
-            data-testid="guided-draw-secondary"
-            onClick={() => {
-              for (let i = hand.length; i < 2; i++) drawRandomSecondary(CORE_RULES.secondaryDeck);
-            }}
-            className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer"
-          >
-            抽次要任務（補到 2 張）
-          </button>
-        )}
-        {!scoring && !isTactical && (
-          <p className="text-xs text-[var(--text-muted)]">
-            你選了固定模式，請先到「熟手清單」的計分板選 2 張。
-          </p>
-        )}
-      </div>
+      <details data-testid="guided-actions" className="rounded-xl border border-[var(--border-main)]">
+        <summary className="min-h-[44px] px-3 py-2.5 text-sm font-bold cursor-pointer">
+          想拿任務分？這階段可以做動作（{actions.length}）
+        </summary>
+        <div className="px-3 pb-2 space-y-1.5 text-xs leading-relaxed">
+          {actions.map((a) => (
+            <p key={a.id}>{a.text}</p>
+          ))}
+          <ActionHowTo />
+        </div>
+      </details>
     );
   };
 
@@ -399,6 +390,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   );
 
   const openDiceCoach = (mode: 'ranged' | 'melee', unitId?: string) => {
+    // A message from the previous attack must not cover the inputs of the next one
+    dismissToast();
     setDiceCoachMode(mode);
     setDiceCoachUnitId(unitId);
     setDiceCoachOpen(true);
@@ -471,7 +464,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               </li>
               <li className="flex gap-2.5">
                 <span className="w-6 h-6 rounded-full bg-[var(--bg-inset)] text-[var(--faction-text)] text-xs font-black flex items-center justify-center shrink-0">3</span>
-                <span>全部放好後，擲骰決定誰先攻（First Turn），就可以開始第 1 回合。</span>
+                <span>全部放好就開始第 1 回合，由<b>{battle.goingFirst ? '我方' : '對手'}{firstTurnSlot ? `（${firstTurnSlot.factionNameZh}）` : ''}</b>先攻（First Turn）。</span>
               </li>
             </ol>
             {measureHint}
@@ -554,7 +547,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             )}
 
             {isMyTurn && renderMission('mine')}
-            {isMyTurn && renderSecondaryHand(false)}
+            {isMyTurn && <SecondaryHand battle={battle} scoring={false} />}
 
             {stages.secondaries && isMyTurn && belowHalfUnits.length > 0 && (
               <div className="rounded-xl border border-red-500/50 bg-red-500/10 p-3 space-y-1.5 text-sm">
@@ -635,6 +628,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             </p>
           </div>
           <div className="space-y-2.5 pt-2 border-t border-[var(--border-main)] text-sm leading-relaxed">
+            {guidedArmyRules.map(({ id, guidedComponent: Guided }) => Guided && <Guided key={id} />)}
             <button
               type="button"
               data-testid="open-ranged-dice-coach"
@@ -645,6 +639,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               <span>開啟射擊擲骰卡</span>
             </button>
             {renderActingUnits('ranged')}
+            {renderActionReminder()}
             {oppWoundPanel}
           </div>
         </>
@@ -722,6 +717,19 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               {subSteps[fightSubStep].body}
             </p>
           </div>
+          {fightSubStep < 2 && (
+            <button
+              type="button"
+              data-testid="guided-skip-fight"
+              onClick={() => {
+                setInScoringStep(true);
+                scrollToTopInstant();
+              }}
+              className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold cursor-pointer"
+            >
+              雙方都沒有部隊貼到敵人，直接計分
+            </button>
+          )}
           {fightSubStep === 1 && (
             <button
               type="button"
@@ -797,11 +805,17 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </div>
       );
     };
+    const canScoreSecondaryNow =
+      stages.secondaries &&
+      battle.activeSecondaries.some((name) => {
+        const meta = getSecondaryObjectiveMeta(name);
+        return meta && getSecondaryVpOptions(battle, meta).length > 0;
+      });
     const mineRows = (
       <>
         {renderMission('mine')}
         {renderScoreRow('myPrimary', 'primary', '我方')}
-        {renderSecondaryHand(true)}
+        <SecondaryHand battle={battle} scoring />
         {stages.secondaries && renderScoreRow('mySecondary', 'secondary', '我方')}
       </>
     );
@@ -824,7 +838,11 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </div>
         <div className="space-y-2.5 pt-2 border-t border-[var(--border-main)]">
           {isMyTurn ? mineRows : oppRows}
-          <details className="rounded-xl border border-[var(--border-main)]" data-testid="guided-score-other-side">
+          <details
+            className="rounded-xl border border-[var(--border-main)]"
+            data-testid="guided-score-other-side"
+            open={!isMyTurn && canScoreSecondaryNow}
+          >
             <summary className="min-h-[44px] px-3 py-2.5 text-sm font-bold cursor-pointer">
               {isMyTurn ? '對手' : '我方'}這回合也有得分？
             </summary>
@@ -967,6 +985,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         />
       </section>
 
+      {guidedArmyRules.length === 0 && armyRulePanel}
+
       {/* Main Single-Step Focus Card */}
       <section
         className="rounded-2xl border border-[var(--faction-primary)]/60 bg-[var(--bg-surface)] p-4 space-y-4"
@@ -982,26 +1002,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         {renderPhaseContent()}
       </section>
 
-      {/* User Refinement #2: Keep Faction Signature Mechanic Interactive in Matching Phases */}
-      {armyRuleNames.length > 0 && (
-        <details
-          key={`${battle.round}-${battle.activeTurn}-${battle.phase}`}
-          data-testid="guided-army-rule"
-          aria-label="本陣營專屬機制"
-          className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
-        >
-          <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
-            陣營規則：{armyRuleNames.join('、')}
-          </summary>
-          <div className="p-2 pt-0">
-          <ArmyRuleWidgetSlot
-            factionId={battle.factionId}
-            phase={battle.phase}
-            activeTurn={battle.activeTurn}
-          />
-          </div>
-        </details>
-      )}
+      {guidedArmyRules.length > 0 && armyRulePanel}
 
       {showTeachingStages && (
         <TeachingStagesPanel

@@ -340,7 +340,7 @@ async function main() {
     if (await act.guided()) await act.tap(act.id('guided-draw-secondary'), '抽次要任務', true);
     else {
       const sb = act.id('toggle-scoreboard-btn'); await act.tap(sb, '展開計分板');
-      for (let i = 0; i < 2; i++) await act.tap(act.btn('隨機抽取次要任務牌'), '抽牌', true);
+      await act.tap(act.btn('抽 2 張次要任務牌'), '抽牌', true);
       await act.tap(sb, '收合計分板');
     }
     const startNonHome = table.nonHome(side);

@@ -3,7 +3,6 @@ import { Check, Info, Lock, Minus, Plus, Search } from 'lucide-react';
 import type { AddUnitCheck } from '../../core/builder-engine.ts';
 import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
-import { formatRoleZh } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats } from '../../core/pending-data.ts';
 import { getReadyRosterSize, type ReadyRosterSize } from '../../core/ready-rosters.ts';
 import { describeUnitRoleZh } from '../../core/unit-role.ts';
@@ -268,7 +267,10 @@ export const PickStep: React.FC<{
                   </div>
                   <div className="text-xs text-[var(--text-muted)] truncate">
                     <span className="font-mono-hud font-bold text-[var(--text-main)]">{points}</span> ·{' '}
-                    {formatRoleZh(unit.role)} · {unit.nameEn}
+                    {unit.nameEn}
+                  </div>
+                  <div data-testid={`pick-role-${unit.id}`} className="pt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                    {describeUnitRoleZh(unit)}
                   </div>
                 </button>
 
@@ -277,7 +279,7 @@ export const PickStep: React.FC<{
                     type="button"
                     data-testid={`unit-hint-${unit.id}`}
                     aria-expanded={openHintId === unit.id}
-                    aria-label={`${name} 是做什麼的`}
+                    aria-label={`看 ${name} 的主要數值`}
                     onClick={() => setOpenHintId((id) => (id === unit.id ? null : unit.id))}
                     className={`min-h-[44px] min-w-[36px] flex items-center justify-center cursor-pointer ${
                       openHintId === unit.id ? 'text-[var(--faction-text)]' : 'text-[var(--text-muted)]'
@@ -341,7 +343,6 @@ export const PickStep: React.FC<{
 
               {openHintId === unit.id && (
                 <div data-testid="unit-hint" className="space-y-2 pt-2 border-t border-[var(--border-main)]">
-                  <p className="text-sm font-bold leading-relaxed">{describeUnitRoleZh(unit)}</p>
                   <dl className="grid grid-cols-4 gap-1.5 text-center">
                     {(
                       [

@@ -193,6 +193,22 @@ export function hasFtggArmyRule(ds?: UnitDatasheet): boolean {
   return true;
 }
 
+/** FTGG bonus for one attack on a unit that was marked from the opponent's army list; null when there is none. */
+export function getGuideForShot(
+  battle: ActiveBattleState,
+  attacker: LiveUnitState | undefined,
+  attackerDatasheet: UnitDatasheet | undefined,
+  targetInstanceId: string
+): { ignoresCover: boolean } | null {
+  const spots = battle.ftgg.spottedTargets;
+  const spot = spots.find((s) => s.enemyInstanceId === targetInstanceId);
+  if (!attacker || !spot || !hasFtggArmyRule(attackerDatasheet)) return null;
+  const unitId = isLedUnitAlive(attacker, battle.liveUnits) ? attacker.attachedToInstanceId : attacker.instanceId;
+  if (!spots.some((s) => s.observerInstanceId === unitId)) return { ignoresCover: spot.hasMarkerlight };
+  // Observer units are not Guided, except Pathfinders shooting the unit they marked (Target Uploaded)
+  return spot.observerInstanceId === unitId && spot.isPathfinderSelfUpload ? { ignoresCover: true } : null;
+}
+
 /**
  * Evaluates every top-level friendly unit (with attached Leaders merged into a single entry)
  * for Observer eligibility during the Shooting phase.

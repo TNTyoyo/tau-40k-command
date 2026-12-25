@@ -122,24 +122,25 @@
       ]
     }
   ],
-  "missionPacks": [
-    "2026–27 錦標賽任務包：焦土戰線 (Scorched Earth)",
-    "2026–27 錦標賽任務包：奪取並固守 (Take and Hold)",
-    "2026–27 錦標賽任務包：林奇針點 (Linchpin)",
-    "2026–27 錦標賽任務包：補給空投 (Supply Drop)",
-    "2026–27 錦標賽任務包：清除異端 (Purge the Foe)"
-  ],
   "secondaryDeck": [
-    "後方陣線 (Behind Enemy Lines)",
-    "區域封鎖 (Area Denial)",
+    "不留活口 (No Prisoners)",
+    "壓倒性武力 (Overwhelming Force)",
+    "劫掠 (Plunder)",
+    "展示武力 (Display of Might)",
+    "側翼包抄 (Outflank)",
+    "信標 (Beacon)",
     "肅清目標 (Cleanse)",
-    "暗殺行動 (Assassination)",
-    "擊毀載具 (Bring It Down)",
+    "沉重一擊 (A Grievous Blow)",
+    "固守要塞 (Defend Stronghold)",
     "搶佔戰線 (Engage on All Fronts)",
-    "回收資產 (Recover Assets)",
     "無人地帶 (Secure No Man's Land)",
-    "破壞訊號 (Sabotage)",
-    "正面壓制 (Storm Hostile Objective)"
+    "前進陣地 (Forward Position)",
+    "中央地帶 (Centre Ground)",
+    "暗殺行動 (Assassination)",
+    "誘人目標 (A Tempting Target)",
+    "後方陣線 (Behind Enemy Lines)",
+    "擊毀載具 (Bring It Down)",
+    "守護重任 (Burden of Trust)"
   ],
   "coreStratagems": [
     {

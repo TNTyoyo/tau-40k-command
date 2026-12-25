@@ -68,7 +68,7 @@ function getCopyLimit(ds: UnitDatasheet, sizeRules: BattleSizeRules, extraBattle
 export interface AddUnitCheck {
   count: number;
   limit: number;
-  /** Points for one more copy at its smallest size, repetition tax included */
+  /** Points for one more copy at its smallest size, default wargear and repetition tax included */
   nextCost: number;
   nextTax: number;
   atLimit: boolean;
@@ -91,12 +91,11 @@ export function checkAddableUnits(
     faction.units.map((ds) => {
       const count = counts.get(ds.id) ?? 0;
       const limit = getCopyLimit(ds, sizeRules, extraBattlelineIds);
-      const { basePoints, repetitionTax } = calculateUnitBaseAndTax(
-        ds,
-        ds.pointsTiers[0]?.models ?? 1,
-        count + 1
-      );
-      const nextCost = basePoints + repetitionTax;
+      const newUnit = createDefaultRosterUnit(ds);
+      const { basePoints, repetitionTax } = calculateUnitBaseAndTax(ds, newUnit.modelCount, count + 1);
+      // Some units come with paid wargear by default, so the price has to include it
+      const nextCost =
+        basePoints + repetitionTax + resolveUnitLoadout(ds, newUnit, faction.factionId).wargearPoints;
       const atLimit = count >= limit;
       const shortBy = Math.max(0, nextCost - remainingPoints);
       return [

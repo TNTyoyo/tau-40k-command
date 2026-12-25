@@ -14,7 +14,9 @@ export const PhaseUnitList: React.FC<{
   return (
     <div data-testid="phase-unit-list" className="space-y-1.5">
       <div className="text-xs font-bold text-[var(--text-muted)]">
-        點單位擲骰（{actedLabel} {actedCount}/{units.length} 隊）
+        {actedKey === 'hasFought'
+          ? `只點有貼到敵人（2" 內）的隊伍（${actedLabel} ${actedCount} 隊）`
+          : `點單位擲骰（${actedLabel} ${actedCount}/${units.length} 隊）`}
       </div>
       {units.map((u) => {
         const acted = Boolean(u[actedKey]);

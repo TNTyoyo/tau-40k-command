@@ -65,6 +65,9 @@ const StratagemList: React.FC<{ battle: ActiveBattleState; factionId: string }> 
             <span className="text-sm font-bold">
               {st.nameZh ?? st.nameEn}
               <span className="block text-xs font-normal text-[var(--text-muted)]">{st.nameEn}</span>
+              <span data-testid="stratagem-effect" className="block pt-1 text-xs font-normal leading-relaxed line-clamp-2">
+                {st.effectZh ?? st.effectEn}
+              </span>
             </span>
             <span className="text-xs font-bold shrink-0">{st.cp} CP ▾</span>
           </summary>

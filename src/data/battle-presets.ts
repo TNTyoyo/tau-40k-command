@@ -206,86 +206,173 @@ export function getTargetPresetsForOpponent(opponentFaction: string): EnemyTarge
 export interface SecondaryObjectiveMeta {
   name: string;
   conditionZh: string;
-  vpTiers: number[];
+  /** VP choices at the end of my own turn (Tactical); empty when the card cannot score then */
+  myTurnVp: number[];
+  /** VP choices at the end of the opponent's turn (Tactical); empty when the card cannot score then */
+  oppTurnVp: number[];
   vpSummaryZh: string;
-  fixedFriendly?: boolean;
+  /** Only cards with the Fixed symbol may be chosen in Fixed mode, and some score differently there */
+  fixed?: { vpTiers: number[]; vpSummaryZh: string };
+  /** What to do when the card is drawn */
+  drawnZh?: string;
+  /** "When drawn" condition that lets the player take another card for free */
+  freeRedraw?: { when: 'round1' | 'pair' | 'always'; labelZh: string; toDeck: boolean };
+  /** Cards that need a unit to perform an action (Core Rules 16.01) */
+  actionZh?: string;
 }
 
+/**
+ * Chapter Approved 2026-27 Secondary Mission deck: 18 cards, the same for Attacker and Defender.
+ * Checked card by card against the 11th Edition Mission Deck text.
+ */
 export const SECONDARY_OBJECTIVE_CATALOG: SecondaryObjectiveMeta[] = [
   {
-    name: '後方陣線 (Behind Enemy Lines)',
-    conditionZh: '回合結束時，1 支 / 2 支以上我方單位完全位於敵方部署區內。',
-    vpTiers: [3, 4],
-    vpSummaryZh: '1 隊 3 VP ／ 2 隊以上 4 VP',
-    fixedFriendly: true,
+    name: '不留活口 (No Prisoners)',
+    conditionZh: '本回合每消滅 1 支敵方單位。',
+    myTurnVp: [2, 4, 5],
+    oppTurnVp: [2, 4, 5],
+    vpSummaryZh: '每支 2 VP（最多 5 VP）',
   },
   {
-    name: '區域封鎖 (Area Denial)',
-    conditionZh: '回合結束時，我方單位位於戰場中心 3" 內且 3"/6" 內無敵方單位。',
-    vpTiers: [2, 5],
-    vpSummaryZh: '3" 無敵 2 VP ／ 6" 無敵 5 VP',
+    name: '壓倒性武力 (Overwhelming Force)',
+    conditionZh: '消滅回合開始時在據點範圍內的敵方單位。',
+    myTurnVp: [3, 5],
+    oppTurnVp: [3, 5],
+    vpSummaryZh: '每支 3 VP（最多 5 VP）',
+  },
+  {
+    name: '劫掠 (Plunder)',
+    conditionZh: '本回合有 1 塊地形區被我方「劫掠」。',
+    myTurnVp: [5],
+    oppTurnVp: [],
+    vpSummaryZh: '完成動作 5 VP',
+    freeRedraw: { when: 'pair', labelZh: '手上已有「肅清目標」：免費換一張', toDeck: true },
+    actionZh: '我方射擊階段，選 1 支位於地形區內的單位做「劫掠」動作，立刻完成。那塊地形不能在我方領地（自己那半邊），每回合限 1 次。',
+  },
+  {
+    name: '展示武力 (Display of Might)',
+    conditionZh: '完全位於無人地帶的我方單位比敵方多（飛行器和戰鬥震懾中的單位不算）。',
+    myTurnVp: [2],
+    oppTurnVp: [5],
+    vpSummaryZh: '我方回合結束 2 VP ／ 對手回合結束 5 VP',
+  },
+  {
+    name: '側翼包抄 (Outflank)',
+    conditionZh: '我方單位在戰場邊緣 6" 內且不在我方領地；或有 2 支以上分別在相對的兩側邊緣 6" 內，其中至少 1 支不在我方領地（飛行器和戰鬥震懾中的單位不算）。',
+    myTurnVp: [3, 5],
+    oppTurnVp: [],
+    vpSummaryZh: '1 支 3 VP ／ 相對兩側都有 5 VP',
+  },
+  {
+    name: '信標 (Beacon)',
+    conditionZh: '你選的信標單位還在戰場上，而且已離開我方部署區。',
+    myTurnVp: [],
+    oppTurnVp: [3, 5],
+    vpSummaryZh: '不在我方部署區 3 VP ／ 不在我方領地 5 VP',
+    drawnZh: '選 1 支在場上（或在場上運輸載具裡）的我方單位當信標，之後不能換。',
   },
   {
     name: '肅清目標 (Cleanse)',
-    conditionZh: '射擊階段派單位對控制中的中立據點執行「肅清」動作。',
-    vpTiers: [2, 4],
-    vpSummaryZh: '1 個目標 2 VP ／ 2 個目標 4 VP',
-    fixedFriendly: true,
+    conditionZh: '本回合有據點被我方「肅清」。',
+    myTurnVp: [2, 5],
+    oppTurnVp: [],
+    vpSummaryZh: '1 個據點 2 VP ／ 2 個以上 5 VP',
+    freeRedraw: { when: 'pair', labelZh: '手上已有「劫掠」：免費換一張', toDeck: true },
+    actionZh: '我方射擊階段，選在非本陣據點範圍內的單位做「肅清」動作，每支要在不同據點。回合結束時仍控制該據點就完成。',
   },
   {
-    name: '暗殺行動 (Assassination)',
-    conditionZh: '本回合擊殺敵方具 [角色] (CHARACTER) 關鍵字的模型。',
-    vpTiers: [4, 5],
-    vpSummaryZh: '每擊殺 1 名角色 4 VP（上限 5 VP）',
-    fixedFriendly: true,
+    name: '沉重一擊 (A Grievous Blow)',
+    conditionZh: '本回合消滅起始兵力 13 個模型以上的敵方單位。',
+    myTurnVp: [5],
+    oppTurnVp: [5],
+    vpSummaryZh: '5 VP',
+    fixed: { vpTiers: [4, 5], vpSummaryZh: '1 支 4 VP ／ 2 支以上 5 VP' },
+    freeRedraw: { when: 'always', labelZh: '對手場上沒有 13 個模型以上的單位：免費換一張', toDeck: false },
   },
   {
-    name: '擊毀載具 (Bring It Down)',
-    conditionZh: '本回合擊毀敵方 [載具] 或 [怪獸] 單位（依原血量級距計分）。',
-    vpTiers: [2, 4, 6],
-    vpSummaryZh: '依目標血量 2 / 4 / 6 VP',
-    fixedFriendly: true,
+    name: '固守要塞 (Defend Stronghold)',
+    conditionZh: '第 2 回合起，我方控制自己的本陣據點。',
+    myTurnVp: [],
+    oppTurnVp: [3, 5],
+    vpSummaryZh: '控制本陣據點 3 VP ／ 且我方部署區內沒有敵人 5 VP',
   },
   {
     name: '搶佔戰線 (Engage on All Fronts)',
-    conditionZh: '回合結束時，於戰場 3 個 / 4 個象限（距中線 > 6"）均有我方單位。',
-    vpTiers: [2, 4],
-    vpSummaryZh: '3 象限 2 VP ／ 4 象限 4 VP',
-    fixedFriendly: true,
+    conditionZh: '把戰場分成 4 區，我方單位完全位於其中 3 區或 4 區，且離戰場中心超過 6"（飛行器和戰鬥震懾中的單位不算）。',
+    myTurnVp: [3, 5],
+    oppTurnVp: [],
+    vpSummaryZh: '3 區 3 VP ／ 4 區 5 VP',
+    fixed: { vpTiers: [2, 4], vpSummaryZh: '3 區 2 VP ／ 4 區 4 VP' },
   },
   {
-    name: '回收資產 (Recover Assets)',
-    conditionZh: '派 2 支 / 3 支單位於不同戰場區域執行「回收」動作並存活至回合結束。',
-    vpTiers: [3, 6],
-    vpSummaryZh: '2 區域 3 VP ／ 3 區域 6 VP',
+    name: "無人地帶 (Secure No Man's Land)",
+    conditionZh: '我方控制 2 個以上位於無人地帶的據點（本陣據點不算）。',
+    myTurnVp: [5],
+    oppTurnVp: [],
+    vpSummaryZh: '5 VP',
   },
   {
-    name: '無人地帶 (Secure No Man\'s Land)',
-    conditionZh: '回合結束時，我方控制 1 個 / 2 個以上中場（無人地帶）據點。',
-    vpTiers: [2, 5],
-    vpSummaryZh: '控制 1 點 2 VP ／ 2 點以上 5 VP',
+    name: '前進陣地 (Forward Position)',
+    conditionZh: '我方控制對手的本陣據點，或控制所有擴張據點。',
+    myTurnVp: [5],
+    oppTurnVp: [],
+    vpSummaryZh: '5 VP',
+    freeRedraw: { when: 'round1', labelZh: '第 1 回合抽到：免費換一張', toDeck: true },
   },
   {
-    name: '破壞訊號 (Sabotage)',
-    conditionZh: '派 1 支單位於非己方部署區之地形內執行「破壞」動作至下回合開始。',
-    vpTiers: [3, 6],
-    vpSummaryZh: '中場地形 3 VP ／ 敵區地形 6 VP',
+    name: '中央地帶 (Centre Ground)',
+    conditionZh: '我方單位在戰場中心 3" 內，且敵人離中心夠遠（我方飛行器和戰鬥震懾中的單位不算）。',
+    myTurnVp: [3, 5],
+    oppTurnVp: [],
+    vpSummaryZh: '3" 內沒有敵人 3 VP ／ 6" 內沒有敵人 5 VP',
   },
   {
-    name: '正面壓制 (Storm Hostile Objective)',
-    conditionZh: '本回合結束時，奪取 1 個回合開始前由敵方控制的據點。',
-    vpTiers: [4],
-    vpSummaryZh: '成功奪點 4 VP',
+    name: '暗殺行動 (Assassination)',
+    conditionZh: '本回合消滅敵方 [角色] (CHARACTER) 模型，或對手的角色模型已全部陣亡。',
+    myTurnVp: [5],
+    oppTurnVp: [5],
+    vpSummaryZh: '5 VP',
+    fixed: { vpTiers: [3, 4], vpSummaryZh: '本回合每消滅 1 個角色模型 3 VP（血量 4 以上改 4 VP）' },
+  },
+  {
+    name: '誘人目標 (A Tempting Target)',
+    conditionZh: '我方控制對手指定的那個據點。',
+    myTurnVp: [5],
+    oppTurnVp: [],
+    vpSummaryZh: '5 VP',
+    drawnZh: '請對手選 1 個位於無人地帶的據點（本陣據點除外）當作你的目標。',
+  },
+  {
+    name: '後方陣線 (Behind Enemy Lines)',
+    conditionZh: '我方單位完全位於敵方部署區內（飛行器和戰鬥震懾中的單位不算）。',
+    myTurnVp: [3, 5],
+    oppTurnVp: [],
+    vpSummaryZh: '1 支 3 VP ／ 2 支以上 5 VP',
+    freeRedraw: { when: 'round1', labelZh: '第 1 回合抽到：免費換一張', toDeck: true },
+  },
+  {
+    name: '擊毀載具 (Bring It Down)',
+    conditionZh: '本回合消滅血量 (W) 10 以上的敵方模型。',
+    myTurnVp: [5],
+    oppTurnVp: [5],
+    vpSummaryZh: '5 VP',
+    fixed: { vpTiers: [4, 5], vpSummaryZh: '1 個 4 VP ／ 2 個以上 5 VP' },
+    freeRedraw: { when: 'always', labelZh: '對手場上沒有血量 10 以上的模型：免費換一張', toDeck: false },
+  },
+  {
+    name: '守護重任 (Burden of Trust)',
+    conditionZh: '守護單位還在據點範圍內，而且我方控制該據點。',
+    myTurnVp: [],
+    oppTurnVp: [2, 4, 5],
+    vpSummaryZh: '每個據點 2 VP（最多 5 VP）',
+    drawnZh: '抽到時和每次我方回合開始時，可為每個據點指定 1 支我方單位守護。',
   },
 ];
 
-export function getSecondaryObjectiveMeta(name: string): SecondaryObjectiveMeta {
-  return (
-    SECONDARY_OBJECTIVE_CATALOG.find((item) => item.name === name) ?? {
-      name,
-      conditionZh: '達成該次要任務條件後，點擊右側按鈕將分數直接計入本回合次要得分。',
-      vpTiers: [2, 4, 5],
-      vpSummaryZh: '依任務條件計 2–5 VP',
-    }
-  );
+/** Only these cards may be picked in Fixed mode. */
+export const FIXED_SECONDARY_CATALOG = SECONDARY_OBJECTIVE_CATALOG.filter((item) => item.fixed);
+
+/** Null for card names from an older deck. */
+export function getSecondaryObjectiveMeta(name: string): SecondaryObjectiveMeta | null {
+  return SECONDARY_OBJECTIVE_CATALOG.find((item) => item.name === name) ?? null;
 }

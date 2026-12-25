@@ -617,6 +617,9 @@ export const SetupWizardPage: React.FC = () => {
               </button>
             ))}
           </div>
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            兩支手機不會同步，血量和分數要各記一次。老手帶新手，共用一支比較省事。
+          </p>
         </section>
 
         <section className={cardClass}>

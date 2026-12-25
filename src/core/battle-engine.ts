@@ -1077,6 +1077,7 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     cp: battle.myCp,
     paintedBonus: battle.myPaintedBonus,
     activeSecondaries: battle.activeSecondaries,
+    secondaryDeckState: battle.secondaryDeckState,
     extraCpEarnedRounds: battle.extraCpEarnedRounds ?? [],
     secondaryMode: battle.secondaryMode ?? curSlot.secondaryMode,
     ftgg: battle.ftgg,
@@ -1107,6 +1108,14 @@ export function syncTopLevelToPlayerSlots(battle: ActiveBattleState): ActiveBatt
     cp: battle.oppCp,
     paintedBonus: battle.oppPaintedBonus,
     extraCpEarnedRounds: battle.oppExtraCpEarnedRounds ?? oppSlot.extraCpEarnedRounds,
+    ...(battle.oppCpDiscardRound
+      ? {
+          secondaryDeckState: {
+            ...(oppSlot.secondaryDeckState ?? { used: [], drawnRound: 0, fresh: [] }),
+            cpDiscardRound: battle.oppCpDiscardRound,
+          },
+        }
+      : {}),
   };
 
   return {
@@ -1161,8 +1170,10 @@ export function switchBattleViewingPlayer(
     oppPaintedBonus: nextOppSlot.paintedBonus,
     secondaryMode: nextSlot.secondaryMode,
     activeSecondaries: nextSlot.activeSecondaries,
+    secondaryDeckState: nextSlot.secondaryDeckState,
     extraCpEarnedRounds: nextSlot.extraCpEarnedRounds,
     oppExtraCpEarnedRounds: nextOppSlot.extraCpEarnedRounds,
+    oppCpDiscardRound: nextOppSlot.secondaryDeckState?.cpDiscardRound,
     roundScores: swappedScores,
     liveUnits: nextSlot.liveUnits,
     ftgg: nextSlot.ftgg,
@@ -1273,6 +1284,7 @@ export function attachOpponentRosterToBattle(
     slotA.cp = battle.myCp;
     slotA.paintedBonus = battle.myPaintedBonus;
     slotA.activeSecondaries = battle.activeSecondaries;
+    slotA.secondaryDeckState = battle.secondaryDeckState;
     slotA.ftgg = battle.ftgg;
     slotA.katah = battle.katah;
     slotA.waaagh = battle.waaagh;

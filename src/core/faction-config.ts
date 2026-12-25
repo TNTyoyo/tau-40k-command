@@ -30,6 +30,8 @@ export interface ArmyRuleWidgetRegistration {
   phases: PhaseId[];
   turn: 'mine' | 'opponent' | 'either';
   component: React.ComponentType;
+  /** Short version guided mode shows inside the step itself, before the player acts */
+  guidedComponent?: React.ComponentType;
 }
 
 export interface FactionThemeAccent {

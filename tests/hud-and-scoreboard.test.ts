@@ -107,8 +107,9 @@ test('Scoreboard Guardrails: Detects Primary (>45 CA 2026-27 / >50 legacy) and S
 
   for (const secName of CORE_RULES.secondaryDeck) {
     const meta = getSecondaryObjectiveMeta(secName);
+    assert.ok(meta, `Not in the catalog: ${secName}`);
     assert.ok(meta.conditionZh.length > 5, `Missing conditionZh for ${secName}`);
-    assert.ok(meta.vpTiers.length > 0, `Missing vpTiers for ${secName}`);
+    assert.ok(meta.myTurnVp.length + meta.oppTurnVp.length > 0, `Missing VP for ${secName}`);
   }
 });
 

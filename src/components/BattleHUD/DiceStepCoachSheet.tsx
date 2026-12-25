@@ -3,10 +3,12 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucid
 import { applyAttackDamage } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
+import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
 import { WeaponStatRow } from '../common/WeaponStatRow.tsx';
 
@@ -165,9 +167,19 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   // The target list is always the OTHER player's army, whoever is currently attacking
   const oppSlot = battle.players?.[(battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A'];
-  const oppUnits = (oppSlot?.liveUnits ?? []).filter(
-    (o) => o.currentModels > 0 && o.deploymentStatus !== 'destroyed'
+  const oppArmy = oppSlot?.liveUnits ?? [];
+  // A Leader is part of the unit it leads, so it is no target of its own unless the weapon has [PRECISION] (24.28)
+  const isPrecise = Boolean(
+    activeWeaponEntry?.profile.keywords.some((k) => k.toUpperCase().startsWith('PRECISION'))
   );
+  const oppUnits = oppArmy.filter(
+    (o) =>
+      o.currentModels > 0 &&
+      o.deploymentStatus !== 'destroyed' &&
+      (isPrecise || !isLedUnitAlive(o, oppArmy))
+  );
+  const targetGroupOf = (o: LiveUnitState) =>
+    getAttachedUnitGroup(o, oppArmy).filter((u) => u.currentModels > 0 && u.deploymentStatus !== 'destroyed');
   const selectedOpp = oppUnits.find((o) => o.instanceId === selectedOppId);
   const oppTarget = useMemo(() => {
     if (!oppSlot || !selectedOpp) return null;
@@ -194,13 +206,27 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     save: oppTarget?.save ?? targetPreset.save,
     invuln: oppTarget ? oppTarget.invuln : targetPreset.invuln,
     wounds: oppTarget?.wounds ?? targetPreset.wounds,
-    models: selectedOpp?.currentModels ?? targetPreset.models,
+    models: selectedOpp
+      ? targetGroupOf(selectedOpp).reduce((n, u) => n + u.currentModels, 0)
+      : targetPreset.models,
   };
 
   // Units with the STEALTH keyword start with the toggle on; the player can still change it
   useEffect(() => {
     setTargetHasStealth(Boolean(oppTarget?.stealth));
   }, [oppTarget?.stealth, selectedOppId]);
+
+  // A target marked before shooting brings its FTGG bonus along; the player can still change it
+  const guide =
+    isTau && mode === 'ranged'
+      ? getGuideForShot(battle, selectedLiveUnit, selectedDatasheet, selectedOppId)
+      : null;
+  const isGuidedShot = guide !== null;
+  const guideIgnoresCover = Boolean(guide?.ignoresCover);
+  useEffect(() => {
+    setIsGuided(isGuidedShot);
+    setObserverHasMarkerlight(guideIgnoresCover);
+  }, [isOpen, selectedOppId, selectedLiveUnit?.instanceId, isGuidedShot, guideIgnoresCover]);
 
   const plan = useMemo(() => {
     if (!activeWeaponEntry) return null;
@@ -276,6 +302,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const canApplyDamage = Boolean(stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && failedSaves > 0);
   const mustEnterDamage = canApplyDamage && !damagePreview;
 
+  // Nothing got through: the remaining steps have no dice, so the attack can end here
+  const nothingLeft =
+    !needsTarget && stepIdx < 3 && [plan?.carried.hits, plan?.carried.wounds, failedSaves][stepIdx] === 0;
   const nextLabels = [
     '下一步：致傷 (Wound)',
     '下一步：對手豁免 (Save)',
@@ -468,7 +497,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               <option value="">選擇要打的對手單位…</option>
               {oppUnits.map((o) => (
                 <option key={o.instanceId} value={o.instanceId}>
-                  {o.nameZh}（剩 {o.currentModels} 模）
+                  {isLedUnitAlive(o, oppArmy)
+                    ? `${o.nameZh}（帶隊角色，用精準 Precision 指定）`
+                    : `${targetGroupOf(o).map((u) => u.nameZh).join('＋')}（剩 ${targetGroupOf(o).reduce((n, u) => n + u.currentModels, 0)} 模）`}
                 </option>
               ))}
             </select>
@@ -693,7 +724,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           data-testid="dice-coach-next-btn"
           disabled={mustEnterDamage || needsTarget}
           onClick={() => {
-            if (stepIdx < 3) {
+            if (stepIdx < 3 && !nothingLeft) {
               setStepIdx((v) => v + 1);
               return;
             }
@@ -712,8 +743,14 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           className="flex-1 min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {canApplyDamage && damagePreview && <CheckCircle2 className="w-5 h-5 shrink-0" />}
-          <span>{needsTarget ? '先選要打誰' : nextLabels[stepIdx]}</span>
-          {!needsTarget && stepIdx < 3 && <ArrowRight className="w-5 h-5" />}
+          <span>
+            {needsTarget
+              ? '先選要打誰'
+              : nothingLeft
+                ? ['0 顆命中，結束攻擊', '0 顆致傷，結束攻擊', '全部擋下，結束攻擊'][stepIdx]
+                : nextLabels[stepIdx]}
+          </span>
+          {!needsTarget && stepIdx < 3 && !nothingLeft && <ArrowRight className="w-5 h-5" />}
         </button>
       </footer>
     </div>

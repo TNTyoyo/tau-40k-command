@@ -57,18 +57,19 @@ test('隊數上限：一般 2/3、戰線與運輸 4/6、史詩英雄 1，和軍�
 test('分數不夠就不能再加，並說明差幾分（含重複編入的加價）', () => {
   for (const { id } of FACTION_CATALOG) {
     const { baseline } = getFactionConfig(id);
-    const unit = baseline.units.find((u) => !u.isLegends && u.role !== 'Epic Hero')!;
-    const roster = rosterOf(id, [unit.id]);
-    const before = evaluateRoster(roster, baseline).totalPoints;
-    const check = checkAddableUnits(roster, baseline, 0).get(unit.id)!;
-    const after = evaluateRoster(
-      { ...roster, units: [...roster.units, { ...createDefaultRosterUnit(unit), instanceId: 'extra' }] },
-      baseline
-    ).totalPoints;
-    assert.equal(check.nextCost, after - before, `${id} ${unit.id}`);
-    assert.equal(check.shortBy, check.nextCost);
-    assert.equal(check.canAdd, false);
-    assert.equal(checkAddableUnits(roster, baseline, check.nextCost).get(unit.id)!.canAdd, true);
+    for (const unit of baseline.units.filter((u) => !u.isLegends && u.role !== 'Epic Hero')) {
+      const roster = rosterOf(id, [unit.id]);
+      const before = evaluateRoster(roster, baseline).totalPoints;
+      const check = checkAddableUnits(roster, baseline, 0).get(unit.id)!;
+      const after = evaluateRoster(
+        { ...roster, units: [...roster.units, { ...createDefaultRosterUnit(unit), instanceId: 'extra' }] },
+        baseline
+      ).totalPoints;
+      assert.equal(check.nextCost, after - before, `${id} ${unit.id}`);
+      assert.equal(check.shortBy, check.nextCost);
+      assert.equal(check.canAdd, false);
+      assert.equal(checkAddableUnits(roster, baseline, check.nextCost).get(unit.id)!.canAdd, true);
+    }
   }
 });
 
