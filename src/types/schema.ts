@@ -386,6 +386,8 @@ export interface LiveUnitState {
   hasShot: boolean;
   /** Already fought this Fight phase (cleared on every phase change, like hasShot) */
   hasFought?: boolean;
+  /** Weapons already resolved on the dice card this phase */
+  resolvedWeaponIds?: string[];
   hasCharged?: boolean; // 11e: charged this turn -> Fights First highlight in Fight phase
   hasPerformedAction: boolean;
   stratagemLockedThisPhase: boolean; // 11e: 1 stratagem per unit per phase!

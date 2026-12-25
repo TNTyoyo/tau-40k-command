@@ -9,6 +9,7 @@ import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
+import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getResolvedIds } from '../../core/weapon-marks.ts';
 import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
@@ -51,6 +52,48 @@ export function sortActedLast<T extends LiveUnitState>(units: T[], key: 'hasShot
   return [...units].sort((a, b) => Number(Boolean(a[key])) - Number(Boolean(b[key])));
 }
 
+/** The unit's weapons for this phase, with how many of each are still carried. */
+function getCoachWeapons(
+  liveUnit: LiveUnitState | undefined,
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  mode: 'ranged' | 'melee'
+) {
+  const datasheet = liveUnit ? faction.units.find((u) => u.id === liveUnit.unitId) : undefined;
+  if (!datasheet) return [];
+  const rosterUnit = roster.units.find((ru) => ru.instanceId === liveUnit?.instanceId);
+  if (rosterUnit) {
+    const resolved = resolveUnitLoadout(datasheet, rosterUnit, faction.factionId);
+    const list = mode === 'melee' ? resolved.meleeWeapons : resolved.rangedWeapons;
+    if (list.length > 0) {
+      return list.map((e) => ({
+        profile: e.weapon,
+        count: scaleWeaponCountToSurvivors(
+          e.equippedCount,
+          rosterUnit.modelCount,
+          liveUnit?.currentModels ?? rosterUnit.modelCount
+        ),
+      }));
+    }
+  }
+  const rawList = mode === 'melee' ? datasheet.meleeWeapons : datasheet.rangedWeapons;
+  return rawList.map((profile) => ({
+    profile,
+    count: Math.max(1, liveUnit?.currentModels ?? 1),
+  }));
+}
+
+/** 射擊打了一部分時還剩幾把；一把都沒結算過（含手動標記）回傳 0。 */
+export function getShotWeaponsLeft(
+  liveUnit: LiveUnitState,
+  roster: ArmyRoster,
+  faction: FactionBaselineData
+): number {
+  if (!liveUnit.resolvedWeaponIds?.length) return 0;
+  const weapons = getCoachWeapons(liveUnit, roster, faction, 'ranged').map((w) => w.profile);
+  return countUnresolvedWeapons(weapons, liveUnit.resolvedWeaponIds);
+}
+
 export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   isOpen,
   mode,
@@ -63,6 +106,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   onApplyDamageToOpponent,
 }) => {
   const asOneStep = useAppStore((s) => s.asOneStep);
+  const updateLiveUnit = useAppStore((s) => s.updateLiveUnit);
   const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
 
   // Units without a weapon for this phase are left out, so the card never opens on a dead end
@@ -90,6 +134,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [actualWounds, setActualWounds] = useState<number | null>(null);
   const [actualFailedSaves, setActualFailedSaves] = useState<number | null>(null);
   const [damageRolls, setDamageRolls] = useState<Record<number, number>>({});
+
+  const defaultWeaponIdFor = (unit: LiveUnitState | undefined) =>
+    getDefaultWeaponId(
+      mode,
+      getCoachWeapons(unit, roster, faction, mode).map((w) => w.profile),
+      unit?.resolvedWeaponIds
+    );
 
   const resetRolls = () => {
     setActualHits(null);
@@ -123,7 +174,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     setSelectedUnitId(initialUnitId ?? aliveUnits[0]?.instanceId ?? '');
-    setSelectedWeaponId('');
+    setSelectedWeaponId(
+      defaultWeaponIdFor(aliveUnits.find((lu) => lu.instanceId === initialUnitId) ?? aliveUnits[0])
+    );
     // Only on open: marking a unit reorders the list and must not change the selection mid-roll
   }, [isOpen, mode, initialUnitId]);
 
@@ -136,29 +189,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     ? unitMap.get(selectedLiveUnit.unitId)
     : undefined;
 
-  const availableWeapons = useMemo(() => {
-    if (!selectedDatasheet) return [];
-    if (selectedRosterUnit) {
-      const resolved = resolveUnitLoadout(selectedDatasheet, selectedRosterUnit, faction.factionId);
-      const list = mode === 'melee' ? resolved.meleeWeapons : resolved.rangedWeapons;
-      if (list.length > 0) {
-        return list.map((e) => ({
-          profile: e.weapon,
-          count: scaleWeaponCountToSurvivors(
-            e.equippedCount,
-            selectedRosterUnit.modelCount,
-            selectedLiveUnit?.currentModels ?? selectedRosterUnit.modelCount
-          ),
-        }));
-      }
-    }
-    const rawList =
-      mode === 'melee' ? selectedDatasheet.meleeWeapons : selectedDatasheet.rangedWeapons;
-    return rawList.map((profile) => ({
-      profile,
-      count: Math.max(1, selectedLiveUnit?.currentModels ?? 1),
-    }));
-  }, [selectedDatasheet, selectedRosterUnit, faction.factionId, mode, selectedLiveUnit]);
+  const availableWeapons = useMemo(
+    () => getCoachWeapons(selectedLiveUnit, roster, faction, mode),
+    [selectedLiveUnit, roster, faction, mode]
+  );
 
   const activeWeaponEntry =
     availableWeapons.find((w) => w.profile.id === selectedWeaponId) ?? availableWeapons[0];
@@ -285,6 +319,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   ]);
 
   if (!isOpen) return null;
+
+  const storedIds = selectedLiveUnit?.resolvedWeaponIds ?? [];
+  const weapons = availableWeapons.map((w) => w.profile);
+  const resolvedIds = getResolvedIds(weapons, storedIds);
 
   // With the opponent's army loaded, pick a real target first so nobody rolls against generic numbers
   const needsTarget = oppUnits.length > 0 && !selectedOpp;
@@ -457,7 +495,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             value={selectedLiveUnit?.instanceId ?? ''}
             onChange={(e) => {
               setSelectedUnitId(e.target.value);
-              setSelectedWeaponId('');
+              setSelectedWeaponId(defaultWeaponIdFor(aliveUnits.find((lu) => lu.instanceId === e.target.value)));
               resetRolls();
             }}
             aria-label="選擇攻擊單位"
@@ -481,11 +519,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             {availableWeapons.map((w) => (
               <option key={w.profile.id} value={w.profile.id}>
-                {w.profile.nameZh ?? w.profile.nameEn}（×{w.count}）
+                {w.profile.nameZh ?? w.profile.nameEn}（×{w.count}）{resolvedIds.includes(w.profile.id) ? '✓ 已打過' : ''}
               </option>
             ))}
           </select>
         </div>
+        {activeWeaponEntry && resolvedIds.includes(activeWeaponEntry.profile.id) && (
+          <p data-testid="dice-weapon-resolved-note" className="text-[13px] font-bold text-[var(--status-warn-text)]">
+            {countUnresolvedWeapons(weapons, storedIds) === 0
+              ? '這隊的武器都打過了，不用再擲。'
+              : '這把本階段打過了，別重複結算。'}
+          </p>
+        )}
         {activeWeaponEntry && !needsTarget && <WeaponStatRow weapon={activeWeaponEntry.profile} />}
         {selectedDatasheet && hasUnverifiedStats(selectedDatasheet) && (
           <p data-testid="dice-unverified-note" className="text-xs leading-relaxed text-[var(--text-muted)]">
@@ -743,15 +788,19 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               return;
             }
             asOneStep(() => {
+              const nextResolved = activeWeaponEntry
+                ? addResolvedWeapon(storedIds, activeWeaponEntry.profile.id)
+                : storedIds;
               if (canApplyDamage && selectedOpp && damagePreview) {
                 onApplyDamageToOpponent?.(
                   selectedOpp.instanceId,
                   damageList as number[],
-                  availableWeapons.length - 1
+                  countUnresolvedWeapons(weapons, nextResolved)
                 );
               }
               if (selectedLiveUnit) {
                 onMarkActed?.(selectedLiveUnit.instanceId, true);
+                updateLiveUnit(selectedLiveUnit.instanceId, { resolvedWeaponIds: nextResolved });
               }
             });
             onClose();
