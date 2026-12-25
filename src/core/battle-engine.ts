@@ -12,6 +12,8 @@ import type {
 } from '../types/schema.ts';
 import {
   FORCE_DISPOSITION_MAP,
+  getPrimaryMissionForPairing,
+  getUnlockedDispositionsForRoster,
   MISSION_DECK_11E_NAME,
   PRIMARY_VP_CAP_11E,
   SECONDARY_VP_CAP_11E,
@@ -79,11 +81,28 @@ export function createBattleFromRoster(
   roster: ArmyRoster,
   faction: FactionBaselineData,
   opponentFaction = '星際戰士 (Space Marines)',
-  missionPack = '標準對戰規則',
+  missionPack = MISSION_DECK_11E_NAME,
   forceDisposition = '標準規則',
   goingFirst = true
 ): ActiveBattleState {
   const summary = evaluateRoster(roster, faction);
+  const unlockedA = getUnlockedDispositionsForRoster(roster, faction);
+  const dispositionA: ForceDispositionId = unlockedA[0] ?? 'take-and-hold';
+  const dispositionB: ForceDispositionId = 'take-and-hold';
+  const primaryA = getPrimaryMissionForPairing(dispositionA, dispositionB);
+  const primaryB = getPrimaryMissionForPairing(dispositionB, dispositionA);
+  const missionSetup: BattleMissionSetup = {
+    missionDeck: 'chapter-approved-2026-27',
+    dispositionA,
+    dispositionB,
+    primaryMissionIdA: primaryA.id,
+    primaryMissionIdB: primaryB.id,
+    layout: 'A',
+    twistEnabled: false,
+    attacker: goingFirst ? 'A' : 'B',
+    defender: goingFirst ? 'B' : 'A',
+    firstTurn: goingFirst ? 'A' : 'B',
+  };
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
   const enhMap = new Map(
     faction.detachments.flatMap((d) => d.enhancements.map((e) => [e.id, e] as const))
@@ -134,6 +153,7 @@ export function createBattleFromRoster(
     opponentFaction,
     missionPack,
     forceDisposition,
+    missionSetup,
     goingFirst,
     setupCompleted: false,
     preGameCheckedIds: [],

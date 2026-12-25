@@ -746,7 +746,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
               )}
               {noviceMode && (
                 <span className="text-[11px] text-[var(--text-muted)] px-1">
-                  （進階 .rosz／TTS／列印功能請於右上角「⚙ 設定」切至完整進階模式）
+                  （更多進階匯入匯出與列印功能，可於右上角「⚙ 設定」切至完整進階模式）
                 </span>
               )}
             </div>

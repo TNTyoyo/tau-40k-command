@@ -1888,7 +1888,7 @@ export const BattleHudPage: React.FC = () => {
       <button
         type="button"
         data-testid="next-phase-cta"
-        onClick={() => guardTouch(() => advancePhase())}
+        onClick={handlePrimaryAdvance}
         className={`w-full min-h-[48px] px-5 py-3 rounded-xl font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer shadow-md ${
           isOpponentTurn
             ? 'bg-red-600 text-white'

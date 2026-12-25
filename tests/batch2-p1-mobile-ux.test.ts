@@ -5,6 +5,8 @@ import test from 'node:test';
 
 import {
   advanceBattlePhase,
+  calculateScoreTotals,
+  createBattleFromRoster,
   createDualPlayerBattle,
   switchBattleViewingPlayer,
 } from '../src/core/battle-engine.ts';
@@ -141,3 +143,56 @@ test('Batch 2 P1 (2.1–2.3): scroll reset, dock clearance, mobile labels, 2-lin
   );
   assert.ok(scoreboardSrc.includes('table-fixed'));
 });
+
+test('3-persona playtest regressions: next-phase-cta handoff binding, GuidedBattleView dual switcher, CA 2026-27 default 45/45 caps, header visualFaction, novice IO wording', () => {
+  // 1. BattleHudPage next-phase-cta must use handlePrimaryAdvance
+  const hudSrc = fs.readFileSync(
+    path.resolve('src/components/BattleHUD/BattleHudPage.tsx'),
+    'utf8'
+  );
+  const ctaIdx = hudSrc.indexOf('data-testid="next-phase-cta"');
+  assert.ok(ctaIdx > 0, 'next-phase-cta must exist in BattleHudPage');
+  const ctaSnippet = hudSrc.slice(ctaIdx, ctaIdx + 200);
+  assert.ok(
+    ctaSnippet.includes('onClick={handlePrimaryAdvance}'),
+    'next-phase-cta must call handlePrimaryAdvance for single-phone dual handoff and scroll reset'
+  );
+
+  // 2. GuidedBattleView dual-player switcher, handoff, per-player turnClaimKey, activeRoster
+  const guidedSrc = fs.readFileSync(
+    path.resolve('src/components/BattleHUD/GuidedBattleView.tsx'),
+    'utf8'
+  );
+  assert.ok(guidedSrc.includes('data-testid="guided-dual-switcher"'));
+  assert.ok(guidedSrc.includes('handoffDualTurn()'));
+  assert.ok(guidedSrc.includes('`${viewingPlayer}-${battle.round}-${battle.activeTurn}`'));
+  assert.ok(guidedSrc.includes('roster={activeRoster}'));
+
+  // 3. createBattleFromRoster defaults to 11E CA 2026-27 (45 / 45 VP caps)
+  const tauCfg = getFactionConfig('tau');
+  const quickBattle = createBattleFromRoster(
+    tauCfg.starter1000Roster ?? tauCfg.defaultRoster,
+    tauCfg.baseline
+  );
+  assert.equal(quickBattle.missionSetup?.missionDeck, 'chapter-approved-2026-27');
+  const quickTotals = calculateScoreTotals(quickBattle);
+  assert.equal(quickTotals.primaryCap, 45);
+  assert.equal(quickTotals.secondaryCap, 45);
+
+  // 4. App.tsx header trigger uses visualFaction instead of activeFaction
+  const appSrc = fs.readFileSync(path.resolve('src/App.tsx'), 'utf8');
+  assert.ok(appSrc.includes('factionId={visualFaction.id}'));
+  assert.ok(appSrc.includes('fallbackNameZh={visualFaction.nameZh}'));
+
+  // 5. BuilderPage novice IO hint does not leak .rosz / TTS jargon
+  const builderSrc = fs.readFileSync(
+    path.resolve('src/components/Builder/BuilderPage.tsx'),
+    'utf8'
+  );
+  assert.equal(
+    builderSrc.includes('進階 .rosz／TTS／列印功能'),
+    false,
+    'Novice IO hint must not leak .rosz/TTS jargon'
+  );
+});
+

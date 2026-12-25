@@ -246,6 +246,7 @@ export function App() {
   }, [currentTab]);
 
   const activeFaction = getFactionConfig(activeFactionId);
+  const visualFaction = getFactionConfig(visualFactionId);
   const isMoreTabActive = currentTab === 'tools' || currentTab === 'report';
 
   const handleSwitchMode = (nextNovice: boolean) => {
@@ -341,8 +342,8 @@ export function App() {
               </button>
 
               <FactionTriggerButton
-                factionId={activeFaction.id}
-                fallbackNameZh={activeFaction.nameZh}
+                factionId={visualFaction.id}
+                fallbackNameZh={visualFaction.nameZh}
                 onClick={() => setFactionPickerOpen(true)}
               />
             </div>

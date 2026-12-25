@@ -64,7 +64,7 @@ test('HUD Charge Smart-Skip: Detects melee specialists (Farsight / Kroot) vs pur
   assert.equal(specs.length, 2);
 });
 
-test('Scoreboard Guardrails: Detects Primary (>50) and Secondary (>40) cap overflow and provides metadata for all secondary cards', () => {
+test('Scoreboard Guardrails: Detects Primary (>45 CA 2026-27 / >50 legacy) and Secondary (>45 CA 2026-27 / >40 legacy) cap overflow and provides metadata for all secondary cards', () => {
   const coldstar = tau.units.find((u) => u.id === 'tau-coldstar')!;
   const battle = createBattleFromRoster(
     {
@@ -79,7 +79,7 @@ test('Scoreboard Guardrails: Detects Primary (>50) and Secondary (>40) cap overf
     tau
   );
 
-  // Rounds 2..5 score 15 primary each = 60 raw (>50), rounds 1..5 score 10 secondary each = 50 raw (>40)
+  // Rounds 2..5 score 15 primary each = 60 raw (>45), rounds 1..5 score 10 secondary each = 50 raw (>45)
   battle.roundScores = [
     { round: 1, myPrimary: 0, mySecondary: 10, oppPrimary: 0, oppSecondary: 5 },
     { round: 2, myPrimary: 15, mySecondary: 10, oppPrimary: 10, oppSecondary: 5 },
@@ -88,14 +88,22 @@ test('Scoreboard Guardrails: Detects Primary (>50) and Secondary (>40) cap overf
     { round: 5, myPrimary: 15, mySecondary: 10, oppPrimary: 10, oppSecondary: 5 },
   ];
 
+  // Default 11E CA 2026-27 caps: 45 / 45
   const totals = calculateScoreTotals(battle);
-  assert.equal(totals.myPrimary, 50);
+  assert.equal(totals.myPrimary, 45);
   assert.equal(totals.myPrimaryRaw, 60);
   assert.equal(totals.myPrimaryOverflow, true);
-  assert.equal(totals.mySecondary, 40);
+  assert.equal(totals.mySecondary, 45);
   assert.equal(totals.mySecondaryRaw, 50);
   assert.equal(totals.mySecondaryOverflow, true);
   assert.equal(totals.oppPrimaryOverflow, false);
+
+  // Legacy fallback caps when missionSetup is explicitly undefined: 50 / 40
+  const legacyTotals = calculateScoreTotals({ ...battle, missionSetup: undefined });
+  assert.equal(legacyTotals.myPrimary, 50);
+  assert.equal(legacyTotals.mySecondary, 40);
+  assert.equal(legacyTotals.myPrimaryOverflow, true);
+  assert.equal(legacyTotals.mySecondaryOverflow, true);
 
   for (const secName of CORE_RULES.secondaryDeck) {
     const meta = getSecondaryObjectiveMeta(secName);

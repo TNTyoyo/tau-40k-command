@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   Check,
   Crosshair,
@@ -48,6 +49,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 }) => {
   const {
     advancePhase,
+    handoffDualTurn,
+    switchViewingPlayer,
     setPhaseDirect,
     adjustCp,
     updateBattleWithUndo,
@@ -57,6 +60,11 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     exitPracticeBattle,
     showToast,
   } = useAppStore();
+
+  const viewingPlayer: 'A' | 'B' = battle.viewingPlayer ?? 'A';
+  const oppKey: 'A' | 'B' = viewingPlayer === 'A' ? 'B' : 'A';
+  const oppSlot = battle.players?.[oppKey] ?? null;
+  const activeRoster = battle.players?.[viewingPlayer]?.rosterSnapshot ?? roster;
 
   const factionConfig = useMemo(() => getFactionConfig(battle.factionId), [battle.factionId]);
   const unitMap = useMemo(
@@ -114,7 +122,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const bonusCpEligible = Boolean(warlordAlive && warlordCpAbility);
   const earnedRounds = battle.extraCpEarnedRounds ?? [];
   const cpClaimedThisRound = earnedRounds.includes(battle.round);
-  const turnClaimKey = `${battle.round}-${battle.activeTurn}`;
+  const turnClaimKey = `${viewingPlayer}-${battle.round}-${battle.activeTurn}`;
   const isCpClaimedThisTurn = Boolean(claimedTurnKeys[turnClaimKey]);
 
   const handleClaimCp = () => {
@@ -141,27 +149,41 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     }
   };
 
+  const scrollToTopInstant = () => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
   const handleNext = () => {
     if (inDeployStep) {
       setInDeployStep(false);
       setPhaseDirect('command');
+      scrollToTopInstant();
       return;
     }
     if (inScoringStep) {
       setInScoringStep(false);
       setFightSubStep(0);
-      advancePhase();
+      if (battle.players && battle.activeTurn === 'mine' && oppSlot) {
+        handoffDualTurn();
+        showToast(`已交棒給【玩家 ${oppKey} · ${oppSlot.factionNameZh}】！進入其指揮階段`, 'success');
+      } else {
+        advancePhase();
+      }
+      scrollToTopInstant();
       return;
     }
     if (battle.phase === 'fight') {
       if (fightSubStep < 2) {
         setFightSubStep((s) => (s + 1) as 0 | 1 | 2);
+        scrollToTopInstant();
         return;
       }
       setInScoringStep(true);
+      scrollToTopInstant();
       return;
     }
     advancePhase();
+    scrollToTopInstant();
   };
 
   const handleBack = () => {
@@ -169,18 +191,24 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     if (inScoringStep) {
       setInScoringStep(false);
       setFightSubStep(2);
+      scrollToTopInstant();
       return;
     }
     if (battle.phase === 'fight' && fightSubStep > 0) {
       setFightSubStep((s) => (s - 1) as 0 | 1 | 2);
+      scrollToTopInstant();
       return;
     }
     const idx = PHASE_ORDER.indexOf(battle.phase);
     if (idx === 0) {
-      if (battle.round === 1) setInDeployStep(true);
+      if (battle.round === 1) {
+        setInDeployStep(true);
+        scrollToTopInstant();
+      }
       return;
     }
     setPhaseDirect(PHASE_ORDER[idx - 1]);
+    scrollToTopInstant();
   };
 
   const renderPhaseContent = () => {
@@ -537,6 +565,44 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 
       {/* Compact Top HUD Bar */}
       <section className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3 space-y-2.5">
+        {battle.players && (
+          <div
+            data-testid="guided-dual-switcher"
+            className="grid grid-cols-2 gap-1.5 pb-2 border-b border-[var(--border-main)]"
+          >
+            {(['A', 'B'] as const).map((slotId) => {
+              const slot = battle.players?.[slotId];
+              if (!slot) return null;
+              const isViewing = viewingPlayer === slotId;
+              return (
+                <button
+                  key={slotId}
+                  type="button"
+                  data-testid={`guided-switch-player-${slotId}`}
+                  onClick={() => {
+                    if (!isViewing) {
+                      switchViewingPlayer(slotId);
+                      setInScoringStep(false);
+                      setFightSubStep(0);
+                      scrollToTopInstant();
+                      showToast(`已切換視角：玩家 ${slotId}（${slot.factionNameZh}）`, 'info');
+                    }
+                  }}
+                  className={`min-h-[40px] px-2.5 rounded-xl border text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    isViewing
+                      ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                      : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
+                  }`}
+                >
+                  <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">
+                    玩家 {slotId}・{slot.factionNameZh}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 text-sm font-black font-mono-hud tabular-nums">
             <span className="px-2 py-0.5 rounded-md bg-[var(--faction-soft)] text-[var(--faction-text)]">
@@ -637,7 +703,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   ? '聚攏完成 → 交替戰鬥'
                   : '戰鬥完成 → 全體整隊'
                 : activeStep === 'scoring'
-                  ? '完成計分，換下一回合'
+                  ? battle.players && battle.activeTurn === 'mine' && oppSlot
+                    ? `完成計分 · 交棒給玩家 ${oppKey}（${oppSlot.factionNameZh}）`
+                    : '完成計分，換下一回合'
                   : '完成，下一步'}
             </span>
             <ArrowRight className="w-5 h-5" />
@@ -650,7 +718,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         isOpen={diceCoachOpen}
         mode={diceCoachMode}
         battle={battle}
-        roster={roster}
+        roster={activeRoster}
         faction={factionConfig.baseline}
         onClose={() => setDiceCoachOpen(false)}
         onApplyDamageToOpponent={(oppId, dmg) => {
