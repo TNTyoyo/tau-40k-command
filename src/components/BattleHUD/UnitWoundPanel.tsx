@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { LiveUnitState } from '../../types/schema.ts';
+import { DieSkull, HitFlash } from '../common/GrimArt.tsx';
 
 interface UnitWoundPanelProps {
   title: string;
@@ -9,6 +10,8 @@ interface UnitWoundPanelProps {
   defaultOpen?: boolean;
   testId: string;
   onAdjust: (instanceId: string, delta: number) => void;
+  /** Save line per unit, so nobody has to look it up while dice are on the table */
+  saves?: Record<string, string>;
 }
 
 /** Compact casualty tracker for the guided HUD: one wound at a time, or a whole model. */
@@ -19,6 +22,7 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
   defaultOpen = false,
   testId,
   onAdjust,
+  saves,
 }) => {
   const btnClass =
     'min-h-[44px] min-w-[44px] px-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
@@ -39,21 +43,27 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
           return (
             <div
               key={u.instanceId}
-              className={`flex items-center justify-between gap-2 ${dead ? 'opacity-60' : ''}`}
+              className={`relative isolate flex items-center justify-between gap-2 ${dead ? 'opacity-60' : ''}`}
             >
+              <HitFlash
+                total={dead ? 0 : (u.currentModels - 1) * u.woundsPerModel + u.currentModelWounds}
+              />
               <div className="min-w-0">
                 <div className={`text-sm font-semibold ${dead ? 'line-through' : ''}`}>
                   {u.nameZh}
                 </div>
                 <div className="text-xs text-[var(--text-muted)] tabular-nums">
                   {dead
-                    ? '已陣亡'
+                    ? <span className="inline-flex items-center gap-1"><DieSkull className="w-3.5 h-3.5" />已陣亡</span>
                     : u.maxModels > 1
                       ? `剩 ${u.currentModels}/${u.maxModels} 模${
                           u.woundsPerModel > 1 ? `・受傷模型 ${u.currentModelWounds}/${u.woundsPerModel} 血` : ''
                         }`
                       : `剩 ${u.currentModelWounds}/${u.woundsPerModel} 血`}
                 </div>
+                {!dead && saves?.[u.instanceId] && (
+                  <div data-testid="wound-row-save" className="text-xs font-bold tabular-nums">{saves[u.instanceId]}</div>
+                )}
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 {u.maxModels > 1 && u.woundsPerModel > 1 && (

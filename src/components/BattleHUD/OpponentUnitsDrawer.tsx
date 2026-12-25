@@ -119,7 +119,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
         type="button"
         onClick={handleImportCode}
         disabled={!codeInput.trim()}
-        className="w-full min-h-[44px] rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs disabled:opacity-40 cursor-pointer"
+        className="w-full min-h-[44px] rounded-xl bg-[var(--accent-cyan)] text-[var(--bg-page)] font-black text-xs disabled:opacity-40 cursor-pointer"
       >
         匯入對手軍表
       </button>
@@ -135,7 +135,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl h-full bg-[var(--bg-page)] border-l border-[var(--border-strong)] flex flex-col shadow-2xl overflow-hidden"
+        className="w-full max-w-xl h-full pt-[var(--safe-top)] bg-[var(--bg-page)] border-l border-[var(--border-strong)] flex flex-col shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -51,3 +51,11 @@ export const SM_NON_ULTRAMARINES_CHAPTER_UNIT_IDS: string[] = [
   'sm-suboden-khan',
 ];
 
+
+/**
+ * Parent tips that no chapter should inherit. An empty string hides the inherited tip
+ * (暗鴉守衛的分遣隊沒有任何子戰團可以選用)。
+ */
+export const SM_CHAPTER_HIDDEN_TIPS: Record<string, string> = {
+  stealth: '',
+};

@@ -5,6 +5,7 @@ import type { AppNavTab } from '../../store/useAppStore.ts';
 
 interface LegalFooterBarProps {
   activeTab: AppNavTab;
+  siteVersion: string;
   rulesetVersion: string;
   dataUpdatedAt: string;
 }
@@ -13,6 +14,7 @@ const GITHUB_ISSUE_BASE = 'https://github.com/TNTyoyo/tau-40k-command/issues/new
 
 export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
   activeTab,
+  siteVersion,
   rulesetVersion,
   dataUpdatedAt,
 }) => {
@@ -23,6 +25,7 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
     [
       '### 回報項目',
       '- 所在分頁：' + activeTab,
+      '- 網站版本：' + siteVersion,
       '- 規則版本：' + rulesetVersion,
       '- 資料更新日期：' + dataUpdatedAt,
       '- 項目類型：（點數差異 / 規則勘誤 / 翻譯建議 / 功能異常）',
@@ -35,7 +38,7 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
   const issueUrl = `${GITHUB_ISSUE_BASE}?title=${issueTitle}&body=${issueBody}`;
 
   const handleCopyFallback = async () => {
-    const text = `40K對戰助手 11E 錯誤回報\n分頁: ${activeTab}\n規則版本: ${rulesetVersion}\n資料日期: ${dataUpdatedAt}\n問題描述: `;
+    const text = `40K對戰助手 11E 錯誤回報\n分頁: ${activeTab}\n網站版本: ${siteVersion}\n規則版本: ${rulesetVersion}\n資料日期: ${dataUpdatedAt}\n問題描述: `;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -82,6 +85,7 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
 
         <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-main)] text-[11px] font-mono-hud text-[var(--text-muted)]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span data-testid="site-version">網站版本：{siteVersion}</span>
             <span>資料版本：{rulesetVersion}</span>
             <a
               href={OFFICIAL_RULES_URL_ZH}

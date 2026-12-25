@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tau-tactical-command-v8';
+const CACHE_VERSION = 'tau-tactical-command-v9';
 const PRECACHE_URLS = [
   './manifest.json',
   './icon.svg',

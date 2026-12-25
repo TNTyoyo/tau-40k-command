@@ -1,4 +1,10 @@
+import { SM_CHAPTER_HIDDEN_TIPS } from '../space-marines/chapter-shared.ts';
+
 export const DEATHWATCH_GLOSSARY_TIPS: Record<string, string> = {
+  ...SM_CHAPTER_HIDDEN_TIPS,
+  // 死亡守望不能編入偵察兵。
+  infiltrators: '滲透者小隊與殲滅者可在雙方部署區外 9" 搶先佈陣，提早卡住中場掩體與反深打空間。',
+  scouts: '侵襲者小隊與無敵者戰術機甲具備開戰前免費斥候移動，搶攻開局主動權。',
   'combat-doctrines':
     '死亡守望（黑矛特遣隊）啟動戰術準則會同步觸發「任務戰術」：毀滅＝[持續命中 1]、戰術＝[致命命中]、突擊＝9" 內 [精準]！守望大師帶「艾克托克萊德典籍」更可單回合三準則全開。',
   'mission-tactics':

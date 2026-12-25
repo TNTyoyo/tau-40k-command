@@ -105,7 +105,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
         <button
           type="button"
           onClick={startQuickBattle}
-          className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--accent-gold)] text-black font-black text-sm cursor-pointer"
+          className="touch-btn px-5 py-2.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-sm cursor-pointer"
         >
           快速啟動【{factionConfig.nameZh}】計分板
         </button>
@@ -190,7 +190,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               setEditingOpponent(false);
               showNotice(`已更新對手陣營為「${clean}」`, 'info');
             }}
-            className="px-2 py-1 rounded-lg bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+            className="px-2 py-1 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black cursor-pointer"
           >
             套用
           </button>
@@ -213,7 +213,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
           <button
             type="button"
             onClick={() => setConfirmResetOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-xs hover:brightness-110 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs hover:brightness-110 cursor-pointer"
           >
             清空範例並開始全新對戰
           </button>
@@ -381,7 +381,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               <button
                 type="button"
                 onClick={() => setConfirmEndOpen(true)}
-                className="min-h-[34px] px-3.5 py-1 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[34px] px-3.5 py-1 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Trophy className="w-3.5 h-3.5" /> 結束並產戰報
               </button>
@@ -944,7 +944,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                   resetCurrentBattle('quick');
                   showNotice('已建立全新 0:0 正式計分對戰！', 'info');
                 }}
-                className="touch-btn py-2.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+                className="touch-btn py-2.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black cursor-pointer"
               >
                 直接全新開打
               </button>
@@ -1005,7 +1005,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                   setConfirmEndOpen(false);
                   archiveCurrentBattle();
                 }}
-                className="touch-btn py-2.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black cursor-pointer"
+                className="touch-btn py-2.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black cursor-pointer"
               >
                 確認結算並產戰報
               </button>

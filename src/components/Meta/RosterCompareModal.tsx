@@ -192,7 +192,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
           <button
             type="button"
             onClick={onLoadReference}
-            className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs cursor-pointer"
+            className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs cursor-pointer"
           >
             直接載入此參考軍表到我的軍表
           </button>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { RuleText } from '../../core/glossary-parser.tsx';
 import { getTeachingStages, TEACHING_STAGES } from '../../core/teaching-stages.ts';
 import type { ActiveBattleState, TeachingStageId } from '../../types/schema.ts';
 import { SwitchRow } from '../common/SwitchRow.tsx';
@@ -8,13 +9,16 @@ export const TeachingStagesPanel: React.FC<{
   battle: ActiveBattleState;
   onToggle: (stage: TeachingStageId, on: boolean) => void;
   onAllOn: () => void;
-}> = ({ battle, onToggle, onAllOn }) => {
+  /** The rule of the army on screen, so "faction rules" is not an empty phrase */
+  armyRuleNameZh?: string;
+  armyRuleTextZh?: string;
+}> = ({ battle, onToggle, onAllOn, armyRuleNameZh, armyRuleTextZh }) => {
   const stages = getTeachingStages(battle);
   const onCount = Object.values(stages).filter(Boolean).length;
   return (
     <details
       data-testid="teaching-stages"
-      className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+      className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
     >
       <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
         玩熟了，逐項加回規則（{onCount}/{TEACHING_STAGES.length}）
@@ -28,11 +32,19 @@ export const TeachingStagesPanel: React.FC<{
             key={id}
             testId={`teaching-stage-${id}`}
             label={labelZh}
-            hint={hintZh}
+            hint={id === 'armyRules' && armyRuleNameZh ? `你這軍團的招牌規則：${armyRuleNameZh}。` : hintZh}
             checked={stages[id]}
             onChange={(on) => onToggle(id, on)}
           />
         ))}
+        {armyRuleTextZh && (
+          <details data-testid="teaching-army-rule" className="px-1 text-xs leading-relaxed">
+            <summary className="min-h-[44px] py-3 font-bold cursor-pointer">「{armyRuleNameZh}」是什麼？</summary>
+            <p className="pb-2">
+              <RuleText text={armyRuleTextZh} />
+            </p>
+          </details>
+        )}
         {battle.simplifiedGame && (
           <button
             type="button"

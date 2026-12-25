@@ -1,3 +1,4 @@
+import { version as siteVersion } from '../package.json';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -30,8 +31,10 @@ import {
   FactionTriggerButton,
 } from './components/common/FactionPickerModal.tsx';
 import { FactionFxOverlay } from './components/common/FactionFxOverlay.tsx';
+import { CommandEmblem } from './components/common/GrimArt.tsx';
 import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
+import { FACTION_CATALOG } from './core/faction-catalog.ts';
 import { getFactionConfig } from './core/faction-registry.ts';
 import {
   SITE_RULESET_DISPLAY_VERSION,
@@ -100,40 +103,6 @@ const PRIMARY_NAV: {
   { id: 'glossary', label: '規則詞典', mobileLabel: '規則詞典', icon: BookOpen },
 ];
 
-const CommandEmblem: React.FC = () => (
-  <svg
-    viewBox="0 0 32 32"
-    fill="none"
-    aria-hidden="true"
-    className="w-8 h-8 shrink-0"
-  >
-    <rect
-      x="1"
-      y="1"
-      width="30"
-      height="30"
-      rx="9"
-      fill="var(--faction-soft)"
-      stroke="var(--faction-primary)"
-      strokeWidth="1.35"
-      strokeOpacity="0.72"
-    />
-    <path
-      d="M16 5.5L24.5 9.2V16.5C24.5 21.3 20.9 25 16 26.8C11.1 25 7.5 21.3 7.5 16.5V9.2L16 5.5Z"
-      stroke="var(--faction-primary)"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-    <circle cx="16" cy="15.5" r="3" fill="var(--faction-secondary)" />
-    <path
-      d="M16 9.5V11.5M16 19.5V21.5M10 15.5H12M20 15.5H22"
-      stroke="var(--faction-primary)"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 export function App() {
   const {
     theme,
@@ -187,7 +156,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0D11' : '#F4F3EE');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0D0B09' : '#E6DAB9');
   }, [theme]);
 
   useEffect(() => {
@@ -207,6 +176,11 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-faction', visualFactionId);
+    const group = FACTION_CATALOG.find((f) => f.id === visualFactionId)?.group;
+    document.documentElement.setAttribute(
+      'data-allegiance',
+      group === 'chaos' || group === 'xenos' ? group : 'imperium'
+    );
   }, [visualFactionId]);
 
   // Redirect persisted legacy 'tutorial' -> 'builder' and merged 'score' -> 'battle'
@@ -280,7 +254,7 @@ export function App() {
           aria-labelledby="factory-reset-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
         >
-          <div className="w-full max-w-md rounded-2xl border border-rose-500/50 bg-[var(--bg-surface)] p-5 shadow-2xl space-y-4">
+          <div className="w-full max-w-md gd-plate rounded-2xl border border-rose-500/50 bg-[var(--bg-surface)] p-5 shadow-2xl space-y-4">
             <div className="flex items-start gap-3">
               <span className="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
@@ -317,7 +291,7 @@ export function App() {
       {/* The home screen replaces the app completely; nothing of the page below may show through or be read out */}
       <div className={`min-h-screen ${homeOpen ? 'hidden' : 'flex'} flex-col pb-32 lg:pb-6`}>
         {/* Clean De-cluttered Single-Row Top Header */}
-        <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
+        <header className="gd-header sticky top-0 z-40 pt-[var(--safe-top)] border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
             {/* Brand + Faction Picker Trigger */}
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
@@ -419,7 +393,7 @@ export function App() {
                   <div
                     role="menu"
                     aria-label="工具與戰報"
-                    className="absolute right-0 mt-1.5 w-60 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
+                    className="absolute right-0 mt-1.5 w-60 gd-plate rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
                   >
                     <button
                       type="button"
@@ -518,7 +492,7 @@ export function App() {
                   <div
                     role="menu"
                     aria-label="顯示與設定"
-                    className="absolute right-0 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl p-3 space-y-3 z-50"
+                    className="absolute right-0 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)] gd-plate rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl p-3 space-y-3 z-50"
                   >
                     <div className="flex items-center justify-between border-b border-[var(--border-main)] pb-2">
                       <span className="text-xs font-black text-[var(--text-main)] inline-flex items-center gap-1.5">
@@ -542,7 +516,7 @@ export function App() {
                           onClick={() => switchUiMode(true)}
                           className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
                             noviceMode
-                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                               : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                           }`}
                         >
@@ -555,7 +529,7 @@ export function App() {
                           onClick={() => switchUiMode(false)}
                           className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
                             !noviceMode
-                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                               : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                           }`}
                         >
@@ -588,7 +562,7 @@ export function App() {
                             onClick={() => setFontSize(fs)}
                             className={`min-h-[34px] rounded-lg text-xs font-bold cursor-pointer transition ${
                               fontSize === fs
-                                ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                                ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                                 : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                             }`}
                           >
@@ -612,7 +586,7 @@ export function App() {
                           }}
                           className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
                             theme === 'dark'
-                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                               : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                           }`}
                         >
@@ -627,7 +601,7 @@ export function App() {
                           }}
                           className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
                             theme === 'parchment'
-                              ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+                              ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                               : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                           }`}
                         >
@@ -739,6 +713,7 @@ export function App() {
 
         <LegalFooterBar
           activeTab={currentTab}
+          siteVersion={siteVersion}
           rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
           dataUpdatedAt={SITE_RULESET_UPDATED_AT}
         />

@@ -108,6 +108,8 @@ export interface FactionConfig {
   stratagems: Stratagem[];
   metaLists: ReferenceListEntry[];
   glossaryTips: Record<string, string>;
+  /** 繼承來、但本陣營用不到的詞典詞條（詞典頁不列出）。 */
+  hiddenGlossaryEntryIds?: string[];
   validators: FactionRosterValidator[];
   plugin: FactionPlugin;
   armyRuleWidgets: ArmyRuleWidgetRegistration[];

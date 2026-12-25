@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { RotateCcw, Swords, Trophy } from 'lucide-react';
+import { RotateCcw, Swords } from 'lucide-react';
 import { calculateScoreTotals } from '../../core/battle-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState } from '../../types/schema.ts';
+import { DieSkull, Embers } from '../common/GrimArt.tsx';
 import { ScoreboardPage } from '../Scoreboard/ScoreboardPage.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
 
@@ -23,8 +24,12 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
 
   return (
     <div className="max-w-2xl mx-auto space-y-3.5" data-testid="battle-finished-card">
-      <section className="rounded-2xl border border-[var(--faction-primary)]/60 bg-[var(--bg-surface)] p-5 space-y-4 text-center">
-        <Trophy className="w-8 h-8 mx-auto text-[var(--faction-text)]" />
+      <section className="gd-plate gd-plate-focus gd-verdict rounded-2xl border border-[var(--faction-primary)]/60 bg-[var(--bg-surface)] p-5 space-y-4 text-center">
+        <div aria-hidden="true" className="gd-fx gd-rays" />
+        <Embers />
+        <span className="gd-seal">
+          <DieSkull className="w-16 h-16" />
+        </span>
         <div>
           <div className="text-sm font-bold text-[var(--text-muted)]">5 個回合都打完了，對局結束</div>
           <h2 className="mt-1 text-2xl font-black">{verdict}</h2>
@@ -50,7 +55,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
             archiveCurrentBattle();
             showToast('已存成戰報', 'success');
           }}
-          className="w-full min-h-[52px] rounded-2xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black cursor-pointer"
+          className="w-full min-h-[52px] rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black cursor-pointer"
         >
           {battle.archivedAt ? '更新並查看戰報' : '存成戰報'}
         </button>
@@ -75,7 +80,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
           </button>
         )}
       </section>
-      <details className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]">
+      <details className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]">
         <summary className="min-h-[44px] px-4 py-3 text-sm font-bold cursor-pointer">
           分數不對？修改各回合分數與塗裝分
         </summary>

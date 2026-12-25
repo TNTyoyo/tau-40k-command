@@ -11,7 +11,7 @@ import {
   applyWoundDelta,
   attachOpponentRosterToBattle,
   calculateScoreTotals,
-  clearPhaseActionMarks,
+  changePhaseActionMarks,
   createBattleFromRoster,
   createDualPlayerBattle,
   switchBattleViewingPlayer,
@@ -56,7 +56,8 @@ import {
   pruneLeaderAttachments,
   setLeaderAttachment,
 } from '../core/roster-attachments.ts';
-import { withSimplifiedGame, withTeachingStage } from '../core/teaching-stages.ts';
+import { getSideLabels, getTurnOwnerZh } from '../core/side-labels.ts';
+import { getTeachingStages, withSimplifiedGame, withTeachingStage } from '../core/teaching-stages.ts';
 import { sanitizeRosterIllegalWargear } from '../core/wargear-engine.ts';
 import type {
   ActiveBattleState,
@@ -109,6 +110,7 @@ function rememberReplaced(
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
 const UNDO_TOAST_MS = 4000;
+const SAVED_UNDO_STEPS = 3;
 /** True from a risky battle change until the current tap has been handled, so its toast offers undo. */
 let undoOffered = false;
 /** Set while one tap makes several battle changes that must be undone together. */
@@ -133,6 +135,8 @@ interface AppStoreState {
   calcSeed: CalcWeaponSeed | null;
   toast: GlobalToastMessage | null;
   glossarySearchQuery: string;
+  /** Army the dictionary shows; null = follow the active army */
+  glossaryFactionId: string | null;
   factionFxEnabled: boolean;
   activeFx: FactionFxEvent | null;
   hasCompletedOnboarding: boolean;
@@ -158,6 +162,7 @@ interface AppStoreState {
 
   // Glossary Quick Jump
   setGlossarySearchQuery: (q: string) => void;
+  setGlossaryFactionId: (factionId: string | null) => void;
   openGlossaryTerm: (term: string) => void;
 
   // Onboarding & Guided UX
@@ -325,6 +330,7 @@ export const useAppStore = create<AppStoreState>()(
       calcSeed: null,
       toast: null,
       glossarySearchQuery: '',
+      glossaryFactionId: null,
       factionFxEnabled: true,
       activeFx: null,
       hasCompletedOnboarding: false,
@@ -396,6 +402,7 @@ export const useAppStore = create<AppStoreState>()(
       },
 
       setGlossarySearchQuery: (glossarySearchQuery) => set({ glossarySearchQuery }),
+      setGlossaryFactionId: (glossaryFactionId) => set({ glossaryFactionId }),
       openGlossaryTerm: (term) => set({ glossarySearchQuery: term, activeTab: 'glossary' }),
 
       completeOnboarding: () => set({ hasCompletedOnboarding: true, onboardingOpen: false }),
@@ -1138,7 +1145,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: 1,
                 turn: b.goingFirst ? 'mine' : 'opponent',
                 phase: 'command',
-                message: `部署完成！${b.goingFirst ? '我方先攻' : '對手先攻'}，進入第 1 回合指揮階段。`,
+                message: `部署完成！${getTurnOwnerZh(b, b.goingFirst ? 'mine' : 'opponent')}先攻，進入第 1 回合指揮階段。`,
               },
               ...b.logs,
             ],
@@ -1170,12 +1177,15 @@ export const useAppStore = create<AppStoreState>()(
         get().updateBattleWithUndo((b) => switchBattleToOpponentTurn(b)),
 
       setPhaseDirect: (phase) =>
-        get().updateBattleWithUndo((b) => ({
-          ...(phase === b.phase ? b : clearPhaseActionMarks(b)),
-          phase,
-          isFinished: false,
-          liveUnits: (phase === b.phase ? b : clearPhaseActionMarks(b)).liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
-        })),
+        get().updateBattleWithUndo((b) => {
+          const moved = changePhaseActionMarks(b, phase);
+          return {
+            ...moved,
+            phase,
+            isFinished: false,
+            liveUnits: moved.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
+          };
+        }),
 
       adjustCp: (who, delta, reason) =>
         get().updateBattleWithUndo((b) => {
@@ -1359,7 +1369,12 @@ export const useAppStore = create<AppStoreState>()(
       updateLiveUnit: (instanceId, patch) =>
         get().updateBattleWithUndo((b) => ({
           ...b,
-          liveUnits: b.liveUnits.map((u) => (u.instanceId === instanceId ? { ...u, ...patch } : u)),
+          liveUnits: b.liveUnits.map((u) => {
+            if (u.instanceId !== instanceId) return u;
+            // Un-marking a unit means its weapons are to be rolled again
+            const unmarked = patch.hasShot === false || patch.hasFought === false;
+            return { ...u, ...patch, ...(unmarked ? { resolvedWeaponIds: undefined } : {}) };
+          }),
         })),
 
       toggleOncePerBattle: (instanceId, abilityLabel) =>
@@ -1476,7 +1491,9 @@ export const useAppStore = create<AppStoreState>()(
           return {
             ...b,
             liveUnits: b.liveUnits.map((u) =>
-              u.instanceId === instanceId ? { ...u, hasShot: opts.fired } : u
+              u.instanceId === instanceId
+                ? { ...u, hasShot: opts.fired, ...(opts.fired ? {} : { resolvedWeaponIds: undefined }) }
+                : u
             ),
             ftgg: {
               ...b.ftgg,
@@ -1657,11 +1674,12 @@ export const useAppStore = create<AppStoreState>()(
         if (cur.oppCpDiscardRound === cur.round) {
           return {
             cpGranted: false,
-            message: `對手第 ${cur.round} 回合已經用棄牌換過 1 CP`,
+            message: `${getSideLabels(cur).opponent}第 ${cur.round} 回合已經用棄牌換過 1 CP`,
           };
         }
         get().updateBattleWithUndo((b) => {
           const nextOppCp = b.oppCp + 1;
+          const oppName = getTurnOwnerZh(b, 'opponent');
           return {
             ...b,
             oppCp: nextOppCp,
@@ -1673,7 +1691,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: b.round,
                 phase: b.phase,
                 delta: 1,
-                reason: `對手棄置次要任務換取 +1 CP（對手餘 ${nextOppCp} CP）`,
+                reason: `${oppName}棄置次要任務換取 +1 CP（餘 ${nextOppCp} CP）`,
                 balanceAfter: b.myCp,
               },
               ...b.cpLedger,
@@ -1685,7 +1703,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: b.round,
                 turn: b.activeTurn,
                 phase: b.phase,
-                message: `對手棄置次要任務換取 +1 CP（目前對手 CP：${nextOppCp}）`,
+                message: `${oppName}棄置次要任務換取 +1 CP（目前 CP：${nextOppCp}）`,
               },
               ...b.logs.slice(0, 49),
             ],
@@ -1693,7 +1711,7 @@ export const useAppStore = create<AppStoreState>()(
         });
         return {
           cpGranted: true,
-          message: `已為對手記錄棄牌換 1 CP`,
+          message: `已為${getSideLabels(cur).opponent}記錄棄牌換 1 CP`,
         };
       },
 
@@ -1753,6 +1771,8 @@ export const useAppStore = create<AppStoreState>()(
           totalUnitCount: b.liveUnits.length,
           keyLogs: b.logs.slice(0, 12).map((l) => `[R${l.round}] ${l.message}`),
           analytics,
+          completedRounds: b.isFinished ? 5 : Math.max(0, b.round - 1),
+          stagesInPlay: getTeachingStages(b),
         };
         // Demo battles would distort the win rate
         if (!b.isSample) {
@@ -1821,10 +1841,17 @@ export const useAppStore = create<AppStoreState>()(
         // Kept apart from battlesByFaction so practice never replaces a real battle
         practiceBattle: state.battle?.isPracticePresetBattle ? state.battle : null,
         matchHistory: state.matchHistory,
+        // A few undo steps survive a reload; every step holds a whole battle, so keep the count small
+        savedUndo: state.battle ? state.battleUndoStack.slice(0, SAVED_UNDO_STEPS) : [],
+        glossarySearchQuery: state.glossarySearchQuery,
+        glossaryFactionId: state.glossaryFactionId,
+        lastTab: state.activeTab,
       }),
       merge: (persistedState, currentState) => {
-        const { practiceBattle, ...persisted } = (persistedState ?? {}) as Partial<AppStoreState> & {
+        const { practiceBattle, savedUndo, lastTab, ...persisted } = (persistedState ?? {}) as Partial<AppStoreState> & {
           practiceBattle?: ActiveBattleState | null;
+          savedUndo?: ActiveBattleState[];
+          lastTab?: AppNavTab;
         };
         const activeFactionId =
           persisted.activeFactionId ?? persisted.roster?.factionId ?? currentState.activeFactionId;
@@ -1921,6 +1948,11 @@ export const useAppStore = create<AppStoreState>()(
           !activeBattle.isFinished &&
           !activeBattle.archivedAt;
 
+        const undoSteps = (Array.isArray(savedUndo) ? savedUndo : [])
+          .filter((step) => activeBattle && step?.id === activeBattle.id)
+          .map((step) => healStaleBattle(step))
+          .filter((step): step is ActiveBattleState => step !== null);
+
         return {
           ...currentState,
           ...persisted,
@@ -1930,7 +1962,17 @@ export const useAppStore = create<AppStoreState>()(
           opponentRoster: persisted.opponentRoster ?? null,
           battlesByFaction,
           battle: activeBattle,
-          ...(isOngoing ? { activeTab: 'battle' as const } : {}),
+          glossarySearchQuery: lastTab === 'glossary' ? (persisted.glossarySearchQuery ?? '') : '',
+          battleUndoStack: undoSteps,
+          battleUndoStackByFaction:
+            activeBattle && !activeBattle.isPracticePresetBattle && undoSteps.length > 0
+              ? { [activeBattle.hostFactionId ?? activeBattle.factionId]: undoSteps }
+              : {},
+          ...(lastTab === 'glossary'
+            ? { activeTab: lastTab }
+            : isOngoing
+              ? { activeTab: 'battle' as const }
+              : {}),
         };
       },
     }

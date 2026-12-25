@@ -131,7 +131,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
           <button
             type="button"
             onClick={() => handleLoadRoster(getReadyRoster(factionConfig, '2000'))}
-            className="touch-btn w-full py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="touch-btn w-full py-2 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" /> 載入 2,000 分推薦範本
           </button>
@@ -268,7 +268,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
                   type="button"
                   disabled={!decoded}
                   onClick={() => decoded && handleLoadRoster(decoded)}
-                  className="touch-btn px-3 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center justify-center gap-1.5 hover:brightness-110 transition cursor-pointer disabled:opacity-40"
+                  className="touch-btn px-3 py-2 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs inline-flex items-center justify-center gap-1.5 hover:brightness-110 transition cursor-pointer disabled:opacity-40"
                 >
                   <Download className="w-3.5 h-3.5" /> 一鍵載入到我的軍表
                 </button>

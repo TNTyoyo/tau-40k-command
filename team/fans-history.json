@@ -1,0 +1,359 @@
+[
+  {
+    "id": "547072279-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "臨時查一條規則，30 秒內要找到答案",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "捷運上單手操作",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "chaos-daemons",
+    "opponent": "adeptus-mechanicus"
+  },
+  {
+    "id": "547072279-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "只想看看這個 App 值不值得留下",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "aeldari",
+    "opponent": "chaos-daemons"
+  },
+  {
+    "id": "547072279-3",
+    "level": "new",
+    "experience": "昨天才買第一盒模型，沒玩過任何桌遊",
+    "goal": "算錯分數，想改回來",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "tyranids",
+    "opponent": "custodes"
+  },
+  {
+    "id": "249920904-1",
+    "level": "new",
+    "experience": "常玩電子遊戲和桌遊，但第一次碰戰鎚",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "thousand-sons",
+    "opponent": "adeptus-mechanicus"
+  },
+  {
+    "id": "249920904-2",
+    "level": "old",
+    "experience": "從第 5 版玩到現在，規則很熟但不愛用手機",
+    "goal": "打到一半接手朋友的手機繼續玩",
+    "personality": "只在乎速度，討厭多餘的動畫",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "網路正常",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "chaos-knights",
+    "opponent": "adepta-sororitas"
+  },
+  {
+    "id": "249920904-3",
+    "level": "mid",
+    "experience": "只跟固定的兩個朋友在家玩",
+    "goal": "第一次換一個完全不熟的陣營",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "custodes",
+    "opponent": "deathwatch"
+  },
+  {
+    "id": "1738340196-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "把 1000 分的軍表擴充到 2000 分",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "捷運上單手操作",
+    "network": "網路正常",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "orks",
+    "opponent": "chaos-space-marines"
+  },
+  {
+    "id": "1738340196-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "打完後看戰報，想知道自己為什麼輸",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "網路正常",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "ultramarines",
+    "opponent": "chaos-daemons"
+  },
+  {
+    "id": "1738340196-3",
+    "level": "new",
+    "experience": "看過兩部影片，還沒打過一局",
+    "goal": "在對手回合弄清楚自己能做什麼",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "emperors-children",
+    "opponent": "ultramarines"
+  },
+  {
+    "id": "1894630269-1",
+    "level": "new",
+    "experience": "常玩電子遊戲和桌遊，但第一次碰戰鎚",
+    "goal": "教旁邊的人玩，邊玩邊解釋",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "astra-militarum",
+    "opponent": "drukhari"
+  },
+  {
+    "id": "1894630269-2",
+    "level": "old",
+    "experience": "從第 5 版玩到現在，規則很熟但不愛用手機",
+    "goal": "從開局打完第一個完整回合",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "網路正常",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "world-eaters",
+    "opponent": "genestealer-cults"
+  },
+  {
+    "id": "1894630269-3",
+    "level": "mid",
+    "experience": "一個月打一場，每次都要重查規則",
+    "goal": "匯入朋友傳來的軍表",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "網路正常",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "blood-angels",
+    "opponent": "orks"
+  },
+  {
+    "id": "40612150-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "比較兩份軍表再決定帶哪份",
+    "personality": "專門嘗試奇怪的操作，看會不會壞",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "tau",
+    "opponent": "astra-militarum"
+  },
+  {
+    "id": "40612150-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "算這次射擊划不划算",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "adeptus-mechanicus",
+    "opponent": "space-marines"
+  },
+  {
+    "id": "40612150-3",
+    "level": "old",
+    "experience": "每週打兩場，準備參加比賽",
+    "goal": "記錄次要任務並確認得分條件",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "店裡很吵，對手在等你",
+    "network": "網路正常",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "necrons",
+    "opponent": "blood-angels"
+  },
+  {
+    "id": "419059344-1",
+    "level": "new",
+    "experience": "看過兩部影片，還沒打過一局",
+    "goal": "用手上現有的模型湊出一份合法軍表",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "捷運上單手操作",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "grey-knights",
+    "opponent": "thousand-sons"
+  },
+  {
+    "id": "419059344-2",
+    "level": "old",
+    "experience": "有五個陣營，常換軍隊測試",
+    "goal": "臨時查一條規則，30 秒內要找到答案",
+    "personality": "只在乎速度，討厭多餘的動畫",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "網路正常",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "death-guard",
+    "opponent": "necrons"
+  },
+  {
+    "id": "419059344-3",
+    "level": "old",
+    "experience": "從第 5 版玩到現在，規則很熟但不愛用手機",
+    "goal": "只想看看這個 App 值不值得留下",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "燈光很暗的地下室",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "black-templars",
+    "opponent": "aeldari"
+  },
+  {
+    "id": "558767252-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "捷運上單手操作",
+    "network": "網路正常",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "chaos-space-marines",
+    "opponent": "leagues-of-votann"
+  },
+  {
+    "id": "558767252-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "算錯分數，想改回來",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "網路正常",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "leagues-of-votann",
+    "opponent": "orks"
+  },
+  {
+    "id": "558767252-3",
+    "level": "new",
+    "experience": "昨天才買第一盒模型，沒玩過任何桌遊",
+    "goal": "打到一半接手朋友的手機繼續玩",
+    "personality": "怕按錯，一直找復原",
+    "situation": "店裡很吵，對手在等你",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "imperial-agents",
+    "opponent": "dark-angels"
+  }
+]

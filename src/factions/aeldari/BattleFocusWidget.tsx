@@ -96,7 +96,7 @@ export const BattleFocusWidget: React.FC = () => {
               data-testid="ae-bf-breakdown"
               className="text-[11px] text-[var(--text-muted)] mt-0.5"
             >
-              11 版已取代命運骰！本輪上限 <b className="text-[var(--text-primary)]">{state.tokensPerRound} 枚</b>（
+              11 版已取代命運骰！每個戰輪開始拿到 <b className="text-[var(--text-primary)]">{state.tokensPerRound} 枚</b>（
               {breakdownParts.join(' ＋ ')}；規模基準 1k=2／2k=4／3k=6），<b>未用完於戰輪結束歸零</b>；除疾風迅步外每階段各限用 1 次。
             </p>
           </div>

@@ -1,3 +1,4 @@
+import { getTurnOwnerZh } from './side-labels.ts';
 import type {
   ActiveBattleState,
   ArmyRoster,
@@ -6,6 +7,7 @@ import type {
   FactionBaselineData,
   ForceDispositionId,
   LiveUnitState,
+  PhaseActionMark,
   PhaseId,
   Stratagem,
   UnitDatasheet,
@@ -395,8 +397,8 @@ export function endCurrentTurn(battle: ActiveBattleState): ActiveBattleState {
 /** "Already shot / already fought" marks only live for one phase, for both armies. */
 export function clearPhaseActionMarks(battle: ActiveBattleState): ActiveBattleState {
   const clear = (units: LiveUnitState[]) =>
-    units.some((u) => u.hasShot || u.hasFought)
-      ? units.map((u) => ({ ...u, hasShot: false, hasFought: false }))
+    units.some((u) => u.hasShot || u.hasFought || u.resolvedWeaponIds)
+      ? units.map((u) => ({ ...u, hasShot: false, hasFought: false, resolvedWeaponIds: undefined }))
       : units;
   return {
     ...battle,
@@ -406,6 +408,46 @@ export function clearPhaseActionMarks(battle: ActiveBattleState): ActiveBattleSt
           players: {
             A: { ...battle.players.A, liveUnits: clear(battle.players.A.liveUnits) },
             B: { ...battle.players.B, liveUnits: clear(battle.players.B.liveUnits) },
+          },
+        }
+      : {}),
+  };
+}
+
+/**
+ * Moves the action marks along with a phase change inside one turn: the marks of the phase being left
+ * are kept, so going back (or forward again) never lets a unit attack twice while its damage stays.
+ */
+export function changePhaseActionMarks(battle: ActiveBattleState, nextPhase: PhaseId): ActiveBattleState {
+  if (nextPhase === battle.phase) return battle;
+  // Keys name the side, so they survive switching whose view is on top
+  const mine = battle.viewingPlayer ?? 'A';
+  const other = mine === 'A' ? 'B' : 'A';
+  const stash: Record<string, PhaseActionMark> = {};
+  const save = (units: LiveUnitState[], side: 'A' | 'B') =>
+    units.forEach((u) => {
+      if (!u.hasShot && !u.hasFought && !u.resolvedWeaponIds) return;
+      const { hasShot, hasFought, resolvedWeaponIds } = u;
+      stash[`${side}:${u.instanceId}`] = { hasShot, hasFought, resolvedWeaponIds };
+    });
+  if (battle.players) save(battle.players[other].liveUnits, other);
+  // The top-level list is the current one for the viewing side; its slot copy may be stale
+  save(battle.liveUnits, mine);
+
+  const phaseMarks = { ...battle.phaseMarks, [battle.phase]: stash };
+  const saved = phaseMarks[nextPhase] ?? {};
+  const restore = (units: LiveUnitState[], side: 'A' | 'B') =>
+    units.map((u) => (saved[`${side}:${u.instanceId}`] ? { ...u, ...saved[`${side}:${u.instanceId}`] } : u));
+  const cleared = clearPhaseActionMarks(battle);
+  return {
+    ...cleared,
+    phaseMarks,
+    liveUnits: restore(cleared.liveUnits, mine),
+    ...(cleared.players
+      ? {
+          players: {
+            A: { ...cleared.players.A, liveUnits: restore(cleared.players.A.liveUnits, 'A') },
+            B: { ...cleared.players.B, liveUnits: restore(cleared.players.B.liveUnits, 'B') },
           },
         }
       : {}),
@@ -430,10 +472,12 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
       : battle.ftgg;
 
   if (idx < PHASE_ORDER.length - 1) {
+    const nextPhase = PHASE_ORDER[idx + 1];
+    const moved = changePhaseActionMarks(current, nextPhase);
     return {
-      ...battle,
-      phase: PHASE_ORDER[idx + 1],
-      liveUnits: unlockedUnits,
+      ...moved,
+      phase: nextPhase,
+      liveUnits: moved.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
       ftgg: clearedFtgg,
       battleFocus:
         battle.factionId === 'aeldari'
@@ -472,6 +516,7 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
     round: nextRound,
     activeTurn: nextTurn,
     phase: 'command',
+    phaseMarks: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
@@ -493,7 +538,7 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
         round: nextRound,
         turn: nextTurn,
         phase: 'command',
-        message: `進入第 ${nextRound} 回合 — ${nextTurn === 'mine' ? '我方回合' : '對手回合'}`,
+        message: `進入第 ${nextRound} 回合 — ${getTurnOwnerZh(battle, nextTurn)}回合`,
       },
       ...battle.logs.slice(0, 49),
     ],
@@ -545,10 +590,11 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
  * If Opponent went first, switching to My Turn stays in the same Battle Round.
  * Preserves 11e Battle-shock state (never auto-cleared).
  */
-export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
-  if (battle.activeTurn === 'mine') return battle;
-  if (isFinalTurn(battle)) return finishBattle(battle);
+export function switchToMyTurn(current: ActiveBattleState): ActiveBattleState {
+  if (current.activeTurn === 'mine') return current;
+  if (isFinalTurn(current)) return finishBattle(current);
 
+  const battle = clearPhaseActionMarks(current);
   const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
   const nextTurnUnits = battle.liveUnits.map((u) => ({
     ...u,
@@ -564,6 +610,7 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
     round: nextRound,
     activeTurn: 'mine',
     phase: 'command',
+    phaseMarks: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
@@ -585,7 +632,7 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
         round: nextRound,
         turn: 'mine',
         phase: 'command',
-        message: `一鍵切回我方回合 — 第 ${nextRound} 回合指揮階段`,
+        message: `一鍵切回${getTurnOwnerZh(battle, 'mine')}回合 — 第 ${nextRound} 回合指揮階段`,
       },
       ...battle.logs.slice(0, 49),
     ],
@@ -633,10 +680,11 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
  * If I went first (goingFirst === true), switching to Opponent Turn stays in the same Battle Round.
  * Preserves 11e Battle-shock state (never auto-cleared).
  */
-export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleState {
-  if (battle.activeTurn === 'opponent') return battle;
-  if (isFinalTurn(battle)) return finishBattle(battle);
+export function switchToOpponentTurn(current: ActiveBattleState): ActiveBattleState {
+  if (current.activeTurn === 'opponent') return current;
+  if (isFinalTurn(current)) return finishBattle(current);
 
+  const battle = clearPhaseActionMarks(current);
   const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
   const nextTurnUnits = battle.liveUnits.map((u) => ({
     ...u,
@@ -652,6 +700,7 @@ export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleSta
     round: nextRound,
     activeTurn: 'opponent',
     phase: 'command',
+    phaseMarks: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
@@ -673,7 +722,7 @@ export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleSta
         round: nextRound,
         turn: 'opponent',
         phase: 'command',
-        message: `一鍵切至對手回合 — 第 ${nextRound} 回合對手指揮階段`,
+        message: `一鍵切至${getTurnOwnerZh(battle, 'opponent')}回合 — 第 ${nextRound} 回合指揮階段`,
       },
       ...battle.logs.slice(0, 49),
     ],

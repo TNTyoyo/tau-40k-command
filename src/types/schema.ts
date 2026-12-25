@@ -386,6 +386,8 @@ export interface LiveUnitState {
   hasShot: boolean;
   /** Already fought this Fight phase (cleared on every phase change, like hasShot) */
   hasFought?: boolean;
+  /** Weapons already resolved on the dice card this phase */
+  resolvedWeaponIds?: string[];
   hasCharged?: boolean; // 11e: charged this turn -> Fights First highlight in Fight phase
   hasPerformedAction: boolean;
   stratagemLockedThisPhase: boolean; // 11e: 1 stratagem per unit per phase!
@@ -854,7 +856,11 @@ export interface BattleMissionSetup {
   scoutsChecked?: boolean;
 }
 
+export type PhaseActionMark = Pick<LiveUnitState, 'hasShot' | 'hasFought' | 'resolvedWeaponIds'>;
+
 export interface ActiveBattleState {
+  /** This turn's shot / fought marks of the phases not on screen, keyed by phase then "side:instanceId" */
+  phaseMarks?: Partial<Record<PhaseId, Record<string, PhaseActionMark>>>;
   id: string;
   /** Host faction key for faction-isolated storage (defaults to factionId when single-player) */
   hostFactionId?: string;
@@ -953,6 +959,10 @@ export interface MatchReportRecord {
   keyLogs: string[];
   analytics?: BattleAnalytics;
   isSample?: boolean;
+  /** Rounds both players finished; 5 once the game is over. Missing on reports saved before 0.9 */
+  completedRounds?: number;
+  /** Rule groups that were in play, so nobody is judged on rules they had not learned yet */
+  stagesInPlay?: TeachingStages;
 }
 
 export interface CoreRulesData {

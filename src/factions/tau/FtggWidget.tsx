@@ -233,7 +233,7 @@ export const FtggWidget: React.FC = () => {
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-1.5 font-black">
-            <span className="w-5 h-5 rounded-full bg-[var(--accent-gold)] text-black font-mono-hud text-[11px] flex items-center justify-center shrink-0">
+            <span className="w-5 h-5 rounded-full bg-[var(--accent-gold)] text-[var(--bg-page)] font-mono-hud text-[11px] flex items-center justify-center shrink-0">
               ①
             </span>
             <span>選敵軍目標，點標記光單位開標記</span>
@@ -329,7 +329,7 @@ export const FtggWidget: React.FC = () => {
                   <span>{cand.displayNameZh}</span>
 
                   {isObserving ? (
-                    <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan)] text-black text-[10px] font-black">
+                    <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan)] text-[var(--bg-page)] text-[10px] font-black">
                       👁 觀測中
                     </span>
                   ) : !cand.hasMarkerlight ? (
@@ -469,7 +469,7 @@ export const FtggWidget: React.FC = () => {
       <div className="space-y-2.5 border-t border-[var(--border-main)] pt-3">
         <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
           <div className="flex items-center gap-1.5 font-black">
-            <span className="w-5 h-5 rounded-full bg-[var(--accent-cyan)] text-black font-mono-hud text-[11px] flex items-center justify-center shrink-0">
+            <span className="w-5 h-5 rounded-full bg-[var(--accent-cyan)] text-[var(--bg-page)] font-mono-hud text-[11px] flex items-center justify-center shrink-0">
               ②
             </span>
             <span>
@@ -526,7 +526,7 @@ export const FtggWidget: React.FC = () => {
                     className={`touch-btn px-3.5 py-2 rounded-xl font-black text-xs inline-flex items-center gap-1.5 cursor-pointer transition shrink-0 ${
                       expandedUnit.unit.hasShot
                         ? 'border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-red-400'
-                        : 'bg-[var(--accent-gold)] text-black hover:brightness-110 shadow-sm'
+                        : 'bg-[var(--accent-gold)] text-[var(--bg-page)] hover:brightness-110 shadow-sm'
                     }`}
                   >
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
