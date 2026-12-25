@@ -142,7 +142,10 @@ const phoneWounds = (l: any, u: Unit) => Math.max(0, rem(l) - (l.totalMaxWounds 
 
 /** 引導模式：用逐步擲骰卡登錄一次攻擊 */
 async function coach(p: Phone, r: any, melee: boolean) {
-  if (!(await p.tap(p.id(melee ? 'open-melee-dice-coach' : 'open-ranged-dice-coach'), '開啟擲骰卡', true))) return;
+  // 先等按鈕出現，再用正常時限點：短時限在機器忙時會「點到了卻回報沒點到」，擲骰卡就一直蓋住畫面
+  const open = p.id(melee ? 'open-melee-dice-coach' : 'open-ranged-dice-coach').first();
+  if (!(await open.waitFor({ timeout: 500 }).then(() => true, () => false))) return;
+  if (!(await p.tap(open, '開啟擲骰卡'))) return;
   const sheet = p.page.locator('[data-testid=dice-step-coach-sheet]');
   const pick = async (label: string, name: string) => {
     const o = sheet.getByLabel(label).locator('option').filter({ hasText: new RegExp(`^\\s*${name}(（|\\s)`) });
@@ -150,7 +153,7 @@ async function coach(p: Phone, r: any, melee: boolean) {
     await sheet.getByLabel(label).selectOption(await o.first().getAttribute('value')); p.taps += 2; return true;
   };
   await pick('選擇攻擊單位', r.att.nameZh); if (!(await pick('選擇武器', r.w.nameZh))) coachOff.push(`${r.att.nameZh}：擲骰卡沒有「${r.w.nameZh}」可選`);
-  const done = async () => { await p.tap(sheet.getByLabel('關閉逐步擲骰卡'), '關閉擲骰卡', true); };
+  const done = async () => { if (await sheet.count()) await p.tap(sheet.getByLabel('關閉逐步擲骰卡'), '關閉擲骰卡'); };
   if (!(await pick('選取對手活卡套用傷害', r.def.nameZh))) {
     const names = (await sheet.getByLabel('選取對手活卡套用傷害').locator('option').allInnerTexts()).slice(1, 4).join('、');
     log(VET, `R${(await p.state()).round} 射擊`, 'bug', `換邊後，擲骰卡的「對手單位」清單列的是攻擊方自己的部隊（${names}…），打中的${FACTION[r.def.side as Side]}單位選不到，血扣不了`, 'coach-list');
