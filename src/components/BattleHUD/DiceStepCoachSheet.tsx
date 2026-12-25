@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
-import { buildDiceCoachPlan, TARGET_PRESETS } from '../../core/dice-coach.ts';
+import { applyAttackDamage } from '../../core/battle-engine.ts';
+import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData } from '../../types/schema.ts';
@@ -12,7 +14,8 @@ interface DiceStepCoachSheetProps {
   roster: ArmyRoster;
   faction: FactionBaselineData;
   onClose: () => void;
-  onApplyDamageToOpponent?: (oppInstanceId: string, damage: number) => void;
+  /** One entry per unsaved attack; excess damage does not spill over between models. */
+  onApplyDamageToOpponent?: (oppInstanceId: string, damagePerAttack: number[]) => void;
 }
 
 export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
@@ -50,6 +53,15 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [actualHits, setActualHits] = useState<number | null>(null);
   const [actualWounds, setActualWounds] = useState<number | null>(null);
   const [actualFailedSaves, setActualFailedSaves] = useState<number | null>(null);
+  const [damageRolls, setDamageRolls] = useState<Record<number, number>>({});
+
+  const resetRolls = () => {
+    setActualHits(null);
+    setActualWounds(null);
+    setActualFailedSaves(null);
+    setDamageRolls({});
+    setStepIdx(0);
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -67,6 +79,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       setActualHits(null);
       setActualWounds(null);
       setActualFailedSaves(null);
+      setDamageRolls({});
       if (!selectedUnitId && aliveUnits[0]) {
         setSelectedUnitId(aliveUnits[0].instanceId);
       }
@@ -90,7 +103,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       if (list.length > 0) {
         return list.map((e) => ({
           profile: e.weapon,
-          count: Math.max(1, e.equippedCount),
+          count: scaleWeaponCountToSurvivors(
+            e.equippedCount,
+            selectedRosterUnit.modelCount,
+            selectedLiveUnit?.currentModels ?? selectedRosterUnit.modelCount
+          ),
         }));
       }
     }
@@ -109,15 +126,41 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const targetPreset =
     TARGET_PRESETS.find((p) => p.id === targetPresetId) ?? TARGET_PRESETS[1];
 
-  const oppUnits = battle.players?.B?.liveUnits ?? [];
+  // The target list is always the OTHER player's army, whoever is currently attacking
+  const oppSlot = battle.players?.[(battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A'];
+  const oppUnits = (oppSlot?.liveUnits ?? []).filter(
+    (o) => o.currentModels > 0 && o.deploymentStatus !== 'destroyed'
+  );
   const selectedOpp = oppUnits.find((o) => o.instanceId === selectedOppId);
+  const oppTarget = useMemo(() => {
+    if (!oppSlot || !selectedOpp) return null;
+    const ds = getFactionConfig(oppSlot.factionId).baseline.units.find(
+      (u) => u.id === selectedOpp.unitId
+    );
+    if (!ds) return null;
+    const ru = oppSlot.rosterSnapshot.units.find((u) => u.instanceId === selectedOpp.instanceId);
+    const loadout = ru ? resolveUnitLoadout(ds, ru, oppSlot.factionId) : null;
+    const invulnLabel = loadout?.effectiveInvuln ?? ds.stats.invuln;
+    return {
+      toughness: ds.stats.t,
+      save: parseInt(ds.stats.sv, 10) || 7,
+      invuln: invulnLabel ? parseInt(invulnLabel, 10) || undefined : undefined,
+      wounds: selectedOpp.woundsPerModel,
+      stealth: (loadout?.effectiveKeywords ?? ds.keywords).some((k) => k.toUpperCase() === 'STEALTH'),
+    };
+  }, [oppSlot, selectedOpp]);
   const effectiveTarget = {
-    toughness: targetPreset.toughness,
-    save: targetPreset.save,
-    invuln: targetPreset.invuln,
-    wounds: targetPreset.wounds,
+    toughness: oppTarget?.toughness ?? targetPreset.toughness,
+    save: oppTarget?.save ?? targetPreset.save,
+    invuln: oppTarget ? oppTarget.invuln : targetPreset.invuln,
+    wounds: oppTarget?.wounds ?? targetPreset.wounds,
     models: selectedOpp?.currentModels ?? targetPreset.models,
   };
+
+  // Units with the STEALTH keyword start with the toggle on; the player can still change it
+  useEffect(() => {
+    setTargetHasStealth(Boolean(oppTarget?.stealth));
+  }, [oppTarget?.stealth, selectedOppId]);
 
   const plan = useMemo(() => {
     if (!activeWeaponEntry) return null;
@@ -162,103 +205,109 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   if (!isOpen) return null;
 
   const currentStep = plan?.steps[stepIdx];
+  // Step 4: one damage value per unsaved attack; random damage must be entered by the player
+  const failedSaves = plan?.carried.failedSaves ?? 0;
+  const damageRange = plan?.damageRange ?? { min: 1, max: 1 };
+  const damageIsRandom = damageRange.min !== damageRange.max;
+  const damageList = Array.from({ length: failedSaves }, (_, i) =>
+    damageIsRandom ? damageRolls[i] : damageRange.max
+  );
+  const damageReady = failedSaves > 0 && damageList.every((d) => d !== undefined);
+  const damagePreview =
+    selectedOpp && damageReady ? applyAttackDamage(selectedOpp, damageList as number[]) : null;
+  const canApplyDamage = Boolean(stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && failedSaves > 0);
+  const mustEnterDamage = canApplyDamage && !damagePreview;
+
   const nextLabels = [
     '下一步：造傷 (Wound)',
     '下一步：對手豁免 (Save)',
     '下一步：傷害結算 (Damage)',
-    '完成結算，關閉擲骰卡',
+    mustEnterDamage
+      ? '先選出每顆傷害'
+      : canApplyDamage && damagePreview
+        ? `扣 ${damagePreview.woundsLost} 血，完成`
+        : '完成結算，關閉擲骰卡',
+  ];
+
+  const rollCounters = [
+    {
+      question: '剛才命中幾顆？',
+      name: '命中數',
+      actual: actualHits,
+      value: plan?.carried.hits ?? 0,
+      max: Infinity,
+      set: (v: number) => {
+        setActualHits(v);
+        setActualWounds(null);
+        setActualFailedSaves(null);
+        setDamageRolls({});
+      },
+    },
+    {
+      question: '剛才造傷幾顆？',
+      name: '造傷數',
+      actual: actualWounds,
+      value: plan?.carried.wounds ?? 0,
+      max: plan?.carried.hits ?? 0,
+      set: (v: number) => {
+        setActualWounds(v);
+        setActualFailedSaves(null);
+        setDamageRolls({});
+      },
+    },
+    {
+      question: '對手沒擋下幾顆？',
+      name: '未擋下數',
+      actual: actualFailedSaves,
+      value: plan?.carried.failedSaves ?? 0,
+      max: plan?.carried.wounds ?? 0,
+      set: (v: number) => {
+        setActualFailedSaves(v);
+        setDamageRolls({});
+      },
+    },
   ];
 
   const renderActualCounter = () => {
-    if (!currentStep) return null;
-    if (stepIdx === 0) {
-      const val = actualHits ?? Math.max(0, Math.round((plan?.suggestedAttackCount ?? 0) * 0.5));
-      return (
-        <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
-          <span className="text-sm font-bold text-[var(--text-main)]">剛才命中幾顆？</span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="減少命中數"
-              onClick={() => setActualHits(Math.max(0, val - 1))}
-              className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer"
-            >
-              −
-            </button>
-            <span className="w-9 text-center text-base font-black font-mono-hud tabular-nums">
-              {val}
+    const c = rollCounters[stepIdx];
+    if (!currentStep || !c) return null;
+    const btnClass =
+      'min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
+    return (
+      <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
+        <span className="text-sm font-bold text-[var(--text-main)]">
+          {c.question}
+          {c.actual === null && (
+            <span className="block text-xs font-normal text-[var(--text-muted)]">
+              先填平均值，請改成你擲的結果
             </span>
-            <button
-              type="button"
-              aria-label="增加命中數"
-              onClick={() => setActualHits(val + 1)}
-              className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer"
-            >
-              +
-            </button>
-          </div>
+          )}
+        </span>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            aria-label={`減少${c.name}`}
+            disabled={c.value <= 0}
+            onClick={() => c.set(Math.max(0, c.value - 1))}
+            className={btnClass}
+          >
+            −
+          </button>
+          <span className="w-9 text-center text-base font-black font-mono-hud tabular-nums">
+            {c.value}
+          </span>
+          <button
+            type="button"
+            aria-label={`增加${c.name}`}
+            disabled={c.value >= c.max}
+            onClick={() => c.set(Math.min(c.max, c.value + 1))}
+            className={btnClass}
+          >
+            +
+          </button>
         </div>
-      );
-    }
-    if (stepIdx === 1) {
-      const val = actualWounds ?? Math.max(0, Math.round((actualHits ?? 4) * 0.5));
-      return (
-        <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
-          <span className="text-sm font-bold text-[var(--text-main)]">剛才造傷幾顆？</span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="減少造傷數"
-              onClick={() => setActualWounds(Math.max(0, val - 1))}
-              className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer"
-            >
-              −
-            </button>
-            <span className="w-9 text-center text-base font-black font-mono-hud tabular-nums">
-              {val}
-            </span>
-            <button
-              type="button"
-              aria-label="增加造傷數"
-              onClick={() => setActualWounds(val + 1)}
-              className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer"
-            >
-              +
-            </button>
-          </div>
-        </div>
-      );
-    }
-    if (stepIdx === 2) {
-      const val = actualFailedSaves ?? Math.max(0, Math.round((actualWounds ?? 2) * 0.5));
-      return (
-        <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
-          <span className="text-sm font-bold text-[var(--text-main)]">對手沒擋下幾顆？</span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="減少未擋下數"
-              onClick={() => setActualFailedSaves(Math.max(0, val - 1))}
-              className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer"
-            >
-              −
-            </button>
-            <span className="w-9 text-center text-base font-black font-mono-hud tabular-nums">
-              {val}
-            </span>
-            <button
-              type="button"
-              aria-label="增加未擋下數"
-              onClick={() => setActualFailedSaves(val + 1)}
-              className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer"
-            >
-              +
-            </button>
-          </div>
-        </div>
-      );
-    }
-    return null;
+      </div>
+    );
   };
 
   return (
@@ -307,10 +356,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             onChange={(e) => {
               setSelectedUnitId(e.target.value);
               setSelectedWeaponId('');
-              setActualHits(null);
-              setActualWounds(null);
-              setActualFailedSaves(null);
-              setStepIdx(0);
+              resetRolls();
             }}
             aria-label="選擇攻擊單位"
             className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm font-bold text-[var(--text-main)]"
@@ -326,10 +372,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             value={activeWeaponEntry?.profile.id ?? ''}
             onChange={(e) => {
               setSelectedWeaponId(e.target.value);
-              setActualHits(null);
-              setActualWounds(null);
-              setActualFailedSaves(null);
-              setStepIdx(0);
+              resetRolls();
             }}
             aria-label="選擇武器"
             className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm font-bold text-[var(--text-main)]"
@@ -342,42 +385,55 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           </select>
         </div>
 
-        {/* Target Preset Chips */}
+        {/* Target: real opponent unit first, generic presets as fallback */}
         <div className="space-y-1.5">
-          <div className="text-xs font-bold text-[var(--text-muted)]">目標體質（點一下自動套用 T / Sv）</div>
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-            {TARGET_PRESETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => setTargetPresetId(p.id)}
-                className={`min-h-[44px] px-3 rounded-xl border text-left shrink-0 cursor-pointer transition ${
-                  targetPresetId === p.id
-                    ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
-                    : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-                }`}
-              >
-                <div className="text-xs font-black">{p.labelZh}</div>
-                <div className="text-[11px] font-mono-hud">{p.shortSpecZh}</div>
-              </button>
-            ))}
+          <div className="text-xs font-bold text-[var(--text-muted)]">
+            {oppUnits.length > 0 ? '攻擊目標（自動帶入韌性、護甲與血量）' : '目標體質（點一下自動套用 T / Sv）'}
           </div>
           {oppUnits.length > 0 && (
             <select
-              value={selectedOppId}
-              onChange={(e) => setSelectedOppId(e.target.value)}
+              value={selectedOpp ? selectedOppId : ''}
+              onChange={(e) => {
+                setSelectedOppId(e.target.value);
+                resetRolls();
+              }}
               aria-label="選取對手活卡套用傷害"
-              className="w-full min-h-[40px] rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-main)]"
+              className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm font-bold text-[var(--text-main)]"
             >
-              <option value="">（選填）連動對手單位以扣血…</option>
-              {oppUnits
-                .filter((o) => o.currentModels > 0)
-                .map((o) => (
-                  <option key={o.instanceId} value={o.instanceId}>
-                    {o.nameZh}（剩 {o.currentModels} 模）
-                  </option>
-                ))}
+              <option value="">選擇要打的對手單位…</option>
+              {oppUnits.map((o) => (
+                <option key={o.instanceId} value={o.instanceId}>
+                  {o.nameZh}（剩 {o.currentModels} 模）
+                </option>
+              ))}
             </select>
+          )}
+          {oppTarget ? (
+            <div
+              data-testid="dice-target-stats"
+              className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-xs font-bold text-[var(--text-main)]"
+            >
+              韌性 T{oppTarget.toughness} · 護甲 {oppTarget.save}+
+              {oppTarget.invuln ? ` · 無敵豁免 ${oppTarget.invuln}+` : ''} · 每模 {oppTarget.wounds} 血
+            </div>
+          ) : (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+              {TARGET_PRESETS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setTargetPresetId(p.id)}
+                  className={`min-h-[44px] px-3 rounded-xl border text-left shrink-0 cursor-pointer transition ${
+                    targetPresetId === p.id
+                      ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
+                      : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  <div className="text-xs font-black">{p.labelZh}</div>
+                  <div className="text-[11px] font-mono-hud">{p.shortSpecZh}</div>
+                </button>
+              ))}
+            </div>
           )}
         </div>
 
@@ -538,22 +594,49 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             {renderActualCounter()}
 
             {stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && (
-              <button
-                type="button"
-                onClick={() => {
-                  const dmgNum = parseInt(activeWeaponEntry.profile.damage, 10);
-                  const count = actualFailedSaves ?? 1;
-                  const total = Number.isFinite(dmgNum) ? dmgNum * count : count;
-                  if (total > 0) {
-                    onApplyDamageToOpponent(selectedOpp.instanceId, total);
-                    onClose();
-                  }
-                }}
-                className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-sm font-bold text-[var(--faction-text)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                <span>套用扣血到「{selectedOpp.nameZh}」</span>
-              </button>
+              <div className="space-y-2.5">
+                {damageIsRandom && failedSaves > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="text-sm font-bold">
+                      每顆擲 {plan?.damagePerHitLabel}，選出擲到的傷害：
+                    </div>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {damageList.map((d, i) => (
+                        <select
+                          key={i}
+                          value={d ?? ''}
+                          aria-label={`第 ${i + 1} 顆傷害`}
+                          onChange={(e) =>
+                            setDamageRolls((prev) => ({ ...prev, [i]: Number(e.target.value) }))
+                          }
+                          className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2 text-sm font-bold text-[var(--text-main)]"
+                        >
+                          <option value="" disabled>
+                            第 {i + 1} 顆
+                          </option>
+                          {Array.from(
+                            { length: damageRange.max - damageRange.min + 1 },
+                            (_, n) => damageRange.min + n
+                          ).map((n) => (
+                            <option key={n} value={n}>
+                              {n} 傷
+                            </option>
+                          ))}
+                        </select>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <p data-testid="dice-coach-damage-preview" className="text-sm font-bold text-[var(--faction-text)]">
+                  {failedSaves === 0
+                    ? '全部擋下，不用扣血。'
+                    : damagePreview
+                      ? `「${selectedOpp.nameZh}」會扣 ${damagePreview.woundsLost} 血${
+                          damagePreview.modelsLost > 0 ? `，陣亡 ${damagePreview.modelsLost} 模` : ''
+                        }。`
+                      : '先選出每顆擲到的傷害，再按下方扣血。'}
+                </p>
+              </div>
             )}
           </div>
         )}
@@ -578,12 +661,20 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         <button
           type="button"
           data-testid="dice-coach-next-btn"
+          disabled={mustEnterDamage}
           onClick={() => {
-            if (stepIdx < 3) setStepIdx((v) => v + 1);
-            else onClose();
+            if (stepIdx < 3) {
+              setStepIdx((v) => v + 1);
+              return;
+            }
+            if (canApplyDamage && selectedOpp && damagePreview) {
+              onApplyDamageToOpponent?.(selectedOpp.instanceId, damageList as number[]);
+            }
+            onClose();
           }}
-          className="flex-1 min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          className="flex-1 min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
+          {canApplyDamage && damagePreview && <CheckCircle2 className="w-5 h-5 shrink-0" />}
           <span>{nextLabels[stepIdx]}</span>
           {stepIdx < 3 && <ArrowRight className="w-5 h-5" />}
         </button>

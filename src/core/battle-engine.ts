@@ -362,6 +362,26 @@ export function applyWoundDelta(unit: LiveUnitState, delta: number): LiveUnitSta
   };
 }
 
+/**
+ * Applies a list of separate unsaved attacks to a unit. Each attack damages ONE model only:
+ * excess damage is lost instead of spilling over to the next model.
+ */
+export function applyAttackDamage(
+  unit: LiveUnitState,
+  damagePerAttack: number[]
+): { unit: LiveUnitState; woundsLost: number; modelsLost: number } {
+  let next = unit;
+  let woundsLost = 0;
+  for (const dmg of damagePerAttack) {
+    if (next.currentModels <= 0 || next.deploymentStatus === 'destroyed') break;
+    const lost = Math.min(Math.max(0, dmg), next.currentModelWounds);
+    if (lost === 0) continue;
+    woundsLost += lost;
+    next = applyWoundDelta(next, -lost);
+  }
+  return { unit: next, woundsLost, modelsLost: unit.currentModels - next.currentModels };
+}
+
 export function advanceBattlePhase(battle: ActiveBattleState): ActiveBattleState {
   const idx = PHASE_ORDER.indexOf(battle.phase);
   // Clear 11e per-phase stratagem locks and FTGG state on phase transition
@@ -1129,6 +1149,23 @@ export function applyOpponentUnitWoundDelta(
   instanceId: string,
   delta: number
 ): ActiveBattleState {
+  return updateOpponentUnit(battle, instanceId, (u) => applyWoundDelta(u, delta));
+}
+
+/** Applies separate unsaved attacks (no damage spill-over) to an opponent unit. */
+export function applyAttacksToOpponentUnit(
+  battle: ActiveBattleState,
+  instanceId: string,
+  damagePerAttack: number[]
+): ActiveBattleState {
+  return updateOpponentUnit(battle, instanceId, (u) => applyAttackDamage(u, damagePerAttack).unit);
+}
+
+function updateOpponentUnit(
+  battle: ActiveBattleState,
+  instanceId: string,
+  updater: (u: LiveUnitState) => LiveUnitState
+): ActiveBattleState {
   if (!battle.players) return battle;
   const synced = syncTopLevelToPlayerSlots(battle);
   if (!synced.players) return synced;
@@ -1138,7 +1175,7 @@ export function applyOpponentUnitWoundDelta(
   const oppSlot = synced.players[oppKey];
 
   const nextOppUnits = oppSlot.liveUnits.map((u) =>
-    u.instanceId === instanceId ? applyWoundDelta(u, delta) : u
+    u.instanceId === instanceId ? updater(u) : u
   );
 
   const updatedOpp: BattlePlayerSlot = {

@@ -12,6 +12,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import {
+  applyAttackDamage,
   applyCommandPhaseCpClaim,
   calculateScoreTotals,
   getWarlordBonusCpAbility,
@@ -56,7 +57,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     updateBattleWithUndo,
     updateRoundScore,
     updateLiveUnit,
-    adjustOpponentUnitWounds,
+    applyAttacksToOpponent,
     exitPracticeBattle,
     showToast,
   } = useAppStore();
@@ -742,9 +743,15 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         roster={activeRoster}
         faction={factionConfig.baseline}
         onClose={() => setDiceCoachOpen(false)}
-        onApplyDamageToOpponent={(oppId, dmg) => {
-          adjustOpponentUnitWounds(oppId, -dmg);
-          showToast(`已為對手單位扣減 ${dmg} 點傷害`, 'success');
+        onApplyDamageToOpponent={(oppId, damagePerAttack) => {
+          const target = oppSlot?.liveUnits.find((u) => u.instanceId === oppId);
+          if (!target) return;
+          const { woundsLost, modelsLost } = applyAttackDamage(target, damagePerAttack);
+          applyAttacksToOpponent(oppId, damagePerAttack);
+          showToast(
+            `「${target.nameZh}」扣 ${woundsLost} 血${modelsLost > 0 ? `，陣亡 ${modelsLost} 模` : ''}`,
+            'success'
+          );
         }}
       />
     </div>

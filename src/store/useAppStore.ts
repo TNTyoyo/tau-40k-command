@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import {
   advanceBattlePhase,
+  applyAttacksToOpponentUnit,
   applyOpponentUnitWoundDelta,
   applyWoundDelta,
   attachOpponentRosterToBattle,
@@ -152,6 +153,7 @@ interface AppStoreState {
   switchViewingPlayer: (target: 'A' | 'B') => void;
   setDualViewMode: (mode: 'own-phone' | 'single-phone') => void;
   adjustOpponentUnitWounds: (instanceId: string, delta: number) => void;
+  applyAttacksToOpponent: (instanceId: string, damagePerAttack: number[]) => void;
   attachOpponentRosterMidBattle: (oppRoster: ArmyRoster) => void;
   resetCurrentBattle: (mode: 'empty' | 'wizard' | 'quick') => void;
   updateBattleWithUndo: (updater: (b: ActiveBattleState) => ActiveBattleState) => void;
@@ -780,6 +782,9 @@ export const useAppStore = create<AppStoreState>()(
 
       adjustOpponentUnitWounds: (instanceId, delta) =>
         get().updateBattleWithUndo((b) => applyOpponentUnitWoundDelta(b, instanceId, delta)),
+
+      applyAttacksToOpponent: (instanceId, damagePerAttack) =>
+        get().updateBattleWithUndo((b) => applyAttacksToOpponentUnit(b, instanceId, damagePerAttack)),
 
       attachOpponentRosterMidBattle: (oppRoster) => {
         const { roster } = get();

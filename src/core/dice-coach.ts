@@ -56,6 +56,32 @@ export const TARGET_PRESETS: TargetPreset[] = [
   },
 ];
 
+/** Lowest / highest result of a damage expression such as "2", "D3", "D6+1" or "2D6". */
+export function getDamageRange(expr: string): { min: number; max: number } {
+  const clean = expr.trim().toUpperCase().replace(/\s+/g, '');
+  if (/^\d+$/.test(clean)) return { min: parseInt(clean, 10), max: parseInt(clean, 10) };
+  const m = clean.match(/^(\d*)D(\d+)([+-]\d+)?$/);
+  if (!m) return { min: 1, max: 1 };
+  const count = m[1] ? parseInt(m[1], 10) : 1;
+  const bonus = m[3] ? parseInt(m[3], 10) : 0;
+  return { min: Math.max(1, count + bonus), max: count * parseInt(m[2], 10) + bonus };
+}
+
+/**
+ * Weapons carried by every model scale down with casualties; special weapons are kept
+ * (players normally remove regular models first) but never exceed the surviving models.
+ */
+export function scaleWeaponCountToSurvivors(
+  equipped: number,
+  startingModels: number,
+  currentModels: number
+): number {
+  if (startingModels <= 0 || currentModels >= startingModels) return Math.max(1, equipped);
+  const alive = Math.max(1, currentModels);
+  if (equipped % startingModels === 0) return (equipped / startingModels) * alive;
+  return Math.max(1, equipped > startingModels ? Math.ceil((equipped * alive) / startingModels) : Math.min(equipped, alive));
+}
+
 export interface DiceCoachInput {
   weapon: WeaponProfile;
   weaponCount: number;
@@ -100,6 +126,10 @@ export interface DiceCoachPlan {
   ignoresCoverNegatedByStealth: boolean;
   suggestedAttackCount: number;
   damagePerHitLabel: string;
+  /** Possible damage of one unsaved attack (Melta already included). */
+  damageRange: { min: number; max: number };
+  /** Dice carried into each step: the player's real result, or the average when not entered yet. */
+  carried: { hits: number; wounds: number; failedSaves: number };
   steps: [DiceCoachStep, DiceCoachStep, DiceCoachStep, DiceCoachStep];
 }
 
@@ -218,6 +248,8 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     hitExplainZh = `已受 FTGG 引導（BS 改善 1）且標記光無視掩體，命中門檻為 ${calc.effectiveSkill}。`;
   } else if (input.isGuided) {
     hitExplainZh = `已套用 FTGG 引導修正，最終命中門檻為 ${calc.effectiveSkill}。`;
+  } else if (input.hasCover) {
+    hitExplainZh = `原始 BS ${rawSkillLabel}，掩體讓 BS 變差 1，但被武器加成抵銷，命中門檻為 ${calc.effectiveSkill}。`;
   } else {
     hitExplainZh = `原始 BS ${rawSkillLabel}，無掩體減益，最終命中門檻為 ${calc.effectiveSkill}。`;
   }
@@ -316,7 +348,13 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
       )
     );
   const dmgIsFixed = /^\d+$/.test(baseDmg);
-  const totalFixedDmg = dmgIsFixed ? failedSaveCount * (parseInt(baseDmg, 10) + meltaBonus) : null;
+  const baseRange = getDamageRange(baseDmg);
+  const damageRange = { min: baseRange.min + meltaBonus, max: baseRange.max + meltaBonus };
+  // Excess damage never spills over, so one attack can remove at most one model's wounds
+  const fixedDmgOverkill = dmgIsFixed && damageRange.max > input.targetWounds;
+  const totalFixedDmg = dmgIsFixed
+    ? failedSaveCount * Math.min(damageRange.max, input.targetWounds)
+    : null;
   const avgDmgEach = expectedDiceValue(baseDmg) + meltaBonus;
 
   const damageReminders: string[] = [];
@@ -337,7 +375,9 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     thresholdLabel: totalFixedDmg !== null ? `共 ${totalFixedDmg} 傷` : `每次 ${damagePerHitLabel}`,
     plainExplainZh:
       totalFixedDmg !== null
-        ? `對手沒擋下 ${failedSaveCount} 顆，每次 ${damagePerHitLabel} 點，合計扣減 ${totalFixedDmg} 點血量（目標每模 ${input.targetWounds} 血）。`
+        ? fixedDmgOverkill
+          ? `對手沒擋下 ${failedSaveCount} 顆，每次 ${damagePerHitLabel} 點，但目標每模只有 ${input.targetWounds} 血，多的傷害會浪費掉，所以最多扣 ${totalFixedDmg} 點。`
+          : `對手沒擋下 ${failedSaveCount} 顆，每次 ${damagePerHitLabel} 點，合計扣減 ${totalFixedDmg} 點血量（目標每模 ${input.targetWounds} 血）。`
         : `對手沒擋下 ${failedSaveCount} 顆，每顆擲 ${damagePerHitLabel}（平均約 ${avgDmgEach.toFixed(1)} 點）決定傷害。`,
     remindersZh: damageReminders,
   };
@@ -350,6 +390,8 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     ignoresCoverNegatedByStealth: calc.ignoresCoverNegatedByStealth,
     suggestedAttackCount,
     damagePerHitLabel,
+    damageRange,
+    carried: { hits: woundInputCount, wounds: saveInputCount, failedSaves: failedSaveCount },
     steps: [hitStep, woundStep, saveStep, damageStep],
   };
 }
