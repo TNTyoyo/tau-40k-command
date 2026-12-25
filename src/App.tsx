@@ -141,7 +141,7 @@ export function App() {
     fontSize,
     setFontSize,
     noviceMode,
-    setNoviceMode,
+    switchUiMode,
     activeTab,
     setActiveTab,
     activeFactionId,
@@ -170,7 +170,7 @@ export function App() {
       const keysToRemove: string[] = [];
       for (let i = 0; i < window.localStorage.length; i += 1) {
         const k = window.localStorage.key(i);
-        if (k && (k.includes('tau-tactical-command') || k.includes('40k-command'))) {
+        if (k && (k.includes('tau-tactical-command') || k.includes('40k-command') || k.startsWith('tau40k_'))) {
           keysToRemove.push(k);
         }
       }
@@ -254,17 +254,6 @@ export function App() {
   const activeFaction = getFactionConfig(activeFactionId);
   const visualFaction = getFactionConfig(visualFactionId);
   const isMoreTabActive = currentTab === 'tools' || currentTab === 'report';
-
-  const handleSwitchMode = (nextNovice: boolean) => {
-    if (nextNovice === noviceMode) return;
-    setNoviceMode(nextNovice);
-    showToast(
-      nextNovice
-        ? '已切換為「新手精簡」模式：隱藏進階干擾項，聚焦組軍與實戰流程'
-        : '已切換為「完整進階」模式：顯示 10→11 版差異、逐模型微調與完整計分矩陣',
-      'info'
-    );
-  };
 
   const isShaking = Boolean(factionFxEnabled && activeFx?.primitive === 'impact-shake');
 
@@ -550,7 +539,7 @@ export function App() {
                         <button
                           type="button"
                           aria-pressed={noviceMode}
-                          onClick={() => handleSwitchMode(true)}
+                          onClick={() => switchUiMode(true)}
                           className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
                             noviceMode
                               ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
@@ -563,7 +552,7 @@ export function App() {
                         <button
                           type="button"
                           aria-pressed={!noviceMode}
-                          onClick={() => handleSwitchMode(false)}
+                          onClick={() => switchUiMode(false)}
                           className={`min-h-[34px] rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer transition ${
                             !noviceMode
                               ? 'bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'

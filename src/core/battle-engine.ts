@@ -81,7 +81,7 @@ export const PHASE_ORDER: PhaseId[] = ['command', 'movement', 'shooting', 'charg
 export function createBattleFromRoster(
   roster: ArmyRoster,
   faction: FactionBaselineData,
-  opponentFaction = '星際戰士 (Space Marines)',
+  opponentFaction = '未指定對手',
   missionPack = MISSION_DECK_11E_NAME,
   forceDisposition = '標準規則',
   goingFirst = true

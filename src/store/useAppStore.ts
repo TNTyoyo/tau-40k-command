@@ -30,6 +30,7 @@ import {
 } from '../core/faction-fx.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
 import { numberBattleUnits } from '../core/formation-engine.ts';
+import { recordMatchTrend } from '../core/match-trend.ts';
 import { addQuickTarget, removeQuickTarget, renameQuickTarget } from '../core/quick-targets.ts';
 import { createRematchBattle, getRematchSource } from '../core/rematch.ts';
 import { describeUndoableChange } from '../core/undo-label.ts';
@@ -179,6 +180,8 @@ interface AppStoreState {
   setFontSize: (fs: FontSizeMode) => void;
   setActiveTab: (tab: AppNavTab) => void;
   setNoviceMode: (enabled: boolean) => void;
+  /** The player switched modes: same as setNoviceMode, plus a message saying what changed */
+  switchUiMode: (novice: boolean) => void;
   markTutorialStageDone: (stageId: string) => void;
   resetTutorialProgress: () => void;
   launchCoachMatch: () => void;
@@ -577,6 +580,16 @@ export const useAppStore = create<AppStoreState>()(
       setFontSize: (fontSize) => set({ fontSize }),
       setActiveTab: (activeTab) => set({ activeTab }),
       setNoviceMode: (noviceMode) => set({ noviceMode }),
+      switchUiMode: (novice) => {
+        if (novice === get().noviceMode) return;
+        set({ noviceMode: novice });
+        get().showToast(
+          novice
+            ? '已切換為「新手精簡」模式：隱藏進階干擾項，聚焦組軍與實戰流程'
+            : '已切換為「完整進階」模式：顯示 10→11 版差異、逐模型微調與完整計分矩陣',
+          'info'
+        );
+      },
       markTutorialStageDone: (stageId) =>
         set((s) => ({
           completedTutorialIds: s.completedTutorialIds.includes(stageId)
@@ -1741,6 +1754,21 @@ export const useAppStore = create<AppStoreState>()(
           keyLogs: b.logs.slice(0, 12).map((l) => `[R${l.round}] ${l.message}`),
           analytics,
         };
+        // Demo battles would distort the win rate
+        if (!b.isSample) {
+          recordMatchTrend({
+            id: record.id,
+            playedAt: record.finishedAt,
+            myFactionId: b.factionId,
+            myFactionZh: record.factionName,
+            oppName: b.opponentFaction,
+            myPrimary: totals.myPrimary,
+            mySecondary: totals.mySecondary,
+            myTotal: totals.myTotal,
+            oppTotal: totals.oppTotal,
+            result: record.result === 'WIN' ? 'win' : record.result === 'LOSS' ? 'loss' : 'draw',
+          });
+        }
         const archived = { ...current, archivedAt: record.finishedAt };
         set((s) => ({
           // Saving the same battle twice updates its report instead of adding a duplicate

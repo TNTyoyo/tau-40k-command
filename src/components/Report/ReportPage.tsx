@@ -13,6 +13,7 @@ import {
 import { generatePostMatchDebrief } from '../../core/debrief-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { MatchReportRecord } from '../../types/schema.ts';
+import { AdvancedModeHint, MatchTrendSection } from './MatchTrendSection.tsx';
 
 function renderBattleReportPng(record: MatchReportRecord): void {
   const canvas = document.createElement('canvas');
@@ -216,6 +217,9 @@ export const ReportPage: React.FC = () => {
           )}
         </div>
       </section>
+
+      <AdvancedModeHint />
+      <MatchTrendSection />
 
       {matchHistory.length === 0 ? (
         <div className="tac-card p-8 text-center space-y-3 text-sm text-[var(--text-muted)]">

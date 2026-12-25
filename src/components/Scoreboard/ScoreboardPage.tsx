@@ -39,6 +39,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
   const {
     activeFactionId,
     noviceMode,
+    switchUiMode,
     battle: storeBattle,
     roster,
     updateRoundScore,
@@ -877,6 +878,17 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
           </div>
         )}
       </section>
+
+      {noviceMode && (
+        <button
+          type="button"
+          data-testid="scoring-switch-advanced"
+          onClick={() => switchUiMode(false)}
+          className="w-full min-h-[44px] text-center text-xs text-[var(--text-muted)] underline underline-offset-4 cursor-pointer"
+        >
+          想算 100 分完整主／次要矩陣？切換完整進階 →
+        </button>
+      )}
 
       {/* Reset / Clear Sample Confirmation Modal */}
       {confirmResetOpen && (

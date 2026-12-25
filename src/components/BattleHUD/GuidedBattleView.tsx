@@ -50,6 +50,8 @@ interface GuidedBattleViewProps {
   battle: ActiveBattleState;
   roster: ArmyRoster;
   onSwitchToClassic: () => void;
+  /** Leaves guided mode with the full scoreboard open */
+  onOpenFullScoring: () => void;
 }
 
 type VirtualStep = 'deploy' | PhaseId | 'scoring';
@@ -68,6 +70,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   battle,
   roster,
   onSwitchToClassic,
+  onOpenFullScoring,
 }) => {
   const {
     advancePhase,
@@ -75,6 +78,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     switchViewingPlayer,
     setDualViewMode,
     setPhaseDirect,
+    noviceMode,
     setSimplifiedGame,
     setTeachingStage,
     setPracticeOpponent,
@@ -1026,6 +1030,16 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </h2>
 
         {renderPhaseContent()}
+        {activeStep === 'scoring' && noviceMode && !isSimplified && (
+          <button
+            type="button"
+            data-testid="scoring-switch-advanced"
+            onClick={onOpenFullScoring}
+            className="w-full min-h-[44px] text-center text-xs text-[var(--text-muted)] underline underline-offset-4 cursor-pointer"
+          >
+            想算 100 分完整主／次要矩陣？切換完整進階 →
+          </button>
+        )}
       </section>
 
       {guidedArmyRules.length > 0 && armyRulePanel}

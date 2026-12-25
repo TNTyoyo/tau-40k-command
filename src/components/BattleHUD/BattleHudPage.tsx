@@ -81,6 +81,8 @@ export const BattleHudPage: React.FC = () => {
   const {
     activeFactionId,
     noviceMode,
+    switchUiMode,
+    dismissToast,
     battle: storeBattle,
     roster,
     battleUndoStack,
@@ -141,6 +143,10 @@ export const BattleHudPage: React.FC = () => {
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const [rematchOpen, setRematchOpen] = useState<null | 'menu' | 'end'>(null);
+  // An undo offered before a dialog opened must not be tapped from on top of it
+  useEffect(() => {
+    if (confirmEndOpen || confirmResetOpen || rematchOpen) dismissToast();
+  }, [confirmEndOpen, confirmResetOpen, rematchOpen, dismissToast]);
   const [oppDrawerOpen, setOppDrawerOpen] = useState(false);
   const [missionModalOpen, setMissionModalOpen] = useState(false);
 
@@ -254,6 +260,12 @@ export const BattleHudPage: React.FC = () => {
         roster={roster}
         onSwitchToClassic={() => {
           setHudViewMode('classic');
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }}
+        onOpenFullScoring={() => {
+          setScoreboardOpen(true);
+          setHudViewMode('classic');
+          switchUiMode(false);
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         }}
       />
