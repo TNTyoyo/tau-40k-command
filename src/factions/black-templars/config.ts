@@ -77,6 +77,8 @@ export const BLACK_TEMPLARS_FACTION_CONFIG: FactionConfig = {
   stratagems: [],
   metaLists: [],
   glossaryTips: BLACK_TEMPLARS_GLOSSARY_TIPS,
+  // 聖殿嚴禁智庫：詞典不列母陣營的智庫靈能詞條。
+  hiddenGlossaryEntryIds: ['sm-librarius'],
   validators: BLACK_TEMPLARS_ROSTER_VALIDATORS,
   plugin: BLACK_TEMPLARS_LOGIC_PLUGIN,
   armyRuleWidgets: [],

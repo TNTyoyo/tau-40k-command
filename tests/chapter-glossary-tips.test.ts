@@ -38,3 +38,10 @@ test('母陣營星際戰士保留原本的提示', () => {
 test('可以編入智庫的子戰團仍看得到智庫提示', () => {
   assert.match(tips('blood-angels'), /智庫館長/);
 });
+
+test('黑色聖殿的詞典不列智庫靈能詞條，其他星際戰士照舊', () => {
+  const ids = (factionId: string) => getGlossaryEntriesForFaction(factionId).map((e) => e.id);
+  assert.ok(!ids('black-templars').includes('sm-librarius'));
+  for (const factionId of ['space-marines', 'blood-angels'])
+    assert.ok(ids(factionId).includes('sm-librarius'), factionId);
+});
