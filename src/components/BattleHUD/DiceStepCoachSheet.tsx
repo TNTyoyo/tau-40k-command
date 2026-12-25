@@ -374,17 +374,6 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   // Nothing got through: the remaining steps have no dice, so the attack can end here
   const nothingLeft =
     !needsTarget && !unitDone && stepIdx < 3 && [plan?.carried.hits, plan?.carried.wounds, failedSaves][stepIdx] === 0;
-  const nextLabels = [
-    '下一步：致傷 (Wound)',
-    '下一步：對手豁免 (Save)',
-    '下一步：傷害結算 (Damage)',
-    mustEnterDamage
-      ? '先選出每顆傷害'
-      : canApplyDamage && damagePreview
-        ? `扣 ${damagePreview.woundsLost} 血，完成`
-        : '完成結算，關閉擲骰卡',
-  ];
-
   const rollCounters = [
     {
       question: '剛才命中幾顆？',
@@ -425,6 +414,22 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     },
   ];
 
+  // An untouched counter still holds the average, so the button has to say so
+  const stepLabel = (verb: string) => {
+    const c = rollCounters[stepIdx];
+    return c?.actual === null ? `照平均 ${c.value} 顆算，下一步` : `${verb} ${c?.value} 顆，下一步`;
+  };
+  const nextLabels = [
+    stepLabel('命中'),
+    stepLabel('致傷'),
+    stepLabel('沒擋下'),
+    mustEnterDamage
+      ? '先選出每顆傷害'
+      : canApplyDamage && damagePreview
+        ? `${actualFailedSaves === null ? '照平均' : ''}扣 ${damagePreview.woundsLost} 血，完成`
+        : '完成結算，關閉擲骰卡',
+  ];
+
   const renderActualCounter = () => {
     const c = rollCounters[stepIdx];
     if (!currentStep || !c) return null;
@@ -435,8 +440,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         <span className="text-sm font-bold text-[var(--text-main)]">
           {c.question}
           {c.actual === null && (
-            <span className="block text-xs font-normal text-[var(--text-muted)]">
-              先填平均值，請改成你擲的結果
+            <span className="block text-[13px] font-bold text-[var(--status-warn-text)]">
+              暫定：這是平均值，請改成你擲的
             </span>
           )}
         </span>
@@ -450,7 +455,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             −
           </button>
-          <span className="w-9 text-center text-base font-black font-mono-hud tabular-nums">
+          <span
+            className={`w-9 text-center text-base font-black font-mono-hud tabular-nums${
+              c.actual === null ? ' text-[var(--status-warn-text)] border-b-2 border-dashed border-current' : ''
+            }`}
+          >
             {c.value}
           </span>
           <button
@@ -854,7 +863,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               : needsTarget
               ? '先選要打誰'
               : nothingLeft
-                ? ['0 顆命中，結束攻擊', '0 顆致傷，結束攻擊', '全部擋下，結束攻擊'][stepIdx]
+                ? rollCounters[stepIdx]?.actual === null
+                  ? '照平均 0 顆算，結束攻擊'
+                  : ['0 顆命中，結束攻擊', '0 顆致傷，結束攻擊', '全部擋下，結束攻擊'][stepIdx]
                 : nextLabels[stepIdx]}
           </span>
           {!needsTarget && !unitDone && stepIdx < 3 && !nothingLeft && <ArrowRight className="w-5 h-5" />}

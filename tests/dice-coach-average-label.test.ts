@@ -1,0 +1,15 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const src = fs.readFileSync(path.resolve('src/components/BattleHUD/DiceStepCoachSheet.tsx'), 'utf8');
+
+test('擲骰卡：沒改預填顆數時，大按鈕講明是照平均算', () => {
+  assert.match(src, /c\?\.actual === null \? `照平均 \$\{c\.value\} 顆算，下一步`/);
+  assert.match(src, /`\$\{verb\} \$\{c\?\.value\} 顆，下一步`/);
+  for (const verb of ['命中', '致傷', '沒擋下']) assert.ok(src.includes(`stepLabel('${verb}')`), verb);
+  assert.match(src, /actual === null\s*\? '照平均 0 顆算，結束攻擊'/);
+  assert.match(src, /\$\{actualFailedSaves === null \? '照平均' : ''\}扣 \$\{damagePreview\.woundsLost\} 血，完成/);
+  assert.match(src, /暫定：這是平均值，請改成你擲的/);
+});
