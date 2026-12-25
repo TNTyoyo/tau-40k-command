@@ -202,5 +202,56 @@
     },
     "faction": "blood-angels",
     "opponent": "orks"
+  },
+  {
+    "id": "40612150-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "比較兩份軍表再決定帶哪份",
+    "personality": "專門嘗試奇怪的操作，看會不會壞",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "tau",
+    "opponent": "astra-militarum"
+  },
+  {
+    "id": "40612150-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "算這次射擊划不划算",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "adeptus-mechanicus",
+    "opponent": "space-marines"
+  },
+  {
+    "id": "40612150-3",
+    "level": "old",
+    "experience": "每週打兩場，準備參加比賽",
+    "goal": "記錄次要任務並確認得分條件",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "店裡很吵，對手在等你",
+    "network": "網路正常",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "necrons",
+    "opponent": "blood-angels"
   }
 ]
