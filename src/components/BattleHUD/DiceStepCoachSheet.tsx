@@ -145,7 +145,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const defaultWeaponIdFor = (unit: LiveUnitState | undefined) =>
     getDefaultWeaponId(
       mode,
-      getCoachWeapons(unit, roster, faction, mode).map((w) => ({ ...w.profile, count: w.count })),
+      // 單一模型（載具、角色）照資料順序，免得兩把副武器蓋過主砲
+      getCoachWeapons(unit, roster, faction, mode).map((w) => ({
+        ...w.profile,
+        count: (unit?.currentModels ?? 1) > 1 ? w.count : 1,
+      })),
       unit?.resolvedWeaponIds
     );
 

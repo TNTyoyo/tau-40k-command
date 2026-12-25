@@ -29,3 +29,12 @@ test('只有手槍時照拿的人數挑，同數量照原順序', () => {
   assert.equal(getDefaultWeaponId('ranged', pistols), 'heavy');
   assert.equal(getDefaultWeaponId('ranged', [{ id: 'a', nameEn: 'A' }, { id: 'b', nameEn: 'B' }]), 'a');
 });
+
+test('同一把武器有危險模式時預選安全的那種', () => {
+  const smite = [
+    { id: 'pistol', nameEn: 'Bolt Pistol', count: 1, keywords: ['PISTOL'] },
+    { id: 'focused', nameEn: 'Smite - Focused Witchfire', count: 1, keywords: ['HAZARDOUS', 'PSYCHIC'] },
+    { id: 'witch', nameEn: 'Smite - Witchfire', count: 1, keywords: ['PSYCHIC'] },
+  ];
+  assert.equal(getDefaultWeaponId('ranged', smite), 'witch');
+});
