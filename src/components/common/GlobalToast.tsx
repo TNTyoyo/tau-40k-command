@@ -45,9 +45,9 @@ export const GlobalToast: React.FC = () => {
       data-testid="global-toast"
       className={`fixed ${
         inHeader
-          ? 'top-[env(safe-area-inset-top,0px)] min-h-14 items-center'
+          ? 'top-[var(--safe-top)] min-h-14 items-center'
           : placement === 'below-header'
-            ? 'top-16'
+            ? 'top-[calc(4rem+var(--safe-top))]'
             : 'bottom-[156px] lg:bottom-auto lg:top-16'
       } left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md pointer-events-none no-print flex justify-center`}
       role="status"
@@ -72,21 +72,21 @@ export const GlobalToast: React.FC = () => {
             type="button"
             data-testid={toast.action === 'undo' ? 'toast-undo' : 'toast-unlock'}
             onClick={toast.action === 'undo' ? undoLastAction : () => setTouchLocked(false)}
-            className="min-h-[44px] px-3 -my-1 -mr-2 rounded-xl border border-current text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="min-h-[44px] px-3 -my-1 rounded-xl border border-current text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             {toast.action === 'undo' ? <RotateCcw className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
             {toast.action === 'undo' ? '復原' : '立即解鎖'}
           </button>
-        ) : (
-          <button
-            type="button"
-            onClick={dismissToast}
-            className="p-1 rounded-lg opacity-75 hover:opacity-100 cursor-pointer shrink-0"
-            aria-label="關閉提示"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
+        ) : null}
+        {/* The card covers the settings and close buttons of the page, so its right end only ever closes it */}
+        <button
+          type="button"
+          onClick={dismissToast}
+          className="min-h-[44px] min-w-[44px] -my-2 -mr-3 inline-flex items-center justify-center opacity-75 hover:opacity-100 cursor-pointer shrink-0"
+          aria-label="關閉提示"
+        >
+          <X className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );

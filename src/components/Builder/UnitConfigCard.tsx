@@ -16,6 +16,8 @@ import {
 } from '../../core/wargear-engine.ts';
 import { estimateWeaponOutput } from '../../core/unit-role.ts';
 import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
+import { getUnitSigilId } from '../../core/unit-sigil.ts';
+import { UnitSigil } from '../common/GrimArt.tsx';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type {
   Enhancement,
@@ -253,7 +255,8 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
       data-testid={`unit-card-${datasheet.id}`}
       data-instance={id}
       ref={cardRef}
-      className={`scroll-mt-[215px] gd-plate rounded-2xl border bg-[var(--bg-surface)] ${
+      data-warlord={rosterUnit.isWarlord || undefined}
+      className={`scroll-mt-[215px] gd-plate gd-muster rounded-2xl border bg-[var(--bg-surface)] ${
         attention
           ? 'border-amber-500/70'
           : open
@@ -268,6 +271,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
         onClick={() => setBuilderOpenUnitId(open ? null : id)}
         className="w-full min-h-[64px] p-3 flex items-center gap-3 text-left cursor-pointer"
       >
+        <UnitSigil id={getUnitSigilId(datasheet.keywords)} />
         <div className="min-w-0 flex-1 space-y-0.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="text-sm font-black leading-snug">{name}</span>

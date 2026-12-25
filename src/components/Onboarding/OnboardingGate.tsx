@@ -149,7 +149,7 @@ export const OnboardingGate: React.FC = () => {
       )}
 
       {/* Slim Header */}
-      <header className="gd-header sticky top-0 z-10 flex items-center justify-between px-4 h-16 border-b border-[var(--border-main)] bg-[var(--bg-surface)] shrink-0">
+      <header className="gd-header sticky top-0 z-10 flex items-center justify-between px-4 h-[calc(4rem+var(--safe-top))] pt-[var(--safe-top)] border-b border-[var(--border-main)] bg-[var(--bg-surface)] shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           {intent !== 'menu' ? (
             <button

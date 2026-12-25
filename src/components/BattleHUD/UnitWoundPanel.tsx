@@ -10,6 +10,8 @@ interface UnitWoundPanelProps {
   defaultOpen?: boolean;
   testId: string;
   onAdjust: (instanceId: string, delta: number) => void;
+  /** Save line per unit, so nobody has to look it up while dice are on the table */
+  saves?: Record<string, string>;
 }
 
 /** Compact casualty tracker for the guided HUD: one wound at a time, or a whole model. */
@@ -20,6 +22,7 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
   defaultOpen = false,
   testId,
   onAdjust,
+  saves,
 }) => {
   const btnClass =
     'min-h-[44px] min-w-[44px] px-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
@@ -58,6 +61,9 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
                         }`
                       : `剩 ${u.currentModelWounds}/${u.woundsPerModel} 血`}
                 </div>
+                {!dead && saves?.[u.instanceId] && (
+                  <div data-testid="wound-row-save" className="text-xs font-bold tabular-nums">{saves[u.instanceId]}</div>
+                )}
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 {u.maxModels > 1 && u.woundsPerModel > 1 && (

@@ -56,12 +56,32 @@ function deriveFallbackAnalytics(record: MatchReportRecord): BattleAnalytics {
  */
 export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvice[] {
   const analytics = record.analytics ?? deriveFallbackAnalytics(record);
-  const rounds = Math.max(1, Math.min(5, analytics.roundsPlayed));
+  // A game saved half-way is judged only on the rounds both players finished
+  const unfinished = record.completedRounds !== undefined && record.completedRounds < 5;
+  const rounds = unfinished
+    ? Math.max(0, record.completedRounds!)
+    : Math.max(1, Math.min(5, analytics.roundsPlayed));
+  const cpInPlay = record.stagesInPlay?.cp ?? true;
+  const armyRulesInPlay = record.stagesInPlay?.armyRules ?? true;
   const advice: DebriefAdvice[] = [];
+
+  if (unfinished) {
+    advice.push({
+      id: 'unfinished-game',
+      severity: 'tip',
+      category: 'scoring',
+      titleZh: '這場還沒打完',
+      detailZh:
+        rounds === 0
+          ? '第 1 回合還沒打完，先不給建議。打完再存一次，戰報會更新成最新的分數和建議。'
+          : `下面只看已經打完的前 ${rounds} 回合。打完再存一次，戰報會更新成最新的分數和建議。`,
+    });
+    if (rounds === 0) return advice;
+  }
 
   // 1. Unused CP rounds check
   const zeroCpRounds: number[] = [];
-  for (let r = 1; r <= rounds; r++) {
+  for (let r = 1; cpInPlay && r <= rounds; r++) {
     if ((analytics.cpSpentByRound[r] ?? 0) === 0) {
       zeroCpRounds.push(r);
     }
@@ -87,7 +107,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
     }
   }
 
-  if (analytics.finalMyCp >= 3) {
+  if (cpInPlay && !unfinished && analytics.finalMyCp >= 3) {
     advice.push({
       id: 'cp-hoard',
       severity: 'tip',
@@ -111,7 +131,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
 
   // 3. Missed FTGG spotting rounds (T'au Empire)
   const isTau = !record.factionId || record.factionId === 'tau' || record.factionName.includes('鈦');
-  if (isTau) {
+  if (isTau && armyRulesInPlay) {
     const missedSpotRounds: number[] = [];
     for (let r = 1; r <= rounds; r++) {
       if ((analytics.ftggSpotsByRound[r] ?? 0) === 0) {
@@ -153,12 +173,12 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
     });
   }
 
-  if (advice.every((a) => a.severity === 'strength') || advice.length === 0) {
+  if (advice.every((a) => a.severity === 'strength' || a.id === 'unfinished-game')) {
     advice.push({
       id: 'overall-solid',
       severity: 'strength',
       category: 'scoring',
-      titleZh: '本場整體節奏均衡',
+      titleZh: unfinished ? '目前沒有明顯失誤' : '本場整體節奏均衡',
       detailZh: isTau
         ? 'CP 運用、標記配合與據點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。'
         : 'CP 運用、陣營規則節奏與據點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。',

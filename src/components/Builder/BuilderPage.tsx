@@ -128,7 +128,7 @@ export const BuilderPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-4 pb-32" data-testid="model-checklist-builder">
-      <section className="sticky top-14 z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md p-3 space-y-2.5 shadow-md">
+      <section className="builder-sticky gd-muster-head sticky top-[calc(3.5rem+var(--safe-top))] z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md p-3 space-y-2.5 shadow-md">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-1.5">
             <span
@@ -158,15 +158,15 @@ export const BuilderPage: React.FC = () => {
             className={`shrink-0 px-2.5 py-1 rounded-full border text-xs font-bold ${
               isOverPoints
                 ? 'bg-red-500/15 text-red-500 border-red-500/40'
-                : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/40'
+                : 'bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] border-[var(--status-ok-border)]'
             }`}
           >
             {isOverPoints ? `超分 ${-summary.remainingPoints} 分` : `剩 ${summary.remainingPoints} 分`}
           </span>
         </div>
-        <div className="w-full h-1.5 rounded-full bg-[var(--bg-inset)] overflow-hidden">
+        <div className="gd-gauge w-full h-2 bg-[var(--bg-inset)] overflow-hidden">
           <div
-            className="h-full rounded-full transition-all duration-200"
+            className="h-full transition-all duration-200"
             style={{ width: `${pct}%`, backgroundColor: isOverPoints ? '#ef4444' : 'var(--faction-primary)' }}
           />
         </div>
@@ -262,7 +262,7 @@ export const BuilderPage: React.FC = () => {
         </>
       )}
 
-      <div className="fixed bottom-[76px] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] shadow-[0_-6px_20px_rgba(0,0,0,0.22)] px-4 py-2.5">
+      <div className="gd-bar guided-action-bar fixed bottom-[calc(67px+max(0.65rem,env(safe-area-inset-bottom)))] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] shadow-[0_-6px_20px_rgba(0,0,0,0.22)] px-4 py-2.5">
         <div className="max-w-3xl mx-auto">
           <button
             type="button"

@@ -4,6 +4,7 @@ import { findFactionConfig, getFactionValidators } from './faction-registry.ts';
 import { resolveUnitLoadout } from './wargear-engine.ts';
 import type {
   ArmyRoster,
+  BattleSizeId,
   BattleSizeRules,
   CoreRulesData,
   Detachment,
@@ -195,6 +196,27 @@ export function canUnitDeepStrike(ds?: UnitDatasheet): boolean {
   return false;
 }
 
+/** 11E Core Rules 25.04: a small game may take one 3 DP detachment, as long as it is the only one. */
+export function isSingle3DpAllowed(battleSize: BattleSizeId, selected: Pick<Detachment, 'dpCost'>[]): boolean {
+  return (
+    (battleSize === 'incursion' || battleSize === 'practice-500') &&
+    selected.length === 1 &&
+    selected[0].dpCost === 3
+  );
+}
+
+/** "2/2 DP", or the reason why a lone 3 DP detachment is fine, instead of a "3/2" that looks like a mistake. */
+export function describeDpUsage(
+  battleSize: BattleSizeId,
+  selected: Pick<Detachment, 'dpCost'>[],
+  dpLimit: number
+): string {
+  const used = selected.reduce((sum, d) => sum + d.dpCost, 0);
+  return used > dpLimit && isSingle3DpAllowed(battleSize, selected)
+    ? '3 DP（小型對戰可以單選一個 3 DP）'
+    : `${used}/${dpLimit} DP`;
+}
+
 /**
  * Generic 11th Edition Roster Evaluator & Validator.
  * Enforces universal 11e rules (points cap, DP budget, exclusiveTag mutual exclusion,
@@ -226,10 +248,7 @@ export function evaluateRoster(
     });
   }
 
-  const incursionSingle3DpOk =
-    (roster.battleSize === 'incursion' || roster.battleSize === 'practice-500') &&
-    selectedDetachments.length === 1 &&
-    selectedDetachments[0].dpCost === 3;
+  const incursionSingle3DpOk = isSingle3DpAllowed(roster.battleSize, selectedDetachments);
 
   if (dpUsed > sizeRules.dpLimit && !incursionSingle3DpOk) {
     issues.push({

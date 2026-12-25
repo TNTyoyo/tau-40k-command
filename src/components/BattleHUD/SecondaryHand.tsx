@@ -8,6 +8,7 @@ import {
   hasDrawnSecondariesThisTurn,
   SECONDARY_CARDS_PER_TURN,
 } from '../../core/secondary-deck.ts';
+import { getSideLabels } from '../../core/side-labels.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { getSecondaryObjectiveMeta, type SecondaryObjectiveMeta } from '../../data/battle-presets.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -31,9 +32,9 @@ export const ActionHowTo: React.FC = () => (
   </details>
 );
 
-function whenZh(meta: SecondaryObjectiveMeta): string {
+function whenZh(meta: SecondaryObjectiveMeta, side: { mine: string; opponent: string }): string {
   if (meta.myTurnVp.length > 0 && meta.oppTurnVp.length > 0) return '每個回合結束時計分';
-  return meta.myTurnVp.length > 0 ? '我方回合結束時計分' : '對手回合結束時計分';
+  return meta.myTurnVp.length > 0 ? `${side.mine}回合結束時計分` : `${side.opponent}回合結束時計分`;
 }
 
 /** My secondary mission cards: draw and swap in the Command phase, score and discard at the end of a turn. */
@@ -45,6 +46,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
   const showToast = useAppStore((s) => s.showToast);
 
   const stages = getTeachingStages(battle);
+  const side = getSideLabels(battle);
   const hand = battle.activeSecondaries;
   const isTactical = (battle.secondaryMode ?? 'tactical') === 'tactical';
   const isMyTurn = battle.activeTurn === 'mine';
@@ -55,7 +57,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
 
   return (
     <div className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2" data-testid="guided-secondary-hand">
-      <div className="text-sm font-bold">我的次要任務（{hand.length} 張）</div>
+      <div className="text-sm font-bold">{side.mine === '我方' ? '我' : side.mine}的次要任務（{hand.length} 張）</div>
       {mustDraw && (
         <button
           type="button"
@@ -82,7 +84,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
             {!scoring && (
               <>
                 <p className="text-[var(--text-muted)]">
-                  得分：{getSecondaryVpSummaryZh(battle, meta)}。{whenZh(meta)}。
+                  得分：{getSecondaryVpSummaryZh(battle, meta)}。{whenZh(meta, side)}。
                 </p>
                 {meta.drawnZh && <p><b>抽到時：</b>{meta.drawnZh}</p>}
                 {meta.actionZh && <p><b>動作：</b>{meta.actionZh}</p>}
@@ -114,7 +116,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
                   </button>
                 ))}
                 {options.length === 0 && (
-                  <span className="py-3 text-[var(--text-muted)]">現在不計分，{whenZh(meta)}。</span>
+                  <span className="py-3 text-[var(--text-muted)]">現在不計分，{whenZh(meta, side)}。</span>
                 )}
                 {isTactical && isMyTurn && (
                   <button
@@ -141,7 +143,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
         <details data-testid="secondary-swap" className="text-xs leading-relaxed text-[var(--text-muted)]">
           <summary className="min-h-[44px] py-3 font-bold cursor-pointer">抽到做不到的卡？</summary>
           <p className="pb-2">
-            沒完成的卡會留著，下回合再抽 {SECONDARY_CARDS_PER_TURN} 張。我方回合結束計分時可以棄掉
+            沒完成的卡會留著，下回合再抽 {SECONDARY_CARDS_PER_TURN} 張。{side.mine}回合結束計分時可以棄掉
             {stages.cp ? '，換 1 CP。也可以現在花 1 CP 換一張，整場限 1 次' : ''}。
           </p>
           {stages.cp && canSwapForCp(battle) && (

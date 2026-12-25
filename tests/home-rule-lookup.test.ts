@@ -32,7 +32,8 @@ test('首頁查規則使用通用詞典：不帶陣營內容，也不提供改�
   );
   assert.match(source, /<GlossaryPage lookupOnly \/>/);
   assert.match(glossary, /!entry\.factionId && entry\.category !== 'tau' && entry\.category !== 'faction'/);
-  assert.match(glossary, /lookupOnly \? null : getGlossaryTipForFaction/);
-  assert.match(glossary, /!lookupOnly && \(\s*<button\s+type="button"\s+onClick=\{\(\) => setPrioritizeFaction/);
+  assert.match(glossary, /const coreOnly = lookupOnly \|\| shownId === CORE_ONLY;/);
+  assert.match(glossary, /coreOnly \? null : getGlossaryTipForFaction/);
+  assert.match(glossary, /!coreOnly && \(\s*<button\s+type="button"\s+onClick=\{\(\) => setPrioritizeFaction/);
   assert.match(glossary, /lookupOnly \? null : noviceMode \?/);
 });

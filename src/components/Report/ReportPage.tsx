@@ -156,6 +156,8 @@ function renderBattleReportPng(record: MatchReportRecord): void {
   a.click();
 }
 
+const RESULT_ZH: Record<MatchReportRecord['result'], string> = { WIN: '勝利', LOSS: '敗北', DRAW: '平手' };
+
 export const ReportPage: React.FC = () => {
   const { matchHistory, deleteHistoryRecord, battle, archiveCurrentBattle, addSampleReport } =
     useAppStore();
@@ -210,7 +212,7 @@ export const ReportPage: React.FC = () => {
                 const rec = archiveCurrentBattle();
                 if (rec) setSelectedId(rec.id);
               }}
-              className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs cursor-pointer"
+              className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs cursor-pointer"
             >
               將目前對戰封存為新戰報
             </button>
@@ -224,7 +226,7 @@ export const ReportPage: React.FC = () => {
       {matchHistory.length === 0 ? (
         <div className="tac-card p-8 text-center space-y-3 text-sm text-[var(--text-muted)]">
           <div>
-            尚未封存任何戰報。完成對戰後在實戰 HUD 或計分板點擊「結算戰報」，即可自動分析戰後復盤建議並輸出繁體中文 PNG 戰報圖！
+            還沒有戰報。打完 5 個回合按「存成戰報」；想提早結束，到「實戰中」最下面按「提早結束，存戰報」。存好後這裡會有復盤建議，也能輸出圖片。
           </div>
           <button
             type="button"
@@ -232,7 +234,7 @@ export const ReportPage: React.FC = () => {
               const sample = addSampleReport();
               setSelectedId(sample.id);
             }}
-            className="touch-btn px-4 py-2 rounded bg-[var(--accent-cyan)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            className="touch-btn px-4 py-2 rounded bg-[var(--accent-cyan)] text-[var(--bg-page)] font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Sparkles className="w-4 h-4" /> 先載入一份 4 回合示範戰報看看復盤效果
           </button>
@@ -254,7 +256,7 @@ export const ReportPage: React.FC = () => {
                             : 'bg-amber-500/20 text-amber-400'
                       }`}
                     >
-                      {activeRecord.result}
+                      {RESULT_ZH[activeRecord.result]}
                     </span>
                     {(activeRecord.isSample ||
                       activeRecord.id.startsWith('sample-') ||
@@ -273,7 +275,7 @@ export const ReportPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => renderBattleReportPng(activeRecord)}
-                  className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-4 h-4" /> 下載繁中 PNG 戰報圖
                 </button>
@@ -419,7 +421,7 @@ export const ReportPage: React.FC = () => {
                         </span>
                       </div>
                       <div className="text-xs text-[var(--text-muted)]">
-                        {new Date(rec.finishedAt).toLocaleDateString('zh-TW')} · {rec.result}
+                        {new Date(rec.finishedAt).toLocaleDateString('zh-TW')} · {RESULT_ZH[rec.result]}
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">

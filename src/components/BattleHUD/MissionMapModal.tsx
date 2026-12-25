@@ -51,14 +51,14 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 pt-[calc(3.75rem+var(--safe-top))] sm:p-4 sm:pt-[calc(3.75rem+var(--safe-top))]"
       role="dialog"
       aria-modal="true"
       aria-label="本場任務與地圖速查"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[90vh] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-page)] flex flex-col overflow-hidden shadow-2xl"
+        className="w-full max-w-3xl max-h-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-page)] flex flex-col overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-4 py-3 border-b border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-between gap-2 shrink-0">

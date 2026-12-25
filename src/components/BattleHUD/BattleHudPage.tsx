@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { getSideLabels } from '../../core/side-labels.ts';
+import { ClassicPhaseBasics } from './ClassicPhaseBasics.tsx';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -465,6 +467,8 @@ export const BattleHudPage: React.FC = () => {
     battle.players && battle.phase === 'fight' && !isOpponentTurn
   );
 
+  const side = getSideLabels(battle);
+
   const handlePrimaryAdvance = () => {
     if (isDualFightHandoff) {
       handleEndTurn();
@@ -509,11 +513,11 @@ export const BattleHudPage: React.FC = () => {
   const nextPhaseButtonLabel = (() => {
     if (battle.phase === 'fight' && isFinalTurn(battle)) return '結束第 5 回合 → 看最終比分';
     if (isOpponentTurn) {
-      if (battle.phase === 'command') return '對手指揮完成 → 進入對手移動階段';
-      if (battle.phase === 'movement') return '對手移動完成 → 進入對手射擊階段';
-      if (battle.phase === 'shooting') return '對手射擊完成 → 進入對手衝鋒階段';
-      if (battle.phase === 'charge') return '對手衝鋒完成 → 進入對手近戰階段';
-      return '結束對手回合 → 切換回我方回合';
+      if (battle.phase === 'command') return `${side.opponent}指揮完成 → 進入移動階段`;
+      if (battle.phase === 'movement') return `${side.opponent}移動完成 → 進入射擊階段`;
+      if (battle.phase === 'shooting') return `${side.opponent}射擊完成 → 進入衝鋒階段`;
+      if (battle.phase === 'charge') return `${side.opponent}衝鋒完成 → 進入近戰階段`;
+      return `結束${side.opponent}回合 → 換${side.mine}回合`;
     }
     if (battle.phase === 'command') return '指揮完成 → 進入移動階段';
     if (battle.phase === 'movement')
@@ -525,9 +529,9 @@ export const BattleHudPage: React.FC = () => {
         : '衝鋒完成 → 進入近戰階段';
     }
     if (isDualFightHandoff && oppSlot && isSinglePhone) {
-      return `結束我方回合 · 交棒給玩家 ${oppSlotKey}（${oppSlot.factionNameZh}）→`;
+      return `結束${side.mine}回合，交棒給${side.opponent} →`;
     }
-    return '結束我方回合 → 切換至對手回合';
+    return `結束${side.mine}回合 → 換${side.opponent}回合`;
   })();
 
   const renderUndoButton = (visibility: string) => (
@@ -598,7 +602,7 @@ export const BattleHudPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setConfirmResetOpen(true)}
-            className="px-3 py-1.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-xs hover:brightness-110 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs hover:brightness-110 cursor-pointer"
           >
             清空範例並開始全新對戰
           </button>
@@ -1221,8 +1225,8 @@ export const BattleHudPage: React.FC = () => {
                       cpClaimed
                         ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
                         : includeWarlordBonusNow
-                          ? 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110 ring-1 ring-[var(--accent-gold)]/70'
-                          : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
+                          ? 'bg-[var(--accent-cyan)] text-[var(--bg-page)] cursor-pointer hover:brightness-110 ring-1 ring-[var(--accent-gold)]/70'
+                          : 'bg-[var(--accent-cyan)] text-[var(--bg-page)] cursor-pointer hover:brightness-110'
                     }`}
                   >
                     {includeWarlordBonusNow && !cpClaimed && (
@@ -1383,7 +1387,7 @@ export const BattleHudPage: React.FC = () => {
                     <span className="font-black text-[var(--accent-gold)]">
                       {st.nameZh ?? st.nameEn}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-black font-mono-hud font-black">
+                    <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-mono-hud font-black">
                       {st.cp} CP
                     </span>
                   </div>
@@ -1443,8 +1447,8 @@ export const BattleHudPage: React.FC = () => {
                         cpClaimed
                           ? 'border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] opacity-70 cursor-not-allowed'
                           : includeWarlordBonusNow
-                            ? 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110 ring-1 ring-[var(--accent-gold)]/70'
-                            : 'bg-[var(--accent-cyan)] text-black cursor-pointer hover:brightness-110'
+                            ? 'bg-[var(--accent-cyan)] text-[var(--bg-page)] cursor-pointer hover:brightness-110 ring-1 ring-[var(--accent-gold)]/70'
+                            : 'bg-[var(--accent-cyan)] text-[var(--bg-page)] cursor-pointer hover:brightness-110'
                       }`}
                     >
                       {includeWarlordBonusNow && !cpClaimed && (
@@ -1573,6 +1577,7 @@ export const BattleHudPage: React.FC = () => {
                   已移動 {movedDoneCount} / {activeBoardUnits.length} 隊
                 </span>
               </div>
+              <ClassicPhaseBasics phase="movement" />
 
               <div className="space-y-2">
                 {renderCheckStep(
@@ -1606,7 +1611,7 @@ export const BattleHudPage: React.FC = () => {
                               notify(`「${inf.nameZh}」已從「${tr?.nameZh ?? '載具'}」下車`);
                             })
                           }
-                          className="touch-btn px-3 py-1.5 rounded-xl bg-[var(--accent-cyan)] text-black font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                          className="touch-btn px-3 py-1.5 rounded-xl bg-[var(--accent-cyan)] text-[var(--bg-page)] font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <Truck className="w-3.5 h-3.5" />
                           {tr?.nameZh ?? '載具'} → {inf.nameZh} 下車
@@ -1828,6 +1833,7 @@ export const BattleHudPage: React.FC = () => {
                         : `${meleeSpecialists.length} 隊近戰可用`}
                   </span>
                 </div>
+                <ClassicPhaseBasics phase="charge" />
 
                 {meleeSpecialists.length === 0 ? (
                   <div className="space-y-2.5">
@@ -1906,6 +1912,7 @@ export const BattleHudPage: React.FC = () => {
                   </h2>
                   <span className="text-xs text-[var(--text-muted)]">點擊步驟可勾選完成</span>
                 </div>
+                <ClassicPhaseBasics phase="fight" />
 
                 {/* Automatic Fights First Banner for Units Charged This Turn */}
                 {chargedUnits.length > 0 && (
@@ -1930,7 +1937,7 @@ export const BattleHudPage: React.FC = () => {
                           className="min-h-[44px] px-3 py-1 rounded-xl border border-[var(--accent-gold)] bg-black/20 text-[var(--accent-gold)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <span>⚡ {lu.nameZh}</span>
-                          <span className="text-[10px] font-mono-hud px-1.5 py-0.5 rounded bg-[var(--accent-gold)] text-black">
+                          <span className="text-[10px] font-mono-hud px-1.5 py-0.5 rounded bg-[var(--accent-gold)] text-[var(--bg-page)]">
                             先攻 Fights First
                           </span>
                         </button>
@@ -2241,7 +2248,7 @@ export const BattleHudPage: React.FC = () => {
                             </span>
                           )}
                           {isObserver && (
-                            <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan)] text-black font-black">
+                            <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan)] text-[var(--bg-page)] font-black">
                               FTGG 觀測者
                             </span>
                           )}
@@ -2357,7 +2364,7 @@ export const BattleHudPage: React.FC = () => {
                           onClick={() => toggleGuidedUnit(lu.instanceId)}
                           className={`ml-auto min-h-[44px] px-3 py-1.5 rounded-xl border font-black cursor-pointer inline-flex items-center gap-1.5 ${
                             isGuided
-                              ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black'
+                              ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-[var(--bg-page)]'
                               : 'border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
                           }`}
                         >
@@ -2633,7 +2640,7 @@ export const BattleHudPage: React.FC = () => {
                               {st.nameEn}
                             </span>
                           </div>
-                          <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-black font-mono-hud font-black shrink-0">
+                          <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-mono-hud font-black shrink-0">
                             {st.cp} CP
                           </span>
                         </div>
@@ -2660,7 +2667,7 @@ export const BattleHudPage: React.FC = () => {
                               }
                             })
                           }
-                          className="w-full min-h-[44px] py-2 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-black font-black text-xs transition cursor-pointer"
+                          className="w-full min-h-[44px] py-2 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-[var(--bg-page)] font-black text-xs transition cursor-pointer"
                         >
                           發動計謀（-{st.cp} CP）
                         </button>
@@ -2680,7 +2687,7 @@ export const BattleHudPage: React.FC = () => {
                       <div key={l.id} className="tac-inset px-2.5 py-2">
                         <div className="text-xs font-mono-hud text-[var(--text-muted)] flex justify-between">
                           <span>
-                            R{l.round} · {l.turn === 'mine' ? '我方' : '對手'} · {l.phase}
+                            R{l.round} · {l.phase}
                           </span>
                           <span>{l.timestamp}</span>
                         </div>

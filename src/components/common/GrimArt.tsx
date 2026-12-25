@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import type { UnitSigilId } from '../../core/unit-sigil.ts';
 
 /**
  * 原創美術元件。所有圖形都是自己畫的幾何圖案，沒有使用或臨摹官方標誌。
@@ -139,6 +140,8 @@ export const PhaseHeading: React.FC<{ id: PhaseSigilId; titleZh: string; en: str
     <span className="gd-phase-sigil">
       <PhaseSigil id={id} className="w-6 h-6" />
     </span>
+    {/* 階段旗幟：同一個圖案放大壓印在標題後面 */}
+    <PhaseSigil id={id} className="gd-phase-banner" />
     <span className="min-w-0">
       {titleZh}階段{' '}
       <span className="text-xs font-bold font-mono-hud tracking-[0.14em] text-[var(--text-muted)]">{en}</span>
@@ -206,3 +209,55 @@ export const HitFlash: React.FC<{ total: number }> = ({ total }) => {
   }, [total]);
   return hits > 0 ? <span key={hits} aria-hidden="true" className="gd-fx gd-hit" /> : null;
 };
+
+/** 兵種徽記：一眼分出步兵、載具、怪獸、騎乘、飛行器、工事和野獸 */
+const UNIT_SIGILS: Record<UnitSigilId, React.ReactNode> = {
+  // 戴盔的士兵
+  infantry: (
+    <>
+      <path d="M8 16V11a8 8 0 0 1 16 0v5l-3 3H11Z" />
+      <path d="M8 14h16M16 14v5M6 28c0-4 3-6 6-6h8c3 0 6 2 6 6" />
+    </>
+  ),
+  // 履帶和砲塔
+  vehicle: (
+    <>
+      <path d="M4 20h24l-3 7H7ZM8 20v-6h12v6M20 16h9" />
+      <path d="M11 23.5h.01M16 23.5h.01M21 23.5h.01" strokeWidth="3" />
+    </>
+  ),
+  // 張開的利齒
+  monster: (
+    <>
+      <path d="M3 7c4 4 22 4 26 0v7l-4 5-3-5-3 6-3-6-3 6-3-6-3 5-4-5Z" />
+      <path d="M7 25c5 4 13 4 18 0" />
+    </>
+  ),
+  // 馬蹄鐵
+  mounted: (
+    <>
+      <path d="M8 28 5 15C4 8 9 4 16 4s12 4 11 11l-3 13h-5l3-13c0-4-2-6-6-6s-6 2-6 6l3 13Z" />
+    </>
+  ),
+  // 俯衝的機翼
+  aircraft: <path d="m16 3 3 11 10 7-11-1-2 9-2-9-11 1 10-7Z" />,
+  // 碉堡
+  fortification: <path d="M4 28V10h5v4h4v-4h6v4h4v-4h5v18ZM13 28v-7h6v7" />,
+  // 爪痕
+  beast: <path d="M8 4c3 8 1 16-3 22M17 4c3 9 1 17-3 24M26 4c3 8 1 16-3 22" />,
+};
+
+export const UnitSigil: React.FC<{ id: UnitSigilId }> = ({ id }) => (
+  <span aria-hidden="true" className="gd-unit-sigil">
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinejoin="miter"
+      className="w-5 h-5"
+    >
+      {UNIT_SIGILS[id]}
+    </svg>
+  </span>
+);

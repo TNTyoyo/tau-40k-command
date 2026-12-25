@@ -517,6 +517,13 @@ export const SetupWizardPage: React.FC = () => {
         ))}
       </div>
     );
+    const rollLine = (roll: { a: number; b: number; winner: 'A' | 'B' } | null, resultZh: string) =>
+      roll && (
+        <p role="status" data-testid="quick-roll-result" className="text-sm font-bold">
+          🎲 我擲 {roll.a}、對手擲 {roll.b}：{roll.winner === 'A' ? '我' : '對手'}
+          {resultZh}
+        </p>
+      );
     const cardClass = 'gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-2.5';
     return (
       <div className="space-y-3 max-w-lg mx-auto pb-24" data-testid="quick-start">
@@ -529,7 +536,9 @@ export const SetupWizardPage: React.FC = () => {
               <div className="min-w-0 text-sm">
                 <b>{cfgB.nameZh}</b>
                 <span className="block text-xs text-[var(--text-muted)]">
-                  {opponentRoster.name}・{summaryB.totalPoints} 分
+                  {opponentRoster.name}
+                  {/* Ready-made lists already have their size in the name */}
+                  {/分/.test(opponentRoster.name) ? '' : `・${summaryB.totalPoints} 分`}
                 </span>
               </div>
               <button
@@ -654,19 +663,23 @@ export const SetupWizardPage: React.FC = () => {
             picked.attacker ? attacker : null,
             (side) => {
               setAttacker(side);
+              setRollAttacker(null);
               setPicked((v) => ({ ...v, attacker: true }));
             },
             'quick-attacker'
           )}
+          {rollLine(rollAttacker, '當進攻方')}
           <p className="text-xs text-[var(--text-muted)]">先攻：誰先開始第 1 回合</p>
           {sidePicker(
             picked.first ? firstTurn : null,
             (side) => {
               setFirstTurn(side);
+              setRollFirstTurn(null);
               setPicked((v) => ({ ...v, first: true }));
             },
             'quick-first'
           )}
+          {rollLine(rollFirstTurn, '先攻')}
           {picked.phones && isOwnPhone && (
             <p className="text-xs font-bold">只用一支手機擲骰，另一支照著選一樣的陣營。</p>
           )}
@@ -700,7 +713,7 @@ export const SetupWizardPage: React.FC = () => {
           </button>
         </p>
 
-        <div className="fixed bottom-[76px] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] px-4 py-2.5">
+        <div className="gd-bar guided-action-bar fixed bottom-[calc(67px+max(0.65rem,env(safe-area-inset-bottom)))] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] px-4 py-2.5">
           <button
             type="button"
             data-testid="quick-launch"
@@ -807,7 +820,7 @@ export const SetupWizardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleLoadQuickTemplateB(opponentRoster.factionId, targetOppSize)}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-xs hover:brightness-110 cursor-pointer shrink-0"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs hover:brightness-110 cursor-pointer shrink-0"
                 >
                   一鍵切換對手為 {targetOppLabel} 分範本
                 </button>
@@ -1289,7 +1302,7 @@ export const SetupWizardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleRollAttacker}
-                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Dices className="w-4 h-4" />
                 一鍵擲骰拼點
@@ -1420,7 +1433,7 @@ export const SetupWizardPage: React.FC = () => {
                     onClick={() => setFormationTab('A')}
                     className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       formationTab === 'A'
-                        ? 'bg-[var(--accent-gold)] text-black'
+                        ? 'bg-[var(--accent-gold)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'
                     }`}
                   >
@@ -1431,7 +1444,7 @@ export const SetupWizardPage: React.FC = () => {
                     onClick={() => setFormationTab('B')}
                     className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       formationTab === 'B'
-                        ? 'bg-[var(--accent-cyan)] text-black'
+                        ? 'bg-[var(--accent-cyan)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'
                     }`}
                   >
@@ -1741,7 +1754,7 @@ export const SetupWizardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRollFirstTurn}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-black text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Dices className="w-4 h-4" />
                   一鍵擲骰決定先手
@@ -1861,7 +1874,7 @@ export const SetupWizardPage: React.FC = () => {
                     onClick={() => setDualViewMode('own-phone')}
                     className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       dualViewMode === 'own-phone'
-                        ? 'bg-[var(--accent-gold)] text-black'
+                        ? 'bg-[var(--accent-gold)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'
                     }`}
                   >
@@ -1872,7 +1885,7 @@ export const SetupWizardPage: React.FC = () => {
                     onClick={() => setDualViewMode('single-phone')}
                     className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       dualViewMode === 'single-phone'
-                        ? 'bg-[var(--accent-cyan)] text-black'
+                        ? 'bg-[var(--accent-cyan)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'
                     }`}
                   >

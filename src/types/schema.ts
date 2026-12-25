@@ -955,6 +955,10 @@ export interface MatchReportRecord {
   keyLogs: string[];
   analytics?: BattleAnalytics;
   isSample?: boolean;
+  /** Rounds both players finished; 5 once the game is over. Missing on reports saved before 0.9 */
+  completedRounds?: number;
+  /** Rule groups that were in play, so nobody is judged on rules they had not learned yet */
+  stagesInPlay?: TeachingStages;
 }
 
 export interface CoreRulesData {

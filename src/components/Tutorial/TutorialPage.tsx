@@ -154,7 +154,7 @@ export const TutorialPage: React.FC = () => {
                 markTutorialStageDone(stage.id);
                 launchCoachMatch();
               }}
-              className="min-h-[52px] px-6 py-3 rounded-lg bg-[var(--accent-gold)] text-black font-black text-base inline-flex items-center gap-2 hover:brightness-110 transition cursor-pointer"
+              className="min-h-[52px] px-6 py-3 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-base inline-flex items-center gap-2 hover:brightness-110 transition cursor-pointer"
             >
               <Play className="w-5 h-5" /> 開啟新手教練模式，用我的軍表打一局！
             </button>
@@ -250,7 +250,7 @@ export const TutorialPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleNextStep}
-                      className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-lg bg-[var(--accent-gold)] text-black font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
+                      className="w-full sm:w-auto min-h-[48px] px-6 py-2.5 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer"
                     >
                       {stepIdx < stage.steps.length - 1 ? '答對了！進入下一步' : '本關過關！前往下一關'}
                       <ArrowRight className="w-4 h-4" />

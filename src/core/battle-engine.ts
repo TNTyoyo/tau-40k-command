@@ -1,3 +1,4 @@
+import { getTurnOwnerZh } from './side-labels.ts';
 import type {
   ActiveBattleState,
   ArmyRoster,
@@ -493,7 +494,7 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
         round: nextRound,
         turn: nextTurn,
         phase: 'command',
-        message: `進入第 ${nextRound} 回合 — ${nextTurn === 'mine' ? '我方回合' : '對手回合'}`,
+        message: `進入第 ${nextRound} 回合 — ${getTurnOwnerZh(battle, nextTurn)}回合`,
       },
       ...battle.logs.slice(0, 49),
     ],
@@ -586,7 +587,7 @@ export function switchToMyTurn(current: ActiveBattleState): ActiveBattleState {
         round: nextRound,
         turn: 'mine',
         phase: 'command',
-        message: `一鍵切回我方回合 — 第 ${nextRound} 回合指揮階段`,
+        message: `一鍵切回${getTurnOwnerZh(battle, 'mine')}回合 — 第 ${nextRound} 回合指揮階段`,
       },
       ...battle.logs.slice(0, 49),
     ],
@@ -675,7 +676,7 @@ export function switchToOpponentTurn(current: ActiveBattleState): ActiveBattleSt
         round: nextRound,
         turn: 'opponent',
         phase: 'command',
-        message: `一鍵切至對手回合 — 第 ${nextRound} 回合對手指揮階段`,
+        message: `一鍵切至${getTurnOwnerZh(battle, 'opponent')}回合 — 第 ${nextRound} 回合指揮階段`,
       },
       ...battle.logs.slice(0, 49),
     ],

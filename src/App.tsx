@@ -1,3 +1,4 @@
+import { version as siteVersion } from '../package.json';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -290,7 +291,7 @@ export function App() {
       {/* The home screen replaces the app completely; nothing of the page below may show through or be read out */}
       <div className={`min-h-screen ${homeOpen ? 'hidden' : 'flex'} flex-col pb-32 lg:pb-6`}>
         {/* Clean De-cluttered Single-Row Top Header */}
-        <header className="gd-header sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
+        <header className="gd-header sticky top-0 z-40 pt-[var(--safe-top)] border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
             {/* Brand + Faction Picker Trigger */}
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
@@ -712,6 +713,7 @@ export function App() {
 
         <LegalFooterBar
           activeTab={currentTab}
+          siteVersion={siteVersion}
           rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
           dataUpdatedAt={SITE_RULESET_UPDATED_AT}
         />

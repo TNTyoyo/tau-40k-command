@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { getActiveDetachments, type RosterSummary } from '../../core/builder-engine.ts';
+import { describeDpUsage, getActiveDetachments, type RosterSummary } from '../../core/builder-engine.ts';
 import { formatDetachmentDisplayForFaction } from '../../core/faction-registry.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
 import { getDetachmentPlainImpact, getDispositionPlainImpact } from '../../core/plain-fix-helper.ts';
@@ -59,7 +59,7 @@ export const DetachmentSection: React.FC<{
       >
         <div className="min-w-0 space-y-0.5">
           <div className="text-xs text-[var(--text-muted)]">
-            分遣隊（Detachment）· {summary.dpUsed}/{summary.dpLimit} DP
+            分遣隊（Detachment）· {describeDpUsage(roster.battleSize, active, summary.dpLimit)}
           </div>
           <div className="text-sm font-black leading-snug">
             {active.map((d) => d.nameZh ?? d.nameEn).join('＋') || '還沒選分遣隊'}

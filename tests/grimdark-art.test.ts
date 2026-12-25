@@ -42,6 +42,12 @@ test('美術：29 個陣營在亮暗兩種主題下，文字和主按鈕都看�
     for (const [n, bg] of surfaces) {
       for (const text of ['text-main', 'text-muted']) check(`${text}／${n}`, hex(read(root, text)), bg);
     }
+    // 狀態標籤（例如組軍頁的「剩 N 分」）：同色淡底上的字
+    for (const kind of ['ok', 'warn', 'info']) {
+      const tint = read(root, `status-${kind}-bg`).match(/[\d.]+/g)!.map(Number);
+      const surface = hex(read(root, 'bg-surface'));
+      check(`status-${kind}`, hex(read(root, `status-${kind}-text`)), mix(tint.slice(0, 3) as Rgb, surface, tint[3]));
+    }
     for (const { id } of FACTION_CATALOG) {
       const body = block(themes, `html[data-theme="${theme}"][data-faction="${id}"] {`);
       const text = hex(read(body, 'faction-text'));

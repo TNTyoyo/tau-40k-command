@@ -1,5 +1,7 @@
 import type { ActiveBattleState, LiveUnitState, PhaseId } from '../types/schema.ts';
 import { getOpponentLiveUnits } from './quick-targets.ts';
+import { getSideLabels } from './side-labels.ts';
+import { getTeachingStages } from './teaching-stages.ts';
 
 const PHASE_ZH: Record<PhaseId, string> = {
   command: '指揮',
@@ -59,18 +61,22 @@ function describeWounds(prev: LiveUnitState[], next: LiveUnitState[], side: stri
  */
 export function describeUndoableChange(prev: ActiveBattleState, next: ActiveBattleState): string | null {
   // Handing the phone over swaps every "mine" and "opponent" field without changing the game
+  const side = getSideLabels(next);
   const sameView = (prev.viewingPlayer ?? 'A') === (next.viewingPlayer ?? 'A');
   if (prev.round !== next.round || (sameView && prev.activeTurn !== next.activeTurn)) {
-    return `第 ${next.round} 回合：${next.activeTurn === 'mine' ? '我方' : '對手'}回合`;
+    return `第 ${next.round} 回合：${next.activeTurn === 'mine' ? side.mine : side.opponent}回合`;
   }
   if (!sameView) return null;
   if (prev.phase !== next.phase) return `已切到${PHASE_ZH[next.phase]}階段`;
-  if (prev.myCp !== next.myCp) return `我方 CP ${prev.myCp} → ${next.myCp}`;
-  if (prev.oppCp !== next.oppCp) return `對手 CP ${prev.oppCp} → ${next.oppCp}`;
+  // CP keeps counting while its rules are hidden, but nothing on screen may mention it yet
+  if (getTeachingStages(next).cp) {
+    if (prev.myCp !== next.myCp) return `${side.mine} CP ${prev.myCp} → ${next.myCp}`;
+    if (prev.oppCp !== next.oppCp) return `${side.opponent} CP ${prev.oppCp} → ${next.oppCp}`;
+  }
 
-  const mine = describeWounds(prev.liveUnits, next.liveUnits, '我方');
+  const mine = describeWounds(prev.liveUnits, next.liveUnits, side.mine);
   if (mine) return mine;
-  const theirs = describeWounds(getOpponentLiveUnits(prev), getOpponentLiveUnits(next), '對手');
+  const theirs = describeWounds(getOpponentLiveUnits(prev), getOpponentLiveUnits(next), side.opponent);
   if (theirs) return theirs;
 
   const resourceChanged = FACTION_STATE_KEYS.some(

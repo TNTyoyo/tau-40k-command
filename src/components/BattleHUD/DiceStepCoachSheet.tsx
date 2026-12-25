@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
 import { applyAttackDamage } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
@@ -128,6 +128,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [isGuided, setIsGuided] = useState<boolean>(false);
   const [observerHasMarkerlight, setObserverHasMarkerlight] = useState<boolean>(false);
   const [stepIdx, setStepIdx] = useState<number>(0);
+  const [rollAgain, setRollAgain] = useState<boolean>(false);
+  const stepsRef = useRef<HTMLDivElement>(null);
+
+  // Later steps only need the dice part; the unit and target pickers above are already done
+  useEffect(() => {
+    if (stepIdx > 0) stepsRef.current?.scrollIntoView({ block: 'start' });
+  }, [stepIdx]);
 
   // Player-entered actual dice results carried between steps
   const [actualHits, setActualHits] = useState<number | null>(null);
@@ -162,6 +169,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   useEffect(() => {
     if (isOpen) {
       setStepIdx(0);
+      setRollAgain(false);
       setHasCover(mode === 'ranged');
       setActualHits(null);
       setActualWounds(null);
@@ -326,6 +334,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   // With the opponent's army loaded, pick a real target first so nobody rolls against generic numbers
   const needsTarget = oppUnits.length > 0 && !selectedOpp;
+  // Every weapon is already resolved: do not invite the same dice again
+  const unitDone =
+    !rollAgain && availableWeapons.length > 0 && storedIds.length > 0 && countUnresolvedWeapons(weapons, storedIds) === 0;
   const hasWeaponKeyword = (kw: string) =>
     Boolean(activeWeaponEntry?.profile.keywords.some((k) => k.toUpperCase().startsWith(kw)));
   const modifiers =
@@ -340,7 +351,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           { label: '標記光無視掩體', testId: 'dice-toggle-markerlight', on: observerHasMarkerlight, toggle: () => setObserverHasMarkerlight((v) => !v), show: isTau && armyRulesOn && isGuided },
         ].filter((m) => m.show);
 
-  const currentStep = needsTarget ? undefined : plan?.steps[stepIdx];
+  const optionStatus = (lu: LiveUnitState) => {
+    const left = mode === 'ranged' ? getShotWeaponsLeft(lu, roster, faction) : 0;
+    if (left > 0) return `還有 ${left} 把沒打`;
+    return lu[actedKey] ? `✓ ${actedLabel}` : '';
+  };
+
+  const currentStep = needsTarget || unitDone ? undefined : plan?.steps[stepIdx];
   // Step 4: one damage value per unsaved attack; random damage must be entered by the player
   const failedSaves = plan?.carried.failedSaves ?? 0;
   const damageRange = plan?.damageRange ?? { min: 1, max: 1 };
@@ -356,7 +373,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   // Nothing got through: the remaining steps have no dice, so the attack can end here
   const nothingLeft =
-    !needsTarget && stepIdx < 3 && [plan?.carried.hits, plan?.carried.wounds, failedSaves][stepIdx] === 0;
+    !needsTarget && !unitDone && stepIdx < 3 && [plan?.carried.hits, plan?.carried.wounds, failedSaves][stepIdx] === 0;
   const nextLabels = [
     '下一步：致傷 (Wound)',
     '下一步：對手豁免 (Save)',
@@ -459,7 +476,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] overflow-hidden"
     >
       {/* Top Header */}
-      <header className="px-4 py-3 border-b border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-between gap-2 shrink-0">
+      <header className="gd-sheet-head px-4 py-3 pt-[calc(0.75rem+var(--safe-top))] border-b border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center justify-between gap-2 shrink-0">
         <div className="min-w-0 flex items-center gap-2">
           {mode === 'melee' ? (
             <Swords className="w-5 h-5 text-[var(--faction-text)] shrink-0" />
@@ -503,7 +520,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             {aliveUnits.map((lu) => (
               <option key={lu.instanceId} value={lu.instanceId}>
-                {lu.nameZh}（{lu.currentModels}模）{lu[actedKey] ? `✓ ${actedLabel}` : ''}
+                {lu.nameZh}（{lu.currentModels}模）{optionStatus(lu)}
               </option>
             ))}
           </select>
@@ -593,7 +610,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         </div>
 
         {/* Only the modifiers that can matter for this weapon and target */}
-        {!needsTarget && modifiers.length > 0 && (
+        {!needsTarget && !unitDone && modifiers.length > 0 && (
+          <div className="space-y-1.5">
           <div className="flex flex-wrap gap-1.5" data-testid="dice-modifiers">
             {modifiers.map((m) => (
               <button
@@ -613,11 +631,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               </button>
             ))}
           </div>
+          {hasCover && (
+            <p data-testid="dice-cover-why" className="text-xs leading-relaxed text-[var(--text-muted)]">
+              掩體先幫你勾好，因為多數部隊都躲在地形旁。目標整隊都在地形裡（步兵、野獸、蟲群），或都被地形擋住一部分才算有；站在空地就點一下取消。
+            </p>
+          )}
+          </div>
         )}
 
         {/* 4-Step Tabs */}
-        {!needsTarget && (
-        <div className="grid grid-cols-4 gap-1.5" role="tablist" aria-label="擲骰步驟">
+        {!needsTarget && !unitDone && (
+        <div ref={stepsRef} className="grid grid-cols-4 gap-1.5 scroll-mt-2" role="tablist" aria-label="擲骰步驟">
           {(['① 命中', '② 致傷', '③ 豁免', '④ 傷害'] as const).map((label, i) => (
             <button
               key={label}
@@ -669,30 +693,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               {currentStep.plainExplainZh}
             </p>
 
-            {/* Clickable Keyword Pills */}
-            {activeWeaponEntry.profile.keywords.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs text-[var(--text-muted)]">點詞即懂：</span>
-                {activeWeaponEntry.profile.keywords.map((kw) => (
-                  <KeywordPill key={kw} label={kw} />
-                ))}
-              </div>
-            )}
-
-            {/* Step Reminders */}
-            {currentStep.remindersZh.length > 0 && (
-              <div className="space-y-1.5">
-                {currentStep.remindersZh.map((rem) => (
-                  <div
-                    key={rem}
-                    className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-xs leading-relaxed text-[var(--text-main)]"
-                  >
-                    • {rem}
-                  </div>
-                ))}
-              </div>
-            )}
-
+            {/* What to enter comes first, so small screens never hide it below the notes */}
             {renderActualCounter()}
 
             {stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && (
@@ -740,10 +741,45 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                 </p>
               </div>
             )}
+
+            {/* Clickable Keyword Pills */}
+            {activeWeaponEntry.profile.keywords.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs text-[var(--text-muted)]">點詞即懂：</span>
+                {activeWeaponEntry.profile.keywords.map((kw) => (
+                  <KeywordPill key={kw} label={kw} />
+                ))}
+              </div>
+            )}
+
+            {/* Step Reminders */}
+            {currentStep.remindersZh.length > 0 && (
+              <div className="space-y-1.5">
+                {currentStep.remindersZh.map((rem) => (
+                  <div
+                    key={rem}
+                    className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-xs leading-relaxed text-[var(--text-main)]"
+                  >
+                    • {rem}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
-        {onMarkActed && selectedLiveUnit && (
+        {unitDone && (
+          <button
+            type="button"
+            data-testid="dice-roll-again"
+            onClick={() => setRollAgain(true)}
+            className="w-full min-h-[44px] rounded-xl border border-[var(--border-main)] text-sm font-bold text-[var(--text-muted)] cursor-pointer"
+          >
+            規則讓它再打一次？重新擲
+          </button>
+        )}
+
+        {onMarkActed && selectedLiveUnit && !unitDone && (
           <button
             type="button"
             data-testid="dice-mark-acted"
@@ -755,13 +791,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           </button>
         )}
 
-        {needsTarget && (
+        {needsTarget && !unitDone && (
           <p data-testid="dice-needs-target" className="rounded-2xl bg-[var(--bg-inset)] p-4 text-sm leading-relaxed">
             選好要打的單位，就會告訴你要擲幾顆、幾點成功。
           </p>
         )}
 
-        {!currentStep && !needsTarget && (
+        {!currentStep && !needsTarget && !unitDone && (
           <div className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-muted)]">
             此單位沒有可用的{mode === 'melee' ? '近戰' : '遠程'}武器，請切換其他單位。
           </div>
@@ -769,7 +805,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       </div>
 
       {/* Bottom Fixed Action Bar */}
-      <footer className="p-3.5 border-t border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center gap-2.5 shrink-0 max-w-lg w-full mx-auto">
+      <footer className="gd-sheet-foot p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-[var(--border-main)] bg-[var(--bg-surface)] flex items-center gap-2.5 shrink-0 max-w-lg w-full mx-auto">
         <button
           type="button"
           onClick={() => (stepIdx > 0 ? setStepIdx((v) => v - 1) : onClose())}
@@ -781,8 +817,12 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         <button
           type="button"
           data-testid="dice-coach-next-btn"
-          disabled={mustEnterDamage || needsTarget}
+          disabled={!unitDone && (mustEnterDamage || needsTarget)}
           onClick={() => {
+            if (unitDone) {
+              onClose();
+              return;
+            }
             if (stepIdx < 3 && !nothingLeft) {
               setStepIdx((v) => v + 1);
               return;
@@ -809,13 +849,15 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         >
           {canApplyDamage && damagePreview && <CheckCircle2 className="w-5 h-5 shrink-0" />}
           <span>
-            {needsTarget
+            {unitDone
+              ? '這隊打完了，關閉'
+              : needsTarget
               ? '先選要打誰'
               : nothingLeft
                 ? ['0 顆命中，結束攻擊', '0 顆致傷，結束攻擊', '全部擋下，結束攻擊'][stepIdx]
                 : nextLabels[stepIdx]}
           </span>
-          {!needsTarget && stepIdx < 3 && !nothingLeft && <ArrowRight className="w-5 h-5" />}
+          {!needsTarget && !unitDone && stepIdx < 3 && !nothingLeft && <ArrowRight className="w-5 h-5" />}
         </button>
       </footer>
     </div>

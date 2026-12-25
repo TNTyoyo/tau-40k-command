@@ -509,7 +509,7 @@ export const ToolsPage: React.FC = () => {
                       : chip.negated
                         ? 'border-dashed border-[var(--border-strong)] bg-[var(--bg-inset)]/60 text-[var(--text-muted)] opacity-85 cursor-pointer'
                         : isSolidActive
-                          ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-black shadow-sm cursor-pointer'
+                          ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan)] text-[var(--bg-page)] shadow-sm cursor-pointer'
                           : 'border-dashed border-[var(--border-strong)] bg-transparent text-[var(--text-muted)] hover:border-[var(--accent-cyan)]/60 hover:text-[var(--text-main)] cursor-pointer'
                   }`}
                 >
@@ -520,7 +520,7 @@ export const ToolsPage: React.FC = () => {
                     <div
                       className={`text-[11px] mt-0.5 ${
                         isSolidActive
-                          ? 'text-black/80 font-semibold'
+                          ? 'font-semibold'
                           : chip.negated
                             ? 'line-through opacity-65'
                             : 'opacity-75'
@@ -544,7 +544,7 @@ export const ToolsPage: React.FC = () => {
                     aria-hidden="true"
                     className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
                       isSolidActive
-                        ? 'border-black/30 bg-black/15 text-black'
+                        ? 'border-current/40 bg-black/15 text-[var(--bg-page)]'
                         : chip.negated
                           ? 'border-[var(--border-strong)] bg-transparent text-[var(--text-muted)]'
                           : 'border-[var(--border-strong)] bg-transparent text-transparent'
@@ -614,7 +614,7 @@ export const ToolsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={rollMultiD6}
-                className="touch-btn px-5 py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black cursor-pointer"
+                className="touch-btn px-5 py-2 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] font-black cursor-pointer"
               >
                 擲骰
               </button>

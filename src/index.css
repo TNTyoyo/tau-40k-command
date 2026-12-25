@@ -28,7 +28,7 @@ html[data-theme="dark"] {
   --border-main: rgba(201, 168, 106, 0.2);
   --border-strong: rgba(201, 168, 106, 0.42);
   --text-main: #F1E8D3;
-  --text-muted: #B6AA90;
+  --text-muted: #C6BBA2;
   --accent-gold: #E5A93C;
   --accent-gold-bg: rgba(229, 169, 60, 0.14);
   --accent-cyan: #2DD4BF;
@@ -86,6 +86,9 @@ html[data-theme="parchment"] {
   --shadow-card: 0 6px 16px -8px rgba(60, 38, 10, 0.4), 0 1px 3px rgba(60, 38, 10, 0.16);
   --shadow-dock: 0 10px 26px rgba(60, 38, 10, 0.32), 0 1px 3px rgba(60, 38, 10, 0.14);
 }
+
+/* Installed on an iPhone the page runs under the status bar and the notch */
+:root { --safe-top: env(safe-area-inset-top, 0px); }
 
 html[data-font-size="normal"] { font-size: 15px; }
 html[data-font-size="large"] { font-size: 17px; }
@@ -588,7 +591,7 @@ html[data-theme="parchment"] .text-gray-400 {
   color: #3E4756;
 }
 
-/* Enforce mobile minimum legible font size (>= 12px) */
+/* Enforce mobile minimum legible font size: labels >= 12px, small body text >= 13px */
 @media (max-width: 767px) {
   .text-\[10px\],
   .text-\[11px\] {
@@ -596,8 +599,21 @@ html[data-theme="parchment"] .text-gray-400 {
     line-height: 1.35 !important;
   }
   .text-xs {
-    font-size: max(0.75rem, 12px) !important;
+    font-size: max(0.75rem, 13px) !important;
   }
+}
+
+/* Phone held sideways: only the tab bar stays on screen, everything else scrolls */
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 1023px) {
+  .guided-action-bar,
+  .builder-sticky { position: static !important; }
+  .guided-action-bar { border-radius: 1rem; }
+  .guided-action-bar::after { display: none; }
+  .guided-view { padding-bottom: 5rem !important; }
+  .floating-dock button { min-height: 40px !important; flex-direction: row !important; gap: 0.4rem; padding-block: 0; }
+  .floating-dock button svg { margin-bottom: 0; }
+  .gd-sheet-head { padding-block: 0.35rem !important; }
+  .gd-sheet-foot { padding-block: 0.4rem max(0.4rem, env(safe-area-inset-bottom)) !important; }
 }
 
 @media print {

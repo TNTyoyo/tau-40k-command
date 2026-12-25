@@ -221,7 +221,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="選擇戰鎚 40K 陣營"
-      className="fixed inset-0 z-50 bg-[var(--bg-page)] sm:bg-black/65 sm:backdrop-blur-sm flex items-stretch sm:items-center justify-center p-0 sm:p-4 no-print"
+      className="fixed inset-0 z-50 !pt-[var(--safe-top)] bg-[var(--bg-page)] sm:bg-black/65 sm:backdrop-blur-sm flex items-stretch sm:items-center justify-center p-0 sm:p-4 no-print"
       onClick={onClose}
     >
       <div

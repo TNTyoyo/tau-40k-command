@@ -3,6 +3,8 @@ import { BookOpen, Map as MapIcon, Shield, Users } from 'lucide-react';
 import { getRelevantStratagems } from '../../core/battle-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
+import { getSaveLabels } from '../../core/save-labels.ts';
+import { getSideLabels } from '../../core/side-labels.ts';
 import { filterTaughtStratagems, getTeachingStages } from '../../core/teaching-stages.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, LiveUnitState } from '../../types/schema.ts';
@@ -18,6 +20,7 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
   factionId,
 }) => {
   const datasheets = getFactionConfig(factionId).baseline.units;
+  const saves = getSaveLabels(units, roster, factionId);
   return (
     <div className="space-y-2">
       {units.map((u) => {
@@ -26,9 +29,22 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
         return (
           <details key={u.instanceId} className="rounded-xl border border-[var(--border-main)]">
             <summary className="min-h-[48px] px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer">
-              <span className={`text-sm font-bold ${dead ? 'line-through opacity-60' : ''}`}>{u.nameZh}</span>
-              <span className="text-xs text-[var(--text-muted)] shrink-0">
-                {dead ? '已陣亡' : `剩 ${u.currentModels} 個`} ▾
+              <span className={`text-sm font-bold ${dead ? 'line-through opacity-60' : ''}`}>
+                {u.nameZh}
+                {!dead && saves[u.instanceId] && (
+                  <span className="block text-xs font-normal text-[var(--text-muted)]">{saves[u.instanceId]}</span>
+                )}
+              </span>
+              <span className="text-xs text-[var(--text-muted)] text-right shrink-0">
+                {dead
+                  ? '已陣亡'
+                  : u.maxModels > 1
+                    ? `剩 ${u.currentModels}/${u.maxModels} 模`
+                    : `剩 ${u.currentModelWounds}/${u.woundsPerModel} 血`}{' '}
+                ▾
+                {!dead && u.maxModels > 1 && u.woundsPerModel > 1 && u.currentModelWounds < u.woundsPerModel && (
+                  <span className="block">受傷模型 {u.currentModelWounds}/{u.woundsPerModel} 血</span>
+                )}
               </span>
             </summary>
             {ds && (
@@ -108,11 +124,13 @@ export const BattleLookupRow: React.FC<{
   const attachOpponentRosterMidBattle = useAppStore((s) => s.attachOpponentRosterMidBattle);
   const showToast = useAppStore((s) => s.showToast);
   const close = () => setOpen(null);
+  const side = getSideLabels(battle);
+  const isSinglePhone = side.mine !== '我方';
   const oppSlot = battle.players?.[(battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A'];
 
   const items: { id: string; label: string; icon: typeof Users; run: () => void }[] = [
-    { id: 'mine', label: '我的部隊', icon: Users, run: () => setOpen('mine') },
-    { id: 'opponent', label: '對手', icon: Shield, run: () => setOpen('opponent') },
+    { id: 'mine', label: isSinglePhone ? side.mine : '我的部隊', icon: Users, run: () => setOpen('mine') },
+    { id: 'opponent', label: side.opponent, icon: Shield, run: () => setOpen('opponent') },
     ...(onOpenMap ? [{ id: 'map', label: '地圖', icon: MapIcon, run: onOpenMap }] : []),
     ...(!getTeachingStages(battle).cp
       ? []
@@ -137,13 +155,14 @@ export const BattleLookupRow: React.FC<{
       </div>
 
       {open === 'mine' && (
-        <LookupSheet title="我的部隊" subtitle="點單位看數值、武器和能力" testId="lookup-mine" onClose={close}>
+        <LookupSheet title={isSinglePhone ? `${side.mine}的部隊` : '我的部隊'} subtitle="點單位看數值、武器和能力" testId="lookup-mine" onClose={close}>
           <div className="space-y-2">
             {battle.liveUnits.length > 0 && (
               <UnitWoundPanel
                 testId="lookup-my-wounds"
-                title="我方被打傷了，記錄扣血"
+                title={`${side.mine}被打傷了，記錄扣血`}
                 units={battle.liveUnits.filter((u) => !u.embarkedInInstanceId)}
+                saves={getSaveLabels(battle.liveUnits, roster, battle.factionId)}
                 onAdjust={adjustUnitWounds}
               />
             )}
@@ -153,7 +172,7 @@ export const BattleLookupRow: React.FC<{
       )}
       {open === 'opponent' && oppSlot && (
         <LookupSheet
-          title="對手的部隊"
+          title={`${side.opponent}的部隊`}
           subtitle={`${oppSlot.factionNameZh}・點單位看數值、武器和能力`}
           testId="lookup-opponent"
           onClose={close}

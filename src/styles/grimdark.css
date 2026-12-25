@@ -85,6 +85,48 @@ html[data-allegiance="xenos"] {
     var(--shadow-card);
 }
 
+/* 正在打的那張鐵板：右上角有刮痕和彈孔 */
+.gd-plate-focus {
+  --gd-scar: color-mix(in srgb, var(--gd-trim-hi) 26%, transparent);
+  --gd-hole: var(--gd-iron);
+  background-image:
+    var(--gd-c1), var(--gd-c2), var(--gd-c3), var(--gd-c4),
+    radial-gradient(circle at 50% 50%, var(--gd-hole) 0 2px, var(--gd-scar) 2.4px 3.4px, transparent 4px),
+    radial-gradient(circle at 50% 50%, var(--gd-hole) 0 1.4px, var(--gd-scar) 1.8px 2.6px, transparent 3.2px),
+    linear-gradient(152deg, transparent 49%, var(--gd-scar) 49.6% 50.2%, transparent 50.8%),
+    linear-gradient(158deg, transparent 49%, var(--gd-scar) 49.7% 50.1%, transparent 50.6%),
+    linear-gradient(to bottom, var(--gd-sheen), transparent 46px);
+  background-size: 12px 12px, 12px 12px, 12px 12px, 12px 12px, 9px 9px, 8px 8px, 64px 30px, 40px 20px, 100% 100%;
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%, calc(100% - 22px) 7px, calc(100% - 36px) 13px, calc(100% - 46px) 3px, calc(100% - 92px) 5px, 0 0;
+}
+
+html[data-theme="parchment"] .gd-plate-focus { --gd-hole: rgba(74, 52, 24, 0.5); }
+
+/* --- 組軍頁：點數像彈匣一格一格填滿；戰帥的牌子鑲金邊 --- */
+.gd-muster-head { border-color: var(--gd-trim); box-shadow: inset 0 0 0 1px var(--gd-seam), var(--shadow-card); }
+.gd-gauge {
+  -webkit-mask-image: repeating-linear-gradient(100deg, #000 0 calc(5% - 2px), transparent calc(5% - 2px) 5%);
+  mask-image: repeating-linear-gradient(100deg, #000 0 calc(5% - 2px), transparent calc(5% - 2px) 5%);
+}
+.gd-unit-sigil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--faction-text);
+  background: linear-gradient(to bottom, var(--faction-soft), transparent), var(--bg-inset);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+}
+.gd-unit-sigil svg { margin-top: -5px; }
+.gd-muster[data-warlord] {
+  border-color: var(--gd-trim-hi);
+  box-shadow: inset 0 0 0 1px var(--gd-seam), inset 0 0 0 3px color-mix(in srgb, var(--gd-trim) 40%, transparent), var(--shadow-card);
+}
+.gd-muster[data-warlord] .gd-unit-sigil { color: var(--gd-iron); background: linear-gradient(to bottom, var(--gd-trim-hi), var(--gd-trim)); }
+html[data-theme="parchment"] .gd-muster[data-warlord] .gd-unit-sigil { color: var(--gd-bone); }
+
 /* --- 標題：刻字 --- */
 h1,
 h2,
@@ -165,6 +207,17 @@ html[data-theme="dark"] :is(h1, h2, .gd-title) {
 }
 
 .gd-bar { border-top-color: var(--gd-trim); }
+/* 操作列到導覽列之間補滿底色，捲動時不會從縫隙露出半行字 */
+@media (max-width: 1023px) {
+  .guided-action-bar::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(80px + env(safe-area-inset-bottom));
+    pointer-events: none;
+    background: var(--bg-surface);
+  }
+}
 .gd-bar::before {
   content: "";
   position: absolute;
@@ -227,6 +280,19 @@ html[data-theme="dark"] :is(h1, h2, .gd-title) {
   0% { opacity: 1; transform: translateX(-100%); }
   100% { opacity: 0; transform: translateX(240%); }
 }
+
+/* 標題後面壓印的大圖案，淡到不影響讀字 */
+.gd-phase-banner {
+  position: absolute;
+  right: -6px;
+  top: -14px;
+  width: 84px;
+  height: 84px;
+  pointer-events: none;
+  opacity: 0.12;
+  color: var(--faction-primary);
+}
+.gd-phase-head > span { position: relative; z-index: 1; }
 
 /* 進度刻度：做過的填滿，現在這格更高更亮 */
 .gd-step {
