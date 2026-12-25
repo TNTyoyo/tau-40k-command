@@ -1,13 +1,13 @@
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Compass,
   Moon,
   Play,
   Search,
-  Sparkles,
   Sun,
 } from 'lucide-react';
 import { evaluateRoster } from '../../core/builder-engine.ts';
@@ -19,6 +19,7 @@ import {
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getDefaultPracticeOpponentId } from '../../core/ready-rosters.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
+import { GlossaryPage } from '../Glossary/GlossaryPage.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 
 const PHASE_LABEL_ZH: Record<string, string> = {
@@ -35,7 +36,7 @@ const BEGINNER_PICKS: Record<string, string> = {
   orks: '有官方入門盒',
 };
 
-type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice';
+type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup';
 
 export const OnboardingGate: React.FC = () => {
   const {
@@ -59,6 +60,12 @@ export const OnboardingGate: React.FC = () => {
   const [groupFilter, setGroupFilter] = useState<'all' | FactionGroupId>('all');
   const [search, setSearch] = useState('');
   const [practice, setPractice] = useState({ mine: 'tau', opponent: 'space-marines' });
+
+  // The overlay is one scroll container; each screen should start at its top
+  const gateRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (gateRef.current) gateRef.current.scrollTop = 0;
+  }, [intent]);
 
   // Detect any real (non-practice) saved battle to show Option 3 conditionally
   const resumableBattle = useMemo(() => {
@@ -126,6 +133,7 @@ export const OnboardingGate: React.FC = () => {
 
   return (
     <div
+      ref={gateRef}
       role="dialog"
       aria-modal="true"
       aria-label="新手首頁分流"
@@ -140,7 +148,7 @@ export const OnboardingGate: React.FC = () => {
               type="button"
               onClick={() => setIntent(intent === 'confirm-practice' ? 'pick-preset' : 'menu')}
               className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
-              aria-label="返回上一題"
+              aria-label={intent === 'rule-lookup' ? '返回首頁' : '返回上一題'}
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -157,7 +165,9 @@ export const OnboardingGate: React.FC = () => {
                   ? '選你要組的陣營'
                   : intent === 'confirm-practice'
                     ? '確認練習對手'
-                    : '選要練習的陣營'}
+                    : intent === 'rule-lookup'
+                      ? '查一條規則'
+                      : '選要練習的陣營'}
             </div>
             <div className="text-xs text-[var(--text-muted)] truncate">
               11E · MFM v1.7 · 離線可用
@@ -186,21 +196,18 @@ export const OnboardingGate: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-lg mx-auto px-5 py-6 flex flex-col justify-between gap-6">
+      <main
+        className={`flex-1 w-full mx-auto px-5 flex flex-col justify-between gap-6 ${
+          intent === 'menu' ? 'py-4' : 'py-6'
+        } ${intent === 'rule-lookup' ? 'max-w-3xl' : 'max-w-lg'}`}
+      >
         {intent === 'menu' ? (
           <>
-            <div className="space-y-6">
-              <div className="space-y-2 pt-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--faction-soft)] text-[var(--faction-text)] border border-[var(--faction-primary)]/40">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  不覆蓋已存軍表
-                </span>
+            <div className="space-y-4">
+              <div className="space-y-2">
                 <h1 className="text-2xl font-black tracking-tight text-[var(--text-main)]">
                   你現在想做什麼？
                 </h1>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  第一次玩戰鎚 40K 第 11 版也沒關係，照著一步步操作就能獨立完成建軍與對戰。
-                </p>
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   雙方輪流行動，打完 5 回合後任務分數高的人獲勝。請準備模型、一把六面骰和英吋量尺。
                 </p>
@@ -262,6 +269,21 @@ export const OnboardingGate: React.FC = () => {
                     <p className="text-sm mt-1 text-[var(--text-muted)]">{resumableMeta}</p>
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  data-testid="onboarding-rule-lookup"
+                  onClick={() => setIntent('rule-lookup')}
+                  className="w-full min-h-[56px] text-left rounded-2xl px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
+                >
+                  <span className="text-base font-bold flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
+                    查一條規則
+                  </span>
+                  <span className="block text-xs mt-0.5 text-[var(--text-muted)]">
+                    看不懂遊戲裡的詞？打字搜尋
+                  </span>
+                </button>
               </div>
             </div>
 
@@ -289,6 +311,8 @@ export const OnboardingGate: React.FC = () => {
               </p>
             </div>
           </>
+        ) : intent === 'rule-lookup' ? (
+          <GlossaryPage />
         ) : intent === 'confirm-practice' ? (
           <div className="space-y-4" data-testid="onboarding-confirm-practice">
             <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-3">
