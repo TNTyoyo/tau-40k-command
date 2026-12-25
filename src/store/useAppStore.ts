@@ -11,7 +11,7 @@ import {
   applyWoundDelta,
   attachOpponentRosterToBattle,
   calculateScoreTotals,
-  clearPhaseActionMarks,
+  changePhaseActionMarks,
   createBattleFromRoster,
   createDualPlayerBattle,
   switchBattleViewingPlayer,
@@ -1177,12 +1177,15 @@ export const useAppStore = create<AppStoreState>()(
         get().updateBattleWithUndo((b) => switchBattleToOpponentTurn(b)),
 
       setPhaseDirect: (phase) =>
-        get().updateBattleWithUndo((b) => ({
-          ...(phase === b.phase ? b : clearPhaseActionMarks(b)),
-          phase,
-          isFinished: false,
-          liveUnits: (phase === b.phase ? b : clearPhaseActionMarks(b)).liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
-        })),
+        get().updateBattleWithUndo((b) => {
+          const moved = changePhaseActionMarks(b, phase);
+          return {
+            ...moved,
+            phase,
+            isFinished: false,
+            liveUnits: moved.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
+          };
+        }),
 
       adjustCp: (who, delta, reason) =>
         get().updateBattleWithUndo((b) => {

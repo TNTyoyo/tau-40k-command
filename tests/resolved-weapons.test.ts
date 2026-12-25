@@ -124,3 +124,40 @@ test('紀錄撐得過存檔，沒有這個欄位的舊存檔照常使用', () =>
   const restored = options.merge!(saved, store()) as ReturnType<typeof store>;
   assert.deepEqual(restored.battle!.liveUnits[0].resolvedWeaponIds, ['a']);
 });
+
+test('按「上一步」再回到同一階段，打過的紀錄還在（傷害沒退，不能再打一次）', () => {
+  store().setPhaseDirect('shooting');
+  finish('a');
+  store().setPhaseDirect('movement');
+  assert.equal(unit().hasShot, false);
+  store().advancePhase();
+  assert.equal(unit().hasShot, true);
+  assert.deepEqual(unit().resolvedWeaponIds, ['a']);
+  // 往後走到別的階段再退回來也一樣
+  store().advancePhase();
+  assert.equal(unit().resolvedWeaponIds, undefined);
+  store().setPhaseDirect('shooting');
+  assert.deepEqual(unit().resolvedWeaponIds, ['a']);
+});
+
+test('取消已射擊後再倒退回來，不會又變回已射擊', () => {
+  store().setPhaseDirect('shooting');
+  finish('a');
+  store().setPhaseDirect('movement');
+  store().setPhaseDirect('shooting');
+  store().updateLiveUnit(id(), { hasShot: false });
+  store().setPhaseDirect('movement');
+  store().setPhaseDirect('shooting');
+  assert.equal(unit().hasShot, false);
+  assert.equal(unit().resolvedWeaponIds, undefined);
+});
+
+test('換回合後，上一回合的紀錄不會跑回來', () => {
+  store().setPhaseDirect('shooting');
+  finish('a');
+  store().setPhaseDirect('movement');
+  store().switchToOpponentTurn();
+  store().setPhaseDirect('shooting');
+  assert.equal(unit().hasShot, false);
+  assert.equal(unit().resolvedWeaponIds, undefined);
+});

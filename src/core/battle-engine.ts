@@ -7,6 +7,7 @@ import type {
   FactionBaselineData,
   ForceDispositionId,
   LiveUnitState,
+  PhaseActionMark,
   PhaseId,
   Stratagem,
   UnitDatasheet,
@@ -413,6 +414,46 @@ export function clearPhaseActionMarks(battle: ActiveBattleState): ActiveBattleSt
   };
 }
 
+/**
+ * Moves the action marks along with a phase change inside one turn: the marks of the phase being left
+ * are kept, so going back (or forward again) never lets a unit attack twice while its damage stays.
+ */
+export function changePhaseActionMarks(battle: ActiveBattleState, nextPhase: PhaseId): ActiveBattleState {
+  if (nextPhase === battle.phase) return battle;
+  // Keys name the side, so they survive switching whose view is on top
+  const mine = battle.viewingPlayer ?? 'A';
+  const other = mine === 'A' ? 'B' : 'A';
+  const stash: Record<string, PhaseActionMark> = {};
+  const save = (units: LiveUnitState[], side: 'A' | 'B') =>
+    units.forEach((u) => {
+      if (!u.hasShot && !u.hasFought && !u.resolvedWeaponIds) return;
+      const { hasShot, hasFought, resolvedWeaponIds } = u;
+      stash[`${side}:${u.instanceId}`] = { hasShot, hasFought, resolvedWeaponIds };
+    });
+  if (battle.players) save(battle.players[other].liveUnits, other);
+  // The top-level list is the current one for the viewing side; its slot copy may be stale
+  save(battle.liveUnits, mine);
+
+  const phaseMarks = { ...battle.phaseMarks, [battle.phase]: stash };
+  const saved = phaseMarks[nextPhase] ?? {};
+  const restore = (units: LiveUnitState[], side: 'A' | 'B') =>
+    units.map((u) => (saved[`${side}:${u.instanceId}`] ? { ...u, ...saved[`${side}:${u.instanceId}`] } : u));
+  const cleared = clearPhaseActionMarks(battle);
+  return {
+    ...cleared,
+    phaseMarks,
+    liveUnits: restore(cleared.liveUnits, mine),
+    ...(cleared.players
+      ? {
+          players: {
+            A: { ...cleared.players.A, liveUnits: restore(cleared.players.A.liveUnits, 'A') },
+            B: { ...cleared.players.B, liveUnits: restore(cleared.players.B.liveUnits, 'B') },
+          },
+        }
+      : {}),
+  };
+}
+
 export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleState {
   if (current.isFinished) return current;
   const battle = clearPhaseActionMarks(current);
@@ -431,10 +472,12 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
       : battle.ftgg;
 
   if (idx < PHASE_ORDER.length - 1) {
+    const nextPhase = PHASE_ORDER[idx + 1];
+    const moved = changePhaseActionMarks(current, nextPhase);
     return {
-      ...battle,
-      phase: PHASE_ORDER[idx + 1],
-      liveUnits: unlockedUnits,
+      ...moved,
+      phase: nextPhase,
+      liveUnits: moved.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
       ftgg: clearedFtgg,
       battleFocus:
         battle.factionId === 'aeldari'
@@ -473,6 +516,7 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
     round: nextRound,
     activeTurn: nextTurn,
     phase: 'command',
+    phaseMarks: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
@@ -566,6 +610,7 @@ export function switchToMyTurn(current: ActiveBattleState): ActiveBattleState {
     round: nextRound,
     activeTurn: 'mine',
     phase: 'command',
+    phaseMarks: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
@@ -655,6 +700,7 @@ export function switchToOpponentTurn(current: ActiveBattleState): ActiveBattleSt
     round: nextRound,
     activeTurn: 'opponent',
     phase: 'command',
+    phaseMarks: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
