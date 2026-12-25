@@ -1,4 +1,7 @@
+import { SM_CHAPTER_HIDDEN_TIPS } from '../space-marines/chapter-shared.ts';
+
 export const ULTRAMARINES_GLOSSARY_TIPS: Record<string, string> = {
+  ...SM_CHAPTER_HIDDEN_TIPS,
   'um-blade-of-ultramar':
     '極限戰士 11 版核心專屬分遣隊（3 DP）！只要軍表編入馬爾涅烏斯·卡爾加，突擊／毀滅／戰術三大作戰準則各自可額外啟動 +1 次（每場各 2 次），幾乎全程維持全軍準則覆蓋！',
   'um-author-of-the-codex':

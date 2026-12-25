@@ -2,7 +2,10 @@
  * Blood Angels-specific contextual tips displayed inside the Glossary modal & tooltips.
  * Automatically merged on top of Space Marines parent glossaryTips via `extends: 'space-marines'`.
  */
+import { SM_CHAPTER_HIDDEN_TIPS } from '../space-marines/chapter-shared.ts';
+
 export const BLOOD_ANGELS_GLOSSARY_TIPS: Record<string, string> = {
+  ...SM_CHAPTER_HIDDEN_TIPS,
   'combat-doctrines':
     '聖血天使自動繼承星際戰士戰術準則；戰團長「但丁」所屬單位更常駐同時享有突擊＋戰術準則！',
   'deep-strike':

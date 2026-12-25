@@ -2,7 +2,10 @@
  * Dark Angels-specific contextual tips displayed inside the Glossary modal & tooltips.
  * Automatically merged on top of Space Marines parent glossaryTips via `extends: 'space-marines'`.
  */
+import { SM_CHAPTER_HIDDEN_TIPS } from '../space-marines/chapter-shared.ts';
+
 export const DARK_ANGELS_GLOSSARY_TIPS: Record<string, string> = {
+  ...SM_CHAPTER_HIDDEN_TIPS,
   'combat-doctrines':
     '暗黑天使自動繼承星際戰士戰術準則；基因原體「雄獅・萊恩艾爾莊森」更能每回合額外為自己啟動 1 項戰術準則！',
   'deathwing':
