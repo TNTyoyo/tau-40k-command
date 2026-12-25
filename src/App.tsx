@@ -239,6 +239,12 @@ export function App() {
 
   const currentTab: AppNavTab =
     activeTab === 'tutorial' ? 'builder' : activeTab === 'score' ? 'battle' : activeTab;
+
+  // Always reset viewport to top when switching main tabs (e.g. unit weapon 試算 -> Tools)
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [currentTab]);
+
   const activeFaction = getFactionConfig(activeFactionId);
   const isMoreTabActive = currentTab === 'tools' || currentTab === 'report';
 
@@ -310,7 +316,7 @@ export function App() {
         </div>
       )}
 
-      <div className="min-h-screen flex flex-col pb-24 lg:pb-6">
+      <div className="min-h-screen flex flex-col pb-32 lg:pb-6">
         {/* Clean De-cluttered Single-Row Top Header */}
         <header className="sticky top-0 z-40 border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
@@ -378,6 +384,7 @@ export function App() {
               <div ref={moreMenuRef} className="relative">
                 <button
                   type="button"
+                  data-testid="header-tools-trigger"
                   onClick={() => {
                     setSettingsMenuOpen(false);
                     setMoreMenuOpen((v) => !v);
@@ -385,13 +392,16 @@ export function App() {
                   aria-expanded={moreMenuOpen}
                   aria-haspopup="menu"
                   aria-label="開啟工具與戰報選單"
-                  className={`min-h-[38px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`min-h-[38px] px-2 sm:px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer ${
                     isMoreTabActive || moreMenuOpen
                       ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
                       : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   <Wrench className="w-3.5 h-3.5 shrink-0" />
+                  <span className="sm:hidden">
+                    {currentTab === 'report' ? '戰報' : '工具'}
+                  </span>
                   <span className="hidden sm:inline">
                     {currentTab === 'tools'
                       ? '工具箱'

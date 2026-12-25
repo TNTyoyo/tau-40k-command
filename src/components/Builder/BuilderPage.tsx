@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -109,6 +109,20 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
   const [showLegends, setShowLegends] = useState(false);
   const effectiveShowLegends = !noviceMode && showLegends;
   const [mobilePane, setMobilePane] = useState<'roster' | 'catalog'>('roster');
+  const mobilePaneAnchorRef = useRef<HTMLDivElement | null>(null);
+  const handleSwitchMobilePane = (next: 'roster' | 'catalog') => {
+    setMobilePane(next);
+    // Smoothly bring the pane switcher & catalog search bar into view on mobile
+    requestAnimationFrame(() => {
+      const el = mobilePaneAnchorRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top > 110 || rect.top < 56) {
+        const y = Math.max(0, window.scrollY + rect.top - 64);
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  };
   const [hqOpen, setHqOpen] = useState(false);
   const [detOpen, setDetOpen] = useState(false);
   const [ioOpen, setIoOpen] = useState(false);
@@ -857,10 +871,13 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
       )}
 
       {/* Sleek Segmented Mobile Pane Toggle */}
-      <div className="tac-card p-1 grid grid-cols-2 gap-1 lg:hidden">
+      <div
+        ref={mobilePaneAnchorRef}
+        className="tac-card p-1 grid grid-cols-2 gap-1 lg:hidden"
+      >
         <button
           type="button"
-          onClick={() => setMobilePane('roster')}
+          onClick={() => handleSwitchMobilePane('roster')}
           className={`min-h-[42px] rounded-xl text-xs font-black transition cursor-pointer ${
             mobilePane === 'roster'
               ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
@@ -871,7 +888,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
         </button>
         <button
           type="button"
-          onClick={() => setMobilePane('catalog')}
+          onClick={() => handleSwitchMobilePane('catalog')}
           className={`min-h-[42px] rounded-xl text-xs font-black transition cursor-pointer ${
             mobilePane === 'catalog'
               ? 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'

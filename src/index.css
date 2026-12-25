@@ -244,11 +244,11 @@ table,
   }
 
   .floating-dock {
-    background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+    background-color: color-mix(in srgb, var(--bg-surface) 97%, transparent);
     border: 1px solid var(--border-strong);
     box-shadow: var(--shadow-dock);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
   }
 
   /* Theme-aware Force Disposition Pills (WCAG contrast in both dark & parchment) */

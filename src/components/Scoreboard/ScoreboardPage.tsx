@@ -685,21 +685,36 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
           )}
         </p>
 
-        <table className="w-full text-xs min-w-[540px]">
+        <table className="w-full text-[11px] sm:text-xs table-fixed">
           <thead className="bg-[var(--bg-inset)] font-mono-hud text-[var(--text-muted)]">
             <tr>
-              <th className="p-2 text-left">戰輪</th>
-              <th className="p-2">我方主要 (≤15)</th>
-              <th className="p-2">我方次要 (≤15)</th>
-              <th className="p-2">對手主要 (≤15)</th>
-              <th className="p-2">對手次要 (≤15)</th>
+              <th className="py-1.5 px-1 sm:p-2 text-left w-[38px] sm:w-auto">輪</th>
+              <th className="py-1.5 px-0.5 sm:p-2">
+                <span className="sm:hidden">我主</span>
+                <span className="hidden sm:inline">我方主要 (≤15)</span>
+              </th>
+              <th className="py-1.5 px-0.5 sm:p-2">
+                <span className="sm:hidden">我次</span>
+                <span className="hidden sm:inline">我方次要 (≤15)</span>
+              </th>
+              <th className="py-1.5 px-0.5 sm:p-2">
+                <span className="sm:hidden">敵主</span>
+                <span className="hidden sm:inline">對手主要 (≤15)</span>
+              </th>
+              <th className="py-1.5 px-0.5 sm:p-2">
+                <span className="sm:hidden">敵次</span>
+                <span className="hidden sm:inline">對手次要 (≤15)</span>
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border-main)]">
             {battle.roundScores.map((rs) => (
               <tr key={rs.round} className={rs.round === battle.round ? 'bg-[var(--accent-gold-bg)]/40' : ''}>
-                <td className="p-2 font-mono-hud font-black">
-                  R{rs.round} {rs.round === battle.round && '◀'}
+                <td className="py-1.5 px-1 sm:p-2 font-mono-hud font-black whitespace-nowrap">
+                  R{rs.round}
+                  {rs.round === battle.round && (
+                    <span className="text-[var(--faction-text)] ml-0.5" aria-hidden="true">◀</span>
+                  )}
                 </td>
                 {(['myPrimary', 'mySecondary', 'oppPrimary', 'oppSecondary'] as const).map((field) => {
                   const lockedR1Primary =
@@ -707,33 +722,33 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                     rs.round === 1 &&
                     (field === 'myPrimary' || field === 'oppPrimary');
                   return (
-                    <td key={field} className="p-2 text-center">
+                    <td key={field} className="py-1.5 px-0.5 sm:p-2 text-center align-top">
                       {lockedR1Primary ? (
                         <div
                           className="inline-flex flex-col items-center gap-0.5 opacity-60"
                           title="第 1 回合不計主要任務分"
                         >
-                          <div className="inline-flex items-center gap-1">
+                          <div className="inline-flex items-center justify-center gap-0.5 sm:gap-1">
                             <input
                               type="number"
                               value={0}
                               disabled
                               aria-label={`第 1 回合${field === 'myPrimary' ? '我方' : '對手'}主要任務鎖定為 0`}
-                              className="tac-input w-14 text-center py-1 font-mono-hud font-bold cursor-not-allowed"
+                              className="tac-input w-9 sm:w-14 text-center py-1 px-0.5 font-mono-hud font-bold cursor-not-allowed text-[11px] sm:text-xs"
                             />
                             <button
                               type="button"
                               disabled
-                              className="min-h-[38px] px-2 py-1 rounded border border-[var(--border-main)] text-xs font-mono-hud cursor-not-allowed inline-flex items-center gap-0.5"
+                              className="min-h-[32px] sm:min-h-[38px] px-1 sm:px-2 py-1 rounded border border-[var(--border-main)] text-[11px] sm:text-xs font-mono-hud cursor-not-allowed inline-flex items-center gap-0.5"
                             >
                               <Lock className="w-3 h-3" />
                             </button>
                           </div>
-                          <span className="text-[10px] text-[var(--text-muted)]">第 1 回合不計主線</span>
+                          <span className="text-[9px] sm:text-[10px] text-[var(--text-muted)] leading-tight">R1鎖0</span>
                         </div>
                       ) : (
                         <div className="inline-flex flex-col items-center gap-1">
-                          <div className="inline-flex items-center gap-1">
+                          <div className="inline-flex items-center justify-center gap-0.5 sm:gap-1">
                             <input
                               type="number"
                               min={0}
@@ -742,24 +757,24 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                               onChange={(e) =>
                                 updateRoundScore(rs.round, field, Number(e.target.value) || 0)
                               }
-                              className="tac-input w-14 text-center py-1 font-mono-hud font-bold"
+                              className="tac-input w-9 sm:w-14 text-center py-1 px-0.5 font-mono-hud font-bold text-[11px] sm:text-xs tabular-nums"
                             />
                             <button
                               type="button"
                               onClick={() => updateRoundScore(rs.round, field, rs[field] + 5)}
                               aria-label={`第 ${rs.round} 回合加 5 分`}
-                              className="min-h-[38px] px-2 py-1 rounded border border-[var(--border-main)] text-xs font-mono-hud hover:border-[var(--accent-gold)] cursor-pointer"
+                              className="min-h-[32px] sm:min-h-[38px] px-1 sm:px-2 py-1 rounded border border-[var(--border-main)] text-[10px] sm:text-xs font-mono-hud hover:border-[var(--accent-gold)] cursor-pointer font-bold"
                             >
                               +5
                             </button>
                           </div>
                           {(field === 'oppPrimary' || field === 'oppSecondary') && (
-                            <div className="inline-flex items-center gap-1">
+                            <div className="inline-flex items-center gap-0.5 sm:gap-1">
                               <button
                                 type="button"
                                 onClick={() => updateRoundScore(rs.round, field, rs[field] + 2)}
                                 aria-label={`對手第 ${rs.round} 回合加 2 分`}
-                                className="min-h-[30px] px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
+                                className="min-h-[26px] sm:min-h-[30px] px-1 sm:px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[10px] sm:text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
                               >
                                 +2
                               </button>
@@ -767,7 +782,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                                 type="button"
                                 onClick={() => updateRoundScore(rs.round, field, rs[field] + 3)}
                                 aria-label={`對手第 ${rs.round} 回合加 3 分`}
-                                className="min-h-[30px] px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
+                                className="min-h-[26px] sm:min-h-[30px] px-1 sm:px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[10px] sm:text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
                               >
                                 +3
                               </button>
@@ -783,37 +798,37 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
           </tbody>
           <tfoot className="bg-[var(--bg-inset)] font-mono-hud font-bold border-t border-[var(--border-strong)]">
             <tr>
-              <td className="p-2 text-left text-[var(--text-muted)]">合計</td>
-              <td className="p-2 text-center">
+              <td className="py-1.5 px-1 sm:p-2 text-left text-[var(--text-muted)] whitespace-nowrap">合計</td>
+              <td className="py-1.5 px-0.5 sm:p-2 text-center tabular-nums">
                 <span className={totals.myPrimaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
                   {totals.myPrimary}/{totals.primaryCap}
                 </span>
                 {totals.myPrimaryOverflow && (
-                  <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>
+                  <div className="text-[9px] sm:text-[10px] text-[var(--status-warn-text)] leading-tight">溢位</div>
                 )}
               </td>
-              <td className="p-2 text-center">
+              <td className="py-1.5 px-0.5 sm:p-2 text-center tabular-nums">
                 <span className={totals.mySecondaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
                   {totals.mySecondary}/{totals.secondaryCap}
                 </span>
                 {totals.mySecondaryOverflow && (
-                  <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>
+                  <div className="text-[9px] sm:text-[10px] text-[var(--status-warn-text)] leading-tight">溢位</div>
                 )}
               </td>
-              <td className="p-2 text-center">
+              <td className="py-1.5 px-0.5 sm:p-2 text-center tabular-nums">
                 <span className={totals.oppPrimaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
                   {totals.oppPrimary}/{totals.primaryCap}
                 </span>
                 {totals.oppPrimaryOverflow && (
-                  <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>
+                  <div className="text-[9px] sm:text-[10px] text-[var(--status-warn-text)] leading-tight">溢位</div>
                 )}
               </td>
-              <td className="p-2 text-center">
+              <td className="py-1.5 px-0.5 sm:p-2 text-center tabular-nums">
                 <span className={totals.oppSecondaryOverflow ? 'text-[var(--status-warn-text)]' : ''}>
                   {totals.oppSecondary}/{totals.secondaryCap}
                 </span>
                 {totals.oppSecondaryOverflow && (
-                  <div className="text-[10px] text-[var(--status-warn-text)]">已達上限，溢位不計</div>
+                  <div className="text-[9px] sm:text-[10px] text-[var(--status-warn-text)] leading-tight">溢位</div>
                 )}
               </td>
             </tr>

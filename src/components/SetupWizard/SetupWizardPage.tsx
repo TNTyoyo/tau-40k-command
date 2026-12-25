@@ -436,6 +436,7 @@ export const SetupWizardPage: React.FC = () => {
       liveUnitsB: opponentRoster ? liveUnitsB : undefined,
       dualViewMode: opponentRoster ? dualViewMode : 'own-phone',
     });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     showToast('⚔️ 正式進入第 1 回合！上方可隨時查閱本場任務、地圖與對手部隊活卡', 'success');
   };
 

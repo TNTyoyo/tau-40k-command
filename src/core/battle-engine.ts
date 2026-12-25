@@ -882,7 +882,7 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
   const dispMetaA = FORCE_DISPOSITION_MAP[input.missionSetup.dispositionA];
   const dispMetaB = FORCE_DISPOSITION_MAP[input.missionSetup.dispositionB];
 
-  return {
+  const baseBattle: ActiveBattleState = {
     id: `battle-${Date.now()}`,
     hostFactionId: slotA.factionId,
     rosterId: slotA.rosterId,
@@ -963,6 +963,12 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
       : {}),
     missionSetup: input.missionSetup,
   };
+
+  // In single-phone dual mode, auto-orient initial view to whoever won first turn (attacking view)
+  if (slotB && !goingFirstA && (input.dualViewMode ?? 'own-phone') === 'single-phone') {
+    return switchBattleViewingPlayer(baseBattle, 'B');
+  }
+  return baseBattle;
 }
 
 /**

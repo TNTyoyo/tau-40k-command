@@ -260,9 +260,9 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                 : '展開武器清單、裝備選項與單位能力'
             }
           >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{hasWargearControls ? '裝備' : '詳情'}</span>
-            {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
+            <span>{hasWargearControls ? '裝備' : '詳情'}</span>
+            {expanded ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
           </button>
           <button
             type="button"
@@ -807,8 +807,91 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           </div>
           )}
 
-          {/* 4. Dynamically Resolved Weapons Table (exact equipped counts!) */}
-          <div className="overflow-x-auto border border-[var(--border-main)] rounded">
+          {/* 4. Dynamically Resolved Weapons List (2-line cards on mobile, full table on desktop) */}
+          <div className="sm:hidden border border-[var(--border-main)] rounded-xl divide-y divide-[var(--border-main)] bg-[var(--bg-surface)]">
+            <div className="px-3 py-1.5 bg-[var(--bg-inset)] text-[11px] font-bold text-[var(--text-muted)]">
+              已裝備武器清單（隨選擇即時更新）
+            </div>
+            {[...loadout.rangedWeapons, ...loadout.meleeWeapons].map(({ weapon: w, equippedCount }) => (
+              <div key={w.id} className="p-2.5 space-y-1.5">
+                {/* Line 1: Weapon Name + Count + Calculator Button */}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-bold leading-snug text-[var(--text-main)]">
+                      {w.nameZh ?? w.nameEn}
+                      <span className="ml-1.5 font-mono-hud font-black text-[var(--accent-cyan)]">
+                        ×{equippedCount}
+                      </span>
+                      {w.sourceNote && (
+                        <span className="ml-1 text-[10px] px-1 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]">
+                          無人機
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[10px] font-mono-hud text-[var(--text-muted)] truncate">
+                      {w.nameEn}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenCalculator(w, equippedCount, datasheet.nameZh ?? datasheet.nameEn)
+                    }
+                    aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
+                    className="min-h-[36px] px-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer"
+                    title="帶入快速攻防致傷計算機"
+                  >
+                    <Calculator className="w-3.5 h-3.5" />
+                    <span className="text-[11px] font-bold">試算</span>
+                  </button>
+                </div>
+
+                {/* Line 2: Compact 6-Stat Strip */}
+                <div className="grid grid-cols-6 gap-1 rounded-lg bg-[var(--bg-inset)] px-1.5 py-1 text-center font-mono-hud tabular-nums">
+                  <div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">射程</div>
+                    <div className="text-[11px] font-bold mt-0.5 whitespace-nowrap">
+                      {w.range === 'Melee' ? '近戰' : w.range}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">A</div>
+                    <div className="text-[11px] font-bold text-[var(--accent-gold)] mt-0.5">{w.attacks}</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
+                      {w.range === 'Melee' ? 'WS' : 'BS'}
+                    </div>
+                    <div className="text-[11px] font-bold mt-0.5">
+                      {w.skill === 'N/A' ? '自動' : w.skill}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">S</div>
+                    <div className="text-[11px] font-bold mt-0.5">{w.strength}</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">AP</div>
+                    <div className="text-[11px] font-bold text-[var(--accent-cyan)] mt-0.5">{w.ap}</div>
+                  </div>
+                  <div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">D</div>
+                    <div className="text-[11px] font-bold mt-0.5">{w.damage}</div>
+                  </div>
+                </div>
+
+                {w.keywords.length > 0 && (
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    {w.keywords.map((kw) => (
+                      <KeywordPill key={kw} label={kw} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden sm:block overflow-x-auto border border-[var(--border-main)] rounded">
             <table className="w-full text-xs">
               <thead className="bg-[var(--bg-inset)] font-mono-hud text-[var(--text-muted)]">
                 <tr>
@@ -847,7 +930,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                     <td className="p-2 text-center font-mono-hud font-black text-[var(--accent-cyan)]">
                       ×{equippedCount}
                     </td>
-                    <td className="p-2 text-center font-mono-hud">{w.range === 'Melee' ? '近戰' : w.range}</td>
+                    <td className="p-2 text-center font-mono-hud whitespace-nowrap">{w.range === 'Melee' ? '近戰' : w.range}</td>
                     <td className="p-2 text-center font-mono-hud text-[var(--accent-gold)] font-bold">
                       {w.attacks}
                     </td>

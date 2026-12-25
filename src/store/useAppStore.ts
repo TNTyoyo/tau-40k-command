@@ -158,6 +158,7 @@ interface AppStoreState {
   undoBattleStep: () => void;
   completeSetupWizard: () => void;
   advancePhase: () => void;
+  handoffDualTurn: () => void;
   switchToMyTurn: () => void;
   switchToOpponentTurn: () => void;
   setPhaseDirect: (phase: PhaseId) => void;
@@ -859,23 +860,42 @@ export const useAppStore = create<AppStoreState>()(
         }),
 
       completeSetupWizard: () =>
-        get().updateBattleWithUndo((b) => ({
-          ...b,
-          setupCompleted: true,
-          logs: [
-            {
-              id: `log-start-${Date.now()}`,
-              timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
-              round: 1,
-              turn: b.goingFirst ? 'mine' : 'opponent',
-              phase: 'command',
-              message: `部署完成！${b.goingFirst ? '我方先攻' : '對手先攻'}，進入第 1 回合指揮階段。`,
-            },
-            ...b.logs,
-          ],
-        })),
+        get().updateBattleWithUndo((b) => {
+          const next: ActiveBattleState = {
+            ...b,
+            setupCompleted: true,
+            logs: [
+              {
+                id: `log-start-${Date.now()}`,
+                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+                round: 1,
+                turn: b.goingFirst ? 'mine' : 'opponent',
+                phase: 'command',
+                message: `部署完成！${b.goingFirst ? '我方先攻' : '對手先攻'}，進入第 1 回合指揮階段。`,
+              },
+              ...b.logs,
+            ],
+          };
+          if (
+            next.players &&
+            (next.dualViewMode ?? 'own-phone') === 'single-phone' &&
+            !next.goingFirst &&
+            (next.viewingPlayer ?? 'A') === 'A'
+          ) {
+            return switchBattleViewingPlayer(next, 'B');
+          }
+          return next;
+        }),
 
       advancePhase: () => get().updateBattleWithUndo((b) => advanceBattlePhase(b)),
+
+      handoffDualTurn: () =>
+        get().updateBattleWithUndo((b) => {
+          const advanced = advanceBattlePhase(b);
+          if (!advanced.players) return advanced;
+          const target: 'A' | 'B' = (advanced.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A';
+          return switchBattleViewingPlayer(advanced, target);
+        }),
 
       switchToMyTurn: () => get().updateBattleWithUndo((b) => switchBattleToMyTurn(b)),
 
