@@ -140,7 +140,7 @@ export const ReanimationProtocolsWidget: React.FC = () => {
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs sm:text-sm font-black text-[var(--text-main)] truncate">
+                    <span className="text-xs sm:text-sm font-black text-[var(--text-main)]">
                       {u.nameZh}
                     </span>
                     <span className="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 text-rose-300 font-mono-hud text-[10px] font-bold">

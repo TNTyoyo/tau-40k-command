@@ -29,6 +29,7 @@ import {
   type FactionFxEvent,
 } from '../core/faction-fx.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
+import { numberBattleUnits } from '../core/formation-engine.ts';
 import {
   createEmptyRoster,
   getDefaultPracticeOpponentId,
@@ -1705,7 +1706,7 @@ export const useAppStore = create<AppStoreState>()(
             freshBattle.isSample = b.isSample;
             return freshBattle;
           }
-          return b;
+          return numberBattleUnits(b);
         };
 
         const healedRostersByFaction: Record<string, ArmyRoster> = {};
@@ -1735,7 +1736,7 @@ export const useAppStore = create<AppStoreState>()(
           rawActiveBattle && rawHost === activeFactionId ? rawActiveBattle : null;
         const activeBattle =
           practiceBattle && practiceBattle.hostFactionId === activeFactionId
-            ? practiceBattle
+            ? healStaleBattle(practiceBattle)
             : savedBattle;
         // Reopening the app mid-game (reload, phone call, screen off) goes straight back to the battle
         const isOngoing =

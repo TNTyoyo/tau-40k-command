@@ -10,6 +10,7 @@ import type {
   Stratagem,
   UnitDatasheet,
 } from '../types/schema.ts';
+import { withUnitNumbers } from './formation-engine.ts';
 import {
   FORCE_DISPOSITION_MAP,
   getPrimaryMissionForPairing,
@@ -103,46 +104,7 @@ export function createBattleFromRoster(
     defender: goingFirst ? 'B' : 'A',
     firstTurn: goingFirst ? 'A' : 'B',
   };
-  const unitMap = new Map(faction.units.map((u) => [u.id, u]));
-  const enhMap = new Map(
-    faction.detachments.flatMap((d) => d.enhancements.map((e) => [e.id, e] as const))
-  );
-
-  const liveUnits: LiveUnitState[] = roster.units.map((ru) => {
-    const ds = unitMap.get(ru.unitId);
-    const synth = ds
-      ? synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones, ru.modelCount)
-      : null;
-    const woundsPerModel = synth?.effectiveWounds ?? ds?.stats.w ?? 1;
-    const enh = ru.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
-    const pricing = summary.unitPricing[ru.instanceId];
-
-    return {
-      instanceId: ru.instanceId,
-      unitId: ru.unitId,
-      nameZh: ds?.nameZh ?? ds?.nameEn ?? ru.unitId,
-      nameEn: ds?.nameEn ?? ru.unitId,
-      role: ds?.role ?? 'Other',
-      maxModels: ru.modelCount,
-      currentModels: ru.modelCount,
-      woundsPerModel,
-      currentModelWounds: woundsPerModel,
-      totalMaxWounds: ru.modelCount * woundsPerModel,
-      isWarlord: ru.isWarlord,
-      ...(ru.enhancementId ? { enhancementId: ru.enhancementId } : {}),
-      enhancementNameZh: enh?.nameZh ?? enh?.nameEn,
-      deploymentStatus: 'board',
-      isBattleShocked: false,
-      hasMoved: false,
-      hasShot: false,
-      hasCharged: false,
-      hasPerformedAction: false,
-      stratagemLockedThisPhase: false,
-      usedOncePerBattle: [],
-      points: pricing?.totalPoints ?? 0,
-      isFortification: ds?.isFortification,
-    };
-  });
+  const liveUnits = buildLiveUnitsFromRoster(roster, faction);
 
   return {
     id: `battle-${Date.now()}`,
@@ -831,7 +793,7 @@ export function buildLiveUnitsFromRoster(
   );
   const attachments = roster.leaderAttachments ?? {};
 
-  return roster.units.map((ru) => {
+  const liveUnits = roster.units.map((ru): LiveUnitState => {
     const ds = unitMap.get(ru.unitId);
     const synth = ds
       ? synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones, ru.modelCount)
@@ -867,6 +829,7 @@ export function buildLiveUnitsFromRoster(
       isFortification: ds?.isFortification,
     };
   });
+  return withUnitNumbers(liveUnits);
 }
 
 export function createPlayerSlotFromRoster(

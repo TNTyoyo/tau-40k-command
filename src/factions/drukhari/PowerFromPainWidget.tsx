@@ -217,7 +217,7 @@ export const PowerFromPainWidget: React.FC = () => {
                 }`}
               >
                 <Zap className={`w-3.5 h-3.5 ${isEmp ? 'text-[#34D399]' : 'text-[#C084FC]'}`} />
-                <span className="truncate max-w-[14rem]">{u.nameZh.split('（')[0]}</span>
+                <span className="max-w-[14rem] text-left">{u.nameZh.replace(/（.*）/, '')}</span>
                 {isEmp && (
                   <span className="px-1.5 py-0.5 rounded bg-[#10B981] text-slate-950 text-[10px] font-black">
                     已賦能

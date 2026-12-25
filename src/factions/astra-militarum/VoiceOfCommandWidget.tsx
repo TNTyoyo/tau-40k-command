@@ -144,7 +144,7 @@ export const VoiceOfCommandWidget: React.FC = () => {
               key={unit.instanceId}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[#65A30D]/55 bg-[#65A30D]/18 text-xs font-bold text-[var(--text-main)]"
             >
-              <span className="truncate max-w-[140px]">{unit.nameZh}</span>
+              <span className="max-w-[180px]">{unit.nameZh}</span>
               <span
                 className="px-1.5 py-0.5 rounded font-mono-hud text-[10px] font-black text-slate-950"
                 style={{ backgroundColor: order.badgeColor }}
@@ -236,7 +236,7 @@ export const VoiceOfCommandWidget: React.FC = () => {
                     ) : currentOrder ? (
                       <Check className="w-3.5 h-3.5 text-[#A3E635] shrink-0" />
                     ) : null}
-                    <span className="truncate max-w-[140px]">{u.nameZh}</span>
+                    <span className="max-w-[180px] text-left">{u.nameZh}</span>
                     {u.isBattleShocked ? (
                       <span className="text-[10px] text-rose-300 font-normal">震懾禁令</span>
                     ) : currentOrder ? (

@@ -1,4 +1,5 @@
 import type {
+  ActiveBattleState,
   ArmyRoster,
   Enhancement,
   FactionBaselineData,
@@ -85,6 +86,7 @@ export function isLedUnitAlive(unit: LiveUnitState, allUnits: LiveUnitState[]): 
 
 /**
  * Assigns `#1`, `#2`, ... suffixes when multiple unit instances share the same datasheet unitId.
+ * A name that already carries its number is kept as it is.
  */
 export function buildInstanceDisplayLabels(liveUnits: LiveUnitState[]): Map<string, string> {
   const totals = new Map<string, number>();
@@ -98,12 +100,35 @@ export function buildInstanceDisplayLabels(liveUnits: LiveUnitState[]): Map<stri
     if (count > 1) {
       const idx = (seen.get(u.unitId) ?? 0) + 1;
       seen.set(u.unitId, idx);
-      labels.set(u.instanceId, `${u.nameZh} #${idx}`);
+      labels.set(u.instanceId, / #\d+$/.test(u.nameZh) ? u.nameZh : `${u.nameZh} #${idx}`);
     } else {
       labels.set(u.instanceId, u.nameZh);
     }
   }
   return labels;
+}
+
+/** Writes the `#1`, `#2` numbers into the unit names, so every battle screen and log tells copies apart. */
+export function withUnitNumbers(liveUnits: LiveUnitState[]): LiveUnitState[] {
+  const labels = buildInstanceDisplayLabels(liveUnits);
+  return liveUnits.map((u) => ({ ...u, nameZh: labels.get(u.instanceId) ?? u.nameZh }));
+}
+
+/** Numbers both armies of a battle that was saved before copies carried their number. */
+export function numberBattleUnits(battle: ActiveBattleState): ActiveBattleState {
+  const { players } = battle;
+  return {
+    ...battle,
+    liveUnits: withUnitNumbers(battle.liveUnits),
+    ...(players
+      ? {
+          players: {
+            A: { ...players.A, liveUnits: withUnitNumbers(players.A.liveUnits) },
+            B: { ...players.B, liveUnits: withUnitNumbers(players.B.liveUnits) },
+          },
+        }
+      : {}),
+  };
 }
 
 /**

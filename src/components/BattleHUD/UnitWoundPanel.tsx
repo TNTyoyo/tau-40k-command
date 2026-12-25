@@ -42,7 +42,7 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
               className={`flex items-center justify-between gap-2 ${dead ? 'opacity-60' : ''}`}
             >
               <div className="min-w-0">
-                <div className={`truncate text-sm font-semibold ${dead ? 'line-through' : ''}`}>
+                <div className={`text-sm font-semibold ${dead ? 'line-through' : ''}`}>
                   {u.nameZh}
                 </div>
                 <div className="text-xs text-[var(--text-muted)] tabular-nums">

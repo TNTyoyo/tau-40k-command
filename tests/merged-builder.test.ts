@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildLiveUnitsFromRoster } from '../src/core/battle-engine.ts';
+import {
+  buildLiveUnitsFromRoster,
+  createBattleFromRoster,
+  createPlayerSlotFromRoster,
+} from '../src/core/battle-engine.ts';
 import {
   checkAddableUnits,
   createDefaultRosterUnit,
@@ -8,11 +12,16 @@ import {
   resizeRosterUnit,
 } from '../src/core/builder-engine.ts';
 import { FACTION_CATALOG } from '../src/core/faction-catalog.ts';
-import { isLedUnitAlive } from '../src/core/formation-engine.ts';
+import { isLedUnitAlive, numberBattleUnits, withUnitNumbers } from '../src/core/formation-engine.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
 import { buildPlainValidationFixes } from '../src/core/plain-fix-helper.ts';
 import { createEmptyRoster, getReadyRoster } from '../src/core/ready-rosters.ts';
-import { findUnattachedSupports, getLeadOptions, setLeaderAttachment } from '../src/core/roster-attachments.ts';
+import {
+  findUnattachedSupports,
+  getLeadOptions,
+  getRosterUnitLabels,
+  setLeaderAttachment,
+} from '../src/core/roster-attachments.ts';
 import { useAppStore } from '../src/store/useAppStore.ts';
 import type { ArmyRoster, BattleSizeId } from '../src/types/schema.ts';
 
@@ -144,4 +153,27 @@ test('被帶的部隊陣亡後，還活著的領袖會重新單獨列出', () =>
   assert.equal(isLedUnitAlive(live[1], live), false);
   const fallen = live.map((u) => (u.instanceId === 'u2' ? { ...u, currentModels: 0 } : u));
   assert.equal(isLedUnitAlive(fallen[0], fallen), false);
+});
+
+test('對戰中同名的兩隊會標 #1、#2，和「已選」畫面一致，單獨一隊不標', () => {
+  const { baseline } = getFactionConfig('tau');
+  const roster = rosterOf('tau', ['tau-breachers', 'tau-fireblade', 'tau-breachers']);
+  const names = ['攻堅小隊 #1', '火刃首領', '攻堅小隊 #2'];
+  assert.deepEqual([...getRosterUnitLabels(roster, baseline).values()], names);
+  const battle = createBattleFromRoster(roster, baseline);
+  assert.deepEqual(battle.liveUnits.map((u) => u.nameZh), names);
+  assert.deepEqual(withUnitNumbers(battle.liveUnits).map((u) => u.nameZh), names, '重複套用不會變成 #1 #1');
+});
+
+test('更新前就開打的對戰，重新打開後也會補上 #1、#2', () => {
+  const { baseline } = getFactionConfig('tau');
+  const roster = rosterOf('tau', ['tau-breachers', 'tau-breachers']);
+  const fresh = createBattleFromRoster(roster, baseline);
+  const plain = fresh.liveUnits.map((u) => ({ ...u, nameZh: '攻堅小隊' }));
+  const slot = { ...createPlayerSlotFromRoster('A', roster, baseline), liveUnits: plain };
+  const old = { ...fresh, liveUnits: plain, players: { A: slot, B: { ...slot, slotId: 'B' as const } } };
+  const loaded = numberBattleUnits(old);
+  const numbered = ['攻堅小隊 #1', '攻堅小隊 #2'];
+  assert.deepEqual(loaded.liveUnits.map((u) => u.nameZh), numbered);
+  assert.deepEqual(loaded.players?.B.liveUnits.map((u) => u.nameZh), numbered);
 });

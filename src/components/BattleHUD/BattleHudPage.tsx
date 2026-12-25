@@ -1288,7 +1288,7 @@ export const BattleHudPage: React.FC = () => {
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="font-bold truncate">{lu.nameZh}</div>
+                      <div className="font-bold">{lu.nameZh}</div>
                       <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
                         {lu.currentModels}/{lu.maxModels} 模 · W {lu.currentModelWounds}/{lu.woundsPerModel}
                         {belowHalf && <span className="ml-1 text-red-400 font-bold">半血</span>}
