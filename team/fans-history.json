@@ -100,5 +100,56 @@
     },
     "faction": "custodes",
     "opponent": "deathwatch"
+  },
+  {
+    "id": "1738340196-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "把 1000 分的軍表擴充到 2000 分",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "捷運上單手操作",
+    "network": "網路正常",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "orks",
+    "opponent": "chaos-space-marines"
+  },
+  {
+    "id": "1738340196-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "打完後看戰報，想知道自己為什麼輸",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "網路正常",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "ultramarines",
+    "opponent": "chaos-daemons"
+  },
+  {
+    "id": "1738340196-3",
+    "level": "new",
+    "experience": "看過兩部影片，還沒打過一局",
+    "goal": "在對手回合弄清楚自己能做什麼",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "emperors-children",
+    "opponent": "ultramarines"
   }
 ]
