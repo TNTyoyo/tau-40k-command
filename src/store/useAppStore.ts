@@ -30,6 +30,8 @@ import {
 } from '../core/faction-fx.ts';
 import { getFactionById, getFactionConfig } from '../core/faction-registry.ts';
 import { numberBattleUnits } from '../core/formation-engine.ts';
+import { createRematchBattle, getRematchSource } from '../core/rematch.ts';
+import { describeUndoableChange } from '../core/undo-label.ts';
 import {
   canDiscardForCp,
   discardSecondary,
@@ -80,6 +82,8 @@ export interface GlobalToastMessage {
   id: number;
   message: string;
   kind: ToastKind;
+  /** One button inside the toast: take the last step back, or switch the touch lock off */
+  action?: 'undo' | 'unlock';
 }
 
 export interface CalcWeaponSeed {
@@ -101,6 +105,12 @@ function rememberReplaced(
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
+
+const UNDO_TOAST_MS = 4000;
+/** True from a risky battle change until the current tap has been handled, so its toast offers undo. */
+let undoOffered = false;
+/** Set while one tap makes several battle changes that must be undone together. */
+let oneStep: { saved: boolean } | null = null;
 
 interface AppStoreState {
   theme: ThemeMode;
@@ -133,6 +143,7 @@ interface AppStoreState {
 
   // Global Toast
   showToast: (message: string, kind?: ToastKind, durationMs?: number) => void;
+  showTouchLockedToast: () => void;
   dismissToast: () => void;
 
   // Faction Ritual FX
@@ -212,6 +223,12 @@ interface AppStoreState {
   resetCurrentBattle: (mode: 'empty' | 'wizard' | 'quick') => void;
   updateBattleWithUndo: (updater: (b: ActiveBattleState) => ActiveBattleState) => void;
   undoBattleStep: () => void;
+  /** The undo buttons: respects the touch lock and says what happened */
+  undoLastAction: () => void;
+  /** Battle changes made inside `run` become a single undo step */
+  asOneStep: (run: () => void) => void;
+  /** Same army list and opening formations; "wizard" sets the mission and opponent up again */
+  startRematch: (mode: 'quick' | 'wizard') => void;
   /** Undo back to the end of the previous player's turn; false when that turn is no longer remembered */
   returnToPreviousTurn: () => boolean;
   setSimplifiedGame: (on: boolean) => void;
@@ -349,11 +366,18 @@ export const useAppStore = create<AppStoreState>()(
           toastTimer = null;
         }
         const id = Date.now() + Math.floor(Math.random() * 1000);
-        set({ toast: { id, message, kind } });
+        const action = undoOffered ? ('undo' as const) : undefined;
+        set({ toast: { id, message, kind, action } });
         toastTimer = setTimeout(() => {
           set((s) => (s.toast?.id === id ? { toast: null } : s));
           toastTimer = null;
-        }, durationMs);
+        }, action ? Math.max(durationMs, UNDO_TOAST_MS) : durationMs);
+      },
+
+      showTouchLockedToast: () => {
+        undoOffered = false;
+        get().showToast('已開啟防誤觸鎖定', 'warn', UNDO_TOAST_MS);
+        set((s) => (s.toast ? { toast: { ...s.toast, action: 'unlock' } } : s));
       },
 
       dismissToast: () => {
@@ -571,7 +595,10 @@ export const useAppStore = create<AppStoreState>()(
           activeTab: 'battle',
         }));
       },
-      setTouchLocked: (touchLocked) => set({ touchLocked }),
+      setTouchLocked: (touchLocked) => {
+        set({ touchLocked });
+        if (!touchLocked && get().toast?.action === 'unlock') get().dismissToast();
+      },
       openCalculatorWithWeapon: (calcSeed) => set({ calcSeed, activeTab: 'tools' }),
 
       setRoster: (roster) =>
@@ -898,13 +925,20 @@ export const useAppStore = create<AppStoreState>()(
         }));
       },
 
-      updateBattleWithUndo: (updater) =>
+      updateBattleWithUndo: (updater) => {
+        const before = get().battle;
         set((s) => {
           if (!s.battle) return s;
           const prevSnapshot = structuredClone(s.battle);
-          const nextBattle = syncTopLevelToPlayerSlots(updater(s.battle));
+          const updated = updater(s.battle);
+          // A refused action must not become an undo step that does nothing
+          if (updated === s.battle) return s;
+          const nextBattle = syncTopLevelToPlayerSlots(updated);
           const hostKey = nextBattle.hostFactionId ?? nextBattle.factionId;
-          const nextStack = [prevSnapshot, ...s.battleUndoStack].slice(0, 10);
+          const nextStack = oneStep?.saved
+            ? s.battleUndoStack
+            : [prevSnapshot, ...s.battleUndoStack].slice(0, 10);
+          if (oneStep) oneStep.saved = true;
           if (nextBattle.isPracticePresetBattle) {
             return {
               battle: nextBattle,
@@ -920,7 +954,99 @@ export const useAppStore = create<AppStoreState>()(
               [hostKey]: nextStack,
             },
           };
-        }),
+        });
+        const after = get().battle;
+        if (!before || !after || before === after) return;
+        const label = describeUndoableChange(before, after);
+        if (label) {
+          undoOffered = true;
+          queueMicrotask(() => {
+            undoOffered = false;
+          });
+          // The step-by-step view already has "上一步" next to the button that moved on
+          const isPlainStep =
+            get().hudViewMode === 'guided' && (before.phase !== after.phase || before.round !== after.round);
+          if (!isPlainStep) get().showToast(label, 'info', UNDO_TOAST_MS);
+        } else if (!undoOffered && get().toast?.action === 'undo') {
+          // Its button would now undo this newer change instead of the one it names
+          get().dismissToast();
+        }
+      },
+
+      asOneStep: (run) => {
+        if (oneStep) {
+          run();
+          return;
+        }
+        oneStep = { saved: false };
+        try {
+          run();
+        } finally {
+          oneStep = null;
+        }
+      },
+
+      undoLastAction: () => {
+        if (get().touchLocked) {
+          get().showTouchLockedToast();
+          return;
+        }
+        if (get().battleUndoStack.length === 0) return;
+        undoOffered = false;
+        get().undoBattleStep();
+        get().showToast('已復原上一步操作', 'info', 2000);
+      },
+
+      startRematch: (mode) => {
+        const cur = get();
+        if (!cur.battle) return;
+        const old = cur.battle;
+        const hostKey = old.hostFactionId ?? old.factionId;
+        const fallback =
+          cur.roster.factionId === hostKey ? cur.roster : (cur.rostersByFaction[hostKey] ?? cur.roster);
+        const keepSaved = Boolean(old.isPracticePresetBattle);
+        const stackByFaction = { ...cur.battleUndoStackByFaction, [hostKey]: [] };
+
+        if (mode === 'quick' || keepSaved) {
+          const fresh = createRematchBattle(old, fallback);
+          set((s) => ({
+            battle: fresh,
+            battleUndoStack: [],
+            activeTab: 'battle',
+            // A practice game never touches the saved battle
+            ...(keepSaved
+              ? {}
+              : {
+                  battlesByFaction: { ...s.battlesByFaction, [hostKey]: fresh },
+                  battleUndoStackByFaction: stackByFaction,
+                }),
+          }));
+          return;
+        }
+
+        const { rosterA, rosterB, formationA, formationB } = getRematchSource(old, fallback);
+        const fresh = createBattleFromRoster(rosterA, getFactionById(rosterA.factionId));
+        fresh.hostFactionId = hostKey;
+        fresh.openingFormation = { A: formationA, ...(formationB ? { B: formationB } : {}) };
+        const listOf = (r: ArmyRoster) =>
+          JSON.stringify([r.units, r.selectedDetachmentIds, r.battleSize, r.leaderAttachments ?? {}]);
+        const editedSince = listOf(fallback) !== listOf(rosterA);
+        set((s) => ({
+          battle: fresh,
+          battlesByFaction: { ...s.battlesByFaction, [hostKey]: fresh },
+          battleUndoStack: [],
+          battleUndoStackByFaction: stackByFaction,
+          opponentRoster: rosterB ?? s.opponentRoster,
+          activeTab: 'battle',
+          ...(editedSince
+            ? {
+                replacedRoster: fallback,
+                roster: rosterA,
+                rostersByFaction: { ...s.rostersByFaction, [rosterA.factionId]: rosterA },
+              }
+            : {}),
+        }));
+      },
 
       returnToPreviousTurn: () => {
         const { battle, battleUndoStack } = get();

@@ -9,6 +9,7 @@ import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
+import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
 import { WeaponStatRow } from '../common/WeaponStatRow.tsx';
 
@@ -60,6 +61,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   onMarkActed,
   onApplyDamageToOpponent,
 }) => {
+  const asOneStep = useAppStore((s) => s.asOneStep);
   const unitMap = useMemo(() => new Map(faction.units.map((u) => [u.id, u])), [faction.units]);
 
   // Units without a weapon for this phase are left out, so the card never opens on a dead end
@@ -728,16 +730,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               setStepIdx((v) => v + 1);
               return;
             }
-            if (canApplyDamage && selectedOpp && damagePreview) {
-              onApplyDamageToOpponent?.(
-                selectedOpp.instanceId,
-                damageList as number[],
-                availableWeapons.length - 1
-              );
-            }
-            if (selectedLiveUnit) {
-              onMarkActed?.(selectedLiveUnit.instanceId, true);
-            }
+            asOneStep(() => {
+              if (canApplyDamage && selectedOpp && damagePreview) {
+                onApplyDamageToOpponent?.(
+                  selectedOpp.instanceId,
+                  damageList as number[],
+                  availableWeapons.length - 1
+                );
+              }
+              if (selectedLiveUnit) {
+                onMarkActed?.(selectedLiveUnit.instanceId, true);
+              }
+            });
             onClose();
           }}
           className="flex-1 min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

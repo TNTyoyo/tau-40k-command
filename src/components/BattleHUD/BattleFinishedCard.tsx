@@ -1,14 +1,16 @@
-import React from 'react';
-import { RotateCcw, Trophy } from 'lucide-react';
+import React, { useState } from 'react';
+import { RotateCcw, Swords, Trophy } from 'lucide-react';
 import { calculateScoreTotals } from '../../core/battle-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState } from '../../types/schema.ts';
 import { ScoreboardPage } from '../Scoreboard/ScoreboardPage.tsx';
+import { RematchDialog } from './RematchDialog.tsx';
 
 /** Shown after the last turn of battle round 5: final score, winner and what to do next. */
 export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ battle }) => {
-  const { archiveCurrentBattle, startNewBattleWizard, undoBattleStep, battleUndoStack, showToast } = useAppStore();
+  const { archiveCurrentBattle, undoLastAction, battleUndoStack, showToast } = useAppStore();
+  const [rematchOpen, setRematchOpen] = useState(false);
   const totals = calculateScoreTotals(battle);
   const viewing = battle.viewingPlayer ?? 'A';
   const oppSlot = battle.players?.[viewing === 'A' ? 'B' : 'A'];
@@ -52,21 +54,20 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
         >
           {battle.archivedAt ? '更新並查看戰報' : '存成戰報'}
         </button>
-        {battle.archivedAt && (
-          <button
-            type="button"
-            data-testid="finish-new-battle"
-            onClick={startNewBattleWizard}
-            className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer"
-          >
-            再開一局
-          </button>
-        )}
+        <button
+          type="button"
+          data-testid="finish-rematch"
+          onClick={() => setRematchOpen(true)}
+          className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <Swords className="w-4 h-4" />
+          原軍表再戰一局
+        </button>
         {battleUndoStack.length > 0 && (
           <button
             type="button"
             data-testid="finish-undo"
-            onClick={undoBattleStep}
+            onClick={undoLastAction}
             className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
@@ -82,6 +83,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
           <ScoreboardPage embedded />
         </div>
       </details>
+      {rematchOpen && <RematchDialog battle={battle} saveReport onClose={() => setRematchOpen(false)} />}
     </div>
   );
 };

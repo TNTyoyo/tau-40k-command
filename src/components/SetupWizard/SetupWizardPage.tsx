@@ -32,6 +32,7 @@ import {
 } from '../../core/faction-registry.ts';
 import {
   applyLeaderAttachmentChange,
+  applyOpeningFormation,
   applyUnitDeploymentStatusChange,
   applyUnitEmbarkChange,
   buildInstanceDisplayLabels,
@@ -168,6 +169,9 @@ export const SetupWizardPage: React.FC = () => {
     showToast,
   } = useAppStore();
 
+  // Set when this wizard was opened by a rematch: start from last game's formations
+  const [lastFormation] = useState(() => useAppStore.getState().battle?.openingFormation);
+
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
   // Beginners answer a few questions on one screen; the full 5-step flow stays one tap away
   const [flow, setFlow] = useState<'quick' | 'full'>(noviceMode ? 'quick' : 'full');
@@ -238,13 +242,15 @@ export const SetupWizardPage: React.FC = () => {
   // Step 4: Battle Formations (Reserves, Transports, Leader Attachments)
   const [formationTab, setFormationTab] = useState<'A' | 'B'>('A');
   const [liveUnitsA, setLiveUnitsA] = useState<LiveUnitState[]>(() =>
-    buildLiveUnitsFromRoster(roster, cfgA.baseline)
+    applyOpeningFormation(buildLiveUnitsFromRoster(roster, cfgA.baseline), lastFormation?.A)
   );
   useEffect(() => {
-    setLiveUnitsA(buildLiveUnitsFromRoster(roster, cfgA.baseline));
-  }, [roster.factionId, roster.id, roster.updatedAt, cfgA.baseline]);
+    setLiveUnitsA(applyOpeningFormation(buildLiveUnitsFromRoster(roster, cfgA.baseline), lastFormation?.A));
+  }, [roster.factionId, roster.id, roster.updatedAt, cfgA.baseline, lastFormation]);
   const [liveUnitsB, setLiveUnitsB] = useState<LiveUnitState[]>(() =>
-    opponentRoster && cfgB ? buildLiveUnitsFromRoster(opponentRoster, cfgB.baseline) : []
+    opponentRoster && cfgB
+      ? applyOpeningFormation(buildLiveUnitsFromRoster(opponentRoster, cfgB.baseline), lastFormation?.B)
+      : []
   );
   const [deploymentChecked, setDeploymentChecked] = useState(false);
   const [redeployChecked, setRedeployChecked] = useState(false);

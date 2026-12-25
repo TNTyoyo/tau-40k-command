@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -7,6 +7,7 @@ import {
   Crosshair,
   LogOut,
   Map as MapIcon,
+  RotateCcw,
   Swords,
   Trophy,
 } from 'lucide-react';
@@ -79,6 +80,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     returnToPreviousTurn,
     battleUndoStack,
     updateBattleWithUndo,
+    undoLastAction,
+    asOneStep,
     updateRoundScore,
     updateLiveUnit,
     adjustUnitWounds,
@@ -110,6 +113,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const [diceCoachMode, setDiceCoachMode] = useState<'ranged' | 'melee'>('ranged');
   const [diceCoachUnitId, setDiceCoachUnitId] = useState<string | undefined>(undefined);
   const [missionMapOpen, setMissionMapOpen] = useState<boolean>(false);
+
+  // Undoing "next player's turn" lands on the scoring step that button was pressed from
+  const lastPhaseRef = useRef(battle.phase);
+  useEffect(() => {
+    if (lastPhaseRef.current === 'command' && battle.phase === 'fight') setInScoringStep(true);
+    else if (battle.phase !== 'fight') setInScoringStep(false);
+    lastPhaseRef.current = battle.phase;
+  }, [battle.phase]);
 
   const activeStep: VirtualStep = inDeployStep
     ? 'deploy'
@@ -231,8 +242,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       return;
     }
     // Core CP is gained automatically in the rules, so never let a beginner skip past it
-    if (battle.phase === 'command' && !isCpClaimedThisTurn) handleClaimCp();
-    advancePhase();
+    asOneStep(() => {
+      if (battle.phase === 'command' && !isCpClaimedThisTurn) handleClaimCp();
+      advancePhase();
+    });
     scrollToTopInstant();
   };
 
@@ -960,8 +973,19 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               <TermLink id="basic-vp">VP</TermLink> {totals.myTotal}:{totals.oppTotal}
             </span>
           </div>
-          <span className="text-xs text-[var(--text-muted)]">
+          <span className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
             {isMyTurn ? '我方回合' : '對手回合'}・第 {activeStepIndex + 1}/{STEP_LABELS.length} 步
+            <button
+              type="button"
+              data-testid="guided-undo"
+              aria-label="復原上一步操作"
+              title="復原上一步操作"
+              disabled={battleUndoStack.length === 0}
+              onClick={undoLastAction}
+              className="w-[44px] h-[44px] shrink-0 -my-3 -mr-2 inline-flex items-center justify-center text-[var(--text-main)] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
           </span>
         </div>
 

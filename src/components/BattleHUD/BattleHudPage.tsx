@@ -65,6 +65,7 @@ import { BattleFinishedCard } from './BattleFinishedCard.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { sortActedLast } from './DiceStepCoachSheet.tsx';
 import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
+import { RematchDialog } from './RematchDialog.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 
 function improveSkillDisplay(skill: string): string {
@@ -83,7 +84,9 @@ export const BattleHudPage: React.FC = () => {
     battleUndoStack,
     touchLocked,
     setTouchLocked,
-    undoBattleStep,
+    undoLastAction,
+    asOneStep,
+    showTouchLockedToast,
     advancePhase,
     handoffDualTurn,
     switchToMyTurn,
@@ -135,6 +138,7 @@ export const BattleHudPage: React.FC = () => {
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+  const [rematchOpen, setRematchOpen] = useState<null | 'menu' | 'end'>(null);
   const [oppDrawerOpen, setOppDrawerOpen] = useState(false);
   const [missionModalOpen, setMissionModalOpen] = useState(false);
 
@@ -335,7 +339,7 @@ export const BattleHudPage: React.FC = () => {
   const oppCpGain = isOpponentWarlordBonusDue(battle) ? 2 : 1;
   const guardTouch = (fn: () => void) => {
     if (touchLocked) {
-      notify('已開啟防誤觸鎖定，請先點擊上方解鎖按鈕', 'warn');
+      showTouchLockedToast();
       return;
     }
     fn();
@@ -358,7 +362,7 @@ export const BattleHudPage: React.FC = () => {
   };
 
   const adjustQuickVp = (side: 'mine' | 'opponent', delta: number) => {
-    guardTouch(() => {
+    guardTouch(() => asOneStep(() => {
       const rs = battle.roundScores.find((r) => r.round === battle.round);
       if (!rs) return;
       const primaryKey = side === 'mine' ? 'myPrimary' : 'oppPrimary';
@@ -412,7 +416,7 @@ export const BattleHudPage: React.FC = () => {
           notify(`${sideLabel} R${battle.round} 分數已為 0 VP（若需調整前幾回合請展開完整計分板）`, 'info');
         }
       }
-    });
+    }));
   };
 
   const toggleStep = (stepKey: string) =>
@@ -512,6 +516,21 @@ export const BattleHudPage: React.FC = () => {
     }
     return '結束我方回合 → 切換至對手回合';
   })();
+
+  const renderUndoButton = (visibility: string) => (
+    <button
+      type="button"
+      data-testid="hud-undo"
+      aria-label="復原上一步"
+      title="復原上一步（最多 10 步）"
+      disabled={battleUndoStack.length === 0}
+      onClick={undoLastAction}
+      className={`${visibility} min-w-[44px] min-h-[44px] sm:px-2.5 shrink-0 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] items-center justify-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed`}
+    >
+      <RotateCcw className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
+      <span className="hidden sm:inline">復原上一步</span>
+    </button>
+  );
 
   const renderCheckStep = (
     key: string,
@@ -709,6 +728,7 @@ export const BattleHudPage: React.FC = () => {
               )}
             </div>
 
+            {renderUndoButton('inline-flex sm:hidden')}
             {/* Desktop Primary Quick Shortcuts */}
             <div className="hidden sm:flex items-center gap-1.5 shrink-0">
               <button
@@ -907,7 +927,7 @@ export const BattleHudPage: React.FC = () => {
                   data-testid="toggle-scoreboard-btn"
                   onClick={() => setScoreboardOpen((v) => !v)}
                   aria-expanded={scoreboardOpen}
-                  className={`min-h-[44px] sm:min-h-[34px] px-2 sm:px-2.5 py-1 rounded-lg sm:rounded-xl border font-bold text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer shrink-0 ${
+                  className={`min-h-[44px] px-2 sm:px-2.5 py-1 rounded-lg sm:rounded-xl border font-bold text-[11px] sm:text-xs inline-flex items-center gap-1 sm:gap-1.5 transition cursor-pointer shrink-0 ${
                     scoreboardOpen
                       ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
                       : 'border-[var(--border-main)] bg-transparent text-[var(--text-main)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-inset)]'
@@ -924,6 +944,8 @@ export const BattleHudPage: React.FC = () => {
                 </button>
               </div>
 
+              <div className="flex items-center gap-1.5 shrink-0">
+              {renderUndoButton('hidden sm:inline-flex')}
               {/* Mobile collapsible toggle for secondary actions */}
               <button
                 type="button"
@@ -947,7 +969,7 @@ export const BattleHudPage: React.FC = () => {
                   type="button"
                   onClick={() => setTouchLocked(!touchLocked)}
                   aria-label={touchLocked ? '解除防誤觸鎖定' : '開啟防誤觸鎖定'}
-                  className={`min-h-[34px] px-2.5 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                  className={`min-h-[44px] px-2.5 py-1 rounded-xl text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition ${
                     touchLocked
                       ? 'bg-red-500/20 border border-red-500/50 text-red-400'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-inset)]'
@@ -960,7 +982,7 @@ export const BattleHudPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setConfirmEndOpen(true)}
-                  className="min-h-[34px] px-2.5 py-1 rounded-xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] hover:brightness-110 text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition"
+                  className="min-h-[44px] px-2.5 py-1 rounded-xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] hover:brightness-110 text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition"
                 >
                   <Trophy className="w-3.5 h-3.5" />
                   <span>結算戰報</span>
@@ -974,7 +996,7 @@ export const BattleHudPage: React.FC = () => {
                     aria-haspopup="menu"
                     aria-label="更多對戰操作"
                     onClick={() => setBattleMoreOpen((v) => !v)}
-                    className={`min-h-[34px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition ${
+                    className={`min-h-[44px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition ${
                       battleMoreOpen
                         ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
                         : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--border-strong)]'
@@ -993,16 +1015,15 @@ export const BattleHudPage: React.FC = () => {
                       <button
                         type="button"
                         role="menuitem"
-                        disabled={battleUndoStack.length === 0}
+                        data-testid="battle-menu-rematch"
                         onClick={() => {
                           setBattleMoreOpen(false);
-                          undoBattleStep();
-                          notify('已復原上一步操作');
+                          setRematchOpen('menu');
                         }}
-                        className="w-full px-3 py-2.5 rounded-xl text-left text-xs font-bold text-[var(--text-main)] hover:bg-[var(--bg-surface-2)] disabled:opacity-40 inline-flex items-center gap-2 cursor-pointer transition"
+                        className="w-full min-h-[44px] px-3 rounded-xl text-left text-xs font-bold text-[var(--text-main)] hover:bg-[var(--bg-surface-2)] inline-flex items-center gap-2 cursor-pointer transition"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-                        <span>復原上一步 ({battleUndoStack.length})</span>
+                        <Swords className="w-3.5 h-3.5 shrink-0" />
+                        <span>原軍表再戰一局</span>
                       </button>
 
                       <div className="border-t border-[var(--border-main)] pt-1">
@@ -1024,6 +1045,7 @@ export const BattleHudPage: React.FC = () => {
                   )}
                 </div>
               </div>
+              </div>
             </div>
 
             {/* Expandable Mobile Secondary Actions Drawer */}
@@ -1036,7 +1058,7 @@ export const BattleHudPage: React.FC = () => {
                     setMobileHudToolsOpen(false);
                     setHudViewMode('guided');
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[var(--faction-primary)]/60 bg-[var(--faction-soft)] text-[var(--faction-text)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-2.5 py-1 rounded-lg border border-[var(--faction-primary)]/60 bg-[var(--faction-soft)] text-[var(--faction-text)] font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Compass className="w-3.5 h-3.5 shrink-0" />
                   <span>單步引導</span>
@@ -1044,7 +1066,7 @@ export const BattleHudPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTouchLocked(!touchLocked)}
-                  className={`min-h-[34px] px-2.5 py-1 rounded-lg border font-bold inline-flex items-center gap-1 cursor-pointer ${
+                  className={`min-h-[44px] px-2.5 py-1 rounded-lg border font-bold inline-flex items-center gap-1 cursor-pointer ${
                     touchLocked
                       ? 'bg-red-500/20 border-red-500/50 text-red-400'
                       : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
@@ -1059,22 +1081,22 @@ export const BattleHudPage: React.FC = () => {
                     setMobileHudToolsOpen(false);
                     setConfirmEndOpen(true);
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-bold inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-2.5 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Trophy className="w-3.5 h-3.5" />
                   <span>結算戰報</span>
                 </button>
                 <button
                   type="button"
-                  disabled={battleUndoStack.length === 0}
+                  data-testid="battle-rematch-mobile"
                   onClick={() => {
-                    undoBattleStep();
-                    notify('已復原上一步操作');
+                    setMobileHudToolsOpen(false);
+                    setRematchOpen('menu');
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] disabled:opacity-40 font-bold inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-2.5 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>復原 ({battleUndoStack.length})</span>
+                  <Swords className="w-3.5 h-3.5" />
+                  <span>原軍表再戰一局</span>
                 </button>
                 <button
                   type="button"
@@ -1082,7 +1104,7 @@ export const BattleHudPage: React.FC = () => {
                     setMobileHudToolsOpen(false);
                     setConfirmResetOpen(true);
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-red-500/40 bg-red-500/10 text-red-400 font-bold inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-2.5 py-1 rounded-lg border border-red-500/40 bg-red-500/10 text-red-400 font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>全新對戰</span>
@@ -1394,8 +1416,8 @@ export const BattleHudPage: React.FC = () => {
                   'cmd-cp',
                   1,
                   includeWarlordBonusNow
-                    ? '領取本回合指揮點（我方 +2 CP / 對手 +1 CP）'
-                    : '領取本回合指揮點（雙方各 +1 核心 CP）',
+                    ? `領取本回合指揮點（我方 +2 CP / 對手 +${oppCpGain} CP）`
+                    : `領取本回合指揮點（我方 +1 CP / 對手 +${oppCpGain} CP）`,
                   <div className="flex flex-col items-start gap-1.5 w-full">
                     <button
                       type="button"
@@ -2774,8 +2796,28 @@ export const BattleHudPage: React.FC = () => {
                 確認結算並產戰報
               </button>
             </div>
+            <button
+              type="button"
+              data-testid="end-rematch"
+              onClick={() => {
+                setConfirmEndOpen(false);
+                setRematchOpen('end');
+              }}
+              className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Swords className="w-3.5 h-3.5" />
+              原軍表再戰一局
+            </button>
           </div>
         </div>
+      )}
+
+      {rematchOpen && (
+        <RematchDialog
+          battle={battle}
+          saveReport={rematchOpen === 'end'}
+          onClose={() => setRematchOpen(null)}
+        />
       )}
 
       {/* Opponent Live Unit Cards Drawer */}

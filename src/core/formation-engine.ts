@@ -6,6 +6,7 @@ import type {
   LiveUnitState,
   TransportMultiSlotRule,
   UnitDatasheet,
+  UnitOpeningFormation,
 } from '../types/schema.ts';
 
 export interface BodyguardAttachmentOption {
@@ -761,4 +762,37 @@ export function applyUnitEmbarkChange(
         : u
     ),
   };
+}
+
+/** Step 4 of the setup wizard: who leads whom, who rides in what, who starts off the table. */
+export function captureOpeningFormation(units: LiveUnitState[]): UnitOpeningFormation[] {
+  return units.map((u) => ({
+    id: u.instanceId,
+    ...(u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
+      ? { reserve: u.deploymentStatus }
+      : {}),
+    ...(u.embarkedInInstanceId ? { transportId: u.embarkedInInstanceId } : {}),
+    ...(u.attachedToInstanceId ? { leadsId: u.attachedToInstanceId } : {}),
+  }));
+}
+
+/** Units the formation does not know (added to the list since) keep their default start. */
+export function applyOpeningFormation(
+  units: LiveUnitState[],
+  formation: UnitOpeningFormation[] | undefined
+): LiveUnitState[] {
+  if (!formation) return units;
+  const ids = new Set(units.map((u) => u.instanceId));
+  const byId = new Map(formation.map((f) => [f.id, f]));
+  const known = (id?: string) => (id && ids.has(id) ? id : undefined);
+  return units.map((u) => {
+    const f = byId.get(u.instanceId);
+    if (!f) return u;
+    return {
+      ...u,
+      deploymentStatus: f.reserve ?? 'board',
+      embarkedInInstanceId: known(f.transportId),
+      attachedToInstanceId: known(f.leadsId),
+    };
+  });
 }

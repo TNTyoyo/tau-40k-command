@@ -10,7 +10,7 @@ import type {
   Stratagem,
   UnitDatasheet,
 } from '../types/schema.ts';
-import { withUnitNumbers } from './formation-engine.ts';
+import { captureOpeningFormation, withUnitNumbers } from './formation-engine.ts';
 import {
   FORCE_DISPOSITION_MAP,
   getPrimaryMissionForPairing,
@@ -1050,6 +1050,10 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
         }
       : {}),
     missionSetup: input.missionSetup,
+    openingFormation: {
+      A: captureOpeningFormation(slotA.liveUnits),
+      ...(slotB ? { B: captureOpeningFormation(slotB.liveUnits) } : {}),
+    },
   };
 
   // In single-phone dual mode, auto-orient initial view to whoever won first turn (attacking view)
@@ -1323,6 +1327,9 @@ export function attachOpponentRosterToBattle(
     players: { A: slotA, B: slotB },
     viewingPlayer: view,
     dualViewMode: battle.dualViewMode ?? 'own-phone',
+    ...(battle.openingFormation
+      ? { openingFormation: { ...battle.openingFormation, [view === 'A' ? 'B' : 'A']: undefined } }
+      : {}),
   };
 }
 

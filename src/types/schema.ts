@@ -780,6 +780,14 @@ export interface SecondaryDeckState {
   cpDiscardRound?: number;
 }
 
+/** How one unit started the battle (setup wizard step 4) */
+export interface UnitOpeningFormation {
+  id: string;
+  reserve?: 'strategic-reserves' | 'deep-strike';
+  transportId?: string;
+  leadsId?: string;
+}
+
 export interface BattlePlayerSlot {
   slotId: 'A' | 'B';
   label: string;
@@ -919,6 +927,8 @@ export interface ActiveBattleState {
   viewingPlayer?: 'A' | 'B';
   dualViewMode?: 'own-phone' | 'single-phone';
   missionSetup?: BattleMissionSetup;
+  /** Kept so a rematch can start from the same formations */
+  openingFormation?: { A?: UnitOpeningFormation[]; B?: UnitOpeningFormation[] };
 }
 
 export interface MatchReportRecord {

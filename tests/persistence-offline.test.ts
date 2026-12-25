@@ -78,3 +78,13 @@ test('舊版自動塞入的軍表會清成空的，玩家自己載入或正在�
   useAppStore.getState().startQuickBattle();
   assert.equal((await reload()).roster.units.length, auto.units.length);
 });
+
+test('復原紀錄與提示只在記憶體裡，不寫進存檔', () => {
+  const store = useAppStore.getState();
+  store.startPracticeFromPreset('tau');
+  store.adjustCp('mine', 1, 'x');
+  assert.equal(useAppStore.getState().battleUndoStack.length, 1);
+  const saved = useAppStore.persist.getOptions().partialize!(useAppStore.getState());
+  assert.deepEqual(Object.keys(saved as object).filter((k) => /undo|toast/i.test(k)), []);
+  store.exitPracticeBattle();
+});
