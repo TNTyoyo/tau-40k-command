@@ -30,7 +30,7 @@
       "ruleName": "Mission Tactics",
       "ruleNameZh": "任務戰術（三準則聯動）",
       "ruleText": "Friendly KILL TEAM units gain Mission Tactics linked to your active Combat Doctrine: Furor Tactics (Devastator Doctrine active): attacks have [SUSTAINED HITS 1]. Malleus Tactics (Tactical Doctrine active): attacks have [LETHAL HITS]. Purgatus Tactics (Assault Doctrine active): attacks targeting enemy units within 9\" have [PRECISION].",
-      "ruleTextZh": "友軍「殺戮小隊 (KILL TEAM)」單位與 11 版戰術準則聯動：① 毀滅準則啟動（暴怒戰術 Furor）：全攻擊獲得 [持續命中 1]；② 戰術準則啟動（巨錘戰術 Malleus）：全攻擊獲得 [致命命中]；③ 突擊準則啟動（淨化戰術 Purgatus）：攻擊 9\" 內敵軍獲得 [精準]。",
+      "ruleTextZh": "友軍「殺戮小隊 (KILL TEAM)」單位與 11 版戰術準則聯動：① 毀滅準則啟動（暴怒戰術 Furor）：全攻擊獲得 [持續命中 1]；② 戰術準則啟動（巨錘戰術 Malleus）：全攻擊獲得 [致命命中]；③ 突擊準則啟動（淨化戰術 Purgatus）：攻擊 9\" 內敵軍獲得 [精準]。（TODO: 待勘誤核對 (11E) 待查證：本規則尚無可對照的官方原文，請以官方 App 為準）",
       "enhancements": [
         {
           "id": "enh-dw-beacon-angelis",
