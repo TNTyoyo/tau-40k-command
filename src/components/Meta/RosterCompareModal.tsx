@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowLeftRight, X } from 'lucide-react';
 import {
   TACTICAL_ROLE_META,
@@ -16,14 +16,26 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
   onClose,
   onLoadReference,
 }) => {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="與我的軍表比較"
+      onClick={onClose}
       className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
-      <div className="w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto rounded-t-2xl sm:rounded-xl border border-[var(--accent-gold)] bg-[var(--bg-surface)] p-4 space-y-4">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto dark-scrollbar rounded-t-2xl sm:rounded-xl border border-[var(--accent-gold)] bg-[var(--bg-surface)] p-4 space-y-4"
+      >
         <div className="flex items-start justify-between gap-2 border-b border-[var(--border-main)] pb-3">
           <div className="flex items-center gap-2">
             <ArrowLeftRight className="w-5 h-5 text-[var(--accent-gold)] shrink-0" />

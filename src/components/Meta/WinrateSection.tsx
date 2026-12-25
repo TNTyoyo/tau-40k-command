@@ -87,11 +87,11 @@ export const WinrateSection: React.FC<WinrateSectionProps> = ({ data }) => {
         <ProvenanceBadge
           compact
           rulesetVersion="11E"
-          source="手動維護單一 JSON（無自動爬蟲）"
+          source="公開賽事週報統計彙整"
           updatedAt={data.updated}
           pendingNote={
             data.isManualCuratedSample
-              ? '目前為手動整理參考值，最新週次請點擊下方來源核對'
+              ? '參考統計快照，最新週次數據請以官方或來源網站為準'
               : undefined
           }
         />

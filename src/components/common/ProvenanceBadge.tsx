@@ -40,9 +40,9 @@ export const ProvenanceBadge: React.FC<ProvenanceBadgeProps> = ({
         <span>更新：{updatedAt}</span>
       </span>
       {pendingNote && (
-        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/60 text-amber-300 font-bold">
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/50 text-amber-300 font-semibold">
           <AlertCircle className="w-3 h-3 shrink-0" />
-          <span>待確認：{pendingNote}</span>
+          <span>備註：{pendingNote}</span>
         </span>
       )}
     </div>

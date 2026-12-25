@@ -855,27 +855,41 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                     </div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">A</div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
+                      {noviceMode ? 'A攻擊' : 'A'}
+                    </div>
                     <div className="text-[11px] font-bold text-[var(--accent-gold)] mt-0.5">{w.attacks}</div>
                   </div>
                   <div>
                     <div className="text-[9px] text-[var(--text-muted)] leading-none">
-                      {w.range === 'Melee' ? 'WS' : 'BS'}
+                      {noviceMode
+                        ? w.range === 'Melee'
+                          ? 'WS命中'
+                          : 'BS命中'
+                        : w.range === 'Melee'
+                          ? 'WS'
+                          : 'BS'}
                     </div>
                     <div className="text-[11px] font-bold mt-0.5">
                       {w.skill === 'N/A' ? '自動' : w.skill}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">S</div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
+                      {noviceMode ? 'S力量' : 'S'}
+                    </div>
                     <div className="text-[11px] font-bold mt-0.5">{w.strength}</div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">AP</div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
+                      {noviceMode ? 'AP破甲' : 'AP'}
+                    </div>
                     <div className="text-[11px] font-bold text-[var(--accent-cyan)] mt-0.5">{w.ap}</div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">D</div>
+                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
+                      {noviceMode ? 'D傷害' : 'D'}
+                    </div>
                     <div className="text-[11px] font-bold mt-0.5">{w.damage}</div>
                   </div>
                 </div>
@@ -898,11 +912,21 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                   <th className="text-left p-2">已裝備武器清單（隨選擇即時更新）</th>
                   <th className="p-2">數量</th>
                   <th className="p-2">射程</th>
-                  <th className="p-2">A</th>
-                  <th className="p-2">BS/WS</th>
-                  <th className="p-2">S</th>
-                  <th className="p-2">AP</th>
-                  <th className="p-2">D</th>
+                  <th className="p-2">
+                    A{noviceMode && <div className="text-[9px] font-sans font-normal">攻擊</div>}
+                  </th>
+                  <th className="p-2">
+                    BS/WS{noviceMode && <div className="text-[9px] font-sans font-normal">命中</div>}
+                  </th>
+                  <th className="p-2">
+                    S{noviceMode && <div className="text-[9px] font-sans font-normal">力量</div>}
+                  </th>
+                  <th className="p-2">
+                    AP{noviceMode && <div className="text-[9px] font-sans font-normal">破甲</div>}
+                  </th>
+                  <th className="p-2">
+                    D{noviceMode && <div className="text-[9px] font-sans font-normal">傷害</div>}
+                  </th>
                   <th className="p-2">試算</th>
                 </tr>
               </thead>

@@ -52,6 +52,15 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [actualFailedSaves, setActualFailedSaves] = useState<number | null>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (isOpen) {
       setStepIdx(0);
       setHasCover(mode === 'ranged');

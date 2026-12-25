@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -55,6 +55,18 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const [editingOpponent, setEditingOpponent] = useState(false);
   const [customOppDraft, setCustomOppDraft] = useState('');
+
+  useEffect(() => {
+    if (!confirmEndOpen && !confirmResetOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setConfirmEndOpen(false);
+        setConfirmResetOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmEndOpen, confirmResetOpen]);
 
   // Strictly isolate Scoreboard to the active host faction (while supporting single-device A↔B perspective switching)
   const battle =

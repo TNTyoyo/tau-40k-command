@@ -251,6 +251,35 @@ table,
     -webkit-backdrop-filter: blur(22px);
   }
 
+  /* Polished theme-aware scrollbars for dark-mode modals and scrollable lists */
+  html[data-theme="dark"] .dark-scrollbar,
+  html[data-theme="dark"] {
+    scrollbar-color: rgba(148, 163, 184, 0.35) rgba(15, 23, 42, 0.45);
+    scrollbar-width: thin;
+  }
+  html[data-theme="dark"] .dark-scrollbar::-webkit-scrollbar,
+  html[data-theme="dark"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  html[data-theme="dark"] .dark-scrollbar::-webkit-scrollbar-track,
+  html[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.55);
+    border-radius: 9999px;
+  }
+  html[data-theme="dark"] .dark-scrollbar::-webkit-scrollbar-thumb,
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  html[data-theme="dark"] .dark-scrollbar::-webkit-scrollbar-thumb:hover,
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: rgba(226, 232, 240, 0.55);
+    background-clip: content-box;
+  }
+
   /* Theme-aware Force Disposition Pills (WCAG contrast in both dark & parchment) */
   .disp-pill-take-and-hold {
     border-color: rgba(52, 211, 153, 0.50);

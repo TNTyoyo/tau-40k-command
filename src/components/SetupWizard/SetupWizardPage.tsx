@@ -66,11 +66,11 @@ import type {
 import { BattlefieldLayoutSvg } from './BattlefieldLayoutSvg.tsx';
 
 const STEP_LABELS = [
-  { num: 1, short: '軍表與方針', title: '步驟 1｜雙方軍表與部隊方針 (Force Disposition)' },
-  { num: 2, short: '任務與地圖', title: '步驟 2｜方針配對 → 主要任務與地圖配置 (Layout A/B/C)' },
-  { num: 3, short: '攻守與次要', title: '步驟 3｜攻守方與次要任務模式' },
-  { num: 4, short: '編組與部署', title: '步驟 4｜宣告戰鬥編組與輪流部署' },
-  { num: 5, short: '先手與開戰', title: '步驟 5｜決定先後手與開局前技能 → 正式開戰' },
+  { num: 1, short: '軍表與方針', mobileShort: '軍表', title: '步驟 1｜雙方軍表與部隊方針 (Force Disposition)' },
+  { num: 2, short: '任務與地圖', mobileShort: '地圖', title: '步驟 2｜方針配對 → 主要任務與地圖配置 (Layout A/B/C)' },
+  { num: 3, short: '攻守與次要', mobileShort: '攻守', title: '步驟 3｜攻守方與次要任務模式' },
+  { num: 4, short: '編組與部署', mobileShort: '部署', title: '步驟 4｜宣告戰鬥編組與輪流部署' },
+  { num: 5, short: '先手與開戰', mobileShort: '先手', title: '步驟 5｜決定先後手與開局前技能 → 正式開戰' },
 ] as const;
 
 function DispositionIcon({
@@ -513,7 +513,10 @@ export const SetupWizardPage: React.FC = () => {
                 <div className="text-[10px] font-display font-bold tracking-wider leading-none">
                   {isDone ? '✓ DONE' : `0${s.num}`}
                 </div>
-                <div className="text-[11px] truncate mt-1">{s.short}</div>
+                <div className="text-[11px] truncate mt-1">
+                  <span className="sm:hidden">{s.mobileShort}</span>
+                  <span className="hidden sm:inline">{s.short}</span>
+                </div>
               </button>
             );
           })}

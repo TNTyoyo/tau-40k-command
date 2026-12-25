@@ -4,8 +4,8 @@ import { useAppStore } from '../../store/useAppStore.ts';
 
 /**
  * Site-wide fixed floating Toast mounted at App root (outside document flow / space-y containers)
- * to eliminate layout shift completely and avoid obscuring top-left Battle HUD round/CP indicators.
- * Positioned at bottom-center (above the mobile navigation dock on small screens).
+ * to eliminate layout shift and avoid covering bottom action CTAs, wizard hints, or report cards.
+ * Positioned in the top safe zone right below the sticky navigation header.
  */
 export const GlobalToast: React.FC = () => {
   const toast = useAppStore((s) => s.toast);
@@ -31,7 +31,8 @@ export const GlobalToast: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md pointer-events-none no-print flex justify-center"
+      data-testid="global-toast"
+      className="fixed top-16 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md pointer-events-none no-print flex justify-center"
       role="status"
       aria-live="polite"
     >

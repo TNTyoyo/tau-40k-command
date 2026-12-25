@@ -27,6 +27,7 @@ import {
   getFactionConfig,
 } from '../../core/faction-registry.ts';
 import { formatRoleZh, RuleText } from '../../core/glossary-parser.tsx';
+import { getDetachmentPlainImpact } from '../../core/plain-fix-helper.ts';
 import {
   decodeRosterShareCode,
   encodeRosterShareCode,
@@ -410,7 +411,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
             value={roster.name}
             onChange={(e) => updateRosterMeta({ name: e.target.value })}
             aria-label="軍隊名稱"
-            className="md:col-span-5 tac-input px-3 py-2 text-sm font-black"
+            className="md:col-span-4 tac-input px-3 py-2 text-sm font-black"
             placeholder="輸入軍隊名稱..."
           />
 
@@ -418,7 +419,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
             value={roster.battleSize}
             onChange={(e) => updateRosterMeta({ battleSize: e.target.value as BattleSizeId })}
             aria-label="戰鬥規模"
-            className="md:col-span-3 tac-input px-2.5 py-2 text-xs font-bold"
+            className="md:col-span-4 min-w-[230px] tac-input px-2.5 py-2 text-xs font-bold"
           >
             {Object.values(CORE_RULES.battleSizes).map((bs) => (
               <option key={bs.id} value={bs.id}>
@@ -431,18 +432,20 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
             <button
               type="button"
               onClick={startNewBattleWizard}
-              className="touch-btn flex-1 md:flex-none px-3.5 py-2 rounded-xl font-black text-xs bg-[var(--faction-primary)] text-[var(--faction-on-primary)] hover:brightness-110 transition inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+              className="touch-btn flex-1 md:flex-none px-3.5 py-2 rounded-xl font-black text-xs bg-[var(--faction-primary)] text-[var(--faction-on-primary)] hover:brightness-110 transition inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm whitespace-nowrap"
             >
               <Play className="w-4 h-4" /> 開始對戰精靈
             </button>
-            <button
-              type="button"
-              onClick={startQuickBattle}
-              className="touch-btn px-3 py-2 rounded-xl font-bold text-xs border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] inline-flex items-center gap-1 cursor-pointer transition"
-              title="跳過開局精靈直接進五階段實戰儀表板"
-            >
-              <Zap className="w-4 h-4" /> 跳過精靈直接開打
-            </button>
+            {!noviceMode && (
+              <button
+                type="button"
+                onClick={startQuickBattle}
+                className="touch-btn px-3 py-2 rounded-xl font-bold text-xs border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] inline-flex items-center gap-1 cursor-pointer transition whitespace-nowrap"
+                title="跳過開局精靈直接進五階段實戰儀表板"
+              >
+                <Zap className="w-4 h-4" /> 跳過精靈直接開打
+              </button>
+            )}
           </div>
         </div>
 
@@ -699,44 +702,53 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
               >
                 <Share2 className="w-3.5 h-3.5" /> 複製軍表代碼
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText(exportRosterMarkdown(roster, faction)).catch(() => {});
-                  notify('已複製 Markdown 軍表！', 'success');
-                }}
-                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
-              >
-                <Copy className="w-3.5 h-3.5" /> Markdown
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText(exportRosterTTS(roster, faction)).catch(() => {});
-                  notify('已複製 TTS (Yellowscribe) 格式！', 'success');
-                }}
-                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
-              >
-                <Download className="w-3.5 h-3.5" /> TTS
-              </button>
-              <button
-                type="button"
-                onClick={() => openPrintableUnitCards(roster, faction, 'a4')}
-                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
-              >
-                <Printer className="w-3.5 h-3.5" /> A4 列印
-              </button>
-              <button
-                type="button"
-                onClick={() => openPrintableUnitCards(roster, faction, 'poker')}
-                className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
-              >
-                <Printer className="w-3.5 h-3.5" /> 撲克卡
-              </button>
-              <label className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer font-semibold">
-                <Upload className="w-3.5 h-3.5" /> 匯入 .rosz
-                <input type="file" accept=".ros,.rosz,.zip" onChange={handleRoszImport} className="hidden" />
-              </label>
+              {!noviceMode && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(exportRosterMarkdown(roster, faction)).catch(() => {});
+                      notify('已複製 Markdown 軍表！', 'success');
+                    }}
+                    className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+                  >
+                    <Copy className="w-3.5 h-3.5" /> Markdown
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(exportRosterTTS(roster, faction)).catch(() => {});
+                      notify('已複製 TTS (Yellowscribe) 格式！', 'success');
+                    }}
+                    className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+                  >
+                    <Download className="w-3.5 h-3.5" /> TTS
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openPrintableUnitCards(roster, faction, 'a4')}
+                    className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+                  >
+                    <Printer className="w-3.5 h-3.5" /> A4 列印
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openPrintableUnitCards(roster, faction, 'poker')}
+                    className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-semibold"
+                  >
+                    <Printer className="w-3.5 h-3.5" /> 撲克卡
+                  </button>
+                  <label className="px-2.5 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-cyan)] inline-flex items-center gap-1 cursor-pointer font-semibold">
+                    <Upload className="w-3.5 h-3.5" /> 匯入 .rosz
+                    <input type="file" accept=".ros,.rosz,.zip" onChange={handleRoszImport} className="hidden" />
+                  </label>
+                </>
+              )}
+              {noviceMode && (
+                <span className="text-[11px] text-[var(--text-muted)] px-1">
+                  （進階 .rosz／TTS／列印功能請於右上角「⚙ 設定」切至完整進階模式）
+                </span>
+              )}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <input
@@ -835,33 +847,41 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
                       {det.dpCost} DP
                     </span>
                   </div>
-                  <div className="flex items-start justify-between gap-2 mt-2 text-xs">
-                    <span className="text-[var(--text-muted)] leading-snug line-clamp-2 min-w-0">
-                      {det.ruleNameZh ?? det.ruleName}
-                    </span>
-                    <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
-                      {det.exclusiveTag ? (
-                        <span
-                          className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-bold whitespace-nowrap ${
-                            tagConflictOwner
-                              ? 'bg-red-600 text-white'
-                              : 'bg-black/20 text-[var(--accent-gold)]'
-                          }`}
-                          title={`互斥標籤 Unique: ${det.exclusiveTag}（同名標籤限擇一）`}
-                        >
-                          {tagConflictOwner && <Lock className="w-2.5 h-2.5 shrink-0" />}Unique: {det.exclusiveTag}
-                        </span>
-                      ) : (
-                        <span
-                          className="inline-flex items-center px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-semibold whitespace-nowrap bg-black/15 text-[var(--text-muted)]"
-                          title={`無互斥標籤 · 態勢：${(det.unlockedDispositions ?? []).map(formatDispositionZh).join(' / ') || '可混搭'}`}
-                        >
-                          {det.unlockedDispositions?.[0]
-                            ? formatDispositionZh(det.unlockedDispositions[0])
-                            : '可混搭'}
-                        </span>
-                      )}
+                  <div className="mt-2 space-y-1.5 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-semibold text-[var(--text-main)] leading-snug min-w-0">
+                        {det.ruleNameZh ?? det.ruleName}
+                      </span>
+                      <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
+                        {det.exclusiveTag ? (
+                          <span
+                            className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-bold whitespace-nowrap ${
+                              tagConflictOwner
+                                ? 'bg-red-600 text-white'
+                                : 'bg-black/20 text-[var(--accent-gold)]'
+                            }`}
+                            title={`互斥標籤 Unique: ${det.exclusiveTag}（同名標籤限擇一）`}
+                          >
+                            {tagConflictOwner && <Lock className="w-2.5 h-2.5 shrink-0" />}Unique: {det.exclusiveTag}
+                          </span>
+                        ) : (
+                          <span
+                            className="inline-flex items-center px-1.5 py-0.5 rounded-md font-mono-hud text-[10px] font-semibold whitespace-nowrap bg-black/15 text-[var(--text-muted)]"
+                            title={`無互斥標籤 · 態勢：${(det.unlockedDispositions ?? []).map(formatDispositionZh).join(' / ') || '可混搭'}`}
+                          >
+                            {det.unlockedDispositions?.[0]
+                              ? formatDispositionZh(det.unlockedDispositions[0])
+                              : '可混搭'}
+                          </span>
+                        )}
+                      </div>
                     </div>
+                    <p
+                      data-testid={`det-plain-impact-${det.id}`}
+                      className="text-[11px] text-[var(--text-muted)] leading-snug line-clamp-2"
+                    >
+                      {getDetachmentPlainImpact(det).replace(/^這會影響什麼：/, '')}
+                    </p>
                   </div>
                 </button>
               );
@@ -1181,7 +1201,7 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
                       <span className={count >= limit ? 'text-red-400 font-bold' : 'text-[var(--text-muted)]'}>
                         {count}/{limit}
                       </span>
-                      {nextTax > 0 && (
+                      {!noviceMode && nextTax > 0 && (
                         <span className="inline-flex items-center text-amber-400 font-bold">
                           下次累進稅 +{nextTax}
                           <RuleHintPopover

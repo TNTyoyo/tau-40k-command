@@ -124,16 +124,20 @@ export const BattleHudPage: React.FC = () => {
   const [oppDrawerOpen, setOppDrawerOpen] = useState(false);
   const [missionModalOpen, setMissionModalOpen] = useState(false);
 
-  // Close battle more-actions dropdown on outside click or Escape
+  // Close battle more-actions dropdown or confirmation modals on outside click / Escape
   useEffect(() => {
-    if (!battleMoreOpen) return;
+    if (!battleMoreOpen && !confirmResetOpen && !confirmEndOpen) return;
     const onPointerDown = (e: MouseEvent) => {
-      if (battleMoreRef.current && !battleMoreRef.current.contains(e.target as Node)) {
+      if (battleMoreOpen && battleMoreRef.current && !battleMoreRef.current.contains(e.target as Node)) {
         setBattleMoreOpen(false);
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setBattleMoreOpen(false);
+      if (e.key === 'Escape') {
+        setBattleMoreOpen(false);
+        setConfirmResetOpen(false);
+        setConfirmEndOpen(false);
+      }
     };
     window.addEventListener('mousedown', onPointerDown);
     window.addEventListener('keydown', onKeyDown);
@@ -141,7 +145,7 @@ export const BattleHudPage: React.FC = () => {
       window.removeEventListener('mousedown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [battleMoreOpen]);
+  }, [battleMoreOpen, confirmResetOpen, confirmEndOpen]);
 
   // Reset phase mini-checklist whenever round, turn, phase, viewing player, or active faction changes
   useEffect(() => {

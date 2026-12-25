@@ -192,8 +192,7 @@
     "id": "blast",
     "terms": [
       "爆炸",
-      "BLAST",
-      "[BLAST"
+      "BLAST"
     ],
     "category": "weapon",
     "plainZh": "敵方每滿 5 個模型就多 X 發攻擊；但不能往有友軍交戰的混戰區開砲。",

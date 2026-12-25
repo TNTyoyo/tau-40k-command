@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Map as MapIcon, Sparkles, Swords, X } from 'lucide-react';
 import {
   BATTLEFIELD_LAYOUTS_11E,
@@ -21,6 +21,15 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
   onClose,
   battle,
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const setup = battle.missionSetup;

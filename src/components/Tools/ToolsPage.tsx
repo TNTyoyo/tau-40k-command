@@ -321,7 +321,7 @@ export const ToolsPage: React.FC = () => {
                   <optgroup label="★ 目前軍表武器">
                     {rosterWeapons.map((item) => (
                       <option key={`mine-${item.weapon.id}`} value={item.weapon.id}>
-                        {item.label}（S{item.weapon.strength} / AP{item.weapon.ap} / D{item.weapon.damage}）
+                        {item.label}（S{item.weapon.strength} / AP{item.weapon.ap} / 傷害 {item.weapon.damage}）
                       </option>
                     ))}
                   </optgroup>
@@ -329,7 +329,7 @@ export const ToolsPage: React.FC = () => {
                 <optgroup label="全陣營武器庫">
                   {otherWeapons.map((item) => (
                     <option key={`all-${item.weapon.id}`} value={item.weapon.id}>
-                      {item.label}（S{item.weapon.strength} / AP{item.weapon.ap} / D{item.weapon.damage}）
+                      {item.label}（S{item.weapon.strength} / AP{item.weapon.ap} / 傷害 {item.weapon.damage}）
                     </option>
                   ))}
                 </optgroup>

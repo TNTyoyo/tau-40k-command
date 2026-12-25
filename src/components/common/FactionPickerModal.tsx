@@ -314,7 +314,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
         </div>
 
         {/* Scrollable Content: Filtered Ready Factions + Optional Planned */}
-        <div className="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div className="p-4 sm:p-5 overflow-y-auto space-y-4 dark-scrollbar">
           {/* 1. Ready Factions — Clean Clickable Cards with 4px Faction Stripe */}
           <section aria-label="已上線可用陣營" className="space-y-2.5">
             <div className="flex items-center gap-2.5">
