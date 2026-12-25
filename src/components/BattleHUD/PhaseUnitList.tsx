@@ -8,7 +8,9 @@ export const PhaseUnitList: React.FC<{
   actedKey: 'hasShot' | 'hasFought';
   onRoll: (instanceId: string) => void;
   onToggleActed: (instanceId: string, acted: boolean) => void;
-}> = ({ units, actedKey, onRoll, onToggleActed }) => {
+  /** 打了一部分的隊伍還剩幾把武器沒打 */
+  weaponsLeft?: (unit: LiveUnitState) => number;
+}> = ({ units, actedKey, onRoll, onToggleActed, weaponsLeft }) => {
   const actedLabel = actedKey === 'hasFought' ? '已近戰' : '已射擊';
   const actedCount = units.filter((u) => u[actedKey]).length;
   return (
@@ -20,11 +22,12 @@ export const PhaseUnitList: React.FC<{
       </div>
       {units.map((u) => {
         const acted = Boolean(u[actedKey]);
+        const left = weaponsLeft?.(u) ?? 0;
         return (
           <div
             key={u.instanceId}
             data-acted={acted}
-            className={`flex items-stretch rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] transition ${acted ? 'opacity-60' : ''}`}
+            className={`flex items-stretch rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] transition ${acted && left === 0 ? 'opacity-60' : ''}`}
           >
             <button
               type="button"
@@ -32,6 +35,11 @@ export const PhaseUnitList: React.FC<{
               className="min-w-0 flex-1 min-h-[44px] px-3 py-2 text-left text-sm font-semibold cursor-pointer"
             >
               {u.nameZh}
+              {left > 0 && (
+                <span data-testid="phase-unit-weapons-left" className="block text-[13px] font-bold text-[var(--status-warn-text)]">
+                  還有 {left} 把武器沒打
+                </span>
+              )}
             </button>
             <button
               type="button"

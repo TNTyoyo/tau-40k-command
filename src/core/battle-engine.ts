@@ -395,8 +395,8 @@ export function endCurrentTurn(battle: ActiveBattleState): ActiveBattleState {
 /** "Already shot / already fought" marks only live for one phase, for both armies. */
 export function clearPhaseActionMarks(battle: ActiveBattleState): ActiveBattleState {
   const clear = (units: LiveUnitState[]) =>
-    units.some((u) => u.hasShot || u.hasFought)
-      ? units.map((u) => ({ ...u, hasShot: false, hasFought: false }))
+    units.some((u) => u.hasShot || u.hasFought || u.resolvedWeaponIds)
+      ? units.map((u) => ({ ...u, hasShot: false, hasFought: false, resolvedWeaponIds: undefined }))
       : units;
   return {
     ...battle,
@@ -545,10 +545,11 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
  * If Opponent went first, switching to My Turn stays in the same Battle Round.
  * Preserves 11e Battle-shock state (never auto-cleared).
  */
-export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
-  if (battle.activeTurn === 'mine') return battle;
-  if (isFinalTurn(battle)) return finishBattle(battle);
+export function switchToMyTurn(current: ActiveBattleState): ActiveBattleState {
+  if (current.activeTurn === 'mine') return current;
+  if (isFinalTurn(current)) return finishBattle(current);
 
+  const battle = clearPhaseActionMarks(current);
   const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
   const nextTurnUnits = battle.liveUnits.map((u) => ({
     ...u,
@@ -633,10 +634,11 @@ export function switchToMyTurn(battle: ActiveBattleState): ActiveBattleState {
  * If I went first (goingFirst === true), switching to Opponent Turn stays in the same Battle Round.
  * Preserves 11e Battle-shock state (never auto-cleared).
  */
-export function switchToOpponentTurn(battle: ActiveBattleState): ActiveBattleState {
-  if (battle.activeTurn === 'opponent') return battle;
-  if (isFinalTurn(battle)) return finishBattle(battle);
+export function switchToOpponentTurn(current: ActiveBattleState): ActiveBattleState {
+  if (current.activeTurn === 'opponent') return current;
+  if (isFinalTurn(current)) return finishBattle(current);
 
+  const battle = clearPhaseActionMarks(current);
   const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
   const nextTurnUnits = battle.liveUnits.map((u) => ({
     ...u,

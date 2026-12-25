@@ -49,5 +49,56 @@
     },
     "faction": "tyranids",
     "opponent": "custodes"
+  },
+  {
+    "id": "249920904-1",
+    "level": "new",
+    "experience": "常玩電子遊戲和桌遊，但第一次碰戰鎚",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "thousand-sons",
+    "opponent": "adeptus-mechanicus"
+  },
+  {
+    "id": "249920904-2",
+    "level": "old",
+    "experience": "從第 5 版玩到現在，規則很熟但不愛用手機",
+    "goal": "打到一半接手朋友的手機繼續玩",
+    "personality": "只在乎速度，討厭多餘的動畫",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "網路正常",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "chaos-knights",
+    "opponent": "adepta-sororitas"
+  },
+  {
+    "id": "249920904-3",
+    "level": "mid",
+    "experience": "只跟固定的兩個朋友在家玩",
+    "goal": "第一次換一個完全不熟的陣營",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "custodes",
+    "opponent": "deathwatch"
   }
 ]
