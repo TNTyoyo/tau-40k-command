@@ -1,7 +1,7 @@
 import glossaryRaw from '../data/glossary.json' with { type: 'json' };
 import type { GlossaryEntry } from '../types/schema.ts';
 import { getFactionCatalogEntry } from './faction-catalog.ts';
-import { getFactionGlossaryTip } from './faction-registry.ts';
+import { findFactionConfig, getFactionGlossaryTip } from './faction-registry.ts';
 import { plainPendingText } from './pending-data.ts';
 
 export const GLOSSARY_ENTRIES: GlossaryEntry[] = (
@@ -42,11 +42,13 @@ export function getGlossaryTipForFaction(
  */
 export function getGlossaryEntriesForFaction(factionId: string): GlossaryEntry[] {
   const parentId = getFactionCatalogEntry(factionId)?.extends;
+  const hidden = findFactionConfig(factionId)?.hiddenGlossaryEntryIds ?? [];
   return GLOSSARY_ENTRIES.filter(
     (entry) =>
-      !entry.factionId ||
-      entry.factionId === factionId ||
-      (Boolean(parentId) && entry.factionId === parentId)
+      !hidden.includes(entry.id) &&
+      (!entry.factionId ||
+        entry.factionId === factionId ||
+        (Boolean(parentId) && entry.factionId === parentId))
   );
 }
 

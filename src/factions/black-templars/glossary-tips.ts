@@ -2,7 +2,13 @@
  * Black Templars-specific contextual tips displayed inside the Glossary modal & tooltips.
  * Automatically merged on top of Space Marines parent glossaryTips via `extends: 'space-marines'`.
  */
+import { SM_CHAPTER_HIDDEN_TIPS } from '../space-marines/chapter-shared.ts';
+
 export const BLACK_TEMPLARS_GLOSSARY_TIPS: Record<string, string> = {
+  ...SM_CHAPTER_HIDDEN_TIPS,
+  // 聖殿不能編入智庫，母陣營的智庫提示不適用。
+  psyker: '',
+  'sustained-hits': '',
   'combat-doctrines':
     '11 版黑色聖殿已統一使用「戰術準則」，聖殿騎士誓言移至「誓言十字軍」分遣隊中！實戰 HUD 可同時追蹤戰術準則與本場聖殿誓言。',
   'templar-vows':

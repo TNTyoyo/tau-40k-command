@@ -2,7 +2,12 @@
  * Space Wolves-specific contextual tips displayed inside the Glossary modal & tooltips.
  * Automatically merged on top of Space Marines parent glossaryTips via `extends: 'space-marines'`.
  */
+import { SM_CHAPTER_HIDDEN_TIPS } from '../space-marines/chapter-shared.ts';
+
 export const SPACE_WOLVES_GLOSSARY_TIPS: Record<string, string> = {
+  ...SM_CHAPTER_HIDDEN_TIPS,
+  // 太空野狼不能編入藥劑師。
+  'lethal-hits': '副官 (Lieutenant) 是 11 版支援角色，可直接替帶領小隊提供 [致命命中]！',
   'combat-doctrines':
     '太空野狼選用「巨狼傳奇 (Saga of the Great Wolf)」時，三種戰術準則皆會附加野狼專屬效果：突擊 +1 突進衝鋒、毀滅遠程重骰 1、戰術 9" 內獲 [持續命中 1]！',
   'deep-strike':
