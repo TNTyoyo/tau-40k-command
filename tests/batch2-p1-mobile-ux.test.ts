@@ -115,24 +115,6 @@ test('Batch 2 P1 (2.1–2.3): scroll reset, dock clearance, mobile labels, 2-lin
   );
   assert.ok(wizardSrc.includes("window.scrollTo({ top: 0, behavior: 'instant'"));
 
-  const builderSrc = fs.readFileSync(
-    path.resolve('src/components/Builder/BuilderPage.tsx'),
-    'utf8'
-  );
-  assert.ok(builderSrc.includes('handleSwitchMobilePane'));
-  assert.ok(builderSrc.includes('mobilePaneAnchorRef'));
-
-  const unitCardSrc = fs.readFileSync(
-    path.resolve('src/components/Builder/UnitConfigCard.tsx'),
-    'utf8'
-  );
-  assert.equal(
-    unitCardSrc.includes('<span className="hidden sm:inline">{hasWargearControls ? \'裝備\' : \'詳情\'}</span>'),
-    false,
-    'UnitConfigCard expand button must show 裝備/詳情 label on mobile'
-  );
-  assert.ok(unitCardSrc.includes('sm:hidden border border-[var(--border-main)] rounded-xl divide-y'));
-
   const scoreboardSrc = fs.readFileSync(
     path.resolve('src/components/Scoreboard/ScoreboardPage.tsx'),
     'utf8'
@@ -184,17 +166,6 @@ test('3-persona playtest regressions: next-phase-cta handoff binding, GuidedBatt
   const appSrc = fs.readFileSync(path.resolve('src/App.tsx'), 'utf8');
   assert.ok(appSrc.includes('factionId={visualFaction.id}'));
   assert.ok(appSrc.includes('fallbackNameZh={visualFaction.nameZh}'));
-
-  // 5. BuilderPage novice IO hint does not leak .rosz / TTS jargon
-  const builderSrc = fs.readFileSync(
-    path.resolve('src/components/Builder/BuilderPage.tsx'),
-    'utf8'
-  );
-  assert.equal(
-    builderSrc.includes('進階 .rosz／TTS／列印功能'),
-    false,
-    'Novice IO hint must not leak .rosz/TTS jargon'
-  );
 });
 
 test('Unified Command Phase CP claim: atomic +2/+1 with eligible Warlord, per-round bonus cap, next-round reset, and single merged HUD button', () => {

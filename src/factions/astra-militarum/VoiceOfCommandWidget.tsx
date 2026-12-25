@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Check, ChevronDown, ChevronUp, Megaphone, X } from 'lucide-react';
+import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { GuardOrderId } from '../../types/schema.ts';
@@ -37,7 +38,7 @@ export const VoiceOfCommandWidget: React.FC = () => {
 
   // Surviving on-board top-level units (exclude attached leaders already merged into bodyguards)
   const boardUnits = battle.liveUnits.filter(
-    (u) => u.deploymentStatus === 'board' && !u.attachedToInstanceId && !u.isFortification
+    (u) => u.deploymentStatus === 'board' && !isLedUnitAlive(u, battle.liveUnits) && !u.isFortification
   );
 
   const officerCount = battle.liveUnits.filter((u) => {

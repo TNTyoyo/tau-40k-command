@@ -8,6 +8,7 @@ import type {
   ValidationIssue,
 } from '../types/schema.ts';
 import { isUnitEligibleForEnhancements, type RosterSummary } from './builder-engine.ts';
+import { findUnattachedSupports, getLeadOptions, getRosterUnitLabels } from './roster-attachments.ts';
 
 export type PlainFixActionType =
   | 'SET_WARLORD'
@@ -19,7 +20,9 @@ export type PlainFixActionType =
   | 'REMOVE_EXCESS_COPY'
   | 'REMOVE_LAST_ENHANCEMENT'
   | 'FIX_WARGEAR'
-  | 'FILTER_CHARACTER';
+  | 'FILTER_CHARACTER'
+  | 'ATTACH_SUPPORT'
+  | 'ADD_BODYGUARD';
 
 export interface PlainFixItem {
   id: string;
@@ -32,6 +35,15 @@ export interface PlainFixItem {
   targetInstanceId?: string;
   targetUnitId?: string;
 }
+
+/** Units the faction validators treat as Supreme Commander even without that keyword in the data. */
+const SUPREME_COMMANDER_IDS = new Set([
+  'tau-shadowsun',
+  'cust-trajann-valoris',
+  'ork-ghazghkull-thraka',
+  'admech-belisarius-cawl',
+  'admech-thulia-ghuld',
+]);
 
 /**
  * Translates technical 11E validation issues into plain-language Traditional Chinese
@@ -93,6 +105,26 @@ export function buildPlainValidationFixes(
         actionLabelZh: '只保留第一位戰帥',
         actionType: 'KEEP_FIRST_WARLORD',
         targetInstanceId: firstWarlord?.instanceId,
+      });
+      continue;
+    }
+
+    if (issue.code.endsWith('SUPREME_COMMANDER_WARLORD')) {
+      const commander = roster.units.find(
+        (ru) =>
+          SUPREME_COMMANDER_IDS.has(ru.unitId) ||
+          unitMap.get(ru.unitId)?.keywords.some((k) => k.toUpperCase() === 'SUPREME COMMANDER')
+      );
+      const ds = commander && unitMap.get(commander.unitId);
+      items.push({
+        id,
+        severity: issue.severity,
+        code: issue.code,
+        titleZh: '最高指揮官必須當戰帥',
+        reasonZh: issue.messageZh,
+        actionLabelZh: ds ? `設「${ds.nameZh ?? ds.nameEn}」為戰帥` : undefined,
+        actionType: ds ? 'SET_WARLORD' : undefined,
+        targetInstanceId: commander?.instanceId,
       });
       continue;
     }
@@ -227,6 +259,24 @@ export function buildPlainValidationFixes(
         reasonZh: issue.messageZh,
       });
     }
+  }
+
+  const labels = getRosterUnitLabels(roster, faction);
+  for (const instanceId of findUnattachedSupports(roster, faction)) {
+    const name = labels.get(instanceId) ?? '支援角色';
+    const target = getLeadOptions(roster, faction, instanceId).find((o) => o.canAttach);
+    items.push({
+      id: `SUPPORT_UNATTACHED-${instanceId}`,
+      severity: 'error',
+      code: 'SUPPORT_UNATTACHED',
+      titleZh: `「${name}」還沒跟隊`,
+      reasonZh: target
+        ? '支援角色（Support）不能單獨上場，一定要跟著一支部隊。'
+        : '支援角色（Support）不能單獨上場。軍表裡還沒有能跟的部隊，回去加一隊，或取消這位角色。',
+      actionLabelZh: target ? `跟「${target.nameZh}」一隊` : '回去選部隊',
+      actionType: target ? 'ATTACH_SUPPORT' : 'ADD_BODYGUARD',
+      targetInstanceId: instanceId,
+    });
   }
 
   return items;

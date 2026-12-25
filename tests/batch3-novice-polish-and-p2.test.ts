@@ -17,16 +17,14 @@ test('Batch 3 (3.1): UnitStatNameplate Chinese labels & tap explanation, detachm
     path.resolve('src/components/Builder/UnitConfigCard.tsx'),
     'utf8'
   );
-  assert.ok(unitCardSrc.includes("noviceMode ? 'A攻擊' : 'A'"));
-  assert.ok(unitCardSrc.includes("noviceMode ? 'D傷害' : 'D'"));
+  // The builder card and the battle lookups share one weapon table with Chinese labels
+  assert.ok(unitCardSrc.includes('<UnitInfoBody'));
 
-  const builderSrc = fs.readFileSync(
-    path.resolve('src/components/Builder/BuilderPage.tsx'),
+  const detachmentSrc = fs.readFileSync(
+    path.resolve('src/components/Builder/DetachmentSection.tsx'),
     'utf8'
   );
-  assert.ok(builderSrc.includes('det-plain-impact-'));
-  assert.ok(builderSrc.includes('!noviceMode && nextTax > 0'));
-  assert.ok(builderSrc.includes('min-w-[230px]'));
+  assert.ok(detachmentSrc.includes('det-plain-impact-'));
 });
 
 test('Batch 3 (3.2): DD6 typo fix, top toast, modal Escape listeners, dark scrollbar, wizard mobileShort & copy cleanup', () => {

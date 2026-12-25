@@ -50,6 +50,7 @@ import {
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
+import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
@@ -293,13 +294,13 @@ export const BattleHudPage: React.FC = () => {
   // Merge attached Leaders onto Bodyguard live cards
   const attachedByBodyguard = new Map<string, typeof battle.liveUnits>();
   for (const lu of battle.liveUnits) {
-    if (lu.attachedToInstanceId) {
+    if (lu.attachedToInstanceId && isLedUnitAlive(lu, battle.liveUnits)) {
       const arr = attachedByBodyguard.get(lu.attachedToInstanceId) ?? [];
       arr.push(lu);
       attachedByBodyguard.set(lu.attachedToInstanceId, arr);
     }
   }
-  const topLevelUnits = battle.liveUnits.filter((u) => !u.attachedToInstanceId);
+  const topLevelUnits = battle.liveUnits.filter((u) => !isLedUnitAlive(u, battle.liveUnits));
   const activeBoardUnits = topLevelUnits.filter(
     (u) => u.deploymentStatus === 'board' && !u.embarkedInInstanceId
   );

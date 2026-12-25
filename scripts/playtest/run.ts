@@ -90,10 +90,7 @@ async function setup(A: Phone, B: Phone) {
     await p.snap('checklist');
     if (!(await p.tap(p.id('checklist-ready-1000'), '載入 1000 分範本'))) throw new Error('無法載入 1000 分範本');
     await p.page.waitForTimeout(400);
-    if (!(await p.btn(/複製.*代碼/).count())) {
-      log(p.who, '交換軍表', 'stuck', '對方要我的「軍表代碼」，但新手清單頁沒有複製按鈕，要切到「完整軍表編輯」才找得到', `copy-${p.side}`);
-      await p.tap(p.id('switch-builder-classic'), '切換完整軍表編輯');
-    }
+    await p.snap('configure');
   }));
   for (const p of [A, B]) { // 同一個瀏覽器共用剪貼簿，要輪流複製
     await p.page.bringToFront(); await p.tap(p.btn(/複製.*代碼/), '複製軍表代碼'); await p.page.waitForTimeout(300);
@@ -203,7 +200,7 @@ async function syncClassic(p: Phone, u: Unit) {
   let n = phoneWounds(l, u) - wounds(u); if (n === 0) return;
   if (u.side === st.view) {
     await closeDrawer(p); // 對手抽屜會蓋住自己的部隊
-    const one = p.page.getByLabel(`扣除 ${u.nameZh} 1 血`, { exact: true });
+    const one = p.page.getByLabel(new RegExp(`^扣除(領袖)? ${u.nameZh} 1 (點生命|血)$`));
     if (!(await one.first().isVisible().catch(() => false))) await p.tap(p.btn('完整部隊活卡與武器'), '展開部隊活卡', true);
     if (wounds(u) === 0) n = rem(l);
     for (; n > 0; n--) if (!(await p.tap(one, `扣 ${u.nameZh} 血`))) return;

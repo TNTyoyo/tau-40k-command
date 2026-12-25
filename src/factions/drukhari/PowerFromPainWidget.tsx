@@ -1,4 +1,5 @@
 import React from 'react';
+import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { Flame, Minus, Plus, Skull, Sparkles, Zap } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.ts';
 import {
@@ -28,7 +29,7 @@ export const PowerFromPainWidget: React.FC = () => {
 
   const empoweredSet = new Set(state.empoweredUnitIds);
   const activeBoardUnits = battle.liveUnits.filter(
-    (u) => u.deploymentStatus !== 'destroyed' && !u.attachedToInstanceId
+    (u) => u.deploymentStatus !== 'destroyed' && !isLedUnitAlive(u, battle.liveUnits)
   );
   const hasCronos = battle.liveUnits.some(
     (u) => u.unitId === 'dr-cronos' && u.deploymentStatus === 'board'

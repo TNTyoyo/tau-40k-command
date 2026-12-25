@@ -5,6 +5,7 @@ import {
   BookOpen,
   ChevronDown,
   Compass,
+  FileText,
   Moon,
   RotateCcw,
   Settings,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react';
 import { BattleHudPage } from './components/BattleHUD/BattleHudPage.tsx';
 import { BuilderPage } from './components/Builder/BuilderPage.tsx';
+import { RosterManageSheet } from './components/Builder/RosterManageSheet.tsx';
 import { GlossaryPage } from './components/Glossary/GlossaryPage.tsx';
 import { MetaPage } from './components/Meta/MetaPage.tsx';
 import { OnboardingGate } from './components/Onboarding/OnboardingGate.tsx';
@@ -157,6 +159,7 @@ export function App() {
 
   const [factionPickerOpen, setFactionPickerOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [rosterManageOpen, setRosterManageOpen] = useState(false);
   const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
   const [confirmFactoryResetOpen, setConfirmFactoryResetOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
@@ -277,6 +280,8 @@ export function App() {
         isOpen={factionPickerOpen}
         onClose={() => setFactionPickerOpen(false)}
       />
+
+      {rosterManageOpen && <RosterManageSheet onClose={() => setRosterManageOpen(false)} />}
 
       {/* Factory Reset Confirmation Modal */}
       {confirmFactoryResetOpen && (
@@ -427,6 +432,23 @@ export function App() {
                     aria-label="工具與戰報"
                     className="absolute right-0 mt-1.5 w-60 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl p-1.5 space-y-1 z-50"
                   >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="open-roster-manage"
+                      onClick={() => {
+                        setRosterManageOpen(true);
+                        setMoreMenuOpen(false);
+                      }}
+                      className="w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]"
+                    >
+                      <FileText className="w-4 h-4 mt-0.5 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-black">軍表管理</div>
+                        <div className="text-[11px] text-[var(--text-muted)]">改名 · 匯入 · 匯出 · 列印</div>
+                      </div>
+                    </button>
+
                     <button
                       type="button"
                       role="menuitem"
@@ -717,7 +739,7 @@ export function App() {
           }`}
         >
           {currentTab === 'builder' && (
-            <BuilderPage onOpenFactionPicker={() => setFactionPickerOpen(true)} />
+            <BuilderPage />
           )}
           {currentTab === 'battle' && <BattleHudPage />}
           {currentTab === 'meta' && <MetaPage />}

@@ -19,6 +19,7 @@ import {
   TACTICAL_ROLE_META,
   type RosterComparisonResult,
 } from '../../core/roster-role-classifier.ts';
+import { getReadyRoster } from '../../core/ready-rosters.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { sanitizeExternalUrl } from '../../core/security.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -129,7 +130,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
           </div>
           <button
             type="button"
-            onClick={() => handleLoadRoster(structuredClone(factionConfig.defaultRoster))}
+            onClick={() => handleLoadRoster(getReadyRoster(factionConfig, '2000'))}
             className="touch-btn w-full py-2 rounded-xl bg-[var(--accent-gold)] text-black font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" /> 載入 2,000 分推薦範本

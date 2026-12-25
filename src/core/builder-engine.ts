@@ -50,6 +50,63 @@ export function getBattleSizeRules(sizeId: ArmyRoster['battleSize']): BattleSize
   return CORE_RULES.battleSizes[sizeId] ?? CORE_RULES.battleSizes['strike-force'];
 }
 
+/** Some detachments give other units Battleline, which raises their copy limit. */
+function getExtraBattlelineIds(roster: ArmyRoster, faction: FactionBaselineData): Set<string> {
+  return new Set(
+    findFactionConfig(faction.factionId)?.phaseCoach?.getBattlelineUnitIds?.(roster.selectedDetachmentIds) ?? []
+  );
+}
+
+/** Core Rules 25.03: how many times one datasheet may be in the army at this battle size. */
+function getCopyLimit(ds: UnitDatasheet, sizeRules: BattleSizeRules, extraBattlelineIds: Set<string>): number {
+  if (ds.role === 'Epic Hero') return 1;
+  return ds.role === 'Battleline' || ds.role === 'Dedicated Transport' || extraBattlelineIds.has(ds.id)
+    ? sizeRules.maxBattlelineCopies
+    : sizeRules.maxUnitCopies;
+}
+
+export interface AddUnitCheck {
+  count: number;
+  limit: number;
+  /** Points for one more copy at its smallest size, repetition tax included */
+  nextCost: number;
+  nextTax: number;
+  atLimit: boolean;
+  /** Points missing for one more copy; 0 when it fits */
+  shortBy: number;
+  canAdd: boolean;
+}
+
+/** Whether one more copy of each unit fits the copy limit and the remaining points. */
+export function checkAddableUnits(
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  remainingPoints: number
+): Map<string, AddUnitCheck> {
+  const sizeRules = getBattleSizeRules(roster.battleSize);
+  const extraBattlelineIds = getExtraBattlelineIds(roster, faction);
+  const counts = new Map<string, number>();
+  for (const ru of roster.units) counts.set(ru.unitId, (counts.get(ru.unitId) ?? 0) + 1);
+  return new Map(
+    faction.units.map((ds) => {
+      const count = counts.get(ds.id) ?? 0;
+      const limit = getCopyLimit(ds, sizeRules, extraBattlelineIds);
+      const { basePoints, repetitionTax } = calculateUnitBaseAndTax(
+        ds,
+        ds.pointsTiers[0]?.models ?? 1,
+        count + 1
+      );
+      const nextCost = basePoints + repetitionTax;
+      const atLimit = count >= limit;
+      const shortBy = Math.max(0, nextCost - remainingPoints);
+      return [
+        ds.id,
+        { count, limit, nextCost, nextTax: repetitionTax, atLimit, shortBy, canAdd: !atLimit && shortBy === 0 },
+      ];
+    })
+  );
+}
+
 export function calculateUnitBaseAndTax(
   unit: UnitDatasheet,
   modelCount: number,
@@ -333,21 +390,12 @@ export function evaluateRoster(
   }
 
   // 3. Copy limit enforcement (allowing faction detachments to grant Battleline via phaseCoach)
-  const factionConfig = findFactionConfig(faction.factionId);
-  const extraBattlelineIds = new Set(
-    factionConfig?.phaseCoach?.getBattlelineUnitIds?.(roster.selectedDetachmentIds) ?? []
-  );
+  const extraBattlelineIds = getExtraBattlelineIds(roster, faction);
 
   for (const [unitId, count] of unitCopyTracker.entries()) {
     const ds = unitMap.get(unitId);
     if (!ds) continue;
-    const isEffectiveBattleline = ds.role === 'Battleline' || extraBattlelineIds.has(ds.id);
-    const limit =
-      ds.role === 'Epic Hero'
-        ? 1
-        : isEffectiveBattleline || ds.role === 'Dedicated Transport'
-          ? sizeRules.maxBattlelineCopies
-          : sizeRules.maxUnitCopies;
+    const limit = getCopyLimit(ds, sizeRules, extraBattlelineIds);
     if (count > limit) {
       issues.push({
         severity: 'error',
@@ -430,21 +478,20 @@ export function evaluateRoster(
   };
 }
 
-export function createDefaultRosterUnit(unit: UnitDatasheet): RosterUnit {
-  const firstTier = unit.pointsTiers[0] ?? { models: 1, basePoints: 0 };
+function buildModelSelections(
+  unit: UnitDatasheet,
+  models: number,
+  current: RosterUnit['modelSelections'] = []
+): RosterUnit['modelSelections'] {
   const perModelOpts = unit.wargearOptions.filter((o) => o.scope === 'per-model');
-  const unitWideOpts = unit.wargearOptions.filter((o) => o.scope !== 'per-model');
-
-  const unitWideChoices: Record<string, string> = {};
-  for (const opt of unitWideOpts) unitWideChoices[opt.id] = opt.defaultChoiceId;
-
-  const modelSelections = Array.from({ length: firstTier.models }, (_, idx) => {
+  return Array.from({ length: models }, (_, idx) => {
+    if (current[idx]) return current[idx];
     const choices: Record<string, string> = {};
     for (const opt of perModelOpts) choices[opt.id] = opt.defaultChoiceId;
     return {
       modelIndex: idx + 1,
       label:
-        idx === 0 && firstTier.models > 1
+        idx === 0 && models > 1
           ? unit.id.startsWith('tau-')
             ? `隊長 Shas'ui #1`
             : `隊長 #1`
@@ -452,6 +499,21 @@ export function createDefaultRosterUnit(unit: UnitDatasheet): RosterUnit {
       choices,
     };
   });
+}
+
+/** Changes the squad size and keeps the wargear of the models that stay. */
+export function resizeRosterUnit(ru: RosterUnit, unit: UnitDatasheet, models: number): RosterUnit {
+  return { ...ru, modelCount: models, modelSelections: buildModelSelections(unit, models, ru.modelSelections) };
+}
+
+export function createDefaultRosterUnit(unit: UnitDatasheet): RosterUnit {
+  const firstTier = unit.pointsTiers[0] ?? { models: 1, basePoints: 0 };
+  const unitWideOpts = unit.wargearOptions.filter((o) => o.scope !== 'per-model');
+
+  const unitWideChoices: Record<string, string> = {};
+  for (const opt of unitWideOpts) unitWideChoices[opt.id] = opt.defaultChoiceId;
+
+  const modelSelections = buildModelSelections(unit, firstTier.models);
 
   return {
     instanceId: `ru-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,

@@ -1,1015 +1,700 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  Calculator,
-  ChevronDown,
-  ChevronUp,
-  Cpu,
-  Crown,
-  Minus,
-  Plus,
-  ShieldAlert,
-  SlidersHorizontal,
-  Sparkles,
-  Trash2,
-} from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, Check, ChevronDown, ChevronUp, Crown, Minus, Plus, Trash2 } from 'lucide-react';
 import {
   isUnitEligibleForEnhancement,
-  type ComputedUnitPricing,
+  resizeRosterUnit,
+  type RosterSummary,
 } from '../../core/builder-engine.ts';
-import { formatRoleZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
-import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
-import { getEffectiveChoiceCap, resolveUnitLoadout } from '../../core/wargear-engine.ts';
+import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
+import { formatRoleZh, KeywordPill } from '../../core/glossary-parser.tsx';
+import { getEnhancementPlainImpact } from '../../core/plain-fix-helper.ts';
+import { getLeadOptions } from '../../core/roster-attachments.ts';
+import {
+  getEffectiveChoiceCap,
+  resolveUnitLoadout,
+  type ResolvedUnitLoadout,
+} from '../../core/wargear-engine.ts';
+import { estimateWeaponOutput } from '../../core/unit-role.ts';
 import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
+import { useAppStore } from '../../store/useAppStore.ts';
 import type {
-  DroneType,
   Enhancement,
+  FactionBaselineData,
   RosterUnit,
   UnitDatasheet,
+  WargearChoice,
   WargearOption,
-  WeaponProfile,
 } from '../../types/schema.ts';
-import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
-import { UnitStatNameplate } from '../common/UnitStatNameplate.tsx';
+import { UnitInfoBody } from '../common/UnitInfoSheet.tsx';
+import { describeLeadTargetsZh } from './PickStep.tsx';
 
 interface UnitConfigCardProps {
-  factionId?: string;
-  noviceMode?: boolean;
+  faction: FactionBaselineData;
+  summary: RosterSummary;
+  availableEnhancements: Enhancement[];
   rosterUnit: RosterUnit;
   datasheet: UnitDatasheet;
-  pricing: ComputedUnitPricing;
-  availableEnhancements: Enhancement[];
-  allFactionEnhancements?: Enhancement[];
-  unitNameMap?: Map<string, string>;
-  onUpdateUnit: (updater: (ru: RosterUnit) => RosterUnit) => void;
-  onSetWarlord: () => void;
-  onToggleDrone: (drone: DroneType, action: 'add' | 'remove') => void;
-  onFixIllegalWargear?: () => void;
-  onRemove: () => void;
-  onOpenCalculator: (weapon: WeaponProfile, count: number, unitNameZh: string) => void;
+  labels: Map<string, string>;
+  onFindUnits: () => void;
 }
 
+/** Above this many choices, one stepper per choice is longer than one picker per model. */
+const MAX_STEPPER_ROWS = 12;
+
+const labelOf = (c: WargearChoice) => c.labelZh ?? c.labelEn;
+/** Some labels in the data already carry their price */
+const pointsNote = (c: WargearChoice) =>
+  c.pointsDelta && !/\d+\s*(pts|分)/i.test(labelOf(c)) ? `（+${c.pointsDelta} 分）` : '';
+
+const Section: React.FC<{ title: string; note?: string; children: React.ReactNode }> = ({
+  title,
+  note,
+  children,
+}) => (
+  <div className="space-y-2">
+    <div className="text-sm font-black">
+      {title}
+      {note && <span className="ml-1.5 text-xs font-semibold text-[var(--text-muted)]">{note}</span>}
+    </div>
+    {children}
+  </div>
+);
+
+const optionClass = (active: boolean) =>
+  `min-h-[44px] px-3 rounded-xl border text-sm font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+    active
+      ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+      : 'border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)]'
+  }`;
+
+const selectClass = 'tac-input w-full min-h-[44px] px-3 text-sm font-semibold';
+
+/** The unit's two hardest-hitting weapons; firing modes of the same weapon count once. */
+function describeWeaponsZh(loadout: ResolvedUnitLoadout): string {
+  const ranked = [...loadout.rangedWeapons, ...loadout.meleeWeapons]
+    .filter((e) => !e.weapon.sourceNote)
+    .sort(
+      (a, b) =>
+        estimateWeaponOutput(b.weapon) * b.equippedCount - estimateWeaponOutput(a.weapon) * a.equippedCount
+    )
+    .map((e) => (e.weapon.nameZh ?? e.weapon.nameEn).replace(/\s*[（(].*$/, ''));
+  const names = [...new Set(ranked)];
+  const real = names.filter((n) => n !== '近戰武器');
+  return (real.length > 0 ? real : names).slice(0, 2).join('、');
+}
+
+/** Step 2: one selected unit. Closed it is a one-line summary; open it shows only what this unit can change. */
 export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
-  factionId = 'tau',
-  noviceMode = false,
+  faction,
+  summary,
+  availableEnhancements,
   rosterUnit,
   datasheet,
-  pricing,
-  availableEnhancements,
-  allFactionEnhancements,
-  unitNameMap,
-  onUpdateUnit,
-  onSetWarlord,
-  onToggleDrone,
-  onFixIllegalWargear,
-  onRemove,
-  onOpenCalculator,
+  labels,
+  onFindUnits,
 }) => {
-  const [expanded, setExpanded] = useState(false);
-  const [showPerModelDetails, setShowPerModelDetails] = useState(!noviceMode);
+  const {
+    roster,
+    noviceMode,
+    builderOpenUnitId,
+    setBuilderOpenUnitId,
+    updateRosterUnit,
+    removeUnitFromRoster,
+    setWarlord,
+    setUnitAttachment,
+    toggleUnitDrone,
+    fixIllegalWargear,
+    openCalculatorWithWeapon,
+    showToast,
+  } = useAppStore();
+  const [showEveryModel, setShowEveryModel] = useState(false);
 
+  const id = rosterUnit.instanceId;
+  const open = builderOpenUnitId === id;
+  const cardRef = useRef<HTMLElement | null>(null);
+  // Opening one card closes another, which can push this one off the screen
   useEffect(() => {
-    setShowPerModelDetails(!noviceMode);
-  }, [noviceMode]);
+    const top = open ? cardRef.current?.getBoundingClientRect().top : undefined;
+    if (top !== undefined && (top < 200 || top > window.innerHeight * 0.6)) {
+      cardRef.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [open]);
+  const name = labels.get(id) ?? datasheet.nameZh ?? datasheet.nameEn;
+  const factionId = faction.factionId;
+  const pricing = summary.unitPricing[id];
+  const remaining = summary.remainingPoints;
+  const updateUnit = (updater: (ru: RosterUnit) => RosterUnit) => updateRosterUnit(id, updater);
 
   const loadout = useMemo(
     () => resolveUnitLoadout(datasheet, rosterUnit, factionId),
     [datasheet, rosterUnit, factionId]
   );
 
-  const countDrone = (dt: DroneType) => rosterUnit.selectedDrones.filter((d) => d === dt).length;
+  // ---- Leading ----
+  const isCharacter = datasheet.role === 'Character' || datasheet.role === 'Epic Hero';
+  const isLeader = isLeaderDatasheet(datasheet);
+  const isSupport = isSupportCharacter(datasheet);
+  const attachedTo = roster.leaderAttachments?.[id];
+  const leadOptions = open && isLeader ? getLeadOptions(roster, faction, id) : [];
+  const leaders = Object.entries(roster.leaderAttachments ?? {})
+    .filter(([, bodyguardId]) => bodyguardId === id)
+    .map(([leaderId]) => labels.get(leaderId) ?? '');
 
-  const eligibleEnhancements = useMemo(
-    () => availableEnhancements.filter((e) => isUnitEligibleForEnhancement(datasheet, e)),
-    [availableEnhancements, datasheet]
-  );
+  // ---- Enhancement ----
+  const enhancementOptions = availableEnhancements.filter((e) => isUnitEligibleForEnhancement(datasheet, e));
+  const assignedEnhancement = rosterUnit.enhancementId
+    ? faction.detachments.flatMap((d) => d.enhancements).find((e) => e.id === rosterUnit.enhancementId)
+    : undefined;
+  const enhancementLost =
+    Boolean(rosterUnit.enhancementId) && !enhancementOptions.some((e) => e.id === rosterUnit.enhancementId);
+  const getEnhancementLock = (enh: Enhancement): string => {
+    const holders = roster.units.filter((u) => u.enhancementId === enh.id && u.instanceId !== id);
+    const maxHolders = enh.isUpgrade ? (enh.maxCopies ?? 3) : 1;
+    if (holders.length >= maxHolders) return `已給 ${holders.map((h) => labels.get(h.instanceId)).join('、')}`;
+    const usesNewSlot = !(enh.isUpgrade && holders.length > 0);
+    if (usesNewSlot && !assignedEnhancement && summary.enhancementSlotsUsed >= summary.maxEnhancements) {
+      return `名額已滿 ${summary.enhancementSlotsUsed}/${summary.maxEnhancements}`;
+    }
+    const shortBy = enh.points - (assignedEnhancement?.points ?? 0) - remaining;
+    return shortBy > 0 ? `還差 ${shortBy} 分` : '';
+  };
 
-  const assignedEnhancement = useMemo(() => {
-    if (!rosterUnit.enhancementId) return undefined;
-    return (allFactionEnhancements ?? availableEnhancements).find(
-      (e) => e.id === rosterUnit.enhancementId
-    );
-  }, [rosterUnit.enhancementId, allFactionEnhancements, availableEnhancements]);
-
-  const isAssignedEnhancementInactive = Boolean(
-    assignedEnhancement && !eligibleEnhancements.some((e) => e.id === assignedEnhancement.id)
-  );
-
+  // ---- Wargear ----
   const unitWideOpts = datasheet.wargearOptions.filter((o) => o.scope === 'unit-wide');
-  const shasuiOpts = datasheet.wargearOptions.filter((o) => o.scope === 'shasui-only');
+  const leaderOpts = datasheet.wargearOptions.filter((o) => o.scope === 'shasui-only');
   const perModelOpts = datasheet.wargearOptions.filter((o) => o.scope === 'per-model');
-  const leaderLabel =
-    factionId === 'tau' ? "隊長 Shas'ui #1" : factionId === 'orks' ? '老大 Nob #1' : '隊長 #1';
+  const models = resizeRosterUnit(rosterUnit, datasheet, rosterUnit.modelCount).modelSelections;
+  const isSquad = rosterUnit.modelCount > 1;
+  const useSteppers =
+    isSquad && perModelOpts.reduce((n, o) => n + o.choices.length - 1, 0) <= MAX_STEPPER_ROWS;
+  const valueOf = (modelIdx: number, opt: WargearOption) =>
+    models[modelIdx]?.choices[opt.id] ?? opt.defaultChoiceId;
+  const isLeaderOnlyModel = (modelIdx: number, opt: WargearOption) =>
+    Boolean(opt.excludeLeaderModel) && isSquad && modelIdx === 0;
 
-  // Normalize models array for editing
-  const normalizedModels = useMemo(
-    () =>
-      Array.from({ length: rosterUnit.modelCount }, (_, idx) => {
-        const existing = rosterUnit.modelSelections[idx];
-        return (
-          existing ?? {
-            modelIndex: idx + 1,
-            label: idx === 0 && rosterUnit.modelCount > 1 ? leaderLabel : `模型 #${idx + 1}`,
-            choices: {},
-          }
-        );
-      }),
-    [rosterUnit.modelCount, rosterUnit.modelSelections, leaderLabel]
-  );
+  const setModelChoices = (modelIdxs: number[], optionId: string, choiceId: string) =>
+    updateUnit((ru) => ({
+      ...ru,
+      modelSelections: resizeRosterUnit(ru, datasheet, ru.modelCount).modelSelections.map((m, i) =>
+        modelIdxs.includes(i) ? { ...m, choices: { ...m.choices, [optionId]: choiceId } } : m
+      ),
+    }));
 
-  const updateModelChoice = (modelIndex: number, optionId: string, choiceId: string) => {
-    onUpdateUnit((ru) => {
-      const nextModels = Array.from({ length: ru.modelCount }, (_, idx) => {
-        const cur = ru.modelSelections[idx] ?? {
-          modelIndex: idx + 1,
-          label: idx === 0 && ru.modelCount > 1 ? leaderLabel : `模型 #${idx + 1}`,
-          choices: {},
-        };
-        if (cur.modelIndex !== modelIndex) return cur;
-        return { ...cur, choices: { ...cur.choices, [optionId]: choiceId } };
-      });
-      return { ...ru, modelSelections: nextModels };
-    });
+  const getPointsLock = (opt: WargearOption, choice: WargearChoice, currentId: string): string | null => {
+    const extra =
+      (choice.pointsDelta ?? 0) - (opt.choices.find((c) => c.id === currentId)?.pointsDelta ?? 0);
+    return extra > 0 && extra > remaining ? `還差 ${extra - remaining} 分` : null;
   };
 
-  const getOptionDisabledReason = (
-    opt: WargearOption,
-    choiceId: string,
-    currentVal: string,
-    modelIdx: number
-  ): string | null => {
-    if (choiceId === currentVal) return null; // keep current selection selectable
-    const ch = opt.choices.find((c) => c.id === choiceId);
-    if (!ch) return null;
-
-    // 1. Check minUnitModels & choice unit cap
-    const { cap, blockedByMinModels } = getEffectiveChoiceCap(ch, rosterUnit.modelCount);
-    if (blockedByMinModels) return `需 ${blockedByMinModels} 模解鎖`;
-
+  const getChoiceLock = (opt: WargearOption, choice: WargearChoice, modelIdx: number): string | null => {
+    const current = valueOf(modelIdx, opt);
+    if (choice.id === current) return null;
+    const { cap, blockedByMinModels } = getEffectiveChoiceCap(choice, rosterUnit.modelCount);
+    if (blockedByMinModels) return `滿 ${blockedByMinModels} 人才能拿`;
     const usage = loadout.optionUsage[opt.id];
-    if (usage) {
-      if (cap !== undefined && (usage.choiceCounts[choiceId] ?? 0) >= cap) {
-        return `已達上限 ${cap}/${cap}`;
-      }
-      if (
-        opt.groupMaxNonDefault !== undefined &&
-        choiceId !== opt.defaultChoiceId &&
-        currentVal === opt.defaultChoiceId &&
-        usage.nonDefaultUsed >= opt.groupMaxNonDefault
-      ) {
-        return `特殊上限 ${opt.groupMaxNonDefault}/${opt.groupMaxNonDefault}`;
-      }
+    if (usage && cap !== undefined && (usage.choiceCounts[choice.id] ?? 0) >= cap) return `最多 ${cap} 個`;
+    if (
+      usage &&
+      opt.groupMaxNonDefault !== undefined &&
+      choice.id !== opt.defaultChoiceId &&
+      current === opt.defaultChoiceId &&
+      usage.nonDefaultUsed >= opt.groupMaxNonDefault
+    ) {
+      return `這項全隊最多換 ${opt.groupMaxNonDefault} 個`;
     }
-
-    // 2. Check maxPerModel across multiple hardpoint slots on the same model
-    if (ch.maxPerModel !== undefined) {
-      const m = normalizedModels[modelIdx];
-      let sameOnModel = 0;
-      for (const otherOpt of perModelOpts) {
-        const val = m.choices[otherOpt.id] ?? otherOpt.defaultChoiceId;
-        if (val === choiceId) sameOnModel += 1;
-      }
-      if (sameOnModel >= ch.maxPerModel) {
-        return `每模限 ${ch.maxPerModel}`;
-      }
+    if (
+      choice.maxPerModel !== undefined &&
+      perModelOpts.filter((o) => valueOf(modelIdx, o) === choice.id).length >= choice.maxPerModel
+    ) {
+      return `每個模型最多 ${choice.maxPerModel} 個`;
     }
-
-    return null;
+    return getPointsLock(opt, choice, current);
   };
 
-  const hasWargearControls =
-    datasheet.wargearOptions.length > 0 || (datasheet.droneRule?.allowedTypes.length ?? 0) > 0;
+  /** The model that should take one more of a choice: still on the default, fewest swaps so far, sergeant last. */
+  const findTaker = (opt: WargearOption, choice: WargearChoice): number | undefined =>
+    models
+      .map((_, idx) => idx)
+      .filter(
+        (idx) =>
+          !isLeaderOnlyModel(idx, opt) &&
+          valueOf(idx, opt) === opt.defaultChoiceId &&
+          !getChoiceLock(opt, choice, idx)
+      )
+      .sort((a, b) => {
+        const swaps = (i: number) => perModelOpts.filter((o) => valueOf(i, o) !== o.defaultChoiceId).length;
+        return swaps(a) - swaps(b) || Number(a === 0) - Number(b === 0) || a - b;
+      })[0];
+
+  const canSwapWholeSquad = (opt: WargearOption) =>
+    opt.groupMaxNonDefault === undefined &&
+    opt.choices.every(
+      (c) =>
+        c.maxInUnit === undefined && !c.maxPerNModels && c.maxPerModel === undefined && !c.minUnitModels && !c.pointsDelta
+    );
+
+  const hasDrones = Boolean(datasheet.droneRule) && loadout.maxAllowedDrones > 0;
+  const needsLeadChoice = isLeader && isSupport && !attachedTo;
+  const attention = loadout.issues.length > 0 || enhancementLost || needsLeadChoice;
+
+  const summaryLine = [
+    isSquad ? `${rosterUnit.modelCount} 人` : '',
+    describeWeaponsZh(loadout),
+    rosterUnit.selectedDrones.length > 0 ? `無人機 ×${rosterUnit.selectedDrones.length}` : '',
+    assignedEnhancement ? `強化：${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}` : '',
+    attachedTo ? `跟「${labels.get(attachedTo) ?? ''}」一隊` : '',
+    leaders.length > 0 ? `${leaders.join('、')}帶隊` : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
-    <div
-      className={`tac-card dataslate-stripe p-4 space-y-3 transition-colors ${
-        loadout.issues.length > 0 ? 'border-red-500/80 ring-1 ring-red-500/40' : ''
+    <article
+      data-testid={`unit-card-${datasheet.id}`}
+      data-instance={id}
+      ref={cardRef}
+      className={`scroll-mt-[215px] rounded-2xl border bg-[var(--bg-surface)] ${
+        attention
+          ? 'border-amber-500/70'
+          : open
+            ? 'border-[var(--faction-primary)]'
+            : 'border-[var(--border-main)]'
       }`}
     >
-      {/* Header */}
-      <div className="flex items-start justify-between gap-2 border-b border-[var(--border-main)]/75 pb-2.5">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/25 text-[var(--accent-cyan)]">
-              {formatRoleZh(datasheet.role)}
-            </span>
+      <button
+        type="button"
+        data-testid={`unit-card-toggle-${datasheet.id}`}
+        aria-expanded={open}
+        onClick={() => setBuilderOpenUnitId(open ? null : id)}
+        className="w-full min-h-[64px] p-3 flex items-center gap-3 text-left cursor-pointer"
+      >
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="text-sm font-black leading-snug">{name}</span>
             {rosterUnit.isWarlord && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/50 text-[var(--accent-gold)]">
-                <Crown className="w-3 h-3" /> 戰帥
-              </span>
-            )}
-            {pricing.repetitionTax > 0 && (
-              <span className="inline-flex items-center text-[11px] font-mono-hud font-bold px-2 py-0.5 rounded-full bg-red-500/12 border border-red-500/35 text-red-400">
-                第 {pricing.copyIndex} 隊累進稅 +{pricing.repetitionTax}pts
-                <RuleHintPopover
-                  title="11 版累進稅 (Repetition Tax)"
-                  summaryZh="重複編入同名高強度單位超過門檻數量後，後續每一隊須額外加付點數以維持軍表多樣性。"
-                  glossaryQuery="累進稅"
-                />
-              </span>
-            )}
-            {pricing.wargearPoints > 0 && (
-              <span className="text-[11px] font-mono-hud font-bold px-2 py-0.5 rounded-full bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/40 text-[var(--accent-gold)]">
-                裝備 +{pricing.wargearPoints}pts
-              </span>
-            )}
-            {loadout.canObserveAfterAdvance && (
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/35 text-[var(--accent-cyan)]">
-                突進可觀測
-              </span>
-            )}
-            {loadout.issues.length > 0 && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-red-600 text-white">
-                <AlertTriangle className="w-3 h-3" /> 違規 ({loadout.issues.length})
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-600">
+                <Crown className="w-3.5 h-3.5" /> 戰帥
               </span>
             )}
           </div>
-          <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="text-[15px] font-bold tracking-tight">
-              {datasheet.nameZh ?? datasheet.nameEn}
-            </span>
-            <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
-              {datasheet.nameEn}
-            </span>
+          <div data-testid="unit-card-summary" className="text-xs text-[var(--text-muted)] leading-relaxed">
+            {summaryLine || formatRoleZh(datasheet.role)}
           </div>
-          {loadout.defenseBadges.map((badge) => (
-            <div
-              key={badge}
-              className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/12 border border-emerald-500/35 text-emerald-400"
-            >
-              <ShieldAlert className="w-3 h-3" /> {badge}
+          {attention && (
+            <div className="text-xs font-bold text-amber-600 inline-flex items-center gap-1">
+              <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+              {needsLeadChoice ? '還沒選要跟哪一隊' : enhancementLost ? '強化已失效' : '裝備需要調整'}
             </div>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="font-display font-bold text-sm px-2.5 py-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-strong)] text-[var(--faction-text)]">
-            {pricing.totalPoints}
-            <span className="text-[10px] font-normal text-[var(--text-muted)] ml-0.5">pts</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            className={`touch-btn px-2.5 flex items-center justify-center gap-1 rounded-xl border text-xs font-semibold cursor-pointer transition ${
-              expanded
-                ? 'border-[var(--accent-gold)]/70 bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                : 'border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)]/60 text-[var(--text-muted)] hover:text-[var(--text-main)]'
-            }`}
-            title={
-              datasheet.droneRule
-                ? '展開武器選擇、裝備限制與無人機設定'
-                : '展開武器清單、裝備選項與單位能力'
-            }
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-            <span>{hasWargearControls ? '裝備' : '詳情'}</span>
-            {expanded ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
-          </button>
-          <button
-            type="button"
-            onClick={onRemove}
-            className="touch-btn flex items-center justify-center rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] hover:border-red-500/70 text-[var(--text-muted)] hover:text-red-400 cursor-pointer transition"
-            title="移除單位"
-          >
-            <Trash2 className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Official 40K App-Style 7-Stat Nameplate */}
-      <UnitStatNameplate
-        m={loadout.effectiveMove}
-        t={datasheet.stats.t}
-        sv={datasheet.stats.sv}
-        invuln={loadout.effectiveInvuln}
-        w={loadout.effectiveWounds}
-        ld={datasheet.stats.ld}
-        oc={datasheet.stats.oc}
-        moveBuffed={loadout.effectiveMove !== datasheet.stats.m}
-        invulnBuffed={Boolean(loadout.effectiveInvuln && loadout.effectiveInvuln !== datasheet.stats.invuln)}
-        woundsBuffed={loadout.woundsBonus > 0}
-        woundsTitle={loadout.woundsSourceNote}
-      />
-
-      {hasUnverifiedStats(datasheet) && (
-        <p
-          data-testid="unit-unverified-note"
-          className="rounded-xl border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed"
-        >
-          <b>資料待核對：</b>{UNVERIFIED_UNIT_NOTE_ZH}
-        </p>
-      )}
-
-      {/* Equipment Synthesis Notes */}
-      {(loadout.woundsSourceNote || loadout.extraNotes.length > 0) && (
-        <div className="flex flex-wrap gap-1.5 text-xs">
-          {loadout.woundsSourceNote && (
-            <span className="font-mono-hud text-[var(--accent-gold)]">
-              ★ 血量：{loadout.woundsSourceNote}
-            </span>
-          )}
-          {loadout.extraNotes.map((n) => (
-            <span
-              key={n}
-              className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-semibold"
-            >
-              {n}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* Inline Wargear / Drone Restriction Errors + 1-Click Fix */}
-      {loadout.issues.length > 0 && (
-        <div className="rounded-xl border border-red-500/60 bg-red-500/12 p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-red-400 font-bold">
-          <div className="space-y-1 flex-1 min-w-[200px]">
-            {loadout.issues.map((iss, i) => (
-              <div key={i} className="flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                <span>{iss.messageZh}</span>
-              </div>
-            ))}
-          </div>
-          {onFixIllegalWargear && (
-            <button
-              type="button"
-              onClick={onFixIllegalWargear}
-              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 text-white hover:brightness-110 font-black text-xs cursor-pointer transition shadow-sm"
-            >
-              <Sparkles className="w-3.5 h-3.5 shrink-0" /> 一鍵移除違規裝備
-            </button>
           )}
         </div>
-      )}
+        <span className="text-sm font-black tabular-nums shrink-0">{pricing?.totalPoints ?? 0} 分</span>
+        {open ? <ChevronUp className="w-5 h-5 shrink-0" /> : <ChevronDown className="w-5 h-5 shrink-0" />}
+      </button>
 
-      {/* Quick Row: Model Tier, Warlord, Enhancement */}
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        {datasheet.pointsTiers.length > 1 && (
-          <select
-            value={rosterUnit.modelCount}
-            onChange={(e) => {
-              const count = Number(e.target.value);
-              onUpdateUnit((ru) => ({
-                ...ru,
-                modelCount: count,
-                modelSelections: Array.from({ length: count }, (_, idx) => {
-                  const prev = ru.modelSelections[idx];
-                  return (
-                    prev ?? {
-                      modelIndex: idx + 1,
-                      label: idx === 0 && count > 1 ? "隊長 Shas'ui #1" : `模型 #${idx + 1}`,
-                      choices: {},
-                    }
-                  );
-                }),
-              }));
-            }}
-            className="tac-input px-2 py-1.5 text-xs font-bold"
-          >
-            {datasheet.pointsTiers.map((t) => (
-              <option key={t.models} value={t.models}>
-                {t.models} 模型 ({t.basePoints} pts)
-              </option>
-            ))}
-          </select>
-        )}
-
-        {(datasheet.role === 'Character' || datasheet.role === 'Epic Hero') &&
-          (rosterUnit.isWarlord ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--accent-gold)]/45 bg-[var(--accent-gold-bg)]/70 text-[var(--accent-gold)] text-xs font-bold">
-              ★ 戰帥
-            </span>
-          ) : (
-            <button
-              type="button"
-              onClick={onSetWarlord}
-              className="px-2.5 py-1.5 rounded border border-[var(--border-main)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--accent-gold)]/60 font-bold cursor-pointer"
-            >
-              ♛ 設為戰帥
-            </button>
-          ))}
-
-        {(eligibleEnhancements.length > 0 || Boolean(assignedEnhancement)) && (
-          <div className="inline-flex flex-wrap items-center gap-1.5">
-            <select
-              value={rosterUnit.enhancementId ?? ''}
-              onChange={(e) =>
-                onUpdateUnit((ru) => ({ ...ru, enhancementId: e.target.value || undefined }))
-              }
-              aria-label="分遣隊強化選擇"
-              title="v1.7 FAQ：同一單位不可同時裝配 [UPGRADE] 升級與一般強化"
-              className={`tac-input px-2 py-1.5 text-xs max-w-[280px] ${
-                isAssignedEnhancementInactive
-                  ? 'border-red-500/75 bg-red-500/12 text-red-400 font-bold'
-                  : ''
-              }`}
-            >
-              <option value="">{isAssignedEnhancementInactive ? '強化：無（清除失效強化）' : '強化：無'}</option>
-              {isAssignedEnhancementInactive && assignedEnhancement && (
-                <option value={assignedEnhancement.id}>
-                  ⚠ {assignedEnhancement.nameZh ?? assignedEnhancement.nameEn} (+{assignedEnhancement.points}pts・分遣隊未啟用)
-                </option>
-              )}
-              {eligibleEnhancements.map((enh) => (
-                <option key={enh.id} value={enh.id}>
-                  {enh.isUpgrade ? '[Upgrade] ' : ''}
-                  {enh.nameZh ?? enh.nameEn} (+{enh.points}pts)
-                </option>
+      {open && (
+        <div data-testid="unit-card-body" className="p-3 pt-3 space-y-5 border-t border-[var(--border-main)]">
+          {loadout.issues.length > 0 && (
+            <div className="rounded-xl border border-red-500/60 bg-red-500/10 p-3 space-y-2 text-sm">
+              {loadout.issues.map((iss, i) => (
+                <p key={i} className="leading-snug">
+                  {iss.messageZh}
+                </p>
               ))}
-            </select>
-            {eligibleEnhancements.some((e) => e.isUpgrade) &&
-              eligibleEnhancements.some((e) => !e.isUpgrade) && (
-                <span className="text-[10px] text-[var(--text-muted)]">
-                  v1.7 FAQ：[Upgrade] 與一般強化二擇一
-                </span>
-              )}
-            {isAssignedEnhancementInactive && (
               <button
                 type="button"
-                onClick={() => onUpdateUnit((ru) => ({ ...ru, enhancementId: undefined }))}
-                className="px-2 py-1 rounded-lg border border-red-500/60 bg-red-500/15 text-red-400 hover:bg-red-600 hover:text-white text-[11px] font-bold cursor-pointer transition whitespace-nowrap"
-                title="移除此失效強化"
+                onClick={() => {
+                  const { fixedCount } = fixIllegalWargear(id);
+                  showToast(fixedCount > 0 ? `已修正 ${fixedCount} 項裝備` : '沒有可自動修正的裝備', 'info');
+                }}
+                className={`${optionClass(false)} w-full`}
               >
-                清除失效強化
+                自動修正裝備
               </button>
-            )}
-          </div>
-        )}
-
-        {loadout.droneSummaryTags.length > 0 && (
-          <span className="text-xs text-[var(--accent-cyan)] font-mono-hud">
-            無人機：{loadout.droneSummaryTags.join(' · ')}
-          </span>
-        )}
-      </div>
-
-      {/* Leader / Support Attachment Targets */}
-      {datasheet.leaderTargets && datasheet.leaderTargets.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span className="font-bold text-[var(--accent-cyan)]">
-            {datasheet.keywords.includes('SUPPORT') ? '支援附掛目標：' : '領袖可帶隊：'}
-          </span>
-          {datasheet.leaderTargets.map((tid) => (
-            <span
-              key={tid}
-              className="px-1.5 py-0.5 rounded bg-[var(--bg-inset)] border border-[var(--border-main)] text-[var(--text-muted)]"
-            >
-              {unitNameMap?.get(tid) ?? tid}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {/* Expanded Drawer: Wargear Options with Restrictions + Drones + Dynamic Weapons Table */}
-      {expanded && (
-        <div className="border-t border-[var(--border-main)] pt-3 space-y-4">
-          {/* 1. Unit-Wide & Shas'ui-Only Wargear Options */}
-          {(unitWideOpts.length > 0 || shasuiOpts.length > 0) && (
-            <div className="tac-inset p-3 space-y-2.5">
-              <div className="text-xs font-bold text-[var(--accent-gold)]">
-                全隊武裝／載具與隊長專屬裝備
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {unitWideOpts.map((opt) => (
-                  <label key={opt.id} className="block space-y-1">
-                    <span className="text-xs font-bold block">{opt.nameZh ?? opt.nameEn}</span>
-                    {opt.ruleSummaryZh && (
-                      <span className="text-xs text-[var(--text-muted)] block">
-                        {opt.ruleSummaryZh}
-                      </span>
-                    )}
-                    <select
-                      value={rosterUnit.unitWideChoices[opt.id] ?? opt.defaultChoiceId}
-                      onChange={(e) =>
-                        onUpdateUnit((ru) => ({
-                          ...ru,
-                          unitWideChoices: { ...ru.unitWideChoices, [opt.id]: e.target.value },
-                        }))
-                      }
-                      className="tac-input w-full px-2.5 py-1.5 text-xs font-semibold"
-                    >
-                      {opt.choices.map((ch) => (
-                        <option key={ch.id} value={ch.id}>
-                          {ch.labelZh ?? ch.labelEn}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-
-                {shasuiOpts.map((opt) => (
-                  <label key={opt.id} className="block space-y-1">
-                    <span className="text-xs font-bold block text-[var(--accent-cyan)]">
-                      {opt.nameZh ?? opt.nameEn}
-                    </span>
-                    <select
-                      value={normalizedModels[0]?.choices[opt.id] ?? opt.defaultChoiceId}
-                      onChange={(e) => updateModelChoice(1, opt.id, e.target.value)}
-                      className="tac-input w-full px-2.5 py-1.5 text-xs font-semibold"
-                    >
-                      {opt.choices.map((ch) => (
-                        <option key={ch.id} value={ch.id}>
-                          {ch.labelZh ?? ch.labelEn}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-              </div>
             </div>
           )}
 
-          {/* 2. Per-Model Weapon / Hardpoint Configurator with Live Restriction Counters */}
-          {perModelOpts.length > 0 && (
-            <div className="tac-inset p-3 space-y-3">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[var(--accent-gold)]">
-                    逐模型武器與硬點配置（自動套用上限與人數限制）
-                  </span>
-                  {/* Batch Apply for unrestricted options only */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {perModelOpts
-                      .filter(
-                        (opt) =>
-                          opt.groupMaxNonDefault === undefined &&
-                          !opt.choices.some(
-                            (c) =>
-                              c.maxInUnit !== undefined ||
-                              c.maxPerNModels !== undefined ||
-                              c.maxPerModel !== undefined
-                          )
-                      )
-                      .map((opt) => (
-                        <select
-                          key={`batch-${opt.id}`}
-                          defaultValue=""
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            if (!val) return;
-                            onUpdateUnit((ru) => ({
-                              ...ru,
-                              modelSelections: normalizedModels.map((m, idx) =>
-                                opt.excludeLeaderModel && ru.modelCount > 1 && idx === 0
-                                  ? m
-                                  : { ...m, choices: { ...m.choices, [opt.id]: val } }
-                              ),
-                            }));
-                            e.target.value = '';
-                          }}
-                          className="tac-input px-2 py-1 text-xs"
-                        >
-                          <option value="">批次套用全部：{opt.nameZh ?? opt.nameEn}...</option>
-                          {opt.choices.map((ch) => (
-                            <option key={ch.id} value={ch.id}>
-                              {ch.labelZh ?? ch.labelEn}
-                            </option>
-                          ))}
-                        </select>
-                      ))}
-                  </div>
-                </div>
-
-                {/* Official Restriction Summaries + Live Counters */}
-                {perModelOpts.map((opt) => {
-                  const usage = loadout.optionUsage[opt.id];
-                  const hasCapBadges =
-                    opt.groupMaxNonDefault !== undefined ||
-                    opt.choices.some((c) => c.maxInUnit || c.maxPerNModels || c.minUnitModels);
-                  if (!opt.ruleSummaryZh && !hasCapBadges) return null;
+          {datasheet.pointsTiers.length > 1 && (
+            <Section title="人數">
+              <div className="flex flex-wrap gap-2">
+                {datasheet.pointsTiers.map((tier) => {
+                  const active = tier.models === rosterUnit.modelCount;
+                  const taxes = tier.repetitionTax ?? [];
+                  const tax = taxes[Math.min((pricing?.copyIndex ?? 1) - 1, taxes.length - 1)] ?? 0;
+                  const extra =
+                    tier.basePoints + tax - (pricing?.basePoints ?? 0) - (pricing?.repetitionTax ?? 0);
+                  const shortBy = extra > 0 ? Math.max(0, extra - remaining) : 0;
                   return (
-                    <div
-                      key={`rule-${opt.id}`}
-                      className="rounded border border-[var(--border-main)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs space-y-1"
+                    <button
+                      key={tier.models}
+                      type="button"
+                      data-testid={`unit-size-${tier.models}`}
+                      aria-pressed={active}
+                      disabled={!active && shortBy > 0}
+                      onClick={() => updateUnit((ru) => resizeRosterUnit(ru, datasheet, tier.models))}
+                      className={optionClass(active)}
                     >
-                      {opt.ruleSummaryZh && (
-                        <div className="text-[var(--text-muted)]">📌 {opt.ruleSummaryZh}</div>
-                      )}
-                      {usage && hasCapBadges && (
-                        <div className="flex flex-wrap gap-1.5 font-mono-hud">
-                          {opt.groupMaxNonDefault !== undefined && (
-                            <span
-                              className={`px-1.5 py-0.5 rounded font-bold ${
-                                usage.nonDefaultUsed > opt.groupMaxNonDefault
-                                  ? 'bg-red-600 text-white'
-                                  : usage.nonDefaultUsed === opt.groupMaxNonDefault
-                                    ? 'bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
-                                    : 'bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
-                              }`}
-                            >
-                              {opt.nameZh ?? opt.nameEn} 額度：{usage.nonDefaultUsed} /{' '}
-                              {opt.groupMaxNonDefault}
-                            </span>
-                          )}
-                          {opt.choices
-                            .filter((c) => c.id !== opt.defaultChoiceId)
-                            .map((ch) => {
-                              const used = usage.choiceCounts[ch.id] ?? 0;
-                              const { cap, blockedByMinModels } = getEffectiveChoiceCap(
-                                ch,
-                                rosterUnit.modelCount
-                              );
-                              return (
-                                <span
-                                  key={ch.id}
-                                  className={`px-1.5 py-0.5 rounded border ${
-                                    blockedByMinModels
-                                      ? 'border-[var(--border-main)] text-[var(--text-muted)]'
-                                      : cap !== undefined && used > cap
-                                        ? 'border-red-500 bg-red-500/20 text-red-400 font-bold'
-                                        : 'border-[var(--border-main)] text-[var(--text-main)]'
-                                  }`}
-                                >
-                                  {ch.labelZh ?? ch.labelEn}：
-                                  {blockedByMinModels
-                                    ? `需 ${blockedByMinModels} 模解鎖`
-                                    : `${used}${cap !== undefined ? `/${cap}` : ''}`}
-                                </span>
-                              );
-                            })}
-                        </div>
-                      )}
-                    </div>
+                      {tier.models} 人 · {tier.basePoints + tax} 分
+                      {!active && shortBy > 0 && <span className="block text-xs">還差 {shortBy} 分</span>}
+                    </button>
                   );
                 })}
               </div>
+            </Section>
+          )}
 
-              {/* Model-by-Model Selector Rows (collapsed behind toggle for multi-model squads in Novice mode) */}
-              {rosterUnit.modelCount > 1 && (
-                <button
-                  type="button"
-                  onClick={() => setShowPerModelDetails((v) => !v)}
-                  aria-expanded={showPerModelDetails}
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-main)] bg-[var(--bg-surface)] hover:border-[var(--accent-gold)]/60 flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] transition cursor-pointer"
-                >
-                  <span>
-                    進階逐模型微調（#1～#{rosterUnit.modelCount}）
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--accent-gold)]">
-                    {showPerModelDetails ? '收合' : '展開微調'}
-                    {showPerModelDetails ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </span>
-                </button>
-              )}
-
-              {(rosterUnit.modelCount <= 1 || showPerModelDetails) && (
-              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
-                {normalizedModels.map((ms, mIdx) => {
-                  const rowOpts = perModelOpts.filter(
-                    (opt) => !(opt.excludeLeaderModel && rosterUnit.modelCount > 1 && mIdx === 0)
-                  );
-                  if (rowOpts.length === 0) {
-                    return (
-                      <div
-                        key={ms.modelIndex}
-                        className="flex flex-wrap items-center gap-2 text-xs bg-[var(--bg-surface)] border border-[var(--border-main)] rounded px-2.5 py-2"
-                      >
-                        <span className="font-mono-hud font-bold text-[var(--accent-gold)] w-32 shrink-0">
-                          {ms.label}
-                        </span>
-                        <span className="text-[var(--text-muted)]">
-                          由上方「隊長／老大專屬裝備」欄位控制
-                        </span>
-                      </div>
-                    );
-                  }
+          {isLeader && (
+            <Section title="帶哪一隊" note={isSupport ? '支援角色一定要跟隊' : '可以不帶'}>
+              <div className="space-y-2" data-testid="lead-options">
+                {!isSupport && leadOptions.length > 0 && (
+                  <button
+                    type="button"
+                    aria-pressed={!attachedTo}
+                    onClick={() => setUnitAttachment(id)}
+                    className={`${optionClass(!attachedTo)} w-full text-left`}
+                  >
+                    單獨行動
+                  </button>
+                )}
+                {leadOptions.map((o) => {
+                  const active = attachedTo === o.instanceId;
                   return (
-                    <div
-                      key={ms.modelIndex}
-                      className="flex flex-wrap items-center gap-2 text-xs bg-[var(--bg-surface)] border border-[var(--border-main)] rounded px-2.5 py-2"
+                    <button
+                      key={o.instanceId}
+                      type="button"
+                      data-testid={`lead-${o.instanceId}`}
+                      aria-pressed={active}
+                      disabled={!active && !o.canAttach}
+                      onClick={() => setUnitAttachment(id, o.instanceId)}
+                      className={`${optionClass(active)} w-full text-left flex items-center justify-between gap-2`}
                     >
-                      <span className="font-mono-hud font-bold text-[var(--accent-gold)] w-32 shrink-0">
-                        {ms.label}
+                      <span>{o.nameZh}</span>
+                      {active ? (
+                        <Check className="w-4 h-4 shrink-0" />
+                      ) : (
+                        !o.canAttach && <span className="text-xs">{o.disabledReason}</span>
+                      )}
+                    </button>
+                  );
+                })}
+                {leadOptions.length === 0 && (
+                  <div className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2 text-sm">
+                    <p>軍表裡還沒有能帶的部隊。{describeLeadTargetsZh(datasheet, faction)}</p>
+                    <button type="button" onClick={onFindUnits} className={`${optionClass(false)} w-full`}>
+                      回去加一隊
+                    </button>
+                  </div>
+                )}
+              </div>
+            </Section>
+          )}
+
+          {isCharacter && (
+            <button
+              type="button"
+              data-testid="set-warlord"
+              aria-pressed={rosterUnit.isWarlord}
+              onClick={() => setWarlord(id)}
+              className={`${optionClass(rosterUnit.isWarlord)} w-full inline-flex items-center justify-center gap-1.5`}
+            >
+              <Crown className="w-4 h-4" />
+              {rosterUnit.isWarlord ? '這位是全軍戰帥（Warlord）' : '設為戰帥（Warlord）'}
+            </button>
+          )}
+
+          {(enhancementOptions.length > 0 || enhancementLost) && (
+            <details className="rounded-xl border border-[var(--border-main)]" open={enhancementLost || undefined}>
+              <summary className="min-h-[44px] px-3 py-2.5 text-sm font-black cursor-pointer">
+                強化（Enhancement）
+                <span className="ml-1.5 text-xs font-semibold text-[var(--text-muted)]">
+                  {assignedEnhancement
+                    ? `${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}${enhancementLost ? '（目前分遣隊不能用）' : ''}`
+                    : '選填'}
+                </span>
+              </summary>
+              <div className="p-3 pt-0 space-y-2">
+                {rosterUnit.enhancementId && (
+                  <button
+                    type="button"
+                    onClick={() => updateUnit((ru) => ({ ...ru, enhancementId: undefined }))}
+                    className={`${optionClass(false)} w-full text-left`}
+                  >
+                    不帶強化
+                  </button>
+                )}
+                {enhancementOptions.map((enh) => {
+                  const active = rosterUnit.enhancementId === enh.id;
+                  const lock = active ? '' : getEnhancementLock(enh);
+                  return (
+                    <button
+                      key={enh.id}
+                      type="button"
+                      aria-pressed={active}
+                      disabled={Boolean(lock)}
+                      onClick={() => updateUnit((ru) => ({ ...ru, enhancementId: enh.id }))}
+                      className={`${optionClass(active)} w-full text-left py-2`}
+                    >
+                      <span className="flex items-center justify-between gap-2">
+                        <span>{enh.nameZh ?? enh.nameEn}</span>
+                        <span className="text-xs shrink-0">{lock || `+${enh.points} 分`}</span>
                       </span>
-                      <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-w-[200px]">
-                        {rowOpts.map((opt) => {
-                          const currentVal = ms.choices[opt.id] ?? opt.defaultChoiceId;
+                      <span className="block text-xs font-normal leading-relaxed text-[var(--text-muted)]">
+                        {getEnhancementPlainImpact(enh).replace(/^這會影響什麼：\+\d+ 分，/, '')}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </details>
+          )}
+
+          {datasheet.wargearOptions.length > 0 && (
+            <Section title="武器與裝備" note="不改就用預設">
+              <div className="space-y-3" data-testid="wargear-options">
+                {[...unitWideOpts, ...leaderOpts].map((opt) => {
+                  const forLeader = opt.scope === 'shasui-only';
+                  const current = forLeader
+                    ? valueOf(0, opt)
+                    : (rosterUnit.unitWideChoices[opt.id] ?? opt.defaultChoiceId);
+                  return (
+                    <label key={opt.id} className="block space-y-1">
+                      <span className="text-sm font-bold block">
+                        {opt.nameZh ?? opt.nameEn}
+                        {forLeader && isSquad && (
+                          <span className="ml-1.5 text-xs font-semibold text-[var(--text-muted)]">只有隊長</span>
+                        )}
+                      </span>
+                      {opt.ruleSummaryZh && (
+                        <span className="text-xs text-[var(--text-muted)] block leading-relaxed">
+                          {opt.ruleSummaryZh}
+                        </span>
+                      )}
+                      <select
+                        value={current}
+                        onChange={(e) => {
+                          const choiceId = e.target.value;
+                          if (forLeader) setModelChoices([0], opt.id, choiceId);
+                          else
+                            updateUnit((ru) => ({
+                              ...ru,
+                              unitWideChoices: { ...ru.unitWideChoices, [opt.id]: choiceId },
+                            }));
+                        }}
+                        className={selectClass}
+                      >
+                        {opt.choices.map((ch) => {
+                          const lock = getPointsLock(opt, ch, current);
                           return (
-                            <div key={opt.id} className="flex flex-col gap-0.5">
-                              {rowOpts.length > 1 && (
-                                <span className="text-xs text-[var(--text-muted)]">
-                                  {opt.nameZh ?? opt.nameEn}
-                                </span>
-                              )}
-                              <select
-                                value={currentVal}
-                                onChange={(e) =>
-                                  updateModelChoice(ms.modelIndex, opt.id, e.target.value)
-                                }
-                                className="tac-input px-2 py-1 text-xs"
-                              >
-                                {opt.choices.map((ch) => {
-                                  const reason = getOptionDisabledReason(
-                                    opt,
-                                    ch.id,
-                                    currentVal,
-                                    mIdx
-                                  );
-                                  return (
-                                    <option key={ch.id} value={ch.id} disabled={Boolean(reason)}>
-                                      {ch.labelZh ?? ch.labelEn}
-                                      {reason ? ` [${reason}]` : ''}
-                                    </option>
-                                  );
-                                })}
-                              </select>
-                            </div>
+                            <option key={ch.id} value={ch.id} disabled={Boolean(lock)}>
+                              {labelOf(ch)}
+                              {pointsNote(ch)}
+                              {lock ? `［${lock}］` : ''}
+                            </option>
                           );
                         })}
-                      </div>
-                    </div>
+                      </select>
+                    </label>
                   );
                 })}
-              </div>
-              )}
-            </div>
-          )}
 
-          {/* 3. Drone Auto-Synthesis Panel (T'au / Units with droneRule only) */}
-          {(factionId === 'tau' || Boolean(datasheet.droneRule)) && (
-          <div className="tac-inset p-3 space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-cyan)]">
-                <Cpu className="w-4 h-4" /> 無人機配置
-                {loadout.maxAllowedDrones > 0 && (
-                  <span className="font-mono-hud px-1.5 py-0.5 rounded bg-black/25 text-[var(--accent-gold)]">
-                    已選 {rosterUnit.selectedDrones.length} / {loadout.maxAllowedDrones} 架
-                  </span>
-                )}
-              </span>
-              {loadout.tokenNotice && (
-                <span className="text-xs text-[var(--accent-gold)]">{loadout.tokenNotice}</span>
-              )}
-            </div>
-
-            {!datasheet.droneRule || loadout.maxAllowedDrones === 0 ? (
-              <div className="text-xs text-[var(--text-muted)]">
-                此單位依第 11 版規則不可額外配置戰術無人機。
-              </div>
-            ) : (
-              <>
-                <div className="text-xs text-[var(--text-muted)]">
-                  📌 {datasheet.droneRule.ruleSummaryZh}
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {datasheet.droneRule.allowedTypes.map((dt) => {
-                    const def = TAU_DRONE_CATALOG[dt];
-                    const cnt = countDrone(dt);
-                    const typeCap = datasheet.droneRule?.maxPerType?.[dt];
-                    const atTotalCap = rosterUnit.selectedDrones.length >= loadout.maxAllowedDrones;
-                    const atTypeCap = typeCap !== undefined && cnt >= typeCap;
+                {useSteppers &&
+                  perModelOpts.map((opt) => {
+                    const takers = models.map((_, i) => i).filter((i) => !isLeaderOnlyModel(i, opt));
+                    const base = opt.choices.find((c) => c.id === opt.defaultChoiceId);
+                    const onDefault = takers.filter((i) => valueOf(i, opt) === opt.defaultChoiceId).length;
                     return (
-                      <div
-                        key={dt}
-                        title={`${def.nameZh} (${def.nameEn})：${def.shortEffectZh}`}
-                        className={`rounded-xl border p-2.5 flex items-start justify-between gap-2.5 ${
-                          cnt > 0
-                            ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)]'
-                            : 'border-[var(--border-main)] bg-[var(--bg-surface)]'
-                        }`}
-                      >
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <div className="text-xs font-bold leading-snug">
-                            {def.nameZh}
-                            {typeCap !== undefined && (
-                              <span className="ml-1 text-xs font-mono-hud text-[var(--accent-gold)]">
-                                ({cnt}/{typeCap})
-                              </span>
-                            )}
+                      <div key={opt.id} className="rounded-xl border border-[var(--border-main)] p-3 space-y-2">
+                        <div className="text-sm font-bold">{opt.nameZh ?? opt.nameEn}</div>
+                        {opt.ruleSummaryZh && (
+                          <p className="text-xs text-[var(--text-muted)] leading-relaxed">{opt.ruleSummaryZh}</p>
+                        )}
+                        {base && (
+                          <div className="flex items-center justify-between gap-2 text-sm text-[var(--text-muted)]">
+                            <span>預設：{labelOf(base)}</span>
+                            <span className="font-black tabular-nums shrink-0">{onDefault} 人</span>
                           </div>
-                          <div className="text-xs text-[var(--text-muted)] leading-relaxed break-words">
-                            {def.shortEffectZh}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1 shrink-0 pt-0.5">
-                          <button
-                            type="button"
-                            onClick={() => onToggleDrone(dt, 'remove')}
-                            disabled={cnt === 0}
-                            aria-label={`減少 ${def.nameZh}`}
-                            className="touch-btn rounded border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
-                          >
-                            <Minus className="w-4 h-4" />
-                          </button>
-                          <span className="w-6 text-center font-mono-hud text-sm font-black">
-                            {cnt}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => onToggleDrone(dt, 'add')}
-                            disabled={atTotalCap || atTypeCap}
-                            aria-label={`新增 ${def.nameZh}`}
-                            className="touch-btn rounded border border-[var(--accent-cyan)] text-[var(--accent-cyan)] flex items-center justify-center disabled:opacity-25 cursor-pointer"
-                          >
-                            <Plus className="w-4 h-4" />
-                          </button>
-                        </div>
+                        )}
+                        {opt.choices
+                          .filter((c) => c.id !== opt.defaultChoiceId)
+                          .map((ch) => {
+                            const holders = takers.filter((i) => valueOf(i, opt) === ch.id);
+                            const taker = findTaker(opt, ch);
+                            const lock =
+                              taker === undefined
+                                ? (getChoiceLock(opt, ch, takers.find((i) => valueOf(i, opt) === opt.defaultChoiceId) ?? takers[0]) ??
+                                  '')
+                                : '';
+                            return (
+                              <div key={ch.id} className="flex items-center gap-2">
+                                <div className="min-w-0 flex-1 text-sm font-semibold leading-snug">
+                                  {labelOf(ch)}
+                                  {pointsNote(ch)}
+                                  {lock && holders.length === 0 && (
+                                    <span className="block text-xs font-normal text-[var(--text-muted)]">{lock}</span>
+                                  )}
+                                </div>
+                                {canSwapWholeSquad(opt) && holders.length < takers.length && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setModelChoices(takers, opt.id, ch.id)}
+                                    className="min-h-[44px] px-2 text-xs font-bold underline underline-offset-4 cursor-pointer shrink-0"
+                                  >
+                                    全換
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  aria-label={`減少 ${labelOf(ch)}`}
+                                  disabled={holders.length === 0}
+                                  onClick={() =>
+                                    setModelChoices([holders[holders.length - 1]], opt.id, opt.defaultChoiceId)
+                                  }
+                                  className={`${optionClass(false)} min-w-[44px] !px-0 flex items-center justify-center shrink-0`}
+                                >
+                                  <Minus className="w-4 h-4" />
+                                </button>
+                                <span className="w-6 text-center text-sm font-black tabular-nums">{holders.length}</span>
+                                <button
+                                  type="button"
+                                  aria-label={`增加 ${labelOf(ch)}`}
+                                  disabled={taker === undefined}
+                                  onClick={() => taker !== undefined && setModelChoices([taker], opt.id, ch.id)}
+                                  className={`${optionClass(false)} min-w-[44px] !px-0 flex items-center justify-center shrink-0`}
+                                >
+                                  <Plus className="w-4 h-4" />
+                                </button>
+                              </div>
+                            );
+                          })}
                       </div>
                     );
                   })}
-                </div>
-              </>
-            )}
-          </div>
-          )}
 
-          {/* 4. Dynamically Resolved Weapons List (2-line cards on mobile, full table on desktop) */}
-          <div className="sm:hidden border border-[var(--border-main)] rounded-xl divide-y divide-[var(--border-main)] bg-[var(--bg-surface)]">
-            <div className="px-3 py-1.5 bg-[var(--bg-inset)] text-[11px] font-bold text-[var(--text-muted)]">
-              已裝備武器清單（隨選擇即時更新）
-            </div>
-            {[...loadout.rangedWeapons, ...loadout.meleeWeapons].map(({ weapon: w, equippedCount }) => (
-              <div key={w.id} className="p-2.5 space-y-1.5">
-                {/* Line 1: Weapon Name + Count + Calculator Button */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold leading-snug text-[var(--text-main)]">
-                      {w.nameZh ?? w.nameEn}
-                      <span className="ml-1.5 font-mono-hud font-black text-[var(--accent-cyan)]">
-                        ×{equippedCount}
-                      </span>
-                      {w.sourceNote && (
-                        <span className="ml-1 text-[10px] px-1 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]">
-                          無人機
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-[10px] font-mono-hud text-[var(--text-muted)] truncate">
-                      {w.nameEn}
-                    </div>
-                  </div>
+                {perModelOpts.length > 0 && useSteppers && !noviceMode && (
                   <button
                     type="button"
-                    onClick={() =>
-                      onOpenCalculator(w, equippedCount, datasheet.nameZh ?? datasheet.nameEn)
-                    }
-                    aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
-                    className="min-h-[36px] px-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-inset)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer"
-                    title="帶入快速攻防致傷計算機"
+                    aria-expanded={showEveryModel}
+                    onClick={() => setShowEveryModel((v) => !v)}
+                    className={`${optionClass(false)} w-full`}
                   >
-                    <Calculator className="w-3.5 h-3.5" />
-                    <span className="text-[11px] font-bold">試算</span>
+                    {showEveryModel ? '收起逐一指定' : '逐一指定每個模型'}
                   </button>
-                </div>
-
-                {/* Line 2: Compact 6-Stat Strip */}
-                <div className="grid grid-cols-6 gap-1 rounded-lg bg-[var(--bg-inset)] px-1.5 py-1 text-center font-mono-hud tabular-nums">
-                  <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">射程</div>
-                    <div className="text-[11px] font-bold mt-0.5 whitespace-nowrap">
-                      {w.range === 'Melee' ? '近戰' : w.range}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
-                      {noviceMode ? 'A攻擊' : 'A'}
-                    </div>
-                    <div className="text-[11px] font-bold text-[var(--accent-gold)] mt-0.5">{w.attacks}</div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
-                      {noviceMode
-                        ? w.range === 'Melee'
-                          ? 'WS命中'
-                          : 'BS命中'
-                        : w.range === 'Melee'
-                          ? 'WS'
-                          : 'BS'}
-                    </div>
-                    <div className="text-[11px] font-bold mt-0.5">
-                      {w.skill === 'N/A' ? '自動' : w.skill}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
-                      {noviceMode ? 'S力量' : 'S'}
-                    </div>
-                    <div className="text-[11px] font-bold mt-0.5">{w.strength}</div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
-                      {noviceMode ? 'AP破甲' : 'AP'}
-                    </div>
-                    <div className="text-[11px] font-bold text-[var(--accent-cyan)] mt-0.5">{w.ap}</div>
-                  </div>
-                  <div>
-                    <div className="text-[9px] text-[var(--text-muted)] leading-none">
-                      {noviceMode ? 'D傷害' : 'D'}
-                    </div>
-                    <div className="text-[11px] font-bold mt-0.5">{w.damage}</div>
-                  </div>
-                </div>
-
-                {w.keywords.length > 0 && (
-                  <div className="flex flex-wrap gap-1 pt-0.5">
-                    {w.keywords.map((kw) => (
-                      <KeywordPill key={kw} label={kw} />
-                    ))}
-                  </div>
                 )}
-              </div>
-            ))}
-          </div>
 
-          <div className="hidden sm:block overflow-x-auto border border-[var(--border-main)] rounded">
-            <table className="w-full text-xs">
-              <thead className="bg-[var(--bg-inset)] font-mono-hud text-[var(--text-muted)]">
-                <tr>
-                  <th className="text-left p-2">已裝備武器清單（隨選擇即時更新）</th>
-                  <th className="p-2">數量</th>
-                  <th className="p-2">射程</th>
-                  <th className="p-2">
-                    A{noviceMode && <div className="text-[9px] font-sans font-normal">攻擊</div>}
-                  </th>
-                  <th className="p-2">
-                    BS/WS{noviceMode && <div className="text-[9px] font-sans font-normal">命中</div>}
-                  </th>
-                  <th className="p-2">
-                    S{noviceMode && <div className="text-[9px] font-sans font-normal">力量</div>}
-                  </th>
-                  <th className="p-2">
-                    AP{noviceMode && <div className="text-[9px] font-sans font-normal">破甲</div>}
-                  </th>
-                  <th className="p-2">
-                    D{noviceMode && <div className="text-[9px] font-sans font-normal">傷害</div>}
-                  </th>
-                  <th className="p-2">試算</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border-main)]">
-                {[...loadout.rangedWeapons, ...loadout.meleeWeapons].map(({ weapon: w, equippedCount }) => (
-                  <tr key={w.id}>
-                    <td className="p-2">
-                      <div className="font-bold">
-                        {w.nameZh ?? w.nameEn}
-                        {w.sourceNote && (
-                          <span className="ml-1.5 text-xs px-1 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]">
-                            無人機
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-xs font-mono-hud text-[var(--text-muted)]">{w.nameEn}</div>
-                      {w.keywords.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-1">
-                          {w.keywords.map((kw) => (
-                            <KeywordPill key={kw} label={kw} />
-                          ))}
-                        </div>
-                      )}
-                    </td>
-                    <td className="p-2 text-center font-mono-hud font-black text-[var(--accent-cyan)]">
-                      ×{equippedCount}
-                    </td>
-                    <td className="p-2 text-center font-mono-hud whitespace-nowrap">{w.range === 'Melee' ? '近戰' : w.range}</td>
-                    <td className="p-2 text-center font-mono-hud text-[var(--accent-gold)] font-bold">
-                      {w.attacks}
-                    </td>
-                    <td className="p-2 text-center font-mono-hud">{w.skill === 'N/A' ? '自動' : w.skill}</td>
-                    <td className="p-2 text-center font-mono-hud">{w.strength}</td>
-                    <td className="p-2 text-center font-mono-hud text-[var(--accent-cyan)]">{w.ap}</td>
-                    <td className="p-2 text-center font-mono-hud font-bold">{w.damage}</td>
-                    <td className="p-2 text-center">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenCalculator(w, equippedCount, datasheet.nameZh ?? datasheet.nameEn)
-                        }
-                        aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
-                        className="touch-btn px-2 rounded border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center justify-center gap-1 cursor-pointer"
-                        title="帶入快速攻防致傷計算機"
+                {perModelOpts.length > 0 &&
+                  (!useSteppers || (showEveryModel && !noviceMode)) &&
+                  models.map((m, idx) => {
+                    const opts = perModelOpts.filter((o) => !isLeaderOnlyModel(idx, o));
+                    if (opts.length === 0) return null;
+                    return (
+                      <fieldset
+                        key={m.modelIndex}
+                        className="min-w-0 rounded-xl border border-[var(--border-main)] p-3 space-y-2"
                       >
-                        <Calculator className="w-4 h-4" />
-                        <span className="text-xs font-bold">試算</span>
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Abilities with <RuleText> */}
-          <div className="space-y-1.5">
-            {datasheet.abilities.map((ab) => (
-              <div key={ab.id} className="tac-inset p-2.5 text-xs">
-                <span className="font-bold text-[var(--accent-gold)]">{ab.nameEn}：</span>
-                <RuleText text={ab.textZh ?? ab.textEn} />
+                        {isSquad && <legend className="px-1 text-xs font-bold">{m.label}</legend>}
+                        {opts.map((opt) => (
+                          <label key={opt.id} className="block space-y-1">
+                            <span className="text-xs text-[var(--text-muted)]">{opt.nameZh ?? opt.nameEn}</span>
+                            <select
+                              value={valueOf(idx, opt)}
+                              onChange={(e) => setModelChoices([idx], opt.id, e.target.value)}
+                              className={selectClass}
+                            >
+                              {opt.choices.map((ch) => {
+                                const lock = getChoiceLock(opt, ch, idx);
+                                return (
+                                  <option key={ch.id} value={ch.id} disabled={Boolean(lock)}>
+                                    {labelOf(ch)}
+                                    {pointsNote(ch)}
+                                    {lock ? `［${lock}］` : ''}
+                                  </option>
+                                );
+                              })}
+                            </select>
+                          </label>
+                        ))}
+                      </fieldset>
+                    );
+                  })}
               </div>
-            ))}
-          </div>
+            </Section>
+          )}
 
-          {/* Effective Keywords */}
-          <div className="flex flex-wrap gap-1">
-            {loadout.effectiveKeywords.map((kw) => (
-              <KeywordPill key={kw} label={kw} />
-            ))}
-          </div>
+          {hasDrones && datasheet.droneRule && (
+            <Section title="無人機" note={`${rosterUnit.selectedDrones.length}/${loadout.maxAllowedDrones} 架`}>
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">{datasheet.droneRule.ruleSummaryZh}</p>
+              {datasheet.droneRule.allowedTypes.map((type) => {
+                const drone = TAU_DRONE_CATALOG[type];
+                const count = rosterUnit.selectedDrones.filter((d) => d === type).length;
+                const typeCap = datasheet.droneRule?.maxPerType?.[type];
+                const full =
+                  rosterUnit.selectedDrones.length >= loadout.maxAllowedDrones ||
+                  (typeCap !== undefined && count >= typeCap);
+                return (
+                  <div key={type} className="flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-bold">{drone.nameZh}</div>
+                      <div className="text-xs text-[var(--text-muted)] leading-relaxed">{drone.shortEffectZh}</div>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`減少 ${drone.nameZh}`}
+                      disabled={count === 0}
+                      onClick={() => toggleUnitDrone(id, type, 'remove')}
+                      className={`${optionClass(false)} min-w-[44px] !px-0 flex items-center justify-center shrink-0`}
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <span className="w-6 text-center text-sm font-black tabular-nums">{count}</span>
+                    <button
+                      type="button"
+                      aria-label={`增加 ${drone.nameZh}`}
+                      disabled={full}
+                      onClick={() => toggleUnitDrone(id, type, 'add')}
+                      className={`${optionClass(false)} min-w-[44px] !px-0 flex items-center justify-center shrink-0`}
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                );
+              })}
+              {loadout.tokenNotice && <p className="text-xs text-[var(--text-muted)]">{loadout.tokenNotice}</p>}
+            </Section>
+          )}
+
+          <details className="rounded-xl border border-[var(--border-main)]" data-testid="unit-card-stats">
+            <summary className="min-h-[44px] px-3 py-2.5 text-sm font-black cursor-pointer">數值、武器表與技能</summary>
+            <div className="p-3 pt-1 space-y-4">
+              <UnitInfoBody
+                unit={datasheet}
+                rosterUnit={rosterUnit}
+                factionId={factionId}
+                onCalculate={(weapon, weaponCount) =>
+                  openCalculatorWithWeapon({ weapon, weaponCount, unitNameZh: datasheet.nameZh ?? datasheet.nameEn })
+                }
+              />
+              {[...loadout.defenseBadges, ...loadout.extraNotes].map((note) => (
+                <p key={note} className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  {note}
+                </p>
+              ))}
+              <div className="flex flex-wrap gap-1.5">
+                {loadout.effectiveKeywords.map((kw) => (
+                  <KeywordPill key={kw} label={kw} />
+                ))}
+              </div>
+            </div>
+          </details>
+
+          <button
+            type="button"
+            data-testid="unit-card-remove"
+            onClick={() => removeUnitFromRoster(id)}
+            className="w-full min-h-[44px] text-sm font-bold text-red-500 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Trash2 className="w-4 h-4" /> 移除這一隊
+          </button>
         </div>
       )}
-    </div>
+    </article>
   );
 };

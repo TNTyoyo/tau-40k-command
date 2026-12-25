@@ -7,8 +7,11 @@ function averageRoll(value: string | number): number {
   return (Number(m[1] || 1) * (Number(m[2]) + 1)) / 2 + Number(m[3] || 0);
 }
 
-const bestOutput = (weapons: WeaponProfile[]) =>
-  Math.max(0, ...weapons.map((w) => averageRoll(w.attacks) * averageRoll(w.damage) * Math.max(1, Number(w.strength) || 1)));
+/** Rough firepower of one weapon, only good for ranking a unit's own weapons against each other. */
+export const estimateWeaponOutput = (w: WeaponProfile): number =>
+  averageRoll(w.attacks) * averageRoll(w.damage) * Math.max(1, Number(w.strength) || 1);
+
+const bestOutput = (weapons: WeaponProfile[]) => Math.max(0, ...weapons.map(estimateWeaponOutput));
 
 /** One plain sentence on what a unit is for, worked out only from its own datasheet numbers and keywords. */
 export function describeUnitRoleZh(unit: UnitDatasheet): string {

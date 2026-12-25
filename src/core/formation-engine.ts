@@ -76,6 +76,13 @@ export function isLeaderDatasheet(ds?: UnitDatasheet): boolean {
   return isChar && (ds.leaderTargets?.length ?? 0) > 0;
 }
 
+/** True while a Leader or Support still has a living unit around it; afterwards it stands on its own. */
+export function isLedUnitAlive(unit: LiveUnitState, allUnits: LiveUnitState[]): boolean {
+  if (!unit.attachedToInstanceId) return false;
+  const bodyguard = allUnits.find((u) => u.instanceId === unit.attachedToInstanceId);
+  return Boolean(bodyguard && bodyguard.currentModels > 0 && bodyguard.deploymentStatus !== 'destroyed');
+}
+
 /**
  * Assigns `#1`, `#2`, ... suffixes when multiple unit instances share the same datasheet unitId.
  */

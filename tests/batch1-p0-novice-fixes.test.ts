@@ -73,24 +73,14 @@ test('Batch 1 P0 (1.2): Fresh store and first faction switch start with an empty
   useAppStore.getState().setNoviceMode(true);
   useAppStore.getState().setActiveFactionId('tau');
 
-  const builderSrc = fs.readFileSync(
-    path.resolve('src/components/Builder/BuilderPage.tsx'),
-    'utf8'
-  );
-  assert.ok(builderSrc.includes('data-testid="novice-step-1-faction"'));
-  assert.ok(builderSrc.includes('data-testid="novice-step-2-starter1k"'));
-  assert.ok(builderSrc.includes('data-testid="novice-step-3-wizard"'));
-
-  const checklistSrc = fs.readFileSync(
-    path.resolve('src/components/Builder/ModelChecklistBuilder.tsx'),
-    'utf8'
-  );
-  // Decluttered: the header picks the faction and the single bottom button opens the battle setup
-  assert.equal(checklistSrc.includes('checklist-novice-3step-guide'), false);
-  assert.ok(checklistSrc.includes('checklist-ready-${size}'));
-  assert.ok(checklistSrc.includes('data-testid="checklist-primary-cta"'));
-  assert.ok(checklistSrc.includes('startNewBattleWizard();'));
-  assert.equal(checklistSrc.includes('startQuickBattle'), false);
+  const builderSrc = fs.readFileSync(path.resolve('src/components/Builder/BuilderPage.tsx'), 'utf8');
+  const pickSrc = fs.readFileSync(path.resolve('src/components/Builder/PickStep.tsx'), 'utf8');
+  // One page with two steps; the single bottom button moves on and then opens the battle setup
+  assert.ok(pickSrc.includes('checklist-ready-${size}'));
+  assert.ok(builderSrc.includes('data-testid="checklist-primary-cta"'));
+  assert.ok(builderSrc.includes('startNewBattleWizard();'));
+  assert.equal(builderSrc.includes('startQuickBattle'), false);
+  assert.equal(fs.existsSync(path.resolve('src/components/Builder/ModelChecklistBuilder.tsx')), false);
 
   const pickerSrc = fs.readFileSync(
     path.resolve('src/components/common/FactionPickerModal.tsx'),
@@ -99,18 +89,15 @@ test('Batch 1 P0 (1.2): Fresh store and first faction switch start with an empty
   assert.ok(pickerSrc.includes('切換 · {FACTION_CATALOG.length} 陣營'));
 });
 
-test('Batch 1 P0 (1.3): BuilderPage gates 清空軍表 behind confirmation modal with Escape close and undo banner', () => {
-  const builderSrc = fs.readFileSync(
-    path.resolve('src/components/Builder/BuilderPage.tsx'),
-    'utf8'
-  );
-  assert.equal(
-    builderSrc.includes('onClick={clearRoster}'),
-    false,
-    '清空軍表 must not immediately invoke clearRoster without confirmation'
-  );
-  assert.ok(builderSrc.includes('data-testid="clear-roster-trigger"'));
-  assert.ok(builderSrc.includes('data-testid="confirm-clear-roster-modal"'));
-  assert.ok(builderSrc.includes('data-testid="undo-clear-banner"'));
-  assert.ok(builderSrc.includes("e.key === 'Escape'"));
+test('Batch 1 P0 (1.3): 清空重選 always leaves a way back', () => {
+  const store = useAppStore.getState;
+  store().setActiveFactionId('tau');
+  store().loadReadyRoster('1000');
+  const count = store().roster.units.length;
+  store().clearRoster();
+  assert.equal(store().roster.units.length, 0);
+  assert.equal(store().builderStep, 'pick');
+  store().restoreReplacedRoster();
+  assert.equal(store().roster.units.length, count);
+  store().clearRoster();
 });

@@ -26,6 +26,7 @@ import {
 } from '../../core/battle-engine.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getFactionArmyRuleWidgets, getFactionConfig } from '../../core/faction-registry.ts';
+import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { getSecondaryObjectiveMeta } from '../../data/battle-presets.ts';
 import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
@@ -130,7 +131,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const boardUnits = useMemo(
     () =>
       battle.liveUnits.filter(
-        (u) => u.deploymentStatus === 'board' && u.currentModels > 0 && !u.attachedToInstanceId
+        (u) =>
+          u.deploymentStatus === 'board' &&
+          u.currentModels > 0 &&
+          !isLedUnitAlive(u, battle.liveUnits)
       ),
     [battle.liveUnits]
   );
@@ -580,6 +584,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <div className="space-y-1.5 max-h-52 overflow-y-auto pr-0.5">
               {boardUnits.map((u) => {
                 const ds = unitMap.get(u.unitId);
+                const leaders = battle.liveUnits.filter(
+                  (l) => l.attachedToInstanceId === u.instanceId && l.currentModels > 0
+                );
                 return (
                   <button
                     key={u.instanceId}
@@ -591,7 +598,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                         : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
                     }`}
                   >
-                    <span className="truncate font-semibold">{u.nameZh}</span>
+                    <span className="min-w-0 py-1.5 font-semibold">
+                      {[u, ...leaders].map((x) => x.nameZh).join('＋')}
+                    </span>
                     <span className="text-xs font-mono-hud shrink-0 inline-flex items-center gap-1.5">
                       <span className="text-[var(--text-muted)]">M {ds?.stats.m ?? '6"'}</span>
                       {u.hasMoved && <Check className="w-4 h-4 text-emerald-500" />}

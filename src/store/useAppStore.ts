@@ -37,6 +37,11 @@ import {
   isUntouchedAutoRoster,
   type ReadyRosterSize,
 } from '../core/ready-rosters.ts';
+import {
+  attachUnattachedSupports,
+  pruneLeaderAttachments,
+  setLeaderAttachment,
+} from '../core/roster-attachments.ts';
 import { withSimplifiedGame, withTeachingStage } from '../core/teaching-stages.ts';
 import { sanitizeRosterIllegalWargear } from '../core/wargear-engine.ts';
 import type {
@@ -110,7 +115,10 @@ interface AppStoreState {
   activeFx: FactionFxEvent | null;
   hasCompletedOnboarding: boolean;
   onboardingOpen: boolean;
-  builderViewMode: 'checklist' | 'classic';
+  /** Army building has two steps: tick the models, then configure each unit */
+  builderStep: 'pick' | 'config';
+  /** The one unit card that is open on the configure step */
+  builderOpenUnitId: string | null;
   hudViewMode: 'guided' | 'classic';
 
   // Global Toast
@@ -133,7 +141,8 @@ interface AppStoreState {
   completeOnboarding: () => void;
   openOnboardingHome: () => void;
   closeOnboardingHome: () => void;
-  setBuilderViewMode: (mode: 'checklist' | 'classic') => void;
+  setBuilderStep: (step: 'pick' | 'config') => void;
+  setBuilderOpenUnitId: (instanceId: string | null) => void;
   setHudViewMode: (mode: 'guided' | 'classic') => void;
   startOwnedModelsBuilder: (factionId: string) => void;
   startPracticeFromPreset: (factionId: string, opponentFactionId?: string) => void;
@@ -174,6 +183,8 @@ interface AppStoreState {
   addUnitToRoster: (unit: UnitDatasheet) => void;
   removeUnitFromRoster: (instanceId: string) => void;
   updateRosterUnit: (instanceId: string, updater: (ru: RosterUnit) => RosterUnit) => void;
+  /** Which unit a character joins before the battle; undefined lets it act alone */
+  setUnitAttachment: (leaderInstanceId: string, bodyguardInstanceId?: string) => void;
   setWarlord: (instanceId: string) => void;
   toggleUnitDrone: (instanceId: string, drone: DroneType, action: 'add' | 'remove') => void;
   fixIllegalWargear: (instanceId?: string) => { fixedCount: number; summaryNotes: string[] };
@@ -280,7 +291,8 @@ export const useAppStore = create<AppStoreState>()(
       activeFx: null,
       hasCompletedOnboarding: false,
       onboardingOpen: false,
-      builderViewMode: 'checklist',
+      builderStep: 'pick',
+      builderOpenUnitId: null,
       hudViewMode: 'guided',
       replacedRoster: null,
       readyMadeStamp: null,
@@ -344,7 +356,8 @@ export const useAppStore = create<AppStoreState>()(
       completeOnboarding: () => set({ hasCompletedOnboarding: true, onboardingOpen: false }),
       openOnboardingHome: () => set({ onboardingOpen: true }),
       closeOnboardingHome: () => set({ onboardingOpen: false }),
-      setBuilderViewMode: (builderViewMode) => set({ builderViewMode }),
+      setBuilderStep: (builderStep) => set({ builderStep, builderOpenUnitId: null }),
+      setBuilderOpenUnitId: (builderOpenUnitId) => set({ builderOpenUnitId }),
       setHudViewMode: (hudViewMode) => set({ hudViewMode }),
 
       startOwnedModelsBuilder: (factionId) => {
@@ -381,7 +394,7 @@ export const useAppStore = create<AppStoreState>()(
           battlesByFaction: savedBattles,
           battle: nextBattle,
           battleUndoStack: cur.battleUndoStackByFaction[targetConfig.id] ?? [],
-          builderViewMode: 'checklist',
+          builderStep: 'pick',
           noviceMode: true,
           activeTab: 'builder',
           hasCompletedOnboarding: true,
@@ -405,10 +418,10 @@ export const useAppStore = create<AppStoreState>()(
             ? { [curBattleHost ?? cur.activeFactionId]: cur.battle }
             : {}),
         };
-        const preset = structuredClone(targetConfig.starter1000Roster ?? targetConfig.defaultRoster);
+        const preset = getReadyRoster(targetConfig, '1000');
         // Practise against a real army so targets and saves are filled in
         const oppConfig = getFactionConfig(opponentFactionId ?? getDefaultPracticeOpponentId(targetConfig.id));
-        const oppPreset = structuredClone(oppConfig.starter1000Roster ?? oppConfig.defaultRoster);
+        const oppPreset = getReadyRoster(oppConfig, '1000');
         const freshBattle = attachOpponentRosterToBattle(
           createBattleFromRoster(preset, targetConfig.baseline),
           oppPreset,
@@ -513,6 +526,7 @@ export const useAppStore = create<AppStoreState>()(
           battle: nextBattle,
           battleUndoStackByFaction: savedUndoStacks,
           battleUndoStack: nextUndoStack,
+          builderStep: 'pick',
         });
       },
 
@@ -548,7 +562,10 @@ export const useAppStore = create<AppStoreState>()(
 
       setRoster: (roster) =>
         set((s) => {
-          const updated = { ...roster, updatedAt: new Date().toISOString() };
+          const updated = {
+            ...pruneLeaderAttachments(roster, getFactionById(roster.factionId)),
+            updatedAt: new Date().toISOString(),
+          };
           const nextFactionId = updated.factionId || s.activeFactionId;
           const switchedFaction = nextFactionId !== s.activeFactionId;
           const savedBattles: Record<string, ActiveBattleState | null> = switchedFaction
@@ -570,6 +587,8 @@ export const useAppStore = create<AppStoreState>()(
           return {
             ...rememberReplaced(s),
             readyMadeStamp: null,
+            builderStep: 'config',
+            builderOpenUnitId: null,
             activeFactionId: nextFactionId,
             roster: updated,
             rostersByFaction: {
@@ -584,7 +603,7 @@ export const useAppStore = create<AppStoreState>()(
           };
         }),
       loadReferenceRoster: (roster) => {
-        get().setRoster(roster);
+        get().setRoster(attachUnattachedSupports(roster, getFactionById(roster.factionId)));
         set((s) => ({ readyMadeStamp: s.roster.updatedAt }));
       },
       restoreReplacedRoster: () => {
@@ -610,6 +629,8 @@ export const useAppStore = create<AppStoreState>()(
           return {
             ...rememberReplaced(s),
             readyMadeStamp: stamp,
+            builderStep: 'config',
+            builderOpenUnitId: null,
             roster: fresh,
             opponentRoster: resizeOpponent
               ? { ...getReadyRoster(oppCfg, size), updatedAt: stamp }
@@ -673,17 +694,35 @@ export const useAppStore = create<AppStoreState>()(
         }),
       removeUnitFromRoster: (instanceId) =>
         set((s) => ({
-          roster: {
-            ...s.roster,
-            units: s.roster.units.filter((u) => u.instanceId !== instanceId),
-            updatedAt: new Date().toISOString(),
-          },
+          roster: pruneLeaderAttachments(
+            {
+              ...s.roster,
+              units: s.roster.units.filter((u) => u.instanceId !== instanceId),
+              updatedAt: new Date().toISOString(),
+            },
+            getFactionById(s.roster.factionId)
+          ),
         })),
       updateRosterUnit: (instanceId, updater) =>
         set((s) => ({
+          roster: pruneLeaderAttachments(
+            {
+              ...s.roster,
+              units: s.roster.units.map((u) => (u.instanceId === instanceId ? updater(u) : u)),
+              updatedAt: new Date().toISOString(),
+            },
+            getFactionById(s.roster.factionId)
+          ),
+        })),
+      setUnitAttachment: (leaderInstanceId, bodyguardInstanceId) =>
+        set((s) => ({
           roster: {
-            ...s.roster,
-            units: s.roster.units.map((u) => (u.instanceId === instanceId ? updater(u) : u)),
+            ...setLeaderAttachment(
+              s.roster,
+              getFactionById(s.roster.factionId),
+              leaderInstanceId,
+              bodyguardInstanceId
+            ),
             updatedAt: new Date().toISOString(),
           },
         })),
@@ -731,7 +770,8 @@ export const useAppStore = create<AppStoreState>()(
       clearRoster: () =>
         set((s) => ({
           ...rememberReplaced(s),
-          roster: { ...s.roster, units: [], updatedAt: new Date().toISOString() },
+          builderStep: 'pick',
+          roster: { ...s.roster, units: [], leaderAttachments: {}, updatedAt: new Date().toISOString() },
         })),
 
       setOpponentRoster: (opponentRoster) => set({ opponentRoster }),
@@ -885,7 +925,7 @@ export const useAppStore = create<AppStoreState>()(
         const cur = get().battle;
         if (!cur?.isPracticePresetBattle || !cur.players) return;
         const cfg = getFactionConfig(factionId);
-        const oppRoster = structuredClone(cfg.starter1000Roster ?? cfg.defaultRoster);
+        const oppRoster = getReadyRoster(cfg, '1000');
         // The practice opponent is always player B, whoever is holding the phone right now
         get().updateBattleWithUndo((b) => {
           const view = b.viewingPlayer ?? 'A';
@@ -1593,7 +1633,6 @@ export const useAppStore = create<AppStoreState>()(
         factionFxEnabled: state.factionFxEnabled,
         completedTutorialIds: state.completedTutorialIds,
         hasCompletedOnboarding: state.hasCompletedOnboarding,
-        builderViewMode: state.builderViewMode,
         hudViewMode: state.hudViewMode,
         roster: state.roster,
         replacedRoster: state.replacedRoster,

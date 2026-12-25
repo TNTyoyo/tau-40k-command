@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { Calculator, X } from 'lucide-react';
 import { formatKeywordZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
@@ -23,10 +23,13 @@ export function describeUnitZh(unit: UnitDatasheet, ranged: WeaponProfile[], mel
     .join('・');
 }
 
-const WeaponList: React.FC<{ title: string; items: { weapon: WeaponProfile; count?: number }[] }> = ({
-  title,
-  items,
-}) =>
+type CalculateWeapon = (weapon: WeaponProfile, count: number) => void;
+
+const WeaponList: React.FC<{
+  title: string;
+  items: { weapon: WeaponProfile; count?: number }[];
+  onCalculate?: CalculateWeapon;
+}> = ({ title, items, onCalculate }) =>
   items.length === 0 ? null : (
     <div className="space-y-2">
       <div className="text-xs font-bold text-[var(--text-muted)]">{title}</div>
@@ -40,6 +43,16 @@ const WeaponList: React.FC<{ title: string; items: { weapon: WeaponProfile; coun
             {weapon.keywords.map((kw) => (
               <KeywordPill key={kw} label={kw} />
             ))}
+            {onCalculate && (
+              <button
+                type="button"
+                onClick={() => onCalculate(weapon, count ?? 1)}
+                aria-label={`試算 ${weapon.nameZh ?? weapon.nameEn}`}
+                className="ml-auto min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Calculator className="w-3.5 h-3.5" /> 試算
+              </button>
+            )}
           </div>
           <WeaponStatRow weapon={weapon} />
         </div>
@@ -51,7 +64,9 @@ export const UnitInfoBody: React.FC<{
   unit: UnitDatasheet;
   rosterUnit?: RosterUnit;
   factionId: string;
-}> = ({ unit, rosterUnit, factionId }) => {
+  /** Sends a weapon to the damage calculator; only offered while building an army */
+  onCalculate?: CalculateWeapon;
+}> = ({ unit, rosterUnit, factionId, onCalculate }) => {
   const loadout = rosterUnit ? resolveUnitLoadout(unit, rosterUnit, factionId) : null;
   const ranged = loadout
     ? loadout.rangedWeapons.map((e) => ({ weapon: e.weapon, count: e.equippedCount }))
@@ -70,7 +85,7 @@ export const UnitInfoBody: React.FC<{
           t={unit.stats.t}
           sv={unit.stats.sv}
           invuln={loadout?.effectiveInvuln ?? unit.stats.invuln}
-          w={unit.stats.w}
+          w={loadout?.effectiveWounds ?? unit.stats.w}
           ld={unit.stats.ld}
           oc={unit.stats.oc}
         />
@@ -84,8 +99,8 @@ export const UnitInfoBody: React.FC<{
           </p>
         )}
       </div>
-      <WeaponList title={rosterUnit ? '射擊武器' : '可選的射擊武器'} items={ranged} />
-      <WeaponList title={rosterUnit ? '近戰武器' : '可選的近戰武器'} items={melee} />
+      <WeaponList title={rosterUnit ? '射擊武器' : '可選的射擊武器'} items={ranged} onCalculate={onCalculate} />
+      <WeaponList title={rosterUnit ? '近戰武器' : '可選的近戰武器'} items={melee} onCalculate={onCalculate} />
       {unit.abilities.length > 0 && (
         <div className="space-y-2">
           <div className="text-xs font-bold text-[var(--text-muted)]">能力</div>

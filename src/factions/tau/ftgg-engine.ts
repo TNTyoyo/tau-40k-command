@@ -1,3 +1,4 @@
+import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { calculateQuickAttack11e } from '../../core/math-engine.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import type {
@@ -217,7 +218,7 @@ export function evaluateObserverCandidates(
     }
   }
 
-  const topLevelUnits = battle.liveUnits.filter((lu) => !lu.attachedToInstanceId);
+  const topLevelUnits = battle.liveUnits.filter((lu) => !isLedUnitAlive(lu, battle.liveUnits));
   const numberedNameMap = buildNumberedUnitNameMap(topLevelUnits);
 
   const candidates = topLevelUnits.map((lu, originalIndex) => {
@@ -419,7 +420,7 @@ export function evaluateGuidedUnitComparisons(
     }
   }
 
-  const topLevelUnits = battle.liveUnits.filter((lu) => !lu.attachedToInstanceId);
+  const topLevelUnits = battle.liveUnits.filter((lu) => !isLedUnitAlive(lu, battle.liveUnits));
   const numberedNameMap = buildNumberedUnitNameMap(topLevelUnits);
   const comparisons: GuidedUnitComparison[] = [];
 

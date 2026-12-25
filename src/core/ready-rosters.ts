@@ -3,6 +3,7 @@ import type { ArmyRoster, RosterUnit } from '../types/schema.ts';
 import { createDefaultRosterUnit } from './builder-engine.ts';
 import { FACTION_CATALOG } from './faction-catalog.ts';
 import type { FactionConfig } from './faction-config.ts';
+import { attachUnattachedSupports } from './roster-attachments.ts';
 
 export type ReadyRosterSize = '500' | '1000' | '2000';
 
@@ -59,8 +60,9 @@ function buildPractice500Roster(cfg: FactionConfig): ArmyRoster | null {
 /** Fresh copy of a ready-made list; falls back to the nearest larger one when a size does not exist. */
 export function getReadyRoster(cfg: FactionConfig, size: ReadyRosterSize): ArmyRoster {
   const small = size === '500' ? buildPractice500Roster(cfg) : null;
-  if (small) return small;
-  return structuredClone(size === '2000' ? cfg.defaultRoster : (cfg.starter1000Roster ?? cfg.defaultRoster));
+  const roster =
+    small ?? structuredClone(size === '2000' ? cfg.defaultRoster : (cfg.starter1000Roster ?? cfg.defaultRoster));
+  return attachUnattachedSupports(roster, cfg.baseline);
 }
 
 /** The ready-made size this list was loaded from, or null for the player's own list. */
