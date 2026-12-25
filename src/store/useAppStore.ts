@@ -225,7 +225,7 @@ export const useAppStore = create<AppStoreState>()(
       battleUndoStackByFaction: {},
       noviceMode: true,
       completedTutorialIds: [],
-      roster: INITIAL_FACTION.defaultRoster,
+      roster: structuredClone(INITIAL_FACTION.starter1000Roster ?? INITIAL_FACTION.defaultRoster),
       opponentRoster: null,
       battle: null,
       battleUndoStack: [],
@@ -310,7 +310,8 @@ export const useAppStore = create<AppStoreState>()(
         const curCfg = getFactionConfig(cur.roster.factionId);
         const isUntouchedInitialDefault =
           !cur.rostersByFaction[cur.roster.factionId] &&
-          cur.roster.id === curCfg.defaultRoster.id;
+          (cur.roster.id === curCfg.defaultRoster.id ||
+            cur.roster.id === curCfg.starter1000Roster?.id);
         const savedRosters: Record<string, ArmyRoster> = {
           ...cur.rostersByFaction,
           ...(cur.battle?.isPracticePresetBattle || isUntouchedInitialDefault
@@ -467,7 +468,12 @@ export const useAppStore = create<AppStoreState>()(
         };
 
         const nextRoster =
-          savedRosters[targetConfig.id] ?? structuredClone(targetConfig.defaultRoster);
+          savedRosters[targetConfig.id] ??
+          structuredClone(
+            cur.noviceMode
+              ? (targetConfig.starter1000Roster ?? targetConfig.defaultRoster)
+              : targetConfig.defaultRoster
+          );
         const candidateBattle = savedBattles[targetConfig.id] ?? null;
         const candidateHost = candidateBattle?.hostFactionId ?? candidateBattle?.factionId;
         const nextBattle =

@@ -41,12 +41,14 @@ import type { BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
 
 interface ModelChecklistBuilderProps {
   onSwitchToClassic: () => void;
+  onOpenFactionPicker?: () => void;
 }
 
 type FilterKey = 'ALL' | 'SELECTED' | 'CHARACTER' | 'BATTLELINE' | 'OTHER';
 
 export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
   onSwitchToClassic,
+  onOpenFactionPicker,
 }) => {
   const {
     roster,
@@ -58,6 +60,8 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
     updateRosterUnit,
     setWarlord,
     fixIllegalWargear,
+    loadStarter1000Roster,
+    loadDefaultFactionRoster,
     startQuickBattle,
     startNewBattleWizard,
     setHudViewMode,
@@ -256,6 +260,73 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
           <Wrench className="w-3.5 h-3.5 shrink-0" />
           <span>切換完整軍表編輯</span>
         </button>
+      </div>
+
+      {/* Interactive Novice 3-Step Quickstart Strip */}
+      <div
+        role="region"
+        aria-label="新手 3 步起手捷徑"
+        data-testid="checklist-novice-3step-guide"
+        className="rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] px-2.5 py-2 flex flex-wrap items-center gap-1.5 text-xs"
+      >
+        <button
+          type="button"
+          data-testid="checklist-step-1-faction"
+          onClick={() => onOpenFactionPicker?.()}
+          className="min-h-[40px] px-2.5 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98]"
+        >
+          <span className="text-[var(--faction-text)] font-black">①</span>
+          <span>選陣營</span>
+        </button>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="text-[var(--text-muted)] font-bold" aria-hidden="true">→</span>
+          <button
+            type="button"
+            data-testid="checklist-step-2-starter1k"
+            onClick={() => {
+              if (factionConfig.starter1000Roster) {
+                loadStarter1000Roster();
+                showToast(`已載入「${factionConfig.nameZh}」1,000 分新手開局範本`, 'success');
+              } else {
+                loadDefaultFactionRoster();
+                showToast(`已載入「${factionConfig.nameZh}」2,000 分合規範本`, 'success');
+              }
+            }}
+            className={`min-h-[40px] px-2.5 py-1 rounded-full border font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98] ${
+              roster.battleSize === 'incursion' && roster.id === factionConfig.starter1000Roster?.id
+                ? 'border-[var(--faction-primary)] bg-[var(--faction-primary)] text-white shadow-xs'
+                : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)]'
+            }`}
+          >
+            <span className={roster.battleSize === 'incursion' && roster.id === factionConfig.starter1000Roster?.id ? 'text-white font-black' : 'text-[var(--faction-text)] font-black'}>②</span>
+            <span>{factionConfig.starter1000Roster ? '1,000 分新手開局' : '載入範本'}</span>
+          </button>
+          {factionConfig.starter1000Roster && (
+            <button
+              type="button"
+              data-testid="checklist-step-2-standard2k"
+              onClick={() => {
+                loadDefaultFactionRoster();
+                showToast(`已切換至「${factionConfig.nameZh}」2,000 分標準合規範本`, 'success');
+              }}
+              className="min-h-[40px] px-2 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--faction-primary)] text-[11px] font-bold inline-flex items-center cursor-pointer transition"
+            >
+              2,000 分
+            </button>
+          )}
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="text-[var(--text-muted)] font-bold" aria-hidden="true">→</span>
+          <button
+            type="button"
+            data-testid="checklist-step-3-wizard"
+            onClick={() => startNewBattleWizard()}
+            className="min-h-[40px] px-2.5 py-1 rounded-full border border-[var(--faction-primary)]/70 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--faction-primary)] hover:text-white font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98]"
+          >
+            <span className="text-[var(--faction-text)] font-black">③</span>
+            <span>開始對戰精靈</span>
+          </button>
+        </span>
       </div>
 
       {/* Sticky Score & Scale Bar */}

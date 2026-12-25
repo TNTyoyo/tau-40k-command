@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -42,7 +42,7 @@ import {
   normalizeDispositionId,
 } from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
-import type { BattleSizeId } from '../../types/schema.ts';
+import type { ArmyRoster, BattleSizeId } from '../../types/schema.ts';
 import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
 import { ModelChecklistBuilder } from './ModelChecklistBuilder.tsx';
 import { UnitConfigCard } from './UnitConfigCard.tsx';
@@ -52,7 +52,11 @@ function formatDispositionZh(raw: string): string {
   return id ? FORCE_DISPOSITION_MAP[id].nameZh : raw;
 }
 
-export const BuilderPage: React.FC = () => {
+interface BuilderPageProps {
+  onOpenFactionPicker?: () => void;
+}
+
+export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker }) => {
   const {
     roster,
     opponentRoster,
@@ -109,6 +113,8 @@ export const BuilderPage: React.FC = () => {
   const [detOpen, setDetOpen] = useState(false);
   const [ioOpen, setIoOpen] = useState(false);
   const [shareInput, setShareInput] = useState('');
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false);
+  const [clearedBackup, setClearedBackup] = useState<ArmyRoster | null>(null);
   const [noviceGuideDismissed, setNoviceGuideDismissed] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem('tau-tactical-command-novice-3step-dismissed') === '1';
@@ -116,6 +122,29 @@ export const BuilderPage: React.FC = () => {
       return false;
     }
   });
+
+  useEffect(() => {
+    if (!confirmClearOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setConfirmClearOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmClearOpen]);
+
+  const handleConfirmClearRoster = () => {
+    setClearedBackup(structuredClone(roster));
+    clearRoster();
+    setConfirmClearOpen(false);
+    showToast('已清空軍表，可點下方「復原軍表」找回剛才的部隊', 'warn', 5000);
+  };
+
+  const handleUndoClearRoster = () => {
+    if (!clearedBackup) return;
+    setRoster(clearedBackup);
+    setClearedBackup(null);
+    notify('已復原剛才清空的軍表！', 'success');
+  };
 
   const handleDismissNoviceGuide = () => {
     setNoviceGuideDismissed(true);
@@ -244,6 +273,7 @@ export const BuilderPage: React.FC = () => {
     return (
       <ModelChecklistBuilder
         onSwitchToClassic={() => setBuilderViewMode('classic')}
+        onOpenFactionPicker={onOpenFactionPicker}
       />
     );
   }
@@ -263,26 +293,85 @@ export const BuilderPage: React.FC = () => {
           </button>
         </div>
       )}
-      {/* Dismissible Novice 3-Step Quickstart Strip */}
+      {/* Dismissible Interactive Novice 3-Step Quickstart Strip */}
       {!noviceGuideDismissed && (
         <div
           role="region"
-          aria-label="新手 3 步起手提示"
+          aria-label="新手 3 步起手捷徑"
           data-testid="novice-3step-guide"
-          className="rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] px-3.5 py-2 flex items-center justify-between gap-2 text-xs"
+          className="rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
         >
-          <div className="flex items-center gap-2 min-w-0">
-            <Sparkles className="w-3.5 h-3.5 text-[var(--faction-text)] shrink-0" />
-            <span className="font-bold text-[var(--text-main)] leading-snug">
-              新手 3 步：① 選陣營 → ② 點「1,000 分新手開局」 → ③ 按「開始對戰精靈」開打
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            <span className="inline-flex items-center gap-1 font-black text-[var(--faction-text)] shrink-0 mr-0.5">
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              新手 3 步
+            </span>
+            <button
+              type="button"
+              data-testid="novice-step-1-faction"
+              onClick={() => onOpenFactionPicker?.()}
+              className="min-h-[40px] sm:min-h-[34px] px-2.5 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98]"
+            >
+              <span className="text-[var(--faction-text)] font-black">①</span>
+              <span>選陣營</span>
+            </button>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="text-[var(--text-muted)] font-bold" aria-hidden="true">→</span>
+              <button
+                type="button"
+                data-testid="novice-step-2-starter1k"
+                onClick={() => {
+                  if (factionConfig.starter1000Roster) {
+                    loadStarter1000Roster();
+                    notify(`已載入「${factionConfig.nameZh}」1,000 分新手開局範本`, 'success');
+                  } else {
+                    loadDefaultFactionRoster();
+                    notify(`已載入「${factionConfig.nameZh}」2,000 分合規範本`, 'success');
+                  }
+                }}
+                className={`min-h-[40px] sm:min-h-[34px] px-2.5 py-1 rounded-full border font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98] ${
+                  roster.battleSize === 'incursion' && roster.id === factionConfig.starter1000Roster?.id
+                    ? 'border-[var(--faction-primary)] bg-[var(--faction-primary)] text-white shadow-xs'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)]'
+                }`}
+              >
+                <span className={roster.battleSize === 'incursion' && roster.id === factionConfig.starter1000Roster?.id ? 'text-white font-black' : 'text-[var(--faction-text)] font-black'}>②</span>
+                <span>{factionConfig.starter1000Roster ? '1,000 分新手開局' : '載入範本'}</span>
+              </button>
+              {factionConfig.starter1000Roster && (
+                <button
+                  type="button"
+                  data-testid="novice-step-2-standard2k"
+                  onClick={() => {
+                    loadDefaultFactionRoster();
+                    notify(`已切換至「${factionConfig.nameZh}」2,000 分標準合規範本`, 'success');
+                  }}
+                  className="min-h-[40px] sm:min-h-[34px] px-2 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--faction-primary)] text-[11px] font-bold inline-flex items-center cursor-pointer transition"
+                  title="切換為 2,000 分標準規模範本"
+                >
+                  切換 2,000 分
+                </button>
+              )}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="text-[var(--text-muted)] font-bold" aria-hidden="true">→</span>
+              <button
+                type="button"
+                data-testid="novice-step-3-wizard"
+                onClick={() => startNewBattleWizard()}
+                className="min-h-[40px] sm:min-h-[34px] px-2.5 py-1 rounded-full border border-[var(--faction-primary)]/70 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--faction-primary)] hover:text-white font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98]"
+              >
+                <span className="text-[var(--faction-text)] font-black">③</span>
+                <span>開始對戰精靈</span>
+              </button>
             </span>
           </div>
           <button
             type="button"
             data-testid="dismiss-novice-guide"
-            aria-label="關閉新手 3 步起手條"
+            aria-label="關閉新手 3 步起手捷徑"
             onClick={handleDismissNoviceGuide}
-            className="min-h-[30px] px-2 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition"
+            className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] text-[11px] font-bold inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer transition self-end sm:self-center"
           >
             <span>我知道了</span>
             <X className="w-3 h-3" />
@@ -922,8 +1011,9 @@ export const BuilderPage: React.FC = () => {
               {roster.units.length > 0 && (
                 <button
                   type="button"
-                  onClick={clearRoster}
-                  className="text-xs text-[var(--text-muted)] hover:text-red-400 cursor-pointer ml-1"
+                  data-testid="clear-roster-trigger"
+                  onClick={() => setConfirmClearOpen(true)}
+                  className="text-xs text-[var(--text-muted)] hover:text-red-400 cursor-pointer ml-1 min-h-[32px] px-1.5"
                 >
                   清空軍表
                 </button>
@@ -934,6 +1024,23 @@ export const BuilderPage: React.FC = () => {
           {roster.units.length === 0 ? (
             <div className="tac-card p-8 text-center text-sm text-[var(--text-muted)] space-y-3">
               <div>尚未加入任何單位，請從右側單位庫點擊「加入」、載入推薦範本，或上傳 `.rosz` 檔案。</div>
+              {clearedBackup && clearedBackup.units.length > 0 && (
+                <div
+                  data-testid="undo-clear-banner"
+                  className="inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-amber-500/45 bg-amber-500/10 px-3.5 py-2 text-xs text-[var(--text-main)]"
+                >
+                  <span>已清空剛才的軍表（{clearedBackup.units.length} 隊）。</span>
+                  <button
+                    type="button"
+                    data-testid="undo-clear-btn"
+                    onClick={handleUndoClearRoster}
+                    className="min-h-[34px] px-3 rounded-lg bg-[var(--faction-primary)] text-white font-bold inline-flex items-center gap-1 cursor-pointer hover:brightness-110 transition"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>復原軍表</span>
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             roster.units.map((ru) => {
@@ -1109,6 +1216,61 @@ export const BuilderPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Clear Roster Confirmation Modal */}
+      {confirmClearOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
+          onClick={() => setConfirmClearOpen(false)}
+          role="presentation"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirm-clear-roster-title"
+            data-testid="confirm-clear-roster-modal"
+            className="w-full max-w-sm rounded-2xl border border-red-500/40 bg-[var(--bg-surface)] p-5 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5 text-red-400" />
+              </div>
+              <div className="min-w-0 space-y-1">
+                <h3
+                  id="confirm-clear-roster-title"
+                  className="text-base font-black text-[var(--text-main)]"
+                >
+                  確定要清空軍表嗎？
+                </h3>
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  這將移除「<b className="text-[var(--text-main)]">{roster.name}</b>」中的全部{' '}
+                  <b className="text-[var(--text-main)]">{roster.units.length} 隊</b>（共{' '}
+                  <b className="text-[var(--text-main)]">{summary.totalPoints} 分</b>）。清空後仍可立即按「復原軍表」救回。
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                data-testid="confirm-clear-cancel"
+                onClick={() => setConfirmClearOpen(false)}
+                className="min-h-[42px] px-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
+              >
+                取消保留
+              </button>
+              <button
+                type="button"
+                data-testid="confirm-clear-proceed"
+                onClick={handleConfirmClearRoster}
+                className="min-h-[42px] px-4 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-bold text-white cursor-pointer transition"
+              >
+                確認清空
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

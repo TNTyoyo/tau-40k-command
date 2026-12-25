@@ -397,9 +397,23 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-sm font-black text-[var(--accent-gold)]">
-              次要任務（單回合上限 15 VP · 總上限 40 VP）
+              次要任務（單回合上限 15 VP · 總上限 {totals.secondaryCap} VP）
             </div>
-            <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+            <div className="mt-1.5 flex items-center gap-2 max-w-xs">
+              <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-inset)] overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all"
+                  style={{
+                    width: `${Math.min(100, Math.round((totals.mySecondary / Math.max(1, totals.secondaryCap)) * 100))}%`,
+                    backgroundColor: 'var(--faction-primary)',
+                  }}
+                />
+              </div>
+              <span className="text-xs font-mono-hud font-bold text-[var(--text-main)] shrink-0 tabular-nums">
+                {totals.mySecondary} / {totals.secondaryCap} VP
+              </span>
+            </div>
+            <div className="text-[11px] text-[var(--text-muted)] mt-1">
               {noviceMode
                 ? '手牌上限 2 張；完成條件後點擊下方按鈕直接計入當前回合分數。'
                 : `手牌上限 2 張；每戰輪透過棄牌獲得額外 CP 上限 +1（本戰輪：${extraCpUsedThisRound ? '1/1 已達上限' : '0/1 可領取'}）`}

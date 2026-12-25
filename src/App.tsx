@@ -701,7 +701,9 @@ export function App() {
             isShaking ? 'fx-screen-shake' : ''
           }`}
         >
-          {currentTab === 'builder' && <BuilderPage />}
+          {currentTab === 'builder' && (
+            <BuilderPage onOpenFactionPicker={() => setFactionPickerOpen(true)} />
+          )}
           {currentTab === 'battle' && <BattleHudPage />}
           {currentTab === 'meta' && <MetaPage />}
           {currentTab === 'glossary' && <GlossaryPage />}

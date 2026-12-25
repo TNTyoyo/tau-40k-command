@@ -92,9 +92,10 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
     <button
       type="button"
       onClick={onClick}
-      aria-label="開啟陣營選擇面板"
+      aria-label="切換操作陣營（共 29 陣營）"
       aria-haspopup="dialog"
-      className="min-h-[36px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] transition inline-flex items-center gap-1.5 text-xs font-bold text-[var(--text-main)] cursor-pointer shrink-0 max-w-[155px] sm:max-w-[200px]"
+      data-testid="header-faction-trigger"
+      className="min-h-[40px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] transition inline-flex items-center gap-1.5 text-left text-[var(--text-main)] cursor-pointer shrink-0 max-w-[175px] sm:max-w-[220px]"
       title="切換操作陣營（全 29 陣營 11 版完整總覽）"
     >
       <span
@@ -106,7 +107,14 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
       >
         <FactionEmblem entry={entry} size={15} />
       </span>
-      <span className="truncate">{entry?.nameZh ?? fallbackNameZh}</span>
+      <span className="min-w-0 flex flex-col leading-tight">
+        <span className="truncate text-xs font-black text-[var(--text-main)]">
+          {entry?.nameZh ?? fallbackNameZh}
+        </span>
+        <span className="truncate text-[10px] font-bold text-[var(--faction-text)]">
+          切換 · {FACTION_CATALOG.length} 陣營
+        </span>
+      </span>
       <ChevronDown className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
     </button>
   );
