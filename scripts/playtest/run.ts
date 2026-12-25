@@ -143,7 +143,7 @@ async function coach(p: Phone, r: any, melee: boolean) {
     if (!(await o.count())) return false;
     await sheet.getByLabel(label).selectOption(await o.first().getAttribute('value')); p.taps += 2; return true;
   };
-  await pick('選擇攻擊單位', r.att.nameZh); await pick('選擇武器', r.w.nameZh);
+  await pick('選擇攻擊單位', r.att.nameZh); if (!(await pick('選擇武器', r.w.nameZh))) coachOff.push(`${r.att.nameZh}：擲骰卡沒有「${r.w.nameZh}」可選`);
   const done = async () => { await p.tap(sheet.getByLabel('關閉逐步擲骰卡'), '關閉擲骰卡', true); };
   if (!(await pick('選取對手活卡套用傷害', r.def.nameZh))) {
     const names = (await sheet.getByLabel('選取對手活卡套用傷害').locator('option').allInnerTexts()).slice(1, 4).join('、');
@@ -166,7 +166,7 @@ async function coach(p: Phone, r: any, melee: boolean) {
   }
   if (!(await p.tap(p.id('dice-coach-next-btn'), '扣血，完成', true))) { await done(); return; }
   await p.page.waitForTimeout(60); const now = await unit(); coachUses++;
-  if (rem(pre) - rem(now) !== Math.min(rem(pre), r.lost)) coachOff.push(`${r.att.nameZh}「${r.w.nameZh}」→${r.def.nameZh}：桌上扣 ${r.lost}，App 扣 ${rem(pre) - rem(now)}`);
+  if (rem(pre) - rem(now) !== Math.min(rem(pre), r.lost)) coachOff.push(`${r.att.nameZh}「${r.w.nameZh}」→${r.def.nameZh}：桌上扣 ${r.lost}，App 扣 ${rem(pre) - rem(now)}（未擋下 ${r.unsaved}，傷害 ${r.dmg}；桌上原有 ${r.before} 血，App 原有 ${rem(pre)} 血、首模 ${pre.currentModelWounds} 血）`);
 }
 
 let coachUses = 0; const coachOff: string[] = [];

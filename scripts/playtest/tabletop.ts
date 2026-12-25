@@ -4,6 +4,7 @@
  * 目的是產生合理的傷亡與得分去操作 App，不是用來驗證平衡性。
  */
 import { getFactionConfig } from '../../src/core/faction-registry.ts';
+import { resolveUnitLoadout } from '../../src/core/wargear-engine.ts';
 
 export type Side = 'A' | 'B';
 
@@ -32,7 +33,7 @@ export const belowHalf = (u: Unit) =>
   alive(u) && (u.maxModels === 1 ? u.cur < u.wpm / 2 : u.models < u.maxModels / 2);
 
 const num = (v: unknown) => parseInt(String(v ?? '0'), 10) || 0;
-/** 有多種武器的單位，指定實戰主武器；其餘用資料表第一把 */
+/** 有多種武器的單位，指定實戰主武器；其餘用軍表裝備的第一把 */
 const MAIN_GUN: Record<string, string> = {
   'Riptide Battlesuit': 'Ion Accelerator - Standard',
   'Broadside Battlesuits': 'Heavy Rail Rifle',
@@ -61,7 +62,11 @@ export class Tabletop {
           nameZh: w.nameZh ?? w.nameEn, range: num(w.range), attacks: String(w.attacks),
           skill: num(w.skill), s: num(w.strength), ap: Math.abs(num(w.ap)), d: String(w.damage),
         };
-        const gun = ds.rangedWeapons.find((w) => w.nameEn === MAIN_GUN[ds.nameEn]) ?? ds.rangedWeapons[0];
+        // 只用軍表實際裝備的武器，和擲骰卡列出的一致
+        const loadout = resolveUnitLoadout(ds, ru, fid);
+        const guns = loadout.rangedWeapons.length ? loadout.rangedWeapons.map((e) => e.weapon) : ds.rangedWeapons;
+        const blades = loadout.meleeWeapons.length ? loadout.meleeWeapons.map((e) => e.weapon) : ds.meleeWeapons;
+        const gun = guns.find((w) => w.nameEn === MAIN_GUN[ds.nameEn]) ?? guns[0];
         const kws = ds.keywords.map((k) => k.toUpperCase());
         const wpm = num(st.w);
         this.units.push({
@@ -69,7 +74,7 @@ export class Tabletop {
           wpm, cur: wpm, m: num(st.m), t: num(st.t), sv: num(st.sv), inv: num(st.invuln) || 7, ld: num(st.ld), oc: num(st.oc),
           character: kws.includes('CHARACTER'), vehicle: kws.includes('VEHICLE') || kws.includes('MONSTER'),
           warlord: !!ru.isWarlord, markerlight: kws.includes('MARKERLIGHT'),
-          ranged: conv(gun), melee: conv(ds.meleeWeapons[0]),
+          ranged: conv(gun), melee: conv(blades[0]),
           x: 6 + (i * 48) / Math.max(1, roster.units.length - 1), y: side === 'A' ? 7 : 37,
           goal: i % 5 === 0 ? HOME[side] : 1 + (i % 3), shocked: false, charged: false,
         });

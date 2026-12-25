@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tau-tactical-command-v7';
+const CACHE_VERSION = 'tau-tactical-command-v8';
 const PRECACHE_URLS = [
   './manifest.json',
   './icon.svg',
@@ -6,8 +6,9 @@ const PRECACHE_URLS = [
   './icon-512.png',
   './apple-touch-icon.png',
 ];
-// Some hosts send "Vary: Origin", which would make cached module scripts never match
-const MATCH = { ignoreVary: true };
+// Some hosts send "Vary: Origin", which would make cached module scripts never match.
+// Only ever read our own version: a leftover cache could hold an index.html from an older build
+const MATCH = { ignoreVary: true, cacheName: CACHE_VERSION };
 const isHashedAsset = (url) => url.pathname.includes('/assets/');
 
 // Stores index.html only after every hashed JS/CSS file it needs is cached, so an offline
