@@ -297,6 +297,8 @@ export interface GlossaryEntry {
   sourceLabel?: string;
   updatedAt?: string;
   pendingConfirmation?: boolean;
+  /** Common everyday words: findable in the glossary, never auto-linked inside rule text */
+  searchOnly?: boolean;
 }
 
 export interface ModelWargearSelection {
@@ -838,6 +840,8 @@ export interface ActiveBattleState {
   archivedAt?: string;
   isSample?: boolean;
   isPracticePresetBattle?: boolean;
+  /** Teaching mode: guided view hides CP, stratagems, secondaries, battle-shock and army rules */
+  simplifiedGame?: boolean;
   activeSecondaries: string[];
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];

@@ -179,7 +179,7 @@ export const WaaaghWidget: React.FC = () => {
           <Shield className={`w-4 h-4 shrink-0 ${waaagh.active ? 'text-[#22C55E]' : ''}`} />
           <div className="text-xs">
             <div className="font-black">5+ 無敵豁免 (InSv)</div>
-            <div className="text-[11px] opacity-85">激昂期間全軍獲 5++ 特保</div>
+            <div className="text-[11px] opacity-85">激昂期間全軍獲 5++ 無敵豁免</div>
           </div>
         </div>
         <div

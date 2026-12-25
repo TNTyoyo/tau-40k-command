@@ -6,6 +6,7 @@ import {
   isRound1PrimaryLocked,
   applyOpponentUnitWoundDelta,
   endCurrentTurn,
+  findPreviousTurnSnapshot,
   getActivePlayer,
   applyWoundDelta,
   attachOpponentRosterToBattle,
@@ -161,6 +162,9 @@ interface AppStoreState {
   resetCurrentBattle: (mode: 'empty' | 'wizard' | 'quick') => void;
   updateBattleWithUndo: (updater: (b: ActiveBattleState) => ActiveBattleState) => void;
   undoBattleStep: () => void;
+  /** Undo back to the end of the previous player's turn; false when that turn is no longer remembered */
+  returnToPreviousTurn: () => boolean;
+  setSimplifiedGame: (on: boolean) => void;
   completeSetupWizard: () => void;
   advancePhase: () => void;
   handoffDualTurn: () => void;
@@ -388,7 +392,16 @@ export const useAppStore = create<AppStoreState>()(
             : {}),
         };
         const preset = structuredClone(targetConfig.starter1000Roster ?? targetConfig.defaultRoster);
-        const freshBattle = createBattleFromRoster(preset, targetConfig.baseline);
+        // Practise against a real army so targets and saves are filled in; marines practise against T'au
+        const isMarine = targetConfig.id === 'space-marines' || targetConfig.extends === 'space-marines';
+        const oppConfig = getFactionConfig(isMarine ? 'tau' : 'space-marines');
+        const oppPreset = structuredClone(oppConfig.starter1000Roster ?? oppConfig.defaultRoster);
+        const freshBattle = attachOpponentRosterToBattle(
+          createBattleFromRoster(preset, targetConfig.baseline),
+          oppPreset,
+          preset
+        );
+        freshBattle.simplifiedGame = true;
         freshBattle.hostFactionId = targetConfig.id;
         freshBattle.setupCompleted = true;
         freshBattle.isSample = false;
@@ -416,11 +429,9 @@ export const useAppStore = create<AppStoreState>()(
           onboardingOpen: false,
         });
         get().showToast(
-          hasExistingCustom
-            ? `已用「${targetConfig.nameZh} 1,000 分範本」開啟練習（未覆蓋您的自訂軍表）`
-            : `已用「${targetConfig.nameZh} 1,000 分範本」開啟練習（僅暫存於對戰中）`,
+          hasExistingCustom ? '練習開始，不會動到你存的軍表' : '練習開始',
           'success',
-          4000
+          2000
         );
       },
 
@@ -845,6 +856,16 @@ export const useAppStore = create<AppStoreState>()(
             },
           };
         }),
+
+      returnToPreviousTurn: () => {
+        const { battle, battleUndoStack } = get();
+        const idx = battle ? findPreviousTurnSnapshot(battle, battleUndoStack) : -1;
+        if (idx < 0) return false;
+        for (let i = 0; i <= idx; i++) get().undoBattleStep();
+        return true;
+      },
+
+      setSimplifiedGame: (on) => get().updateBattleWithUndo((b) => ({ ...b, simplifiedGame: on })),
 
       undoBattleStep: () =>
         set((s) => {

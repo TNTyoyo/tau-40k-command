@@ -9,7 +9,7 @@ test('Batch 3 (3.1): UnitStatNameplate Chinese labels & tap explanation, detachm
     'utf8'
   );
   assert.ok(plateSrc.includes("shortZh: '移動'"));
-  assert.ok(plateSrc.includes("shortZh: '特保'"));
+  assert.ok(plateSrc.includes("shortZh: '無敵'"));
   assert.ok(plateSrc.includes('4++'));
   assert.ok(plateSrc.includes('stat-explain-'));
 

@@ -2339,10 +2339,10 @@
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "cs-wss",
@@ -2439,10 +2439,10 @@
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "cs-wss",
@@ -2539,10 +2539,10 @@
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "cs-wss",
@@ -2639,10 +2639,10 @@
             {
               "id": "cs-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "cs-wss",
@@ -2920,10 +2920,10 @@
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "enf-wss",
@@ -3011,10 +3011,10 @@
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "enf-wss",
@@ -3102,10 +3102,10 @@
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "enf-wss",
@@ -3193,10 +3193,10 @@
             {
               "id": "enf-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "enf-wss",
@@ -9217,7 +9217,7 @@
         }
       ],
       "oncePerBattleAbilities": [
-        "二元護盾（2++ 特保）"
+        "二元護盾（2++ 無敵豁免）"
       ],
       "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
       "updatedAt": "2026-11-29"
@@ -9520,10 +9520,10 @@
             {
               "id": "leg-cc-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "leg-cc-wss",
@@ -9610,10 +9610,10 @@
             {
               "id": "leg-cc-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "leg-cc-wss",
@@ -9700,10 +9700,10 @@
             {
               "id": "leg-cc-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "leg-cc-wss",
@@ -9790,10 +9790,10 @@
             {
               "id": "leg-cc-shield-gen",
               "labelEn": "Shield Generator (4++ Invuln, Max 1)",
-              "labelZh": "護盾產生器（賦予 4++ 絕對豁免，限 1）",
+              "labelZh": "護盾產生器（賦予 4++ 無敵豁免，限 1）",
               "maxPerModel": 1,
               "grantsInvuln": "4+",
-              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 絕對豁免"
+              "grantsAbilityNoteZh": "護盾產生器：模型獲得 4++ 無敵豁免"
             },
             {
               "id": "leg-cc-wss",

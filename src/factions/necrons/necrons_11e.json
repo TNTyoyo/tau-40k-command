@@ -493,7 +493,7 @@
           "targetEn": "One CRYPTEK/CANOPTEK in Power Matrix.",
           "targetZh": "矩陣內靈巫／冥工單位。",
           "effectEn": "CRYPTEK/CANOPTEK weapons gain [DEVASTATING WOUNDS]!",
-          "effectZh": "靈巫與冥工模型武器獲得 [毀滅傷口]！"
+          "effectZh": "靈巫與冥工模型武器獲得 [毀滅創傷]！"
         },
         {
           "id": "nec-strat-solar-pulse",
@@ -2761,7 +2761,7 @@
           "nameZh": "半傷活體金屬＋5+++／吸命光環",
           "type": "datasheet",
           "textEn": "Halve incoming Damage + 5+ FNP; Fight phase deals D3 mortal wounds on 4+ to enemies within 6\"!",
-          "textZh": "承受傷害減半＋5+ 無懼傷痛，近戰 S14 AP-4 D6+2 毀滅傷口神級斬殺機！"
+          "textZh": "承受傷害減半＋5+ 無懼傷痛，近戰 S14 AP-4 D6+2 毀滅創傷神級斬殺機！"
         }
       ]
     },
@@ -5588,10 +5588,10 @@
         {
           "id": "nec-ab-whirling-onslaught",
           "nameEn": "Whirling Onslaught (Re-roll Hit 1s / Full on Charge!)",
-          "nameZh": "旋風猛攻（衝鋒全重擲命中＋電漿蟲毀滅傷口！）",
+          "nameZh": "旋風猛攻（衝鋒全重擲命中＋電漿蟲毀滅創傷！）",
           "type": "datasheet",
           "textEn": "Re-roll melee Hit 1s (full Hit re-rolls on Charge)! Plasmacyte token grants [DEVASTATING WOUNDS] once per 3 models!",
-          "textZh": "M8\" T6 3W，衝鋒全重擲命中並帶電漿蟲爆發 [毀滅傷口]！"
+          "textZh": "M8\" T6 3W，衝鋒全重擲命中並帶電漿蟲爆發 [毀滅創傷]！"
         }
       ]
     },
@@ -6384,10 +6384,10 @@
         {
           "id": "nec-ab-overwhelming-oblit",
           "nameEn": "Overwhelming Obliteration",
-          "nameZh": "壓倒性毀滅（原地站立獲毀滅傷口！）",
+          "nameZh": "壓倒性毀滅（原地站立獲毀滅創傷！）",
           "type": "datasheet",
           "textEn": "If this model Remained Stationary, its Doomsday cannon gains [DEVASTATING WOUNDS]!",
-          "textZh": "死靈最強遠程霸主！72\" 射程 S18 AP-4 固定 4 傷，站定射擊更獲 [毀滅傷口]！"
+          "textZh": "死靈最強遠程霸主！72\" 射程 S18 AP-4 固定 4 傷，站定射擊更獲 [毀滅創傷]！"
         }
       ]
     },

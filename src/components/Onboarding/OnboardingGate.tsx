@@ -27,6 +27,12 @@ const PHASE_LABEL_ZH: Record<string, string> = {
   fight: '近戰階段',
 };
 
+/** Shown first in the list; the Ork tag only states that an official starter box exists. */
+const BEGINNER_PICKS: Record<string, string> = {
+  'space-marines': '新手推薦',
+  orks: '有官方入門盒',
+};
+
 type GateIntent = 'menu' | 'pick-owned' | 'pick-preset';
 
 export const OnboardingGate: React.FC = () => {
@@ -68,7 +74,7 @@ export const OnboardingGate: React.FC = () => {
 
   const filteredFactions = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return FACTION_CATALOG.filter((f) => {
+    const matches = FACTION_CATALOG.filter((f) => {
       if (f.status !== 'ready') return false;
       if (groupFilter !== 'all' && f.group !== groupFilter) return false;
       if (!q) return true;
@@ -78,6 +84,8 @@ export const OnboardingGate: React.FC = () => {
         f.playstyleTagZh.toLowerCase().includes(q)
       );
     });
+    const rank = (id: string) => (BEGINNER_PICKS[id] ? Object.keys(BEGINNER_PICKS).indexOf(id) : 99);
+    return [...matches].sort((a, b) => rank(a.id) - rank(b.id));
   }, [groupFilter, search]);
 
   if (hasCompletedOnboarding && !onboardingOpen) {
@@ -279,7 +287,7 @@ export const OnboardingGate: React.FC = () => {
             <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3.5 text-sm text-[var(--text-muted)] leading-relaxed">
               {intent === 'pick-owned'
                 ? '選好陣營後，會進入「勾選手上模型」清單；若該陣營已有存檔軍表會直接保留。'
-                : '點選陣營後，會立即以該陣營 1,000 分零錯誤範本進入「單步引導對戰」，不會覆蓋你的自訂軍表。'}
+                : '選一個陣營就開始，對手和軍表都幫你準備好。不知道選誰，就選星際戰士。'}
             </div>
 
             {/* Search */}
@@ -352,6 +360,11 @@ export const OnboardingGate: React.FC = () => {
                         <span className="text-sm font-black text-[var(--text-main)]">
                           {f.nameZh}
                         </span>
+                        {BEGINNER_PICKS[f.id] && (
+                          <span className="px-2 py-0.5 rounded-full bg-[var(--faction-soft)] text-[var(--faction-text)] text-xs font-bold">
+                            {BEGINNER_PICKS[f.id]}
+                          </span>
+                        )}
                         <span className="text-xs text-[var(--text-muted)] font-mono-hud truncate">
                           {f.nameEn}
                         </span>

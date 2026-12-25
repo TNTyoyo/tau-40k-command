@@ -52,7 +52,7 @@ export const TACTICAL_ROLE_META: Record<
     barClass: 'bg-amber-400',
   },
   objective: {
-    labelZh: '目標點',
+    labelZh: '據點',
     colorClass: 'text-emerald-300',
     barClass: 'bg-emerald-400',
   },
@@ -100,7 +100,7 @@ const OBJECTIVE_IDS = new Set([
 
 /**
  * Classifies a unit into one of 4 practical T'au/40K tactical roles:
- * spotter (標記手), guided-fire (引導火力), objective (目標點), mobility (機動).
+ * spotter (標記手), guided-fire (引導火力), objective (據點), mobility (機動).
  */
 export function classifyUnitTacticalRole(
   ds: UnitDatasheet | undefined,

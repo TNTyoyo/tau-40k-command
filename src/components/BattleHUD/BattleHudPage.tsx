@@ -1512,7 +1512,7 @@ export const BattleHudPage: React.FC = () => {
                 {renderCheckStep(
                   'mov-main',
                   1,
-                  '移動／突進部隊搶佔掩體或目標點（載具內步兵可一鍵下車）'
+                  '移動／突進部隊搶佔掩體或據點（載具內步兵可一鍵下車）'
                 )}
                 {renderCheckStep(
                   'mov-chips',
@@ -1878,7 +1878,7 @@ export const BattleHudPage: React.FC = () => {
                     [
                       ['fgt-1', '① 聚攏 3"', '所有接戰單位先向最近敵軍移動最多 3"'],
                       ['fgt-2', '② 交替搏鬥', '衝鋒方先打，接著雙方輪流選單位進行近戰攻擊'],
-                      ['fgt-3', '③ 重整 3"', '打完後向最近敵軍或目標點移動最多 3" 搶點'],
+                      ['fgt-3', '③ 重整 3"', '打完後向最近敵軍或據點移動最多 3" 搶點'],
                     ] as const
                   ).map(([key, title, desc]) => {
                     const done = Boolean(checkedSteps[key]);

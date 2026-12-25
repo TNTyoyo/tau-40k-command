@@ -91,9 +91,12 @@ test('Batch 1 P0 (1.2): Fresh store defaults to 1,000-pt zero-error starter rost
     path.resolve('src/components/Builder/ModelChecklistBuilder.tsx'),
     'utf8'
   );
-  assert.ok(checklistSrc.includes('data-testid="checklist-step-1-faction"'));
+  // Decluttered: the header picks the faction and the single bottom button opens the battle setup
+  assert.equal(checklistSrc.includes('checklist-novice-3step-guide'), false);
   assert.ok(checklistSrc.includes('data-testid="checklist-step-2-starter1k"'));
-  assert.ok(checklistSrc.includes('data-testid="checklist-step-3-wizard"'));
+  assert.ok(checklistSrc.includes('data-testid="checklist-primary-cta"'));
+  assert.ok(checklistSrc.includes('startNewBattleWizard();'));
+  assert.equal(checklistSrc.includes('startQuickBattle'), false);
 
   const pickerSrc = fs.readFileSync(
     path.resolve('src/components/common/FactionPickerModal.tsx'),

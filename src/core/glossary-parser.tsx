@@ -8,6 +8,7 @@ import {
   formatKeywordZh,
   formatRoleZh,
   getGlossaryEntriesForFaction,
+  getGlossaryEntryById,
   getGlossaryTipForFaction,
   GLOSSARY_ENTRIES,
 } from './glossary-dict.ts';
@@ -26,7 +27,7 @@ interface CompiledTerm {
   entry: GlossaryEntry;
 }
 
-const COMPILED_TERMS: CompiledTerm[] = GLOSSARY_ENTRIES.flatMap((entry) =>
+const COMPILED_TERMS: CompiledTerm[] = GLOSSARY_ENTRIES.filter((entry) => !entry.searchOnly).flatMap((entry) =>
   entry.terms.map((term) => ({ term, entry }))
 ).sort((a, b) => b.term.length - a.term.length);
 
@@ -93,6 +94,33 @@ export const RuleText: React.FC<RuleTextProps> = ({ text, className }) => {
   );
 };
 
+/** A label that opens its glossary entry when tapped; plain text if the entry does not exist. */
+export const TermLink: React.FC<{ id: string; className?: string; children: React.ReactNode }> = ({
+  id,
+  className = 'underline decoration-dotted underline-offset-4',
+  children,
+}) => {
+  const [open, setOpen] = useState(false);
+  const entry = getGlossaryEntryById(id);
+  if (!entry) return <>{children}</>;
+  return (
+    <>
+      <button
+        type="button"
+        data-term={id}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen(true);
+        }}
+        className={`cursor-pointer ${className}`}
+      >
+        {children}
+      </button>
+      {open && <GlossarySheet entry={entry} onClose={() => setOpen(false)} />}
+    </>
+  );
+};
+
 export const KeywordPill: React.FC<{ label: string; highlight?: 'gold' | 'cyan' | 'danger' }> = ({
   label,
   highlight,
@@ -151,7 +179,8 @@ export const GlossarySheet: React.FC<{
   const factionConfig = getFactionConfig(activeFactionId);
   const factionTip = getGlossaryTipForFaction(entry, activeFactionId);
   const zhTitle = rawLabel ? formatKeywordZh(rawLabel) : entry.terms[0];
-  const enRef = entry.terms.find((t) => /[A-Za-z]/.test(t));
+  // Skip the title itself and bare abbreviations such as "AP"
+  const enRef = entry.terms.find((t) => t !== zhTitle && /[A-Za-z]{3}/.test(t));
 
   return (
     <div

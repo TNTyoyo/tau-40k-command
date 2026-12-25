@@ -43,7 +43,7 @@ export const CSM_FACTION_CONFIG: FactionConfig = {
     shootingChecklistStep1Zh:
       '射擊前先在上方「黑暗契約面板」擇一 [致命命中]（打重甲）或 [持續命中 1]（掃步兵），帶混沌聖徽可重擲領導檢定！',
     shootingChecklistStep2Zh:
-      '漫長戰爭老兵別忘對「仇恨焦點」全重擲命中；鍛造魔獸可開惡魔重砲拿 [毀滅傷口]！',
+      '漫長戰爭老兵別忘對「仇恨焦點」全重擲命中；鍛造魔獸可開惡魔重砲拿 [毀滅創傷]！',
     chargeEmptyNoteZh:
       '點選下方單位標記本回合成功衝鋒！神選者 (Chosen) 推進與撤退後依然可直接衝鋒！',
     chargeEmptyNextCtaZh: '衝鋒完成 → 進入近戰階段（讓銀河燃燒！）',

@@ -167,7 +167,7 @@
           "targetEn": "That ADEPTUS ASTARTES unit.",
           "targetZh": "該友軍星際戰士單位。",
           "effectEn": "Your unit's melee attacks have [LANCE].",
-          "effectZh": "該單位本階段的近戰武器獲得 [長槍] (Lance，衝鋒回合造傷 +1)。"
+          "effectZh": "該單位本階段的近戰武器獲得 [長槍] (Lance，衝鋒回合致傷 +1)。"
         },
         {
           "id": "st-sm-gladius-storm-of-devastation",
@@ -657,7 +657,7 @@
           "restrictionEn": "TACTICUS model only.",
           "restrictionZh": "限戰術甲角色",
           "textEn": "Each time the bearer's unit makes attacks, you can re-roll one Hit roll and one Wound roll.",
-          "textZh": "裝備者所屬單位每次攻擊時，可重擲 1 顆命中骰與 1 顆造傷骰。"
+          "textZh": "裝備者所屬單位每次攻擊時，可重擲 1 顆命中骰與 1 顆致傷骰。"
         },
         {
           "id": "enh-sm-spearpoint-war-leader",
@@ -787,7 +787,7 @@
           "whenEn": "Command phase.",
           "whenZh": "指揮階段。",
           "targetEn": "One friendly TACTICUS unit within range of an objective.",
-          "targetZh": "1 個位於目標點範圍內的友軍戰術甲單位。",
+          "targetZh": "1 個位於據點範圍內的友軍戰術甲單位。",
           "effectEn": "Add 1 to the Objective Control (OC) characteristic of models in your unit until the end of the turn.",
           "effectZh": "直到本回合結束，該戰術甲單位所有模型 OC +1。"
         },
@@ -885,9 +885,9 @@
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束時。",
           "targetEn": "One friendly PHOBOS or SCOUT SQUAD unit controlling an objective.",
-          "targetZh": "1 個控制目標點的友軍恐懼甲或偵察兵單位。",
+          "targetZh": "1 個控制據點的友軍恐懼甲或偵察兵單位。",
           "effectEn": "That objective becomes Snared. When an enemy unit ends a move in range of it, on a 2+ that enemy suffers D6 mortal wounds and the snare ends.",
-          "effectZh": "於該目標點埋設詭雷：敵軍進入該目標範圍結束移動時擲 D6，2+ 造成 D6 致命傷並解除詭雷。"
+          "effectZh": "於該據點埋設詭雷：敵軍進入該目標範圍結束移動時擲 D6，2+ 造成 D6 致命傷並解除詭雷。"
         },
         {
           "id": "st-sm-shadow-strike",
@@ -939,7 +939,7 @@
       "ruleName": "Vanguard Ambushers",
       "ruleNameZh": "先鋒伏擊者",
       "ruleText": "At the end of your Movement phase, if a friendly PHOBOS unit is Hidden, that unit's attacks re-roll Wound rolls of 1 until the end of the turn.",
-      "ruleTextZh": "我方移動階段結束時，若友軍 [恐懼甲] 單位處於隱蔽狀態，則直到本回合結束其所有攻擊（含近戰）可重擲造傷 1。",
+      "ruleTextZh": "我方移動階段結束時，若友軍 [恐懼甲] 單位處於隱蔽狀態，則直到本回合結束其所有攻擊（含近戰）可重擲致傷 1。",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -1053,7 +1053,7 @@
           "restrictionEn": "GRAVIS model only.",
           "restrictionZh": "限重甲 (GRAVIS) 角色",
           "textEn": "Each time an attack targets the bearer's unit, if the Strength of that attack is greater than the Toughness of that unit, subtract 1 from the Wound roll.",
-          "textZh": "敵方攻擊裝備者所屬單位時，若攻擊力量 S > 單位韌性 T，造傷檢定 -1。"
+          "textZh": "敵方攻擊裝備者所屬單位時，若攻擊力量 S > 單位韌性 T，致傷檢定 -1。"
         },
         {
           "id": "enh-sm-relentless-advance",
@@ -1105,7 +1105,7 @@
           "targetEn": "That GRAVIS unit.",
           "targetZh": "該友軍重甲單位。",
           "effectEn": "Your unit can make a Normal move of up to 5\" ending within range of an objective (cannot charge or embark this turn).",
-          "effectZh": "該單位可額外移動最多 5\" 並結束於目標點範圍內（本回合不可衝鋒或登車）。"
+          "effectZh": "該單位可額外移動最多 5\" 並結束於據點範圍內（本回合不可衝鋒或登車）。"
         },
         {
           "id": "st-sm-armoured-impact",
@@ -1137,7 +1137,7 @@
       "ruleName": "Indomitable Defense",
       "ruleNameZh": "不屈防線",
       "ruleText": "While a friendly GRAVIS unit is within range of an objective, attacks targeting it with Strength greater than its Toughness suffer -1 to Wound rolls.",
-      "ruleTextZh": "友軍 [重甲] (GRAVIS) 單位位於目標點範圍內時，敵方攻擊力量 S > T 時造傷檢定 -1。",
+      "ruleTextZh": "友軍 [重甲] (GRAVIS) 單位位於據點範圍內時，敵方攻擊力量 S > T 時致傷檢定 -1。",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1206,9 +1206,9 @@
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束時。",
           "targetEn": "One friendly GRAVIS unit contesting an objective.",
-          "targetZh": "1 個位於目標點上的友軍重甲單位。",
+          "targetZh": "1 個位於據點上的友軍重甲單位。",
           "effectEn": "That objective becomes Secured (sticky) until your opponent controls it.",
-          "effectZh": "鎖定（黏點）該目標點，離開後仍保持控制直到敵方奪取。"
+          "effectZh": "鎖定（黏點）該據點，離開後仍保持控制直到敵方奪取。"
         },
         {
           "id": "st-sm-suppression-volleys",
@@ -1519,9 +1519,9 @@
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束時。",
           "targetEn": "One friendly TRANSPORT with a BATTLELINE unit embarked inside within range of an objective.",
-          "targetZh": "1 輛載有戰線單位且位於目標點範圍內的友軍運輸車。",
+          "targetZh": "1 輛載有戰線單位且位於據點範圍內的友軍運輸車。",
           "effectEn": "That objective becomes Secured (sticky).",
-          "effectZh": "立即鎖定（黏點）該目標點。"
+          "effectZh": "立即鎖定（黏點）該據點。"
         }
       ]
     },
@@ -1534,7 +1534,7 @@
       "ruleName": "Ironstorm Auto-Targeters",
       "ruleNameZh": "鐵風暴自動瞄準",
       "ruleText": "Each time a friendly non-WALKER VEHICLE unit is selected to shoot, you can re-roll one Hit roll and one Wound roll.",
-      "ruleTextZh": "友軍非步行機甲 [載具] 單位每次射擊時，可重擲 1 顆命中骰與 1 顆造傷骰。",
+      "ruleTextZh": "友軍非步行機甲 [載具] 單位每次射擊時，可重擲 1 顆命中骰與 1 顆致傷骰。",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -2621,7 +2621,7 @@
           "nameZh": "憎恨禱文",
           "type": "datasheet",
           "textEn": "While leading a unit, add 1 to melee Wound rolls made by models in that unit.",
-          "textZh": "帶領單位時，所屬單位近戰造傷檢定 +1。"
+          "textZh": "帶領單位時，所屬單位近戰致傷檢定 +1。"
         },
         {
           "id": "chap-spirit",
@@ -2734,7 +2734,7 @@
           "nameZh": "憎恨禱文與信仰吟誦",
           "type": "datasheet",
           "textEn": "While leading a unit, +1 to melee Wound rolls and Feel No Pain 4+ against mortal wounds.",
-          "textZh": "帶領終結者時近戰造傷 +1，並對致命傷享 4+ 無懼傷痛。"
+          "textZh": "帶領終結者時近戰致傷 +1，並對致命傷享 4+ 無懼傷痛。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -2844,7 +2844,7 @@
           "nameZh": "憎恨禱文",
           "type": "datasheet",
           "textEn": "While leading a unit, +1 to melee Wound rolls and ranged weapons gain [DEVASTATING WOUNDS] within 12\".",
-          "textZh": "帶領摩托單位時近戰造傷 +1，12\" 內遠程獲 [毀滅創傷]。"
+          "textZh": "帶領摩托單位時近戰致傷 +1，12\" 內遠程獲 [毀滅創傷]。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -2943,7 +2943,7 @@
           "nameZh": "狂怒激勵",
           "type": "datasheet",
           "textEn": "While leading a unit, +1 to melee Wound rolls; on Charge, deal mortal wounds on 4+.",
-          "textZh": "帶領跳躍單位時近戰造傷 +1，衝鋒接戰可觸發致命傷。"
+          "textZh": "帶領跳躍單位時近戰致傷 +1，衝鋒接戰可觸發致命傷。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -4468,7 +4468,7 @@
           "nameZh": "優先目標鎖定",
           "type": "datasheet",
           "textEn": "Select one objective at start of battle: friendly ADEPTUS ASTARTES units re-roll Wound rolls of 1 against enemies on that objective.",
-          "textZh": "開戰選定 1 個目標點，友軍攻擊該目標點上敵軍時可重擲造傷 1；具備孤獨特工與隱匿。"
+          "textZh": "開戰選定 1 個據點，友軍攻擊該據點上敵軍時可重擲致傷 1；具備孤獨特工與隱匿。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -4637,7 +4637,7 @@
           "nameZh": "爆彈紀律",
           "type": "datasheet",
           "textEn": "Add 1 to ranged Hit rolls when this unit is within range of an objective or targeting an enemy within range of an objective.",
-          "textZh": "11E 新版：位於目標點範圍內或射擊目標點上敵軍時，遠程命中 +1。"
+          "textZh": "11E 新版：位於據點範圍內或射擊據點上敵軍時，遠程命中 +1。"
         },
         {
           "id": "int-tm",
@@ -4779,7 +4779,7 @@
           "nameZh": "震懾突擊",
           "type": "datasheet",
           "textEn": "Re-roll melee Wound rolls of 1 (or full melee Wound re-rolls against targets within range of an objective).",
-          "textZh": "近戰造傷重擲 1；攻擊目標點範圍內敵軍時可重擲全部近戰造傷骰。"
+          "textZh": "近戰致傷重擲 1；攻擊據點範圍內敵軍時可重擲全部近戰致傷骰。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -4888,7 +4888,7 @@
           "nameZh": "臨敵不屈",
           "type": "datasheet",
           "textEn": "While within range of an objective, add 1 to Armour Saving throws against Damage 1 attacks.",
-          "textZh": "位於目標點範圍內時，對抗傷害 1 的攻擊護甲豁免 +1。"
+          "textZh": "位於據點範圍內時，對抗傷害 1 的攻擊護甲豁免 +1。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -5765,7 +5765,7 @@
           "nameZh": "指揮護衛（須配連長）",
           "type": "datasheet",
           "textEn": "Must have a CAPTAIN / CHAPTER MASTER attached. While a CHARACTER leads this unit, -1 to Wound rolls against it.",
-          "textZh": "必須由連長／戰團長附掛；有角色帶領時敵方對本隊造傷 -1。"
+          "textZh": "必須由連長／戰團長附掛；有角色帶領時敵方對本隊致傷 -1。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -6286,7 +6286,7 @@
           "nameZh": "徹底殲滅",
           "type": "datasheet",
           "textEn": "Re-roll Hit, Wound and Damage rolls when targeting MONSTER or VEHICLE units.",
-          "textZh": "射擊怪獸／載具時可重擲命中、造傷與傷害骰。"
+          "textZh": "射擊怪獸／載具時可重擲命中、致傷與傷害骰。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -8794,7 +8794,7 @@
           "nameZh": "天鷹光學系統",
           "type": "datasheet",
           "textEn": "Each time this model shoots, re-roll one Hit roll, one Wound roll, and one Damage roll.",
-          "textZh": "每次射擊可免費重擲 1 顆命中、1 顆造傷與 1 顆傷害骰，極致穩定反裝甲！"
+          "textZh": "每次射擊可免費重擲 1 顆命中、1 顆致傷與 1 顆傷害骰，極致穩定反裝甲！"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -10263,7 +10263,7 @@
           "nameZh": "雷霆鎖定",
           "type": "datasheet",
           "textEn": "After shooting, select one MONSTER or VEHICLE hit: friendly ranged attacks against it add 1 to Wound rolls this phase.",
-          "textZh": "射擊命中怪獸／載具後，本階段其餘友軍對其射擊造傷 +1！"
+          "textZh": "射擊命中怪獸／載具後，本階段其餘友軍對其射擊致傷 +1！"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -10616,7 +10616,7 @@
           "nameZh": "頑強象徵",
           "type": "datasheet",
           "textEn": "Imperial Fists Epic Hero. Attacks targeting his unit with S > T suffer -1 to Wound; once per battle 2++ Invulnerable save.",
-          "textZh": "帝國之拳史詩英雄：所屬終結者單位受 S > T 攻擊造傷 -1；每場 1 次 2++ 無敵豁免。",
+          "textZh": "帝國之拳史詩英雄：所屬終結者單位受 S > T 攻擊致傷 -1；每場 1 次 2++ 無敵豁免。",
           "oncePerBattle": true
         }
       ],
@@ -11033,7 +11033,7 @@
           "nameZh": "投身鐵砧",
           "type": "datasheet",
           "textEn": "Salamanders Epic Hero. While leading a unit, models in that unit can re-roll melee Wound rolls.",
-          "textZh": "火蜥蜴史詩英雄：所屬單位近戰造傷可全重擲！"
+          "textZh": "火蜥蜴史詩英雄：所屬單位近戰致傷可全重擲！"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -11141,7 +11141,7 @@
           "nameZh": "鑄造之父",
           "type": "datasheet",
           "textEn": "Salamanders Epic Hero. Select one enemy unit within 24\": friendly Torrent & Melta weapons re-roll Wound rolls against it.",
-          "textZh": "火蜥蜴史詩英雄：指定 24\" 內敵軍，全軍噴火與熱熔武器對其造傷全重擲！"
+          "textZh": "火蜥蜴史詩英雄：指定 24\" 內敵軍，全軍噴火與熱熔武器對其致傷全重擲！"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",

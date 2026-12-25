@@ -40,17 +40,16 @@ import { copyText } from '../../core/clipboard.ts';
 import { encodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { BattleSizeId, UnitDatasheet } from '../../types/schema.ts';
+import { UnitInfoSheet } from '../common/UnitInfoSheet.tsx';
 
 interface ModelChecklistBuilderProps {
   onSwitchToClassic: () => void;
-  onOpenFactionPicker?: () => void;
 }
 
 type FilterKey = 'ALL' | 'SELECTED' | 'CHARACTER' | 'BATTLELINE' | 'OTHER';
 
 export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
   onSwitchToClassic,
-  onOpenFactionPicker,
 }) => {
   const {
     roster,
@@ -64,9 +63,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
     fixIllegalWargear,
     loadStarter1000Roster,
     loadDefaultFactionRoster,
-    startQuickBattle,
     startNewBattleWizard,
-    setHudViewMode,
     showToast,
   } = useAppStore();
 
@@ -98,6 +95,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
   const [filter, setFilter] = useState<FilterKey>('ALL');
   const [detOpen, setDetOpen] = useState(false);
   const [enhOpen, setEnhOpen] = useState(false);
+  const [infoUnit, setInfoUnit] = useState<UnitDatasheet | null>(null);
   const fixRef = useRef<HTMLDivElement | null>(null);
 
   const nonLegendsUnits = useMemo(
@@ -233,8 +231,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
 
   const handlePrimaryCta = () => {
     if (canStartBattle) {
-      setHudViewMode('guided');
-      startQuickBattle();
+      startNewBattleWizard();
       return;
     }
     if (roster.units.length === 0) {
@@ -262,73 +259,6 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
           <Wrench className="w-3.5 h-3.5 shrink-0" />
           <span>切換完整軍表編輯</span>
         </button>
-      </div>
-
-      {/* Interactive Novice 3-Step Quickstart Strip */}
-      <div
-        role="region"
-        aria-label="新手 3 步起手捷徑"
-        data-testid="checklist-novice-3step-guide"
-        className="rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] px-2.5 py-2 flex flex-wrap items-center gap-1.5 text-xs"
-      >
-        <button
-          type="button"
-          data-testid="checklist-step-1-faction"
-          onClick={() => onOpenFactionPicker?.()}
-          className="min-h-[40px] px-2.5 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98]"
-        >
-          <span className="text-[var(--faction-text)] font-black">①</span>
-          <span>選陣營</span>
-        </button>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="text-[var(--text-muted)] font-bold" aria-hidden="true">→</span>
-          <button
-            type="button"
-            data-testid="checklist-step-2-starter1k"
-            onClick={() => {
-              if (factionConfig.starter1000Roster) {
-                loadStarter1000Roster();
-                showToast(`已載入「${factionConfig.nameZh}」1,000 分新手開局範本`, 'success');
-              } else {
-                loadDefaultFactionRoster();
-                showToast(`已載入「${factionConfig.nameZh}」2,000 分合規範本`, 'success');
-              }
-            }}
-            className={`min-h-[40px] px-2.5 py-1 rounded-full border font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98] ${
-              roster.battleSize === 'incursion' && roster.id === factionConfig.starter1000Roster?.id
-                ? 'border-[var(--faction-primary)] bg-[var(--faction-primary)] text-white shadow-xs'
-                : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)]'
-            }`}
-          >
-            <span className={roster.battleSize === 'incursion' && roster.id === factionConfig.starter1000Roster?.id ? 'text-white font-black' : 'text-[var(--faction-text)] font-black'}>②</span>
-            <span>{factionConfig.starter1000Roster ? '1,000 分新手開局' : '載入範本'}</span>
-          </button>
-          {factionConfig.starter1000Roster && (
-            <button
-              type="button"
-              data-testid="checklist-step-2-standard2k"
-              onClick={() => {
-                loadDefaultFactionRoster();
-                showToast(`已切換至「${factionConfig.nameZh}」2,000 分標準合規範本`, 'success');
-              }}
-              className="min-h-[40px] px-2 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-muted)] hover:text-[var(--text-main)] hover:border-[var(--faction-primary)] text-[11px] font-bold inline-flex items-center cursor-pointer transition"
-            >
-              2,000 分
-            </button>
-          )}
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="text-[var(--text-muted)] font-bold" aria-hidden="true">→</span>
-          <button
-            type="button"
-            data-testid="checklist-step-3-wizard"
-            onClick={() => startNewBattleWizard()}
-            className="min-h-[40px] px-2.5 py-1 rounded-full border border-[var(--faction-primary)]/70 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--faction-primary)] hover:text-white font-bold inline-flex items-center gap-1 cursor-pointer transition active:scale-[0.98]"
-          >
-            <span className="text-[var(--faction-text)] font-black">③</span>
-            <span>開始對戰精靈</span>
-          </button>
-        </span>
       </div>
 
       {/* Sticky Score & Scale Bar */}
@@ -376,36 +306,6 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
           />
         </div>
 
-        {/* 1000 vs 500 Scale Quick Toggle */}
-        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-main)]">
-          <button
-            type="button"
-            data-testid="size-toggle-incursion"
-            aria-pressed={roster.battleSize === 'incursion'}
-            onClick={() => handleSizeSelect('incursion')}
-            className={`min-h-[44px] px-2 rounded-lg text-xs font-black cursor-pointer transition ${
-              roster.battleSize === 'incursion'
-                ? 'bg-[var(--bg-surface)] text-[var(--text-main)] border border-[var(--border-strong)] shadow-sm'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-            }`}
-          >
-            1,000 分（標準）
-          </button>
-          <button
-            type="button"
-            data-testid="size-toggle-practice-500"
-            aria-pressed={roster.battleSize === 'practice-500'}
-            onClick={() => handleSizeSelect('practice-500')}
-            className={`min-h-[44px] px-2 rounded-lg text-xs font-black cursor-pointer transition ${
-              roster.battleSize === 'practice-500'
-                ? 'bg-[var(--faction-soft)] text-[var(--faction-text)] border border-[var(--faction-primary)]/60 shadow-sm'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-            }`}
-          >
-            500 分入門練習局
-          </button>
-        </div>
-
         {roster.battleSize === 'practice-500' && (
           <div className="rounded-xl border border-[var(--faction-primary)]/40 bg-[var(--faction-soft)] px-3 py-2 text-xs text-[var(--text-main)] leading-snug">
             <strong>新手練習規模</strong>（非官方賽事標準）：上限 500 分、最多 1 個強化，不用硬湊到 1,000 分就能先打一場。
@@ -440,6 +340,76 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
           </div>
         )}
       </section>
+
+      {/* Size and ready-made lists: one tap away, not in the way */}
+      <details
+        data-testid="checklist-size-panel"
+        open={roster.units.length === 0 || undefined}
+        className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+      >
+        <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
+          不想自己選？載入現成軍表，或換規模
+        </summary>
+        <div className="p-3 pt-0 space-y-2">
+          <div className="text-xs text-[var(--text-muted)]">幫我選好整隊</div>
+          <div className="grid grid-cols-2 gap-1.5">
+            {factionConfig.starter1000Roster && (
+              <button
+                type="button"
+                data-testid="checklist-step-2-starter1k"
+                onClick={() => {
+                  loadStarter1000Roster();
+                  showToast(`已載入「${factionConfig.nameZh}」1,000 分現成軍表`, 'success');
+                }}
+                className="min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-xs font-black text-[var(--faction-text)] cursor-pointer"
+              >
+                1,000 分現成軍表
+              </button>
+            )}
+            <button
+              type="button"
+              data-testid="checklist-step-2-standard2k"
+              onClick={() => {
+                loadDefaultFactionRoster();
+                showToast(`已載入「${factionConfig.nameZh}」2,000 分現成軍表`, 'success');
+              }}
+              className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-xs font-bold cursor-pointer"
+            >
+              2,000 分現成軍表
+            </button>
+          </div>
+          <div className="pt-1 text-xs text-[var(--text-muted)]">自己選，分數上限是</div>
+          {/* 1000 vs 500 Scale Quick Toggle */}
+          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-main)]">
+            <button
+              type="button"
+              data-testid="size-toggle-incursion"
+              aria-pressed={roster.battleSize === 'incursion'}
+              onClick={() => handleSizeSelect('incursion')}
+              className={`min-h-[44px] px-2 rounded-lg text-xs font-black cursor-pointer transition ${
+                roster.battleSize === 'incursion'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-main)] border border-[var(--border-strong)] shadow-sm'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+              }`}
+            >
+              1,000 分（標準）
+            </button>
+            <button
+              type="button"
+              data-testid="size-toggle-practice-500"
+              aria-pressed={roster.battleSize === 'practice-500'}
+              onClick={() => handleSizeSelect('practice-500')}
+              className={`min-h-[44px] px-2 rounded-lg text-xs font-black cursor-pointer transition ${
+                roster.battleSize === 'practice-500'
+                  ? 'bg-[var(--faction-soft)] text-[var(--faction-text)] border border-[var(--faction-primary)]/60 shadow-sm'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
+              }`}
+            >
+              500 分入門練習局
+            </button>
+          </div>
+        </div>
+      </details>
 
       {/* Plain-Language Error & 1-Tap Fixes */}
       {plainFixes.length > 0 && (
@@ -569,8 +539,14 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                   <Check className="w-5 h-5" />
                 </button>
 
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-black text-[var(--text-main)] leading-snug">
+                <button
+                  type="button"
+                  data-testid={`unit-info-${unit.id}`}
+                  aria-label={`看 ${unit.nameZh ?? unit.nameEn} 的說明`}
+                  onClick={() => setInfoUnit(unit)}
+                  className="min-w-0 flex-1 min-h-[44px] text-left cursor-pointer"
+                >
+                  <div className="text-sm font-black text-[var(--text-main)] leading-snug underline decoration-dotted underline-offset-4">
                     {unit.nameZh ?? unit.nameEn}
                   </div>
                   <div className="text-xs text-[var(--text-muted)] truncate">
@@ -579,7 +555,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                       {copyCount > 0 ? `${totalUnitPts} 分` : `${basePts} 分起`}
                     </span>
                   </div>
-                </div>
+                </button>
 
                 {/* Copy Counter (- / +) */}
                 <div className="flex items-center gap-1 shrink-0">
@@ -822,6 +798,15 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
         </section>
       )}
 
+      {infoUnit && (
+        <UnitInfoSheet
+          unit={infoUnit}
+          rosterUnit={instancesByUnitId.get(infoUnit.id)?.[0]}
+          factionId={roster.factionId}
+          onClose={() => setInfoUnit(null)}
+        />
+      )}
+
       {/* Single Fixed Bottom Primary CTA */}
       <div className="fixed bottom-[76px] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] shadow-[0_-6px_20px_rgba(0,0,0,0.22)] px-4 py-2.5">
         <div className="max-w-3xl mx-auto flex flex-col gap-1.5">
@@ -834,7 +819,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
             {canStartBattle ? (
               <>
                 <CheckCircle2 className="w-5 h-5" />
-                <span>開始對戰（單步引導）</span>
+                <span>下一步：選對手開戰</span>
                 <ArrowRight className="w-5 h-5" />
               </>
             ) : roster.units.length === 0 ? (
@@ -844,7 +829,7 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
             )}
           </button>
           {canStartBattle && (
-            <div className="flex items-center justify-between gap-3 text-xs font-semibold text-[var(--text-muted)]">
+            <div className="flex items-center justify-center text-xs font-semibold text-[var(--text-muted)]">
               <button
                 type="button"
                 data-testid="checklist-copy-code"
@@ -854,19 +839,12 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                     ...(selectedDisposition ? { selectedDisposition } : {}),
                   });
                   if (await copyText(code)) {
-                    showToast('已複製軍表代碼，傳給對手貼到開戰精靈就能對戰', 'success');
+                    showToast('已複製軍表代碼，請對手在「選對手開戰」貼上', 'success');
                   }
                 }}
                 className="min-h-[36px] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer"
               >
                 複製軍表代碼給對手
-              </button>
-              <button
-                type="button"
-                onClick={startNewBattleWizard}
-                className="min-h-[36px] hover:text-[var(--text-main)] underline underline-offset-4 cursor-pointer"
-              >
-                跟對手開戰：選任務與地圖 →
               </button>
             </div>
           )}

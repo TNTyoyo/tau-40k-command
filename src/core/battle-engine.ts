@@ -388,6 +388,12 @@ export function getActivePlayer(battle: ActiveBattleState): 'A' | 'B' {
   return battle.activeTurn === 'mine' ? view : view === 'A' ? 'B' : 'A';
 }
 
+/** Newest undo snapshot (index 0 = newest) that belongs to an earlier player turn, or -1. */
+export function findPreviousTurnSnapshot(battle: ActiveBattleState, undoStack: ActiveBattleState[]): number {
+  const turnKey = (b: ActiveBattleState) => `${b.id}-${b.round}-${getActivePlayer(b)}`;
+  return undoStack.findIndex((b) => b.id === battle.id && turnKey(b) !== turnKey(battle));
+}
+
 /** True while the second player is taking the final turn of battle round 5. */
 export function isFinalTurn(battle: ActiveBattleState): boolean {
   return battle.round >= 5 && (battle.activeTurn === 'mine') !== battle.goingFirst;
@@ -945,6 +951,7 @@ export interface CreateDualPlayerBattleInput {
   liveUnitsA?: LiveUnitState[];
   liveUnitsB?: LiveUnitState[];
   dualViewMode?: 'own-phone' | 'single-phone';
+  simplifiedGame?: boolean;
 }
 
 export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): ActiveBattleState {
@@ -988,6 +995,7 @@ export function createDualPlayerBattle(input: CreateDualPlayerBattleInput): Acti
     forceDisposition: `${dispMetaA.nameZh} (${dispMetaA.nameEn}) vs ${dispMetaB.nameZh}`,
     goingFirst: goingFirstA,
     setupCompleted: true,
+    ...(input.simplifiedGame ? { simplifiedGame: true } : {}),
     preGameCheckedIds: [],
     round: 1,
     activeTurn: goingFirstA ? 'mine' : 'opponent',

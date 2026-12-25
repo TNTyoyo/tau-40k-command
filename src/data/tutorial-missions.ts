@@ -203,7 +203,7 @@ export const TUTORIAL_STAGES: TutorialStage[] = [
         id: 's3-advance',
         phaseBadge: '步驟 1 / 2 · 魔鬼魚「快速部署」',
         situationZh:
-          '第 1 回合移動階段，你的「魔鬼魚運輸艇」車上載著「攻堅小隊（10 人）＋火刃首領」。魔鬼魚移動 12" 外加突進擲出 4"，一共飛衝了 16" 到中場目標點旁！',
+          '第 1 回合移動階段，你的「魔鬼魚運輸艇」車上載著「攻堅小隊（10 人）＋火刃首領」。魔鬼魚移動 12" 外加突進擲出 4"，一共飛衝了 16" 到中場據點旁！',
         fixedDiceLabel: '固定突進擲骰（1 顆 D6）',
         fixedDiceValues: [4],
         questionZh: '一般運輸載具突進後乘員不能下車，但魔鬼魚運輸艇突進完後，車上的攻堅小隊能下車射擊嗎？',
@@ -225,9 +225,9 @@ export const TUTORIAL_STAGES: TutorialStage[] = [
       },
       {
         id: 's3-volley',
-        phaseBadge: '步驟 2 / 2 · 火刃首領齊射火力＋目標點全重擲',
+        phaseBadge: '步驟 2 / 2 · 火刃首領齊射火力＋據點全重擲',
         situationZh:
-          '10 名攻堅小隊下車進到 10" 內射擊站在目標點上的敵軍！脈衝爆破槍原本每人 2 發（BS 3+, S 6, AP -1, D 1），車上一起下車的「火刃首領」提供技能「齊射火力 (Volley Fire)：所領單位每名模型遠程攻擊 +1」。',
+          '10 名攻堅小隊下車進到 10" 內射擊站在據點上的敵軍！脈衝爆破槍原本每人 2 發（BS 3+, S 6, AP -1, D 1），車上一起下車的「火刃首領」提供技能「齊射火力 (Volley Fire)：所領單位每名模型遠程攻擊 +1」。',
         questionZh: '這 10 名攻堅小隊一共可以射出幾發脈衝爆破槍，且享有什麼特殊重擲？',
         options: [
           {
@@ -238,9 +238,9 @@ export const TUTORIAL_STAGES: TutorialStage[] = [
           },
           {
             id: 'b',
-            labelZh: '30 發（10×3），加上敵人在目標點上，享有「致傷全重擲」！',
+            labelZh: '30 發（10×3），加上敵人在據點上，享有「致傷全重擲」！',
             isCorrect: true,
-            feedbackZh: '超猛！經 FTGG 引導後就是 30 發 BS 2+、S 6、AP -1、無視掩體、致傷全重擲——任何步兵站在目標點上都會直接蒸發！',
+            feedbackZh: '超猛！經 FTGG 引導後就是 30 發 BS 2+、S 6、AP -1、無視掩體、致傷全重擲——任何步兵站在據點上都會直接蒸發！',
           },
         ],
         coachTakeawayZh: '魔鬼魚＋攻堅小隊＋火刃首領＝鈦帝國新手最容易上手的奪點神組合！',

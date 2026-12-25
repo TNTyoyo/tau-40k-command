@@ -22,9 +22,9 @@ export interface TargetPreset {
 export const FTGG_TARGET_PRESETS: TargetPreset[] = [
   {
     id: 'marine-infantry',
-    labelZh: '星際戰士步兵 (T4 Sv3+ 2W×5)',
+    labelZh: '星際戰士步兵 (T5 Sv3+ 2W×5)',
     defaultName: '星際戰士步兵小隊',
-    profile: { toughness: 4, save: 3, wounds: 2, models: 5, hasCover: true },
+    profile: { toughness: 5, save: 3, wounds: 2, models: 5, hasCover: true },
   },
   {
     id: 'terminator-elite',

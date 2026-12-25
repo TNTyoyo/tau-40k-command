@@ -93,7 +93,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
       severity: 'tip',
       category: 'cp',
       titleZh: `終局仍殘留 ${analytics.finalMyCp} 點 CP 未使用`,
-      detailZh: '遊戲結束時留下過多 CP，代表中後期計謀使用偏保守；第 4–5 回合可更積極投入爭奪決勝目標點。',
+      detailZh: '遊戲結束時留下過多 CP，代表中後期計謀使用偏保守；第 4–5 回合可更積極投入爭奪決勝據點。',
     });
   }
 
@@ -160,8 +160,8 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
       category: 'scoring',
       titleZh: '本場整體節奏均衡',
       detailZh: isTau
-        ? 'CP 運用、標記配合與目標點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。'
-        : 'CP 運用、陣營規則節奏與目標點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。',
+        ? 'CP 運用、標記配合與據點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。'
+        : 'CP 運用、陣營規則節奏與據點得分皆未出現明顯破口，可持續保持並微調分遣隊連攜。',
     });
   }
 

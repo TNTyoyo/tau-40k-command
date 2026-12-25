@@ -25,8 +25,8 @@ const STAT_META: Record<
     explainZh: 'Sv（護甲豁免 Save）：受傷時擲 D6 需大於等於此數才擋下，但會被對手破甲（AP）扣減。',
   },
   InSv: {
-    shortZh: '特保',
-    explainZh: 'InSv（特殊保護 Invulnerable Save，常見雙加號如 4++）：無視對手破甲 AP！再強的穿甲砲也能照此數擲 D6 豁免。',
+    shortZh: '無敵',
+    explainZh: 'InSv（無敵豁免 Invulnerable Save，常見雙加號如 4++）：無視對手破甲 AP！再強的穿甲砲也能照此數擲 D6 豁免。',
   },
   W: {
     shortZh: '血量',
@@ -164,7 +164,7 @@ export const UnitStatNameplate: React.FC<UnitStatNameplateProps> = ({
           className="rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] px-2.5 py-1.5 text-[11px] text-[var(--text-main)] leading-snug cursor-pointer"
         >
           {STAT_META[selectedStat].explainZh}
-          {selectedStat === 'Sv' && hasInvuln && '（本單位另有特保，遇到高 AP 武器可改用雙加號特保擲骰）'}
+          {selectedStat === 'Sv' && hasInvuln && '（本單位另有無敵豁免，遇到高 AP 武器可改用雙加號無敵豁免擲骰）'}
           <span className="ml-1.5 text-[10px] text-[var(--text-muted)]">點擊收合</span>
         </div>
       )}

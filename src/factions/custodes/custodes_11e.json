@@ -107,7 +107,7 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Add 1 to the bearer's Wounds characteristic. Once per battle per army, when an attack is allocated to the bearer, it has a 3+ invulnerable save until the end of the phase.",
-          "textZh": "裝備者生命值 W +1；每場每軍限一次，分配攻擊至裝備者時，該模型改為 3+ 絕對豁免 (3+ InSv)。"
+          "textZh": "裝備者生命值 W +1；每場每軍限一次，分配攻擊至裝備者時，該模型改為 3+ 無敵豁免 (3+ InSv)。"
         }
       ],
       "stratagems": [
@@ -245,7 +245,7 @@
       "ruleName": "Gilded Guardians",
       "ruleNameZh": "鍍金衛士 · 偏好武藝：薩爾武斯 (Salvus)",
       "ruleText": "Each time a ranged attack with a Strength greater than the target's Toughness targets a friendly non-MONSTER, non-VEHICLE ADEPTUS CUSTODES unit within range of an objective marker, subtract 1 from the Wound roll. Favoured Ka'tah (Salvus): Add 6\" to the Range characteristic of ranged weapons.",
-      "ruleTextZh": "非怪獸／載具友軍禁軍單位於目標點範圍內被力量大於韌性 (S > T) 的遠程攻擊瞄準時，對手致傷擲骰 -1。偏好武藝【薩爾武斯 (Salvus)】：遠程武器射程 +6\"。",
+      "ruleTextZh": "非怪獸／載具友軍禁軍單位於據點範圍內被力量大於韌性 (S > T) 的遠程攻擊瞄準時，對手致傷擲骰 -1。偏好武藝【薩爾武斯 (Salvus)】：遠程武器射程 +6\"。",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -529,9 +529,9 @@
           "whenEn": "End of your Movement phase.",
           "whenZh": "我方移動階段結束時。",
           "targetEn": "One ADEPTUS CUSTODES unit from your army within range of an objective marker you control.",
-          "targetZh": "1 支位於我方控制中目標點範圍內的友軍 [帝皇禁軍] 單位。",
+          "targetZh": "1 支位於我方控制中據點範圍內的友軍 [帝皇禁軍] 單位。",
           "effectEn": "That objective marker remains under your control even if you have no models within range of it, until your opponent controls it at the start or end of any turn.",
-          "effectZh": "固定鎖定該控制中的目標點，即使單位離開仍維持我方控制，直到敵軍於任一回合開始或結束奪取為止。"
+          "effectZh": "固定鎖定該控制中的據點，即使單位離開仍維持我方控制，直到敵軍於任一回合開始或結束奪取為止。"
         }
       ]
     },
@@ -732,7 +732,7 @@
           "whenEn": "Your opponent's Fight phase, when an enemy unit has fought.",
           "whenZh": "對手近戰階段，1 支敵方單位結算完近戰攻擊後。",
           "targetEn": "One friendly ADEPTUS CUSTODES unit within range of an objective that is eligible to fight.",
-          "targetZh": "位於目標點範圍內且具備搏鬥資格之 1 支友軍【帝皇禁軍】單位。",
+          "targetZh": "位於據點範圍內且具備搏鬥資格之 1 支友軍【帝皇禁軍】單位。",
           "effectEn": "Your unit has Fights First and must be the next unit you select to fight.",
           "effectZh": "本單位獲得 [先手打擊] (Fights First) 並必須立即成為下一個被選定搏鬥之我方單位。",
           "isCounterPlay": true
@@ -1049,7 +1049,7 @@
           "targetEn": "That TRUSTED SENTINEL unit.",
           "targetZh": "該【信賴哨兵】單位。",
           "effectEn": "When making that consolidation move, you can freely select which consolidation mode to use.",
-          "effectZh": "執行重整移動時可自由選擇重整模式（朝敵軍或目標點重整）。"
+          "effectZh": "執行重整移動時可自由選擇重整模式（朝敵軍或據點重整）。"
         }
       ]
     },
@@ -1373,11 +1373,11 @@
           "categoryEn": "Grav-Assault Force Stratagem",
           "categoryZh": "反重力突擊部隊計謀",
           "whenEn": "Any phase, when a friendly GRAV-ASSAULT unit within range of an objective you control is destroyed.",
-          "whenZh": "任一階段，位於我方控制目標點範圍內之友軍【反重力突擊】載具被摧毀時。",
+          "whenZh": "任一階段，位於我方控制據點範圍內之友軍【反重力突擊】載具被摧毀時。",
           "targetEn": "That destroyed GRAV-ASSAULT unit.",
           "targetZh": "該被摧毀之【反重力突擊】載具。",
           "effectEn": "That objective becomes secured by your army (if no enemy models are within range of it).",
-          "effectZh": "若該目標點內無敵軍，立即由我方奪控鎖定 (Secured)。",
+          "effectZh": "若該據點內無敵軍，立即由我方奪控鎖定 (Secured)。",
           "isCounterPlay": true
         }
       ]
@@ -1618,7 +1618,7 @@
           "type": "datasheet",
           "oncePerBattle": true,
           "textEn": "Once per battle, at the start of the Fight phase, select one: this model's Watcher's Axe has Attacks 12 until the end of the phase, OR this model has a 2+ invulnerable save until the end of the phase.",
-          "textZh": "每場戰鬥限一次，近戰階段開始時擇一發動：守望者戰斧本階段攻擊次數改為 A12，或本模型本階段獲得 2+ 絕對豁免。"
+          "textZh": "每場戰鬥限一次，近戰階段開始時擇一發動：守望者戰斧本階段攻擊次數改為 A12，或本模型本階段獲得 2+ 無敵豁免。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -2515,7 +2515,7 @@
           "nameZh": "固若金湯防禦",
           "type": "datasheet",
           "textEn": "While this unit is within range of an objective marker you control, it receives enhanced defensive resilience and re-rolls Wound rolls of 1 (or full Wound re-rolls on controlled objectives).",
-          "textZh": "堅守目標點時強化防線並重擲致傷擲骰（未控點重擲 1，已控點可全重擲）。"
+          "textZh": "堅守據點時強化防線並重擲致傷擲骰（未控點重擲 1，已控點可全重擲）。"
         },
         {
           "id": "ab-cust-cg-vexilla",
@@ -2651,7 +2651,7 @@
           "nameZh": "堅守警戒",
           "type": "datasheet",
           "textEn": "Each time a model in this unit makes an attack, re-roll a Wound roll of 1; while within range of an objective marker you control, re-roll the Wound roll instead.",
-          "textZh": "攻擊時重擲致傷擲骰 1；若位於我方控制之目標點範圍內，改為全重擲致傷擲骰。"
+          "textZh": "攻擊時重擲致傷擲骰 1；若位於我方控制之據點範圍內，改為全重擲致傷擲骰。"
         },
         {
           "id": "ab-cust-sg-praesidium",
@@ -6499,7 +6499,7 @@
           "nameZh": "堅守哨位",
           "type": "datasheet",
           "textEn": "This unit's attacks can re-roll wound rolls of 1, or re-roll all wound rolls while within range of an objective.",
-          "textZh": "本單位攻擊可重擲致傷 1；若位於目標點範圍內，改為重擲所有致傷擲骰。"
+          "textZh": "本單位攻擊可重擲致傷 1；若位於據點範圍內，改為重擲所有致傷擲骰。"
         }
       ],
       "preGameTags": [

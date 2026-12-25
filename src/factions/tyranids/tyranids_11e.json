@@ -2369,10 +2369,10 @@
         {
           "id": "tyr-ab-vicious-insight",
           "nameEn": "Vicious Insight",
-          "nameZh": "兇殘洞察（全隊毀滅傷口！）",
+          "nameZh": "兇殘洞察（全隊毀滅創傷！）",
           "type": "datasheet",
           "textEn": "Leading unit's melee weapons gain [DEVASTATING WOUNDS]!",
-          "textZh": "賦予所屬基因竊取者全隊近戰 [毀滅傷口]！"
+          "textZh": "賦予所屬基因竊取者全隊近戰 [毀滅創傷]！"
         }
       ],
       "leaderTargets": [
@@ -3515,7 +3515,7 @@
           "nameZh": "偵察 8\"",
           "type": "core",
           "textEn": "Pre-game 8\" move.",
-          "textZh": "開局前 8\" 偵察；近戰重擲命中 1，打據點敵軍再重擲致傷 1（配巢主 40 刀毀滅傷口！）。"
+          "textZh": "開局前 8\" 偵察；近戰重擲命中 1，打據點敵軍再重擲致傷 1（配巢主 40 刀毀滅創傷！）。"
         }
       ]
     },

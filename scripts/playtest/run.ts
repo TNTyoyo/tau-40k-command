@@ -103,7 +103,21 @@ async function setup(A: Phone, B: Phone) {
   }
   let firstIsA = true;
   for (const p of [A, B]) {
-    await p.tap(p.btn(/開始對戰精靈|開始對戰|開戰精靈/), '開始對戰精靈');
+    await p.tap(p.id('checklist-primary-cta'), '下一步：選對手開戰'); await p.page.waitForTimeout(200);
+    if (p.side === 'A') { // 小安用一頁式快速開始，阿哲走完整 5 步，兩條路都測到
+      await p.snap('quick-start');
+      if (!(await p.id('quick-launch').isDisabled())) log(VET, '快速開始', 'bug', '還沒選對手就能開打');
+      await p.tap(p.id('quick-start').locator('summary'), '展開貼代碼'); await p.page.getByLabel('對手軍表代碼輸入框').fill(codes[p.foe]);
+      await p.tap(p.btn('匯入代碼'), '匯入對手代碼'); await p.page.waitForTimeout(300);
+      if ((await p.store()).opponentRoster?.factionId !== 'space-marines') throw new Error(`${p.who}沒有成功匯入對手代碼`);
+      await p.tap(p.id('quick-own-phone'), '各用自己的手機'); await p.tap(p.id('quick-roll'), '幫我們擲骰');
+      await p.tap(p.id('quick-attacker-A'), '約定鈦帝國＝進攻方');
+      firstIsA = (await p.id('quick-first-A').getAttribute('aria-pressed')) === 'true';
+      story.push(`${p.who}用快速開始：貼代碼、擲骰，${firstIsA ? FACTION.A : FACTION.B}先攻。`);
+      await p.snap('quick-ready'); await p.tap(p.id('quick-launch'), '開始對戰'); await p.page.waitForTimeout(300);
+      continue;
+    }
+    await p.tap(p.id('quick-to-full'), '想自己選任務');
     await p.page.getByLabel('對手軍表代碼輸入框').fill(codes[p.foe]);
     await p.tap(p.btn('匯入代碼'), '匯入對手代碼'); await p.page.waitForTimeout(300);
     if ((await p.store()).opponentRoster?.factionId !== (p.foe === 'A' ? 'tau' : 'space-marines')) throw new Error(`${p.who}沒有成功匯入對手代碼`);
@@ -115,11 +129,7 @@ async function setup(A: Phone, B: Phone) {
     await p.tap(p.btn(/鈦帝國.*＝ 進攻方/), '設定進攻方'); // 約定鈦帝國＝進攻方
     await p.tap(p.btn('下一步：'), '精靈 3→4'); await p.tap(p.btn('下一步：'), '精靈 4→5');
     const t5 = await p.text();
-    if (p.side === 'A') {
-      await p.tap(p.btn('一鍵擲骰決定先手'), '擲先手'); await p.page.waitForTimeout(400);
-      firstIsA = /先手：\s*玩家 A/.test(await p.text());
-      story.push(`${p.who}擲骰：${firstIsA ? FACTION.A : FACTION.B}先攻。`);
-    } else {
+    {
       if (/玩家 B（[^）]*鈦帝國/.test(t5)) log(VET, '開戰精靈', 'mistake', '兩支手機都把機主叫「玩家 A」。小安說「玩家 A 進攻、先手」，阿哲照著按就會設成自己，兩支手機從第一步就不一樣');
       await p.tap(p.btn(/擔任先手/).filter({ hasText: firstIsA ? FACTION.A : FACTION.B }), '手動設定先手');
     }
@@ -137,7 +147,6 @@ const phoneWounds = (l: any, u: Unit) => Math.max(0, rem(l) - (l.totalMaxWounds 
 async function coach(p: Phone, r: any, melee: boolean) {
   if (!(await p.tap(p.id(melee ? 'open-melee-dice-coach' : 'open-ranged-dice-coach'), '開啟擲骰卡', true))) return;
   const sheet = p.page.locator('[data-testid=dice-step-coach-sheet]');
-  if (!seen.has(`coach-${p.side}`)) { seen.add(`coach-${p.side}`); p.ask('射擊階段', await sheet.innerText(), Q.shooting); await p.snap('dice-coach'); }
   const pick = async (label: string, name: string) => {
     const o = sheet.getByLabel(label).locator('option').filter({ hasText: new RegExp(`^\\s*${name}(（|\\s)`) });
     if (!(await o.count())) return false;
@@ -152,7 +161,8 @@ async function coach(p: Phone, r: any, melee: boolean) {
   }
   const unit = async () => (await p.state()).units(r.def.side).find((l: any) => l.nameZh === r.def.nameZh);
   const pre = await unit();
-  for (const [name, n] of [['命中數', r.hits], ['造傷數', r.wnd], ['未擋下數', r.unsaved]] as const) {
+  if (!seen.has(`coach-${p.side}`)) { seen.add(`coach-${p.side}`); let t = await sheet.innerText(); await p.tap(p.id('dice-step-tab-2'), '看豁免'); t += await sheet.innerText(); await p.tap(p.id('dice-step-tab-0'), '回命中'); p.ask('射擊階段', t, Q.shooting); await p.snap('dice-coach'); }
+  for (const [name, n] of [['命中數', r.hits], ['致傷數', r.wnd], ['未擋下數', r.unsaved]] as const) {
     for (const [label, dir] of [[`減少${name}`, -1], [`增加${name}`, 1]] as const) {
       const b = sheet.getByLabel(label, { exact: true });
       const cur = async () => Number(await b.locator('xpath=../span').innerText());
@@ -217,7 +227,7 @@ async function veteranProbes(browser: any) {
       const { ctx, page, p } = await open();
       await p.tap(p.id('onboarding-preset-practice'), '練習'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國');
       for (let i = 0; i < 4; i++) await p.tap(p.id('guided-primary-next'), '下一步');
-      const before = (await p.text()).match(/第 \d 步[^\n]*\n*[^\n]*/)?.[0]?.replace(/\s+/g, ' ');
+      const before = (await p.text()).match(/第 \d\/7 步/)?.[0]?.replace(/\s+/g, ' ');
       await page.reload(); await page.waitForTimeout(1200);
       const kept = await p.guided(); notes.practice = `重新整理前「${before}」，之後${kept ? '仍在對戰' : '對戰消失'}`;
       if (!kept) { log(VET, '現成軍表練習', 'bug', `用「先用現成軍表直接練習」開打，頁面一重新整理（手機清記憶體、不小心下拉都會），整場對戰就不見了。${notes.practice}`); await page.screenshot({ path: `${OUT}/probe-practice-reload.png` }); }
@@ -225,21 +235,21 @@ async function veteranProbes(browser: any) {
     })(),
     (async () => { // 擲骰卡目標體質、交棒按鈕
       const { ctx, page, p } = await open();
-      await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('checklist-step-2-starter1k'), '1000');
-      await p.tap(p.id('checklist-step-3-wizard'), '精靈'); await p.id('opp-template-faction-select').selectOption('space-marines'); await p.tap(p.id('opp-load-1000-btn'), '對手範本');
-      for (let i = 0; i < 4; i++) await p.tap(p.btn('下一步：'), '下一步');
-      await p.tap(p.btn(/擔任先手/), '我先手'); await p.tap(p.btn('正式進入 Round 1'), 'R1');
+      await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('checklist-step-2-starter1k'), '1000'); await p.tap(p.id('checklist-primary-cta'), '下一步'); await p.id('quick-opponent-select').selectOption('space-marines');
+      for (const t of ['quick-own-phone', 'quick-attacker-A', 'quick-first-A', 'quick-launch']) await p.tap(p.id(t), t);
       for (let i = 0; i < 3; i++) await p.tap(p.id('guided-primary-next'), '下一步');
       await p.tap(p.id('open-ranged-dice-coach'), '擲骰卡'); const sheet = page.locator('[data-testid=dice-step-coach-sheet]');
-      await p.tap(p.id('dice-coach-next-btn'), '造傷'); const read = async () => (await p.id('dice-threshold-value').first().innerText()).replace(/\s+/g, '');
-      const t0 = await read(); await sheet.getByLabel('選取對手活卡套用傷害').selectOption({ label: await sheet.locator('option').filter({ hasText: '無畏機甲' }).first().innerText() }); await page.waitForTimeout(200);
-      const t1 = await read(); notes.coachTarget = `預設目標造傷 ${t0}，改選投射無畏機甲（T10）後 ${t1}`;
-      if (t0 === t1) { log(VET, '擲骰卡', 'bug', `選了對手的「投射無畏機甲」（T10），造傷門檻仍是預設目標的 ${t1}，沒有跟著換；新手會用錯的點數擲骰`); await page.screenshot({ path: `${OUT}/probe-coach-target.png` }); }
+      if (!(await p.id('dice-coach-next-btn').isDisabled())) log(VET, '擲骰卡', 'bug', '還沒選目標就能往下擲，新手會用錯的點數');
+      const aim = async (t: string) => sheet.getByLabel('選取對手活卡套用傷害').selectOption({ label: await sheet.locator('option').filter({ hasText: t }).first().innerText() });
+      await aim('突擊仲裁者'); await p.tap(p.id('dice-coach-next-btn'), '致傷'); const read = async () => (await p.id('dice-threshold-value').first().innerText()).replace(/\s+/g, '');
+      const t0 = await read(); await aim('無畏機甲'); await p.tap(p.id('dice-step-tab-1'), '致傷'); await page.waitForTimeout(200);
+      const t1 = await read(); notes.coachTarget = `突擊仲裁者（T5）致傷 ${t0}，改選投射無畏機甲（T10）後 ${t1}`;
+      if (t0 === t1) { log(VET, '擲骰卡', 'bug', `選了對手的「投射無畏機甲」（T10），致傷門檻仍是上一個目標的 ${t1}，沒有跟著換；新手會用錯的點數擲骰`); await page.screenshot({ path: `${OUT}/probe-coach-target.png` }); }
       // 扣血計算：固定攻擊者、武器、目標與未擋下數
       const strike = async (att: string, wpn: string, def: string, fails: number, rolls: number[] = []) => {
         const val = async (label: string, t: string) => sheet.getByLabel(label).selectOption(await sheet.getByLabel(label).locator('option').filter({ hasText: t }).first().getAttribute('value'));
         await val('選擇攻擊單位', att); await val('選擇武器', wpn); await val('選取對手活卡套用傷害', def);
-        await p.tap(p.id('dice-coach-next-btn'), '造傷'); await p.tap(p.id('dice-coach-next-btn'), '豁免');
+        await p.tap(p.id('dice-coach-next-btn'), '致傷'); await p.tap(p.id('dice-coach-next-btn'), '豁免');
         for (let i = 0; i < 12; i++) await sheet.getByLabel('減少未擋下數').click({ timeout: 300 }).catch(() => {});
         for (let i = 0; i < fails; i++) await p.tap(sheet.getByLabel('增加未擋下數'), '未擋下 +1');
         await p.tap(p.id('dice-coach-next-btn'), '傷害'); const u = async () => (await p.state()).units('B').find((l: any) => l.nameZh.includes(def));
@@ -247,11 +257,11 @@ async function veteranProbes(browser: any) {
         const b = await u(); await p.tap(p.id('dice-coach-next-btn'), '扣血，完成'); await page.waitForTimeout(150); const a = await u();
         return { lostWounds: rem(b) - rem(a), lostModels: b.currentModels - a.currentModels };
       };
-      const rip = await strike('激流戰鬥服', ' D3)', '突擊仲裁者', 2, []);
+      const rip = await strike('激流戰鬥服', '離子加速器（標準）', '突擊仲裁者', 2, []);
       notes.coachOverflow = `2 發 3 傷打中每模型 2 血的突擊仲裁者：應死 2 模（4 血），App 扣 ${rip.lostWounds} 血、死 ${rip.lostModels} 模`;
       if (rip.lostWounds !== 4) log(VET, '擲骰卡扣血', 'bug', `${notes.coachOverflow}；一發的多餘傷害不會溢到下一個模型`);
       await p.tap(p.id('open-ranged-dice-coach'), '擲骰卡');
-      const bro = await strike('舷砲戰鬥服', 'DD6+1)', '投射無畏機甲', 2, [3, 5]);
+      const bro = await strike('舷砲戰鬥服', '重型磁軌步槍', '投射無畏機甲', 2, [3, 5]);
       notes.coachD6 = `重型磁軌步槍（傷害 D6+1）2 發未擋下、擲出 3 和 5 傷：應扣 8 血，App 扣 ${bro.lostWounds} 血`;
       if (bro.lostWounds !== 8) log(VET, '擲骰卡扣血', 'bug', notes.coachD6);
       await p.tap(p.id('switch-hud-classic'), '熟手清單');

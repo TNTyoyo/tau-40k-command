@@ -559,11 +559,11 @@
           ],
           "turn": "either",
           "whenEn": "Fight phase, before Consolidating.",
-          "whenZh": "近戰階段（重整陣型前）",
+          "whenZh": "近戰階段（重整前）",
           "targetEn": "That CHAOS KNIGHTS CHARACTER.",
           "targetZh": "該混沌騎士角色",
           "effectEn": "Consolidate an additional 3\" into engagement.",
-          "effectZh": "重整陣型距離額外 +3\"！",
+          "effectZh": "重整距離額外 +3\"！",
           "isCounterPlay": false
         },
         {

@@ -53,17 +53,24 @@ export const GlossaryPage: React.FC = () => {
       );
     });
 
+    if (q) {
+      // Exact term hits first, so searching "OC" or 據點 shows its own entry on top
+      const hit = (entry: (typeof list)[number]) =>
+        Math.max(...entry.terms.map((t) => (t.toLowerCase() === q ? 2 : t.toLowerCase().includes(q) ? 1 : 0)));
+      return [...list].sort((a, b) => hit(b) - hit(a));
+    }
     if (!prioritizeFaction) return list;
 
     return [...list].sort((a, b) => {
       const rank = (entry: (typeof list)[number]) => {
+        if (noviceMode && entry.searchOnly) return 3;
         if (entry.factionId === activeFactionId) return 2;
         if (getGlossaryTipForFaction(entry, activeFactionId)) return 1;
         return 0;
       };
       return rank(b) - rank(a);
     });
-  }, [factionEntries, query, effectiveCat, activeFactionId, prioritizeFaction]);
+  }, [factionEntries, query, effectiveCat, activeFactionId, prioritizeFaction, noviceMode]);
 
   const categoryButtons = (
     noviceMode

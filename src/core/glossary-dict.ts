@@ -11,6 +11,12 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = (
   exactRule: entry.exactRule ?? entry.coreRule ?? '',
 }));
 
+const LINKED_ENTRIES = GLOSSARY_ENTRIES.filter((entry) => !entry.searchOnly);
+
+export function getGlossaryEntryById(id: string): GlossaryEntry | undefined {
+  return GLOSSARY_ENTRIES.find((entry) => entry.id === id);
+}
+
 /**
  * Returns the faction-specific tactical tip for a glossary entry (if any),
  * consulting FactionConfig.glossaryTips first and then entry.factionTips[factionId]
@@ -993,12 +999,12 @@ export function formatRoleZh(role: string): string {
 
 export function findGlossaryEntry(rawTerm: string): GlossaryEntry | undefined {
   const lower = rawTerm.trim().toLowerCase().replace(/^\[|\]$/g, '');
-  const exact = GLOSSARY_ENTRIES.find((entry) =>
+  const exact = LINKED_ENTRIES.find((entry) =>
     entry.terms.some((t) => t.toLowerCase().replace(/^\[|\]$/g, '') === lower)
   );
   if (exact) return exact;
 
-  return GLOSSARY_ENTRIES.find((entry) =>
+  return LINKED_ENTRIES.find((entry) =>
     entry.terms.some((t) => {
       const tl = t.toLowerCase().replace(/^\[|\]$/g, '');
       return (

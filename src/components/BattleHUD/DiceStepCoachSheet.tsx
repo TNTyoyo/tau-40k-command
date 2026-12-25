@@ -3,9 +3,10 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucid
 import { applyAttackDamage } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
-import { KeywordPill } from '../../core/glossary-parser.tsx';
+import { KeywordPill, TermLink } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData } from '../../types/schema.ts';
+import { WeaponStatRow } from '../common/WeaponStatRow.tsx';
 
 interface DiceStepCoachSheetProps {
   isOpen: boolean;
@@ -174,8 +175,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       targetModels: effectiveTarget.models,
       hasCover: mode === 'melee' ? false : hasCover,
       targetHasStealth: mode === 'melee' ? false : targetHasStealth,
-      isGuided: isTau && mode === 'ranged' ? isGuided : false,
-      observerHasMarkerlight: isTau && mode === 'ranged' ? observerHasMarkerlight : false,
+      isGuided: isTau && !battle.simplifiedGame && mode === 'ranged' ? isGuided : false,
+      observerHasMarkerlight:
+        isTau && !battle.simplifiedGame && mode === 'ranged' && isGuided ? observerHasMarkerlight : false,
       withinHalfRange: mode === 'ranged' ? withinHalfRange : false,
       moved3OrLess: mode === 'ranged' ? moved3OrLess : false,
       actualHits: actualHits ?? undefined,
@@ -193,6 +195,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     hasCover,
     targetHasStealth,
     isTau,
+    battle.simplifiedGame,
     isGuided,
     observerHasMarkerlight,
     withinHalfRange,
@@ -204,7 +207,23 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   if (!isOpen) return null;
 
-  const currentStep = plan?.steps[stepIdx];
+  // With the opponent's army loaded, pick a real target first so nobody rolls against generic numbers
+  const needsTarget = oppUnits.length > 0 && !selectedOpp;
+  const hasWeaponKeyword = (kw: string) =>
+    Boolean(activeWeaponEntry?.profile.keywords.some((k) => k.toUpperCase().startsWith(kw)));
+  const modifiers =
+    mode === 'melee'
+      ? []
+      : [
+          { label: '目標在掩體裡（命中難 1 點）', testId: 'dice-toggle-cover', on: hasCover, toggle: () => setHasCover((v) => !v), show: true },
+          { label: '目標有隱匿 Stealth', testId: 'dice-toggle-stealth', on: targetHasStealth, toggle: () => setTargetHasStealth((v) => !v), show: targetHasStealth || !oppTarget || oppTarget.stealth },
+          { label: '在一半射程內', testId: 'dice-toggle-half-range', on: withinHalfRange, toggle: () => setWithinHalfRange((v) => !v), show: hasWeaponKeyword('RAPID FIRE') || hasWeaponKeyword('MELTA') },
+          { label: '這回合移動不超過 3"', testId: 'dice-toggle-stationary', on: moved3OrLess, toggle: () => setMoved3OrLess((v) => !v), show: hasWeaponKeyword('HEAVY') },
+          { label: 'FTGG 引導', testId: 'dice-toggle-guided', on: isGuided, toggle: () => setIsGuided((v) => !v), show: isTau && !battle.simplifiedGame },
+          { label: '標記光無視掩體', testId: 'dice-toggle-markerlight', on: observerHasMarkerlight, toggle: () => setObserverHasMarkerlight((v) => !v), show: isTau && !battle.simplifiedGame && isGuided },
+        ].filter((m) => m.show);
+
+  const currentStep = needsTarget ? undefined : plan?.steps[stepIdx];
   // Step 4: one damage value per unsaved attack; random damage must be entered by the player
   const failedSaves = plan?.carried.failedSaves ?? 0;
   const damageRange = plan?.damageRange ?? { min: 1, max: 1 };
@@ -219,7 +238,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const mustEnterDamage = canApplyDamage && !damagePreview;
 
   const nextLabels = [
-    '下一步：造傷 (Wound)',
+    '下一步：致傷 (Wound)',
     '下一步：對手豁免 (Save)',
     '下一步：傷害結算 (Damage)',
     mustEnterDamage
@@ -244,8 +263,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       },
     },
     {
-      question: '剛才造傷幾顆？',
-      name: '造傷數',
+      question: '剛才致傷幾顆？',
+      name: '致傷數',
       actual: actualWounds,
       value: plan?.carried.wounds ?? 0,
       // Only limit by numbers the player really entered, never by our pre-filled averages
@@ -380,16 +399,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             {availableWeapons.map((w) => (
               <option key={w.profile.id} value={w.profile.id}>
-                {w.profile.nameZh ?? w.profile.nameEn} ({mode === 'ranged' ? `射程${w.profile.range} ` : ''}A{w.profile.attacks} S{w.profile.strength} AP{w.profile.ap} D{w.profile.damage})
+                {w.profile.nameZh ?? w.profile.nameEn}（×{w.count}）
               </option>
             ))}
           </select>
         </div>
+        {activeWeaponEntry && !needsTarget && <WeaponStatRow weapon={activeWeaponEntry.profile} />}
 
         {/* Target: real opponent unit first, generic presets as fallback */}
         <div className="space-y-1.5">
           <div className="text-xs font-bold text-[var(--text-muted)]">
-            {oppUnits.length > 0 ? '攻擊目標（自動帶入韌性、護甲與血量）' : '目標體質（點一下自動套用 T / Sv）'}
+            {oppUnits.length > 0 ? '要打誰？' : '目標大概多硬？'}
           </div>
           {oppUnits.length > 0 && (
             <select
@@ -414,10 +434,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               data-testid="dice-target-stats"
               className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-xs font-bold text-[var(--text-main)]"
             >
-              韌性 T{oppTarget.toughness} · 護甲 {oppTarget.save}+
+              <TermLink id="basic-t">韌性</TermLink> {oppTarget.toughness} · <TermLink id="basic-sv">護甲</TermLink> {oppTarget.save}+
               {oppTarget.invuln ? ` · 無敵豁免 ${oppTarget.invuln}+` : ''} · 每模 {oppTarget.wounds} 血
             </div>
-          ) : (
+          ) : needsTarget ? null : (
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
               {TARGET_PRESETS.map((p) => (
                 <button
@@ -438,87 +458,33 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           )}
         </div>
 
-        {/* 11E Ranged Modifiers */}
-        {mode === 'ranged' && (
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              data-testid="dice-toggle-cover"
-              onClick={() => setHasCover((v) => !v)}
-              className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                hasCover
-                  ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
-                  : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-              }`}
-            >
-              {hasCover ? '✓ ' : ''}目標在掩體 (BS -1)
-            </button>
-            <button
-              type="button"
-              data-testid="dice-toggle-stealth"
-              onClick={() => setTargetHasStealth((v) => !v)}
-              className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                targetHasStealth
-                  ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
-                  : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-              }`}
-            >
-              {targetHasStealth ? '✓ ' : ''}隱匿 Stealth
-            </button>
-            <button
-              type="button"
-              onClick={() => setWithinHalfRange((v) => !v)}
-              className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                withinHalfRange
-                  ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
-                  : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-              }`}
-            >
-              {withinHalfRange ? '✓ ' : ''}半距內
-            </button>
-            <button
-              type="button"
-              onClick={() => setMoved3OrLess((v) => !v)}
-              className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                moved3OrLess
-                  ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
-                  : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-              }`}
-            >
-              {moved3OrLess ? '✓ ' : ''}移動 ≤ 3&quot;
-            </button>
-            {isTau && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setIsGuided((v) => !v)}
-                  className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                    isGuided
-                      ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
-                      : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-                  }`}
-                >
-                  {isGuided ? '✓ ' : ''}FTGG 引導
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setObserverHasMarkerlight((v) => !v)}
-                  className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border cursor-pointer transition ${
-                    observerHasMarkerlight
-                      ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
-                      : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
-                  }`}
-                >
-                  {observerHasMarkerlight ? '✓ ' : ''}標記光無視掩體
-                </button>
-              </>
-            )}
+        {/* Only the modifiers that can matter for this weapon and target */}
+        {!needsTarget && modifiers.length > 0 && (
+          <div className="flex flex-wrap gap-1.5" data-testid="dice-modifiers">
+            {modifiers.map((m) => (
+              <button
+                key={m.label}
+                type="button"
+                data-testid={m.testId}
+                aria-pressed={m.on}
+                onClick={m.toggle}
+                className={`min-h-[44px] px-3 rounded-xl text-xs font-bold border cursor-pointer transition ${
+                  m.on
+                    ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--text-main)]'
+                    : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                }`}
+              >
+                {m.on ? '✓ ' : ''}
+                {m.label}
+              </button>
+            ))}
           </div>
         )}
 
         {/* 4-Step Tabs */}
+        {!needsTarget && (
         <div className="grid grid-cols-4 gap-1.5" role="tablist" aria-label="擲骰步驟">
-          {(['① 命中', '② 造傷', '③ 豁免', '④ 傷害'] as const).map((label, i) => (
+          {(['① 命中', '② 致傷', '③ 豁免', '④ 傷害'] as const).map((label, i) => (
             <button
               key={label}
               type="button"
@@ -536,6 +502,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             </button>
           ))}
         </div>
+        )}
 
         {/* Focused Step Card */}
         {currentStep && activeWeaponEntry && (
@@ -642,7 +609,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           </div>
         )}
 
-        {!currentStep && (
+        {needsTarget && (
+          <p data-testid="dice-needs-target" className="rounded-2xl bg-[var(--bg-inset)] p-4 text-sm leading-relaxed">
+            選好要打的單位，就會告訴你要擲幾顆、幾點成功。
+          </p>
+        )}
+
+        {!currentStep && !needsTarget && (
           <div className="rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-muted)]">
             此單位沒有可用的{mode === 'melee' ? '近戰' : '遠程'}武器，請切換其他單位。
           </div>
@@ -662,7 +635,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         <button
           type="button"
           data-testid="dice-coach-next-btn"
-          disabled={mustEnterDamage}
+          disabled={mustEnterDamage || needsTarget}
           onClick={() => {
             if (stepIdx < 3) {
               setStepIdx((v) => v + 1);
@@ -676,8 +649,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           className="flex-1 min-h-[52px] rounded-2xl px-4 bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {canApplyDamage && damagePreview && <CheckCircle2 className="w-5 h-5 shrink-0" />}
-          <span>{nextLabels[stepIdx]}</span>
-          {stepIdx < 3 && <ArrowRight className="w-5 h-5" />}
+          <span>{needsTarget ? '先選要打誰' : nextLabels[stepIdx]}</span>
+          {!needsTarget && stepIdx < 3 && <ArrowRight className="w-5 h-5" />}
         </button>
       </footer>
     </div>

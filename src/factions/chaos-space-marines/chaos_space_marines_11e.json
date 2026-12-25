@@ -174,7 +174,7 @@
           "targetEn": "One HERETIC ASTARTES INFANTRY or MOUNTED unit.",
           "targetZh": "1 個非受詛者步兵或騎乘單位。",
           "effectEn": "Eligible to shoot after Advancing or Falling Back; bolt pistols/boltguns/combi-bolters gain [DEVASTATING WOUNDS] (max 6 wounds).",
-          "effectZh": "本回合推進或撤退後仍可射擊，且爆彈手槍／爆彈槍／複合爆彈槍獲得 [毀滅傷口]（最多造成 6 傷）。"
+          "effectZh": "本回合推進或撤退後仍可射擊，且爆彈手槍／爆彈槍／複合爆彈槍獲得 [毀滅創傷]（最多造成 6 傷）。"
         },
         {
           "id": "csm-strat-let-the-galaxy-burn",
@@ -7260,7 +7260,7 @@
           "nameZh": "褻瀆血戮",
           "type": "datasheet",
           "textEn": "Once per battle when making a melee Dark Pact: melee weapons gain [DEVASTATING WOUNDS]!",
-          "textZh": "每場限 1 次，近戰締結黑暗契約時武器獲得 [毀滅傷口]！",
+          "textZh": "每場限 1 次，近戰締結黑暗契約時武器獲得 [毀滅創傷]！",
           "oncePerBattle": true
         }
       ]
@@ -8462,10 +8462,10 @@
         {
           "id": "csm-ab-daemonic-ordnance",
           "nameEn": "Daemonic Ordnance",
-          "nameZh": "惡魔重砲（超載毀滅傷口）",
+          "nameZh": "惡魔重砲（超載毀滅創傷）",
           "type": "datasheet",
           "textEn": "Shooting: weapons gain [DEVASTATING WOUNDS] and [HAZARDOUS]!",
-          "textZh": "射擊時可超載令主砲獲得 [毀滅傷口]（同時附帶 [危險]）！"
+          "textZh": "射擊時可超載令主砲獲得 [毀滅創傷]（同時附帶 [危險]）！"
         }
       ]
     },

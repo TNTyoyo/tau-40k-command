@@ -308,11 +308,11 @@
           ],
           "turn": "either",
           "whenEn": "Fight phase, just before Consolidating.",
-          "whenZh": "近戰階段（重整陣型前）",
+          "whenZh": "近戰階段（重整前）",
           "targetEn": "One TITANIC IMPERIAL KNIGHTS unit.",
           "targetZh": "1 名泰坦騎士",
           "effectEn": "Consolidate an additional 3\" (if ending within Engagement Range).",
-          "effectZh": "重整陣型距離額外 +3\"（須進入敵軍接戰範圍）！",
+          "effectZh": "重整距離額外 +3\"（須進入敵軍接戰範圍）！",
           "isCounterPlay": false
         },
         {
@@ -2045,7 +2045,7 @@
           "nameZh": "勇猛誓約（12\" 侍從重擲衝鋒＋近戰全重擲命中！）",
           "type": "datasheet",
           "textEn": "Bondsman (12\" ARMIGER): re-roll Charge rolls and re-roll melee Hit rolls. Martial Pride: Consolidate +3\" into engagement.",
-          "textZh": "連結 12\" 內侍從全重擲衝鋒與近戰命中！自身重整陣型 +3\"，重擊自帶 [毀滅創傷]、橫掃自帶 [致命命中]。"
+          "textZh": "連結 12\" 內侍從全重擲衝鋒與近戰命中！自身重整 +3\"，重擊自帶 [毀滅創傷]、橫掃自帶 [致命命中]。"
         },
         {
           "id": "ik-ab-gal-shw",

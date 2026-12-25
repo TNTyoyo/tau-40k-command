@@ -71,9 +71,9 @@ export interface EnemyTargetPreset {
 export const BASE_TARGET_PRESETS: EnemyTargetPreset[] = [
   {
     id: 'marine-infantry',
-    labelZh: '星際戰士步兵 (T4 Sv3+ 2W×5)',
+    labelZh: '星際戰士步兵 (T5 Sv3+ 2W×5)',
     defaultName: '星際戰士步兵小隊',
-    profile: { toughness: 4, save: 3, wounds: 2, models: 5, hasCover: true },
+    profile: { toughness: 5, save: 3, wounds: 2, models: 5, hasCover: true },
   },
   {
     id: 'terminator-elite',
@@ -227,7 +227,7 @@ export const SECONDARY_OBJECTIVE_CATALOG: SecondaryObjectiveMeta[] = [
   },
   {
     name: '肅清目標 (Cleanse)',
-    conditionZh: '射擊階段派單位對控制中的中立目標點執行「肅清」動作。',
+    conditionZh: '射擊階段派單位對控制中的中立據點執行「肅清」動作。',
     vpTiers: [2, 4],
     vpSummaryZh: '1 個目標 2 VP ／ 2 個目標 4 VP',
     fixedFriendly: true,
@@ -261,7 +261,7 @@ export const SECONDARY_OBJECTIVE_CATALOG: SecondaryObjectiveMeta[] = [
   },
   {
     name: '無人地帶 (Secure No Man\'s Land)',
-    conditionZh: '回合結束時，我方控制 1 個 / 2 個以上中場（無人地帶）目標點。',
+    conditionZh: '回合結束時，我方控制 1 個 / 2 個以上中場（無人地帶）據點。',
     vpTiers: [2, 5],
     vpSummaryZh: '控制 1 點 2 VP ／ 2 點以上 5 VP',
   },
@@ -273,7 +273,7 @@ export const SECONDARY_OBJECTIVE_CATALOG: SecondaryObjectiveMeta[] = [
   },
   {
     name: '正面壓制 (Storm Hostile Objective)',
-    conditionZh: '本回合結束時，奪取 1 個回合開始前由敵方控制的目標點。',
+    conditionZh: '本回合結束時，奪取 1 個回合開始前由敵方控制的據點。',
     vpTiers: [4],
     vpSummaryZh: '成功奪點 4 VP',
   },

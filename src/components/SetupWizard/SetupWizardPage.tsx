@@ -157,11 +157,18 @@ export const SetupWizardPage: React.FC = () => {
     setRosterDisposition,
     noviceMode,
     startDualPlayerBattle,
-    startQuickBattle,
+    setHudViewMode,
     showToast,
   } = useAppStore();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5>(1);
+  // Beginners answer a few questions on one screen; the full 5-step flow stays one tap away
+  const [flow, setFlow] = useState<'quick' | 'full'>(noviceMode ? 'quick' : 'full');
+  const [simplifiedGame, setSimplifiedGame] = useState(false);
+  const [picked, setPicked] = useState<{ attacker?: boolean; first?: boolean; phones?: boolean }>({});
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [step, flow]);
 
   // Player A data
   const cfgA = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
@@ -303,7 +310,8 @@ export const SetupWizardPage: React.FC = () => {
     const tpl = size === '1000' && cfg.starter1000Roster ? cfg.starter1000Roster : cfg.defaultRoster;
     const cloned = structuredClone(tpl);
     applyOpponentRoster(cloned);
-    showToast(`已為玩家 B 載入 ${cfg.nameZh} ${size} 分範本軍表`, 'success');
+    // The quick start shows the chosen opponent in place, so a toast would only cover it
+    if (flow === 'full') showToast(`已為玩家 B 載入 ${cfg.nameZh} ${size} 分範本軍表`, 'success');
   };
 
   const handleRollLayout = () => {
@@ -437,9 +445,11 @@ export const SetupWizardPage: React.FC = () => {
       liveUnitsA,
       liveUnitsB: opponentRoster ? liveUnitsB : undefined,
       dualViewMode: opponentRoster ? dualViewMode : 'own-phone',
+      simplifiedGame: flow === 'quick' && simplifiedGame,
     });
+    if (flow === 'quick') setHudViewMode('guided');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    showToast('⚔️ 正式進入第 1 回合！上方可隨時查閱本場任務、地圖與對手部隊活卡', 'success');
+    showToast('開打！上方可隨時查部隊、對手和地圖', 'success');
   };
 
   // Reserves calculations for Step 4
@@ -463,6 +473,235 @@ export const SetupWizardPage: React.FC = () => {
     [activeFormUnits]
   );
 
+  if (flow === 'quick') {
+    const size: '1000' | '2000' =
+      roster.battleSize === 'incursion' || roster.battleSize === 'practice-500' ? '1000' : '2000';
+    const missing = [
+      !opponentRoster && '選對手',
+      !picked.phones && '選幾支手機',
+      !picked.attacker && '決定進攻方',
+      !picked.first && '決定先攻',
+    ].filter(Boolean);
+    const nameA = cfgA.nameZh;
+    const nameB = cfgB?.nameZh ?? '對手';
+    const sameName = nameA === nameB;
+    const choiceClass = (on: boolean) =>
+      `min-h-[48px] px-2 rounded-xl border text-sm font-bold cursor-pointer transition ${
+        on
+          ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+          : 'border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)]'
+      }`;
+    const sidePicker = (value: 'A' | 'B' | null, onPick: (side: 'A' | 'B') => void, testId: string) => (
+      <div className="grid grid-cols-2 gap-2">
+        {(['A', 'B'] as const).map((side) => (
+          <button
+            key={side}
+            type="button"
+            aria-pressed={value === side}
+            data-testid={`${testId}-${side}`}
+            onClick={() => onPick(side)}
+            className={choiceClass(value === side)}
+          >
+            {side === 'A' ? `我（${nameA}）` : sameName ? `對手（也是${nameB}）` : nameB === '對手' ? '對手' : `對手（${nameB}）`}
+          </button>
+        ))}
+      </div>
+    );
+    const cardClass = 'rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-2.5';
+    return (
+      <div className="space-y-3 max-w-lg mx-auto pb-24" data-testid="quick-start">
+        <h1 className="text-xl font-black">開打前，回答幾題就好</h1>
+
+        <section className={cardClass}>
+          <h2 className="text-base font-black">1. 對手玩什麼？</h2>
+          {opponentRoster && cfgB && summaryB ? (
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0 text-sm">
+                <b>{cfgB.nameZh}</b>
+                <span className="block text-xs text-[var(--text-muted)]">
+                  {opponentRoster.name}・{summaryB.totalPoints} 分
+                </span>
+              </div>
+              <button
+                type="button"
+                data-testid="quick-change-opponent"
+                onClick={() => {
+                  setOpponentRoster(null);
+                  setLiveUnitsB([]);
+                }}
+                className="min-h-[44px] px-3 text-sm underline underline-offset-4 cursor-pointer shrink-0"
+              >
+                換對手
+              </button>
+            </div>
+          ) : (
+            <>
+              <select
+                aria-label="選擇對手陣營"
+                data-testid="quick-opponent-select"
+                value=""
+                onChange={(e) => handleLoadQuickTemplateB(e.target.value, size)}
+                className="tac-input w-full min-h-[48px] px-3 text-sm font-bold"
+              >
+                <option value="" disabled>
+                  選對手的陣營…
+                </option>
+                {FACTION_GROUPS.map((grp) => (
+                  <optgroup key={grp.id} label={grp.nameZh}>
+                    {getFactionCatalogByGroup(grp.id)
+                      .filter((entry) => isFactionReady(entry.id))
+                      .map((entry) => (
+                        <option key={entry.id} value={entry.id}>
+                          {entry.nameZh} ({entry.nameEn})
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
+              <details>
+                <summary className="min-h-[40px] py-2.5 text-sm font-bold cursor-pointer">
+                  對手有傳軍表代碼？貼在這裡
+                </summary>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={oppCodeInput}
+                    onChange={(e) => {
+                      setOppCodeInput(e.target.value);
+                      setOppCodeError(null);
+                    }}
+                    placeholder="40K11E:..."
+                    aria-label="對手軍表代碼輸入框"
+                    className="flex-1 min-w-0 tac-input px-2.5 min-h-[44px] text-xs font-mono-hud"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleImportOpponentCode}
+                    disabled={!oppCodeInput.trim()}
+                    className="min-h-[44px] px-3 rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black disabled:opacity-40 cursor-pointer"
+                  >
+                    匯入代碼
+                  </button>
+                </div>
+                {oppCodeError && <p className="pt-1 text-xs font-bold text-red-500">{oppCodeError}</p>}
+              </details>
+            </>
+          )}
+          {opponentRoster && opponentRoster.battleSize !== roster.battleSize && (
+            <p className="text-xs text-amber-500 font-bold">
+              你是 {summaryA.sizeRules.pointsLimit} 分，對手是 {summaryB?.sizeRules.pointsLimit} 分，最好先講好用一樣的規模。
+            </p>
+          )}
+        </section>
+
+        <section className={cardClass}>
+          <h2 className="text-base font-black">2. 用幾支手機記錄？</h2>
+          <div className="grid grid-cols-2 gap-2">
+            {(['own-phone', 'single-phone'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={Boolean(picked.phones) && dualViewMode === m}
+                data-testid={`quick-${m}`}
+                onClick={() => {
+                  setDualViewMode(m);
+                  setPicked((v) => ({ ...v, phones: true }));
+                }}
+                className={choiceClass(Boolean(picked.phones) && dualViewMode === m)}
+              >
+                {m === 'own-phone' ? '各用自己的' : '共用這一支'}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className={cardClass}>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-black">3. 誰進攻、誰先動？</h2>
+            <button
+              type="button"
+              data-testid="quick-roll"
+              onClick={() => {
+                const atk = rollOffPair();
+                const first = rollOffPair();
+                setRollAttacker(atk);
+                setAttacker(atk.winner);
+                setRollFirstTurn(first);
+                setFirstTurn(first.winner);
+                setPicked((v) => ({ ...v, attacker: true, first: true }));
+              }}
+              className="min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+            >
+              <Dices className="w-4 h-4" />
+              幫我們擲骰
+            </button>
+          </div>
+          <p className="text-xs text-[var(--text-muted)]">進攻方：決定你在地圖的哪一邊</p>
+          {sidePicker(
+            picked.attacker ? attacker : null,
+            (side) => {
+              setAttacker(side);
+              setPicked((v) => ({ ...v, attacker: true }));
+            },
+            'quick-attacker'
+          )}
+          <p className="text-xs text-[var(--text-muted)]">先攻：誰先開始第 1 回合</p>
+          {sidePicker(
+            picked.first ? firstTurn : null,
+            (side) => {
+              setFirstTurn(side);
+              setPicked((v) => ({ ...v, first: true }));
+            },
+            'quick-first'
+          )}
+          {picked.phones && isOwnPhone && (
+            <p className="text-xs font-bold">只用一支手機擲骰，另一支照著選一樣的陣營。</p>
+          )}
+        </section>
+
+        <label className={`${cardClass} flex items-start gap-3 space-y-0 cursor-pointer`}>
+          <input
+            type="checkbox"
+            data-testid="quick-simplified"
+            checked={simplifiedGame}
+            onChange={(e) => setSimplifiedGame(e.target.checked)}
+            className="mt-1 w-5 h-5 shrink-0"
+          />
+          <span className="text-sm">
+            <b>第一次玩，先簡化</b>
+            <span className="block text-xs text-[var(--text-muted)]">
+              先不玩 CP、計謀、次要任務和戰鬥震懾。教學用，不是完整 11 版規則，打到一半也能加回來。
+            </span>
+          </span>
+        </label>
+
+        <p className="text-xs text-[var(--text-muted)] text-center">
+          任務和地圖已照雙方軍表配好。
+          <button
+            type="button"
+            data-testid="quick-to-full"
+            onClick={() => setFlow('full')}
+            className="min-h-[44px] px-1 underline underline-offset-4 cursor-pointer"
+          >
+            想自己選任務、地圖和部署
+          </button>
+        </p>
+
+        <div className="fixed bottom-[76px] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] px-4 py-2.5">
+          <button
+            type="button"
+            data-testid="quick-launch"
+            disabled={missing.length > 0}
+            onClick={handleLaunchBattle}
+            className="w-full max-w-lg mx-auto min-h-[52px] rounded-2xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {missing.length > 0 ? `先${missing[0]}` : '開始對戰'}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       {/* Header + 5-Step Progress Stepper */}
@@ -478,11 +717,12 @@ export const SetupWizardPage: React.FC = () => {
           </div>
           <button
             type="button"
-            onClick={startQuickBattle}
+            data-testid="wizard-back-to-quick"
+            onClick={() => setFlow('quick')}
             className="min-h-[36px] px-3 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
-            跳過直接開打
+            改用快速開始
           </button>
         </div>
 

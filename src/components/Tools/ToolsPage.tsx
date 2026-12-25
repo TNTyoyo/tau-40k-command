@@ -297,7 +297,7 @@ export const ToolsPage: React.FC = () => {
               </div>
               <div className="text-[10px] font-mono-hud text-[var(--text-muted)]">
                 {usedInvuln
-                  ? `絕對豁免 ${targetInvuln}++`
+                  ? `無敵豁免 ${targetInvuln}++`
                   : `Sv${targetSv}+ / AP${selectedWeapon.ap}`}
               </div>
             </div>
@@ -400,7 +400,7 @@ export const ToolsPage: React.FC = () => {
                 </select>
               </label>
               <label className="block">
-                <span className="text-[11px] text-[var(--text-muted)] block mb-1">絕對豁免</span>
+                <span className="text-[11px] text-[var(--text-muted)] block mb-1">無敵豁免</span>
                 <select
                   value={targetInvuln ?? ''}
                   onChange={(e) => setTargetInvuln(e.target.value ? Number(e.target.value) : undefined)}

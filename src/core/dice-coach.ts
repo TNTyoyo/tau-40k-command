@@ -29,8 +29,8 @@ export const TARGET_PRESETS: TargetPreset[] = [
   {
     id: 'space-marine',
     labelZh: '星際戰士',
-    shortSpecZh: 'T4 · Sv3+ · W2',
-    toughness: 4,
+    shortSpecZh: 'T5 · Sv3+ · W2',
+    toughness: 5,
     save: 3,
     wounds: 2,
     models: 5,
@@ -214,11 +214,11 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
       hitReminders.push(`速射 [Rapid Fire ${rapidFireX}] 半距內已自動加攻擊骰`);
     }
     if (blastX > 0 && input.targetModels >= 5) {
-      hitReminders.push(`爆破 [Blast] 目標 ${input.targetModels} 模，已自動加攻擊骰`);
+      hitReminders.push(`爆炸 [Blast] 目標 ${input.targetModels} 模，已自動加攻擊骰`);
     }
   }
   if (isLethal) {
-    hitReminders.push('致命命中 [Lethal Hits]：擲出 6 直接跳過造傷，視為成功造傷！');
+    hitReminders.push('致命命中 [Lethal Hits]：擲出 6 直接跳過致傷，視為成功致傷！');
   }
   if (sustainedX > 0) {
     hitReminders.push(`連擊命中 [Sustained Hits ${sustainedX}]：每顆 6 額外多 +${sustainedX} 顆命中！`);
@@ -230,14 +230,14 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     hitReminders.push('重型 [Heavy]：本回合移動 ≤ 3"，BS 改善 1 點。');
   }
   if (isTorrent) {
-    hitReminders.push('噴射 [Torrent]：直接全部命中，不用擲命中骰！');
+    hitReminders.push('洪流 [Torrent]：直接全部命中，不用擲命中骰！');
   }
 
   const rawSkillMatch = input.weapon.skill.match(/(\d)\+/);
   const rawSkillLabel = rawSkillMatch ? `${rawSkillMatch[1]}+` : input.weapon.skill;
   let hitExplainZh: string;
   if (isTorrent) {
-    hitExplainZh = `此武器具備 [Torrent]，${diceCountLabel} 攻擊全部自動命中，直接進入下一步「造傷」。`;
+    hitExplainZh = `此武器具備 [Torrent]，${diceCountLabel} 攻擊全部自動命中，直接進入下一步「致傷」。`;
   } else if (isMelee) {
     hitExplainZh = `近戰不受掩體影響，使用武器技巧 WS ${calc.effectiveSkill}，擲出 ${calc.effectiveSkill} 以上算命中。`;
   } else if (calc.ignoresCoverNegatedByStealth) {
@@ -271,28 +271,28 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   const s = input.weapon.strength;
   const t = input.targetToughness;
   let woundRelationZh = '';
-  if (s >= t * 2) woundRelationZh = `力量 S${s} 達目標韌性 T${t} 兩倍以上，2+ 造傷`;
-  else if (s > t) woundRelationZh = `力量 S${s} 大於目標韌性 T${t}，3+ 造傷`;
-  else if (s === t) woundRelationZh = `力量 S${s} 等於目標韌性 T${t}，4+ 造傷`;
-  else if (s * 2 <= t) woundRelationZh = `力量 S${s} 不到目標韌性 T${t} 一半，6+ 造傷`;
-  else woundRelationZh = `力量 S${s} 小於目標韌性 T${t}，5+ 造傷`;
+  if (s >= t * 2) woundRelationZh = `力量 S${s} 達目標韌性 T${t} 兩倍以上，2+ 致傷`;
+  else if (s > t) woundRelationZh = `力量 S${s} 大於目標韌性 T${t}，3+ 致傷`;
+  else if (s === t) woundRelationZh = `力量 S${s} 等於目標韌性 T${t}，4+ 致傷`;
+  else if (s * 2 <= t) woundRelationZh = `力量 S${s} 不到目標韌性 T${t} 一半，6+ 致傷`;
+  else woundRelationZh = `力量 S${s} 小於目標韌性 T${t}，5+ 致傷`;
 
   const woundReminders: string[] = [];
   if (isTwinLinked) {
-    woundReminders.push('雙聯 [Twin-linked]：沒造傷成功的骰子可全部重擲一次！');
+    woundReminders.push('雙聯 [Twin-linked]：沒致傷成功的骰子可全部重擲一次！');
   }
   if (isDevastating) {
-    woundReminders.push('毀滅傷口 [Devastating Wounds]：擲出 6 直接變致命傷，對手不能擲豁免！');
+    woundReminders.push('毀滅創傷 [Devastating Wounds]：擲出 6 直接變致命傷，對手不能擲豁免！');
   }
   if (isLethal) {
-    woundReminders.push('提示：命中階段擲出的 6 已自動算造傷，不用再擲這一步！');
+    woundReminders.push('提示：命中階段擲出的 6 已自動算致傷，不用再擲這一步！');
   }
 
   const woundInputCount = input.actualHits ?? Math.max(0, Math.round(calc.expectedHits));
   const woundStep: DiceCoachStep = {
     id: 'wound',
     stepNum: 2,
-    titleZh: '造傷檢定',
+    titleZh: '致傷檢定',
     titleEn: 'Wound Roll',
     diceCountLabel: `${woundInputCount} 顆`,
     thresholdLabel: `${woundNeeded}+`,
@@ -314,7 +314,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     saveReminders.push(`已改用較佳的無敵豁免 ${input.targetInvuln}++（無視 AP 貫穿）。`);
   }
   if (isDevastating) {
-    saveReminders.push('剛才造傷擲出 6 的 [Devastating Wounds] 直接跳過豁免，記到第 4 步！');
+    saveReminders.push('剛才致傷擲出 6 的 [Devastating Wounds] 直接跳過豁免，記到第 4 步！');
   }
 
   const saveStep: DiceCoachStep = {

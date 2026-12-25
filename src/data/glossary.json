@@ -1,5 +1,460 @@
 [
   {
+    "id": "basic-dice",
+    "terms": [
+      "D6／D3",
+      "D6",
+      "D3",
+      "2D6",
+      "擲骰"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "D6 就是一顆普通六面骰；2D6 是擲兩顆加起來。「3+」代表擲出 3 或更大就成功。",
+    "coreRule": "D3 用一顆 D6 代替：1–2 當 1、3–4 當 2、5–6 當 3。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：卡片寫「4+」，你擲出 4、5、6 都算過。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-objective",
+    "terms": [
+      "據點",
+      "Objective",
+      "目標點",
+      "佔點"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "地圖上要搶的位置，站住它就能拿分。",
+    "coreRule": "雙方各自加總在據點範圍內的模型 OC，總和較高的一方控制該據點。TODO: 待勘誤核對 (11E) 待查證：據點範圍與控制時機目前只有二手來源，請以官方 App 為準。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：你有 5 個 OC2 的步兵在據點上（共 10），對手只有 1 個 OC5，據點就是你的。",
+    "pendingConfirmation": true,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-vp",
+    "terms": [
+      "勝利點數 (VP)",
+      "VP",
+      "Victory Points",
+      "勝利點",
+      "分數"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "比賽的分數。打完 5 回合，VP 多的人贏。",
+    "coreRule": "VP 來自主要任務與次要任務；目前任務包中，主要與次要各最多計 45 分。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-cp",
+    "terms": [
+      "指揮點 (CP)",
+      "CP",
+      "Command Points"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "用來發動「計謀」的點數，花掉就沒了。",
+    "coreRule": "每個指揮階段開始時，雙方各得 1 CP；部分戰帥能力可再多給 1 CP。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-stratagem",
+    "terms": [
+      "計謀",
+      "Stratagem"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "花 CP 使用的一次性招式，例如讓單位更難被打中。",
+    "coreRule": "每張計謀寫明何時能用、對誰用、花多少 CP；11 版同一單位在同一階段只能受 1 次計謀影響。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-m",
+    "terms": [
+      "移動 M",
+      "Move",
+      "移動力"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "這個單位一次最多走幾吋（1 吋約 2.5 公分）。",
+    "coreRule": "移動階段每個模型最多可移動 M 所寫的距離。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：M 6\" 就是拿尺量 6 吋以內。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-t",
+    "terms": [
+      "韌性 T",
+      "Toughness",
+      "韌性",
+      "硬度"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "身體有多硬。數字越大，越難被打傷。",
+    "coreRule": "致傷擲骰時，用武器力量 S 和目標韌性 T 比較，決定要擲幾點。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：力量 4 打韌性 5，要擲 5 以上才會打傷。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-sv",
+    "terms": [
+      "護甲豁免 Sv",
+      "護甲豁免",
+      "Save",
+      "Armour Save",
+      "護甲",
+      "豁免"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "被打傷後，擲骰看護甲有沒有擋下來。",
+    "coreRule": "被致傷的一方為每次攻擊擲 1D6，達到 Sv 就擋下；武器的 AP 會讓這個數字變差。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：Sv 3+ 遇到 AP -1，要擲 4 以上才擋得住。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-w",
+    "terms": [
+      "血量 W",
+      "Wounds",
+      "生命值"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "一個模型能扣幾點血，扣完就移除。",
+    "coreRule": "傷害逐次分配給一個模型；一次攻擊多出來的傷害不會轉給下一個模型。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：2 血的模型被 3 點傷害打中，陣亡 1 個，多的 1 點浪費掉。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-ld",
+    "terms": [
+      "領導力 Ld",
+      "Leadership",
+      "士氣"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "部隊有多鎮定。傷亡過半時要擲骰看會不會慌亂。",
+    "coreRule": "進行戰鬥震懾測試時擲 2D6，達到 Ld 所寫的數字就通過。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-oc",
+    "terms": [
+      "據點控制力 OC",
+      "OC",
+      "Objective Control",
+      "目標控制"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "站在據點上時，每個模型算幾分「佔領力」。",
+    "coreRule": "據點範圍內雙方各自加總 OC 比大小；戰鬥震懾中的單位 OC 視為 0。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-range",
+    "terms": [
+      "射程",
+      "Range"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "武器最遠能打幾吋；寫 Melee 就是近戰武器。",
+    "coreRule": "射擊時目標必須在武器射程內，而且看得到。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-attacks",
+    "terms": [
+      "攻擊次數 A",
+      "Attacks",
+      "攻擊數"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "這把武器一次擲幾顆骰。",
+    "coreRule": "每個模型的每把武器擲 A 所寫的骰數；寫 D6 就先擲一顆決定數量。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：5 個人各拿一把 A2 的槍，共擲 10 顆。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-bs",
+    "terms": [
+      "射擊技巧 BS",
+      "BS",
+      "Ballistic Skill"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "射擊要擲幾點才算打中，數字越小越準。",
+    "coreRule": "遠程攻擊的命中擲骰需達到 BS；目標在掩體時，11 版會讓 BS 變差 1 點。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：BS 3+ 射擊掩體裡的敵人，要擲 4 以上。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-ws",
+    "terms": [
+      "近戰技巧 WS",
+      "WS",
+      "Weapon Skill"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "近戰要擲幾點才算打中，數字越小越準。",
+    "coreRule": "近戰攻擊的命中擲骰需達到 WS，不受掩體影響。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-s",
+    "terms": [
+      "力量 S",
+      "Strength"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "武器有多大力。比對方韌性高，就容易打傷。",
+    "coreRule": "S 是 T 的兩倍以上：2+；S 大於 T：3+；相等：4+；S 小於 T：5+；不到一半（含一半）：6+。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-ap",
+    "terms": [
+      "穿甲 AP",
+      "AP",
+      "Armour Penetration",
+      "破甲",
+      "裝甲穿透"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "讓對手的護甲變差幾點，負越多越痛。",
+    "coreRule": "對手的護甲豁免要加上 AP 的點數；無敵豁免不受 AP 影響。",
+    "is11eChanged": false,
+    "tableExampleZh": "例如：AP -2 打 Sv 3+，對手要擲 5 以上才擋得住。",
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-damage",
+    "terms": [
+      "傷害 D",
+      "Damage"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "沒擋下的一次攻擊扣幾點血。",
+    "coreRule": "每次未擋下的攻擊對一個模型造成 D 所寫的傷害；寫 D3 或 D6 就擲骰決定。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-hit",
+    "terms": [
+      "命中",
+      "Hit",
+      "Hit Roll",
+      "命中擲骰"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "第一步：有沒有打到。",
+    "coreRule": "射擊比 BS、近戰比 WS，達到就算命中，命中的骰子再去擲致傷。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-wound",
+    "terms": [
+      "致傷",
+      "造傷",
+      "Wound Roll",
+      "致傷擲骰"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "第二步：打到了，有沒有打傷。",
+    "coreRule": "把命中的骰子再擲一次，用武器力量 S 和目標韌性 T 比較決定要幾點。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-pile-in",
+    "terms": [
+      "聚攏",
+      "Pile In",
+      "Pile-in"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "近戰開打前，往敵人再靠近最多 3 吋。",
+    "coreRule": "11 版近戰先由所有合格單位聚攏，再輪流攻擊。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-fight",
+    "terms": [
+      "搏鬥",
+      "Fight",
+      "近戰攻擊"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "選一個單位，用近戰武器攻擊。",
+    "coreRule": "有「先攻 (Fights First)」的單位先打，之後雙方輪流各選一個單位攻擊。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-consolidate",
+    "terms": [
+      "重整",
+      "Consolidate",
+      "整隊",
+      "鞏固"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "近戰打完後，再往敵人或據點移動最多 3 吋。",
+    "coreRule": "11 版近戰的最後一步，存活單位可藉此靠近敵軍或站上據點。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-advance",
+    "terms": [
+      "突進",
+      "Advance",
+      "跑步"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "移動時多擲 1D6 加距離，代價是這回合不能衝鋒。",
+    "coreRule": "突進後只有「突擊 (Assault)」武器能射擊。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-deployment-zone",
+    "terms": [
+      "部署區",
+      "Deployment Zone",
+      "我方部署區"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "開局時你放模型的那一塊區域，也就是自己家。",
+    "coreRule": "部署區由地圖配置與攻守方決定，可在「地圖」查看。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-home-objective",
+    "terms": [
+      "本陣據點",
+      "本陣",
+      "Home Objective"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "靠近自己家的那個據點，通常最好守。",
+    "coreRule": "任務卡寫的「本陣據點」指位於該玩家部署區內的據點。TODO: 待勘誤核對 (11E) 待查證：請以任務包原文為準。",
+    "is11eChanged": false,
+    "pendingConfirmation": true,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-quarter",
+    "terms": [
+      "象限",
+      "戰場四分之一",
+      "Table Quarter"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "把整張桌子切成四等份，每一份叫一個象限。",
+    "coreRule": "部分任務會看你在幾個象限有部隊；是否需完全在內，以該任務卡文字為準。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-warlord",
+    "terms": [
+      "戰帥",
+      "Warlord"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "你的主將，必須指定一位角色擔任。",
+    "coreRule": "部分戰帥能力會提供額外 CP；戰帥陣亡後就不再提供。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "basic-roll-off",
+    "terms": [
+      "拼點",
+      "Roll-off"
+    ],
+    "category": "core",
+    "searchOnly": true,
+    "plainZh": "雙方各擲一顆骰比大小。",
+    "coreRule": "平手就重擲，直到分出高低。",
+    "is11eChanged": false,
+    "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
+    "updatedAt": "2026-12-25"
+  },
+  {
     "id": "hidden",
     "terms": [
       "隱藏",
@@ -233,7 +688,7 @@
     "factionTips": {
       "tau": "槍械無人機的雙聯脈衝卡賓槍自帶 [雙聯]，補刀殘血步兵意外穩定。"
     },
-    "tableExampleZh": "例如：雙聯武器沒造傷成功的骰子，全部抓起來重擲一次，對付高韌性坦克超穩。"
+    "tableExampleZh": "例如：雙聯武器沒致傷成功的骰子，全部抓起來重擲一次，對付高韌性坦克超穩。"
   },
   {
     "id": "lethal-hits",
@@ -249,7 +704,7 @@
     "factionTips": {
       "tau": "蒙特卡分遣隊第 1–3 回合引導單位自動獲得 [致命命中]，高發數低力量武器也能打穿大載具！"
     },
-    "tableExampleZh": "例如：你擲 20 顆命中骰，有 3 顆擲出 6；這 3 顆直接跳過造傷骰，直接交給對手擲豁免！"
+    "tableExampleZh": "例如：你擲 20 顆命中骰，有 3 顆擲出 6；這 3 顆直接跳過致傷骰，直接交給對手擲豁免！"
   },
   {
     "id": "sustained-hits",
@@ -265,7 +720,7 @@
     "factionTips": {
       "tau": "考雍分遣隊第 3–5 回合全軍遠程爆發 [連擊 1]，搭配高攻擊數武器輸出暴漲！"
     },
-    "tableExampleZh": "例如：[Sustained Hits 1] 武器擲出 2 顆 6，除了原本 2 次命中外，會額外多生出 2 顆命中一起擲造傷。"
+    "tableExampleZh": "例如：[Sustained Hits 1] 武器擲出 2 顆 6，除了原本 2 次命中外，會額外多生出 2 顆命中一起擲致傷。"
   },
   {
     "id": "devastating-wounds",
@@ -275,13 +730,13 @@
       "[DEVASTATING WOUNDS]"
     ],
     "category": "weapon",
-    "plainZh": "致傷擲出未修正 6 時，直接變致命傷，無視護甲與絕對豁免！",
-    "coreRule": "暴擊致傷轉化為等同武器傷害值 (D) 的致命傷，目標無法進行護甲或絕對豁免（且單次暴擊致傷最多傷害 1 名模型、不溢出）。",
+    "plainZh": "致傷擲出未修正 6 時，直接變致命傷，無視護甲與無敵豁免！",
+    "coreRule": "暴擊致傷轉化為等同武器傷害值 (D) 的致命傷，目標無法進行護甲或無敵豁免（且單次暴擊致傷最多傷害 1 名模型、不溢出）。",
     "is11eChanged": false,
     "factionTips": {
-      "tau": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍搭配 [毀滅創傷]，專剋 4++ 絕對豁免重甲目標。"
+      "tau": "舷砲戰鬥服重型磁軌步槍與探路者磁軌步槍搭配 [毀滅創傷]，專剋 4++ 無敵豁免重甲目標。"
     },
-    "tableExampleZh": "例如：造傷骰擲出 6 時直接轉成致命傷，對手就算有 2+ 護甲或無敵豁免也不能擋。"
+    "tableExampleZh": "例如：致傷骰擲出 6 時直接轉成致命傷，對手就算有 2+ 護甲或無敵豁免也不能擋。"
   },
   {
     "id": "ignores-cover",
@@ -346,7 +801,7 @@
     "factionTips": {
       "tau": "危機星鐮戰鬥服配雙噴火器，火力警戒直接燒穿衝鋒步兵！"
     },
-    "tableExampleZh": "例如：噴火器擲出 1D6 得 5 發，這 5 發直接全部自動命中，跳過命中骰直接擲造傷。"
+    "tableExampleZh": "例如：噴火器擲出 1D6 得 5 發，這 5 發直接全部自動命中，跳過命中骰直接擲致傷。"
   },
   {
     "id": "anti-x",
@@ -362,7 +817,7 @@
     "plainZh": "打中指定關鍵字敵人時，只要未修正致傷骰達 Y+ 就直接算暴擊致傷！",
     "coreRule": "針對具備指定關鍵字的目標，致傷擲骰未修正達 Y+ 即視為暴擊致傷（可直接觸發 [毀滅創傷]）。",
     "is11eChanged": false,
-    "tableExampleZh": "例如：[Anti-Vehicle 4+] 的武器打坦克時，就算力量不高，造傷骰只要擲出 4+ 就直接成功並觸發暴擊造傷。"
+    "tableExampleZh": "例如：[Anti-Vehicle 4+] 的武器打坦克時，就算力量不高，致傷骰只要擲出 4+ 就直接成功並觸發暴擊致傷。"
   },
   {
     "id": "one-shot",
@@ -404,7 +859,7 @@
     "plainZh": "這回合衝鋒成功後，使用此武器近戰時致傷骰 +1！",
     "coreRule": "若持有者的單位於本回合完成了衝鋒移動，使用具 [長槍] 的武器攻擊時致傷骰 +1。",
     "is11eChanged": false,
-    "tableExampleZh": "例如：騎兵成功衝鋒當回合用長槍砍人，造傷骰門檻 +1（原本 4+ 變 3+）。"
+    "tableExampleZh": "例如：騎兵成功衝鋒當回合用長槍砍人，致傷骰門檻 +1（原本 4+ 變 3+）。"
   },
   {
     "id": "hooked",
@@ -525,20 +980,20 @@
   {
     "id": "invulnerable-save",
     "terms": [
-      "絕對豁免",
+      "無敵豁免",
       "Invulnerable Save",
       "特保",
       "InSv",
-      "無敵豁免"
+      "絕對豁免"
     ],
     "category": "core",
     "plainZh": "固定豁免值（例如 4++），不管敵人武器裝甲穿透 (AP) 再高都扣不穿！",
-    "coreRule": "進行豁免骰時可改用絕對豁免數值，完全不受武器裝甲穿透 (AP) 修正影響。",
+    "coreRule": "進行豁免骰時可改用無敵豁免數值，完全不受武器裝甲穿透 (AP) 修正影響。",
     "is11eChanged": false,
     "factionTips": {
-      "tau": "危機陽鍛戰鬥服、激流戰鬥服與裝備護盾產生器的指揮官皆具 4++ 絕對豁免。"
+      "tau": "危機陽鍛戰鬥服、激流戰鬥服與裝備護盾產生器的指揮官皆具 4++ 無敵豁免。"
     },
-    "tableExampleZh": "例如：就算對手拿 AP-4 重砲打你，有 4++ 絕對豁免的模型永遠至少可以擲 4+ 擋下。"
+    "tableExampleZh": "例如：就算對手拿 AP-4 重砲打你，有 4++ 無敵豁免的模型永遠至少可以擲 4+ 擋下。"
   },
   {
     "id": "mortal-wounds",
@@ -547,8 +1002,8 @@
       "Mortal Wounds"
     ],
     "category": "core",
-    "plainZh": "直接扣血且溢出傷害會傳給小隊下一個人，護甲與絕對豁免都不能擋（僅無懼傷痛可擋）。",
-    "coreRule": "每 1 點致命傷直接對目標單位造成 1 點傷害且不可被護甲／絕對豁免抵擋，逐點依序分配給模型。",
+    "plainZh": "直接扣血且溢出傷害會傳給小隊下一個人，護甲與無敵豁免都不能擋（僅無懼傷痛可擋）。",
+    "coreRule": "每 1 點致命傷直接對目標單位造成 1 點傷害且不可被護甲／無敵豁免抵擋，逐點依序分配給模型。",
     "is11eChanged": false,
     "tableExampleZh": "例如：手榴彈造成 3 點致命傷，對手無法擲一般護甲或無敵豁免（僅 [Feel No Pain] 可試著抵擋），溢出也會傳給下一位隊員。"
   },
@@ -697,7 +1152,7 @@
     "coreRule": "具 [手榴彈] 關鍵字的單位於射擊階段可成為核心計謀「手榴彈 / 爆裂物」的發動者，擲 6 顆 D6（4+ 造成 1 點致命傷）。",
     "is11eChanged": false,
     "factionTips": {
-      "tau": "攻堅小隊、探路者、隱形戰鬥服與火刃首領都有 [手榴彈]，打高甲高特保精英非常補傷害！"
+      "tau": "攻堅小隊、探路者、隱形戰鬥服與火刃首領都有 [手榴彈]，打高甲高無敵豁免精英非常補傷害！"
     }
   },
   {

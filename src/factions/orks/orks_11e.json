@@ -698,9 +698,9 @@
           "whenEn": "Start or end of your Movement phase.",
           "whenZh": "我方移動階段開始或結束時。",
           "targetEn": "One BOYZ, KOMMANDOS or STORMBOYZ unit within range of an objective marker you control.",
-          "targetZh": "1 支位於我方控制目標點範圍內的小子／突擊隊／風暴小子單位。",
+          "targetZh": "1 支位於我方控制據點範圍內的小子／突擊隊／風暴小子單位。",
           "effectEn": "That objective marker remains under your control even if you have no models within range of it (Sticky Objective).",
-          "effectZh": "鎖定該目標點控制權（離點黏著控制），直到對手奪取為止。"
+          "effectZh": "鎖定該據點控制權（離點黏著控制），直到對手奪取為止。"
         },
         {
           "id": "st-ork-mind-mission",
@@ -751,7 +751,7 @@
       "ruleName": "Wreckin' and Lootin'",
       "ruleNameZh": "砸爛再搜刮",
       "ruleText": "In your Shooting phase, each time a model in a friendly BREAKA BOYZ, FLASH GITZ or TANKBUSTAS unit makes a ranged attack while within range of an objective marker (or targeting a unit within range of an objective marker), re-roll a Hit roll of 1.",
-      "ruleTextZh": "我方射擊階段，友軍爆破小子／閃耀闊佬／反坦小子位於目標點上或射擊目標點上敵軍時，重擲命中 1。",
+      "ruleTextZh": "我方射擊階段，友軍爆破小子／閃耀闊佬／反坦小子位於據點上或射擊據點上敵軍時，重擲命中 1。",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -822,7 +822,7 @@
           "targetEn": "One unengaged BREAKA BOYZ, FLASH GITZ or TANKBUSTAS unit.",
           "targetZh": "1 支未接戰的爆破小子／閃耀闊佬／反坦小子單位。",
           "effectEn": "Your unit makes a 6\" move ending within range of an objective marker (cannot declare a charge this turn).",
-          "effectZh": "該單位額外移動至多 6\" 並停在目標點範圍內（本回合不可宣告衝鋒）。"
+          "effectZh": "該單位額外移動至多 6\" 並停在據點範圍內（本回合不可宣告衝鋒）。"
         },
         {
           "id": "st-ork-gun-crazy",
@@ -4677,7 +4677,7 @@
           "nameZh": "搶好東西（黏著奪點）",
           "type": "datasheet",
           "textEn": "Boss Nob has W3; sticky objectives control at end of Command phase.",
-          "textZh": "小隊老大具備 W3；指揮階段結束時可鎖定我方控制目標點（黏著控制）。"
+          "textZh": "小隊老大具備 W3；指揮階段結束時可鎖定我方控制據點（黏著控制）。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -5799,7 +5799,7 @@
           "nameZh": "先搶先贏",
           "type": "datasheet",
           "textEn": "Improve AP by 1 for ranged attacks while on or targeting an enemy on an objective marker.",
-          "textZh": "位於目標點上或射擊目標點上敵軍時，遠程武器穿甲 (AP) 改善 1。"
+          "textZh": "位於據點上或射擊據點上敵軍時，遠程武器穿甲 (AP) 改善 1。"
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",

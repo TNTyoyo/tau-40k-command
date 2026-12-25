@@ -289,7 +289,6 @@ export const BuilderPage: React.FC<BuilderPageProps> = ({ onOpenFactionPicker })
     return (
       <ModelChecklistBuilder
         onSwitchToClassic={() => setBuilderViewMode('classic')}
-        onOpenFactionPicker={onOpenFactionPicker}
       />
     );
   }

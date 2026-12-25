@@ -18,7 +18,7 @@ export const CUSTODES_GLOSSARY_TIPS: Record<string, string> = {
   'sustained-hits':
     '「王座守護者」的武藝精通或「恐懼軍團」強化「無瑕劍技」均可提供近戰 [連擊 1]，收割人海效率極高。',
   'devastating-wounds':
-    '「帝皇選民」強化「軍械庫秘寶」與「帝國使節」強化「含金寶珠」都能賦予 [毀滅創傷] 穿透高絕對豁免目標。',
+    '「帝皇選民」強化「軍械庫秘寶」與「帝國使節」強化「含金寶珠」都能賦予 [毀滅創傷] 穿透高無敵豁免目標。',
   'extra-attacks':
     '「王座守護者」強化「帝皇之光」賦予額外 A3 WS2+ S5 AP-2 D2 [額外攻擊] 近戰武器，可與主武器同時揮擊。',
   'fights-first':
