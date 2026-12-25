@@ -414,10 +414,14 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     },
   ];
 
-  // An untouched counter still holds the average, so the button has to say so
+  // An untouched counter still holds the average, so the screen has to say so.
+  // Torrent with a fixed number of attacks is the exception: every attack hits, nothing is averaged.
+  const exactHits =
+    stepIdx === 0 && Boolean(currentStep?.isAutoSuccess) && /^\d+$/.test(String(activeWeaponEntry?.profile.attacks ?? ''));
+  const isEstimate = rollCounters[stepIdx]?.actual === null && !exactHits;
   const stepLabel = (verb: string) => {
     const c = rollCounters[stepIdx];
-    return c?.actual === null ? `照平均 ${c.value} 顆算，下一步` : `${verb} ${c?.value} 顆，下一步`;
+    return isEstimate ? `照平均 ${c.value} 顆算，下一步` : `${verb} ${c?.value} 顆，下一步`;
   };
   const nextLabels = [
     stepLabel('命中'),
@@ -439,7 +443,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
         <span className="text-sm font-bold text-[var(--text-main)]">
           {c.question}
-          {c.actual === null && (
+          {isEstimate && (
             <span className="block text-[13px] font-bold text-[var(--status-warn-text)]">
               暫定：這是平均值，請改成你擲的
             </span>
@@ -457,7 +461,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           </button>
           <span
             className={`w-9 text-center text-base font-black font-mono-hud tabular-nums${
-              c.actual === null ? ' text-[var(--status-warn-text)] border-b-2 border-dashed border-current' : ''
+              isEstimate ? ' text-[var(--status-warn-text)] border-b-2 border-dashed border-current' : ''
             }`}
           >
             {c.value}
@@ -863,7 +867,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               : needsTarget
               ? '先選要打誰'
               : nothingLeft
-                ? rollCounters[stepIdx]?.actual === null
+                ? isEstimate
                   ? '照平均 0 顆算，結束攻擊'
                   : ['0 顆命中，結束攻擊', '0 顆致傷，結束攻擊', '全部擋下，結束攻擊'][stepIdx]
                 : nextLabels[stepIdx]}
