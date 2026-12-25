@@ -177,7 +177,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     if (!ds) return null;
     const ru = oppSlot.rosterSnapshot.units.find((u) => u.instanceId === selectedOpp.instanceId);
     const loadout = ru ? resolveUnitLoadout(ds, ru, oppSlot.factionId) : null;
-    const invulnLabel = loadout?.effectiveInvuln ?? ds.stats.invuln;
+    // 部分單位的無敵豁免只對遠程或近戰有效；若由裝備另行賦予則以裝備為準
+    const byMode = mode === 'melee' ? ds.stats.invulnMelee : ds.stats.invulnRanged;
+    const baseInvuln = loadout?.effectiveInvuln ?? ds.stats.invuln;
+    const invulnLabel = byMode && baseInvuln === ds.stats.invuln ? byMode : baseInvuln;
     return {
       toughness: ds.stats.t,
       save: parseInt(ds.stats.sv, 10) || 7,
@@ -185,7 +188,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       wounds: selectedOpp.woundsPerModel,
       stealth: (loadout?.effectiveKeywords ?? ds.keywords).some((k) => k.toUpperCase() === 'STEALTH'),
     };
-  }, [oppSlot, selectedOpp]);
+  }, [oppSlot, selectedOpp, mode]);
   const effectiveTarget = {
     toughness: oppTarget?.toughness ?? targetPreset.toughness,
     save: oppTarget?.save ?? targetPreset.save,

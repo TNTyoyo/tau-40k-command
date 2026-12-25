@@ -214,7 +214,7 @@ test('Part 3 — Black Templars 0-error 1k & 2k starters, Step 4 Helbrecht + Cas
 
   const eval2k = evaluateRoster(DEFAULT_BT_ROSTER, btConfig.baseline);
   assert.equal(eval2k.isValid, true, `BT 2k issues: ${eval2k.issues.map((i) => i.messageZh).join('; ')}`);
-  assert.equal(eval2k.totalPoints, 1970);
+  assert.equal(eval2k.totalPoints, 1950);
   assert.equal(eval2k.dpUsed, 3);
 
   // Step 4: Helbrecht + Castellan (Support) both legally co-attach to 10-man Sword Brethren Squad!

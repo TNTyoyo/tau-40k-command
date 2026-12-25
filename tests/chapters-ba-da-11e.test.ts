@@ -39,7 +39,7 @@ test('Part 1 — Space Marines weapon-replacement deductions: Terminator Storm B
   // 1. Terminator Squad (5 models) with Assault Cannon -> Storm Bolter ×4 + Assault Cannon ×1
   const termDs = smById.get('sm-terminator-squad')!;
   const termAcUnit = createDefaultRosterUnit(termDs);
-  termAcUnit.unitWideChoices['opt-term-heavy'] = 'ch-term-ac';
+  termAcUnit.modelSelections[1].choices['sm-terminator-squad-opt3'] = 'sm-terminator-squad-opt3-1';
   const termAcLoadout = resolveUnitLoadout(termDs, termAcUnit, 'space-marines');
   const termRanged = Object.fromEntries(
     termAcLoadout.rangedWeapons.map((r) => [r.weapon.id, r.equippedCount])
@@ -50,7 +50,7 @@ test('Part 1 — Space Marines weapon-replacement deductions: Terminator Storm B
 
   // Terminator Squad with Cyclone Missile Launcher (+10 pts, shoulder-mounted) keeps Storm Bolter ×5
   const termCmlUnit = createDefaultRosterUnit(termDs);
-  termCmlUnit.unitWideChoices['opt-term-heavy'] = 'ch-term-cml';
+  termCmlUnit.modelSelections[1].choices['sm-terminator-squad-opt3'] = 'sm-terminator-squad-opt3-3';
   const termCmlLoadout = resolveUnitLoadout(termDs, termCmlUnit, 'space-marines');
   const termCmlRanged = Object.fromEntries(
     termCmlLoadout.rangedWeapons.map((r) => [r.weapon.id, r.equippedCount])
@@ -62,7 +62,7 @@ test('Part 1 — Space Marines weapon-replacement deductions: Terminator Storm B
   // 2. Intercessor Squad (5 models) Sergeant Power Fist -> Close Combat Weapon ×4 + Power Fist ×1
   const intDs = smById.get('sm-intercessor-squad')!;
   const intPfUnit = createDefaultRosterUnit(intDs);
-  intPfUnit.modelSelections[0].choices['opt-int-sgt'] = 'ch-int-sgt-pf';
+  intPfUnit.modelSelections[0].choices['sm-intercessor-squad-opt1'] = 'sm-intercessor-squad-opt1-2';
   const intPfLoadout = resolveUnitLoadout(intDs, intPfUnit, 'space-marines');
   const intMelee = Object.fromEntries(
     intPfLoadout.meleeWeapons.map((m) => [m.weapon.id, m.equippedCount])
@@ -71,7 +71,7 @@ test('Part 1 — Space Marines weapon-replacement deductions: Terminator Storm B
   assert.equal(intMelee['int-pf'], 1, 'Intercessor Sergeant must have Power Fist ×1');
 
   // Switching Sergeant back to standard CCW restores Close Combat Weapon ×5
-  intPfUnit.modelSelections[0].choices['opt-int-sgt'] = 'ch-int-sgt-ccw';
+  intPfUnit.modelSelections[0].choices['sm-intercessor-squad-opt1'] = 'sm-intercessor-squad-opt1-std';
   const intStdLoadout = resolveUnitLoadout(intDs, intPfUnit, 'space-marines');
   const intStdMelee = Object.fromEntries(
     intStdLoadout.meleeWeapons.map((m) => [m.weapon.id, m.equippedCount])
@@ -82,7 +82,7 @@ test('Part 1 — Space Marines weapon-replacement deductions: Terminator Storm B
   // 3. Assault Intercessor Squad & Outrider Squad inherit the exact same clean deduction
   const aintDs = smById.get('sm-assault-intercessor-squad')!;
   const aintUnit = createDefaultRosterUnit(aintDs);
-  aintUnit.modelSelections[0].choices['opt-aint-sgt'] = 'ch-aint-pf';
+  aintUnit.modelSelections[0].choices['sm-assault-intercessor-squad-opt2'] = 'sm-assault-intercessor-squad-opt2-1';
   const aintMelee = Object.fromEntries(
     resolveUnitLoadout(aintDs, aintUnit, 'space-marines').meleeWeapons.map((m) => [
       m.weapon.id,
@@ -94,7 +94,7 @@ test('Part 1 — Space Marines weapon-replacement deductions: Terminator Storm B
 
   const outDs = smById.get('sm-outrider-squad')!;
   const outUnit = createDefaultRosterUnit(outDs);
-  outUnit.modelSelections[0].choices['opt-out-sgt'] = 'ch-out-th';
+  outUnit.modelSelections[0].choices['sm-outrider-squad-opt1'] = 'sm-outrider-squad-opt1-2';
   const outMelee = Object.fromEntries(
     resolveUnitLoadout(outDs, outUnit, 'space-marines').meleeWeapons.map((m) => [
       m.weapon.id,
@@ -334,7 +334,7 @@ test('Part 3 — Dark Angels 0-error 1k & 2k starters, Step 4 formations (Azrael
   // Deathwing Terminator Squad Plasma Cannon deducts Storm Bolter to ×4
   const dwtDs = daById.get('da-deathwing-terminator-squad')!;
   const dwtPc = createDefaultRosterUnit(dwtDs);
-  dwtPc.unitWideChoices['opt-dwt-heavy'] = 'ch-dwt-pc';
+  dwtPc.modelSelections[1].choices['da-deathwing-terminator-squad-opt4'] = 'da-deathwing-terminator-squad-opt4-3';
   const dwtPcRanged = Object.fromEntries(
     resolveUnitLoadout(dwtDs, dwtPc, 'dark-angels').rangedWeapons.map((r) => [
       r.weapon.id,

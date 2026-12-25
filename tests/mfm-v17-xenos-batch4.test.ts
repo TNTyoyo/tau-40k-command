@@ -34,7 +34,7 @@ test('MFM v1.7 Batch 4: metadata synced & zero stale v1.6/v2.8 strings across al
 
   for (const id of factionIds) {
     const cfg = getFactionConfig(id);
-    assert.equal(cfg.baseline.updatedAt, '2026-12-09', `${id} updatedAt`);
+    assert.equal(cfg.baseline.updatedAt, '2026-12-25', `${id} updatedAt`);
     assert.match(cfg.baseline.sourceLabel ?? '', /MFM v1\.7/, `${id} sourceLabel`);
     assert.match(cfg.baseline.sourceLabel ?? '', /App v2\.9\.0/, `${id} App version`);
 
@@ -101,7 +101,7 @@ test('MFM v1.7 Batch 4: unit points, repetitionTax arrays & enhancements across 
   assert.equal(getTier(necById.get('nec-canoptek-spyders'), 1).basePoints, 60);
   assert.equal(getTier(necById.get('nec-canoptek-spyders'), 2).basePoints, 100);
   assert.equal(getTier(necById.get('nec-chronomancer'), 1).basePoints, 60);
-  assert.deepEqual(getTier(necById.get('nec-chronomancer'), 1).repetitionTax, [0, 10, 10]);
+  assert.deepEqual(getTier(necById.get('nec-chronomancer'), 1).repetitionTax, [0, 10]);
   assert.equal(getTier(necById.get('nec-geomancer'), 1).basePoints, 65);
   assert.equal(getTier(necById.get('nec-hexmark-destroyer'), 1).basePoints, 65);
   assert.equal(getTier(necById.get('nec-immortals'), 10).basePoints, 120);
@@ -150,11 +150,11 @@ test('MFM v1.7 Batch 4: unit points, repetitionTax arrays & enhancements across 
   assert.equal(getTier(tyrById.get('tyr-harpy'), 1).basePoints, 175);
   assert.equal(getTier(tyrById.get('tyr-venomthropes'), 3).basePoints, 85);
   assert.equal(getTier(tyrById.get('tyr-venomthropes'), 6).basePoints, 140);
-  assert.deepEqual(getTier(tyrById.get('tyr-norn-assimilator'), 1).repetitionTax, [0, 40, 40]);
+  assert.deepEqual(getTier(tyrById.get('tyr-norn-assimilator'), 1).repetitionTax, [0, 40]);
   assert.equal(getTier(tyrById.get('tyr-exocrine'), 1).basePoints, 145);
   assert.equal(getTier(tyrById.get('tyr-genestealers'), 5).basePoints, 80);
   assert.equal(getTier(tyrById.get('tyr-genestealers'), 10).basePoints, 150);
-  assert.deepEqual(getTier(tyrById.get('tyr-norn-emissary'), 1).repetitionTax, [0, 30, 30]);
+  assert.deepEqual(getTier(tyrById.get('tyr-norn-emissary'), 1).repetitionTax, [0, 30]);
   assert.equal(getTier(tyrById.get('tyr-old-one-eye'), 1).basePoints, 140);
   assert.equal(getTier(tyrById.get('tyr-broodlord'), 1).basePoints, 85);
 
@@ -192,7 +192,7 @@ test('MFM v1.7 Batch 4: all 14 Xenos starter rosters valid, 0 errors, within poi
   const cases: Array<[string, ArmyRoster, number]> = [
     ['aeldari', STARTER_1000_AELDARI_ROSTER, 995],
     ['aeldari', DEFAULT_AELDARI_ROSTER, 1955],
-    ['drukhari', STARTER_1000_DRUKHARI_ROSTER, 985],
+    ['drukhari', STARTER_1000_DRUKHARI_ROSTER, 990],
     ['drukhari', DEFAULT_DRUKHARI_ROSTER, 1960],
     ['necrons', STARTER_1000_NEC_ROSTER, 960],
     ['necrons', DEFAULT_NEC_ROSTER, 1970],

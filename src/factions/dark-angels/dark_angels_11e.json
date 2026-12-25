@@ -4,7 +4,7 @@
   "nameEn": "Dark Angels",
   "nameZh": "暗黑天使",
   "edition": "11th Edition",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "lastSyncedAt": "2026-12-01T20:00:00Z",
   "source": "Warhammer 40,000 第 11 版 Dark Angels Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "armyRuleNameEn": "Combat Doctrines, The Deathwing & The Ravenwing",
@@ -36,8 +36,8 @@
       "exclusiveTag": "Terminator",
       "ruleName": "Dutiful Tenacity",
       "ruleNameZh": "盡責堅韌",
-      "ruleText": "Each time an attack targets a friendly ADEPTUS ASTARTES INFANTRY or MOUNTED unit, if the Strength of that attack is greater than the Toughness of that unit, subtract 1 from the Wound roll.",
-      "ruleTextZh": "敵方攻擊友軍「星際戰士步兵 (INFANTRY)」或「騎乘 (MOUNTED)」單位時，若該次攻擊的力量 S 高於我方韌性 T，則敵方致傷骰 -1！（2 DP 且具 UNIQUE: TERMINATOR 標籤，與終結者風暴打擊群互斥，但可搭 1 DP 內環特遣隊或暗翼追擊！）",
+      "ruleText": "See the official 11th Edition rules for the full wording.",
+      "ruleTextZh": "敵方攻擊友軍星際戰士步兵 (INFANTRY) 或騎乘 (MOUNTED) 單位時，若攻擊力量 S 高於該單位韌性 T，致傷 -1。具 `[Terminator]` 互斥標籤。",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -62,7 +62,13 @@
           "restrictionEn": "DEATHWING model with Deep Strike only.",
           "restrictionZh": "限具深打的死翼角色 (DEATHWING)",
           "textEn": "The bearer's unit can arrive from Strategic Reserves / Deep Strike in the Reinforcements step of your first, second, or third Movement phase (Turn 1 Deep Strike).",
-          "textZh": "裝備者所屬死翼單位可於「第 1 回合」增援步驟即執行深打降落（T1 深打壓制）！"
+          "textZh": "裝備者所屬死翼單位可於「第 1 回合」增援步驟即執行深打降落（T1 深打壓制）！",
+          "eligibleUnitIds": [
+            "sm-captain-terminator",
+            "sm-chaplain-terminator",
+            "sm-librarian-terminator",
+            "sm-ancient-terminator"
+          ]
         },
         {
           "id": "enh-da-lord-ravenwing",
@@ -73,7 +79,12 @@
           "restrictionEn": "RAVENWING model only.",
           "restrictionZh": "限鴉翼角色 (RAVENWING)",
           "textEn": "You can re-roll Advance rolls and Charge rolls made for the bearer's unit.",
-          "textZh": "裝備者所屬鴉翼單位可重骰突進與衝鋒擲骰。"
+          "textZh": "裝備者所屬鴉翼單位可重骰突進與衝鋒擲骰。",
+          "eligibleUnitIds": [
+            "da-ravenwing-command-squad",
+            "sm-captain-on-bike",
+            "sm-chaplain-on-bike"
+          ]
         },
         {
           "id": "enh-da-tempered-battle",
@@ -134,20 +145,16 @@
           "cp": 1,
           "turn": "either",
           "phases": [
-            "command",
-            "movement",
-            "shooting",
-            "charge",
-            "fight"
+            "command"
           ],
           "categoryEn": "Epic Deed",
           "categoryZh": "史詩壯舉",
-          "whenEn": "Any phase, when determining Objective Control or taking a Battle-shock test.",
-          "whenZh": "任一階段，檢定據點控制權 (OC) 或震撼測試時。",
-          "targetEn": "One friendly ADEPTUS ASTARTES unit.",
-          "targetZh": "1 個友軍星際戰士單位。",
-          "effectEn": "Add 1 to the OC characteristic of models in your unit (and ignore Battle-shock OC penalty — TODO: 待勘誤核對 (11E)).",
-          "effectZh": "該單位模型 OC +1（確切 11 版條件待 App 複核，TODO: 待勘誤核對 (11E)）。"
+          "whenEn": "Command phase.",
+          "whenZh": "指揮階段。",
+          "targetEn": "One friendly ADEPTUS ASTARTES unit that is within range of an objective.",
+          "targetZh": "1 個在據點範圍內的友軍星際戰士單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位 OC +1，直到回合結束。"
         },
         {
           "id": "st-da-wr-knights-of-iron",
@@ -162,12 +169,12 @@
           ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
-          "whenEn": "Your Movement or Charge phase.",
-          "whenZh": "我方移動或衝鋒階段。",
-          "targetEn": "One friendly RAVENWING or DEATHWING unit.",
-          "targetZh": "1 個友軍鴉翼或死翼單位。",
-          "effectEn": "Until end of phase, models in your unit can move horizontally through terrain features as if they were not there. (TODO: 待勘誤核對 (11E))",
-          "effectZh": "直到階段結束，移動／衝鋒時可水平穿牆無視地形阻擋（TODO: 待勘誤核對 (11E)）。"
+          "whenEn": "Your Movement/Charge phase, when a friendly Ravenwing unit is selected to move or declares a charge.",
+          "whenZh": "我方移動或衝鋒階段，友軍鴉翼單位要移動或宣告衝鋒時。",
+          "targetEn": "That RAVENWING unit.",
+          "targetZh": "該鴉翼單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位獲得 [靈動 Mobile]，可直接穿過地形。"
         },
         {
           "id": "st-da-wr-sacrifice-victory",
@@ -177,16 +184,20 @@
           "cp": 1,
           "turn": "either",
           "phases": [
+            "command",
+            "movement",
+            "shooting",
+            "charge",
             "fight"
           ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
-          "whenEn": "Fight phase, when a friendly DEATHWING unit is selected to fight or targeted.",
-          "whenZh": "近戰階段，友軍死翼單位作戰或遭攻擊時。",
-          "targetEn": "One friendly DEATHWING unit.",
-          "targetZh": "1 個友軍死翼單位。",
-          "effectEn": "Grants melee Vengeance / Fight-on-Death retaliation bonus (TODO: 待勘誤核對 (11E) — verify exact 11E trigger & effect in App v2.9.0).",
-          "effectZh": "賦予死翼近戰反擊／臨死反殺增益（確切 11 版條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。",
+          "whenEn": "Any phase, when a friendly Deathwing/Ravenwing unit within range of an objective is destroyed.",
+          "whenZh": "任一階段，在據點範圍內的友軍死翼／鴉翼單位被殲滅時。",
+          "targetEn": "That DEATHWING/RAVENWING unit. You can target that unit with this stratagem even though it is destroyed.",
+          "targetZh": "該死翼／鴉翼單位（即使剛被殲滅）。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "選 1 個該單位上階段結束時控制、且沒有敵軍（飛行器除外）在範圍內的據點：該據點保持由你控制。",
           "isCounterPlay": true
         },
         {
@@ -195,18 +206,18 @@
           "nameEn": "Inescapable Justice",
           "nameZh": "無可逃避的審判",
           "cp": 1,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
-            "charge"
+            "fight"
           ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
-          "whenEn": "Your opponent's Charge phase, when an enemy unit finishes a charge move.",
-          "whenZh": "對手衝鋒階段，敵方單位剛完成衝鋒時。",
-          "targetEn": "One friendly ADEPTUS ASTARTES unit within 6\".",
-          "targetZh": "距該敵軍 6\" 內的 1 個友軍星際戰士單位。",
-          "effectEn": "Heroic Intervention / counter-charge retaliation; note CP cost is 1CP in Wahapedia vs 2CP in 1d6chan — TODO: 待勘誤核對 (11E).",
-          "effectZh": "反衝鋒攔截計謀（註：1CP 或 2CP 與詳細觸發條件待官方 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。",
+          "whenEn": "The Fight phase, when a friendly Adeptus Astartes unit is selected to fight.",
+          "whenZh": "近戰階段，友軍星際戰士單位被選為搏鬥時。",
+          "targetEn": "That Adeptus Astartes unit.",
+          "targetZh": "該星際戰士單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位近戰攻擊獲得 [精準]。",
           "isCounterPlay": true
         }
       ]
@@ -234,7 +245,10 @@
           "restrictionEn": "LAND SPEEDER VENGEANCE model only.",
           "restrictionZh": "限復仇陸地高速艇 (LAND SPEEDER VENGEANCE)",
           "textEn": "You can re-roll rolls to determine the number of attacks made with this model's ranged weapons, and you can re-roll Hazardous tests taken for this model.",
-          "textZh": "復仇陸地高速艇專屬升級：可重骰遠程武器攻擊次數擲骰，且可重骰「危險 (Hazardous)」檢定！"
+          "textZh": "復仇陸地高速艇專屬升級：可重骰遠程武器攻擊次數擲骰，且可重骰「危險 (Hazardous)」檢定！",
+          "eligibleUnitIds": [
+            "da-land-speeder-vengeance"
+          ]
         },
         {
           "id": "enh-da-thundercowl-turbines",
@@ -246,7 +260,24 @@
           "restrictionEn": "RAVENWING FLY or MOUNTED unit only.",
           "restrictionZh": "限鴉翼飛行或騎乘單位 (RAVENWING)",
           "textEn": "This unit can arrive from Strategic Reserves in the Reinforcements step of your first Movement phase (Turn 1 Ingress).",
-          "textZh": "鴉翼單位專屬升級：可於「第 1 回合」增援步驟即從戰略預備隊進場（T1 側翼切入）！"
+          "textZh": "鴉翼單位專屬升級：可於「第 1 回合」增援步驟即從戰略預備隊進場（T1 側翼切入）！",
+          "eligibleUnitIds": [
+            "da-land-speeder-vengeance",
+            "da-nephilim-jetfighter",
+            "da-ravenwing-black-knights",
+            "da-ravenwing-command-squad",
+            "da-ravenwing-darkshroud",
+            "da-ravenwing-dark-talon",
+            "sm-captain-on-bike",
+            "sm-chaplain-on-bike",
+            "sm-invader-atvs",
+            "sm-outrider-squad",
+            "sm-land-speeder",
+            "sm-storm-speeder-hailstrike",
+            "sm-storm-speeder-hammerstrike",
+            "sm-storm-speeder-thunderstrike",
+            "sm-thunderhawk-gunship"
+          ]
         }
       ],
       "stratagems": [
@@ -262,12 +293,12 @@
           ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
-          "whenEn": "Your Shooting phase, when a friendly RAVENWING FLY unit selects targets.",
-          "whenZh": "我方射擊階段，友軍鴉翼飛行單位瞄準敵軍時。",
-          "targetEn": "One friendly RAVENWING FLY unit.",
-          "targetZh": "1 個友軍鴉翼飛行單位。",
-          "effectEn": "Select one visible enemy unit: until end of phase, friendly ADEPTUS ASTARTES units gain +1 to Hit / re-roll 1s against it (TODO: 待勘誤核對 (11E)).",
-          "effectZh": "鎖定 1 個可視敵軍單位，強化友軍對其射擊精度（確切數值待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "whenEn": "Your Shooting phase, when a friendly Ravenwing Fly unit has shot.",
+          "whenZh": "我方射擊階段，友軍鴉翼飛行單位射擊後。",
+          "targetEn": "That RAVENWING FLY unit.",
+          "targetZh": "該鴉翼飛行單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位 6\" 內的可見敵軍偵測距離 +3\"。"
         },
         {
           "id": "st-da-dp-we-are-vengeance",
@@ -281,12 +312,12 @@
           ],
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
-          "whenEn": "Your opponent's Shooting phase, after an enemy unit attacks a friendly RAVENWING unit.",
-          "whenZh": "對手射擊階段，敵方射擊友軍鴉翼單位後。",
-          "targetEn": "One friendly RAVENWING unit.",
-          "targetZh": "1 個友軍鴉翼單位。",
-          "effectEn": "Return fire against that enemy unit or counter-manoeuvre (TODO: 待勘誤核對 (11E)).",
-          "effectZh": "鴉翼還擊計謀（確切觸發條件待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。",
+          "whenEn": "Your opponent’s Shooting phase, when an enemy unit that targeted a friendly unengaged Ravenwing Fly unit has shot.",
+          "whenZh": "對手射擊階段，敵軍射擊未接戰的友軍鴉翼飛行單位後。",
+          "targetEn": "That RAVENWING FLY unit.",
+          "targetZh": "該鴉翼飛行單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位可常規移動最多 D3+3\"。",
           "isCounterPlay": true
         },
         {
@@ -297,19 +328,19 @@
           "cp": 1,
           "turn": "opponent",
           "phases": [
-            "movement",
-            "fight"
+            "shooting"
           ],
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
-          "whenEn": "End of your opponent's Fight phase (or reactive move).",
-          "whenZh": "對手近戰階段結束（或反應移動時機）。",
-          "targetEn": "One unengaged friendly RAVENWING unit.",
-          "targetZh": "1 個未交戰的友軍鴉翼單位。",
-          "effectEn": "Remove your unit into Strategic Reserves or make a reactive move (TODO: 待勘誤核對 (11E)).",
-          "effectZh": "將未交戰鴉翼單位收回戰略預備隊或執行脫離機動（TODO: 待勘誤核對 (11E)）。"
+          "whenEn": "Your opponent’s Shooting phase, when an enemy unit targets a friendly Ravenwing Fly/Mounted unit.",
+          "whenZh": "對手射擊階段，敵軍指定友軍鴉翼飛行／騎乘單位為目標時。",
+          "targetEn": "That RAVENWING FLY/MOUNTED unit.",
+          "targetZh": "該鴉翼飛行／騎乘單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位獲得隱匿 (Stealth)。"
         }
-      ]
+      ],
+      "exclusiveTag": "Ironstorm"
     },
     {
       "id": "da-inner-circle-task-force",
@@ -333,7 +364,14 @@
           "restrictionEn": "DEATHWING model only.",
           "restrictionZh": "限死翼角色 (DEATHWING)",
           "textEn": "The bearer's melee weapons gain [SUSTAINED HITS 1] (or Lethal/Sustained against units within range of your Vowed Objective).",
-          "textZh": "裝備者近戰武器在攻擊「誓言目標」範圍內敵軍時獲得 [持續命中 1]（與高爆發近戰加成）。"
+          "textZh": "裝備者近戰武器在攻擊「誓言目標」範圍內敵軍時獲得 [持續命中 1]（與高爆發近戰加成）。",
+          "eligibleUnitIds": [
+            "sm-captain-terminator",
+            "sm-chaplain-terminator",
+            "sm-librarian-terminator",
+            "sm-ancient-terminator",
+            "sm-bladeguard-ancient"
+          ]
         },
         {
           "id": "enh-da-singular-will",
@@ -344,7 +382,14 @@
           "restrictionEn": "DEATHWING model only.",
           "restrictionZh": "限死翼角色 (DEATHWING)",
           "textEn": "When the bearer's unit makes a Consolidation move, models in that unit can move up to D3+3\" instead of 3\".",
-          "textZh": "裝備者所屬單位執行「鞏固 (Consolidation)」移動時，移動距離改為 D3+3\"（搶點神技）。"
+          "textZh": "裝備者所屬單位執行「鞏固 (Consolidation)」移動時，移動距離改為 D3+3\"（搶點神技）。",
+          "eligibleUnitIds": [
+            "sm-captain-terminator",
+            "sm-chaplain-terminator",
+            "sm-librarian-terminator",
+            "sm-ancient-terminator",
+            "sm-bladeguard-ancient"
+          ]
         }
       ],
       "stratagems": [
@@ -403,8 +448,8 @@
           "whenZh": "我方衝鋒階段，友軍死翼步兵剛完成衝鋒時。",
           "targetEn": "That DEATHWING INFANTRY unit.",
           "targetZh": "該死翼步兵單位。",
-          "effectEn": "Roll 1D6 for each model in your unit engaged with an enemy unit: for each 4+, that enemy unit suffers 1 mortal wound (max 6 MW).",
-          "effectZh": "每名已接戰的死翼步兵擲 1D6：每個 4+ 造成 1 點致命傷（最高 6 點）！"
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "對 1 支接戰敵軍，每名與其接戰的死翼模型擲 D6：每個 3+ 造成 1 點致命傷（最多 6 點）。"
         }
       ]
     }
@@ -424,7 +469,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
         "w": 4,
@@ -436,10 +481,11 @@
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
-        "GRENADES",
         "IMPERIUM",
         "DEATHWING",
-        "CHAPLAIN"
+        "CHAPLAIN",
+        "EXPLOSIVES",
+        "TACTICUS"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -453,20 +499,20 @@
           "type": "ranged",
           "range": "18\"",
           "attacks": "1",
-          "skill": "3+",
-          "strength": 4,
+          "skill": "2+",
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "asm-strike",
-          "nameEn": "Crozius Arcanum & Power Weapon – Strike",
-          "nameZh": "秘法聖權杖與動力劍・重擊",
+          "nameEn": "Crozius Arcanum and Power Weapon - Strike",
+          "nameZh": "聖職權杖與動力武器（打擊）",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
@@ -474,31 +520,43 @@
           "strength": 6,
           "ap": -2,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "PRECISION"
+          ]
         },
         {
-          "id": "asm-sweep",
-          "nameEn": "Crozius Arcanum & Power Weapon – Sweep",
-          "nameZh": "秘法聖權杖與動力劍・橫掃",
+          "id": "da-asmodai-crozius-arcanum-and-power-weapon-sweep",
+          "nameEn": "Crozius Arcanum and Power Weapon - Sweep",
+          "nameZh": "聖職權杖與動力武器（橫掃）",
           "type": "melee",
           "range": "Melee",
           "attacks": "8",
           "skill": "2+",
-          "strength": 4,
-          "ap": -1,
+          "strength": 5,
+          "ap": -2,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "CLEAVE 1"
+          ]
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "da-asmodai-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "da-asmodai-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-asmodai-strategist",
@@ -506,23 +564,23 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "da-asm-exemplar",
           "nameEn": "Exemplar of Hate",
           "nameZh": "憎恨楷模",
           "type": "datasheet",
-          "textEn": "While leading a unit, models in that unit can re-roll melee Hit rolls. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，所屬單位近戰攻擊可重骰命中（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊可重擲命中。"
         },
         {
           "id": "da-asm-repent",
           "nameEn": "Feared Interrogator",
           "nameZh": "恐懼審訊官",
           "type": "datasheet",
-          "textEn": "Enemy CHARACTER units within 6\" suffer -1 Leadership; when Asmodai's unit destroys an enemy CHARACTER in melee, gain 1 CP. (TODO: 待勘誤核對 (11E))",
-          "textZh": "6\" 內敵方角色領導力 -1；近戰斬殺敵方角色時獲得 +1 CP（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段開始時，6\" 內每個敵方角色單位進行 -1 的戰鬥震懾擲骰。"
         }
       ],
       "leaderTargets": [
@@ -549,7 +607,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
         "w": 6,
@@ -561,11 +619,11 @@
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
         "DEATHWING",
-        "CHAPTER MASTER"
+        "CHAPTER MASTER",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -575,7 +633,7 @@
         {
           "id": "az-wrath",
           "nameEn": "Lion's Wrath",
-          "nameZh": "雄獅之怒（組合電漿）",
+          "nameZh": "雄獅之怒",
           "type": "ranged",
           "range": "24\"",
           "attacks": "2",
@@ -584,16 +642,16 @@
           "ap": -3,
           "damage": "2",
           "keywords": [
-            "ANTI-INFANTRY 4+",
+            "RAPID FIRE 1",
             "DEVASTATING WOUNDS",
-            "RAPID FIRE 1"
+            "ANTI-INFANTRY 4+"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "az-sword",
-          "nameEn": "Sword of Secrets",
+          "nameEn": "The Sword of Secrets",
           "nameZh": "秘密之劍",
           "type": "melee",
           "range": "Melee",
@@ -610,12 +668,20 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "da-azrael-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "da-azrael-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-azrael-strategist",
@@ -623,31 +689,40 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "da-az-supreme",
-          "nameEn": "Supreme Grand Master",
-          "nameZh": "最高大團長",
-          "type": "datasheet",
-          "textEn": "While leading a unit, weapons equipped by models in that unit have [SUSTAINED HITS 1].",
-          "textZh": "附掛領軍時，所屬單位所有射擊與近戰武器獲得 [持續命中 1]！"
-        },
-        {
-          "id": "da-az-helm",
-          "nameEn": "The Lion Helm",
-          "nameZh": "雄獅頭盔",
-          "type": "datasheet",
-          "textEn": "Models in this model's unit have a 4+ Invulnerable Save. Once per battle, Watcher in the Dark grants Feel No Pain 4+ against mortal wounds for a phase.",
-          "textZh": "所屬單位全體獲得 4+ 無敵豁免；黑暗看守者每場限 1 次賦予單階段對致命傷 4+ 無懼傷痛。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "da-az-cp",
           "nameEn": "Masterful Tactician",
           "nameZh": "戰術宗師",
           "type": "datasheet",
-          "textEn": "At the start of your Command phase, if this model is on the battlefield, gain 1 CP (Note: check 11E interaction with Transhuman Strategist — TODO: 待勘誤核對 (11E)).",
-          "textZh": "我方指揮階段在場時額外獲得 +1 CP（註：與超人戰略家 CP 上限互動待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段，選 9\" 內一個可見友方阿斯塔特單位與一項戰術準則；該準則對其生效直到你的下個指揮階段。"
+        },
+        {
+          "id": "da-az-supreme",
+          "nameEn": "Supreme Grand Master",
+          "nameZh": "最高大團長",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位攻擊具 [SUSTAINED HITS 1]。"
+        },
+        {
+          "id": "da-azrael-watcher-in-the-dark",
+          "nameEn": "Watcher in the Dark (Once per battle, per unit)",
+          "nameZh": "暗影守望者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，任一階段承受致命傷時可召喚守望者：本單位對致命傷具 FNP 4+。",
+          "oncePerBattle": true
+        },
+        {
+          "id": "da-az-helm",
+          "nameEn": "The Lion Helm",
+          "nameZh": "雄獅頭盔",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位具 4+ 無敵豁免。"
         }
       ],
       "leaderTargets": [
@@ -675,7 +750,7 @@
       ],
       "stats": {
         "m": "5\"",
-        "t": 5,
+        "t": 6,
         "sv": "2+",
         "invuln": "4+",
         "w": 6,
@@ -705,30 +780,27 @@
           "range": "24\"",
           "attacks": "2",
           "skill": "2+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "2",
           "keywords": [
-            "PRECISION",
-            "RAPID FIRE 2"
+            "PRECISION"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "bel-sword",
-          "nameEn": "Sword of Silence",
+          "nameEn": "The Sword of Silence",
           "nameZh": "沉默之劍",
           "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
           "strength": 6,
-          "ap": -2,
+          "ap": -3,
           "damage": "2",
-          "keywords": [
-            "PRECISION"
-          ]
+          "keywords": []
         }
       ],
       "wargearOptions": [],
@@ -736,18 +808,26 @@
         {
           "id": "da-belial-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "da-belial-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "da-belial-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-belial-strategist",
@@ -755,23 +835,23 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "da-bel-grand",
           "nameEn": "Grand Master of the Deathwing",
           "nameZh": "死翼宗師",
           "type": "datasheet",
-          "textEn": "While leading a unit, each time a model in that unit scores a Critical Hit, that attack has [PRECISION]. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，全隊暴擊命中皆自動獲得 [精準] 直取敵軍角色（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位攻擊敵方角色單位時致傷 +1。"
         },
         {
           "id": "da-bel-strike",
           "nameEn": "Strikes of Retribution",
           "nameZh": "報復打擊",
           "type": "datasheet",
-          "textEn": "Each time a melee attack is allocated to this model, roll 1D6: on 2+, attacking unit suffers 1 mortal wound (4+ on 11E check — TODO: 待勘誤核對 (11E)).",
-          "textZh": "每次遭近戰攻擊時反彈致命傷給攻擊者（確切點數待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段本模型被消滅且所屬單位尚未被選為近戰時，擲 D6：2+ 暫不移除，待所屬單位戰鬥後或階段結束才移除。"
         }
       ],
       "leaderTargets": [
@@ -779,6 +859,9 @@
         "da-deathwing-terminator-squad",
         "sm-terminator-assault-squad",
         "sm-terminator-squad"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -800,7 +883,7 @@
       ],
       "stats": {
         "m": "5\"",
-        "t": 5,
+        "t": 6,
         "sv": "2+",
         "invuln": "4+",
         "w": 4,
@@ -822,6 +905,23 @@
       "rangedWeapons": [],
       "meleeWeapons": [
         {
+          "id": "dwk-gw",
+          "nameEn": "Great Weapon of the Unforgiven",
+          "nameZh": "不赦巨劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 1
+        },
+        {
           "id": "dwk-mace",
           "nameEn": "Mace of Absolution",
           "nameZh": "赦罪權杖",
@@ -833,14 +933,29 @@
           "ap": -2,
           "damage": "2",
           "keywords": [
-            "ANTI-MONSTER 4+",
-            "ANTI-VEHICLE 4+"
+            "ANTI-MONSTER/VEHICLE 4+"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "da-deathwing-knights-relic-weapon",
+          "nameEn": "Relic Weapon",
+          "nameZh": "聖物近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
           ]
         },
         {
           "id": "dwk-sword",
           "nameEn": "Power Weapon",
-          "nameZh": "死翼動力劍",
+          "nameZh": "動力武器",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
@@ -849,123 +964,134 @@
           "ap": -2,
           "damage": "2",
           "keywords": []
-        },
-        {
-          "id": "dwk-gw",
-          "nameEn": "Great Weapon of the Unforgiven (Knight Master)",
-          "nameZh": "不赦巨劍（騎士長）",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "5",
-          "skill": "2+",
-          "strength": 6,
-          "ap": -2,
-          "damage": "2",
-          "keywords": [
-            "DEVASTATING WOUNDS",
-            "SUSTAINED HITS 1"
-          ]
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-dwk-weapons",
-          "nameEn": "Squad Melee Weapons",
-          "nameZh": "全隊近戰武裝",
-          "kind": "weapon-swap",
+          "id": "da-deathwing-knights-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "applyToModelCount": true,
-          "defaultChoiceId": "ch-dwk-mace",
+          "defaultChoiceId": "da-deathwing-knights-opt1-std",
           "choices": [
             {
-              "id": "ch-dwk-mace",
-              "labelEn": "Maces of Absolution (Anti-Monster/Vehicle 4+)",
-              "labelZh": "赦罪權杖（反巨獸／反載具 4+）",
-              "addsWeaponIds": [
-                "dwk-mace"
-              ],
-              "replacesWeaponIds": [
-                "dwk-sword"
-              ]
+              "id": "da-deathwing-knights-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "ch-dwk-sword",
-              "labelEn": "Power Weapons (A5)",
-              "labelZh": "死翼動力劍（每人 5 下）",
+              "id": "da-deathwing-knights-opt1-1",
+              "labelEn": "Watcher in the Dark",
+              "labelZh": "黑暗看守者",
+              "grantsAbilityNoteZh": "黑暗看守者：每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。"
+            }
+          ]
+        },
+        {
+          "id": "da-deathwing-knights-opt2",
+          "nameEn": "Replace Great Weapon of the Unforgiven",
+          "nameZh": "替換：不赦巨劍",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "da-deathwing-knights-opt2-std",
+          "choices": [
+            {
+              "id": "da-deathwing-knights-opt2-std",
+              "labelEn": "Great Weapon of the Unforgiven (default)",
+              "labelZh": "不赦巨劍（預設）"
+            },
+            {
+              "id": "da-deathwing-knights-opt2-1",
+              "labelEn": "Relic Weapon",
+              "labelZh": "聖物近戰武器",
               "addsWeaponIds": [
-                "dwk-sword"
+                "da-deathwing-knights-relic-weapon"
               ],
-              "replacesWeaponIds": [
-                "dwk-mace"
+              "deductsWeaponIds": [
+                "dwk-gw"
               ]
             }
           ]
         },
         {
-          "id": "opt-dwk-master",
-          "nameEn": "Knight Master Weapon",
-          "nameZh": "騎士長武器",
+          "id": "da-deathwing-knights-opt3",
+          "nameEn": "Replace Mace of Absolution",
+          "nameZh": "替換：赦罪權杖",
           "kind": "weapon-swap",
-          "scope": "shasui-only",
-          "defaultChoiceId": "ch-dwk-gw",
+          "scope": "per-model",
+          "defaultChoiceId": "da-deathwing-knights-opt3-std",
           "choices": [
             {
-              "id": "ch-dwk-gw",
-              "labelEn": "Great Weapon of the Unforgiven",
-              "labelZh": "不赦巨劍（替換騎士長原武）",
-              "addsWeaponIds": [
-                "dwk-gw"
-              ],
-              "deductsWeaponIds": [
-                "dwk-mace",
-                "dwk-sword"
-              ]
+              "id": "da-deathwing-knights-opt3-std",
+              "labelEn": "Mace of Absolution (default)",
+              "labelZh": "赦罪權杖（預設）"
             },
             {
-              "id": "ch-dwk-std",
-              "labelEn": "Standard Squad Weapon",
-              "labelZh": "與小隊相同武裝",
-              "replacesWeaponIds": [
-                "dwk-gw"
-              ]
+              "id": "da-deathwing-knights-opt3-1",
+              "labelEn": "Power Weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "dwk-sword"
+              ],
+              "deductsWeaponIds": [
+                "dwk-mace"
+              ],
+              "maxPerNModels": {
+                "max": 4,
+                "per": 5
+              }
             }
-          ]
+          ],
+          "excludeLeaderModel": true
         }
       ],
       "abilities": [
         {
           "id": "da-deathwing-knights-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "da-deathwing-knights-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-dwk-inner",
           "nameEn": "Inner Circle",
           "nameZh": "內環堅盾",
           "type": "datasheet",
-          "textEn": "Each time an attack is allocated to a model in this unit, subtract 1 from the Damage characteristic of that attack (to a minimum of 1).",
-          "textZh": "每次承受攻擊時傷害 -1（最低 1）！配合 4 血與 2+/4++ 堪稱全遊戲最硬近戰牆！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "以本單位為目標的攻擊傷害 -1；本單位不可成為「Tactical Dreadnought Fortitude」計謀的目標。"
+        },
+        {
+          "id": "da-deathwing-knights-teleport-homer",
+          "nameEn": "Teleport Homer (Once per battle, per unit)",
+          "nameZh": "傳送歸航器",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，開戰時可放置一枚歸航標記；對本單位使用「快速進場 (Rapid Ingress)」時可使用標記，該次 CP -1，但須設置在標記 3\" 內且不在敵軍 8\" 內，之後移除標記。敵軍在標記 1\" 內結束移動時也移除。",
+          "oncePerBattle": true
         },
         {
           "id": "da-dwk-watcher",
           "nameEn": "Watcher in the Dark",
           "nameZh": "黑暗看守者",
           "type": "wargear",
-          "textEn": "Once per battle, in any phase, gain Feel No Pain 4+ against mortal wounds until end of phase.",
-          "textZh": "每場限 1 次，任一階段對致命傷獲得 4+ 無懼傷痛。",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。",
           "oncePerBattle": true
         }
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -996,7 +1122,7 @@
       ],
       "stats": {
         "m": "5\"",
-        "t": 5,
+        "t": 6,
         "sv": "2+",
         "invuln": "4+",
         "w": 3,
@@ -1024,59 +1150,103 @@
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
-        },
-        {
-          "id": "dwt-pc",
-          "nameEn": "Plasma Cannon (1 per 5)",
-          "nameZh": "電漿砲（每 5 人 1 把）",
-          "type": "ranged",
-          "range": "36\"",
-          "attacks": "D3",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -3,
-          "damage": "2",
-          "keywords": [
-            "BLAST",
-            "HAZARDOUS"
           ],
-          "fixedCount": 1
+          "baseline": true
         },
         {
           "id": "dwt-ac",
-          "nameEn": "Assault Cannon (1 per 5)",
-          "nameZh": "突擊機砲（每 5 人 1 把）",
+          "nameEn": "Assault Cannon",
+          "nameZh": "突擊機砲",
           "type": "ranged",
           "range": "24\"",
           "attacks": "6",
           "skill": "3+",
           "strength": 6,
-          "ap": 0,
+          "ap": -2,
           "damage": "1",
           "keywords": [
-            "DEVASTATING WOUNDS"
-          ],
-          "fixedCount": 1
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "da-deathwing-terminator-squad-heavy-flamer",
+          "nameEn": "Heavy Flamer",
+          "nameZh": "重型火焰噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "TORRENT",
+            "BLAST 2"
+          ]
+        },
+        {
+          "id": "da-deathwing-terminator-squad-plasma-cannon-standard",
+          "nameEn": "Plasma Cannon - Standard",
+          "nameZh": "電漿加農砲（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST 1"
+          ]
+        },
+        {
+          "id": "dwt-pc",
+          "nameEn": "Plasma Cannon - Supercharge",
+          "nameZh": "電漿加農砲（超載）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "HAZARDOUS",
+            "BLAST 1"
+          ]
+        },
+        {
+          "id": "da-deathwing-terminator-squad-cyclone-missile-launcher-frag",
+          "nameEn": "Cyclone Missile Launcher - Frag",
+          "nameZh": "旋風飛彈發射器（破片）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 2"
+          ]
         },
         {
           "id": "dwt-cml",
-          "nameEn": "Cyclone Missile Launcher",
-          "nameZh": "旋風飛彈發射器",
+          "nameEn": "Cyclone Missile Launcher - Krak",
+          "nameZh": "旋風飛彈發射器（穿甲）",
           "type": "ranged",
           "range": "36\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 9,
+          "strength": 10,
           "ap": -2,
-          "damage": "D6",
-          "keywords": [],
-          "fixedCount": 1
+          "damage": "D3+3",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -1092,99 +1262,256 @@
           "ap": -2,
           "damage": "2",
           "keywords": []
+        },
+        {
+          "id": "da-deathwing-terminator-squad-chainfist-standard",
+          "nameEn": "Chainfist - Standard",
+          "nameZh": "鏈鋸拳套（標準）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "da-deathwing-terminator-squad-chainfist-hunter",
+          "nameEn": "Chainfist - Hunter",
+          "nameZh": "鏈鋸拳套（獵殺）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        },
+        {
+          "id": "da-deathwing-terminator-squad-power-weapon",
+          "nameEn": "Power Weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-dwt-heavy",
-          "nameEn": "Heavy Weapon (1 per 5)",
-          "nameZh": "重武器選項（每 5 人 1 把，MFM v1.7 旋風飛彈 +10 pts）",
-          "kind": "weapon-swap",
+          "id": "da-deathwing-terminator-squad-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-dwt-pc",
+          "defaultChoiceId": "da-deathwing-terminator-squad-opt1-std",
           "choices": [
             {
-              "id": "ch-dwt-pc",
-              "labelEn": "Plasma Cannon (0 pts)",
-              "labelZh": "電漿砲 (0 pts，替換 1 把風暴爆彈槍)",
+              "id": "da-deathwing-terminator-squad-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "da-deathwing-terminator-squad-opt1-1",
+              "labelEn": "Watcher in the Dark",
+              "labelZh": "黑暗看守者",
+              "grantsAbilityNoteZh": "黑暗看守者：每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。"
+            }
+          ]
+        },
+        {
+          "id": "da-deathwing-terminator-squad-opt2",
+          "nameEn": "Replace Power Fist",
+          "nameZh": "替換：動力拳套",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "da-deathwing-terminator-squad-opt2-std",
+          "choices": [
+            {
+              "id": "da-deathwing-terminator-squad-opt2-std",
+              "labelEn": "Power Fist (default)",
+              "labelZh": "動力拳套（預設）"
+            },
+            {
+              "id": "da-deathwing-terminator-squad-opt2-1",
+              "labelEn": "Chainfist (+5 pts)",
+              "labelZh": "鏈鋸拳套（+5 pts）",
               "addsWeaponIds": [
+                "da-deathwing-terminator-squad-chainfist-standard",
+                "da-deathwing-terminator-squad-chainfist-hunter"
+              ],
+              "deductsWeaponIds": [
+                "dwt-pf"
+              ],
+              "pointsDelta": 5
+            },
+            {
+              "id": "da-deathwing-terminator-squad-opt2-2",
+              "labelEn": "Power Weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "da-deathwing-terminator-squad-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dwt-pf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "da-deathwing-terminator-squad-opt3",
+          "nameEn": "Replace Power Fist",
+          "nameZh": "替換：動力拳套",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "da-deathwing-terminator-squad-opt3-std",
+          "choices": [
+            {
+              "id": "da-deathwing-terminator-squad-opt3-std",
+              "labelEn": "Power Fist (default)",
+              "labelZh": "動力拳套（預設）"
+            },
+            {
+              "id": "da-deathwing-terminator-squad-opt3-1",
+              "labelEn": "Chainfist (+5 pts)",
+              "labelZh": "鏈鋸拳套（+5 pts）",
+              "addsWeaponIds": [
+                "da-deathwing-terminator-squad-chainfist-standard",
+                "da-deathwing-terminator-squad-chainfist-hunter"
+              ],
+              "deductsWeaponIds": [
+                "dwt-pf"
+              ],
+              "pointsDelta": 5
+            }
+          ],
+          "excludeLeaderModel": true
+        },
+        {
+          "id": "da-deathwing-terminator-squad-opt4",
+          "nameEn": "Replace Storm Bolter",
+          "nameZh": "替換：風暴爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "da-deathwing-terminator-squad-opt4-std",
+          "choices": [
+            {
+              "id": "da-deathwing-terminator-squad-opt4-std",
+              "labelEn": "Storm Bolter (default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "da-deathwing-terminator-squad-opt4-1",
+              "labelEn": "Assault Cannon",
+              "labelZh": "突擊機砲",
+              "addsWeaponIds": [
+                "dwt-ac"
+              ],
+              "deductsWeaponIds": [
+                "dwt-sb"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "da-deathwing-terminator-squad-opt4-2",
+              "labelEn": "Heavy Flamer",
+              "labelZh": "重型火焰噴射器",
+              "addsWeaponIds": [
+                "da-deathwing-terminator-squad-heavy-flamer"
+              ],
+              "deductsWeaponIds": [
+                "dwt-sb"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "da-deathwing-terminator-squad-opt4-3",
+              "labelEn": "Plasma Cannon",
+              "labelZh": "電漿加農砲",
+              "addsWeaponIds": [
+                "da-deathwing-terminator-squad-plasma-cannon-standard",
                 "dwt-pc"
               ],
               "deductsWeaponIds": [
                 "dwt-sb"
               ],
-              "replacesWeaponIds": [
-                "dwt-ac",
-                "dwt-cml"
-              ],
-              "pointsDelta": 0
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
             },
             {
-              "id": "ch-dwt-ac",
-              "labelEn": "Assault Cannon (0 pts)",
-              "labelZh": "突擊機砲 (0 pts，替換 1 把風暴爆彈槍)",
+              "id": "da-deathwing-terminator-squad-opt4-4",
+              "labelEn": "Storm Bolter + Cyclone Missile Launcher (+10 pts)",
+              "labelZh": "風暴爆彈槍＋旋風飛彈發射器（+10 pts）",
               "addsWeaponIds": [
-                "dwt-ac"
+                "dwt-sb",
+                "da-deathwing-terminator-squad-cyclone-missile-launcher-frag",
+                "dwt-cml"
               ],
               "deductsWeaponIds": [
                 "dwt-sb"
               ],
-              "replacesWeaponIds": [
-                "dwt-pc",
-                "dwt-cml"
-              ],
-              "pointsDelta": 0
-            },
-            {
-              "id": "ch-dwt-cml",
-              "labelEn": "Cyclone Missile Launcher (+10 pts)",
-              "labelZh": "旋風飛彈發射器 (+10 pts，肩掛保留風暴爆彈槍)",
-              "addsWeaponIds": [
-                "dwt-cml"
-              ],
-              "replacesWeaponIds": [
-                "dwt-pc",
-                "dwt-ac"
-              ],
-              "pointsDelta": 10
+              "pointsDelta": 10,
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
             }
-          ]
+          ],
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 2
         }
       ],
       "abilities": [
         {
           "id": "da-deathwing-terminator-squad-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "da-deathwing-terminator-squad-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-dwt-rule",
           "nameEn": "Deathwing",
           "nameZh": "死翼精英",
           "type": "datasheet",
-          "textEn": "You can ignore any or all modifiers to Hit rolls made for models in this unit. (TODO: 待勘誤核對 (11E))",
-          "textZh": "無視針對本單位命中擲骰的任何負面修正（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位攻擊可無視對 BS、WS 與命中擲骰的修正。"
         },
         {
           "id": "da-dwt-watcher",
           "nameEn": "Watcher in the Dark",
           "nameZh": "黑暗看守者",
           "type": "wargear",
-          "textEn": "Once per battle, gain Feel No Pain 4+ against mortal wounds until end of phase.",
-          "textZh": "每場限 1 次，單階段對致命傷獲得 4+ 無懼傷痛。",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。",
           "oncePerBattle": true
         }
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -1201,10 +1528,10 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
-        "w": 4,
+        "w": 5,
         "ld": "6+",
         "oc": 1,
         "baseSize": "25mm"
@@ -1214,16 +1541,55 @@
         "CHARACTER",
         "EPIC HERO",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
         "DEATHWING",
-        "LIBRARIAN"
+        "LIBRARIAN",
+        "TACTICUS",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "DARK ANGELS"
       ],
       "rangedWeapons": [
+        {
+          "id": "da-ezekiel-mind-wipe-focused-witchfire",
+          "nameEn": "Mind Wipe - Focused Witchfire",
+          "nameZh": "心靈抹除（專注巫火）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D3+3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "HAZARDOUS",
+            "PRECISION",
+            "PSYCHIC",
+            "ANTI-CHARACTER 4+",
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ez-mind",
+          "nameEn": "Mind Wipe - Witchfire",
+          "nameZh": "心靈抹除（巫火）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PRECISION",
+            "CLOSE-QUARTERS",
+            "PSYCHIC"
+          ]
+        },
         {
           "id": "ez-pistol",
           "nameEn": "The Deliverer",
@@ -1232,30 +1598,12 @@
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "2",
           "keywords": [
-            "PISTOL",
-            "PRECISION"
-          ]
-        },
-        {
-          "id": "ez-mind",
-          "nameEn": "Mind Worm",
-          "nameZh": "心靈蠕蟲（靈能）",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 6,
-          "ap": -2,
-          "damage": "D3",
-          "keywords": [
-            "ANTI-CHARACTER 2+",
-            "DEVASTATING WOUNDS",
             "PRECISION",
-            "PSYCHIC"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
@@ -1269,10 +1617,10 @@
           "attacks": "4",
           "skill": "2+",
           "strength": 6,
-          "ap": -2,
-          "damage": "D3",
+          "ap": -3,
+          "damage": "2",
           "keywords": [
-            "ANTI-CHAOS 2+",
+            "PRECISION",
             "PSYCHIC"
           ]
         }
@@ -1280,36 +1628,60 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "da-ezekiel-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "da-ezekiel-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "da-ezekiel-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-ez-book",
           "nameEn": "Book of Salvation",
           "nameZh": "救贖之書",
           "type": "datasheet",
-          "textEn": "While leading a unit, add 1 to the Attacks characteristic of melee weapons equipped by models in that unit. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，所屬單位近戰武器攻擊次數 +1 A（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊次數 +1。"
+        },
+        {
+          "id": "da-ezekiel-chief-librarian",
+          "nameEn": "Chief Librarian (psyker level 3)",
+          "nameZh": "首席智庫（靈能等級 3）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "具有「靈能能力」段落所列的靈能。"
+        },
+        {
+          "id": "da-ezekiel-psychic-hood",
+          "nameEn": "Psychic Hood",
+          "nameZh": "靈能兜帽",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位對靈能攻擊與致命傷具 FNP 4+。"
         },
         {
           "id": "da-ez-engulf",
-          "nameEn": "Engulfing Fear (Psychic)",
-          "nameZh": "吞噬恐懼（靈能）",
+          "nameEn": "Engulfing Fear (psychic level 1)",
+          "nameZh": "吞噬恐懼（靈能等級 1）",
           "type": "datasheet",
-          "textEn": "In your Shooting phase, force one enemy unit within 18\" to take a Battle-shock test. (TODO: 待勘誤核對 (11E))",
-          "textZh": "我方射擊階段可迫使 18\" 內 1 個敵軍進行震撼檢定（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：選 12\" 內一個敵軍，進行 -1 的戰鬥震懾擲骰。"
+        },
+        {
+          "id": "da-ezekiel-whispers-of-the-shadow-forest",
+          "nameEn": "Whispers of the Shadow Forest (psychic level 1)",
+          "nameZh": "暗影森林低語（靈能等級 1）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "敵軍以本單位為目標時，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：本階段內以本單位為目標的攻擊命中 -1。"
         }
       ],
       "leaderTargets": [
@@ -1350,7 +1722,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 3,
         "ld": "6+",
@@ -1377,34 +1749,19 @@
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
         {
-          "id": "icc-strike",
-          "nameEn": "Calibanite Greatsword – Strike",
-          "nameZh": "卡利班巨劍・重擊",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "4",
-          "skill": "3+",
-          "strength": 6,
-          "ap": -2,
-          "damage": "2",
-          "keywords": [
-            "LETHAL HITS"
-          ]
-        },
-        {
           "id": "icc-sweep",
-          "nameEn": "Calibanite Greatsword – Sweep",
-          "nameZh": "卡利班巨劍・橫掃",
+          "nameEn": "Calibanite Greatsword - Sweep",
+          "nameZh": "卡利班巨劍・重擊（橫掃）",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
@@ -1415,6 +1772,21 @@
           "keywords": [
             "SUSTAINED HITS 2"
           ]
+        },
+        {
+          "id": "icc-strike",
+          "nameEn": "Calibanite Greatsword - Strike",
+          "nameZh": "卡利班巨劍・重擊（打擊）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ]
         }
       ],
       "wargearOptions": [],
@@ -1424,24 +1796,24 @@
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "da-icc-enmity",
-          "nameEn": "Enmity for the Unworthy",
-          "nameZh": "對不配者的敵意",
-          "type": "datasheet",
-          "textEn": "Add 1 to Hit rolls for melee attacks targeting an enemy CHARACTER unit.",
-          "textZh": "近戰攻擊敵方角色單位時命中 +1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-icc-braziers",
           "nameEn": "Braziers of Judgement",
           "nameZh": "審判火盆",
           "type": "datasheet",
-          "textEn": "While a CHARACTER model is leading this unit, subtract 1 from Hit rolls for attacks targeting this unit.",
-          "textZh": "有角色附掛領軍時，敵方針對本單位的所有攻擊命中 -1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位具隱匿 (Stealth)；以本單位為目標的近戰攻擊命中 -1。"
+        },
+        {
+          "id": "da-inner-circle-companions-emnity-for-the-unworthy",
+          "nameEn": "Emnity for the Unworthy",
+          "nameZh": "蔑視不配者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位攻擊角色單位時命中 +1。"
         }
       ]
     },
@@ -1464,10 +1836,10 @@
       ],
       "stats": {
         "m": "14\"",
-        "t": 8,
+        "t": 9,
         "sv": "3+",
         "invuln": "5+",
-        "w": 10,
+        "w": 11,
         "ld": "6+",
         "oc": 3,
         "baseSize": "120x92mm"
@@ -1478,7 +1850,8 @@
         "IMPERIUM",
         "RAVENWING",
         "SPEEDER",
-        "LAND SPEEDER VENGEANCE"
+        "LAND SPEEDER VENGEANCE",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1486,39 +1859,53 @@
       ],
       "rangedWeapons": [
         {
-          "id": "lsv-ps-std",
-          "nameEn": "Plasma Storm Battery – Standard",
-          "nameZh": "電漿風暴砲組・標準",
+          "id": "lsv-hb",
+          "nameEn": "Heavy Bolter",
+          "nameZh": "車體重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
-          "attacks": "D6+1",
+          "attacks": "3",
           "skill": "3+",
-          "strength": 8,
-          "ap": -2,
+          "strength": 5,
+          "ap": -1,
           "damage": "2",
           "keywords": [
-            "BLAST",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+            "SUSTAINED HITS 1",
+            "RAPID FIRE 2"
+          ]
         },
         {
           "id": "lsv-ps-sup",
-          "nameEn": "Plasma Storm Battery – Supercharge",
-          "nameZh": "電漿風暴砲組・超載",
+          "nameEn": "Plasma Storm Battery - Supercharge",
+          "nameZh": "電漿風暴砲組（超載）",
           "type": "ranged",
           "range": "36\"",
-          "attacks": "D6+1",
+          "attacks": "D3+3",
           "skill": "3+",
-          "strength": 9,
+          "strength": 10,
           "ap": -3,
           "damage": "3",
           "keywords": [
-            "BLAST",
             "HAZARDOUS",
+            "BLAST 1",
             "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+          ]
+        },
+        {
+          "id": "lsv-ps-std",
+          "nameEn": "Plasma Storm Battery - Standard",
+          "nameZh": "電漿風暴砲組（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3+3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "TWIN-LINKED",
+            "BLAST 1"
+          ]
         },
         {
           "id": "lsv-ac",
@@ -1529,75 +1916,51 @@
           "attacks": "6",
           "skill": "3+",
           "strength": 6,
-          "ap": 0,
+          "ap": -2,
           "damage": "1",
           "keywords": [
-            "DEVASTATING WOUNDS"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "lsv-hb",
-          "nameEn": "Heavy Bolter",
-          "nameZh": "重爆彈槍",
-          "type": "ranged",
-          "range": "36\"",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 5,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
             "SUSTAINED HITS 1"
-          ],
-          "fixedCount": 1
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "lsv-ccw",
-          "nameEn": "Close Combat Weapon",
-          "nameZh": "近戰武器",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
-          "skill": "3+",
-          "strength": 4,
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-lsv-nose",
-          "nameEn": "Nose Weapon",
-          "nameZh": "艇首副砲",
+          "id": "da-land-speeder-vengeance-opt1",
+          "nameEn": "Replace Heavy Bolter",
+          "nameZh": "替換：車體重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-lsv-ac",
+          "defaultChoiceId": "da-land-speeder-vengeance-opt1-std",
           "choices": [
             {
-              "id": "ch-lsv-ac",
+              "id": "da-land-speeder-vengeance-opt1-std",
+              "labelEn": "Heavy Bolter (default)",
+              "labelZh": "車體重型爆彈槍（預設）"
+            },
+            {
+              "id": "da-land-speeder-vengeance-opt1-1",
               "labelEn": "Assault Cannon",
               "labelZh": "突擊機砲",
               "addsWeaponIds": [
                 "lsv-ac"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
                 "lsv-hb"
-              ]
-            },
-            {
-              "id": "ch-lsv-hb",
-              "labelEn": "Heavy Bolter",
-              "labelZh": "重爆彈槍",
-              "addsWeaponIds": [
-                "lsv-hb"
-              ],
-              "replacesWeaponIds": [
-                "lsv-ac"
               ]
             }
           ]
@@ -1609,25 +1972,36 @@
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, each unit within 6\" suffers D3 mortal wounds.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "da-land-speeder-vengeance-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "da-land-speeder-vengeance-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-lsv-storm",
-          "nameEn": "Storm of Vengeance",
+          "nameEn": "Storm of Vengeance (Once per turn, per unit)",
           "nameZh": "復仇風暴",
           "type": "datasheet",
-          "textEn": "Once per turn in your opponent's Shooting phase, when a friendly ADEPTUS ASTARTES unit within 6\" is destroyed, this model can shoot back. (TODO: 待勘誤核對 (11E))",
-          "textZh": "每回合限 1 次，6\" 內友軍遭射擊殲滅時本艇可立即還擊（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每回合一次，對手射擊階段，敵軍射擊消滅本單位 6\" 內友方黑暗天使單位後，本單位可對該敵軍還擊射擊。"
         }
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -1644,7 +2018,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
         "w": 5,
@@ -1656,11 +2030,11 @@
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
         "DEATHWING",
-        "CAPTAIN"
+        "CAPTAIN",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1675,11 +2049,11 @@
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
@@ -1703,12 +2077,20 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "da-lazarus-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "da-lazarus-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-lazarus-strategist",
@@ -1716,34 +2098,33 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "da-laz-helm",
-          "nameEn": "Spiritshield Helm",
-          "nameZh": "靈盾頭盔",
-          "type": "datasheet",
-          "textEn": "This model has Feel No Pain 3+ against Psychic Attacks and mortal wounds.",
-          "textZh": "對靈能攻擊與致命傷擁有 3+ 無懼傷痛。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "da-laz-intractable",
           "nameEn": "Intractable Will",
           "nameZh": "不屈意志",
           "type": "datasheet",
-          "textEn": "While leading a unit, models destroyed in melee before fighting roll 4+ to fight back before removal. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，近戰陣亡未出手模型擲 4+ 可臨死反擊（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段，本單位模型被消滅且尚未被選為近戰時擲 D6：4+ 暫不移除，待本單位戰鬥後或階段結束才移除。"
+        },
+        {
+          "id": "da-lazarus-the-spiritshield-helm",
+          "nameEn": "The Spiritshield Helm",
+          "nameZh": "靈盾頭盔",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位對靈能攻擊與致命傷具 FNP 3+。"
         }
       ],
       "leaderTargets": [
         "sm-assault-intercessor-squad",
         "sm-bladeguard-veteran-squad",
-        "sm-hellblaster-squad",
+        "sm-company-heroes",
         "sm-infernus-squad",
         "da-inner-circle-companions",
         "sm-intercessor-squad",
-        "sm-sternguard-veteran-squad",
-        "sm-company-heroes"
+        "sm-sternguard-veteran-squad"
       ]
     },
     {
@@ -1775,7 +2156,8 @@
         "IMPERIUM",
         "PRIMARCH",
         "SUPREME COMMANDER",
-        "LION EL'JONSON"
+        "LION EL'JONSON",
+        "MOBILE"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1783,41 +2165,57 @@
       ],
       "rangedWeapons": [
         {
-          "id": "lion-arma",
-          "nameEn": "Arma Luminis – Bolt",
-          "nameZh": "光輝之兵・爆彈",
+          "id": "lion-plasma",
+          "nameEn": "Arma Luminis - Plasma",
+          "nameZh": "光輝之兵・爆彈（電漿）",
           "type": "ranged",
-          "range": "12\"",
-          "attacks": "4",
+          "range": "18\"",
+          "attacks": "2",
           "skill": "2+",
-          "strength": 4,
-          "ap": -1,
-          "damage": "2",
+          "strength": 10,
+          "ap": -3,
+          "damage": "3",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         },
         {
-          "id": "lion-plasma",
-          "nameEn": "Arma Luminis – Plasma",
-          "nameZh": "光輝之兵・電漿",
+          "id": "lion-arma",
+          "nameEn": "Arma Luminis - Bolt",
+          "nameZh": "光輝之兵・爆彈（爆彈）",
           "type": "ranged",
-          "range": "12\"",
-          "attacks": "2",
+          "range": "18\"",
+          "attacks": "4",
           "skill": "2+",
-          "strength": 8,
-          "ap": -3,
+          "strength": 6,
+          "ap": -2,
           "damage": "2",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
         {
+          "id": "lion-sweep",
+          "nameEn": "Fealty - Sweep",
+          "nameZh": "忠誠大劍・重擊（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "CLEAVE 2"
+          ]
+        },
+        {
           "id": "lion-strike",
-          "nameEn": "Fealty – Strike",
-          "nameZh": "忠誠大劍・重擊",
+          "nameEn": "Fealty - Strike",
+          "nameZh": "忠誠大劍・重擊（打擊）",
           "type": "melee",
           "range": "Melee",
           "attacks": "8",
@@ -1828,21 +2226,6 @@
           "keywords": [
             "LETHAL HITS"
           ]
-        },
-        {
-          "id": "lion-sweep",
-          "nameEn": "Fealty – Sweep",
-          "nameZh": "忠誠大劍・橫掃",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "16",
-          "skill": "2+",
-          "strength": 6,
-          "ap": -3,
-          "damage": "2",
-          "keywords": [
-            "SUSTAINED HITS 1"
-          ]
         }
       ],
       "wargearOptions": [],
@@ -1850,26 +2233,26 @@
         {
           "id": "da-lion-eljonson-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "da-lion-ff",
           "nameEn": "Fights First",
-          "nameZh": "先攻 (Fights First)",
+          "nameZh": "先攻",
           "type": "core",
-          "textEn": "This model fights in the Fights First step.",
-          "textZh": "近戰階段於「先攻步驟」優先揮劍！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，在近戰階段的先攻步驟優先戰鬥。"
         },
         {
           "id": "da-lion-eljonson-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-lion-eljonson-strategist",
@@ -1877,36 +2260,78 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "da-lion-eljonson-dark-angels-bodyguard",
+          "nameEn": "Dark Angels Bodyguard",
+          "nameZh": "黑暗天使護衛",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "3\" 內有友方阿斯塔特步兵單位時，本單位具獨行特務 (Lone Operative)。"
         },
         {
           "id": "da-lion-shield",
           "nameEn": "The Emperor's Shield",
           "nameZh": "帝皇之盾（v1.7 更新）",
           "type": "datasheet",
-          "textEn": "Each time an attack targets this model, if the Strength characteristic of that attack is greater than its Toughness characteristic, subtract 1 from the Wound roll. Once per battle, at the start of any phase, this model can activate The Emperor's Shield to gain a 3+ Invulnerable Save until the end of that phase (v1.7: base InSv lowered to 4+ and Watchers 4+ FNP vs Psychic/MW removed).",
-          "textZh": "【v1.7 更新】① 敵軍攻擊此模型且 S > T 時，致傷擲骰 -1；② 每場限一次，於任一階段開始時可啟動帝皇之盾，該階段內獲得 3+ 無敵豁免（原常駐 3++ 下調為 4++，並移除守望者 4+ 無懼傷痛技能）！",
-          "oncePerBattle": true
-        },
-        {
-          "id": "da-lion-master-strat",
-          "nameEn": "Master Strategist",
-          "nameZh": "戰略大師（額外準則）",
-          "type": "datasheet",
-          "textEn": "In your Command phase, Lion El'Jonson can select an additional Combat Doctrine to be active for himself (or unit) in addition to the army's active Combat Doctrine (Verified 11E).",
-          "textZh": "我方指揮階段，雄獅可額外啟動 1 項「戰術準則 (Combat Doctrine)」並與全軍準則並存（11 版已核實）！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "力量高於本單位耐力的攻擊致傷 -1。每場戰鬥一次（全軍），攻擊分配到本模型時可發動：本模型具 3+ 無敵豁免。"
         },
         {
           "id": "da-lion-primarch",
           "nameEn": "Primarch of the First Legion",
           "nameZh": "第一軍團原體（三選二）",
           "type": "datasheet",
-          "textEn": "At the start of your Command phase, select 2 of 3: (1) Mist-Wreathed Shadow Realms (teleport/Deep Strike redeploy); (2) Martial Exemplar (6\" aura re-roll 1s to Hit & Wound in melee); (3) No Hiding From the Watchers (6\" aura Feel No Pain 5+ vs Psychic & MW).",
-          "textZh": "我方指揮階段三選二：① 迷霧影界（傳送再部署）；② 武藝楷模（6\" 友軍近戰重骰命中與致傷 1）；③ 看守者庇佑（6\" 友軍對靈能與致命傷 5+ 無懼傷痛）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，從「第一軍團原體」選最多兩項能力，持續到你的下個指揮階段。"
+        },
+        {
+          "id": "da-lion-master-strat",
+          "nameEn": "Master Strategist",
+          "nameZh": "戰略大師（額外準則）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，可選一項戰術準則，額外對本單位生效直到你的下個指揮階段。"
+        },
+        {
+          "id": "da-lion-eljonson-mist-wreathed-shadow-realms",
+          "nameEn": "Mist-wreathed Shadow Realms",
+          "nameZh": "迷霧暗影界",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，若未接戰可移入戰略預備隊，並可在你的下個移動階段進場（第一回合也可）。"
+        },
+        {
+          "id": "da-lion-eljonson-martial-exemplar",
+          "nameEn": "Martial Exemplar",
+          "nameZh": "武德典範",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6\" 內友方阿斯塔特單位近戰攻擊，命中擲 1 與致傷擲 1 可重擲。"
+        },
+        {
+          "id": "da-lion-eljonson-no-hiding-from-the-watchers",
+          "nameEn": "No Hiding from the Watchers",
+          "nameZh": "無所遁形",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6\" 內友方阿斯塔特單位對靈能攻擊與致命傷具 FNP 5+。"
+        },
+        {
+          "id": "da-lion-eljonson-supreme-commander",
+          "nameEn": "Supreme Commander",
+          "nameZh": "最高統帥（必為戰帥）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編入軍隊時必須擔任戰帥 (Warlord)。"
         }
       ],
       "oncePerBattleAbilities": [
         "帝皇之盾 (The Emperor's Shield · 單階段 3+ InSv)"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -1922,14 +2347,16 @@
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 8,
         "sv": "3+",
         "invuln": "5+",
         "w": 11,
         "ld": "6+",
         "oc": 0,
-        "baseSize": "120x92mm"
+        "baseSize": "120x92mm",
+        "damagedThreshold": 3,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -1956,22 +2383,7 @@
           "damage": "2",
           "keywords": [
             "SUSTAINED HITS 1"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "neph-tlc",
-          "nameEn": "Nephilim Lascannons",
-          "nameZh": "拿非利雷射砲",
-          "type": "ranged",
-          "range": "48\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 12,
-          "ap": -3,
-          "damage": "D6+1",
-          "keywords": [],
-          "fixedCount": 1
+          ]
         },
         {
           "id": "neph-bm",
@@ -1983,16 +2395,15 @@
           "skill": "3+",
           "strength": 8,
           "ap": -2,
-          "damage": "D6",
+          "damage": "D3+2",
           "keywords": [
             "ANTI-FLY 2+"
-          ],
-          "fixedCount": 1
+          ]
         },
         {
           "id": "neph-thb",
           "nameEn": "Twin Heavy Bolter",
-          "nameZh": "雙聯重爆彈槍",
+          "nameZh": "三連雙聯重爆彈",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -2001,17 +2412,30 @@
           "ap": -1,
           "damage": "2",
           "keywords": [
-            "SUSTAINED HITS 1",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+            "TWIN-LINKED",
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "neph-tlc",
+          "nameEn": "Nephilim Lascannons",
+          "nameZh": "拿非利雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
         {
           "id": "neph-hull",
           "nameEn": "Armoured Hull",
-          "nameZh": "裝甲機身",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -2019,39 +2443,32 @@
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-neph-main",
-          "nameEn": "Main Gun",
-          "nameZh": "機鼻主砲",
+          "id": "da-nephilim-jetfighter-opt1",
+          "nameEn": "Replace Twin Heavy Bolter",
+          "nameZh": "替換：三連雙聯重爆彈",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-neph-av",
+          "defaultChoiceId": "da-nephilim-jetfighter-opt1-std",
           "choices": [
             {
-              "id": "ch-neph-av",
-              "labelEn": "Avenger Mega Bolter",
-              "labelZh": "復仇者巨型爆彈砲",
-              "addsWeaponIds": [
-                "neph-av"
-              ],
-              "replacesWeaponIds": [
-                "neph-tlc"
-              ]
+              "id": "da-nephilim-jetfighter-opt1-std",
+              "labelEn": "Twin Heavy Bolter (default)",
+              "labelZh": "三連雙聯重爆彈（預設）"
             },
             {
-              "id": "ch-neph-tlc",
+              "id": "da-nephilim-jetfighter-opt1-1",
               "labelEn": "Nephilim Lascannons",
               "labelZh": "拿非利雷射砲",
               "addsWeaponIds": [
                 "neph-tlc"
               ],
-              "replacesWeaponIds": [
-                "neph-av"
+              "deductsWeaponIds": [
+                "neph-thb"
               ]
             }
           ]
@@ -2059,36 +2476,36 @@
       ],
       "abilities": [
         {
+          "id": "da-nephilim-jetfighter-damaged-3",
+          "nameEn": "Damaged 3",
+          "nameZh": "受損 3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 3 以下時，攻擊命中擲骰 -1。"
+        },
+        {
           "id": "da-neph-dd",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, each unit within 6\" suffers D3 mortal wounds.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
-        },
-        {
-          "id": "da-neph-hover",
-          "nameEn": "Hover",
-          "nameZh": "懸停模式",
-          "type": "core",
-          "textEn": "Can declare Hover at Declare Battle Formations (Move 20\", loses AIRCRAFT).",
-          "textZh": "開戰編組可宣告懸停（移動 20\"，失去戰機限制）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "da-nephilim-jetfighter-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-neph-hunt",
           "nameEn": "Lightning-fast Manoeuvres",
           "nameZh": "閃電機動",
           "type": "datasheet",
-          "textEn": "Add 1 to Hit rolls against FLY targets. (TODO: 待勘誤核對 (11E))",
-          "textZh": "攻擊飛行單位時命中 +1（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "以本單位為目標的遠程攻擊致傷 -1。"
         }
       ]
     },
@@ -2120,7 +2537,7 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 5,
+        "t": 6,
         "sv": "3+",
         "invuln": "5+",
         "w": 3,
@@ -2130,10 +2547,10 @@
       },
       "keywords": [
         "MOUNTED",
-        "GRENADES",
         "IMPERIUM",
         "RAVENWING",
-        "RAVENWING BLACK KNIGHTS"
+        "RAVENWING BLACK KNIGHTS",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2141,9 +2558,24 @@
       ],
       "rangedWeapons": [
         {
+          "id": "rbk-bp",
+          "nameEn": "Bolt Pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
           "id": "rbk-pt-std",
-          "nameEn": "Plasma Talon – Standard",
-          "nameZh": "電漿鷹爪・標準",
+          "nameEn": "Plasma Talon - Standard",
+          "nameZh": "電漿鷹爪（標準）",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
@@ -2157,8 +2589,8 @@
         },
         {
           "id": "rbk-pt-sup",
-          "nameEn": "Plasma Talon – Supercharge",
-          "nameZh": "電漿鷹爪・超載",
+          "nameEn": "Plasma Talon - Supercharge",
+          "nameZh": "電漿鷹爪（超載）",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
@@ -2167,34 +2599,49 @@
           "ap": -3,
           "damage": "2",
           "keywords": [
-            "HAZARDOUS",
-            "RAPID FIRE 1"
+            "RAPID FIRE 1",
+            "HAZARDOUS"
           ]
         },
         {
-          "id": "rbk-bp",
-          "nameEn": "Bolt Pistol",
-          "nameZh": "爆彈手槍",
+          "id": "da-ravenwing-black-knights-grenade-launcher-frag",
+          "nameEn": "Grenade Launcher - Frag",
+          "nameZh": "榴彈發射器（破片）",
           "type": "ranged",
-          "range": "12\"",
-          "attacks": "1",
+          "range": "24\"",
+          "attacks": "4",
           "skill": "3+",
           "strength": 4,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "BLAST 1"
+          ]
+        },
+        {
+          "id": "da-ravenwing-black-knights-grenade-launcher-krak",
+          "nameEn": "Grenade Launcher - Krak",
+          "nameZh": "榴彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 1"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "rbk-hammer",
-          "nameEn": "Black Knight Combat Weapon",
-          "nameZh": "黑騎士戰鎚",
+          "nameEn": "Corvus Hammers",
+          "nameZh": "渡鴉戰鎚",
           "type": "melee",
           "range": "Melee",
-          "attacks": "3",
+          "attacks": "4",
           "skill": "3+",
           "strength": 5,
           "ap": -2,
@@ -2204,23 +2651,56 @@
           ]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "da-ravenwing-black-knights-opt1",
+          "nameEn": "Replace Plasma Talon",
+          "nameZh": "替換：電漿鷹爪",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "da-ravenwing-black-knights-opt1-std",
+          "choices": [
+            {
+              "id": "da-ravenwing-black-knights-opt1-std",
+              "labelEn": "Plasma Talon (default)",
+              "labelZh": "電漿鷹爪（預設）"
+            },
+            {
+              "id": "da-ravenwing-black-knights-opt1-1",
+              "labelEn": "Grenade Launcher",
+              "labelZh": "榴彈發射器",
+              "addsWeaponIds": [
+                "da-ravenwing-black-knights-grenade-launcher-frag",
+                "da-ravenwing-black-knights-grenade-launcher-krak"
+              ],
+              "deductsWeaponIds": [
+                "rbk-pt-std",
+                "rbk-pt-sup"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "da-ravenwing-black-knights-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-rbk-knights",
           "nameEn": "Knights of Caliban",
           "nameZh": "卡利班騎士",
           "type": "datasheet",
-          "textEn": "When this unit charges, its melee weapons gain [ANTI-MONSTER 4+] and [ANTI-VEHICLE 4+]. (TODO: 待勘誤核對 (11E))",
-          "textZh": "衝鋒當回合近戰武器獲得 [反巨獸 4+] 與 [反載具 4+]（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本回合衝鋒過時，近戰攻擊具 [ANTI-MONSTER/VEHICLE 4+]。"
         }
       ]
     },
@@ -2234,12 +2714,16 @@
       "pointsTiers": [
         {
           "models": 3,
-          "basePoints": 135
+          "basePoints": 135,
+          "repetitionTax": [
+            0,
+            20
+          ]
         }
       ],
       "stats": {
         "m": "12\"",
-        "t": 5,
+        "t": 6,
         "sv": "3+",
         "invuln": "5+",
         "w": 4,
@@ -2250,32 +2734,17 @@
       "keywords": [
         "MOUNTED",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "RAVENWING",
-        "RAVENWING COMMAND SQUAD"
+        "RAVENWING COMMAND SQUAD",
+        "EXPLOSIVES",
+        "SUPPORT"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "DARK ANGELS"
       ],
       "rangedWeapons": [
-        {
-          "id": "rwcs-pt",
-          "nameEn": "Plasma Talon",
-          "nameZh": "電漿鷹爪",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -3,
-          "damage": "2",
-          "keywords": [
-            "HAZARDOUS",
-            "RAPID FIRE 1"
-          ]
-        },
         {
           "id": "rwcs-bp",
           "nameEn": "Bolt Pistol",
@@ -2284,69 +2753,181 @@
           "range": "12\"",
           "attacks": "1",
           "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "da-ravenwing-command-squad-plasma-talon-standard",
+          "nameEn": "Plasma Talon - Standard",
+          "nameZh": "電漿鷹爪（標準）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "rwcs-pt",
+          "nameEn": "Plasma Talon - Supercharge",
+          "nameZh": "電漿鷹爪（超載）",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 1",
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "da-ravenwing-command-squad-grenade-launcher-frag",
+          "nameEn": "Grenade Launcher - Frag",
+          "nameZh": "榴彈發射器（破片）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1"
+          ]
+        },
+        {
+          "id": "da-ravenwing-command-squad-grenade-launcher-krak",
+          "nameEn": "Grenade Launcher - Krak",
+          "nameZh": "榴彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 1"
           ]
         }
       ],
       "meleeWeapons": [
         {
-          "id": "rwcs-blade",
-          "nameEn": "Master-crafted Power Weapon (Champion)",
-          "nameZh": "冠軍精工動力劍",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "6",
-          "skill": "2+",
-          "strength": 5,
-          "ap": -2,
-          "damage": "2",
-          "keywords": [],
-          "fixedCount": 1
-        },
-        {
           "id": "rwcs-bk",
-          "nameEn": "Black Knight Combat Weapon",
-          "nameZh": "黑騎士戰鎚",
+          "nameEn": "Corvus Hammers",
+          "nameZh": "渡鴉戰鎚",
           "type": "melee",
           "range": "Melee",
-          "attacks": "3",
+          "attacks": "4",
           "skill": "3+",
           "strength": 5,
           "ap": -2,
           "damage": "1",
-          "keywords": [],
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ],
           "fixedCount": 2
+        },
+        {
+          "id": "rwcs-blade",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 1
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "da-ravenwing-command-squad-opt1",
+          "nameEn": "Replace Plasma Talon",
+          "nameZh": "替換：電漿鷹爪",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "da-ravenwing-command-squad-opt1-std",
+          "choices": [
+            {
+              "id": "da-ravenwing-command-squad-opt1-std",
+              "labelEn": "Plasma Talon (default)",
+              "labelZh": "電漿鷹爪（預設）"
+            },
+            {
+              "id": "da-ravenwing-command-squad-opt1-1",
+              "labelEn": "Grenade Launcher",
+              "labelZh": "榴彈發射器",
+              "addsWeaponIds": [
+                "da-ravenwing-command-squad-grenade-launcher-frag",
+                "da-ravenwing-command-squad-grenade-launcher-krak"
+              ],
+              "deductsWeaponIds": [
+                "da-ravenwing-command-squad-plasma-talon-standard",
+                "rwcs-pt"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "da-rwcs-support",
           "nameEn": "Support",
-          "nameZh": "支援角色 (Support)",
+          "nameZh": "支援角色",
           "type": "core",
-          "textEn": "Can be attached to Outrider Squad or Ravenwing Black Knights even if a Captain/Chaplain on Bike or Sammael is already attached (Verified MFM v1.7!).",
-          "textZh": "11 版 MFM v1.7 核實為支援角色 (Support)：可與薩麥爾或摩托連長同時附掛於前驅騎士或鴉翼黑騎士！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位；同一護衛單位最多 1 名領袖＋1 名支援角色。"
         },
         {
           "id": "da-ravenwing-command-squad-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "da-rwcs-narthecium",
-          "nameEn": "Narthecium & Honour or Death",
-          "nameZh": "醫療復甦與榮耀衝鋒",
+          "id": "da-ravenwing-command-squad-astartes-banner",
+          "nameEn": "Astartes Banner",
+          "nameZh": "阿斯塔特旗幟",
           "type": "datasheet",
-          "textEn": "In your Command phase, return 1 destroyed Bodyguard model; add 1 to Advance and Charge rolls. (TODO: 待勘誤核對 (11E))",
-          "textZh": "指揮階段復活 1 名陣亡護衛模型，且全隊突進與衝鋒距離 +1（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位仍有 Ravenwing Ancient 時 OC +1。"
+        },
+        {
+          "id": "da-ravenwing-command-squad-honour-or-death",
+          "nameEn": "Honour or Death",
+          "nameZh": "榮耀或死亡",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位仍有 Ravenwing Champion 時，突進與衝鋒擲骰 +1，對本單位使用「英勇介入 (Heroic Intervention)」CP -1。"
+        },
+        {
+          "id": "da-ravenwing-command-squad-narthecium",
+          "nameEn": "Narthecium",
+          "nameZh": "醫療護臂 (Narthecium)",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位仍有 Ravenwing Apothecary 時，你的指揮階段，恢復 D3+1 點生命值。"
         }
       ],
       "leaderTargets": [
@@ -2382,13 +2963,30 @@
         "IMPERIUM",
         "RAVENWING",
         "SPEEDER",
-        "RAVENWING DARKSHROUD"
+        "RAVENWING DARKSHROUD",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "DARK ANGELS"
       ],
       "rangedWeapons": [
+        {
+          "id": "ds-hb",
+          "nameEn": "Heavy Bolter",
+          "nameZh": "車體重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1"
+          ]
+        },
         {
           "id": "ds-ac",
           "nameEn": "Assault Cannon",
@@ -2398,75 +2996,51 @@
           "attacks": "6",
           "skill": "3+",
           "strength": 6,
-          "ap": 0,
+          "ap": -2,
           "damage": "1",
           "keywords": [
-            "DEVASTATING WOUNDS"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "ds-hb",
-          "nameEn": "Heavy Bolter",
-          "nameZh": "重爆彈槍",
-          "type": "ranged",
-          "range": "36\"",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 5,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
             "SUSTAINED HITS 1"
-          ],
-          "fixedCount": 1
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "ds-ccw",
-          "nameEn": "Close Combat Weapon",
-          "nameZh": "近戰武器",
+          "nameEn": "Armoured Hull",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
-          "skill": "3+",
-          "strength": 4,
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-ds-gun",
-          "nameEn": "Weapon",
-          "nameZh": "武裝選項",
+          "id": "da-ravenwing-darkshroud-opt1",
+          "nameEn": "Replace Heavy Bolter",
+          "nameZh": "替換：車體重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-ds-ac",
+          "defaultChoiceId": "da-ravenwing-darkshroud-opt1-std",
           "choices": [
             {
-              "id": "ch-ds-ac",
+              "id": "da-ravenwing-darkshroud-opt1-std",
+              "labelEn": "Heavy Bolter (default)",
+              "labelZh": "車體重型爆彈槍（預設）"
+            },
+            {
+              "id": "da-ravenwing-darkshroud-opt1-1",
               "labelEn": "Assault Cannon",
               "labelZh": "突擊機砲",
               "addsWeaponIds": [
                 "ds-ac"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
                 "ds-hb"
-              ]
-            },
-            {
-              "id": "ch-ds-hb",
-              "labelEn": "Heavy Bolter",
-              "labelZh": "重爆彈槍",
-              "addsWeaponIds": [
-                "ds-hb"
-              ],
-              "replacesWeaponIds": [
-                "ds-ac"
               ]
             }
           ]
@@ -2478,25 +3052,44 @@
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, each unit within 6\" suffers D3 mortal wounds.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "da-ravenwing-darkshroud-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "da-ravenwing-darkshroud-lone-operative-15",
+          "nameEn": "Lone Operative 15\"",
+          "nameZh": "獨行特務 15\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 15\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
         },
         {
           "id": "da-ravenwing-darkshroud-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-ds-icon",
-          "nameEn": "Icon of Old Caliban (Aura)",
-          "nameZh": "古卡利班聖像（靈氣）",
+          "nameEn": "Icon of Old Caliban",
+          "nameZh": "舊卡利班聖像",
           "type": "datasheet",
-          "textEn": "Friendly ADEPTUS ASTARTES units within 6\" gain Stealth and Benefit of Cover against ranged attacks.",
-          "textZh": "6\" 內友軍星際戰士對遠程攻擊獲得「隱蔽 (Stealth)」與「掩體加成」！僅 80 分超值防護光環。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6\" 內友方阿斯塔特單位具隱匿 (Stealth)。"
         }
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -2512,14 +3105,16 @@
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 8,
         "sv": "3+",
         "invuln": "5+",
         "w": 11,
         "ld": "6+",
         "oc": 0,
-        "baseSize": "120x92mm"
+        "baseSize": "120x92mm",
+        "damagedThreshold": 3,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -2535,6 +3130,23 @@
       ],
       "rangedWeapons": [
         {
+          "id": "dt-hb",
+          "nameEn": "Hurricane Bolter",
+          "nameZh": "颶風爆彈陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6",
+            "TWIN-LINKED"
+          ],
+          "fixedCount": 2
+        },
+        {
           "id": "dt-rift",
           "nameEn": "Rift Cannon",
           "nameZh": "裂隙加農砲",
@@ -2546,34 +3158,16 @@
           "ap": -4,
           "damage": "3",
           "keywords": [
-            "BLAST",
-            "DEVASTATING WOUNDS"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "dt-hb",
-          "nameEn": "Two Hurricane Bolters",
-          "nameZh": "雙颶風爆彈槍",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "6",
-          "skill": "3+",
-          "strength": 4,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "RAPID FIRE 6",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 2
+            "DEVASTATING WOUNDS",
+            "BLAST 1"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "dt-hull",
           "nameEn": "Armoured Hull",
-          "nameZh": "裝甲機身",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -2581,44 +3175,42 @@
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "da-ravenwing-dark-talon-damaged-3",
+          "nameEn": "Damaged 3",
+          "nameZh": "受損 3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 3 以下時，攻擊命中擲骰 -1。"
+        },
+        {
           "id": "da-dt-dd",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, each unit within 6\" suffers D3 mortal wounds.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
-        },
-        {
-          "id": "da-dt-hover",
-          "nameEn": "Hover",
-          "nameZh": "懸停模式",
-          "type": "core",
-          "textEn": "Can declare Hover at Declare Battle Formations (Move 20\", loses AIRCRAFT).",
-          "textZh": "開戰編組可宣告懸停（移動 20\"，失去戰機限制）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "da-ravenwing-dark-talon-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-dt-stasis",
           "nameEn": "Stasis Bomb",
           "nameZh": "靜滯炸彈",
           "type": "datasheet",
-          "textEn": "Once per battle, after flying over an enemy unit, inflict mortal wounds and force Battle-shock. (TODO: 待勘誤核對 (11E))",
-          "textZh": "每場限 1 次飛越敵軍投下靜滯炸彈造成致命傷並觸發震撼（TODO: 待勘誤核對 (11E)）。",
-          "oncePerBattle": true
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，選 24\" 內一個可見敵軍（飛行器與獨行特務除外）。對手下個移動階段它被選為移動時，除非保持靜止，否則擲 D6：1-4 承受 D3 點致命傷且移動 -2\"；5-6 承受 2D3 點致命傷且移動 -3\"。"
         }
       ]
     },
@@ -2636,7 +3228,7 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 5,
+        "t": 6,
         "sv": "3+",
         "invuln": "4+",
         "w": 7,
@@ -2649,10 +3241,11 @@
         "CHARACTER",
         "EPIC HERO",
         "FLY",
-        "GRENADES",
         "IMPERIUM",
         "RAVENWING",
-        "CAPTAIN"
+        "CAPTAIN",
+        "EXPLOSIVES",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2660,19 +3253,33 @@
       ],
       "rangedWeapons": [
         {
+          "id": "da-sammael-bolt-pistol",
+          "nameEn": "Bolt Pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
           "id": "sam-pc",
           "nameEn": "Master-crafted Plasma Cannon",
           "nameZh": "精工電漿砲",
           "type": "ranged",
           "range": "36\"",
-          "attacks": "D3",
+          "attacks": "3",
           "skill": "2+",
           "strength": 8,
           "ap": -3,
-          "damage": "2",
+          "damage": "3",
           "keywords": [
-            "BLAST",
-            "HAZARDOUS"
+            "BLAST 1"
           ]
         },
         {
@@ -2683,19 +3290,19 @@
           "range": "24\"",
           "attacks": "2",
           "skill": "2+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "RAPID FIRE 2",
-            "TWIN-LINKED"
+            "TWIN-LINKED",
+            "RAPID FIRE 2"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "sam-sword",
-          "nameEn": "Raven Sword",
+          "nameEn": "The Raven Sword",
           "nameZh": "渡鴉之劍",
           "type": "melee",
           "range": "Melee",
@@ -2712,12 +3319,20 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "da-sammael-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "da-sammael-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "da-sammael-strategist",
@@ -2725,23 +3340,23 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "da-sam-master",
-          "nameEn": "Grand Master of the Ravenwing",
-          "nameZh": "鴉翼宗師",
-          "type": "datasheet",
-          "textEn": "While leading a unit, that unit is eligible to shoot and declare a charge in a turn in which it Advanced. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，所屬單位突進後依然可射擊與宣告衝鋒（TODO: 待勘誤核對 (11E)）。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "da-sam-cut",
           "nameEn": "Cut Off Their Escape",
           "nameZh": "截斷退路",
           "type": "datasheet",
-          "textEn": "Enemy units engaged with Sammael's unit must take Desperate Escape tests when Falling Back. (TODO: 待勘誤核對 (11E))",
-          "textZh": "與薩麥爾交戰的敵軍撤退時須進行絕望逃脫檢定（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "與本單位接戰的敵軍（怪獸／載具除外）撤退時必須採用亡命脫逃模式；若受戰鬥震懾則危險擲骰 -1。"
+        },
+        {
+          "id": "da-sam-master",
+          "nameEn": "Grand Master of the Ravenwing",
+          "nameZh": "鴉翼宗師",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位具機動 (Mobile)；你的指揮階段，可選一項戰術準則對本單位生效，直到你的下個指揮階段。"
         }
       ],
       "leaderTargets": [

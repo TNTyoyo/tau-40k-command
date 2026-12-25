@@ -2,7 +2,7 @@
   "factionId": "tau",
   "ruleset_version": "11e",
   "sourceLabel": "Warhammer 40K 11E Official (Balance Update v1.7 / MFM v1.7 / App v2.9.0)",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-25",
   "nameEn": "T'au Empire",
   "isMockSample": false,
   "dataVersion": "11e-mfm-v1.7-app-v2.9.0",
@@ -18,8 +18,8 @@
       "ruleName": "Killing Blow",
       "ruleText": "During Battle Rounds 1–3, ranged weapons equipped by T'AU EMPIRE models have [ASSAULT], and Guided units targeting Spotted units gain [LETHAL HITS].",
       "unlockedDispositions": [
-        "Priority Assets",
-        "Take and Hold"
+        "Take and Hold",
+        "Priority Assets"
       ],
       "enhancements": [
         {
@@ -28,7 +28,16 @@
           "nameEn": "Exemplar of the Mont'ka",
           "points": 10,
           "restrictionEn": "T'AU EMPIRE model (excluding Kroot Shaper).",
-          "textEn": "Killing Blow also applies to the led unit during Battle Round 4."
+          "textEn": "Killing Blow also applies to the led unit during Battle Round 4.",
+          "eligibleUnitIds": [
+            "tau-fireblade",
+            "tau-firesight",
+            "tau-ethereal",
+            "tau-kroot-lone-spear",
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-strike-swiftly",
@@ -52,7 +61,16 @@
           "nameEn": "Coordinated Exploitation",
           "points": 30,
           "restrictionEn": "T'AU EMPIRE model (excluding Kroot Shaper).",
-          "textEn": "While the bearer's unit is an Observer unit, Guided units targeting its Spotted unit gain [SUSTAINED HITS 1]."
+          "textEn": "While the bearer's unit is an Observer unit, Guided units targeting its Spotted unit gain [SUSTAINED HITS 1].",
+          "eligibleUnitIds": [
+            "tau-fireblade",
+            "tau-firesight",
+            "tau-ethereal",
+            "tau-kroot-lone-spear",
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         }
       ],
       "stratagems": [
@@ -134,7 +152,7 @@
         {
           "id": "strat-montka-counterfire",
           "detachmentId": "tau-montka",
-          "nameEn": "COUNTERFIRE DEFENCE SYSTEM",
+          "nameEn": "COUNTERFIRE DEFENCE SYSTEMS",
           "cp": 2,
           "turn": "opponent",
           "phases": [
@@ -166,7 +184,12 @@
           "nameEn": "Puretide Engram Neurochip",
           "points": 15,
           "restrictionEn": "BATTLESUIT model only.",
-          "textEn": "Each time the bearer’s unit is targeted by a Stratagem, roll a D6: on a 4+, gain 1 CP."
+          "textEn": "Each time the bearer’s unit is targeted by a Stratagem, roll a D6: on a 4+, gain 1 CP.",
+          "eligibleUnitIds": [
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-starflare-ignition",
@@ -174,7 +197,12 @@
           "nameEn": "Starflare Ignition System",
           "points": 20,
           "restrictionEn": "BATTLESUIT model only.",
-          "textEn": "At the end of opponent’s turn, remove bearer’s unit into Strategic Reserves."
+          "textEn": "At the end of opponent’s turn, remove bearer’s unit into Strategic Reserves.",
+          "eligibleUnitIds": [
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-internal-grenade",
@@ -182,7 +210,12 @@
           "nameEn": "Internal Grenade Racks",
           "points": 20,
           "restrictionEn": "BATTLESUIT model only.",
-          "textEn": "Unit gains GRENADES; after moving over an enemy unit, roll 6D6 (4+ = 1 Mortal Wound)."
+          "textEn": "Unit gains GRENADES; after moving over an enemy unit, roll 6D6 (4+ = 1 Mortal Wound).",
+          "eligibleUnitIds": [
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-prototype-weapon-system",
@@ -224,7 +257,7 @@
           "detachmentId": "tau-retaliation-cadre",
           "nameEn": "STIMM INJECTORS",
           "cp": 1,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -233,7 +266,10 @@
           "whenEn": "Opponent’s Shooting or Fight phase.",
           "targetEn": "One BATTLESUIT unit.",
           "effectEn": "Unit gains Feel No Pain 6+ until end of phase.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "strat-retal-shortened-blade",
@@ -311,7 +347,16 @@
           "points": 20,
           "earlyKauyonTurn": 2,
           "restrictionEn": "T'AU EMPIRE model (excluding Kroot Shaper).",
-          "textEn": "Patient Hunter applies to the led unit starting from Battle Round 2."
+          "textEn": "Patient Hunter applies to the led unit starting from Battle Round 2.",
+          "eligibleUnitIds": [
+            "tau-fireblade",
+            "tau-firesight",
+            "tau-ethereal",
+            "tau-kroot-lone-spear",
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-precision-patient",
@@ -336,7 +381,16 @@
           "nameEn": "Through Unity, Devastation",
           "points": 30,
           "restrictionEn": "T'AU EMPIRE model (excluding Kroot Shaper).",
-          "textEn": "While Observer, Guided units targeting its Spotted unit gain [LETHAL HITS]."
+          "textEn": "While Observer, Guided units targeting its Spotted unit gain [LETHAL HITS].",
+          "eligibleUnitIds": [
+            "tau-fireblade",
+            "tau-firesight",
+            "tau-ethereal",
+            "tau-kroot-lone-spear",
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         }
       ],
       "stratagems": [
@@ -409,7 +463,7 @@
           "categoryEn": "Wargear",
           "whenEn": "Opponent’s Charge phase.",
           "targetEn": "One charging enemy unit.",
-          "effectEn": "Enemy takes a Battle-shock test and subtracts 2 from its Charge roll.",
+          "effectEn": "Enemy takes a Battle-shock test and subtracts 1 from its Charge roll.",
           "isCounterPlay": true
         },
         {
@@ -446,7 +500,13 @@
           "nameEn": "Kroothawk Flock",
           "points": 10,
           "restrictionEn": "KROOT model only.",
-          "textEn": "Unit ranged weapons gain [IGNORES COVER] and enemies cannot set up Reinforcements within 12\"."
+          "textEn": "Unit ranged weapons gain [IGNORES COVER] and enemies cannot set up Reinforcements within 12\".",
+          "eligibleUnitIds": [
+            "tau-kroot-flesh-shaper",
+            "tau-kroot-war-shaper",
+            "tau-kroot-lone-spear",
+            "tau-kroot-trail-shaper"
+          ]
         },
         {
           "id": "enh-nomadic-hunter",
@@ -454,7 +514,10 @@
           "nameEn": "Nomadic Hunter",
           "points": 20,
           "restrictionEn": "Kroot Trail Shaper only.",
-          "textEn": "Led unit gains +3\" Move and [ASSAULT] on ranged weapons."
+          "textEn": "Led unit gains +3\" Move and [ASSAULT] on ranged weapons.",
+          "eligibleUnitIds": [
+            "tau-kroot-trail-shaper"
+          ]
         },
         {
           "id": "enh-root-carved",
@@ -462,7 +525,10 @@
           "nameEn": "Root-carved Weapons",
           "points": 10,
           "restrictionEn": "Kroot War Shaper only.",
-          "textEn": "Bearer weapons gain [PRECISION] and [DEVASTATING WOUNDS]."
+          "textEn": "Bearer weapons gain [PRECISION] and [DEVASTATING WOUNDS].",
+          "eligibleUnitIds": [
+            "tau-kroot-war-shaper"
+          ]
         },
         {
           "id": "enh-borthrod-gland",
@@ -470,7 +536,10 @@
           "nameEn": "Borthrod Gland",
           "points": 15,
           "restrictionEn": "Kroot Flesh Shaper only.",
-          "textEn": "Led unit melee Critical Hits occur on unmodified 5+."
+          "textEn": "Led unit melee Critical Hits occur on unmodified 5+.",
+          "eligibleUnitIds": [
+            "tau-kroot-flesh-shaper"
+          ]
         }
       ],
       "stratagems": [
@@ -497,7 +566,7 @@
           "detachmentId": "tau-kroot-hunting-pack",
           "nameEn": "A TRAP WELL LAID",
           "cp": 1,
-          "turn": "your",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -505,14 +574,17 @@
           "categoryEn": "Battle Tactic",
           "whenEn": "Your Shooting or Fight phase after a KROOT unit attacks.",
           "targetEn": "The hit enemy unit.",
-          "effectEn": "Other non-Battle-shocked KROOT units improve AP by 1 against that enemy."
+          "effectEn": "Other non-Battle-shocked KROOT units improve AP by 1 against that enemy.",
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "strat-kroot-emp",
           "detachmentId": "tau-kroot-hunting-pack",
           "nameEn": "EMP GRENADES",
           "cp": 1,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -521,12 +593,15 @@
           "whenEn": "Opponent’s Shooting or Fight phase.",
           "targetEn": "One enemy Vehicle within 8\" of a KROOT Grenades unit.",
           "effectEn": "Worsen that Vehicle’s BS and WS by 1 until end of phase.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "strat-kroot-grisly-feast",
           "detachmentId": "tau-kroot-hunting-pack",
-          "nameEn": "GRISLY FEAST",
+          "nameEn": "THE GRISLY FEAST",
           "cp": 1,
           "turn": "either",
           "phases": [
@@ -535,7 +610,7 @@
           "categoryEn": "Strategic Ploy",
           "whenEn": "Fight phase after a KROOT unit destroys an enemy unit.",
           "targetEn": "Enemies within 6\".",
-          "effectEn": "Enemies within 6\" take a Battle-shock test (-1 if below half-strength)."
+          "effectEn": "In your opponent's next Command phase, each enemy unit within 6\" takes a Battle-shock test (-1 if Below Half-strength)."
         },
         {
           "id": "strat-kroot-guerrilla",
@@ -574,7 +649,7 @@
       "dpCost": 1,
       "exclusiveTag": "AUXILIARY",
       "ruleName": "Integrated Command Structure",
-      "ruleText": "Kroot/Vespid gain Hunt-Mark (+3\" detection range within 12\" in Shooting phase); Ghostkeel & Stealth gain Area Stealth Projector Aura (Kroot/Vespid within 6\" stay hidden when shooting).",
+      "ruleText": "In your Shooting phase, each KROOT/VESPID STINGWINGS unit can prey-mark one visible enemy unit within 24\" (+3\" detection range). KROOT/VESPID units within 9\" of a friendly GHOSTKEEL, PATHFINDER TEAM or STEALTH BATTLESUITS unit stay hidden after shooting.",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -585,7 +660,15 @@
           "nameEn": "Admired Leader",
           "points": 20,
           "restrictionEn": "T'AU EMPIRE (non-Kroot) Character.",
-          "textEn": "In Command phase, grant a Kroot or Vespid unit within 12\" +1 Ld and +1 OC."
+          "textEn": "In Command phase, grant a Kroot or Vespid unit within 12\" +1 Ld and +1 OC.",
+          "eligibleUnitIds": [
+            "tau-fireblade",
+            "tau-firesight",
+            "tau-ethereal",
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-student-kauyon",
@@ -597,6 +680,11 @@
           "grantsDeepStrikeToUnitIds": [
             "tau-kroot-carnivores",
             "tau-kroot-farstalkers"
+          ],
+          "eligibleUnitIds": [
+            "tau-kroot-flesh-shaper",
+            "tau-kroot-war-shaper",
+            "tau-kroot-trail-shaper"
           ]
         }
       ],
@@ -633,7 +721,7 @@
         {
           "id": "strat-aux-guided-fire",
           "detachmentId": "tau-auxiliary-cadre",
-          "nameEn": "GUIDED FIRE",
+          "nameEn": "GUIDED BY UNITY",
           "cp": 1,
           "turn": "your",
           "phases": [
@@ -663,7 +751,12 @@
           "nameEn": "Thermoneutronic Projector",
           "points": 15,
           "restrictionEn": "BATTLESUIT model only.",
-          "textEn": "Upgrade 1 T’au Flamer: +2 S, +1 AP, +1 Damage."
+          "textEn": "Upgrade 1 T’au Flamer: +2 S, +1 AP, +1 Damage.",
+          "eligibleUnitIds": [
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-plasma-accelerator",
@@ -671,7 +764,12 @@
           "nameEn": "Plasma Accelerator Rifle",
           "points": 20,
           "restrictionEn": "BATTLESUIT model only.",
-          "textEn": "Upgrade 1 Plasma Rifle: +2 S, +1 Attacks, +1 AP, +1 Damage."
+          "textEn": "Upgrade 1 Plasma Rifle: +2 S, +1 Attacks, +1 AP, +1 Damage.",
+          "eligibleUnitIds": [
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         },
         {
           "id": "enh-supernova-launcher",
@@ -679,7 +777,12 @@
           "nameEn": "Supernova Launcher",
           "points": 15,
           "restrictionEn": "BATTLESUIT model only.",
-          "textEn": "Upgrade 1 Airbursting Fragmentation Projector: +3 S, +1 AP, +1 Damage."
+          "textEn": "Upgrade 1 Airbursting Fragmentation Projector: +3 S, +1 AP, +1 Damage.",
+          "eligibleUnitIds": [
+            "tau-coldstar",
+            "tau-enforcer",
+            "tau-leg-cmd-crisis"
+          ]
         }
       ],
       "stratagems": [
@@ -773,7 +876,7 @@
         {
           "id": "strat-acq-micro-drone",
           "detachmentId": "tau-advanced-acquisition",
-          "nameEn": "MICRO-DRONE ASSIST",
+          "nameEn": "MICRODRONE SUPPORT",
           "cp": 1,
           "turn": "your",
           "phases": [
@@ -869,16 +972,51 @@
           "textEn": "While leading a unit, +1 to Wound rolls within 9\"."
         },
         {
-          "id": "ab-fs-puretide",
-          "nameEn": "Puretide’s Teachings",
-          "type": "datasheet",
-          "textEn": "Once per battle round, reduce CP cost of a Stratagem targeting this unit by 1."
-        },
-        {
           "id": "tau-farsight-strategic-commander",
           "nameEn": "Strategic Commander",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+        },
+        {
+          "id": "tau-farsight-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-farsight-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-farsight-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-farsight-tactical-leader",
+          "nameEn": "Tactical Leader (Once per battle round, per army)",
+          "nameZh": "戰術領袖",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每戰輪全軍一次：對本單位使用核心計謀時，該次 CP 消耗 -1。",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tau-farsight-independent-power",
+          "nameEn": "INDEPENDENT POWER",
+          "nameZh": "獨立勢力",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "軍隊中有 Commander Farsight 時不可編入虛空種姓 (Ethereal) 單位，反之亦然。"
         }
       ],
       "leaderTargets": [
@@ -886,11 +1024,11 @@
         "tau-crisis-sunforge",
         "tau-crisis-starscythe"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-shadowsun",
@@ -1032,13 +1170,45 @@
           "nameEn": "Strategic Commander",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+        },
+        {
+          "id": "tau-shadowsun-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-shadowsun-lone-operative",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特務",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
+        },
+        {
+          "id": "tau-shadowsun-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "tau-shadowsun-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Infiltrators"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-darkstrider",
@@ -1113,17 +1283,49 @@
           "nameEn": "Jammer Array",
           "type": "datasheet",
           "textEn": "Enemy Reinforcements cannot be set up within 12\" of this model."
+        },
+        {
+          "id": "tau-darkstrider-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-darkstrider-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-darkstrider-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-darkstrider-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "leaderTargets": [
         "tau-pathfinders"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Infiltrators",
         "Scouts"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-twin-lance",
@@ -1321,14 +1523,38 @@
           "nameEn": "MV15 Gun Drone",
           "type": "datasheet",
           "textEn": "Each model in this unit is equipped with 1 Twin Pulse Blaster (included in ranged weapons)."
+        },
+        {
+          "id": "tau-twin-lance-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-twin-lance-scouts-8",
+          "nameEn": "Scouts 8\"",
+          "nameZh": "斥候 8\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 8\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-twin-lance-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike",
         "Scouts"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-fireblade",
@@ -1410,14 +1636,30 @@
           "nameEn": "Crack Shot",
           "type": "datasheet",
           "textEn": "Each time this model makes a ranged attack, on a Critical Wound, that attack has AP -3 (applies to all ranged attacks made by this model, including Gun Drones)."
+        },
+        {
+          "id": "tau-fireblade-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-fireblade-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "leaderTargets": [
         "tau-breachers",
         "tau-strike-team"
       ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "tau-firesight",
@@ -1502,13 +1744,45 @@
           "nameEn": "Precise Targeting",
           "type": "datasheet",
           "textEn": "Each time a model in this unit makes an attack that targets a Spotted unit, you can re-roll the Hit roll."
+        },
+        {
+          "id": "tau-firesight-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-firesight-lone-operative",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特務",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
+        },
+        {
+          "id": "tau-firesight-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "tau-firesight-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Infiltrators"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-ethereal",
@@ -1603,14 +1877,38 @@
           "nameEn": "Failure Is Not An Option",
           "type": "datasheet",
           "textEn": "While leading a unit, models have Feel No Pain 5+."
+        },
+        {
+          "id": "tau-ethereal-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-ethereal-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-ethereal-hover-drone",
+          "nameEn": "Hover Drone",
+          "nameZh": "懸浮無人機",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者可飛行 (FLY)，移動為 10\"。"
         }
       ],
       "leaderTargets": [
         "tau-breachers",
         "tau-strike-team"
       ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "tau-kroot-flesh-shaper",
@@ -1689,18 +1987,50 @@
           "nameEn": "Rites of Feasting",
           "type": "datasheet",
           "textEn": "While this model is leading a unit, models in that unit have the Feel No Pain 6+ ability. If that unit destroys one or more enemy units in the Fight phase, until the end of the battle, models in that unit have the Feel No Pain 5+ ability instead."
+        },
+        {
+          "id": "tau-kroot-flesh-shaper-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-kroot-flesh-shaper-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-kroot-flesh-shaper-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-kroot-flesh-shaper-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
         }
       ],
       "leaderTargets": [
         "tau-kroot-carnivores",
         "tau-kroot-farstalkers"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Infiltrators",
         "Scouts"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-kroot-war-shaper",
@@ -1824,16 +2154,51 @@
       ],
       "abilities": [
         {
-          "id": "ab-kws-strat",
-          "nameEn": "War Leader",
-          "type": "datasheet",
-          "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1CP."
-        },
-        {
           "id": "ab-kws-root",
           "nameEn": "Root of Honour",
           "type": "datasheet",
           "textEn": "Once per battle, at the start of any phase, select one friendly KROOT unit that is Battle-shocked and within 12\" of this model; that unit is no longer Battle-shocked.",
+          "oncePerBattle": true
+        },
+        {
+          "id": "tau-kroot-war-shaper-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-kroot-war-shaper-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-kroot-war-shaper-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-kroot-war-shaper-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "tau-kroot-war-shaper-tactical-leader",
+          "nameEn": "Tactical Leader (Once per battle round, per army)",
+          "nameZh": "戰術領袖",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每戰輪全軍一次：對本單位使用核心計謀時，該次 CP 消耗 -1。",
           "oncePerBattle": true
         }
       ],
@@ -1844,12 +2209,12 @@
         "tau-kroot-carnivores",
         "tau-kroot-farstalkers"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Infiltrators",
         "Scouts"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-kroot-lone-spear",
@@ -1997,13 +2362,37 @@
           "nameEn": "Fire and Fade",
           "type": "datasheet",
           "textEn": "In your Shooting phase, after this model has shot, if it is not within Engagement Range, it can make a Normal move of up to 6\" (cannot declare a charge this turn)."
+        },
+        {
+          "id": "tau-kroot-lone-spear-lone-operative",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特務",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
+        },
+        {
+          "id": "tau-kroot-lone-spear-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-kroot-lone-spear-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
         }
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Scouts"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-kroot-trail-shaper",
@@ -2080,18 +2469,50 @@
           "nameEn": "Trail Finding",
           "type": "datasheet",
           "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and this unit is not within Engagement Range, this unit can make a Normal move of up to D6\"."
+        },
+        {
+          "id": "tau-kroot-trail-shaper-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-kroot-trail-shaper-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-kroot-trail-shaper-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-kroot-trail-shaper-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
         }
       ],
       "leaderTargets": [
         "tau-kroot-carnivores",
         "tau-kroot-farstalkers"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Infiltrators",
         "Scouts"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-coldstar",
@@ -2239,7 +2660,7 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
             "INDIRECT FIRE"
           ]
         }
@@ -2682,6 +3103,54 @@
           "nameEn": "Strategic Commander",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+        },
+        {
+          "id": "tau-coldstar-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-coldstar-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-coldstar-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-coldstar-battlesuit-support-system",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位撤退後仍可射擊，但只有裝備此配件的模型能遠程攻擊。"
+        },
+        {
+          "id": "tau-coldstar-shield-generator",
+          "nameEn": "Shield Generator",
+          "nameZh": "護盾產生器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者具 4+ 無敵豁免。"
+        },
+        {
+          "id": "tau-coldstar-weapon-support-system",
+          "nameEn": "Weapon Support System",
+          "nameZh": "武器支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者遠程攻擊可無視對命中擲骰的修正。"
         }
       ],
       "leaderTargets": [
@@ -2689,11 +3158,11 @@
         "tau-crisis-sunforge",
         "tau-crisis-starscythe"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-enforcer",
@@ -2829,7 +3298,7 @@
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "BLAST 1",
+            "BLAST",
             "INDIRECT FIRE"
           ]
         }
@@ -3236,6 +3705,54 @@
           "nameEn": "Strategic Commander",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+        },
+        {
+          "id": "tau-enforcer-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-enforcer-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-enforcer-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-enforcer-battlesuit-support-system",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位撤退後仍可射擊，但只有裝備此配件的模型能遠程攻擊。"
+        },
+        {
+          "id": "tau-enforcer-shield-generator",
+          "nameEn": "Shield Generator",
+          "nameZh": "護盾產生器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者具 4+ 無敵豁免。"
+        },
+        {
+          "id": "tau-enforcer-weapon-support-system",
+          "nameEn": "Weapon Support System",
+          "nameZh": "武器支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者遠程攻擊可無視對命中擲骰的修正。"
         }
       ],
       "leaderTargets": [
@@ -3243,11 +3760,11 @@
         "tau-crisis-sunforge",
         "tau-crisis-starscythe"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-breachers",
@@ -3272,8 +3789,8 @@
       "keywords": [
         "INFANTRY",
         "BATTLELINE",
-        "GRENADES",
-        "MARKERLIGHT"
+        "MARKERLIGHT",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -3364,6 +3881,14 @@
           "nameEn": "DS8 Support Turret",
           "type": "datasheet",
           "textEn": "In your Movement phase, if this unit Remains Stationary, until the start of your next Movement phase, its Shas’ui model is equipped with the DS8 support turret weapon."
+        },
+        {
+          "id": "tau-breachers-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ]
     },
@@ -3390,8 +3915,8 @@
       "keywords": [
         "INFANTRY",
         "BATTLELINE",
-        "GRENADES",
-        "MARKERLIGHT"
+        "MARKERLIGHT",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -3522,6 +4047,14 @@
           "nameEn": "DS8 Support Turret",
           "type": "datasheet",
           "textEn": "In your Movement phase, if this unit Remains Stationary, until the start of your next turn, its Shas'ui model is equipped with the support turret weapon."
+        },
+        {
+          "id": "tau-strike-team-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ]
     },
@@ -3549,9 +4082,7 @@
         "w": 13,
         "ld": "7+",
         "oc": 2,
-        "baseSize": "60mm",
-        "damagedThreshold": 4,
-        "damagedText": "剩餘 1–4 血時命中 -1"
+        "baseSize": "60mm"
       },
       "keywords": [
         "VEHICLE",
@@ -3610,7 +4141,7 @@
           "nameEn": "Twin Pulse Carbine",
           "type": "ranged",
           "range": "20\"",
-          "attacks": "4",
+          "attacks": "2",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
@@ -3698,6 +4229,14 @@
           "nameEn": "Rapid Deployment",
           "type": "datasheet",
           "textEn": "Units embarked within this TRANSPORT can make a shock disembark move after it has made an Advance move. Transport capacity: 12 T'AU EMPIRE INFANTRY models (excl. BATTLESUIT, KROOT, VESPID STINGWINGS)."
+        },
+        {
+          "id": "tau-devilfish-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "transportCapacity": 12,
@@ -3748,10 +4287,10 @@
       },
       "keywords": [
         "INFANTRY",
-        "GRENADES",
         "KROOT",
         "AUXILIARY",
-        "STEALTH"
+        "STEALTH",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -3881,10 +4420,23 @@
           "nameEn": "Bodyguard",
           "type": "datasheet",
           "textEn": "If this unit has a Starting Strength of 20, you can attach up to two KROOT Leader units to it instead of one (provided those Leader units do not have the same name)."
+        },
+        {
+          "id": "tau-kroot-carnivores-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-kroot-carnivores-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
         }
-      ],
-      "preGameTags": [
-        "Scouts"
       ],
       "dualLeaderRule": {
         "minModels": 20,
@@ -3892,7 +4444,10 @@
         "requiresDistinctUnitIds": true,
         "requiredKeyword": "KROOT",
         "noteZh": "20 模可附掛 2 名不同名克魯特領袖"
-      }
+      },
+      "preGameTags": [
+        "Scouts"
+      ]
     },
     {
       "id": "tau-kroot-farstalkers",
@@ -3922,11 +4477,11 @@
       },
       "keywords": [
         "INFANTRY",
-        "GRENADES",
         "KROOT",
         "AUXILIARY",
         "INFILTRATORS",
-        "STEALTH"
+        "STEALTH",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4123,6 +4678,22 @@
           "nameEn": "Pech'ra",
           "type": "wargear",
           "textEn": "Ranged weapons equipped by the bearer's unit have the [IGNORES COVER] ability."
+        },
+        {
+          "id": "tau-kroot-farstalkers-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-kroot-farstalkers-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
         }
       ],
       "preGameTags": [
@@ -4325,6 +4896,14 @@
           "type": "wargear",
           "oncePerBattle": true,
           "textEn": "Once per battle, at the start of your Shooting phase, if this unit is equipped with an Oversight Drone, ranged weapons equipped by models in this unit gain [IGNORES COVER] until the end of the phase."
+        },
+        {
+          "id": "tau-vespid-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         }
       ],
       "preGameTags": [
@@ -4359,8 +4938,8 @@
       },
       "keywords": [
         "INFANTRY",
-        "GRENADES",
-        "MARKERLIGHT"
+        "MARKERLIGHT",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4609,11 +5188,50 @@
           "nameEn": "Target Uploaded",
           "type": "datasheet",
           "textEn": "Each time a model in this unit makes a ranged attack that targets its Spotted unit, improve the Ballistic Skill characteristic of that attack by 1 and that attack has the [IGNORES COVER] ability."
+        },
+        {
+          "id": "tau-pathfinders-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-pathfinders-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-pathfinders-grav-inhibitor-drone",
+          "nameEn": "Grav-inhibitor Drone",
+          "nameZh": "重力抑制無人機",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "敵軍對所屬單位宣告衝鋒時，衝鋒擲骰 -2（不與其他減值累加）。"
+        },
+        {
+          "id": "tau-pathfinders-pulse-accelerator-drone",
+          "nameEn": "Pulse Accelerator Drone",
+          "nameZh": "脈衝加速無人機",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位的脈衝卡賓槍射程 +6\"。"
+        },
+        {
+          "id": "tau-pathfinders-recon-drone",
+          "nameEn": "Recon Drone",
+          "nameZh": "偵察無人機",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者裝備 1 把無人機爆發砲，且所屬單位具滲透者 (Infiltrators)。"
         }
       ],
       "preGameTags": [
-        "Scouts",
-        "Infiltrators"
+        "Scouts"
       ]
     },
     {
@@ -4790,6 +5408,30 @@
           "type": "wargear",
           "textEn": "Once per battle, you can use the Rapid Ingress Stratagem for 0CP on a unit arriving from Strategic Reserves wholly within 3\" of this unit and more than 8\" away from all enemy units.",
           "oncePerBattle": true
+        },
+        {
+          "id": "tau-stealth-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-stealth-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "tau-stealth-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -4830,9 +5472,9 @@
       },
       "keywords": [
         "MOUNTED",
-        "GRENADES",
         "KROOT",
-        "AUXILIARY"
+        "AUXILIARY",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -4930,6 +5572,14 @@
           "nameEn": "Kroot Packmates",
           "type": "datasheet",
           "textEn": "Once per turn, shoot back when a friendly KROOT Infantry within 6\" is targeted."
+        },
+        {
+          "id": "tau-krootox-riders-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
         }
       ],
       "preGameTags": [
@@ -4973,9 +5623,9 @@
       },
       "keywords": [
         "MOUNTED",
-        "GRENADES",
         "KROOT",
-        "AUXILIARY"
+        "AUXILIARY",
+        "GRENADES"
       ],
       "factionKeywords": [
         "T'AU EMPIRE"
@@ -5035,6 +5685,14 @@
           "nameEn": "Kroot Linebreakers",
           "type": "datasheet",
           "textEn": "Each time this unit ends a Charge move, select one enemy unit within Engagement Range and roll one D6 for each model in this unit within Engagement Range: for each 4+, that enemy unit suffers D3 mortal wounds. If one or more enemy models are destroyed, that unit must take a Battle-shock test."
+        },
+        {
+          "id": "tau-krootox-rampagers-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
         }
       ],
       "preGameTags": [
@@ -5103,6 +5761,22 @@
           "nameEn": "Hunting Hounds",
           "type": "datasheet",
           "textEn": "While this unit is within 12\" of one or more friendly KROOT CHARACTER models, models in this unit have an Objective Control characteristic of 1."
+        },
+        {
+          "id": "tau-kroot-hounds-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-kroot-hounds-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
         }
       ],
       "preGameTags": [
@@ -5130,7 +5804,7 @@
         "oc": 3,
         "baseSize": "60mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘 1–5 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5266,6 +5940,14 @@
           "nameEn": "Targeting Array",
           "type": "datasheet",
           "textEn": "Each time this model is selected to shoot, you can re-roll one Hit roll or you can re-roll one Wound roll when resolving those attacks."
+        },
+        {
+          "id": "tau-sky-ray-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ]
     },
@@ -5290,7 +5972,7 @@
         "oc": 0,
         "baseSize": "120x92mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘 1–4 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5427,6 +6109,14 @@
           "nameEn": "Pulse Bombs",
           "type": "datasheet",
           "textEn": "At the end of your opponent's Fight phase, select one enemy unit (excluding LONE OPERATIVE units) that is visible to and within 24\" of this model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+        },
+        {
+          "id": "tau-sun-shark-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -5593,6 +6283,22 @@
           "nameEn": "Weapon Support System",
           "type": "datasheet",
           "textEn": "Each time a model in this unit makes a ranged attack, you can ignore any or all modifiers to the Hit roll."
+        },
+        {
+          "id": "tau-crisis-fireknife-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-crisis-fireknife-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "preGameTags": [
@@ -5761,6 +6467,22 @@
           "nameEn": "Battlesuit Support System",
           "type": "wargear",
           "textEn": "The bearer's unit is eligible to shoot in a turn in which it Fell Back."
+        },
+        {
+          "id": "tau-crisis-starscythe-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-crisis-starscythe-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "preGameTags": [
@@ -5855,6 +6577,22 @@
           "nameEn": "Sunforge",
           "type": "datasheet",
           "textEn": "Re-roll Wound and Damage rolls vs Monster and Vehicle targets."
+        },
+        {
+          "id": "tau-crisis-sunforge-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-crisis-sunforge-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "preGameTags": [
@@ -5887,7 +6625,7 @@
         "oc": 0,
         "baseSize": "160mm",
         "damagedThreshold": 6,
-        "damagedText": "剩餘 1–6 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -6170,6 +6908,22 @@
           "nameEn": "Strafing Run",
           "type": "datasheet",
           "textEn": "In your Shooting phase, after this model has shot, select one enemy unit (excluding units that can FLY) hit by one or more of those attacks. That enemy unit must take a Battle-shock test."
+        },
+        {
+          "id": "tau-tiger-shark-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-tiger-shark-transport-bay",
+          "nameEn": "Transport Bay",
+          "nameZh": "運輸艙",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者具運輸載具關鍵字，可載 12 個戰術無人機 (Tactical Drones) 模型。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -6197,7 +6951,7 @@
         "oc": 0,
         "baseSize": "120x92mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘 1–4 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -6332,6 +7086,14 @@
           "nameEn": "Ground Strike Fighter",
           "type": "datasheet",
           "textEn": "Each time this model makes a ranged attack that targets an enemy unit that cannot FLY, add 1 to the Hit roll."
+        },
+        {
+          "id": "tau-razorshark-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -6365,7 +7127,7 @@
         "oc": 6,
         "baseSize": "170x109mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘 1–5 血時命中 -1、OC -3"
+        "damagedText": "OC -3、攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -6615,6 +7377,14 @@
           "nameEn": "Titan-killer",
           "type": "datasheet",
           "textEn": "Each time this model makes an attack that targets a TITANIC or TOWERING unit, you can re-roll the Hit roll."
+        },
+        {
+          "id": "tau-stormsurge-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ]
     },
@@ -6782,6 +7552,22 @@
           "nameEn": "Drone Harassment Tactics",
           "type": "datasheet",
           "textEn": "At the end of your Movement phase, select one enemy unit within 12\" of this unit; that enemy unit must take a Battle-shock test."
+        },
+        {
+          "id": "tau-piranhas-scouts-9",
+          "nameEn": "Scouts 9\"",
+          "nameZh": "斥候 9\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 9\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-piranhas-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -6818,7 +7604,7 @@
         "oc": 3,
         "baseSize": "105x70mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘 1–4 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -7038,6 +7824,38 @@
           "nameEn": "Battlesuit Support System",
           "type": "wargear",
           "textEn": "If equipped, the bearer's unit is eligible to shoot in a turn in which it Fell Back, but loses the SMOKE keyword."
+        },
+        {
+          "id": "tau-ghostkeel-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-ghostkeel-lone-operative",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特務",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
+        },
+        {
+          "id": "tau-ghostkeel-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "tau-ghostkeel-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -7305,6 +8123,14 @@
           "nameEn": "Weapon Support System",
           "type": "wargear",
           "textEn": "Each time the bearer makes a ranged attack, you can ignore any or all modifiers to the Hit roll."
+        },
+        {
+          "id": "tau-broadside-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -7337,7 +8163,7 @@
         "oc": 10,
         "baseSize": "160mm",
         "damagedThreshold": 10,
-        "damagedText": "剩餘 1–10 血時命中 -1、OC -5"
+        "damagedText": "OC -5、攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -7598,6 +8424,14 @@
           "nameEn": "Coordinated Strike",
           "type": "datasheet",
           "textEn": "While this model is a Guided unit, each time it makes an attack that targets its Spotted unit, re-roll a Hit roll of 1."
+        },
+        {
+          "id": "tau-taunar-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ]
     },
@@ -7623,7 +8457,7 @@
         "oc": 0,
         "baseSize": "Hull",
         "damagedThreshold": 20,
-        "damagedText": "剩餘 1–20 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -7738,12 +8572,6 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-manta-core",
-          "nameEn": "Deadly Demise 3D6 / Hover",
-          "type": "core",
-          "textEn": "Deadly Demise 3D6. Has the Hover core ability."
-        },
-        {
           "id": "ab-manta-agg",
           "nameEn": "Aggressive Deployment",
           "type": "datasheet",
@@ -7756,10 +8584,28 @@
           "textEn": "Each time you target this model with a Stratagem, you must spend three times that Stratagem's stated CP cost."
         },
         {
-          "id": "ab-manta-cap",
-          "nameEn": "Transport Capacity",
-          "type": "datasheet",
-          "textEn": "200 T'AU EMPIRE INFANTRY or TACTICAL DRONE models + 4 DEVILFISH/SKY RAY/HAMMERHEAD models + 8 BATTLESUIT models (W ≤ 9)."
+          "id": "tau-manta-deadly-demise-3d6",
+          "nameEn": "Deadly Demise 3D6",
+          "nameZh": "致命殉爆 3D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 3D6 點致命傷。"
+        },
+        {
+          "id": "tau-manta-hover",
+          "nameEn": "Hover",
+          "nameZh": "懸停",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "飛行移動時，移動距離不必減 2\"。"
+        },
+        {
+          "id": "tau-manta-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "transportCapacity": 200,
@@ -7812,7 +8658,7 @@
         "oc": 4,
         "baseSize": "120x92mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘 1–4 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -8018,6 +8864,14 @@
           "nameEn": "Weapon Support System",
           "type": "wargear",
           "textEn": "Each time the bearer makes a ranged attack, you can ignore any or all modifiers to the Hit roll."
+        },
+        {
+          "id": "tau-riptide-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -8050,7 +8904,7 @@
         "oc": 3,
         "baseSize": "60mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘 1–5 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -8279,6 +9133,14 @@
           "nameEn": "Targeting Array",
           "type": "datasheet",
           "textEn": "Each time this model is selected to shoot, you can re-roll one Hit roll or you can re-roll one Wound roll when resolving those attacks."
+        },
+        {
+          "id": "tau-hammerhead-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -8312,7 +9174,7 @@
         "oc": 0,
         "baseSize": "160mm",
         "damagedThreshold": 6,
-        "damagedText": "剩餘 1–6 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -8482,6 +9344,14 @@
           "nameEn": "Titan Hunter",
           "type": "datasheet",
           "textEn": "This model's twin heavy rail cannon and seeker missiles have the [ANTI-TITANIC 3+] ability while targeting a unit within half range."
+        },
+        {
+          "id": "tau-ax10-tiger-shark-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -8530,22 +9400,42 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-tw-sh-core",
-          "nameEn": "Deadly Demise D3 / Firing Deck 20",
-          "type": "core",
-          "textEn": "Deadly Demise D3. Firing Deck 20."
-        },
-        {
-          "id": "ab-tw-shield",
-          "nameEn": "Tidewall Cover & Defence Platform",
-          "type": "datasheet",
-          "textEn": "Grants Benefit of Cover to models obscured by this Fortification. Transports 11 T'AU EMPIRE INFANTRY (excl. Battlesuit/Kroot/Vespid). If equipped with Tidewall Defence Platform (2 models, 105 pts): Wounds becomes 15 and Transport capacity becomes 22."
-        },
-        {
           "id": "ab-tw-sh-fort",
           "nameEn": "Fortification",
           "type": "datasheet",
           "textEn": "Enemy units only engaged with Fortifications can still be targeted by ranged attacks (-1 Hit unless Pistol) and skip Battle-shocked Desperate Escape tests when Falling Back (unless moving over enemy models)."
+        },
+        {
+          "id": "tau-tidewall-shieldline-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "tau-tidewall-shieldline-firing-deck-20",
+          "nameEn": "Firing Deck 20",
+          "nameZh": "射擊甲板 20",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 20 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
+          "id": "tau-tidewall-shieldline-tidewall-cover",
+          "nameEn": "Tidewall Cover",
+          "nameZh": "潮牆掩體",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "模型因本工事遮擋而未被攻擊方全員完整看見時，對該遠程攻擊受惠於掩體。"
+        },
+        {
+          "id": "tau-tidewall-shieldline-tidewall-defence-platform",
+          "nameEn": "Tidewall Defence Platform",
+          "nameZh": "潮牆防禦平台",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "裝備潮牆防禦平台時，本工事生命值為 15。"
         }
       ],
       "transportCapacity": 11,
@@ -8621,22 +9511,34 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-tw-gr-core",
-          "nameEn": "Deadly Demise D3 / Firing Deck 11",
-          "type": "core",
-          "textEn": "Deadly Demise D3. Firing Deck 11."
-        },
-        {
-          "id": "ab-tw-gunrig",
-          "nameEn": "Tidewall Cover & Transport",
-          "type": "datasheet",
-          "textEn": "Grants Benefit of Cover to obscured models. Transports 11 T'AU EMPIRE INFANTRY models (excl. Battlesuit/Kroot/Vespid)."
-        },
-        {
           "id": "ab-tw-gr-fort",
           "nameEn": "Fortification",
           "type": "datasheet",
           "textEn": "Standard Fortification engagement and Fall Back rules."
+        },
+        {
+          "id": "tau-tidewall-gunrig-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "tau-tidewall-gunrig-firing-deck-11",
+          "nameEn": "Firing Deck 11",
+          "nameZh": "射擊甲板 11",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 11 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
+          "id": "tau-tidewall-gunrig-tidewall-cover",
+          "nameEn": "Tidewall Cover",
+          "nameZh": "潮牆掩體",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "模型因本工事遮擋而未被攻擊方全員完整看見時，對該遠程攻擊受惠於掩體。"
         }
       ],
       "transportCapacity": 11,
@@ -8709,16 +9611,42 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-tw-dp-core",
-          "nameEn": "Deadly Demise D3 / Firing Deck 11",
-          "type": "core",
-          "textEn": "Deadly Demise D3. Firing Deck 11."
-        },
-        {
           "id": "ab-tw-dp",
           "nameEn": "Droneport",
           "type": "datasheet",
           "textEn": "Each time this FORTIFICATION is selected to shoot, its Drone Defenders weapon targets and resolves attacks against every eligible enemy unit within range. Grants Tidewall Cover; transports 11 T'AU EMPIRE INFANTRY."
+        },
+        {
+          "id": "tau-tidewall-droneport-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "tau-tidewall-droneport-firing-deck-11",
+          "nameEn": "Firing Deck 11",
+          "nameZh": "射擊甲板 11",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 11 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
+          "id": "tau-tidewall-droneport-fortification",
+          "nameEn": "Fortification",
+          "nameZh": "工事",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "敵軍只與你的工事接戰時，仍可被遠程攻擊指定（非手槍武器命中 -1），且受戰鬥震懾撤退時只有要穿越敵方模型者需亡命脫逃測試。"
+        },
+        {
+          "id": "tau-tidewall-droneport-tidewall-cover",
+          "nameEn": "Tidewall Cover",
+          "nameZh": "潮牆掩體",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "模型因本工事遮擋而未被攻擊方全員完整看見時，對該遠程攻擊受惠於掩體。"
         }
       ],
       "transportCapacity": 11,
@@ -8759,7 +9687,7 @@
         "oc": 3,
         "baseSize": "60mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘 1–5 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -9009,14 +9937,22 @@
           "nameEn": "Deadly Demise D3",
           "type": "core",
           "textEn": "When destroyed, on a 6 each unit within 6\" suffers D3 mortal wounds."
+        },
+        {
+          "id": "tau-leg-longstrike-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
         "尋標飛彈 #1",
         "尋標飛彈 #2"
       ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "tau-leg-ralai",
@@ -9117,6 +10053,30 @@
           "nameEn": "Blacklight Marker Drones",
           "type": "datasheet",
           "textEn": "Twice per battle, when this unit is an Observer unit, until the end of the phase, each time a ranged attack is made by a model in their Guided unit targeting their Spotted unit, re-roll a Wound roll of 1."
+        },
+        {
+          "id": "tau-leg-ralai-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-leg-ralai-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-leg-ralai-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -9126,11 +10086,11 @@
       "leaderTargets": [
         "tau-leg-xv9"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-leg-aunva",
@@ -9214,13 +10174,21 @@
           "nameEn": "Supreme Loyalty (Aura)",
           "type": "datasheet",
           "textEn": "While a friendly T'AU EMPIRE unit is within 6\" of this unit, add 1 to Battle-shock and Leadership tests taken for that unit."
+        },
+        {
+          "id": "tau-leg-aunva-lone-operative",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特務",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
         }
       ],
       "oncePerBattleAbilities": [
         "二元護盾（2++ 無敵豁免）"
       ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "tau-leg-aunshi",
@@ -9284,6 +10252,14 @@
           "nameEn": "Martial Warrior",
           "type": "datasheet",
           "textEn": "Each time this model is selected to fight, select one stance: Direct Grace (Fidelity has [PRECISION]), Forceful Strike (Fidelity has [DEVASTATING WOUNDS]), or Whirling Stance (Fidelity has [SUSTAINED HITS 2] instead of [SUSTAINED HITS 1])."
+        },
+        {
+          "id": "tau-leg-aunshi-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         }
       ],
       "leaderTargets": [
@@ -9292,8 +10268,8 @@
         "tau-kroot-carnivores",
         "tau-kroot-farstalkers"
       ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "tau-leg-cmd-crisis",
@@ -9827,6 +10803,54 @@
           "nameEn": "Crisis Commander",
           "type": "datasheet",
           "textEn": "While this model is leading a unit, each time a model in that unit makes a ranged attack, re-roll a Hit roll of 1."
+        },
+        {
+          "id": "tau-leg-cmd-crisis-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-leg-cmd-crisis-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "tau-leg-cmd-crisis-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-leg-cmd-crisis-battlesuit-support-system",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位撤退後仍可射擊，但只有裝備此配件的模型能遠程攻擊。"
+        },
+        {
+          "id": "tau-leg-cmd-crisis-shield-generator",
+          "nameEn": "Shield Generator",
+          "nameZh": "護盾產生器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者具 4+ 無敵豁免。"
+        },
+        {
+          "id": "tau-leg-cmd-crisis-weapon-support-system",
+          "nameEn": "Weapon Support System",
+          "nameZh": "武器支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者遠程攻擊可無視對命中擲骰的修正。"
         }
       ],
       "leaderTargets": [
@@ -9835,11 +10859,11 @@
         "tau-crisis-starscythe",
         "tau-leg-crisis"
       ],
+      "sourceLabel": "第 11 版官方資料卡／GW MFM v1.7",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Wahapedia 11e / MFM v1.4 核對",
-      "updatedAt": "2026-11-29"
+      ]
     },
     {
       "id": "tau-leg-crisis",
@@ -10246,14 +11270,45 @@
           "textEn": "Each time this unit Advances, do not make an Advance roll. Instead, add 6\" to the Move characteristic of models in this unit."
         },
         {
-          "id": "ab-leg-cr-sys",
-          "nameEn": "Support Systems",
+          "id": "tau-leg-crisis-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-leg-crisis-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-leg-crisis-battlesuit-support-system",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統",
           "type": "wargear",
-          "textEn": "Shield Generator (4++), Battlesuit Support System (Shoot after Fall Back), Weapon Support System (ignore Hit modifiers)."
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位撤退後仍可射擊，但只有裝備此配件的模型能遠程攻擊。"
+        },
+        {
+          "id": "tau-leg-crisis-shield-generator",
+          "nameEn": "Shield Generator",
+          "nameZh": "護盾產生器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者具 4+ 無敵豁免。"
+        },
+        {
+          "id": "tau-leg-crisis-weapon-support-system",
+          "nameEn": "Weapon Support System",
+          "nameZh": "武器支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者遠程攻擊可無視對命中擲骰的修正。"
         }
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "droneRule": {
         "allowedTypes": [
@@ -10263,7 +11318,10 @@
         ],
         "maxPerModel": 2,
         "ruleSummaryZh": "每架危機戰鬥服（傳奇）最多攜帶 2 架無人機（槍械／標記／護盾，可重複）。"
-      }
+      },
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "tau-leg-knarloc-riders",
@@ -10348,6 +11406,22 @@
           "nameEn": "Thunderous Pounce",
           "type": "datasheet",
           "textEn": "Each time this unit ends a Charge move, until the end of the turn, Knarloc beak and talons equipped by models in this unit have the [LANCE] ability."
+        },
+        {
+          "id": "tau-leg-knarloc-riders-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-leg-knarloc-riders-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
         }
       ],
       "preGameTags": [
@@ -10506,6 +11580,22 @@
           "nameEn": "Baggage Harness (Aura)",
           "type": "wargear",
           "textEn": "While a friendly KROOT unit is within 3\" of the bearer, ranged weapons equipped by models in that unit have [SUSTAINED HITS 1]."
+        },
+        {
+          "id": "tau-leg-great-knarloc-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-leg-great-knarloc-hooked",
+          "nameEn": "Hooked",
+          "nameZh": "鉤住",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "以此武器命中怪獸或載具後，本回合持有者對它衝鋒擲骰 +2，且敵軍不可對持有者使用「火力警戒 (Fire Overwatch)」。"
         }
       ],
       "preGameTags": [
@@ -10535,7 +11625,7 @@
         "oc": 4,
         "baseSize": "120x92mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘 1–5 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -10635,10 +11725,28 @@
           "textEn": "Once per battle, before this model makes a Normal, Advance or Fall Back move, its Move characteristic becomes 18\" until the end of the phase."
         },
         {
-          "id": "ab-leg-yv-sys",
-          "nameEn": "Battlesuit & Weapon Support Systems",
-          "type": "wargear",
-          "textEn": "Eligible to shoot after Falling Back; ignore any or all modifiers to Hit rolls on ranged attacks."
+          "id": "tau-leg-yvahra-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-leg-yvahra-battlesuit-support-system",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本模型撤退後仍可射擊。"
+        },
+        {
+          "id": "tau-leg-yvahra-weapon-support-system",
+          "nameEn": "Weapon Support System",
+          "nameZh": "武器支援系統",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊可無視對命中擲骰的修正。"
         }
       ],
       "droneRule": {
@@ -10674,7 +11782,7 @@
         "oc": 0,
         "baseSize": "Hull",
         "damagedThreshold": 9,
-        "damagedText": "剩餘 1–9 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -10730,16 +11838,34 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-leg-orca-core",
-          "nameEn": "Deadly Demise D6+2 / Hover",
-          "type": "core",
-          "textEn": "Deadly Demise D6+2. Has the Hover core ability."
-        },
-        {
           "id": "ab-leg-orca",
           "nameEn": "Jet Pack Insertion",
           "type": "datasheet",
           "textEn": "At the end of your opponent's Movement phase, embarked units whose models all have Deep Strike can disembark. Transports 48 T'AU EMPIRE INFANTRY + up to 6 BATTLESUITS (excl. Kroot/Vespid)."
+        },
+        {
+          "id": "tau-leg-orca-deadly-demise-d6-2",
+          "nameEn": "Deadly Demise D6+2",
+          "nameZh": "致命殉爆 D6+2",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6+2 點致命傷。"
+        },
+        {
+          "id": "tau-leg-orca-hover",
+          "nameEn": "Hover",
+          "nameZh": "懸停",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "飛行移動時，移動距離不必減 2\"。"
+        },
+        {
+          "id": "tau-leg-orca-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "transportCapacity": 48,
@@ -10968,6 +12094,22 @@
           "nameEn": "High-intensity Markerlights",
           "type": "datasheet",
           "textEn": "Each time this unit is an Observer unit, until the end of the phase, models in its Guided unit can re-roll Hit rolls against their Spotted unit."
+        },
+        {
+          "id": "tau-leg-tetras-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-leg-tetras-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "preGameTags": [
@@ -10991,13 +12133,13 @@
         "m": "20\"",
         "t": 10,
         "sv": "3+",
+        "invuln": "5+",
         "w": 14,
         "ld": "7+",
         "oc": 0,
         "baseSize": "120x92mm",
-        "invuln": "5+",
         "damagedThreshold": 5,
-        "damagedText": "剩餘 1–5 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -11243,6 +12385,14 @@
           "nameEn": "Agile Dogfighter",
           "type": "datasheet",
           "textEn": "Each time an attack targets this model, subtract 1 from the Hit roll."
+        },
+        {
+          "id": "tau-leg-barracuda-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "oncePerBattleAbilities": [
@@ -11334,6 +12484,30 @@
           "nameEn": "Aerial Disengagement",
           "type": "datasheet",
           "textEn": "In your opponent's Movement phase, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if not engaged, this unit can make a Normal move of up to 6\"."
+        },
+        {
+          "id": "tau-leg-remora-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-leg-remora-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "tau-leg-remora-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "preGameTags": [
@@ -11363,7 +12537,7 @@
         "oc": 4,
         "baseSize": "120x92mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘 1–5 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -11421,10 +12595,28 @@
           "textEn": "Once per battle, when targeted by a ranged attack, until end of phase subtract 1 from Wound rolls of attacks with S > T targeting this model."
         },
         {
-          "id": "ab-leg-rv-sys",
-          "nameEn": "Battlesuit & Weapon Support Systems",
-          "type": "wargear",
-          "textEn": "Eligible to shoot after Falling Back; ignore any or all modifiers to Hit rolls on ranged attacks."
+          "id": "tau-leg-rvarna-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-leg-rvarna-battlesuit-support-system",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本模型撤退後仍可射擊。"
+        },
+        {
+          "id": "tau-leg-rvarna-weapon-support-system",
+          "nameEn": "Weapon Support System",
+          "nameZh": "武器支援系統",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊可無視對命中擲骰的修正。"
         }
       ],
       "droneRule": {
@@ -11592,6 +12784,22 @@
           "nameEn": "Outflank",
           "type": "datasheet",
           "textEn": "When this unit arrives from Strategic Reserves, it can be set up within your opponent's deployment zone (all other restrictions still apply). Has Scouts 9\"."
+        },
+        {
+          "id": "tau-leg-tx42-scouts-9",
+          "nameEn": "Scouts 9\"",
+          "nameZh": "斥候 9\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 9\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "tau-leg-tx42-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
         }
       ],
       "preGameTags": [
@@ -11794,10 +13002,47 @@
           "nameEn": "Photon Casters",
           "type": "datasheet",
           "textEn": "In your Shooting phase, after this unit has shot, if an enemy INFANTRY unit was hit, until the end of your opponent's next turn that enemy unit is stunned (-2\" Move, -2 to Advance and Charge rolls)."
+        },
+        {
+          "id": "tau-leg-xv9-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "tau-leg-xv9-for-the-greater-good",
+          "nameEn": "For the Greater Good",
+          "nameZh": "上上善道 (FTGG)",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時可成為觀察者單位，標定 1 個可見敵軍為標定目標；其他友軍射擊該目標時獲得引導。"
+        },
+        {
+          "id": "tau-leg-xv9-battlesuit-support-system",
+          "nameEn": "Battlesuit Support System",
+          "nameZh": "戰鬥服支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位撤退後仍可射擊，但只有裝備此配件的模型能遠程攻擊。"
+        },
+        {
+          "id": "tau-leg-xv9-shield-generator",
+          "nameEn": "Shield Generator",
+          "nameZh": "護盾產生器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者具 4+ 無敵豁免。"
+        },
+        {
+          "id": "tau-leg-xv9-weapon-support-system",
+          "nameEn": "Weapon Support System",
+          "nameZh": "武器支援系統",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者遠程攻擊可無視對命中擲骰的修正。"
         }
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "droneRule": {
         "allowedTypes": [
@@ -11807,7 +13052,10 @@
         ],
         "maxPerModel": 2,
         "ruleSummaryZh": "每架 XV9 危境戰鬥服最多攜帶 2 架無人機（槍械／標記／護盾，可重複）。"
-      }
+      },
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "tau-leg-sentry",
@@ -11952,10 +13200,20 @@
           "textEn": "Each time you select this FORTIFICATION for the Fire Overwatch Stratagem, hits are scored on unmodified Hit rolls of 5+."
         },
         {
-          "id": "ab-leg-sen-cover",
-          "nameEn": "Reinforced Cover & Fortification",
+          "id": "tau-leg-sentry-reinforced-cover",
+          "nameEn": "Reinforced Cover",
+          "nameZh": "強化掩體",
           "type": "datasheet",
-          "textEn": "Grants Benefit of Cover to models obscured by this Fortification; standard Fortification engagement rules."
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "模型因本工事遮擋而未被攻擊方全員完整看見時，對該遠程攻擊受惠於掩體。"
+        },
+        {
+          "id": "tau-leg-sentry-fortification",
+          "nameEn": "Fortification",
+          "nameZh": "工事",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "敵軍只與你的工事接戰時，仍可被遠程攻擊指定（非手槍武器命中 -1），且受戰鬥震懾撤退時只有要穿越敵方模型者需亡命脫逃測試。"
         }
       ]
     },
@@ -12000,10 +13258,20 @@
           "textEn": "While a friendly T'AU EMPIRE unit is within 6\" of this FORTIFICATION, each time you target that unit with a Stratagem, roll one D6: on a 5+, you gain 1CP."
         },
         {
-          "id": "ab-leg-sensor-cover",
-          "nameEn": "Reinforced Cover & Fortification",
+          "id": "tau-leg-sensor-reinforced-cover",
+          "nameEn": "Reinforced Cover",
+          "nameZh": "強化掩體",
           "type": "datasheet",
-          "textEn": "Grants Benefit of Cover to models obscured by this Fortification; standard Fortification engagement rules."
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "模型因本工事遮擋而未被攻擊方全員完整看見時，對該遠程攻擊受惠於掩體。"
+        },
+        {
+          "id": "tau-leg-sensor-fortification",
+          "nameEn": "Fortification",
+          "nameZh": "工事",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "敵軍只與你的工事接戰時，仍可被遠程攻擊指定（非手槍武器命中 -1），且受戰鬥震懾撤退時只有要穿越敵方模型者需亡命脫逃測試。"
         }
       ]
     }

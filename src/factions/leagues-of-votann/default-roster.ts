@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 2,000-pt 11th Edition Strike Force Starter Roster for Leagues of Votann (MFM v1.7: 1,980 / 2,000 pts, 0 errors).
  * Detachments: Needgaârd Oathband (2 DP) + Farseekers (1 DP) = 3 / 3 DP.
  */
-export const DEFAULT_VOTANN_ROSTER: ArmyRoster = {
+export const DEFAULT_VOTANN_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'lov-starter-2000-11e',
   name: '沃坦聯盟・需求守衛誓約遠征軍 (11E · 1,980 分)',
   factionId: 'leagues-of-votann',
@@ -50,13 +51,13 @@ export const DEFAULT_VOTANN_ROSTER: ArmyRoster = {
     makeUnit('lov-2k-kc1', 'lov-kapricus-carrier', 1),
     makeUnit('lov-2k-hlf1', 'lov-hekaton-land-fortress', 1),
   ],
-};
+});
 
 /**
  * 1,000-pt 11th Edition Incursion Starter Roster for Leagues of Votann (MFM v1.7: 1,000 / 1,000 pts, 0 errors).
  * Detachment: Needgaârd Oathband (2 DP) = 2 / 2 DP.
  */
-export const STARTER_1000_VOTANN_ROSTER: ArmyRoster = {
+export const STARTER_1000_VOTANN_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'lov-starter-1000-11e',
   name: '沃坦聯盟・星際礦業先鋒新手表 (11E · 1,000 分)',
   factionId: 'leagues-of-votann',
@@ -80,4 +81,4 @@ export const STARTER_1000_VOTANN_ROSTER: ArmyRoster = {
     makeUnit('lov-1k-kc', 'lov-kapricus-carrier', 1),
     makeUnit('lov-1k-kd', 'lov-kapricus-defenders', 1),
   ],
-};
+});

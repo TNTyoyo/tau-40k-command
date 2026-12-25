@@ -259,11 +259,11 @@ test('Balance Update v1.7 #5: 5 HUD updates & 5 Stealth 12" outside errata verif
   )!;
   assert.ok(amRecon.ruleTextZh?.includes('12" 外'));
   const cdDp = getFactionConfig('chaos-daemons').units.find((u) => u.id === 'cd-daemon-prince')!;
-  assert.ok(cdDp.abilities.some((a) => (a.textZh ?? '').includes('12" 外')));
+  assert.ok(cdDp.abilities.some((a) => /超過 12".*隱匿/.test(a.textZh ?? '')));
   const tsDp = getFactionConfig('thousand-sons').units.find((u) => u.id === 'ts-daemon-prince')!;
-  assert.ok(tsDp.abilities.some((a) => (a.textZh ?? '').includes('12" 外')));
+  assert.ok(tsDp.abilities.some((a) => /超過 12".*隱匿/.test(a.textZh ?? '')));
   const smShrike = getFactionConfig('space-marines').units.find((u) => u.id === 'sm-kayvaan-shrike')!;
-  assert.ok(smShrike.abilities.some((a) => (a.textZh ?? '').includes('影標之爪') && (a.textZh ?? '').includes('12" 外')));
+  assert.ok(smShrike.abilities.some((a) => (a.textZh ?? '').includes('隱匿') && (a.textZh ?? '').includes('偵測距離 -3"')));
 });
 
 test('Balance Update v1.7 #6: Key faction errata (DA, DW, SM, BT, Custodes, Ultramarines) & Upgrade/Enhancement mutex', () => {
@@ -272,7 +272,7 @@ test('Balance Update v1.7 #6: Key faction errata (DA, DW, SM, BT, Custodes, Ultr
   const lion = da.units.find((u) => u.id === 'da-lion-eljonson')!;
   assert.equal(lion.stats.invuln, '4+');
   const shield = lion.abilities.find((a) => a.id === 'da-lion-shield')!;
-  assert.ok(shield.textZh?.includes('3+ 無敵豁免') && shield.textZh?.includes('S > T'));
+  assert.ok(shield.textZh?.includes('3+ 無敵豁免') && shield.textZh?.includes('力量高於本單位耐力'));
   assert.ok(!shield.textEn.includes('permanent Feel No Pain 4+'));
   const belial = da.units.find((u) => u.id === 'da-belial')!;
   assert.ok(belial.leaderTargets?.includes('sm-terminator-assault-squad'));
@@ -309,7 +309,7 @@ test('Balance Update v1.7 #6: Key faction errata (DA, DW, SM, BT, Custodes, Ultr
   // 4. Black Templars
   const bt = getFactionConfig('black-templars');
   const grim = bt.units.find((u) => u.id === 'bt-chaplain-grimaldus')!;
-  assert.ok(grim.abilities.some((a) => a.id === 'bt-grim-loyal-servitors' && (a.textZh ?? '').includes('一併被摧毀')));
+  assert.ok(grim.abilities.some((a) => a.id === 'bt-grim-relics' && (a.textZh ?? '').includes('若仍有 Cenobyte Servitor')));
 
   // 5. Custodes
   const cust = getFactionConfig('adeptus-custodes');

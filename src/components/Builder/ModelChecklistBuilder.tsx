@@ -569,10 +569,10 @@ export const ModelChecklistBuilder: React.FC<ModelChecklistBuilderProps> = ({
                     {unit.nameZh ?? unit.nameEn}
                   </div>
                   <div className="text-xs text-[var(--text-muted)] truncate">
-                    {unit.nameEn} · {formatRoleZh(unit.role)} ·{' '}
                     <span className="font-mono-hud font-bold text-[var(--text-main)]">
                       {copyCount > 0 ? `${totalUnitPts} 分` : `${basePts} 分起`}
-                    </span>
+                    </span>{' '}
+                    · {formatRoleZh(unit.role)} · {unit.nameEn}
                   </div>
                 </button>
 

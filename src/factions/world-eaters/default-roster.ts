@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -19,13 +20,13 @@ function makeUnit(
 }
 
 /**
- * 2,000-pt 11th Edition Strike Force Starter Roster for World Eaters (MFM v1.7 · 2,000 / 2,000 pts, 0 errors).
+ * 2,000-pt 11th Edition Strike Force Starter Roster for World Eaters (MFM v1.7 · 1,990 / 2,000 pts, 0 errors).
  * Detachments: Berzerker Warband (2 DP) + Vessels of Wrath (1 DP) = 3 / 3 DP.
  * Angron is Warlord (satisfies Supreme Commander).
  */
-export const DEFAULT_WE_ROSTER: ArmyRoster = {
+export const DEFAULT_WE_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'we-starter-2000-11e',
-  name: '吞世者・狂戰士血神突擊軍 (11E · 2,000 分)',
+  name: '吞世者・狂戰士血神突擊軍 (11E · 1,990 分)',
   factionId: 'world-eaters',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['we-berzerker-warband', 'we-vessels-of-wrath'],
@@ -36,9 +37,7 @@ export const DEFAULT_WE_ROSTER: ArmyRoster = {
     makeUnit('we-u-slaughterbound', 'we-slaughterbound', 1, {
       enhancementId: 'we-enh-bw-berzerker-glaive',
     }),
-    makeUnit('we-u-moe', 'we-master-of-executions', 1, {
-      enhancementId: 'we-enh-vow-gateways',
-    }),
+    makeUnit('we-u-moe', 'we-master-of-executions', 1),
     makeUnit('we-u-berz-1', 'we-khorne-berzerkers', 10),
     makeUnit('we-u-berz-2', 'we-khorne-berzerkers', 10),
     makeUnit('we-u-jakhals-1', 'we-jakhals', 10),
@@ -50,13 +49,13 @@ export const DEFAULT_WE_ROSTER: ArmyRoster = {
     makeUnit('we-u-forgefiend', 'we-forgefiend', 1),
     makeUnit('we-u-maulerfiend', 'we-maulerfiend', 1),
   ],
-};
+});
 
 /**
  * 1,000-pt 11th Edition Incursion Starter Roster for World Eaters (MFM v1.7 · 1,000 / 1,000 pts, 0 errors).
  * Detachments: Berzerker Warband (2 DP) = 2 / 2 DP; 2 Enhancements (Incursion max = 2).
  */
-export const STARTER_1000_WE_ROSTER: ArmyRoster = {
+export const STARTER_1000_WE_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'we-starter-1000-11e',
   name: '吞世者・血神前鋒新手表 (11E · 1,000 分)',
   factionId: 'world-eaters',
@@ -78,4 +77,4 @@ export const STARTER_1000_WE_ROSTER: ArmyRoster = {
     makeUnit('we1k-u-rhino', 'we-chaos-rhino', 1),
     makeUnit('we1k-u-spawn', 'we-chaos-spawn', 2),
   ],
-};
+});

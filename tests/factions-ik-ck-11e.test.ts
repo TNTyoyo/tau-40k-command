@@ -103,10 +103,16 @@ test('Part 1 fix: AdMech (34 units) & Emperor’s Children (23 units) have valid
   assert.ok([...cawlLoadout.rangedWeapons, ...cawlLoadout.meleeWeapons].every((r) => r.equippedCount === 1));
 
   const noise = ec.units.find((u) => u.id === 'ec-noise-marines')!;
-  const noiseLoadout = resolveUnitLoadout(noise, makeUnit('nm', noise.id, 6), 'emperors-children');
+  const noiseUnit = makeUnit('nm', noise.id, 6);
+  noiseUnit.modelSelections = Array.from({ length: 6 }, (_, i) => ({
+    modelIndex: i + 1,
+    label: `#${i + 1}`,
+    choices: i === 1 ? { 'ec-noise-marines-opt2': 'ec-noise-marines-opt2-1' } : {},
+  }));
+  const noiseLoadout = resolveUnitLoadout(noise, noiseUnit, 'emperors-children');
   assert.ok(noiseLoadout.rangedWeapons.length >= 2);
   const blastmaster = noiseLoadout.rangedWeapons.find((r) => r.weapon.nameEn.includes('Blastmaster'));
-  assert.ok(blastmaster && blastmaster.equippedCount <= 2, 'Blastmaster must not collapse to ×36 or ×50');
+  assert.ok(blastmaster && blastmaster.equippedCount === 1, 'Blastmaster must not collapse to ×36 or ×50');
 });
 
 // =============================================================================
@@ -233,11 +239,11 @@ test('Chaos Knights 2,000-pt (2000) & 1,000-pt (1000) starters evaluate cleanly 
   assert.equal(getErrorMessages(eval1k).length, 0, JSON.stringify(getErrorMessages(eval1k)));
 });
 
-test('Chaos Knights enforces WAR DOGS detachment mutex and Houndpack Lance >= 3 War Dogs rule', () => {
+test('Chaos Knights allows Houndpack Lance + Hunting Warpack (no unique tag in MFM v1.7) and enforces Houndpack Lance >= 3 War Dogs rule', () => {
   const ck = getFactionById('chaos-knights');
   const mutexRoster: ArmyRoster = {
     id: 'ck-mutex',
-    name: 'WAR DOGS Mutex Test',
+    name: 'War Dog Detachments Test',
     factionId: 'chaos-knights',
     battleSize: 'strike-force',
     pointsLimit: 2000,
@@ -252,7 +258,7 @@ test('Chaos Knights enforces WAR DOGS detachment mutex and Houndpack Lance >= 3 
     updatedAt: '',
   };
   const errs = getErrorMessages(evaluateRoster(mutexRoster, ck));
-  assert.ok(errs.some((m) => m.includes('WAR DOGS')), `Expected WAR DOGS mutex error, got: ${JSON.stringify(errs)}`);
+  assert.ok(!errs.some((m) => m.includes('互斥')), JSON.stringify(errs));
 
   const shortHoundpack: ArmyRoster = {
     id: 'ck-houndpack-short',

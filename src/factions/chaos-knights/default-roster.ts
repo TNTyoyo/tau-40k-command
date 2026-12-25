@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 11th Edition Chaos Knights 2,000-pt Starter (Infernal Lance · 3DP)
  * Exact MFM v1.7 points: 2,000 / 2,000 pts, 0 errors!
  */
-export const DEFAULT_CK_ROSTER: ArmyRoster = {
+export const DEFAULT_CK_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ck-starter-2000-11e',
   name: '煉獄矛陣恐懼大軍（2,000 分 11E 範本）',
   factionId: 'chaos-knights',
@@ -38,13 +39,13 @@ export const DEFAULT_CK_ROSTER: ArmyRoster = {
     makeUnit('ck-2k-kar2', 'ck-war-dog-karnivore', 1), // 145
     makeUnit('ck-2k-brg1', 'ck-war-dog-brigand', 1), // 135
   ],
-};
+});
 
 /**
  * 11th Edition Chaos Knights 1,000-pt Novice Starter (Traitoris Lance · 2DP)
  * Exact MFM v1.7 points: 1,000 / 1,000 pts, 0 errors!
  */
-export const STARTER_1000_CK_ROSTER: ArmyRoster = {
+export const STARTER_1000_CK_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ck-starter-1000-11e',
   name: '叛徒矛陣雙巨神獵犬（1,000 分 11E 新手開局）',
   factionId: 'chaos-knights',
@@ -57,4 +58,4 @@ export const STARTER_1000_CK_ROSTER: ArmyRoster = {
     makeUnit('ck-1k-brg1', 'ck-war-dog-brigand', 1), // 135
     makeUnit('ck-1k-stk1', 'ck-war-dog-stalker', 1), // 135
   ],
-};
+});

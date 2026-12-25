@@ -89,13 +89,13 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
     assert.equal(u.stats.oc, 3);
   }
 
-  // 8. Custodian Wardens (2=190 / 3=285, 3+: +40)
+  // 8. Custodian Wardens (2=190 / 3=285, 3+: +30)
   const wd = byId.get('cust-wardens')!;
   assert.deepEqual(
     wd.pointsTiers.map((t) => [t.models, t.basePoints, t.repetitionTax]),
     [
-      [2, 190, [0, 0, 40]],
-      [3, 285, [0, 0, 40]],
+      [2, 190, [0, 0, 30]],
+      [3, 285, [0, 0, 30]],
     ]
   );
 
@@ -109,13 +109,13 @@ test('Custodes Stage 2 #1: Complete 36 11e units (29 official + 7 Legends) with 
     ]
   );
 
-  // 10. Vertus Praetors (2=220 / 3=330, 2+: +20)
+  // 10. Vertus Praetors (2=220 / 3=330, 3+: +20)
   const vp = byId.get('cust-vertus-praetors')!;
   assert.deepEqual(
     vp.pointsTiers.map((t) => [t.models, t.basePoints, t.repetitionTax]),
     [
-      [2, 220, [0, 20]],
-      [3, 330, [0, 20]],
+      [2, 220, [0, 0, 20]],
+      [3, 330, [0, 0, 20]],
     ]
   );
 

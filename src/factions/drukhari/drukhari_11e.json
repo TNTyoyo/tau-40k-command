@@ -2,7 +2,7 @@
   "factionId": "drukhari",
   "ruleset_version": "11e",
   "sourceLabel": "Warhammer 40,000 第 11 版 Drukhari Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "nameEn": "Drukhari",
   "nameZh": "黑暗靈族",
   "isMockSample": false,
@@ -42,7 +42,7 @@
       "nameZh": "實空間劫掠者（2 DP・三大派系組合開局最高 +6 痛苦標記！）",
       "dpCost": 2,
       "unlockedDispositions": [
-        "priority-assets"
+        "Priority Assets"
       ],
       "ruleName": "Alliance of Agony",
       "ruleNameZh": "苦痛聯盟（開局每組陰謀團／女巫／血伶師組合 +2 痛苦標記，最高 +6！）",
@@ -58,7 +58,10 @@
           "restrictionZh": "僅限血伶師",
           "textEn": "Once/battle Shooting: 12\" enemies take Battle-shock (-1 if spending 1 Pain token); failed Psykers take 3 MW.",
           "textZh": "每場 1 次逼迫 12\" 內敵軍震懾檢定（花 1 痛苦標記 -1），靈能者失敗受 3 致命傷！",
-          "detachmentId": "drukhari-realspace-raiders"
+          "detachmentId": "drukhari-realspace-raiders",
+          "eligibleUnitIds": [
+            "dr-haemonculus"
+          ]
         },
         {
           "id": "dr-enh-rr-vitality",
@@ -80,7 +83,10 @@
           "restrictionZh": "僅限女巫領袖",
           "textEn": "Bearer melee +1A & +1AP (+2A & +2AP when spending 1 Pain token in Fight).",
           "textZh": "攜帶者近戰 +1A/+1AP，近戰花 1 痛苦標記升級為 +2A/+2AP！",
-          "detachmentId": "drukhari-realspace-raiders"
+          "detachmentId": "drukhari-realspace-raiders",
+          "eligibleUnitIds": [
+            "dr-succubus"
+          ]
         },
         {
           "id": "dr-enh-rr-cunning",
@@ -89,9 +95,12 @@
           "points": 25,
           "restrictionEn": "ARCHON only",
           "restrictionZh": "僅限執政官",
-          "textEn": "Start of Command phase: spend 1 Pain token for 1CP, OR roll 4+ for 1CP.",
-          "textZh": "我方指揮階段可花 1 痛苦標記換 +1 CP，或直接擲 4+ 得 +1 CP！",
-          "detachmentId": "drukhari-realspace-raiders"
+          "textEn": "See the official 11th Edition rules for the full wording.",
+          "textZh": "裝備者所屬單位遠程攻擊獲得 [突擊]；突進或撤退後仍可射擊、宣告衝鋒與執行任務動作。",
+          "detachmentId": "drukhari-realspace-raiders",
+          "eligibleUnitIds": [
+            "dr-archon"
+          ]
         }
       ],
       "stratagems": [
@@ -113,8 +122,11 @@
             "shooting",
             "fight"
           ],
-          "turn": "opponent",
-          "isCounterPlay": true
+          "turn": "either",
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "dr-st-rr-shadow",
@@ -134,8 +146,11 @@
             "shooting",
             "fight"
           ],
-          "turn": "opponent",
-          "isCounterPlay": true
+          "turn": "either",
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "dr-st-rr-spite",
@@ -155,8 +170,11 @@
             "shooting",
             "fight"
           ],
-          "turn": "your",
-          "isCounterPlay": false
+          "turn": "either",
+          "isCounterPlay": false,
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "dr-st-rr-harvest",
@@ -175,7 +193,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -209,8 +227,8 @@
           "whenZh": "射擊階段結束。",
           "targetEn": "Up to 2 KABALITES or 1 other (non-Scourge/Aircraft)",
           "targetZh": "最多 2 支陰謀團戰士或 1 支其他單位",
-          "effectEn": "Make a Normal move up to 6\" (no charge).",
-          "effectZh": "射擊後立即移動 6\" 躲回掩體！",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "射擊後可常規移動最多 6\"（限未接戰單位，且本回合不可再衝鋒）。",
           "detachmentId": "drukhari-realspace-raiders",
           "phases": [
             "shooting"
@@ -226,7 +244,7 @@
       "nameZh": "破空突擊（2 DP・下車遠程 [無視掩體]＋近戰 [長矛]！）",
       "dpCost": 2,
       "unlockedDispositions": [
-        "reconnaissance"
+        "Reconnaissance"
       ],
       "ruleName": "Rain of Cruelty",
       "ruleNameZh": "殘酷之雨（所有單位下車當回合遠程 [無視掩體]、近戰 [長矛]！）",
@@ -296,7 +314,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -316,7 +334,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -369,7 +387,7 @@
           "whenEn": "Opponent Movement when enemy ends within 8\".",
           "whenZh": "敵移動結束距 8\" 內。",
           "targetEn": "1 DRUKHARI TRANSPORT",
-          "targetZh": "1 艘運輸艇",
+          "targetZh": "距該敵軍 8\" 內的 1 艘運輸艇",
           "effectEn": "Normal move up to 6\".",
           "effectZh": "運輸艇立即反應飛行 6\"！",
           "detachmentId": "drukhari-skysplinter-assault",
@@ -404,11 +422,10 @@
     {
       "id": "drukhari-reapers-wager",
       "nameEn": "Reaper's Wager",
-      "nameZh": "收割者賭局（3 DP・黑暗靈族與小丑聯軍重擲命中／致傷 1！）",
-      "dpCost": 3,
+      "nameZh": "收割者賭局（2 DP・黑暗靈族與小丑聯軍重擲命中／致傷 1！）",
+      "dpCost": 2,
       "unlockedDispositions": [
-        "purge-the-foe",
-        "priority-assets"
+        "Priority Assets"
       ],
       "ruleName": "Callous Competition",
       "ruleNameZh": "冷酷賭局（最多帶 500/1000/1500 分小丑・勝方重擲命中 1、敗方重擲命中＋致傷 1！）",
@@ -446,7 +463,12 @@
           "restrictionZh": "僅限小丑角色",
           "textEn": "Bearer's unit gains Stealth & Infiltrators.",
           "textZh": "全隊獲得 [隱匿] 與 [先遣滲透]！",
-          "detachmentId": "drukhari-reapers-wager"
+          "detachmentId": "drukhari-reapers-wager",
+          "eligibleUnitIds": [
+            "ae-troupe-master",
+            "ae-shadowseer",
+            "ae-death-jester"
+          ]
         },
         {
           "id": "dr-enh-rw-web",
@@ -479,8 +501,11 @@
             "shooting",
             "fight"
           ],
-          "turn": "your",
-          "isCounterPlay": false
+          "turn": "either",
+          "isCounterPlay": false,
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "dr-st-rw-role",
@@ -573,7 +598,7 @@
           "whenEn": "Opponent Movement when enemy ends within 8\".",
           "whenZh": "敵移動結束距 8\" 內。",
           "targetEn": "1 DRUKHARI/HARLEQUINS INFANTRY",
-          "targetZh": "黑暗靈族／小丑步兵",
+          "targetZh": "距該敵軍 8\" 內的 1 支黑暗靈族／小丑步兵",
           "effectEn": "Normal move D6\" (flat 6\" if losing wager).",
           "effectZh": "立即反應移動 D6\"（賭局落後固定 6\"）！",
           "detachmentId": "drukhari-reapers-wager",
@@ -590,14 +615,13 @@
       "nameEn": "Kabalite Cartel",
       "nameZh": "陰謀團財閥（2 DP · [KABAL 互斥]・懸賞契約＋3 痛苦！）",
       "dpCost": 2,
-      "exclusiveTag": "KABAL",
       "unlockedDispositions": [
-        "disruption"
+        "Disruption"
       ],
       "ruleName": "Murderous Agenda (KABAL)",
       "ruleNameZh": "謀殺議程（開局選懸賞契約獲精準／連擊 1／致命命中，完成 +3 痛苦！）",
       "ruleText": "Start of R1 select 1 Contract (Character -> [PRECISION]; Infantry/Mounted -> [SUSTAINED HITS 1]; Monster/Vehicle -> [LETHAL HITS]) for KABAL & BLADES FOR HIRE. Completing Contract grants +3 Pain tokens! Shares [KABAL] tag.",
-      "ruleTextZh": "第 1 輪開局自選暗殺契約賦予陰謀團與雇傭刀刃 [精準]／[連擊 1]／[致命命中]，完成懸賞直接 +3 枚痛苦標記！具 [KABAL] 互斥標籤。",
+      "ruleTextZh": "第 1 輪開局自選暗殺契約賦予陰謀團與雇傭刀刃 [精準]／[連擊 1]／[致命命中]，完成懸賞直接 +3 枚痛苦標記！",
       "enhancements": [
         {
           "id": "dr-enh-kc-net",
@@ -608,7 +632,10 @@
           "restrictionZh": "僅限執政官",
           "textEn": "Up to 3 KABALITE WARRIORS / HAND OF THE ARCHON units gain Infiltrators.",
           "textZh": "部署前讓最多 3 支陰謀團戰士／執政官之手獲得 [先遣滲透]！",
-          "detachmentId": "drukhari-kabalite-cartel"
+          "detachmentId": "drukhari-kabalite-cartel",
+          "eligibleUnitIds": [
+            "dr-archon"
+          ]
         },
         {
           "id": "dr-enh-kc-plate",
@@ -619,7 +646,10 @@
           "restrictionZh": "僅限執政官",
           "textEn": "3+ Save; Command phase spend 1 Pain token to regain all lost wounds.",
           "textZh": "裝甲升為 3+，指揮階段花 1 痛苦標記回滿血！",
-          "detachmentId": "drukhari-kabalite-cartel"
+          "detachmentId": "drukhari-kabalite-cartel",
+          "eligibleUnitIds": [
+            "dr-archon"
+          ]
         },
         {
           "id": "dr-enh-kc-arro",
@@ -630,7 +660,10 @@
           "restrictionZh": "僅限執政官",
           "textEn": "Leading unit gets +1 Leadership & +1 OC.",
           "textZh": "帶隊全體 Ld 改善 1、OC +1。",
-          "detachmentId": "drukhari-kabalite-cartel"
+          "detachmentId": "drukhari-kabalite-cartel",
+          "eligibleUnitIds": [
+            "dr-archon"
+          ]
         },
         {
           "id": "dr-enh-kc-awl",
@@ -641,7 +674,10 @@
           "restrictionZh": "僅限執政官",
           "textEn": "Leading unit gains Deep Strike & 0CP Rapid Ingress!",
           "textZh": "帶隊獲得 [深打] 並可 0 CP 免費發動快速突入！",
-          "detachmentId": "drukhari-kabalite-cartel"
+          "detachmentId": "drukhari-kabalite-cartel",
+          "eligibleUnitIds": [
+            "dr-archon"
+          ]
         }
       ],
       "stratagems": [
@@ -682,7 +718,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -703,8 +739,11 @@
             "shooting",
             "fight"
           ],
-          "turn": "your",
-          "isCounterPlay": false
+          "turn": "either",
+          "isCounterPlay": false,
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "dr-st-kc-enemies",
@@ -773,14 +812,13 @@
       "nameEn": "Spectacle of Spite",
       "nameZh": "怨恨盛宴（2 DP · [WYCH CULT 互斥]・六大戰鬥藥劑！）",
       "dpCost": 2,
-      "exclusiveTag": "WYCH CULT",
       "unlockedDispositions": [
-        "purge-the-foe"
+        "Purge the Foe"
       ],
       "ruleName": "Combat Drugs (WYCH CULT)",
       "ruleNameZh": "戰鬥藥劑（每輪自選 1 項或隨機 2 項女巫教派藥劑：+1A/+2\"M/+1WS/+1T/+1S！）",
       "ruleText": "Start of Command phase choose 1 Combat Drug (no repeats) or roll 2 randomly for WYCH CULT: Adrenalight (+1A), Hypex (+2\"M), Serpentin (+1WS), Painbringer (+1T), Grave Lotus (+1S), Splintermind (+1Ld/+1BS). Shares [WYCH CULT] tag.",
-      "ruleTextZh": "每輪我方指揮階段自選 1 項（或隨機擲 2 項）女巫教派戰鬥藥劑全軍生效！具 [WYCH CULT] 互斥標籤。",
+      "ruleTextZh": "每輪我方指揮階段自選 1 項（或隨機擲 2 項）女巫教派戰鬥藥劑全軍生效！",
       "enhancements": [
         {
           "id": "dr-enh-ss-chrono",
@@ -791,7 +829,10 @@
           "restrictionZh": "僅限女巫領袖",
           "textEn": "Once/battle Fight phase: bearer's unit gains Fights First.",
           "textZh": "每場 1 次近戰全隊獲得 [先攻 (Fights First)]！",
-          "detachmentId": "drukhari-spectacle-of-spite"
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "eligibleUnitIds": [
+            "dr-succubus"
+          ]
         },
         {
           "id": "dr-enh-ss-morg",
@@ -802,7 +843,10 @@
           "restrictionZh": "僅限女巫領袖",
           "textEn": "Bearer melee weapons +1 AP & +1 Damage.",
           "textZh": "攜帶者近戰 AP 與傷害各 +1！",
-          "detachmentId": "drukhari-spectacle-of-spite"
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "eligibleUnitIds": [
+            "dr-succubus"
+          ]
         },
         {
           "id": "dr-enh-ss-peri",
@@ -813,7 +857,10 @@
           "restrictionZh": "僅限女巫領袖",
           "textEn": "Enemies cannot Fire Overwatch bearer's unit.",
           "textZh": "敵方無法對該單位發動火力警戒！",
-          "detachmentId": "drukhari-spectacle-of-spite"
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "eligibleUnitIds": [
+            "dr-succubus"
+          ]
         },
         {
           "id": "dr-enh-ss-phar",
@@ -824,7 +871,10 @@
           "restrictionZh": "僅限女巫領袖",
           "textEn": "Roll 1 additional random Combat Drug for bearer's unit each Command phase.",
           "textZh": "每輪為攜帶者小隊額外多抽 1 種戰鬥藥劑！",
-          "detachmentId": "drukhari-spectacle-of-spite"
+          "detachmentId": "drukhari-spectacle-of-spite",
+          "eligibleUnitIds": [
+            "dr-succubus"
+          ]
         }
       ],
       "stratagems": [
@@ -865,7 +915,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -956,14 +1006,13 @@
       "nameEn": "Covenite Coterie",
       "nameZh": "血伶密會（2 DP · [COVENS 互斥]・全血伶 S>T 時 -1 致傷！）",
       "dpCost": 2,
-      "exclusiveTag": "COVENS",
       "unlockedDispositions": [
-        "take-and-hold"
+        "Take and Hold"
       ],
       "ruleName": "Stitchflesh Abominations (COVENS)",
       "ruleNameZh": "縫合畸體（全血伶密會被 S>T 攻擊時敵致傷 -1！）",
       "ruleText": "Attacks targeting HAEMONCULUS COVENS with Strength > Toughness get -1 to Wound rolls. Shares [COVENS] tag.",
-      "ruleTextZh": "所有針對血伶密會單位且力量高於韌性的攻擊一律致傷 -1！具 [COVENS] 互斥標籤。",
+      "ruleTextZh": "所有針對血伶密會單位且力量高於韌性的攻擊一律致傷 -1！",
       "enhancements": [
         {
           "id": "dr-enh-cc-art",
@@ -974,7 +1023,10 @@
           "restrictionZh": "僅限血伶師",
           "textEn": "Bearer +1W; bearer's unit +1 Toughness.",
           "textZh": "攜帶者 +1 血，所帶領全隊韌性 +1！",
-          "detachmentId": "drukhari-covenite-coterie"
+          "detachmentId": "drukhari-covenite-coterie",
+          "eligibleUnitIds": [
+            "dr-haemonculus"
+          ]
         },
         {
           "id": "dr-enh-cc-nem",
@@ -985,7 +1037,10 @@
           "restrictionZh": "僅限血伶師",
           "textEn": "Weapons gain [ANTI-BEAST 2+] & [ANTI-MONSTER 4+].",
           "textZh": "武器獲 [反野獸 2+] 與 [反怪獸 4+]。",
-          "detachmentId": "drukhari-covenite-coterie"
+          "detachmentId": "drukhari-covenite-coterie",
+          "eligibleUnitIds": [
+            "dr-haemonculus"
+          ]
         },
         {
           "id": "dr-enh-cc-reg",
@@ -996,7 +1051,10 @@
           "restrictionZh": "僅限血伶師",
           "textEn": "Fleshcraft returns D3+3 destroyed Wracks instead of D3+1!",
           "textZh": "血肉重塑改為復活 D3+3 名苦役！",
-          "detachmentId": "drukhari-covenite-coterie"
+          "detachmentId": "drukhari-covenite-coterie",
+          "eligibleUnitIds": [
+            "dr-haemonculus"
+          ]
         },
         {
           "id": "dr-enh-cc-rep",
@@ -1007,7 +1065,10 @@
           "restrictionZh": "僅限血伶師",
           "textEn": "+3\" Fear Incarnate; friendly death/failed Battle-shock within 9\" gives 4+ 1 Pain token.",
           "textZh": "恐懼光環 +3\"，9\" 內友軍陣亡或震懾 4+ 拿痛苦標記！",
-          "detachmentId": "drukhari-covenite-coterie"
+          "detachmentId": "drukhari-covenite-coterie",
+          "eligibleUnitIds": [
+            "dr-haemonculus"
+          ]
         }
       ],
       "stratagems": [
@@ -1032,7 +1093,7 @@
             "charge",
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -1072,7 +1133,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -1092,7 +1153,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
@@ -1113,8 +1174,11 @@
             "shooting",
             "fight"
           ],
-          "turn": "opponent",
-          "isCounterPlay": true
+          "turn": "either",
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "dr-st-cc-enfold",
@@ -1143,14 +1207,13 @@
       "nameEn": "Kabalite Agonysts",
       "nameZh": "陰謀苦痛者（1 DP · [KABAL 互斥]・遠程對非大物連擊 1！）",
       "dpCost": 1,
-      "exclusiveTag": "KABAL",
       "unlockedDispositions": [
-        "disruption"
+        "Disruption"
       ],
       "ruleName": "Contracted Harvest (KABAL)",
       "ruleNameZh": "契約收割（陰謀團／雇傭刀刃遠程獲 [連擊 1：非怪獸／載具]）",
-      "ruleText": "Friendly BLADES FOR HIRE / KABAL ranged attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]. Has the KABAL tag (cannot pair with Kabalite Cartel).",
-      "ruleTextZh": "陰謀團與雇傭刀刃遠程獲得 [連擊 1：非怪獸／載具]！具 [KABAL] 互斥標籤（不可與陰謀團財閥同選）。",
+      "ruleText": "See the official 11th Edition rules for the full wording.",
+      "ruleTextZh": "陰謀團與雇傭刀刃的遠程攻擊獲得 [連擊 1：非怪獸／載具]；本回合衝鋒過的這類單位近戰攻擊 +1S。",
       "enhancements": [
         {
           "id": "dr-enh-ka-cont",
@@ -1161,7 +1224,10 @@
           "restrictionZh": "僅限執政官",
           "textEn": "Bearer's unit attacks have [PRECISION].",
           "textZh": "全隊攻擊獲得 [精準]！",
-          "detachmentId": "drukhari-kabalite-agonysts"
+          "detachmentId": "drukhari-kabalite-agonysts",
+          "eligibleUnitIds": [
+            "dr-archon"
+          ]
         },
         {
           "id": "dr-enh-ka-arro",
@@ -1172,7 +1238,10 @@
           "restrictionZh": "僅限執政官",
           "textEn": "Bearer's unit gains +1 Ld & +1 OC.",
           "textZh": "全隊 +1 Ld 與 +1 OC。",
-          "detachmentId": "drukhari-kabalite-agonysts"
+          "detachmentId": "drukhari-kabalite-agonysts",
+          "eligibleUnitIds": [
+            "dr-archon"
+          ]
         }
       ],
       "stratagems": [
@@ -1214,8 +1283,11 @@
             "shooting",
             "fight"
           ],
-          "turn": "your",
-          "isCounterPlay": false
+          "turn": "either",
+          "isCounterPlay": false,
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "dr-st-ka-kill",
@@ -1244,14 +1316,13 @@
       "nameEn": "Exhibition of Slaughter",
       "nameZh": "屠戮展演（1 DP · [WYCH CULT 互斥]・女巫近戰對非大物致命命中！）",
       "dpCost": 1,
-      "exclusiveTag": "WYCH CULT",
       "unlockedDispositions": [
-        "reconnaissance"
+        "Reconnaissance"
       ],
       "ruleName": "Exacting Cruelty (WYCH CULT)",
       "ruleNameZh": "精準殘暴（女巫教派近戰獲 [致命命中：非怪獸／載具]）",
-      "ruleText": "Friendly WYCH CULT melee attacks have [LETHAL HITS: non-Monster/Vehicle]. Has the WYCH CULT tag (cannot pair with Spectacle of Spite).",
-      "ruleTextZh": "女巫教派近戰常駐 [致命命中：非怪獸／載具]！具 [WYCH CULT] 互斥標籤（不可與怨恨盛宴同選）。",
+      "ruleText": "See the official 11th Edition rules for the full wording.",
+      "ruleTextZh": "女巫教派近戰攻擊獲得 [致命命中：非怪獸／載具]；本回合衝鋒過的女巫教派單位近戰攻擊 +1S。",
       "enhancements": [
         {
           "id": "dr-enh-es-hyper",
@@ -1262,18 +1333,24 @@
           "restrictionZh": "僅限女巫領袖",
           "textEn": "Bearer's unit gains +1 Toughness.",
           "textZh": "全隊韌性 +1（T3→T4）！",
-          "detachmentId": "drukhari-exhibition-of-slaughter"
+          "detachmentId": "drukhari-exhibition-of-slaughter",
+          "eligibleUnitIds": [
+            "dr-succubus"
+          ]
         },
         {
           "id": "dr-enh-es-peri",
-          "nameEn": "Periapt of Torments (ES)",
-          "nameZh": "折磨護符（免快速射擊）",
+          "nameEn": "Prelude Performer",
+          "nameZh": "序幕演出者",
           "points": 20,
-          "restrictionEn": "SUCCUBUS only",
+          "restrictionEn": "SUCCUBUS model only",
           "restrictionZh": "僅限女巫領袖",
-          "textEn": "Enemies cannot target this unit with snap shooting attacks.",
-          "textZh": "免疫敵方反應快速射擊！",
-          "detachmentId": "drukhari-exhibition-of-slaughter"
+          "textEn": "See the official 11th Edition rules for the full wording.",
+          "textZh": "裝備者所屬單位獲得 [斥候 8\"]。",
+          "detachmentId": "drukhari-exhibition-of-slaughter",
+          "eligibleUnitIds": [
+            "dr-succubus"
+          ]
         }
       ],
       "stratagems": [
@@ -1294,28 +1371,28 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "isCounterPlay": false
         },
         {
           "id": "dr-st-es-acro",
-          "nameEn": "Acrobatic Display (ES)",
-          "nameZh": "雜技展演（射擊 5++ 無敵）",
+          "nameEn": "Archdisruptor Darts",
+          "nameZh": "大干擾飛鏢（衝鋒炸怪獸／載具）",
           "cp": 1,
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
-          "whenEn": "Opponent Shooting when targeted.",
-          "whenZh": "敵射擊指定時。",
-          "targetEn": "1 WYCH CULT unit",
-          "targetZh": "女巫教派單位",
-          "effectEn": "Unit gains 5+ invulnerable save.",
-          "effectZh": "本階段獲得 5+ 無敵豁免！",
+          "whenEn": "Your Charge phase, when a friendly WYCH CULT unit ends a charge move.",
+          "whenZh": "我方衝鋒階段，友軍女巫教派單位完成衝鋒移動時。",
+          "targetEn": "That WYCH CULT unit.",
+          "targetZh": "該女巫教派單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "選 1 支與其接戰的敵方怪獸／載具，擲 6 顆 D6：每個 4+ 造成 1 點致命傷。",
           "detachmentId": "drukhari-exhibition-of-slaughter",
           "phases": [
-            "shooting"
+            "charge"
           ],
-          "turn": "opponent",
-          "isCounterPlay": true
+          "turn": "your",
+          "isCounterPlay": false
         },
         {
           "id": "dr-st-es-sculp",
@@ -1344,14 +1421,13 @@
       "nameEn": "Tools of Torment",
       "nameZh": "折磨之器（1 DP · [COVENS 互斥]・克羅諾斯／塔洛斯 S>T 減傷致！）",
       "dpCost": 1,
-      "exclusiveTag": "COVENS",
       "unlockedDispositions": [
-        "take-and-hold"
+        "Take and Hold"
       ],
       "ruleName": "Darkest Artifice (COVENS)",
       "ruleNameZh": "至暗技藝（克羅諾斯與塔洛斯被 S>T 攻擊時敵致傷 -1）",
-      "ruleText": "Attacks targeting CRONOS or TALOS with Strength > Toughness get -1 to Wound. Has the COVENS tag (cannot pair with Covenite Coterie).",
-      "ruleTextZh": "克羅諾斯與塔洛斯面對 S>T 攻擊時敵方致傷 -1！具 [COVENS] 互斥標籤（不可與血伶密會同選）。",
+      "ruleText": "See the official 11th Edition rules for the full wording.",
+      "ruleTextZh": "克羅諾斯與塔洛斯韌性 T +2；本回合衝鋒過的血伶密會單位近戰攻擊 +1S。",
       "enhancements": [
         {
           "id": "dr-enh-tt-elixir",
@@ -1362,7 +1438,13 @@
           "restrictionZh": "僅限克羅諾斯／塔洛斯升級",
           "textEn": "CRONOS or TALOS unit gains 5+ invulnerable save.",
           "textZh": "升級 1 隊克羅諾斯或塔洛斯獲得 5+ 無敵！",
-          "detachmentId": "drukhari-tools-of-torment"
+          "detachmentId": "drukhari-tools-of-torment",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "dr-cronos",
+            "dr-talos"
+          ]
         },
         {
           "id": "dr-enh-tt-gnarl",
@@ -1373,7 +1455,10 @@
           "restrictionZh": "僅限血伶師",
           "textEn": "Attacks with S > T targeting bearer's unit get -1 to Wound.",
           "textZh": "所帶苦役小隊被 S>T 攻擊時敵致傷 -1！",
-          "detachmentId": "drukhari-tools-of-torment"
+          "detachmentId": "drukhari-tools-of-torment",
+          "eligibleUnitIds": [
+            "dr-haemonculus"
+          ]
         }
       ],
       "stratagems": [
@@ -1388,8 +1473,8 @@
           "whenZh": "撤退時。",
           "targetEn": "1 HAEMONCULUS COVENS",
           "targetZh": "血伶密會單位",
-          "effectEn": "Eligible to charge after Falling Back.",
-          "effectZh": "撤退後本回合仍可衝鋒！",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "撤退後本回合仍可射擊與宣告衝鋒。",
           "detachmentId": "drukhari-tools-of-torment",
           "phases": [
             "movement"
@@ -1399,23 +1484,27 @@
         },
         {
           "id": "dr-st-tt-salt",
-          "nameEn": "Salting the Wound",
-          "nameZh": "傷口撒鹽（打震懾敵軍毀滅創傷）",
+          "nameEn": "Sacrificial Sloughskin",
+          "nameZh": "獻祭蛻皮（敵 AP -1）",
           "cp": 1,
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
-          "whenEn": "Fight phase.",
-          "whenZh": "近戰階段。",
-          "targetEn": "1 CRONOS/TALOS",
-          "targetZh": "克羅諾斯／塔洛斯",
-          "effectEn": "Attacks vs Battle-shocked enemies gain [DEVASTATING WOUNDS].",
-          "effectZh": "打震懾中敵軍獲 [毀滅創傷]！",
+          "whenEn": "Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly HAEMONCULUS COVENS unit.",
+          "whenZh": "對手射擊階段或近戰階段，敵軍指定友軍血伶密會單位為目標時。",
+          "targetEn": "That HAEMONCULUS COVENS unit.",
+          "targetZh": "該血伶密會單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "直到該敵軍攻擊完畢，對本單位的攻擊 AP 惡化 1。",
           "detachmentId": "drukhari-tools-of-torment",
           "phases": [
+            "shooting",
             "fight"
           ],
-          "turn": "your",
-          "isCounterPlay": false
+          "turn": "either",
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "dr-st-tt-div",
@@ -1456,10 +1545,11 @@
         "m": "7\"",
         "t": 3,
         "sv": "2+",
+        "invuln": "4+",
         "w": 5,
         "ld": "6+",
         "oc": 1,
-        "invuln": "4+"
+        "baseSize": "40mm"
       },
       "keywords": [
         "INFANTRY",
@@ -1476,8 +1566,9 @@
       "meleeWeapons": [
         {
           "id": "dr-w-drz-s",
-          "nameEn": "Executioner's demiklaives (single)",
-          "nameZh": "劊子手雙刃（合刃）",
+          "nameEn": "Executioner's demiklaives - single blade",
+          "nameZh": "劊子手雙刃（單刃）",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
@@ -1486,14 +1577,13 @@
           "damage": "3",
           "keywords": [
             "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         },
         {
           "id": "dr-w-drz-d",
-          "nameEn": "Executioner's demiklaives (dual)",
-          "nameZh": "劊子手雙刃（雙持）",
+          "nameEn": "Executioner's demiklaives - dual blades",
+          "nameZh": "劊子手雙刃（雙刃）",
+          "type": "melee",
           "range": "Melee",
           "attacks": "8",
           "skill": "2+",
@@ -1502,27 +1592,49 @@
           "damage": "2",
           "keywords": [
             "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "dr-drazhar-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "dr-drazhar-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
           "id": "dr-ab-drz-pain",
-          "nameEn": "Master of Blades [Pain]",
+          "nameEn": "Master of Blades (Pain)",
           "nameZh": "刀刃大師 [痛苦賦能]（全隊近戰 +1 致傷！）",
           "type": "datasheet",
-          "textEn": "Fight phase: spend 1 Pain token to Empower unit -> +1 to melee Wound rolls!",
-          "textZh": "近戰階段消耗 1 枚痛苦標記賦能，全隊（含夢魘武士）近戰致傷 +1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段選所屬單位戰鬥時，可花 1 枚痛苦標記強化 (Empower)：全隊近戰攻擊致傷 +1。"
         },
         {
           "id": "dr-ab-drz-ons",
-          "nameEn": "Onslaught (6\" Pile-in) & Silent Executioner",
-          "nameZh": "6\" 聚攏重整＋傷殘敵軍重擲命中致傷！",
+          "nameEn": "Onslaught",
+          "nameZh": "猛攻",
           "type": "datasheet",
-          "textEn": "Leads Incubi with 6\" Pile-in/Consolidate; self re-rolls Hits vs damaged (and Wounds vs Below Half).",
-          "textZh": "帶領夢魘武士享 6\" 聚攏／鞏固，自身斬殺殘血敵軍重擲命中與致傷！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，貼近 (Pile-in) 與鞏固移動改為最多 6\"。"
+        },
+        {
+          "id": "dr-drazhar-silent-executioner",
+          "nameEn": "Silent Executioner",
+          "nameZh": "沉默處決者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "攻擊未滿編單位可重擲命中；目標低於半數則另可重擲致傷。"
         }
       ],
       "baseSize": "40mm",
@@ -1531,7 +1643,6 @@
       ],
       "wargearOptions": [],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 1
     },
     {
@@ -1549,10 +1660,11 @@
         "m": "7\"",
         "t": 3,
         "sv": "4+",
+        "invuln": "4+",
         "w": 5,
         "ld": "6+",
         "oc": 2,
-        "invuln": "4+"
+        "baseSize": "32mm"
       },
       "keywords": [
         "INFANTRY",
@@ -1572,6 +1684,7 @@
           "id": "dr-w-lm-bl",
           "nameEn": "Lady's Blade",
           "nameZh": "夫人之刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
@@ -1581,14 +1694,13 @@
           "keywords": [
             "DEVASTATING WOUNDS",
             "HAZARDOUS"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         },
         {
           "id": "dr-w-lm-rf",
           "nameEn": "Razor fan",
           "nameZh": "剃刀折扇",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
@@ -1597,27 +1709,33 @@
           "damage": "1",
           "keywords": [
             "EXTRA ATTACKS"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-lm-pain",
-          "nameEn": "Archon of the Poisoned Tongue [Pain]",
-          "nameZh": "毒舌執政官 [痛苦賦能]（選連擊 1 或致命命中！）",
-          "type": "datasheet",
-          "textEn": "5+ FNP. Shooting/Fight: spend 1 Pain token to Empower unit -> choose [SUSTAINED HITS 1] or [LETHAL HITS]!",
-          "textZh": "自帶 5+ 無懼傷痛！射擊／近戰賦能時全隊自選獲得 [連擊 1] 或 [致命命中]！"
+          "id": "dr-lady-malys-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
         },
         {
-          "id": "dr-ab-lm-pre",
-          "nameEn": "Precognisant (Redeploy 3) & Steel Trap (+1 CP Aura)",
-          "nameZh": "先知重部署 3 隊＋12\" 敵計謀 +1 CP！",
-          "type": "datasheet",
-          "textEn": "Redeploy up to 3 DRUKHARI units (even into Strategic Reserves); once/turn enemy stratagem within 12\" costs +1CP!",
-          "textZh": "雙方部署後重部署最多 3 隊，且每回合 1 次讓 12\" 內敵軍計謀費用 +1 CP！"
+          "id": "dr-lady-malys-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "dr-lady-malys-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
         },
         {
           "id": "dr-lady-malys-strategic-commander",
@@ -1625,7 +1743,31 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "dr-ab-lm-pain",
+          "nameEn": "Archon of the Poisoned Tongue (Pain)",
+          "nameZh": "毒舌執政官 [痛苦賦能]（選連擊 1 或致命命中！）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段或近戰階段選所屬單位行動時，可花 1 枚痛苦標記強化，並選 [SUSTAINED HITS 1] 或 [LETHAL HITS] 給全隊武器至階段結束。"
+        },
+        {
+          "id": "dr-ab-lm-pre",
+          "nameEn": "Precognisant",
+          "nameZh": "先知先覺",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "雙方部署後，可重新部署最多三個黑暗靈族單位，也可放入戰略預備隊（不受數量上限）。"
+        },
+        {
+          "id": "dr-lady-malys-mind-like-a-steel-trap",
+          "nameEn": "Mind Like a Steel Trap (Aura)",
+          "nameZh": "鐵腕心智（光環）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。"
         }
       ],
       "baseSize": "32mm",
@@ -1636,7 +1778,6 @@
       ],
       "wargearOptions": [],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 1
     },
     {
@@ -1654,10 +1795,11 @@
         "m": "8\"",
         "t": 3,
         "sv": "6+",
+        "invuln": "4+",
         "w": 4,
         "ld": "6+",
         "oc": 1,
-        "invuln": "4+"
+        "baseSize": "32mm"
       },
       "keywords": [
         "INFANTRY",
@@ -1677,6 +1819,7 @@
           "id": "dr-w-lh-bl",
           "nameEn": "Lelith's blades",
           "nameZh": "莉莉絲雙刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "8",
           "skill": "2+",
@@ -1687,27 +1830,58 @@
             "ANTI-INFANTRY 2+",
             "PRECISION",
             "SUSTAINED HITS 2"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "dr-lelith-hesperax-fights-first",
+          "nameEn": "Fights First",
+          "nameZh": "先攻",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，在近戰階段的先攻步驟優先戰鬥。"
+        },
+        {
+          "id": "dr-lelith-hesperax-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "dr-lelith-hesperax-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
           "id": "dr-ab-lh-pain",
-          "nameEn": "Brides of Death [Pain]",
+          "nameEn": "Brides of Death (Pain)",
           "nameZh": "死亡新娘 [痛苦賦能]（全隊近戰 +1S / +1AP！）",
           "type": "datasheet",
-          "textEn": "Fight phase: spend 1 Pain token to Empower unit -> +1 Strength and +1 AP to melee attacks!",
-          "textZh": "近戰階段消耗 1 枚痛苦標記賦能，全隊女巫近戰力量 +1、AP +1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段選所屬單位戰鬥時，可花 1 枚痛苦標記強化：全隊近戰攻擊力量 +1、AP 改善 1。"
         },
         {
           "id": "dr-ab-lh-blur",
-          "nameEn": "Blur of Blades (Fights First) & Thrilling Spectacle (12A / 3++)",
-          "nameZh": "帶隊先攻＋單輪 12 刀 3++ 無敵！",
+          "nameEn": "Blur of Blades",
+          "nameZh": "刀光殘影",
           "type": "datasheet",
-          "textEn": "Unit gains Fights First; once/battle gains 3++ invuln and 12 Attacks!",
-          "textZh": "帶隊女巫獲得 [先攻]；每場 1 次爆發 3++ 無敵且攻擊變 12 刀（反步兵 2+ 連擊 2）！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊具先攻 (Fights First)。"
+        },
+        {
+          "id": "dr-lelith-hesperax-thrilling-spectacle",
+          "nameEn": "Thrilling Spectacle",
+          "nameZh": "驚豔表演",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，近戰階段開始時發動：本階段內本模型具 3+ 無敵豁免，近戰武器攻擊次數改為 12。",
+          "oncePerBattle": true
         }
       ],
       "baseSize": "32mm",
@@ -1716,7 +1890,6 @@
       ],
       "wargearOptions": [],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 1
     },
     {
@@ -1734,10 +1907,11 @@
         "m": "7\"",
         "t": 3,
         "sv": "4+",
+        "invuln": "2+",
         "w": 4,
         "ld": "6+",
         "oc": 1,
-        "invuln": "2+"
+        "baseSize": "32mm"
       },
       "keywords": [
         "INFANTRY",
@@ -1752,8 +1926,9 @@
       "rangedWeapons": [
         {
           "id": "dr-w-arc-sp",
-          "nameEn": "Splinter pistol / Blast pistol",
-          "nameZh": "碎裂手槍／爆能手槍",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
@@ -1764,9 +1939,22 @@
             "ANTI-INFANTRY 3+",
             "ASSAULT",
             "PISTOL"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-archon-blast-pistol",
+          "nameEn": "Blast pistol",
+          "nameZh": "爆能手槍",
+          "type": "ranged",
+          "range": "6\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3",
+          "keywords": [
+            "PISTOL"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1774,6 +1962,7 @@
           "id": "dr-w-arc-hb",
           "nameEn": "Huskblade",
           "nameZh": "枯骨刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "2+",
@@ -1782,27 +1971,53 @@
           "damage": "3",
           "keywords": [
             "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
+        },
+        {
+          "id": "dr-archon-agoniser",
+          "nameEn": "Agoniser",
+          "nameZh": "折磨者",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+"
+          ]
+        },
+        {
+          "id": "dr-archon-master-crafted-power-weapon",
+          "nameEn": "Master-crafted power weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-arc-pain",
-          "nameEn": "Hatred Eternal [Pain]",
-          "nameZh": "永恆憎恨 [痛苦賦能]（全隊全重擲命中！）",
-          "type": "datasheet",
-          "textEn": "Shooting/Fight: spend 1 Pain token to Empower unit -> re-roll ALL Hit rolls!",
-          "textZh": "射擊／近戰消耗 1 枚痛苦標記賦能，全隊攻擊全部重擲命中！"
+          "id": "dr-archon-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
-          "id": "dr-ab-arc-dm",
-          "nameEn": "Shadowfield (2++) & Devious Mastermind (-1 CP)",
-          "nameZh": "2++ 暗影力場（掉血失效）＋每輪 -1 CP＋解除震懾！",
-          "type": "datasheet",
-          "textEn": "2+ invuln until losing a wound; once/round reduce Stratagem CP by 1; once/battle clear Battle-shock within 12\".",
-          "textZh": "2++ 無敵盾（首度掉血失效），每戰輪免費減免所屬單位計謀 1 CP！"
+          "id": "dr-archon-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
         },
         {
           "id": "dr-archon-strategic-commander",
@@ -1810,7 +2025,49 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "dr-ab-arc-pain",
+          "nameEn": "Hatred Eternal (Pain)",
+          "nameZh": "永恆憎恨 [痛苦賦能]（全隊全重擲命中！）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段或近戰階段選所屬單位行動時，可花 1 枚痛苦標記強化：全隊攻擊可重擲命中。"
+        },
+        {
+          "id": "dr-archon-overlord",
+          "nameEn": "Overlord",
+          "nameZh": "霸主",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，任一階段開始時，選 12\" 內一個受戰鬥震懾的友方黑暗靈族單位，解除其戰鬥震懾。",
+          "oncePerBattle": true
+        },
+        {
+          "id": "dr-archon-tactical-leader",
+          "nameEn": "Tactical Leader (Once per battle round, per army)",
+          "nameZh": "戰術領袖",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每戰輪全軍一次：對本單位使用核心計謀時，該次 CP 消耗 -1。",
+          "oncePerBattle": true
+        },
+        {
+          "id": "dr-ab-arc-dm",
+          "nameEn": "Shadowfield",
+          "nameZh": "暗影力場",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本模型具有無敵豁免期間，本單位不可重擲豁免；本模型一旦因致命傷以外原因損失生命值，直到戰鬥結束失去無敵豁免。"
+        },
+        {
+          "id": "dr-archon-soul-trap",
+          "nameEn": "Soul Trap",
+          "nameZh": "靈魂陷阱",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者近戰武器攻擊次數與力量 +1；首次以近戰消滅敵方模型後，直到戰鬥結束再各 +1。"
         }
       ],
       "baseSize": "32mm",
@@ -1819,9 +2076,81 @@
         "dr-incubi",
         "dr-hand-of-the-archon"
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-archon-opt1",
+          "nameEn": "Replace Splinter pistol",
+          "nameZh": "替換：碎裂手槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-archon-opt1-std",
+          "choices": [
+            {
+              "id": "dr-archon-opt1-std",
+              "labelEn": "Splinter pistol (default)",
+              "labelZh": "碎裂手槍（預設）"
+            },
+            {
+              "id": "dr-archon-opt1-1",
+              "labelEn": "Blast pistol",
+              "labelZh": "爆能手槍",
+              "addsWeaponIds": [
+                "dr-archon-blast-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-arc-sp"
+              ]
+            },
+            {
+              "id": "dr-archon-opt1-2",
+              "labelEn": "Soul trap",
+              "labelZh": "靈魂陷阱",
+              "grantsAbilityNoteZh": "靈魂陷阱：持有者近戰武器攻擊次數與力量 +1；首次以近戰消滅敵方模型後，直到戰鬥結束再各 +1。",
+              "deductsWeaponIds": [
+                "dr-w-arc-sp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-archon-opt2",
+          "nameEn": "Replace Huskblade",
+          "nameZh": "替換：枯骨刃",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-archon-opt2-std",
+          "choices": [
+            {
+              "id": "dr-archon-opt2-std",
+              "labelEn": "Huskblade (default)",
+              "labelZh": "枯骨刃（預設）"
+            },
+            {
+              "id": "dr-archon-opt2-1",
+              "labelEn": "Agoniser",
+              "labelZh": "折磨者",
+              "addsWeaponIds": [
+                "dr-archon-agoniser"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-arc-hb"
+              ]
+            },
+            {
+              "id": "dr-archon-opt2-2",
+              "labelEn": "Master-crafted power weapon",
+              "labelZh": "精工動力武器",
+              "addsWeaponIds": [
+                "dr-archon-master-crafted-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-arc-hb"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -1839,10 +2168,11 @@
         "m": "8\"",
         "t": 3,
         "sv": "6+",
+        "invuln": "4+",
         "w": 4,
         "ld": "7+",
         "oc": 1,
-        "invuln": "4+"
+        "baseSize": "25mm"
       },
       "keywords": [
         "INFANTRY",
@@ -1860,6 +2190,7 @@
           "id": "dr-w-suc-ag",
           "nameEn": "Archite glaive and agoniser",
           "nameZh": "精工長刀與苦痛鞭",
+          "type": "melee",
           "range": "Melee",
           "attacks": "7",
           "skill": "2+",
@@ -1869,27 +2200,49 @@
           "keywords": [
             "ANTI-INFANTRY 3+",
             "PRECISION"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "dr-succubus-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "dr-succubus-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
           "id": "dr-ab-suc-pain",
-          "nameEn": "Lithe Agility [Pain]",
+          "nameEn": "Lithe Agility (Pain)",
           "nameZh": "輕盈敏捷 [痛苦賦能]（重擲突進與衝鋒！）",
           "type": "datasheet",
-          "textEn": "Movement/Charge: spend 1 Pain token to Empower -> re-roll Advance & Charge rolls!",
-          "textZh": "移動／衝鋒階段賦能全隊重擲突進與衝鋒骰！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段突進時或衝鋒擲骰前，可花 1 枚痛苦標記強化所屬單位：可重擲突進與衝鋒擲骰。"
         },
         {
           "id": "dr-ab-suc-st",
-          "nameEn": "Storm of Blades (Sustained 1) & Bloody Spectacle (+1 CP)",
-          "nameZh": "刃風暴（全隊近戰連擊 1）＋斬首角色 +1 CP！",
+          "nameEn": "Storm of Blades",
+          "nameZh": "刀刃風暴",
           "type": "datasheet",
-          "textEn": "Unit gains melee [SUSTAINED HITS 1]; re-roll Hits/Wounds vs Characters and gain +1CP on Character kill.",
-          "textZh": "帶隊女巫近戰常駐 [連擊 1]，擊殺敵方角色額外 +1 CP！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊近戰武器具 [SUSTAINED HITS 1]。"
+        },
+        {
+          "id": "dr-succubus-bloody-spectacle",
+          "nameEn": "Bloody Spectacle",
+          "nameZh": "血腥表演",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊角色單位可重擲命中與致傷；所屬單位每消滅一個角色模型獲得 1 CP。"
         }
       ],
       "baseSize": "25mm",
@@ -1898,7 +2251,6 @@
       ],
       "wargearOptions": [],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -1916,10 +2268,11 @@
         "m": "7\"",
         "t": 4,
         "sv": "5+",
+        "invuln": "6+",
         "w": 5,
         "ld": "7+",
         "oc": 1,
-        "invuln": "6+"
+        "baseSize": "25mm"
       },
       "keywords": [
         "INFANTRY",
@@ -1936,6 +2289,7 @@
           "id": "dr-w-hae-sp",
           "nameEn": "Stinger pistol",
           "nameZh": "毒刺手槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
@@ -1946,9 +2300,7 @@
             "ANTI-INFANTRY 2+",
             "PISTOL",
             "PRECISION"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1956,6 +2308,7 @@
           "id": "dr-w-hae-ht",
           "nameEn": "Haemonculus tools and scissorhands",
           "nameZh": "血伶刑具與剪手",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "2+",
@@ -1965,19 +2318,57 @@
           "keywords": [
             "ANTI-INFANTRY 2+",
             "PRECISION"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-hae-pain",
-          "nameEn": "Fleshcraft [Pain] & Pain Adept (4+ +1 Pain)",
-          "nameZh": "血肉重塑 [痛苦賦能]（回 D3+1 苦役）＋指揮 4+ 產標記！",
+          "id": "dr-haemonculus-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
+          "id": "dr-haemonculus-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "dr-haemonculus-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-haemonculus-fleshcraft",
+          "nameEn": "Fleshcraft (Pain)",
+          "nameZh": "血肉工藝（痛苦）",
           "type": "datasheet",
-          "textEn": "5+ FNP. Command phase: 4+ gains 1 Pain token; spend 1 Pain to return D3+1 Wracks; 6\" enemies Ld -1 & Battle-shock if damaged.",
-          "textZh": "指揮階段 4+ 產痛苦標記，花 1 枚復活 D3+1 名苦役，且 6\" 內敵軍 Ld -1 逼震懾！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，可花 1 枚痛苦標記強化所屬單位，並復活最多 D3+1 個護衛模型。"
+        },
+        {
+          "id": "dr-haemonculus-fear-incarnate",
+          "nameEn": "Fear Incarnate (Aura)",
+          "nameZh": "恐懼化身（光環）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6\" 內敵軍領導力惡化 1；對手指揮階段的戰鬥震懾步驟，其中未滿編者須進行戰鬥震懾測試。"
+        },
+        {
+          "id": "dr-haemonculus-pain-adept",
+          "nameEn": "Pain Adept",
+          "nameZh": "痛苦專家",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，若有具此能力的模型在場，擲 D6：4+ 獲得 1 枚痛苦標記。"
         }
       ],
       "baseSize": "25mm",
@@ -1986,7 +2377,6 @@
       ],
       "wargearOptions": [],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -2004,10 +2394,11 @@
         "m": "7\"",
         "t": 3,
         "sv": "4+",
+        "invuln": "6+",
         "w": 1,
         "ld": "7+",
         "oc": 2,
-        "invuln": "6+"
+        "baseSize": "25mm"
       },
       "keywords": [
         "INFANTRY",
@@ -2024,6 +2415,7 @@
           "id": "dr-w-kw-sr",
           "nameEn": "Splinter rifle",
           "nameZh": "碎裂步槍",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
@@ -2033,30 +2425,45 @@
           "keywords": [
             "ANTI-INFANTRY 3+",
             "ASSAULT"
-          ],
-          "defaultCount": 6,
-          "type": "ranged"
+          ]
         },
         {
-          "id": "dr-w-kw-dl",
-          "nameEn": "Dark lance",
-          "nameZh": "黑暗長矛",
-          "range": "36\"",
+          "id": "dr-kabalite-warriors-blast-pistol",
+          "nameEn": "Blast pistol",
+          "nameZh": "爆能手槍",
+          "type": "ranged",
+          "range": "6\"",
           "attacks": "1",
-          "skill": "4+",
-          "strength": 12,
+          "skill": "3+",
+          "strength": 8,
           "ap": -3,
-          "damage": "D6+2",
+          "damage": "D3",
           "keywords": [
-            "HEAVY"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "dr-kabalite-warriors-splinter-pistol",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ]
         },
         {
           "id": "dr-w-kw-bl",
           "nameEn": "Blaster",
           "nameZh": "爆能槍",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
@@ -2065,14 +2472,44 @@
           "damage": "D6+1",
           "keywords": [
             "ASSAULT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-w-kw-dl",
+          "nameEn": "Dark lance",
+          "nameZh": "黑暗長矛",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "HEAVY"
+          ]
+        },
+        {
+          "id": "dr-w-kw-sh",
+          "nameEn": "Shredder",
+          "nameZh": "撕裂槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TORRENT"
+          ]
         },
         {
           "id": "dr-w-kw-sc",
           "nameEn": "Splinter cannon",
           "nameZh": "碎裂機砲",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "3",
           "skill": "4+",
@@ -2083,26 +2520,7 @@
             "ANTI-INFANTRY 3+",
             "HEAVY",
             "SUSTAINED HITS 1"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
-        },
-        {
-          "id": "dr-w-kw-sh",
-          "nameEn": "Shredder",
-          "nameZh": "撕裂槍",
-          "range": "18\"",
-          "attacks": "D6",
-          "skill": "N/A",
-          "strength": 6,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "ASSAULT",
-            "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2110,31 +2528,271 @@
           "id": "dr-w-kw-ccw",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "3+",
           "strength": 3,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 10,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "dr-kabalite-warriors-power-weapon",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-kw-pain",
-          "nameEn": "Sadistic Raiders [Pain] & Cruel Enforcers (Sticky!)",
-          "nameZh": "虐待劫掠 [痛苦賦能]（重擲致傷）＋據點黏點！",
+          "id": "dr-kabalite-warriors-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-kabalite-warriors-sadistic-raiders",
+          "nameEn": "Sadistic Raiders (Pain)",
+          "nameZh": "虐待掠奪者（痛苦）",
           "type": "datasheet",
-          "textEn": "Shooting/Fight Empower: re-roll Wound 1s (full Wound re-rolls vs enemy on objective!). Sticky Objectives in Command phase (works inside Raider too!).",
-          "textZh": "射擊／近戰賦能重擲致傷 1（打據點敵軍全重擲致傷！）＋指揮階段黏著據點（配劇毒艇可拆成 5+5）！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段或近戰階段選本單位行動時，可花 1 枚痛苦標記強化：攻擊致傷擲 1 可重擲；目標在據點範圍內則可重擲致傷。"
+        },
+        {
+          "id": "dr-kabalite-warriors-cruel-enforcers",
+          "nameEn": "Cruel Enforcers",
+          "nameZh": "殘酷執行者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段結束時，若本單位在你控制的據點範圍內，該據點持續由你控制，直到對手在某階段結束時的控制力高於你。"
+        },
+        {
+          "id": "dr-kabalite-warriors-kabalite-icon",
+          "nameEn": "Kabalite Icon",
+          "nameZh": "密教聖像",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位未受戰鬥震懾時，持有者 OC +1。"
+        },
+        {
+          "id": "dr-kabalite-warriors-phantasm-grenade-launcher",
+          "nameEn": "Phantasm Grenade Launcher",
+          "nameZh": "幻影榴彈發射器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位具煙霧 (SMOKE) 與手榴彈 (GRENADES) 關鍵字。"
         }
       ],
       "baseSize": "25mm",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-kabalite-warriors-opt1",
+          "nameEn": "Replace Close combat weapon",
+          "nameZh": "替換：近戰武器",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-kabalite-warriors-opt1-std",
+          "choices": [
+            {
+              "id": "dr-kabalite-warriors-opt1-std",
+              "labelEn": "Close combat weapon (default)",
+              "labelZh": "近戰武器（預設）"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt1-1",
+              "labelEn": "Power weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "dr-kabalite-warriors-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-kw-ccw"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-kabalite-warriors-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-kabalite-warriors-opt2-std",
+          "choices": [
+            {
+              "id": "dr-kabalite-warriors-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt2-1",
+              "labelEn": "Kabalite icon",
+              "labelZh": "密教聖像",
+              "grantsAbilityNoteZh": "密教聖像：所屬單位未受戰鬥震懾時，持有者 OC +1。"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt2-2",
+              "labelEn": "Phantasm grenade launcher",
+              "labelZh": "幻影榴彈發射器",
+              "grantsAbilityNoteZh": "幻影榴彈發射器：所屬單位具煙霧 (SMOKE) 與手榴彈 (GRENADES) 關鍵字。"
+            }
+          ]
+        },
+        {
+          "id": "dr-kabalite-warriors-opt3",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-kabalite-warriors-opt3-std",
+          "choices": [
+            {
+              "id": "dr-kabalite-warriors-opt3-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt3-1",
+              "labelEn": "Blast pistol",
+              "labelZh": "爆能手槍",
+              "addsWeaponIds": [
+                "dr-kabalite-warriors-blast-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-kw-sr"
+              ]
+            },
+            {
+              "id": "dr-kabalite-warriors-opt3-2",
+              "labelEn": "Splinter pistol",
+              "labelZh": "碎裂手槍",
+              "addsWeaponIds": [
+                "dr-kabalite-warriors-splinter-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-kw-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-kabalite-warriors-opt4",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-kabalite-warriors-opt4-std",
+          "choices": [
+            {
+              "id": "dr-kabalite-warriors-opt4-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt4-1",
+              "labelEn": "Blaster",
+              "labelZh": "爆能槍",
+              "addsWeaponIds": [
+                "dr-w-kw-bl"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-kw-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-kabalite-warriors-opt5",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-kabalite-warriors-opt5-std",
+          "choices": [
+            {
+              "id": "dr-kabalite-warriors-opt5-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt5-1",
+              "labelEn": "Dark lance",
+              "labelZh": "黑暗長矛",
+              "addsWeaponIds": [
+                "dr-w-kw-dl"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-kw-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-kabalite-warriors-opt6",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-kabalite-warriors-opt6-std",
+          "choices": [
+            {
+              "id": "dr-kabalite-warriors-opt6-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt6-1",
+              "labelEn": "Shredder",
+              "labelZh": "撕裂槍",
+              "addsWeaponIds": [
+                "dr-w-kw-sh"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-kw-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-kabalite-warriors-opt7",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-kabalite-warriors-opt7-std",
+          "choices": [
+            {
+              "id": "dr-kabalite-warriors-opt7-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-kabalite-warriors-opt7-1",
+              "labelEn": "Splinter cannon",
+              "labelZh": "碎裂機砲",
+              "addsWeaponIds": [
+                "dr-w-kw-sc"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-kw-sr"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 6
     },
     {
@@ -2152,18 +2810,20 @@
         "m": "8\"",
         "t": 3,
         "sv": "6+",
+        "invuln": "6+",
+        "invulnMelee": "4+",
         "w": 1,
         "ld": "7+",
         "oc": 2,
-        "invuln": "6+"
+        "baseSize": "25mm"
       },
       "keywords": [
         "INFANTRY",
         "BATTLELINE",
-        "GRENADES",
         "WYCH CULT",
         "WYCHES",
-        "AELDARI"
+        "AELDARI",
+        "GRENADES"
       ],
       "factionKeywords": [
         "DRUKHARI"
@@ -2173,6 +2833,7 @@
           "id": "dr-w-wy-sp",
           "nameEn": "Splinter pistol",
           "nameZh": "碎裂手槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "3+",
@@ -2183,9 +2844,22 @@
             "ANTI-INFANTRY 3+",
             "ASSAULT",
             "PISTOL"
-          ],
-          "defaultCount": 7,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-wyches-blast-pistol",
+          "nameEn": "Blast pistol",
+          "nameZh": "爆能手槍",
+          "type": "ranged",
+          "range": "6\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "D3",
+          "keywords": [
+            "PISTOL"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2193,45 +2867,163 @@
           "id": "dr-w-wy-hb",
           "nameEn": "Hekatarii blade",
           "nameZh": "女巫長刀",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "3+",
           "strength": 3,
           "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 7,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "dr-wyches-power-weapon",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+"
+          ]
         },
         {
           "id": "dr-w-wy-gw",
           "nameEn": "Gladiatorial weapons",
           "nameZh": "角鬥士兵器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "3+",
           "strength": 4,
           "ap": -2,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 3,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-wy-pain",
-          "nameEn": "Acrobatic Gladiators [Pain] & No Escape",
-          "nameZh": "雜技角鬥 [痛苦賦能]（突進撤退照衝！）＋敵撤退絕望逃脫！",
+          "id": "dr-wyches-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-wyches-acrobatic-gladiators",
+          "nameEn": "Acrobatic Gladiators (Pain)",
+          "nameZh": "特技角鬥士（痛苦）",
           "type": "datasheet",
-          "textEn": "4++ in melee. Start of Charge phase Empower: charge after Advancing or Falling Back! Engaged non-M/V enemies take Desperate Escape on Fall Back.",
-          "textZh": "近戰 4++ 無敵！衝鋒開始賦能可突進／撤退後照衝，且逼迫撤退敵軍絕望逃脫（配劇毒艇可拆 5+5）！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的衝鋒階段開始時，可花 1 枚痛苦標記強化：突進或撤退後仍可宣告衝鋒。"
+        },
+        {
+          "id": "dr-wyches-no-escape",
+          "nameEn": "No Escape",
+          "nameZh": "無路可逃",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "接戰中的敵軍（怪獸與載具除外）撤退時須進行亡命脫逃測試；若受戰鬥震懾則各 -1。"
+        },
+        {
+          "id": "dr-wyches-invuln-note",
+          "nameEn": "Invulnerable Save",
+          "nameZh": "無敵豁免條件",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6+ 無敵豁免，對近戰攻擊提升為 4+。"
         }
       ],
       "baseSize": "25mm",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-wyches-opt1",
+          "nameEn": "Replace Splinter pistol",
+          "nameZh": "替換：碎裂手槍",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-wyches-opt1-std",
+          "choices": [
+            {
+              "id": "dr-wyches-opt1-std",
+              "labelEn": "Splinter pistol (default)",
+              "labelZh": "碎裂手槍（預設）"
+            },
+            {
+              "id": "dr-wyches-opt1-1",
+              "labelEn": "Blast pistol",
+              "labelZh": "爆能手槍",
+              "addsWeaponIds": [
+                "dr-wyches-blast-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wy-sp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-wyches-opt2",
+          "nameEn": "Replace Hekatarii blade",
+          "nameZh": "替換：女巫長刀",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-wyches-opt2-std",
+          "choices": [
+            {
+              "id": "dr-wyches-opt2-std",
+              "labelEn": "Hekatarii blade (default)",
+              "labelZh": "女巫長刀（預設）"
+            },
+            {
+              "id": "dr-wyches-opt2-1",
+              "labelEn": "Power weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "dr-wyches-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wy-hb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-wyches-opt3",
+          "nameEn": "Replace Splinter pistol + Hekatarii blade",
+          "nameZh": "替換：碎裂手槍＋女巫長刀",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-wyches-opt3-std",
+          "choices": [
+            {
+              "id": "dr-wyches-opt3-std",
+              "labelEn": "Splinter pistol + Hekatarii blade (default)",
+              "labelZh": "碎裂手槍＋女巫長刀（預設）"
+            },
+            {
+              "id": "dr-wyches-opt3-1",
+              "labelEn": "Gladiatorial weapons",
+              "labelZh": "角鬥士兵器",
+              "addsWeaponIds": [
+                "dr-w-wy-gw"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wy-sp",
+                "dr-w-wy-hb"
+              ],
+              "maxInUnit": 3
+            }
+          ],
+          "excludeLeaderModel": true
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 6
     },
     {
@@ -2257,10 +3049,11 @@
         "m": "7\"",
         "t": 4,
         "sv": "5+",
+        "invuln": "6+",
         "w": 2,
         "ld": "7+",
         "oc": 2,
-        "invuln": "6+"
+        "baseSize": "25mm"
       },
       "keywords": [
         "INFANTRY",
@@ -2274,9 +3067,26 @@
       ],
       "rangedWeapons": [
         {
+          "id": "dr-wracks-hexrifle",
+          "nameEn": "Hexrifle",
+          "nameZh": "咒術步槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "HEAVY",
+            "PRECISION"
+          ]
+        },
+        {
           "id": "dr-w-wr-lq",
           "nameEn": "Liquifier gun",
           "nameZh": "液化毒槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "D6",
           "skill": "N/A",
@@ -2286,9 +3096,39 @@
           "keywords": [
             "ANTI-INFANTRY 3+",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-wracks-ossefactor",
+          "nameEn": "Ossefactor",
+          "nameZh": "骨化槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "dr-wracks-stinger-pistol",
+          "nameEn": "Stinger pistol",
+          "nameZh": "毒刺手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "PISTOL"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2296,6 +3136,7 @@
           "id": "dr-w-wr-tt",
           "nameEn": "Twin torturer's tools",
           "nameZh": "雙聯刑具",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "3+",
@@ -2305,25 +3146,246 @@
           "keywords": [
             "ANTI-INFANTRY 4+",
             "TWIN-LINKED"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
+        },
+        {
+          "id": "dr-wracks-torturers-tool",
+          "nameEn": "Torturer's tool",
+          "nameZh": "拷問器具",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+"
+          ]
+        },
+        {
+          "id": "dr-wracks-power-weapon",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-wr-pain",
-          "nameEn": "Experimental Enhancements [Pain] & Torturer's Craft",
-          "nameZh": "實驗增幅 [痛苦賦能]（變 3A 或 4A 危險）＋命中逼震懾！",
+          "id": "dr-wracks-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-wracks-experimental-enhancements",
+          "nameEn": "Experimental Enhancements (Pain)",
+          "nameZh": "實驗強化（痛苦）",
           "type": "datasheet",
-          "textEn": "Fight Empower: melee becomes A3 (or A4 [HAZARDOUS]). After shooting/fighting, 1 non-Vehicle hit takes Battle-shock!",
-          "textZh": "近戰賦能升級為 3 刀（或 4 刀危險）；射擊或近戰命中敵軍強制戰鬥震懾檢定賺痛苦標記！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段選本單位戰鬥時，可花 1 枚痛苦標記強化並選一項至階段結束：非角色模型近戰武器攻擊次數為 3；或為 4 並具 [HAZARDOUS]。"
+        },
+        {
+          "id": "dr-wracks-torturers-craft",
+          "nameEn": "Torturer's Craft",
+          "nameZh": "拷問技藝",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後或近戰階段戰鬥後，選一個被命中的敵軍（載具除外）進行戰鬥震懾測試。"
         }
       ],
       "baseSize": "25mm",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-wracks-opt1",
+          "nameEn": "Replace Twin torturer's tools",
+          "nameZh": "替換：雙聯刑具",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-wracks-opt1-std",
+          "choices": [
+            {
+              "id": "dr-wracks-opt1-std",
+              "labelEn": "Twin torturer's tools (default)",
+              "labelZh": "雙聯刑具（預設）"
+            },
+            {
+              "id": "dr-wracks-opt1-1",
+              "labelEn": "Hexrifle + Torturer's tool",
+              "labelZh": "咒術步槍＋拷問器具",
+              "addsWeaponIds": [
+                "dr-wracks-hexrifle",
+                "dr-wracks-torturers-tool"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wr-tt"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "dr-wracks-opt2",
+          "nameEn": "Replace Twin torturer's tools",
+          "nameZh": "替換：雙聯刑具",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-wracks-opt2-std",
+          "choices": [
+            {
+              "id": "dr-wracks-opt2-std",
+              "labelEn": "Twin torturer's tools (default)",
+              "labelZh": "雙聯刑具（預設）"
+            },
+            {
+              "id": "dr-wracks-opt2-1",
+              "labelEn": "Liquifier gun + Torturer's tool",
+              "labelZh": "液化毒槍＋拷問器具",
+              "addsWeaponIds": [
+                "dr-w-wr-lq",
+                "dr-wracks-torturers-tool"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wr-tt"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "dr-wracks-opt3",
+          "nameEn": "Replace Twin torturer's tools",
+          "nameZh": "替換：雙聯刑具",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-wracks-opt3-std",
+          "choices": [
+            {
+              "id": "dr-wracks-opt3-std",
+              "labelEn": "Twin torturer's tools (default)",
+              "labelZh": "雙聯刑具（預設）"
+            },
+            {
+              "id": "dr-wracks-opt3-1",
+              "labelEn": "Ossefactor + Torturer's tool",
+              "labelZh": "骨化槍＋拷問器具",
+              "addsWeaponIds": [
+                "dr-wracks-ossefactor",
+                "dr-wracks-torturers-tool"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wr-tt"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "dr-wracks-opt4",
+          "nameEn": "Replace Twin torturer's tools",
+          "nameZh": "替換：雙聯刑具",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-wracks-opt4-std",
+          "choices": [
+            {
+              "id": "dr-wracks-opt4-std",
+              "labelEn": "Twin torturer's tools (default)",
+              "labelZh": "雙聯刑具（預設）"
+            },
+            {
+              "id": "dr-wracks-opt4-1",
+              "labelEn": "Stinger pistol + Torturer's tool",
+              "labelZh": "毒刺手槍＋拷問器具",
+              "addsWeaponIds": [
+                "dr-wracks-stinger-pistol",
+                "dr-wracks-torturers-tool"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wr-tt"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "dr-wracks-opt5",
+          "nameEn": "Replace Twin torturer's tools",
+          "nameZh": "替換：雙聯刑具",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-wracks-opt5-std",
+          "choices": [
+            {
+              "id": "dr-wracks-opt5-std",
+              "labelEn": "Twin torturer's tools (default)",
+              "labelZh": "雙聯刑具（預設）"
+            },
+            {
+              "id": "dr-wracks-opt5-1",
+              "labelEn": "Power weapon + Torturer's tool",
+              "labelZh": "動力武器＋拷問器具",
+              "addsWeaponIds": [
+                "dr-wracks-power-weapon",
+                "dr-wracks-torturers-tool"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wr-tt"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-wracks-opt6",
+          "nameEn": "Replace Twin torturer's tools",
+          "nameZh": "替換：雙聯刑具",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-wracks-opt6-std",
+          "choices": [
+            {
+              "id": "dr-wracks-opt6-std",
+              "labelEn": "Twin torturer's tools (default)",
+              "labelZh": "雙聯刑具（預設）"
+            },
+            {
+              "id": "dr-wracks-opt6-1",
+              "labelEn": "Power weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "dr-wracks-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-wr-tt"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 6
     },
     {
@@ -2335,19 +3397,23 @@
         {
           "models": 1,
           "basePoints": 75,
-          "repetitionTax": {
-            "4": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
         "m": "14\"",
         "t": 8,
         "sv": "4+",
+        "invuln": "6+",
         "w": 10,
         "ld": "7+",
         "oc": 2,
-        "invuln": "6+"
+        "baseSize": "60mm flying base"
       },
       "keywords": [
         "VEHICLE",
@@ -2366,15 +3432,27 @@
           "id": "dr-w-rai-dl",
           "nameEn": "Dark lance",
           "nameZh": "黑暗長矛",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "1",
           "skill": "3+",
           "strength": 12,
           "ap": -3,
           "damage": "D6+2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "ranged"
+          "keywords": []
+        },
+        {
+          "id": "dr-raider-disintegrator-cannon",
+          "nameEn": "Disintegrator cannon",
+          "nameZh": "分解砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -2382,31 +3460,99 @@
           "id": "dr-w-rai-bv",
           "nameEn": "Bladevanes and chainsnares",
           "nameZh": "艦刃與鎖鏈鉤",
+          "type": "melee",
           "range": "Melee",
           "attacks": "D3+3",
           "skill": "4+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-rai-v",
-          "nameEn": "Vanguard of the Dark City & Firing Deck 11",
-          "nameZh": "暗城先鋒（深打・陰謀團車上黏點／女巫 6\" 下車／苦役加刀！）",
+          "id": "dr-raider-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "dr-raider-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-raider-firing-deck-11",
+          "nameEn": "Firing Deck 11",
+          "nameZh": "射擊甲板 11",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 11 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
+          "id": "dr-raider-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-raider-splinter-racks",
+          "nameEn": "Splinter Racks (Pain)",
+          "nameZh": "碎晶彈架（痛苦）",
           "type": "datasheet",
-          "textEn": "Deep Strike, Firing Deck 11. Command phase pick Vanguard rule by passengers (Kabalites sticky objective / Wyches disembark 6\" / Wracks +A / re-roll Adv & Charge); Empowered re-rolls [ANTI] Hits!",
-          "textZh": "自帶深打＋射擊甲板 11！載陰謀團可在車內黏點、載女巫可 6\" 超距下車，賦能讓車載反步兵武器重擲命中！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段選本載具射擊時，可花 1 枚痛苦標記強化：車內有單位時，具 [ANTI] 的遠程武器攻擊可重擲命中。"
+        },
+        {
+          "id": "dr-raider-vanguard-of-the-dark-city",
+          "nameEn": "Vanguard of the Dark City",
+          "nameZh": "闇城先鋒",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，從「闇城先鋒」選一項能力，持續到你的下個指揮階段。"
+        },
+        {
+          "id": "dr-raider-masters-of-the-shadowed-sky",
+          "nameEn": "Masters of the Shadowed Sky",
+          "nameZh": "暗空之主",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段結束時，若本載具在你控制的據點範圍內且車內有密教戰士 (Kabalite Warriors)，該據點持續由你控制，直到對手在某階段結束時控制力高於你。"
+        },
+        {
+          "id": "dr-raider-speed-of-the-kill",
+          "nameEn": "Speed of the Kill",
+          "nameZh": "獵殺速度",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "巫靈 (Wyches) 單位從本載具下車時（緊急下車除外），須完全設置在 6\" 內。"
+        },
+        {
+          "id": "dr-raider-visions-of-butchery",
+          "nameEn": "Visions of Butchery",
+          "nameZh": "屠戮幻象",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "車內每有一個 Wracks 模型，本載具的刃翼與鏈網攻擊次數 +1。"
+        },
+        {
+          "id": "dr-raider-aethersails",
+          "nameEn": "Aethersails",
+          "nameZh": "以太帆",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "車內有黑暗靈族單位時，本載具可重擲突進與衝鋒擲骰。"
         }
       ],
       "baseSize": "Large Flying Base",
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "transportCapacity": 11,
       "transportRules": {
         "capacity": 11,
@@ -2423,9 +3569,39 @@
         ],
         "summaryZh": "可搭載 11 名黑暗靈族步兵（排除跳躍背包如天譴翼人；自帶深打與射擊甲板 11！）"
       },
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-raider-opt1",
+          "nameEn": "Replace Dark lance",
+          "nameZh": "替換：黑暗長矛",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-raider-opt1-std",
+          "choices": [
+            {
+              "id": "dr-raider-opt1-std",
+              "labelEn": "Dark lance (default)",
+              "labelZh": "黑暗長矛（預設）"
+            },
+            {
+              "id": "dr-raider-opt1-1",
+              "labelEn": "Disintegrator cannon",
+              "labelZh": "分解砲",
+              "addsWeaponIds": [
+                "dr-raider-disintegrator-cannon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-rai-dl"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "maxCopies": 6
+      "maxCopies": 6,
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "dr-venom",
@@ -2436,19 +3612,23 @@
         {
           "models": 1,
           "basePoints": 65,
-          "repetitionTax": {
-            "4": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
         "m": "14\"",
         "t": 6,
         "sv": "4+",
+        "invuln": "6+",
         "w": 6,
         "ld": "7+",
         "oc": 1,
-        "invuln": "6+"
+        "baseSize": "60mm flying base"
       },
       "keywords": [
         "VEHICLE",
@@ -2457,7 +3637,8 @@
         "FLY",
         "FRAME",
         "VENOM",
-        "AELDARI"
+        "AELDARI",
+        "STEALTH"
       ],
       "factionKeywords": [
         "DRUKHARI"
@@ -2465,8 +3646,9 @@
       "rangedWeapons": [
         {
           "id": "dr-w-ven-sc",
-          "nameEn": "Splinter cannon (x2)",
-          "nameZh": "雙聯碎裂機砲",
+          "nameEn": "Splinter cannon",
+          "nameZh": "碎裂機砲",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "3",
           "skill": "3+",
@@ -2477,8 +3659,25 @@
             "ANTI-INFANTRY 3+",
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 2,
-          "type": "ranged"
+          "baseline": true
+        },
+        {
+          "id": "dr-venom-twin-splinter-rifle",
+          "nameEn": "Twin splinter rifle",
+          "nameZh": "雙聯碎晶步槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "RAPID FIRE 2",
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2486,31 +3685,75 @@
           "id": "dr-w-ven-bv",
           "nameEn": "Bladevanes",
           "nameZh": "艦刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 5,
           "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-ven-sp",
-          "nameEn": "Athletic Split (10 -> 5+5) & Aerialists & Rapid Deployment [Pain]",
-          "nameZh": "10 人拆 5+5 上艇＋戰後跳回艇內＋賦能突進下車！",
+          "id": "dr-venom-deadly-demise-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命殉爆 1",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 1 點致命傷。"
+        },
+        {
+          "id": "dr-venom-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-venom-firing-deck-6",
+          "nameEn": "Firing Deck 6",
+          "nameZh": "射擊甲板 6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 6 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
+          "id": "dr-venom-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "dr-venom-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-venom-rapid-deployment",
+          "nameEn": "Rapid Deployment (Pain)",
+          "nameZh": "快速部署（痛苦）",
           "type": "datasheet",
-          "textEn": "Deep Strike, Stealth, Firing Deck 6. Split 1 Kabalites/Hand of Archon/Wyches into two 5-man squads at Declare Battle Formations! End of Fight: empty Venom re-embarks <=6 models within 6\"! Movement Empower: disembark after Advancing!",
-          "textZh": "深打＋隱匿＋射擊甲板 6！開局可將 10 人陰謀團／執政官之手／女巫拆為兩支 5 人隊；近戰結束空艇 6\" 免費跳回，賦能支援突進後下車！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段本載具突進時，可花 1 枚痛苦標記強化：突進後單位仍可進行衝擊下車移動 (shock disembark move)。"
+        },
+        {
+          "id": "dr-venom-aerialists",
+          "nameEn": "Aerialists",
+          "nameZh": "空中特技",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段結束時若車內無模型，可讓完全在 6\" 內、最多 6 個模型、不可飛行且未接戰的友方黑暗靈族步兵單位登車（同回合下車過也可）。"
         }
       ],
       "baseSize": "Large Flying Base",
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "transportCapacity": 6,
       "transportRules": {
         "capacity": 6,
@@ -2527,9 +3770,39 @@
         ],
         "summaryZh": "可搭載 6 名黑暗靈族步兵（排除跳包；支援開局將 10 人陰謀團／女巫／執政官之手拆成兩組 5 人隊登艇！）"
       },
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-venom-opt1",
+          "nameEn": "Replace Twin splinter rifle",
+          "nameZh": "替換：雙聯碎晶步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-venom-opt1-std",
+          "choices": [
+            {
+              "id": "dr-venom-opt1-std",
+              "labelEn": "Twin splinter rifle (default)",
+              "labelZh": "雙聯碎晶步槍（預設）"
+            },
+            {
+              "id": "dr-venom-opt1-1",
+              "labelEn": "Splinter cannon",
+              "labelZh": "碎裂機砲",
+              "addsWeaponIds": [
+                "dr-w-ven-sc"
+              ],
+              "deductsWeaponIds": [
+                "dr-venom-twin-splinter-rifle"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "maxCopies": 6
+      "maxCopies": 6,
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "dr-hand-of-the-archon",
@@ -2546,17 +3819,18 @@
         "m": "7\"",
         "t": 3,
         "sv": "4+",
+        "invuln": "6+",
         "w": 1,
         "ld": "7+",
         "oc": 1,
-        "invuln": "6+"
+        "baseSize": "25mm"
       },
       "keywords": [
         "INFANTRY",
-        "GRENADES",
         "KABAL",
         "HAND OF THE ARCHON",
-        "AELDARI"
+        "AELDARI",
+        "GRENADES"
       ],
       "factionKeywords": [
         "DRUKHARI"
@@ -2564,8 +3838,9 @@
       "rangedWeapons": [
         {
           "id": "dr-w-ha-sr",
-          "nameEn": "Splinter rifle / Shardcarbine",
-          "nameZh": "碎裂步槍／碎片卡賓",
+          "nameEn": "Splinter rifle",
+          "nameZh": "碎裂步槍",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
@@ -2575,30 +3850,45 @@
           "keywords": [
             "ANTI-INFANTRY 3+",
             "ASSAULT"
-          ],
-          "defaultCount": 7,
-          "type": "ranged"
+          ]
         },
         {
-          "id": "dr-w-ha-dl",
-          "nameEn": "Dark lance",
-          "nameZh": "黑暗長矛",
-          "range": "36\"",
+          "id": "dr-hand-of-the-archon-blast-pistol",
+          "nameEn": "Blast pistol",
+          "nameZh": "爆能手槍",
+          "type": "ranged",
+          "range": "6\"",
           "attacks": "1",
-          "skill": "4+",
-          "strength": 12,
+          "skill": "3+",
+          "strength": 8,
           "ap": -3,
-          "damage": "D6+2",
+          "damage": "D3",
           "keywords": [
-            "HEAVY"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-splinter-pistol",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ]
         },
         {
           "id": "dr-w-ha-bl",
           "nameEn": "Blaster",
           "nameZh": "爆能槍",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
@@ -2607,44 +3897,512 @@
           "damage": "D6+1",
           "keywords": [
             "ASSAULT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-shredder",
+          "nameEn": "Shredder",
+          "nameZh": "撕裂槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "dr-w-ha-dl",
+          "nameEn": "Dark lance",
+          "nameZh": "黑暗長矛",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "HEAVY"
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-splinter-cannon",
+          "nameEn": "Splinter cannon",
+          "nameZh": "碎裂機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "HEAVY",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-stinger-pistol",
+          "nameEn": "Stinger pistol",
+          "nameZh": "毒刺手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-shardcarbine",
+          "nameEn": "Shardcarbine",
+          "nameZh": "碎片卡賓",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "dr-w-ha-ccw",
-          "nameEn": "Close combat weapon / Razorflail",
-          "nameZh": "近戰武器／剃刀鏈枷",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "3+",
           "strength": 3,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 10,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "dr-hand-of-the-archon-power-weapon",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+"
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-pain-sculptors",
+          "nameEn": "Pain sculptors",
+          "nameZh": "痛苦雕刻刀",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-razorflail",
+          "nameEn": "Razorflail",
+          "nameZh": "剃刀連枷",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-ha-pain",
-          "nameEn": "Assassins' Poisons [Pain] & Archon's Will",
-          "nameZh": "刺客劇毒 [痛苦賦能]（致命命中＋精準）＋帶領袖斥候 7\"！",
+          "id": "dr-hand-of-the-archon-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "dr-hand-of-the-archon-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-hand-of-the-archon-assassins-poisons",
+          "nameEn": "Assassins' Poisons (Pain)",
+          "nameZh": "刺客之毒（痛苦）",
           "type": "datasheet",
-          "textEn": "Scouts 7\" (grants to attached Leader!). Empower: non-Lance/Blaster weapons gain [LETHAL HITS] & [PRECISION]. Pick 1 objective at R1 -> 5++ & OC 3 on it!",
-          "textZh": "全隊斥候 7\"（連附掛執政官也享斥候！），對選定據點變 5++ 與 OC 3，賦能全隊獲 [致命命中]＋[精準]！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段或近戰階段選本單位行動時，可花 1 枚痛苦標記強化：全隊武器（爆能手槍、爆能槍與暗黑長槍除外）具 [LETHAL HITS] 與 [PRECISION]。"
+        },
+        {
+          "id": "dr-hand-of-the-archon-archons-will",
+          "nameEn": "Archon's Will",
+          "nameZh": "執政官意志",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "第一戰輪開始時選一個據點；本單位在其範圍內且未受戰鬥震懾時，全隊具 5+ 無敵豁免且 OC 為 3。"
+        },
+        {
+          "id": "dr-hand-of-the-archon-kabalite-icon",
+          "nameEn": "Kabalite Icon",
+          "nameZh": "密教聖像",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位未受戰鬥震懾時，持有者 OC +1。"
+        },
+        {
+          "id": "dr-hand-of-the-archon-phantasm-grenade-launcher",
+          "nameEn": "Phantasm Grenade Launcher",
+          "nameZh": "幻影榴彈發射器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位具煙霧 (SMOKE) 關鍵字。"
+        },
+        {
+          "id": "dr-hand-of-the-archon-stimm-needler",
+          "nameEn": "Stimm-needler",
+          "nameZh": "興奮劑注射器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每回合一次，所屬單位首次豁免失敗時，該攻擊傷害改為 0。"
+        },
+        {
+          "id": "dr-hand-of-the-archon-archons-retinue",
+          "nameEn": "ARCHON'S RETINUE",
+          "nameZh": "執政官隨從",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "開戰編組有領袖附掛時，該領袖單位獲得斥候 7\"。"
         }
       ],
       "baseSize": "25mm",
+      "wargearOptions": [
+        {
+          "id": "dr-hand-of-the-archon-opt1",
+          "nameEn": "Replace Close combat weapon",
+          "nameZh": "替換：近戰武器",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt1-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt1-std",
+              "labelEn": "Close combat weapon (default)",
+              "labelZh": "近戰武器（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt1-1",
+              "labelEn": "Power weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-ccw"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt2",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt2-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt2-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt2-1",
+              "labelEn": "Blast pistol",
+              "labelZh": "爆能手槍",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-blast-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt2-2",
+              "labelEn": "Splinter pistol",
+              "labelZh": "碎裂手槍",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-splinter-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt3-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt3-1",
+              "labelEn": "Kabalite icon",
+              "labelZh": "密教聖像",
+              "grantsAbilityNoteZh": "密教聖像：所屬單位未受戰鬥震懾時，持有者 OC +1。"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt3-2",
+              "labelEn": "Phantasm grenade launcher",
+              "labelZh": "幻影榴彈發射器",
+              "grantsAbilityNoteZh": "幻影榴彈發射器：所屬單位具煙霧 (SMOKE) 關鍵字。"
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt4",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt4-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt4-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt4-1",
+              "labelEn": "Blaster",
+              "labelZh": "爆能槍",
+              "addsWeaponIds": [
+                "dr-w-ha-bl"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt4-2",
+              "labelEn": "Shredder",
+              "labelZh": "撕裂槍",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-shredder"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt5",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt5-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt5-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt5-1",
+              "labelEn": "Dark lance",
+              "labelZh": "黑暗長矛",
+              "addsWeaponIds": [
+                "dr-w-ha-dl"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt5-2",
+              "labelEn": "Splinter cannon",
+              "labelZh": "碎裂機砲",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-splinter-cannon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt6",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt6-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt6-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt6-1",
+              "labelEn": "Stinger pistol",
+              "labelZh": "毒刺手槍",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-stinger-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt7",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt7-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt7-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt7-1",
+              "labelEn": "Shardcarbine",
+              "labelZh": "碎片卡賓",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-shardcarbine"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt8",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt8-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt8-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt8-1",
+              "labelEn": "Pain sculptors",
+              "labelZh": "痛苦雕刻刀",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-pain-sculptors"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt9",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt9-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt9-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt9-1",
+              "labelEn": "Splinter pistol + Razorflail",
+              "labelZh": "碎裂手槍＋剃刀連枷",
+              "addsWeaponIds": [
+                "dr-hand-of-the-archon-splinter-pistol",
+                "dr-hand-of-the-archon-razorflail"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-ha-sr"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hand-of-the-archon-opt10",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-hand-of-the-archon-opt10-std",
+          "choices": [
+            {
+              "id": "dr-hand-of-the-archon-opt10-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-hand-of-the-archon-opt10-1",
+              "labelEn": "Stimm-needler",
+              "labelZh": "興奮劑注射器",
+              "grantsAbilityNoteZh": "興奮劑注射器：每回合一次，所屬單位首次豁免失敗時，該攻擊傷害改為 0。"
+            }
+          ]
+        }
+      ],
+      "isLegends": false,
+      "maxCopies": 3,
       "preGameTags": [
         "Scouts"
-      ],
-      "wargearOptions": [],
-      "isLegends": false,
-      "maxCopies": 3
+      ]
     },
     {
       "id": "dr-incubi",
@@ -2655,26 +4413,31 @@
         {
           "models": 5,
           "basePoints": 90,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 10,
           "basePoints": 180,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
         "m": "7\"",
         "t": 3,
         "sv": "3+",
+        "invuln": "5+",
         "w": 1,
         "ld": "6+",
         "oc": 1,
-        "invuln": "5+"
+        "baseSize": "28.5mm"
       },
       "keywords": [
         "INFANTRY",
@@ -2691,31 +4454,129 @@
           "id": "dr-w-inc-kl",
           "nameEn": "Klaive",
           "nameZh": "夢魘巨刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
           "strength": 5,
           "ap": -2,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "dr-incubi-demiklaives-single-blade",
+          "nameEn": "Demiklaives - single blade",
+          "nameZh": "雙刃劍（單刃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "dr-incubi-demiklaives-dual-blades",
+          "nameEn": "Demiklaives - dual blades",
+          "nameZh": "雙刃劍（雙刃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-inc-pain",
-          "nameEn": "Decapitating Strikes [Pain] & Tormentors",
-          "nameZh": "斬首打擊 [痛苦賦能]（對步兵毀滅創傷！）＋接戰逼震懾 +1 命中！",
+          "id": "dr-incubi-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-incubi-decapitating-strikes",
+          "nameEn": "Decapitating Strikes (Pain)",
+          "nameZh": "斬首打擊（痛苦）",
           "type": "datasheet",
-          "textEn": "Fight Empower: melee vs INFANTRY gains [DEVASTATING WOUNDS]! Start of Fight: engaged enemies take Battle-shock; +1 Hit vs Battle-shocked; 1 Shrine token per 5 models!",
-          "textZh": "近戰開始逼迫接戰敵軍震懾（打震懾 +1 命中），賦能對步兵獲 [毀滅創傷]，每 5 人配 1 枚神龕改 6！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段選本單位戰鬥時，可花 1 枚痛苦標記強化：近戰攻擊步兵具 [DEVASTATING WOUNDS]。"
+        },
+        {
+          "id": "dr-incubi-tormentors",
+          "nameEn": "Tormentors",
+          "nameZh": "折磨者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段開始時，與具此能力單位接戰的每個敵軍須進行戰鬥震懾測試；近戰攻擊受戰鬥震懾的單位命中 +1。"
+        },
+        {
+          "id": "dr-incubi-incubi-shrine-token",
+          "nameEn": "Incubi Shrine Token",
+          "nameZh": "夢魘武士聖殿標記",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每枚標記每場戰鬥一次：可將一個 Klaivex 或 Incubi 模型的一顆命中或致傷骰改為未修正 6。",
+          "oncePerBattle": true
         }
       ],
       "baseSize": "28.5mm",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-incubi-opt1",
+          "nameEn": "Replace Klaive",
+          "nameZh": "替換：夢魘巨刃",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-incubi-opt1-std",
+          "choices": [
+            {
+              "id": "dr-incubi-opt1-std",
+              "labelEn": "Klaive (default)",
+              "labelZh": "夢魘巨刃（預設）"
+            },
+            {
+              "id": "dr-incubi-opt1-1",
+              "labelEn": "Demiklaives",
+              "labelZh": "雙刃劍",
+              "addsWeaponIds": [
+                "dr-incubi-demiklaives-single-blade",
+                "dr-incubi-demiklaives-dual-blades"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-inc-kl"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-incubi-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-incubi-opt2-std",
+          "choices": [
+            {
+              "id": "dr-incubi-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-incubi-opt2-1",
+              "labelEn": "Incubi Shrine token",
+              "labelZh": "夢魘武士聖殿標記",
+              "grantsAbilityNoteZh": "夢魘武士聖殿標記：每枚標記每場戰鬥一次：可將一個 Klaivex 或 Incubi 模型的一顆命中或致傷骰改為未修正 6。"
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -2747,16 +4608,18 @@
         "m": "8\"",
         "t": 3,
         "sv": "7+",
+        "invuln": "5+",
         "w": 1,
         "ld": "7+",
         "oc": 1,
-        "invuln": "5+"
+        "baseSize": "28.5mm"
       },
       "keywords": [
         "INFANTRY",
         "BLADES FOR HIRE",
         "MANDRAKES",
-        "AELDARI"
+        "AELDARI",
+        "STEALTH"
       ],
       "factionKeywords": [
         "DRUKHARI"
@@ -2766,18 +4629,18 @@
           "id": "dr-w-md-bb",
           "nameEn": "Baleblast",
           "nameZh": "惡焰爆破",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "3+",
           "strength": 5,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
           "keywords": [
             "ASSAULT",
-            "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+            "DEVASTATING WOUNDS",
+            "IGNORES COVER"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2785,34 +4648,76 @@
           "id": "dr-w-md-gb",
           "nameEn": "Glimmersteel blade",
           "nameZh": "微光鋼刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
           "strength": 5,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "dr-mandrakes-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-mandrakes-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-mandrakes-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "dr-mandrakes-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
           "id": "dr-ab-md-fp",
-          "nameEn": "Fade Away (Up-Down) & Shadow Pain",
-          "nameZh": "暗影傳送（滲透＋隱匿＋敵回合末全場傳送！）",
+          "nameEn": "Fade Away (Pain)",
+          "nameZh": "淡出（痛苦）",
           "type": "datasheet",
-          "textEn": "Infiltrators, Stealth, 5++ invuln. End of opponent's turn lift into Reserves & Deep Strike next turn! // TODO: 待勘誤核對 (11E) 11版專屬 Pain 賦能條文",
-          "textZh": "滲透＋隱匿＋5++，敵回合末免費隱入暗影重降戰場，全陣營最強做任務神隊！（// TODO: 待勘誤核對 (11E) 11版專屬 Pain 賦能條文）"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時若未接戰，可花 1 枚痛苦標記強化，並移入戰略預備隊。"
+        },
+        {
+          "id": "dr-mandrakes-shade-weavers",
+          "nameEn": "Shade Weavers",
+          "nameZh": "織影者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "只有 18\" 內的敵方模型能以遠程攻擊指定本單位。"
         }
       ],
       "baseSize": "28.5mm",
-      "preGameTags": [
-        "Infiltrators"
-      ],
       "wargearOptions": [],
       "isLegends": false,
-      "maxCopies": 3
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike",
+        "Infiltrators"
+      ]
     },
     {
       "id": "dr-scourges-heavy",
@@ -2823,53 +4728,41 @@
         {
           "models": 5,
           "basePoints": 110,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
         "m": "14\"",
         "t": 3,
         "sv": "4+",
+        "invuln": "5+",
         "w": 1,
-        "ld": "6+",
+        "ld": "7+",
         "oc": 1,
-        "invuln": "5+"
+        "baseSize": "32mm"
       },
       "keywords": [
         "INFANTRY",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "BLADES FOR HIRE",
         "SCOURGES",
-        "AELDARI"
+        "AELDARI",
+        "GRENADES"
       ],
       "factionKeywords": [
         "DRUKHARI"
       ],
       "rangedWeapons": [
         {
-          "id": "dr-w-sch-dl",
-          "nameEn": "Dark lance / Haywire blaster",
-          "nameZh": "黑暗長矛（4 支）",
-          "range": "36\"",
-          "attacks": "1",
-          "skill": "4+",
-          "strength": 12,
-          "ap": -3,
-          "damage": "D6+2",
-          "keywords": [
-            "HEAVY"
-          ],
-          "defaultCount": 4,
-          "type": "ranged"
-        },
-        {
           "id": "dr-w-sch-sc",
-          "nameEn": "Shardcarbine (Solarite)",
+          "nameEn": "Shardcarbine",
           "nameZh": "碎片卡賓",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "3",
           "skill": "3+",
@@ -2880,8 +4773,137 @@
             "ANTI-INFANTRY 3+",
             "ASSAULT"
           ],
-          "defaultCount": 1,
-          "type": "ranged"
+          "fixedCount": 1
+        },
+        {
+          "id": "dr-scourges-heavy-splinter-cannon",
+          "nameEn": "Splinter cannon",
+          "nameZh": "碎裂機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "HEAVY",
+            "SUSTAINED HITS 1"
+          ],
+          "fixedCount": 4
+        },
+        {
+          "id": "dr-scourges-heavy-blast-pistol",
+          "nameEn": "Blast pistol",
+          "nameZh": "爆能手槍",
+          "type": "ranged",
+          "range": "6\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "dr-scourges-heavy-splinter-pistol",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "dr-scourges-heavy-blaster",
+          "nameEn": "Blaster",
+          "nameZh": "爆能槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "dr-w-sch-dl",
+          "nameEn": "Dark lance",
+          "nameZh": "黑暗長矛",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [
+            "HEAVY"
+          ]
+        },
+        {
+          "id": "dr-scourges-heavy-haywire-blaster",
+          "nameEn": "Haywire blaster",
+          "nameZh": "電磁爆破槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "4+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "3",
+          "keywords": [
+            "ANTI-VEHICLE 4+",
+            "DEVASTATING WOUNDS",
+            "HEAVY"
+          ]
+        },
+        {
+          "id": "dr-scourges-heavy-heat-lance",
+          "nameEn": "Heat lance",
+          "nameZh": "熱能長槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "ASSAULT",
+            "HEAVY",
+            "MELTA 3"
+          ]
+        },
+        {
+          "id": "dr-scourges-heavy-shredder",
+          "nameEn": "Shredder",
+          "nameZh": "撕裂槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TORRENT"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2889,34 +4911,205 @@
           "id": "dr-w-sch-ccw",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "3+",
           "strength": 3,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 5,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "dr-scourges-heavy-power-weapon",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-sch-pain",
-          "nameEn": "Winged Strike [Pain] & Shoot-and-Scoot 6\"",
-          "nameZh": "飛翼重火 [痛苦賦能]（全重擲命中）＋射完免費飛 6\"！",
+          "id": "dr-scourges-heavy-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-scourges-heavy-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-scourges-heavy-winged-strike",
+          "nameEn": "Winged Strike (Pain)",
+          "nameZh": "飛翼打擊（痛苦）",
           "type": "datasheet",
-          "textEn": "Deep Strike, 5++. Shooting Empower: re-roll ALL ranged Hit rolls! After shooting, make a free 6\" Normal move behind cover (no charge)!",
-          "textZh": "4 支暗矛／干擾砲高空狙擊！射擊賦能全重擲命中，射完免費飛 6\" 躲回牆後！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段選本單位射擊時，可花 1 枚痛苦標記強化：遠程攻擊可重擲命中。"
+        },
+        {
+          "id": "dr-scourges-heavy-airborne-evasion",
+          "nameEn": "Airborne Evasion",
+          "nameZh": "空中閃避",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，若未接戰，可進行最多 6\" 的一般移動；這麼做則本回合不可宣告衝鋒。"
         }
       ],
       "baseSize": "32mm",
+      "wargearOptions": [
+        {
+          "id": "dr-scourges-heavy-opt1",
+          "nameEn": "Replace Shardcarbine",
+          "nameZh": "替換：碎片卡賓",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-scourges-heavy-opt1-std",
+          "choices": [
+            {
+              "id": "dr-scourges-heavy-opt1-std",
+              "labelEn": "Shardcarbine (default)",
+              "labelZh": "碎片卡賓（預設）"
+            },
+            {
+              "id": "dr-scourges-heavy-opt1-1",
+              "labelEn": "Blast pistol + Power weapon",
+              "labelZh": "爆能手槍＋動力武器",
+              "addsWeaponIds": [
+                "dr-scourges-heavy-blast-pistol",
+                "dr-scourges-heavy-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-sch-sc"
+              ]
+            },
+            {
+              "id": "dr-scourges-heavy-opt1-2",
+              "labelEn": "Splinter pistol + Power weapon",
+              "labelZh": "碎裂手槍＋動力武器",
+              "addsWeaponIds": [
+                "dr-scourges-heavy-splinter-pistol",
+                "dr-scourges-heavy-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-sch-sc"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-scourges-heavy-opt2",
+          "nameEn": "Replace Splinter cannon",
+          "nameZh": "替換：碎裂機砲",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-scourges-heavy-opt2-std",
+          "choices": [
+            {
+              "id": "dr-scourges-heavy-opt2-std",
+              "labelEn": "Splinter cannon (default)",
+              "labelZh": "碎裂機砲（預設）"
+            },
+            {
+              "id": "dr-scourges-heavy-opt2-1",
+              "labelEn": "Blaster",
+              "labelZh": "爆能槍",
+              "addsWeaponIds": [
+                "dr-scourges-heavy-blaster"
+              ],
+              "deductsWeaponIds": [
+                "dr-scourges-heavy-splinter-cannon"
+              ],
+              "maxPerNModels": {
+                "max": 4,
+                "per": 5
+              }
+            },
+            {
+              "id": "dr-scourges-heavy-opt2-2",
+              "labelEn": "Dark lance (+5 pts)",
+              "labelZh": "黑暗長矛（+5 pts）",
+              "addsWeaponIds": [
+                "dr-w-sch-dl"
+              ],
+              "deductsWeaponIds": [
+                "dr-scourges-heavy-splinter-cannon"
+              ],
+              "pointsDelta": 5,
+              "maxPerNModels": {
+                "max": 4,
+                "per": 5
+              }
+            },
+            {
+              "id": "dr-scourges-heavy-opt2-3",
+              "labelEn": "Haywire blaster (+5 pts)",
+              "labelZh": "電磁爆破槍（+5 pts）",
+              "addsWeaponIds": [
+                "dr-scourges-heavy-haywire-blaster"
+              ],
+              "deductsWeaponIds": [
+                "dr-scourges-heavy-splinter-cannon"
+              ],
+              "pointsDelta": 5,
+              "maxPerNModels": {
+                "max": 4,
+                "per": 5
+              }
+            },
+            {
+              "id": "dr-scourges-heavy-opt2-4",
+              "labelEn": "Heat lance",
+              "labelZh": "熱能長槍",
+              "addsWeaponIds": [
+                "dr-scourges-heavy-heat-lance"
+              ],
+              "deductsWeaponIds": [
+                "dr-scourges-heavy-splinter-cannon"
+              ],
+              "maxPerNModels": {
+                "max": 4,
+                "per": 5
+              }
+            },
+            {
+              "id": "dr-scourges-heavy-opt2-5",
+              "labelEn": "Shredder",
+              "labelZh": "撕裂槍",
+              "addsWeaponIds": [
+                "dr-scourges-heavy-shredder"
+              ],
+              "deductsWeaponIds": [
+                "dr-scourges-heavy-splinter-cannon"
+              ],
+              "maxPerNModels": {
+                "max": 4,
+                "per": 5
+              }
+            }
+          ],
+          "excludeLeaderModel": true
+        }
+      ],
+      "isLegends": false,
+      "maxCopies": 3,
       "preGameTags": [
         "Deep Strike"
-      ],
-      "wargearOptions": [],
-      "isLegends": false,
-      "maxCopies": 3
+      ]
     },
     {
       "id": "dr-scourges-carbines",
@@ -2938,19 +5131,20 @@
         "m": "14\"",
         "t": 3,
         "sv": "4+",
+        "invuln": "5+",
         "w": 1,
-        "ld": "6+",
+        "ld": "7+",
         "oc": 1,
-        "invuln": "5+"
+        "baseSize": "32mm"
       },
       "keywords": [
         "INFANTRY",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "BLADES FOR HIRE",
         "SCOURGES",
-        "AELDARI"
+        "AELDARI",
+        "GRENADES"
       ],
       "factionKeywords": [
         "DRUKHARI"
@@ -2960,6 +5154,7 @@
           "id": "dr-w-scc-sc",
           "nameEn": "Shardcarbine",
           "nameZh": "碎片卡賓",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "3",
           "skill": "3+",
@@ -2969,9 +5164,70 @@
           "keywords": [
             "ANTI-INFANTRY 3+",
             "ASSAULT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-scourges-carbines-blast-pistol",
+          "nameEn": "Blast pistol",
+          "nameZh": "爆能手槍",
+          "type": "ranged",
+          "range": "6\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "dr-scourges-carbines-splinter-pistol",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ]
+        },
+        {
+          "id": "dr-scourges-carbines-blaster",
+          "nameEn": "Blaster",
+          "nameZh": "爆能槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "dr-scourges-carbines-shredder",
+          "nameEn": "Shredder",
+          "nameZh": "撕裂槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "TORRENT"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2979,34 +5235,149 @@
           "id": "dr-w-scc-ccw",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "3+",
           "strength": 3,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "dr-scourges-carbines-power-weapon",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-scc-pain",
-          "nameEn": "6\" Deep Strike [Pain] & Shredding Volley (Army +1 AP!)",
-          "nameZh": "6\" 深打 [痛苦賦能]＋射中目標全軍遠程 AP +1！",
+          "id": "dr-scourges-carbines-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-scourges-carbines-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-scourges-carbines-swooping-descent",
+          "nameEn": "Swooping Descent (Pain)",
+          "nameZh": "俯衝降落（痛苦）",
           "type": "datasheet",
-          "textEn": "Deep Strike, 5++. Movement Empower: Deep Strike >6\" away! After shooting, 1 enemy hit suffers +1 AP from all friendly DRUKHARI ranged attacks this phase!",
-          "textZh": "75 分超強輔助！賦能可 6\" 深打降落，射中敵軍直接幫全軍遠程 AP +1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段可花 1 枚痛苦標記強化：以深打進場時可設置在距所有敵軍水平 6\" 以外；若在敵軍 8\" 內則本回合不可宣告衝鋒。"
+        },
+        {
+          "id": "dr-scourges-carbines-murderous-crossfire",
+          "nameEn": "Murderous Crossfire",
+          "nameZh": "致命交叉火力",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊後選一個被命中的敵軍單位；本階段內友方黑暗靈族遠程攻擊它 AP 改善 1。同一敵軍每回合限一次。"
         }
       ],
       "baseSize": "32mm",
+      "wargearOptions": [
+        {
+          "id": "dr-scourges-carbines-opt1",
+          "nameEn": "Replace Shardcarbine",
+          "nameZh": "替換：碎片卡賓",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-scourges-carbines-opt1-std",
+          "choices": [
+            {
+              "id": "dr-scourges-carbines-opt1-std",
+              "labelEn": "Shardcarbine (default)",
+              "labelZh": "碎片卡賓（預設）"
+            },
+            {
+              "id": "dr-scourges-carbines-opt1-1",
+              "labelEn": "Blast pistol + Power weapon",
+              "labelZh": "爆能手槍＋動力武器",
+              "addsWeaponIds": [
+                "dr-scourges-carbines-blast-pistol",
+                "dr-scourges-carbines-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-scc-sc"
+              ]
+            },
+            {
+              "id": "dr-scourges-carbines-opt1-2",
+              "labelEn": "Splinter pistol + Power weapon",
+              "labelZh": "碎裂手槍＋動力武器",
+              "addsWeaponIds": [
+                "dr-scourges-carbines-splinter-pistol",
+                "dr-scourges-carbines-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-scc-sc"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-scourges-carbines-opt2",
+          "nameEn": "Replace Shardcarbine",
+          "nameZh": "替換：碎片卡賓",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-scourges-carbines-opt2-std",
+          "choices": [
+            {
+              "id": "dr-scourges-carbines-opt2-std",
+              "labelEn": "Shardcarbine (default)",
+              "labelZh": "碎片卡賓（預設）"
+            },
+            {
+              "id": "dr-scourges-carbines-opt2-1",
+              "labelEn": "Blaster",
+              "labelZh": "爆能槍",
+              "addsWeaponIds": [
+                "dr-scourges-carbines-blaster"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-scc-sc"
+              ]
+            },
+            {
+              "id": "dr-scourges-carbines-opt2-2",
+              "labelEn": "Shredder",
+              "labelZh": "撕裂槍",
+              "addsWeaponIds": [
+                "dr-scourges-carbines-shredder"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-scc-sc"
+              ]
+            }
+          ]
+        }
+      ],
+      "isLegends": false,
+      "maxCopies": 3,
       "preGameTags": [
         "Deep Strike"
-      ],
-      "wargearOptions": [],
-      "isLegends": false,
-      "maxCopies": 3
+      ]
     },
     {
       "id": "dr-hellions",
@@ -3017,26 +5388,31 @@
         {
           "models": 5,
           "basePoints": 90,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 10,
           "basePoints": 180,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
         "m": "14\"",
         "t": 4,
         "sv": "4+",
+        "invuln": "6+",
         "w": 2,
         "ld": "7+",
         "oc": 1,
-        "invuln": "6+"
+        "baseSize": "32mm flying base"
       },
       "keywords": [
         "MOUNTED",
@@ -3053,6 +5429,7 @@
           "id": "dr-w-hel-sp",
           "nameEn": "Splinter pods",
           "nameZh": "碎裂雙莢",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "3+",
@@ -3063,9 +5440,24 @@
             "ANTI-INFANTRY 3+",
             "ASSAULT",
             "TWIN-LINKED"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-hellions-splinter-pistol",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3073,6 +5465,7 @@
           "id": "dr-w-hel-hg",
           "nameEn": "Hellglaive",
           "nameZh": "地獄長刀",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
@@ -3083,27 +5476,176 @@
             "LANCE",
             "SUSTAINED HITS 1"
           ],
-          "defaultCount": 1,
-          "type": "melee"
+          "baseline": true
+        },
+        {
+          "id": "dr-hellions-power-weapon",
+          "nameEn": "Power weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "LANCE",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "dr-hellions-stunclaw",
+          "nameEn": "Stunclaw",
+          "nameZh": "震昏爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "LANCE",
+            "PRECISION"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-hel-pain",
-          "nameEn": "Battlefield Butchery [Pain] & Skyboard Evasion",
-          "nameZh": "戰場屠宰 [痛苦賦能]（+1A/+1S）＋敵近 8\" 滑走 D6\"！",
+          "id": "dr-hellions-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-hellions-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-hellions-battlefield-butchery",
+          "nameEn": "Battlefield Butchery (Pain)",
+          "nameZh": "戰場屠宰（痛苦）",
           "type": "datasheet",
-          "textEn": "Deep Strike. Fight Empower: melee +1 Attack & +1 Strength! When enemy ends move within 8\", move up to D6\".",
-          "textZh": "深打 D2 長矛連擊 1 砍刀！近戰賦能 +1A/+1S，敵靠近 8\" 內還能滑板逃逸 D6\"！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段選本單位戰鬥時，可花 1 枚痛苦標記強化：近戰武器攻擊次數與力量 +1。"
+        },
+        {
+          "id": "dr-hellions-skyboard-evasion",
+          "nameEn": "Skyboard Evasion",
+          "nameZh": "飛板閃避",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+        },
+        {
+          "id": "dr-hellions-phantasm-grenade-launcher",
+          "nameEn": "Phantasm Grenade Launcher",
+          "nameZh": "幻影榴彈發射器",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位具煙霧 (SMOKE) 與手榴彈 (GRENADES) 關鍵字。"
         }
       ],
       "baseSize": "Small Flying Base",
+      "wargearOptions": [
+        {
+          "id": "dr-hellions-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-hellions-opt1-std",
+          "choices": [
+            {
+              "id": "dr-hellions-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-hellions-opt1-1",
+              "labelEn": "Phantasm grenade launcher",
+              "labelZh": "幻影榴彈發射器",
+              "grantsAbilityNoteZh": "幻影榴彈發射器：所屬單位具煙霧 (SMOKE) 與手榴彈 (GRENADES) 關鍵字。"
+            }
+          ]
+        },
+        {
+          "id": "dr-hellions-opt2",
+          "nameEn": "Replace Hellglaive",
+          "nameZh": "替換：地獄長刀",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-hellions-opt2-std",
+          "choices": [
+            {
+              "id": "dr-hellions-opt2-std",
+              "labelEn": "Hellglaive (default)",
+              "labelZh": "地獄長刀（預設）"
+            },
+            {
+              "id": "dr-hellions-opt2-1",
+              "labelEn": "Splinter pistol + Power weapon",
+              "labelZh": "碎裂手槍＋動力武器",
+              "addsWeaponIds": [
+                "dr-hellions-splinter-pistol",
+                "dr-hellions-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-hel-hg"
+              ]
+            },
+            {
+              "id": "dr-hellions-opt2-2",
+              "labelEn": "Splinter pistol + Stunclaw",
+              "labelZh": "碎裂手槍＋震昏爪",
+              "addsWeaponIds": [
+                "dr-hellions-splinter-pistol",
+                "dr-hellions-stunclaw"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-hel-hg"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-hellions-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "shasui-only",
+          "defaultChoiceId": "dr-hellions-opt3-std",
+          "choices": [
+            {
+              "id": "dr-hellions-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-hellions-opt3-1",
+              "labelEn": "Hellglaive",
+              "labelZh": "地獄長刀",
+              "addsWeaponIds": [
+                "dr-w-hel-hg"
+              ]
+            }
+          ]
+        }
+      ],
+      "isLegends": false,
+      "maxCopies": 3,
       "preGameTags": [
         "Deep Strike"
-      ],
-      "wargearOptions": [],
-      "isLegends": false,
-      "maxCopies": 3
+      ]
     },
     {
       "id": "dr-reavers",
@@ -3114,26 +5656,31 @@
         {
           "models": 3,
           "basePoints": 75,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 6,
           "basePoints": 150,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
         "m": "16\"",
         "t": 4,
         "sv": "4+",
+        "invuln": "6+",
         "w": 2,
         "ld": "7+",
         "oc": 2,
-        "invuln": "6+"
+        "baseSize": "32mm flying base"
       },
       "keywords": [
         "MOUNTED",
@@ -3147,9 +5694,27 @@
       ],
       "rangedWeapons": [
         {
+          "id": "dr-reavers-splinter-pistol",
+          "nameEn": "Splinter pistol",
+          "nameZh": "碎裂手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "PISTOL"
+          ]
+        },
+        {
           "id": "dr-w-rv-sr",
-          "nameEn": "Splinter rifle / Heat lance",
-          "nameZh": "碎裂步槍／熱能長矛",
+          "nameEn": "Splinter rifle",
+          "nameZh": "碎裂步槍",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
@@ -3159,16 +5724,46 @@
           "keywords": [
             "ANTI-INFANTRY 3+",
             "ASSAULT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-reavers-blaster",
+          "nameEn": "Blaster",
+          "nameZh": "爆能槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "D6+1",
+          "keywords": [
+            "ASSAULT"
+          ]
+        },
+        {
+          "id": "dr-reavers-heat-lance",
+          "nameEn": "Heat lance",
+          "nameZh": "熱能長槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "ASSAULT",
+            "MELTA 3"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "dr-w-rv-bv",
           "nameEn": "Bladevanes",
-          "nameZh": "車刃",
+          "nameZh": "艦刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "3+",
@@ -3177,25 +5772,137 @@
           "damage": "1",
           "keywords": [
             "LANCE"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-rv-pain",
-          "nameEn": "Matchless Swiftness [Pain] & Eviscerating Fly-by",
-          "nameZh": "無雙極速 [痛苦賦能]（自動突進 +8\"＝24\"！）＋飛越 4+ 致命傷！",
+          "id": "dr-reavers-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-reavers-matchless-swiftness",
+          "nameEn": "Matchless Swiftness (Pain)",
+          "nameZh": "無雙迅捷（痛苦）",
           "type": "datasheet",
-          "textEn": "Movement Empower: auto-Advance +8\" (total 24\"!). After moving over non-M/V enemy, 1D6/model 4+ = 1 MW!",
-          "textZh": "賦能直接飛 24\" 搶點卡位，飛越敵軍每車 4+ 切出致命傷！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段突進時，可花 1 枚痛苦標記強化：不擲突進骰，改為移動 +8\"。"
+        },
+        {
+          "id": "dr-reavers-eviscerating-fly-by",
+          "nameEn": "Eviscerating Fly-by",
+          "nameZh": "開膛掠過",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "結束一般或突進移動時，選一個被飛越的敵軍（怪獸與載具除外），每個模型擲 D6：每個 4+ 造成 1 點致命傷。"
+        },
+        {
+          "id": "dr-reavers-cluster-caltrops",
+          "nameEn": "Cluster Caltrops",
+          "nameZh": "群集鐵蒺藜",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "使用「開膛掠過」擲骰時，每個裝備群集鐵蒺藜的模型可重擲一顆 D6。"
+        },
+        {
+          "id": "dr-reavers-grav-talon",
+          "nameEn": "Grav-talon",
+          "nameZh": "重力爪",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "持有者近戰武器 AP 為 -2 並具 [LETHAL HITS]。"
         }
       ],
       "baseSize": "Small Flying Base",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-reavers-opt1",
+          "nameEn": "Replace Splinter rifle",
+          "nameZh": "替換：碎裂步槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-reavers-opt1-std",
+          "choices": [
+            {
+              "id": "dr-reavers-opt1-std",
+              "labelEn": "Splinter rifle (default)",
+              "labelZh": "碎裂步槍（預設）"
+            },
+            {
+              "id": "dr-reavers-opt1-1",
+              "labelEn": "Blaster",
+              "labelZh": "爆能槍",
+              "addsWeaponIds": [
+                "dr-reavers-blaster"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-rv-sr"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
+            },
+            {
+              "id": "dr-reavers-opt1-2",
+              "labelEn": "Heat lance",
+              "labelZh": "熱能長槍",
+              "addsWeaponIds": [
+                "dr-reavers-heat-lance"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-rv-sr"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
+            }
+          ],
+          "groupMaxNonDefault": 2
+        },
+        {
+          "id": "dr-reavers-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-reavers-opt2-std",
+          "choices": [
+            {
+              "id": "dr-reavers-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-reavers-opt2-1",
+              "labelEn": "Cluster caltrops",
+              "labelZh": "群集鐵蒺藜",
+              "grantsAbilityNoteZh": "群集鐵蒺藜：使用「開膛掠過」擲骰時，每個裝備群集鐵蒺藜的模型可重擲一顆 D6。",
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
+            },
+            {
+              "id": "dr-reavers-opt2-2",
+              "labelEn": "Grav-talon",
+              "labelZh": "重力爪",
+              "grantsAbilityNoteZh": "重力爪：持有者近戰武器 AP 為 -2 並具 [LETHAL HITS]。",
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
+            }
+          ],
+          "groupMaxNonDefault": 2
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -3217,10 +5924,11 @@
         "m": "7\"",
         "t": 7,
         "sv": "3+",
+        "invuln": "6+",
         "w": 7,
         "ld": "7+",
         "oc": 2,
-        "invuln": "6+"
+        "baseSize": "60mm flying base"
       },
       "keywords": [
         "MONSTER",
@@ -3237,6 +5945,7 @@
           "id": "dr-w-cr-ss",
           "nameEn": "Spirit syphon",
           "nameZh": "靈魂虹吸",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "D6",
           "skill": "N/A",
@@ -3246,9 +5955,23 @@
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-cronos-spirit-vortex",
+          "nameEn": "Spirit vortex",
+          "nameZh": "靈魂漩渦",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST",
+            "IGNORES COVER"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3256,6 +5979,7 @@
           "id": "dr-w-cr-st",
           "nameEn": "Spirit-leech tentacles",
           "nameZh": "吸魂觸手",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "3+",
@@ -3264,25 +5988,78 @@
           "damage": "1",
           "keywords": [
             "ANTI-INFANTRY 2+"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-cr-pe",
-          "nameEn": "Pain Engine (9\" Refund Aura!) & Pain Parasite [Pain]",
-          "nameZh": "痛苦回充引擎（9\" 內賦能 4+/5+ 返還標記！）＋賦能回血 3W！",
+          "id": "dr-cronos-deadly-demise-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命殉爆 1",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 1 點致命傷。"
+        },
+        {
+          "id": "dr-cronos-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
+          "id": "dr-cronos-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-cronos-pain-parasite",
+          "nameEn": "Pain Parasite (Pain)",
+          "nameZh": "痛苦寄生（痛苦）",
           "type": "datasheet",
-          "textEn": "5+ FNP. When Empowering friendly unit within 9\", on 5+ (4+ without vortex) gain 1 Pain token! Empowered kill heals 3W or revives 1 Cronos!",
-          "textZh": "55 分必帶經濟核心！9\" 內友軍每次消耗痛苦標記賦能，擲 4+/5+ 立刻白賺回 1 枚痛苦標記！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段或近戰階段選本單位行動時，可花 1 枚痛苦標記強化：攻擊後若消滅過敵方模型，一個模型恢復最多 3 點生命值（無人受傷且未滿編則復活 1 個，剩 3 點生命值）。"
+        },
+        {
+          "id": "dr-ab-cr-pe",
+          "nameEn": "Pain Engine (Aura)",
+          "nameZh": "痛苦引擎（光環）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "花痛苦標記強化 9\" 內友方單位時擲 D6（本單位有模型未裝備靈魂漩渦則 +1）：5+ 獲得 1 枚痛苦標記。"
         }
       ],
       "baseSize": "Large Flying Base",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-cronos-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-cronos-opt1-std",
+          "choices": [
+            {
+              "id": "dr-cronos-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-cronos-opt1-1",
+              "labelEn": "Spirit vortex",
+              "labelZh": "靈魂漩渦",
+              "addsWeaponIds": [
+                "dr-cronos-spirit-vortex"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -3294,26 +6071,31 @@
         {
           "models": 1,
           "basePoints": 70,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         },
         {
           "models": 2,
           "basePoints": 140,
-          "repetitionTax": {
-            "3": 10
-          }
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "stats": {
         "m": "7\"",
         "t": 7,
         "sv": "3+",
+        "invuln": "6+",
         "w": 7,
         "ld": "7+",
         "oc": 2,
-        "invuln": "6+"
+        "baseSize": "60mm flying base"
       },
       "keywords": [
         "MONSTER",
@@ -3327,9 +6109,40 @@
       ],
       "rangedWeapons": [
         {
+          "id": "dr-talos-twin-splinter-cannon",
+          "nameEn": "Twin splinter cannon",
+          "nameZh": "雙聯碎晶砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "dr-talos-stinger-pod",
+          "nameEn": "Stinger pod",
+          "nameZh": "毒刺莢艙",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
           "id": "dr-w-tl-hb",
           "nameEn": "Twin haywire blaster",
-          "nameZh": "雙聯干擾砲（反載具 4+ 毀滅！）",
+          "nameZh": "雙聯干擾砲",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
@@ -3340,43 +6153,280 @@
             "ANTI-VEHICLE 4+",
             "DEVASTATING WOUNDS",
             "TWIN-LINKED"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-talos-twin-heat-lance",
+          "nameEn": "Twin heat lance",
+          "nameZh": "雙聯熱能長槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 14,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "ASSAULT",
+            "MELTA 3",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "dr-talos-twin-liquifier-gun",
+          "nameEn": "Twin liquifier gun",
+          "nameZh": "雙聯液化槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "TORRENT",
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "dr-w-tl-ms",
-          "nameEn": "Twin macro-scalpels",
-          "nameZh": "雙巨型手術刀",
+          "nameEn": "Macro-scalpel",
+          "nameZh": "巨型手術刀",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "3+",
           "strength": 7,
           "ap": -2,
           "damage": "2",
+          "keywords": [],
+          "countByModels": {
+            "1": 2,
+            "2": 4
+          }
+        },
+        {
+          "id": "dr-talos-talos-ichor-injector",
+          "nameEn": "Talos ichor injector",
+          "nameZh": "塔洛斯膿液注射器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "D6",
           "keywords": [
-            "TWIN-LINKED"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+            "EXTRA ATTACKS"
+          ]
+        },
+        {
+          "id": "dr-talos-chain-flails",
+          "nameEn": "Chain-flails",
+          "nameZh": "鏈枷",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "dr-talos-talos-gauntlet",
+          "nameEn": "Talos gauntlet",
+          "nameZh": "塔洛斯護手",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-tl-pain",
-          "nameEn": "Mindless Killing Machines [Pain] & Torture Device",
-          "nameZh": "無腦殺機 [痛苦賦能]（近戰 2+ 死前反擊！）＋殺敵額外 +1 痛苦！",
+          "id": "dr-talos-deadly-demise-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命殉爆 1",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 1 點致命傷。"
+        },
+        {
+          "id": "dr-talos-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
+          "id": "dr-talos-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-talos-mindless-killing-machines",
+          "nameEn": "Mindless Killing Machines (Pain)",
+          "nameZh": "無心殺戮機器（痛苦）",
           "type": "datasheet",
-          "textEn": "5+ FNP. Start of Fight Empower: 2+ fight on death! Destroying an enemy unit grants +1 additional Pain token!",
-          "textZh": "T7 3+/5+++ 硬漢！近戰賦能 2+ 必反擊，每次殲滅敵軍再額外賺 +1 痛苦標記！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段開始時可花 1 枚痛苦標記強化：模型被近戰消滅且尚未戰鬥時擲 D6，2+ 可在攻擊方結束後戰鬥，之後才移除。"
+        },
+        {
+          "id": "dr-talos-devoted-to-pain",
+          "nameEn": "Devoted to Pain",
+          "nameZh": "獻身痛苦",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "裝備兩把巨型手術刀 (Macro-scalpel) 的模型，該武器具 [TWIN-LINKED]。"
+        },
+        {
+          "id": "dr-talos-torture-device",
+          "nameEn": "Torture Device",
+          "nameZh": "刑具",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位每消滅一個敵軍單位，額外獲得 1 枚痛苦標記。"
         }
       ],
       "baseSize": "Large Flying Base",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-talos-opt1",
+          "nameEn": "Replace Twin splinter cannon",
+          "nameZh": "替換：雙聯碎晶砲",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-talos-opt1-std",
+          "choices": [
+            {
+              "id": "dr-talos-opt1-std",
+              "labelEn": "Twin splinter cannon (default)",
+              "labelZh": "雙聯碎晶砲（預設）"
+            },
+            {
+              "id": "dr-talos-opt1-1",
+              "labelEn": "Stinger pod",
+              "labelZh": "毒刺莢艙",
+              "addsWeaponIds": [
+                "dr-talos-stinger-pod"
+              ],
+              "deductsWeaponIds": [
+                "dr-talos-twin-splinter-cannon"
+              ]
+            },
+            {
+              "id": "dr-talos-opt1-2",
+              "labelEn": "Twin haywire blaster (+5 pts)",
+              "labelZh": "雙聯干擾砲（+5 pts）",
+              "addsWeaponIds": [
+                "dr-w-tl-hb"
+              ],
+              "deductsWeaponIds": [
+                "dr-talos-twin-splinter-cannon"
+              ],
+              "pointsDelta": 5
+            },
+            {
+              "id": "dr-talos-opt1-3",
+              "labelEn": "Twin heat lance",
+              "labelZh": "雙聯熱能長槍",
+              "addsWeaponIds": [
+                "dr-talos-twin-heat-lance"
+              ],
+              "deductsWeaponIds": [
+                "dr-talos-twin-splinter-cannon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-talos-opt2",
+          "nameEn": "Replace Macro-scalpel",
+          "nameZh": "替換：巨型手術刀",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-talos-opt2-std",
+          "choices": [
+            {
+              "id": "dr-talos-opt2-std",
+              "labelEn": "Macro-scalpel (default)",
+              "labelZh": "巨型手術刀（預設）"
+            },
+            {
+              "id": "dr-talos-opt2-1",
+              "labelEn": "Talos ichor injector",
+              "labelZh": "塔洛斯膿液注射器",
+              "addsWeaponIds": [
+                "dr-talos-talos-ichor-injector"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-tl-ms"
+              ]
+            },
+            {
+              "id": "dr-talos-opt2-2",
+              "labelEn": "Twin liquifier gun",
+              "labelZh": "雙聯液化槍",
+              "addsWeaponIds": [
+                "dr-talos-twin-liquifier-gun"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-tl-ms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-talos-opt3",
+          "nameEn": "Replace Macro-scalpel",
+          "nameZh": "替換：巨型手術刀",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-talos-opt3-std",
+          "choices": [
+            {
+              "id": "dr-talos-opt3-std",
+              "labelEn": "Macro-scalpel (default)",
+              "labelZh": "巨型手術刀（預設）"
+            },
+            {
+              "id": "dr-talos-opt3-1",
+              "labelEn": "Chain-flails",
+              "labelZh": "鏈枷",
+              "addsWeaponIds": [
+                "dr-talos-chain-flails"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-tl-ms"
+              ]
+            },
+            {
+              "id": "dr-talos-opt3-2",
+              "labelEn": "Talos gauntlet",
+              "labelZh": "塔洛斯護手",
+              "addsWeaponIds": [
+                "dr-talos-talos-gauntlet"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-tl-ms"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -3394,10 +6444,13 @@
         "m": "14\"",
         "t": 9,
         "sv": "4+",
+        "invuln": "6+",
         "w": 11,
         "ld": "7+",
         "oc": 3,
-        "invuln": "6+"
+        "baseSize": "60mm flying base",
+        "damagedThreshold": 4,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -3413,8 +6466,9 @@
       "rangedWeapons": [
         {
           "id": "dr-w-rav-dl",
-          "nameEn": "Dark lance (x3)",
-          "nameZh": "三聯黑暗長矛",
+          "nameEn": "Dark lance",
+          "nameZh": "黑暗長矛",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "1",
           "skill": "3+",
@@ -3422,8 +6476,20 @@
           "ap": -3,
           "damage": "D6+2",
           "keywords": [],
-          "defaultCount": 3,
-          "type": "ranged"
+          "fixedCount": 3
+        },
+        {
+          "id": "dr-ravager-disintegrator-cannon",
+          "nameEn": "Disintegrator cannon",
+          "nameZh": "分解砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -3431,36 +6497,95 @@
           "id": "dr-w-rav-bv",
           "nameEn": "Bladevanes",
           "nameZh": "艦刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-rav-pain",
-          "nameEn": "Suppressing Fire [Pain] & Eradicate the Foe",
-          "nameZh": "壓制炮火 [痛苦賦能]（命中敵軍 -1 命中！）＋滿血敵軍全重擲命中！",
+          "id": "dr-ravager-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "dr-ravager-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "dr-ravager-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-ravager-agonising-suppression",
+          "nameEn": "Agonising Suppression (Pain)",
+          "nameZh": "劇痛壓制（痛苦）",
           "type": "datasheet",
-          "textEn": "Deep Strike. Re-roll Hits vs Starting Strength targets; Shooting Empower suppresses 1 enemy hit (-1 Hit until next turn)!",
-          "textZh": "三門暗矛 110 分高 CP 值反甲艇！打滿血敵人全重擲命中，賦能命中再讓該敵軍下輪 -1 命中！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段選本模型射擊時，可花 1 枚痛苦標記強化：射擊後選一個被命中的敵軍，直到你的下個回合開始其攻擊命中 -1。"
+        },
+        {
+          "id": "dr-ravager-eradicate-the-foe",
+          "nameEn": "Eradicate the Foe",
+          "nameZh": "根除敵人",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "攻擊滿編的敵軍時可重擲命中。"
         }
       ],
       "baseSize": "Large Flying Base",
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "damagedThreshold": 4,
       "damagedTextZh": "剩餘 1-4W 時命中 -1",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-ravager-opt1",
+          "nameEn": "Replace Dark lance",
+          "nameZh": "替換：黑暗長矛",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "dr-ravager-opt1-std",
+          "choices": [
+            {
+              "id": "dr-ravager-opt1-std",
+              "labelEn": "Dark lance (default)",
+              "labelZh": "黑暗長矛（預設）",
+              "pointsDelta": 5
+            },
+            {
+              "id": "dr-ravager-opt1-1",
+              "labelEn": "Disintegrator cannon",
+              "labelZh": "分解砲",
+              "addsWeaponIds": [
+                "dr-ravager-disintegrator-cannon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-rav-dl"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "maxCopies": 3
+      "maxCopies": 3,
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "dr-razorwing-jetfighter",
@@ -3474,13 +6599,14 @@
         }
       ],
       "stats": {
-        "m": "20\"",
+        "m": "-",
         "t": 8,
         "sv": "4+",
+        "invuln": "6+",
         "w": 10,
         "ld": "7+",
         "oc": 0,
-        "invuln": "6+"
+        "baseSize": "120 x 92mm flying base"
       },
       "keywords": [
         "VEHICLE",
@@ -3488,7 +6614,8 @@
         "FLY",
         "WYCH CULT",
         "RAZORWING JETFIGHTER",
-        "AELDARI"
+        "AELDARI",
+        "STEALTH"
       ],
       "factionKeywords": [
         "DRUKHARI"
@@ -3496,8 +6623,9 @@
       "rangedWeapons": [
         {
           "id": "dr-w-rz-dl",
-          "nameEn": "Dark lance (x2)",
-          "nameZh": "雙聯黑暗長矛",
+          "nameEn": "Dark Lance",
+          "nameZh": "黑暗長矛",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "1",
           "skill": "3+",
@@ -3505,13 +6633,13 @@
           "ap": -3,
           "damage": "D6+2",
           "keywords": [],
-          "defaultCount": 2,
-          "type": "ranged"
+          "fixedCount": 2
         },
         {
           "id": "dr-w-rz-ms",
-          "nameEn": "Razorwing missiles (monoscythe)",
-          "nameZh": "剃刀飛彈（單刃）",
+          "nameEn": "Razorwing missiles - monoscythe missiles",
+          "nameZh": "剃刀飛彈（單鐮飛彈）",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "D6",
           "skill": "3+",
@@ -3520,9 +6648,85 @@
           "damage": "2",
           "keywords": [
             "BLAST"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-razorwing-jetfighter-razorwing-missiles-ne-rotoxin-missiles",
+          "nameEn": "Razorwing missiles - neсrotoxin missiles",
+          "nameZh": "剃刀飛彈（神經毒素飛彈）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 2+",
+            "BLAST"
+          ]
+        },
+        {
+          "id": "dr-razorwing-jetfighter-razorwing-missiles-shatterfield-missiles",
+          "nameEn": "Razorwing missiles - shatterfield missiles",
+          "nameZh": "剃刀飛彈（碎裂場飛彈）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "dr-razorwing-jetfighter-twin-splinter-rifle",
+          "nameEn": "Twin splinter rifle",
+          "nameZh": "雙聯碎晶步槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 2,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "ASSAULT",
+            "RAPID FIRE 2",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "dr-razorwing-jetfighter-disintegrator-cannon",
+          "nameEn": "Disintegrator cannon",
+          "nameZh": "分解砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -3,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "dr-razorwing-jetfighter-splinter-cannon",
+          "nameEn": "Splinter cannon",
+          "nameZh": "碎裂機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 3,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-INFANTRY 3+",
+            "SUSTAINED HITS 1"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3530,33 +6734,118 @@
           "id": "dr-w-rz-hull",
           "nameEn": "Bladed wings",
           "nameZh": "利刃機翼",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
+        {
+          "id": "dr-razorwing-jetfighter-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "dr-razorwing-jetfighter-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "dr-razorwing-jetfighter-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-razorwing-jetfighter-nowhere-to-run",
+          "nameEn": "Nowhere to Run (Pain)",
+          "nameZh": "無處可跑（痛苦）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段選本單位射擊時，可花 1 枚痛苦標記強化：射擊後選一個被命中的敵軍（怪獸與載具除外），直到你的下個回合開始移動 -2\"、衝鋒擲骰 -2。"
+        },
         {
           "id": "dr-ab-rz-ab",
           "nameEn": "Ground Attack Craft",
           "nameZh": "低空掃射戰機",
           "type": "datasheet",
-          "textEn": "High-speed Drukhari interceptor. // TODO: 待勘誤核對 (11E) 完整條文與 Pain 賦能",
-          "textZh": "高速黑暗靈族制空對地戰機。（// TODO: 待勘誤核對 (11E) 完整條文與 Pain 賦能）"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊不能飛行 (FLY) 的敵軍時命中 +1。"
         }
       ],
       "baseSize": "Large Flying Base",
       "damagedThreshold": 4,
       "damagedTextZh": "剩餘 1-4W 時命中 -1",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-razorwing-jetfighter-opt1",
+          "nameEn": "Replace 2x Dark Lance",
+          "nameZh": "替換：2× 黑暗長矛",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-razorwing-jetfighter-opt1-std",
+          "choices": [
+            {
+              "id": "dr-razorwing-jetfighter-opt1-std",
+              "labelEn": "2x Dark Lance (default)",
+              "labelZh": "2× 黑暗長矛（預設）"
+            },
+            {
+              "id": "dr-razorwing-jetfighter-opt1-1",
+              "labelEn": "2x Disintegrator cannon",
+              "labelZh": "2× 分解砲",
+              "addsWeaponIds": [
+                "dr-razorwing-jetfighter-disintegrator-cannon",
+                "dr-razorwing-jetfighter-disintegrator-cannon"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-rz-dl",
+                "dr-w-rz-dl"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-razorwing-jetfighter-opt2",
+          "nameEn": "Replace Twin splinter rifle",
+          "nameZh": "替換：雙聯碎晶步槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-razorwing-jetfighter-opt2-std",
+          "choices": [
+            {
+              "id": "dr-razorwing-jetfighter-opt2-std",
+              "labelEn": "Twin splinter rifle (default)",
+              "labelZh": "雙聯碎晶步槍（預設）"
+            },
+            {
+              "id": "dr-razorwing-jetfighter-opt2-1",
+              "labelEn": "Splinter cannon",
+              "labelZh": "碎裂機砲",
+              "addsWeaponIds": [
+                "dr-razorwing-jetfighter-splinter-cannon"
+              ],
+              "deductsWeaponIds": [
+                "dr-razorwing-jetfighter-twin-splinter-rifle"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     },
     {
@@ -3571,13 +6860,16 @@
         }
       ],
       "stats": {
-        "m": "20\"",
+        "m": "-",
         "t": 9,
         "sv": "4+",
+        "invuln": "6+",
         "w": 12,
         "ld": "7+",
         "oc": 0,
-        "invuln": "6+"
+        "baseSize": "120 x 92mm flying base",
+        "damagedThreshold": 4,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -3585,30 +6877,18 @@
         "FLY",
         "KABAL",
         "VOIDRAVEN BOMBER",
-        "AELDARI"
+        "AELDARI",
+        "STEALTH"
       ],
       "factionKeywords": [
         "DRUKHARI"
       ],
       "rangedWeapons": [
         {
-          "id": "dr-w-vb-ds",
-          "nameEn": "Dark scythe (x2)",
-          "nameZh": "雙聯暗影鐮刀",
-          "range": "24\"",
-          "attacks": "6",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -4,
-          "damage": "2",
-          "keywords": [],
-          "defaultCount": 2,
-          "type": "ranged"
-        },
-        {
           "id": "dr-w-vb-vl",
-          "nameEn": "Void lance (x2)",
+          "nameEn": "Void lance",
           "nameZh": "雙聯虛空長矛",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "2",
           "skill": "3+",
@@ -3616,13 +6896,28 @@
           "ap": -4,
           "damage": "D6+2",
           "keywords": [],
-          "defaultCount": 2,
-          "type": "ranged"
+          "fixedCount": 2
+        },
+        {
+          "id": "dr-voidraven-bomber-voidraven-missiles-implosion-missiles",
+          "nameEn": "Voidraven missiles - implosion missiles",
+          "nameZh": "虛空鴉飛彈（內爆飛彈）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ]
         },
         {
           "id": "dr-w-vb-ms",
-          "nameEn": "Voidraven missiles (shatterfield)",
-          "nameZh": "虛空鴉飛彈（破片）",
+          "nameEn": "Voidraven missiles - shatterfield missiles",
+          "nameZh": "虛空鴉飛彈（碎裂場飛彈）",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "D6",
           "skill": "3+",
@@ -3631,9 +6926,20 @@
           "damage": "1",
           "keywords": [
             "BLAST"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "dr-w-vb-ds",
+          "nameEn": "Dark scythe",
+          "nameZh": "雙聯暗影鐮刀",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -4,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -3641,33 +6947,116 @@
           "id": "dr-w-vb-hull",
           "nameEn": "Bladed wings",
           "nameZh": "利刃機翼",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "dr-ab-vb-pain",
-          "nameEn": "Void Mine & Strip Cover [Pain]",
-          "nameZh": "剝除掩體 [痛苦賦能]＋敵近戰末 24\" 內 4+ 炸 D6 致命傷！",
+          "id": "dr-voidraven-bomber-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "dr-voidraven-bomber-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
+          "id": "dr-voidraven-bomber-power-from-pain",
+          "nameEn": "Power from Pain",
+          "nameZh": "痛苦之力",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可花費痛苦標記強化 (Empower) 單位，使其「痛苦」能力生效。"
+        },
+        {
+          "id": "dr-voidraven-bomber-nowhere-to-hide",
+          "nameEn": "Nowhere to Hide (Pain)",
+          "nameZh": "無處可藏（痛苦）",
           "type": "datasheet",
-          "textEn": "Shooting Empower: 1 enemy hit loses Benefit of Cover for the phase! End of opponent's Fight phase: 1 visible enemy within 24\" -> enemies within D6\" take 4+ D6 MW!",
-          "textZh": "賦能命中直接剝除全軍對該目標的掩體，且敵近戰階段結束可遠距空投虛空炸彈 4+ 炸 D6 致命傷！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段選本單位射擊時，可花 1 枚痛苦標記強化：射擊後選一個被命中的敵軍，本階段內不得受惠於掩體。"
+        },
+        {
+          "id": "dr-voidraven-bomber-void-mine",
+          "nameEn": "Void Mine",
+          "nameZh": "虛空地雷",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，選 24\" 內一個可見敵方模型（獨行特務除外），對其 D6\" 內每個敵軍擲 D6：4+ 承受 D6 點致命傷。"
         }
       ],
       "baseSize": "Large Flying Base",
       "damagedThreshold": 4,
       "damagedTextZh": "剩餘 1-4W 時命中 -1",
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "dr-voidraven-bomber-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-voidraven-bomber-opt1-std",
+          "choices": [
+            {
+              "id": "dr-voidraven-bomber-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "dr-voidraven-bomber-opt1-1",
+              "labelEn": "Voidraven missiles",
+              "labelZh": "虛空鴉飛彈",
+              "addsWeaponIds": [
+                "dr-voidraven-bomber-voidraven-missiles-implosion-missiles",
+                "dr-w-vb-ms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dr-voidraven-bomber-opt2",
+          "nameEn": "Replace 2x Void lance",
+          "nameZh": "替換：2× 雙聯虛空長矛",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "dr-voidraven-bomber-opt2-std",
+          "choices": [
+            {
+              "id": "dr-voidraven-bomber-opt2-std",
+              "labelEn": "2x Void lance (default)",
+              "labelZh": "2× 雙聯虛空長矛（預設）"
+            },
+            {
+              "id": "dr-voidraven-bomber-opt2-1",
+              "labelEn": "2x Dark scythe",
+              "labelZh": "2× 雙聯暗影鐮刀",
+              "addsWeaponIds": [
+                "dr-w-vb-ds",
+                "dr-w-vb-ds"
+              ],
+              "deductsWeaponIds": [
+                "dr-w-vb-vl",
+                "dr-w-vb-vl"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
-      "preGameTags": [],
       "maxCopies": 3
     }
   ]

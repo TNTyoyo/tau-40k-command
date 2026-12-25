@@ -2,7 +2,7 @@
   "factionId": "thousand-sons",
   "ruleset_version": "11e",
   "sourceLabel": "Warhammer 40,000 第 11 版 Thousand Sons Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "nameEn": "Thousand Sons",
   "nameZh": "千子",
   "isMockSample": false,
@@ -43,7 +43,7 @@
       "dpCost": 3,
       "unlockedDispositions": [
         "Priority Assets",
-        "Disruption"
+        "Purge the Foe"
       ],
       "ruleName": "Kindred Sorcery",
       "ruleNameZh": "同源巫術 (Kindred Sorcery)",
@@ -70,7 +70,11 @@
           "restrictionEn": "EXALTED SORCERER model only.",
           "restrictionZh": "僅限崇高巫師。",
           "textEn": "Once per battle: bearer can attempt Doombolt even if already attempted this phase!",
-          "textZh": "每場限 1 次：即使本回合已有人施放「末日閃電」，裝備者仍可再放一次！"
+          "textZh": "每場限 1 次：即使本回合已有人施放「末日閃電」，裝備者仍可再放一次！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc"
+          ]
         },
         {
           "id": "ts-enh-gc-lore",
@@ -225,10 +229,9 @@
     {
       "id": "ts-rubricae-phalanx",
       "nameEn": "Rubricae Phalanx",
-      "nameZh": "紅字軍團方陣（3 DP・皆為塵土 D1 護甲 +1）",
-      "dpCost": 3,
+      "nameZh": "紅字軍團方陣（2 DP・皆為塵土 D1 護甲 +1）",
+      "dpCost": 2,
       "unlockedDispositions": [
-        "Priority Assets",
         "Take and Hold"
       ],
       "ruleName": "All is Dust",
@@ -278,7 +281,15 @@
           "restrictionEn": "THOUSAND SONS INFANTRY model only.",
           "restrictionZh": "僅限千子步兵。",
           "textEn": "Bearer's melee weapons gain [SUSTAINED HITS D3] and [DEVASTATING WOUNDS].",
-          "textZh": "近戰武器獲得 [連擊 D3] 與 [毀滅創傷]！"
+          "textZh": "近戰武器獲得 [連擊 D3] 與 [毀滅創傷]！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-infernal-master",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator",
+            "ts-tzaangor-shaman"
+          ]
         }
       ],
       "stratagems": [
@@ -399,16 +410,16 @@
           "effectZh": "直到回合結束，敵方 S > T 攻擊對該隊致傷 -1！",
           "isCounterPlay": true
         }
-      ]
+      ],
+      "exclusiveTag": "RUBRICAE"
     },
     {
       "id": "ts-hexwarp-thrallband",
       "nameEn": "Hexwarp Thrallband",
-      "nameZh": "咒縛奴役幫（3 DP・魔法洪流區域 +1 致傷）",
-      "dpCost": 3,
+      "nameZh": "咒縛奴役幫（2 DP・魔法洪流區域 +1 致傷）",
+      "dpCost": 2,
       "unlockedDispositions": [
-        "Take and Hold",
-        "Reconnaissance"
+        "Take and Hold"
       ],
       "ruleName": "Flow of Magic",
       "ruleNameZh": "魔法洪流 (Flow of Magic)",
@@ -456,8 +467,8 @@
           "points": 20,
           "restrictionEn": "THOUSAND SONS PSYKER model only.",
           "restrictionZh": "僅限千子靈能模型。",
-          "textEn": "While wholly within Flow of Magic, +6\" range to Psychic weapons/abilities.",
-          "textZh": "位於魔法洪流內時靈能武器與光環射程 +6\"！"
+          "textEn": "See the official 11th Edition rules for the full wording.",
+          "textZh": "完全位於魔法洪流內時，裝備者的靈能能力（含儀式）射程 +6\"，且靈能武器的危險檢定可重擲。"
         }
       ],
       "stratagems": [
@@ -472,7 +483,7 @@
           "phases": [
             "command"
           ],
-          "turn": "your",
+          "turn": "either",
           "whenEn": "Your Command phase on a Psyker on an objective in Flow of Magic.",
           "whenZh": "我方指揮階段，魔法洪流內據點上的靈能單位。",
           "targetEn": "One THOUSAND SONS PSYKER unit.",
@@ -511,12 +522,12 @@
             "movement"
           ],
           "turn": "your",
-          "whenEn": "Reinforcements step of Movement phase.",
-          "whenZh": "移動階段增援步驟。",
-          "targetEn": "One THOUSAND SONS PSYKER unit arriving.",
-          "targetZh": "增援登場的千子靈能單位。",
-          "effectEn": "Arrive closer within Flow of Magic (// TODO: 待勘誤核對 (11E) 距離細則).",
-          "effectZh": "於魔法洪流內近距深打降落（// TODO: 待勘誤核對 (11E) 細則）。"
+          "whenEn": "Start of the Reinforcements step of your Movement phase.",
+          "whenZh": "我方移動階段的增援步驟開始時。",
+          "targetEn": "One Rubric Marines or Scarab Occult Terminators unit that is in Strategic Reserves.",
+          "targetZh": "1 支在戰略預備隊的紅字戰士或聖甲蟲終結者。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "紅字戰士獲得深度打擊；聖甲蟲終結者可在完全位於魔法洪流內、距敵 6\" 外進場。"
         },
         {
           "id": "ts-strat-ht-scouring",
@@ -532,10 +543,10 @@
           "turn": "your",
           "whenEn": "Your Shooting phase.",
           "whenZh": "我方射擊階段。",
-          "targetEn": "One THOUSAND SONS PSYKER unit.",
-          "targetZh": "1 支千子靈能單位。",
-          "effectEn": "Boosts ranged attacks vs targets in Flow of Magic (// TODO: 待勘誤核對 (11E) 細則).",
-          "effectZh": "對魔法洪流內目標射擊強化（// TODO: 待勘誤核對 (11E) 細則）。"
+          "targetEn": "One Thousand Sons Psyker unit that has not been selected to shoot this phase and is wholly within your army’s Flow of Magic.",
+          "targetZh": "1 支完全位於魔法洪流內、尚未射擊的千子靈能單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位遠程武器獲得 [無視掩體]；射擊後選 1 支被命中的敵軍，本階段它失去掩體。"
         },
         {
           "id": "ts-strat-ht-tempest",
@@ -553,8 +564,8 @@
           "whenZh": "對手射擊階段靈能單位受擊時。",
           "targetEn": "One targeted THOUSAND SONS PSYKER unit.",
           "targetZh": "該受擊靈能單位。",
-          "effectEn": "Gain Stealth (and Benefit of Cover if within Flow of Magic).",
-          "effectZh": "獲得 [隱匿]（在魔法洪流內再享掩體優勢）！",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該單位獲得隱匿 (Stealth)；若完全位於魔法洪流內，偵測距離再 -3\"。",
           "isCounterPlay": true
         },
         {
@@ -569,12 +580,12 @@
             "fight"
           ],
           "turn": "either",
-          "whenEn": "Fight phase in Flow of Magic.",
-          "whenZh": "近戰階段位於魔法洪流內。",
-          "targetEn": "One THOUSAND SONS PSYKER unit.",
-          "targetZh": "1 支千子靈能單位。",
-          "effectEn": "Fight boost / fight on death (// TODO: 待勘誤核對 (11E) 細則).",
-          "effectZh": "魔法洪流內近戰反擊強化（// TODO: 待勘誤核對 (11E) 細則）。"
+          "whenEn": "Fight phase, just after an enemy unit has selected its targets.",
+          "whenZh": "近戰階段，敵軍指定目標後。",
+          "targetEn": "One THOUSAND SONS unit that was selected as the target of one or more of the attacking unit’s attacks.",
+          "targetZh": "1 支被指定為目標的千子單位。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "本階段尚未搏鬥的模型陣亡時擲 D6（完全位於魔法洪流內 +1）：4+ 可先反擊再移除。"
         }
       ]
     },
@@ -600,7 +611,15 @@
           "restrictionEn": "THOUSAND SONS INFANTRY model only.",
           "restrictionZh": "僅限千子步兵。",
           "textEn": "Within 6\" of Scintillating Legions, +1 to Psychic test when Channelling the Warp.",
-          "textZh": "惡魔 6\" 內導引亞空間時儀式檢定 +1！"
+          "textZh": "惡魔 6\" 內導引亞空間時儀式檢定 +1！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-infernal-master",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator",
+            "ts-tzaangor-shaman"
+          ]
         },
         {
           "id": "ts-enh-cd-redeploy",
@@ -610,8 +629,9 @@
           "points": 15,
           "restrictionEn": "THOUSAND SONS or LORD OF CHANGE model only.",
           "restrictionZh": "千子或萬變魔君。",
-          "textEn": "After deployment, redeploy up to 3 THOUSAND SONS units (may enter Strategic Reserves).",
-          "textZh": "部署完成後可重新部署最多 3 隊千子！"
+          "textEn": "See the official 11th Edition rules for the full wording.",
+          "textZh": "部署後重新部署最多 3 隊千子，也可改放進戰略預備隊。",
+          "triggersRedeploy": true
         },
         {
           "id": "ts-enh-cd-nether",
@@ -633,7 +653,15 @@
           "restrictionEn": "THOUSAND SONS INFANTRY model only.",
           "restrictionZh": "僅限千子步兵。",
           "textEn": "Once per battle start of any phase: 2+ invulnerable save until end of phase!",
-          "textZh": "每場限 1 次階段開始獲得 2+ 無敵豁免！"
+          "textZh": "每場限 1 次階段開始獲得 2+ 無敵豁免！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-infernal-master",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator",
+            "ts-tzaangor-shaman"
+          ]
         }
       ],
       "stratagems": [
@@ -656,7 +684,10 @@
           "targetZh": "1 支千子或奸奇惡魔單位。",
           "effectEn": "Attacks targeting this unit suffer -1 to Hit.",
           "effectZh": "對手攻擊本單位命中 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "ts-strat-cd-glamour",
@@ -693,7 +724,7 @@
           "whenEn": "Opponent's Movement phase when enemy moves within 8\" of Daemons.",
           "whenZh": "敵軍移入惡魔 8\" 內時。",
           "targetEn": "One unengaged SCINTILLATING LEGIONS unit.",
-          "targetZh": "1 支未接戰奸奇惡魔。",
+          "targetZh": "距該敵軍 8\" 內、未接戰的 1 支奸奇惡魔。",
           "effectEn": "Normal move D6\" (or 6\" wholly within 6\" of TS).",
           "effectZh": "反應移動 D6\"（靠近千子改為 6\"）！",
           "isCounterPlay": true
@@ -793,7 +824,15 @@
           "restrictionEn": "THOUSAND SONS INFANTRY model only.",
           "restrictionZh": "僅限千子步兵。",
           "textEn": "Within 3\" of friendly THOUSAND SONS VEHICLE, gains Lone Operative.",
-          "textZh": "距千子載具 3\" 內獲得 [孤獨特工]！"
+          "textZh": "距千子載具 3\" 內獲得 [孤獨特工]！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-infernal-master",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator",
+            "ts-tzaangor-shaman"
+          ]
         },
         {
           "id": "ts-enh-wc-syphon",
@@ -838,7 +877,10 @@
           "targetZh": "該受擊千子載具。",
           "effectEn": "Worsen attacker AP by 1.",
           "effectZh": "敵方攻擊本載具 AP 惡化 1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "ts-strat-wc-mutate",
@@ -943,7 +985,6 @@
       "nameEn": "Warpmeld Pact",
       "nameZh": "亞空間融合契約（2 DP・互斥 MUTANT・奸角獸戰線海）",
       "dpCost": 2,
-      "exclusiveTag": "MUTANT",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -961,7 +1002,12 @@
           "restrictionEn": "SORCERER or INFERNAL MASTER model only.",
           "restrictionZh": "僅限巫師或煉獄大師。",
           "textEn": "Bearer gains Scouts 6\".",
-          "textZh": "裝備者獲得 [斥候 6\"]。"
+          "textZh": "裝備者獲得 [斥候 6\"]。",
+          "eligibleUnitIds": [
+            "ts-infernal-master",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator"
+          ]
         },
         {
           "id": "ts-enh-wp-diamond",
@@ -972,7 +1018,10 @@
           "restrictionEn": "TZAANGOR SHAMAN model only.",
           "restrictionZh": "僅限奸角獸薩滿。",
           "textEn": "While leading, attacks targeting unit suffer -1 to Hit.",
-          "textZh": "帶隊時敵方攻擊全隊命中 -1！"
+          "textZh": "帶隊時敵方攻擊全隊命中 -1！",
+          "eligibleUnitIds": [
+            "ts-tzaangor-shaman"
+          ]
         },
         {
           "id": "ts-enh-wp-flesh",
@@ -983,7 +1032,10 @@
           "restrictionEn": "TZAANGOR SHAMAN model only.",
           "restrictionZh": "僅限奸角獸薩滿。",
           "textEn": "Feel No Pain 4+ and Wounds becomes 5.",
-          "textZh": "獲得 4+ 無懼傷痛且生命值升為 5W！"
+          "textZh": "獲得 4+ 無懼傷痛且生命值升為 5W！",
+          "eligibleUnitIds": [
+            "ts-tzaangor-shaman"
+          ]
         },
         {
           "id": "ts-enh-wp-dagger",
@@ -994,7 +1046,10 @@
           "restrictionEn": "TZAANGOR SHAMAN model only.",
           "restrictionZh": "僅限奸角獸薩滿。",
           "textEn": "Suffer D3 MW before Ritual test to add +1 per MW suffered to Psychic test!",
-          "textZh": "施放儀式前自損 D3 致命傷，每損 1 血該次儀式檢定 +1！"
+          "textZh": "施放儀式前自損 D3 致命傷，每損 1 血該次儀式檢定 +1！",
+          "eligibleUnitIds": [
+            "ts-tzaangor-shaman"
+          ]
         }
       ],
       "stratagems": [
@@ -1041,7 +1096,10 @@
           "targetZh": "1 支奸角獸小隊。",
           "effectEn": "Gain 4+ invulnerable save this phase!",
           "effectZh": "本階段奸角獸獲得 4+ 無敵豁免！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "ts-strat-wp-ferocity",
@@ -1127,7 +1185,7 @@
       "nameZh": "再生儀式（11E 新・1 DP・施法成功回 D3 血！）",
       "dpCost": 1,
       "unlockedDispositions": [
-        "Take and Hold"
+        "Priority Assets"
       ],
       "ruleName": "Sorcerous Invigoration",
       "ruleNameZh": "巫術復甦 (Sorcerous Invigoration)",
@@ -1143,7 +1201,15 @@
           "restrictionEn": "Infantry/Mounted Thousand Sons Psyker model only.",
           "restrictionZh": "步兵／騎乘千子靈能模型。",
           "textEn": "Add 3 to wounds healed by Sorcerous Invigoration.",
-          "textZh": "觸發巫術復甦時額外多回 +3 血（直接 D3+3！）"
+          "textZh": "觸發巫術復甦時額外多回 +3 血（直接 D3+3！）",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-infernal-master",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator",
+            "ts-tzaangor-shaman"
+          ]
         },
         {
           "id": "ts-enh-ror-eruption",
@@ -1154,7 +1220,15 @@
           "restrictionEn": "Infantry/Mounted Thousand Sons Psyker model only.",
           "restrictionZh": "步兵／騎乘千子靈能模型。",
           "textEn": "Once per battle when destroyed: end of phase 2+ return unengaged with 3W!",
-          "textZh": "每場 1 次陣亡時 2+ 於階段結束原地 3 血復活！"
+          "textZh": "每場 1 次陣亡時 2+ 於階段結束原地 3 血復活！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-infernal-master",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator",
+            "ts-tzaangor-shaman"
+          ]
         }
       ],
       "stratagems": [
@@ -1191,7 +1265,6 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "phases": [
-            "movement",
             "shooting"
           ],
           "turn": "your",
@@ -1221,7 +1294,8 @@
           "effectEn": "Roll 6D6 against engaged enemy: each 4+ deals 1 MW!",
           "effectZh": "對接戰敵軍擲 6D6，每顆 4+ 造成 1 點致命傷！"
         }
-      ]
+      ],
+      "exclusiveTag": "RUBRICAE"
     },
     {
       "id": "ts-sekhetar-cohort",
@@ -1245,7 +1319,13 @@
           "restrictionEn": "Sorcerer / Exalted Sorcerer model only.",
           "restrictionZh": "僅限巫師／崇高巫師。",
           "textEn": "Movement phase pick SEKHETAR ROBOTS within 6\": +1 BS until next turn!",
-          "textZh": "移動階段為 6\" 內塞赫塔機器人賦予遠程 BS +1！"
+          "textZh": "移動階段為 6\" 內塞赫塔機器人賦予遠程 BS +1！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator"
+          ]
         },
         {
           "id": "ts-enh-sc-rampart",
@@ -1256,7 +1336,13 @@
           "restrictionEn": "Sorcerer / Exalted Sorcerer model only.",
           "restrictionZh": "僅限巫師／崇高巫師。",
           "textEn": "Movement phase heal SEKHETAR ROBOTS within 3\" for D3+1 W; gains Lone Operative within 3\" of Sekhetar Robots!",
-          "textZh": "移動階段修復 3\" 內機器人 D3+1 血，且在 3\" 內享 [孤獨特工]！"
+          "textZh": "移動階段修復 3\" 內機器人 D3+1 血，且在 3\" 內享 [孤獨特工]！",
+          "eligibleUnitIds": [
+            "ts-exalted-sorcerer",
+            "ts-exalted-sorcerer-disc",
+            "ts-sorcerer",
+            "ts-sorcerer-terminator"
+          ]
         }
       ],
       "stratagems": [
@@ -1325,14 +1411,13 @@
       "nameEn": "Servants of Change",
       "nameZh": "萬變之僕（11E 新・1 DP・互斥 MUTANT・奸角獸戰線）",
       "dpCost": 1,
-      "exclusiveTag": "MUTANT",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
       "ruleName": "All-seeing Mutant Hordes",
       "ruleNameZh": "全視變異狂潮 (All-seeing Mutant Hordes)",
       "ruleText": "Friendly TZAANGORS gain BATTLELINE. In Shooting phase while friendly MUTANT shoots, enemy units have +6\" detection range.",
-      "ruleTextZh": "奸角獸轉為 [戰線]；我方變異體射擊時敵方孤獨特工／偵測距離一律 +6\"！與「亞空間融合契約」具 [MUTANT] 互斥標籤。",
+      "ruleTextZh": "奸角獸轉為 [戰線]；我方變異體射擊時敵方孤獨特工／偵測距離一律 +6\"！",
       "enhancements": [
         {
           "id": "ts-enh-soc-thicket",
@@ -1343,7 +1428,12 @@
           "restrictionEn": "Spawn unit only.",
           "restrictionZh": "僅限混沌魔卵單位。",
           "textEn": "Melee attacks gain +1 AP and [CLEAVE 1].",
-          "textZh": "混沌魔卵近戰武器獲得 AP +1 與 [劈斬 1]！"
+          "textZh": "混沌魔卵近戰武器獲得 AP +1 與 [劈斬 1]！",
+          "isUpgrade": true,
+          "maxCopies": 3,
+          "eligibleUnitIds": [
+            "ts-chaos-spawn"
+          ]
         },
         {
           "id": "ts-enh-soc-unravelled",
@@ -1354,7 +1444,10 @@
           "restrictionEn": "Tzaangor Shaman model only.",
           "restrictionZh": "僅限奸角獸薩滿。",
           "textEn": "Movement phase: remove Battle-shock from 1 friendly Mutant unit within 6\".",
-          "textZh": "移動階段立即解除 6\" 內 1 支變異體單位的戰鬥震懾！"
+          "textZh": "移動階段立即解除 6\" 內 1 支變異體單位的戰鬥震懾！",
+          "eligibleUnitIds": [
+            "ts-tzaangor-shaman"
+          ]
         }
       ],
       "stratagems": [
@@ -1386,7 +1479,6 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "phases": [
-            "movement",
             "shooting"
           ],
           "turn": "your",
@@ -1406,7 +1498,6 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "phases": [
-            "movement",
             "shooting"
           ],
           "turn": "your",
@@ -1431,12 +1522,13 @@
         "m": "14\"",
         "t": 11,
         "sv": "2+",
+        "invuln": "4+",
         "w": 16,
         "ld": "5+",
         "oc": 6,
-        "invuln": "4+",
+        "baseSize": "100mm",
         "damagedThreshold": 6,
-        "damagedText": "1-6W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -1464,6 +1556,7 @@
           "id": "ts-w-mag-gaze",
           "nameEn": "Gaze of Magnus",
           "nameZh": "瑪格努斯凝視",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "3D3",
           "skill": "2+",
@@ -1473,14 +1566,13 @@
           "keywords": [
             "DEVASTATING WOUNDS",
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-mag-fire",
           "nameEn": "Tzeentch's Firestorm",
           "nameZh": "奸奇烈焰風暴",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "D6+3",
           "skill": "2+",
@@ -1491,16 +1583,15 @@
             "BLAST",
             "IGNORES COVER",
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "ts-w-mag-strike",
-          "nameEn": "Blade of Magnus (strike)",
-          "nameZh": "瑪格努斯之刃（重劈）",
+          "nameEn": "Blade of Magnus - strike",
+          "nameZh": "瑪格努斯之刃（打擊）",
+          "type": "melee",
           "range": "Melee",
           "attacks": "7",
           "skill": "2+",
@@ -1510,14 +1601,13 @@
           "keywords": [
             "DEVASTATING WOUNDS",
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         },
         {
           "id": "ts-w-mag-sweep",
-          "nameEn": "Blade of Magnus (sweep)",
+          "nameEn": "Blade of Magnus - sweep",
           "nameZh": "瑪格努斯之刃（橫掃）",
+          "type": "melee",
           "range": "Melee",
           "attacks": "14",
           "skill": "2+",
@@ -1526,32 +1616,33 @@
           "damage": "2",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-mag-lord",
-          "nameEn": "Lord of the Planet of the Sorcerers (+2 Rituals!)",
-          "nameZh": "巫師行星之主（每輪 2 儀式＋檢定 +2！）",
-          "textEn": "Attempt up to 2 Rituals per turn and add +2 to every Psychic test!",
-          "textZh": "每回合可施放最多 2 次四大儀式，且每次儀式檢定一律 +2！"
+          "id": "ts-magnus-the-red-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
         },
         {
-          "id": "ts-ab-mag-crimson",
-          "nameEn": "Crimson King (3-way aura)",
-          "nameZh": "猩紅之王（每輪三選一）",
-          "textEn": "Start of battle round choose: -1 Damage (non-Psychic); enemy within 24\" ranged weapons become [HAZARDOUS]; or 6\" aura +2\" Move!",
-          "textZh": "每戰輪開始三選一：①非靈能受擊傷害 -1；②敵軍 24\" 內遠程武器變 [危險]；③6\" 友軍移動 +2\"！"
+          "id": "ts-magnus-the-red-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
-          "id": "ts-ab-mag-supreme",
-          "nameEn": "Supreme Commander",
-          "nameZh": "最高統帥",
-          "textEn": "If this model is in your army, it must be your WARLORD.",
-          "textZh": "入隊時必須指定為戰帥！"
+          "id": "ts-magnus-the-red-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
         },
         {
           "id": "ts-magnus-the-red-strategic-commander",
@@ -1559,17 +1650,65 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "ts-magnus-the-red-unearthly-power",
+          "nameEn": "Unearthly Power",
+          "nameZh": "超凡之力",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每個戰輪開始時選一項赤紅之王 (Crimson King) 能力，持續到下個戰輪開始。"
+        },
+        {
+          "id": "ts-ab-mag-lord",
+          "nameEn": "Lord of the Planet of the Sorcerers (Psychic)",
+          "nameZh": "巫師之星領主（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每回合可嘗試最多兩個儀式 (Ritual)（原為一個），且儀式的靈能測試 +2。"
+        },
+        {
+          "id": "ts-magnus-the-red-impossible-form",
+          "nameEn": "Impossible Form (Psychic)",
+          "nameZh": "不可能之形（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對本靈能者的攻擊（靈能攻擊除外）傷害 -1。"
+        },
+        {
+          "id": "ts-magnus-the-red-treason-of-tzeentch",
+          "nameEn": "Treason of Tzeentch (Psychic)",
+          "nameZh": "奸奇之叛（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手射擊階段開始時，選 24\" 內一個敵軍；本階段內其遠程武器具 [HAZARDOUS]。"
+        },
+        {
+          "id": "ts-magnus-the-red-time-flux",
+          "nameEn": "Time Flux (Aura, Psychic)",
+          "nameZh": "時間流變（光環，靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6\" 內友方千子單位移動 +2\"。"
+        },
+        {
+          "id": "ts-ab-mag-supreme",
+          "nameEn": "SUPREME COMMANDER",
+          "nameZh": "最高統帥（必為戰帥）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編入軍隊時必須擔任戰帥 (Warlord)。"
         }
       ],
       "wargearOptions": [],
       "isLegends": false,
       "maxCopies": 1,
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "factionKeywords": [
         "THOUSAND SONS"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -1582,10 +1721,11 @@
         "m": "10\"",
         "t": 5,
         "sv": "3+",
+        "invuln": "4+",
         "w": 6,
         "ld": "6+",
         "oc": 2,
-        "invuln": "4+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
@@ -1610,6 +1750,7 @@
           "id": "ts-w-ahr-bp",
           "nameEn": "Inferno bolt pistol",
           "nameZh": "煉獄爆彈手槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
@@ -1618,14 +1759,13 @@
           "damage": "1",
           "keywords": [
             "PISTOL"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-ahr-blast",
           "nameEn": "Transmogrifying Blast",
           "nameZh": "變形衝擊波",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "D6+1",
           "skill": "2+",
@@ -1635,9 +1775,7 @@
           "keywords": [
             "BLAST",
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -1645,6 +1783,7 @@
           "id": "ts-w-ahr-staff",
           "nameEn": "Black Staff of Ahriman",
           "nameZh": "阿爾曼黑曜法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "2+",
@@ -1653,18 +1792,25 @@
           "damage": "3",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-ahr-scryer",
-          "nameEn": "Scryer of Fates & Arch-Sorcerer (+1 Ritual)",
-          "nameZh": "命運占卜（重部署 3 隊）＋ 儀式 +1",
-          "textEn": "After deployment redeploy up to 3 THOUSAND SONS units (may enter Strategic Reserves); +1 to Psychic test when attempting a Ritual!",
-          "textZh": "雙方部署後可重部署最多 3 支千子單位（可進戰略預備隊）；施放四大儀式時檢定 +1！（注意阿爾曼騎乘飛盤含 MOUNTED，不可上犀牛車！）"
+          "id": "ts-ahriman-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "ts-ahriman-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
         },
         {
           "id": "ts-ahriman-strategic-commander",
@@ -1672,7 +1818,23 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "ts-ahriman-scryer-of-fates",
+          "nameEn": "Scryer of Fates (Psychic)",
+          "nameZh": "命運占卜者（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "雙方部署後，可重新部署最多三個千子單位，也可放入戰略預備隊（不受數量上限）。"
+        },
+        {
+          "id": "ts-ahriman-arch-sorcerer-of-tzeentch",
+          "nameEn": "Arch-Sorcerer of Tzeentch (Psychic)",
+          "nameZh": "奸奇大巫師（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本模型嘗試儀式 (Ritual) 時，靈能測試 +1。"
         }
       ],
       "wargearOptions": [],
@@ -1694,13 +1856,14 @@
       "role": "Character",
       "baseSize": "60mm",
       "stats": {
-        "m": "8\"",
+        "m": "9\"",
         "t": 10,
         "sv": "2+",
+        "invuln": "4+",
         "w": 10,
         "ld": "6+",
         "oc": 3,
-        "invuln": "4+"
+        "baseSize": "60mm"
       },
       "pointsTiers": [
         {
@@ -1723,6 +1886,7 @@
           "id": "ts-w-dpt-blessing",
           "nameEn": "Dark Blessing",
           "nameZh": "黑暗賜福",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "9",
           "skill": "2+",
@@ -1730,63 +1894,75 @@
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+            "IGNORES COVER",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
         },
         {
           "id": "ts-w-dpt-ic",
           "nameEn": "Infernal cannon",
           "nameZh": "煉獄火砲",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "3",
           "skill": "2+",
           "strength": 5,
-          "ap": -1,
+          "ap": -2,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "ranged"
+          "keywords": []
         }
       ],
       "meleeWeapons": [
         {
           "id": "ts-w-dpt-strike",
-          "nameEn": "Hellforged weapons (strike)",
-          "nameZh": "獄鍛武器（重劈）",
+          "nameEn": "Hellforged weapons - strike",
+          "nameZh": "獄鍛武器（打擊）",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
           "strength": 8,
           "ap": -2,
           "damage": "3",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ]
         },
         {
           "id": "ts-w-dpt-sweep",
-          "nameEn": "Hellforged weapons (sweep)",
+          "nameEn": "Hellforged weapons - sweep",
           "nameZh": "獄鍛武器（橫掃）",
+          "type": "melee",
           "range": "Melee",
-          "attacks": "14",
+          "attacks": "12",
           "skill": "2+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-dpt-stealth",
-          "nameEn": "Stealth Aura (6\") & Lone Operative (3\")",
-          "nameZh": "6\" 步兵隱匿光環 ＋ 儀式增益",
-          "textEn": "Within 3\" of TS Infantry: Lone Operative; 6\" aura grants friendly TS Infantry [STEALTH] outside 12\" (v1.7); nearby Psyker death grants +1 Ritual test (max +2). // TODO: 待勘誤核對 (11E) 武器精確數值",
-          "textZh": "【v1.7 更新】6\" 內友軍千子步兵於 12\" 外擁有 [隱匿 Stealth]；距步兵 3\" 內享 [孤獨特工]；9\" 內友軍靈能陣亡時自身儀式檢定永久 +1（上限 +2）！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+          "id": "ts-daemon-prince-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-daemon-prince-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
         },
         {
           "id": "ts-daemon-prince-strategic-commander",
@@ -1794,7 +1970,31 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "ts-daemon-prince-servile-pawns",
+          "nameEn": "Servile Pawns",
+          "nameZh": "卑屈棋子",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "3\" 內有友方千子步兵單位時，具獨行特務 (Lone Operative)。"
+        },
+        {
+          "id": "ts-daemon-prince-spirit-snare",
+          "nameEn": "Spirit Snare",
+          "nameZh": "靈魂陷阱",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "具巫師秘會的友方千子靈能者在 9\" 內被消滅時，直到戰鬥結束本模型儀式的靈能測試 +1（最多 +2）。"
+        },
+        {
+          "id": "ts-daemon-prince-glamour-of-tzeentch",
+          "nameEn": "Glamour of Tzeentch (Aura, Psychic)",
+          "nameZh": "奸奇幻術（光環，靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6\" 內友方千子步兵單位被遮蔽：敵軍射擊時，距其超過 12\" 的被遮蔽單位具隱匿 (Stealth)。"
         }
       ],
       "wargearOptions": [],
@@ -1811,13 +2011,14 @@
       "role": "Character",
       "baseSize": "60mm",
       "stats": {
-        "m": "12\"",
+        "m": "13\"",
         "t": 9,
         "sv": "2+",
+        "invuln": "4+",
         "w": 10,
         "ld": "6+",
         "oc": 3,
-        "invuln": "4+"
+        "baseSize": "60mm"
       },
       "pointsTiers": [
         {
@@ -1826,7 +2027,7 @@
           "repetitionTax": [
             0,
             0,
-            10
+            20
           ]
         }
       ],
@@ -1847,6 +2048,7 @@
           "id": "ts-w-dptw-blessing",
           "nameEn": "Dark Blessing",
           "nameZh": "黑暗賜福",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "9",
           "skill": "2+",
@@ -1854,63 +2056,83 @@
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+            "IGNORES COVER",
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
         },
         {
           "id": "ts-w-dptw-ic",
           "nameEn": "Infernal cannon",
           "nameZh": "煉獄火砲",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "3",
           "skill": "2+",
           "strength": 5,
-          "ap": -1,
+          "ap": -2,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "ranged"
+          "keywords": []
         }
       ],
       "meleeWeapons": [
         {
           "id": "ts-w-dptw-strike",
-          "nameEn": "Hellforged weapons (strike)",
-          "nameZh": "獄鍛武器（重劈）",
+          "nameEn": "Hellforged weapons - strike",
+          "nameZh": "獄鍛武器（打擊）",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
           "strength": 8,
           "ap": -2,
           "damage": "3",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ]
         },
         {
           "id": "ts-w-dptw-sweep",
-          "nameEn": "Hellforged weapons (sweep)",
+          "nameEn": "Hellforged weapons - sweep",
           "nameZh": "獄鍛武器（橫掃）",
+          "type": "melee",
           "range": "Melee",
-          "attacks": "14",
+          "attacks": "12",
           "skill": "2+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "PSYCHIC"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-dptw-aether",
-          "nameEn": "Aetherstride (6\" Deep Strike!) & Character Hunter",
-          "nameZh": "乙太步 6\" 深打 ＋ 獵殺角色回血",
-          "textEn": "Can Deep Strike >6\" away with Dark Blessing [SUSTAINED HITS D3] (no charge); re-rolls vs Characters & heals on kill. // TODO: 待勘誤核對 (11E) 武器精確數值",
-          "textZh": "深打可選 6\" 貼臉降落且黑暗賜福獲 [連擊 D3]（當回合不可衝鋒）；獵殺角色重擲並回血！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+          "id": "ts-daemon-prince-wings-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-daemon-prince-wings-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "ts-daemon-prince-wings-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
         },
         {
           "id": "ts-daemon-prince-wings-strategic-commander",
@@ -1918,17 +2140,33 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "ts-daemon-prince-wings-hunter-of-souls",
+          "nameEn": "Hunter of Souls",
+          "nameZh": "靈魂獵手",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "攻擊角色單位，命中擲 1 與致傷擲 1 可重擲（目標為靈能者角色則可重擲命中與致傷）；消滅角色單位後恢復最多 D3 點生命值（靈能者則為 3 點）。"
+        },
+        {
+          "id": "ts-ab-dptw-aether",
+          "nameEn": "Aetherstride (Psychic)",
+          "nameZh": "以太步（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段以深打進場時，可改為設置在距所有敵軍水平 6\" 以外；本回合黑暗祝福 (Dark Blessing) 具 [SUSTAINED HITS D3]，但不可宣告衝鋒。"
         }
       ],
       "wargearOptions": [],
       "isLegends": false,
       "maxCopies": 3,
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "factionKeywords": [
         "THOUSAND SONS"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -1941,10 +2179,11 @@
         "m": "6\"",
         "t": 5,
         "sv": "3+",
+        "invuln": "4+",
         "w": 5,
         "ld": "6+",
         "oc": 1,
-        "invuln": "4+"
+        "baseSize": "32mm"
       },
       "pointsTiers": [
         {
@@ -1956,17 +2195,18 @@
         "INFANTRY",
         "PSYKER",
         "CHARACTER",
-        "GRENADES",
         "CHAOS",
         "TZEENTCH",
         "EXALTED SORCERER",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "GRENADES"
       ],
       "rangedWeapons": [
         {
           "id": "ts-w-es-blast",
           "nameEn": "Astral Blast",
           "nameZh": "星界衝擊",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "D6",
           "skill": "2+",
@@ -1977,14 +2217,13 @@
             "BLAST",
             "DEVASTATING WOUNDS",
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-es-bp",
           "nameEn": "Inferno bolt pistol",
           "nameZh": "煉獄爆彈手槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
@@ -1993,9 +2232,7 @@
           "damage": "1",
           "keywords": [
             "PISTOL"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2003,6 +2240,7 @@
           "id": "ts-w-es-fw",
           "nameEn": "Force weapon",
           "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "2+",
@@ -2011,32 +2249,38 @@
           "damage": "D3",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         },
         {
           "id": "ts-w-es-khopesh",
           "nameEn": "Prosperine khopesh",
           "nameZh": "普羅斯佩羅彎刀",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "2+",
           "strength": 5,
           "ap": -2,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-es-shield",
-          "nameEn": "Arcane Shield (4++) & Rebind Rubricae",
-          "nameZh": "全隊 4+ 無敵 ＋ 指揮階段復活紅字！",
-          "textEn": "While leading: unit gains 4+ invulnerable save; Command phase roll D6: 2-5 return 1 Rubric, 6 return 2 Rubrics (1 = D3 MW).",
-          "textZh": "帶隊賦予紅字戰士 4+ 無敵豁免；我方指揮階段擲 D6（2-5 復活 1 名、6 復活 2 名紅字戰士）！"
+          "id": "ts-exalted-sorcerer-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "ts-exalted-sorcerer-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
         },
         {
           "id": "ts-exalted-sorcerer-strategic-commander",
@@ -2044,10 +2288,50 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "ts-ab-es-shield",
+          "nameEn": "Arcane Shield (Psychic)",
+          "nameZh": "奧術護盾（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊具 4+ 無敵豁免。"
+        },
+        {
+          "id": "ts-exalted-sorcerer-rebind-rubricae",
+          "nameEn": "Rebind Rubricae (Psychic)",
+          "nameZh": "重縛紅字戰士（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，若本模型帶領部隊可擲 D6：1 所屬單位承受 D3 點致命傷；2-5 復活 1 個、6 復活最多 2 個護衛模型。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-exalted-sorcerer-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-exalted-sorcerer-opt1-std",
+          "choices": [
+            {
+              "id": "ts-exalted-sorcerer-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-exalted-sorcerer-opt1-1",
+              "labelEn": "Prosperine khopesh",
+              "labelZh": "普羅斯佩羅彎刀",
+              "addsWeaponIds": [
+                "ts-w-es-khopesh"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "leaderTargets": [
@@ -2067,10 +2351,11 @@
         "m": "10\"",
         "t": 5,
         "sv": "3+",
+        "invuln": "4+",
         "w": 6,
         "ld": "6+",
         "oc": 2,
-        "invuln": "4+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
@@ -2084,17 +2369,18 @@
         "FLY",
         "PSYKER",
         "CHARACTER",
-        "GRENADES",
         "CHAOS",
         "TZEENTCH",
         "EXALTED SORCERER",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "GRENADES"
       ],
       "rangedWeapons": [
         {
           "id": "ts-w-esd-fire",
           "nameEn": "Arcane Fire",
           "nameZh": "奧術烈焰",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "D6",
           "skill": "N/A",
@@ -2105,14 +2391,13 @@
             "IGNORES COVER",
             "PSYCHIC",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-esd-bp",
           "nameEn": "Inferno bolt pistol",
           "nameZh": "煉獄爆彈手槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
@@ -2121,9 +2406,7 @@
           "damage": "1",
           "keywords": [
             "PISTOL"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2131,6 +2414,7 @@
           "id": "ts-w-esd-fw",
           "nameEn": "Force weapon",
           "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "2+",
@@ -2139,32 +2423,38 @@
           "damage": "D3",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         },
         {
           "id": "ts-w-esd-khopesh",
           "nameEn": "Prosperine khopesh",
           "nameZh": "普羅斯佩羅彎刀",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "2+",
           "strength": 5,
           "ap": -2,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-esd-illusions",
-          "nameEn": "Illusions of Tzeentch (18\" Lone Op) & Binding Tendrils",
-          "nameZh": "全隊 18\" 外禁射 ＋ 命中緩速 -2\"",
-          "textEn": "While leading, enemy must be within 18\" to shoot this unit; Arcane Fire hits snare enemy Infantry (-2\" M & -2 Charge)!",
-          "textZh": "帶隊全隊 18\" 外免疫遠程鎖定；奧術烈焰命中步兵使對手下回合移動 -2\"、衝鋒 -2！（飛盤含 MOUNTED 不可上犀牛車！）"
+          "id": "ts-exalted-sorcerer-disc-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "ts-exalted-sorcerer-disc-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
         },
         {
           "id": "ts-exalted-sorcerer-disc-strategic-commander",
@@ -2172,10 +2462,50 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "ts-ab-esd-illusions",
+          "nameEn": "Illusions of Tzeentch (Psychic)",
+          "nameZh": "奸奇幻象（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，只有 18\" 內的敵方模型能以遠程攻擊指定所屬單位。"
+        },
+        {
+          "id": "ts-exalted-sorcerer-disc-binding-tendrils",
+          "nameEn": "Binding Tendrils (Psychic)",
+          "nameZh": "束縛觸鬚（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，選一個被奧術之火 (Arcane Fire) 命中的敵方步兵單位；直到你的下個回合開始，其移動 -2\"、衝鋒擲骰 -2。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-exalted-sorcerer-disc-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-exalted-sorcerer-disc-opt1-std",
+          "choices": [
+            {
+              "id": "ts-exalted-sorcerer-disc-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-exalted-sorcerer-disc-opt1-1",
+              "labelEn": "Prosperine khopesh",
+              "labelZh": "普羅斯佩羅彎刀",
+              "addsWeaponIds": [
+                "ts-w-esd-khopesh"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "leaderTargets": [
@@ -2197,10 +2527,11 @@
         "m": "6\"",
         "t": 5,
         "sv": "3+",
+        "invuln": "5+",
         "w": 4,
         "ld": "6+",
         "oc": 1,
-        "invuln": "5+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
@@ -2212,17 +2543,33 @@
         "INFANTRY",
         "PSYKER",
         "CHARACTER",
-        "GRENADES",
         "CHAOS",
         "TZEENTCH",
         "INFERNAL MASTER",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "GRENADES"
       ],
       "rangedWeapons": [
         {
+          "id": "ts-w-im-bp",
+          "nameEn": "Inferno bolt pistol",
+          "nameZh": "煉獄爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
+        {
           "id": "ts-w-im-wf",
-          "nameEn": "Fires of the Abyss (witchfire)",
-          "nameZh": "深淵烈焰（標準）",
+          "nameEn": "Fires of the Abyss - witchfire",
+          "nameZh": "深淵烈焰（巫火）",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "D6",
           "skill": "N/A",
@@ -2232,14 +2579,13 @@
           "keywords": [
             "PSYCHIC",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-im-fwf",
-          "nameEn": "Fires of the Abyss (focused)",
-          "nameZh": "深淵烈焰（聚焦過載）",
+          "nameEn": "Fires of the Abyss - focused witchfire",
+          "nameZh": "深淵烈焰（專注巫火）",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "2D6",
           "skill": "N/A",
@@ -2250,25 +2596,7 @@
             "HAZARDOUS",
             "PSYCHIC",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
-        },
-        {
-          "id": "ts-w-im-bp",
-          "nameEn": "Inferno bolt pistol",
-          "nameZh": "煉獄爆彈手槍",
-          "range": "12\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 5,
-          "ap": -2,
-          "damage": "1",
-          "keywords": [
-            "PISTOL"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2276,6 +2604,7 @@
           "id": "ts-w-im-fw",
           "nameEn": "Force weapon",
           "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "3+",
@@ -2284,18 +2613,41 @@
           "damage": "D3",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-im-maelstrom",
-          "nameEn": "Malefic Maelstrom & Glimpse of Eternity",
-          "nameZh": "全隊連擊 1 ＋ 每輪 1 次免費變 6",
-          "textEn": "While leading: unit weapons gain [SUSTAINED HITS 1]; once per turn change 1 Hit, Wound, or Save roll for this model to an unmodified 6!",
-          "textZh": "帶隊全隊武器獲 [連擊 1]；每回合免費將自己 1 顆命中／致傷／豁免改為未修正 6！"
+          "id": "ts-infernal-master-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "ts-infernal-master-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
+        },
+        {
+          "id": "ts-infernal-master-malefic-maelstrom",
+          "nameEn": "Malefic Maelstrom (Psychic)",
+          "nameZh": "邪惡漩渦（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊武器具 [SUSTAINED HITS 1]。"
+        },
+        {
+          "id": "ts-infernal-master-glimpse-of-eternity",
+          "nameEn": "Glimpse of Eternity (Psychic)",
+          "nameZh": "永恆一瞥（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每回合一次，可將本模型的一顆命中、致傷或豁免骰改為未修正 6。"
         }
       ],
       "wargearOptions": [],
@@ -2318,10 +2670,11 @@
         "m": "6\"",
         "t": 5,
         "sv": "3+",
+        "invuln": "5+",
         "w": 4,
         "ld": "6+",
         "oc": 1,
-        "invuln": "5+"
+        "baseSize": "32mm"
       },
       "pointsTiers": [
         {
@@ -2338,17 +2691,33 @@
         "INFANTRY",
         "PSYKER",
         "CHARACTER",
-        "GRENADES",
         "CHAOS",
         "TZEENTCH",
         "SORCERER",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "GRENADES"
       ],
       "rangedWeapons": [
+        {
+          "id": "ts-w-sor-bp",
+          "nameEn": "Inferno bolt pistol",
+          "nameZh": "煉獄爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        },
         {
           "id": "ts-w-sor-pd",
           "nameEn": "Pandaemonic Delusion",
           "nameZh": "萬魔妄念",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "6",
           "skill": "3+",
@@ -2358,25 +2727,7 @@
           "keywords": [
             "PSYCHIC",
             "SUSTAINED HITS 3"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
-        },
-        {
-          "id": "ts-w-sor-bp",
-          "nameEn": "Inferno bolt pistol",
-          "nameZh": "煉獄爆彈手槍",
-          "range": "12\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 5,
-          "ap": -2,
-          "damage": "1",
-          "keywords": [
-            "PISTOL"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2384,6 +2735,7 @@
           "id": "ts-w-sor-fw",
           "nameEn": "Force weapon",
           "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "3+",
@@ -2392,21 +2744,82 @@
           "damage": "D3",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
+        },
+        {
+          "id": "ts-sorcerer-prosperine-khopesh",
+          "nameEn": "Prosperine khopesh",
+          "nameZh": "普羅斯佩羅彎刀",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-sorcerer-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "ts-sorcerer-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
+        },
+        {
           "id": "ts-ab-sor-lethal",
-          "nameEn": "Empyric Guidance ([LETHAL HITS]) & Once-per-battle +3A/+3S",
-          "nameZh": "全隊致命命中 ＋ 每場 1 次爆發",
-          "textEn": "While leading: unit weapons gain [LETHAL HITS]; once per battle gain +3 A and +3 S to Psychic weapons! // TODO: 待勘誤核對 (11E) 武器精確數值",
-          "textZh": "帶隊全隊武器獲 [致命命中]；每場 1 次射擊／近戰階段靈能武器 A +3、S +3！（// TODO: 待勘誤核對 (11E) 武器精確數值）"
+          "nameEn": "Empyric Guidance (Psychic)",
+          "nameZh": "亞空間指引（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊武器具 [LETHAL HITS]。"
+        },
+        {
+          "id": "ts-sorcerer-twisted-sorceries",
+          "nameEn": "Twisted Sorceries (Psychic)",
+          "nameZh": "扭曲巫術（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，你的射擊階段或近戰階段發動：本階段內本模型靈能武器力量與攻擊次數 +3。",
+          "oncePerBattle": true
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-sorcerer-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-sorcerer-opt1-std",
+          "choices": [
+            {
+              "id": "ts-sorcerer-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-sorcerer-opt1-1",
+              "labelEn": "Prosperine khopesh",
+              "labelZh": "普羅斯佩羅彎刀",
+              "addsWeaponIds": [
+                "ts-sorcerer-prosperine-khopesh"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "leaderTargets": [
@@ -2426,15 +2839,21 @@
         "m": "5\"",
         "t": 6,
         "sv": "2+",
+        "invuln": "4+",
         "w": 5,
         "ld": "6+",
         "oc": 1,
-        "invuln": "4+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 110
+          "basePoints": 110,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -2453,6 +2872,7 @@
           "id": "ts-w-st-gaze",
           "nameEn": "Gaze of Hate",
           "nameZh": "憎恨凝視",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "3",
           "skill": "3+",
@@ -2464,14 +2884,13 @@
             "ANTI-VEHICLE 4+",
             "DEVASTATING WOUNDS",
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-st-cb",
           "nameEn": "Inferno combi-bolter",
           "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
@@ -2480,9 +2899,24 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-sorcerer-terminator-inferno-combi-weapon",
+          "nameEn": "Inferno combi-weapon",
+          "nameZh": "煉獄組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2490,39 +2924,98 @@
           "id": "ts-w-st-fw",
           "nameEn": "Force weapon",
           "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
-          "attacks": "4",
+          "attacks": "5",
           "skill": "3+",
           "strength": 6,
           "ap": -1,
           "damage": "D3",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "ts-sorcerer-terminator-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "ts-sorcerer-terminator-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "ts-sorcerer-terminator-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
+        },
+        {
           "id": "ts-ab-st-mark",
-          "nameEn": "Empyric Guidance ([LETHAL HITS]) & +1 Hit Target",
-          "nameZh": "終結者必帶領袖（致命命中＋全隊 +1 命中！）",
-          "textEn": "While leading: unit weapons gain [LETHAL HITS]; start of Shooting phase pick visible enemy -> unit gains +1 to Hit vs it!",
-          "textZh": "帶領聖甲蟲終結者全隊獲 [致命命中] 且每輪射擊指定目標 +1 命中（2+ 齊射！）"
+          "nameEn": "Empyric Guidance (Psychic)",
+          "nameZh": "亞空間指引（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊武器具 [LETHAL HITS]。"
+        },
+        {
+          "id": "ts-sorcerer-terminator-marked-by-fate",
+          "nameEn": "Marked by Fate (Psychic)",
+          "nameZh": "命運標記（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，選一個可見敵軍；本階段內全隊攻擊它命中 +1。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-sorcerer-terminator-opt1",
+          "nameEn": "Replace Inferno combi-bolter",
+          "nameZh": "替換：煉獄複合爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-sorcerer-terminator-opt1-std",
+          "choices": [
+            {
+              "id": "ts-sorcerer-terminator-opt1-std",
+              "labelEn": "Inferno combi-bolter (default)",
+              "labelZh": "煉獄複合爆彈槍（預設）"
+            },
+            {
+              "id": "ts-sorcerer-terminator-opt1-1",
+              "labelEn": "Inferno combi-weapon",
+              "labelZh": "煉獄組合武器",
+              "addsWeaponIds": [
+                "ts-sorcerer-terminator-inferno-combi-weapon"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-st-cb"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "leaderTargets": [
         "ts-scarab-occult-terminators"
       ],
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "factionKeywords": [
         "THOUSAND SONS"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -2535,10 +3028,11 @@
         "m": "10\"",
         "t": 4,
         "sv": "5+",
+        "invuln": "5+",
         "w": 4,
         "ld": "7+",
         "oc": 2,
-        "invuln": "5+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
@@ -2563,6 +3057,7 @@
           "id": "ts-w-tsh-bd",
           "nameEn": "Baleful Devolution",
           "nameZh": "惡毒退化",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "D6",
           "skill": "3+",
@@ -2573,16 +3068,15 @@
             "BLAST",
             "DEVASTATING WOUNDS",
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "ts-w-tsh-fs",
           "nameEn": "Force stave",
-          "nameZh": "靈能長杖",
+          "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
@@ -2591,18 +3085,41 @@
           "damage": "D3",
           "keywords": [
             "PSYCHIC"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "ts-tzaangor-shaman-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "ts-tzaangor-shaman-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
+        },
+        {
           "id": "ts-ab-tsh-prophet",
-          "nameEn": "Bestial Prophet (+1 Hit) & Sacrificial Blessing",
-          "nameZh": "全隊命中 +1 ＋ 獻祭小兵爆發",
-          "textEn": "While leading: unit gains +1 to Hit; may sacrifice 1 Bodyguard model for +D3 A & +D3 S on Psychic weapons!",
-          "textZh": "帶隊全隊攻擊命中 +1；可獻祭 1 名護衛讓自身靈能武器 A/S 各 +D3！"
+          "nameEn": "Bestial Prophet",
+          "nameZh": "野獸先知",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊攻擊命中 +1。"
+        },
+        {
+          "id": "ts-tzaangor-shaman-sacrificial-blessing",
+          "nameEn": "Sacrificial Blessing",
+          "nameZh": "犧牲祝福",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，你的射擊階段與近戰階段，所屬單位被選為射擊或近戰時，可消滅一個護衛模型：本階段內本模型靈能武器攻擊次數與力量 +D3。"
         }
       ],
       "wargearOptions": [],
@@ -2627,16 +3144,18 @@
         "m": "6\"",
         "t": 5,
         "sv": "3+",
+        "invuln": "5+",
         "w": 2,
-        "ld": "6+",
+        "ld": "7+",
         "oc": 2,
-        "invuln": "5+"
+        "baseSize": "32mm"
       },
       "pointsTiers": [
         {
           "models": 5,
           "basePoints": 105,
           "repetitionTax": [
+            0,
             0,
             0,
             10
@@ -2646,6 +3165,7 @@
           "models": 10,
           "basePoints": 190,
           "repetitionTax": [
+            0,
             0,
             0,
             10
@@ -2664,56 +3184,26 @@
       ],
       "rangedWeapons": [
         {
-          "id": "ts-w-rm-ib",
-          "nameEn": "Inferno boltgun",
-          "nameZh": "煉獄爆彈槍",
-          "range": "24\"",
-          "attacks": "2",
+          "id": "ts-rubric-marines-inferno-bolt-pistol",
+          "nameEn": "Inferno bolt pistol",
+          "nameZh": "煉獄爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
           "skill": "3+",
           "strength": 5,
           "ap": -2,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "ranged"
-        },
-        {
-          "id": "ts-w-rm-wf",
-          "nameEn": "Warpflamer",
-          "nameZh": "亞空間噴火器",
-          "range": "12\"",
-          "attacks": "D6",
-          "skill": "N/A",
-          "strength": 4,
-          "ap": -1,
-          "damage": "1",
           "keywords": [
-            "IGNORES COVER",
-            "TORRENT"
+            "PISTOL"
           ],
-          "defaultCount": 0,
-          "type": "ranged"
-        },
-        {
-          "id": "ts-w-rm-src",
-          "nameEn": "Soulreaper cannon",
-          "nameZh": "收魂轉輪砲",
-          "range": "24\"",
-          "attacks": "6",
-          "skill": "3+",
-          "strength": 6,
-          "ap": -2,
-          "damage": "1",
-          "keywords": [
-            "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          "fixedCount": 1
         },
         {
           "id": "ts-w-rm-mc",
-          "nameEn": "Malefic Curse (Aspiring Sorcerer)",
-          "nameZh": "惡毒詛咒（見習巫師）",
+          "nameEn": "Malefic Curse",
+          "nameZh": "惡毒詛咒",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "3",
           "skill": "3+",
@@ -2725,15 +3215,80 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1,
-          "type": "ranged"
+          "fixedCount": 1
+        },
+        {
+          "id": "ts-w-rm-ib",
+          "nameEn": "Inferno boltgun",
+          "nameZh": "煉獄爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [],
+          "countByModels": {
+            "5": 4,
+            "10": 9
+          }
+        },
+        {
+          "id": "ts-rubric-marines-warpflame-pistol",
+          "nameEn": "Warpflame pistol",
+          "nameZh": "亞空間火焰手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "PISTOL",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "ts-w-rm-src",
+          "nameEn": "Soulreaper cannon",
+          "nameZh": "收魂轉輪砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "ts-w-rm-wf",
+          "nameEn": "Warpflamer",
+          "nameZh": "亞空間噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "ts-w-rm-fw",
-          "nameEn": "Force weapon (Aspiring Sorcerer)",
-          "nameZh": "靈能法杖（見習巫師）",
+          "nameEn": "Force weapon",
+          "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
@@ -2743,13 +3298,13 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1,
-          "type": "melee"
+          "fixedCount": 1
         },
         {
           "id": "ts-w-rm-ccw",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "3+",
@@ -2757,59 +3312,142 @@
           "ap": 0,
           "damage": "1",
           "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "countByModels": {
+            "5": 4,
+            "10": 9
+          }
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-rm-bringers",
-          "nameEn": "Bringers of Change & Icon of Flame",
-          "nameZh": "變革使者（對據點敵軍全重擲致傷！）＋ 烈焰聖像無視掩體",
-          "textEn": "Re-roll ranged Wound 1s (full Wound re-rolls vs enemies on objectives you don't control!); Icon of Flame grants [IGNORES COVER] to non-Character ranged weapons.",
-          "textZh": "射擊重擲致傷 1，打據點上敵軍直接「全重擲致傷」；烈焰聖像賦予全隊遠程 [無視掩體]！"
+          "id": "ts-rubric-marines-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers (Aspiring Sorcerer only)",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
+        },
+        {
+          "id": "ts-rubric-marines-bringers-of-change",
+          "nameEn": "Bringers of Change",
+          "nameZh": "變化使者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊致傷擲 1 可重擲；目標在你未控制的據點範圍內則可重擲致傷。"
+        },
+        {
+          "id": "ts-rubric-marines-icon-of-flame",
+          "nameEn": "Icon of Flame",
+          "nameZh": "烈焰聖像",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位（角色除外）遠程武器具 [IGNORES COVER]。"
         }
       ],
       "wargearOptions": [
         {
-          "id": "rm-guns",
-          "nameEn": "Rubric Main Loadout",
-          "nameZh": "紅字主武器配置",
+          "id": "ts-rubric-marines-opt1",
+          "nameEn": "Replace Inferno bolt pistol",
+          "nameZh": "替換：煉獄爆彈手槍",
           "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "defaultChoiceId": "flamers",
+          "scope": "shasui-only",
+          "defaultChoiceId": "ts-rubric-marines-opt1-std",
           "choices": [
             {
-              "id": "flamers",
-              "labelEn": "Warpflamers + 1x Soulreaper Cannon (+0 pts)",
-              "labelZh": "亞空間噴火器＋1 挺收魂砲（警戒射擊霸主！）",
-              "addsWeaponIds": [
-                "ts-w-rm-wf"
-              ],
-              "replacesWeaponIds": [
-                "ts-w-rm-ib"
-              ]
+              "id": "ts-rubric-marines-opt1-std",
+              "labelEn": "Inferno bolt pistol (default)",
+              "labelZh": "煉獄爆彈手槍（預設）"
             },
             {
-              "id": "bolters",
-              "labelEn": "Inferno Boltguns + 1x Soulreaper Cannon (+0 pts)",
-              "labelZh": "煉獄爆彈槍（24\" AP-2）＋1 挺收魂砲",
+              "id": "ts-rubric-marines-opt1-1",
+              "labelEn": "Warpflame pistol",
+              "labelZh": "亞空間火焰手槍",
               "addsWeaponIds": [
-                "ts-w-rm-ib"
+                "ts-rubric-marines-warpflame-pistol"
               ],
-              "replacesWeaponIds": [
-                "ts-w-rm-wf"
+              "deductsWeaponIds": [
+                "ts-rubric-marines-inferno-bolt-pistol"
               ]
+            }
+          ]
+        },
+        {
+          "id": "ts-rubric-marines-opt2",
+          "nameEn": "Replace Inferno boltgun",
+          "nameZh": "替換：煉獄爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-rubric-marines-opt2-std",
+          "choices": [
+            {
+              "id": "ts-rubric-marines-opt2-std",
+              "labelEn": "Inferno boltgun (default)",
+              "labelZh": "煉獄爆彈槍（預設）"
+            },
+            {
+              "id": "ts-rubric-marines-opt2-1",
+              "labelEn": "Soulreaper cannon",
+              "labelZh": "收魂轉輪砲",
+              "addsWeaponIds": [
+                "ts-w-rm-src"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-rm-ib"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-rubric-marines-opt3",
+          "nameEn": "Replace Inferno boltgun",
+          "nameZh": "替換：煉獄爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ts-rubric-marines-opt3-std",
+          "choices": [
+            {
+              "id": "ts-rubric-marines-opt3-std",
+              "labelEn": "Inferno boltgun (default)",
+              "labelZh": "煉獄爆彈槍（預設）"
+            },
+            {
+              "id": "ts-rubric-marines-opt3-1",
+              "labelEn": "Warpflamer",
+              "labelZh": "亞空間噴火器",
+              "addsWeaponIds": [
+                "ts-w-rm-wf"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-rm-ib"
+              ]
+            }
+          ],
+          "excludeLeaderModel": true
+        },
+        {
+          "id": "ts-rubric-marines-opt4",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-rubric-marines-opt4-std",
+          "choices": [
+            {
+              "id": "ts-rubric-marines-opt4-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-rubric-marines-opt4-1",
+              "labelEn": "Icon of flame",
+              "labelZh": "烈焰聖像",
+              "grantsAbilityNoteZh": "烈焰聖像：所屬單位（角色除外）遠程武器具 [IGNORES COVER]。"
             }
           ]
         }
       ],
       "isLegends": false,
       "maxCopies": 6,
-      "repetitionTax": {
-        "startAtCopy": 4,
-        "delta": 10
-      },
       "factionKeywords": [
         "THOUSAND SONS"
       ]
@@ -2826,12 +3464,19 @@
         "sv": "3+",
         "w": 10,
         "ld": "6+",
-        "oc": 2
+        "oc": 2,
+        "baseSize": "Use model"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 80
+          "basePoints": 80,
+          "repetitionTax": [
+            0,
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -2842,13 +3487,15 @@
         "CHAOS",
         "TZEENTCH",
         "RHINO",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "FRAME"
       ],
       "rangedWeapons": [
         {
           "id": "ts-w-rh-cb",
           "nameEn": "Inferno combi-bolter",
           "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
@@ -2858,13 +3505,30 @@
           "keywords": [
             "RAPID FIRE 2"
           ],
-          "defaultCount": 1,
-          "type": "ranged"
+          "baseline": true
+        },
+        {
+          "id": "ts-chaos-rhino-inferno-combi-weapon",
+          "nameEn": "Inferno combi-weapon",
+          "nameZh": "煉獄組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
         },
         {
           "id": "ts-w-rh-hl",
           "nameEn": "Havoc launcher",
           "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "D6",
           "skill": "3+",
@@ -2873,9 +3537,7 @@
           "damage": "1",
           "keywords": [
             "BLAST"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2883,27 +3545,98 @@
           "id": "ts-w-rh-tr",
           "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-chaos-rhino-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-chaos-rhino-firing-deck-2",
+          "nameEn": "Firing Deck 2",
+          "nameZh": "射擊甲板 2",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 2 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
           "id": "ts-ab-rh-psychic",
           "nameEn": "Sorcerous Support",
           "nameZh": "下車靈能標記（+1 命中與致傷！）",
-          "textEn": "After this Rhino shoots an enemy, friendly models that disembarked this turn gain +1 to Hit and +1 to Wound with Psychic Attacks vs it!",
-          "textZh": "犀牛先開火標記敵軍，本回合下車的千子單位靈能攻擊對該目標命中 +1 且致傷 +1！"
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，選一個被命中的敵軍單位：本階段內，本回合從此運輸載具下車的友方模型以靈能攻擊它，命中 +1、致傷 +1。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-chaos-rhino-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-rhino-opt1-std",
+          "choices": [
+            {
+              "id": "ts-chaos-rhino-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-rhino-opt1-1",
+              "labelEn": "Inferno combi-bolter",
+              "labelZh": "煉獄複合爆彈槍",
+              "addsWeaponIds": [
+                "ts-w-rh-cb"
+              ]
+            },
+            {
+              "id": "ts-chaos-rhino-opt1-2",
+              "labelEn": "Inferno combi-weapon",
+              "labelZh": "煉獄組合武器",
+              "addsWeaponIds": [
+                "ts-chaos-rhino-inferno-combi-weapon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-chaos-rhino-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-rhino-opt2-std",
+          "choices": [
+            {
+              "id": "ts-chaos-rhino-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-rhino-opt2-1",
+              "labelEn": "Havoc launcher",
+              "labelZh": "浩劫飛彈發射器",
+              "addsWeaponIds": [
+                "ts-w-rh-hl"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 6,
       "transportRules": {
@@ -2935,10 +3668,11 @@
         "m": "5\"",
         "t": 6,
         "sv": "2+",
+        "invuln": "4+",
         "w": 3,
-        "ld": "6+",
+        "ld": "7+",
         "oc": 1,
-        "invuln": "4+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
@@ -2952,7 +3686,12 @@
         },
         {
           "models": 10,
-          "basePoints": 425
+          "basePoints": 425,
+          "repetitionTax": [
+            0,
+            0,
+            40
+          ]
         }
       ],
       "keywords": [
@@ -2971,6 +3710,7 @@
           "id": "ts-w-sot-cb",
           "nameEn": "Inferno combi-bolter",
           "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
@@ -2979,44 +3719,13 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
-        },
-        {
-          "id": "ts-w-sot-src",
-          "nameEn": "Soulreaper cannon",
-          "nameZh": "收魂轉輪砲",
-          "range": "24\"",
-          "attacks": "6",
-          "skill": "3+",
-          "strength": 6,
-          "ap": -2,
-          "damage": "1",
-          "keywords": [
-            "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
-        },
-        {
-          "id": "ts-w-sot-hmr",
-          "nameEn": "Hellfyre missile rack",
-          "nameZh": "地獄火飛彈架",
-          "range": "36\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 10,
-          "ap": -2,
-          "damage": "3",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-sot-mc",
-          "nameEn": "Malefic Curse (Sorcerer)",
-          "nameZh": "惡毒詛咒（終結者巫師）",
+          "nameEn": "Malefic Curse",
+          "nameZh": "惡毒詛咒",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "3",
           "skill": "3+",
@@ -3028,29 +3737,59 @@
             "DEVASTATING WOUNDS",
             "PSYCHIC"
           ],
-          "defaultCount": 1,
-          "type": "ranged"
+          "fixedCount": 1
+        },
+        {
+          "id": "ts-scarab-occult-terminators-heavy-warpflamer",
+          "nameEn": "Heavy warpflamer",
+          "nameZh": "重型亞空間噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "ts-w-sot-src",
+          "nameEn": "Soulreaper cannon",
+          "nameZh": "收魂轉輪砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
+        },
+        {
+          "id": "ts-w-sot-hmr",
+          "nameEn": "Hellfyre missile rack",
+          "nameZh": "地獄火飛彈架",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
         {
-          "id": "ts-w-sot-khopesh",
-          "nameEn": "Prosperine khopesh",
-          "nameZh": "普羅斯佩羅彎刀",
-          "range": "Melee",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 5,
-          "ap": -2,
-          "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
-        },
-        {
           "id": "ts-w-sot-fw",
-          "nameEn": "Force weapon (Sorcerer)",
+          "nameEn": "Force weapon",
           "nameZh": "靈能法杖",
+          "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "3+",
@@ -3060,31 +3799,163 @@
           "keywords": [
             "PSYCHIC"
           ],
-          "defaultCount": 1,
-          "type": "melee"
+          "fixedCount": 1
+        },
+        {
+          "id": "ts-w-sot-khopesh",
+          "nameEn": "Prosperine khopesh",
+          "nameZh": "普羅斯佩羅彎刀",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "countByModels": {
+            "5": 4,
+            "10": 9
+          },
+          "baseline": true
         }
       ],
       "abilities": [
         {
+          "id": "ts-scarab-occult-terminators-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "ts-scarab-occult-terminators-cabal-of-sorcerers",
+          "nameEn": "Cabal of Sorcerers (Scarab Occult Sorcerer only)",
+          "nameZh": "巫師密會",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段開始時，具此能力的模型可進行靈能測試來施展儀式；每個儀式每回合限一次。"
+        },
+        {
           "id": "ts-ab-sot-rites",
-          "nameEn": "Rites of Coalescence (-1 to be Wounded!)",
-          "nameZh": "凝聚儀式（全隊受擊致傷 -1！）",
-          "textEn": "While unit contains a PSYKER model, attacks targeting this unit suffer -1 to Wound!",
-          "textZh": "只要隊內還有靈能者，對手全部攻擊對其致傷 -1！搭配終結者巫師超硬超痛！"
+          "nameEn": "Rites of Coalescence",
+          "nameZh": "聚合儀式",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位有靈能者模型時，以本單位為目標的攻擊致傷 -1。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-scarab-occult-terminators-opt1",
+          "nameEn": "Replace Inferno combi-bolter",
+          "nameZh": "替換：煉獄複合爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "ts-scarab-occult-terminators-opt1-std",
+          "choices": [
+            {
+              "id": "ts-scarab-occult-terminators-opt1-std",
+              "labelEn": "Inferno combi-bolter (default)",
+              "labelZh": "煉獄複合爆彈槍（預設）"
+            },
+            {
+              "id": "ts-scarab-occult-terminators-opt1-1",
+              "labelEn": "Prosperine khopesh",
+              "labelZh": "普羅斯佩羅彎刀",
+              "addsWeaponIds": [
+                "ts-w-sot-khopesh"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-sot-cb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-scarab-occult-terminators-opt2",
+          "nameEn": "Replace Inferno combi-bolter",
+          "nameZh": "替換：煉獄複合爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ts-scarab-occult-terminators-opt2-std",
+          "choices": [
+            {
+              "id": "ts-scarab-occult-terminators-opt2-std",
+              "labelEn": "Inferno combi-bolter (default)",
+              "labelZh": "煉獄複合爆彈槍（預設）"
+            },
+            {
+              "id": "ts-scarab-occult-terminators-opt2-1",
+              "labelEn": "Heavy warpflamer",
+              "labelZh": "重型亞空間噴火器",
+              "addsWeaponIds": [
+                "ts-scarab-occult-terminators-heavy-warpflamer"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-sot-cb"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "ts-scarab-occult-terminators-opt2-2",
+              "labelEn": "Soulreaper cannon",
+              "labelZh": "收魂轉輪砲",
+              "addsWeaponIds": [
+                "ts-w-sot-src"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-sot-cb"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ],
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 2
+        },
+        {
+          "id": "ts-scarab-occult-terminators-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "per-model",
+          "defaultChoiceId": "ts-scarab-occult-terminators-opt3-std",
+          "choices": [
+            {
+              "id": "ts-scarab-occult-terminators-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-scarab-occult-terminators-opt3-1",
+              "labelEn": "Hellfyre missile rack",
+              "labelZh": "地獄火飛彈架",
+              "addsWeaponIds": [
+                "ts-w-sot-hmr"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ],
+          "excludeLeaderModel": true
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
-      "repetitionTax": {
-        "startAtCopy": 3,
-        "delta": 40
-      },
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "factionKeywords": [
         "THOUSAND SONS"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -3097,10 +3968,11 @@
         "m": "6\"",
         "t": 4,
         "sv": "6+",
+        "invuln": "6+",
         "w": 1,
         "ld": "7+",
         "oc": 1,
-        "invuln": "6+"
+        "baseSize": "32mm"
       },
       "pointsTiers": [
         {
@@ -3126,6 +3998,7 @@
           "id": "ts-w-tz-ap",
           "nameEn": "Autopistol",
           "nameZh": "自動手槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "4+",
@@ -3134,9 +4007,7 @@
           "damage": "1",
           "keywords": [
             "PISTOL"
-          ],
-          "defaultCount": 0,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3144,34 +4015,141 @@
           "id": "ts-w-tz-bl",
           "nameEn": "Tzaangor blades",
           "nameZh": "奸角獸雙刃",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "ts-tzaangors-chainsword",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-tzaangors-scouts-6",
+          "nameEn": "Scouts 6\"",
+          "nameZh": "斥候 6\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 6\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
           "id": "ts-ab-tz-ambush",
-          "nameEn": "Ambushing Hunters (Up-Down!) & Brayhorn",
-          "nameZh": "伏擊獵手（遠離敵 6\" 收回預備隊！）",
-          "textEn": "End of opponent's turn if >6\" from enemies, lift into Strategic Reserves; Brayhorn re-rolls Advance & Charge.",
-          "textZh": "對手回合結束若距敵 >6\" 可收回戰略預備隊，便宜又好做次要任務！"
+          "nameEn": "Ambushing Hunters",
+          "nameZh": "伏擊獵手",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手回合結束時若距所有敵軍水平 6\" 以外，可移入戰略預備隊。"
+        },
+        {
+          "id": "ts-tzaangors-brayhorn",
+          "nameEn": "Brayhorn",
+          "nameZh": "咆哮號角",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位可重擲突進與衝鋒擲骰。"
+        },
+        {
+          "id": "ts-tzaangors-herd-banner",
+          "nameEn": "Herd Banner",
+          "nameZh": "獸群旗幟",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位在你控制的據點範圍內時，領導力改善 1。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-tzaangors-opt1",
+          "nameEn": "Replace Tzaangor blades",
+          "nameZh": "替換：奸角獸雙刃",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ts-tzaangors-opt1-std",
+          "choices": [
+            {
+              "id": "ts-tzaangors-opt1-std",
+              "labelEn": "Tzaangor blades (default)",
+              "labelZh": "奸角獸雙刃（預設）"
+            },
+            {
+              "id": "ts-tzaangors-opt1-1",
+              "labelEn": "Autopistol + Chainsword",
+              "labelZh": "自動手槍＋鏈鋸劍",
+              "addsWeaponIds": [
+                "ts-w-tz-ap",
+                "ts-tzaangors-chainsword"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-tz-bl"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-tzaangors-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-tzaangors-opt2-std",
+          "choices": [
+            {
+              "id": "ts-tzaangors-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-tzaangors-opt2-1",
+              "labelEn": "Brayhorn",
+              "labelZh": "咆哮號角",
+              "grantsAbilityNoteZh": "咆哮號角：所屬單位可重擲突進與衝鋒擲骰。"
+            }
+          ]
+        },
+        {
+          "id": "ts-tzaangors-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-tzaangors-opt3-std",
+          "choices": [
+            {
+              "id": "ts-tzaangors-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-tzaangors-opt3-1",
+              "labelEn": "Herd banner",
+              "labelZh": "獸群旗幟",
+              "grantsAbilityNoteZh": "獸群旗幟：所屬單位在你控制的據點範圍內時，領導力改善 1。"
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
-      "preGameTags": [
-        "Scouts"
-      ],
       "factionKeywords": [
         "THOUSAND SONS"
+      ],
+      "preGameTags": [
+        "Scouts"
       ]
     },
     {
@@ -3184,10 +4162,11 @@
         "m": "10\"",
         "t": 4,
         "sv": "5+",
+        "invuln": "5+",
         "w": 2,
         "ld": "7+",
         "oc": 2,
-        "invuln": "5+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
@@ -3208,14 +4187,31 @@
         "TZAANGOR ENLIGHTENED",
         "THOUSAND SONS"
       ],
-      "rangedWeapons": [],
+      "rangedWeapons": [
+        {
+          "id": "ts-tzaangor-enlightened-autopistol",
+          "nameEn": "Autopistol",
+          "nameZh": "自動手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 3,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PISTOL"
+          ]
+        }
+      ],
       "meleeWeapons": [
         {
           "id": "ts-w-tze-sp",
           "nameEn": "Divining spear",
           "nameZh": "占卜長槍",
+          "type": "melee",
           "range": "Melee",
-          "attacks": "2",
+          "attacks": "3",
           "skill": "4+",
           "strength": 5,
           "ap": -1,
@@ -3223,21 +4219,63 @@
           "keywords": [
             "LANCE",
             "PRECISION"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
+        },
+        {
+          "id": "ts-tzaangor-enlightened-chainsword",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "4+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PRECISION"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-tze-fast",
-          "nameEn": "Fast Disc Riders",
-          "nameZh": "高速飛盤奇兵",
-          "textEn": "Cheap 50-pt M10\" FLY screen and character sniper. // TODO: 待勘誤核對 (11E) 專屬技能條文",
-          "textZh": "僅 50 分的高速飛行佔點與精準斬將奇兵！（// TODO: 待勘誤核對 (11E) 專屬技能條文）"
+          "id": "ts-tzaangor-enlightened-prophesied-doom",
+          "nameEn": "Prophesied Doom",
+          "nameZh": "預言末日",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "結束衝鋒移動時選一個接戰敵軍，每個與其接戰的模型擲 D6：每個 4+ 造成 1 點致命傷。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-tzaangor-enlightened-opt1",
+          "nameEn": "Replace Divining spear",
+          "nameZh": "替換：占卜長槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ts-tzaangor-enlightened-opt1-std",
+          "choices": [
+            {
+              "id": "ts-tzaangor-enlightened-opt1-std",
+              "labelEn": "Divining spear (default)",
+              "labelZh": "占卜長槍（預設）"
+            },
+            {
+              "id": "ts-tzaangor-enlightened-opt1-1",
+              "labelEn": "Autopistol + Chainsword",
+              "labelZh": "自動手槍＋鏈鋸劍",
+              "addsWeaponIds": [
+                "ts-tzaangor-enlightened-autopistol",
+                "ts-tzaangor-enlightened-chainsword"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-tze-sp"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -3254,10 +4292,11 @@
         "m": "10\"",
         "t": 4,
         "sv": "5+",
+        "invuln": "5+",
         "w": 2,
         "ld": "7+",
         "oc": 2,
-        "invuln": "5+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
@@ -3283,6 +4322,7 @@
           "id": "ts-w-tzeg-bow",
           "nameEn": "Fatecaster greatbow",
           "nameZh": "命運巨弓",
+          "type": "ranged",
           "range": "30\"",
           "attacks": "2",
           "skill": "4+",
@@ -3293,9 +4333,7 @@
             "IGNORES COVER",
             "LETHAL HITS",
             "PRECISION"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3303,24 +4341,24 @@
           "id": "ts-w-tzeg-ccw",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "2",
           "skill": "4+",
           "strength": 4,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-tzeg-move",
-          "nameEn": "Skirmishing Disc Archers",
-          "nameZh": "敵近 8\" 反應移動 D6\"",
-          "textEn": "Opponent's Movement phase when enemy ends move within 8\", make a D6\" Normal move!",
-          "textZh": "30\" 精準致命巨弓＋敵軍移至 8\" 內自動反應退走 D6\"，11 版人氣王牌！"
+          "id": "ts-tzaangor-enlightened-greatbows-malign-trickery",
+          "nameEn": "Malign Trickery",
+          "nameZh": "惡毒詭計",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
         }
       ],
       "wargearOptions": [],
@@ -3340,10 +4378,11 @@
         "m": "8\"",
         "t": 5,
         "sv": "4+",
+        "invuln": "5+",
         "w": 4,
         "ld": "7+",
         "oc": 1,
-        "invuln": "5+",
+        "baseSize": "50mm",
         "fnp": "5+"
       },
       "pointsTiers": [
@@ -3358,32 +4397,41 @@
         "CHAOS",
         "TZEENTCH",
         "SPAWN",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "CHAOS SPAWN"
       ],
       "rangedWeapons": [],
       "meleeWeapons": [
         {
           "id": "ts-w-tspawn-mut",
           "nameEn": "Hideous mutations",
-          "nameZh": "駭人異變",
+          "nameZh": "駭人畸變",
+          "type": "melee",
           "range": "Melee",
           "attacks": "D6+2",
           "skill": "4+",
           "strength": 5,
           "ap": -1,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-chaos-spawn-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
           "id": "ts-ab-tspawn-reg",
           "nameEn": "Regenerating Monstrosities",
           "nameZh": "再生魔卵",
-          "textEn": "Heal D3 wounds at start of each Command phase. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "僅 65 分的耐打卡位與據點爭奪魔卵！（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每位玩家的指揮階段開始時，本單位一個模型恢復最多 3 點生命值。"
         }
       ],
       "wargearOptions": [],
@@ -3403,18 +4451,24 @@
         "m": "10\"",
         "t": 10,
         "sv": "4+",
+        "invuln": "5+",
         "w": 13,
         "ld": "6+",
         "oc": 4,
-        "invuln": "5+",
-        "fnp": "5+",
+        "baseSize": "120 x 92mm",
         "damagedThreshold": 4,
-        "damagedText": "1-4W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1",
+        "fnp": "5+"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 170
+          "basePoints": 170,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
         }
       ],
       "keywords": [
@@ -3427,25 +4481,10 @@
       ],
       "rangedWeapons": [
         {
-          "id": "ts-w-mvb-beam",
-          "nameEn": "Warp vortex (beam)",
-          "nameZh": "亞空間漩渦（光束）",
-          "range": "36\"",
-          "attacks": "1",
-          "skill": "3+",
-          "strength": 18,
-          "ap": -3,
-          "damage": "D6+6",
-          "keywords": [
-            "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
-        },
-        {
           "id": "ts-w-mvb-blast",
-          "nameEn": "Warp vortex (blast)",
-          "nameZh": "亞空間漩渦（爆破）",
+          "nameEn": "Warp vortex - blast",
+          "nameZh": "亞空間漩渦（衝擊）",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "D6+3",
           "skill": "3+",
@@ -3454,14 +4493,28 @@
           "damage": "2",
           "keywords": [
             "BLAST"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-w-mvb-beam",
+          "nameEn": "Warp vortex - beam",
+          "nameZh": "亞空間漩渦（光束）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 18,
+          "ap": -3,
+          "damage": "D6+6",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
         },
         {
           "id": "ts-w-mvb-tor",
-          "nameEn": "Warp vortex (torrent)",
-          "nameZh": "亞空間漩渦（洪流）",
+          "nameEn": "Warp vortex - torrent",
+          "nameZh": "亞空間漩渦（噴流）",
+          "type": "ranged",
           "range": "18\"",
           "attacks": "2D6",
           "skill": "N/A",
@@ -3471,57 +4524,74 @@
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
         {
-          "id": "ts-w-mvb-claws",
-          "nameEn": "Mutalith claws",
-          "nameZh": "巨獸利爪",
-          "range": "Melee",
-          "attacks": "5",
-          "skill": "3+",
-          "strength": 10,
-          "ap": -2,
-          "damage": "3",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
-        },
-        {
           "id": "ts-w-mvb-maw",
           "nameEn": "Betentacled maw",
           "nameZh": "觸手巨口",
+          "type": "melee",
           "range": "Melee",
           "attacks": "15",
           "skill": "3+",
           "strength": 7,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "ts-w-mvb-claws",
+          "nameEn": "Mutalith claws",
+          "nameZh": "巨獸利爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-mutalith-vortex-beast-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
+          "id": "ts-mutalith-vortex-beast-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
+          "id": "ts-mutalith-vortex-beast-mutating-vortex",
+          "nameEn": "Mutating Vortex (Aura)",
+          "nameZh": "變異漩渦（光環）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段結束時，對 6\" 內每個敵軍擲 D6：2-3 造成 1、4-5 造成 D3、6 造成 D6 點致命傷；範圍內敵軍接著進行戰鬥震懾測試。"
+        },
+        {
           "id": "ts-ab-mvb-flare",
-          "nameEn": "Immaterial Flare (+1 Channel the Warp!) & Mutating Vortex",
-          "nameZh": "6\" 導引亞空間 +1 ＋ 移動結束震懾致命光環",
-          "textEn": "TS Psykers within 6\" add +1 when Channelling the Warp; end of Movement phase 6\" enemies suffer MW & test Battle-shock!",
-          "textZh": "6\" 內千子巫師導引亞空間 3D6 檢定直接 +1；移動結束對 6\" 內敵軍轟致命傷並迫測震懾！"
+          "nameEn": "Immaterial Flare (Aura)",
+          "nameZh": "非物質閃焰（光環）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "6\" 內友方千子靈能者引導亞空間 (Channels the Warp) 時，靈能測試 +1（不與其他修正累加）。"
         }
       ],
       "wargearOptions": [],
       "isLegends": false,
       "maxCopies": 3,
-      "repetitionTax": {
-        "startAtCopy": 3,
-        "delta": 20
-      },
       "factionKeywords": [
         "THOUSAND SONS"
       ]
@@ -3536,19 +4606,30 @@
         "m": "8\"",
         "t": 6,
         "sv": "3+",
+        "invuln": "5+",
         "w": 4,
         "ld": "7+",
         "oc": 1,
-        "invuln": "5+"
+        "baseSize": "40mm"
       },
       "pointsTiers": [
         {
           "models": 2,
-          "basePoints": 85
+          "basePoints": 85,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         },
         {
           "models": 4,
-          "basePoints": 175
+          "basePoints": 175,
+          "repetitionTax": [
+            0,
+            0,
+            15
+          ]
         }
       ],
       "keywords": [
@@ -3566,6 +4647,7 @@
           "id": "ts-w-sr-hwf",
           "nameEn": "Heavy warpflamer",
           "nameZh": "重型亞空間噴火器",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "D6",
           "skill": "N/A",
@@ -3575,28 +4657,26 @@
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-sr-hmr",
           "nameEn": "Hellfyre missile rack",
           "nameZh": "地獄火飛彈架",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "2",
           "skill": "4+",
           "strength": 10,
           "ap": -2,
           "damage": "3",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "ranged"
+          "keywords": []
         },
         {
           "id": "ts-w-sr-pm",
           "nameEn": "Pyreflux meltagun",
           "nameZh": "焰流熱熔槍",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "4+",
@@ -3605,9 +4685,23 @@
           "damage": "D6",
           "keywords": [
             "MELTA 2"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-sekhetar-robots-warpflame-projector",
+          "nameEn": "Warpflame projector",
+          "nameZh": "亞空間火焰投射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D3",
+          "skill": "N/A",
+          "strength": 3,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3615,68 +4709,78 @@
           "id": "ts-w-sr-ccw",
           "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 5,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         },
         {
           "id": "ts-w-sr-claw",
           "nameEn": "Power claw",
           "nameZh": "動力巨爪",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 10,
           "ap": -2,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 0,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-sekhetar-robots-infiltrators",
+          "nameEn": "Infiltrators",
+          "nameZh": "滲透者",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "部署時可設置於距對手部署區與所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "ts-sekhetar-robots-stealth",
+          "nameEn": "Stealth",
+          "nameZh": "隱匿",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，被遠程攻擊時享有掩體效益。"
+        },
+        {
           "id": "ts-ab-sr-sentinels",
-          "nameEn": "Prophetic Sentinels (-1 CP Overwatch / Heroic Intervention!)",
-          "nameZh": "先知哨兵（免費 0 CP 警戒射擊！）",
-          "textEn": "Once per turn reduce Fire Overwatch or Heroic Intervention CP cost on this unit by 1 CP!",
-          "textZh": "開局 [滲透者] ＋ [隱匿] 搶中場！每回合可免費 0 CP 發動警戒射擊或英雄干預！"
+          "nameEn": "Prophetic Sentinels",
+          "nameZh": "預言哨兵",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每回合一次，對本單位使用「火力警戒 (Fire Overwatch)」或「英勇介入 (Heroic Intervention)」時，該次 CP -1。"
         }
       ],
       "wargearOptions": [
         {
-          "id": "sr-loadout",
-          "nameEn": "Sekhetar Arm Option",
-          "nameZh": "機器人武器配置",
+          "id": "ts-sekhetar-robots-opt1",
+          "nameEn": "Replace Pyreflux meltagun",
+          "nameZh": "替換：焰流熱熔槍",
           "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "defaultChoiceId": "melta",
+          "scope": "per-model",
+          "defaultChoiceId": "ts-sekhetar-robots-opt1-std",
           "choices": [
             {
-              "id": "melta",
-              "labelEn": "Pyreflux Meltagun (+0 pts)",
-              "labelZh": "焰流熱熔槍（反裝甲 S10 AP-4 熱熔 2）",
-              "addsWeaponIds": [
-                "ts-w-sr-pm"
-              ],
-              "replacesWeaponIds": [
-                "ts-w-sr-claw"
-              ]
+              "id": "ts-sekhetar-robots-opt1-std",
+              "labelEn": "Pyreflux meltagun (default)",
+              "labelZh": "焰流熱熔槍（預設）"
             },
             {
-              "id": "claw",
-              "labelEn": "Warpflame Projector & Power Claw (+0 pts)",
-              "labelZh": "亞空間火噴射器＋動力巨爪（S10 AP-2 D2）",
+              "id": "ts-sekhetar-robots-opt1-1",
+              "labelEn": "Warpflame projector + Power claw",
+              "labelZh": "亞空間火焰投射器＋動力巨爪",
               "addsWeaponIds": [
+                "ts-sekhetar-robots-warpflame-projector",
                 "ts-w-sr-claw"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
                 "ts-w-sr-pm"
               ]
             }
@@ -3685,15 +4789,11 @@
       ],
       "isLegends": false,
       "maxCopies": 3,
-      "repetitionTax": {
-        "startAtCopy": 3,
-        "delta": 15
-      },
-      "preGameTags": [
-        "Infiltrators"
-      ],
       "factionKeywords": [
         "THOUSAND SONS"
+      ],
+      "preGameTags": [
+        "Infiltrators"
       ]
     },
     {
@@ -3709,13 +4809,19 @@
         "w": 16,
         "ld": "6+",
         "oc": 5,
+        "baseSize": "Use model",
         "damagedThreshold": 5,
-        "damagedText": "1-5W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 220
+          "basePoints": 220,
+          "repetitionTax": [
+            0,
+            0,
+            20
+          ]
         }
       ],
       "keywords": [
@@ -3725,13 +4831,15 @@
         "CHAOS",
         "TZEENTCH",
         "LAND RAIDER",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "FRAME"
       ],
       "rangedWeapons": [
         {
           "id": "ts-w-tlr-las",
-          "nameEn": "Soulshatter lascannon (x2)",
-          "nameZh": "碎魂雷射砲 ×2",
+          "nameEn": "Soulshatter lascannon",
+          "nameZh": "碎魂雷射砲",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "2",
           "skill": "3+",
@@ -3739,13 +4847,13 @@
           "ap": -3,
           "damage": "D6+1",
           "keywords": [],
-          "defaultCount": 2,
-          "type": "ranged"
+          "fixedCount": 2
         },
         {
           "id": "ts-w-tlr-hb",
           "nameEn": "Twin inferno heavy bolter",
           "nameZh": "雙聯煉獄重爆彈",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "3",
           "skill": "3+",
@@ -3755,37 +4863,145 @@
           "keywords": [
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-chaos-land-raider-inferno-combi-bolter",
+          "nameEn": "Inferno combi-bolter",
+          "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "ts-chaos-land-raider-inferno-combi-weapon",
+          "nameEn": "Inferno combi-weapon",
+          "nameZh": "煉獄組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ts-chaos-land-raider-havoc-launcher",
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "ts-w-tlr-tr",
           "nameEn": "Armoured tracks",
-          "nameZh": "重裝履帶",
+          "nameZh": "裝甲履帶",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "4+",
           "strength": 8,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-chaos-land-raider-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
           "id": "ts-ab-tlr-ramp",
           "nameEn": "Assault Ramp",
-          "nameZh": "突擊斜坡",
-          "textEn": "Units disembarking after a Normal move are still eligible to charge!",
-          "textZh": "普通移動後下車的聖甲蟲終結者或紅字戰士照常衝鋒！"
+          "nameZh": "突擊跳板",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本載具一般移動後，下車單位進行突擊下車移動 (assault disembark move)。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-chaos-land-raider-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-land-raider-opt1-std",
+          "choices": [
+            {
+              "id": "ts-chaos-land-raider-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-land-raider-opt1-1",
+              "labelEn": "Inferno combi-bolter",
+              "labelZh": "煉獄複合爆彈槍",
+              "addsWeaponIds": [
+                "ts-chaos-land-raider-inferno-combi-bolter"
+              ]
+            },
+            {
+              "id": "ts-chaos-land-raider-opt1-2",
+              "labelEn": "Inferno combi-weapon",
+              "labelZh": "煉獄組合武器",
+              "addsWeaponIds": [
+                "ts-chaos-land-raider-inferno-combi-weapon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-chaos-land-raider-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-land-raider-opt2-std",
+          "choices": [
+            {
+              "id": "ts-chaos-land-raider-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-land-raider-opt2-1",
+              "labelEn": "Havoc launcher",
+              "labelZh": "浩劫飛彈發射器",
+              "addsWeaponIds": [
+                "ts-chaos-land-raider-havoc-launcher"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "transportRules": {
@@ -3826,13 +5042,19 @@
         "w": 11,
         "ld": "6+",
         "oc": 3,
+        "baseSize": "Use model",
         "damagedThreshold": 4,
-        "damagedText": "1-4W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 140
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -3841,13 +5063,16 @@
         "CHAOS",
         "TZEENTCH",
         "PREDATOR",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "FRAME",
+        "PREDATOR ANNIHILATOR"
       ],
       "rangedWeapons": [
         {
           "id": "ts-w-tpa-tl",
           "nameEn": "Predator twin lascannon",
           "nameZh": "雙聯雷射砲",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "1",
           "skill": "3+",
@@ -3856,23 +5081,82 @@
           "damage": "D6+1",
           "keywords": [
             "TWIN-LINKED"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         },
         {
           "id": "ts-w-tpa-las",
-          "nameEn": "Lascannon (x2)",
-          "nameZh": "側舷雷射砲 ×2",
+          "nameEn": "Lascannon",
+          "nameZh": "雷射砲",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "1",
           "skill": "3+",
           "strength": 12,
           "ap": -3,
           "damage": "D6+1",
-          "keywords": [],
-          "defaultCount": 2,
-          "type": "ranged"
+          "keywords": []
+        },
+        {
+          "id": "ts-chaos-predator-annihilator-inferno-heavy-bolter",
+          "nameEn": "Inferno heavy bolter",
+          "nameZh": "煉獄重型爆彈槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-annihilator-inferno-combi-bolter",
+          "nameEn": "Inferno combi-bolter",
+          "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-annihilator-inferno-combi-weapon",
+          "nameEn": "Inferno combi-weapon",
+          "nameZh": "煉獄組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-annihilator-havoc-launcher",
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3880,27 +5164,123 @@
           "id": "ts-w-tpa-tr",
           "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-tpa-anti",
-          "nameEn": "Annihilator",
-          "nameZh": "反坦狙擊",
-          "textEn": "Re-roll Damage vs MONSTER/VEHICLE. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "便宜實惠的遠程反裝甲火力！（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "id": "ts-chaos-predator-annihilator-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-chaos-predator-annihilator-ensorcelled-annihilation",
+          "nameEn": "Ensorcelled Annihilation",
+          "nameZh": "附魔殲滅",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊本階段已被友方千子靈能者靈能攻擊（含末日箭儀式）命中的怪獸或載具時，可重擲命中與傷害。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-chaos-predator-annihilator-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-predator-annihilator-opt1-std",
+          "choices": [
+            {
+              "id": "ts-chaos-predator-annihilator-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-predator-annihilator-opt1-1",
+              "labelEn": "2x Lascannon",
+              "labelZh": "2× 雷射砲",
+              "addsWeaponIds": [
+                "ts-w-tpa-las",
+                "ts-w-tpa-las"
+              ]
+            },
+            {
+              "id": "ts-chaos-predator-annihilator-opt1-2",
+              "labelEn": "2x Inferno heavy bolter",
+              "labelZh": "2× 煉獄重型爆彈槍",
+              "addsWeaponIds": [
+                "ts-chaos-predator-annihilator-inferno-heavy-bolter",
+                "ts-chaos-predator-annihilator-inferno-heavy-bolter"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-annihilator-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-predator-annihilator-opt2-std",
+          "choices": [
+            {
+              "id": "ts-chaos-predator-annihilator-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-predator-annihilator-opt2-1",
+              "labelEn": "Inferno combi-bolter",
+              "labelZh": "煉獄複合爆彈槍",
+              "addsWeaponIds": [
+                "ts-chaos-predator-annihilator-inferno-combi-bolter"
+              ]
+            },
+            {
+              "id": "ts-chaos-predator-annihilator-opt2-2",
+              "labelEn": "Inferno combi-weapon",
+              "labelZh": "煉獄組合武器",
+              "addsWeaponIds": [
+                "ts-chaos-predator-annihilator-inferno-combi-weapon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-annihilator-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-predator-annihilator-opt3-std",
+          "choices": [
+            {
+              "id": "ts-chaos-predator-annihilator-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-predator-annihilator-opt3-1",
+              "labelEn": "Havoc launcher",
+              "labelZh": "浩劫飛彈發射器",
+              "addsWeaponIds": [
+                "ts-chaos-predator-annihilator-havoc-launcher"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -3920,13 +5300,19 @@
         "w": 11,
         "ld": "6+",
         "oc": 3,
+        "baseSize": "Use model",
         "damagedThreshold": 4,
-        "damagedText": "1-4W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 140
+          "basePoints": 140,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -3935,13 +5321,16 @@
         "CHAOS",
         "TZEENTCH",
         "PREDATOR",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "FRAME",
+        "PREDATOR DESTRUCTOR"
       ],
       "rangedWeapons": [
         {
           "id": "ts-w-tpd-ac",
           "nameEn": "Predator autocannon",
-          "nameZh": "掠奪者自動砲",
+          "nameZh": "捕食者機砲",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "4",
           "skill": "3+",
@@ -3950,25 +5339,82 @@
           "damage": "3",
           "keywords": [
             "RAPID FIRE 2"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-destructor-lascannon",
+          "nameEn": "Lascannon",
+          "nameZh": "雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
         },
         {
           "id": "ts-w-tpd-hb",
-          "nameEn": "Heavy bolter (x2)",
-          "nameZh": "側舷重爆彈 ×2",
+          "nameEn": "Inferno heavy bolter",
+          "nameZh": "煉獄重型爆彈槍",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "3",
           "skill": "3+",
           "strength": 5,
-          "ap": -1,
+          "ap": -2,
           "damage": "2",
           "keywords": [
             "SUSTAINED HITS 1"
-          ],
-          "defaultCount": 2,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-destructor-inferno-combi-bolter",
+          "nameEn": "Inferno combi-bolter",
+          "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-destructor-inferno-combi-weapon",
+          "nameEn": "Inferno combi-weapon",
+          "nameZh": "煉獄組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-destructor-havoc-launcher",
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -3976,27 +5422,123 @@
           "id": "ts-w-tpd-tr",
           "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-tpd-dest",
-          "nameEn": "Destructor",
-          "nameZh": "步兵收割",
-          "textEn": "Improve AP by 1 vs INFANTRY. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "對步兵 AP +1 的中遠程火力車！（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "id": "ts-chaos-predator-destructor-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-chaos-predator-destructor-ensorcelled-destruction",
+          "nameEn": "Ensorcelled Destruction",
+          "nameZh": "附魔毀滅",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊本階段已被友方千子靈能者靈能攻擊（含末日箭儀式）命中的怪獸／載具以外單位時，力量 +1、AP 改善 1。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-chaos-predator-destructor-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-predator-destructor-opt1-std",
+          "choices": [
+            {
+              "id": "ts-chaos-predator-destructor-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-predator-destructor-opt1-1",
+              "labelEn": "2x Lascannon",
+              "labelZh": "2× 雷射砲",
+              "addsWeaponIds": [
+                "ts-chaos-predator-destructor-lascannon",
+                "ts-chaos-predator-destructor-lascannon"
+              ]
+            },
+            {
+              "id": "ts-chaos-predator-destructor-opt1-2",
+              "labelEn": "2x Inferno heavy bolter",
+              "labelZh": "2× 煉獄重型爆彈槍",
+              "addsWeaponIds": [
+                "ts-w-tpd-hb",
+                "ts-w-tpd-hb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-destructor-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-predator-destructor-opt2-std",
+          "choices": [
+            {
+              "id": "ts-chaos-predator-destructor-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-predator-destructor-opt2-1",
+              "labelEn": "Inferno combi-bolter",
+              "labelZh": "煉獄複合爆彈槍",
+              "addsWeaponIds": [
+                "ts-chaos-predator-destructor-inferno-combi-bolter"
+              ]
+            },
+            {
+              "id": "ts-chaos-predator-destructor-opt2-2",
+              "labelEn": "Inferno combi-weapon",
+              "labelZh": "煉獄組合武器",
+              "addsWeaponIds": [
+                "ts-chaos-predator-destructor-inferno-combi-weapon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-chaos-predator-destructor-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-predator-destructor-opt3-std",
+          "choices": [
+            {
+              "id": "ts-chaos-predator-destructor-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-predator-destructor-opt3-1",
+              "labelEn": "Havoc launcher",
+              "labelZh": "浩劫飛彈發射器",
+              "addsWeaponIds": [
+                "ts-chaos-predator-destructor-havoc-launcher"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -4016,8 +5558,9 @@
         "w": 11,
         "ld": "6+",
         "oc": 3,
+        "baseSize": "Use model",
         "damagedThreshold": 4,
-        "damagedText": "1-4W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -4036,13 +5579,15 @@
         "CHAOS",
         "TZEENTCH",
         "VINDICATOR",
-        "THOUSAND SONS"
+        "THOUSAND SONS",
+        "FRAME"
       ],
       "rangedWeapons": [
         {
           "id": "ts-w-vind-dc",
           "nameEn": "Demolisher cannon",
-          "nameZh": "攻城破城砲",
+          "nameZh": "攻城爆破砲",
+          "type": "ranged",
           "range": "24\"",
           "attacks": "D6+3",
           "skill": "3+",
@@ -4051,9 +5596,54 @@
           "damage": "D6",
           "keywords": [
             "BLAST"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-chaos-vindicator-inferno-combi-bolter",
+          "nameEn": "Inferno combi-bolter",
+          "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "ts-chaos-vindicator-inferno-combi-weapon",
+          "nameEn": "Inferno combi-weapon",
+          "nameZh": "煉獄組合武器",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "ANTI-INFANTRY 4+",
+            "DEVASTATING WOUNDS",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ts-chaos-vindicator-havoc-launcher",
+          "nameEn": "Havoc launcher",
+          "nameZh": "浩劫飛彈發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -4061,27 +5651,90 @@
           "id": "ts-w-vind-tr",
           "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
+          "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "4+",
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
+          "id": "ts-chaos-vindicator-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
           "id": "ts-ab-vind-shield",
           "nameEn": "Siege Shield",
-          "nameZh": "攻城盾（接戰照射主砲！）",
-          "textEn": "Can fire Demolisher cannon into Engagement Range without penalty. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "2+ 重甲攻城砲，被貼臉照樣開主砲轟炸！（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "nameZh": "攻城護盾",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "爆破者砲可射擊與本模型接戰的敵軍（該敵軍不可同時與其他友軍接戰），且遠程攻擊不受接戰的命中懲罰。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-chaos-vindicator-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-vindicator-opt1-std",
+          "choices": [
+            {
+              "id": "ts-chaos-vindicator-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-vindicator-opt1-1",
+              "labelEn": "Inferno combi-bolter",
+              "labelZh": "煉獄複合爆彈槍",
+              "addsWeaponIds": [
+                "ts-chaos-vindicator-inferno-combi-bolter"
+              ]
+            },
+            {
+              "id": "ts-chaos-vindicator-opt1-2",
+              "labelEn": "Inferno combi-weapon",
+              "labelZh": "煉獄組合武器",
+              "addsWeaponIds": [
+                "ts-chaos-vindicator-inferno-combi-weapon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-chaos-vindicator-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-chaos-vindicator-opt2-std",
+          "choices": [
+            {
+              "id": "ts-chaos-vindicator-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-chaos-vindicator-opt2-1",
+              "labelEn": "Havoc launcher",
+              "labelZh": "浩劫飛彈發射器",
+              "addsWeaponIds": [
+                "ts-chaos-vindicator-havoc-launcher"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -4098,17 +5751,23 @@
         "m": "8\"",
         "t": 10,
         "sv": "3+",
+        "invuln": "5+",
         "w": 12,
         "ld": "6+",
         "oc": 3,
-        "invuln": "5+",
+        "baseSize": "120 x 92mm",
         "damagedThreshold": 4,
-        "damagedText": "1-4W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 135
+          "basePoints": 135,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -4122,9 +5781,24 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ts-forgefiend-hades-autocannon",
+          "nameEn": "Hades autocannon",
+          "nameZh": "冥王機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
           "id": "ts-w-tff-ecto",
-          "nameEn": "Ectoplasm cannon (x3)",
-          "nameZh": "靈質電漿砲 ×3",
+          "nameEn": "Ectoplasma cannon",
+          "nameZh": "靈質電漿砲",
+          "type": "ranged",
           "range": "36\"",
           "attacks": "D3",
           "skill": "3+",
@@ -4133,9 +5807,7 @@
           "damage": "3",
           "keywords": [
             "BLAST"
-          ],
-          "defaultCount": 3,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -4143,27 +5815,106 @@
           "id": "ts-w-tff-jaws",
           "nameEn": "Forgefiend jaws",
           "nameZh": "鍛造魔巨顎",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "3+",
           "strength": 7,
           "ap": 0,
           "damage": "2",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "ts-forgefiend-forgefiend-claws",
+          "nameEn": "Forgefiend claws",
+          "nameZh": "鍛造魔之爪",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-tff-supp",
-          "nameEn": "Plasma Barrage",
-          "nameZh": "電漿轟炸",
-          "textEn": "Anti-elite plasma support. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "僅 135 分的高性價比遠程電漿火力！（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "id": "ts-forgefiend-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-forgefiend-blazing-salvoes",
+          "nameEn": "Blazing Salvoes",
+          "nameZh": "熾烈齊射",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，選一個被命中的敵軍單位：直到你的下個回合開始，該單位攻擊命中 -1。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-forgefiend-opt1",
+          "nameEn": "Replace 2x Hades autocannon",
+          "nameZh": "替換：2× 冥王機砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-forgefiend-opt1-std",
+          "choices": [
+            {
+              "id": "ts-forgefiend-opt1-std",
+              "labelEn": "2x Hades autocannon (default)",
+              "labelZh": "2× 冥王機砲（預設）"
+            },
+            {
+              "id": "ts-forgefiend-opt1-1",
+              "labelEn": "2x Ectoplasma cannon (+10 pts)",
+              "labelZh": "2× 靈質電漿砲（+10 pts）",
+              "addsWeaponIds": [
+                "ts-w-tff-ecto",
+                "ts-w-tff-ecto"
+              ],
+              "deductsWeaponIds": [
+                "ts-forgefiend-hades-autocannon",
+                "ts-forgefiend-hades-autocannon"
+              ],
+              "pointsDelta": 10
+            }
+          ]
+        },
+        {
+          "id": "ts-forgefiend-opt2",
+          "nameEn": "Replace Forgefiend jaws",
+          "nameZh": "替換：鍛造魔巨顎",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-forgefiend-opt2-std",
+          "choices": [
+            {
+              "id": "ts-forgefiend-opt2-std",
+              "labelEn": "Forgefiend jaws (default)",
+              "labelZh": "鍛造魔巨顎（預設）"
+            },
+            {
+              "id": "ts-forgefiend-opt2-1",
+              "labelEn": "Ectoplasma cannon + Forgefiend claws (+5 pts)",
+              "labelZh": "靈質電漿砲＋鍛造魔之爪（+5 pts）",
+              "addsWeaponIds": [
+                "ts-w-tff-ecto",
+                "ts-forgefiend-forgefiend-claws"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-tff-jaws"
+              ],
+              "pointsDelta": 5
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -4180,17 +5931,23 @@
         "m": "10\"",
         "t": 10,
         "sv": "3+",
+        "invuln": "5+",
         "w": 12,
         "ld": "6+",
         "oc": 3,
-        "invuln": "5+",
+        "baseSize": "120 x 92mm",
         "damagedThreshold": 4,
-        "damagedText": "1-4W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 120
+          "basePoints": 120,
+          "repetitionTax": [
+            0,
+            0,
+            10
+          ]
         }
       ],
       "keywords": [
@@ -4205,8 +5962,9 @@
       "rangedWeapons": [
         {
           "id": "ts-w-tmf-magma",
-          "nameEn": "Magma cutters (x2)",
-          "nameZh": "熔岩切割器 ×2",
+          "nameEn": "Magma cutter",
+          "nameZh": "熔岩切割器",
+          "type": "ranged",
           "range": "6\"",
           "attacks": "2",
           "skill": "3+",
@@ -4215,37 +5973,86 @@
           "damage": "D6",
           "keywords": [
             "MELTA 2"
-          ],
-          "defaultCount": 2,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ts-maulerfiend-lasher-tendrils",
+          "nameEn": "Lasher tendrils",
+          "nameZh": "鞭打觸鬚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "EXTRA ATTACKS"
+          ]
+        },
+        {
           "id": "ts-w-tmf-fists",
           "nameEn": "Maulerfiend fists",
           "nameZh": "碾壓魔巨拳",
+          "type": "melee",
           "range": "Melee",
           "attacks": "6",
           "skill": "3+",
           "strength": 14,
           "ap": -2,
           "damage": "D6+1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-tmf-siege",
-          "nameEn": "Siege Crawler",
-          "nameZh": "攻城巨獸",
-          "textEn": "Fast melee monster-hunter. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "僅 120 分的高速近戰反甲惡魔引擎！（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "id": "ts-maulerfiend-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-maulerfiend-snarling-protector",
+          "nameEn": "Snarling Protector",
+          "nameZh": "咆哮守護者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可對本單位使用「英勇介入 (Heroic Intervention)」，不受其他使用次數限制，該次 CP -1 且不妨礙其他單位使用。12\" 內有接戰中的友方靈能者時，可重擲衝鋒擲骰，但須與跟該靈能者接戰的敵軍接戰。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-maulerfiend-opt1",
+          "nameEn": "Replace Lasher tendrils",
+          "nameZh": "替換：鞭打觸鬚",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-maulerfiend-opt1-std",
+          "choices": [
+            {
+              "id": "ts-maulerfiend-opt1-std",
+              "labelEn": "Lasher tendrils (default)",
+              "labelZh": "鞭打觸鬚（預設）"
+            },
+            {
+              "id": "ts-maulerfiend-opt1-1",
+              "labelEn": "2x Magma cutter",
+              "labelZh": "2× 熔岩切割器",
+              "addsWeaponIds": [
+                "ts-w-tmf-magma",
+                "ts-w-tmf-magma"
+              ],
+              "deductsWeaponIds": [
+                "ts-maulerfiend-lasher-tendrils"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -4259,13 +6066,14 @@
       "role": "Other",
       "baseSize": "60mm",
       "stats": {
-        "m": "6\"",
+        "m": "8\"",
         "t": 9,
         "sv": "2+",
+        "invuln": "5+",
         "w": 8,
         "ld": "6+",
         "oc": 3,
-        "invuln": "5+"
+        "baseSize": "60mm"
       },
       "pointsTiers": [
         {
@@ -4283,9 +6091,100 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ts-helbrute-missile-launcher-frag",
+          "nameEn": "Missile launcher - frag",
+          "nameZh": "破甲飛彈（破片）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "ts-helbrute-missile-launcher-krak",
+          "nameEn": "Missile launcher - krak",
+          "nameZh": "破甲飛彈（穿甲）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
+        },
+        {
+          "id": "ts-helbrute-multi-melta",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "ts-helbrute-helbrute-plasma-cannon",
+          "nameEn": "Helbrute plasma cannon",
+          "nameZh": "地獄獸電漿砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS"
+          ]
+        },
+        {
+          "id": "ts-helbrute-twin-autocannon",
+          "nameEn": "Twin autocannon",
+          "nameZh": "雙聯機砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "ts-helbrute-twin-inferno-heavy-bolter",
+          "nameEn": "Twin inferno heavy bolter",
+          "nameZh": "雙聯煉獄重爆彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
           "id": "ts-w-thb-las",
           "nameEn": "Twin lascannon",
           "nameZh": "雙聯雷射砲",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "1",
           "skill": "3+",
@@ -4294,37 +6193,274 @@
           "damage": "D6+1",
           "keywords": [
             "TWIN-LINKED"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-helbrute-inferno-combi-bolter",
+          "nameEn": "Inferno combi-bolter",
+          "nameZh": "煉獄複合爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "ts-helbrute-heavy-flamer",
+          "nameEn": "Heavy flamer",
+          "nameZh": "重型火焰噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
         }
       ],
       "meleeWeapons": [
         {
+          "id": "ts-helbrute-close-combat-weapon",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
           "id": "ts-w-thb-fist",
           "nameEn": "Helbrute fist",
-          "nameZh": "地獄蠻獸重拳",
+          "nameZh": "地獄蠻獸巨拳",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "3+",
           "strength": 12,
           "ap": -2,
           "damage": "3",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "ts-helbrute-helbrute-hammer",
+          "nameEn": "Helbrute hammer",
+          "nameZh": "地獄獸重錘",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "4+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
+        },
+        {
+          "id": "ts-helbrute-power-scourge",
+          "nameEn": "Power scourge",
+          "nameZh": "動力鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-thb-aura",
-          "nameEn": "Arcane Fury",
-          "nameZh": "魔能狂暴",
-          "textEn": "Support Walker. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "千子步行無畏機甲。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "id": "ts-helbrute-deadly-demise-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命殉爆 1",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 1 點致命傷。"
+        },
+        {
+          "id": "ts-helbrute-terrifying-assault",
+          "nameEn": "Terrifying Assault",
+          "nameZh": "恐怖突擊",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段與近戰階段，攻擊後選一個被命中的敵軍進行戰鬥震懾測試（9\" 內有你的千子靈能者則 -1）。"
+        },
+        {
+          "id": "ts-helbrute-devoted-to-destruction",
+          "nameEn": "Devoted to Destruction",
+          "nameZh": "獻身毀滅",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "除近戰武器 (Close combat weapon) 外另裝備兩把近戰武器時，這兩把武器攻擊次數 +2。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-helbrute-opt1",
+          "nameEn": "Replace Multi-melta",
+          "nameZh": "替換：多管熱熔砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-helbrute-opt1-std",
+          "choices": [
+            {
+              "id": "ts-helbrute-opt1-std",
+              "labelEn": "Multi-melta (default)",
+              "labelZh": "多管熱熔砲（預設）"
+            },
+            {
+              "id": "ts-helbrute-opt1-1",
+              "labelEn": "Helbrute plasma cannon",
+              "labelZh": "地獄獸電漿砲",
+              "addsWeaponIds": [
+                "ts-helbrute-helbrute-plasma-cannon"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-multi-melta"
+              ]
+            },
+            {
+              "id": "ts-helbrute-opt1-2",
+              "labelEn": "Twin autocannon",
+              "labelZh": "雙聯機砲",
+              "addsWeaponIds": [
+                "ts-helbrute-twin-autocannon"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-multi-melta"
+              ]
+            },
+            {
+              "id": "ts-helbrute-opt1-3",
+              "labelEn": "Twin inferno heavy bolter",
+              "labelZh": "雙聯煉獄重爆彈",
+              "addsWeaponIds": [
+                "ts-helbrute-twin-inferno-heavy-bolter"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-multi-melta"
+              ]
+            },
+            {
+              "id": "ts-helbrute-opt1-4",
+              "labelEn": "Twin lascannon",
+              "labelZh": "雙聯雷射砲",
+              "addsWeaponIds": [
+                "ts-w-thb-las"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-multi-melta"
+              ]
+            },
+            {
+              "id": "ts-helbrute-opt1-5",
+              "labelEn": "Helbrute fist",
+              "labelZh": "地獄蠻獸巨拳",
+              "addsWeaponIds": [
+                "ts-w-thb-fist"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-multi-melta"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-helbrute-opt2",
+          "nameEn": "Replace Missile launcher",
+          "nameZh": "替換：破甲飛彈",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-helbrute-opt2-std",
+          "choices": [
+            {
+              "id": "ts-helbrute-opt2-std",
+              "labelEn": "Missile launcher (default)",
+              "labelZh": "破甲飛彈（預設）"
+            },
+            {
+              "id": "ts-helbrute-opt2-1",
+              "labelEn": "Helbrute fist",
+              "labelZh": "地獄蠻獸巨拳",
+              "addsWeaponIds": [
+                "ts-w-thb-fist"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-missile-launcher-frag",
+                "ts-helbrute-missile-launcher-krak"
+              ]
+            },
+            {
+              "id": "ts-helbrute-opt2-2",
+              "labelEn": "Helbrute hammer",
+              "labelZh": "地獄獸重錘",
+              "addsWeaponIds": [
+                "ts-helbrute-helbrute-hammer"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-missile-launcher-frag",
+                "ts-helbrute-missile-launcher-krak"
+              ]
+            },
+            {
+              "id": "ts-helbrute-opt2-3",
+              "labelEn": "Power scourge",
+              "labelZh": "動力鞭",
+              "addsWeaponIds": [
+                "ts-helbrute-power-scourge"
+              ],
+              "deductsWeaponIds": [
+                "ts-helbrute-missile-launcher-frag",
+                "ts-helbrute-missile-launcher-krak"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-helbrute-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-helbrute-opt3-std",
+          "choices": [
+            {
+              "id": "ts-helbrute-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ts-helbrute-opt3-1",
+              "labelEn": "Inferno combi-bolter",
+              "labelZh": "煉獄複合爆彈槍",
+              "addsWeaponIds": [
+                "ts-helbrute-inferno-combi-bolter"
+              ]
+            },
+            {
+              "id": "ts-helbrute-opt3-2",
+              "labelEn": "Heavy flamer",
+              "labelZh": "重型火焰噴射器",
+              "addsWeaponIds": [
+                "ts-helbrute-heavy-flamer"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -4338,26 +6474,30 @@
       "role": "Other",
       "baseSize": "Hull",
       "stats": {
-        "m": "8\"",
+        "m": "12\"",
         "t": 11,
         "sv": "3+",
-        "w": 14,
+        "invuln": "5+",
+        "w": 18,
         "ld": "6+",
         "oc": 5,
-        "invuln": "5+",
-        "damagedThreshold": 5,
-        "damagedText": "1-5W 時命中 -1"
+        "baseSize": "160mm",
+        "damagedThreshold": 6,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
           "models": 1,
-          "basePoints": 300
+          "basePoints": 300,
+          "repetitionTax": [
+            0,
+            50
+          ]
         }
       ],
       "keywords": [
         "VEHICLE",
         "WALKER",
-        "SMOKE",
         "CHAOS",
         "TZEENTCH",
         "DAEMON",
@@ -4367,8 +6507,9 @@
       "rangedWeapons": [
         {
           "id": "ts-w-tdef-bc",
-          "nameEn": "Defiler cannon",
-          "nameZh": "污穢者主砲",
+          "nameEn": "Hades battle cannon",
+          "nameZh": "冥府戰鬥砲",
+          "type": "ranged",
           "range": "48\"",
           "attacks": "D6+3",
           "skill": "3+",
@@ -4377,37 +6518,355 @@
           "damage": "3",
           "keywords": [
             "BLAST"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
+        },
+        {
+          "id": "ts-defiler-excruciator-cannon",
+          "nameEn": "Excruciator cannon",
+          "nameZh": "酷刑砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "ts-defiler-heavy-missile-launcher-krak",
+          "nameEn": "Heavy missile launcher - krak",
+          "nameZh": "重型飛彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D6+1",
+          "keywords": []
+        },
+        {
+          "id": "ts-defiler-heavy-missile-launcher-frag",
+          "nameEn": "Heavy missile launcher - frag",
+          "nameZh": "重型飛彈發射器（破片）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "ts-defiler-heavy-baleflamer",
+          "nameEn": "Heavy baleflamer",
+          "nameZh": "重型邪焰噴火器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "ts-defiler-ectoplasma-destructor",
+          "nameEn": "Ectoplasma destructor",
+          "nameZh": "靈質毀滅砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "ts-defiler-pyraflux-magma-cutters",
+          "nameEn": "Pyraflux magma cutters",
+          "nameZh": "焰流熔岩切割器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -4,
+          "damage": "D6",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "ts-defiler-hades-lascannon",
+          "nameEn": "Hades lascannon",
+          "nameZh": "冥府雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": []
+        },
+        {
+          "id": "ts-defiler-heavy-reaper-autocannon",
+          "nameEn": "Heavy reaper autocannon",
+          "nameZh": "重型收割者機砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "SUSTAINED HITS 1"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "ts-w-tdef-claws",
-          "nameEn": "Defiler claws",
-          "nameZh": "污穢者巨鉗",
+          "nameEn": "Shearing claws - strike",
+          "nameZh": "剪切利爪（打擊）",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "3+",
           "strength": 16,
           "ap": -3,
           "damage": "D6+1",
-          "keywords": [],
-          "defaultCount": 1,
-          "type": "melee"
+          "keywords": []
+        },
+        {
+          "id": "ts-defiler-shearing-claws-sweep",
+          "nameEn": "Shearing claws - sweep",
+          "nameZh": "剪切利爪（橫掃）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ts-defiler-electroscourge",
+          "nameEn": "Electroscourge",
+          "nameZh": "電擊鞭",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "EXTRA ATTACKS",
+            "SUSTAINED HITS 2"
+          ]
         }
       ],
       "abilities": [
         {
+          "id": "ts-defiler-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
           "id": "ts-ab-tdef-scut",
           "nameEn": "Scuttling Walker",
-          "nameZh": "跨障惡魔機甲",
-          "textEn": "Heavy Daemon Engine. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "重型惡魔引擎步行者。（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "nameZh": "攀爬步行機",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"
+        },
+        {
+          "id": "ts-defiler-destroyer-of-futures",
+          "nameEn": "Destroyer of Futures",
+          "nameZh": "未來毀滅者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對本單位使用「火力警戒 (Fire Overwatch)」或「反擊 (Counteroffensive)」時，該次 CP -1。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-defiler-opt1",
+          "nameEn": "Replace Hades battle cannon",
+          "nameZh": "替換：冥府戰鬥砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-defiler-opt1-std",
+          "choices": [
+            {
+              "id": "ts-defiler-opt1-std",
+              "labelEn": "Hades battle cannon (default)",
+              "labelZh": "冥府戰鬥砲（預設）"
+            },
+            {
+              "id": "ts-defiler-opt1-1",
+              "labelEn": "Ectoplasma destructor",
+              "labelZh": "靈質毀滅砲",
+              "addsWeaponIds": [
+                "ts-defiler-ectoplasma-destructor"
+              ],
+              "deductsWeaponIds": [
+                "ts-w-tdef-bc"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-defiler-opt2",
+          "nameEn": "Replace 2x Excruciator cannon",
+          "nameZh": "替換：2× 酷刑砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-defiler-opt2-std",
+          "choices": [
+            {
+              "id": "ts-defiler-opt2-std",
+              "labelEn": "2x Excruciator cannon (default)",
+              "labelZh": "2× 酷刑砲（預設）"
+            },
+            {
+              "id": "ts-defiler-opt2-1",
+              "labelEn": "2x Pyraflux magma cutters",
+              "labelZh": "2× 焰流熔岩切割器",
+              "addsWeaponIds": [
+                "ts-defiler-pyraflux-magma-cutters",
+                "ts-defiler-pyraflux-magma-cutters"
+              ],
+              "deductsWeaponIds": [
+                "ts-defiler-excruciator-cannon",
+                "ts-defiler-excruciator-cannon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-defiler-opt3",
+          "nameEn": "Replace Heavy baleflamer",
+          "nameZh": "替換：重型邪焰噴火器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-defiler-opt3-std",
+          "choices": [
+            {
+              "id": "ts-defiler-opt3-std",
+              "labelEn": "Heavy baleflamer (default)",
+              "labelZh": "重型邪焰噴火器（預設）"
+            },
+            {
+              "id": "ts-defiler-opt3-1",
+              "labelEn": "Hades lascannon (+10 pts)",
+              "labelZh": "冥府雷射砲（+10 pts）",
+              "addsWeaponIds": [
+                "ts-defiler-hades-lascannon"
+              ],
+              "deductsWeaponIds": [
+                "ts-defiler-heavy-baleflamer"
+              ],
+              "pointsDelta": 10
+            },
+            {
+              "id": "ts-defiler-opt3-2",
+              "labelEn": "Heavy reaper autocannon (+15 pts)",
+              "labelZh": "重型收割者機砲（+15 pts）",
+              "addsWeaponIds": [
+                "ts-defiler-heavy-reaper-autocannon"
+              ],
+              "deductsWeaponIds": [
+                "ts-defiler-heavy-baleflamer"
+              ],
+              "pointsDelta": 15
+            },
+            {
+              "id": "ts-defiler-opt3-3",
+              "labelEn": "Electroscourge",
+              "labelZh": "電擊鞭",
+              "addsWeaponIds": [
+                "ts-defiler-electroscourge"
+              ],
+              "deductsWeaponIds": [
+                "ts-defiler-heavy-baleflamer"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ts-defiler-opt4",
+          "nameEn": "Replace Heavy missile launcher",
+          "nameZh": "替換：重型飛彈發射器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-defiler-opt4-std",
+          "choices": [
+            {
+              "id": "ts-defiler-opt4-std",
+              "labelEn": "Heavy missile launcher (default)",
+              "labelZh": "重型飛彈發射器（預設）"
+            },
+            {
+              "id": "ts-defiler-opt4-1",
+              "labelEn": "Hades lascannon (+10 pts)",
+              "labelZh": "冥府雷射砲（+10 pts）",
+              "addsWeaponIds": [
+                "ts-defiler-hades-lascannon"
+              ],
+              "deductsWeaponIds": [
+                "ts-defiler-heavy-missile-launcher-krak",
+                "ts-defiler-heavy-missile-launcher-frag"
+              ],
+              "pointsDelta": 10
+            },
+            {
+              "id": "ts-defiler-opt4-2",
+              "labelEn": "Heavy reaper autocannon (+15 pts)",
+              "labelZh": "重型收割者機砲（+15 pts）",
+              "addsWeaponIds": [
+                "ts-defiler-heavy-reaper-autocannon"
+              ],
+              "deductsWeaponIds": [
+                "ts-defiler-heavy-missile-launcher-krak",
+                "ts-defiler-heavy-missile-launcher-frag"
+              ],
+              "pointsDelta": 15
+            },
+            {
+              "id": "ts-defiler-opt4-3",
+              "labelEn": "Electroscourge",
+              "labelZh": "電擊鞭",
+              "addsWeaponIds": [
+                "ts-defiler-electroscourge"
+              ],
+              "deductsWeaponIds": [
+                "ts-defiler-heavy-missile-launcher-krak",
+                "ts-defiler-heavy-missile-launcher-frag"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [
@@ -4421,15 +6880,16 @@
       "role": "Other",
       "baseSize": "120x92mm",
       "stats": {
-        "m": "20\"",
+        "m": "12\"",
         "t": 9,
         "sv": "3+",
+        "invuln": "5+",
         "w": 12,
         "ld": "6+",
         "oc": 0,
-        "invuln": "5+",
+        "baseSize": "120 x 92mm flying base",
         "damagedThreshold": 4,
-        "damagedText": "1-4W 時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -4449,21 +6909,33 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ts-heldrake-hades-autocannon",
+          "nameEn": "Hades autocannon",
+          "nameZh": "冥王機砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
           "id": "ts-w-thd-bf",
           "nameEn": "Baleflamer",
-          "nameZh": "惡焰噴射器",
+          "nameZh": "邪火噴射器",
+          "type": "ranged",
           "range": "12\"",
           "attacks": "D6+3",
           "skill": "N/A",
           "strength": 6,
-          "ap": -1,
+          "ap": -2,
           "damage": "2",
           "keywords": [
             "IGNORES COVER",
             "TORRENT"
-          ],
-          "defaultCount": 1,
-          "type": "ranged"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -4471,6 +6943,7 @@
           "id": "ts-w-thd-claws",
           "nameEn": "Heldrake claws",
           "nameZh": "飛龍利爪",
+          "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "3+",
@@ -4480,21 +6953,63 @@
           "keywords": [
             "ANTI-FLY 2+",
             "DEVASTATING WOUNDS"
-          ],
-          "defaultCount": 1,
-          "type": "melee"
+          ]
         }
       ],
       "abilities": [
         {
-          "id": "ts-ab-thd-hover",
-          "nameEn": "Hover & Airborne Predator",
-          "nameZh": "懸停＋反空獵手",
-          "textEn": "Anti-FLY 2+ Devastating Wounds melee. // TODO: 待勘誤核對 (11E) 完整條文",
-          "textZh": "近戰反飛行 2+ 毀滅創傷！（// TODO: 待勘誤核對 (11E) 完整條文）"
+          "id": "ts-heldrake-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "ts-heldrake-hover",
+          "nameEn": "Hover",
+          "nameZh": "懸停",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "飛行移動時，移動距離不必減 2\"。"
+        },
+        {
+          "id": "ts-heldrake-flame-wreathed",
+          "nameEn": "Flame-wreathed",
+          "nameZh": "烈焰纏身",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "結束一般移動時，選一個被飛越的敵軍；本回合該單位不得受惠於掩體。"
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "ts-heldrake-opt1",
+          "nameEn": "Replace Hades autocannon",
+          "nameZh": "替換：冥王機砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ts-heldrake-opt1-std",
+          "choices": [
+            {
+              "id": "ts-heldrake-opt1-std",
+              "labelEn": "Hades autocannon (default)",
+              "labelZh": "冥王機砲（預設）"
+            },
+            {
+              "id": "ts-heldrake-opt1-1",
+              "labelEn": "Baleflamer",
+              "labelZh": "邪火噴射器",
+              "addsWeaponIds": [
+                "ts-w-thd-bf"
+              ],
+              "deductsWeaponIds": [
+                "ts-heldrake-hades-autocannon"
+              ]
+            }
+          ]
+        }
+      ],
       "isLegends": false,
       "maxCopies": 3,
       "factionKeywords": [

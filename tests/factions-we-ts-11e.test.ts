@@ -72,24 +72,24 @@ test('FACTION_CATALOG reaches 29 / 29 ready factions with World Eaters & Thousan
   }
 });
 
-test('World Eaters 11E: 0-error 2k (2000) & 1k (1000) starters, ONSLAUGHT mutex & Angron Supreme Commander validator', () => {
+test('World Eaters 11E: 0-error 2k (1990) & 1k (1000) starters, no unique tags (MFM v1.7) & Angron Supreme Commander validator', () => {
   const eval2k = evaluateRoster(weConfig.defaultRoster, weConfig.baseline);
-  assert.equal(eval2k.totalPoints, 2000);
+  assert.equal(eval2k.totalPoints, 1990);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(weConfig.starter1000Roster!, weConfig.baseline);
   assert.equal(eval1k.totalPoints, 1000);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
-  // ONSLAUGHT mutex: Goretrack Onslaught (2DP) + Brazen Engines (1DP) blocked
+  // Goretrack Onslaught (2DP) + Brazen Engines (1DP) may be combined
   const onslaughtMutexRoster: ArmyRoster = {
     ...weConfig.defaultRoster,
     selectedDetachmentIds: ['we-goretrack-onslaught', 'we-brazen-engines'],
   };
   const onslaughtRes = evaluateRoster(onslaughtMutexRoster, weConfig.baseline);
   assert.ok(
-    onslaughtRes.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
-    'ONSLAUGHT exclusive tag should block pairing Goretrack Onslaught + Brazen Engines'
+    !onslaughtRes.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
+    'Goretrack Onslaught + Brazen Engines must be allowed together'
   );
 
   // Angron Supreme Commander validator: must be Warlord if included
@@ -281,25 +281,30 @@ test('World Eaters 11E Blessings of Khorne Engine: Bloodshed +8D6, auto-eligibil
   assert.equal(battle.blessingsOfKhorne?.angronRebornTriggered, true);
 });
 
-test('Thousand Sons 11E: 0-error 2k (1990) & 1k (995) starters, MUTANT mutex & Magnus Supreme Commander validator', () => {
+test('Thousand Sons 11E: 0-error 2k (1980) & 1k (995) starters, RUBRICAE unique tag (MFM v1.7) & Magnus Supreme Commander validator', () => {
   const eval2k = evaluateRoster(tsConfig.defaultRoster, tsConfig.baseline);
-  assert.equal(eval2k.totalPoints, 1990);
+  assert.equal(eval2k.totalPoints, 1980);
   assert.equal(eval2k.issues.filter((i) => i.severity === 'error').length, 0);
 
   const eval1k = evaluateRoster(tsConfig.starter1000Roster!, tsConfig.baseline);
   assert.equal(eval1k.totalPoints, 995);
   assert.equal(eval1k.issues.filter((i) => i.severity === 'error').length, 0);
 
-  // MUTANT mutex: Warpmeld Pact (2DP) + Servants of Change (1DP) blocked
+  // Warpmeld Pact + Servants of Change may be combined; Rubricae Phalanx + Ritual of Regeneration may not
   const mutantMutexRoster: ArmyRoster = {
     ...tsConfig.defaultRoster,
     selectedDetachmentIds: ['ts-warpmeld-pact', 'ts-servants-of-change'],
   };
   const mutantRes = evaluateRoster(mutantMutexRoster, tsConfig.baseline);
   assert.ok(
-    mutantRes.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
-    'MUTANT exclusive tag should block pairing Warpmeld Pact + Servants of Change'
+    !mutantRes.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
+    'Warpmeld Pact + Servants of Change must be allowed together'
   );
+  const rubricaeRes = evaluateRoster(
+    { ...tsConfig.defaultRoster, selectedDetachmentIds: ['ts-rubricae-phalanx', 'ts-ritual-of-regeneration'] },
+    tsConfig.baseline
+  );
+  assert.ok(rubricaeRes.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'), 'RUBRICAE tag blocks the pair');
 
   // Magnus the Red Supreme Commander validator: must be Warlord if included
   const badMagnusRoster: ArmyRoster = {

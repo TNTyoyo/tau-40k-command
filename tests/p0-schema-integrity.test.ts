@@ -121,7 +121,7 @@ test('P0 #2: Chaos Daemons, Imperial Agents, Ultramarines, AdMech & EC normalize
   }
 });
 
-test('P0 #3: Official 0-stratagem 1-DP detachments & Sanctified Orators Purge the Foe erratum', () => {
+test('P0 #3: Official 0-stratagem 1-DP detachments & Sanctified Orators disposition (MFM v1.7)', () => {
   const orks = getFactionConfig('orks').baseline;
   const bruteBosses = orks.detachments.find((d) => d.id === 'orks-brute-bosses');
   const wurrband = orks.detachments.find((d) => d.id === 'orks-wurrband');
@@ -132,8 +132,8 @@ test('P0 #3: Official 0-stratagem 1-DP detachments & Sanctified Orators Purge th
   const sanctified = as.detachments.find((d) => d.id === 'as-sanctified-orators');
   assert.ok(sanctified);
   assert.equal(sanctified.stratagems.length, 0);
-  assert.deepEqual(sanctified.unlockedDispositions, ['Purge the Foe']);
-  assert.equal(normalizeDispositionId(sanctified.unlockedDispositions[0]), 'purge-the-foe');
+  assert.deepEqual(sanctified.unlockedDispositions, ['Disruption']); // MFM v1.7
+  assert.equal(normalizeDispositionId(sanctified.unlockedDispositions[0]), 'disruption');
   assert.ok(!sanctified.ruleTextZh?.includes('3 個強化上限'));
 });
 

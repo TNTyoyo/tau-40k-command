@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 2,000-pt 11th Edition Strike Force Starter Roster for Drukhari (MFM v1.7: 1,960 / 2,000 pts, 0 errors).
  * Detachments: Skysplinter Assault (2 DP) + Kabalite Agonysts (1 DP) = 3 / 3 DP.
  */
-export const DEFAULT_DRUKHARI_ROSTER: ArmyRoster = {
+export const DEFAULT_DRUKHARI_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'dr-starter-2000-11e',
   name: '黑暗靈族・破空突擊劫掠艦隊 (11E · 1,960 分)',
   factionId: 'drukhari',
@@ -58,15 +59,15 @@ export const DEFAULT_DRUKHARI_ROSTER: ArmyRoster = {
     makeUnit('dr-2k-cronos', 'dr-cronos', 1),
     makeUnit('dr-2k-talos', 'dr-talos', 2),
   ],
-};
+});
 
 /**
- * 1,000-pt 11th Edition Incursion Starter Roster for Drukhari (MFM v1.7: 985 / 1,000 pts, 0 errors).
+ * 1,000-pt 11th Edition Incursion Starter Roster for Drukhari (MFM v1.7: 990 / 1,000 pts, 0 errors).
  * Detachment: Realspace Raiders (2 DP) = 2 / 2 DP -> includes ALL 3 Alliance of Agony pairs (+6 Pain Tokens!).
  */
-export const STARTER_1000_DRUKHARI_ROSTER: ArmyRoster = {
+export const STARTER_1000_DRUKHARI_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'dr-starter-1000-11e',
-  name: '黑暗靈族・實空間三派劫掠表 (11E · 985 分)',
+  name: '黑暗靈族・實空間三派劫掠表 (11E · 990 分)',
   factionId: 'drukhari',
   battleSize: 'incursion',
   selectedDetachmentIds: ['drukhari-realspace-raiders'],
@@ -90,4 +91,4 @@ export const STARTER_1000_DRUKHARI_ROSTER: ArmyRoster = {
     makeUnit('dr1k-venom', 'dr-venom', 1),
     makeUnit('dr1k-ravager', 'dr-ravager', 1),
   ],
-};
+});

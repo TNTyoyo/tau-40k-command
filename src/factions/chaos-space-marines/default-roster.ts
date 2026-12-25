@@ -1,4 +1,5 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Chaos Space Marines 2,000-pt Strike Force Starter Roster (GW MFM v1.7).
@@ -8,7 +9,7 @@ import type { ArmyRoster } from '../../types/schema.ts';
  * - 2× Legionaries 5m (85×2 = 170) + Chaos Rhino (75) + Cultist Mob 10m (50) + Chaos Bikers 3m (75)
  * - Havocs 5m (125) + Obliterators 2m (150) + Forgefiend (155) + Chaos Vindicator (170) + Raptors 5m (105)
  */
-export const DEFAULT_CSM_ROSTER: ArmyRoster = {
+export const DEFAULT_CSM_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'csm-starter-2000-11e',
   name: '黑色軍團・漫長戰爭打擊團 (11E · 1,995 分)',
   factionId: 'chaos-space-marines',
@@ -35,7 +36,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       isWarlord: false,
       enhancementId: 'csm-enh-warmasters-gift',
       selectedDrones: [],
-      unitWideChoices: { 'cl-melee': 'hammer' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '混沌領主', choices: {} }],
     },
     {
@@ -57,10 +58,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '終結者冠軍' : `混沌終結者 #${i + 1}`,
-        choices: {
-          'term-ranged': i === 4 ? 'reaper' : 'combi',
-          'term-melee': i < 3 ? 'fist' : 'accursed',
-        },
+        choices: {},
       })),
     },
     {
@@ -73,9 +71,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '神選冠軍' : `神選者 #${i + 1}`,
-        choices: {
-          'chosen-fist': i < 2 ? 'fist' : 'accursed',
-        },
+        choices: {},
       })),
     },
     {
@@ -88,9 +84,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '軍團冠軍' : `軍團戰士 #${i + 1}`,
-        choices: {
-          'leg-heavy': i < 2 ? 'heavy-melee' : i === 4 ? 'lascannon' : 'chainsword',
-        },
+        choices: {},
       })),
     },
     {
@@ -103,9 +97,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '軍團冠軍' : `軍團戰士 #${i + 1}`,
-        choices: {
-          'leg-heavy': i < 2 ? 'heavy-melee' : i === 4 ? 'lascannon' : 'chainsword',
-        },
+        choices: {},
       })),
     },
     {
@@ -136,7 +128,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       modelCount: 5,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'havoc-heavy': 'lascannons' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '浩劫冠軍' : `浩劫砲手 #${i + 1}`,
@@ -161,7 +153,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'ff-guns': 'hades' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '鍛造魔獸', choices: {} }],
     },
     {
@@ -200,7 +192,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
       })),
     },
   ],
-};
+});
 
 /**
  * 11th Edition Chaos Space Marines 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7).
@@ -209,7 +201,7 @@ export const DEFAULT_CSM_ROSTER: ArmyRoster = {
  * - 2× Legionaries 5m (85×2 = 170) + Chaos Rhino (75) + Cultist Mob 10m (50)
  * - Chaos Terminator Squad 5m (185) + Forgefiend (155) + Nemesis Claw 5m (105)
  */
-export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
+export const STARTER_1000_CSM_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'csm-starter-1000-11e',
   name: '混沌星際戰士・新手突襲戰幫 (11E · 980 分)',
   factionId: 'chaos-space-marines',
@@ -224,7 +216,7 @@ export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
       isWarlord: true,
       enhancementId: 'csm-enh-warmasters-gift',
       selectedDrones: [],
-      unitWideChoices: { 'cl-melee': 'hammer' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '混沌領主（戰帥）', choices: {} }],
     },
     {
@@ -237,7 +229,7 @@ export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '神選冠軍' : `神選者 #${i + 1}`,
-        choices: { 'chosen-fist': i === 0 ? 'fist' : 'accursed' },
+        choices: {},
       })),
     },
     {
@@ -250,7 +242,7 @@ export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: `軍團戰士 #${i + 1}`,
-        choices: { 'leg-heavy': i < 2 ? 'heavy-melee' : 'chainsword' },
+        choices: {},
       })),
     },
     {
@@ -263,7 +255,7 @@ export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: `軍團戰士 #${i + 1}`,
-        choices: { 'leg-heavy': i < 2 ? 'heavy-melee' : 'chainsword' },
+        choices: {},
       })),
     },
     {
@@ -298,10 +290,7 @@ export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: `混沌終結者 #${i + 1}`,
-        choices: {
-          'term-ranged': i === 4 ? 'reaper' : 'combi',
-          'term-melee': i < 3 ? 'fist' : 'accursed',
-        },
+        choices: {},
       })),
     },
     {
@@ -310,7 +299,7 @@ export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'ff-guns': 'hades' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '鍛造魔獸', choices: {} }],
     },
     {
@@ -327,4 +316,4 @@ export const STARTER_1000_CSM_ROSTER: ArmyRoster = {
       })),
     },
   ],
-};
+});

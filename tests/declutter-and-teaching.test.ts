@@ -97,7 +97,7 @@ test('新手基本詞都查得到，但不會自動變成連結', () => {
   }
   for (const q of ['據點', 'OC', '命中', '韌性']) assert.equal(findGlossaryEntry(q), undefined);
   assert.equal(findGlossaryEntry('特保')?.id, 'invulnerable-save');
-  assert.equal(getGlossaryEntryById('basic-objective')?.pendingConfirmation, true);
+  assert.equal(getGlossaryEntryById('basic-objective')?.pendingConfirmation, undefined);
   assert.equal(new Set(GLOSSARY_ENTRIES.map((e) => e.id)).size, GLOSSARY_ENTRIES.length);
 });
 

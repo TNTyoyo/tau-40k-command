@@ -1,10 +1,11 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Imperial Agents 2,000-pt Starter Roster (MFM v1.7):
  * Imperialis Fleet (2 DP) — Draxus, Watch Master, Rogue Trader, Coteaz + Assassins + Kill Teams + Breachers + Subductors + Transports = 2,000 / 2,000 pts.
  */
-export const DEFAULT_IA_ROSTER: ArmyRoster = {
+export const DEFAULT_IA_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ia-default-2000',
   name: '帝國艦隊審判特遣隊範本 (2,000分 · 11E)',
   factionId: 'imperial-agents',
@@ -32,7 +33,7 @@ export const DEFAULT_IA_ROSTER: ArmyRoster = {
       unitId: 'ia-watch-master',
       modelCount: 1,
       isWarlord: false,
-      enhancementId: 'ia-enh-if-fm',
+      enhancementId: 'ia-enh-if-cland',
       unitWideChoices: {},
       modelSelections: [],
       selectedDrones: [],
@@ -42,7 +43,7 @@ export const DEFAULT_IA_ROSTER: ArmyRoster = {
       unitId: 'ia-rogue-trader-entourage',
       modelCount: 4,
       isWarlord: false,
-      enhancementId: 'ia-enh-if-cland',
+      enhancementId: 'ia-enh-if-fm',
       unitWideChoices: {},
       modelSelections: [],
       selectedDrones: [],
@@ -184,13 +185,13 @@ export const DEFAULT_IA_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});
 
 /**
  * 11th Edition Imperial Agents 1,000-pt Starter Roster (MFM v1.7):
  * Imperialis Fleet (2 DP) — Draxus + Watch Master + Rogue Trader + Callidus + Breachers + DW Kill Team + GKT + Subductors + Chimera = 990 / 1,000 pts.
  */
-export const STARTER_1000_IA_ROSTER: ArmyRoster = {
+export const STARTER_1000_IA_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ia-starter-1000',
   name: '帝國艦隊 1,000 分特勤入門範本 (11E)',
   factionId: 'imperial-agents',
@@ -217,7 +218,6 @@ export const STARTER_1000_IA_ROSTER: ArmyRoster = {
       unitId: 'ia-watch-master',
       modelCount: 1,
       isWarlord: false,
-      enhancementId: 'ia-enh-if-fm',
       unitWideChoices: {},
       modelSelections: [],
       selectedDrones: [],
@@ -227,6 +227,7 @@ export const STARTER_1000_IA_ROSTER: ArmyRoster = {
       unitId: 'ia-rogue-trader-entourage',
       modelCount: 4,
       isWarlord: false,
+      enhancementId: 'ia-enh-if-fm',
       unitWideChoices: {},
       modelSelections: [],
       selectedDrones: [],
@@ -296,4 +297,4 @@ export const STARTER_1000_IA_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});

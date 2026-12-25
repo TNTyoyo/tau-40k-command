@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 11th Edition Emperor's Children 2,000-pt Starter (Coterie of the Conceited · 3 DP)
  * Exact MFM v1.7 points: 2,000 / 2,000 pts, 0 errors!
  */
-export const DEFAULT_EC_ROSTER: ArmyRoster = {
+export const DEFAULT_EC_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ec-starter-2000-11e',
   name: '傲慢秘會色孽主力軍（2,000 分 11E 範本）',
   factionId: 'emperors-children',
@@ -48,13 +49,13 @@ export const DEFAULT_EC_ROSTER: ArmyRoster = {
     makeUnit('ec-2k-mf', 'ec-maulerfiend', 1), // 120
     makeUnit('ec-2k-sp', 'ec-chaos-spawn', 2), // 70
   ],
-};
+});
 
 /**
  * 11th Edition Emperor's Children 1,000-pt Novice Starter (Peerless Bladesmen · 2 DP)
  * Exact MFM v1.7 points: 1,000 / 1,000 pts, 0 errors!
  */
-export const STARTER_1000_EC_ROSTER: ArmyRoster = {
+export const STARTER_1000_EC_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ec-starter-1000-11e',
   name: '無雙劍士團入門軍表（1,000 分 11E 新手開局）',
   factionId: 'emperors-children',
@@ -73,4 +74,4 @@ export const STARTER_1000_EC_ROSTER: ArmyRoster = {
     makeUnit('ec-1k-rh', 'ec-chaos-rhino', 1), // 70
     makeUnit('ec-1k-mf', 'ec-maulerfiend', 1), // 120
   ],
-};
+});

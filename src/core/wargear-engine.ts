@@ -117,7 +117,7 @@ export function resolveUnitLoadout(
     let nonDefaultUsed = 0;
 
     if (opt.scope === 'unit-wide') {
-      const picked = rosterUnit.unitWideChoices[opt.id] ?? opt.defaultChoiceId;
+      const picked = rosterUnit.unitWideChoices?.[opt.id] ?? opt.defaultChoiceId;
       choiceCounts[picked] = (choiceCounts[picked] ?? 0) + 1;
       if (picked !== opt.defaultChoiceId) nonDefaultUsed += 1;
     } else if (opt.scope === 'shasui-only') {
@@ -279,15 +279,11 @@ export function resolveUnitLoadout(
   };
 
   // Add baseline uncontrolled weapons (default weapons every model always keeps, or fixedCount=1 for unit-wide turrets)
-  for (const w of unit.rangedWeapons) {
-    if (!optionControlledWeaponIds.has(w.id)) {
-      addWeaponCount(w, w.fixedCount ?? rosterUnit.modelCount);
-    }
-  }
-  for (const w of unit.meleeWeapons) {
-    if (!optionControlledWeaponIds.has(w.id)) {
-      addWeaponCount(w, w.fixedCount ?? rosterUnit.modelCount);
-    }
+  for (const w of [...unit.rangedWeapons, ...unit.meleeWeapons]) {
+    if (!w.baseline && optionControlledWeaponIds.has(w.id)) continue;
+    const count =
+      w.countByModels?.[String(rosterUnit.modelCount)] ?? w.fixedCount ?? rosterUnit.modelCount;
+    if (count > 0) addWeaponCount(w, count);
   }
 
   let effectiveMove = unit.stats.m;

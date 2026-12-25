@@ -253,7 +253,7 @@ test('Errata Cleared: Orks 14 enhancements (0 TODOs + exact restrictions), Vital
     },
     tau
   );
-  assert.deepEqual(montkaDisps, ['priority-assets', 'take-and-hold']);
+  assert.deepEqual(montkaDisps, ['take-and-hold', 'priority-assets']);
 
   const retDisps = getUnlockedDispositionsForRoster(
     {

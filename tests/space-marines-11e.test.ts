@@ -83,7 +83,7 @@ test('Space Marines 11E #2: MFM v1.7 progressive repetition tax & wargear points
   const red3 = {
     ...createDefaultRosterUnit(redDs),
     instanceId: 'red-3',
-    unitWideChoices: { 'opt-red-main': 'ch-red-mpi' }, // +10 Macro Plasma
+    unitWideChoices: { 'sm-redemptor-dreadnought-opt4': 'sm-redemptor-dreadnought-opt4-1' }, // +10 Macro Plasma
   };
   const cap = { ...createDefaultRosterUnit(smUnitMap.get('sm-captain')!), isWarlord: true };
   const roster: ArmyRoster = {
@@ -131,7 +131,7 @@ test('Space Marines 11E #3: Step 4 formation guardrails (Gravis Captain targets,
     bgv.instanceId
   );
 
-  // 3. Terminator Squad (5m) CANNOT embark Impulsor, CAN embark Land Raider (occupying 5*2 = 10 / 12 slots)
+  // 3. Terminator Squad (5m) CANNOT embark Impulsor, CAN embark Land Raider (occupying 5*2 = 10 / 14 slots)
   const term = byUnitId('sm-terminator-squad');
   const termTransports = getTransportOptionsForUnit(term, battle.liveUnits, smUnitMap);
   assert.deepEqual(
@@ -139,10 +139,10 @@ test('Space Marines 11E #3: Step 4 formation guardrails (Gravis Captain targets,
     ['sm-land-raider']
   );
   assert.equal(termTransports[0].neededSlots, 10);
-  assert.equal(termTransports[0].capacity, 12);
+  assert.equal(termTransports[0].capacity, 14);
   assert.equal(termTransports[0].canFit, true);
 
-  // Embark Terminators into Land Raider -> 10/12 used -> 5-man Intercessors (5 slots) cannot fit remaining 2 slots
+  // Embark Terminators into Land Raider -> 10/14 used -> 5-man Intercessors (5 slots) cannot fit remaining 4 slots
   const lr = byUnitId('sm-land-raider');
   const afterTermEmbark = applyUnitEmbarkChange(
     battle.liveUnits,
@@ -155,7 +155,7 @@ test('Space Marines 11E #3: Step 4 formation guardrails (Gravis Captain targets,
   const lrForInts = intTransports.find((t) => t.transport.unitId === 'sm-land-raider')!;
   const impForInts = intTransports.find((t) => t.transport.unitId === 'sm-impulsor')!;
   assert.equal(lrForInts.canFit, false);
-  assert.equal(lrForInts.remainingSlots, 2);
+  assert.equal(lrForInts.remainingSlots, 4);
   assert.equal(impForInts.canFit, true);
   assert.equal(impForInts.capacity, 7);
 

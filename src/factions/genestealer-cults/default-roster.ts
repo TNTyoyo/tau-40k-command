@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 2,000-pt 11th Edition Strike Force Starter Roster for Genestealer Cults (MFM v1.7: 2,000 / 2,000 pts, 0 errors).
  * Detachment: Host of Ascension (3 DP) = 3 / 3 DP.
  */
-export const DEFAULT_GSC_ROSTER: ArmyRoster = {
+export const DEFAULT_GSC_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'gsc-starter-2000-11e',
   name: '基因竊取者教派・飛升大軍起義主力 (11E · 2,000 分)',
   factionId: 'genestealer-cults',
@@ -51,13 +52,13 @@ export const DEFAULT_GSC_ROSTER: ArmyRoster = {
     makeUnit('gsc-2k-gt1', 'gsc-goliath-truck', 1),
     makeUnit('gsc-2k-gr1', 'gsc-goliath-rockgrinder', 1),
   ],
-};
+});
 
 /**
  * 1,000-pt 11th Edition Incursion Starter Roster for Genestealer Cults (MFM v1.7: 995 / 1,000 pts, 0 errors).
  * Detachment: Outlander Claw (2 DP) = 2 / 2 DP.
  */
-export const STARTER_1000_GSC_ROSTER: ArmyRoster = {
+export const STARTER_1000_GSC_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'gsc-starter-1000-11e',
   name: '基因竊取者教派・荒野突襲新手表 (11E · 995 分)',
   factionId: 'genestealer-cults',
@@ -79,4 +80,4 @@ export const STARTER_1000_GSC_ROSTER: ArmyRoster = {
     makeUnit('gsc-1k-gt', 'gsc-goliath-truck', 1),
     makeUnit('gsc-1k-gr', 'gsc-goliath-rockgrinder', 1),
   ],
-};
+});

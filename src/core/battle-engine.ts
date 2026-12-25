@@ -320,9 +320,11 @@ export function getRelevantStratagems(
   const all = [...detachmentStrats, ...CORE_RULES.coreStratagems];
   const turnKey = battle.activeTurn === 'mine' ? 'your' : 'opponent';
 
-  const filtered = all.filter(
-    (s) => s.phases.includes(battle.phase) && (s.turn === 'either' || s.turn === turnKey)
-  );
+  const filtered = all.filter((s) => {
+    if (!s.phases.includes(battle.phase)) return false;
+    const turn = s.phaseTurns?.[battle.phase] ?? s.turn;
+    return turn === 'either' || turn === turnKey;
+  });
 
   // Opponent turn prioritizes counter-play stratagems (Overwatch, Rapid Ingress, Smokescreen, etc.)
   if (battle.activeTurn === 'opponent') {

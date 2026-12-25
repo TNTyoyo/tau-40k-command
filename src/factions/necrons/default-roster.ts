@@ -1,4 +1,5 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Necrons 2,000-pt Strike Force Starter Roster (GW MFM v1.7 (2026-12-09)).
@@ -11,7 +12,7 @@ import type { ArmyRoster } from '../../types/schema.ts';
  * - Canoptek Reanimator (75) + 2x Doomsday Ark (200x2 = 400) + Lokhust Heavy Destroyers 2m (100)
  * - Hexmark Destroyer (65) + Ophydian Destroyers 3m (80) + Deathmarks 5m (60)
  */
-export const DEFAULT_NEC_ROSTER: ArmyRoster = {
+export const DEFAULT_NEC_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'nec-starter-2000-11e',
   name: '太空死靈・覺醒王朝復生大陣 (11E · 1,970 分)',
   factionId: 'necrons',
@@ -82,7 +83,7 @@ export const DEFAULT_NEC_ROSTER: ArmyRoster = {
       modelCount: 20,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'warrior-gun': 'reaper' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 20 }, (_, i) => ({
         modelIndex: i + 1,
         label: `死靈戰士 #${i + 1}`,
@@ -95,7 +96,7 @@ export const DEFAULT_NEC_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'immortal-gun': 'tesla' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `不朽者 #${i + 1}`,
@@ -163,8 +164,8 @@ export const DEFAULT_NEC_ROSTER: ArmyRoster = {
       selectedDrones: [],
       unitWideChoices: {},
       modelSelections: [
-        { modelIndex: 1, label: '洛赫斯特重型毀滅者 #1', choices: { 'lhd-gun': 'destructor' } },
-        { modelIndex: 2, label: '洛赫斯特重型毀滅者 #2', choices: { 'lhd-gun': 'destructor' } },
+        { modelIndex: 1, label: '洛赫斯特重型毀滅者 #1', choices: {} },
+        { modelIndex: 2, label: '洛赫斯特重型毀滅者 #2', choices: {} },
       ],
     },
     {
@@ -203,7 +204,7 @@ export const DEFAULT_NEC_ROSTER: ArmyRoster = {
       })),
     },
   ],
-};
+});
 
 /**
  * 11th Edition Necrons 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7 (2026-12-09)).
@@ -213,7 +214,7 @@ export const DEFAULT_NEC_ROSTER: ArmyRoster = {
  * - Necron Warriors 10m (80) + Immortals 10m (120) + Ghost Ark (100)
  * - Canoptek Reanimator (75) + Canoptek Doomstalker (125) + Skorpekh Destroyers 3m (85) + Hexmark Destroyer (65)
  */
-export const STARTER_1000_NEC_ROSTER: ArmyRoster = {
+export const STARTER_1000_NEC_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'nec-starter-1000-11e',
   name: '太空死靈・新手千分覺醒軍團 (11E · 960 分)',
   factionId: 'necrons',
@@ -264,7 +265,7 @@ export const STARTER_1000_NEC_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'warrior-gun': 'reaper' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `死靈戰士 #${i + 1}`,
@@ -277,7 +278,7 @@ export const STARTER_1000_NEC_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'immortal-gun': 'tesla' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `不朽者 #${i + 1}`,
@@ -334,4 +335,4 @@ export const STARTER_1000_NEC_ROSTER: ArmyRoster = {
       modelSelections: [{ modelIndex: 1, label: '六臂神槍毀滅者', choices: {} }],
     },
   ],
-};
+});

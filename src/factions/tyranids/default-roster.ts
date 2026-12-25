@@ -1,4 +1,5 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Tyranids 2,000-pt Strike Force Starter Roster (GW MFM v1.7 (2026-12-09)).
@@ -8,7 +9,7 @@ import type { ArmyRoster } from '../../types/schema.ts';
  * - Genestealers 10m (150) + Zoanthropes 6m (190) + Lictor (60) + Biovores 1m (60)
  * - 2× Exocrine (145×2 = 290) + Maleceptor (180) + Norn Emissary (250) + Tyrannofex w/ Rupture cannon (170+20 = 190)
  */
-export const DEFAULT_TYR_ROSTER: ArmyRoster = {
+export const DEFAULT_TYR_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'tyr-starter-2000-11e',
   name: '泰倫蟲族・利維坦入侵艦隊 (11E · 1,995 分)',
   factionId: 'tyranids',
@@ -50,7 +51,7 @@ export const DEFAULT_TYR_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'termagant-gun': 'spinefists' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `泰倫槍蟲 #${i + 1}`,
@@ -169,11 +170,11 @@ export const DEFAULT_TYR_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'tfex-gun': 'rupture' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '暴君重砲巨獸（斷裂巨砲）', choices: {} }],
     },
   ],
-};
+});
 
 /**
  * 11th Edition Tyranids 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7 (2026-12-09)).
@@ -182,7 +183,7 @@ export const DEFAULT_TYR_ROSTER: ArmyRoster = {
  * - Termagants 10m (55) + Hormagaunts 10m (70) + Gargoyles 10m (75)
  * - Zoanthropes 3m (90) + Lictor (60) + Biovores 1m (60) + Exocrine (145) + Psychophage (110)
  */
-export const STARTER_1000_TYR_ROSTER: ArmyRoster = {
+export const STARTER_1000_TYR_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'tyr-starter-1000-11e',
   name: '泰倫蟲族・新手先鋒蟲群 (11E · 995 分)',
   factionId: 'tyranids',
@@ -215,7 +216,7 @@ export const STARTER_1000_TYR_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'termagant-gun': 'spinefists' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `泰倫槍蟲 #${i + 1}`,
@@ -298,4 +299,4 @@ export const STARTER_1000_TYR_ROSTER: ArmyRoster = {
       modelSelections: [{ modelIndex: 1, label: '噬靈巨獸', choices: {} }],
     },
   ],
-};
+});

@@ -125,16 +125,15 @@ test('Part B #2: Orks 11e MFM v1.6 repetition taxes and wargear surcharges compu
   wb.isWarlord = true;
 
   const gunwagon = makeUnit('ork-gunwagon', 1);
-  gunwagon.unitWideChoices['opt-gwag-main'] = 'ch-gwag-zzap'; // 150 + 10 = 160
+  gunwagon.unitWideChoices['ork-gunwagon-opt5'] = 'ork-gunwagon-opt5-2'; // 150 + 10 = 160
 
   const meganobz = makeUnit('ork-meganobz', 1, 3); // 105 + 3*5 = 120
   for (const m of meganobz.modelSelections) {
-    m.choices['opt-mnobz-loadout'] = 'ch-mnobz-tksaw';
+    m.choices['ork-meganobz-opt3'] = 'ork-meganobz-opt3-1';
   }
 
-  const nobz = makeUnit('ork-nobz', 1, 5); // 110 + 2*5 = 120 (2 models with Paired Krumpas)
-  nobz.modelSelections[0].choices['opt-nobz-melee'] = 'ch-nobz-krumpas';
-  nobz.modelSelections[1].choices['opt-nobz-melee'] = 'ch-nobz-krumpas';
+  const nobz = makeUnit('ork-nobz', 1, 5); // 110 + 5 = 115 (1 per 5 models may take Paired Krumpas)
+  nobz.modelSelections[0].choices['ork-nobz-opt4'] = 'ork-nobz-opt4-1';
 
   const boyz1 = makeUnit('ork-boyz', 1, 10);
   const boyz2 = makeUnit('ork-boyz', 2, 10);
@@ -161,8 +160,8 @@ test('Part B #2: Orks 11e MFM v1.6 repetition taxes and wargear surcharges compu
   assert.equal(summary.unitPricing[gunwagon.instanceId].totalPoints, 160);
   assert.equal(summary.unitPricing[meganobz.instanceId].wargearPoints, 15);
   assert.equal(summary.unitPricing[meganobz.instanceId].totalPoints, 120);
-  assert.equal(summary.unitPricing[nobz.instanceId].wargearPoints, 10);
-  assert.equal(summary.unitPricing[nobz.instanceId].totalPoints, 120);
+  assert.equal(summary.unitPricing[nobz.instanceId].wargearPoints, 5);
+  assert.equal(summary.unitPricing[nobz.instanceId].totalPoints, 115);
   assert.equal(summary.unitPricing[boyz3.instanceId].repetitionTax, 0);
   assert.equal(summary.unitPricing[boyz4.instanceId].repetitionTax, 10);
   assert.equal(summary.unitPricing[sag1.instanceId].repetitionTax, 0);

@@ -1,10 +1,11 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Ultramarines 2,000-pt Starter Roster (Codex: Space Marines · GW MFM v1.7):
  * Blade of Ultramar (3 DP) — Guilliman + Calgar + Victrix (6) + Titus + Bladeguard (6) + Lt + Hellblasters (10) + Intercessors (5)x2 + Scouts + Lancer + Ballistus = 2,000 / 2,000 pts.
  */
-export const DEFAULT_UM_ROSTER: ArmyRoster = {
+export const DEFAULT_UM_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'um-default-2000',
   name: '奧特拉瑪之刃・基里曼與卡爾加範本 (2,000分 · 11E)',
   factionId: 'ultramarines',
@@ -127,13 +128,13 @@ export const DEFAULT_UM_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});
 
 /**
  * 11th Edition Ultramarines 1,000-pt Starter Roster (Codex: Space Marines · GW MFM v1.7):
  * Blade of Ultramar (3 DP) — Calgar (Warlord) + Victrix (3) + Titus + Bladeguard (3) + Lt + Intercessors (5) + Hellblasters (5) + Scouts (5) + Gladiator Lancer = 1,000 / 1,000 pts.
  */
-export const STARTER_1000_UM_ROSTER: ArmyRoster = {
+export const STARTER_1000_UM_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'um-starter-1000',
   name: '奧特拉瑪之刃 1,000 分卡爾加入門範本 (11E)',
   factionId: 'ultramarines',
@@ -229,4 +230,4 @@ export const STARTER_1000_UM_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});

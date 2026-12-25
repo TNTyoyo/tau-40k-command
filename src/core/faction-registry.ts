@@ -131,7 +131,7 @@ export function applyZhOverlay(
         })),
         abilities: u.abilities.map((ab) => ({
           ...ab,
-          textZh: uOv?.abilitiesZh?.[ab.id] ?? ab.textEn,
+          textZh: uOv?.abilitiesZh?.[ab.id] ?? ab.textZh ?? ab.textEn,
         })),
       };
     }),

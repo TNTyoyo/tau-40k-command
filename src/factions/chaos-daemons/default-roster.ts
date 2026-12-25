@@ -1,10 +1,11 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Chaos Daemons 2,000-pt Starter Roster (MFM v1.7):
  * Daemonic Incursion (3 DP) — Be'lakor + 3 Greater Daemons (GUO/Bloodthirster/LoC) + Bloodmaster + Battleline & Skirmishers = 2,000 / 2,000 pts.
  */
-export const DEFAULT_CD_ROSTER: ArmyRoster = {
+export const DEFAULT_CD_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'cd-default-2000',
   name: '惡魔入侵大魔聯軍範本 (2,000分 · 11E)',
   factionId: 'chaos-daemons',
@@ -126,13 +127,13 @@ export const DEFAULT_CD_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});
 
 /**
  * 11th Edition Chaos Daemons 1,000-pt Starter Roster (MFM v1.7):
  * Daemonic Incursion (3 DP) — GUO + Bloodthirster + Battleline + Flamers + Flesh Hounds + Nurglings = 990 / 1,000 pts.
  */
-export const STARTER_1000_CD_ROSTER: ArmyRoster = {
+export const STARTER_1000_CD_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'cd-starter-1000',
   name: '惡魔入侵 1,000 分雙大魔入門範本 (11E)',
   factionId: 'chaos-daemons',
@@ -208,4 +209,4 @@ export const STARTER_1000_CD_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});

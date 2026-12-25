@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 11th Edition Adeptus Mechanicus 2,000-pt Starter (Haloscreed Battle Clade · 3 DP)
  * Exact MFM v1.7 points: 1,995 / 2,000 pts, 0 errors!
  */
-export const DEFAULT_ADMECH_ROSTER: ArmyRoster = {
+export const DEFAULT_ADMECH_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'admech-starter-2000-11e',
   name: '火星光環信條主力軍（2,000 分 11E 範本）',
   factionId: 'adeptus-mechanicus',
@@ -48,13 +49,13 @@ export const DEFAULT_ADMECH_ROSTER: ArmyRoster = {
     makeUnit('adm-2k-onag1', 'admech-onager-dunecrawler', 1), // 160
     makeUnit('adm-2k-onag2', 'admech-onager-dunecrawler', 1), // 160
   ],
-};
+});
 
 /**
  * 11th Edition Adeptus Mechanicus 1,000-pt Novice Starter (Skitarii Hunter Cohort · 2 DP)
  * Exact MFM v1.7 points: 980 / 1,000 pts, 0 errors!
  */
-export const STARTER_1000_ADMECH_ROSTER: ArmyRoster = {
+export const STARTER_1000_ADMECH_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'admech-starter-1000-11e',
   name: '護教軍獵手入門軍表（1,000 分 11E 新手開局）',
   factionId: 'adeptus-mechanicus',
@@ -75,4 +76,4 @@ export const STARTER_1000_ADMECH_ROSTER: ArmyRoster = {
     makeUnit('adm-1k-dune', 'admech-skorpius-dunerider', 1), // 75
     makeUnit('adm-1k-onag', 'admech-onager-dunecrawler', 1), // 150
   ],
-};
+});

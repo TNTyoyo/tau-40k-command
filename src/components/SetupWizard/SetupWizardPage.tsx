@@ -145,7 +145,7 @@ function collectPreBattleUnits(roster: ArmyRoster | null): {
       if (enh?.triggersRedeploy && !tags.includes('強化重部署')) {
         tags.push(`強化：${enh.nameZh ?? enh.nameEn}`);
       }
-      if (enh && /scout|pre-battle/i.test(enh.textEn)) {
+      if (enh && /scout|pre-battle|斥候/i.test(`${enh.textEn} ${enh.textZh ?? ''}`)) {
         tags.push(`開局前：${enh.nameZh ?? enh.nameEn}`);
       }
     }

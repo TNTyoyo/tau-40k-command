@@ -28,10 +28,9 @@
     "category": "core",
     "searchOnly": true,
     "plainZh": "地圖上要搶的位置，站住它就能拿分。",
-    "coreRule": "雙方各自加總在據點範圍內的模型 OC，總和較高的一方控制該據點。TODO: 待勘誤核對 (11E) 待查證：據點範圍與控制時機目前只有二手來源，請以官方 App 為準。",
+    "coreRule": "每個階段與回合結束時，雙方各自加總在據點範圍內的模型 OC，總和較高的一方控制該據點；平手則雙方都沒控制（已被「佔領 Secured」的除外）。據點與地形區重合時，整塊地形區就是據點，模型在區內即算；不在地形區上的據點放 40mm 圓形標記，水平 3\"、垂直 5\" 內算在範圍。戰鬥震懾中的單位 OC 視為「-」，不計入。",
     "is11eChanged": false,
     "tableExampleZh": "例如：你有 5 個 OC2 的步兵在據點上（共 10），對手只有 1 個 OC5，據點就是你的。",
-    "pendingConfirmation": true,
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
     "updatedAt": "2026-12-25"
   },
@@ -4264,5 +4263,131 @@
     "changeNote11e": "v1.7 FAQ 明確豁免具全模型穿行能力者後撤之狼狽逃亡測試。",
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
     "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "kw-shadow-legion",
+    "terms": [
+      "暗影軍團",
+      "SHADOW LEGION"
+    ],
+    "category": "core",
+    "plainZh": "標示可加入暗影軍團 (Shadow Legion) 的單位；本身沒有獨立效果，由相關分遣隊與能力引用。",
+    "coreRule": "資料卡關鍵字。只在規則文字指名 SHADOW LEGION 時才有作用。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "kw-aspect-warrior",
+    "terms": [
+      "支派武士",
+      "ASPECT WARRIOR"
+    ],
+    "factionId": "aeldari",
+    "category": "faction",
+    "plainZh": "艾達靈族各戰鬥支派（報喪女妖、復仇者等）的共通標記，由分遣隊、計謀與能力引用。",
+    "coreRule": "資料卡關鍵字。只在規則文字指名 ASPECT WARRIOR 時才有作用。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "kw-champion",
+    "terms": [
+      "冠軍",
+      "CHAMPION"
+    ],
+    "category": "core",
+    "plainZh": "標示隊伍中的冠軍模型；本身沒有獨立效果，由其他規則引用。",
+    "coreRule": "資料卡關鍵字。只在規則文字指名 CHAMPION 時才有作用。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "kw-bodyguard",
+    "terms": [
+      "貼身護衛",
+      "BODYGUARD"
+    ],
+    "category": "core",
+    "plainZh": "資料卡上的關鍵字標記，由該單位或分遣隊的能力引用。和「護衛單位 (Bodyguard unit)」這個附掛用語是兩回事。",
+    "coreRule": "資料卡關鍵字。只在規則文字指名 BODYGUARD 關鍵字時才有作用。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "kw-fallen",
+    "terms": [
+      "墮天使",
+      "FALLEN"
+    ],
+    "category": "core",
+    "plainZh": "標示墮天使 (Fallen) 單位；本身沒有獨立效果，由其他規則引用。",
+    "coreRule": "資料卡關鍵字。只在規則文字指名 FALLEN 時才有作用。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "wk-ctan-power",
+    "terms": [
+      "星神之力",
+      "C'TAN POWER",
+      "[C'TAN POWER]"
+    ],
+    "factionId": "necrons",
+    "category": "weapon",
+    "plainZh": "標示星神碎片的「星神之力」武器。每次射擊前，依該單位「Powers of the C'tan」能力的規定選用。",
+    "coreRule": "武器關鍵字。可同時選用幾種星神之力，依該單位資料卡的「Powers of the C'tan」能力。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "wk-harpooned",
+    "terms": [
+      "魚叉鎖定",
+      "HARPOONED",
+      "[HARPOONED]"
+    ],
+    "factionId": "tyranids",
+    "category": "weapon",
+    "plainZh": "本回合用這把武器命中 12\" 內的敵方怪獸或載具後，對它宣告衝鋒時衝鋒擲骰 +2，且必須與它接戰。",
+    "coreRule": "本單位宣告衝鋒時，若 12\" 內有敵方 MONSTER／VEHICLE 單位在本回合被此武器命中，可使用此能力：本階段衝鋒擲骰 +2，且衝鋒移動結束時必須與該單位接戰。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "wk-overcharge",
+    "terms": [
+      "過載",
+      "OVERCHARGE",
+      "[OVERCHARGE]"
+    ],
+    "factionId": "leagues-of-votann",
+    "category": "weapon",
+    "plainZh": "用這個模式射擊時，危險測試的結果要減 2，風險更高。",
+    "coreRule": "持有者以此武器模式進行 [HAZARDOUS] 測試時，結果 -2。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "wk-reverberating-summons",
+    "terms": [
+      "迴響召喚",
+      "REVERBERATING SUMMONS",
+      "[REVERBERATING SUMMONS]"
+    ],
+    "factionId": "chaos-daemons",
+    "category": "weapon",
+    "plainZh": "這把武器每消滅 1 個模型，就能讓 12\" 內 1 個友方瘟疫使者單位復活 1 個模型。",
+    "coreRule": "每當此武器消滅 1 個模型，可選持有者 12\" 內 1 個友方瘟疫使者 (Plaguebearers) 單位，將 1 個被消滅的瘟疫使者模型放回該單位。",
+    "is11eChanged": false,
+    "sourceLabel": "Wahapedia 11th Edition datasheets（資料匯出 2026-12-19）",
+    "updatedAt": "2026-12-25"
   }
 ]

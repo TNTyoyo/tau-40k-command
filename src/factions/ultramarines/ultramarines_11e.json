@@ -29,8 +29,8 @@
       "ruleText": "If your army includes Marneus Calgar, each of the three Combat Doctrines (Assault, Devastator, Tactical) may be activated one additional time per battle.",
       "ruleTextZh": "若我方軍表包含【馬爾涅斯・卡爾加 (Marneus Calgar)】，本場對戰中「突擊準則」、「毀滅準則」與「戰術準則」三大戰術準則皆可各自額外多啟動 1 次（等於全部 5 回合幾乎皆可覆蓋精準戰術準則）！",
       "unlockedDispositions": [
-        "priority-assets",
-        "take-and-hold"
+        "Take and Hold",
+        "Priority Assets"
       ],
       "enhancements": [
         {
@@ -64,7 +64,15 @@
           "restrictionEn": "Captain model only.",
           "restrictionZh": "僅限連長 (CAPTAIN) 模型",
           "textEn": "Bearer's unit always benefits from Tactical Doctrine in addition to any other active Combat Doctrine.",
-          "textZh": "裝備者所在單位常駐額外享有「戰術準則 (Tactical Doctrine)」效果（與任何現行準則疊加）！"
+          "textZh": "裝備者所在單位常駐額外享有「戰術準則 (Tactical Doctrine)」效果（與任何現行準則疊加）！",
+          "eligibleUnitIds": [
+            "sm-captain",
+            "sm-captain-gravis",
+            "sm-captain-phobos",
+            "sm-captain-terminator",
+            "sm-captain-on-bike",
+            "sm-captain-jump-pack"
+          ]
         },
         {
           "id": "um-enh-bou-behemoth",
@@ -142,7 +150,7 @@
           "nameEn": "Tactical Foresight",
           "nameZh": "戰術先見",
           "cp": 1,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -154,7 +162,10 @@
           "targetEn": "One friendly Adeptus Astartes unit",
           "targetZh": "1 支友軍阿斯塔特修會 (ADEPTUS ASTARTES) 單位",
           "effectEn": "Subtract 1 from Wound rolls targeting this unit when attacking weapon S > T.",
-          "effectZh": "本波攻擊中凡武器力量大於我方耐力 (S > T) 者，致傷檢定一律 -1！"
+          "effectZh": "本波攻擊中凡武器力量大於我方耐力 (S > T) 者，致傷檢定一律 -1！",
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "um-st-bou-practical",
@@ -181,7 +192,7 @@
           "nameEn": "Armour of Contempt",
           "nameZh": "蔑視裝甲",
           "cp": 1,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -193,12 +204,15 @@
           "targetEn": "One friendly Adeptus Astartes unit",
           "targetZh": "1 支友軍阿斯塔特修會 (ADEPTUS ASTARTES) 單位",
           "effectEn": "Worsen AP of enemy attacks targeting this unit by 1.",
-          "effectZh": "本波攻擊對我方單位之穿甲值 AP 惡化 1！"
+          "effectZh": "本波攻擊對我方單位之穿甲值 AP 惡化 1！",
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         }
       ]
     }
   ],
   "units": [],
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

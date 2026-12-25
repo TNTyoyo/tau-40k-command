@@ -1,19 +1,13 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Astra Militarum 2,000-pt Strike Force Starter Roster (GW MFM v1.7).
- * Total: 2,000 / 2,000 pts (0 errors, 3 / 3 DP: Combined Arms 2DP + Bridgehead Strike 1DP).
- * - Lord Solar Leontus (Warlord, 120) + Ursula Creed (85) + Cadian Command Squad (60 + Grand Strategist 15 = 75)
- * - Cadian Castellan (55) + Rogal Dorn Commander (290) + Tech-Priest Enginseer (45)
- * - Militarum Tempestus Command Squad (85 + Bombast-class Vox-array 15 = 100)
- * - 2x Cadian Shock Troops 10m (70x2 = 140) + Death Korps of Krieg 10m (70)
- * - Kasrkin 10m (105) + Tempestus Scions 10m (150) + Cadian Heavy Weapons Squad 3m (65)
- * - 2x Chimera (75x2 = 150) + 2x Scout Sentinels 1m (55x2 = 110)
- * - Leman Russ Exterminator (160) + Leman Russ Battle Tank w/ Lascannon (160+5 = 165) + Hellhound (115)
+ * Total: 1,955 / 2,000 pts (0 errors, 3 / 3 DP: Combined Arms 2DP + Bridgehead Strike 1DP).
  */
-export const DEFAULT_AM_ROSTER: ArmyRoster = {
+export const DEFAULT_AM_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'am-starter-2000-11e',
-  name: '星界軍・卡迪安合成兵團＋暴風空降 (11E · 2,000 分)',
+  name: '星界軍・卡迪安合成兵團＋暴風空降 (11E · 1,955 分)',
   factionId: 'astra-militarum',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['am-combined-arms', 'am-bridgehead-strike'],
@@ -163,7 +157,7 @@ export const DEFAULT_AM_ROSTER: ArmyRoster = {
       modelCount: 3,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'chw-gun': 'mortar' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 3 }, (_, i) => ({
         modelIndex: i + 1,
         label: `卡迪安重武班 #${i + 1}`,
@@ -212,7 +206,7 @@ export const DEFAULT_AM_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'lr-hull': 'hb', 'lr-sponsons': 'hb' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '黎曼魯斯・滅絕者', choices: {} }],
     },
     {
@@ -221,7 +215,7 @@ export const DEFAULT_AM_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'lr-hull': 'lc', 'lr-sponsons': 'hb' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '黎曼魯斯主戰坦克', choices: {} }],
     },
     {
@@ -234,15 +228,15 @@ export const DEFAULT_AM_ROSTER: ArmyRoster = {
       modelSelections: [{ modelIndex: 1, label: '地獄犬噴火戰車', choices: {} }],
     },
   ],
-};
+});
 
 /**
  * 11th Edition Astra Militarum 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7).
- * Total: 1,000 / 1,000 pts (0 errors, 2 / 3 DP: Combined Arms).
+ * Total: 980 / 1,000 pts (0 errors, 2 / 3 DP: Combined Arms).
  */
-export const STARTER_1000_AM_ROSTER: ArmyRoster = {
+export const STARTER_1000_AM_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'am-starter-1000-11e',
-  name: '星界軍・新手千分卡迪安合成營 (11E · 1,000 分)',
+  name: '星界軍・新手千分卡迪安合成營 (11E · 980 分)',
   factionId: 'astra-militarum',
   battleSize: 'incursion',
   selectedDetachmentIds: ['am-combined-arms'],
@@ -357,7 +351,7 @@ export const STARTER_1000_AM_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'lr-hull': 'hb', 'lr-sponsons': 'hb' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '黎曼魯斯主戰坦克', choices: {} }],
     },
     {
@@ -366,8 +360,8 @@ export const STARTER_1000_AM_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'lr-hull': 'hb', 'lr-sponsons': 'hb' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '黎曼魯斯・滅絕者', choices: {} }],
     },
   ],
-};
+});

@@ -1,4 +1,5 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Death Guard 2,000-pt Strike Force Starter Roster (GW MFM v1.7).
@@ -10,7 +11,7 @@ import type { ArmyRoster } from '../../types/schema.ts';
  * - 2× Deathshroud Terminators 3m (150×2 = 300) + 2× Poxwalkers 10m (65×2 = 130)
  * - 2× Foetid Bloat-Drone w/ Heavy Blight Launcher (125×2 = 250) + Plagueburst Crawler (170)
  */
-export const DEFAULT_DG_ROSTER: ArmyRoster = {
+export const DEFAULT_DG_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'dg-starter-2000-11e',
   name: '死亡守衛・劇毒病媒主力軍 (11E · 1,980 分)',
   factionId: 'death-guard',
@@ -83,16 +84,7 @@ export const DEFAULT_DG_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '瘟疫冠軍' : `瘟疫陸戰隊 #${i + 1}`,
-        choices: {
-          'pm-special':
-            i < 4
-              ? 'heavy-plague'
-              : i < 6
-                ? 'spewer'
-                : i < 8
-                  ? 'blight-launcher'
-                  : 'plasma',
-        },
+        choices: {},
       })),
     },
     {
@@ -180,11 +172,11 @@ export const DEFAULT_DG_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'pbc-sponsons': 'entropy' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '瘟疫爆裂爬行車', choices: {} }],
     },
   ],
-};
+});
 
 /**
  * 11th Edition Death Guard 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7).
@@ -194,7 +186,7 @@ export const DEFAULT_DG_ROSTER: ArmyRoster = {
  * - Plague Marines 10m (190) + Chaos Rhino (85) + Deathshroud Terminators 3m (150)
  * - Poxwalkers 10m (65) + Foetid Bloat-Drone (100) + Myphitic Blight-haulers 1m (105)
  */
-export const STARTER_1000_DG_ROSTER: ArmyRoster = {
+export const STARTER_1000_DG_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'dg-starter-1000-11e',
   name: '死亡守衛・新手瘟疫先遣隊 (11E · 980 分)',
   factionId: 'death-guard',
@@ -240,9 +232,7 @@ export const STARTER_1000_DG_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: i === 0 ? '瘟疫冠軍' : `瘟疫陸戰隊 #${i + 1}`,
-        choices: {
-          'pm-special': i < 4 ? 'heavy-plague' : i < 6 ? 'spewer' : i < 8 ? 'blight-launcher' : 'plasma',
-        },
+        choices: {},
       })),
     },
     {
@@ -286,7 +276,7 @@ export const STARTER_1000_DG_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'fbd-loadout': 'spitters' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '腐臭膨脹無人機', choices: {} }],
     },
     {
@@ -299,4 +289,4 @@ export const STARTER_1000_DG_ROSTER: ArmyRoster = {
       modelSelections: [{ modelIndex: 1, label: '疫病拖車', choices: {} }],
     },
   ],
-};
+});

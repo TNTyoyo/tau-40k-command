@@ -41,7 +41,7 @@ test('MFM v1.7 Batch 3: metadata synced across all 7 Chaos factions', () => {
 
   for (const id of factionIds) {
     const cfg = getFactionConfig(id);
-    assert.equal(cfg.baseline.updatedAt, '2026-12-09', `${id} updatedAt`);
+    assert.equal(cfg.baseline.updatedAt, '2026-12-25', `${id} updatedAt`);
     assert.match(cfg.baseline.sourceLabel ?? '', /MFM v1\.7/, `${id} sourceLabel`);
     assert.match(cfg.baseline.sourceLabel ?? '', /App v2\.9\.0/, `${id} App version`);
   }
@@ -73,7 +73,7 @@ test('MFM v1.7 Batch 3: key points, repetitionTax, Defiler Hades Lascannon & enh
   assert.equal(getTier(csmById.get('csm-possessed'), 5).basePoints, 120);
   assert.equal(getTier(csmById.get('csm-chaos-bikers'), 3).basePoints, 75);
   assert.equal(getTier(csmById.get('csm-cypher'), 1).basePoints, 90);
-  assert.equal(getChoiceDelta(csmById.get('csm-defiler'), 'defiler-arm', 'hades'), 10);
+  assert.equal(getChoiceDelta(csmById.get('csm-defiler'), 'csm-defiler-opt3', 'csm-defiler-opt3-1'), 10);
   assert.deepEqual(getTier(csmById.get('csm-chaos-terminator-squad'), 5).repetitionTax, [0, 0, 40]);
   assert.equal(getTier(csmById.get('csm-chaos-terminator-squad'), 10).basePoints, 390);
   assert.deepEqual(getTier(csmById.get('csm-chaos-terminator-squad'), 10).repetitionTax, [0, 0, 40]);
@@ -83,7 +83,7 @@ test('MFM v1.7 Batch 3: key points, repetitionTax, Defiler Hades Lascannon & enh
   const dg = getFactionConfig('death-guard');
   const dgById = new Map(dg.units.map((u) => [u.id, u]));
   assert.equal(getTier(dgById.get('dg-daemon-prince-of-nurgle'), 1).basePoints, 170);
-  assert.equal(getChoiceDelta(dgById.get('dg-defiler'), 'dg-defiler-arm', 'hades'), 10);
+  assert.equal(getChoiceDelta(dgById.get('dg-defiler'), 'dg-defiler-opt3', 'dg-defiler-opt3-1'), 10);
   assert.equal(getTier(dgById.get('dg-blightlord-terminators'), 10).basePoints, 390);
   assert.equal(getTier(dgById.get('dg-malignant-plaguecaster'), 1).basePoints, 75);
   assert.equal(getTier(dgById.get('dg-mortarion'), 1).basePoints, 390);
@@ -101,7 +101,7 @@ test('MFM v1.7 Batch 3: key points, repetitionTax, Defiler Hades Lascannon & enh
   const ts = getFactionConfig('thousand-sons');
   const tsById = new Map(ts.units.map((u) => [u.id, u]));
   assert.equal(getTier(tsById.get('ts-rubric-marines'), 5).basePoints, 105);
-  assert.deepEqual(getTier(tsById.get('ts-rubric-marines'), 5).repetitionTax, [0, 0, 10]);
+  assert.deepEqual(getTier(tsById.get('ts-rubric-marines'), 5).repetitionTax, [0, 0, 0, 10]);
   assert.equal(getTier(tsById.get('ts-rubric-marines'), 10).basePoints, 190);
   assert.equal(getTier(tsById.get('ts-heldrake'), 1).basePoints, 160);
   assert.equal(getTier(tsById.get('ts-magnus-the-red'), 1).basePoints, 440);

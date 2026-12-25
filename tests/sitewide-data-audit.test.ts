@@ -144,7 +144,7 @@ test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync acc
     ...wbDefault,
     unitWideChoices: {
       ...wbDefault.unitWideChoices,
-      'opt-wb-melee': 'ch-wb-pklaw',
+      'ork-warboss-opt1': 'ork-warboss-opt1-1',
     },
   };
   const wbKlawLoadout = resolveUnitLoadout(wbDs, wbKlaw, 'orks');
@@ -168,7 +168,10 @@ test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync acc
   const mnDefLoadout = resolveUnitLoadout(mnDs, mn6, 'orks');
   assert.deepEqual(
     mnDefLoadout.rangedWeapons.map((w) => [w.weapon.id, w.equippedCount]),
-    [['mnobz-kshoota', 6]]
+    [
+      ['mnobz-kshoota', 6],
+      ['ork-meganobz-kustom-shoota-point-blank', 6],
+    ]
   );
   assert.deepEqual(
     mnDefLoadout.meleeWeapons.map((w) => [w.weapon.id, w.equippedCount]),
@@ -179,7 +182,7 @@ test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync acc
     ...mn6,
     modelSelections: mn6.modelSelections.map((m) => ({
       ...m,
-      choices: { ...m.choices, 'opt-mnobz-loadout': 'ch-mnobz-tksaw' },
+      choices: { ...m.choices, 'ork-meganobz-opt3': 'ork-meganobz-opt3-1' },
     })),
   };
   const mnSawsLoadout = resolveUnitLoadout(mnDs, mnSaws, 'orks');
@@ -190,18 +193,23 @@ test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync acc
   );
   assert.equal(mnSawsLoadout.wargearPoints, 30);
 
-  // 3. Boyz (10m & 20m): Boss Nob Power Klaw x1 (never x10/x20); heavy weapons capped 1 per 10 models
+  // 3. Boyz (10m & 20m): Boss Nob Kustom Choppa x1 (never x10/x20); heavy weapons capped 1 per 10 models
   const boyzDs = unitById.get('ork-boyz')!;
   const boyz10 = createDefaultRosterUnit(boyzDs);
   const b10Def = resolveUnitLoadout(boyzDs, boyz10, 'orks');
   assert.deepEqual(
     b10Def.rangedWeapons.map((w) => [w.weapon.id, w.equippedCount]),
-    [['boyz-slugga', 10]]
+    [
+      ['ork-boyz-kombi-skorcha-shoota', 1],
+      ['ork-boyz-kombi-skorcha-skorcha', 1],
+      ['boyz-shoota', 9],
+      ['boyz-slugga', 9],
+    ]
   );
   assert.deepEqual(
     b10Def.meleeWeapons.map((w) => [w.weapon.id, w.equippedCount]),
     [
-      ['boyz-pklaw', 1],
+      ['ork-boyz-kustom-choppa', 1],
       ['boyz-choppa', 9],
     ]
   );
@@ -210,7 +218,7 @@ test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync acc
   const boyz10Rokkit = {
     ...boyz10,
     modelSelections: boyz10.modelSelections.map((m, idx) =>
-      idx === 1 ? { ...m, choices: { ...m.choices, 'opt-boyz-troopers': 'ch-boyz-rokkit' } } : m
+      idx === 1 ? { ...m, choices: { ...m.choices, 'ork-boyz-opt5': 'ork-boyz-opt5-1' } } : m
     ),
   };
   const b10Rok = resolveUnitLoadout(boyzDs, boyz10Rokkit, 'orks');
@@ -223,6 +231,7 @@ test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync acc
     b10Rok.rangedWeapons.find((w) => w.weapon.id === 'boyz-rokkit-busta')?.equippedCount,
     1
   );
+  assert.equal(b10Rok.rangedWeapons.find((w) => w.weapon.id === 'boyz-shoota')?.equippedCount, 8);
   assert.equal(b10Rok.rangedWeapons.find((w) => w.weapon.id === 'boyz-slugga')?.equippedCount, 9);
 
   // Equipping 2 Rokkits in a 10m squad must trigger WARGEAR_CHOICE_LIMIT
@@ -230,7 +239,7 @@ test('Site-Wide Audit #2: Orks Warboss, Meganobz & Boyz wargear options sync acc
     ...boyz10,
     modelSelections: boyz10.modelSelections.map((m, idx) =>
       idx === 1 || idx === 2
-        ? { ...m, choices: { ...m.choices, 'opt-boyz-troopers': 'ch-boyz-rokkit' } }
+        ? { ...m, choices: { ...m.choices, 'ork-boyz-opt5': 'ork-boyz-opt5-1' } }
         : m
     ),
   };

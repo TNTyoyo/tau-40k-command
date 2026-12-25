@@ -1,20 +1,14 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * 11th Edition Adepta Sororitas 2,000-pt Strike Force Starter Roster (GW MFM v1.7).
- * Total: 1,985 / 2,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs).
- * Showcases 11E Leader + Support co-attachment, Morvenn Vahl + Paragons, Celestine + Zephyrim, Immolator + Rhino:
- * - Morvenn Vahl (Warlord, 245) + Saint Celestine (125) + Junith Eruita (105)
- * - Canoness (60 + Mantle of Ophelia 20 = 80)
- * - Hospitaller (SUPPORT, 65) + Dialogus (SUPPORT, 30)
- * - 2x Battle Sisters Squad 10m (100x2 = 200) + Celestian Sacresants 10m (150) + Dominion Squad 10m (100)
- * - Seraphim Squad 5m (75) + Zephyrim Squad 5m (75)
- * - Paragon Warsuits 3m w/ 3x Multi-meltas (185+15 = 200) + 2x Castigator (175x2 = 350)
- * - Immolator (110) + Sororitas Rhino (75)
+ * Total: 1,975 / 2,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs).
+ * Showcases 11E Leader + Support co-attachment, Morvenn Vahl + Paragons, Celestine + Zephyrim, Immolator + Rhino.
  */
-export const DEFAULT_AS_ROSTER: ArmyRoster = {
+export const DEFAULT_AS_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'as-starter-2000-11e',
-  name: '戰鬥修女・神聖殉道者奇蹟遠征軍 (11E · 1,985 分)',
+  name: '戰鬥修女・神聖殉道者奇蹟遠征軍 (11E · 1,975 分)',
   factionId: 'adepta-sororitas',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['as-hallowed-martyrs'],
@@ -111,7 +105,7 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'sac-melee': 'mace' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `聖潔衛隊 #${i + 1}`,
@@ -124,7 +118,7 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'dom-special': 'stormbolter' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `主宰先鋒修女 #${i + 1}`,
@@ -163,7 +157,7 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       modelCount: 3,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'pw-main': 'mm', 'pw-melee': 'blade' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 3 }, (_, i) => ({
         modelIndex: i + 1,
         label: `典範戰甲 #${i + 1}`,
@@ -176,7 +170,7 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'cast-gun': 'autocannon' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '懲戒者主戰坦克 #1', choices: {} }],
     },
     {
@@ -185,7 +179,7 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'cast-gun': 'battlecannon' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '懲戒者主戰坦克 #2', choices: {} }],
     },
     {
@@ -194,7 +188,7 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'imm-turret': 'flamer' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '獻祭戰車', choices: {} }],
     },
     {
@@ -207,15 +201,15 @@ export const DEFAULT_AS_ROSTER: ArmyRoster = {
       modelSelections: [{ modelIndex: 1, label: '修女犀牛運兵車', choices: {} }],
     },
   ],
-};
+});
 
 /**
  * 11th Edition Adepta Sororitas 1,000-pt Incursion Novice Starter Roster (GW MFM v1.7).
- * Total: 995 / 1,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs, 0/2 Enhancements).
+ * Total: 1,000 / 1,000 pts (0 errors, 3 / 3 DP: Hallowed Martyrs, 0/2 Enhancements).
  */
-export const STARTER_1000_AS_ROSTER: ArmyRoster = {
+export const STARTER_1000_AS_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'as-starter-1000-11e',
-  name: '戰鬥修女・新手千分殉道者修會 (11E · 995 分)',
+  name: '戰鬥修女・新手千分殉道者修會 (11E · 1,000 分)',
   factionId: 'adepta-sororitas',
   battleSize: 'incursion',
   selectedDetachmentIds: ['as-hallowed-martyrs'],
@@ -267,7 +261,7 @@ export const STARTER_1000_AS_ROSTER: ArmyRoster = {
       modelCount: 5,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'sac-melee': 'mace' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 5 }, (_, i) => ({
         modelIndex: i + 1,
         label: `聖潔衛隊 #${i + 1}`,
@@ -280,7 +274,7 @@ export const STARTER_1000_AS_ROSTER: ArmyRoster = {
       modelCount: 10,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'dom-special': 'stormbolter' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, i) => ({
         modelIndex: i + 1,
         label: `主宰先鋒修女 #${i + 1}`,
@@ -306,7 +300,7 @@ export const STARTER_1000_AS_ROSTER: ArmyRoster = {
       modelCount: 3,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'pw-main': 'hb', 'pw-melee': 'blade' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 3 }, (_, i) => ({
         modelIndex: i + 1,
         label: `典範戰甲 #${i + 1}`,
@@ -319,7 +313,7 @@ export const STARTER_1000_AS_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'cast-gun': 'autocannon' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '懲戒者主戰坦克', choices: {} }],
     },
     {
@@ -328,8 +322,8 @@ export const STARTER_1000_AS_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       selectedDrones: [],
-      unitWideChoices: { 'imm-turret': 'flamer' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '獻祭戰車', choices: {} }],
     },
   ],
-};
+});

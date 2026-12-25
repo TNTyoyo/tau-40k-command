@@ -4,7 +4,7 @@
   "nameEn": "Blood Angels",
   "nameZh": "聖血天使",
   "edition": "11th Edition",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "lastSyncedAt": "2026-12-01T20:00:00Z",
   "source": "Warhammer 40,000 第 11 版 Blood Angels Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "armyRuleNameEn": "Combat Doctrines & Sons of Sanguinius",
@@ -28,8 +28,8 @@
       "dpCost": 3,
       "ruleName": "Legacy of the Angel",
       "ruleNameZh": "天使遺產",
-      "ruleText": "Friendly BLOOD ANGELS CHARACTER units re-roll Hit rolls of 1 and re-roll Wound rolls of 1. (Note: July 2026 Faction Pack v1.1 used 2-of-3 Angelic Legacy picks; Oct 2026 App v2.9.0 streamlined to Character re-roll 1s — TODO: 待勘誤核對 (11E))",
-      "ruleTextZh": "友軍「聖血天使角色 (BLOOD ANGELS CHARACTER)」單位（含其附掛之小隊）攻擊時可重骰命中 1 與致傷 1。（註：請於 App v2.9.0 複核是否為精簡版重骰 1 或三選二遺產，TODO: 待勘誤核對 (11E)）",
+      "ruleText": "See the official 11th Edition rules for the full wording.",
+      "ruleTextZh": "友軍星際戰士角色單位（含其附掛的小隊）攻擊時可重擲命中 1 與致傷 1。",
       "unlockedDispositions": [
         "Priority Assets",
         "Purge the Foe"
@@ -76,8 +76,8 @@
           "points": 15,
           "restrictionEn": "ADEPTUS ASTARTES model only.",
           "restrictionZh": "限星際戰士角色",
-          "textEn": "TODO: 待勘誤核對 (11E) — New 11E App v2.9.0 replacement enhancement (15 pts, verified in MFM v1.7); verify exact fight-on-death / character durability wording in official App.",
-          "textZh": "TODO: 待勘誤核對 (11E) — MFM v1.7 確認為 15 分，為 11 版 App v2.9.0 新增強化，完整條文待官方確認。"
+          "textEn": "See the official 11th Edition rules for the full wording.",
+          "textZh": "每場全軍限 1 次，於我方指揮階段發動：本回合本單位可重擲突進骰與衝鋒骰。"
         }
       ],
       "stratagems": [
@@ -205,8 +205,8 @@
       "dpCost": 1,
       "ruleName": "Wrath of Angels",
       "ruleNameZh": "天使之怒",
-      "ruleText": "When a friendly SANGUINARY GUARD unit makes a Fall Back move, it remains eligible to shoot and declare a charge (Official BA Faction Pack v1.1; also note Tactical Doctrine synergy).",
-      "ruleTextZh": "友軍「聖血衛隊 (SANGUINARY GUARD)」撤退後依然可射擊並宣告衝鋒（並常駐享有戰術準則靈活性，適合與突擊兄弟會等 1–2 DP 分遣隊混搭）。",
+      "ruleText": "See the official 11th Edition rules for the full wording.",
+      "ruleTextZh": "友軍聖血衛隊 (SANGUINARY GUARD) 永遠視為啟用「戰術準則」，可與你當下選的其他準則同時生效。",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -220,7 +220,12 @@
           "restrictionEn": "ADEPTUS ASTARTES JUMP PACK model only.",
           "restrictionZh": "限噴射背包角色 (JUMP PACK)",
           "textEn": "When this unit is selected to fight, this unit's melee attacks have [LETHAL HITS] OR [SUSTAINED HITS 1].",
-          "textZh": "裝備者所屬單位被選中近戰時，可擇一讓全隊近戰攻擊獲得 [致命命中] 或 [持續命中 1]。"
+          "textZh": "裝備者所屬單位被選中近戰時，可擇一讓全隊近戰攻擊獲得 [致命命中] 或 [持續命中 1]。",
+          "eligibleUnitIds": [
+            "ba-dc-captain-jump-pack",
+            "sm-captain-jump-pack",
+            "sm-chaplain-jump-pack"
+          ]
         },
         {
           "id": "enh-ba-shadow-abomination",
@@ -231,7 +236,12 @@
           "restrictionEn": "ADEPTUS ASTARTES JUMP PACK model only.",
           "restrictionZh": "限噴射背包角色 (JUMP PACK)",
           "textEn": "(Once per battle, per army) When this unit is selected to fight, this model's melee attacks have +1 Damage.",
-          "textZh": "（每場全軍限 1 次）裝備者所屬單位近戰時發動，本模型近戰傷害 +1 D。"
+          "textZh": "（每場全軍限 1 次）裝備者所屬單位近戰時發動，本模型近戰傷害 +1 D。",
+          "eligibleUnitIds": [
+            "ba-dc-captain-jump-pack",
+            "sm-captain-jump-pack",
+            "sm-chaplain-jump-pack"
+          ]
         }
       ],
       "stratagems": [
@@ -290,8 +300,8 @@
           "whenZh": "對手射擊階段，敵方指定友軍聖血衛隊為射擊目標時。",
           "targetEn": "That SANGUINARY GUARD unit.",
           "targetZh": "該聖血衛隊單位。",
-          "effectEn": "Your unit gains Stealth until the end of the phase.",
-          "effectZh": "直到階段結束，該聖血衛隊獲得隱蔽 (Stealth，敵方遠程命中 -1)。",
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "直到階段結束，該單位獲得隱匿 (Stealth)，且偵測距離 -3\"。",
           "isCounterPlay": true
         }
       ]
@@ -301,11 +311,10 @@
       "nameEn": "Wrath of the Doomed",
       "nameZh": "末路狂怒（死亡連）",
       "dpCost": 1,
-      "exclusiveTag": "Doomed",
       "ruleName": "Fanatical Celerity",
       "ruleNameZh": "狂熱疾行",
-      "ruleText": "When a friendly DEATH COMPANY unit Advances, it can suffer D3+1 mortal wounds to remain eligible to declare a charge (Official v1.1 PDF; note App v2.9.0 may have removed the MW penalty / granted permanent Assault Doctrine — TODO: 待勘誤核對 (11E)).",
-      "ruleTextZh": "友軍「死亡連 (DEATH COMPANY)」單位突進後仍可宣告衝鋒（v1.1 條文須自損 D3+1 致命傷；若 App v2.9.0 已移除自損改常駐突擊準則請勘誤核對，TODO: 待勘誤核對 (11E)）。",
+      "ruleText": "See the official 11th Edition rules for the full wording.",
+      "ruleTextZh": "友軍死亡連 (DEATH COMPANY) 每個階段都視為啟用「突擊準則」，但永遠無法使用「毀滅準則」或「戰術準則」。",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -319,7 +328,11 @@
           "restrictionEn": "DEATH COMPANY model only.",
           "restrictionZh": "限死亡連角色 (DEATH COMPANY)",
           "textEn": "When you target this unit with the Heroic Intervention stratagem, that use costs -1 CP.",
-          "textZh": "對裝備者所屬單位發動「英勇干預 (Heroic Intervention)」計謀時，CP 消耗 -1。"
+          "textZh": "對裝備者所屬單位發動「英勇干預 (Heroic Intervention)」計謀時，CP 消耗 -1。",
+          "eligibleUnitIds": [
+            "ba-dc-captain",
+            "ba-dc-captain-jump-pack"
+          ]
         },
         {
           "id": "enh-ba-archtraitors-bridge",
@@ -330,7 +343,11 @@
           "restrictionEn": "DEATH COMPANY model only.",
           "restrictionZh": "限死亡連角色 (DEATH COMPANY)",
           "textEn": "This model's melee attacks have +2 Attacks.",
-          "textZh": "裝備者的近戰武器攻擊次數 +2 A。"
+          "textZh": "裝備者的近戰武器攻擊次數 +2 A。",
+          "eligibleUnitIds": [
+            "ba-dc-captain",
+            "ba-dc-captain-jump-pack"
+          ]
         }
       ],
       "stratagems": [
@@ -416,7 +433,7 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 4,
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
         "w": 5,
@@ -430,9 +447,9 @@
         "EPIC HERO",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "IMPERIUM",
-        "CHAPLAIN"
+        "CHAPLAIN",
+        "TACTICUS"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -446,63 +463,65 @@
           "nameZh": "處刑者戰斧",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
+          "attacks": "6",
           "skill": "2+",
-          "strength": 6,
+          "strength": 7,
           "ap": -3,
           "damage": "2",
           "keywords": [
-            "DEVASTATING WOUNDS",
-            "PRECISION"
+            "PRECISION",
+            "DEVASTATING WOUNDS"
           ]
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ba-astorath-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "ba-astorath-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "ba-astorath-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "ba-astorath-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-astorath-redeemer",
           "nameEn": "Redeemer of the Lost",
           "nameZh": "失落救贖者",
           "type": "datasheet",
-          "textEn": "While this model is leading a unit, melee weapons equipped by models in that unit gain [DEVASTATING WOUNDS] if that unit charged this turn. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍並衝鋒時，全隊近戰武器獲得 [毀滅性傷口]（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段，本單位模型被消滅且尚未被選為近戰時擲 D6（若與耐力不低於本單位的敵軍接戰則 +1）：4+ 暫不移除，待本單位戰鬥後或階段結束才移除。"
         },
         {
           "id": "ba-astorath-mass-doom",
           "nameEn": "Mass of Doom",
           "nameZh": "末日彌撒",
           "type": "datasheet",
-          "textEn": "Once per battle, when a model in this unit is destroyed in melee, on a 4+ it may fight before removal. (TODO: 待勘誤核對 (11E))",
-          "textZh": "每場限 1 次，近戰陣亡模型擲 4+ 可臨死反擊後再移出（TODO: 待勘誤核對 (11E)）。",
-          "oncePerBattle": true
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本回合衝鋒過時，近戰攻擊對怪獸／載具以外目標具 [DEVASTATING WOUNDS]。"
         }
       ],
       "leaderTargets": [
         "ba-death-company-jump-packs"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -529,8 +548,9 @@
         "w": 11,
         "ld": "6+",
         "oc": 3,
+        "baseSize": "Use model",
         "damagedThreshold": 4,
-        "damagedText": "剩餘 1-4 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -544,60 +564,26 @@
       ],
       "rangedWeapons": [
         {
-          "id": "baal-flamer",
-          "nameEn": "Baal Flamestorm Cannon",
-          "nameZh": "巴爾烈焰風暴砲",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "D6+3",
-          "skill": "N/A",
-          "strength": 6,
-          "ap": -2,
-          "damage": "2",
-          "keywords": [
-            "IGNORES COVER",
-            "TORRENT"
-          ],
-          "fixedCount": 1
-        },
-        {
           "id": "baal-tac",
           "nameEn": "Twin Assault Cannon",
-          "nameZh": "雙聯突擊機砲",
+          "nameZh": "雙聯突擊加農砲",
           "type": "ranged",
           "range": "24\"",
           "attacks": "6",
           "skill": "3+",
           "strength": 6,
-          "ap": 0,
+          "ap": -2,
           "damage": "1",
           "keywords": [
-            "DEVASTATING WOUNDS",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "baal-hf",
-          "nameEn": "Heavy Flamer (Sponsons)",
-          "nameZh": "重型火焰噴射器（雙側砲）",
-          "type": "ranged",
-          "range": "12\"",
-          "attacks": "D6",
-          "skill": "N/A",
-          "strength": 5,
-          "ap": -1,
-          "damage": "1",
-          "keywords": [
-            "IGNORES COVER",
-            "TORRENT"
-          ],
-          "fixedCount": 2
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED",
+            "ASSAULT"
+          ]
         },
         {
           "id": "baal-hb",
-          "nameEn": "Heavy Bolter (Sponsons)",
-          "nameZh": "重爆彈槍（雙側砲）",
+          "nameEn": "Heavy Bolter",
+          "nameZh": "車體重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -606,9 +592,44 @@
           "ap": -1,
           "damage": "2",
           "keywords": [
-            "SUSTAINED HITS 1"
-          ],
-          "fixedCount": 2
+            "SUSTAINED HITS 1",
+            "ASSAULT",
+            "RAPID FIRE 2"
+          ]
+        },
+        {
+          "id": "baal-hf",
+          "nameEn": "Heavy Flamer",
+          "nameZh": "重型火焰噴射器",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 2",
+            "ASSAULT",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "baal-flamer",
+          "nameEn": "Baal Flamestorm Cannon",
+          "nameZh": "巴爾烈焰風暴砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST 2",
+            "TORRENT",
+            "ASSAULT"
+          ]
         },
         {
           "id": "baal-sb",
@@ -618,13 +639,13 @@
           "range": "24\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "RAPID FIRE 2"
-          ],
-          "fixedCount": 1
+            "RAPID FIRE 2",
+            "ASSAULT"
+          ]
         },
         {
           "id": "baal-hkm",
@@ -636,11 +657,11 @@
           "skill": "2+",
           "strength": 14,
           "ap": -3,
-          "damage": "D6",
+          "damage": "D3+3",
           "keywords": [
+            "ASSAULT",
             "ONE SHOT"
           ],
-          "fixedCount": 1,
           "oneShot": true
         }
       ],
@@ -656,71 +677,111 @@
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-baal-turret",
-          "nameEn": "Turret Weapon",
-          "nameZh": "主砲塔武裝",
-          "kind": "weapon-swap",
+          "id": "ba-baal-predator-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-baal-flamer",
+          "defaultChoiceId": "ba-baal-predator-opt1-std",
           "choices": [
             {
-              "id": "ch-baal-flamer",
-              "labelEn": "Baal Flamestorm Cannon",
-              "labelZh": "巴爾烈焰風暴砲（必中清步兵）",
+              "id": "ba-baal-predator-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ba-baal-predator-opt1-1",
+              "labelEn": "2x Heavy Bolter",
+              "labelZh": "2× 車體重型爆彈槍",
               "addsWeaponIds": [
-                "baal-flamer"
-              ],
-              "replacesWeaponIds": [
-                "baal-tac"
+                "baal-hb",
+                "baal-hb"
               ]
             },
             {
-              "id": "ch-baal-tac",
-              "labelEn": "Twin Assault Cannon",
-              "labelZh": "雙聯突擊機砲（24\" 毀傷）",
+              "id": "ba-baal-predator-opt1-2",
+              "labelEn": "2x Heavy Flamer",
+              "labelZh": "2× 重型火焰噴射器",
               "addsWeaponIds": [
-                "baal-tac"
-              ],
-              "replacesWeaponIds": [
-                "baal-flamer"
+                "baal-hf",
+                "baal-hf"
               ]
             }
           ]
         },
         {
-          "id": "opt-baal-sponsons",
-          "nameEn": "Sponson Weapons",
-          "nameZh": "雙側副砲",
+          "id": "ba-baal-predator-opt2",
+          "nameEn": "Replace Twin Assault Cannon",
+          "nameZh": "替換：雙聯突擊加農砲",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-baal-hf",
+          "defaultChoiceId": "ba-baal-predator-opt2-std",
           "choices": [
             {
-              "id": "ch-baal-hf",
-              "labelEn": "2x Heavy Flamer",
-              "labelZh": "雙重型火焰噴射器",
-              "addsWeaponIds": [
-                "baal-hf"
-              ],
-              "replacesWeaponIds": [
-                "baal-hb"
-              ]
+              "id": "ba-baal-predator-opt2-std",
+              "labelEn": "Twin Assault Cannon (default)",
+              "labelZh": "雙聯突擊加農砲（預設）"
             },
             {
-              "id": "ch-baal-hb",
-              "labelEn": "2x Heavy Bolter",
-              "labelZh": "雙重爆彈槍",
+              "id": "ba-baal-predator-opt2-1",
+              "labelEn": "Baal Flamestorm Cannon",
+              "labelZh": "巴爾烈焰風暴砲",
               "addsWeaponIds": [
-                "baal-hb"
+                "baal-flamer"
               ],
-              "replacesWeaponIds": [
-                "baal-hf"
+              "deductsWeaponIds": [
+                "baal-tac"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ba-baal-predator-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ba-baal-predator-opt3-std",
+          "choices": [
+            {
+              "id": "ba-baal-predator-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ba-baal-predator-opt3-1",
+              "labelEn": "Storm Bolter",
+              "labelZh": "風暴爆彈槍",
+              "addsWeaponIds": [
+                "baal-sb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ba-baal-predator-opt4",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ba-baal-predator-opt4-std",
+          "choices": [
+            {
+              "id": "ba-baal-predator-opt4-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ba-baal-predator-opt4-1",
+              "labelEn": "Hunter-killer Missile",
+              "labelZh": "獵殺飛彈",
+              "addsWeaponIds": [
+                "baal-hkm"
               ]
             }
           ]
@@ -728,28 +789,36 @@
       ],
       "abilities": [
         {
+          "id": "ba-baal-predator-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
+        },
+        {
           "id": "ba-baal-dd",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, each unit within 6\" suffers D3 mortal wounds.",
-          "textZh": "陣亡擲 6 時，6\" 內所有單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "ba-baal-predator-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-baal-overcharged",
           "nameEn": "Overcharged Engines",
           "nameZh": "超載引擎",
           "type": "datasheet",
-          "textEn": "You can re-roll Advance rolls made for this model, and it is eligible to shoot in a turn in which it Advanced. (TODO: 待勘誤核對 (11E))",
-          "textZh": "可重骰突進距離，且突進後依然可射擊（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可重擲突進擲骰。"
         }
       ]
     },
@@ -767,7 +836,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
         "w": 5,
@@ -778,32 +847,16 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "CAPTAIN"
+        "CAPTAIN",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "BLOOD ANGELS"
       ],
       "rangedWeapons": [
-        {
-          "id": "bacap-inf",
-          "nameEn": "Inferno Pistol",
-          "nameZh": "煉獄手槍",
-          "type": "ranged",
-          "range": "6\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -4,
-          "damage": "D3",
-          "keywords": [
-            "MELTA 2",
-            "PISTOL"
-          ]
-        },
         {
           "id": "bacap-hbp",
           "nameEn": "Heavy Bolt Pistol",
@@ -812,15 +865,44 @@
           "range": "18\"",
           "attacks": "1",
           "skill": "2+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "bacap-inf",
+          "nameEn": "Inferno Pistol",
+          "nameZh": "煉獄手槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 1",
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
+        {
+          "id": "bacap-cs",
+          "nameEn": "Master-crafted Chainsword",
+          "nameZh": "精工鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "7",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
         {
           "id": "bacap-pf",
           "nameEn": "Power Fist",
@@ -842,100 +924,72 @@
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
-          "strength": 5,
+          "strength": 6,
           "ap": -2,
-          "damage": "2",
-          "keywords": []
-        },
-        {
-          "id": "bacap-cs",
-          "nameEn": "Master-crafted Chainsword",
-          "nameZh": "精工鏈鋸劍",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "7",
-          "skill": "2+",
-          "strength": 4,
-          "ap": -1,
           "damage": "2",
           "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-bacap-ranged",
-          "nameEn": "Pistol",
-          "nameZh": "配槍選項",
+          "id": "ba-captain-opt1",
+          "nameEn": "Replace Master-crafted Chainsword",
+          "nameZh": "替換：精工鏈鋸劍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-bacap-inf",
+          "defaultChoiceId": "ba-captain-opt1-std",
           "choices": [
             {
-              "id": "ch-bacap-inf",
-              "labelEn": "Inferno Pistol",
-              "labelZh": "煉獄手槍（熱熔 2）",
+              "id": "ba-captain-opt1-std",
+              "labelEn": "Master-crafted Chainsword (default)",
+              "labelZh": "精工鏈鋸劍（預設）"
+            },
+            {
+              "id": "ba-captain-opt1-1",
+              "labelEn": "Power Fist",
+              "labelZh": "動力拳套",
               "addsWeaponIds": [
-                "bacap-inf"
+                "bacap-pf"
               ],
-              "replacesWeaponIds": [
-                "bacap-hbp"
+              "deductsWeaponIds": [
+                "bacap-cs"
               ]
             },
             {
-              "id": "ch-bacap-hbp",
-              "labelEn": "Heavy Bolt Pistol",
-              "labelZh": "重型爆彈手槍",
+              "id": "ba-captain-opt1-2",
+              "labelEn": "Relic Weapon",
+              "labelZh": "聖物近戰武器",
               "addsWeaponIds": [
-                "bacap-hbp"
+                "bacap-rw"
               ],
-              "replacesWeaponIds": [
-                "bacap-inf"
+              "deductsWeaponIds": [
+                "bacap-cs"
               ]
             }
           ]
         },
         {
-          "id": "opt-bacap-melee",
-          "nameEn": "Melee Weapon",
-          "nameZh": "近戰武器",
+          "id": "ba-captain-opt2",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-bacap-pf",
+          "defaultChoiceId": "ba-captain-opt2-std",
           "choices": [
             {
-              "id": "ch-bacap-pf",
-              "labelEn": "Power Fist",
-              "labelZh": "動力拳套 (S8 D2)",
-              "addsWeaponIds": [
-                "bacap-pf"
-              ],
-              "replacesWeaponIds": [
-                "bacap-rw",
-                "bacap-cs"
-              ]
+              "id": "ba-captain-opt2-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
             },
             {
-              "id": "ch-bacap-rw",
-              "labelEn": "Relic Weapon",
-              "labelZh": "聖物武器 (A6 S5)",
+              "id": "ba-captain-opt2-1",
+              "labelEn": "Inferno Pistol",
+              "labelZh": "煉獄手槍",
               "addsWeaponIds": [
-                "bacap-rw"
+                "bacap-inf"
               ],
-              "replacesWeaponIds": [
-                "bacap-pf",
-                "bacap-cs"
-              ]
-            },
-            {
-              "id": "ch-bacap-cs",
-              "labelEn": "Master-crafted Chainsword",
-              "labelZh": "精工鏈鋸劍 (A7 D2)",
-              "addsWeaponIds": [
-                "bacap-cs"
-              ],
-              "replacesWeaponIds": [
-                "bacap-pf",
-                "bacap-rw"
+              "deductsWeaponIds": [
+                "bacap-hbp"
               ]
             }
           ]
@@ -943,12 +997,20 @@
       ],
       "abilities": [
         {
+          "id": "ba-captain-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "ba-captain-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-captain-strategist",
@@ -956,24 +1018,24 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "ba-captain-rites",
-          "nameEn": "Rites of Battle",
-          "nameZh": "戰鬥儀典",
-          "type": "datasheet",
-          "textEn": "Once per battle round, one unit from your army with this ability can reduce the CP cost of a Stratagem targeting it by 1 CP.",
-          "textZh": "每戰輪全軍限 1 次，以本單位為目標發動計謀時 CP 消耗 -1。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "ba-captain-finest",
-          "nameEn": "Finest Hour",
+          "nameEn": "Finest Hour (Once per battle, per unit)",
           "nameZh": "巔峰時刻",
           "type": "datasheet",
-          "textEn": "(Once per battle) When this unit is selected to fight, this model's melee attacks gain +3 Attacks and [DEVASTATING WOUNDS].",
-          "textZh": "（每場限 1 次）近戰時本模型近戰攻擊次數 +3 A 並獲得 [毀滅性傷口]（11 版官方已核實）。",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，近戰階段被選為近戰時發動：本模型近戰攻擊次數 +3 並具 [DEVASTATING WOUNDS]。",
           "oncePerBattle": true
+        },
+        {
+          "id": "ba-captain-strategic-acumen",
+          "nameEn": "Strategic Acumen",
+          "nameZh": "戰略敏銳",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，可選一項戰術準則，對本單位生效直到你的下個指揮階段。"
         }
       ],
       "leaderTargets": [
@@ -1000,20 +1062,20 @@
         "m": "8\"",
         "t": 6,
         "sv": "2+",
+        "invuln": "4+",
         "w": 6,
         "ld": "6+",
         "oc": 1,
-        "baseSize": "40mm",
-        "invuln": "4+"
+        "baseSize": "40mm"
       },
       "keywords": [
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
-        "TACTICUS"
+        "TACTICUS",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1021,44 +1083,60 @@
       ],
       "rangedWeapons": [
         {
-          "id": "meph-witch",
-          "nameEn": "Fury of the Ancients – Witchfire",
-          "nameZh": "遠古之怒・巫火",
+          "id": "meph-focus",
+          "nameEn": "Fury of the Ancients - Focused Witchfire",
+          "nameZh": "遠古之怒・巫火（專注巫火）",
           "type": "ranged",
           "range": "18\"",
           "attacks": "3",
           "skill": "2+",
-          "strength": 4,
-          "ap": -1,
-          "damage": "D3",
+          "strength": 6,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
-            "PISTOL",
+            "ASSAULT",
+            "CLOSE-QUARTERS",
             "PSYCHIC",
-            "SUSTAINED HITS 1"
+            "HAZARDOUS"
           ]
         },
         {
-          "id": "meph-focus",
-          "nameEn": "Fury of the Ancients – Focused",
-          "nameZh": "遠古之怒・聚焦",
+          "id": "meph-witch",
+          "nameEn": "Fury of the Ancients - Witchfire",
+          "nameZh": "遠古之怒・巫火（巫火）",
           "type": "ranged",
           "range": "18\"",
           "attacks": "3",
           "skill": "2+",
           "strength": 5,
-          "ap": -2,
-          "damage": "D3",
+          "ap": -1,
+          "damage": "2",
           "keywords": [
-            "HAZARDOUS",
-            "PISTOL",
-            "PSYCHIC",
-            "SUSTAINED HITS 3"
+            "CLOSE-QUARTERS",
+            "ASSAULT",
+            "PSYCHIC"
+          ]
+        },
+        {
+          "id": "ba-mephiston-plasma-pistol-standard",
+          "nameEn": "Plasma Pistol - Standard",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS",
+            "ASSAULT"
           ]
         },
         {
           "id": "meph-pp",
-          "nameEn": "Plasma Pistol (Supercharge)",
-          "nameZh": "電漿手槍",
+          "nameEn": "Plasma Pistol - Supercharge",
+          "nameZh": "電漿手槍（超載）",
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
@@ -1067,8 +1145,9 @@
           "ap": -3,
           "damage": "2",
           "keywords": [
-            "HAZARDOUS",
-            "PISTOL"
+            "CLOSE-QUARTERS",
+            "ASSAULT",
+            "HAZARDOUS"
           ]
         }
       ],
@@ -1081,48 +1160,48 @@
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
-          "strength": 9,
+          "strength": 10,
           "ap": -3,
-          "damage": "D3",
+          "damage": "3",
           "keywords": [
-            "LETHAL HITS",
-            "PSYCHIC"
+            "PSYCHIC",
+            "LETHAL HITS"
           ]
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "ba-mephiston-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
           "id": "ba-meph-ff",
           "nameEn": "Fights First",
-          "nameZh": "先攻 (Fights First)",
+          "nameZh": "先攻",
           "type": "core",
-          "textEn": "This unit is eligible to fight in the Fights First step.",
-          "textZh": "近戰階段於「先攻步驟」優先出手。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，在近戰階段的先攻步驟優先戰鬥。"
         },
         {
           "id": "ba-mephiston-loneop",
           "nameEn": "Lone Operative",
-          "nameZh": "孤獨特工",
+          "nameZh": "獨行特務",
           "type": "core",
-          "textEn": "Unless part of an Attached unit, this unit can only be selected as the target of a ranged attack if the attacking model is within 12\".",
-          "textZh": "未附掛於單位時，僅可被 12\" 內的敵方模型選為遠程攻擊目標。"
-        },
-        {
-          "id": "ba-meph-fnp",
-          "nameEn": "Feel No Pain 4+",
-          "nameZh": "無懼傷痛 4+",
-          "type": "core",
-          "textEn": "Each time this model would lose a wound, roll 1D6: on 4+, that wound is not lost.",
-          "textZh": "每次損血擲 4+ 免疫傷害。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
         },
         {
           "id": "ba-mephiston-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-mephiston-strategist",
@@ -1130,15 +1209,31 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
-          "id": "ba-meph-quickening",
-          "nameEn": "The Quickening (Psychic)",
-          "nameZh": "血脈加速（靈能）",
+          "id": "ba-mephiston-chief-librarian",
+          "nameEn": "Chief Librarian (psyker level 3)",
+          "nameZh": "首席智庫（靈能等級 3）",
           "type": "datasheet",
-          "textEn": "This model is eligible to declare a charge in a turn in which it Advanced. (TODO: 待勘誤核對 (11E))",
-          "textZh": "突進後依然可宣告衝鋒（TODO: 待勘誤核對 (11E) 核對 11 版智庫靈能等級與異能條文）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "具有「靈能能力」段落所列的靈能。"
+        },
+        {
+          "id": "ba-mephiston-quickening",
+          "nameEn": "Quickening (psychic level 1)",
+          "nameZh": "迅捷（靈能等級 1）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：突擊準則額外對本單位生效，直到你的下個指揮階段。"
+        },
+        {
+          "id": "ba-mephiston-transfixing-gaze",
+          "nameEn": "Transfixing Gaze (psychic level 2)",
+          "nameZh": "懾魂凝視（靈能等級 2）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手移動階段開始時，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：6\" 內敵軍撤退時須做領導力擲骰，失敗則必須保持靜止。"
         }
       ]
     },
@@ -1156,7 +1251,7 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 4,
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
         "w": 6,
@@ -1170,11 +1265,11 @@
         "EPIC HERO",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
         "CHAPTER MASTER",
-        "COMMANDER DANTE"
+        "COMMANDER DANTE",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1186,16 +1281,16 @@
           "nameEn": "Perdition Pistol",
           "nameZh": "毀滅手槍",
           "type": "ranged",
-          "range": "6\"",
+          "range": "9\"",
           "attacks": "1",
           "skill": "2+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
           "keywords": [
+            "SUSTAINED HITS 1",
             "MELTA 2",
-            "PISTOL",
-            "SUSTAINED HITS D3"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
@@ -1221,18 +1316,26 @@
         {
           "id": "ba-dante-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "ba-dante-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "ba-dante-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-dante-strategist",
@@ -1240,29 +1343,32 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "ba-dante-regent",
-          "nameEn": "Lord Regent of the Imperium Nihilus",
-          "nameZh": "暗面帝國攝政王",
-          "type": "datasheet",
-          "textEn": "The Assault Doctrine and Tactical Doctrine are active for this unit in addition to any other Combat Doctrine. (Verified 11E; verify T4 vs T5 on datasheet — TODO: 待勘誤核對 (11E))",
-          "textZh": "但丁所屬單位常駐同時啟動「突擊準則」與「戰術準則」，且可與全軍準則並存！（11 版已核實；註：體質 T4/T5 待 App 複核，TODO: 待勘誤核對 (11E)）"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "ba-dante-mask",
           "nameEn": "Death Mask of Sanguinius",
           "nameZh": "聖吉列斯死亡面具",
           "type": "datasheet",
-          "textEn": "At the start of the Fight phase, each enemy unit within 6\" of this model must take a Battle-shock test, subtracting 1 from that test.",
-          "textZh": "近戰階段開始時，距但丁 6\" 內所有敵方單位皆須進行震撼檢定（Battle-shock）且結果 -1。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段開始時，6\" 內每個敵軍進行 -1 的戰鬥震懾擲骰。"
+        },
+        {
+          "id": "ba-dante-warden-of-the-imperium-nihilus",
+          "nameEn": "Warden of the Imperium Nihilus",
+          "nameZh": "帝國暗域守護者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "突擊準則與戰術準則永遠額外對本單位生效。"
         }
       ],
       "leaderTargets": [
         "sm-assault-intercessors-jump-packs",
         "ba-sanguinary-guard",
         "sm-vanguard-veteran-squad-jump-packs"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -1279,7 +1385,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
         "w": 5,
@@ -1290,33 +1396,17 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
         "CAPTAIN",
-        "DEATH COMPANY"
+        "DEATH COMPANY",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "BLOOD ANGELS"
       ],
       "rangedWeapons": [
-        {
-          "id": "dcc-inf",
-          "nameEn": "Inferno Pistol",
-          "nameZh": "煉獄手槍",
-          "type": "ranged",
-          "range": "6\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -4,
-          "damage": "D3",
-          "keywords": [
-            "MELTA 2",
-            "PISTOL"
-          ]
-        },
         {
           "id": "dcc-hbp",
           "nameEn": "Heavy Bolt Pistol",
@@ -1325,22 +1415,53 @@
           "range": "18\"",
           "attacks": "1",
           "skill": "2+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "dcc-inf",
+          "nameEn": "Inferno Pistol",
+          "nameZh": "煉獄手槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "CLOSE-QUARTERS",
+            "MELTA 1"
           ]
         }
       ],
       "meleeWeapons": [
+        {
+          "id": "ba-dc-captain-master-crafted-chainsword",
+          "nameEn": "Master-crafted Chainsword",
+          "nameZh": "精工鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
         {
           "id": "dcc-pf",
           "nameEn": "Power Fist",
           "nameZh": "動力拳套",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "6",
           "skill": "2+",
           "strength": 8,
           "ap": -2,
@@ -1353,9 +1474,9 @@
           "nameZh": "聖物近戰武器",
           "type": "melee",
           "range": "Melee",
-          "attacks": "6",
+          "attacks": "7",
           "skill": "2+",
-          "strength": 5,
+          "strength": 6,
           "ap": -2,
           "damage": "2",
           "keywords": []
@@ -1363,65 +1484,64 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-dcc-ranged",
-          "nameEn": "Pistol",
-          "nameZh": "配槍選項",
+          "id": "ba-dc-captain-opt1",
+          "nameEn": "Replace Master-crafted Chainsword",
+          "nameZh": "替換：精工鏈鋸劍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-dcc-inf",
+          "defaultChoiceId": "ba-dc-captain-opt1-std",
           "choices": [
             {
-              "id": "ch-dcc-inf",
-              "labelEn": "Inferno Pistol",
-              "labelZh": "煉獄手槍",
-              "addsWeaponIds": [
-                "dcc-inf"
-              ],
-              "replacesWeaponIds": [
-                "dcc-hbp"
-              ]
+              "id": "ba-dc-captain-opt1-std",
+              "labelEn": "Master-crafted Chainsword (default)",
+              "labelZh": "精工鏈鋸劍（預設）"
             },
             {
-              "id": "ch-dcc-hbp",
-              "labelEn": "Heavy Bolt Pistol",
-              "labelZh": "重型爆彈手槍",
-              "addsWeaponIds": [
-                "dcc-hbp"
-              ],
-              "replacesWeaponIds": [
-                "dcc-inf"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "opt-dcc-melee",
-          "nameEn": "Melee Weapon",
-          "nameZh": "近戰武器",
-          "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "defaultChoiceId": "ch-dcc-pf",
-          "choices": [
-            {
-              "id": "ch-dcc-pf",
+              "id": "ba-dc-captain-opt1-1",
               "labelEn": "Power Fist",
               "labelZh": "動力拳套",
               "addsWeaponIds": [
                 "dcc-pf"
               ],
-              "replacesWeaponIds": [
-                "dcc-rw"
+              "deductsWeaponIds": [
+                "ba-dc-captain-master-crafted-chainsword"
               ]
             },
             {
-              "id": "ch-dcc-rw",
+              "id": "ba-dc-captain-opt1-2",
               "labelEn": "Relic Weapon",
-              "labelZh": "聖物武器",
+              "labelZh": "聖物近戰武器",
               "addsWeaponIds": [
                 "dcc-rw"
               ],
-              "replacesWeaponIds": [
-                "dcc-pf"
+              "deductsWeaponIds": [
+                "ba-dc-captain-master-crafted-chainsword"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ba-dc-captain-opt2",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ba-dc-captain-opt2-std",
+          "choices": [
+            {
+              "id": "ba-dc-captain-opt2-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "ba-dc-captain-opt2-1",
+              "labelEn": "Inferno Pistol",
+              "labelZh": "煉獄手槍",
+              "addsWeaponIds": [
+                "dcc-inf"
+              ],
+              "deductsWeaponIds": [
+                "dcc-hbp"
               ]
             }
           ]
@@ -1433,40 +1553,48 @@
           "nameEn": "Feel No Pain 6+",
           "nameZh": "無懼傷痛 6+",
           "type": "core",
-          "textEn": "Roll 1D6 per wound lost; 6+ ignores it.",
-          "textZh": "損血擲 6+ 免疫傷害。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
+        },
+        {
+          "id": "ba-dc-captain-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "ba-dc-captain-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "ba-dc-captain-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "id": "ba-dc-captain-death-visions-of-sanguinius",
+          "nameEn": "Death Visions of Sanguinius",
+          "nameZh": "聖吉列斯死亡幻象",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段本模型被消滅後，待該敵軍戰鬥完可擲 D6（曾與敵方戰帥接戰則 +2）：2-3 造成 D3、4-5 造成 3、6+ 造成 D3+3 點致命傷。"
         },
         {
           "id": "ba-dc-captain-black-rage",
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊命中擲 1 可重擲；若 6\" 內沒有友方聖血天使角色、或 12\" 內沒有友方牧師，則不可撤退且 OC 變為 0。"
         },
         {
           "id": "ba-dcc-forlorn",
           "nameEn": "Forlorn Hero",
           "nameZh": "孤注英雄",
           "type": "datasheet",
-          "textEn": "While leading a unit, models in that unit gain [SUSTAINED HITS 1] on melee attacks / Scouts 6\" (TODO: 待勘誤核對 (11E)).",
-          "textZh": "附掛領軍時強化死亡連突擊與近戰爆發（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位具斥候 6\"。"
         }
       ],
       "leaderTargets": [
@@ -1487,7 +1615,7 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
         "w": 5,
@@ -1500,11 +1628,11 @@
         "CHARACTER",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
         "CAPTAIN",
-        "DEATH COMPANY"
+        "DEATH COMPANY",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1512,26 +1640,55 @@
       ],
       "rangedWeapons": [
         {
+          "id": "ba-dc-captain-jump-pack-heavy-bolt-pistol",
+          "nameEn": "Heavy Bolt Pistol",
+          "nameZh": "重型爆彈手槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
           "id": "dccj-hf",
           "nameEn": "Hand Flamer",
-          "nameZh": "手持火焰槍",
+          "nameZh": "手提噴火槍",
           "type": "ranged",
-          "range": "12\"",
-          "attacks": "D6",
+          "range": "9\"",
+          "attacks": "3",
           "skill": "N/A",
-          "strength": 3,
+          "strength": 4,
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "IGNORES COVER",
-            "PISTOL",
-            "TORRENT"
+            "TORRENT",
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-dc-captain-jump-pack-plasma-pistol-standard",
+          "nameEn": "Plasma Pistol - Standard",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
           ]
         },
         {
           "id": "dccj-pp",
-          "nameEn": "Plasma Pistol",
-          "nameZh": "電漿手槍",
+          "nameEn": "Plasma Pistol - Supercharge",
+          "nameZh": "電漿手槍（超載）",
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
@@ -1541,11 +1698,40 @@
           "damage": "2",
           "keywords": [
             "HAZARDOUS",
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
+        {
+          "id": "ba-dc-captain-jump-pack-chainsword",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "8",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "baseline": true
+        },
+        {
+          "id": "ba-dc-captain-jump-pack-thunder-hammer",
+          "nameEn": "Thunder Hammer",
+          "nameZh": "雷霆戰鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": []
+        },
         {
           "id": "dccj-pf",
           "nameEn": "Power Fist",
@@ -1567,7 +1753,7 @@
           "range": "Melee",
           "attacks": "6",
           "skill": "2+",
-          "strength": 5,
+          "strength": 6,
           "ap": -2,
           "damage": "2",
           "keywords": []
@@ -1575,65 +1761,132 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-dccj-ranged",
-          "nameEn": "Pistol",
-          "nameZh": "配槍選項",
+          "id": "ba-dc-captain-jump-pack-opt1",
+          "nameEn": "Replace Chainsword + Heavy Bolt Pistol",
+          "nameZh": "替換：鏈鋸劍＋重型爆彈手槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-dccj-pp",
+          "defaultChoiceId": "ba-dc-captain-jump-pack-opt1-std",
           "choices": [
             {
-              "id": "ch-dccj-pp",
-              "labelEn": "Plasma Pistol",
-              "labelZh": "電漿手槍",
-              "addsWeaponIds": [
-                "dccj-pp"
-              ],
-              "replacesWeaponIds": [
-                "dccj-hf"
-              ]
+              "id": "ba-dc-captain-jump-pack-opt1-std",
+              "labelEn": "Chainsword + Heavy Bolt Pistol (default)",
+              "labelZh": "鏈鋸劍＋重型爆彈手槍（預設）"
             },
             {
-              "id": "ch-dccj-hf",
-              "labelEn": "Hand Flamer",
-              "labelZh": "手持火焰槍",
+              "id": "ba-dc-captain-jump-pack-opt1-1",
+              "labelEn": "Thunder Hammer + Relic Shield",
+              "labelZh": "雷霆戰鎚＋聖物盾",
+              "grantsAbilityNoteZh": "聖物盾：本模型生命值 +1。",
               "addsWeaponIds": [
-                "dccj-hf"
+                "ba-dc-captain-jump-pack-thunder-hammer"
               ],
-              "replacesWeaponIds": [
-                "dccj-pp"
+              "deductsWeaponIds": [
+                "ba-dc-captain-jump-pack-chainsword",
+                "ba-dc-captain-jump-pack-heavy-bolt-pistol"
               ]
             }
           ]
         },
         {
-          "id": "opt-dccj-melee",
-          "nameEn": "Melee Weapon",
-          "nameZh": "近戰武器",
+          "id": "ba-dc-captain-jump-pack-opt2",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-dccj-pf",
+          "defaultChoiceId": "ba-dc-captain-jump-pack-opt2-std",
           "choices": [
             {
-              "id": "ch-dccj-pf",
+              "id": "ba-dc-captain-jump-pack-opt2-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
+            },
+            {
+              "id": "ba-dc-captain-jump-pack-opt2-1",
               "labelEn": "Power Fist",
               "labelZh": "動力拳套",
               "addsWeaponIds": [
                 "dccj-pf"
               ],
-              "replacesWeaponIds": [
-                "dccj-rw"
+              "deductsWeaponIds": [
+                "ba-dc-captain-jump-pack-chainsword"
               ]
             },
             {
-              "id": "ch-dccj-rw",
+              "id": "ba-dc-captain-jump-pack-opt2-2",
               "labelEn": "Relic Weapon",
-              "labelZh": "聖物武器",
+              "labelZh": "聖物近戰武器",
               "addsWeaponIds": [
                 "dccj-rw"
               ],
-              "replacesWeaponIds": [
-                "dccj-pf"
+              "deductsWeaponIds": [
+                "ba-dc-captain-jump-pack-chainsword"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ba-dc-captain-jump-pack-opt3",
+          "nameEn": "Replace Chainsword + Heavy Bolt Pistol",
+          "nameZh": "替換：鏈鋸劍＋重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ba-dc-captain-jump-pack-opt3-std",
+          "choices": [
+            {
+              "id": "ba-dc-captain-jump-pack-opt3-std",
+              "labelEn": "Chainsword + Heavy Bolt Pistol (default)",
+              "labelZh": "鏈鋸劍＋重型爆彈手槍（預設）"
+            },
+            {
+              "id": "ba-dc-captain-jump-pack-opt3-1",
+              "labelEn": "Chainsword + Relic Shield",
+              "labelZh": "鏈鋸劍＋聖物盾",
+              "grantsAbilityNoteZh": "聖物盾：本模型生命值 +1。",
+              "addsWeaponIds": [
+                "ba-dc-captain-jump-pack-chainsword"
+              ],
+              "deductsWeaponIds": [
+                "ba-dc-captain-jump-pack-chainsword",
+                "ba-dc-captain-jump-pack-heavy-bolt-pistol"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ba-dc-captain-jump-pack-opt4",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ba-dc-captain-jump-pack-opt4-std",
+          "choices": [
+            {
+              "id": "ba-dc-captain-jump-pack-opt4-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "ba-dc-captain-jump-pack-opt4-1",
+              "labelEn": "Hand Flamer",
+              "labelZh": "手提噴火槍",
+              "addsWeaponIds": [
+                "dccj-hf"
+              ],
+              "deductsWeaponIds": [
+                "ba-dc-captain-jump-pack-heavy-bolt-pistol"
+              ]
+            },
+            {
+              "id": "ba-dc-captain-jump-pack-opt4-2",
+              "labelEn": "Plasma Pistol",
+              "labelZh": "電漿手槍",
+              "addsWeaponIds": [
+                "ba-dc-captain-jump-pack-plasma-pistol-standard",
+                "dccj-pp"
+              ],
+              "deductsWeaponIds": [
+                "ba-dc-captain-jump-pack-heavy-bolt-pistol"
               ]
             }
           ]
@@ -1643,54 +1896,73 @@
         {
           "id": "ba-dc-captain-jump-pack-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "ba-dccj-fnp",
           "nameEn": "Feel No Pain 6+",
           "nameZh": "無懼傷痛 6+",
           "type": "core",
-          "textEn": "Roll 1D6 per wound lost; 6+ ignores it.",
-          "textZh": "損血擲 6+ 免疫傷害。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
         },
         {
           "id": "ba-dc-captain-jump-pack-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "ba-dc-captain-jump-pack-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-dc-captain-jump-pack-black-rage",
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊命中擲 1 可重擲；若 6\" 內沒有友方聖血天使角色、或 12\" 內沒有友方牧師，則不可撤退且 OC 變為 0。"
         },
         {
-          "id": "ba-dccj-zealous",
-          "nameEn": "Zealous Reckoning",
-          "nameZh": "狂熱清算",
+          "id": "ba-dc-captain-jump-pack-death-visions-of-sanguinius",
+          "nameEn": "Death Visions of Sanguinius",
+          "nameZh": "聖吉列斯死亡幻象",
           "type": "datasheet",
-          "textEn": "While leading a unit, models in that unit gain [SUSTAINED HITS 1] on melee attacks. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，全隊近戰攻擊獲得 [持續命中 1]（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段本模型被消滅後，待該敵軍戰鬥完可擲 D6（曾與敵方戰帥接戰則 +2）：2-3 造成 D3、4-5 造成 3、6+ 造成 D3+3 點致命傷。"
+        },
+        {
+          "id": "ba-dc-captain-jump-pack-lost-to-fury",
+          "nameEn": "Lost to Fury",
+          "nameZh": "迷失於狂怒",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊具 [SUSTAINED HITS 1]。"
+        },
+        {
+          "id": "ba-dc-captain-jump-pack-relic-shield",
+          "nameEn": "Relic Shield",
+          "nameZh": "聖物盾",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本模型生命值 +1。"
+        },
+        {
+          "id": "ba-dc-captain-jump-pack-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         }
       ],
       "leaderTargets": [
         "ba-death-company-jump-packs"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -1711,7 +1983,7 @@
         }
       ],
       "stats": {
-        "m": "8\"",
+        "m": "10\"",
         "t": 10,
         "sv": "2+",
         "w": 12,
@@ -1719,7 +1991,7 @@
         "oc": 4,
         "baseSize": "90mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘 1-4 血時命中 -1"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -1735,44 +2007,24 @@
       ],
       "rangedWeapons": [
         {
-          "id": "dcd-icarus",
-          "nameEn": "Twin Icarus Ironhail Heavy Stubber",
-          "nameZh": "雙聯伊卡洛斯防空重機槍",
+          "id": "dcd-tbr",
+          "nameEn": "Blood Fist Bolt Rifles",
+          "nameZh": "血拳爆彈步槍",
           "type": "ranged",
-          "range": "36\"",
-          "attacks": "3",
+          "range": "24\"",
+          "attacks": "4",
           "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "ANTI-FLY 4+",
-            "RAPID FIRE 3",
             "TWIN-LINKED"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "dcd-tmm",
-          "nameEn": "Twin Multi-melta",
-          "nameZh": "雙聯多管熱熔砲",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
-          "keywords": [
-            "MELTA 2",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+          ]
         },
         {
           "id": "dcd-thb",
           "nameEn": "Twin Heavy Bolter",
-          "nameZh": "雙聯重爆彈槍",
+          "nameZh": "三連雙聯重爆彈",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -1782,142 +2034,128 @@
           "damage": "2",
           "keywords": [
             "SUSTAINED HITS 1",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+            "TWIN-LINKED",
+            "RAPID FIRE 2"
+          ]
         },
         {
-          "id": "dcd-tbr",
-          "nameEn": "Twin Brutalis Bolt Rifles",
-          "nameZh": "雙聯暴怒爆彈步槍",
+          "id": "dcd-icarus",
+          "nameEn": "Twin Icarus Ironhail Heavy Stubber",
+          "nameZh": "雙聯伊卡洛斯防空重機槍",
           "type": "ranged",
-          "range": "24\"",
-          "attacks": "2",
+          "range": "36\"",
+          "attacks": "3",
           "skill": "3+",
           "strength": 4,
           "ap": -1,
           "damage": "1",
           "keywords": [
+            "ANTI-FLY 3+",
+            "RAPID FIRE 3",
             "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+          ]
+        },
+        {
+          "id": "dcd-tmm",
+          "nameEn": "Twin Multi-melta",
+          "nameZh": "雙聯多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 3",
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
         {
+          "id": "dcd-fists",
+          "nameEn": "Blood Fists",
+          "nameZh": "血拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
+        },
+        {
           "id": "dcd-talons-strike",
-          "nameEn": "Blood Talons – Strike",
+          "nameEn": "Blood Talons",
           "nameZh": "血爪・重擊",
           "type": "melee",
           "range": "Melee",
-          "attacks": "6",
+          "attacks": "8",
           "skill": "3+",
-          "strength": 12,
+          "strength": 10,
           "ap": -2,
-          "damage": "3",
+          "damage": "2",
           "keywords": [
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "dcd-talons-sweep",
-          "nameEn": "Blood Talons – Sweep",
-          "nameZh": "血爪・橫掃",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "10",
-          "skill": "3+",
-          "strength": 7,
-          "ap": -2,
-          "damage": "1",
-          "keywords": [
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "dcd-fists",
-          "nameEn": "Brutalis Fists",
-          "nameZh": "暴怒動力拳",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "6",
-          "skill": "3+",
-          "strength": 12,
-          "ap": -2,
-          "damage": "3",
-          "keywords": [
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+            "CLEAVE 2",
+            "TWIN-LINKED",
+            "SUSTAINED HITS 1: NON-MONSTER/VEHICLE"
+          ]
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-dcd-chest",
-          "nameEn": "Hull Weapon",
-          "nameZh": "胸甲武裝",
+          "id": "ba-dc-dreadnought-opt1",
+          "nameEn": "Replace Twin Heavy Bolter",
+          "nameZh": "替換：三連雙聯重爆彈",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-dcd-tmm",
+          "defaultChoiceId": "ba-dc-dreadnought-opt1-std",
           "choices": [
             {
-              "id": "ch-dcd-tmm",
-              "labelEn": "Twin Multi-melta",
-              "labelZh": "雙聯多管熱熔砲（反重甲）",
-              "addsWeaponIds": [
-                "dcd-tmm"
-              ],
-              "replacesWeaponIds": [
-                "dcd-thb"
-              ]
+              "id": "ba-dc-dreadnought-opt1-std",
+              "labelEn": "Twin Heavy Bolter (default)",
+              "labelZh": "三連雙聯重爆彈（預設）"
             },
             {
-              "id": "ch-dcd-thb",
-              "labelEn": "Twin Heavy Bolter",
-              "labelZh": "雙聯重爆彈槍",
+              "id": "ba-dc-dreadnought-opt1-1",
+              "labelEn": "Twin Multi-melta",
+              "labelZh": "雙聯多管熱熔砲",
               "addsWeaponIds": [
-                "dcd-thb"
-              ],
-              "replacesWeaponIds": [
                 "dcd-tmm"
+              ],
+              "deductsWeaponIds": [
+                "dcd-thb"
               ]
             }
           ]
         },
         {
-          "id": "opt-dcd-arms",
-          "nameEn": "Arm Weapons",
-          "nameZh": "雙臂近戰武裝",
+          "id": "ba-dc-dreadnought-opt2",
+          "nameEn": "Replace Blood Fist Bolt Rifles + Blood Fists",
+          "nameZh": "替換：血拳爆彈步槍＋血拳",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-dcd-talons",
+          "defaultChoiceId": "ba-dc-dreadnought-opt2-std",
           "choices": [
             {
-              "id": "ch-dcd-talons",
-              "labelEn": "Blood Talons (Strike & Sweep)",
-              "labelZh": "雙血爪（重擊＋橫掃）",
-              "addsWeaponIds": [
-                "dcd-talons-strike",
-                "dcd-talons-sweep"
-              ],
-              "replacesWeaponIds": [
-                "dcd-fists",
-                "dcd-tbr"
-              ]
+              "id": "ba-dc-dreadnought-opt2-std",
+              "labelEn": "Blood Fist Bolt Rifles + Blood Fists (default)",
+              "labelZh": "血拳爆彈步槍＋血拳（預設）"
             },
             {
-              "id": "ch-dcd-fists",
-              "labelEn": "Brutalis Fists & Bolt Rifles",
-              "labelZh": "暴怒動力拳＋雙爆彈步槍",
+              "id": "ba-dc-dreadnought-opt2-1",
+              "labelEn": "Blood Talons",
+              "labelZh": "血爪・重擊",
               "addsWeaponIds": [
-                "dcd-fists",
-                "dcd-tbr"
+                "dcd-talons-strike"
               ],
-              "replacesWeaponIds": [
-                "dcd-talons-strike",
-                "dcd-talons-sweep"
+              "deductsWeaponIds": [
+                "dcd-tbr",
+                "dcd-fists"
               ]
             }
           ]
@@ -1925,44 +2163,52 @@
       ],
       "abilities": [
         {
+          "id": "ba-dc-dreadnought-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
+        },
+        {
           "id": "ba-dcd-dd",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, each unit within 6\" suffers D3 mortal wounds.",
-          "textZh": "陣亡擲 6 時，6\" 內所有單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "ba-dcd-fnp",
           "nameEn": "Feel No Pain 6+",
           "nameZh": "無懼傷痛 6+",
           "type": "core",
-          "textEn": "Roll 1D6 per wound lost; 6+ ignores it.",
-          "textZh": "損血擲 6+ 免疫傷害。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
         },
         {
           "id": "ba-dc-dreadnought-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-dc-dreadnought-black-rage",
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊命中擲 1 可重擲；若 6\" 內沒有友方聖血天使角色、或 12\" 內沒有友方牧師，則不可撤退且 OC 變為 0。"
         },
         {
           "id": "ba-dcd-fury",
-          "nameEn": "Driven By Fury",
+          "nameEn": "Driven by Fury",
           "nameZh": "狂怒驅策",
           "type": "datasheet",
-          "textEn": "In your opponent's Shooting phase, after an enemy unit shoots this model and scores a hit / inflicts a wound, this unit can make a surge move of up to D6+2\" (Official v1.1 PDF).",
-          "textZh": "對手射擊階段遭敵射擊命中/受創後，可立即朝最近敵軍執行最多 D6+2\" 的狂湧移動（11 版官方已核實）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手射擊階段，敵軍射擊命中本單位後，可進行最多 D6+1\" 的湧動移動 (surge move)。"
         }
       ]
     },
@@ -1994,7 +2240,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 2,
         "ld": "6+",
@@ -2003,11 +2249,11 @@
       },
       "keywords": [
         "INFANTRY",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
         "DEATH COMPANY",
-        "DEATH COMPANY MARINES"
+        "DEATH COMPANY MARINES",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2022,47 +2268,185 @@
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-bolt-rifle-focused-fire",
+          "nameEn": "Bolt Rifle - Focused Fire",
+          "nameZh": "爆彈步槍（集火）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "HEAVY",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-bolt-rifle-saturation",
+          "nameEn": "Bolt Rifle - Saturation",
+          "nameZh": "爆彈步槍（飽和）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 1"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-hand-flamer",
+          "nameEn": "Hand Flamer",
+          "nameZh": "手提噴火槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "TORRENT",
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-inferno-pistol",
+          "nameEn": "Inferno Pistol",
+          "nameZh": "煉獄手槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 1",
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-plasma-pistol-standard",
+          "nameEn": "Plasma Pistol - Standard",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-plasma-pistol-supercharge",
+          "nameEn": "Plasma Pistol - Supercharge",
+          "nameZh": "電漿手槍（超載）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "HAZARDOUS",
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-grenade-launcher-frag",
+          "nameEn": "Grenade Launcher - Frag",
+          "nameZh": "榴彈發射器（破片）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "4",
+          "skill": "3+",
           "strength": 4,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "BLAST 1"
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-grenade-launcher-krak",
+          "nameEn": "Grenade Launcher - Krak",
+          "nameZh": "榴彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "RAPID FIRE 1"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "dcm-cs",
-          "nameEn": "Astartes Chainsword",
-          "nameZh": "阿斯塔特鏈鋸劍",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "3+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": []
         },
         {
-          "id": "dcm-evis",
-          "nameEn": "Eviscerator (1 per 5)",
-          "nameZh": "開膛重鋸劍（每 5 人 1 把）",
+          "id": "ba-death-company-marines-combat-blade",
+          "nameEn": "Combat Blade",
+          "nameZh": "作戰短刀",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
-          "skill": "4+",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "dcm-evis",
+          "nameEn": "Eviscerator",
+          "nameZh": "開膛重鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
           "strength": 7,
           "ap": -2,
           "damage": "2",
           "keywords": [
-            "SUSTAINED HITS 1"
+            "CLEAVE 1"
           ]
         },
         {
           "id": "dcm-pf",
-          "nameEn": "Power Fist (1 per 5)",
-          "nameZh": "動力拳套（每 5 人 1 把）",
+          "nameEn": "Power Fist",
+          "nameZh": "動力拳套",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -2071,52 +2455,216 @@
           "ap": -2,
           "damage": "2",
           "keywords": []
+        },
+        {
+          "id": "ba-death-company-marines-power-weapon",
+          "nameEn": "Power Weapon",
+          "nameZh": "動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "1",
+          "keywords": []
+        },
+        {
+          "id": "ba-death-company-marines-thunder-hammer",
+          "nameEn": "Thunder Hammer",
+          "nameZh": "雷霆戰鎚",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": 8,
+          "ap": -2,
+          "damage": "3",
+          "keywords": [
+            "DEVASTATING WOUNDS"
+          ]
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-dcm-spec",
-          "nameEn": "Special Melee (1 per 5)",
-          "nameZh": "小隊特武近戰（每 5 人 1 把）",
+          "id": "ba-death-company-marines-opt1",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
           "kind": "weapon-swap",
-          "scope": "shasui-only",
-          "defaultChoiceId": "ch-dcm-pf",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-marines-opt1-std",
           "choices": [
             {
-              "id": "ch-dcm-pf",
-              "labelEn": "Power Fist",
-              "labelZh": "動力拳套（替換 1 把鏈鋸劍）",
+              "id": "ba-death-company-marines-opt1-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
+            },
+            {
+              "id": "ba-death-company-marines-opt1-1",
+              "labelEn": "Bolt Rifle + Combat Blade",
+              "labelZh": "爆彈步槍＋作戰短刀",
               "addsWeaponIds": [
-                "dcm-pf"
+                "ba-death-company-marines-bolt-rifle-focused-fire",
+                "ba-death-company-marines-bolt-rifle-saturation",
+                "ba-death-company-marines-combat-blade"
               ],
               "deductsWeaponIds": [
                 "dcm-cs"
-              ],
-              "replacesWeaponIds": [
-                "dcm-evis"
               ]
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-opt2",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-marines-opt2-std",
+          "choices": [
+            {
+              "id": "ba-death-company-marines-opt2-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
             },
             {
-              "id": "ch-dcm-evis",
+              "id": "ba-death-company-marines-opt2-1",
               "labelEn": "Eviscerator",
-              "labelZh": "開膛重鋸劍（替換 1 把鏈鋸劍）",
+              "labelZh": "開膛重鋸劍",
               "addsWeaponIds": [
                 "dcm-evis"
               ],
               "deductsWeaponIds": [
                 "dcm-cs"
               ],
-              "replacesWeaponIds": [
-                "dcm-pf"
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-opt3",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ba-death-company-marines-opt3-std",
+          "choices": [
+            {
+              "id": "ba-death-company-marines-opt3-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "ba-death-company-marines-opt3-1",
+              "labelEn": "Hand Flamer",
+              "labelZh": "手提噴火槍",
+              "addsWeaponIds": [
+                "ba-death-company-marines-hand-flamer"
+              ],
+              "deductsWeaponIds": [
+                "dcm-hbp"
               ]
             },
             {
-              "id": "ch-dcm-cs",
-              "labelEn": "All Chainswords",
-              "labelZh": "全隊鏈鋸劍",
-              "replacesWeaponIds": [
-                "dcm-pf",
-                "dcm-evis"
+              "id": "ba-death-company-marines-opt3-2",
+              "labelEn": "Inferno Pistol",
+              "labelZh": "煉獄手槍",
+              "addsWeaponIds": [
+                "ba-death-company-marines-inferno-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dcm-hbp"
+              ]
+            },
+            {
+              "id": "ba-death-company-marines-opt3-3",
+              "labelEn": "Plasma Pistol",
+              "labelZh": "電漿手槍",
+              "addsWeaponIds": [
+                "ba-death-company-marines-plasma-pistol-standard",
+                "ba-death-company-marines-plasma-pistol-supercharge"
+              ],
+              "deductsWeaponIds": [
+                "dcm-hbp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-opt4",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-marines-opt4-std",
+          "choices": [
+            {
+              "id": "ba-death-company-marines-opt4-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "ba-death-company-marines-opt4-1",
+              "labelEn": "Grenade Launcher",
+              "labelZh": "榴彈發射器",
+              "addsWeaponIds": [
+                "ba-death-company-marines-grenade-launcher-frag",
+                "ba-death-company-marines-grenade-launcher-krak"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-marines-opt5",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "ba-death-company-marines-opt5-std",
+          "choices": [
+            {
+              "id": "ba-death-company-marines-opt5-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
+            },
+            {
+              "id": "ba-death-company-marines-opt5-1",
+              "labelEn": "Power Fist",
+              "labelZh": "動力拳套",
+              "addsWeaponIds": [
+                "dcm-pf"
+              ],
+              "deductsWeaponIds": [
+                "dcm-cs"
+              ]
+            },
+            {
+              "id": "ba-death-company-marines-opt5-2",
+              "labelEn": "Power Weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "ba-death-company-marines-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dcm-cs"
+              ]
+            },
+            {
+              "id": "ba-death-company-marines-opt5-3",
+              "labelEn": "Thunder Hammer",
+              "labelZh": "雷霆戰鎚",
+              "addsWeaponIds": [
+                "ba-death-company-marines-thunder-hammer"
+              ],
+              "deductsWeaponIds": [
+                "dcm-cs"
               ]
             }
           ]
@@ -2128,32 +2676,32 @@
           "nameEn": "Feel No Pain 6+",
           "nameZh": "無懼傷痛 6+",
           "type": "core",
-          "textEn": "Roll 1D6 per wound lost; 6+ ignores it.",
-          "textZh": "損血擲 6+ 免疫傷害。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
         },
         {
           "id": "ba-death-company-marines-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "ba-death-company-marines-black-rage",
-          "nameEn": "Black Rage",
-          "nameZh": "黑色狂怒 (Black Rage)",
-          "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-dcm-sustained",
           "nameEn": "An Honourable Death in Combat",
           "nameZh": "光榮戰死",
           "type": "datasheet",
-          "textEn": "Melee attacks gain [SUSTAINED HITS 1] if below Starting Strength, or [SUSTAINED HITS 2] if Below Half-strength. (TODO: 待勘誤核對 (11E))",
-          "textZh": "低於起始人數時近戰獲 [持續命中 1]，半血以下獲 [持續命中 2]（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "低於滿編時攻擊具 [SUSTAINED HITS 1]；低於半數時改為 [SUSTAINED HITS 2]。"
+        },
+        {
+          "id": "ba-death-company-marines-black-rage",
+          "nameEn": "Black Rage",
+          "nameZh": "黑色狂怒 (Black Rage)",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊命中擲 1 可重擲；若 6\" 內沒有友方聖血天使角色、或 12\" 內沒有友方牧師，則不可撤退且 OC 變為 0。"
         }
       ]
     },
@@ -2185,7 +2733,7 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 2,
         "ld": "6+",
@@ -2196,11 +2744,11 @@
         "INFANTRY",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
         "DEATH COMPANY",
-        "DEATH COMPANY MARINES WITH JUMP PACKS"
+        "DEATH COMPANY MARINES WITH JUMP PACKS",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2215,32 +2763,110 @@
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-hand-flamer",
+          "nameEn": "Hand Flamer",
+          "nameZh": "手提噴火槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "TORRENT",
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-inferno-pistol",
+          "nameEn": "Inferno Pistol",
+          "nameZh": "煉獄手槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "CLOSE-QUARTERS",
+            "MELTA 1"
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-plasma-pistol-standard",
+          "nameEn": "Plasma Pistol - Standard",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-plasma-pistol-supercharge",
+          "nameEn": "Plasma Pistol - Supercharge",
+          "nameZh": "電漿手槍（超載）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "CLOSE-QUARTERS",
+            "HAZARDOUS"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "dcj-cs",
-          "nameEn": "Astartes Chainsword",
-          "nameZh": "阿斯塔特鏈鋸劍",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
           "skill": "3+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": []
         },
         {
+          "id": "dcj-evis",
+          "nameEn": "Eviscerator",
+          "nameZh": "開膛重鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "CLEAVE 1"
+          ]
+        },
+        {
           "id": "dcj-pf",
-          "nameEn": "Power Fist (Special)",
-          "nameZh": "動力拳套（特武）",
+          "nameEn": "Power Fist",
+          "nameZh": "動力拳套",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -2251,66 +2877,198 @@
           "keywords": []
         },
         {
-          "id": "dcj-evis",
-          "nameEn": "Eviscerator (Special)",
-          "nameZh": "開膛重鋸劍（特武）",
+          "id": "ba-death-company-jump-packs-power-weapon",
+          "nameEn": "Power Weapon",
+          "nameZh": "動力武器",
           "type": "melee",
           "range": "Melee",
-          "attacks": "3",
-          "skill": "4+",
-          "strength": 7,
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
           "ap": -2,
-          "damage": "2",
-          "keywords": [
-            "SUSTAINED HITS 1"
-          ]
+          "damage": "1",
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-dcj-spec",
-          "nameEn": "Special Melee",
-          "nameZh": "特武近戰替換",
+          "id": "ba-death-company-jump-packs-opt1",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
           "kind": "weapon-swap",
-          "scope": "shasui-only",
-          "defaultChoiceId": "ch-dcj-pf",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-jump-packs-opt1-std",
           "choices": [
             {
-              "id": "ch-dcj-pf",
-              "labelEn": "Power Fist",
-              "labelZh": "動力拳套（替換 1 把鏈鋸劍）",
-              "addsWeaponIds": [
-                "dcj-pf"
-              ],
-              "deductsWeaponIds": [
-                "dcj-cs"
-              ],
-              "replacesWeaponIds": [
-                "dcj-evis"
-              ]
+              "id": "ba-death-company-jump-packs-opt1-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
             },
             {
-              "id": "ch-dcj-evis",
+              "id": "ba-death-company-jump-packs-opt1-1",
               "labelEn": "Eviscerator",
-              "labelZh": "開膛重鋸劍（替換 1 把鏈鋸劍）",
+              "labelZh": "開膛重鋸劍",
               "addsWeaponIds": [
                 "dcj-evis"
               ],
               "deductsWeaponIds": [
                 "dcj-cs"
               ],
-              "replacesWeaponIds": [
-                "dcj-pf"
-              ]
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-opt2",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-jump-packs-opt2-std",
+          "choices": [
+            {
+              "id": "ba-death-company-jump-packs-opt2-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
             },
             {
-              "id": "ch-dcj-cs",
-              "labelEn": "All Chainswords",
-              "labelZh": "全隊鏈鋸劍",
-              "replacesWeaponIds": [
-                "dcj-pf",
-                "dcj-evis"
-              ]
+              "id": "ba-death-company-jump-packs-opt2-1",
+              "labelEn": "Power Fist",
+              "labelZh": "動力拳套",
+              "addsWeaponIds": [
+                "dcj-pf"
+              ],
+              "deductsWeaponIds": [
+                "dcj-cs"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-opt3",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-jump-packs-opt3-std",
+          "choices": [
+            {
+              "id": "ba-death-company-jump-packs-opt3-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "ba-death-company-jump-packs-opt3-1",
+              "labelEn": "Hand Flamer",
+              "labelZh": "手提噴火槍",
+              "addsWeaponIds": [
+                "ba-death-company-jump-packs-hand-flamer"
+              ],
+              "deductsWeaponIds": [
+                "dcj-hbp"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-opt4",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-jump-packs-opt4-std",
+          "choices": [
+            {
+              "id": "ba-death-company-jump-packs-opt4-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
+            },
+            {
+              "id": "ba-death-company-jump-packs-opt4-1",
+              "labelEn": "Power Weapon",
+              "labelZh": "動力武器",
+              "addsWeaponIds": [
+                "ba-death-company-jump-packs-power-weapon"
+              ],
+              "deductsWeaponIds": [
+                "dcj-cs"
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-opt5",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-jump-packs-opt5-std",
+          "choices": [
+            {
+              "id": "ba-death-company-jump-packs-opt5-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "ba-death-company-jump-packs-opt5-1",
+              "labelEn": "Inferno Pistol",
+              "labelZh": "煉獄手槍",
+              "addsWeaponIds": [
+                "ba-death-company-jump-packs-inferno-pistol"
+              ],
+              "deductsWeaponIds": [
+                "dcj-hbp"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "ba-death-company-jump-packs-opt6",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-death-company-jump-packs-opt6-std",
+          "choices": [
+            {
+              "id": "ba-death-company-jump-packs-opt6-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "ba-death-company-jump-packs-opt6-1",
+              "labelEn": "Plasma Pistol",
+              "labelZh": "電漿手槍",
+              "addsWeaponIds": [
+                "ba-death-company-jump-packs-plasma-pistol-standard",
+                "ba-death-company-jump-packs-plasma-pistol-supercharge"
+              ],
+              "deductsWeaponIds": [
+                "dcj-hbp"
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
             }
           ]
         }
@@ -2319,43 +3077,46 @@
         {
           "id": "ba-death-company-jump-packs-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "ba-dcj-fnp",
           "nameEn": "Feel No Pain 6+",
           "nameZh": "無懼傷痛 6+",
           "type": "core",
-          "textEn": "Roll 1D6 per wound lost; 6+ ignores it.",
-          "textZh": "損血擲 6+ 免疫傷害。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
         },
         {
           "id": "ba-death-company-jump-packs-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-death-company-jump-packs-black-rage",
           "nameEn": "Black Rage",
           "nameZh": "黑色狂怒 (Black Rage)",
           "type": "datasheet",
-          "textEn": "Each time a model in this unit makes a melee attack, you can re-roll the Hit roll (or Hit rolls of 1 in App v2.9.0 — TODO: 待勘誤核對 (11E)). While not within 6\" of a friendly BLOOD ANGELS CHARACTER or 12\" of a friendly CHAPLAIN, this unit cannot Fall Back and its OC is 0.",
-          "textZh": "此單位近戰攻擊可重骰命中（註：v1.1 為全重骰、App v2.9.0 傳改為重骰 1，TODO: 待勘誤核對 (11E)）。若未處於友軍聖血天使角色 6\" 內或牧師 12\" 內，無法撤退且 OC 變為 0。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊命中擲 1 可重擲；若 6\" 內沒有友方聖血天使角色、或 12\" 內沒有友方牧師，則不可撤退且 OC 變為 0。"
         },
         {
-          "id": "ba-dcj-fury",
-          "nameEn": "Berserk Fury",
-          "nameZh": "狂暴衝鋒",
+          "id": "ba-death-company-jump-packs-savage-fury",
+          "nameEn": "Savage Fury",
+          "nameZh": "野蠻狂怒",
           "type": "datasheet",
-          "textEn": "You can re-roll Charge rolls made for this unit. (TODO: 待勘誤核對 (11E))",
-          "textZh": "此單位可重骰衝鋒擲骰（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位衝鋒擲骰 +1。"
         }
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -2372,10 +3133,10 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
-        "w": 4,
+        "w": 5,
         "ld": "5+",
         "oc": 1,
         "baseSize": "40mm"
@@ -2386,10 +3147,11 @@
         "EPIC HERO",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "IMPERIUM",
         "CHAPLAIN",
-        "DEATH COMPANY"
+        "DEATH COMPANY",
+        "TACTICUS",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2399,16 +3161,16 @@
         {
           "id": "lem-abp",
           "nameEn": "Absolvor Bolt Pistol",
-          "nameZh": "赦罪爆彈手槍",
+          "nameZh": "赦罪者爆彈手槍",
           "type": "ranged",
           "range": "18\"",
           "attacks": "1",
           "skill": "2+",
           "strength": 5,
-          "ap": -1,
+          "ap": -2,
           "damage": "2",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
@@ -2419,13 +3181,14 @@
           "nameZh": "鮮血聖權杖",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "6",
           "skill": "2+",
           "strength": 6,
           "ap": -2,
           "damage": "2",
           "keywords": [
-            "LETHAL HITS"
+            "LETHAL HITS",
+            "CLEAVE 1"
           ]
         }
       ],
@@ -2434,54 +3197,57 @@
         {
           "id": "ba-lemartes-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "ba-lem-fnp",
           "nameEn": "Feel No Pain 6+",
           "nameZh": "無懼傷痛 6+",
           "type": "core",
-          "textEn": "Roll 1D6 per wound lost; 6+ ignores it.",
-          "textZh": "損血擲 6+ 免疫傷害。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
+        },
+        {
+          "id": "ba-lemartes-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "ba-lemartes-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "ba-lemartes-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "ba-lem-guardian",
-          "nameEn": "Guardian of the Lost",
-          "nameZh": "失落守護者",
-          "type": "datasheet",
-          "textEn": "While leading a unit, subtract 1 from the Damage characteristic of attacks allocated to models in that unit (minimum 1). (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，分配至所屬單位的攻擊傷害 -1（最低 1，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-lem-fury",
           "nameEn": "Fury Unbound",
           "nameZh": "無拘狂怒",
           "type": "datasheet",
-          "textEn": "While leading a unit, melee weapons equipped by models in that unit have [LETHAL HITS]. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛領軍時，全隊近戰武器獲得 [致命命中]（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊具 [LETHAL HITS]。"
+        },
+        {
+          "id": "ba-lem-guardian",
+          "nameEn": "Guardian of the Lost",
+          "nameZh": "失落守護者",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "以本單位為目標的攻擊傷害 -1。"
         }
       ],
       "leaderTargets": [
         "ba-death-company-jump-packs"
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -2512,22 +3278,22 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 4,
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
         "w": 3,
         "ld": "6+",
-        "oc": 1,
+        "oc": 2,
         "baseSize": "40mm"
       },
       "keywords": [
         "INFANTRY",
         "FLY",
         "JUMP PACK",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "SANGUINARY GUARD"
+        "SANGUINARY GUARD",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2539,51 +3305,39 @@
           "nameEn": "Angelus Boltgun",
           "nameZh": "天使腕載爆彈槍",
           "type": "ranged",
-          "range": "12\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "ASSAULT",
+            "CLOSE-QUARTERS"
           ]
         },
         {
           "id": "sg-inf",
-          "nameEn": "Inferno Pistol (1 per 3)",
-          "nameZh": "煉獄手槍（每 3 人 1 把）",
+          "nameEn": "Inferno Pistol",
+          "nameZh": "煉獄手槍",
           "type": "ranged",
-          "range": "6\"",
+          "range": "9\"",
           "attacks": "1",
-          "skill": "3+",
+          "skill": "2+",
           "strength": 8,
-          "ap": -4,
-          "damage": "D3",
+          "ap": -3,
+          "damage": "D3+2",
           "keywords": [
-            "MELTA 2",
-            "PISTOL"
+            "MELTA 1",
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "sg-blade",
-          "nameEn": "Encarmine Blade",
-          "nameZh": "緋紅聖刃",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "4",
-          "skill": "2+",
-          "strength": 6,
-          "ap": -3,
-          "damage": "2",
-          "keywords": []
-        },
-        {
-          "id": "sg-spear",
-          "nameEn": "Encarmine Spear",
-          "nameZh": "緋紅聖矛",
+          "nameEn": "Encarmine Weapon",
+          "nameZh": "緋紅武器",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
@@ -2598,64 +3352,32 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-sg-melee",
-          "nameEn": "Encarmine Weapons",
-          "nameZh": "緋紅近戰武裝（11 版已核實）",
+          "id": "ba-sanguinary-guard-opt1",
+          "nameEn": "Replace Angelus Boltgun",
+          "nameZh": "替換：天使腕載爆彈槍",
           "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "applyToModelCount": true,
-          "defaultChoiceId": "ch-sg-blade",
+          "scope": "per-model",
+          "defaultChoiceId": "ba-sanguinary-guard-opt1-std",
           "choices": [
             {
-              "id": "ch-sg-blade",
-              "labelEn": "Encarmine Blades (AP-3)",
-              "labelZh": "緋紅聖刃 (A4 WS2+ S6 AP-3 D2)",
-              "addsWeaponIds": [
-                "sg-blade"
-              ],
-              "replacesWeaponIds": [
-                "sg-spear"
-              ]
+              "id": "ba-sanguinary-guard-opt1-std",
+              "labelEn": "Angelus Boltgun (default)",
+              "labelZh": "天使腕載爆彈槍（預設）"
             },
             {
-              "id": "ch-sg-spear",
-              "labelEn": "Encarmine Spears ([LANCE] AP-2)",
-              "labelZh": "緋紅聖矛 (A4 WS2+ S6 AP-2 D2 [騎槍])",
-              "addsWeaponIds": [
-                "sg-spear"
-              ],
-              "replacesWeaponIds": [
-                "sg-blade"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "opt-sg-pistol",
-          "nameEn": "Inferno Pistol (1 per 3 models)",
-          "nameZh": "煉獄手槍替換（每 3 人 1 把）",
-          "kind": "weapon-swap",
-          "scope": "shasui-only",
-          "defaultChoiceId": "ch-sg-inf",
-          "choices": [
-            {
-              "id": "ch-sg-inf",
-              "labelEn": "1x Inferno Pistol",
-              "labelZh": "1 把煉獄手槍（替換 1 把天使爆彈槍）",
+              "id": "ba-sanguinary-guard-opt1-1",
+              "labelEn": "Inferno Pistol",
+              "labelZh": "煉獄手槍",
               "addsWeaponIds": [
                 "sg-inf"
               ],
               "deductsWeaponIds": [
                 "sg-abg"
-              ]
-            },
-            {
-              "id": "ch-sg-all-abg",
-              "labelEn": "All Angelus Boltguns",
-              "labelZh": "全隊天使腕載爆彈槍",
-              "replacesWeaponIds": [
-                "sg-inf"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 3
+              }
             }
           ]
         }
@@ -2664,35 +3386,38 @@
         {
           "id": "ba-sanguinary-guard-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "ba-sanguinary-guard-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-sg-heirs",
           "nameEn": "Heirs of Azkaellon",
           "nameZh": "阿茲凱隆繼承人",
           "type": "datasheet",
-          "textEn": "While a CHARACTER model is leading this unit, subtract 1 from Hit rolls and Wound rolls for melee attacks targeting this unit. (TODO: 待勘誤核對 (11E))",
-          "textZh": "有角色附掛領軍時，敵方針對本單位的近戰攻擊命中 -1、致傷 -1（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "以本單位為目標的攻擊，力量高於本單位耐力時致傷 -1。"
         },
         {
-          "id": "ba-sg-banner",
-          "nameEn": "Sanguinary Banner",
-          "nameZh": "聖血戰旗",
-          "type": "wargear",
-          "textEn": "Add 1 to the Objective Control characteristic of models in this unit.",
-          "textZh": "裝備聖血戰旗時，本單位全體模型 OC +1。"
+          "id": "ba-sanguinary-guard-angelic-visage",
+          "nameEn": "Angelic Visage",
+          "nameZh": "天使面容",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "以本單位為目標的近戰攻擊命中 -1。"
         }
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     },
     {
@@ -2710,7 +3435,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 4,
         "ld": "6+",
@@ -2720,10 +3445,11 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "SANGUINARY PRIEST"
+        "SANGUINARY PRIEST",
+        "EXPLOSIVES",
+        "SUPPORT"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2733,29 +3459,29 @@
         {
           "id": "sp-abp",
           "nameEn": "Absolvor Bolt Pistol",
-          "nameZh": "赦罪爆彈手槍",
+          "nameZh": "赦罪者爆彈手槍",
           "type": "ranged",
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
           "strength": 5,
-          "ap": -1,
+          "ap": -2,
           "damage": "2",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "sp-cs",
-          "nameEn": "Astartes Chainsword",
-          "nameZh": "阿斯塔特鏈鋸劍",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
           "skill": "3+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": []
@@ -2766,34 +3492,34 @@
         {
           "id": "ba-sp-support",
           "nameEn": "Support",
-          "nameZh": "支援角色 (Support)",
+          "nameZh": "支援角色",
           "type": "core",
-          "textEn": "Can be attached to a unit even if one CAPTAIN, CHAPTER MASTER, or LIEUTENANT model has already been attached to it (Verified GW PDF v1.1 & MFM v1.7).",
-          "textZh": "可作為第二角色附掛於已有連長／戰團長／副官的單位（11 版官方已核實為 Support）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位；同一護衛單位最多 1 名領袖＋1 名支援角色。"
         },
         {
           "id": "ba-sanguinary-priest-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "ba-sp-fnp",
-          "nameEn": "Sanguinary Priest",
-          "nameZh": "聖血治癒",
-          "type": "datasheet",
-          "textEn": "While attached to a unit, models in that unit have the Feel No Pain 5+ ability. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛時，所屬單位全體模型獲得 5+ 無懼傷痛 (Feel No Pain 5+)（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-sp-chalice",
           "nameEn": "Blood Chalice",
           "nameZh": "鮮血聖杯",
           "type": "datasheet",
-          "textEn": "While attached to a unit, improve the Armour Penetration characteristic of melee weapons in that unit by 1. (TODO: 待勘誤核對 (11E))",
-          "textZh": "附掛時，所屬單位近戰武器穿甲 AP 改善 1（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位耐力 +1。"
+        },
+        {
+          "id": "ba-sanguinary-priest-narthecium",
+          "nameEn": "Narthecium (Once per turn, per unit)",
+          "nameZh": "醫療護臂 (Narthecium)",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每回合一次，你的指揮階段，本單位恢復 D3+1 點生命值。"
         }
       ],
       "leaderTargets": [
@@ -2821,7 +3547,7 @@
       ],
       "stats": {
         "m": "12\"",
-        "t": 4,
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
         "w": 7,
@@ -2836,7 +3562,8 @@
         "FLY",
         "JUMP PACK",
         "IMPERIUM",
-        "THE SANGUINOR"
+        "THE SANGUINOR",
+        "TACTICUS"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2865,52 +3592,54 @@
         {
           "id": "ba-the-sanguinor-ds",
           "nameEn": "Deep Strike",
-          "nameZh": "深打 (Deep Strike)",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "During the Declare Battle Formations step, this unit can be set up in Reserves and arrive in the Reinforcements step more than 8\" away from all enemy models.",
-          "textZh": "可於開戰編組階段置入預備隊，並於增援步驟降落至距敵方模型 8\" 以外處。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "ba-sang-ff",
           "nameEn": "Fights First",
-          "nameZh": "先攻 (Fights First)",
+          "nameZh": "先攻",
           "type": "core",
-          "textEn": "This unit is eligible to fight in the Fights First step.",
-          "textZh": "近戰階段於「先攻步驟」優先出手。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "全隊皆具此能力時，在近戰階段的先攻步驟優先戰鬥。"
         },
         {
           "id": "ba-the-sanguinor-loneop",
           "nameEn": "Lone Operative",
-          "nameZh": "孤獨特工",
+          "nameZh": "獨行特務",
           "type": "core",
-          "textEn": "Unless part of an Attached unit, this unit can only be selected as the target of a ranged attack if the attacking model is within 12\".",
-          "textZh": "未附掛於單位時，僅可被 12\" 內的敵方模型選為遠程攻擊目標。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
         },
         {
           "id": "ba-the-sanguinor-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "ba-sang-saviour",
-          "nameEn": "Miraculous Saviour",
-          "nameZh": "奇蹟救世主",
-          "type": "datasheet",
-          "textEn": "(Once per battle, per army) At the end of your opponent's Charge phase (excluding Turn 1), select an enemy unit that charged this phase; this unit makes an ingress move set up engaged with it (Official v1.1 PDF).",
-          "textZh": "（每場全軍限 1 次）第 2 回合起，對手衝鋒階段結束時可直接深打降落至剛衝鋒完的敵軍接戰範圍內並先攻砍翻對手（11 版官方已核實）！",
-          "oncePerBattle": true
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "ba-sang-aura",
-          "nameEn": "Aura of Fervour (Aura)",
-          "nameZh": "熱忱靈氣",
+          "nameEn": "Aura of Fervour",
+          "nameZh": "熱忱光環",
           "type": "datasheet",
-          "textEn": "Friendly ADEPTUS ASTARTES units within 6\" can re-roll Battle-shock tests. (TODO: 待勘誤核對 (11E))",
-          "textZh": "6\" 內友軍星際戰士可重骰震撼檢定（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "12\" 內友方阿斯塔特單位可重擲領導力擲骰。"
+        },
+        {
+          "id": "ba-sang-saviour",
+          "nameEn": "Miraculous Saviour (Once per battle, per army)",
+          "nameZh": "奇蹟救主",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次（全軍），對手衝鋒階段結束時（第一戰輪除外），選一個本階段衝鋒過的敵軍，本單位可進場移動 (ingress) 並設置在與其接戰處。"
         }
+      ],
+      "preGameTags": [
+        "Deep Strike"
       ]
     }
   ],

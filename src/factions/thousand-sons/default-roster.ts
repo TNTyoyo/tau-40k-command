@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -19,13 +20,13 @@ function makeUnit(
 }
 
 /**
- * 2,000-pt 11th Edition Strike Force Starter Roster for Thousand Sons (MFM v1.7 · 1,990 / 2,000 pts, 0 errors).
+ * 2,000-pt 11th Edition Strike Force Starter Roster for Thousand Sons (MFM v1.7 · 1,980 / 2,000 pts, 0 errors).
  * Detachment: Grand Coven (3 DP) = 3 / 3 DP.
  * Magnus the Red is Warlord (satisfies Supreme Commander).
  */
-export const DEFAULT_TS_ROSTER: ArmyRoster = {
+export const DEFAULT_TS_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ts-starter-2000-11e',
-  name: '千子・大議會秘術軍團 (11E · 1,990 分)',
+  name: '千子・大議會秘術軍團 (11E · 1,980 分)',
   factionId: 'thousand-sons',
   battleSize: 'strike-force',
   selectedDetachmentIds: ['ts-grand-coven'],
@@ -52,13 +53,13 @@ export const DEFAULT_TS_ROSTER: ArmyRoster = {
     makeUnit('ts-u-enlightened', 'ts-tzaangor-enlightened-greatbows', 3),
     makeUnit('ts-u-rhino', 'ts-chaos-rhino', 1),
   ],
-};
+});
 
 /**
  * 1,000-pt 11th Edition Incursion Starter Roster for Thousand Sons (MFM v1.7 · 995 / 1,000 pts, 0 errors).
  * Detachments: Ritual of Regeneration (1 DP) + Sekhetar Cohort (1 DP) = 2 / 2 DP; 2 Enhancements (Incursion max = 2).
  */
-export const STARTER_1000_TS_ROSTER: ArmyRoster = {
+export const STARTER_1000_TS_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ts-starter-1000-11e',
   name: '千子・再生儀式先鋒新手表 (11E · 995 分)',
   factionId: 'thousand-sons',
@@ -68,10 +69,10 @@ export const STARTER_1000_TS_ROSTER: ArmyRoster = {
   units: [
     makeUnit('ts1k-u-exalted', 'ts-exalted-sorcerer', 1, {
       isWarlord: true,
-      enhancementId: 'ts-enh-ror-curse',
+      enhancementId: 'ts-enh-sc-occulus',
     }),
     makeUnit('ts1k-u-infernal', 'ts-infernal-master', 1, {
-      enhancementId: 'ts-enh-sc-occulus',
+      enhancementId: 'ts-enh-ror-curse',
     }),
     makeUnit('ts1k-u-rubric-1', 'ts-rubric-marines', 5),
     makeUnit('ts1k-u-rubric-2', 'ts-rubric-marines', 5),
@@ -82,4 +83,4 @@ export const STARTER_1000_TS_ROSTER: ArmyRoster = {
     makeUnit('ts1k-u-enlightened', 'ts-tzaangor-enlightened-greatbows', 3),
     makeUnit('ts1k-u-rhino', 'ts-chaos-rhino', 1),
   ],
-};
+});

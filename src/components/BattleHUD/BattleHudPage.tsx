@@ -532,7 +532,7 @@ export const BattleHudPage: React.FC = () => {
         <button
           type="button"
           onClick={() => toggleStep(key)}
-          className="flex items-center gap-2 text-left flex-1 min-w-0 cursor-pointer"
+          className="flex items-center gap-2 text-left flex-1 min-w-[180px] cursor-pointer"
         >
           {done ? (
             <CheckSquare className="w-4 h-4 text-[var(--status-ok-text)] shrink-0" />
@@ -2104,6 +2104,8 @@ export const BattleHudPage: React.FC = () => {
                     {/* Merged Leader Buff Banner */}
                     {attachedLeaders.map((ldr) => {
                       const ldrDs = unitMap.get(ldr.unitId);
+                      const ldrAbility =
+                        ldrDs?.abilities.find((a) => a.type === 'datasheet') ?? ldrDs?.abilities[0];
                       return (
                         <div
                           key={ldr.instanceId}
@@ -2132,9 +2134,9 @@ export const BattleHudPage: React.FC = () => {
                               </button>
                             </div>
                           </div>
-                          {ldrDs?.abilities[0] && (
+                          {ldrAbility && (
                             <div className="text-xs">
-                              <RuleText text={ldrDs.abilities[0].textZh ?? ldrDs.abilities[0].textEn} />
+                              <RuleText text={ldrAbility.textZh ?? ldrAbility.textEn} />
                             </div>
                           )}
                         </div>
@@ -2192,7 +2194,7 @@ export const BattleHudPage: React.FC = () => {
                           )}
                           {damaged && (
                             <span className="px-2 py-0.5 rounded bg-red-600 text-white font-black">
-                              受損降檔：{ds?.stats.damagedText}
+                              剩 {ds?.stats.damagedThreshold} 血以下：{ds?.stats.damagedText}
                             </span>
                           )}
                           {lu.stratagemLockedThisPhase && (

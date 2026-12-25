@@ -103,19 +103,18 @@ test('FACTION_CATALOG reaches 29 / 29 ready factions with Aeldari & Drukhari liv
   }
 });
 
-test('Aeldari 11E: 15 detachments, ACROBATIC mutex, Solitaire Warlord ban, and 11E Battle Focus army rule (no 10E Strands of Fate)', () => {
+test('Aeldari 11E: 15 detachments, no unique tags (MFM v1.7), Solitaire Warlord ban, and 11E Battle Focus army rule (no 10E Strands of Fate)', () => {
   // Verify exact 11E Battle Focus army rule (no 10E Strands of Fate dice)
   const armyRuleText = JSON.stringify(aeConfig.baseline.armyRules ?? []);
   assert.ok(armyRuleText.includes('Battle Focus'));
   assert.ok(!armyRuleText.includes('Strands of Fate'));
 
-  // Verify ACROBATIC Unique Tag mutual exclusion (Fateful Performance 1DP vs Twilight Flickers 1DP)
+  // MFM v1.7 lists no Unique Tag for Aeldari: Fateful Performance + Twilight Flickers may be combined
   const fp = aeConfig.detachments.find((d) => d.id === 'aeldari-fateful-performance')!;
   const tf = aeConfig.detachments.find((d) => d.id === 'aeldari-twilight-flickers')!;
   assert.equal(fp.dpCost, 1);
   assert.equal(tf.dpCost, 1);
-  assert.equal(fp.exclusiveTag, 'ACROBATIC');
-  assert.equal(tf.exclusiveTag, 'ACROBATIC');
+  assert.ok(aeConfig.detachments.every((d) => !d.exclusiveTag));
 
   const mutexRoster: ArmyRoster = {
     ...aeConfig.defaultRoster,
@@ -123,8 +122,8 @@ test('Aeldari 11E: 15 detachments, ACROBATIC mutex, Solitaire Warlord ban, and 1
   };
   const mutexEval = evaluateRoster(mutexRoster, aeConfig.baseline);
   assert.ok(
-    mutexEval.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
-    `Expected DETACHMENT_TAG_CONFLICT for ACROBATIC, got: ${mutexEval.issues.map((i) => i.code).join(' | ')}`
+    !mutexEval.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
+    'Fateful Performance + Twilight Flickers must be allowed together'
   );
 
   // Verify Solitaire CANNOT be Warlord (Path of Damnation)
@@ -389,22 +388,22 @@ test('Aeldari 11E Battle Focus Engine: 2/4/6 tokens by size (+1 Warhost, +1 Stra
   assert.deepEqual(battle.battleFocus!.usedThisPhase, []);
 });
 
-test('Drukhari 11E: 23 units, 9 detachments, 3x Unique Tag mutexes (KABAL / WYCH CULT / COVENS), Step 4 Raider & Venom guardrails', () => {
-  const mutexPairs: [string, string, string][] = [
-    ['drukhari-kabalite-cartel', 'drukhari-kabalite-agonysts', 'KABAL'],
-    ['drukhari-spectacle-of-spite', 'drukhari-exhibition-of-slaughter', 'WYCH CULT'],
-    ['drukhari-covenite-coterie', 'drukhari-tools-of-torment', 'COVENS'],
+test('Drukhari 11E: 23 units, 9 detachments, no unique tags (MFM v1.7), Step 4 Raider & Venom guardrails', () => {
+  const pairs: [string, string][] = [
+    ['drukhari-kabalite-cartel', 'drukhari-kabalite-agonysts'],
+    ['drukhari-spectacle-of-spite', 'drukhari-exhibition-of-slaughter'],
+    ['drukhari-covenite-coterie', 'drukhari-tools-of-torment'],
   ];
 
-  for (const [d1, d2, tag] of mutexPairs) {
+  for (const [d1, d2] of pairs) {
     const r: ArmyRoster = {
       ...drConfig.defaultRoster,
       selectedDetachmentIds: [d1, d2],
     };
     const ev = evaluateRoster(r, drConfig.baseline);
     assert.ok(
-      ev.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
-      `Expected DETACHMENT_TAG_CONFLICT for ${tag} between ${d1} and ${d2}`
+      !ev.issues.some((i) => i.code === 'DETACHMENT_TAG_CONFLICT'),
+      `${d1} and ${d2} must be allowed together`
     );
   }
 

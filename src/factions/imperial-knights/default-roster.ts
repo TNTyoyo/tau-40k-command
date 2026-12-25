@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 11th Edition Imperial Knights 2,000-pt Starter (Valourstrike Lance 2DP + Dominus Foebreakers 1DP = 3DP)
  * Exact MFM v1.7 points: 1,990 / 2,000 pts, 0 errors!
  */
-export const DEFAULT_IK_ROSTER: ArmyRoster = {
+export const DEFAULT_IK_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ik-starter-2000-11e',
   name: '英勇矛陣×破敵重砲聯軍（2,000 分 11E 範本）',
   factionId: 'imperial-knights',
@@ -37,13 +38,13 @@ export const DEFAULT_IK_ROSTER: ArmyRoster = {
     makeUnit('ik-2k-wg1', 'ik-armiger-warglaive', 1), // 140
     makeUnit('ik-2k-hel1', 'ik-armiger-helverin', 1), // 140
   ],
-};
+});
 
 /**
  * 11th Edition Imperial Knights 1,000-pt Novice Starter (Valourstrike Lance · 2DP)
  * Exact MFM v1.7 points: 990 / 1,000 pts, 0 errors!
  */
-export const STARTER_1000_IK_ROSTER: ArmyRoster = {
+export const STARTER_1000_IK_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ik-starter-1000-11e',
   name: '聖潔十字軍侍從先鋒（1,000 分 11E 新手開局）',
   factionId: 'imperial-knights',
@@ -57,4 +58,4 @@ export const STARTER_1000_IK_ROSTER: ArmyRoster = {
     makeUnit('ik-1k-hel1', 'ik-armiger-helverin', 1), // 140
     makeUnit('ik-1k-moi1', 'ik-armiger-moirax', 1), // 150
   ],
-};
+});

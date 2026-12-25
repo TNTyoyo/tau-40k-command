@@ -78,17 +78,17 @@ test('Tyranids 11E: 52 non-Legends units, 10 detachments, Tyrannofex wargear cos
   const tfexBase = {
     ...createDefaultRosterUnit(tfexDs),
     instanceId: 'tfex-base',
-    unitWideChoices: { 'tfex-gun': 'fleshborer' },
+    unitWideChoices: { 'tyr-tyrannofex-opt1': 'tyr-tyrannofex-opt1-std' },
   };
   const tfexAcid = {
     ...createDefaultRosterUnit(tfexDs),
     instanceId: 'tfex-acid',
-    unitWideChoices: { 'tfex-gun': 'acid' },
+    unitWideChoices: { 'tyr-tyrannofex-opt1': 'tyr-tyrannofex-opt1-1' },
   };
   const tfexRupture = {
     ...createDefaultRosterUnit(tfexDs),
     instanceId: 'tfex-rupture',
-    unitWideChoices: { 'tfex-gun': 'rupture' },
+    unitWideChoices: { 'tyr-tyrannofex-opt1': 'tyr-tyrannofex-opt1-2' },
   };
 
   const wgSummary = evaluateRoster(

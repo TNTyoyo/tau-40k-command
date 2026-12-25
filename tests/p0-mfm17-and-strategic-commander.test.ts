@@ -185,7 +185,7 @@ test('App v2.9.0 hidden datasheet tweaks & 58 starter templates legal', () => {
   const ogc = sub.rangedWeapons.find((w) => w.id === 'sub-ogc');
   assert.ok(ogc);
   assert.equal(ogc.ap, -1);
-  assert.ok(ogc.nameEn.includes('non-MONSTER/VEHICLE'));
+  assert.ok(ogc.keywords.some((k) => k.includes('NON-MONSTER/VEHICLE')));
 
   const atv = sm.units.find((u) => u.id === 'sm-invader-atvs')!;
   assert.equal(atv.rangedWeapons.find((w) => w.id === 'atv-tbr')!.skill, '3+');

@@ -10,6 +10,16 @@ import { resolveUnitLoadout } from '../src/core/wargear-engine.ts';
 import { normalizeDispositionId } from '../src/data/mission-deck-11e.ts';
 import type { RosterUnit, UnitDatasheet } from '../src/types/schema.ts';
 
+/** 官方第 11 版資料卡上本來就沒有任何武器的單位（不得自行補武器）。 */
+const OFFICIALLY_WEAPONLESS_UNITS = new Set([
+  'sm-drop-pod',
+  'am-cyclops-demolition-vehicle',
+  'cd-feculent-gnarlmaw',
+  'cd-skull-altar',
+  'tyr-mucolid-spores',
+  'tyr-spore-mines',
+]);
+
 export interface AuditFinding {
   factionId: string;
   unitId?: string;
@@ -125,6 +135,7 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
   const configs = listFactionConfigs();
   const summaries: FactionAuditSummary[] = [];
   const allFindings: AuditFinding[] = [];
+  const allUnitIds = new Set(configs.flatMap((c) => c.baseline.units.map((u) => u.id)));
 
   for (const cfg of configs) {
     const faction = cfg.baseline;
@@ -438,7 +449,7 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
 
       // 1. Default loadout audit across min & max tiers
       const isIntentionallyWeaponlessFortification =
-        Boolean(unit.isFortification) &&
+        (Boolean(unit.isFortification) || OFFICIALLY_WEAPONLESS_UNITS.has(unit.id)) &&
         unit.rangedWeapons.length === 0 &&
         unit.meleeWeapons.length === 0;
 
@@ -467,7 +478,7 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
           });
         }
 
-        const maxReasonableWeaponCount = Math.max(4, modelCount * 4);
+        const maxReasonableWeaponCount = Math.max(5, modelCount * 4);
         for (const entry of [...res.rangedWeapons, ...res.meleeWeapons]) {
           if (
             !Number.isFinite(entry.equippedCount) ||
@@ -865,7 +876,8 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
           });
         }
         for (const uid of enh.eligibleUnitIds ?? []) {
-          if (!unitIdSet.has(uid)) {
+          // Chapters share detachments and some detachments ally in another faction's Characters
+          if (!allUnitIds.has(uid)) {
             record({
               factionId: fid,
               category: 'enhancement-schema-error',

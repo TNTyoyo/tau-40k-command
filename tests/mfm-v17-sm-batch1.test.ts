@@ -41,7 +41,7 @@ test('MFM v1.7 Batch 1: metadata synced across all 7 Space Marine factions', () 
 
   for (const id of factionIds) {
     const cfg = getFactionConfig(id);
-    assert.equal(cfg.baseline.updatedAt, '2026-12-09', `${id} updatedAt`);
+    assert.equal(cfg.baseline.updatedAt, '2026-12-25', `${id} updatedAt`);
     assert.match(cfg.baseline.sourceLabel ?? '', /MFM v1\.7/, `${id} sourceLabel`);
     assert.match(cfg.baseline.sourceLabel ?? '', /App v2\.9\.0/, `${id} App version`);
   }
@@ -82,10 +82,10 @@ test('MFM v1.7 Batch 1: Space Marines core pool prices, repetition tax, Storm Sh
 
   const companyHeroes = getTier(byId.get('sm-company-heroes'), 4);
   assert.equal(companyHeroes.basePoints, 135);
-  assert.deepEqual(companyHeroes.repetitionTax, [0, 0, 10]);
+  assert.deepEqual(companyHeroes.repetitionTax, [0, 20]);
 
   assert.equal(getTier(byId.get('sm-terminator-assault-squad'), 10).basePoints, 360);
-  assert.equal(getChoiceDelta(byId.get('sm-terminator-assault-squad'), 'opt-aterm-gear', 'ch-aterm-thss'), 10);
+  assert.equal(getChoiceDelta(byId.get('sm-terminator-assault-squad'), 'sm-terminator-assault-squad-opt1', 'sm-terminator-assault-squad-opt1-1'), 10);
   assert.equal(getTier(byId.get('sm-terminator-squad'), 10).basePoints, 400);
   assert.equal(getTier(byId.get('sm-land-raider-redeemer'), 1).basePoints, 260);
   assert.equal(getTier(byId.get('sm-aggressor-squad'), 3).basePoints, 95);
@@ -119,7 +119,7 @@ test('MFM v1.7 Batch 1: Chapter-specific points, repetition tax, Storm Shields &
   assert.equal(getTier(daById.get('da-ravenwing-darkshroud'), 1).basePoints, 110);
   assert.equal(getTier(daById.get('da-deathwing-terminator-squad'), 10).basePoints, 400);
   assert.equal(getTier(daById.get('da-ravenwing-command-squad'), 3).basePoints, 135);
-  assert.equal(getTier(daById.get('da-ravenwing-command-squad'), 3).repetitionTax, undefined);
+  assert.deepEqual(getTier(daById.get('da-ravenwing-command-squad'), 3).repetitionTax, [0, 20]);
   assert.equal(getTier(daById.get('da-land-speeder-vengeance'), 1).basePoints, 160);
   assert.deepEqual(getTier(daById.get('da-land-speeder-vengeance'), 1).repetitionTax, [0, 0, 15]);
   assert.equal(getTier(daById.get('da-nephilim-jetfighter'), 1).basePoints, 210);
@@ -159,9 +159,9 @@ test('MFM v1.7 Batch 1: Chapter-specific points, repetition tax, Storm Shields &
   assert.equal(getTier(swById.get('sw-wulfen-storm-shields'), 10).basePoints, 275);
   assert.equal(getTier(swById.get('sw-logan-grimnar'), 1).basePoints, 170);
   assert.equal(getTier(swById.get('sw-wolf-guard-terminators'), 10).basePoints, 385);
-  assert.equal(getChoiceDelta(swById.get('sw-wolf-guard-terminators'), 'opt-wgt-shields', 'ch-wgt-ss'), 10);
+  assert.equal(getChoiceDelta(swById.get('sw-wolf-guard-terminators'), 'sw-wolf-guard-terminators-opt2', 'sw-wolf-guard-terminators-opt2-1'), 10);
   assert.equal(getTier(swById.get('sw-thunderwolf-cavalry'), 6).basePoints, 240);
-  assert.equal(getChoiceDelta(swById.get('sw-thunderwolf-cavalry'), 'opt-twc-shield', 'ch-twc-ss'), 10);
+  assert.equal(getChoiceDelta(swById.get('sw-thunderwolf-cavalry'), 'sw-thunderwolf-cavalry-opt2', 'sw-thunderwolf-cavalry-opt2-1'), 10);
   assert.equal(getTier(swById.get('sw-venerable-dreadnought'), 1).basePoints, 140);
   const beastslayer = sw.detachments.find((d) => d.id === 'sw-saga-of-the-beastslayer');
   assert.ok(beastslayer);
@@ -171,7 +171,7 @@ test('MFM v1.7 Batch 1: Chapter-specific points, repetition tax, Storm Shields &
   const dw = getFactionConfig('deathwatch');
   const dwById = new Map(dw.units.map((u) => [u.id, u]));
   assert.equal(getTier(dwById.get('dw-terminator-squad'), 10).basePoints, 400);
-  assert.equal(getChoiceDelta(dwById.get('dw-terminator-squad'), 'opt-dw-term-shield', 'th-ss'), 10);
+  assert.equal(getChoiceDelta(dwById.get('dw-terminator-squad'), 'dw-terminator-squad-opt1', 'dw-terminator-squad-opt1-3'), 10);
 
   // Ultramarines inherits SM v1.7 points
   const um = getFactionConfig('ultramarines');

@@ -69,7 +69,15 @@
           "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
           "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
           "textEn": "Models in the bearer's unit have the Stealth ability.",
-          "textZh": "僅限步兵角色裝備。裝備者所屬單位全體獲得 [隱匿 (Stealth)]（遠程命中 -1）。"
+          "textZh": "僅限步兵角色裝備。裝備者所屬單位全體獲得 [隱匿 (Stealth)]（遠程命中 -1）。",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-champion",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-brotherhood-techmarine",
+            "gk-grand-master"
+          ]
         },
         {
           "id": "gk-enh-radiant-champion",
@@ -80,7 +88,15 @@
           "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
           "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
           "textEn": "Bearer's melee weapons have [PRECISION], and while wholly within Hallowed Ground, each successful melee wound inflicts 1 additional mortal wound.",
-          "textZh": "僅限步兵角色裝備。近戰武器獲 [精準]；完全位於聖化之地內時，每次近戰成功致傷額外造成 1 點致命傷！"
+          "textZh": "僅限步兵角色裝備。近戰武器獲 [精準]；完全位於聖化之地內時，每次近戰成功致傷額外造成 1 點致命傷！",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-champion",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-brotherhood-techmarine",
+            "gk-grand-master"
+          ]
         }
       ],
       "stratagems": [
@@ -102,7 +118,10 @@
           "targetEn": "One GREY KNIGHTS unit wholly within Hallowed Ground.",
           "targetZh": "1 個完全位於聖化之地內的灰騎士單位。",
           "effectEn": "Re-roll Wound rolls of 1, or re-roll all Wound rolls if PURIFIER SQUAD.",
-          "effectZh": "攻擊重擲致傷 1；若為淨化者小隊改為全重擲致傷！"
+          "effectZh": "攻擊重擲致傷 1；若為淨化者小隊改為全重擲致傷！",
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "gk-strat-flames-of-sanctity",
@@ -398,7 +417,15 @@
           "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
           "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
           "textEn": "Start of your Shooting phase (if unengaged): bearer's unit can make a Normal move up to D6\" (cannot charge this turn).",
-          "textZh": "僅限步兵。我方射擊階段開始（未接戰）可正常移動 D6\"（本回合不可衝鋒）。"
+          "textZh": "僅限步兵。我方射擊階段開始（未接戰）可正常移動 D6\"（本回合不可衝鋒）。",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-champion",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-brotherhood-techmarine",
+            "gk-grand-master"
+          ]
         },
         {
           "id": "gk-enh-pyresoul",
@@ -476,7 +503,10 @@
           "targetEn": "One targeted GREY KNIGHTS PSYKER unit.",
           "targetZh": "該被指定灰騎士靈能單位。",
           "effectEn": "Gain Feel No Pain 5+ against attacks with unmodified Damage 1.",
-          "effectZh": "本階段對基礎傷害 1 的攻擊獲得 5+ 無懼傷痛。"
+          "effectZh": "本階段對基礎傷害 1 的攻擊獲得 5+ 無懼傷痛。",
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "gk-strat-chaos-bane",
@@ -600,7 +630,13 @@
           "restrictionEn": "GREY KNIGHTS TERMINATOR model only.",
           "restrictionZh": "GREY KNIGHTS TERMINATOR model only.",
           "textEn": "When targeting bearer's unit with Fire Overwatch, hits score on unmodified 5+.",
-          "textZh": "僅限終結者。警戒射擊 (Overwatch) 改為 5+ 命中！"
+          "textZh": "僅限終結者。警戒射擊 (Overwatch) 改為 5+ 命中！",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-grand-master"
+          ]
         },
         {
           "id": "gk-enh-sanctic-reaper",
@@ -611,7 +647,13 @@
           "restrictionEn": "GREY KNIGHTS TERMINATOR model only.",
           "restrictionZh": "GREY KNIGHTS TERMINATOR model only.",
           "textEn": "Add 3 to the Attacks characteristic of the bearer's melee weapons.",
-          "textZh": "僅限終結者。裝備者近戰武器攻擊次數 (A) +3！"
+          "textZh": "僅限終結者。裝備者近戰武器攻擊次數 (A) +3！",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-grand-master"
+          ]
         }
       ],
       "stratagems": [
@@ -652,7 +694,10 @@
           "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
           "targetZh": "該被指定灰騎士步兵。",
           "effectEn": "Destroyed models that haven't shot/fought roll D6: on 4+ shoot/fight before removal.",
-          "effectZh": "尚未攻擊即陣亡的模型擲 4+ 可臨死反擊後再移出！"
+          "effectZh": "尚未攻擊即陣亡的模型擲 4+ 可臨死反擊後再移出！",
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "gk-strat-point-blank-purgation",
@@ -754,7 +799,11 @@
           "restrictionEn": "GREY KNIGHTS WALKER model only.",
           "restrictionZh": "GREY KNIGHTS WALKER model only.",
           "textEn": "Bearer can Pile In and Consolidate up to 6\" instead of 3\".",
-          "textZh": "僅限步行機甲 (WALKER) 裝備。擁擠與鞏固移動距離提升至 6\"。"
+          "textZh": "僅限步行機甲 (WALKER) 裝備。擁擠與鞏固移動距離提升至 6\"。",
+          "eligibleUnitIds": [
+            "gk-grand-master-dreadknight",
+            "gk-venerable-dreadnought"
+          ]
         },
         {
           "id": "gk-enh-quickening-foci",
@@ -765,7 +814,15 @@
           "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
           "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
           "textEn": "When bearer's unit disembarks from a TRANSPORT, re-roll Charge rolls this turn.",
-          "textZh": "僅限步兵。下運輸車當回合可重擲衝鋒擲骰。"
+          "textZh": "僅限步兵。下運輸車當回合可重擲衝鋒擲骰。",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-champion",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-brotherhood-techmarine",
+            "gk-grand-master"
+          ]
         },
         {
           "id": "gk-enh-sigil-of-exigence",
@@ -787,7 +844,15 @@
           "restrictionEn": "GREY KNIGHTS INFANTRY model only.",
           "restrictionZh": "GREY KNIGHTS INFANTRY model only.",
           "textEn": "In your Shooting phase, if bearer's unit disembarked from a TRANSPORT this turn, re-roll Wound rolls.",
-          "textZh": "僅限步兵。下運輸車當回合射擊可全重擲致傷！"
+          "textZh": "僅限步兵。下運輸車當回合射擊可全重擲致傷！",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-champion",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-brotherhood-techmarine",
+            "gk-grand-master"
+          ]
         }
       ],
       "stratagems": [
@@ -832,7 +897,10 @@
           "targetEn": "One GREY KNIGHTS unit.",
           "targetZh": "1 個灰騎士單位。",
           "effectEn": "+1 to Wound rolls against MONSTER or VEHICLE units.",
-          "effectZh": "攻擊巨獸或載具時致傷 +1！"
+          "effectZh": "攻擊巨獸或載具時致傷 +1！",
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "gk-strat-armoured-aegis",
@@ -990,7 +1058,10 @@
           "targetEn": "One GREY KNIGHTS PSYKER unit.",
           "targetZh": "1 個灰騎士靈能單位。",
           "effectEn": "Re-roll Hit rolls.",
-          "effectZh": "本階段攻擊可全重擲命中！"
+          "effectZh": "本階段攻擊可全重擲命中！",
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "gk-strat-appointed-hour",
@@ -1010,7 +1081,10 @@
           "targetEn": "One GREY KNIGHTS PSYKER unit.",
           "targetZh": "1 個灰騎士靈能單位。",
           "effectEn": "Unmodified Hit rolls of 5+ score Critical Hits.",
-          "effectZh": "本階段骰出 5+ 即視為暴擊命中！"
+          "effectZh": "本階段骰出 5+ 即視為暴擊命中！",
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "gk-strat-forewarned-evasion",
@@ -1030,7 +1104,10 @@
           "targetEn": "One targeted GREY KNIGHTS WALKER.",
           "targetZh": "該被指定步行機甲。",
           "effectEn": "Attacks targeting this unit suffer -1 to Hit.",
-          "effectZh": "針對本步行機甲的攻擊命中 -1。"
+          "effectZh": "針對本步行機甲的攻擊命中 -1。",
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "gk-strat-necessary-end",
@@ -1113,7 +1190,13 @@
           "restrictionEn": "TERMINATOR model only.",
           "restrictionZh": "TERMINATOR model only.",
           "textEn": "This unit has +1 to Charge rolls.",
-          "textZh": "僅限終結者。裝備者所屬單位衝鋒擲骰 +1。"
+          "textZh": "僅限終結者。裝備者所屬單位衝鋒擲骰 +1。",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-grand-master"
+          ]
         },
         {
           "id": "gk-enh-vigilance-of-titan",
@@ -1124,7 +1207,13 @@
           "restrictionEn": "TERMINATOR model only.",
           "restrictionZh": "TERMINATOR model only.",
           "textEn": "Start of your Shooting phase: select one visible enemy unit within 12\"; it has +6\" detection range.",
-          "textZh": "僅限終結者。射擊階段開始指定 12\" 內可見敵軍，使其偵測距離 +6\"（破除孤獨特務／隱匿距離限制）。"
+          "textZh": "僅限終結者。射擊階段開始指定 12\" 內可見敵軍，使其偵測距離 +6\"（破除孤獨特務／隱匿距離限制）。",
+          "eligibleUnitIds": [
+            "gk-brother-captain",
+            "gk-brotherhood-chaplain",
+            "gk-brotherhood-librarian",
+            "gk-grand-master"
+          ]
         }
       ],
       "stratagems": [
@@ -1355,7 +1444,7 @@
           "phases": [
             "fight"
           ],
-          "turn": "your",
+          "turn": "either",
           "whenEn": "Fight phase when an INTERCEPTOR SQUAD that charged is selected to fight.",
           "whenZh": "近戰階段衝鋒後的攔截小隊作戰時。",
           "targetEn": "That INTERCEPTOR SQUAD unit.",
@@ -1415,9 +1504,9 @@
         "CHARACTER",
         "EPIC HERO",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
-        "CASTELLAN CROWE"
+        "CASTELLAN CROWE",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -1461,7 +1550,7 @@
         },
         {
           "id": "gk-crowe-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -1496,36 +1585,28 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "gk-crowe-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-castellan-crowe-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader.",
-          "textZh": "具深度打擊，僅限附掛於「淨化者小隊」。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-castellan-crowe-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
-        },
-        {
-          "id": "gk-crowe-champ",
-          "nameEn": "Champion of the Order of Purifiers",
-          "nameZh": "淨化者騎士團冠軍",
-          "type": "datasheet",
-          "textEn": "While leading a unit, add 1 to the Attacks characteristic of Purifying Flame weapons in that unit.",
-          "textZh": "附掛領軍時，所屬淨化者小隊全體「淨化烈焰」攻擊次數 +1（10 人隊噴 20 發反步兵 2+）！"
-        },
-        {
-          "id": "gk-crowe-foesight",
-          "nameEn": "Foesight",
-          "nameZh": "先知洞察",
-          "type": "datasheet",
-          "textEn": "Re-roll Hit rolls for attacks made by this model targeting a CHARACTER unit.",
-          "textZh": "克羅威攻擊敵方角色單位時可全重擲命中。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-castellan-crowe-strategic-commander",
@@ -1533,7 +1614,23 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "gk-crowe-champ",
+          "nameEn": "Champion of the Order of Purifiers (Psychic)",
+          "nameZh": "淨化者冠軍（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊淨化烈焰 (Purifying Flame) 攻擊次數 +1。"
+        },
+        {
+          "id": "gk-castellan-crowe-foresight",
+          "nameEn": "Foresight (Psychic)",
+          "nameZh": "先見（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "攻擊角色單位時可重擲命中。"
         }
       ],
       "maxCopies": 1,
@@ -1597,7 +1694,7 @@
         },
         {
           "id": "gk-voldus-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -1631,36 +1728,28 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "gk-voldus-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-grand-master-voldus-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader.",
-          "textZh": "具深度打擊，可附掛於兄弟會終結者或聖騎士小隊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-grand-master-voldus-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
-        },
-        {
-          "id": "gk-voldus-sanc",
-          "nameEn": "Sanctuary",
-          "nameZh": "聖域庇護",
-          "type": "datasheet",
-          "textEn": "This unit has Stealth, and melee attacks targeting this unit suffer -1 to Hit rolls.",
-          "textZh": "所屬單位常駐 [隱匿]（遠程 -1 命中）且受到近戰攻擊時敵方命中 -1！"
-        },
-        {
-          "id": "gk-voldus-hammer",
-          "nameEn": "Hammer Aflame",
-          "nameZh": "烈焰戰鎚",
-          "type": "datasheet",
-          "textEn": "Each time this unit fights, roll 1D6 against one engaged enemy unit: 2-3 = 1 MW, 4-5 = D3 MW, 6 = D3+3 MW.",
-          "textZh": "每次近戰時指定 1 支交戰敵軍擲 1D6：2-3 造成 1、4-5 造成 D3、6 造成 D3+3 致命傷！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-grand-master-voldus-strategic-commander",
@@ -1668,7 +1757,23 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "gk-voldus-sanc",
+          "nameEn": "Sanctuary (Psychic)",
+          "nameZh": "聖域（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位具隱匿 (Stealth)；以本單位為目標的近戰攻擊命中 -1。"
+        },
+        {
+          "id": "gk-voldus-hammer",
+          "nameEn": "Hammer Aflame (Psychic)",
+          "nameZh": "烈焰戰錘（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位被選為近戰時，選一個接戰敵軍擲 D6：2-3 造成 1、4-5 造成 D3、6 造成 D3+3 點致命傷。"
         }
       ],
       "maxCopies": 1,
@@ -1686,9 +1791,9 @@
         "CHARACTER",
         "PSYKER",
         "TERMINATOR",
-        "GRENADES",
         "IMPERIUM",
-        "BROTHER-CAPTAIN"
+        "BROTHER-CAPTAIN",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -1716,7 +1821,7 @@
       "rangedWeapons": [
         {
           "id": "gk-bc-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -1727,21 +1832,6 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
-        },
-        {
-          "id": "gk-bc-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
           ]
         },
         {
@@ -1776,12 +1866,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-bc-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-bc-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -1797,49 +1902,49 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-bc-ranged",
-          "nameEn": "Ranged Weapon",
-          "nameZh": "遠程武器選擇",
+          "id": "gk-brother-captain-opt1",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-brother-captain-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter (Default)",
+              "id": "gk-brother-captain-opt1-std",
+              "labelEn": "Storm bolter (default)",
               "labelZh": "風暴爆彈槍（預設）"
             },
             {
-              "id": "psyc",
-              "labelEn": "Psycannon",
-              "labelZh": "靈能加農砲",
-              "replacesWeaponIds": [
-                "gk-bc-sb"
-              ],
-              "addsWeaponIds": [
-                "gk-bc-psyc"
-              ]
-            },
-            {
-              "id": "inc",
+              "id": "gk-brother-captain-opt1-1",
               "labelEn": "Incinerator",
               "labelZh": "淨化噴火器",
-              "replacesWeaponIds": [
-                "gk-bc-sb"
-              ],
               "addsWeaponIds": [
                 "gk-bc-inc"
+              ],
+              "deductsWeaponIds": [
+                "gk-bc-sb"
               ]
             },
             {
-              "id": "psil",
+              "id": "gk-brother-captain-opt1-2",
               "labelEn": "Psilencer",
               "labelZh": "靈能寂滅槍",
-              "replacesWeaponIds": [
-                "gk-bc-sb"
-              ],
               "addsWeaponIds": [
                 "gk-bc-psil"
+              ],
+              "deductsWeaponIds": [
+                "gk-bc-sb"
+              ]
+            },
+            {
+              "id": "gk-brother-captain-opt1-3",
+              "labelEn": "Psycannon",
+              "labelZh": "靈能加農砲",
+              "addsWeaponIds": [
+                "gk-bc-psyc"
+              ],
+              "deductsWeaponIds": [
+                "gk-bc-sb"
               ]
             }
           ]
@@ -1847,28 +1952,44 @@
       ],
       "abilities": [
         {
-          "id": "gk-bc-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-brother-captain-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader.",
-          "textZh": "具深度打擊，可附掛於兄弟會終結者或聖騎士小隊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-brother-captain-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-bc-hh",
           "nameEn": "Hammerhand (Psychic)",
           "nameZh": "鐵鎚之手（靈能）",
           "type": "datasheet",
-          "textEn": "While leading a unit, melee weapons equipped by models in that unit have [LETHAL HITS]. (TODO: 待勘誤核對 (11E) 確認次要技能條文)",
-          "textZh": "附掛領軍時，所屬單位近戰武器獲得 [致命命中 (LETHAL HITS)]（TODO: 待勘誤核對 (11E) 複核次要技能）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊近戰武器具 [LETHAL HITS]。"
+        },
+        {
+          "id": "gk-brother-captain-eye-of-judgement",
+          "nameEn": "Eye of Judgement (Psychic)",
+          "nameZh": "審判之眼（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "攻擊可重擲致傷。"
         }
       ],
       "maxCopies": 3,
@@ -1885,9 +2006,9 @@
         "INFANTRY",
         "CHARACTER",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
-        "BROTHERHOOD CHAMPION"
+        "BROTHERHOOD CHAMPION",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -1915,12 +2036,12 @@
       "rangedWeapons": [
         {
           "id": "gk-bch-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
           "attacks": "2",
-          "skill": "2+",
+          "skill": "3+",
           "strength": 5,
           "ap": -1,
           "damage": "1",
@@ -1932,7 +2053,7 @@
       "meleeWeapons": [
         {
           "id": "gk-bch-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -1950,36 +2071,44 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "gk-bch-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-brotherhood-champion-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader.",
-          "textZh": "具深度打擊，可附掛於突擊小隊或清剿小隊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-brotherhood-champion-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
-          "id": "gk-bch-adv",
-          "nameEn": "Martial Excellence",
-          "nameZh": "武藝卓絕",
+          "id": "gk-brotherhood-champion-clarion-of-haste",
+          "nameEn": "Clarion of Haste (Psychic)",
+          "nameZh": "疾行號角（靈能）",
           "type": "datasheet",
-          "textEn": "While leading a unit, that unit is eligible to declare a charge in a turn in which it Advanced.",
-          "textZh": "附掛領軍時，所屬單位突進後依然可宣告衝鋒！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，所屬單位突進後仍可宣告衝鋒。"
         },
         {
-          "id": "gk-bch-duel",
-          "nameEn": "Precision Strike",
-          "nameZh": "斬首決鬥",
+          "id": "gk-brotherhood-champion-inspiring-exemplar",
+          "nameEn": "Inspiring Exemplar",
+          "nameZh": "鼓舞典範",
           "type": "datasheet",
-          "textEn": "Each time this model destroys an enemy CHARACTER in the Fight phase, gain 1 CP and permanently add +1 Attack to its Nemesis Force Weapon.",
-          "textZh": "近戰斬殺敵方角色時立即獲得 +1 CP，並讓自身武器攻擊次數永久 +1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段每消滅一個敵方角色模型，獲得 1 CP，且涅墨西斯武器攻擊次數永久 +1。"
         }
       ],
       "maxCopies": 3,
@@ -2026,12 +2155,12 @@
       "rangedWeapons": [
         {
           "id": "gk-bchap-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
           "attacks": "2",
-          "skill": "3+",
+          "skill": "2+",
           "strength": 5,
           "ap": -1,
           "damage": "1",
@@ -2043,8 +2172,8 @@
       "meleeWeapons": [
         {
           "id": "gk-bchap-croz",
-          "nameEn": "Crozius Arcanum",
-          "nameZh": "權杖克羅修斯",
+          "nameEn": "Crozius arcanum",
+          "nameZh": "權杖法器",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
@@ -2052,44 +2181,51 @@
           "strength": 6,
           "ap": -1,
           "damage": "2",
-          "keywords": [
-            "PSYCHIC"
-          ]
+          "keywords": []
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "gk-bchap-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-brotherhood-chaplain-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader (11E Pack v1.0 confirmed).",
-          "textZh": "具深度打擊與領袖，可附掛於終結者或聖騎士小隊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-brotherhood-chaplain-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
-          "id": "gk-bchap-charge",
-          "nameEn": "Words of Power",
-          "nameZh": "力量聖言",
+          "id": "gk-brotherhood-chaplain-zealous-path",
+          "nameEn": "Zealous Path",
+          "nameZh": "狂熱之路",
           "type": "datasheet",
-          "textEn": "While leading a unit, you can re-roll Charge rolls made for that unit.",
-          "textZh": "附掛領軍時，所屬單位可重擲衝鋒擲骰！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，可重擲所屬單位的衝鋒擲骰。"
         },
         {
-          "id": "gk-bchap-spirit",
-          "nameEn": "Spiritual Leader",
-          "nameZh": "精神領袖",
+          "id": "gk-brotherhood-chaplain-litanies-of-sanctity",
+          "nameEn": "Litanies of Sanctity",
+          "nameZh": "聖潔連禱",
           "type": "datasheet",
-          "textEn": "Once per battle, start of any phase: remove Battle-shock from one friendly GREY KNIGHTS unit within 12\".",
-          "textZh": "每場限 1 次，任一階段開始解除 12\" 內 1 支友軍灰騎士的震撼狀態。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，任一階段開始時，選 12\" 內一個受戰鬥震懾的友方灰騎士單位，解除其戰鬥震懾。",
+          "oncePerBattle": true
         }
       ],
       "maxCopies": 3,
@@ -2155,21 +2291,6 @@
           ]
         },
         {
-          "id": "gk-lib-sb",
-          "nameEn": "Storm Bolter",
-          "nameZh": "風暴爆彈槍",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "2",
-          "skill": "2+",
-          "strength": 5,
-          "ap": -1,
-          "damage": "1",
-          "keywords": [
-            "RAPID FIRE 2"
-          ]
-        },
-        {
           "id": "gk-lib-combi",
           "nameEn": "Combi-weapon",
           "nameZh": "複合武器",
@@ -2185,12 +2306,27 @@
             "DEVASTATING WOUNDS",
             "RAPID FIRE 1"
           ]
+        },
+        {
+          "id": "gk-lib-sb",
+          "nameEn": "Storm bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-lib-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -2206,27 +2342,32 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-lib-gun",
-          "nameEn": "Optional Sidearm",
-          "nameZh": "副武器選擇",
-          "kind": "weapon-swap",
+          "id": "gk-brotherhood-librarian-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-brotherhood-librarian-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter (Default)",
-              "labelZh": "風暴爆彈槍（預設）"
+              "id": "gk-brotherhood-librarian-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "combi",
+              "id": "gk-brotherhood-librarian-opt1-1",
               "labelEn": "Combi-weapon",
-              "labelZh": "換裝複合武器",
-              "replacesWeaponIds": [
-                "gk-lib-sb"
-              ],
+              "labelZh": "複合武器",
               "addsWeaponIds": [
                 "gk-lib-combi"
+              ]
+            },
+            {
+              "id": "gk-brotherhood-librarian-opt1-2",
+              "labelEn": "Storm bolter",
+              "labelZh": "風暴爆彈槍",
+              "addsWeaponIds": [
+                "gk-lib-sb"
               ]
             }
           ]
@@ -2234,36 +2375,44 @@
       ],
       "abilities": [
         {
-          "id": "gk-lib-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-brotherhood-librarian-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader.",
-          "textZh": "具深度打擊，可附掛於終結者或聖騎士小隊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-brotherhood-librarian-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-lib-hood",
           "nameEn": "Sanctic Hood",
           "nameZh": "神聖靈能兜帽",
           "type": "datasheet",
-          "textEn": "While leading a unit, models in that unit have Feel No Pain 4+ against Psychic Attacks.",
-          "textZh": "附掛領軍時，全隊對 [靈能攻擊] 獲得 4+ 無懼傷痛。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，全隊對靈能攻擊具 FNP 4+。"
         },
         {
           "id": "gk-lib-halo",
-          "nameEn": "Haloed in Soulfire",
-          "nameZh": "魂火光環",
+          "nameEn": "Haloed in Soulfire (Psychic)",
+          "nameZh": "魂火光輪（靈能）",
           "type": "datasheet",
-          "textEn": "While leading a unit, that unit can only be selected as the target of an attack if the attacking model is within 18\".",
-          "textZh": "附掛領軍時，敵軍僅能在 18\" 內才能瞄準本單位（類孤獨特務遠程防護）！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "帶領部隊時，只有 18\" 內的敵方模型能以遠程攻擊指定所屬單位。"
         }
       ],
       "maxCopies": 3,
@@ -2281,7 +2430,8 @@
         "CHARACTER",
         "PSYKER",
         "IMPERIUM",
-        "BROTHERHOOD TECHMARINE"
+        "BROTHERHOOD TECHMARINE",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -2308,48 +2458,31 @@
       ],
       "rangedWeapons": [
         {
-          "id": "gk-tm-bp",
-          "nameEn": "Bolt Pistol",
-          "nameZh": "爆彈手槍",
+          "id": "gk-brotherhood-techmarine-forge-bolter",
+          "nameEn": "Forge bolter",
+          "nameZh": "鍛造爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "gk-brotherhood-techmarine-grav-pistol",
+          "nameEn": "Grav-pistol",
+          "nameZh": "重力手槍",
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
           "strength": 4,
-          "ap": 0,
-          "damage": "1",
+          "ap": -1,
+          "damage": "2",
           "keywords": [
-            "PISTOL"
-          ]
-        },
-        {
-          "id": "gk-tm-flamer",
-          "nameEn": "Flamer",
-          "nameZh": "噴火器",
-          "type": "ranged",
-          "range": "12\"",
-          "attacks": "D6",
-          "skill": "N/A",
-          "strength": 4,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "IGNORES COVER",
-            "TORRENT"
-          ]
-        },
-        {
-          "id": "gk-tm-pc",
-          "nameEn": "Plasma Cutter",
-          "nameZh": "電漿切割槍",
-          "type": "ranged",
-          "range": "12\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 7,
-          "ap": -2,
-          "damage": "1",
-          "keywords": [
+            "ANTI-VEHICLE 2+",
             "PISTOL"
           ]
         }
@@ -2357,28 +2490,26 @@
       "meleeWeapons": [
         {
           "id": "gk-tm-axe",
-          "nameEn": "Omnissian Power Axe",
+          "nameEn": "Omnissian power axe",
           "nameZh": "萬機神動力斧",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
-          "skill": "2+",
+          "skill": "3+",
           "strength": 6,
           "ap": -2,
           "damage": "2",
-          "keywords": [
-            "PSYCHIC"
-          ]
+          "keywords": []
         },
         {
           "id": "gk-tm-servo",
-          "nameEn": "Servo-arms",
+          "nameEn": "Servo-arm",
           "nameZh": "伺服機械臂",
           "type": "melee",
           "range": "Melee",
-          "attacks": "2",
+          "attacks": "1",
           "skill": "3+",
-          "strength": 6,
+          "strength": 8,
           "ap": -2,
           "damage": "3",
           "keywords": [
@@ -2389,36 +2520,52 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "gk-tm-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-brotherhood-techmarine-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader.",
-          "textZh": "具深度打擊，可附掛於突擊／淨化者／清剿小隊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-brotherhood-techmarine-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+        },
+        {
+          "id": "gk-brotherhood-techmarine-techmarine",
+          "nameEn": "Techmarine",
+          "nameZh": "科技軍士",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "3\" 內有友方灰騎士載具時，具獨行特務 (Lone Operative)。"
         },
         {
           "id": "gk-tm-bless",
           "nameEn": "Blessing of the Omnissiah",
           "nameZh": "萬機神賜福",
           "type": "datasheet",
-          "textEn": "In your Command phase, heal one friendly GREY KNIGHTS VEHICLE within 3\" for D3 wounds and give it +1 to Hit (TODO: 待勘誤核對 (11E)).",
-          "textZh": "我方指揮階段修復 3\" 內友軍灰騎士載具 D3 血量並賦予命中 +1（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，選 3\" 內一個友方灰騎士載具，恢復最多 D3 點生命值；直到你的下個指揮階段，其攻擊命中 +1。每個模型每回合限一次。"
         },
         {
           "id": "gk-tm-guard",
           "nameEn": "Guardians of the Machine",
           "nameZh": "機械守衛者",
           "type": "datasheet",
-          "textEn": "When an enemy charges a friendly GREY KNIGHTS VEHICLE within 6\", you can use Heroic Intervention on this unit for -1 CP regardless of other uses this phase (11E Pack v1.0).",
-          "textZh": "敵軍衝鋒 6\" 內友軍灰騎士載具時，可對本單位以 -1 CP 使用「英勇干預」且不受同階段限用 1 次限制（11 版 Pack v1.0 更新）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "敵軍結束衝鋒並與本單位 6\" 內的友方灰騎士載具接戰時，可對本單位使用「英勇介入 (Heroic Intervention)」，不受其他使用次數限制；該次 CP -1，且不妨礙其他單位使用。"
         }
       ],
       "maxCopies": 3,
@@ -2436,9 +2583,9 @@
         "CHARACTER",
         "PSYKER",
         "TERMINATOR",
-        "GRENADES",
         "IMPERIUM",
-        "GRAND MASTER"
+        "GRAND MASTER",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -2466,7 +2613,7 @@
       "rangedWeapons": [
         {
           "id": "gk-gm-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -2477,21 +2624,6 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
-        },
-        {
-          "id": "gk-gm-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
           ]
         },
         {
@@ -2526,12 +2658,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-gm-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-gm-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -2547,49 +2694,49 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-gm-ranged",
-          "nameEn": "Ranged Weapon",
-          "nameZh": "遠程武器選擇",
+          "id": "gk-grand-master-opt1",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-grand-master-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter (Default)",
+              "id": "gk-grand-master-opt1-std",
+              "labelEn": "Storm bolter (default)",
               "labelZh": "風暴爆彈槍（預設）"
             },
             {
-              "id": "psyc",
-              "labelEn": "Psycannon",
-              "labelZh": "靈能加農砲",
-              "replacesWeaponIds": [
-                "gk-gm-sb"
-              ],
-              "addsWeaponIds": [
-                "gk-gm-psyc"
-              ]
-            },
-            {
-              "id": "inc",
+              "id": "gk-grand-master-opt1-1",
               "labelEn": "Incinerator",
               "labelZh": "淨化噴火器",
-              "replacesWeaponIds": [
-                "gk-gm-sb"
-              ],
               "addsWeaponIds": [
                 "gk-gm-inc"
+              ],
+              "deductsWeaponIds": [
+                "gk-gm-sb"
               ]
             },
             {
-              "id": "psil",
+              "id": "gk-grand-master-opt1-2",
               "labelEn": "Psilencer",
               "labelZh": "靈能寂滅槍",
-              "replacesWeaponIds": [
-                "gk-gm-sb"
-              ],
               "addsWeaponIds": [
                 "gk-gm-psil"
+              ],
+              "deductsWeaponIds": [
+                "gk-gm-sb"
+              ]
+            },
+            {
+              "id": "gk-grand-master-opt1-3",
+              "labelEn": "Psycannon",
+              "labelZh": "靈能加農砲",
+              "addsWeaponIds": [
+                "gk-gm-psyc"
+              ],
+              "deductsWeaponIds": [
+                "gk-gm-sb"
               ]
             }
           ]
@@ -2597,36 +2744,28 @@
       ],
       "abilities": [
         {
-          "id": "gk-gm-core",
-          "nameEn": "Deep Strike, Leader",
-          "nameZh": "深度打擊、領袖",
+          "id": "gk-grand-master-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Leader.",
-          "textZh": "具深度打擊，可附掛於兄弟會終結者或聖騎士小隊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-grand-master-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
-        },
-        {
-          "id": "gk-gm-strat",
-          "nameEn": "Warrior Strategist",
-          "nameZh": "戰士戰略家",
-          "type": "datasheet",
-          "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1 CP.",
-          "textZh": "每戰輪限 1 次，對本單位使用任何計謀時費用 -1 CP！"
-        },
-        {
-          "id": "gk-gm-might",
-          "nameEn": "Might of Titan",
-          "nameZh": "泰坦之力",
-          "type": "datasheet",
-          "textEn": "Once per battle, start of the Fight phase: add +3 Attacks and +3 Strength to this model's melee weapons until end of phase.",
-          "textZh": "每場限 1 次，近戰階段開始令自身近戰武器攻擊次數 +3 且力量 +3！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-grand-master-strategic-commander",
@@ -2634,7 +2773,25 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "gk-grand-master-tactical-leader",
+          "nameEn": "Tactical Leader (Once per battle round, per army)",
+          "nameZh": "戰術領袖",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每戰輪全軍一次：對本單位使用核心計謀時，該次 CP 消耗 -1。",
+          "oncePerBattle": true
+        },
+        {
+          "id": "gk-gm-might",
+          "nameEn": "Might of Titan (Psychic)",
+          "nameZh": "泰坦之力（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，近戰階段開始時發動：本階段內本模型近戰武器攻擊次數與力量 +3。",
+          "oncePerBattle": true
         }
       ],
       "maxCopies": 3,
@@ -2666,7 +2823,9 @@
         "w": 13,
         "ld": "6+",
         "oc": 4,
-        "baseSize": "120x92mm Oval"
+        "baseSize": "120x92mm Oval",
+        "damagedThreshold": 4,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -2681,8 +2840,40 @@
       ],
       "rangedWeapons": [
         {
+          "id": "gk-gmndk-gpsil",
+          "nameEn": "Gatling psilencer",
+          "nameZh": "加特林靈能寂滅砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
+          ]
+        },
+        {
+          "id": "gk-gmndk-hinc",
+          "nameEn": "Heavy incinerator",
+          "nameZh": "重型淨化噴火器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2D6",
+          "skill": "N/A",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "IGNORES COVER",
+            "TORRENT"
+          ]
+        },
+        {
           "id": "gk-gmndk-hpsyc",
-          "nameEn": "Heavy Psycannon",
+          "nameEn": "Heavy psycannon",
           "nameZh": "重型靈能加農砲",
           "type": "ranged",
           "range": "24\"",
@@ -2714,40 +2905,8 @@
           ]
         },
         {
-          "id": "gk-gmndk-hinc",
-          "nameEn": "Heavy Incinerator",
-          "nameZh": "重型淨化噴火器",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "2D6",
-          "skill": "N/A",
-          "strength": 6,
-          "ap": -1,
-          "damage": "1",
-          "keywords": [
-            "IGNORES COVER",
-            "TORRENT"
-          ]
-        },
-        {
-          "id": "gk-gmndk-gpsil",
-          "nameEn": "Gatling Psilencer",
-          "nameZh": "加特林靈能寂滅砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "12",
-          "skill": "3+",
-          "strength": 6,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "PSYCHIC",
-            "SUSTAINED HITS 1"
-          ]
-        },
-        {
           "id": "gk-gmndk-frag",
-          "nameEn": "Fragstorm Grenade Launcher",
+          "nameEn": "Fragstorm grenade launcher",
           "nameZh": "破片風暴榴彈發射器",
           "type": "ranged",
           "range": "18\"",
@@ -2763,8 +2922,21 @@
       ],
       "meleeWeapons": [
         {
+          "id": "gk-grand-master-dreadknight-dreadfists",
+          "nameEn": "Dreadfists",
+          "nameZh": "無畏鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
           "id": "gk-gmndk-hammer",
-          "nameEn": "Nemesis Daemon Greathammer",
+          "nameEn": "Nemesis daemon greathammer",
           "nameZh": "復仇者獵魔巨鎚",
           "type": "melee",
           "range": "Melee",
@@ -2778,9 +2950,24 @@
           ]
         },
         {
+          "id": "gk-gmndk-flail",
+          "nameEn": "Nemesis flail",
+          "nameZh": "復仇者連枷",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
+        },
+        {
           "id": "gk-gmndk-sword-st",
-          "nameEn": "Nemesis Greatsword (Strike)",
-          "nameZh": "復仇者巨劍（重劈）",
+          "nameEn": "Nemesis greatsword - strike",
+          "nameZh": "復仇者巨劍（打擊）",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
@@ -2794,7 +2981,7 @@
         },
         {
           "id": "gk-gmndk-sword-sw",
-          "nameEn": "Nemesis Greatsword (Sweep)",
+          "nameEn": "Nemesis greatsword - sweep",
           "nameZh": "復仇者巨劍（橫掃）",
           "type": "melee",
           "range": "Melee",
@@ -2809,7 +2996,7 @@
         },
         {
           "id": "gk-gmndk-mace",
-          "nameEn": "Nemesis Mace",
+          "nameEn": "Nemesis mace",
           "nameZh": "復仇者釘頭鎚",
           "type": "melee",
           "range": "Melee",
@@ -2823,122 +3010,186 @@
             "PRECISION",
             "PSYCHIC"
           ]
-        },
-        {
-          "id": "gk-gmndk-flail",
-          "nameEn": "Nemesis Flail",
-          "nameZh": "復仇者連枷",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "10",
-          "skill": "2+",
-          "strength": 5,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
-          ]
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-gmndk-melee",
-          "nameEn": "Melee Weapon",
-          "nameZh": "近戰主武器",
+          "id": "gk-grand-master-dreadknight-opt1",
+          "nameEn": "Replace Dreadfists",
+          "nameZh": "替換：無畏鐵拳",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "hammer",
+          "defaultChoiceId": "gk-grand-master-dreadknight-opt1-std",
           "choices": [
             {
-              "id": "hammer",
-              "labelEn": "Nemesis Daemon Greathammer (Default)",
-              "labelZh": "復仇者獵魔巨鎚（預設）"
+              "id": "gk-grand-master-dreadknight-opt1-std",
+              "labelEn": "Dreadfists (default)",
+              "labelZh": "無畏鐵拳（預設）"
             },
             {
-              "id": "sword",
-              "labelEn": "Nemesis Greatsword",
-              "labelZh": "復仇者巨劍",
-              "replacesWeaponIds": [
+              "id": "gk-grand-master-dreadknight-opt1-1",
+              "labelEn": "Nemesis daemon greathammer",
+              "labelZh": "復仇者獵魔巨鎚",
+              "addsWeaponIds": [
                 "gk-gmndk-hammer"
               ],
+              "deductsWeaponIds": [
+                "gk-grand-master-dreadknight-dreadfists"
+              ]
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt1-2",
+              "labelEn": "Nemesis flail",
+              "labelZh": "復仇者連枷",
+              "addsWeaponIds": [
+                "gk-gmndk-flail"
+              ],
+              "deductsWeaponIds": [
+                "gk-grand-master-dreadknight-dreadfists"
+              ]
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt1-3",
+              "labelEn": "Nemesis greatsword",
+              "labelZh": "復仇者巨劍",
               "addsWeaponIds": [
                 "gk-gmndk-sword-st",
                 "gk-gmndk-sword-sw"
+              ],
+              "deductsWeaponIds": [
+                "gk-grand-master-dreadknight-dreadfists"
               ]
             },
             {
-              "id": "mace",
-              "labelEn": "Nemesis Mace (Anti-Character 2+)",
-              "labelZh": "復仇者釘頭鎚（反角色 2+）",
-              "replacesWeaponIds": [
-                "gk-gmndk-hammer"
-              ],
+              "id": "gk-grand-master-dreadknight-opt1-4",
+              "labelEn": "Nemesis mace",
+              "labelZh": "復仇者釘頭鎚",
               "addsWeaponIds": [
                 "gk-gmndk-mace"
-              ]
-            },
-            {
-              "id": "flail",
-              "labelEn": "Nemesis Flail",
-              "labelZh": "復仇者連枷",
-              "replacesWeaponIds": [
-                "gk-gmndk-hammer"
               ],
-              "addsWeaponIds": [
-                "gk-gmndk-flail"
+              "deductsWeaponIds": [
+                "gk-grand-master-dreadknight-dreadfists"
               ]
             }
           ]
         },
         {
-          "id": "opt-gk-gmndk-ranged",
-          "nameEn": "Ranged Loadout (MFM v1.7: +15 Heavy Psycannon / +15 Sublimator)",
-          "nameZh": "雙臂重火（重靈能砲 +15／昇華熱熔 +15）",
-          "kind": "weapon-swap",
+          "id": "gk-grand-master-dreadknight-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "hinc-gpsil",
+          "defaultChoiceId": "gk-grand-master-dreadknight-opt2-std",
           "choices": [
             {
-              "id": "hinc-gpsil",
-              "labelEn": "Heavy Incinerator + Gatling Psilencer (0 pts)",
-              "labelZh": "重型噴火器＋加特林寂滅砲（0 分）"
+              "id": "gk-grand-master-dreadknight-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "hpsyc-hinc",
-              "labelEn": "Heavy Psycannon + Heavy Incinerator (+15 pts)",
-              "labelZh": "重型靈能砲＋重型噴火器（+15 分）",
-              "pointsDelta": 15,
-              "replacesWeaponIds": [
+              "id": "gk-grand-master-dreadknight-opt2-1",
+              "labelEn": "Gatling psilencer",
+              "labelZh": "加特林靈能寂滅砲",
+              "addsWeaponIds": [
                 "gk-gmndk-gpsil"
-              ],
+              ]
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt2-2",
+              "labelEn": "Heavy incinerator",
+              "labelZh": "重型淨化噴火器",
+              "addsWeaponIds": [
+                "gk-gmndk-hinc"
+              ]
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt2-3",
+              "labelEn": "Heavy psycannon (+15 pts)",
+              "labelZh": "重型靈能加農砲（+15 pts）",
               "addsWeaponIds": [
                 "gk-gmndk-hpsyc"
+              ],
+              "pointsDelta": 15
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt2-4",
+              "labelEn": "Sublimator (+15 pts)",
+              "labelZh": "昇華熱熔砲（+15 pts）",
+              "addsWeaponIds": [
+                "gk-gmndk-sub"
+              ],
+              "pointsDelta": 15
+            }
+          ]
+        },
+        {
+          "id": "gk-grand-master-dreadknight-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-grand-master-dreadknight-opt3-std",
+          "choices": [
+            {
+              "id": "gk-grand-master-dreadknight-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt3-1",
+              "labelEn": "Gatling psilencer",
+              "labelZh": "加特林靈能寂滅砲",
+              "addsWeaponIds": [
+                "gk-gmndk-gpsil"
               ]
             },
             {
-              "id": "hpsyc-sub",
-              "labelEn": "Heavy Psycannon + Sublimator (+30 pts)",
-              "labelZh": "重型靈能砲＋昇華熱熔砲（+30 分）",
-              "pointsDelta": 30,
-              "replacesWeaponIds": [
-                "gk-gmndk-hinc",
-                "gk-gmndk-gpsil"
-              ],
+              "id": "gk-grand-master-dreadknight-opt3-2",
+              "labelEn": "Heavy incinerator",
+              "labelZh": "重型淨化噴火器",
               "addsWeaponIds": [
-                "gk-gmndk-hpsyc",
-                "gk-gmndk-sub"
+                "gk-gmndk-hinc"
               ]
             },
             {
-              "id": "sub-hinc",
-              "labelEn": "Sublimator + Heavy Incinerator (+15 pts)",
-              "labelZh": "昇華熱熔砲＋重型噴火器（+15 分）",
-              "pointsDelta": 15,
-              "replacesWeaponIds": [
-                "gk-gmndk-gpsil"
+              "id": "gk-grand-master-dreadknight-opt3-3",
+              "labelEn": "Heavy psycannon (+15 pts)",
+              "labelZh": "重型靈能加農砲（+15 pts）",
+              "addsWeaponIds": [
+                "gk-gmndk-hpsyc"
               ],
+              "pointsDelta": 15
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt3-4",
+              "labelEn": "Sublimator (+15 pts)",
+              "labelZh": "昇華熱熔砲（+15 pts）",
               "addsWeaponIds": [
                 "gk-gmndk-sub"
+              ],
+              "pointsDelta": 15
+            }
+          ]
+        },
+        {
+          "id": "gk-grand-master-dreadknight-opt4",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-grand-master-dreadknight-opt4-std",
+          "choices": [
+            {
+              "id": "gk-grand-master-dreadknight-opt4-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-grand-master-dreadknight-opt4-1",
+              "labelEn": "Fragstorm grenade launcher",
+              "labelZh": "破片風暴榴彈發射器",
+              "addsWeaponIds": [
+                "gk-gmndk-frag"
               ]
             }
           ]
@@ -2946,36 +3197,28 @@
       ],
       "abilities": [
         {
-          "id": "gk-gmndk-core",
-          "nameEn": "Deadly Demise D3, Deep Strike",
-          "nameZh": "致命殉爆 D3、深度打擊",
+          "id": "gk-grand-master-dreadknight-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "Deadly Demise D3, Deep Strike.",
-          "textZh": "陣亡殉爆 D3；具深度打擊且可無限之門傳送！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "gk-grand-master-dreadknight-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
-        },
-        {
-          "id": "gk-gmndk-surge",
-          "nameEn": "Surge of Wrath",
-          "nameZh": "狂怒湧現",
-          "type": "datasheet",
-          "textEn": "Melee attacks targeting a MONSTER or VEHICLE unit re-roll Hit, Wound, and Damage rolls!",
-          "textZh": "近戰攻擊敵方巨獸或載具時，命中、致傷、傷害全部可重擲！"
-        },
-        {
-          "id": "gk-gmndk-strat",
-          "nameEn": "Warrior Strategist",
-          "nameZh": "戰士戰略家",
-          "type": "datasheet",
-          "textEn": "Once per battle round, reduce the CP cost of a Stratagem targeting this unit by 1 CP.",
-          "textZh": "每戰輪限 1 次，對本單位使用計謀費用 -1 CP。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-grand-master-dreadknight-strategic-commander",
@@ -2983,7 +3226,24 @@
           "nameZh": "戰略指揮官",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且未陣亡，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "gk-gmndk-surge",
+          "nameEn": "Surge of Wrath (Psychic)",
+          "nameZh": "怒火湧動（靈能）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊怪獸或載具可重擲命中、致傷與傷害。"
+        },
+        {
+          "id": "gk-grand-master-dreadknight-tactical-leader",
+          "nameEn": "Tactical Leader (Once per battle round, per army)",
+          "nameZh": "戰術領袖",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每戰輪全軍一次：對本單位使用核心計謀時，該次 CP 消耗 -1。",
+          "oncePerBattle": true
         }
       ],
       "maxCopies": 3,
@@ -3030,24 +3290,9 @@
       ],
       "rangedWeapons": [
         {
-          "id": "gk-vd-las",
-          "nameEn": "Twin Lascannon",
-          "nameZh": "雙聯雷射加農砲",
-          "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
-          "skill": "3+",
-          "strength": 12,
-          "ap": -3,
-          "damage": "D6+1",
-          "keywords": [
-            "TWIN-LINKED"
-          ]
-        },
-        {
           "id": "gk-vd-ac",
-          "nameEn": "Assault Cannon",
-          "nameZh": "突擊加農砲",
+          "nameEn": "Assault cannon",
+          "nameZh": "突擊機砲",
           "type": "ranged",
           "range": "24\"",
           "attacks": "6",
@@ -3060,8 +3305,23 @@
           ]
         },
         {
+          "id": "gk-vd-sb",
+          "nameEn": "Storm bolter",
+          "nameZh": "風暴爆彈槍",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 2"
+          ]
+        },
+        {
           "id": "gk-vd-hpc-s",
-          "nameEn": "Heavy Plasma Cannon (Standard)",
+          "nameEn": "Heavy plasma cannon - standard",
           "nameZh": "重型電漿加農砲（標準）",
           "type": "ranged",
           "range": "36\"",
@@ -3076,8 +3336,8 @@
         },
         {
           "id": "gk-vd-hpc-o",
-          "nameEn": "Heavy Plasma Cannon (Supercharge)",
-          "nameZh": "重型電漿加農砲（過載）",
+          "nameEn": "Heavy plasma cannon - supercharge",
+          "nameZh": "重型電漿加農砲（超載）",
           "type": "ranged",
           "range": "36\"",
           "attacks": "D3",
@@ -3091,24 +3351,24 @@
           ]
         },
         {
-          "id": "gk-vd-sb",
-          "nameEn": "Storm Bolter",
-          "nameZh": "風暴爆彈槍",
+          "id": "gk-vd-las",
+          "nameEn": "Twin lascannon",
+          "nameZh": "雙聯雷射砲",
           "type": "ranged",
-          "range": "24\"",
-          "attacks": "2",
+          "range": "48\"",
+          "attacks": "1",
           "skill": "3+",
-          "strength": 5,
-          "ap": -1,
-          "damage": "1",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
           "keywords": [
-            "RAPID FIRE 2"
+            "TWIN-LINKED"
           ]
         },
         {
           "id": "gk-vd-hf",
-          "nameEn": "Heavy Flamer",
-          "nameZh": "重型噴火器",
+          "nameEn": "Heavy flamer",
+          "nameZh": "重型火焰噴射器",
           "type": "ranged",
           "range": "12\"",
           "attacks": "D6",
@@ -3125,7 +3385,7 @@
       "meleeWeapons": [
         {
           "id": "gk-vd-dcw",
-          "nameEn": "Dreadnought Combat Weapon",
+          "nameEn": "Dreadnought combat weapon",
           "nameZh": "無畏戰鬥巨臂",
           "type": "melee",
           "range": "Melee",
@@ -3139,65 +3399,65 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-vd-main",
-          "nameEn": "Main Arm Weapon",
-          "nameZh": "右臂重火",
+          "id": "gk-venerable-dreadnought-opt1",
+          "nameEn": "Replace Assault cannon",
+          "nameZh": "替換：突擊機砲",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "las",
+          "defaultChoiceId": "gk-venerable-dreadnought-opt1-std",
           "choices": [
             {
-              "id": "las",
-              "labelEn": "Twin Lascannon (Default)",
-              "labelZh": "雙聯雷射加農砲（預設）"
+              "id": "gk-venerable-dreadnought-opt1-std",
+              "labelEn": "Assault cannon (default)",
+              "labelZh": "突擊機砲（預設）"
             },
             {
-              "id": "ac",
-              "labelEn": "Assault Cannon",
-              "labelZh": "突擊加農砲",
-              "replacesWeaponIds": [
-                "gk-vd-las"
-              ],
+              "id": "gk-venerable-dreadnought-opt1-1",
+              "labelEn": "Heavy plasma cannon",
+              "labelZh": "重型電漿加農砲",
               "addsWeaponIds": [
+                "gk-vd-hpc-s",
+                "gk-vd-hpc-o"
+              ],
+              "deductsWeaponIds": [
                 "gk-vd-ac"
               ]
             },
             {
-              "id": "hpc",
-              "labelEn": "Heavy Plasma Cannon",
-              "labelZh": "重型電漿加農砲",
-              "replacesWeaponIds": [
+              "id": "gk-venerable-dreadnought-opt1-2",
+              "labelEn": "Twin lascannon",
+              "labelZh": "雙聯雷射砲",
+              "addsWeaponIds": [
                 "gk-vd-las"
               ],
-              "addsWeaponIds": [
-                "gk-vd-hpc-s",
-                "gk-vd-hpc-o"
+              "deductsWeaponIds": [
+                "gk-vd-ac"
               ]
             }
           ]
         },
         {
-          "id": "opt-gk-vd-aux",
-          "nameEn": "Auxiliary Weapon",
-          "nameZh": "輔助副武",
+          "id": "gk-venerable-dreadnought-opt2",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-venerable-dreadnought-opt2-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter (Default)",
+              "id": "gk-venerable-dreadnought-opt2-std",
+              "labelEn": "Storm bolter (default)",
               "labelZh": "風暴爆彈槍（預設）"
             },
             {
-              "id": "hf",
-              "labelEn": "Heavy Flamer",
-              "labelZh": "重型噴火器",
-              "replacesWeaponIds": [
-                "gk-vd-sb"
-              ],
+              "id": "gk-venerable-dreadnought-opt2-1",
+              "labelEn": "Heavy flamer",
+              "labelZh": "重型火焰噴射器",
               "addsWeaponIds": [
                 "gk-vd-hf"
+              ],
+              "deductsWeaponIds": [
+                "gk-vd-sb"
               ]
             }
           ]
@@ -3205,28 +3465,36 @@
       ],
       "abilities": [
         {
-          "id": "gk-vd-core",
-          "nameEn": "Deadly Demise 1, Deep Strike",
-          "nameZh": "致命殉爆 1、深度打擊",
+          "id": "gk-venerable-dreadnought-deadly-demise-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命殉爆 1",
           "type": "core",
-          "textEn": "Deadly Demise 1, Deep Strike.",
-          "textZh": "11 版榮耀無畏擁有角色關鍵字、深度打擊與無限之門！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 1 點致命傷。"
+        },
+        {
+          "id": "gk-venerable-dreadnought-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-vd-guide",
-          "nameEn": "Guidance of the Ancients",
-          "nameZh": "先賢指引",
+          "nameEn": "Guidance of the Ancients (Psychic)",
+          "nameZh": "古賢指引（靈能）",
           "type": "datasheet",
-          "textEn": "After this unit has shot, select one enemy unit hit: until end of phase, friendly GREY KNIGHTS attacks targeting it add +1 to Hit rolls.",
-          "textZh": "射擊命中敵方單位後標記該敵軍，本階段全軍灰騎士打它命中 +1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，選一個被命中的敵軍單位：本階段內你的灰騎士攻擊它命中 +1。"
         }
       ],
       "maxCopies": 3,
@@ -3244,9 +3512,9 @@
         "BATTLELINE",
         "PSYKER",
         "TERMINATOR",
-        "GRENADES",
         "IMPERIUM",
-        "BROTHERHOOD TERMINATOR SQUAD"
+        "BROTHERHOOD TERMINATOR SQUAD",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -3282,7 +3550,7 @@
       "rangedWeapons": [
         {
           "id": "gk-bt-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -3293,22 +3561,8 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
-        },
-        {
-          "id": "gk-bt-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
-          ]
+          ],
+          "baseline": true
         },
         {
           "id": "gk-bt-inc",
@@ -3342,12 +3596,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-bt-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-bt-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -3363,100 +3632,197 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-bt-heavy",
-          "nameEn": "Special Weapon (1 per 5 models — MFM v1.7: +5 pts/Psycannon)",
-          "nameZh": "每 5 人 1 門重火（靈能加農砲 +5 分）",
+          "id": "gk-brotherhood-terminator-squad-opt1",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-brotherhood-terminator-squad-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter (0 pts)",
-              "labelZh": "風暴爆彈槍（0 分）"
+              "id": "gk-brotherhood-terminator-squad-opt1-std",
+              "labelEn": "Storm bolter (default)",
+              "labelZh": "風暴爆彈槍（預設）"
             },
             {
-              "id": "psyc",
-              "labelEn": "Psycannon (+5 pts)",
-              "labelZh": "靈能加農砲（+5 分）",
-              "pointsDelta": 5,
-              "addsWeaponIds": [
-                "gk-bt-psyc"
-              ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
-              "deductsWeaponIds": [
-                "gk-bt-sb"
-              ]
-            },
-            {
-              "id": "inc",
-              "labelEn": "Incinerator (0 pts)",
-              "labelZh": "淨化噴火器（0 分）",
+              "id": "gk-brotherhood-terminator-squad-opt1-1",
+              "labelEn": "Incinerator",
+              "labelZh": "淨化噴火器",
               "addsWeaponIds": [
                 "gk-bt-inc"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
               "deductsWeaponIds": [
                 "gk-bt-sb"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
             },
             {
-              "id": "psil",
-              "labelEn": "Psilencer (0 pts)",
-              "labelZh": "靈能寂滅槍（0 分）",
+              "id": "gk-brotherhood-terminator-squad-opt1-2",
+              "labelEn": "Psilencer",
+              "labelZh": "靈能寂滅槍",
               "addsWeaponIds": [
                 "gk-bt-psil"
               ],
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ],
               "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "gk-brotherhood-terminator-squad-opt1-3",
+              "labelEn": "Psycannon (+5 pts)",
+              "labelZh": "靈能加農砲（+5 pts）",
+              "addsWeaponIds": [
+                "gk-bt-psyc"
+              ],
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ],
+              "pointsDelta": 5,
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            }
+          ],
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 2
+        },
+        {
+          "id": "gk-brotherhood-terminator-squad-opt2",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-brotherhood-terminator-squad-opt2-std",
+          "choices": [
+            {
+              "id": "gk-brotherhood-terminator-squad-opt2-std",
+              "labelEn": "Storm bolter (default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "gk-brotherhood-terminator-squad-opt2-1",
+              "labelEn": "Apothecary's narthecium",
+              "labelZh": "藥劑師醫療護臂",
+              "grantsAbilityNoteZh": "藥劑師醫療護臂：你的指揮階段，持有者在場時，所屬單位可復活 1 個非角色模型。",
               "deductsWeaponIds": [
                 "gk-bt-sb"
               ]
             }
-          ],
-          "ruleSummaryZh": "每 5 名模型最多 1 名可替換"
+          ]
+        },
+        {
+          "id": "gk-brotherhood-terminator-squad-opt3",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-brotherhood-terminator-squad-opt3-std",
+          "choices": [
+            {
+              "id": "gk-brotherhood-terminator-squad-opt3-std",
+              "labelEn": "Storm bolter (default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "gk-brotherhood-terminator-squad-opt3-1",
+              "labelEn": "Incinerator + Ancient's banner",
+              "labelZh": "淨化噴火器＋長者旗幟",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-bt-inc"
+              ],
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ]
+            },
+            {
+              "id": "gk-brotherhood-terminator-squad-opt3-2",
+              "labelEn": "Psilencer + Ancient's banner",
+              "labelZh": "靈能寂滅槍＋長者旗幟",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-bt-psil"
+              ],
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ]
+            },
+            {
+              "id": "gk-brotherhood-terminator-squad-opt3-3",
+              "labelEn": "Psycannon + Ancient's banner (+5 pts)",
+              "labelZh": "靈能加農砲＋長者旗幟（+5 pts）",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-bt-psyc"
+              ],
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ],
+              "pointsDelta": 5
+            },
+            {
+              "id": "gk-brotherhood-terminator-squad-opt3-4",
+              "labelEn": "Storm bolter + Ancient's banner",
+              "labelZh": "風暴爆彈槍＋長者旗幟",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-bt-sb"
+              ],
+              "deductsWeaponIds": [
+                "gk-bt-sb"
+              ]
+            }
+          ]
         }
       ],
       "abilities": [
         {
           "id": "gk-bt-core",
           "nameEn": "Deep Strike",
-          "nameZh": "深度打擊",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike.",
-          "textZh": "可部署於戰略預備隊並於增援步驟空降。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
-          "id": "gk-bt-narth",
-          "nameEn": "Apothecary's Narthecium & Ancient's Banner",
-          "nameZh": "醫療護手與戰旗",
+          "id": "gk-brotherhood-terminator-squad-force-edge",
+          "nameEn": "Force Edge (Psychic)",
+          "nameZh": "力場刃鋒（靈能）",
           "type": "datasheet",
-          "textEn": "Narthecium returns 1 destroyed non-CHARACTER model each Command phase; Ancient's Banner adds +1 OC to models in the unit.",
-          "textZh": "內建藥劑師護手（每我方指揮階段復活 1 名陣亡隊員）與兄弟會戰旗（全隊 OC +1，單人 OC 達 3！）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰攻擊怪獸／載具以外單位時 AP 改善 1。"
         },
         {
-          "id": "gk-bt-hh",
-          "nameEn": "Hammerhand (Unit)",
-          "nameZh": "鐵鎚之手（衝鋒增益）",
-          "type": "datasheet",
-          "textEn": "Melee weapons gain [LETHAL HITS] or re-roll Wounds on Charge (TODO: 待勘誤核對 (11E) 核對兄弟會終結者 11 版專屬技能條文).",
-          "textZh": "灰騎士戰線主力終結者（TODO: 待勘誤核對 (11E) 複核 11 版專屬衝鋒技能原文）。"
+          "id": "gk-brotherhood-terminator-squad-ancients-banner",
+          "nameEn": "Ancient's Banner",
+          "nameZh": "長者旗幟",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位 OC +1。"
+        },
+        {
+          "id": "gk-brotherhood-terminator-squad-apothecarys-narthecium",
+          "nameEn": "Apothecary's Narthecium",
+          "nameZh": "藥劑師醫療護臂",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，持有者在場時，所屬單位可復活 1 個非角色模型。"
         }
       ],
       "maxCopies": 6,
@@ -3473,9 +3839,9 @@
         "INFANTRY",
         "BATTLELINE",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
-        "STRIKE SQUAD"
+        "STRIKE SQUAD",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -3502,7 +3868,7 @@
       "rangedWeapons": [
         {
           "id": "gk-str-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -3513,21 +3879,6 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
-        },
-        {
-          "id": "gk-str-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
           ]
         },
         {
@@ -3562,12 +3913,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-str-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-str-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -3582,7 +3948,7 @@
         },
         {
           "id": "gk-str-ccw",
-          "nameEn": "Close Combat Weapon",
+          "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
           "type": "melee",
           "range": "Melee",
@@ -3596,97 +3962,106 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-str-heavy",
-          "nameEn": "Special Weapon (1 per 5 models)",
-          "nameZh": "每 5 人 1 門重火",
+          "id": "gk-strike-squad-opt1",
+          "nameEn": "Replace Storm bolter + Nemesis force weapon",
+          "nameZh": "替換：風暴爆彈槍＋復仇者靈能武器",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-strike-squad-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter & Nemesis Force Weapon",
-              "labelZh": "風暴爆彈槍＋靈能武器"
+              "id": "gk-strike-squad-opt1-std",
+              "labelEn": "Storm bolter + Nemesis force weapon (default)",
+              "labelZh": "風暴爆彈槍＋復仇者靈能武器（預設）"
             },
             {
-              "id": "inc",
-              "labelEn": "Incinerator & CCW",
+              "id": "gk-strike-squad-opt1-1",
+              "labelEn": "Incinerator + Close combat weapon",
               "labelZh": "淨化噴火器＋近戰武器",
               "addsWeaponIds": [
                 "gk-str-inc",
                 "gk-str-ccw"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
               "deductsWeaponIds": [
                 "gk-str-sb",
                 "gk-str-nfw"
-              ]
-            },
-            {
-              "id": "psyc",
-              "labelEn": "Psycannon & CCW",
-              "labelZh": "靈能加農砲＋近戰武器",
-              "addsWeaponIds": [
-                "gk-str-psyc",
-                "gk-str-ccw"
               ],
               "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
-              "deductsWeaponIds": [
-                "gk-str-sb",
-                "gk-str-nfw"
-              ]
+                "max": 1,
+                "per": 5
+              }
             },
             {
-              "id": "psil",
-              "labelEn": "Psilencer & CCW",
+              "id": "gk-strike-squad-opt1-2",
+              "labelEn": "Psilencer + Close combat weapon",
               "labelZh": "靈能寂滅槍＋近戰武器",
               "addsWeaponIds": [
                 "gk-str-psil",
                 "gk-str-ccw"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
               "deductsWeaponIds": [
                 "gk-str-sb",
                 "gk-str-nfw"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "gk-strike-squad-opt1-3",
+              "labelEn": "Psycannon + Close combat weapon",
+              "labelZh": "靈能加農砲＋近戰武器",
+              "addsWeaponIds": [
+                "gk-str-psyc",
+                "gk-str-ccw"
+              ],
+              "deductsWeaponIds": [
+                "gk-str-sb",
+                "gk-str-nfw"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
             }
           ],
-          "ruleSummaryZh": "每 5 名模型最多 1 名可替換"
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 2
         }
       ],
       "abilities": [
         {
-          "id": "gk-str-core",
-          "nameEn": "Deep Strike, Scouts 6\"",
-          "nameZh": "深度打擊、斥候 6\"",
+          "id": "gk-strike-squad-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike, Scouts 6\".",
-          "textZh": "開局前斥候移動 6\" 且具深度打擊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "gk-strike-squad-scouts-6",
+          "nameEn": "Scouts 6\"",
+          "nameZh": "斥候 6\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 6\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-str-sticky",
-          "nameEn": "Sanctifying Ritual",
-          "nameZh": "聖化儀式（鎖點 Sticky）",
+          "nameEn": "Sanctifying Ritual (Psychic)",
+          "nameZh": "聖化儀式（靈能）",
           "type": "datasheet",
-          "textEn": "At the end of your Command phase, if within range of an objective you control, it remains under your control even after you move away.",
-          "textZh": "我方指揮階段結束時鎖定已控據點（Sticky），即使使用無限之門傳走仍持續得分！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段結束時，若本單位在你控制的據點範圍內，該據點持續由你控制，直到對手在某階段結束時的控制力高於你。"
         }
       ],
       "maxCopies": 6,
@@ -3704,9 +4079,9 @@
         "INFANTRY",
         "FLY",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
-        "INTERCEPTOR SQUAD"
+        "INTERCEPTOR SQUAD",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -3743,7 +4118,7 @@
       "rangedWeapons": [
         {
           "id": "gk-int-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -3773,21 +4148,6 @@
           ]
         },
         {
-          "id": "gk-int-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
-          ]
-        },
-        {
           "id": "gk-int-psil",
           "nameEn": "Psilencer",
           "nameZh": "靈能寂滅槍",
@@ -3803,12 +4163,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-int-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-int-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -3823,7 +4198,7 @@
         },
         {
           "id": "gk-int-ccw",
-          "nameEn": "Close Combat Weapon",
+          "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
           "type": "melee",
           "range": "Melee",
@@ -3837,80 +4212,98 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-int-heavy",
-          "nameEn": "Special Weapon (1 per 5 models)",
-          "nameZh": "每 5 人 1 門重火",
+          "id": "gk-interceptor-squad-opt1",
+          "nameEn": "Replace Storm bolter + Nemesis force weapon",
+          "nameZh": "替換：風暴爆彈槍＋復仇者靈能武器",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-interceptor-squad-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter & Nemesis Force Weapon",
-              "labelZh": "風暴爆彈槍＋靈能武器"
+              "id": "gk-interceptor-squad-opt1-std",
+              "labelEn": "Storm bolter + Nemesis force weapon (default)",
+              "labelZh": "風暴爆彈槍＋復仇者靈能武器（預設）"
             },
             {
-              "id": "inc",
-              "labelEn": "Incinerator & CCW",
+              "id": "gk-interceptor-squad-opt1-1",
+              "labelEn": "Incinerator + Close combat weapon",
               "labelZh": "淨化噴火器＋近戰武器",
               "addsWeaponIds": [
                 "gk-int-inc",
                 "gk-int-ccw"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
               "deductsWeaponIds": [
                 "gk-int-sb",
                 "gk-int-nfw"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
             },
             {
-              "id": "psyc",
-              "labelEn": "Psycannon & CCW",
+              "id": "gk-interceptor-squad-opt1-2",
+              "labelEn": "Psilencer + Close combat weapon",
+              "labelZh": "靈能寂滅槍＋近戰武器",
+              "addsWeaponIds": [
+                "gk-int-psil",
+                "gk-int-ccw"
+              ],
+              "deductsWeaponIds": [
+                "gk-int-sb",
+                "gk-int-nfw"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
+            },
+            {
+              "id": "gk-interceptor-squad-opt1-3",
+              "labelEn": "Psycannon + Close combat weapon",
               "labelZh": "靈能加農砲＋近戰武器",
               "addsWeaponIds": [
                 "gk-int-psyc",
                 "gk-int-ccw"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 1
-              },
               "deductsWeaponIds": [
                 "gk-int-sb",
                 "gk-int-nfw"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 5
+              }
             }
           ],
-          "ruleSummaryZh": "每 5 名模型最多 1 名可替換"
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 2
         }
       ],
       "abilities": [
         {
           "id": "gk-int-core",
           "nameEn": "Deep Strike",
-          "nameZh": "深度打擊",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike.",
-          "textZh": "移動 12\" 飛行步兵，具深度打擊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-int-tp",
           "nameEn": "Personal Teleporters",
           "nameZh": "個人傳送器（射後移 6\"）",
           "type": "datasheet",
-          "textEn": "In your Shooting phase, after shooting (if unengaged), make a Normal move of up to 6\" (cannot charge this turn).",
-          "textZh": "射擊完畢後（未接戰）可立刻正常移動最多 6\" 搶點或躲回掩體（本回合不可衝鋒）！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，若未接戰，可進行最多 6\" 的一般移動；這麼做則本回合不可宣告衝鋒。"
         }
       ],
       "maxCopies": 3,
@@ -3927,9 +4320,9 @@
         "INFANTRY",
         "PSYKER",
         "TERMINATOR",
-        "GRENADES",
         "IMPERIUM",
-        "PALADIN SQUAD"
+        "PALADIN SQUAD",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -3985,7 +4378,7 @@
       "rangedWeapons": [
         {
           "id": "gk-pal-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -3996,22 +4389,8 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
-        },
-        {
-          "id": "gk-pal-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
-          ]
+          ],
+          "baseline": true
         },
         {
           "id": "gk-pal-inc",
@@ -4045,12 +4424,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-pal-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-pal-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -4066,100 +4460,197 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-pal-heavy",
-          "nameEn": "Special Weapons (up to 2 per 5 + 1 Banner — MFM v1.7: +5 pts/Psycannon)",
-          "nameZh": "重火選擇（每 5 人最多 2 門＋戰旗手；靈能砲 +5 分）",
+          "id": "gk-paladin-squad-opt1",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-paladin-squad-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter (0 pts)",
-              "labelZh": "風暴爆彈槍（0 分）"
+              "id": "gk-paladin-squad-opt1-std",
+              "labelEn": "Storm bolter (default)",
+              "labelZh": "風暴爆彈槍（預設）"
             },
             {
-              "id": "psyc",
-              "labelEn": "Psycannon (+5 pts)",
-              "labelZh": "靈能加農砲（+5 分）",
-              "pointsDelta": 5,
-              "addsWeaponIds": [
-                "gk-pal-psyc"
-              ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 3
-              },
-              "deductsWeaponIds": [
-                "gk-pal-sb"
-              ]
-            },
-            {
-              "id": "inc",
-              "labelEn": "Incinerator (0 pts)",
-              "labelZh": "淨化噴火器（0 分）",
+              "id": "gk-paladin-squad-opt1-1",
+              "labelEn": "Incinerator",
+              "labelZh": "淨化噴火器",
               "addsWeaponIds": [
                 "gk-pal-inc"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 3
-              },
               "deductsWeaponIds": [
                 "gk-pal-sb"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
             },
             {
-              "id": "psil",
-              "labelEn": "Psilencer (0 pts)",
-              "labelZh": "靈能寂滅槍（0 分）",
+              "id": "gk-paladin-squad-opt1-2",
+              "labelEn": "Psilencer",
+              "labelZh": "靈能寂滅槍",
               "addsWeaponIds": [
                 "gk-pal-psil"
               ],
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ],
               "maxPerNModels": {
-                "per": 5,
-                "max": 3
-              },
+                "max": 2,
+                "per": 5
+              }
+            },
+            {
+              "id": "gk-paladin-squad-opt1-3",
+              "labelEn": "Psycannon (+5 pts)",
+              "labelZh": "靈能加農砲（+5 pts）",
+              "addsWeaponIds": [
+                "gk-pal-psyc"
+              ],
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ],
+              "pointsDelta": 5,
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
+            }
+          ],
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 4
+        },
+        {
+          "id": "gk-paladin-squad-opt2",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-paladin-squad-opt2-std",
+          "choices": [
+            {
+              "id": "gk-paladin-squad-opt2-std",
+              "labelEn": "Storm bolter (default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "gk-paladin-squad-opt2-1",
+              "labelEn": "Apothecary's narthecium",
+              "labelZh": "藥劑師醫療護臂",
+              "grantsAbilityNoteZh": "藥劑師醫療護臂：你的指揮階段，持有者在場時，所屬單位可復活 1 個非角色模型。",
               "deductsWeaponIds": [
                 "gk-pal-sb"
               ]
             }
-          ],
-          "ruleSummaryZh": "每 5 名模型最多 3 名可替換"
+          ]
+        },
+        {
+          "id": "gk-paladin-squad-opt3",
+          "nameEn": "Replace Storm bolter",
+          "nameZh": "替換：風暴爆彈槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-paladin-squad-opt3-std",
+          "choices": [
+            {
+              "id": "gk-paladin-squad-opt3-std",
+              "labelEn": "Storm bolter (default)",
+              "labelZh": "風暴爆彈槍（預設）"
+            },
+            {
+              "id": "gk-paladin-squad-opt3-1",
+              "labelEn": "Incinerator + Ancient's banner",
+              "labelZh": "淨化噴火器＋長者旗幟",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-pal-inc"
+              ],
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ]
+            },
+            {
+              "id": "gk-paladin-squad-opt3-2",
+              "labelEn": "Psilencer + Ancient's banner",
+              "labelZh": "靈能寂滅槍＋長者旗幟",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-pal-psil"
+              ],
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ]
+            },
+            {
+              "id": "gk-paladin-squad-opt3-3",
+              "labelEn": "Psycannon + Ancient's banner (+5 pts)",
+              "labelZh": "靈能加農砲＋長者旗幟（+5 pts）",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-pal-psyc"
+              ],
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ],
+              "pointsDelta": 5
+            },
+            {
+              "id": "gk-paladin-squad-opt3-4",
+              "labelEn": "Storm bolter + Ancient's banner",
+              "labelZh": "風暴爆彈槍＋長者旗幟",
+              "grantsAbilityNoteZh": "長者旗幟：所屬單位 OC +1。",
+              "addsWeaponIds": [
+                "gk-pal-sb"
+              ],
+              "deductsWeaponIds": [
+                "gk-pal-sb"
+              ]
+            }
+          ]
         }
       ],
       "abilities": [
         {
           "id": "gk-pal-core",
           "nameEn": "Deep Strike",
-          "nameZh": "深度打擊",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike.",
-          "textZh": "灰騎士最精銳 2+ 命中終結者，具深度打擊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-pal-attuned",
-          "nameEn": "Attuned Onslaught",
-          "nameZh": "諧律猛攻",
+          "nameEn": "Attuned Onslaught (Psychic)",
+          "nameZh": "共鳴猛攻（靈能）",
           "type": "datasheet",
-          "textEn": "Each time this unit makes a Charge move, until the end of the turn add +1 to the Damage characteristic of PALADIN SQUAD melee weapons.",
-          "textZh": "衝鋒當回合聖騎士近戰武器傷害 +1（變成恐怖的 WS 2+ / S6 / AP-2 / D3）！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "衝鋒移動後，本回合聖騎士 (Paladin Squad) 模型近戰武器傷害 +1。"
         },
         {
-          "id": "gk-pal-gear",
-          "nameEn": "Apothecary's Narthecium & Ancient's Banner",
-          "nameZh": "醫療護手與聖騎士戰旗",
-          "type": "datasheet",
-          "textEn": "11E Paladins can carry both Narthecium (resurrect 1 model/turn) and Ancient's Banner (+1 OC).",
-          "textZh": "11 版聖騎士同步支援醫療護手（每回合復活 1 人）與戰旗（全隊 OC +1）！"
+          "id": "gk-paladin-squad-ancients-banner",
+          "nameEn": "Ancient's Banner",
+          "nameZh": "長者旗幟",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "所屬單位 OC +1。"
+        },
+        {
+          "id": "gk-paladin-squad-apothecarys-narthecium",
+          "nameEn": "Apothecary's Narthecium",
+          "nameZh": "藥劑師醫療護臂",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段，持有者在場時，所屬單位可復活 1 個非角色模型。"
         }
       ],
       "maxCopies": 3,
@@ -4175,9 +4666,9 @@
       "keywords": [
         "INFANTRY",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
-        "PURGATION SQUAD"
+        "PURGATION SQUAD",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -4214,7 +4705,7 @@
       "rangedWeapons": [
         {
           "id": "gk-purg-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -4225,21 +4716,6 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
-        },
-        {
-          "id": "gk-purg-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
           ]
         },
         {
@@ -4274,12 +4750,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-purg-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-purg-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -4294,7 +4785,7 @@
         },
         {
           "id": "gk-purg-ccw",
-          "nameEn": "Close Combat Weapon",
+          "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
           "type": "melee",
           "range": "Melee",
@@ -4308,90 +4799,90 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-purg-heavy",
-          "nameEn": "Heavy Weapons (up to 4 models — MFM v1.7: +5 pts/Psycannon)",
-          "nameZh": "重火選擇（全隊最多 4 門；靈能砲 +5 分/門）",
+          "id": "gk-purgation-squad-opt1",
+          "nameEn": "Replace Storm bolter + Nemesis force weapon",
+          "nameZh": "替換：風暴爆彈槍＋復仇者靈能武器",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-purgation-squad-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter & NFW (0 pts)",
-              "labelZh": "風暴爆彈槍＋靈能武器（0 分）"
+              "id": "gk-purgation-squad-opt1-std",
+              "labelEn": "Storm bolter + Nemesis force weapon (default)",
+              "labelZh": "風暴爆彈槍＋復仇者靈能武器（預設）"
             },
             {
-              "id": "psyc",
-              "labelEn": "Psycannon & CCW (+5 pts)",
-              "labelZh": "靈能加農砲（+5 分）",
-              "pointsDelta": 5,
-              "addsWeaponIds": [
-                "gk-purg-psyc",
-                "gk-purg-ccw"
-              ],
-              "maxInUnit": 4,
-              "deductsWeaponIds": [
-                "gk-purg-sb",
-                "gk-purg-nfw"
-              ]
-            },
-            {
-              "id": "inc",
-              "labelEn": "Incinerator & CCW (0 pts)",
-              "labelZh": "淨化噴火器（0 分）",
+              "id": "gk-purgation-squad-opt1-1",
+              "labelEn": "Incinerator + Close combat weapon",
+              "labelZh": "淨化噴火器＋近戰武器",
               "addsWeaponIds": [
                 "gk-purg-inc",
                 "gk-purg-ccw"
               ],
-              "maxInUnit": 4,
               "deductsWeaponIds": [
                 "gk-purg-sb",
                 "gk-purg-nfw"
-              ]
+              ],
+              "maxInUnit": 4
             },
             {
-              "id": "psil",
-              "labelEn": "Psilencer & CCW (0 pts)",
-              "labelZh": "靈能寂滅槍（0 分）",
+              "id": "gk-purgation-squad-opt1-2",
+              "labelEn": "Psilencer + Close combat weapon",
+              "labelZh": "靈能寂滅槍＋近戰武器",
               "addsWeaponIds": [
                 "gk-purg-psil",
                 "gk-purg-ccw"
               ],
-              "maxInUnit": 4,
               "deductsWeaponIds": [
                 "gk-purg-sb",
                 "gk-purg-nfw"
-              ]
+              ],
+              "maxInUnit": 4
+            },
+            {
+              "id": "gk-purgation-squad-opt1-3",
+              "labelEn": "Psycannon + Close combat weapon (+5 pts)",
+              "labelZh": "靈能加農砲＋近戰武器（+5 pts）",
+              "addsWeaponIds": [
+                "gk-purg-psyc",
+                "gk-purg-ccw"
+              ],
+              "deductsWeaponIds": [
+                "gk-purg-sb",
+                "gk-purg-nfw"
+              ],
+              "pointsDelta": 5,
+              "maxInUnit": 4
             }
           ],
-          "groupMaxNonDefault": 4,
-          "ruleSummaryZh": "全隊最多 4 名模型可替換"
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 4
         }
       ],
       "abilities": [
         {
           "id": "gk-purg-core",
           "nameEn": "Deep Strike",
-          "nameZh": "深度打擊",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike.",
-          "textZh": "具深度打擊。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-purg-pin",
           "nameEn": "Righteous Persecution",
           "nameZh": "正義追擊（釘制減速）",
           "type": "datasheet",
-          "textEn": "After this unit has shot, select one non-MONSTER/VEHICLE enemy hit: until your next turn it is pinned (-2\" Move and -2 to Charge rolls).",
-          "textZh": "射擊命中敵方非巨獸／載具單位後使其陷入「釘制 (Pinned)」：移動 -2\" 且衝鋒 -2！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，選一個被命中的敵軍單位（怪獸與載具除外）：直到你的下個回合開始，該單位移動 -2\"、衝鋒擲骰 -2。"
         }
       ],
       "maxCopies": 3,
@@ -4407,9 +4898,9 @@
       "keywords": [
         "INFANTRY",
         "PSYKER",
-        "GRENADES",
         "IMPERIUM",
-        "PURIFIER SQUAD"
+        "PURIFIER SQUAD",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -4463,7 +4954,7 @@
         },
         {
           "id": "gk-pur-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -4493,21 +4984,6 @@
           ]
         },
         {
-          "id": "gk-pur-psyc",
-          "nameEn": "Psycannon",
-          "nameZh": "靈能加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "3",
-          "skill": "3+",
-          "strength": 8,
-          "ap": -1,
-          "damage": "2",
-          "keywords": [
-            "PSYCHIC"
-          ]
-        },
-        {
           "id": "gk-pur-psil",
           "nameEn": "Psilencer",
           "nameZh": "靈能寂滅槍",
@@ -4523,12 +4999,27 @@
             "PSYCHIC",
             "SUSTAINED HITS 1"
           ]
+        },
+        {
+          "id": "gk-pur-psyc",
+          "nameEn": "Psycannon",
+          "nameZh": "靈能加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "PSYCHIC"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-pur-nfw",
-          "nameEn": "Nemesis Force Weapon",
+          "nameEn": "Nemesis force weapon",
           "nameZh": "復仇者靈能武器",
           "type": "melee",
           "range": "Melee",
@@ -4543,7 +5034,7 @@
         },
         {
           "id": "gk-pur-ccw",
-          "nameEn": "Close Combat Weapon",
+          "nameEn": "Close combat weapon",
           "nameZh": "近戰武器",
           "type": "melee",
           "range": "Melee",
@@ -4557,80 +5048,98 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-pur-heavy",
-          "nameEn": "Special Weapons (up to 2 per 5 models)",
-          "nameZh": "每 5 人最多 2 門重火",
+          "id": "gk-purifier-squad-opt1",
+          "nameEn": "Replace Storm bolter + Nemesis force weapon",
+          "nameZh": "替換：風暴爆彈槍＋復仇者靈能武器",
           "kind": "weapon-swap",
           "scope": "per-model",
-          "defaultChoiceId": "sb",
+          "defaultChoiceId": "gk-purifier-squad-opt1-std",
           "choices": [
             {
-              "id": "sb",
-              "labelEn": "Storm Bolter & NFW",
-              "labelZh": "風暴爆彈槍＋靈能武器"
+              "id": "gk-purifier-squad-opt1-std",
+              "labelEn": "Storm bolter + Nemesis force weapon (default)",
+              "labelZh": "風暴爆彈槍＋復仇者靈能武器（預設）"
             },
             {
-              "id": "inc",
-              "labelEn": "Incinerator & CCW",
+              "id": "gk-purifier-squad-opt1-1",
+              "labelEn": "Incinerator + Close combat weapon",
               "labelZh": "淨化噴火器＋近戰武器",
               "addsWeaponIds": [
                 "gk-pur-inc",
                 "gk-pur-ccw"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 2
-              },
               "deductsWeaponIds": [
                 "gk-pur-sb",
                 "gk-pur-nfw"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
             },
             {
-              "id": "psyc",
-              "labelEn": "Psycannon & CCW",
+              "id": "gk-purifier-squad-opt1-2",
+              "labelEn": "Psilencer + Close combat weapon",
+              "labelZh": "靈能寂滅槍＋近戰武器",
+              "addsWeaponIds": [
+                "gk-pur-psil",
+                "gk-pur-ccw"
+              ],
+              "deductsWeaponIds": [
+                "gk-pur-sb",
+                "gk-pur-nfw"
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
+            },
+            {
+              "id": "gk-purifier-squad-opt1-3",
+              "labelEn": "Psycannon + Close combat weapon",
               "labelZh": "靈能加農砲＋近戰武器",
               "addsWeaponIds": [
                 "gk-pur-psyc",
                 "gk-pur-ccw"
               ],
-              "maxPerNModels": {
-                "per": 5,
-                "max": 2
-              },
               "deductsWeaponIds": [
                 "gk-pur-sb",
                 "gk-pur-nfw"
-              ]
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 5
+              }
             }
           ],
-          "ruleSummaryZh": "每 5 名模型最多 2 名可替換"
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 4
         }
       ],
       "abilities": [
         {
           "id": "gk-pur-core",
           "nameEn": "Deep Strike",
-          "nameZh": "深度打擊",
+          "nameZh": "深打",
           "type": "core",
-          "textEn": "Deep Strike.",
-          "textZh": "具深度打擊；在亞空間災厄特遣隊中自帶 6\" 聖化之地光環！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-pur-sanctity",
           "nameEn": "Sanctity of Purpose",
           "nameZh": "純淨信念",
           "type": "datasheet",
-          "textEn": "Re-roll Wound rolls of 1, or re-roll all Wound rolls if the target is within range of an objective marker.",
-          "textZh": "所有攻擊重擲致傷 1；若目標位於據點範圍內改為全重擲致傷！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "攻擊致傷擲 1 可重擲；目標在據點範圍內則可重擲致傷。"
         }
       ],
       "maxCopies": 3,
@@ -4691,40 +5200,9 @@
       },
       "rangedWeapons": [
         {
-          "id": "gk-rb-las",
-          "nameEn": "Twin Lascannon",
-          "nameZh": "雙聯雷射加農砲",
-          "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
-          "skill": "3+",
-          "strength": 12,
-          "ap": -3,
-          "damage": "D6+1",
-          "keywords": [
-            "TWIN-LINKED"
-          ]
-        },
-        {
-          "id": "gk-rb-ac",
-          "nameEn": "Twin Assault Cannon",
-          "nameZh": "雙聯突擊加農砲",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "6",
-          "skill": "3+",
-          "strength": 6,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "DEVASTATING WOUNDS",
-            "TWIN-LINKED"
-          ]
-        },
-        {
           "id": "gk-rb-hb",
-          "nameEn": "Twin Heavy Bolter",
-          "nameZh": "雙聯重型爆彈槍",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "三連雙聯重爆彈",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -4738,8 +5216,24 @@
           ]
         },
         {
+          "id": "gk-rb-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
+        },
+        {
           "id": "gk-rb-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -4753,26 +5247,25 @@
           ]
         },
         {
-          "id": "gk-rb-hkm",
-          "nameEn": "Hunter-killer Missile",
-          "nameZh": "獵殺飛彈",
+          "id": "gk-rb-las",
+          "nameEn": "Twin lascannon",
+          "nameZh": "雙聯雷射砲",
           "type": "ranged",
           "range": "48\"",
           "attacks": "1",
-          "skill": "2+",
-          "strength": 14,
+          "skill": "3+",
+          "strength": 12,
           "ap": -3,
-          "damage": "D6",
+          "damage": "D6+1",
           "keywords": [
-            "ONE SHOT"
-          ],
-          "oneShot": true
+            "TWIN-LINKED"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-rb-tracks",
-          "nameEn": "Armoured Tracks",
+          "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
           "type": "melee",
           "range": "Melee",
@@ -4786,37 +5279,72 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-rb-turret",
-          "nameEn": "Turret Weapon",
-          "nameZh": "砲塔武器",
-          "kind": "weapon-swap",
+          "id": "gk-razorback-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "las",
+          "defaultChoiceId": "gk-razorback-opt1-std",
           "choices": [
             {
-              "id": "las",
-              "labelEn": "Twin Lascannon (Default)",
-              "labelZh": "雙聯雷射加農砲（預設）"
+              "id": "gk-razorback-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "ac",
-              "labelEn": "Twin Assault Cannon",
-              "labelZh": "雙聯突擊加農砲",
-              "replacesWeaponIds": [
-                "gk-rb-las"
-              ],
+              "id": "gk-razorback-opt1-1",
+              "labelEn": "Hunter-killer missile",
+              "labelZh": "獵殺飛彈",
               "addsWeaponIds": [
-                "gk-rb-ac"
+                "gk-rb-hkm"
               ]
+            }
+          ]
+        },
+        {
+          "id": "gk-razorback-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-razorback-opt2-std",
+          "choices": [
+            {
+              "id": "gk-razorback-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "hb",
-              "labelEn": "Twin Heavy Bolter",
-              "labelZh": "雙聯重型爆彈槍",
-              "replacesWeaponIds": [
+              "id": "gk-razorback-opt2-1",
+              "labelEn": "Storm bolter",
+              "labelZh": "風暴爆彈槍",
+              "addsWeaponIds": [
+                "gk-rb-sb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-razorback-opt3",
+          "nameEn": "Replace Twin heavy bolter",
+          "nameZh": "替換：三連雙聯重爆彈",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-razorback-opt3-std",
+          "choices": [
+            {
+              "id": "gk-razorback-opt3-std",
+              "labelEn": "Twin heavy bolter (default)",
+              "labelZh": "三連雙聯重爆彈（預設）"
+            },
+            {
+              "id": "gk-razorback-opt3-1",
+              "labelEn": "Twin lascannon",
+              "labelZh": "雙聯雷射砲",
+              "addsWeaponIds": [
                 "gk-rb-las"
               ],
-              "addsWeaponIds": [
+              "deductsWeaponIds": [
                 "gk-rb-hb"
               ]
             }
@@ -4829,16 +5357,16 @@
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "Deadly Demise D3.",
-          "textZh": "陣亡殉爆 D3。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
-          "id": "gk-rb-fs",
-          "nameEn": "Fire Support",
-          "nameZh": "火力支援",
+          "id": "gk-razorback-fire-focus",
+          "nameEn": "Fire Focus",
+          "nameZh": "火力集中",
           "type": "datasheet",
-          "textEn": "After shooting, friendly units disembarking from this transport this turn re-roll Wound rolls against one hit enemy (TODO: 待勘誤核對 (11E)).",
-          "textZh": "射擊命中敵軍後，本回合下車的友軍攻打該敵軍可重擲致傷（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的射擊階段射擊後，選一個被命中的敵軍單位：本回合從此運輸載具下車的友方模型攻擊它 AP 改善 1。同一敵軍每回合限一次。"
         }
       ],
       "maxCopies": 6,
@@ -4898,7 +5426,7 @@
       "rangedWeapons": [
         {
           "id": "gk-rhino-sb",
-          "nameEn": "Storm Bolter",
+          "nameEn": "Storm bolter",
           "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
@@ -4909,11 +5437,12 @@
           "damage": "1",
           "keywords": [
             "RAPID FIRE 2"
-          ]
+          ],
+          "baseline": true
         },
         {
           "id": "gk-rhino-hkm",
-          "nameEn": "Hunter-killer Missile",
+          "nameEn": "Hunter-killer missile",
           "nameZh": "獵殺飛彈",
           "type": "ranged",
           "range": "48\"",
@@ -4931,7 +5460,7 @@
       "meleeWeapons": [
         {
           "id": "gk-rhino-tracks",
-          "nameEn": "Armoured Tracks",
+          "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
           "type": "melee",
           "range": "Melee",
@@ -4943,23 +5472,78 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
-      "abilities": [
+      "wargearOptions": [
         {
-          "id": "gk-rhino-core",
-          "nameEn": "Deadly Demise D3, Firing Deck 2",
-          "nameZh": "致命殉爆 D3、射擊甲板 2",
-          "type": "core",
-          "textEn": "Deadly Demise D3, Firing Deck 2.",
-          "textZh": "具射擊甲板 2，車內 2 名乘客可透過車體射擊。"
+          "id": "gk-rhino-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-rhino-opt1-std",
+          "choices": [
+            {
+              "id": "gk-rhino-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-rhino-opt1-1",
+              "labelEn": "Hunter-killer missile",
+              "labelZh": "獵殺飛彈",
+              "addsWeaponIds": [
+                "gk-rhino-hkm"
+              ]
+            }
+          ]
         },
         {
-          "id": "gk-rhino-rep",
-          "nameEn": "Self Repair",
-          "nameZh": "自我修復",
+          "id": "gk-rhino-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-rhino-opt2-std",
+          "choices": [
+            {
+              "id": "gk-rhino-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-rhino-opt2-1",
+              "labelEn": "Storm bolter",
+              "labelZh": "風暴爆彈槍",
+              "addsWeaponIds": [
+                "gk-rhino-sb"
+              ]
+            }
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "id": "gk-rhino-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "gk-rhino-firing-deck-2",
+          "nameEn": "Firing Deck 2",
+          "nameZh": "射擊甲板 2",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 2 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
+          "id": "gk-rhino-truesilver-aegis",
+          "nameEn": "Truesilver Aegis (Aura)",
+          "nameZh": "真銀神盾（光環）",
           "type": "datasheet",
-          "textEn": "Start of your Command phase: regain 1 lost wound (TODO: 待勘誤核對 (11E)).",
-          "textZh": "我方指揮階段開始回復 1 點血量（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "完全在 6\" 內的友方灰騎士單位對致命傷具 FNP 6+。"
         }
       ],
       "maxCopies": 6,
@@ -4988,7 +5572,9 @@
         "w": 16,
         "ld": "6+",
         "oc": 5,
-        "baseSize": "Hull"
+        "baseSize": "Hull",
+        "damagedThreshold": 5,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -5021,8 +5607,8 @@
       "rangedWeapons": [
         {
           "id": "gk-lr-las",
-          "nameEn": "Godhammer Lascannon",
-          "nameZh": "神鎚雷射加農砲",
+          "nameEn": "Godhammer lascannon",
+          "nameZh": "神錘雷射砲",
           "type": "ranged",
           "range": "48\"",
           "attacks": "2",
@@ -5035,8 +5621,8 @@
         },
         {
           "id": "gk-lr-thb",
-          "nameEn": "Twin Heavy Bolter",
-          "nameZh": "雙聯重型爆彈槍",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "三連雙聯重爆彈",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -5048,6 +5634,22 @@
             "SUSTAINED HITS 1",
             "TWIN-LINKED"
           ]
+        },
+        {
+          "id": "gk-lr-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
         },
         {
           "id": "gk-lr-mm",
@@ -5065,26 +5667,25 @@
           ]
         },
         {
-          "id": "gk-lr-hkm",
-          "nameEn": "Hunter-killer Missile",
-          "nameZh": "獵殺飛彈",
+          "id": "gk-land-raider-storm-bolter",
+          "nameEn": "Storm bolter",
+          "nameZh": "風暴爆彈槍",
           "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 14,
-          "ap": -3,
-          "damage": "D6",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
-            "ONE SHOT"
-          ],
-          "oneShot": true
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-lr-tracks",
-          "nameEn": "Armoured Tracks",
+          "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
           "type": "melee",
           "range": "Melee",
@@ -5096,23 +5697,93 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "gk-land-raider-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-opt1-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-opt1-1",
+              "labelEn": "Hunter-killer missile",
+              "labelZh": "獵殺飛彈",
+              "addsWeaponIds": [
+                "gk-lr-hkm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-land-raider-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-opt2-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-opt2-1",
+              "labelEn": "Multi-melta",
+              "labelZh": "多管熱熔砲",
+              "addsWeaponIds": [
+                "gk-lr-mm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-land-raider-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-opt3-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-opt3-1",
+              "labelEn": "Storm bolter",
+              "labelZh": "風暴爆彈槍",
+              "addsWeaponIds": [
+                "gk-land-raider-storm-bolter"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "gk-lr-core",
           "nameEn": "Deadly Demise D6",
           "nameZh": "致命殉爆 D6",
           "type": "core",
-          "textEn": "Deadly Demise D6.",
-          "textZh": "陣亡殉爆 D6。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
         },
         {
           "id": "gk-lr-ramp",
           "nameEn": "Assault Ramp",
           "nameZh": "突擊跳板",
           "type": "datasheet",
-          "textEn": "Units disembarking after a Normal move are still eligible to declare a charge this turn.",
-          "textZh": "載具正常移動後下車的部隊依然能宣告衝鋒！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本載具一般移動後，下車單位進行突擊下車移動 (assault disembark move)。"
         }
       ],
       "maxCopies": 3,
@@ -5125,12 +5796,13 @@
       "role": "Other",
       "keywords": [
         "VEHICLE",
-        "GRENADES",
         "SMOKE",
         "TRANSPORT",
         "FRAME",
         "IMPERIUM",
-        "LAND RAIDER CRUSADER"
+        "LAND RAIDER CRUSADER",
+        "GRENADES",
+        "LAND RAIDER"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -5142,7 +5814,9 @@
         "w": 16,
         "ld": "6+",
         "oc": 5,
-        "baseSize": "Hull"
+        "baseSize": "Hull",
+        "damagedThreshold": 5,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -5175,14 +5849,14 @@
       "rangedWeapons": [
         {
           "id": "gk-lrc-hb",
-          "nameEn": "Hurricane Bolter",
+          "nameEn": "Hurricane bolter",
           "nameZh": "颶風爆彈陣列",
           "type": "ranged",
           "range": "24\"",
           "attacks": "6",
           "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
             "RAPID FIRE 6",
@@ -5192,7 +5866,7 @@
         },
         {
           "id": "gk-lrc-tac",
-          "nameEn": "Twin Assault Cannon",
+          "nameEn": "Twin assault cannon",
           "nameZh": "雙聯突擊加農砲",
           "type": "ranged",
           "range": "24\"",
@@ -5205,6 +5879,22 @@
             "DEVASTATING WOUNDS",
             "TWIN-LINKED"
           ]
+        },
+        {
+          "id": "gk-lrc-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
         },
         {
           "id": "gk-lrc-mm",
@@ -5222,26 +5912,25 @@
           ]
         },
         {
-          "id": "gk-lrc-hkm",
-          "nameEn": "Hunter-killer Missile",
-          "nameZh": "獵殺飛彈",
+          "id": "gk-land-raider-crusader-storm-bolter",
+          "nameEn": "Storm bolter",
+          "nameZh": "風暴爆彈槍",
           "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 14,
-          "ap": -3,
-          "damage": "D6",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
-            "ONE SHOT"
-          ],
-          "oneShot": true
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-lrc-tracks",
-          "nameEn": "Armoured Tracks",
+          "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
           "type": "melee",
           "range": "Melee",
@@ -5253,23 +5942,93 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "gk-land-raider-crusader-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-crusader-opt1-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-crusader-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-crusader-opt1-1",
+              "labelEn": "Hunter-killer missile",
+              "labelZh": "獵殺飛彈",
+              "addsWeaponIds": [
+                "gk-lrc-hkm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-land-raider-crusader-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-crusader-opt2-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-crusader-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-crusader-opt2-1",
+              "labelEn": "Multi-melta",
+              "labelZh": "多管熱熔砲",
+              "addsWeaponIds": [
+                "gk-lrc-mm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-land-raider-crusader-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-crusader-opt3-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-crusader-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-crusader-opt3-1",
+              "labelEn": "Storm bolter",
+              "labelZh": "風暴爆彈槍",
+              "addsWeaponIds": [
+                "gk-land-raider-crusader-storm-bolter"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "gk-lrc-core",
           "nameEn": "Deadly Demise D6",
           "nameZh": "致命殉爆 D6",
           "type": "core",
-          "textEn": "Deadly Demise D6.",
-          "textZh": "陣亡殉爆 D6。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
         },
         {
           "id": "gk-lrc-ramp",
           "nameEn": "Assault Ramp",
           "nameZh": "突擊跳板",
           "type": "datasheet",
-          "textEn": "Units disembarking after a Normal move are still eligible to declare a charge this turn.",
-          "textZh": "載具正常移動後下車依然能宣告衝鋒，最大 16 格容量！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本載具一般移動後，下車單位進行突擊下車移動 (assault disembark move)。"
         }
       ],
       "maxCopies": 3,
@@ -5282,12 +6041,13 @@
       "role": "Other",
       "keywords": [
         "VEHICLE",
-        "GRENADES",
         "SMOKE",
         "TRANSPORT",
         "FRAME",
         "IMPERIUM",
-        "LAND RAIDER REDEEMER"
+        "LAND RAIDER REDEEMER",
+        "LAND RAIDER",
+        "GRENADES"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
@@ -5299,7 +6059,9 @@
         "w": 16,
         "ld": "6+",
         "oc": 5,
-        "baseSize": "Hull"
+        "baseSize": "Hull",
+        "damagedThreshold": 5,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -5332,7 +6094,7 @@
       "rangedWeapons": [
         {
           "id": "gk-lrr-flamestorm",
-          "nameEn": "Flamestorm Cannon",
+          "nameEn": "Flamestorm cannon",
           "nameZh": "烈焰風暴加農砲",
           "type": "ranged",
           "range": "12\"",
@@ -5349,7 +6111,7 @@
         },
         {
           "id": "gk-lrr-tac",
-          "nameEn": "Twin Assault Cannon",
+          "nameEn": "Twin assault cannon",
           "nameZh": "雙聯突擊加農砲",
           "type": "ranged",
           "range": "24\"",
@@ -5362,6 +6124,22 @@
             "DEVASTATING WOUNDS",
             "TWIN-LINKED"
           ]
+        },
+        {
+          "id": "gk-lrr-hkm",
+          "nameEn": "Hunter-killer missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D6",
+          "keywords": [
+            "ONE SHOT"
+          ],
+          "oneShot": true
         },
         {
           "id": "gk-lrr-mm",
@@ -5379,26 +6157,25 @@
           ]
         },
         {
-          "id": "gk-lrr-hkm",
-          "nameEn": "Hunter-killer Missile",
-          "nameZh": "獵殺飛彈",
+          "id": "gk-land-raider-redeemer-storm-bolter",
+          "nameEn": "Storm bolter",
+          "nameZh": "風暴爆彈槍",
           "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
-          "skill": "2+",
-          "strength": 14,
-          "ap": -3,
-          "damage": "D6",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
           "keywords": [
-            "ONE SHOT"
-          ],
-          "oneShot": true
+            "RAPID FIRE 2"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-lrr-tracks",
-          "nameEn": "Armoured Tracks",
+          "nameEn": "Armoured tracks",
           "nameZh": "裝甲履帶",
           "type": "melee",
           "range": "Melee",
@@ -5410,23 +6187,93 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "gk-land-raider-redeemer-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-redeemer-opt1-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-redeemer-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-redeemer-opt1-1",
+              "labelEn": "Hunter-killer missile",
+              "labelZh": "獵殺飛彈",
+              "addsWeaponIds": [
+                "gk-lrr-hkm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-land-raider-redeemer-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-redeemer-opt2-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-redeemer-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-redeemer-opt2-1",
+              "labelEn": "Multi-melta",
+              "labelZh": "多管熱熔砲",
+              "addsWeaponIds": [
+                "gk-lrr-mm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-land-raider-redeemer-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-land-raider-redeemer-opt3-std",
+          "choices": [
+            {
+              "id": "gk-land-raider-redeemer-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-land-raider-redeemer-opt3-1",
+              "labelEn": "Storm bolter",
+              "labelZh": "風暴爆彈槍",
+              "addsWeaponIds": [
+                "gk-land-raider-redeemer-storm-bolter"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "gk-lrr-core",
           "nameEn": "Deadly Demise D6",
           "nameZh": "致命殉爆 D6",
           "type": "core",
-          "textEn": "Deadly Demise D6.",
-          "textZh": "陣亡殉爆 D6。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
         },
         {
           "id": "gk-lrr-ramp",
           "nameEn": "Assault Ramp",
           "nameZh": "突擊跳板",
           "type": "datasheet",
-          "textEn": "Units disembarking after a Normal move are still eligible to declare a charge this turn.",
-          "textZh": "雙烈焰風暴砲警戒射擊威懾力驚人，且具突擊跳板！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本載具一般移動後，下車單位進行突擊下車移動 (assault disembark move)。"
         }
       ],
       "maxCopies": 3,
@@ -5455,7 +6302,9 @@
         "w": 13,
         "ld": "6+",
         "oc": 4,
-        "baseSize": "120x92mm Oval"
+        "baseSize": "120x92mm Oval",
+        "damagedThreshold": 4,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -5470,24 +6319,24 @@
       ],
       "rangedWeapons": [
         {
-          "id": "gk-ndk-hpsyc",
-          "nameEn": "Heavy Psycannon",
-          "nameZh": "重型靈能加農砲",
+          "id": "gk-ndk-gpsil",
+          "nameEn": "Gatling psilencer",
+          "nameZh": "加特林靈能寂滅砲",
           "type": "ranged",
           "range": "24\"",
-          "attacks": "6",
+          "attacks": "12",
           "skill": "3+",
-          "strength": 10,
-          "ap": -2,
-          "damage": "3",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
           "keywords": [
-            "IGNORES COVER",
-            "PSYCHIC"
+            "PSYCHIC",
+            "SUSTAINED HITS 1"
           ]
         },
         {
           "id": "gk-ndk-hinc",
-          "nameEn": "Heavy Incinerator",
+          "nameEn": "Heavy incinerator",
           "nameZh": "重型淨化噴火器",
           "type": "ranged",
           "range": "18\"",
@@ -5502,26 +6351,39 @@
           ]
         },
         {
-          "id": "gk-ndk-gpsil",
-          "nameEn": "Gatling Psilencer",
-          "nameZh": "加特林靈能寂滅砲",
+          "id": "gk-ndk-hpsyc",
+          "nameEn": "Heavy psycannon",
+          "nameZh": "重型靈能加農砲",
           "type": "ranged",
           "range": "24\"",
-          "attacks": "12",
+          "attacks": "6",
           "skill": "3+",
-          "strength": 6,
-          "ap": 0,
-          "damage": "1",
+          "strength": 10,
+          "ap": -2,
+          "damage": "3",
           "keywords": [
-            "PSYCHIC",
-            "SUSTAINED HITS 1"
+            "IGNORES COVER",
+            "PSYCHIC"
           ]
         }
       ],
       "meleeWeapons": [
         {
+          "id": "gk-nemesis-dreadknight-dreadfists",
+          "nameEn": "Dreadfists",
+          "nameZh": "無畏鐵拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
+        {
           "id": "gk-ndk-hammer",
-          "nameEn": "Nemesis Daemon Greathammer",
+          "nameEn": "Nemesis daemon greathammer",
           "nameZh": "復仇者獵魔巨鎚",
           "type": "melee",
           "range": "Melee",
@@ -5536,8 +6398,8 @@
         },
         {
           "id": "gk-ndk-sword-st",
-          "nameEn": "Nemesis Greatsword (Strike)",
-          "nameZh": "復仇者巨劍（重劈）",
+          "nameEn": "Nemesis greatsword - strike",
+          "nameZh": "復仇者巨劍（打擊）",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
@@ -5551,7 +6413,7 @@
         },
         {
           "id": "gk-ndk-sword-sw",
-          "nameEn": "Nemesis Greatsword (Sweep)",
+          "nameEn": "Nemesis greatsword - sweep",
           "nameZh": "復仇者巨劍（橫掃）",
           "type": "melee",
           "range": "Melee",
@@ -5567,105 +6429,156 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-ndk-melee",
-          "nameEn": "Melee Weapon",
-          "nameZh": "近戰主武器",
+          "id": "gk-nemesis-dreadknight-opt1",
+          "nameEn": "Replace Dreadfists",
+          "nameZh": "替換：無畏鐵拳",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "hammer",
+          "defaultChoiceId": "gk-nemesis-dreadknight-opt1-std",
           "choices": [
             {
-              "id": "hammer",
-              "labelEn": "Nemesis Daemon Greathammer (Default)",
-              "labelZh": "復仇者獵魔巨鎚（預設）",
+              "id": "gk-nemesis-dreadknight-opt1-std",
+              "labelEn": "Dreadfists (default)",
+              "labelZh": "無畏鐵拳（預設）"
+            },
+            {
+              "id": "gk-nemesis-dreadknight-opt1-1",
+              "labelEn": "Nemesis daemon greathammer",
+              "labelZh": "復仇者獵魔巨鎚",
               "addsWeaponIds": [
                 "gk-ndk-hammer"
+              ],
+              "deductsWeaponIds": [
+                "gk-nemesis-dreadknight-dreadfists"
               ]
             },
             {
-              "id": "sword",
-              "labelEn": "Nemesis Greatsword",
+              "id": "gk-nemesis-dreadknight-opt1-2",
+              "labelEn": "Nemesis greatsword",
               "labelZh": "復仇者巨劍",
-              "replacesWeaponIds": [
-                "gk-ndk-hammer"
-              ],
               "addsWeaponIds": [
                 "gk-ndk-sword-st",
                 "gk-ndk-sword-sw"
+              ],
+              "deductsWeaponIds": [
+                "gk-nemesis-dreadknight-dreadfists"
               ]
             }
           ]
         },
         {
-          "id": "opt-gk-ndk-ranged",
-          "nameEn": "Ranged Loadout (MFM v1.7: +15 Heavy Psycannon)",
-          "nameZh": "雙臂重火（重型靈能砲 +15 分）",
-          "kind": "weapon-swap",
+          "id": "gk-nemesis-dreadknight-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "hinc-gpsil",
+          "defaultChoiceId": "gk-nemesis-dreadknight-opt2-std",
           "choices": [
             {
-              "id": "hinc-gpsil",
-              "labelEn": "Heavy Incinerator + Gatling Psilencer (0 pts)",
-              "labelZh": "重型噴火器＋加特林寂滅砲（0 分）",
+              "id": "gk-nemesis-dreadknight-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-nemesis-dreadknight-opt2-1",
+              "labelEn": "Gatling psilencer",
+              "labelZh": "加特林靈能寂滅砲",
               "addsWeaponIds": [
-                "gk-ndk-hinc",
                 "gk-ndk-gpsil"
               ]
             },
             {
-              "id": "hpsyc-hinc",
-              "labelEn": "Heavy Psycannon + Heavy Incinerator (+15 pts)",
-              "labelZh": "重型靈能砲＋重型噴火器（+15 分）",
-              "pointsDelta": 15,
-              "replacesWeaponIds": [
-                "gk-ndk-gpsil"
-              ],
+              "id": "gk-nemesis-dreadknight-opt2-2",
+              "labelEn": "Heavy incinerator",
+              "labelZh": "重型淨化噴火器",
               "addsWeaponIds": [
-                "gk-ndk-hpsyc",
                 "gk-ndk-hinc"
               ]
             },
             {
-              "id": "hpsyc-gpsil",
-              "labelEn": "Heavy Psycannon + Gatling Psilencer (+15 pts)",
-              "labelZh": "重型靈能砲＋加特林寂滅砲（+15 分）",
-              "pointsDelta": 15,
-              "replacesWeaponIds": [
-                "gk-ndk-hinc"
-              ],
+              "id": "gk-nemesis-dreadknight-opt2-3",
+              "labelEn": "Heavy psycannon (+15 pts)",
+              "labelZh": "重型靈能加農砲（+15 pts）",
               "addsWeaponIds": [
-                "gk-ndk-hpsyc",
+                "gk-ndk-hpsyc"
+              ],
+              "pointsDelta": 15
+            }
+          ]
+        },
+        {
+          "id": "gk-nemesis-dreadknight-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-nemesis-dreadknight-opt3-std",
+          "choices": [
+            {
+              "id": "gk-nemesis-dreadknight-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "gk-nemesis-dreadknight-opt3-1",
+              "labelEn": "Gatling psilencer",
+              "labelZh": "加特林靈能寂滅砲",
+              "addsWeaponIds": [
                 "gk-ndk-gpsil"
               ]
+            },
+            {
+              "id": "gk-nemesis-dreadknight-opt3-2",
+              "labelEn": "Heavy incinerator",
+              "labelZh": "重型淨化噴火器",
+              "addsWeaponIds": [
+                "gk-ndk-hinc"
+              ]
+            },
+            {
+              "id": "gk-nemesis-dreadknight-opt3-3",
+              "labelEn": "Heavy psycannon (+15 pts)",
+              "labelZh": "重型靈能加農砲（+15 pts）",
+              "addsWeaponIds": [
+                "gk-ndk-hpsyc"
+              ],
+              "pointsDelta": 15
             }
           ]
         }
       ],
       "abilities": [
         {
-          "id": "gk-ndk-core",
-          "nameEn": "Deadly Demise D3, Deep Strike",
-          "nameZh": "致命殉爆 D3、深度打擊",
+          "id": "gk-nemesis-dreadknight-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "Deadly Demise D3, Deep Strike.",
-          "textZh": "具深度打擊且可透過無限之門傳送。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "gk-nemesis-dreadknight-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         },
         {
           "id": "gk-ab-gate",
           "nameEn": "Gate of Infinity",
           "nameZh": "無限之門",
           "type": "faction",
-          "textEn": "End of opponent's Fight phase: select up to 2 (Incursion) / 3 (Strike Force) / 4 (Onslaught) unengaged units with this ability and place into Strategic Reserves.",
-          "textZh": "灰騎士核心軍團規則：對手近戰階段結束時，依規模收起最多 2／3／4 支未接戰單位進戰略預備隊，下個我方移動階段空降（含第 1 回合）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
         },
         {
           "id": "gk-ndk-spirit",
-          "nameEn": "Indomitable Spirit",
-          "nameZh": "不屈精神",
+          "nameEn": "Indomitable Spirit (Psychic)",
+          "nameZh": "不屈精神（靈能）",
           "type": "datasheet",
-          "textEn": "Eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back.",
-          "textZh": "突進或撤退後依然能射擊與宣告衝鋒，機動威脅力極高！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "突進或撤退後的回合仍可射擊與宣告衝鋒。"
         }
       ],
       "maxCopies": 3,
@@ -5684,13 +6597,14 @@
         "FLY",
         "FRAME",
         "IMPERIUM",
-        "STORMHAWK INTERCEPTOR"
+        "STORMHAWK INTERCEPTOR",
+        "SMOKE"
       ],
       "factionKeywords": [
         "GREY KNIGHTS"
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 9,
         "sv": "3+",
         "w": 10,
@@ -5710,7 +6624,7 @@
           "nameEn": "Las-talon",
           "nameZh": "雷射利爪砲",
           "type": "ranged",
-          "range": "36\"",
+          "range": "24\"",
           "attacks": "2",
           "skill": "3+",
           "strength": 10,
@@ -5719,8 +6633,23 @@
           "keywords": []
         },
         {
+          "id": "gk-sh-sky",
+          "nameEn": "Skyhammer missile launcher",
+          "nameZh": "天鎚防空飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-FLY 2+"
+          ]
+        },
+        {
           "id": "gk-sh-tac",
-          "nameEn": "Twin Assault Cannon",
+          "nameEn": "Twin assault cannon",
           "nameZh": "雙聯突擊加農砲",
           "type": "ranged",
           "range": "24\"",
@@ -5735,26 +6664,70 @@
           ]
         },
         {
-          "id": "gk-sh-sky",
-          "nameEn": "Skyhammer Missile Launcher",
-          "nameZh": "天鎚防空飛彈",
+          "id": "gk-stormhawk-interceptor-icarus-stormcannon",
+          "nameEn": "Icarus stormcannon",
+          "nameZh": "伊卡洛斯風暴砲",
           "type": "ranged",
-          "range": "60\"",
-          "attacks": "3",
+          "range": "48\"",
+          "attacks": "6",
           "skill": "3+",
-          "strength": 8,
+          "strength": 7,
           "ap": -1,
-          "damage": "3",
+          "damage": "2",
           "keywords": [
             "ANTI-FLY 2+"
           ]
+        },
+        {
+          "id": "gk-stormhawk-interceptor-twin-heavy-bolter",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "三連雙聯重爆彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-stormhawk-interceptor-typhoon-missile-launcher-frag",
+          "nameEn": "Typhoon missile launcher - frag",
+          "nameZh": "颱風飛彈發射器（破片）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "gk-stormhawk-interceptor-typhoon-missile-launcher-krak",
+          "nameEn": "Typhoon missile launcher - krak",
+          "nameZh": "颱風飛彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-sh-hull",
-          "nameEn": "Armoured Hull",
-          "nameZh": "裝甲機身",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -5765,23 +6738,88 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "gk-stormhawk-interceptor-opt1",
+          "nameEn": "Replace Las-talon",
+          "nameZh": "替換：雷射利爪砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-stormhawk-interceptor-opt1-std",
+          "choices": [
+            {
+              "id": "gk-stormhawk-interceptor-opt1-std",
+              "labelEn": "Las-talon (default)",
+              "labelZh": "雷射利爪砲（預設）"
+            },
+            {
+              "id": "gk-stormhawk-interceptor-opt1-1",
+              "labelEn": "Icarus stormcannon",
+              "labelZh": "伊卡洛斯風暴砲",
+              "addsWeaponIds": [
+                "gk-stormhawk-interceptor-icarus-stormcannon"
+              ],
+              "deductsWeaponIds": [
+                "gk-sh-las"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-stormhawk-interceptor-opt2",
+          "nameEn": "Replace Skyhammer missile launcher",
+          "nameZh": "替換：天鎚防空飛彈",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-stormhawk-interceptor-opt2-std",
+          "choices": [
+            {
+              "id": "gk-stormhawk-interceptor-opt2-std",
+              "labelEn": "Skyhammer missile launcher (default)",
+              "labelZh": "天鎚防空飛彈（預設）"
+            },
+            {
+              "id": "gk-stormhawk-interceptor-opt2-1",
+              "labelEn": "Twin heavy bolter",
+              "labelZh": "三連雙聯重爆彈",
+              "addsWeaponIds": [
+                "gk-stormhawk-interceptor-twin-heavy-bolter"
+              ],
+              "deductsWeaponIds": [
+                "gk-sh-sky"
+              ]
+            },
+            {
+              "id": "gk-stormhawk-interceptor-opt2-2",
+              "labelEn": "Typhoon missile launcher",
+              "labelZh": "颱風飛彈發射器",
+              "addsWeaponIds": [
+                "gk-stormhawk-interceptor-typhoon-missile-launcher-frag",
+                "gk-stormhawk-interceptor-typhoon-missile-launcher-krak"
+              ],
+              "deductsWeaponIds": [
+                "gk-sh-sky"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "gk-sh-core",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "Deadly Demise D3 (11E Pack v1.0: Hover removed, Aircraft movement rules apply).",
-          "textZh": "11 版 Pack v1.0 已移除懸停能力，依飛行器規則運作。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "gk-sh-int",
           "nameEn": "Interceptor",
           "nameZh": "空中截擊",
           "type": "datasheet",
-          "textEn": "+1 to Hit against FLY targets (TODO: 待勘誤核對 (11E)).",
-          "textZh": "攻擊具飛行 (FLY) 目標時命中 +1（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊可飛行 (FLY) 單位時命中 +1。"
         }
       ],
       "maxCopies": 3
@@ -5803,8 +6841,8 @@
         "GREY KNIGHTS"
       ],
       "stats": {
-        "m": "20+\"",
-        "t": 8,
+        "m": "-",
+        "t": 9,
         "sv": "3+",
         "w": 10,
         "ld": "6+",
@@ -5819,8 +6857,23 @@
       ],
       "rangedWeapons": [
         {
+          "id": "gk-stormtalon-gunship-skyhammer-missile-launcher",
+          "nameEn": "Skyhammer missile launcher",
+          "nameZh": "天鎚防空飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -1,
+          "damage": "D3",
+          "keywords": [
+            "ANTI-FLY 2+"
+          ]
+        },
+        {
           "id": "gk-st-tac",
-          "nameEn": "Twin Assault Cannon",
+          "nameEn": "Twin assault cannon",
           "nameZh": "雙聯突擊加農砲",
           "type": "ranged",
           "range": "24\"",
@@ -5835,9 +6888,25 @@
           ]
         },
         {
+          "id": "gk-stormtalon-gunship-twin-heavy-bolter",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "三連雙聯重爆彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
           "id": "gk-st-las",
-          "nameEn": "Twin Lascannon",
-          "nameZh": "雙聯雷射加農砲",
+          "nameEn": "Twin lascannon",
+          "nameZh": "雙聯雷射砲",
           "type": "ranged",
           "range": "48\"",
           "attacks": "1",
@@ -5848,13 +6917,41 @@
           "keywords": [
             "TWIN-LINKED"
           ]
+        },
+        {
+          "id": "gk-stormtalon-gunship-typhoon-missile-launcher-frag",
+          "nameEn": "Typhoon missile launcher - frag",
+          "nameZh": "颱風飛彈發射器（破片）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "gk-stormtalon-gunship-typhoon-missile-launcher-krak",
+          "nameEn": "Typhoon missile launcher - krak",
+          "nameZh": "颱風飛彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-st-hull",
-          "nameEn": "Armoured Hull",
-          "nameZh": "裝甲機身",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -5865,23 +6962,73 @@
           "keywords": []
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "gk-stormtalon-gunship-opt1",
+          "nameEn": "Replace Skyhammer missile launcher",
+          "nameZh": "替換：天鎚防空飛彈",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-stormtalon-gunship-opt1-std",
+          "choices": [
+            {
+              "id": "gk-stormtalon-gunship-opt1-std",
+              "labelEn": "Skyhammer missile launcher (default)",
+              "labelZh": "天鎚防空飛彈（預設）"
+            },
+            {
+              "id": "gk-stormtalon-gunship-opt1-1",
+              "labelEn": "Twin heavy bolter",
+              "labelZh": "三連雙聯重爆彈",
+              "addsWeaponIds": [
+                "gk-stormtalon-gunship-twin-heavy-bolter"
+              ],
+              "deductsWeaponIds": [
+                "gk-stormtalon-gunship-skyhammer-missile-launcher"
+              ]
+            },
+            {
+              "id": "gk-stormtalon-gunship-opt1-2",
+              "labelEn": "Twin lascannon",
+              "labelZh": "雙聯雷射砲",
+              "addsWeaponIds": [
+                "gk-st-las"
+              ],
+              "deductsWeaponIds": [
+                "gk-stormtalon-gunship-skyhammer-missile-launcher"
+              ]
+            },
+            {
+              "id": "gk-stormtalon-gunship-opt1-3",
+              "labelEn": "Typhoon missile launcher",
+              "labelZh": "颱風飛彈發射器",
+              "addsWeaponIds": [
+                "gk-stormtalon-gunship-typhoon-missile-launcher-frag",
+                "gk-stormtalon-gunship-typhoon-missile-launcher-krak"
+              ],
+              "deductsWeaponIds": [
+                "gk-stormtalon-gunship-skyhammer-missile-launcher"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
         {
           "id": "gk-st-core",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "Deadly Demise D3 (11E Pack v1.0: Hover removed).",
-          "textZh": "11 版 Pack v1.0 已移除懸停能力。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "gk-st-strafe",
           "nameEn": "Strafing Run",
           "nameZh": "低空掃射",
           "type": "datasheet",
-          "textEn": "+1 to Hit against non-FLY targets (TODO: 待勘誤核對 (11E)).",
-          "textZh": "掃射地面非飛行目標時命中 +1（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊不能飛行 (FLY) 的單位時命中 +1。"
         }
       ],
       "maxCopies": 3
@@ -5909,7 +7056,9 @@
         "w": 14,
         "ld": "6+",
         "oc": 0,
-        "baseSize": "120x92mm Oval"
+        "baseSize": "120x92mm Oval",
+        "damagedThreshold": 5,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -5940,9 +7089,116 @@
       },
       "rangedWeapons": [
         {
+          "id": "gk-sr-storm",
+          "nameEn": "Stormstrike missile launcher",
+          "nameZh": "風暴打擊飛彈發射器",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D6+2",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
+          "id": "gk-stormraven-gunship-twin-assault-cannon",
+          "nameEn": "Twin assault cannon",
+          "nameZh": "雙聯突擊加農砲",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 6,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "DEVASTATING WOUNDS",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-stormraven-gunship-typhoon-missile-launcher-frag",
+          "nameEn": "Typhoon missile launcher - frag",
+          "nameZh": "颱風飛彈發射器（破片）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST"
+          ]
+        },
+        {
+          "id": "gk-stormraven-gunship-typhoon-missile-launcher-krak",
+          "nameEn": "Typhoon missile launcher - krak",
+          "nameZh": "颱風飛彈發射器（穿甲）",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -2,
+          "damage": "D6",
+          "keywords": []
+        },
+        {
+          "id": "gk-sr-hb",
+          "nameEn": "Hurricane bolter",
+          "nameZh": "颶風爆彈陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-stormraven-gunship-twin-heavy-plasma-cannon-standard",
+          "nameEn": "Twin heavy plasma cannon - standard",
+          "nameZh": "雙聯重型電漿砲（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "BLAST",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "gk-stormraven-gunship-twin-heavy-plasma-cannon-supercharge",
+          "nameEn": "Twin heavy plasma cannon - supercharge",
+          "nameZh": "雙聯重型電漿砲（超載）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "BLAST",
+            "HAZARDOUS",
+            "TWIN-LINKED"
+          ]
+        },
+        {
           "id": "gk-sr-las",
-          "nameEn": "Twin Lascannon",
-          "nameZh": "雙聯雷射加農砲",
+          "nameEn": "Twin lascannon",
+          "nameZh": "雙聯雷射砲",
           "type": "ranged",
           "range": "48\"",
           "attacks": "1",
@@ -5955,8 +7211,24 @@
           ]
         },
         {
+          "id": "gk-stormraven-gunship-twin-heavy-bolter",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "三連雙聯重爆彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
           "id": "gk-sr-mm",
-          "nameEn": "Twin Multi-melta",
+          "nameEn": "Twin multi-melta",
           "nameZh": "雙聯多管熱熔砲",
           "type": "ranged",
           "range": "18\"",
@@ -5969,44 +7241,13 @@
             "MELTA 2",
             "TWIN-LINKED"
           ]
-        },
-        {
-          "id": "gk-sr-storm",
-          "nameEn": "Stormstrike Missile Launcher",
-          "nameZh": "風暴打擊飛彈",
-          "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
-          "skill": "3+",
-          "strength": 10,
-          "ap": -2,
-          "damage": "3",
-          "keywords": [],
-          "fixedCount": 2
-        },
-        {
-          "id": "gk-sr-hb",
-          "nameEn": "Hurricane Bolter",
-          "nameZh": "颶風爆彈陣列",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "6",
-          "skill": "3+",
-          "strength": 4,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "RAPID FIRE 6",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 2
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-sr-hull",
-          "nameEn": "Armoured Hull",
-          "nameZh": "裝甲機身",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
           "attacks": "6",
@@ -6019,25 +7260,103 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-sr-hb",
-          "nameEn": "Side Sponsons (MFM v1.7: +10 pts/Hurricane Bolter)",
-          "nameZh": "側翼颶風爆彈（+10 分/具）",
-          "kind": "weapon-swap",
+          "id": "gk-stormraven-gunship-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "none",
+          "defaultChoiceId": "gk-stormraven-gunship-opt1-std",
           "choices": [
             {
-              "id": "none",
-              "labelEn": "No Hurricane Bolters (0 pts)",
-              "labelZh": "不加掛颶風爆彈（0 分）"
+              "id": "gk-stormraven-gunship-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "hb-2",
-              "labelEn": "2x Hurricane Bolters (+20 pts)",
-              "labelZh": "加掛 2 具颶風爆彈（+20 分）",
-              "pointsDelta": 20,
+              "id": "gk-stormraven-gunship-opt1-1",
+              "labelEn": "2x Hurricane bolter (+20 pts)",
+              "labelZh": "2× 颶風爆彈陣列（+20 pts）",
               "addsWeaponIds": [
+                "gk-sr-hb",
                 "gk-sr-hb"
+              ],
+              "pointsDelta": 20
+            }
+          ]
+        },
+        {
+          "id": "gk-stormraven-gunship-opt2",
+          "nameEn": "Replace Twin assault cannon",
+          "nameZh": "替換：雙聯突擊加農砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-stormraven-gunship-opt2-std",
+          "choices": [
+            {
+              "id": "gk-stormraven-gunship-opt2-std",
+              "labelEn": "Twin assault cannon (default)",
+              "labelZh": "雙聯突擊加農砲（預設）"
+            },
+            {
+              "id": "gk-stormraven-gunship-opt2-1",
+              "labelEn": "Twin heavy plasma cannon",
+              "labelZh": "雙聯重型電漿砲",
+              "addsWeaponIds": [
+                "gk-stormraven-gunship-twin-heavy-plasma-cannon-standard",
+                "gk-stormraven-gunship-twin-heavy-plasma-cannon-supercharge"
+              ],
+              "deductsWeaponIds": [
+                "gk-stormraven-gunship-twin-assault-cannon"
+              ]
+            },
+            {
+              "id": "gk-stormraven-gunship-opt2-2",
+              "labelEn": "Twin lascannon",
+              "labelZh": "雙聯雷射砲",
+              "addsWeaponIds": [
+                "gk-sr-las"
+              ],
+              "deductsWeaponIds": [
+                "gk-stormraven-gunship-twin-assault-cannon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gk-stormraven-gunship-opt3",
+          "nameEn": "Replace Typhoon missile launcher",
+          "nameZh": "替換：颱風飛彈發射器",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "gk-stormraven-gunship-opt3-std",
+          "choices": [
+            {
+              "id": "gk-stormraven-gunship-opt3-std",
+              "labelEn": "Typhoon missile launcher (default)",
+              "labelZh": "颱風飛彈發射器（預設）"
+            },
+            {
+              "id": "gk-stormraven-gunship-opt3-1",
+              "labelEn": "Twin heavy bolter",
+              "labelZh": "三連雙聯重爆彈",
+              "addsWeaponIds": [
+                "gk-stormraven-gunship-twin-heavy-bolter"
+              ],
+              "deductsWeaponIds": [
+                "gk-stormraven-gunship-typhoon-missile-launcher-frag",
+                "gk-stormraven-gunship-typhoon-missile-launcher-krak"
+              ]
+            },
+            {
+              "id": "gk-stormraven-gunship-opt3-2",
+              "labelEn": "Twin multi-melta",
+              "labelZh": "雙聯多管熱熔砲",
+              "addsWeaponIds": [
+                "gk-sr-mm"
+              ],
+              "deductsWeaponIds": [
+                "gk-stormraven-gunship-typhoon-missile-launcher-frag",
+                "gk-stormraven-gunship-typhoon-missile-launcher-krak"
               ]
             }
           ]
@@ -6049,16 +7368,24 @@
           "nameEn": "Deadly Demise D6",
           "nameZh": "致命殉爆 D6",
           "type": "core",
-          "textEn": "Deadly Demise D6 (11E Pack v1.0: M changed to 14\", AIRCRAFT keyword removed).",
-          "textZh": "11 版 Pack v1.0 更新：移動 14\" 且移除 AIRCRAFT 關鍵字，改為高機動飛行裝甲砲艇！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
+          "id": "gk-stormraven-gunship-hover",
+          "nameEn": "Hover",
+          "nameZh": "懸停",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "飛行移動時，移動距離不必減 2\"。"
         },
         {
           "id": "gk-sr-armour",
           "nameEn": "Armoured Resilience",
           "nameZh": "裝甲韌性",
           "type": "datasheet",
-          "textEn": "Subtract 1 from the Damage characteristic of attacks allocated to this model (TODO: 待勘誤核對 (11E)).",
-          "textZh": "承受攻擊傷害 -1（最低 1，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "分配到本模型的攻擊傷害 -1。"
         }
       ],
       "maxCopies": 3,
@@ -6088,7 +7415,9 @@
         "w": 30,
         "ld": "6+",
         "oc": 0,
-        "baseSize": "Hull"
+        "baseSize": "Hull",
+        "damagedThreshold": 10,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "pointsTiers": [
         {
@@ -6119,8 +7448,22 @@
       },
       "rangedWeapons": [
         {
+          "id": "gk-th-las",
+          "nameEn": "Lascannon",
+          "nameZh": "雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D6+1",
+          "keywords": [],
+          "fixedCount": 2
+        },
+        {
           "id": "gk-th-cannon",
-          "nameEn": "Thunderhawk Heavy Cannon",
+          "nameEn": "Thunderhawk heavy cannon",
           "nameZh": "雷鷹重型主砲",
           "type": "ranged",
           "range": "48\"",
@@ -6134,38 +7477,9 @@
           ]
         },
         {
-          "id": "gk-th-turbo",
-          "nameEn": "Turbo-laser Destructor",
-          "nameZh": "渦輪雷射毀滅砲",
-          "type": "ranged",
-          "range": "96\"",
-          "attacks": "D3+1",
-          "skill": "3+",
-          "strength": 20,
-          "ap": -4,
-          "damage": "D6+6",
-          "keywords": [
-            "BLAST"
-          ]
-        },
-        {
-          "id": "gk-th-las",
-          "nameEn": "Lascannon",
-          "nameZh": "雷射加農砲",
-          "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
-          "skill": "3+",
-          "strength": 12,
-          "ap": -3,
-          "damage": "D6+1",
-          "keywords": [],
-          "fixedCount": 2
-        },
-        {
           "id": "gk-th-thb",
-          "nameEn": "Twin Heavy Bolter",
-          "nameZh": "雙聯重型爆彈槍",
+          "nameEn": "Twin heavy bolter",
+          "nameZh": "三連雙聯重爆彈",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -6181,7 +7495,7 @@
         },
         {
           "id": "gk-th-hell",
-          "nameEn": "Hellstrike Missile Battery",
+          "nameEn": "Hellstrike missile battery",
           "nameZh": "地獄打擊飛彈陣列",
           "type": "ranged",
           "range": "72\"",
@@ -6193,13 +7507,28 @@
           "keywords": [
             "ANTI-FLY 4+"
           ]
+        },
+        {
+          "id": "gk-th-turbo",
+          "nameEn": "Turbo-laser destructor",
+          "nameZh": "渦輪雷射毀滅砲",
+          "type": "ranged",
+          "range": "96\"",
+          "attacks": "D3+1",
+          "skill": "3+",
+          "strength": 20,
+          "ap": -4,
+          "damage": "D6+6",
+          "keywords": [
+            "BLAST"
+          ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "gk-th-hull",
-          "nameEn": "Armoured Hull",
-          "nameZh": "裝甲機身",
+          "nameEn": "Armoured hull",
+          "nameZh": "裝甲車體",
           "type": "melee",
           "range": "Melee",
           "attacks": "6",
@@ -6212,50 +7541,50 @@
       ],
       "wargearOptions": [
         {
-          "id": "opt-gk-th-main",
-          "nameEn": "Dorsal Weapon",
-          "nameZh": "背部主砲",
-          "kind": "weapon-swap",
+          "id": "gk-thunderhawk-gunship-opt1",
+          "nameEn": "Replace Thunderhawk cluster bombs",
+          "nameZh": "替換：雷鷹集束炸彈",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "cannon",
+          "defaultChoiceId": "gk-thunderhawk-gunship-opt1-std",
           "choices": [
             {
-              "id": "cannon",
-              "labelEn": "Thunderhawk Heavy Cannon (Default)",
-              "labelZh": "雷鷹重型主砲（預設）"
+              "id": "gk-thunderhawk-gunship-opt1-std",
+              "labelEn": "Thunderhawk cluster bombs (default)",
+              "labelZh": "雷鷹集束炸彈（預設）"
             },
             {
-              "id": "turbo",
-              "labelEn": "Turbo-laser Destructor",
-              "labelZh": "渦輪雷射毀滅砲",
-              "replacesWeaponIds": [
-                "gk-th-cannon"
-              ],
+              "id": "gk-thunderhawk-gunship-opt1-1",
+              "labelEn": "Hellstrike missile battery",
+              "labelZh": "地獄打擊飛彈陣列",
               "addsWeaponIds": [
-                "gk-th-turbo"
+                "gk-th-hell"
               ]
             }
           ]
         },
         {
-          "id": "opt-gk-th-bomb",
-          "nameEn": "Bombs / Missiles",
-          "nameZh": "轟炸／飛彈掛載",
+          "id": "gk-thunderhawk-gunship-opt2",
+          "nameEn": "Replace Thunderhawk heavy cannon",
+          "nameZh": "替換：雷鷹重型主砲",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "bombs",
+          "defaultChoiceId": "gk-thunderhawk-gunship-opt2-std",
           "choices": [
             {
-              "id": "bombs",
-              "labelEn": "Thunderhawk Cluster Bombs (Default)",
-              "labelZh": "雷鷹集束炸彈（預設）"
+              "id": "gk-thunderhawk-gunship-opt2-std",
+              "labelEn": "Thunderhawk heavy cannon (default)",
+              "labelZh": "雷鷹重型主砲（預設）"
             },
             {
-              "id": "hell",
-              "labelEn": "Hellstrike Missile Battery",
-              "labelZh": "地獄打擊飛彈陣列",
+              "id": "gk-thunderhawk-gunship-opt2-1",
+              "labelEn": "Turbo-laser destructor",
+              "labelZh": "渦輪雷射毀滅砲",
               "addsWeaponIds": [
-                "gk-th-hell"
+                "gk-th-turbo"
+              ],
+              "deductsWeaponIds": [
+                "gk-th-cannon"
               ]
             }
           ]
@@ -6263,34 +7592,42 @@
       ],
       "abilities": [
         {
-          "id": "gk-th-core",
-          "nameEn": "Deadly Demise D6+2, Hover",
-          "nameZh": "致命殉爆 D6+2、懸停",
+          "id": "gk-thunderhawk-gunship-deadly-demise-d6-2",
+          "nameEn": "Deadly Demise D6+2",
+          "nameZh": "致命殉爆 D6+2",
           "type": "core",
-          "textEn": "Deadly Demise D6+2, Hover.",
-          "textZh": "陣亡殉爆 D6+2；具懸停模式。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6+2 點致命傷。"
+        },
+        {
+          "id": "gk-thunderhawk-gunship-hover",
+          "nameEn": "Hover",
+          "nameZh": "懸停",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "飛行移動時，移動距離不必減 2\"。"
+        },
+        {
+          "id": "gk-th-bombs",
+          "nameEn": "Thunderhawk Cluster Bombs",
+          "nameZh": "雷鷹集束炸彈",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "結束一般移動時，選一個被飛越的敵軍擲 6 顆 D6：每個 3+ 造成 1 點致命傷。"
         },
         {
           "id": "gk-th-aerial",
           "nameEn": "Aerial Assault",
           "nameZh": "空降突擊",
           "type": "datasheet",
-          "textEn": "Units with Deep Strike disembarking after a Normal move are still eligible to declare a charge this turn.",
-          "textZh": "正常移動後下車的深打單位依然可於本回合宣告衝鋒！"
-        },
-        {
-          "id": "gk-th-bombs",
-          "nameEn": "Thunderhawk Cluster Bombs",
-          "nameZh": "雷鷹集束炸彈",
-          "type": "datasheet",
-          "textEn": "When ending a Normal move, roll 6D6 against one enemy moved over: each 3+ inflicts 1 mortal wound.",
-          "textZh": "正常移動飛越敵軍擲 6D6，每個 3+ 造成 1 點致命傷！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本載具一般移動後，具深打的下車單位進行突擊下車移動 (assault disembark move)。"
         }
       ],
       "maxCopies": 3,
       "transportCapacity": 30
     }
   ],
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "sourceLabel": "Warhammer 40,000 第 11 版 Grey Knights Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）"
 }

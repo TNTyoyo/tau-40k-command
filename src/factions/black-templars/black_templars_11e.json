@@ -4,7 +4,7 @@
   "nameEn": "Black Templars",
   "nameZh": "黑色聖殿",
   "edition": "11th Edition",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "lastSyncedAt": "2026-12-01T20:25:00Z",
   "source": "Warhammer 40,000 第 11 版 Black Templars Faction Pack（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
   "armyRuleNameEn": "Combat Doctrines & Abhor the Witch",
@@ -65,7 +65,15 @@
           "restrictionEn": "CHAPLAIN or JUDICIAR model only.",
           "restrictionZh": "限牧師 (CHAPLAIN) 或審判官 (JUDICIAR)",
           "textEn": "Melee attacks made by models in the bearer's unit have +1 Strength.",
-          "textZh": "裝備者所屬單位所有近戰武器力量 S +1！"
+          "textZh": "裝備者所屬單位所有近戰武器力量 S +1！",
+          "eligibleUnitIds": [
+            "bt-execrator",
+            "sm-chaplain",
+            "sm-chaplain-terminator",
+            "sm-chaplain-on-bike",
+            "sm-chaplain-jump-pack",
+            "sm-judiciar"
+          ]
         },
         {
           "id": "enh-bt-zealous-vanguard",
@@ -96,8 +104,8 @@
           "whenZh": "近戰階段，選擇含牧師或審判官的友軍單位作戰時。",
           "targetEn": "That CHAPLAIN / JUDICIAR unit.",
           "targetZh": "該牧師／審判官單位。",
-          "effectEn": "Melee attacks made by models in your unit can re-roll Hit rolls of 1.",
-          "effectZh": "直到階段結束，該單位近戰攻擊可重骰命中 1。"
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "本階段近戰攻擊可重擲命中 1；攻擊怪獸／載具時改為重擲命中 1 與致傷 1。"
         },
         {
           "id": "st-bt-vs-heresy-retribution",
@@ -174,8 +182,8 @@
           "whenZh": "近戰階段，友軍步兵準備執行擁擠 (Pile-in) 或鞏固 (Consolidation) 移動時。",
           "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
           "targetZh": "該友軍步兵單位。",
-          "effectEn": "Increases Pile-in / Consolidation distance up to 6\" (verify exact 11E wording — TODO: 待勘誤核對 (11E)).",
-          "effectZh": "大幅延伸近戰擁擠／鞏固移動距離至最多 6\"（確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "effectEn": "See the official 11th Edition rules for the full wording.",
+          "effectZh": "該次擁擠／鞏固移動最多可移動 D3+3\"。"
         },
         {
           "id": "st-bt-vs-spoor-unholy",
@@ -195,7 +203,10 @@
           "targetEn": "That ADEPTUS ASTARTES unit.",
           "targetZh": "該友軍星際戰士單位。",
           "effectEn": "Your unit ignores modifiers to BS, WS, and Hit rolls (Verified 11E Reddit/40k.app!).",
-          "effectZh": "直到階段結束，該單位攻擊無視對 BS、WS 與命中擲骰的任何負面修正！"
+          "effectZh": "直到階段結束，該單位攻擊無視對 BS、WS 與命中擲骰的任何負面修正！",
+          "phaseTurns": {
+            "shooting": "your"
+          }
         }
       ]
     },
@@ -221,7 +232,34 @@
           "restrictionEn": "ADEPTUS ASTARTES INFANTRY model only.",
           "restrictionZh": "限星際戰士步兵角色 (INFANTRY)",
           "textEn": "Advancing or Falling Back does not prevent the bearer's unit from being eligible to start an Action.",
-          "textZh": "裝備者所屬單位即使執行「突進」或「撤退」，本回合依然可執行任務動作 (Action)！"
+          "textZh": "裝備者所屬單位即使執行「突進」或「撤退」，本回合依然可執行任務動作 (Action)！",
+          "eligibleUnitIds": [
+            "bt-castellan",
+            "bt-crusade-ancient",
+            "bt-execrator",
+            "bt-marshal",
+            "sm-captain",
+            "sm-captain-gravis",
+            "sm-captain-phobos",
+            "sm-captain-terminator",
+            "sm-captain-jump-pack",
+            "sm-chaplain",
+            "sm-chaplain-terminator",
+            "sm-chaplain-jump-pack",
+            "sm-librarian",
+            "sm-librarian-phobos",
+            "sm-librarian-terminator",
+            "sm-techmarine",
+            "sm-ancient",
+            "sm-ancient-terminator",
+            "sm-apothecary",
+            "sm-apothecary-biologis",
+            "sm-bladeguard-ancient",
+            "sm-judiciar",
+            "sm-lieutenant",
+            "sm-lieutenant-phobos",
+            "sm-lieutenant-combi-weapon"
+          ]
         },
         {
           "id": "enh-bt-righteous-fervour",
@@ -233,7 +271,10 @@
           "restrictionEn": "CRUSADER SQUAD unit only.",
           "restrictionZh": "限十字軍小隊 (CRUSADER SQUAD)",
           "textEn": "This unit can re-roll Advance rolls.",
-          "textZh": "十字軍小隊專屬升級：可重骰突進 (Advance) 擲骰，加速搶佔中場據點！"
+          "textZh": "十字軍小隊專屬升級：可重骰突進 (Advance) 擲骰，加速搶佔中場據點！",
+          "eligibleUnitIds": [
+            "bt-crusader-squad"
+          ]
         }
       ],
       "stratagems": [
@@ -256,7 +297,10 @@
           "targetZh": "該十字軍小隊。",
           "effectEn": "Attacks targeting your unit with Strength greater than Toughness suffer -1 to Wound rolls.",
           "effectZh": "凡攻擊力量 S > T 時敵方致傷 -1！大幅提升十字軍生存力。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "st-bt-fg-avowed-destruction",
@@ -321,7 +365,10 @@
           "restrictionEn": "SWORD BRETHREN SQUAD unit only.",
           "restrictionZh": "限劍衛兄弟會小隊 (SWORD BRETHREN SQUAD)",
           "textEn": "This unit has +1 to Charge rolls.",
-          "textZh": "劍衛兄弟會專屬升級：衝鋒擲骰 +1！"
+          "textZh": "劍衛兄弟會專屬升級：衝鋒擲骰 +1！",
+          "eligibleUnitIds": [
+            "bt-sword-brethren-squad"
+          ]
         },
         {
           "id": "enh-bt-inheritors-sigismund",
@@ -333,7 +380,10 @@
           "restrictionEn": "SWORD BRETHREN SQUAD unit only.",
           "restrictionZh": "限劍衛兄弟會小隊 (SWORD BRETHREN SQUAD)",
           "textEn": "Models in this unit have the Fights First ability.",
-          "textZh": "劍衛兄弟會專屬升級：全隊獲得「先攻 (Fights First)」！敵軍不敢輕易衝點。"
+          "textZh": "劍衛兄弟會專屬升級：全隊獲得「先攻 (Fights First)」！敵軍不敢輕易衝點。",
+          "eligibleUnitIds": [
+            "bt-sword-brethren-squad"
+          ]
         }
       ],
       "stratagems": [
@@ -414,7 +464,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 4,
         "ld": "6+",
@@ -424,10 +474,11 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "LIEUTENANT"
+        "LIEUTENANT",
+        "EXPLOSIVES",
+        "SUPPORT"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -435,20 +486,47 @@
       ],
       "rangedWeapons": [
         {
-          "id": "cast-combi",
-          "nameEn": "Combi-weapon",
-          "nameZh": "組合武器",
+          "id": "bt-castellan-combi-weapon-purgatus",
+          "nameEn": "Combi-weapon - Purgatus",
+          "nameZh": "複合武器（狙殺）",
           "type": "ranged",
           "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "id": "bt-castellan-combi-weapon-damnatus",
+          "nameEn": "Combi-weapon - Damnatus",
+          "nameZh": "複合武器（爆彈）",
+          "type": "ranged",
+          "range": "12\"",
           "attacks": "1",
-          "skill": "3+",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "cast-combi",
+          "nameEn": "Combi-weapon - Infernus",
+          "nameZh": "複合武器（熱熔／火焰）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
           "strength": 4,
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "ANTI-INFANTRY 4+",
-            "DEVASTATING WOUNDS",
-            "RAPID FIRE 1"
+            "TORRENT",
+            "BLAST 1"
           ]
         },
         {
@@ -474,87 +552,81 @@
           "nameZh": "精工動力武器",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "6",
           "skill": "2+",
-          "strength": 5,
+          "strength": 6,
           "ap": -2,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "LETHAL HITS"
+          ]
         },
         {
           "id": "cast-cs",
-          "nameEn": "Astartes Chainsword",
-          "nameZh": "阿斯塔特鏈鋸劍",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
           "type": "melee",
           "range": "Melee",
-          "attacks": "6",
+          "attacks": "7",
           "skill": "2+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-cast-ranged",
-          "nameEn": "Ranged Weapon",
-          "nameZh": "遠程武器",
+          "id": "bt-castellan-opt1",
+          "nameEn": "Replace Combi-weapon",
+          "nameZh": "替換：複合武器",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-cast-combi",
+          "defaultChoiceId": "bt-castellan-opt1-std",
           "choices": [
             {
-              "id": "ch-cast-combi",
-              "labelEn": "Combi-weapon",
-              "labelZh": "組合武器",
-              "addsWeaponIds": [
-                "cast-combi"
-              ],
-              "replacesWeaponIds": [
-                "cast-hbp"
-              ]
+              "id": "bt-castellan-opt1-std",
+              "labelEn": "Combi-weapon (default)",
+              "labelZh": "複合武器（預設）"
             },
             {
-              "id": "ch-cast-hbp",
+              "id": "bt-castellan-opt1-1",
               "labelEn": "Heavy Bolt Pistol",
               "labelZh": "重型爆彈手槍",
               "addsWeaponIds": [
                 "cast-hbp"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
+                "bt-castellan-combi-weapon-purgatus",
+                "bt-castellan-combi-weapon-damnatus",
                 "cast-combi"
               ]
             }
           ]
         },
         {
-          "id": "opt-cast-melee",
-          "nameEn": "Melee Weapon",
-          "nameZh": "近戰武器",
+          "id": "bt-castellan-opt2",
+          "nameEn": "Replace Master-crafted Power Weapon",
+          "nameZh": "替換：精工動力武器",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-cast-pw",
+          "defaultChoiceId": "bt-castellan-opt2-std",
           "choices": [
             {
-              "id": "ch-cast-pw",
-              "labelEn": "Master-crafted Power Weapon",
-              "labelZh": "精工動力武器",
-              "addsWeaponIds": [
-                "cast-pw"
-              ],
-              "replacesWeaponIds": [
-                "cast-cs"
-              ]
+              "id": "bt-castellan-opt2-std",
+              "labelEn": "Master-crafted Power Weapon (default)",
+              "labelZh": "精工動力武器（預設）"
             },
             {
-              "id": "ch-cast-cs",
-              "labelEn": "Astartes Chainsword",
-              "labelZh": "阿斯塔特鏈鋸劍",
+              "id": "bt-castellan-opt2-1",
+              "labelEn": "Chainsword",
+              "labelZh": "鏈鋸劍",
               "addsWeaponIds": [
                 "cast-cs"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
                 "cast-pw"
               ]
             }
@@ -565,26 +637,26 @@
         {
           "id": "bt-cast-support",
           "nameEn": "Support",
-          "nameZh": "支援角色 (Support)",
+          "nameZh": "支援角色",
           "type": "core",
-          "textEn": "Can be attached alongside a Marshal / High Marshal Helbrecht / Captain (Verified MFM v1.7!).",
-          "textZh": "支援角色：可與至高元帥赫爾布雷希特或元帥同時附掛於同一支劍衛兄弟會或十字軍小隊！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位；同一護衛單位最多 1 名領袖＋1 名支援角色。"
         },
         {
           "id": "bt-castellan-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-cast-prec",
-          "nameEn": "Tactical Precision",
-          "nameZh": "戰術精準",
+          "id": "bt-castellan-vehement-aggression",
+          "nameEn": "Vehement Aggression",
+          "nameZh": "激烈侵攻",
           "type": "datasheet",
-          "textEn": "While attached to a unit, weapons gain [LETHAL HITS] (and re-roll melee Hit rolls of 1 — TODO: 待勘誤核對 (11E)).",
-          "textZh": "附掛時全隊武器獲 [致命命中]（確切 11 版副能力待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段被選為近戰時：近戰攻擊命中擲 1 可重擲；或改做領導力擲骰，成功則命中擲 1 與致傷擲 1 皆可重擲。"
         }
       ],
       "leaderTargets": [
@@ -612,10 +684,10 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
-        "w": 4,
+        "w": 5,
         "ld": "5+",
         "oc": 1,
         "baseSize": "40mm"
@@ -634,9 +706,25 @@
       ],
       "rangedWeapons": [
         {
+          "id": "bt-chaplain-grimaldus-plasma-pistol-standard",
+          "nameEn": "Plasma Pistol - Standard",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ],
+          "fixedCount": 1
+        },
+        {
           "id": "grim-pp",
-          "nameEn": "Plasma Pistol",
-          "nameZh": "電漿手槍",
+          "nameEn": "Plasma Pistol - Supercharge",
+          "nameZh": "電漿手槍（超載）",
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
@@ -645,8 +733,8 @@
           "ap": -3,
           "damage": "2",
           "keywords": [
-            "HAZARDOUS",
-            "PISTOL"
+            "CLOSE-QUARTERS",
+            "HAZARDOUS"
           ],
           "fixedCount": 1
         }
@@ -654,11 +742,11 @@
       "meleeWeapons": [
         {
           "id": "grim-crozius",
-          "nameEn": "Artificer Crozius",
-          "nameZh": "精工聖權杖",
+          "nameEn": "Artificer crozius",
+          "nameZh": "工匠聖職權杖",
           "type": "melee",
           "range": "Melee",
-          "attacks": "5",
+          "attacks": "6",
           "skill": "2+",
           "strength": 6,
           "ap": -2,
@@ -668,8 +756,8 @@
         },
         {
           "id": "grim-serv",
-          "nameEn": "Close Combat Weapon (Cenobyte Servitors)",
-          "nameZh": "聖物僕從近戰武器",
+          "nameEn": "Close combat weapon",
+          "nameZh": "近戰武器",
           "type": "melee",
           "range": "Melee",
           "attacks": "1",
@@ -684,36 +772,76 @@
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "bt-chaplain-grimaldus-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "bt-chaplain-grimaldus-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
           "id": "bt-chaplain-grimaldus-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
-        },
-        {
-          "id": "bt-chaplain-grimaldus-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "bt-grim-relics",
           "nameEn": "Temple Relics",
           "nameZh": "聖殿聖物（三選一）",
           "type": "datasheet",
-          "textEn": "In your Command phase, choose 1 of 3 Relic buffs for Grimaldus's unit: (1) Advance & Charge, (2) +1 AP in melee, or (3) Feel No Pain 5+ (TODO: 待勘誤核對 (11E)).",
-          "textZh": "我方指揮階段三選一：① 突進後可衝鋒；② 近戰 AP 改善 1；③ 全隊 5+ 無懼傷痛（確切 11 版數值待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時若仍有 Cenobyte Servitor，從「聖殿遺物」選一項能力，持續到你的下個指揮階段。"
         },
         {
-          "id": "bt-grim-loyal-servitors",
-          "nameEn": "Loyal Servitors (v1.7)",
-          "nameZh": "忠誠奴工（v1.7 勘誤）",
+          "id": "bt-chaplain-grimaldus-faithful-cenobytes",
+          "nameEn": "Faithful Cenobytes",
+          "nameZh": "忠誠修士",
           "type": "datasheet",
-          "textEn": "If Chaplain Grimaldus is destroyed, any remaining Cenobyte Servitor models in this unit are also destroyed. (v1.7: first bullet point removed.)",
-          "textZh": "【v1.7 勘誤】移除原第一點效果：當牧師・格里馬爾杜斯陣亡時，本單位剩餘的傳教士奴工 (Cenobyte Servitors) 一併被摧毀。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "Cenobyte Servitor 模型不佔運輸空間。"
+        },
+        {
+          "id": "bt-chaplain-grimaldus-litanies-of-the-devout",
+          "nameEn": "Litanies of the Devout",
+          "nameZh": "虔誠連禱",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊可重擲命中。"
+        },
+        {
+          "id": "bt-chaplain-grimaldus-banner-of-the-emperor-victorious",
+          "nameEn": "Banner of the Emperor Victorious",
+          "nameZh": "帝皇凱旋旗幟",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位突進與衝鋒擲骰 +1。"
+        },
+        {
+          "id": "bt-chaplain-grimaldus-column-from-the-major-altar",
+          "nameEn": "Column from the Major Altar",
+          "nameZh": "主祭壇圓柱",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位耐力 +1。"
+        },
+        {
+          "id": "bt-chaplain-grimaldus-water-from-the-stoup-of-elucidation",
+          "nameEn": "Water from the Stoup of Elucidation",
+          "nameZh": "啟明聖水",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊 AP 改善 1。"
         }
       ],
       "leaderTargets": [
@@ -739,7 +867,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 4,
         "ld": "6+",
@@ -749,10 +877,11 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "ANCIENT"
+        "ANCIENT",
+        "EXPLOSIVES",
+        "SUPPORT"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -767,11 +896,11 @@
           "range": "12\"",
           "attacks": "1",
           "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
@@ -779,7 +908,7 @@
         {
           "id": "ca-sword",
           "nameEn": "Master-crafted Power Weapon",
-          "nameZh": "精工動力劍",
+          "nameZh": "精工動力武器",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
@@ -787,7 +916,9 @@
           "strength": 5,
           "ap": -2,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "LETHAL HITS"
+          ]
         }
       ],
       "wargearOptions": [],
@@ -795,26 +926,35 @@
         {
           "id": "bt-ca-support",
           "nameEn": "Support",
-          "nameZh": "支援角色 (Support)",
+          "nameZh": "支援角色",
           "type": "core",
-          "textEn": "Can attach to Crusader Squad or Sword Brethren Squad alongside a Leader (Verified MFM v1.7!).",
-          "textZh": "支援角色：可作為第二角色附掛於十字軍或劍衛兄弟會！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位；同一護衛單位最多 1 名領袖＋1 名支援角色。"
         },
         {
           "id": "bt-crusade-ancient-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-ca-banner",
-          "nameEn": "Astartes Banner (Crusade)",
-          "nameZh": "十字軍戰旗",
+          "id": "bt-crusade-ancient-martial-honour",
+          "nameEn": "Martial Honour (Once per battle, per unit)",
+          "nameZh": "武勳榮耀",
           "type": "datasheet",
-          "textEn": "Adds +1 OC to models in attached unit and Fight-on-Death / melee boost (TODO: 待勘誤核對 (11E)).",
-          "textZh": "附掛時全隊 OC +1 並強化堅守戰意（確切 11 版副能力待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每場戰鬥一次，本階段以近戰消滅敵軍後可發動：直到戰鬥結束，本模型 OC +5。",
+          "oncePerBattle": true
+        },
+        {
+          "id": "bt-crusade-ancient-vengeful-exhortation",
+          "nameEn": "Vengeful Exhortation",
+          "nameZh": "復仇勸勉",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段可發動：模型被消滅且本單位尚未被選為近戰時擲 D6，4+ 暫不移除，待本單位戰鬥後或階段結束才移除。"
         }
       ],
       "leaderTargets": [
@@ -840,7 +980,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 2,
         "ld": "6+",
@@ -850,10 +990,10 @@
       "keywords": [
         "INFANTRY",
         "BATTLELINE",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "CRUSADER SQUAD"
+        "CRUSADER SQUAD",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -868,49 +1008,193 @@
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
-          ]
+            "CLOSE-QUARTERS"
+          ],
+          "fixedCount": 1,
+          "baseline": true
+        },
+        {
+          "id": "bt-crusader-squad-bolt-pistol",
+          "nameEn": "Bolt Pistol",
+          "nameZh": "爆彈手槍",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ],
+          "countByModels": {
+            "10": 9,
+            "20": 19
+          }
+        },
+        {
+          "id": "bt-crusader-squad-bolt-rifle-focused-fire",
+          "nameEn": "Bolt Rifle - Focused Fire",
+          "nameZh": "爆彈步槍（集火）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 1",
+            "HEAVY"
+          ],
+          "countByModels": {
+            "10": 5,
+            "20": 11
+          }
+        },
+        {
+          "id": "bt-crusader-squad-bolt-rifle-saturation",
+          "nameEn": "Bolt Rifle - Saturation",
+          "nameZh": "爆彈步槍（飽和）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "ASSAULT",
+            "RAPID FIRE 1"
+          ],
+          "countByModels": {
+            "10": 5,
+            "20": 11
+          }
         },
         {
           "id": "cs-pyre",
-          "nameEn": "Pyreblaster (Special)",
-          "nameZh": "聖火焚燒槍（特武）",
+          "nameEn": "Pyreblaster",
+          "nameZh": "焚火噴射器",
           "type": "ranged",
           "range": "12\"",
-          "attacks": "D6",
+          "attacks": "3",
           "skill": "N/A",
           "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "bt-crusader-squad-hand-flamer",
+          "nameEn": "Hand Flamer",
+          "nameZh": "手提噴火槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
           "ap": 0,
           "damage": "1",
           "keywords": [
-            "IGNORES COVER",
-            "TORRENT"
-          ],
-          "fixedCount": 2
-        }
-      ],
-      "meleeWeapons": [
+            "TORRENT",
+            "CLOSE-QUARTERS"
+          ]
+        },
         {
-          "id": "cs-cs",
-          "nameEn": "Astartes Chainsword",
-          "nameZh": "阿斯塔特鏈鋸劍",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "5",
+          "id": "bt-crusader-squad-shotgun",
+          "nameEn": "Shotgun",
+          "nameZh": "霰彈槍",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
           "skill": "3+",
           "strength": 4,
           "ap": -1,
           "damage": "1",
-          "keywords": []
+          "keywords": [
+            "ASSAULT",
+            "BLAST 1"
+          ]
+        }
+      ],
+      "meleeWeapons": [
+        {
+          "id": "cs-sb-pw",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -2,
+          "damage": "2",
+          "keywords": [
+            "LETHAL HITS"
+          ],
+          "fixedCount": 1
+        },
+        {
+          "id": "bt-crusader-squad-neophyte-chainsword",
+          "nameEn": "Neophyte Chainsword",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ],
+          "countByModels": {
+            "10": 4,
+            "20": 8
+          }
+        },
+        {
+          "id": "cs-knives-fists",
+          "nameEn": "Knives and Fists",
+          "nameZh": "格鬥刀與拳",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [],
+          "countByModels": {
+            "10": 5,
+            "20": 11
+          }
+        },
+        {
+          "id": "cs-cs",
+          "nameEn": "Initiate Chainsword",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
         },
         {
           "id": "cs-pf",
-          "nameEn": "Power Fist (2 per 10)",
-          "nameZh": "動力拳套（每 10 人 2 把）",
+          "nameEn": "Power Fist",
+          "nameZh": "動力拳套",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -918,104 +1202,179 @@
           "strength": 8,
           "ap": -2,
           "damage": "2",
-          "keywords": [],
-          "fixedCount": 2
+          "keywords": []
         },
         {
-          "id": "cs-sb-pw",
-          "nameEn": "Master-crafted Power Weapon (Sword Brother)",
-          "nameZh": "精工動力劍（劍衛長）",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "4",
-          "skill": "3+",
-          "strength": 5,
-          "ap": -2,
-          "damage": "2",
-          "keywords": [],
-          "fixedCount": 1
-        },
-        {
-          "id": "cs-knives-fists",
-          "nameEn": "Knives and Fists",
-          "nameZh": "匕首與拳腳",
+          "id": "bt-crusader-squad-combat-knife",
+          "nameEn": "Combat Knife",
+          "nameZh": "戰鬥刀",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
           "skill": "3+",
-          "strength": 5,
-          "ap": 0,
+          "strength": 4,
+          "ap": -1,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-cs-loadout",
-          "nameEn": "Initiate Special Weapons",
-          "nameZh": "修士特武配置（動力拳套 vs 聖火槍）",
+          "id": "bt-crusader-squad-opt1",
+          "nameEn": "Replace Bolt Rifle",
+          "nameZh": "替換：爆彈步槍",
           "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "defaultChoiceId": "ch-cs-pf",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-crusader-squad-opt1-std",
           "choices": [
             {
-              "id": "ch-cs-pf",
-              "labelEn": "Power Fists + Sword Brother Power Weapon",
-              "labelZh": "動力拳套×2＋劍衛長動力劍（主力近戰）",
-              "addsWeaponIds": [
-                "cs-pf",
-                "cs-sb-pw"
-              ],
-              "deductsWeaponIds": [
-                "cs-cs"
-              ],
-              "replacesWeaponIds": [
-                "cs-pyre"
-              ]
+              "id": "bt-crusader-squad-opt1-std",
+              "labelEn": "Bolt Rifle (default)",
+              "labelZh": "爆彈步槍（預設）"
             },
             {
-              "id": "ch-cs-pyre",
-              "labelEn": "Pyreblasters + Sword Brother Power Weapon",
-              "labelZh": "聖火焚燒槍×2＋劍衛長動力劍（清步兵）",
+              "id": "bt-crusader-squad-opt1-1",
+              "labelEn": "Heavy Bolt Pistol + Initiate Chainsword",
+              "labelZh": "重型爆彈手槍＋Initiate Chainsword",
               "addsWeaponIds": [
-                "cs-pyre",
-                "cs-sb-pw"
-              ],
-              "deductsWeaponIds": [
+                "cs-hbp",
                 "cs-cs"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
+                "bt-crusader-squad-bolt-rifle-focused-fire",
+                "bt-crusader-squad-bolt-rifle-saturation"
+              ],
+              "maxInUnit": 11
+            }
+          ],
+          "excludeLeaderModel": true
+        },
+        {
+          "id": "bt-crusader-squad-opt2",
+          "nameEn": "Replace Bolt Rifle",
+          "nameZh": "替換：爆彈步槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-crusader-squad-opt2-std",
+          "choices": [
+            {
+              "id": "bt-crusader-squad-opt2-std",
+              "labelEn": "Bolt Rifle (default)",
+              "labelZh": "爆彈步槍（預設）"
+            },
+            {
+              "id": "bt-crusader-squad-opt2-1",
+              "labelEn": "Heavy Bolt Pistol + Power Fist",
+              "labelZh": "重型爆彈手槍＋動力拳套",
+              "addsWeaponIds": [
+                "cs-hbp",
                 "cs-pf"
+              ],
+              "deductsWeaponIds": [
+                "bt-crusader-squad-bolt-rifle-focused-fire",
+                "bt-crusader-squad-bolt-rifle-saturation"
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 10
+              }
+            },
+            {
+              "id": "bt-crusader-squad-opt2-2",
+              "labelEn": "Pyreblaster",
+              "labelZh": "焚火噴射器",
+              "addsWeaponIds": [
+                "cs-pyre"
+              ],
+              "deductsWeaponIds": [
+                "bt-crusader-squad-bolt-rifle-focused-fire",
+                "bt-crusader-squad-bolt-rifle-saturation"
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 10
+              }
+            }
+          ],
+          "excludeLeaderModel": true,
+          "groupMaxNonDefault": 4
+        },
+        {
+          "id": "bt-crusader-squad-opt3",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "shasui-only",
+          "defaultChoiceId": "bt-crusader-squad-opt3-std",
+          "choices": [
+            {
+              "id": "bt-crusader-squad-opt3-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "bt-crusader-squad-opt3-1",
+              "labelEn": "Hand Flamer",
+              "labelZh": "手提噴火槍",
+              "addsWeaponIds": [
+                "bt-crusader-squad-hand-flamer"
+              ],
+              "deductsWeaponIds": [
+                "cs-hbp"
               ]
             }
           ]
+        },
+        {
+          "id": "bt-crusader-squad-opt4",
+          "nameEn": "Replace Bolt Pistol + Neophyte Chainsword",
+          "nameZh": "替換：爆彈手槍＋Neophyte Chainsword",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-crusader-squad-opt4-std",
+          "choices": [
+            {
+              "id": "bt-crusader-squad-opt4-std",
+              "labelEn": "Bolt Pistol + Neophyte Chainsword (default)",
+              "labelZh": "爆彈手槍＋Neophyte Chainsword（預設）"
+            },
+            {
+              "id": "bt-crusader-squad-opt4-1",
+              "labelEn": "Shotgun + Combat Knife",
+              "labelZh": "霰彈槍＋戰鬥刀",
+              "addsWeaponIds": [
+                "bt-crusader-squad-shotgun",
+                "bt-crusader-squad-combat-knife"
+              ],
+              "deductsWeaponIds": [
+                "bt-crusader-squad-bolt-pistol",
+                "bt-crusader-squad-neophyte-chainsword"
+              ],
+              "maxPerNModels": {
+                "max": 4,
+                "per": 10
+              }
+            }
+          ],
+          "excludeLeaderModel": true
         }
       ],
       "abilities": [
-        {
-          "id": "bt-cs-scouts",
-          "nameEn": "Scouts 6\"",
-          "nameZh": "斥候 6\"",
-          "type": "core",
-          "textEn": "Pre-game Normal move of up to 6\" (check if kept in 11E — TODO: 待勘誤核對 (11E)).",
-          "textZh": "開局前可正常移動最多 6\"（11 版是否保留 Scouts 6\" 待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
-        },
         {
           "id": "bt-crusader-squad-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "bt-cs-zeal",
           "nameEn": "Righteous Zeal",
           "nameZh": "正義狂熱（狂湧移動）",
           "type": "datasheet",
-          "textEn": "In your opponent's Shooting phase, after suffering casualties from an enemy unit's shooting, can make a D6\" surge move toward closest enemy (or closest objective in Fist of the God-Emperor!).",
-          "textZh": "對手射擊階段承受戰損後可執行 D6\" 狂湧移動直撲敵軍（在神皇之拳分遣隊可改為撲向最近據點！）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6+1\" 的湧動移動 (surge move)。"
         }
       ]
     },
@@ -1032,8 +1391,8 @@
         }
       ],
       "stats": {
-        "m": "6\"",
-        "t": 4,
+        "m": "8\"",
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
         "w": 5,
@@ -1045,9 +1404,9 @@
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
-        "GRENADES",
         "IMPERIUM",
-        "TACTICUS"
+        "TACTICUS",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1062,34 +1421,19 @@
           "range": "12\"",
           "attacks": "1",
           "skill": "2+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
         }
       ],
       "meleeWeapons": [
         {
-          "id": "ec-strike",
-          "nameEn": "Black Sword – Strike",
-          "nameZh": "黑劍・重擊（斬將）",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "6",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -3,
-          "damage": "3",
-          "keywords": [
-            "PRECISION"
-          ]
-        },
-        {
           "id": "ec-sweep",
-          "nameEn": "Black Sword – Sweep",
-          "nameZh": "黑劍・橫掃",
+          "nameEn": "Black Sword - Sweep",
+          "nameZh": "黑劍・重擊（橫掃）",
           "type": "melee",
           "range": "Melee",
           "attacks": "10",
@@ -1098,33 +1442,74 @@
           "ap": -2,
           "damage": "1",
           "keywords": []
+        },
+        {
+          "id": "ec-strike",
+          "nameEn": "Black Sword - Strike",
+          "nameZh": "黑劍・重擊（打擊）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "3",
+          "keywords": [
+            "PRECISION",
+            "ANTI-CHARACTER 5+",
+            "DEVASTATING WOUNDS"
+          ]
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "bt-emperors-champion-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "bt-emperors-champion-lone-operative",
+          "nameEn": "Lone Operative",
+          "nameZh": "獨行特務",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "未附掛時，除非敵方模型在 12\" 內，否則無法被看見，也不能被 [INDIRECT FIRE] 武器指定。"
+        },
+        {
           "id": "bt-emperors-champion-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-emperors-champion-strategist",
-          "nameEn": "Transhuman Strategist",
-          "nameZh": "超人戰略家",
-          "type": "faction",
-          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "bt-ec-slayer",
-          "nameEn": "Skilful Parry & Sigismund's Heir",
-          "nameZh": "精妙招架與西吉斯蒙德繼承人",
+          "id": "bt-emperors-champion-armour-of-faith",
+          "nameEn": "Armour of Faith",
+          "nameZh": "信仰鎧甲",
           "type": "datasheet",
-          "textEn": "+1 to Wound when targeting CHARACTER units; once per phase change Damage of a failed melee save to 0 (TODO: 待勘誤核對 (11E)).",
-          "textZh": "決鬥敵方角色時致傷 +1，且每階段可招架 1 次近戰攻擊將傷害歸零（TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "分配到本模型的攻擊傷害 -1。"
+        },
+        {
+          "id": "bt-emperors-champion-chosen-of-the-emperor",
+          "nameEn": "Chosen of the Emperor",
+          "nameZh": "帝皇之選",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "軍隊中不可編入超過一個帝皇冠軍單位。"
+        },
+        {
+          "id": "bt-emperors-champion-sigismunds-heir",
+          "nameEn": "Sigismund's Heir",
+          "nameZh": "西吉斯蒙德傳人",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位衝鋒擲骰 +1。"
         }
       ],
       "leaderTargets": [
@@ -1149,7 +1534,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
         "w": 4,
@@ -1160,10 +1545,10 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "CHAPLAIN"
+        "CHAPLAIN",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1173,51 +1558,151 @@
         {
           "id": "ex-abp",
           "nameEn": "Absolvor Bolt Pistol",
-          "nameZh": "赦罪爆彈手槍",
+          "nameZh": "赦罪者爆彈手槍",
           "type": "ranged",
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
           "strength": 5,
-          "ap": -1,
+          "ap": -2,
           "damage": "2",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "bt-execrator-hand-flamer",
+          "nameEn": "Hand Flamer",
+          "nameZh": "手提噴火槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS",
+            "TORRENT"
           ]
         }
       ],
       "meleeWeapons": [
         {
           "id": "ex-crozius",
-          "nameEn": "Crozius Arcanum & Power Weapon",
-          "nameZh": "秘法聖權杖與動力劍",
+          "nameEn": "Crozius Arcanum",
+          "nameZh": "權杖法器",
           "type": "melee",
           "range": "Melee",
-          "attacks": "6",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "CLEAVE 1"
+          ]
+        },
+        {
+          "id": "bt-execrator-master-crafted-power-weapon",
+          "nameEn": "Master-crafted Power Weapon",
+          "nameZh": "精工動力武器",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "3",
           "skill": "2+",
           "strength": 6,
           "ap": -2,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "EXTRA ATTACKS",
+            "LETHAL HITS"
+          ]
         }
       ],
-      "wargearOptions": [],
+      "wargearOptions": [
+        {
+          "id": "bt-execrator-opt1",
+          "nameEn": "Replace Absolvor Bolt Pistol",
+          "nameZh": "替換：赦罪者爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "bt-execrator-opt1-std",
+          "choices": [
+            {
+              "id": "bt-execrator-opt1-std",
+              "labelEn": "Absolvor Bolt Pistol (default)",
+              "labelZh": "赦罪者爆彈手槍（預設）"
+            },
+            {
+              "id": "bt-execrator-opt1-1",
+              "labelEn": "Hand Flamer",
+              "labelZh": "手提噴火槍",
+              "addsWeaponIds": [
+                "bt-execrator-hand-flamer"
+              ],
+              "deductsWeaponIds": [
+                "ex-abp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bt-execrator-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "bt-execrator-opt2-std",
+          "choices": [
+            {
+              "id": "bt-execrator-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "bt-execrator-opt2-1",
+              "labelEn": "Master-crafted Power Weapon",
+              "labelZh": "精工動力武器",
+              "addsWeaponIds": [
+                "bt-execrator-master-crafted-power-weapon"
+              ]
+            }
+          ]
+        }
+      ],
       "abilities": [
+        {
+          "id": "bt-execrator-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
         {
           "id": "bt-execrator-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-ex-curse",
-          "nameEn": "Litany of Execration",
-          "nameZh": "詛咒禱文",
+          "id": "bt-execrator-remorseless-persecution",
+          "nameEn": "Remorseless Persecution",
+          "nameZh": "無情追擊",
           "type": "datasheet",
-          "textEn": "11E Black Templars Chaplain specialist: enhances Crusader Squad / Sword Brethren Advance & Charge and enemy Battle-shock (verify exact 11E text — TODO: 待勘誤核對 (11E)).",
-          "textZh": "11 版黑色聖殿專屬牧師：強化十字軍／劍衛突進衝鋒並壓制敵方士氣（確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段突進後，仍可宣告衝鋒。"
+        },
+        {
+          "id": "bt-execrator-condemnatory-annihilation",
+          "nameEn": "Condemnatory Annihilation",
+          "nameZh": "譴責殲滅",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰鬥後若本階段消滅過敵方模型，每個接戰敵軍進行 -1 的戰鬥震懾擲骰。"
         }
       ],
       "leaderTargets": [
@@ -1239,22 +1724,22 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "2+",
         "invuln": "4+",
         "w": 6,
-        "ld": "5+",
-        "oc": 2,
+        "ld": "6+",
+        "oc": 3,
         "baseSize": "60mm"
       },
       "keywords": [
         "INFANTRY",
         "CHARACTER",
         "EPIC HERO",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "CHAPTER MASTER"
+        "CHAPTER MASTER",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1280,9 +1765,22 @@
       ],
       "meleeWeapons": [
         {
+          "id": "hel-two",
+          "nameEn": "Sword of the High Marshals - Strike",
+          "nameZh": "至高元帥之劍・單手橫掃（打擊）",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "3",
+          "keywords": []
+        },
+        {
           "id": "hel-one",
-          "nameEn": "Sword of the High Marshals – One-handed",
-          "nameZh": "至高元帥之劍・單手橫掃",
+          "nameEn": "Sword of the High Marshals - Sweep",
+          "nameZh": "至高元帥之劍・單手橫掃（橫掃）",
           "type": "melee",
           "range": "Melee",
           "attacks": "12",
@@ -1291,30 +1789,25 @@
           "ap": -3,
           "damage": "1",
           "keywords": []
-        },
-        {
-          "id": "hel-two",
-          "nameEn": "Sword of the High Marshals – Two-handed",
-          "nameZh": "至高元帥之劍・雙手重擊",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "6",
-          "skill": "2+",
-          "strength": 8,
-          "ap": -3,
-          "damage": "3",
-          "keywords": []
         }
       ],
       "wargearOptions": [],
       "abilities": [
         {
+          "id": "bt-high-marshal-helbrecht-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "bt-high-marshal-helbrecht-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "bt-high-marshal-helbrecht-strategist",
@@ -1322,23 +1815,23 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
-        },
-        {
-          "id": "bt-hel-crusade",
-          "nameEn": "Crusade of Wrath",
-          "nameZh": "憤怒十字軍（11 版已核實）",
-          "type": "datasheet",
-          "textEn": "While leading a unit, add 1 to Attacks and add 1 to Strength of melee weapons equipped by models in that unit! (Verified 11E Warhammer Guild)",
-          "textZh": "附掛領軍時，全隊近戰武器攻擊次數 +1 A、力量 +1 S！搭 10 人劍衛兄弟會近戰輸出毀天滅地。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
           "id": "bt-hel-wrath",
           "nameEn": "High Marshal",
           "nameZh": "至高元帥（開場致命傷）",
           "type": "datasheet",
-          "textEn": "At the start of the Fight phase, select an engaged enemy unit and deal mortal wounds (Verified 11E; verify exact D3/D3+3 roll — TODO: 待勘誤核對 (11E)).",
-          "textZh": "近戰階段開始時對交戰敵軍直接造成致命傷（確切骰數待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "近戰階段開始時，選一個接戰敵軍擲 D6：2-3 造成 D3、4-5 造成 3、6+ 造成 D3+3 點致命傷。"
+        },
+        {
+          "id": "bt-hel-crusade",
+          "nameEn": "Crusade of Wrath",
+          "nameZh": "憤怒十字軍（11 版已核實）",
+          "type": "datasheet",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊 +1 攻擊次數、+1 力量。"
         }
       ],
       "leaderTargets": [
@@ -1364,7 +1857,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "invuln": "4+",
         "w": 5,
@@ -1375,10 +1868,10 @@
       "keywords": [
         "INFANTRY",
         "CHARACTER",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "CAPTAIN"
+        "CAPTAIN",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1386,26 +1879,24 @@
       ],
       "rangedWeapons": [
         {
-          "id": "mar-combi",
-          "nameEn": "Combi-weapon",
-          "nameZh": "組合武器",
+          "id": "bt-marshal-plasma-pistol-standard",
+          "nameEn": "Plasma Pistol - Standard",
+          "nameZh": "電漿手槍（標準）",
           "type": "ranged",
-          "range": "24\"",
+          "range": "12\"",
           "attacks": "1",
-          "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
           "damage": "1",
           "keywords": [
-            "ANTI-INFANTRY 4+",
-            "DEVASTATING WOUNDS",
-            "RAPID FIRE 1"
+            "CLOSE-QUARTERS"
           ]
         },
         {
           "id": "mar-pp",
-          "nameEn": "Plasma Pistol",
-          "nameZh": "電漿手槍",
+          "nameEn": "Plasma Pistol - Supercharge",
+          "nameZh": "電漿手槍（超載）",
           "type": "ranged",
           "range": "12\"",
           "attacks": "1",
@@ -1415,8 +1906,52 @@
           "damage": "2",
           "keywords": [
             "HAZARDOUS",
-            "PISTOL"
+            "CLOSE-QUARTERS"
           ]
+        },
+        {
+          "id": "bt-marshal-combi-weapon-damnatus",
+          "nameEn": "Combi-weapon - Damnatus",
+          "nameZh": "複合武器（爆彈）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 2"
+          ]
+        },
+        {
+          "id": "mar-combi",
+          "nameEn": "Combi-weapon - Infernus",
+          "nameZh": "複合武器（熱熔／火焰）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1",
+            "TORRENT"
+          ]
+        },
+        {
+          "id": "bt-marshal-combi-weapon-purgatus",
+          "nameEn": "Combi-weapon - Purgatus",
+          "nameZh": "複合武器（狙殺）",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "2+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "2",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -1426,55 +1961,41 @@
           "nameZh": "精工動力武器",
           "type": "melee",
           "range": "Melee",
-          "attacks": "6",
-          "skill": "2+",
-          "strength": 5,
-          "ap": -2,
-          "damage": "2",
-          "keywords": []
-        },
-        {
-          "id": "mar-axe",
-          "nameEn": "Power Axe / Relic Blade",
-          "nameZh": "動力戰斧",
-          "type": "melee",
-          "range": "Melee",
-          "attacks": "5",
+          "attacks": "7",
           "skill": "2+",
           "strength": 6,
           "ap": -2,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "LETHAL HITS"
+          ]
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-mar-ranged",
-          "nameEn": "Ranged Weapon",
-          "nameZh": "遠程武器",
+          "id": "bt-marshal-opt1",
+          "nameEn": "Replace Plasma Pistol",
+          "nameZh": "替換：電漿手槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-mar-pp",
+          "defaultChoiceId": "bt-marshal-opt1-std",
           "choices": [
             {
-              "id": "ch-mar-pp",
-              "labelEn": "Plasma Pistol",
-              "labelZh": "電漿手槍",
-              "addsWeaponIds": [
-                "mar-pp"
-              ],
-              "replacesWeaponIds": [
-                "mar-combi"
-              ]
+              "id": "bt-marshal-opt1-std",
+              "labelEn": "Plasma Pistol (default)",
+              "labelZh": "電漿手槍（預設）"
             },
             {
-              "id": "ch-mar-combi",
+              "id": "bt-marshal-opt1-1",
               "labelEn": "Combi-weapon",
-              "labelZh": "組合武器",
+              "labelZh": "複合武器",
               "addsWeaponIds": [
-                "mar-combi"
+                "bt-marshal-combi-weapon-damnatus",
+                "mar-combi",
+                "bt-marshal-combi-weapon-purgatus"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
+                "bt-marshal-plasma-pistol-standard",
                 "mar-pp"
               ]
             }
@@ -1483,12 +2004,20 @@
       ],
       "abilities": [
         {
+          "id": "bt-marshal-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
           "id": "bt-marshal-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "bt-marshal-strategist",
@@ -1496,24 +2025,23 @@
           "nameZh": "超人戰略家",
           "type": "faction",
           "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
-          "textZh": "每個戰輪開始時，若具此能力的模型為你的戰帥 (Warlord) 且在場，額外獲得 +1 CP。"
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
         },
         {
-          "id": "bt-mar-rites",
-          "nameEn": "Rites of Battle",
-          "nameZh": "戰鬥儀典（-1 CP）",
+          "id": "bt-marshal-inspirational-exemplar",
+          "nameEn": "Inspirational Exemplar",
+          "nameZh": "鼓舞典範",
           "type": "datasheet",
-          "textEn": "Once per battle round, reduce CP cost of a Stratagem targeting this unit by 1 CP.",
-          "textZh": "每戰輪全軍限 1 次，對本單位使用計謀時 CP 消耗 -1。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位近戰攻擊命中 +1。"
         },
         {
-          "id": "bt-mar-finest",
-          "nameEn": "Finest Hour",
-          "nameZh": "巔峰時刻",
+          "id": "bt-marshal-pious-fervour",
+          "nameEn": "Pious Fervour",
+          "nameZh": "虔誠狂熱",
           "type": "datasheet",
-          "textEn": "Once per battle in the Fight phase, gain +3 Attacks and [DEVASTATING WOUNDS] (TODO: 待勘誤核對 (11E)).",
-          "textZh": "每場限 1 次近戰階段獲得 +3 A 與 [毀滅創傷]（TODO: 待勘誤核對 (11E)）。",
-          "oncePerBattle": true
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被選為近戰時可發動：6\" 內每有一個敵軍，本模型近戰攻擊次數 +1（最多 +3）。"
         }
       ],
       "leaderTargets": [
@@ -1572,7 +2100,7 @@
       ],
       "stats": {
         "m": "6\"",
-        "t": 4,
+        "t": 5,
         "sv": "3+",
         "w": 3,
         "ld": "6+",
@@ -1581,10 +2109,10 @@
       },
       "keywords": [
         "INFANTRY",
-        "GRENADES",
         "IMPERIUM",
         "TACTICUS",
-        "SWORD BRETHREN SQUAD"
+        "SWORD BRETHREN SQUAD",
+        "EXPLOSIVES"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1599,106 +2127,269 @@
           "range": "18\"",
           "attacks": "1",
           "skill": "3+",
-          "strength": 4,
+          "strength": 5,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "PISTOL"
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "bt-sword-brethren-squad-hand-flamer",
+          "nameEn": "Hand Flamer",
+          "nameZh": "手提噴火槍",
+          "type": "ranged",
+          "range": "9\"",
+          "attacks": "3",
+          "skill": "N/A",
+          "strength": 4,
+          "ap": 0,
+          "damage": "1",
+          "keywords": [
+            "TORRENT",
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "bt-sword-brethren-squad-plasma-pistol-standard",
+          "nameEn": "Plasma Pistol - Standard",
+          "nameZh": "電漿手槍（標準）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 7,
+          "ap": -2,
+          "damage": "1",
+          "keywords": [
+            "CLOSE-QUARTERS"
+          ]
+        },
+        {
+          "id": "bt-sword-brethren-squad-plasma-pistol-supercharge",
+          "nameEn": "Plasma Pistol - Supercharge",
+          "nameZh": "電漿手槍（超載）",
+          "type": "ranged",
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 8,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "CLOSE-QUARTERS",
+            "HAZARDOUS"
           ]
         }
       ],
       "meleeWeapons": [
+        {
+          "id": "bt-sword-brethren-squad-chainsword",
+          "nameEn": "Chainsword",
+          "nameZh": "鏈鋸劍",
+          "type": "melee",
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "SUSTAINED HITS 1"
+          ]
+        },
         {
           "id": "sb-pw",
           "nameEn": "Master-crafted Power Weapon",
           "nameZh": "精工動力武器",
           "type": "melee",
           "range": "Melee",
-          "attacks": "4",
-          "skill": "3+",
+          "attacks": "3",
+          "skill": "2+",
           "strength": 5,
           "ap": -2,
           "damage": "2",
-          "keywords": []
+          "keywords": [
+            "LETHAL HITS"
+          ]
         },
         {
           "id": "sb-th",
-          "nameEn": "Thunder Hammer (Special)",
-          "nameZh": "雷霆戰鎚（特武）",
+          "nameEn": "Thunder Hammer",
+          "nameZh": "雷霆戰鎚",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
-          "skill": "4+",
+          "skill": "3+",
           "strength": 8,
           "ap": -2,
-          "damage": "2",
+          "damage": "3",
           "keywords": [
             "DEVASTATING WOUNDS"
-          ],
-          "fixedCount": 1
+          ]
         },
         {
           "id": "sb-lc",
-          "nameEn": "Twin Lightning Claws (Special)",
-          "nameZh": "雙聯閃電爪（特武）",
+          "nameEn": "Twin Lightning Claws",
+          "nameZh": "雙聯閃電爪",
           "type": "melee",
           "range": "Melee",
           "attacks": "5",
-          "skill": "3+",
+          "skill": "2+",
           "strength": 5,
           "ap": -2,
           "damage": "1",
           "keywords": [
             "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+          ]
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-sb-spec",
-          "nameEn": "Special Melee Weapon",
-          "nameZh": "特武近戰（雷鎚／閃電爪）",
+          "id": "bt-sword-brethren-squad-opt1",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
           "kind": "weapon-swap",
-          "scope": "shasui-only",
-          "defaultChoiceId": "ch-sb-th",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-sword-brethren-squad-opt1-std",
           "choices": [
             {
-              "id": "ch-sb-th",
-              "labelEn": "1x Thunder Hammer",
-              "labelZh": "1 把雷霆戰鎚（替換 1 把動力劍）",
+              "id": "bt-sword-brethren-squad-opt1-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
+            },
+            {
+              "id": "bt-sword-brethren-squad-opt1-1",
+              "labelEn": "Hand Flamer",
+              "labelZh": "手提噴火槍",
+              "addsWeaponIds": [
+                "bt-sword-brethren-squad-hand-flamer"
+              ],
+              "deductsWeaponIds": [
+                "sb-hbp"
+              ],
+              "maxPerNModels": {
+                "max": 2,
+                "per": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "bt-sword-brethren-squad-opt2",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-sword-brethren-squad-opt2-std",
+          "choices": [
+            {
+              "id": "bt-sword-brethren-squad-opt2-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
+            },
+            {
+              "id": "bt-sword-brethren-squad-opt2-1",
+              "labelEn": "Master-crafted Power Weapon",
+              "labelZh": "精工動力武器",
+              "addsWeaponIds": [
+                "sb-pw"
+              ],
+              "deductsWeaponIds": [
+                "bt-sword-brethren-squad-chainsword"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bt-sword-brethren-squad-opt3",
+          "nameEn": "Replace Chainsword",
+          "nameZh": "替換：鏈鋸劍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-sword-brethren-squad-opt3-std",
+          "choices": [
+            {
+              "id": "bt-sword-brethren-squad-opt3-std",
+              "labelEn": "Chainsword (default)",
+              "labelZh": "鏈鋸劍（預設）"
+            },
+            {
+              "id": "bt-sword-brethren-squad-opt3-1",
+              "labelEn": "Thunder Hammer",
+              "labelZh": "雷霆戰鎚",
               "addsWeaponIds": [
                 "sb-th"
               ],
               "deductsWeaponIds": [
-                "sb-pw"
+                "bt-sword-brethren-squad-chainsword"
               ],
-              "replacesWeaponIds": [
-                "sb-lc"
-              ]
+              "maxPerNModels": {
+                "max": 1,
+                "per": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "bt-sword-brethren-squad-opt4",
+          "nameEn": "Replace Heavy Bolt Pistol",
+          "nameZh": "替換：重型爆彈手槍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-sword-brethren-squad-opt4-std",
+          "choices": [
+            {
+              "id": "bt-sword-brethren-squad-opt4-std",
+              "labelEn": "Heavy Bolt Pistol (default)",
+              "labelZh": "重型爆彈手槍（預設）"
             },
             {
-              "id": "ch-sb-lc",
-              "labelEn": "1x Twin Lightning Claws",
-              "labelZh": "1 對閃電爪（替換 1 把動力劍）",
+              "id": "bt-sword-brethren-squad-opt4-1",
+              "labelEn": "Plasma Pistol",
+              "labelZh": "電漿手槍",
+              "addsWeaponIds": [
+                "bt-sword-brethren-squad-plasma-pistol-standard",
+                "bt-sword-brethren-squad-plasma-pistol-supercharge"
+              ],
+              "deductsWeaponIds": [
+                "sb-hbp"
+              ],
+              "maxPerNModels": {
+                "max": 1,
+                "per": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "bt-sword-brethren-squad-opt5",
+          "nameEn": "Replace Heavy Bolt Pistol + Chainsword",
+          "nameZh": "替換：重型爆彈手槍＋鏈鋸劍",
+          "kind": "weapon-swap",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-sword-brethren-squad-opt5-std",
+          "choices": [
+            {
+              "id": "bt-sword-brethren-squad-opt5-std",
+              "labelEn": "Heavy Bolt Pistol + Chainsword (default)",
+              "labelZh": "重型爆彈手槍＋鏈鋸劍（預設）"
+            },
+            {
+              "id": "bt-sword-brethren-squad-opt5-1",
+              "labelEn": "Twin Lightning Claws",
+              "labelZh": "雙聯閃電爪",
               "addsWeaponIds": [
                 "sb-lc"
               ],
               "deductsWeaponIds": [
-                "sb-pw"
+                "sb-hbp",
+                "bt-sword-brethren-squad-chainsword"
               ],
-              "replacesWeaponIds": [
-                "sb-th"
-              ]
-            },
-            {
-              "id": "ch-sb-all-pw",
-              "labelEn": "All Master-crafted Power Weapons",
-              "labelZh": "全隊精工動力武器",
-              "replacesWeaponIds": [
-                "sb-th",
-                "sb-lc"
-              ]
+              "maxPerNModels": {
+                "max": 1,
+                "per": 4
+              }
             }
           ]
         }
@@ -1709,16 +2400,16 @@
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-sb-vow",
-          "nameEn": "Vow-Sworn Bladesmen",
-          "nameZh": "誓言劍士",
+          "id": "bt-sword-brethren-squad-exploit-their-cowardice",
+          "nameEn": "Exploit their Cowardice",
+          "nameZh": "乘其怯懦",
           "type": "datasheet",
-          "textEn": "When selected to fight, choose +1 Attacks OR +1 Damage for melee weapons in this unit (TODO: 待勘誤核對 (11E)).",
-          "textZh": "近戰作戰時可擇一讓全隊近戰武器 +1 攻擊次數或 +1 傷害（11 版確切條文待 App v2.9.0 複核，TODO: 待勘誤核對 (11E)）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手移動階段，原與本單位接戰的敵軍撤退後，若本單位未接戰，可進行最多 6\" 的一般移動。"
         }
       ]
     },
@@ -1744,7 +2435,6 @@
         "m": "12\"",
         "t": 9,
         "sv": "3+",
-        "invuln": "5+",
         "w": 11,
         "ld": "6+",
         "oc": 2,
@@ -1755,7 +2445,8 @@
         "TRANSPORT",
         "DEDICATED TRANSPORT",
         "IMPERIUM",
-        "IMPULSOR"
+        "IMPULSOR",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1764,35 +2455,103 @@
       "rangedWeapons": [
         {
           "id": "bti-sb",
-          "nameEn": "Storm Bolter",
-          "nameZh": "雙側風暴爆彈槍",
+          "nameEn": "Storm Bolters",
+          "nameZh": "風暴爆彈槍",
           "type": "ranged",
           "range": "24\"",
-          "attacks": "2",
+          "attacks": "4",
           "skill": "3+",
-          "strength": 4,
-          "ap": 0,
+          "strength": 5,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "RAPID FIRE 2"
-          ],
-          "fixedCount": 2
+            "RAPID FIRE 4"
+          ]
+        },
+        {
+          "id": "bt-impulsor-fragstorm-grenade-launchers",
+          "nameEn": "Fragstorm Grenade Launchers",
+          "nameZh": "破片風暴榴彈發射器",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 2"
+          ]
+        },
+        {
+          "id": "bt-impulsor-ironhail-heavy-stubber",
+          "nameEn": "Ironhail Heavy Stubber",
+          "nameZh": "鐵雹重機槍",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 3"
+          ]
         },
         {
           "id": "bti-mm",
-          "nameEn": "Multi-melta (Pintle)",
-          "nameZh": "車頂多管熱熔砲",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
           "keywords": [
-            "MELTA 2"
-          ],
-          "fixedCount": 1
+            "MELTA 3"
+          ]
+        },
+        {
+          "id": "bt-impulsor-bellicatus-missile-array-frag",
+          "nameEn": "Bellicatus Missile Array - Frag",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": 4,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "BLAST 1"
+          ]
+        },
+        {
+          "id": "bt-impulsor-bellicatus-missile-array-icarus",
+          "nameEn": "Bellicatus Missile Array - Icarus",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 6,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "ANTI-FLY 2+"
+          ]
+        },
+        {
+          "id": "bt-impulsor-bellicatus-missile-array-krak",
+          "nameEn": "Bellicatus Missile Array - Krak",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -2,
+          "damage": "D3+3",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -1807,59 +2566,104 @@
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-bti-roof",
-          "nameEn": "Roof Equipment (MFM v1.7)",
-          "nameZh": "車頂裝備（護盾穹頂 0 pts / 軌道通訊陣列 +10 pts）",
-          "kind": "wargear-toggle",
+          "id": "bt-impulsor-opt1",
+          "nameEn": "Replace Storm Bolters",
+          "nameZh": "替換：風暴爆彈槍",
+          "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-bti-shield",
+          "defaultChoiceId": "bt-impulsor-opt1-std",
           "choices": [
             {
-              "id": "ch-bti-shield",
-              "labelEn": "Shield Dome (0 pts, 5+ InSv)",
-              "labelZh": "護盾穹頂 (0 pts，5+ 無敵)",
-              "grantsInvuln": "5+",
-              "pointsDelta": 0
+              "id": "bt-impulsor-opt1-std",
+              "labelEn": "Storm Bolters (default)",
+              "labelZh": "風暴爆彈槍（預設）"
             },
             {
-              "id": "ch-bti-comms",
-              "labelEn": "Orbital Comms Array (+10 pts)",
-              "labelZh": "軌道通訊陣列 (+10 pts)",
+              "id": "bt-impulsor-opt1-1",
+              "labelEn": "Fragstorm Grenade Launchers",
+              "labelZh": "破片風暴榴彈發射器",
+              "addsWeaponIds": [
+                "bt-impulsor-fragstorm-grenade-launchers"
+              ],
+              "deductsWeaponIds": [
+                "bti-sb"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bt-impulsor-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "bt-impulsor-opt2-std",
+          "choices": [
+            {
+              "id": "bt-impulsor-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "bt-impulsor-opt2-1",
+              "labelEn": "Ironhail Heavy Stubber",
+              "labelZh": "鐵雹重機槍",
+              "addsWeaponIds": [
+                "bt-impulsor-ironhail-heavy-stubber"
+              ]
+            },
+            {
+              "id": "bt-impulsor-opt2-2",
+              "labelEn": "Multi-melta (+10 pts)",
+              "labelZh": "多管熱熔砲（+10 pts）",
+              "addsWeaponIds": [
+                "bti-mm"
+              ],
               "pointsDelta": 10
             }
           ]
         },
         {
-          "id": "opt-bti-pintle",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
-          "nameZh": "黑色聖殿專屬多管熱熔砲 (+10 pts)",
-          "kind": "weapon-swap",
+          "id": "bt-impulsor-opt3",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-bti-no-mm",
+          "defaultChoiceId": "bt-impulsor-opt3-std",
           "choices": [
             {
-              "id": "ch-bti-no-mm",
-              "labelEn": "Standard (0 pts)",
-              "labelZh": "標準武裝 (0 pts)",
-              "replacesWeaponIds": [
-                "bti-mm"
-              ],
-              "pointsDelta": 0
+              "id": "bt-impulsor-opt3-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "ch-bti-mm",
-              "labelEn": "Multi-melta (+10 pts)",
-              "labelZh": "多管熱熔砲 (+10 pts)",
+              "id": "bt-impulsor-opt3-1",
+              "labelEn": "Bellicatus Missile Array (+5 pts)",
+              "labelZh": "Bellicatus Missile Array（+5 pts）",
               "addsWeaponIds": [
-                "bti-mm"
+                "bt-impulsor-bellicatus-missile-array-frag",
+                "bt-impulsor-bellicatus-missile-array-icarus",
+                "bt-impulsor-bellicatus-missile-array-krak"
               ],
+              "pointsDelta": 5
+            },
+            {
+              "id": "bt-impulsor-opt3-2",
+              "labelEn": "Orbital Comms Array (+10 pts)",
+              "labelZh": "軌道通訊陣列（+10 pts）",
+              "grantsAbilityNoteZh": "軌道通訊陣列：本單位具斥候 6\"。",
               "pointsDelta": 10
+            },
+            {
+              "id": "bt-impulsor-opt3-3",
+              "labelEn": "Shield Dome",
+              "labelZh": "護盾穹頂",
+              "grantsAbilityNoteZh": "護盾穹頂：本單位具 5+ 無敵豁免。"
             }
           ]
         }
@@ -1891,32 +2695,48 @@
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
-          "id": "bt-imp-fd",
-          "nameEn": "Firing Deck 6",
-          "nameZh": "射擊甲板 6",
+          "id": "bt-impulsor-firing-deck-7",
+          "nameEn": "Firing Deck 7",
+          "nameZh": "射擊甲板 7",
           "type": "core",
-          "textEn": "Up to 6 embarked models may shoot from inside.",
-          "textZh": "車內最多 6 名乘員可從甲板開火。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 7 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
         },
         {
           "id": "bt-impulsor-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-imp-assault",
-          "nameEn": "Assault Vehicle",
-          "nameZh": "突擊載具",
+          "id": "bt-impulsor-rapid-disembarkation",
+          "nameEn": "Rapid Disembarkation",
+          "nameZh": "快速下車",
           "type": "datasheet",
-          "textEn": "Units can disembark after this Transport has Advanced (cannot charge).",
-          "textZh": "突進後乘員仍可下車（但不可衝鋒）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的移動階段本單位突進後，車內單位可進行衝擊下車移動 (shock disembark move)。"
+        },
+        {
+          "id": "bt-impulsor-orbital-comms-array",
+          "nameEn": "Orbital Comms Array",
+          "nameZh": "軌道通訊陣列",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位具斥候 6\"。"
+        },
+        {
+          "id": "bt-impulsor-shield-dome",
+          "nameEn": "Shield Dome",
+          "nameZh": "護盾穹頂",
+          "type": "wargear",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "本單位具 5+ 無敵豁免。"
         }
       ]
     },
@@ -1944,13 +2764,16 @@
         "w": 12,
         "ld": "6+",
         "oc": 3,
-        "baseSize": "100mm"
+        "baseSize": "100mm",
+        "damagedThreshold": 4,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
         "SMOKE",
         "IMPERIUM",
-        "GLADIATOR"
+        "GLADIATOR",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -1958,52 +2781,49 @@
       ],
       "rangedWeapons": [
         {
+          "id": "btgl-sb",
+          "nameEn": "Defensive Array",
+          "nameZh": "防禦陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6"
+          ]
+        },
+        {
           "id": "btgl-laser",
-          "nameEn": "Lancer Laser Destroyer",
-          "nameZh": "槍騎兵雷射毀滅砲",
+          "nameEn": "Laser Destroyer",
+          "nameZh": "雷射毀滅者",
           "type": "ranged",
           "range": "72\"",
           "attacks": "2",
           "skill": "3+",
           "strength": 14,
-          "ap": -4,
+          "ap": -3,
           "damage": "D6+3",
           "keywords": [
             "HEAVY"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "btgl-sb",
-          "nameEn": "Storm Bolter",
-          "nameZh": "風暴爆彈槍",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 4,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "RAPID FIRE 2"
-          ],
-          "fixedCount": 2
+          ]
         },
         {
           "id": "btgl-mm",
-          "nameEn": "Multi-melta (Pintle)",
-          "nameZh": "車頂多管熱熔砲",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
           "keywords": [
-            "MELTA 2"
-          ],
-          "fixedCount": 1
+            "MELTA 3"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2018,32 +2838,27 @@
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-btgl-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
-          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
-          "kind": "weapon-swap",
+          "id": "bt-gladiator-lancer-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-btgl-no-mm",
+          "defaultChoiceId": "bt-gladiator-lancer-opt1-std",
           "choices": [
             {
-              "id": "ch-btgl-no-mm",
-              "labelEn": "Standard (0 pts)",
-              "labelZh": "標準武裝 (0 pts)",
-              "replacesWeaponIds": [
-                "btgl-mm"
-              ],
-              "pointsDelta": 0
+              "id": "bt-gladiator-lancer-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "ch-btgl-mm",
+              "id": "bt-gladiator-lancer-opt1-1",
               "labelEn": "Multi-melta (+10 pts)",
-              "labelZh": "多管熱熔砲 (+10 pts)",
+              "labelZh": "多管熱熔砲（+10 pts）",
               "addsWeaponIds": [
                 "btgl-mm"
               ],
@@ -2054,28 +2869,36 @@
       ],
       "abilities": [
         {
+          "id": "bt-gladiator-lancer-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
+        },
+        {
           "id": "bt-gl-dd",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "bt-gladiator-lancer-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "bt-gl-aquilon",
           "nameEn": "Aquilon Optics",
           "nameZh": "鷹眼瞄準鏡",
           "type": "datasheet",
-          "textEn": "Re-roll 1 Hit, 1 Wound, and 1 Damage roll each time this model shoots.",
-          "textZh": "每次射擊免費重骰 1 次命中、1 次致傷與 1 次傷害！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊怪獸或載具時，可重擲一顆命中、一顆致傷與一顆傷害骰。"
         }
       ]
     },
@@ -2103,19 +2926,37 @@
         "w": 12,
         "ld": "6+",
         "oc": 3,
-        "baseSize": "100mm"
+        "baseSize": "100mm",
+        "damagedThreshold": 4,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
         "SMOKE",
         "IMPERIUM",
-        "GLADIATOR"
+        "GLADIATOR",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "BLACK TEMPLARS"
       ],
       "rangedWeapons": [
+        {
+          "id": "btgr-tb",
+          "nameEn": "Defensive Array",
+          "nameZh": "防禦陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "12",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 12"
+          ]
+        },
         {
           "id": "btgr-gatling",
           "nameEn": "Twin Heavy Onslaught Gatling Cannon",
@@ -2125,45 +2966,28 @@
           "attacks": "12",
           "skill": "3+",
           "strength": 6,
-          "ap": 0,
-          "damage": "1",
-          "keywords": [
-            "DEVASTATING WOUNDS",
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "btgr-tb",
-          "nameEn": "Tempest Bolter",
-          "nameZh": "風暴重爆彈槍",
-          "type": "ranged",
-          "range": "24\"",
-          "attacks": "4",
-          "skill": "3+",
-          "strength": 4,
           "ap": -1,
           "damage": "1",
           "keywords": [
-            "RAPID FIRE 4"
-          ],
-          "fixedCount": 2
+            "SUSTAINED HITS 2: NON-MONSTER/VEHICLE",
+            "TWIN-LINKED",
+            "DEVASTATING WOUNDS: NON-MONSTER/VEHICLE"
+          ]
         },
         {
           "id": "btgr-mm",
-          "nameEn": "Multi-melta (Pintle)",
-          "nameZh": "車頂多管熱熔砲",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
           "keywords": [
-            "MELTA 2"
-          ],
-          "fixedCount": 1
+            "MELTA 3"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2178,32 +3002,27 @@
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-btgr-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
-          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
-          "kind": "weapon-swap",
+          "id": "bt-gladiator-reaper-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-btgr-no-mm",
+          "defaultChoiceId": "bt-gladiator-reaper-opt1-std",
           "choices": [
             {
-              "id": "ch-btgr-no-mm",
-              "labelEn": "Standard (0 pts)",
-              "labelZh": "標準武裝 (0 pts)",
-              "replacesWeaponIds": [
-                "btgr-mm"
-              ],
-              "pointsDelta": 0
+              "id": "bt-gladiator-reaper-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "ch-btgr-mm",
+              "id": "bt-gladiator-reaper-opt1-1",
               "labelEn": "Multi-melta (+10 pts)",
-              "labelZh": "多管熱熔砲 (+10 pts)",
+              "labelZh": "多管熱熔砲（+10 pts）",
               "addsWeaponIds": [
                 "btgr-mm"
               ],
@@ -2218,24 +3037,32 @@
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "bt-gladiator-reaper-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
         },
         {
           "id": "bt-gladiator-reaper-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-gr-rain",
-          "nameEn": "Rotating Death",
-          "nameZh": "旋轉死神",
+          "id": "bt-gladiator-reaper-reaping-tally",
+          "nameEn": "Reaping Tally",
+          "nameZh": "收割計數",
           "type": "datasheet",
-          "textEn": "Twin Heavy Onslaught Gatling Cannon gains [SUSTAINED HITS 2] against INFANTRY.",
-          "textZh": "加特林主砲掃射步兵時獲 [連擊 2]！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊怪獸／載具以外單位時 AP 改善 1。"
         }
       ]
     },
@@ -2263,19 +3090,54 @@
         "w": 12,
         "ld": "6+",
         "oc": 3,
-        "baseSize": "100mm"
+        "baseSize": "100mm",
+        "damagedThreshold": 4,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
         "SMOKE",
         "IMPERIUM",
-        "GLADIATOR"
+        "GLADIATOR",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "BLACK TEMPLARS"
       ],
       "rangedWeapons": [
+        {
+          "id": "bt-gladiator-valiant-defensive-array",
+          "nameEn": "Defensive Array",
+          "nameZh": "防禦陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": [
+            "RAPID FIRE 6"
+          ]
+        },
+        {
+          "id": "btgv-side-mm",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
+          "type": "ranged",
+          "range": "18\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
+          "keywords": [
+            "MELTA 3"
+          ],
+          "fixedCount": 2,
+          "baseline": true
+        },
         {
           "id": "btgv-tl",
           "nameEn": "Twin Las-talon",
@@ -2286,43 +3148,10 @@
           "skill": "3+",
           "strength": 10,
           "ap": -3,
-          "damage": "D6+1",
+          "damage": "D3+3",
           "keywords": [
             "TWIN-LINKED"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "btgv-side-mm",
-          "nameEn": "Multi-melta (Sponsons)",
-          "nameZh": "雙側多管熱熔砲",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
-          "keywords": [
-            "MELTA 2"
-          ],
-          "fixedCount": 2
-        },
-        {
-          "id": "btgv-pintle-mm",
-          "nameEn": "Multi-melta (Pintle)",
-          "nameZh": "車頂多管熱熔砲",
-          "type": "ranged",
-          "range": "18\"",
-          "attacks": "2",
-          "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
-          "keywords": [
-            "MELTA 2"
-          ],
-          "fixedCount": 1
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2337,34 +3166,29 @@
           "strength": 6,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-btgv-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
-          "nameZh": "黑色聖殿車頂多管熱熔砲 (+10 pts)",
-          "kind": "weapon-swap",
+          "id": "bt-gladiator-valiant-opt1",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-btgv-no-mm",
+          "defaultChoiceId": "bt-gladiator-valiant-opt1-std",
           "choices": [
             {
-              "id": "ch-btgv-no-mm",
-              "labelEn": "Standard (0 pts)",
-              "labelZh": "標準武裝 (0 pts)",
-              "replacesWeaponIds": [
-                "btgv-pintle-mm"
-              ],
-              "pointsDelta": 0
+              "id": "bt-gladiator-valiant-opt1-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "ch-btgv-mm",
-              "labelEn": "Pintle Multi-melta (+10 pts)",
-              "labelZh": "車頂多管熱熔砲 (+10 pts)",
+              "id": "bt-gladiator-valiant-opt1-1",
+              "labelEn": "Multi-melta (+10 pts)",
+              "labelZh": "多管熱熔砲（+10 pts）",
               "addsWeaponIds": [
-                "btgv-pintle-mm"
+                "btgv-side-mm"
               ],
               "pointsDelta": 10
             }
@@ -2373,28 +3197,36 @@
       ],
       "abilities": [
         {
+          "id": "bt-gladiator-valiant-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
+        },
+        {
           "id": "bt-gv-dd",
           "nameEn": "Deadly Demise D3",
           "nameZh": "致命殉爆 D3",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D3 MW.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D3 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
         },
         {
           "id": "bt-gladiator-valiant-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-gv-ferocious",
-          "nameEn": "Ferocious Assault",
-          "nameZh": "猛烈打擊",
+          "id": "bt-gladiator-valiant-priority-target-acquisition",
+          "nameEn": "Priority Target Acquisition",
+          "nameZh": "優先目標",
           "type": "datasheet",
-          "textEn": "+1 to Hit when firing Twin Las-talon at closest eligible MONSTER or VEHICLE.",
-          "textZh": "雙聯雷射爪射擊最近巨獸或載具時命中 +1。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊 12\" 內單位時力量 +1。"
         }
       ]
     },
@@ -2423,15 +3255,16 @@
         "ld": "6+",
         "oc": 5,
         "baseSize": "100mm",
-        "damagedThreshold": 5,
-        "damagedText": "剩餘 1-5 血時命中 -1"
+        "damagedThreshold": 6,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
         "TRANSPORT",
         "SMOKE",
         "IMPERIUM",
-        "REPULSOR"
+        "REPULSOR",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
@@ -2439,20 +3272,17 @@
       ],
       "rangedWeapons": [
         {
-          "id": "btr-tlc",
-          "nameEn": "Twin Lascannon",
-          "nameZh": "雙聯雷射砲",
+          "id": "bt-repulsor-defensive-array",
+          "nameEn": "Defensive Array",
+          "nameZh": "防禦陣列",
           "type": "ranged",
-          "range": "48\"",
-          "attacks": "1",
+          "range": "24\"",
+          "attacks": "18",
           "skill": "3+",
-          "strength": 12,
-          "ap": -3,
-          "damage": "D6+1",
-          "keywords": [
-            "TWIN-LINKED"
-          ],
-          "fixedCount": 1
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
         },
         {
           "id": "btr-gatling",
@@ -2463,28 +3293,89 @@
           "attacks": "12",
           "skill": "3+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "DEVASTATING WOUNDS"
+            "DEVASTATING WOUNDS: NON-MONSTER/VEHICLE",
+            "SUSTAINED HITS 2: NON-MONSTER/VEHICLE"
+          ]
+        },
+        {
+          "id": "bt-repulsor-hunter-slayer-missile",
+          "nameEn": "Hunter-slayer Missile",
+          "nameZh": "獵殺飛彈",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": 14,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "INDIRECT FIRE",
+            "ONE SHOT"
           ],
-          "fixedCount": 1
+          "oneShot": true
+        },
+        {
+          "id": "bt-repulsor-twin-heavy-bolter",
+          "nameEn": "Twin Heavy Bolter",
+          "nameZh": "三連雙聯重爆彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "RAPID FIRE 2",
+            "SUSTAINED HITS 1",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "btr-tlc",
+          "nameEn": "Twin Lascannon",
+          "nameZh": "雙聯雷射砲",
+          "type": "ranged",
+          "range": "48\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": 12,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": [
+            "TWIN-LINKED"
+          ]
         },
         {
           "id": "btr-mm",
-          "nameEn": "Multi-melta (Pintle)",
-          "nameZh": "車頂多管熱熔砲",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
           "keywords": [
-            "MELTA 2"
-          ],
-          "fixedCount": 1
+            "MELTA 3"
+          ]
+        },
+        {
+          "id": "bt-repulsor-las-talon",
+          "nameEn": "Las-talon",
+          "nameZh": "雷射利爪砲",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+3",
+          "keywords": []
         }
       ],
       "meleeWeapons": [
@@ -2499,36 +3390,83 @@
           "strength": 8,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-btr-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
-          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
+          "id": "bt-repulsor-opt1",
+          "nameEn": "Replace Twin Heavy Bolter",
+          "nameZh": "替換：三連雙聯重爆彈",
           "kind": "weapon-swap",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-btr-no-mm",
+          "defaultChoiceId": "bt-repulsor-opt1-std",
           "choices": [
             {
-              "id": "ch-btr-no-mm",
-              "labelEn": "Standard (0 pts)",
-              "labelZh": "標準武裝 (0 pts)",
-              "replacesWeaponIds": [
-                "btr-mm"
-              ],
-              "pointsDelta": 0
+              "id": "bt-repulsor-opt1-std",
+              "labelEn": "Twin Heavy Bolter (default)",
+              "labelZh": "三連雙聯重爆彈（預設）"
             },
             {
-              "id": "ch-btr-mm",
+              "id": "bt-repulsor-opt1-1",
+              "labelEn": "Twin Lascannon",
+              "labelZh": "雙聯雷射砲",
+              "addsWeaponIds": [
+                "btr-tlc"
+              ],
+              "deductsWeaponIds": [
+                "bt-repulsor-twin-heavy-bolter"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bt-repulsor-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
+          "scope": "unit-wide",
+          "defaultChoiceId": "bt-repulsor-opt2-std",
+          "choices": [
+            {
+              "id": "bt-repulsor-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
+            },
+            {
+              "id": "bt-repulsor-opt2-1",
               "labelEn": "Multi-melta (+10 pts)",
-              "labelZh": "多管熱熔砲 (+10 pts)",
+              "labelZh": "多管熱熔砲（+10 pts）",
               "addsWeaponIds": [
                 "btr-mm"
               ],
               "pointsDelta": 10
+            }
+          ]
+        },
+        {
+          "id": "bt-repulsor-opt3",
+          "nameEn": "Replace Heavy Onslaught Gatling Cannon",
+          "nameZh": "替換：重型猛攻加特林砲",
+          "kind": "weapon-swap",
+          "scope": "unit-wide",
+          "defaultChoiceId": "bt-repulsor-opt3-std",
+          "choices": [
+            {
+              "id": "bt-repulsor-opt3-std",
+              "labelEn": "Heavy Onslaught Gatling Cannon (default)",
+              "labelZh": "重型猛攻加特林砲（預設）"
+            },
+            {
+              "id": "bt-repulsor-opt3-1",
+              "labelEn": "Las-talon",
+              "labelZh": "雷射利爪砲",
+              "addsWeaponIds": [
+                "bt-repulsor-las-talon"
+              ],
+              "deductsWeaponIds": [
+                "btr-gatling"
+              ]
             }
           ]
         }
@@ -2566,24 +3504,32 @@
           "nameEn": "Deadly Demise D6",
           "nameZh": "致命殉爆 D6",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D6 MW.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D6 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
+          "id": "bt-repulsor-damaged-6",
+          "nameEn": "Damaged 6",
+          "nameZh": "受損 6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 6 以下時，攻擊命中擲骰 -1。"
         },
         {
           "id": "bt-repulsor-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
-          "id": "bt-rep-emerg",
-          "nameEn": "Emergency Combat Embarkation",
-          "nameZh": "緊急登車",
+          "id": "bt-repulsor-combat-embarkation",
+          "nameEn": "Combat Embarkation",
+          "nameZh": "戰鬥登車",
           "type": "datasheet",
-          "textEn": "When an enemy declares a charge against a friendly INFANTRY unit within 3\", that unit can embark inside this Repulsor.",
-          "textZh": "敵軍宣告衝鋒 3\" 內友軍步兵時，可緊急登車躲避衝鋒！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對手衝鋒階段選定衝鋒目標後，可讓其中一個未接戰、全員在 3\" 內且可搭乘的友方阿斯塔特單位登車；該敵軍可重選衝鋒目標。"
         }
       ]
     },
@@ -2612,21 +3558,35 @@
         "ld": "6+",
         "oc": 5,
         "baseSize": "100mm",
-        "damagedThreshold": 5,
-        "damagedText": "剩餘 1-5 血時命中 -1"
+        "damagedThreshold": 6,
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
         "TRANSPORT",
         "SMOKE",
         "IMPERIUM",
-        "REPULSOR"
+        "REPULSOR",
+        "FRAME"
       ],
       "factionKeywords": [
         "ADEPTUS ASTARTES",
         "BLACK TEMPLARS"
       ],
       "rangedWeapons": [
+        {
+          "id": "bt-repulsor-executioner-defensive-array",
+          "nameEn": "Defensive Array",
+          "nameZh": "防禦陣列",
+          "type": "ranged",
+          "range": "24\"",
+          "attacks": "18",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "1",
+          "keywords": []
+        },
         {
           "id": "btrx-hld",
           "nameEn": "Heavy Laser Destroyer",
@@ -2639,26 +3599,9 @@
           "ap": -4,
           "damage": "D6+4",
           "keywords": [
+            "DEVASTATING WOUNDS",
             "HEAVY"
-          ],
-          "fixedCount": 1
-        },
-        {
-          "id": "btrx-mpi",
-          "nameEn": "Macro Plasma Incinerator",
-          "nameZh": "巨型電漿焚化砲",
-          "type": "ranged",
-          "range": "36\"",
-          "attacks": "D6+1",
-          "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "3",
-          "keywords": [
-            "BLAST",
-            "HAZARDOUS"
-          ],
-          "fixedCount": 1
+          ]
         },
         {
           "id": "btrx-gat",
@@ -2669,28 +3612,75 @@
           "attacks": "12",
           "skill": "3+",
           "strength": 6,
-          "ap": 0,
+          "ap": -1,
           "damage": "1",
           "keywords": [
-            "DEVASTATING WOUNDS"
-          ],
-          "fixedCount": 1
+            "SUSTAINED HITS 2: NON-MONSTER/VEHICLE",
+            "DEVASTATING WOUNDS: NON-MONSTER/VEHICLE"
+          ]
+        },
+        {
+          "id": "bt-repulsor-executioner-twin-heavy-bolter",
+          "nameEn": "Twin Heavy Bolter",
+          "nameZh": "三連雙聯重爆彈",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": 5,
+          "ap": -1,
+          "damage": "2",
+          "keywords": [
+            "SUSTAINED HITS 1",
+            "RAPID FIRE 2",
+            "TWIN-LINKED"
+          ]
+        },
+        {
+          "id": "bt-repulsor-executioner-macro-plasma-incinerator-standard",
+          "nameEn": "Macro Plasma Incinerator - Standard",
+          "nameZh": "巨型電漿焚燒砲（標準）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3+3",
+          "skill": "3+",
+          "strength": 9,
+          "ap": -3,
+          "damage": "2",
+          "keywords": [
+            "BLAST 1"
+          ]
+        },
+        {
+          "id": "btrx-mpi",
+          "nameEn": "Macro Plasma Incinerator - Supercharge",
+          "nameZh": "巨型電漿焚燒砲（超載）",
+          "type": "ranged",
+          "range": "36\"",
+          "attacks": "D3+3",
+          "skill": "3+",
+          "strength": 10,
+          "ap": -4,
+          "damage": "3",
+          "keywords": [
+            "BLAST 1",
+            "HAZARDOUS"
+          ]
         },
         {
           "id": "btrx-mm",
-          "nameEn": "Multi-melta (Pintle)",
-          "nameZh": "車頂多管熱熔砲",
+          "nameEn": "Multi-melta",
+          "nameZh": "多管熱熔砲",
           "type": "ranged",
           "range": "18\"",
           "attacks": "2",
           "skill": "3+",
-          "strength": 9,
-          "ap": -4,
-          "damage": "D6",
+          "strength": 10,
+          "ap": -3,
+          "damage": "D3+2",
           "keywords": [
-            "MELTA 2"
-          ],
-          "fixedCount": 1
+            "MELTA 3"
+          ]
         }
       ],
       "meleeWeapons": [
@@ -2705,64 +3695,55 @@
           "strength": 8,
           "ap": 0,
           "damage": "1",
-          "keywords": [],
-          "fixedCount": 1
+          "keywords": []
         }
       ],
       "wargearOptions": [
         {
-          "id": "opt-btrx-main",
-          "nameEn": "Main Turret",
-          "nameZh": "主砲塔",
+          "id": "bt-repulsor-executioner-opt1",
+          "nameEn": "Replace Heavy Laser Destroyer",
+          "nameZh": "替換：重型雷射毀滅砲",
           "kind": "weapon-swap",
-          "scope": "unit-wide",
-          "defaultChoiceId": "ch-btrx-hld",
+          "scope": "per-model",
+          "defaultChoiceId": "bt-repulsor-executioner-opt1-std",
           "choices": [
             {
-              "id": "ch-btrx-hld",
-              "labelEn": "Heavy Laser Destroyer (S16)",
-              "labelZh": "重型雷射毀滅砲 (S16 D6+4)",
-              "addsWeaponIds": [
-                "btrx-hld"
-              ],
-              "replacesWeaponIds": [
-                "btrx-mpi"
-              ]
+              "id": "bt-repulsor-executioner-opt1-std",
+              "labelEn": "Heavy Laser Destroyer (default)",
+              "labelZh": "重型雷射毀滅砲（預設）",
+              "pointsDelta": 10
             },
             {
-              "id": "ch-btrx-mpi",
+              "id": "bt-repulsor-executioner-opt1-1",
               "labelEn": "Macro Plasma Incinerator",
-              "labelZh": "巨型電漿焚化砲",
+              "labelZh": "巨型電漿焚燒砲",
               "addsWeaponIds": [
+                "bt-repulsor-executioner-macro-plasma-incinerator-standard",
                 "btrx-mpi"
               ],
-              "replacesWeaponIds": [
+              "deductsWeaponIds": [
                 "btrx-hld"
               ]
             }
           ]
         },
         {
-          "id": "opt-btrx-mm",
-          "nameEn": "Pintle Multi-melta (+10 pts, MFM v1.7)",
-          "nameZh": "黑色聖殿多管熱熔砲 (+10 pts)",
-          "kind": "weapon-swap",
+          "id": "bt-repulsor-executioner-opt2",
+          "nameEn": "Optional wargear",
+          "nameZh": "可選裝備",
+          "kind": "wargear-toggle",
           "scope": "unit-wide",
-          "defaultChoiceId": "ch-btrx-no-mm",
+          "defaultChoiceId": "bt-repulsor-executioner-opt2-std",
           "choices": [
             {
-              "id": "ch-btrx-no-mm",
-              "labelEn": "Standard (0 pts)",
-              "labelZh": "標準武裝 (0 pts)",
-              "replacesWeaponIds": [
-                "btrx-mm"
-              ],
-              "pointsDelta": 0
+              "id": "bt-repulsor-executioner-opt2-std",
+              "labelEn": "None",
+              "labelZh": "不加裝"
             },
             {
-              "id": "ch-btrx-mm",
+              "id": "bt-repulsor-executioner-opt2-1",
               "labelEn": "Multi-melta (+10 pts)",
-              "labelZh": "多管熱熔砲 (+10 pts)",
+              "labelZh": "多管熱熔砲（+10 pts）",
               "addsWeaponIds": [
                 "btrx-mm"
               ],
@@ -2800,28 +3781,36 @@
       },
       "abilities": [
         {
+          "id": "bt-repulsor-executioner-damaged-6",
+          "nameEn": "Damaged 6",
+          "nameZh": "受損 6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 6 以下時，攻擊命中擲骰 -1。"
+        },
+        {
           "id": "bt-repx-dd",
           "nameEn": "Deadly Demise D6",
           "nameZh": "致命殉爆 D6",
           "type": "core",
-          "textEn": "When destroyed, roll 1D6: on 6, units within 6\" suffer D6 MW.",
-          "textZh": "陣亡擲 6 時，6\" 內單位各受 D6 致命傷。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
         },
         {
           "id": "bt-repulsor-executioner-doctrines",
           "nameEn": "Combat Doctrines",
           "nameZh": "戰術準則",
           "type": "faction",
-          "textEn": "Benefits from the active Space Marines Combat Doctrine (Assault / Devastator / Tactical).",
-          "textZh": "受惠於當前回合啟動之星際戰士「戰術準則」（突擊／毀滅／戰術）。"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時，可選一項準則（突擊／毀滅／戰術）對全軍生效，直到你的下個指揮階段開始。"
         },
         {
           "id": "bt-repx-exec",
           "nameEn": "Executioner",
           "nameZh": "處刑者",
           "type": "datasheet",
-          "textEn": "+1 to Hit rolls for ranged attacks targeting units not Below Half-strength (Verified 11E New Recruit).",
-          "textZh": "射擊未半血之敵軍時命中 +1！"
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "遠程攻擊未低於半數的單位時命中 +1。"
         }
       ]
     }

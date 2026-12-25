@@ -41,7 +41,7 @@ test('MFM v1.7 Batch 2: metadata synced across all 7 Imperium factions', () => {
 
   for (const id of factionIds) {
     const cfg = getFactionConfig(id);
-    assert.equal(cfg.baseline.updatedAt, '2026-12-09', `${id} updatedAt`);
+    assert.equal(cfg.baseline.updatedAt, '2026-12-25', `${id} updatedAt`);
     assert.match(cfg.baseline.sourceLabel ?? '', /MFM v1\.7/, `${id} sourceLabel`);
     assert.match(cfg.baseline.sourceLabel ?? '', /App v2\.9\.0/, `${id} App version`);
   }
@@ -58,7 +58,7 @@ test('MFM v1.7 Batch 2: Adepta Sororitas, Custodes, AdMech, Guard, GK, IA, IK pr
   assert.equal(getTier(asById.get('as-morvenn-vahl'), 1).basePoints, 245);
   assert.equal(getTier(asById.get('as-intranzia-fraye'), 1).basePoints, 155);
   assert.equal(getTier(asById.get('as-paragon-warsuits'), 3).basePoints, 185);
-  assert.equal(getChoiceDelta(asById.get('as-paragon-warsuits'), 'pw-main', 'mm'), 15);
+  assert.equal(getChoiceDelta(asById.get('as-paragon-warsuits'), 'as-paragon-warsuits-opt3', 'as-paragon-warsuits-opt3-2'), 5);
   assert.equal(getTier(asById.get('as-triumph-of-st-katherine'), 1).basePoints, 260);
   assert.equal(getTier(asById.get('as-castigator'), 1).basePoints, 175);
   assert.equal(getTier(asById.get('as-dominion-squad'), 10).basePoints, 100);
@@ -91,9 +91,9 @@ test('MFM v1.7 Batch 2: Adepta Sororitas, Custodes, AdMech, Guard, GK, IA, IK pr
   assert.equal(getTier(custById.get('cust-custodian-guard'), 3).basePoints, 230);
   assert.equal(getTier(custById.get('cust-sentinel-guard'), 3).basePoints, 230);
   assert.equal(getTier(custById.get('cust-wardens'), 2).basePoints, 190);
-  assert.deepEqual(getTier(custById.get('cust-wardens'), 2).repetitionTax, [0, 0, 40]);
+  assert.deepEqual(getTier(custById.get('cust-wardens'), 2).repetitionTax, [0, 0, 30]);
   assert.equal(getTier(custById.get('cust-wardens'), 3).basePoints, 285);
-  assert.deepEqual(getTier(custById.get('cust-wardens'), 3).repetitionTax, [0, 0, 40]);
+  assert.deepEqual(getTier(custById.get('cust-wardens'), 3).repetitionTax, [0, 0, 30]);
   assert.equal(getTier(custById.get('cust-gyrfalcon-jetbikes'), 2).basePoints, 250);
   assert.deepEqual(getTier(custById.get('cust-gyrfalcon-jetbikes'), 2).repetitionTax, [0, 0, 30]);
   assert.equal(getTier(custById.get('cust-pallas-grav-attack'), 1).basePoints, 125);
@@ -103,7 +103,7 @@ test('MFM v1.7 Batch 2: Adepta Sororitas, Custodes, AdMech, Guard, GK, IA, IK pr
   assert.equal(getChoiceDelta(custById.get('cust-shield-captain'), 'opt-cust-sc-loadout', 'ch-sc-pyrithite-shield'), 35);
   assert.equal(getChoiceDelta(custById.get('cust-shield-captain'), 'opt-cust-sc-loadout', 'ch-sc-paragon-shield'), 35);
   assert.equal(getTier(custById.get('cust-telemon-dreadnought'), 1).basePoints, 290);
-  assert.deepEqual(getTier(custById.get('cust-telemon-dreadnought'), 1).repetitionTax, [0, 0, 20]);
+  assert.deepEqual(getTier(custById.get('cust-telemon-dreadnought'), 1).repetitionTax, [0, 0, 30]);
   assert.equal(
     cust.detachments
       .find((d) => d.id === 'cust-might-of-the-moritoi')
@@ -147,10 +147,11 @@ test('MFM v1.7 Batch 2: Adepta Sororitas, Custodes, AdMech, Guard, GK, IA, IK pr
       ?.enhancements.find((e) => e.id === 'admech-enh-cc-necro')?.points,
     40,
   );
-  // Confirm Data-psalm pending markers still reach the player
+  // Data-psalm enhancements match MFM v1.7 and the official text
   const dpc = admech.detachments.find((d) => d.id === 'admech-data-psalm-conclave');
-  assert.match(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-mantle')?.textZh ?? '', /待官方確認/);
-  assert.match(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-temp')?.textZh ?? '', /待官方確認/);
+  assert.equal(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-mantle')?.points, 10);
+  assert.equal(dpc?.enhancements.find((e) => e.id === 'admech-enh-dpc-temp')?.points, 20);
+  assert.doesNotMatch(JSON.stringify(dpc), /待官方確認/);
 
   // Astra Militarum
   const am = getFactionConfig('astra-militarum');

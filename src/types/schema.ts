@@ -37,6 +37,10 @@ export interface WeaponProfile {
   oneShot?: boolean;
   sourceNote?: string;
   fixedCount?: number; // e.g., 1 for DS8 Support Turret or per-drone counts
+  /** 官方預設裝備中，各單位規模下實際持有此武器的數量（隊長與隊員裝備不同時使用），鍵為模型數。 */
+  countByModels?: Record<string, number>;
+  /** 此武器屬於官方預設裝備，但同時也是某個換裝選項的內容；仍應列入預設火力。 */
+  baseline?: boolean;
 }
 
 export interface WargearChoice {
@@ -106,6 +110,10 @@ export interface UnitStats {
   t: number;
   sv: string;
   invuln?: string;
+  /** 對近戰攻擊時的無敵豁免與 invuln 不同時填寫（'-' = 無） */
+  invulnMelee?: string;
+  /** 對遠程攻擊時的無敵豁免與 invuln 不同時填寫（'-' = 無） */
+  invulnRanged?: string;
   w: number;
   ld: string;
   oc: number;
@@ -184,6 +192,9 @@ export interface Enhancement {
   maxCopies?: number;
   eligibleUnitIds?: string[]; // explicit unit IDs allowed to take this [Upgrade] enhancement
   eligibleKeywords?: string[]; // keywords (e.g., ['BATTLESUIT']) allowed to take this [Upgrade] enhancement
+  // The detachment itself lets the listed eligibleUnitIds take this Enhancement even though they are
+  // not CHARACTER (e.g. Houndpack Lance War Dogs) or are EPIC HERO (e.g. named C'tan Shards).
+  overridesCharacterRule?: boolean;
   restrictionEn?: string;
   restrictionZh?: string;
   textEn: string;
@@ -204,6 +215,9 @@ export interface Stratagem {
   cp: number;
   turn: 'your' | 'opponent' | 'either';
   phases: PhaseId[];
+  // Only set when `turn` is 'either' but some phases are limited to one player's turn
+  // (e.g. "Your Shooting phase or the Fight phase" → { shooting: 'your' }).
+  phaseTurns?: Partial<Record<PhaseId, 'your' | 'opponent'>>;
   categoryEn: string;
   categoryZh?: string;
   whenEn: string;

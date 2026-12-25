@@ -1,22 +1,11 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * Default 2,000-pt Strike Force 11E Grey Knights Roster (Warpbane Task Force · 3/3 DP).
- * Exact MFM v1.7 points:
- *   Castellan Crowe (Warlord) = 105
- *   Grand Master Voldus = 130
- *   Grand Master in Nemesis Dreadknight #1 (210 + Heavy Psycannon 15 + Sublimator 15) + Paragon of Sanctity (10) = 250
- *   Grand Master in Nemesis Dreadknight #2 (210 + Heavy Psycannon 15 + Sublimator 15) + Mandulian Reliquary (20) = 260
- *   Brotherhood Librarian (95) + Phial of the Abyss (15) = 110
- *   Purifier Squad #1 (10m) = 290
- *   Purifier Squad #2 (5m) = 145
- *   Brotherhood Terminator Squad (5m=185 + 1x Psycannon +5) = 190
- *   Paladin Squad (5m=230 + 3x Psycannon +15) = 245
- *   Strike Squad (5m) = 125
- *   Interceptor Squad (5m) = 135
- *   Total = 1,985 / 2,000 pts (0 errors, 3/4 Enhancements, 3/3 DP).
+ * Total: 1,955 / 2,000 pts (0 errors, 3/4 Enhancements, 3/3 DP).
  */
-export const DEFAULT_GK_ROSTER: ArmyRoster = {
+export const DEFAULT_GK_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'roster-gk-default-2000',
   name: '灰騎士・泰坦銀刃災厄特遣隊 (2,000 pts)',
   factionId: 'grey-knights',
@@ -47,7 +36,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       enhancementId: 'gk-enh-paragon-of-sanctity',
-      unitWideChoices: { 'opt-gk-gmndk-melee': 'hammer', 'opt-gk-gmndk-ranged': 'hpsyc-sub' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '無畏騎士大導師 #1', choices: {} }],
       selectedDrones: [],
     },
@@ -57,7 +46,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       enhancementId: 'gk-enh-mandulian-reliquary',
-      unitWideChoices: { 'opt-gk-gmndk-melee': 'hammer', 'opt-gk-gmndk-ranged': 'hpsyc-sub' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '無畏騎士大導師 #2', choices: {} }],
       selectedDrones: [],
     },
@@ -67,7 +56,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       enhancementId: 'gk-enh-phial-of-the-abyss',
-      unitWideChoices: { 'opt-gk-lib-gun': 'sb' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '兄弟會智庫館長', choices: {} }],
       selectedDrones: [],
     },
@@ -80,7 +69,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 10 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '烈焰騎士長' : `淨化者 #${idx + 1}`,
-        choices: { 'opt-gk-pur-heavy': idx >= 6 ? 'inc' : 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -93,7 +82,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '烈焰騎士長' : `淨化者 #${idx + 1}`,
-        choices: { 'opt-gk-pur-heavy': idx >= 3 ? 'inc' : 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -106,7 +95,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '終結者正義使' : `兄弟會終結者 #${idx + 1}`,
-        choices: { 'opt-gk-bt-heavy': idx === 4 ? 'psyc' : 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -119,7 +108,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '聖騎士典範' : `聖騎士 #${idx + 1}`,
-        choices: { 'opt-gk-pal-heavy': idx >= 2 ? 'psyc' : 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -132,7 +121,7 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '正義使' : `突擊灰騎士 #${idx + 1}`,
-        choices: { 'opt-gk-str-heavy': 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -145,26 +134,19 @@ export const DEFAULT_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '攔截正義使' : `攔截灰騎士 #${idx + 1}`,
-        choices: { 'opt-gk-int-heavy': 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});
 
 /**
  * Novice-friendly 1,000-pt Incursion 11E Grey Knights Starter (Warpbane Task Force · single 3 DP legal in 11E).
- * Exact MFM v1.7 points:
- *   Castellan Crowe (Warlord) = 105
- *   Brother-Captain (100) + Radiant Champion (15) = 115
- *   Purifier Squad (10m) = 290
- *   Paladin Squad (5m=230 + 1x Psycannon +5) = 235
- *   Strike Squad (5m) = 125
- *   Venerable Dreadnought = 130
- *   Total = 1,000 / 1,000 pts (0 errors, 1/2 Enhancements).
+ * Total: 1,000 / 1,000 pts (0 errors, 1/2 Enhancements).
  */
-export const STARTER_1000_GK_ROSTER: ArmyRoster = {
+export const STARTER_1000_GK_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'roster-gk-starter-1000',
   name: '灰騎士・新手 1,000 分聖化淨化核心',
   factionId: 'grey-knights',
@@ -186,7 +168,7 @@ export const STARTER_1000_GK_ROSTER: ArmyRoster = {
       modelCount: 1,
       isWarlord: false,
       enhancementId: 'gk-enh-radiant-champion',
-      unitWideChoices: { 'opt-gk-bc-ranged': 'psyc' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '兄弟會連長', choices: {} }],
       selectedDrones: [],
     },
@@ -199,7 +181,7 @@ export const STARTER_1000_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 10 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '烈焰騎士長' : `淨化者 #${idx + 1}`,
-        choices: { 'opt-gk-pur-heavy': idx >= 6 ? 'inc' : 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -212,7 +194,7 @@ export const STARTER_1000_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '聖騎士典範' : `聖騎士 #${idx + 1}`,
-        choices: { 'opt-gk-pal-heavy': idx === 4 ? 'psyc' : 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -225,7 +207,7 @@ export const STARTER_1000_GK_ROSTER: ArmyRoster = {
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '正義使' : `突擊灰騎士 #${idx + 1}`,
-        choices: { 'opt-gk-str-heavy': 'sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -234,10 +216,10 @@ export const STARTER_1000_GK_ROSTER: ArmyRoster = {
       unitId: 'gk-venerable-dreadnought',
       modelCount: 1,
       isWarlord: false,
-      unitWideChoices: { 'opt-gk-vd-main': 'las', 'opt-gk-vd-aux': 'sb' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '榮耀無畏機甲', choices: {} }],
       selectedDrones: [],
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});

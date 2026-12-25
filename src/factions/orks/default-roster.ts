@@ -1,10 +1,11 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
-function makeModels(count: number, leaderLabel: string, memberPrefix: string, choices: Record<string, string> = {}) {
+function makeModels(count: number, leaderLabel: string, memberPrefix: string) {
   return Array.from({ length: count }, (_, i) => ({
     modelIndex: i + 1,
     label: i === 0 && count > 1 ? leaderLabel : `${memberPrefix} #${i + 1}`,
-    choices: { ...choices },
+    choices: {},
   }));
 }
 
@@ -41,7 +42,7 @@ export function createDefaultOrksRoster(): ArmyRoster {
           {
             modelIndex: 1,
             label: '戰爭老大 #1',
-            choices: { 'opt-wb-ranged': 'ch-wb-kshoota', 'opt-wb-melee': 'ch-wb-pklaw' },
+            choices: {},
           },
         ],
         selectedDrones: [],
@@ -69,7 +70,7 @@ export function createDefaultOrksRoster(): ArmyRoster {
         unitId: 'ork-boyz',
         modelCount: 20,
         isWarlord: false,
-        unitWideChoices: { 'opt-boyz-loadout': 'ch-boyz-choppa', 'opt-boyz-nob': 'ch-boyz-nob-pklaw' },
+        unitWideChoices: {},
         modelSelections: makeModels(20, '小隊老大 #1', '歐克小子'),
         selectedDrones: [],
       },
@@ -78,7 +79,7 @@ export function createDefaultOrksRoster(): ArmyRoster {
         unitId: 'ork-boyz',
         modelCount: 10,
         isWarlord: false,
-        unitWideChoices: { 'opt-boyz-loadout': 'ch-boyz-choppa', 'opt-boyz-nob': 'ch-boyz-nob-pklaw' },
+        unitWideChoices: {},
         modelSelections: makeModels(10, '小隊老大 #1', '歐克小子'),
         selectedDrones: [],
       },
@@ -87,7 +88,7 @@ export function createDefaultOrksRoster(): ArmyRoster {
         unitId: 'ork-boyz',
         modelCount: 10,
         isWarlord: false,
-        unitWideChoices: { 'opt-boyz-loadout': 'ch-boyz-choppa', 'opt-boyz-nob': 'ch-boyz-nob-pklaw' },
+        unitWideChoices: {},
         modelSelections: makeModels(10, '小隊老大 #1', '歐克小子'),
         selectedDrones: [],
       },
@@ -97,7 +98,7 @@ export function createDefaultOrksRoster(): ArmyRoster {
         modelCount: 5,
         isWarlord: false,
         unitWideChoices: {},
-        modelSelections: makeModels(5, '兆甲隊長 #1', '兆甲老大', { 'opt-mnobz-loadout': 'ch-mnobz-pklaw' }),
+        modelSelections: makeModels(5, '兆甲隊長 #1', '兆甲老大'),
         selectedDrones: [],
       },
       {
@@ -106,7 +107,7 @@ export function createDefaultOrksRoster(): ArmyRoster {
         modelCount: 5,
         isWarlord: false,
         unitWideChoices: {},
-        modelSelections: makeModels(5, '老大隊長 #1', '大隻佬', { 'opt-nobz-melee': 'ch-nobz-pklaw' }),
+        modelSelections: makeModels(5, '老大隊長 #1', '大隻佬'),
         selectedDrones: [],
       },
       {
@@ -219,7 +220,7 @@ export function createStarter1000OrksRoster(): ArmyRoster {
           {
             modelIndex: 1,
             label: '戰爭老大 #1',
-            choices: { 'opt-wb-ranged': 'ch-wb-kshoota', 'opt-wb-melee': 'ch-wb-pklaw' },
+            choices: {},
           },
         ],
         selectedDrones: [],
@@ -239,7 +240,7 @@ export function createStarter1000OrksRoster(): ArmyRoster {
         unitId: 'ork-boyz',
         modelCount: 20,
         isWarlord: false,
-        unitWideChoices: { 'opt-boyz-loadout': 'ch-boyz-choppa', 'opt-boyz-nob': 'ch-boyz-nob-pklaw' },
+        unitWideChoices: {},
         modelSelections: makeModels(20, '小隊老大 #1', '歐克小子'),
         selectedDrones: [],
       },
@@ -248,7 +249,7 @@ export function createStarter1000OrksRoster(): ArmyRoster {
         unitId: 'ork-boyz',
         modelCount: 10,
         isWarlord: false,
-        unitWideChoices: { 'opt-boyz-loadout': 'ch-boyz-choppa', 'opt-boyz-nob': 'ch-boyz-nob-pklaw' },
+        unitWideChoices: {},
         modelSelections: makeModels(10, '小隊老大 #1', '歐克小子'),
         selectedDrones: [],
       },
@@ -258,7 +259,7 @@ export function createStarter1000OrksRoster(): ArmyRoster {
         modelCount: 5,
         isWarlord: false,
         unitWideChoices: {},
-        modelSelections: makeModels(5, '老大隊長 #1', '大隻佬', { 'opt-nobz-melee': 'ch-nobz-pklaw' }),
+        modelSelections: makeModels(5, '老大隊長 #1', '大隻佬'),
         selectedDrones: [],
       },
       {
@@ -267,7 +268,7 @@ export function createStarter1000OrksRoster(): ArmyRoster {
         modelCount: 3,
         isWarlord: false,
         unitWideChoices: {},
-        modelSelections: makeModels(3, '兆甲隊長 #1', '兆甲老大', { 'opt-mnobz-loadout': 'ch-mnobz-pklaw' }),
+        modelSelections: makeModels(3, '兆甲隊長 #1', '兆甲老大'),
         selectedDrones: [],
       },
       {
@@ -351,7 +352,7 @@ export function createValidationDemoOrksRoster(): ArmyRoster {
           {
             modelIndex: 1,
             label: '戰爭老大 #1',
-            choices: { 'opt-wb-ranged': 'ch-wb-kshoota', 'opt-wb-melee': 'ch-wb-pklaw' },
+            choices: {},
           },
         ],
         selectedDrones: [],
@@ -361,6 +362,6 @@ export function createValidationDemoOrksRoster(): ArmyRoster {
   };
 }
 
-export const DEFAULT_ORKS_ROSTER: ArmyRoster = createDefaultOrksRoster();
-export const STARTER_1000_ORKS_ROSTER: ArmyRoster = createStarter1000OrksRoster();
-export const VALIDATION_DEMO_ORKS_ROSTER: ArmyRoster = createValidationDemoOrksRoster();
+export const DEFAULT_ORKS_ROSTER: ArmyRoster = withStarterLoadouts(createDefaultOrksRoster());
+export const STARTER_1000_ORKS_ROSTER: ArmyRoster = withStarterLoadouts(createStarter1000OrksRoster());
+export const VALIDATION_DEMO_ORKS_ROSTER: ArmyRoster = withStarterLoadouts(createValidationDemoOrksRoster());

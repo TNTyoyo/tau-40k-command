@@ -1,23 +1,11 @@
 import type { ArmyRoster } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 /**
  * Default 2,000-pt Strike Force 11E Deathwatch Roster (Black Spear Task Force · 3/3 DP).
- * Exact MFM v1.7 points:
- *   Watch Master (105) + Tome of Ectoclades (15) = 120
- *   Watch Captain Artemis = 75
- *   Captain in Gravis Armour (90) + Beacon Angelis (25) = 115
- *   Captain in Terminator Armour (90) + Thief of Secrets (10) = 100
- *   Deathwatch Veterans (10m) = 220
- *   Decimus Kill Team (5m) = 110
- *   Fortis Kill Team (10m) = 210
- *   Indomitor Kill Team (10m) = 280
- *   Spectrus Kill Team (10m) = 185
- *   Deathwatch Terminator Squad (5m=190 + 3x Cyclone +30 + 2x Storm Shield +20) = 240
- *   Corvus Blackstar = 180
- *   Gladiator Lancer = 160
- *   Total = 1,995 / 2,000 pts (0 errors, 3/4 Enhancements, 3/3 DP).
+ * Total: 1,975 / 2,000 pts (0 errors, 3/4 Enhancements, 3/3 DP).
  */
-export const DEFAULT_DW_ROSTER: ArmyRoster = {
+export const DEFAULT_DW_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'roster-dw-default-2000',
   name: '死亡守望・黑矛異形獵殺特遣隊 (2,000 pts)',
   factionId: 'deathwatch',
@@ -68,10 +56,7 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-deathwatch-veterans',
       modelCount: 10,
       isWarlord: false,
-      unitWideChoices: {
-        'opt-dw-vet-sgt-melee': 'xeno',
-        'opt-dw-vet-heavy': 'frag-hth',
-      },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '守望軍士' : `死亡守望老兵 #${idx + 1}`,
@@ -84,10 +69,7 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-decimus-kill-team',
       modelCount: 5,
       isWarlord: false,
-      unitWideChoices: {
-        'opt-dw-dec-gravis': 'ihb',
-        'opt-dw-dec-plasma': 'stalker',
-      },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '殺戮小隊軍士' : `德西姆斯隊員 #${idx + 1}`,
@@ -113,7 +95,7 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-indomitor-kill-team',
       modelCount: 10,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-ind-gauntlets': 'bolt' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: `不屈重甲隊員 #${idx + 1}`,
@@ -126,7 +108,7 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-spectrus-kill-team',
       modelCount: 10,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-spec-elim': 'las' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: `幽影偵察隊員 #${idx + 1}`,
@@ -139,11 +121,11 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-terminator-squad',
       modelCount: 5,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-term-heavy': 'cml-3' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '終結者軍士' : `死亡守望終結者 #${idx + 1}`,
-        choices: { 'opt-dw-term-shield': idx < 2 ? 'th-ss' : 'pf-sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -152,7 +134,7 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-corvus-blackstar',
       modelCount: 1,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-cb-main': 'las', 'opt-dw-cb-wing': 'rocket' },
+      unitWideChoices: {},
       modelSelections: [{ modelIndex: 1, label: '渡鴉黑星戰機', choices: {} }],
       selectedDrones: [],
     },
@@ -167,21 +149,13 @@ export const DEFAULT_DW_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});
 
 /**
  * Novice-friendly 1,000-pt Incursion 11E Deathwatch Starter (Black Spear Task Force · single 3 DP legal in 11E).
- * Exact MFM v1.7 points:
- *   Watch Master = 105
- *   Watch Captain Artemis = 75
- *   Deathwatch Veterans (5m) = 115
- *   Decimus Kill Team (5m) = 110
- *   Deathwatch Terminator Squad (5m=190 + 3x Cyclone +30) = 220
- *   Indomitor Kill Team (10m) = 280
- *   Impulsor = 90
- *   Total = 995 / 1,000 pts (0 errors, 0/2 Enhancements).
+ * Total: 995 / 1,000 pts (0 errors, 0/2 Enhancements).
  */
-export const STARTER_1000_DW_ROSTER: ArmyRoster = {
+export const STARTER_1000_DW_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'roster-dw-starter-1000',
   name: '死亡守望・新手 1,000 分黑矛精銳編隊',
   factionId: 'deathwatch',
@@ -211,7 +185,7 @@ export const STARTER_1000_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-deathwatch-veterans',
       modelCount: 5,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-vet-sgt-melee': 'xeno', 'opt-dw-vet-heavy': 'frag-hth' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '守望軍士' : `死亡守望老兵 #${idx + 1}`,
@@ -224,7 +198,7 @@ export const STARTER_1000_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-decimus-kill-team',
       modelCount: 5,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-dec-gravis': 'ihb', 'opt-dw-dec-plasma': 'stalker' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '殺戮小隊軍士' : `德西姆斯隊員 #${idx + 1}`,
@@ -237,11 +211,11 @@ export const STARTER_1000_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-terminator-squad',
       modelCount: 5,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-term-heavy': 'cml-3' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 5 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: idx === 0 ? '終結者軍士' : `死亡守望終結者 #${idx + 1}`,
-        choices: { 'opt-dw-term-shield': 'pf-sb' },
+        choices: {},
       })),
       selectedDrones: [],
     },
@@ -250,7 +224,7 @@ export const STARTER_1000_DW_ROSTER: ArmyRoster = {
       unitId: 'dw-indomitor-kill-team',
       modelCount: 10,
       isWarlord: false,
-      unitWideChoices: { 'opt-dw-ind-gauntlets': 'bolt' },
+      unitWideChoices: {},
       modelSelections: Array.from({ length: 10 }, (_, idx) => ({
         modelIndex: idx + 1,
         label: `不屈重甲隊員 #${idx + 1}`,
@@ -269,4 +243,4 @@ export const STARTER_1000_DW_ROSTER: ArmyRoster = {
     },
   ],
   updatedAt: '2026-12-09T00:00:00.000Z',
-};
+});

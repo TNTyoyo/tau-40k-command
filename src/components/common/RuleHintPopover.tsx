@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BookOpen, HelpCircle } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.ts';
 
@@ -22,6 +22,17 @@ export const RuleHintPopover: React.FC<RuleHintPopoverProps> = ({
   const openGlossaryTerm = useAppStore((s) => s.openGlossaryTerm);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLSpanElement>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
+
+  // Keep the bubble inside the screen on phones, wherever the `?` sits in the line
+  useLayoutEffect(() => {
+    const tip = tipRef.current;
+    if (!open || !tip) return;
+    const { left, right } = tip.getBoundingClientRect();
+    const max = document.documentElement.clientWidth - 8;
+    const shift = left < 8 ? 8 - left : right > max ? max - right : 0;
+    if (shift) tip.style.transform = `translateX(${shift}px)`;
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -59,6 +70,7 @@ export const RuleHintPopover: React.FC<RuleHintPopoverProps> = ({
 
       {open && (
         <span
+          ref={tipRef}
           role="tooltip"
           onClick={(e) => e.stopPropagation()}
           className={`absolute top-full mt-1.5 z-50 w-64 sm:w-72 rounded-xl border border-[var(--accent-cyan)]/60 bg-[var(--bg-surface)] shadow-xl p-3 text-left font-sans font-normal text-xs text-[var(--text-main)] space-y-2 ${

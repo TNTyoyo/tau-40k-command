@@ -291,10 +291,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     </button>
   );
 
-  // TODO: 待勘誤核對 (11E) 待查證 — 據點控制方式目前只有二手來源，需對照官方核心規則原文
+  // 11E Core Rules 14.01–14.03 (terrain objective, level of control)
   const objectiveHint = (
     <p data-testid="guided-objective-hint" className="text-xs text-[var(--text-muted)] leading-relaxed">
-      怎麼佔<TermLink id="basic-objective">據點</TermLink>：據點就是地圖上標示的那塊地形區，模型站進去就算數。雙方各自加總區內模型的 <TermLink id="basic-oc">OC</TermLink>，總和高的一方控制{stages.secondaries ? '；戰鬥震懾中的單位不算' : ''}。細節以官方 App 為準。
+      怎麼佔<TermLink id="basic-objective">據點</TermLink>：據點就是地圖上標示的那塊地形區，模型底座碰到裡面就算數。每個階段結束時，雙方各自加總區內模型的 <TermLink id="basic-oc">OC</TermLink>，總和高的一方控制，平手就沒人控制{stages.secondaries ? '；戰鬥震懾中的單位不算' : ''}。
     </p>
   );
 

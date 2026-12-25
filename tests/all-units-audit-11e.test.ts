@@ -165,7 +165,7 @@ test('11e Full Audit (Batches 3 & 4): Vehicles, Aircraft, Titanic, and Fortifica
   // Kroot Hounds: STEALTH + 2 abilities
   const kh = getUnit('tau-kroot-hounds');
   assert.ok(kh.keywords.includes('STEALTH'));
-  assert.equal(kh.abilities.length, 2);
+  assert.equal(kh.abilities.length, 4); // 2 core + 2 datasheet
 
   // Piranhas: tax [0,0,10], Burst S6 AP-1, 2x Twin Pulse Carbine
   const pir = getUnit('tau-piranhas');
@@ -232,7 +232,7 @@ test('11e Full Audit (Batches 3 & 4): Vehicles, Aircraft, Titanic, and Fortifica
   assert.equal(manta.meleeWeapons[0].strength, 6);
 
   // Tidewall Fortifications
-  assert.ok(getUnit('tau-tidewall-shieldline').abilities[0].nameEn.includes('Firing Deck 20'));
+  assert.ok(getUnit('tau-tidewall-shieldline').abilities.some((a) => a.nameEn.includes('Firing Deck 20')));
   assert.equal(getUnit('tau-tidewall-gunrig').abilities.some((a) => a.textEn.includes('BS improves to 4+')), false);
   assert.ok(getUnit('tau-tidewall-droneport').abilities.some((a) => a.nameEn === 'Droneport'));
 });
@@ -346,7 +346,7 @@ test('100% Traditional Chinese overlay coverage across ALL 62 T\'au units and le
       assert.ok(ov.weaponsZh?.[w.id], `Weapon ${u.id}:${w.id} (${w.nameEn}) must have weaponsZh`);
     }
     for (const a of u.abilities) {
-      assert.ok(ov.abilitiesZh?.[a.id], `Ability ${u.id}:${a.id} (${a.nameEn}) must have abilitiesZh`);
+      assert.ok(ov.abilitiesZh?.[a.id] ?? a.textZh, `Ability ${u.id}:${a.id} (${a.nameEn}) must have abilitiesZh`);
     }
   }
 

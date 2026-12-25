@@ -2,7 +2,7 @@
   "factionId": "adeptus-custodes",
   "ruleset_version": "11e",
   "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-25",
   "nameEn": "Adeptus Custodes",
   "nameZh": "帝皇禁軍",
   "isMockSample": false,
@@ -73,7 +73,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Each time the bearer makes an attack that targets a CHARACTER, MONSTER or VEHICLE unit, add 1 to the Wound roll.",
-          "textZh": "裝備者攻擊敵方 [角色] / [怪獸] / [載具] 目標時，致傷擲骰 +1。"
+          "textZh": "裝備者攻擊敵方 [角色] / [怪獸] / [載具] 目標時，致傷擲骰 +1。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         },
         {
           "id": "enh-cust-emperors-light",
@@ -84,7 +90,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "The bearer is equipped with an additional melee weapon: Emperor's Light [Melee | A3 | WS2+ | S5 | AP-2 | D2 | EXTRA ATTACKS].",
-          "textZh": "裝備者獲得額外近戰武器：Melee | A3 | WS2+ | S5 | AP-2 | D2 [額外攻擊] (Extra Attacks)。"
+          "textZh": "裝備者獲得額外近戰武器：Melee | A3 | WS2+ | S5 | AP-2 | D2 [額外攻擊] (Extra Attacks)。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         },
         {
           "id": "enh-cust-castellans-mark",
@@ -96,7 +108,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "After both players have deployed their armies, select up to 3 ADEPTUS CUSTODES units from your army and redeploy them. Units may be placed into Strategic Reserves regardless of how many units are already in Strategic Reserves.",
-          "textZh": "雙方部署完畢後，重部署至多 3 支 [帝皇禁軍] 單位（可無視上限置入戰略預備隊）。"
+          "textZh": "雙方部署完畢後，重部署至多 3 支 [帝皇禁軍] 單位（可無視上限置入戰略預備隊）。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         },
         {
           "id": "enh-cust-eagles-eye",
@@ -107,7 +125,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Add 1 to the bearer's Wounds characteristic. Once per battle per army, when an attack is allocated to the bearer, it has a 3+ invulnerable save until the end of the phase.",
-          "textZh": "裝備者生命值 W +1；每場每軍限一次，分配攻擊至裝備者時，該模型改為 3+ 無敵豁免 (3+ InSv)。"
+          "textZh": "裝備者生命值 W +1；每場每軍限一次，分配攻擊至裝備者時，該模型改為 3+ 無敵豁免 (3+ InSv)。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         }
       ],
       "stratagems": [
@@ -161,7 +185,7 @@
           "nameEn": "In Auramite Clad",
           "nameZh": "黃金裝甲",
           "cp": 1,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -174,7 +198,10 @@
           "targetZh": "1 支成為目標的友軍 [帝皇禁軍] 單位（禁軍守望者除外）。",
           "effectEn": "Until the end of the phase, worsen the Armour Penetration characteristic of attacks made by that enemy unit against your unit by 1.",
           "effectZh": "承受該敵軍攻擊時，對手武器的穿甲 (AP) 減弱 1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "st-cust-prime-target",
@@ -259,7 +286,12 @@
           "restrictionEn": "ADEPTUS CUSTODES INFANTRY CHARACTER only",
           "restrictionZh": "限帝皇禁軍步兵角色",
           "textEn": "Add 1 to the Attacks characteristic of ranged weapons equipped by INFANTRY models in the bearer's unit.",
-          "textZh": "裝備者所屬步兵單位的遠程武器攻擊次數 A +1。"
+          "textZh": "裝備者所屬步兵單位的遠程武器攻擊次數 A +1。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus"
+          ]
         },
         {
           "id": "enh-cust-pareldors-caducatrix",
@@ -270,7 +302,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Once per battle, at the start of any phase, the bearer regains up to D3+3 lost wounds.",
-          "textZh": "每場對戰限一次，任一階段開始時，裝備者回復至多 D3+3 點已損失生命值。"
+          "textZh": "每場對戰限一次，任一階段開始時，裝備者回復至多 D3+3 點已損失生命值。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         }
       ],
       "stratagems": [
@@ -357,7 +395,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Melee weapons equipped by the bearer have the [SUSTAINED HITS 1] ability.",
-          "textZh": "裝備者的近戰武器獲得 [連擊 1] (Sustained Hits 1)。"
+          "textZh": "裝備者的近戰武器獲得 [連擊 1] (Sustained Hits 1)。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         },
         {
           "id": "enh-cust-auric-exemplar",
@@ -368,7 +412,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Melee weapons equipped by the bearer have the [CLEAVE 1] ability.",
-          "textZh": "裝備者的近戰武器獲得 [劈斬 1] (Cleave 1)。"
+          "textZh": "裝備者的近戰武器獲得 [劈斬 1] (Cleave 1)。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         }
       ],
       "stratagems": [
@@ -454,7 +504,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Melee weapons equipped by the bearer have the [DEVASTATING WOUNDS] ability.",
-          "textZh": "裝備者的近戰武器獲得 [毀滅創傷] (Devastating Wounds)。"
+          "textZh": "裝備者的近戰武器獲得 [毀滅創傷] (Devastating Wounds)。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         },
         {
           "id": "enh-cust-radiant-mantle",
@@ -465,7 +521,12 @@
           "restrictionEn": "ADEPTUS CUSTODES INFANTRY CHARACTER only",
           "restrictionZh": "限帝皇禁軍步兵角色",
           "textEn": "Each time an attack targets the bearer's INFANTRY unit, subtract 1 from the Hit roll.",
-          "textZh": "以裝備者所屬步兵單位為目標的攻擊，命中擲骰 -1。"
+          "textZh": "以裝備者所屬步兵單位為目標的攻擊，命中擲骰 -1。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus"
+          ]
         }
       ],
       "stratagems": [
@@ -475,7 +536,7 @@
           "nameEn": "In Auramite Clad",
           "nameZh": "黃金裝甲",
           "cp": 1,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -488,7 +549,10 @@
           "targetZh": "1 支成為目標的友軍 [帝皇禁軍] 單位（禁軍守望者除外）。",
           "effectEn": "Until the end of the phase, worsen the Armour Penetration characteristic of attacks made by that enemy unit against your unit by 1.",
           "effectZh": "承受該敵軍攻擊時，對手武器的穿甲 (AP) 減弱 1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "st-cust-ec-superhuman-focus",
@@ -558,7 +622,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "If the bearer's unit made a Charge move this turn, re-roll Hit rolls of 1 and Wound rolls of 1 for melee attacks made by the bearer.",
-          "textZh": "若裝備者所屬單位本回合完成衝鋒，裝備者近戰攻擊可重擲命中 1 與致傷 1。"
+          "textZh": "若裝備者所屬單位本回合完成衝鋒，裝備者近戰攻擊可重擲命中 1 與致傷 1。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         },
         {
           "id": "enh-cust-auriferous-orb",
@@ -569,7 +639,13 @@
           "restrictionEn": "ADEPTUS CUSTODES CHARACTER only",
           "restrictionZh": "限帝皇禁軍角色",
           "textEn": "Bearer gains a ranged weapon [12\" | A3 | BS2+ | S1 | AP0 | D1 | ANTI-NON-MONSTER/VEHICLE 2+, DEVASTATING WOUNDS]. Enemy units hit by this weapon subtract 1 from Hit rolls until the start of your next turn.",
-          "textZh": "裝備者獲得遠程武器：12\" | A3 | BS2+ | S1 | AP0 | D1 [反非怪獸／載具 2+, 毀滅創傷]；被此武器命中的敵方單位至下回合開始前命中擲骰 -1。"
+          "textZh": "裝備者獲得遠程武器：12\" | A3 | BS2+ | S1 | AP0 | D1 [反非怪獸／載具 2+, 毀滅創傷]；被此武器命中的敵方單位至下回合開始前命中擲骰 -1。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus",
+            "cust-shield-captain-dawneagle"
+          ]
         }
       ],
       "stratagems": [
@@ -653,14 +729,15 @@
           "nameEn": "Unstoppable Destroyer",
           "nameZh": "無可阻擋的毀滅者",
           "points": 25,
-          "eligibleKeywords": [
-            "ADEPTUS CUSTODES",
-            "INFANTRY"
-          ],
           "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
           "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
           "textEn": "When this unit makes a pile-in or consolidation move, it can move up to 4\", and you can select any consolidation mode.",
-          "textZh": "裝備者所屬單位執行聚攏或重整移動時可移動至多 4\"，且可自由選擇重整模式。"
+          "textZh": "裝備者所屬單位執行聚攏或重整移動時可移動至多 4\"，且可自由選擇重整模式。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus"
+          ]
         },
         {
           "id": "enh-cust-genalchemic-warding",
@@ -760,13 +837,25 @@
           "nameZh": "黃金戰鷹",
           "points": 15,
           "isUpgrade": true,
-          "eligibleKeywords": [
-            "ADEPTUS CUSTODES"
-          ],
           "restrictionEn": "ADEPTUS CUSTODES non-TERMINATOR INFANTRY or MOUNTED unit only [UPGRADE].",
           "restrictionZh": "[單位升級] 僅限【帝皇禁軍】非【終結者】步兵或【騎乘】單位。",
           "textEn": "This unit has +1 to advance rolls and charge rolls.",
-          "textZh": "本單位突進擲骰與衝鋒擲骰皆 +1。"
+          "textZh": "本單位突進擲骰與衝鋒擲骰皆 +1。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-dawneagle",
+            "cust-custodian-guard",
+            "cust-sentinel-guard",
+            "cust-wardens",
+            "cust-vertus-praetors",
+            "cust-venatari-destroyers",
+            "cust-venatari-lances",
+            "cust-gyrfalcon-jetbikes",
+            "cust-leg-adrasite-spears",
+            "cust-leg-pyrithite-spears",
+            "cust-leg-sagittarum"
+          ]
         },
         {
           "id": "enh-cust-sally-forth",
@@ -863,14 +952,15 @@
           "nameEn": "Inspirational Exemplar",
           "nameZh": "激勵楷模",
           "points": 10,
-          "eligibleKeywords": [
-            "ADEPTUS CUSTODES",
-            "INFANTRY"
-          ],
           "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
           "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
           "textEn": "(Once per battle round, per army) At the start of any phase, you can select one friendly battle-shocked ADEPTUS CUSTODES unit within 9\" of this model. That unit is no longer battle-shocked.",
-          "textZh": "每輪全軍限一次：任一階段開始時，令 9\" 內 1 支處於震懾狀態的友軍【帝皇禁軍】單位解除震懾。"
+          "textZh": "每輪全軍限一次：任一階段開始時，令 9\" 內 1 支處於震懾狀態的友軍【帝皇禁軍】單位解除震懾。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus"
+          ]
         },
         {
           "id": "enh-cust-shroud-hidden-blade",
@@ -892,14 +982,15 @@
           "nameEn": "Superior Creation",
           "nameZh": "至高造物",
           "points": 35,
-          "eligibleKeywords": [
-            "ADEPTUS CUSTODES",
-            "INFANTRY"
-          ],
           "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
           "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
           "textEn": "(Once per battle, per army) At the end of a phase in which this model is destroyed, roll one D6: on a 2+, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining.",
-          "textZh": "每戰全軍限一次：裝備者陣亡的階段結束時擲 1D6，2+ 則於陣亡位置附近未接戰處復活並保留 3 點生命值。"
+          "textZh": "每戰全軍限一次：裝備者陣亡的階段結束時擲 1D6，2+ 則於陣亡位置附近未接戰處復活並保留 3 點生命值。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus"
+          ]
         }
       ],
       "stratagems": [
@@ -982,14 +1073,15 @@
           "nameEn": "Arae-Shrike",
           "nameZh": "干擾伯勞陣列",
           "points": 20,
-          "eligibleKeywords": [
-            "ADEPTUS CUSTODES",
-            "INFANTRY"
-          ],
           "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
           "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
           "textEn": "Enemy units cannot be set up from reserves within 12\" of this model.",
-          "textZh": "敵方預備隊與深打單位不得在距離裝備者 12\" 內部署。"
+          "textZh": "敵方預備隊與深打單位不得在距離裝備者 12\" 內部署。",
+          "eligibleUnitIds": [
+            "cust-blade-champion",
+            "cust-shield-captain",
+            "cust-shield-captain-allarus"
+          ]
         }
       ],
       "stratagems": [
@@ -1120,7 +1212,7 @@
           "targetEn": "One friendly ADEPTUS CUSTODES TERMINATOR unit containing 2+ models.",
           "targetZh": "含 2 名以上模型之 1 支友軍【帝皇禁軍】【終結者】單位。",
           "effectEn": "Your unit is split into separate units, each containing 1 model with a Starting Strength of 1. Split units cannot re-use any once-per-battle abilities that have already been used (v1.7).",
-          "effectZh": "【v1.7 更新】本單位分離為數支起始兵力為 1 的獨立單位，且分離後不可復用「每場限一次」技能。"
+          "effectZh": "本單位分離為數支起始兵力為 1 的獨立單位，且分離後不可復用「每場限一次」技能。"
         },
         {
           "id": "strat-cust-le-vigil-unending",
@@ -1128,7 +1220,7 @@
           "nameEn": "Vigil Unending",
           "nameZh": "無盡守望",
           "cp": 2,
-          "turn": "opponent",
+          "turn": "either",
           "phases": [
             "shooting",
             "fight"
@@ -1141,7 +1233,10 @@
           "targetZh": "該【帝皇禁軍】【終結者】單位。",
           "effectEn": "Attacks that target your unit have -1 D until that enemy unit has attacked.",
           "effectZh": "直到該敵軍結算完攻擊，所有針對本單位之攻擊傷害 D -1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "phaseTurns": {
+            "shooting": "opponent"
+          }
         },
         {
           "id": "strat-cust-le-fury-emperor",
@@ -1229,7 +1324,10 @@
           "targetEn": "One friendly ADEPTUS CUSTODES DREADNOUGHT unit.",
           "targetZh": "1 支友軍【帝皇禁軍】【無畏機甲】單位。",
           "effectEn": "Your unit gains Honoured Interred (Aura): Friendly ADEPTUS CUSTODES units within 6\" of this unit can re-roll hit rolls of 1.",
-          "effectZh": "本無畏機甲獲得 6\" 靈氣：範圍內友軍【帝皇禁軍】攻擊可重擲命中 1。"
+          "effectZh": "本無畏機甲獲得 6\" 靈氣：範圍內友軍【帝皇禁軍】攻擊可重擲命中 1。",
+          "phaseTurns": {
+            "shooting": "your"
+          }
         },
         {
           "id": "strat-cust-mm-unceasing-onslaught",
@@ -1310,10 +1408,6 @@
           "eligibleUnitIds": [
             "cust-coronus-grav-carrier"
           ],
-          "eligibleKeywords": [
-            "GRAV-ASSAULT",
-            "TRANSPORT"
-          ],
           "restrictionEn": "GRAV-ASSAULT TRANSPORT unit only [UPGRADE].",
           "restrictionZh": "[單位升級] 僅限【反重力突擊】【運輸】載具（科羅努斯反重力運兵車）。",
           "textEn": "Units that disembark from this transport cannot be targeted by snap shooting attacks this turn and can re-roll charge rolls.",
@@ -1367,7 +1461,10 @@
           "cp": 1,
           "turn": "either",
           "phases": [
+            "command",
+            "movement",
             "shooting",
+            "charge",
             "fight"
           ],
           "categoryEn": "Grav-Assault Force Stratagem",
@@ -1520,9 +1617,6 @@
       "factionKeywords": [
         "ADEPTUS CUSTODES"
       ],
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "leaderTargets": [
         "cust-custodian-guard",
         "cust-sentinel-guard",
@@ -1619,10 +1713,37 @@
           "oncePerBattle": true,
           "textEn": "Once per battle, at the start of the Fight phase, select one: this model's Watcher's Axe has Attacks 12 until the end of the phase, OR this model has a 2+ invulnerable save until the end of the phase.",
           "textZh": "每場戰鬥限一次，近戰階段開始時擇一發動：守望者戰斧本階段攻擊次數改為 A12，或本模型本階段獲得 2+ 無敵豁免。"
+        },
+        {
+          "id": "cust-trajann-valoris-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-trajann-valoris-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
+          "id": "cust-trajann-valoris-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-blade-champion",
@@ -1660,9 +1781,6 @@
       ],
       "factionKeywords": [
         "ADEPTUS CUSTODES"
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "leaderTargets": [
         "cust-custodian-guard",
@@ -1738,14 +1856,6 @@
           "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
         },
         {
-          "id": "ab-cust-bc-aquila",
-          "nameEn": "Aquila Commander",
-          "nameZh": "天鷹指揮官",
-          "type": "faction",
-          "textEn": "If this model is your Warlord, gain +1 CP at the start of each battle round.",
-          "textZh": "若本模型擔任戰帥 (Warlord)，每個戰輪開始時額外獲得 +1 CP。"
-        },
-        {
           "id": "ab-cust-bc-swift-onslaught",
           "nameEn": "Swift Onslaught",
           "nameZh": "迅捷猛攻",
@@ -1761,10 +1871,29 @@
           "oncePerBattle": true,
           "textEn": "Once per battle, in your Charge phase, this model's unit is eligible to declare a charge in a turn in which it Advanced.",
           "textZh": "每場戰鬥限一次，我方衝鋒階段中，本模型所率領單位即使本回合執行過突進，依然可宣告衝鋒。"
+        },
+        {
+          "id": "cust-blade-champion-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-blade-champion-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-shield-captain",
@@ -1802,9 +1931,6 @@
       ],
       "factionKeywords": [
         "ADEPTUS CUSTODES"
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "leaderTargets": [
         "cust-custodian-guard",
@@ -2023,10 +2149,29 @@
           "type": "wargear",
           "textEn": "If equipped with a Praesidium shield, subtract 1 from the Damage characteristic of attacks allocated to this model (to a minimum of 1).",
           "textZh": "若選配執政盾 (+25 pts)，分配給本模型的攻擊傷害 -1（最低為 1）。"
+        },
+        {
+          "id": "cust-shield-captain-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-shield-captain-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-shield-captain-allarus",
@@ -2065,9 +2210,6 @@
       ],
       "factionKeywords": [
         "ADEPTUS CUSTODES"
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "leaderTargets": [
         "cust-allarus",
@@ -2225,10 +2367,29 @@
           "oncePerBattle": true,
           "textEn": "Once per battle, at the end of your opponent's turn, if this model's unit is not within Engagement Range of any enemy units, remove it from the battlefield and place it into Strategic Reserves.",
           "textZh": "每場戰鬥限一次，對手回合結束時若未與敵軍接戰，可將本模型與所率領終結者小隊收起置入預備隊，下回合重新深打降落。"
+        },
+        {
+          "id": "cust-shield-captain-allarus-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-shield-captain-allarus-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-shield-captain-dawneagle",
@@ -2267,7 +2428,6 @@
       "factionKeywords": [
         "ADEPTUS CUSTODES"
       ],
-      "preGameTags": [],
       "leaderTargets": [
         "cust-vertus-praetors",
         "cust-gyrfalcon-jetbikes"
@@ -2389,10 +2549,29 @@
           "oncePerBattle": true,
           "textEn": "Once per battle, at the end of the Fight phase, if this model's unit is not within Engagement Range of enemy units, it can make a Normal move of up to 12\" (or Consolidate up to 6\").",
           "textZh": "每場戰鬥限一次，近戰階段結束時可執行額外高速移動拉開距離或搶佔戰略點。"
+        },
+        {
+          "id": "cust-shield-captain-dawneagle-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-shield-captain-dawneagle-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-custodian-guard",
@@ -2432,9 +2611,6 @@
       ],
       "factionKeywords": [
         "ADEPTUS CUSTODES"
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "rangedWeapons": [
         {
@@ -2524,10 +2700,21 @@
           "type": "wargear",
           "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
+        },
+        {
+          "id": "cust-custodian-guard-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-sentinel-guard",
@@ -2567,9 +2754,6 @@
       ],
       "factionKeywords": [
         "ADEPTUS CUSTODES"
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "rangedWeapons": [
         {
@@ -2668,10 +2852,21 @@
           "type": "wargear",
           "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 4）。"
+        },
+        {
+          "id": "cust-sentinel-guard-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-wardens",
@@ -2686,7 +2881,7 @@
           "repetitionTax": [
             0,
             0,
-            40
+            30
           ]
         },
         {
@@ -2695,7 +2890,7 @@
           "repetitionTax": [
             0,
             0,
-            40
+            30
           ]
         }
       ],
@@ -2718,9 +2913,6 @@
       ],
       "factionKeywords": [
         "ADEPTUS CUSTODES"
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "rangedWeapons": [
         {
@@ -2868,10 +3060,21 @@
           "type": "wargear",
           "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
+        },
+        {
+          "id": "cust-wardens-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-allarus",
@@ -2918,9 +3121,6 @@
       ],
       "factionKeywords": [
         "ADEPTUS CUSTODES"
-      ],
-      "preGameTags": [
-        "Deep Strike"
       ],
       "rangedWeapons": [
         {
@@ -3083,10 +3283,21 @@
           "type": "wargear",
           "textEn": "Add 1 to the Objective Control characteristic of models in the bearer's unit.",
           "textZh": "配載軍旗時，本單位內所有模型 OC +1（達 OC 3）。"
+        },
+        {
+          "id": "cust-allarus-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-vertus-praetors",
@@ -3100,6 +3311,7 @@
           "basePoints": 220,
           "repetitionTax": [
             0,
+            0,
             20
           ]
         },
@@ -3107,6 +3319,7 @@
           "models": 3,
           "basePoints": 330,
           "repetitionTax": [
+            0,
             0,
             20
           ]
@@ -3131,7 +3344,6 @@
       "factionKeywords": [
         "ADEPTUS CUSTODES"
       ],
-      "preGameTags": [],
       "rangedWeapons": [
         {
           "id": "w-cust-vp-salvo",
@@ -3233,10 +3445,21 @@
           "oncePerBattle": true,
           "textEn": "Once per battle, after this unit ends a Normal move or Advance, select one enemy unit it moved over and roll one D6 for each model in this unit: for each 2+, that enemy unit suffers 2 mortal wounds.",
           "textZh": "每場戰鬥限一次，一般移動或突進飛越敵軍單位後，每台摩托擲 1 顆 D6，每擲出 2+ 造成 2 點致命傷。"
+        },
+        {
+          "id": "cust-vertus-praetors-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-prosecutors",
@@ -3278,7 +3501,6 @@
       "factionKeywords": [
         "ANATHEMA PSYKANA"
       ],
-      "preGameTags": [],
       "rangedWeapons": [
         {
           "id": "w-cust-pros-boltgun",
@@ -3324,14 +3546,6 @@
           "textZh": "對靈能攻擊享有 [無懼傷痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+]。"
         },
         {
-          "id": "ab-cust-pros-anathema",
-          "nameEn": "Anathema Psykana",
-          "nameZh": "靜默修女編組",
-          "type": "faction",
-          "textEn": "ANATHEMA PSYKANA unit (does not have Martial Ka'tah). Ideal for low-cost home objective holding, actions, and anti-Psyker screening.",
-          "textZh": "屬於 [靜默修女] 編組，不具武藝型態 (Martial Ka'tah)；極低點數 OC 2，專司守家、做動作與反靈能掩護。"
-        },
-        {
           "id": "ab-cust-pros-purity",
           "nameEn": "Purity of Execution",
           "nameZh": "純淨處決",
@@ -3341,7 +3555,7 @@
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "cust-witchseekers",
@@ -3383,9 +3597,6 @@
       ],
       "factionKeywords": [
         "ANATHEMA PSYKANA"
-      ],
-      "preGameTags": [
-        "Scouts"
       ],
       "rangedWeapons": [
         {
@@ -3441,14 +3652,6 @@
           "textZh": "對靈能攻擊享有 [無懼傷痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+]。"
         },
         {
-          "id": "ab-cust-ws-anathema",
-          "nameEn": "Anathema Psykana",
-          "nameZh": "靜默修女編組",
-          "type": "faction",
-          "textEn": "ANATHEMA PSYKANA unit (does not have Martial Ka'tah). Excels at early board control, Overwatch threats, and forcing Battle-shock.",
-          "textZh": "屬於 [靜默修女] 編組，不具武藝型態 (Martial Ka'tah)；憑藉斥候 7\" 與自動命中噴火器壓制敵方先鋒。"
-        },
-        {
           "id": "ab-cust-ws-sanctified",
           "nameEn": "Sanctified Flames",
           "nameZh": "聖化烈焰",
@@ -3458,7 +3661,10 @@
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25",
+      "preGameTags": [
+        "Scouts"
+      ]
     },
     {
       "id": "cust-knight-centura",
@@ -3601,14 +3807,6 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-kc-core",
-          "nameEn": "Scouts 7\", Support, Daughters of the Abyss",
-          "nameZh": "斥候 7\"・支援角色・深淵之女",
-          "type": "core",
-          "textEn": "Scouts 7\", Support (can attach to Prosecutor, Vigilator, or Witchseeker squads). Feel No Pain 3+ vs Psychic Attacks; Psychic Null (Aura 6\").",
-          "textZh": "斥候 7\"，支援角色（可附掛於檢察官／守夜者／獵巫者小隊）；對靈能攻擊 FNP 3+ 且提供 6\" 反靈能靈氣。"
-        },
-        {
           "id": "ab-cust-kc-seeker",
           "nameEn": "Seeker's Instincts",
           "nameZh": "狩獵者本能",
@@ -3623,6 +3821,30 @@
           "type": "datasheet",
           "textEn": "When an enemy non-MONSTER/VEHICLE unit engaged with this unit falls back, it must select Desperate Escape (-1 to hazard rolls if battle-shocked).",
           "textZh": "接戰之敵方非怪獸／載具撤退時必須執行絕望撤退（震懾時危險檢定 -1）。"
+        },
+        {
+          "id": "cust-knight-centura-scouts-7",
+          "nameEn": "Scouts 7\"",
+          "nameZh": "斥候 7\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 7\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "cust-knight-centura-support",
+          "nameEn": "Support",
+          "nameZh": "支援角色",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位；同一護衛單位最多 1 名領袖＋1 名支援角色。"
+        },
+        {
+          "id": "cust-knight-centura-daughters-of-the-abyss",
+          "nameEn": "Daughters of the Abyss",
+          "nameZh": "深淵之女",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對靈能攻擊具 FNP 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具 FNP 5+（光環）。"
         }
       ],
       "leaderTargets": [
@@ -3630,12 +3852,12 @@
         "cust-vigilators",
         "cust-witchseekers"
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
+      "isSupportLeader": true,
       "preGameTags": [
         "Scouts"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09",
-      "isSupportLeader": true
+      ]
     },
     {
       "id": "cust-vigilators",
@@ -3716,7 +3938,7 @@
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "cust-anathema-rhino",
@@ -3732,8 +3954,6 @@
             0,
             0,
             0,
-            10,
-            10,
             10
           ]
         }
@@ -3835,25 +4055,41 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-rhino-core",
-          "nameEn": "Deadly Demise D3, Firing Deck 2, Daughters of the Abyss",
-          "nameZh": "致命殉爆 D3・射擊甲板 2・深淵之女",
-          "type": "core",
-          "textEn": "Deadly Demise D3, Firing Deck 2, Daughters of the Abyss. Transport capacity: 12 ANATHEMA PSYKANA INFANTRY models.",
-          "textZh": "致命殉爆 D3、射擊甲板 2、深淵之女；可搭載 12 名【靜默修女】步兵。"
-        },
-        {
           "id": "ab-cust-rhino-assault",
           "nameEn": "Assault Vehicle",
           "nameZh": "突擊載具",
           "type": "datasheet",
           "textEn": "Units embarked within this transport can make a Shock Disembark move after this transport makes an advance move.",
           "textZh": "本運兵車突進後，乘載單位仍可執行「衝擊下船 (Shock Disembark)」移動（當回合不可衝鋒）。"
+        },
+        {
+          "id": "cust-anathema-rhino-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "cust-anathema-rhino-firing-deck-2",
+          "nameEn": "Firing Deck 2",
+          "nameZh": "射擊甲板 2",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "射擊時可選最多 2 名乘員，各以 1 把遠程武器（[ONE SHOT] 除外）從車上射擊；乘員單位本回合不可再射擊。"
+        },
+        {
+          "id": "cust-anathema-rhino-daughters-of-the-abyss",
+          "nameEn": "Daughters of the Abyss",
+          "nameZh": "深淵之女",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對靈能攻擊具 FNP 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具 FNP 5+（光環）。"
         }
       ],
       "transportCapacity": 12,
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-25",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -3934,27 +4170,43 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-aqg-core",
-          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "深打・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Deep Strike, Aegis of the Emperor (FNP 5+ vs MW), Martial Ka'tah.",
-          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-aqg-dread",
           "nameEn": "Dread Foe",
           "nameZh": "駭人勁敵",
           "type": "datasheet",
           "textEn": "This unit's melee attacks targeting a non-MONSTER/VEHICLE enemy unit have +1 AP.",
           "textZh": "本單位近戰攻擊非怪獸／載具敵軍時，穿甲 AP 改善 1（+1 AP）。"
+        },
+        {
+          "id": "cust-aquilon-gauntlets-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-aquilon-gauntlets-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-aquilon-gauntlets-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-aquilon-talons",
@@ -4073,27 +4325,43 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-aqt-core",
-          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "深打・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Deep Strike, Aegis of the Emperor (FNP 5+ vs MW), Martial Ka'tah.",
-          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-aqt-reap",
           "nameEn": "Reap a Terrible Tally",
           "nameZh": "駭人收割",
           "type": "datasheet",
           "textEn": "This unit's attacks targeting enemy INFANTRY units can re-roll hit rolls of 1 and wound rolls of 1.",
           "textZh": "本單位攻擊敵方 [步兵] 時，可重擲命中擲骰 1 與致傷擲骰 1。"
+        },
+        {
+          "id": "cust-aquilon-talons-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-aquilon-talons-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-aquilon-talons-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-venatari-destroyers",
@@ -4194,16 +4462,40 @@
           "type": "datasheet",
           "textEn": "On a turn this unit made an ingress move, its ranged attacks can re-roll hit rolls.",
           "textZh": "本單位切入部署當回合，遠程攻擊可重擲所有命中擲骰。"
+        },
+        {
+          "id": "cust-venatari-destroyers-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-venatari-destroyers-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-venatari-destroyers-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "oncePerBattleAbilities": [
         "Neutronium Cascade Mine"
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-venatari-lances",
@@ -4303,16 +4595,40 @@
           "type": "datasheet",
           "textEn": "(Once per phase, per army) You can target this unit with Rapid Ingress for -1 CP, without preventing other uses this phase.",
           "textZh": "每階段全軍限一次：可減免 1CP 對本單位發動「快速切入」，且不計入同階段次數限制。"
+        },
+        {
+          "id": "cust-venatari-lances-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-venatari-lances-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-venatari-lances-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "oncePerBattleAbilities": [
         "Neutronium Cascade Mine"
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-gyrfalcon-jetbikes",
@@ -4475,27 +4791,43 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-gyr-core",
-          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "深打・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-gyr-deathblow",
           "nameEn": "Death Blow",
           "nameZh": "致命突刺",
           "type": "datasheet",
           "textEn": "If this unit made a charge move this turn, its melee attacks have +1 AP.",
           "textZh": "本回合衝鋒後，本單位近戰攻擊穿甲 AP 改善 1（+1 AP）。"
+        },
+        {
+          "id": "cust-gyrfalcon-jetbikes-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-gyrfalcon-jetbikes-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-gyrfalcon-jetbikes-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-coronus-grav-carrier",
@@ -4524,7 +4856,7 @@
         "oc": 5,
         "baseSize": "150x95mm",
         "damagedThreshold": 6,
-        "damagedText": "剩餘生命值 ≤ 6 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -4633,14 +4965,6 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-cor-core",
-          "nameEn": "Damaged 6, Deadly Demise D6, Deep Strike, Aegis of the Emperor",
-          "nameZh": "受損 6・致命殉爆 D6・深打・帝皇之盾",
-          "type": "core",
-          "textEn": "Damaged 6, Deadly Demise D6, Deep Strike, Aegis of the Emperor. Transport capacity: 8 ADEPTUS CUSTODES INFANTRY models (excluding JUMP PACK).",
-          "textZh": "受損 6、致命殉爆 D6、深打、帝皇之盾；可搭載 8 名【帝皇禁軍】步兵（不含跳躍背包）。"
-        },
-        {
           "id": "ab-cust-cor-repulsor",
           "nameEn": "Repulsor Suspensor Technology",
           "nameZh": "斥力懸浮科技",
@@ -4655,14 +4979,43 @@
           "type": "datasheet",
           "textEn": "Units embarked within this transport can make a Shock Disembark move after this transport makes an advance move.",
           "textZh": "突進後乘載單位仍可執行「衝擊下船 (Shock Disembark)」。"
+        },
+        {
+          "id": "cust-coronus-grav-carrier-damaged-6",
+          "nameEn": "Damaged 6",
+          "nameZh": "受損 6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 6 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-coronus-grav-carrier-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
+          "id": "cust-coronus-grav-carrier-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-coronus-grav-carrier-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
       "transportCapacity": 8,
-      "preGameTags": [
-        "Deep Strike"
-      ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-25",
       "transportRules": {
         "capacity": 8,
         "allowedKeywords": [
@@ -4675,7 +5028,10 @@
           "JUMP PACK"
         ],
         "summaryZh": "上限 8 模｜限 ADEPTUS CUSTODES 步兵（排除 JUMP PACK）"
-      }
+      },
+      "preGameTags": [
+        "Deep Strike"
+      ]
     },
     {
       "id": "cust-caladius-grav-tank",
@@ -4704,7 +5060,7 @@
         "oc": 4,
         "baseSize": "150x95mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -4814,27 +5170,51 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-cal-core",
-          "nameEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor",
-          "nameZh": "受損 5・致命殉爆 D3・深打・帝皇之盾",
-          "type": "core",
-          "textEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor.",
-          "textZh": "受損 5、致命殉爆 D3、深打、帝皇之盾（致命傷 FNP 5+）。"
-        },
-        {
           "id": "ab-cust-cal-optics",
           "nameEn": "Destructor Optics",
           "nameZh": "毀滅者光學系統",
           "type": "datasheet",
           "textEn": "This model's ranged attacks targeting a non-MONSTER/VEHICLE unit have +1 AP.",
           "textZh": "射擊非怪獸／載具敵軍時，穿甲 AP 改善 1（+1 AP）。"
+        },
+        {
+          "id": "cust-caladius-grav-tank-damaged-5",
+          "nameEn": "Damaged 5",
+          "nameZh": "受損 5",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 5 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-caladius-grav-tank-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "cust-caladius-grav-tank-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-caladius-grav-tank-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-caladius-annihilator",
@@ -4863,7 +5243,7 @@
         "oc": 4,
         "baseSize": "150x95mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -4972,27 +5352,51 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-cala-core",
-          "nameEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor",
-          "nameZh": "受損 5・致命殉爆 D3・深打・帝皇之盾",
-          "type": "core",
-          "textEn": "Damaged 5, Deadly Demise D3, Deep Strike, Aegis of the Emperor.",
-          "textZh": "受損 5、致命殉爆 D3、深打、帝皇之盾（致命傷 FNP 5+）。"
-        },
-        {
           "id": "ab-cust-cala-firepower",
           "nameEn": "Advanced Firepower",
           "nameZh": "先進火力",
           "type": "datasheet",
           "textEn": "When targeting a MONSTER/VEHICLE unit, this model can re-roll one hit roll, one wound roll, and one damage roll.",
           "textZh": "射擊 [怪獸／載具] 目標時，可各重擲 1 顆命中骰、1 顆致傷骰與 1 顆傷害骰。"
+        },
+        {
+          "id": "cust-caladius-annihilator-damaged-5",
+          "nameEn": "Damaged 5",
+          "nameZh": "受損 5",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 5 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-caladius-annihilator-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "cust-caladius-annihilator-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-caladius-annihilator-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-pallas-grav-attack",
@@ -5110,27 +5514,43 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-pal-core",
-          "nameEn": "Deadly Demise 1, Deep Strike, Aegis of the Emperor",
-          "nameZh": "致命殉爆 1・深打・帝皇之盾",
-          "type": "core",
-          "textEn": "Deadly Demise 1, Deep Strike, Aegis of the Emperor.",
-          "textZh": "致命殉爆 1、深打、帝皇之盾（致命傷 FNP 5+）。"
-        },
-        {
           "id": "ab-cust-pal-hunter",
           "nameEn": "Mobile Hunter",
           "nameZh": "機動獵手",
           "type": "datasheet",
           "textEn": "In your Shooting phase, after this unit has shot, it can make a normal move of up to D6\" (cannot declare a charge this turn).",
           "textZh": "射擊後可執行至多 D6\" 之游擊移動（當回合不可衝鋒）。"
+        },
+        {
+          "id": "cust-pallas-grav-attack-deadly-demise-1",
+          "nameEn": "Deadly Demise 1",
+          "nameZh": "致命殉爆 1",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 1 點致命傷。"
+        },
+        {
+          "id": "cust-pallas-grav-attack-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-pallas-grav-attack-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-contemptor-achillus",
@@ -5159,7 +5579,7 @@
         "oc": 3,
         "baseSize": "60mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘生命值 ≤ 4 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5289,24 +5709,48 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-ach-core",
-          "nameEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "受損 4・致命殉爆 D3・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "受損 4、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-ach-ancient",
           "nameEn": "Unyielding Ancient",
           "nameZh": "不屈古戰士",
           "type": "datasheet",
           "textEn": "Attacks targeting this model with a Strength characteristic greater than this model's Toughness have -1 to wound rolls.",
           "textZh": "針對本模型且力量 S > 韌性 T 之攻擊，致傷擲骰 -1。"
+        },
+        {
+          "id": "cust-contemptor-achillus-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-contemptor-achillus-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "cust-contemptor-achillus-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-contemptor-achillus-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "cust-contemptor-galatus",
@@ -5335,7 +5779,7 @@
         "oc": 3,
         "baseSize": "60mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘生命值 ≤ 4 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5386,24 +5830,48 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-gal-core",
-          "nameEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "受損 4・致命殉爆 D3・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "受損 4、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-gal-ancient",
           "nameEn": "Unyielding Ancient",
           "nameZh": "不屈古戰士",
           "type": "datasheet",
           "textEn": "Attacks targeting this model with a Strength characteristic greater than this model's Toughness have -1 to wound rolls.",
           "textZh": "針對本模型且力量 S > 韌性 T 之攻擊，致傷擲骰 -1。"
+        },
+        {
+          "id": "cust-contemptor-galatus-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-contemptor-galatus-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "cust-contemptor-galatus-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-contemptor-galatus-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "cust-telemon-dreadnought",
@@ -5418,7 +5886,7 @@
           "repetitionTax": [
             0,
             0,
-            20
+            30
           ]
         }
       ],
@@ -5432,7 +5900,7 @@
         "oc": 4,
         "baseSize": "100mm",
         "damagedThreshold": 5,
-        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5606,24 +6074,48 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-tel-core",
-          "nameEn": "Damaged 5, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "受損 5・致命殉爆 D3・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Damaged 5, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "受損 5、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-tel-guardian",
           "nameEn": "Guardian Eternal",
           "nameZh": "永恆守衛",
           "type": "datasheet",
           "textEn": "Ranged attacks allocated to this model have -1 D.",
           "textZh": "分配給本模型的遠程攻擊傷害 D -1。"
+        },
+        {
+          "id": "cust-telemon-dreadnought-damaged-5",
+          "nameEn": "Damaged 5",
+          "nameZh": "受損 5",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 5 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-telemon-dreadnought-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "cust-telemon-dreadnought-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-telemon-dreadnought-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "cust-ares-gunship",
@@ -5637,13 +6129,12 @@
           "basePoints": 580,
           "repetitionTax": [
             0,
-            30,
             30
           ]
         }
       ],
       "stats": {
-        "m": "20+\"",
+        "m": "-",
         "t": 12,
         "sv": "2+",
         "invuln": "5+",
@@ -5652,7 +6143,7 @@
         "oc": 0,
         "baseSize": "160mm",
         "damagedThreshold": 7,
-        "damagedText": "剩餘生命值 ≤ 7 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5712,24 +6203,40 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-ares-core",
-          "nameEn": "Damaged 7, Deadly Demise D6, Aegis of the Emperor",
-          "nameZh": "受損 7・致命殉爆 D6・帝皇之盾",
-          "type": "core",
-          "textEn": "Damaged 7, Deadly Demise D6, Aegis of the Emperor (FNP 5+ vs MW).",
-          "textZh": "受損 7、致命殉爆 D6、帝皇之盾（致命傷 FNP 5+）。"
-        },
-        {
           "id": "ab-cust-ares-firebombs",
           "nameEn": "Infernus Firebombs",
           "nameZh": "煉獄燃燒炸彈",
           "type": "datasheet",
           "textEn": "At the end of your opponent's Fight phase, select one visible enemy unit (excluding Lone Operative/AIRCRAFT) within 24\": ranged attacks targeting it have [Ignores Cover] until end of your next turn, and roll D6 per model (6 = 1 MW, max 6 MW).",
           "textZh": "對手近戰階段結束時鎖定 24\" 內 1 支可見敵軍（非孤狼／飛行器）：直到下個我方回合結束對其射擊獲 [無視掩體]，且每名敵方模型擲 1D6，6 造成 1 致命傷（上限 6）。"
+        },
+        {
+          "id": "cust-ares-gunship-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
+          "id": "cust-ares-gunship-damaged-7",
+          "nameEn": "Damaged 7",
+          "nameZh": "受損 7",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 7 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-ares-gunship-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "cust-orion-dropship",
@@ -5743,7 +6250,6 @@
           "basePoints": 690,
           "repetitionTax": [
             0,
-            50,
             50
           ]
         }
@@ -5758,7 +6264,7 @@
         "oc": 0,
         "baseSize": "160mm",
         "damagedThreshold": 7,
-        "damagedText": "剩餘生命值 ≤ 7 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -5837,25 +6343,49 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-ori-core",
-          "nameEn": "Damaged 7, Deadly Demise D6, Hover, Aegis of the Emperor",
-          "nameZh": "受損 7・致命殉爆 D6・懸停・帝皇之盾",
-          "type": "core",
-          "textEn": "Damaged 7, Deadly Demise D6, Hover, Aegis of the Emperor. Transport: 12 ADEPTUS CUSTODES INFANTRY, or 1 DREADNOUGHT + 6 ADEPTUS CUSTODES INFANTRY.",
-          "textZh": "受損 7、致命殉爆 D6、懸停、帝皇之盾；可搭載 12 名禁軍步兵，或 1 台無畏機甲＋6 名禁軍步兵。"
-        },
-        {
           "id": "ab-cust-ori-dropship",
           "nameEn": "Assault Dropship",
           "nameZh": "突擊登陸艇",
           "type": "datasheet",
           "textEn": "In your Movement phase, when a friendly ADEPTUS CUSTODES unit makes a tactical disembark from this model and advances, advancing does not prevent it from declaring a charge.",
           "textZh": "從本艇戰術下船並突進之友軍【帝皇禁軍】單位，當回合仍可宣告衝鋒。"
+        },
+        {
+          "id": "cust-orion-dropship-damaged-7",
+          "nameEn": "Damaged 7",
+          "nameZh": "受損 7",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 7 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-orion-dropship-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
+          "id": "cust-orion-dropship-hover",
+          "nameEn": "Hover",
+          "nameZh": "懸停",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "飛行移動時，移動距離不必減 2\"。"
+        },
+        {
+          "id": "cust-orion-dropship-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
       "transportCapacity": 12,
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-25",
       "transportRules": {
         "capacity": 12,
         "allowedKeywords": [
@@ -5952,14 +6482,6 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-val-core",
-          "nameEn": "Deep Strike, Feel No Pain 6+, Leader, Aquila Commander, Martial Ka'tah",
-          "nameZh": "深打・FNP 6+・領袖・天鷹指揮官・武藝型態",
-          "type": "core",
-          "textEn": "Deep Strike, Feel No Pain 6+, Leader, Aegis of the Emperor, Aquila Commander (+1 CP if Warlord), Martial Ka'tah.",
-          "textZh": "深打、FNP 6+、領袖、帝皇之盾、天鷹指揮官（擔任戰帥每輪 +1 CP）、武藝型態。"
-        },
-        {
           "id": "ab-cust-val-laurels",
           "nameEn": "Golden Laurels",
           "nameZh": "黃金桂冠",
@@ -5975,6 +6497,54 @@
           "oncePerBattle": true,
           "textEn": "Once per battle: change one hit roll, wound roll, or saving throw for this model to an unmodified 6.",
           "textZh": "每戰限一次：將本模型之 1 次命中、致傷或豁免擲骰直接改為未修正 6。"
+        },
+        {
+          "id": "cust-leg-valerian-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-leg-valerian-feel-no-pain-6",
+          "nameEn": "Feel No Pain 6+",
+          "nameZh": "無懼傷痛 6+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
+        },
+        {
+          "id": "cust-leg-valerian-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "cust-leg-valerian-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-leg-valerian-aquila-commander",
+          "nameEn": "Aquila Commander",
+          "nameZh": "天鷹指揮官",
+          "type": "faction",
+          "textEn": "At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP.",
+          "textZh": "每個戰輪開始時，若你的戰帥具此能力，獲得 1 CP。"
+        },
+        {
+          "id": "cust-leg-valerian-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "leaderTargets": [
@@ -5988,11 +6558,11 @@
       "oncePerBattleAbilities": [
         "Hero of Lion's Gate"
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-leg-aleya",
@@ -6049,14 +6619,6 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-ale-core",
-          "nameEn": "Feel No Pain 5+, Leader, Scouts 6\", Daughters of the Abyss",
-          "nameZh": "FNP 5+・領袖・斥候 6\"・深淵之女",
-          "type": "core",
-          "textEn": "Feel No Pain 5+, Leader, Scouts 6\", Daughters of the Abyss.",
-          "textZh": "FNP 5+、領袖（可與支援角色百夫長騎士共同附掛）、斥候 6\"、深淵之女。"
-        },
-        {
           "id": "ab-cust-ale-perception",
           "nameEn": "Tactical Perception",
           "nameZh": "戰術直覺",
@@ -6071,6 +6633,38 @@
           "type": "datasheet",
           "textEn": "While this unit is below starting strength, +1 to hit rolls; while below half-strength, also +1 to wound rolls.",
           "textZh": "低於初始兵力時命中 +1；低於半血時額外致傷 +1。"
+        },
+        {
+          "id": "cust-leg-aleya-feel-no-pain-5",
+          "nameEn": "Feel No Pain 5+",
+          "nameZh": "無懼傷痛 5+",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
+        },
+        {
+          "id": "cust-leg-aleya-leader",
+          "nameEn": "Leader",
+          "nameZh": "領袖",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "可於編組軍隊時附掛至指定的護衛單位，組成附掛單位。"
+        },
+        {
+          "id": "cust-leg-aleya-scouts-6",
+          "nameEn": "Scouts 6\"",
+          "nameZh": "斥候 6\"",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "戰前可進行最多 6\" 的斥候移動；若在戰略預備隊，則可改為設置於己方部署區內。"
+        },
+        {
+          "id": "cust-leg-aleya-daughters-of-the-abyss",
+          "nameEn": "Daughters of the Abyss",
+          "nameZh": "深淵之女",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對靈能攻擊具 FNP 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具 FNP 5+（光環）。"
         }
       ],
       "leaderTargets": [
@@ -6078,11 +6672,11 @@
         "cust-vigilators",
         "cust-witchseekers"
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Scouts"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-leg-land-raider",
@@ -6106,7 +6700,7 @@
         "oc": 1,
         "baseSize": "Use model",
         "damagedThreshold": 5,
-        "damagedText": "剩餘生命值 ≤ 5 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -6238,25 +6832,41 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-vlr-core",
-          "nameEn": "Damaged 5, Deadly Demise D6, Aegis of the Emperor",
-          "nameZh": "受損 5・致命殉爆 D6・帝皇之盾",
-          "type": "core",
-          "textEn": "Damaged 5, Deadly Demise D6, Aegis of the Emperor. Transport capacity: 6 ADEPTUS CUSTODES INFANTRY models.",
-          "textZh": "受損 5、致命殉爆 D6、帝皇之盾；可搭載 6 名【帝皇禁軍】步兵。"
-        },
-        {
           "id": "ab-cust-vlr-ramp",
           "nameEn": "Assault Ramp",
           "nameZh": "突擊跳板",
           "type": "datasheet",
           "textEn": "In your Movement phase, after this unit ends a normal move, embarked units can make an assault disembark move (eligible to charge).",
           "textZh": "一般移動後，乘載單位可執行「突擊下船」並於當回合正常宣告衝鋒。"
+        },
+        {
+          "id": "cust-leg-land-raider-damaged-5",
+          "nameEn": "Damaged 5",
+          "nameZh": "受損 5",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 5 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-leg-land-raider-deadly-demise-d6",
+          "nameEn": "Deadly Demise D6",
+          "nameZh": "致命殉爆 D6",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D6 點致命傷。"
+        },
+        {
+          "id": "cust-leg-land-raider-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
       "transportCapacity": 6,
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-25",
       "transportRules": {
         "capacity": 6,
         "allowedKeywords": [
@@ -6294,7 +6904,7 @@
         "oc": 3,
         "baseSize": "60mm",
         "damagedThreshold": 4,
-        "damagedText": "剩餘生命值 ≤ 4 時進入受損狀態（攻擊命中 -1）"
+        "damagedText": "攻擊命中擲骰 -1"
       },
       "keywords": [
         "VEHICLE",
@@ -6398,14 +7008,6 @@
       ],
       "abilities": [
         {
-          "id": "ab-cust-vcd-core",
-          "nameEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "受損 4・致命殉爆 D3・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Damaged 4, Deadly Demise D3, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "受損 4、致命殉爆 D3、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-vcd-revive",
           "nameEn": "Unyielding Ancient",
           "nameZh": "不屈古戰士（復活）",
@@ -6413,13 +7015,45 @@
           "oncePerBattle": true,
           "textEn": "Once per battle: at the end of a phase in which this model is destroyed, roll D6: on a 2+, set it back up unengaged with 3 wounds remaining.",
           "textZh": "每戰限一次：陣亡階段結束時擲 D6，2+ 於原地附近未接戰處復活並保留 3 點生命值。"
+        },
+        {
+          "id": "cust-leg-venerable-contemptor-damaged-4",
+          "nameEn": "Damaged 4",
+          "nameZh": "受損 4",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "剩餘生命值為 4 以下時，攻擊命中擲骰 -1。"
+        },
+        {
+          "id": "cust-leg-venerable-contemptor-deadly-demise-d3",
+          "nameEn": "Deadly Demise D3",
+          "nameZh": "致命殉爆 D3",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "被消滅時擲 D6：6 則 6\" 內每個單位承受 D3 點致命傷。"
+        },
+        {
+          "id": "cust-leg-venerable-contemptor-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-leg-venerable-contemptor-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "oncePerBattleAbilities": [
         "Unyielding Ancient"
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-25"
     },
     {
       "id": "cust-leg-adrasite-spears",
@@ -6486,27 +7120,43 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-adr-core",
-          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "深打・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-adr-vigil",
           "nameEn": "Stand Vigil",
           "nameZh": "堅守哨位",
           "type": "datasheet",
           "textEn": "This unit's attacks can re-roll wound rolls of 1, or re-roll all wound rolls while within range of an objective.",
           "textZh": "本單位攻擊可重擲致傷 1；若位於據點範圍內，改為重擲所有致傷擲骰。"
+        },
+        {
+          "id": "cust-leg-adrasite-spears-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-leg-adrasite-spears-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
+        },
+        {
+          "id": "cust-leg-adrasite-spears-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
         }
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-leg-pyrithite-spears",
@@ -6575,14 +7225,6 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-pyr-core",
-          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "深打・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-pyr-nofoe",
           "nameEn": "No Foe Shall Stand",
           "nameZh": "無敵能立",
@@ -6590,16 +7232,40 @@
           "oncePerBattle": true,
           "textEn": "Once per battle: this unit's ranged attacks have [Lethal Hits] and [Ignores Cover].",
           "textZh": "每戰限一次：本單位本階段遠程攻擊獲得 [致命一擊] 與 [無視掩體]。"
+        },
+        {
+          "id": "cust-leg-pyrithite-spears-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-leg-pyrithite-spears-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-leg-pyrithite-spears-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "oncePerBattleAbilities": [
         "No Foe Shall Stand"
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     },
     {
       "id": "cust-leg-sagittarum",
@@ -6668,14 +7334,6 @@
       "wargearOptions": [],
       "abilities": [
         {
-          "id": "ab-cust-sag-core",
-          "nameEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah",
-          "nameZh": "深打・帝皇之盾・武藝型態",
-          "type": "core",
-          "textEn": "Deep Strike, Aegis of the Emperor, Martial Ka'tah.",
-          "textZh": "深打、帝皇之盾（致命傷 FNP 5+）、武藝型態。"
-        },
-        {
           "id": "ab-cust-sag-beam",
           "nameEn": "Disintegration Beams",
           "nameZh": "瓦解光束",
@@ -6691,16 +7349,40 @@
           "type": "datasheet",
           "textEn": "After this unit has shot, select one enemy non-MONSTER/VEHICLE unit hit: that unit is suppressed (-1 to hit rolls) until the start of your next turn.",
           "textZh": "射擊後指定 1 支被命中的非怪獸／載具敵軍使其進入壓制狀態：直到下個我方回合開始其所有攻擊命中 -1。"
+        },
+        {
+          "id": "cust-leg-sagittarum-deep-strike",
+          "nameEn": "Deep Strike",
+          "nameZh": "深打",
+          "type": "core",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "編組時可留在預備隊；進場移動時可設置於距所有敵軍水平超過 8\" 的任意位置。"
+        },
+        {
+          "id": "cust-leg-sagittarum-aegis-of-the-emperor",
+          "nameEn": "Aegis of the Emperor",
+          "nameZh": "帝皇之盾",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "對致命傷具 FNP 5+。"
+        },
+        {
+          "id": "cust-leg-sagittarum-martial-katah",
+          "nameEn": "Martial Ka'tah",
+          "nameZh": "武藝型態",
+          "type": "faction",
+          "textEn": "See the official 11th Edition datasheet for the full wording.",
+          "textZh": "你的指揮階段開始時進入備戰；備戰中可選一種武藝型態使用，用後即解除備戰。"
         }
       ],
       "oncePerBattleAbilities": [
         "Disintegration Beams"
       ],
+      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
+      "updatedAt": "2026-12-25",
       "preGameTags": [
         "Deep Strike"
-      ],
-      "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
-      "updatedAt": "2026-12-09"
+      ]
     }
   ]
 }

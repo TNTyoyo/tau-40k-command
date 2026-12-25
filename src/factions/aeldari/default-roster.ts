@@ -1,4 +1,5 @@
 import type { ArmyRoster, RosterUnit } from '../../types/schema.ts';
+import { withStarterLoadouts } from '../../core/starter-loadouts.ts';
 
 function makeUnit(
   instanceId: string,
@@ -22,7 +23,7 @@ function makeUnit(
  * 2,000-pt 11th Edition Strike Force Starter Roster for Aeldari (MFM v1.7: 1,955 / 2,000 pts, 0 errors).
  * Detachments: Warhost (2 DP) + Armoured Warhost (1 DP) = 3 / 3 DP.
  */
-export const DEFAULT_AELDARI_ROSTER: ArmyRoster = {
+export const DEFAULT_AELDARI_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ae-starter-2000-11e',
   name: '艾達靈族・方舟戰幫機動遠征軍 (11E · 1,955 分)',
   factionId: 'aeldari',
@@ -53,13 +54,13 @@ export const DEFAULT_AELDARI_ROSTER: ArmyRoster = {
     makeUnit('ae-2k-fp', 'ae-fire-prism', 1),
     makeUnit('ae-2k-ww', 'ae-war-walkers', 1),
   ],
-};
+});
 
 /**
  * 1,000-pt 11th Edition Incursion Starter Roster for Aeldari (MFM v1.7: 995 / 1,000 pts, 0 errors).
  * Detachment: Warhost (2 DP) = 2 / 2 DP; 2 Enhancements (Incursion max = 2).
  */
-export const STARTER_1000_AELDARI_ROSTER: ArmyRoster = {
+export const STARTER_1000_AELDARI_ROSTER: ArmyRoster = withStarterLoadouts({
   id: 'ae-starter-1000-11e',
   name: '艾達靈族・方舟先鋒新手表 (11E · 995 分)',
   factionId: 'aeldari',
@@ -84,4 +85,4 @@ export const STARTER_1000_AELDARI_ROSTER: ArmyRoster = {
     makeUnit('ae1k-wl', 'ae-wraithlord', 1),
     makeUnit('ae1k-ww', 'ae-war-walkers', 1),
   ],
-};
+});

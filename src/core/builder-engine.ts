@@ -91,13 +91,15 @@ export function isUnitEligibleForEnhancements(ds?: UnitDatasheet): boolean {
 
 /**
  * Per-Enhancement eligibility (11th Edition):
- * - Epic Heroes can NEVER take any Enhancement (standard or [Upgrade]).
+ * - Epic Heroes cannot take Enhancements (standard or [Upgrade]), except the few whose official text
+ *   names that unit explicitly (`overridesCharacterRule`).
  * - Standard Enhancements require CHARACTER keyword, plus any specified eligibleUnitIds / eligibleKeywords.
  * - [Upgrade] Enhancements (isUpgrade: true) allow explicitly matching non-Character units
  *   by eligibleUnitIds and/or eligibleKeywords (e.g. Ghostkeel, Pathfinders, Stealth, BATTLESUIT, WAGON).
  */
 export function isUnitEligibleForEnhancement(ds?: UnitDatasheet, enh?: Enhancement): boolean {
   if (!ds || !enh) return false;
+  if (enh.overridesCharacterRule) return Boolean(enh.eligibleUnitIds?.includes(ds.id));
   const isEpicHero =
     ds.role === 'Epic Hero' || ds.keywords.some((k) => k.toUpperCase() === 'EPIC HERO');
   if (isEpicHero) return false;
@@ -274,7 +276,7 @@ export function evaluateRoster(
         const isEpic =
           ds?.role === 'Epic Hero' ||
           Boolean(ds?.keywords.some((k) => k.toUpperCase() === 'EPIC HERO'));
-        if (isEpic && ds) {
+        if (isEpic && ds && !enh.overridesCharacterRule) {
           issues.push({
             severity: 'error',
             code: 'EPIC_HERO_ENHANCEMENT',
@@ -286,7 +288,9 @@ export function evaluateRoster(
             code: 'ENHANCEMENT_ROLE_INVALID',
             messageZh: enh.isUpgrade
               ? `升級強化「${enh.nameZh ?? enh.nameEn}」不適用於「${ds.nameZh ?? ds.nameEn}」（限：${enh.restrictionZh ?? enh.restrictionEn ?? '指定單位'}）。`
-              : `強化「${enh.nameZh ?? enh.nameEn}」僅限具備 [角色] (CHARACTER) 關鍵字之非史詩英雄單位裝配。`,
+              : isUnitEligibleForEnhancements(ds) && (enh.restrictionZh ?? enh.restrictionEn)
+                ? `強化「${enh.nameZh ?? enh.nameEn}」不適用於「${ds.nameZh ?? ds.nameEn}」（${enh.restrictionZh ?? enh.restrictionEn}）。`
+                : `強化「${enh.nameZh ?? enh.nameEn}」僅限具備 [角色] (CHARACTER) 關鍵字之非史詩英雄單位裝配。`,
           });
         }
 

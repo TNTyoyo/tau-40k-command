@@ -129,7 +129,7 @@ export function classifyUnitTacticalRole(
     return 'objective';
   }
   const moveInches = parseInt(ds.stats.m, 10);
-  if (Number.isFinite(moveInches) && moveInches >= 10) {
+  if (upperKws.includes('AIRCRAFT') || (Number.isFinite(moveInches) && moveInches >= 10)) {
     return 'mobility';
   }
   return 'guided-fire';
