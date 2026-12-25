@@ -3,6 +3,9 @@
 export interface MarkableWeapon {
   id: string;
   nameEn: string;
+  /** 這一隊拿著幾把；沒給就當一樣多。 */
+  count?: number;
+  keywords?: string[];
 }
 
 /** 同一把武器的不同模式（例如 " - standard"、" - supercharge"）算同一把。 */
@@ -29,7 +32,13 @@ export function addResolvedWeapon(resolved: string[] = [], weaponId: string): st
   return resolved.includes(weaponId) ? resolved : [...resolved, weaponId];
 }
 
-/** 開卡或換單位時的預選：射擊挑第一把沒打過的；近戰維持第一把（空字串）。 */
+const isPistol = (w: MarkableWeapon) =>
+  Boolean(w.keywords?.some((k) => /^(PISTOL|CLOSE-QUARTERS)\b/i.test(k)));
+
+/**
+ * 開卡或換單位時的預選：射擊挑沒打過的主武器（手槍排最後，同類裡拿的人最多的優先，
+ * 一樣多就照資料順序）；近戰維持第一把（空字串）。只決定預選哪一把，選單照樣能改。
+ */
 export function getDefaultWeaponId(
   mode: 'ranged' | 'melee',
   weapons: MarkableWeapon[],
@@ -37,5 +46,8 @@ export function getDefaultWeaponId(
 ): string {
   if (mode === 'melee') return '';
   const done = getResolvedIds(weapons, resolved);
-  return weapons.find((w) => !done.includes(w.id))?.id ?? '';
+  const best = weapons
+    .filter((w) => !done.includes(w.id))
+    .sort((a, b) => Number(isPistol(a)) - Number(isPistol(b)) || (b.count ?? 1) - (a.count ?? 1));
+  return best[0]?.id ?? '';
 }

@@ -145,7 +145,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const defaultWeaponIdFor = (unit: LiveUnitState | undefined) =>
     getDefaultWeaponId(
       mode,
-      getCoachWeapons(unit, roster, faction, mode).map((w) => w.profile),
+      getCoachWeapons(unit, roster, faction, mode).map((w) => ({ ...w.profile, count: w.count })),
       unit?.resolvedWeaponIds
     );
 
