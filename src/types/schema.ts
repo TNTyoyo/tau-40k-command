@@ -856,7 +856,11 @@ export interface BattleMissionSetup {
   scoutsChecked?: boolean;
 }
 
+export type PhaseActionMark = Pick<LiveUnitState, 'hasShot' | 'hasFought' | 'resolvedWeaponIds'>;
+
 export interface ActiveBattleState {
+  /** This turn's shot / fought marks of the phases not on screen, keyed by phase then "side:instanceId" */
+  phaseMarks?: Partial<Record<PhaseId, Record<string, PhaseActionMark>>>;
   id: string;
   /** Host faction key for faction-isolated storage (defaults to factionId when single-player) */
   hostFactionId?: string;

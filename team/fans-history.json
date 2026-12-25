@@ -304,5 +304,56 @@
     },
     "faction": "black-templars",
     "opponent": "aeldari"
+  },
+  {
+    "id": "558767252-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "捷運上單手操作",
+    "network": "網路正常",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "chaos-space-marines",
+    "opponent": "leagues-of-votann"
+  },
+  {
+    "id": "558767252-2",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "算錯分數，想改回來",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "網路正常",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "leagues-of-votann",
+    "opponent": "orks"
+  },
+  {
+    "id": "558767252-3",
+    "level": "new",
+    "experience": "昨天才買第一盒模型，沒玩過任何桌遊",
+    "goal": "打到一半接手朋友的手機繼續玩",
+    "personality": "怕按錯，一直找復原",
+    "situation": "店裡很吵，對手在等你",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "imperial-agents",
+    "opponent": "dark-angels"
   }
 ]
