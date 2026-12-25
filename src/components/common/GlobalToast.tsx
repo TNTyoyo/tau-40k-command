@@ -8,7 +8,8 @@ import { getToastPlacement } from './toast-placement.ts';
  * to eliminate layout shift and avoid covering bottom action CTAs, wizard hints, or report cards.
  * Guided battle: on top of the sticky header (h-14) so no teaching text or wound list is hidden. The card
  * covers header buttons while it shows, so it must swallow taps (never pass them to buttons nobody can see);
- * tapping it closes it early.
+ * tapping it closes it early. Installed on an iPhone the page runs under the status bar, so it starts below
+ * the safe area.
  * Desktop and the full battle view: right below the sticky header. Elsewhere on phones: above the bottom bars.
  */
 export const GlobalToast: React.FC = () => {
@@ -44,7 +45,7 @@ export const GlobalToast: React.FC = () => {
       data-testid="global-toast"
       className={`fixed ${
         inHeader
-          ? 'top-0 min-h-14 items-center'
+          ? 'top-[env(safe-area-inset-top,0px)] min-h-14 items-center'
           : placement === 'below-header'
             ? 'top-16'
             : 'bottom-[156px] lg:bottom-auto lg:top-16'
