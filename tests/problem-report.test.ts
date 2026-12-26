@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildProblemReport, describeReportContext, PROBLEM_KINDS } from '../src/core/problem-report.ts';
+import { buildProblemReport, buildReportFormUrl, describeReportContext, PROBLEM_KINDS } from '../src/core/problem-report.ts';
 
 const context = describeReportContext({
   page: 'battle',
@@ -30,4 +30,12 @@ test('回報按鈕在 App 裡開表單，不會直接把玩家帶到 GitHub', ()
   const footer = fs.readFileSync(new URL('../src/components/common/LegalFooterBar.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(footer, /github\.com/);
   assert.match(footer, /onClick=\{onReport\}/);
+});
+
+test('送出回報：開啟已填好的表單，特殊符號和長內容都不會跑掉', () => {
+  const text = buildProblemReport('broken', `100% & #1 <script>?=${'字'.repeat(470)}`, context);
+  const url = new URL(buildReportFormUrl(text));
+  assert.equal(url.origin, 'https://docs.google.com');
+  assert.equal(url.searchParams.get('entry.1554464043'), text);
+  assert.ok(url.href.length < 8000, `網址太長：${url.href.length}`);
 });

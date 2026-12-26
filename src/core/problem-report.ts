@@ -55,3 +55,12 @@ export function buildProblemReport(kind: ProblemKind, detail: string, context: s
   const label = PROBLEM_KINDS.find((k) => k.id === kind)?.label ?? kind;
   return [`【40K 對戰助手回報】${label}`, detail.trim(), '', ...context].join('\n');
 }
+
+/** 使用者自己的 Google 表單；玩家不用登入。App 只開啟連結，不會在背景傳資料。 */
+const REPORT_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLScJzw6JLfGE0BYgVRqAQJGHf2b3epyiSZHeaZgeTH1tFFTYwA/viewform';
+const REPORT_FORM_FIELD = 'entry.1554464043';
+
+export function buildReportFormUrl(text: string): string {
+  return `${REPORT_FORM_URL}?usp=pp_url&${REPORT_FORM_FIELD}=${encodeURIComponent(text)}`;
+}

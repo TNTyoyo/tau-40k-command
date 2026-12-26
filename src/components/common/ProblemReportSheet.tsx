@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { Check, Copy, Send } from 'lucide-react';
-import { buildProblemReport, PROBLEM_KINDS, type ProblemKind } from '../../core/problem-report.ts';
+import { buildProblemReport, buildReportFormUrl, PROBLEM_KINDS, type ProblemKind } from '../../core/problem-report.ts';
 import { LookupSheet } from './UnitInfoSheet.tsx';
 
-const GITHUB_ISSUE_BASE = 'https://github.com/TNTyoyo/tau-40k-command/issues/new';
-
-/** 不用 GitHub 帳號也能回報：選類型、寫一句話，其他資訊自動附上。 */
+/** 不用註冊也能回報：選類型、寫一句話，其他資訊自動附上，再到表單按提交。 */
 export const ProblemReportSheet: React.FC<{ context: string[]; onClose: () => void }> = ({ context, onClose }) => {
   const [kind, setKind] = useState<ProblemKind | null>(null);
   const [detail, setDetail] = useState('');
@@ -13,7 +11,6 @@ export const ProblemReportSheet: React.FC<{ context: string[]; onClose: () => vo
   const picked = PROBLEM_KINDS.find((k) => k.id === kind);
   const ready = Boolean(kind && detail.trim());
   const text = kind ? buildProblemReport(kind, detail, context) : '';
-  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   const copy = async () => {
     try {
@@ -23,15 +20,6 @@ export const ProblemReportSheet: React.FC<{ context: string[]; onClose: () => vo
       setResult('failed');
     }
   };
-  const share = async () => {
-    try {
-      await navigator.share({ text });
-    } catch (e) {
-      // 玩家自己關掉分享選單不算失敗
-      if ((e as Error).name !== 'AbortError') await copy();
-    }
-  };
-  const issueUrl = `${GITHUB_ISSUE_BASE}?title=${encodeURIComponent(`[回報] ${picked?.label ?? ''}`)}&body=${encodeURIComponent(text)}`;
   const mainBtn =
     'w-full min-h-[52px] rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed';
 
@@ -89,40 +77,39 @@ export const ProblemReportSheet: React.FC<{ context: string[]; onClose: () => vo
         </details>
 
         <div className="space-y-2">
-          {canShare && (
-            <button type="button" data-testid="problem-share" disabled={!ready} onClick={share} className={mainBtn}>
+          {ready ? (
+            <a
+              data-testid="problem-send"
+              href={buildReportFormUrl(text)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={mainBtn}
+            >
               <Send className="w-4 h-4" />
-              {!kind ? '先選問題類型' : !detail.trim() ? '先寫一句說明' : '用 LINE 等 App 傳送'}
+              送出回報
+            </a>
+          ) : (
+            <button type="button" disabled className={mainBtn}>
+              {kind ? '先寫一句說明' : '先選問題類型'}
             </button>
           )}
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            會開啟已經填好的 Google 表單，再按一次「提交」就完成。不用登入，請不要寫個人資料。
+          </p>
           <button
             type="button"
             data-testid="problem-copy"
             disabled={!ready}
             onClick={copy}
-            className={
-              canShare
-                ? 'w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
-                : mainBtn
-            }
+            className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {result === 'copied' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-            {result === 'copied' ? '已複製，貼到聊天視窗就好' : '複製回報內容'}
+            {result === 'copied' ? '已複製' : '現在沒網路？先複製起來'}
           </button>
           {result === 'failed' && (
             <p role="alert" className="text-sm font-bold text-[var(--status-warn-text)]">
-              複製失敗，請截圖這個畫面傳給開發者。
+              複製失敗，請先截圖這個畫面。
             </p>
-          )}
-          {ready && (
-            <a
-              href={issueUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] flex items-center justify-center text-xs text-[var(--text-muted)] underline underline-offset-4"
-            >
-              我有 GitHub 帳號，直接在那裡回報
-            </a>
           )}
         </div>
       </div>
