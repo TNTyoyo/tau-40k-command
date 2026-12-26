@@ -9,7 +9,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '0.13.0',
-    date: null,
+    date: '2026-12-26',
     highlights: [
       '角色選了什麼強化，部隊卡會直接寫名稱和效果；沒有選也會講明，不用自己記。',
       '現在不能用的計謀會寫出原因，也按不下去，不會白扣 CP。每個計謀都列出來，並寫清楚何時用、對誰用。',
