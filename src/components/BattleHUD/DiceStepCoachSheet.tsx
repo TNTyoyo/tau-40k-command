@@ -787,7 +787,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               {halfRangeZh}
             </p>
           )}
-          {mode === 'ranged' && hasCover && !coverByTarget.current.has(coverKey(selectedOppId)) && (
+          {mode === 'ranged' && hasCover && !hasWeaponKeyword('IGNORES COVER') && !observerHasMarkerlight && !coverByTarget.current.has(coverKey(selectedOppId)) && (
             <p data-testid="dice-cover-preset" className="text-xs font-bold leading-relaxed text-[var(--text-main)]">
               已先幫你勾「有掩體」。有模型完全沒被擋到、又不是站在地形裡的步兵／野獸／蟲群，就點一下取消。
             </p>
