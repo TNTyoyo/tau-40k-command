@@ -20,7 +20,8 @@ const { useAppStore } = await import('../src/store/useAppStore.ts');
 const { getFactionConfig } = await import('../src/core/faction-registry.ts');
 const { calculateScoreTotals, switchBattleViewingPlayer } = await import('../src/core/battle-engine.ts');
 const { describeDpUsage } = await import('../src/core/builder-engine.ts');
-const { generatePostMatchDebrief } = await import('../src/core/debrief-engine.ts');
+const { createSampleDebriefReport, generatePostMatchDebrief } = await import('../src/core/debrief-engine.ts');
+const { summarizeReport } = await import('../src/core/report-summary.ts');
 const { getSaveLabels } = await import('../src/core/save-labels.ts');
 const { getSideLabels } = await import('../src/core/side-labels.ts');
 const { describeUndoableChange } = await import('../src/core/undo-label.ts');
@@ -228,6 +229,11 @@ test('兵種徽記：飛行器和工事優先於載具，29 個陣營每張單�
 
 test('戰報的勝負用中文，亮色主題的金色與青色按鈕不再配黑字', () => {
   const report = read('src/components/Report/ReportPage.tsx');
-  assert.match(report, /WIN: '勝利', LOSS: '敗北', DRAW: '平手'/);
+  const sample = createSampleDebriefReport();
+  for (const [result, zh] of [['WIN', '勝利'], ['LOSS', '敗北'], ['DRAW', '平手']] as const) {
+    assert.equal(summarizeReport({ ...sample, result }).verdictZh, zh);
+  }
+  assert.match(report, /\{summary\.verdictZh\}/);
+  assert.doesNotMatch(report, /VICTORY|DEFEAT/);
   assert.doesNotMatch(report, /bg-\[var\(--accent-(gold|cyan)\)\] text-black/);
 });

@@ -424,6 +424,63 @@ html[data-theme="parchment"] .gd-skyline-lit { fill: #F3E9CF; opacity: 1; }
   100% { transform: none; }
 }
 
+/* --- 戰報 --- */
+.gd-dispatch { position: relative; overflow: hidden; }
+.gd-dispatch > * { position: relative; }
+.gd-dispatch-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  color: var(--faction-text);
+  background: var(--faction-soft);
+  clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%);
+}
+.gd-dispatch[data-result="LOSS"] .gd-dispatch-seal {
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--gd-blood) 30%, transparent);
+}
+/* 還沒有戰報：廢墟墊在卡片底部，內容留了空位給它 */
+.gd-dispatch-empty .gd-skyline { position: absolute; inset: auto 0 0; height: 150px; }
+
+/* 兩邊的得分從中線往外推，像兩軍的戰線 */
+.gd-push { height: 18px; flex-shrink: 0; }
+.gd-push-mine {
+  background: linear-gradient(to left, var(--faction-primary), color-mix(in srgb, var(--faction-primary) 62%, var(--gd-iron)));
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%);
+}
+.gd-push-foe {
+  background: linear-gradient(to right, var(--text-muted), color-mix(in srgb, var(--text-muted) 62%, var(--gd-iron)));
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 100%, 0 100%);
+}
+
+/* 一格一隊，倒下的只剩外框 */
+.gd-pip {
+  height: 14px;
+  flex: 1 1 0%;
+  max-width: 28px;
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+  background: color-mix(in srgb, var(--text-muted) 22%, transparent);
+}
+.gd-pip[data-alive="true"] { background: var(--text-muted); }
+.gd-pip[data-alive="true"][data-mine="true"] { background: var(--faction-primary); }
+
+.gd-chronicle { padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--gd-trim) 70%, transparent); }
+
+.gd-result-tag {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  font-family: var(--font-engraved);
+  font-size: 0.875rem;
+  font-weight: 900;
+  color: var(--text-main);
+  background: var(--bg-inset);
+  box-shadow: inset 3px 0 0 var(--gd-trim);
+}
+.gd-result-tag[data-result="WIN"] { box-shadow: inset 3px 0 0 var(--faction-primary); }
+.gd-result-tag[data-result="LOSS"] { box-shadow: inset 3px 0 0 var(--gd-blood); }
+
 /* --- 關閉特效 --- */
 html[data-fx="off"] .gd-fx { display: none; }
 html[data-fx="off"] :is(.gd-phase-head::after, .gd-phase-sigil::after, .gd-cta::after) { display: none; }

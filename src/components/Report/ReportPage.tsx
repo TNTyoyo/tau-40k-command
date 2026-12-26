@@ -1,452 +1,402 @@
-import React, { useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  CheckCircle2,
-  ClipboardCheck,
-  Download,
-  History,
-  Lightbulb,
-  Sparkles,
-  Trash2,
-  Trophy,
-} from 'lucide-react';
-import { generatePostMatchDebrief } from '../../core/debrief-engine.ts';
+import React, { useRef, useState } from 'react';
+import { AlertTriangle, CheckCircle2, ChevronDown, ImageDown, Lightbulb, Trash2 } from 'lucide-react';
+import { generatePostMatchDebrief, pickLeadAdvice, type DebriefAdvice } from '../../core/debrief-engine.ts';
+import { summarizeReport, type ReportSummary } from '../../core/report-summary.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { MatchReportRecord } from '../../types/schema.ts';
+import { DieSkull, PhaseSigil, Skyline } from '../common/GrimArt.tsx';
 import { AdvancedModeHint, MatchTrendSection } from './MatchTrendSection.tsx';
+import { downloadReportPoster } from './report-poster.ts';
 
-function renderBattleReportPng(record: MatchReportRecord): void {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080;
-  canvas.height = 1350;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+const PLATE = 'gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]';
+const QUIET_BTN =
+  'min-h-[44px] px-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer';
+const MAIN_BTN =
+  'w-full min-h-[52px] px-4 rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black cursor-pointer';
+const dateZh = (iso: string) => new Date(iso).toLocaleDateString('zh-TW');
 
-  // Dark Gothic Gold + T'au Cyan tactical poster background
-  ctx.fillStyle = '#0B0E14';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+/** Who won, by how much and since when. */
+const Verdict: React.FC<{ record: MatchReportRecord; summary: ReportSummary }> = ({ record, summary }) => (
+  <section
+    data-testid="report-verdict"
+    data-result={record.result}
+    className={`${PLATE} gd-plate-focus gd-dispatch p-4 sm:p-5 text-center space-y-3`}
+  >
+    <p className="text-xs font-bold text-[var(--text-muted)]">
+      {summary.isSample ? '示範戰報，不是你的對局' : `戰後報告・${dateZh(record.finishedAt)}`}
+      {summary.stoppedZh && `・${summary.stoppedZh}`}
+    </p>
+    <div className="flex items-center justify-center gap-3">
+      <span className="gd-dispatch-seal">
+        {record.result === 'WIN' ? (
+          <DieSkull className="w-9 h-9" />
+        ) : (
+          <PhaseSigil id={record.result === 'LOSS' ? 'fight' : 'scoring'} className="w-8 h-8" />
+        )}
+      </span>
+      <h2 className="text-4xl font-black">{summary.verdictZh}</h2>
+    </div>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
+      {[
+        { name: summary.mineZh, vp: record.myTotalVp, mine: true },
+        { name: summary.opponentZh, vp: record.oppTotalVp, mine: false },
+      ].map((side) => (
+        <div key={String(side.mine)} className={side.mine ? '' : 'order-3'}>
+          <div className="text-sm font-bold leading-snug line-clamp-2">{side.name}</div>
+          <div
+            className={`font-display text-6xl font-black leading-none mt-1 ${
+              side.mine ? 'text-[var(--faction-text)]' : 'text-[var(--text-main)]'
+            }`}
+          >
+            {side.vp}
+          </div>
+        </div>
+      ))}
+      <span aria-hidden="true" className="order-2 pb-2 text-2xl font-black text-[var(--text-muted)]">
+        :
+      </span>
+    </div>
+    <p data-testid="report-story" className="text-base font-bold">
+      {summary.storyZh}
+    </p>
+  </section>
+);
 
-  ctx.strokeStyle = '#D4AF37';
-  ctx.lineWidth = 6;
-  ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+const ADVICE_ICON = { warning: AlertTriangle, tip: Lightbulb, strength: CheckCircle2 } as const;
 
-  ctx.strokeStyle = '#38BDF8';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+const AdviceText: React.FC<{ item: DebriefAdvice; lead?: boolean }> = ({ item, lead }) => {
+  const Icon = ADVICE_ICON[item.severity];
+  return (
+    <div className="flex items-start gap-2.5">
+      <Icon
+        aria-hidden="true"
+        className={`w-5 h-5 shrink-0 mt-0.5 ${
+          item.severity === 'warning' ? 'text-[var(--status-warn-text)]' : 'text-[var(--faction-text)]'
+        }`}
+      />
+      <div className="min-w-0 space-y-1">
+        <h4 className={`font-black leading-snug ${lead ? 'text-lg' : 'text-sm'}`}>{item.titleZh}</h4>
+        <p className="text-sm leading-relaxed text-[var(--text-muted)]">{item.detailZh}</p>
+      </div>
+    </div>
+  );
+};
 
-  // Title Header
-  ctx.fillStyle = '#38BDF8';
-  ctx.font = 'bold 24px monospace';
-  ctx.fillText('40K對戰助手 11E // 11TH EDITION BATTLE REPORT', 80, 110);
+/** One thing to change next time; the rest waits behind a tap. */
+const NextTime: React.FC<{ record: MatchReportRecord }> = ({ record }) => {
+  const advice = generatePostMatchDebrief(record);
+  const first = pickLeadAdvice(record, advice);
+  if (!first) return null;
+  // The verdict already says how many rounds were played
+  const rest = advice.filter((a) => a !== first && a.id !== 'unfinished-game');
+  const heading =
+    first.id === 'unfinished-game' ? '打完再來看' : first.severity === 'strength' ? '這場打得好的地方' : '下次先改這一件';
+  return (
+    <section data-testid="report-next-time" className={`${PLATE} p-4 space-y-3`}>
+      <h3 className="gd-title text-base font-black">{heading}</h3>
+      <AdviceText item={first} lead />
+      {rest.length > 0 && (
+        <details className="group border-t border-[var(--border-main)]">
+          <summary className="min-h-[44px] flex items-center justify-between gap-2 text-sm font-bold cursor-pointer list-none">
+            還有 {rest.length} 個提醒
+            <ChevronDown className="w-4 h-4 transition group-open:rotate-180" />
+          </summary>
+          <div className="space-y-4 pt-1 pb-1">
+            {rest.map((item) => (
+              <AdviceText key={item.id} item={item} />
+            ))}
+          </div>
+        </details>
+      )}
+    </section>
+  );
+};
 
-  ctx.fillStyle = '#F1F5F9';
-  ctx.font = '900 44px "Noto Sans TC", sans-serif';
-  ctx.fillText(record.rosterName, 80, 175);
+/** Five rounds as a front line: my points push left, theirs push right. */
+const FrontLine: React.FC<{ summary: ReportSummary }> = ({ summary }) => {
+  const most = Math.max(10, ...summary.rounds.map((r) => Math.max(r.mine, r.opponent)));
+  const row = 'grid grid-cols-[minmax(0,1fr)_4.75rem_minmax(0,1fr)] items-center gap-2';
+  return (
+    <section data-testid="report-front-line" className={`${PLATE} p-4 space-y-3`}>
+      <h3 className="gd-title text-base font-black">每回合得分</h3>
+      <div className={`${row} text-sm font-bold`}>
+        <span className="text-right leading-snug text-[var(--faction-text)]">{summary.mineZh}</span>
+        <span />
+        <span className="leading-snug">{summary.opponentZh}</span>
+      </div>
+      <ol className="space-y-1.5">
+        {summary.rounds.map((r) => (
+          <li key={r.round} className={`${row} min-h-[32px]`} data-played={r.played}>
+            {(['mine', 'opponent'] as const).map((side) => (
+              <span
+                key={side}
+                className={`flex items-center gap-1.5 ${side === 'mine' ? 'flex-row-reverse' : 'order-3'}`}
+              >
+                {r.played ? (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className={`gd-push ${side === 'mine' ? 'gd-push-mine' : 'gd-push-foe'}`}
+                      style={{ width: `calc((100% - 2rem) * ${r[side] / most})` }}
+                    />
+                    <span className="font-display text-base font-black">{r[side]}</span>
+                  </>
+                ) : (
+                  <span className="text-xs text-[var(--text-muted)]">{summary.emptyRoundZh}</span>
+                )}
+              </span>
+            ))}
+            <span className="order-2 text-center text-xs font-bold leading-tight text-[var(--text-muted)]">
+              第 {r.round} 回合
+              {r.partial && <span className="block">打到一半</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <dl className="border-t border-[var(--border-main)] pt-2.5 space-y-1">
+        {summary.scoreRows.map((s) => (
+          <div key={s.labelZh} className={row}>
+            <dt className="order-2 text-center text-xs font-bold text-[var(--text-muted)]">{s.labelZh}</dt>
+            <dd className="order-1 text-right font-display text-base font-black">{s.mine}</dd>
+            <dd className="order-3 font-display text-base font-black">{s.opponent}</dd>
+          </div>
+        ))}
+      </dl>
+      {summary.notesZh.map((note) => (
+        <p key={note} className="text-xs leading-relaxed text-[var(--text-muted)]">
+          {note}
+        </p>
+      ))}
+    </section>
+  );
+};
 
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '24px "Noto Sans TC", sans-serif';
-  ctx.fillText(
-    `對戰紀錄 · ${new Date(record.finishedAt).toLocaleDateString('zh-TW')}`,
-    80,
-    220
+const Muster: React.FC<{ name: string; left: number; total: number; fallen?: string[]; mine: boolean }> = ({
+  name,
+  left,
+  total,
+  fallen,
+  mine,
+}) => (
+  <div className="space-y-2">
+    <div className="flex items-baseline justify-between gap-2">
+      <span className="text-sm font-bold leading-snug">{name}</span>
+      <span className="shrink-0 text-sm font-black">
+        剩 {left}／{total} 隊
+      </span>
+    </div>
+    <div aria-hidden="true" className="flex gap-1">
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} className="gd-pip" data-alive={i < left} data-mine={mine} />
+      ))}
+    </div>
+    {fallen && (
+      <p className="text-sm leading-relaxed text-[var(--text-muted)]">
+        <b className="text-[var(--text-main)]">陣亡：</b>
+        {fallen.length > 0 ? fallen.join('、') : '沒有登記'}
+      </p>
+    )}
+  </div>
+);
+
+const Armies: React.FC<{ record: MatchReportRecord; summary: ReportSummary }> = ({ record, summary }) => (
+  <section data-testid="report-armies" className={`${PLATE} p-4 space-y-4`}>
+    <h3 className="gd-title text-base font-black">剩下的部隊</h3>
+    <Muster
+      mine
+      name={summary.mineZh}
+      left={record.survivingUnitCount}
+      total={record.totalUnitCount}
+      fallen={record.fallen?.mine}
+    />
+    {record.oppTotalUnitCount !== undefined && record.oppTotalUnitCount > 0 && (
+      <Muster
+        mine={false}
+        name={summary.opponentZh}
+        left={record.oppSurvivingUnitCount ?? 0}
+        total={record.oppTotalUnitCount}
+        fallen={record.fallen?.opponent}
+      />
+    )}
+  </section>
+);
+
+const Chronicle: React.FC<{ summary: ReportSummary }> = ({ summary }) =>
+  summary.events.length === 0 ? null : (
+    <details data-testid="report-events" className={`${PLATE} group`}>
+      <summary className="min-h-[52px] px-4 flex items-center justify-between gap-2 cursor-pointer list-none">
+        <span className="gd-title text-base font-black">戰鬥經過</span>
+        <ChevronDown className="w-4 h-4 transition group-open:rotate-180" />
+      </summary>
+      <div className="px-4 pb-4 space-y-4">
+        {summary.events.map((e) => (
+          <div key={e.round} className="gd-chronicle space-y-1.5">
+            <h4 className="text-sm font-black">第 {e.round} 回合</h4>
+            <ul className="space-y-1.5">
+              {e.messages.map((m, i) => (
+                <li key={i} className="text-sm leading-relaxed text-[var(--text-muted)]">
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </details>
   );
 
-  // Score Hero Box
-  ctx.fillStyle = '#121722';
-  ctx.fillRect(80, 260, 920, 200);
-  ctx.strokeStyle = '#273145';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(80, 260, 920, 200);
-
-  ctx.fillStyle = '#D4AF37';
-  ctx.font = '900 92px monospace';
-  ctx.fillText(String(record.myTotalVp), 150, 390);
-
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '700 44px monospace';
-  ctx.fillText('VS', 505, 378);
-
-  ctx.fillStyle = '#F1F5F9';
-  ctx.font = '900 92px monospace';
-  ctx.fillText(String(record.oppTotalVp), 760, 390);
-
-  ctx.fillStyle = '#38BDF8';
-  ctx.font = 'bold 24px "Noto Sans TC", sans-serif';
-  ctx.fillText(record.factionName, 150, 305);
-  ctx.fillStyle = '#F87171';
-  ctx.fillText(record.opponentFaction, 740, 305);
-
-  const badgeColor =
-    record.result === 'WIN' ? '#10B981' : record.result === 'LOSS' ? '#EF4444' : '#D4AF37';
-  ctx.fillStyle = badgeColor;
-  ctx.font = '900 28px monospace';
-  ctx.fillText(
-    record.result === 'WIN' ? 'VICTORY // 勝利' : record.result === 'LOSS' ? 'DEFEAT // 敗北' : 'DRAW // 平手',
-    420,
-    438
+const HistoryRow: React.FC<{ record: MatchReportRecord; active: boolean; onOpen: () => void }> = ({
+  record,
+  active,
+  onOpen,
+}) => {
+  const deleteHistoryRecord = useAppStore((s) => s.deleteHistoryRecord);
+  const showToast = useAppStore((s) => s.showToast);
+  const [confirming, setConfirming] = useState(false);
+  const s = summarizeReport(record);
+  return (
+    <li className="border-t border-[var(--border-main)]">
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          data-testid={`report-open-${record.id}`}
+          aria-current={active || undefined}
+          onClick={onOpen}
+          className="min-w-0 flex-1 min-h-[56px] py-2 flex items-center gap-3 text-left cursor-pointer"
+        >
+          <span className="gd-result-tag" data-result={record.result}>
+            {s.verdictZh}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold leading-snug">
+              {s.mineZh} 對 {s.opponentZh}
+            </span>
+            <span className="block text-xs text-[var(--text-muted)]">
+              {s.isSample ? '示範戰報' : dateZh(record.finishedAt)}
+              {s.stoppedZh && `・${s.stoppedZh}`}
+              {active && '・正在看'}
+            </span>
+          </span>
+          <span className="shrink-0 font-display text-base font-black">
+            {record.myTotalVp}:{record.oppTotalVp}
+          </span>
+        </button>
+        <button
+          type="button"
+          aria-label={`刪除 ${s.mineZh} 對 ${s.opponentZh} 的戰報`}
+          aria-expanded={confirming}
+          onClick={() => setConfirming(!confirming)}
+          className="w-[44px] h-[44px] -mr-2 shrink-0 inline-flex items-center justify-center text-[var(--text-muted)] cursor-pointer"
+        >
+          <Trash2 className="w-4 h-4" />
+        </button>
+      </div>
+      {confirming && (
+        <div className="grid grid-cols-2 gap-2 pb-3">
+          <button type="button" onClick={() => setConfirming(false)} className={QUIET_BTN}>
+            留著
+          </button>
+          <button
+            type="button"
+            data-testid={`report-delete-${record.id}`}
+            onClick={() => {
+              deleteHistoryRecord(record.id);
+              showToast('已刪除這份戰報', 'info');
+            }}
+            className={`${QUIET_BTN} !border-[var(--gd-blood)]`}
+          >
+            刪除，不能復原
+          </button>
+        </div>
+      )}
+    </li>
   );
+};
 
-  // Cumulative Score Curve Chart
-  ctx.fillStyle = '#D4AF37';
-  ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
-  ctx.fillText('五回合累積得分曲線', 80, 520);
-
-  const chartX = 100;
-  const chartY = 550;
-  const chartW = 880;
-  const chartH = 260;
-  ctx.fillStyle = '#090C11';
-  ctx.fillRect(chartX, chartY, chartW, chartH);
-  ctx.strokeStyle = '#273145';
-  ctx.strokeRect(chartX, chartY, chartW, chartH);
-
-  let myAcc = 0;
-  let oppAcc = 0;
-  const myPts: { x: number; y: number }[] = [];
-  const oppPts: { x: number; y: number }[] = [];
-
-  record.roundScores.forEach((rs, idx) => {
-    myAcc += rs.myPrimary + rs.mySecondary;
-    oppAcc += rs.oppPrimary + rs.oppSecondary;
-    const x = chartX + 70 + idx * ((chartW - 140) / 4);
-    myPts.push({ x, y: chartY + chartH - Math.min(1, myAcc / 90) * (chartH - 40) - 20 });
-    oppPts.push({ x, y: chartY + chartH - Math.min(1, oppAcc / 90) * (chartH - 40) - 20 });
-
-    ctx.fillStyle = '#94A3B8';
-    ctx.font = '18px monospace';
-    ctx.fillText(`R${rs.round}`, x - 12, chartY + chartH + 26);
-  });
-
-  const drawLine = (pts: { x: number; y: number }[], color: string) => {
-    ctx.beginPath();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 4;
-    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-    ctx.stroke();
-    for (const p of pts) {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  };
-  drawLine(myPts, '#38BDF8');
-  drawLine(oppPts, '#F87171');
-
-  // Surviving units & Key Logs
-  ctx.fillStyle = '#F1F5F9';
-  ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
-  ctx.fillText(
-    `倖存部隊：${record.survivingUnitCount} / ${record.totalUnitCount} 單位`,
-    80,
-    890
+const NoReports: React.FC<{ hasBattle: boolean; onSample: () => void }> = ({ hasBattle, onSample }) => {
+  const setActiveTab = useAppStore((s) => s.setActiveTab);
+  return (
+    <section data-testid="report-empty" className={`${PLATE} gd-dispatch gd-dispatch-empty p-5 pb-40 space-y-4 text-center`}>
+      <h2 className="text-2xl font-black">還沒有戰報</h2>
+      <p className="text-sm leading-relaxed">
+        打完 5 個回合按「存成戰報」，這裡會告訴你贏在哪、輸在哪。想提早結束，到「實戰中」最下面按「提早結束，存戰報」。
+      </p>
+      <button type="button" onClick={() => setActiveTab(hasBattle ? 'battle' : 'builder')} className={MAIN_BTN}>
+        {hasBattle ? '回到這場對戰' : '去組軍隊開戰'}
+      </button>
+      <button type="button" data-testid="report-sample" onClick={onSample} className={`${QUIET_BTN} w-full`}>
+        先看一份示範戰報
+      </button>
+      <Skyline />
+    </section>
   );
-
-  ctx.fillStyle = '#D4AF37';
-  ctx.fillText('關鍵戰報紀錄', 80, 950);
-  ctx.fillStyle = '#CBD5E1';
-  ctx.font = '21px "Noto Sans TC", sans-serif';
-  record.keyLogs.slice(0, 8).forEach((line, idx) => {
-    ctx.fillText(`▸ ${line.slice(0, 44)}`, 90, 995 + idx * 36);
-  });
-
-  const a = document.createElement('a');
-  a.href = canvas.toDataURL('image/png');
-  a.download = `tau-battle-report-${record.id}.png`;
-  a.click();
-}
-
-const RESULT_ZH: Record<MatchReportRecord['result'], string> = { WIN: '勝利', LOSS: '敗北', DRAW: '平手' };
+};
 
 export const ReportPage: React.FC = () => {
-  const { matchHistory, deleteHistoryRecord, battle, archiveCurrentBattle, addSampleReport } =
-    useAppStore();
-  const [selectedId, setSelectedId] = useState<string>(matchHistory[0]?.id ?? '');
-  const activeRecord = matchHistory.find((r) => r.id === selectedId) ?? matchHistory[0];
+  const { matchHistory, battle, archiveCurrentBattle, addSampleReport } = useAppStore();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+  const record = matchHistory.find((r) => r.id === selectedId) ?? matchHistory[0];
+  const summary = record && summarizeReport(record);
+  const savedThisBattle = battle ? matchHistory.some((r) => r.id === `rep-${battle.id}`) : false;
 
-  const debriefAdvice = useMemo(
-    () => (activeRecord ? generatePostMatchDebrief(activeRecord) : []),
-    [activeRecord]
-  );
-
-  const overflowWarnings = useMemo(() => {
-    if (!activeRecord) return [];
-    const myPrimRaw = activeRecord.roundScores.reduce((s, r) => s + r.myPrimary, 0);
-    const mySecRaw = activeRecord.roundScores.reduce((s, r) => s + r.mySecondary, 0);
-    const oppPrimRaw = activeRecord.roundScores.reduce((s, r) => s + r.oppPrimary, 0);
-    const oppSecRaw = activeRecord.roundScores.reduce((s, r) => s + r.oppSecondary, 0);
-    const notes: string[] = [];
-    if (myPrimRaw > 50) notes.push(`我方主要原合計 ${myPrimRaw}（已達上限 50，溢位不計）`);
-    if (mySecRaw > 40) notes.push(`我方次要原合計 ${mySecRaw}（已達上限 40，溢位不計）`);
-    if (oppPrimRaw > 50) notes.push(`對手主要原合計 ${oppPrimRaw}（已達上限 50，溢位不計）`);
-    if (oppSecRaw > 40) notes.push(`對手次要原合計 ${oppSecRaw}（已達上限 40，溢位不計）`);
-    return notes;
-  }, [activeRecord]);
+  const open = (id: string) => {
+    setSelectedId(id);
+    topRef.current?.scrollIntoView({ block: 'start' });
+  };
+  const loadSample = () => open(addSampleReport().id);
 
   return (
-    <div className="space-y-4">
-      <section className="tac-card tac-card-accent p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-            BATTLE REPORT &amp; POST-MATCH DEBRIEF // 戰後復盤與繁中 PNG 戰報
+    <div ref={topRef} data-testid="report-page" className="max-w-5xl mx-auto space-y-4 scroll-mt-24">
+      {!record || !summary ? (
+        <NoReports hasBattle={Boolean(battle)} onSample={loadSample} />
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-2 items-start">
+          <div className="space-y-4">
+            <Verdict record={record} summary={summary} />
+            <NextTime key={record.id} record={record} />
+            <Armies record={record} summary={summary} />
           </div>
-          <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-[var(--accent-gold)]" /> 歷史戰績庫與戰後復盤建議
-          </h2>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              const sample = addSampleReport();
-              setSelectedId(sample.id);
-            }}
-            className="touch-btn px-3 py-2 rounded border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5" /> 載入示範戰報體驗復盤
-          </button>
-          {battle && (
+          <div className="space-y-4">
+            <FrontLine summary={summary} />
+            <Chronicle key={record.id} summary={summary} />
             <button
               type="button"
-              onClick={() => {
-                const rec = archiveCurrentBattle();
-                if (rec) setSelectedId(rec.id);
-              }}
-              className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs cursor-pointer"
+              data-testid="report-download"
+              onClick={() => downloadReportPoster(record)}
+              className={`${QUIET_BTN} w-full`}
             >
-              將目前對戰封存為新戰報
+              <ImageDown className="w-4 h-4" /> 存成圖片，傳給朋友
             </button>
-          )}
-        </div>
-      </section>
-
-      <AdvancedModeHint />
-      <MatchTrendSection />
-
-      {matchHistory.length === 0 ? (
-        <div className="tac-card p-8 text-center space-y-3 text-sm text-[var(--text-muted)]">
-          <div>
-            還沒有戰報。打完 5 個回合按「存成戰報」；想提早結束，到「實戰中」最下面按「提早結束，存戰報」。存好後這裡會有復盤建議，也能輸出圖片。
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              const sample = addSampleReport();
-              setSelectedId(sample.id);
-            }}
-            className="touch-btn px-4 py-2 rounded bg-[var(--accent-cyan)] text-[var(--bg-page)] font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4" /> 先載入一份 4 回合示範戰報看看復盤效果
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* Selected Report Detail + Post-Match Debrief + Canvas PNG Export */}
-          {activeRecord && (
-            <div className="lg:col-span-7 tac-card p-4 space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-main)] pb-3">
-                <div>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`px-2 py-0.5 rounded text-xs font-mono-hud font-black ${
-                        activeRecord.result === 'WIN'
-                          ? 'bg-emerald-500/20 text-emerald-400'
-                          : activeRecord.result === 'LOSS'
-                            ? 'bg-red-500/20 text-red-400'
-                            : 'bg-amber-500/20 text-amber-400'
-                      }`}
-                    >
-                      {RESULT_ZH[activeRecord.result]}
-                    </span>
-                    {(activeRecord.isSample ||
-                      activeRecord.id.startsWith('sample-') ||
-                      activeRecord.rosterName.includes('示範')) && (
-                      <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-black">
-                        [範例] 示範戰報（非正式對局）
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-lg font-black mt-1">{activeRecord.rosterName}</h3>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    vs {activeRecord.opponentFaction} ·{' '}
-                    {new Date(activeRecord.finishedAt).toLocaleDateString('zh-TW')}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => renderBattleReportPng(activeRecord)}
-                  className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Download className="w-4 h-4" /> 下載繁中 PNG 戰報圖
-                </button>
-              </div>
-
-              {overflowWarnings.length > 0 && (
-                <div className="rounded-xl border border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] px-3 py-2 text-xs text-[var(--status-warn-text)] font-bold space-y-0.5">
-                  {overflowWarnings.map((note) => (
-                    <div key={note} className="flex items-center gap-1.5">
-                      <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{note}</span>
-                    </div>
-                  ))}
+            <section data-testid="report-history" className={`${PLATE} px-4 pt-4 pb-1`}>
+              <h3 className="gd-title text-base font-black pb-3">打過的對戰（{matchHistory.length}）</h3>
+              {battle && !savedThisBattle && (
+                <div className="border-t border-[var(--border-main)] py-2 flex items-center justify-between gap-3">
+                  <span className="text-sm font-bold">現在這場還沒存</span>
+                  <button
+                    type="button"
+                    data-testid="report-save-current"
+                    onClick={() => {
+                      const rec = archiveCurrentBattle();
+                      if (rec) open(rec.id);
+                    }}
+                    className={QUIET_BTN}
+                  >
+                    存成戰報
+                  </button>
                 </div>
               )}
-
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="tac-inset p-3">
-                  <div className="text-xs text-[var(--accent-cyan)]">我方總分</div>
-                  <div className="text-3xl font-black font-mono-hud text-[var(--accent-gold)]">
-                    {activeRecord.myTotalVp}
-                  </div>
-                </div>
-                <div className="tac-inset p-3">
-                  <div className="text-xs text-[var(--text-muted)]">倖存部隊</div>
-                  <div className="text-2xl font-black font-mono-hud">
-                    {activeRecord.survivingUnitCount}/{activeRecord.totalUnitCount}
-                  </div>
-                </div>
-                <div className="tac-inset p-3">
-                  <div className="text-xs text-red-400">對手總分</div>
-                  <div className="text-3xl font-black font-mono-hud">{activeRecord.oppTotalVp}</div>
-                </div>
-              </div>
-
-              {/* P4 Automatic Post-Match Debrief Panel */}
-              <div className="rounded-xl border border-[var(--status-info-border)] bg-[var(--bg-inset)] p-3.5 space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-sm font-black text-[var(--status-info-text)]">
-                    <ClipboardCheck className="w-4 h-4 shrink-0" />
-                    <span>戰後自動復盤建議（依本場紀錄分析）</span>
-                  </div>
-                  <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
-                    {debriefAdvice.length} 項診斷
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {debriefAdvice.map((item) => {
-                    const isWarn = item.severity === 'warning';
-                    const isTip = item.severity === 'tip';
-                    return (
-                      <div
-                        key={item.id}
-                        className={`rounded-xl border p-3 space-y-1 text-xs ${
-                          isWarn
-                            ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)]'
-                            : isTip
-                              ? 'border-[var(--status-info-border)] bg-[var(--status-info-bg)]'
-                              : 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)]'
-                        }`}
-                      >
-                        <div
-                          className={`font-black flex items-center gap-1.5 ${
-                            isWarn
-                              ? 'text-[var(--status-warn-text)]'
-                              : isTip
-                                ? 'text-[var(--status-info-text)]'
-                                : 'text-[var(--status-ok-text)]'
-                          }`}
-                        >
-                          {isWarn ? (
-                            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                          ) : isTip ? (
-                            <Lightbulb className="w-3.5 h-3.5 shrink-0" />
-                          ) : (
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                          )}
-                          <span>{item.titleZh}</span>
-                        </div>
-                        <p className="text-[var(--text-main)] leading-relaxed">{item.detailZh}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Round VP Breakdown Bars */}
-              <div className="space-y-1.5">
-                <div className="text-xs font-bold text-[var(--accent-cyan)]">逐回合得分走勢</div>
-                <div className="grid grid-cols-5 gap-2 text-center text-xs font-mono-hud">
-                  {activeRecord.roundScores.map((rs) => (
-                    <div key={rs.round} className="tac-inset p-2">
-                      <div className="text-xs text-[var(--text-muted)]">R{rs.round}</div>
-                      <div className="text-[var(--accent-gold)] font-black">
-                        +{rs.myPrimary + rs.mySecondary}
-                      </div>
-                      <div className="text-red-400">+{rs.oppPrimary + rs.oppSecondary}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Key Events */}
-              <div className="space-y-1">
-                <div className="text-xs font-bold text-[var(--accent-gold)]">關鍵事件摘要</div>
-                {activeRecord.keyLogs.map((l, i) => (
-                  <div key={i} className="text-xs text-[var(--text-muted)]">
-                    ▸ {l}
-                  </div>
+              <ul>
+                {matchHistory.map((r) => (
+                  <HistoryRow key={r.id} record={r} active={r.id === record.id} onOpen={() => open(r.id)} />
                 ))}
-              </div>
-            </div>
-          )}
-
-          {/* History List */}
-          <div className="lg:col-span-5 tac-card p-4 space-y-2.5">
-            <div className="flex items-center gap-2 text-xs font-hud font-bold uppercase text-[var(--accent-cyan)]">
-              <History className="w-4 h-4" /> 本機歷史戰績 ({matchHistory.length})
-            </div>
-            <div className="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
-              {matchHistory.map((rec) => {
-                const isSampleRec = Boolean(
-                  rec.isSample || rec.id.startsWith('sample-') || rec.rosterName.includes('示範')
-                );
-                return (
-                  <div
-                    key={rec.id}
-                    onClick={() => setSelectedId(rec.id)}
-                    className={`tac-inset p-3 flex items-center justify-between gap-2 cursor-pointer transition ${
-                      activeRecord?.id === rec.id ? 'border-[var(--accent-gold)]' : ''
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="font-bold text-xs truncate flex items-center gap-1.5">
-                        {isSampleRec && (
-                          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-black shrink-0">
-                            [範例]
-                          </span>
-                        )}
-                        <span className="truncate">
-                          {rec.rosterName} vs {rec.opponentFaction}
-                        </span>
-                      </div>
-                      <div className="text-xs text-[var(--text-muted)]">
-                        {new Date(rec.finishedAt).toLocaleDateString('zh-TW')} · {RESULT_ZH[rec.result]}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-mono-hud font-black text-sm text-[var(--accent-gold)]">
-                        {rec.myTotalVp}:{rec.oppTotalVp}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          deleteHistoryRecord(rec.id);
-                        }}
-                        aria-label={`刪除戰報 ${rec.rosterName}`}
-                        className="touch-btn flex items-center justify-center rounded text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+              </ul>
+            </section>
           </div>
         </div>
       )}
+      <AdvancedModeHint />
+      <MatchTrendSection />
     </div>
   );
 };

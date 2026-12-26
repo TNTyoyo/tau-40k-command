@@ -26,9 +26,9 @@ export const MatchTrendSection: React.FC = () => {
   const sum = summarizeMatchTrend(entries);
 
   return (
-    <details data-testid="match-trend" className="tac-card group">
+    <details data-testid="match-trend" className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] group">
       <summary className="min-h-[48px] px-4 py-2 flex items-center justify-between gap-2 cursor-pointer list-none text-sm font-black">
-        <span>近期對戰紀錄（最多 {MATCH_TREND_MAX} 場）</span>
+        <span className="gd-title text-base">最近 {MATCH_TREND_MAX} 場的勝率與平均</span>
         <span className="text-xs font-bold text-[var(--text-muted)] inline-flex items-center gap-1 shrink-0">
           {sum.games} 場
           <ChevronDown className="w-4 h-4 transition group-open:rotate-180" />
