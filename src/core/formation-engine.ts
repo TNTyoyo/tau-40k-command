@@ -1,6 +1,7 @@
 import type {
   ActiveBattleState,
   ArmyRoster,
+  Detachment,
   Enhancement,
   FactionBaselineData,
   LiveUnitState,
@@ -525,6 +526,12 @@ function doesEnhancementGrantUnitDeepStrike(enh?: Enhancement): boolean {
   return /models in the bearer's.*unit have.*deep strike/i.test(enh.textEn ?? '');
 }
 
+/** Selected detachments whose rule gives Deep Strike to some datasheets. */
+export function getDeepStrikeDetachments(faction?: FactionBaselineData, roster?: ArmyRoster | null): Detachment[] {
+  const picked = roster?.selectedDetachmentIds ?? [];
+  return (faction?.detachments ?? []).filter((d) => d.grantsDeepStrikeToUnitIds && picked.includes(d.id));
+}
+
 /**
  * Evaluates whether a top-level unit (including all attached Leaders and equipped Enhancements)
  * is legally eligible to deploy via Deep Strike in 11th Edition.
@@ -569,9 +576,18 @@ export function evaluateDeepStrikeEligibility(
   }
 
   // 3. Otherwise EVERY unit in the attached group must individually possess Deep Strike
-  const allHaveIntrinsic = group.every((m) => hasIntrinsicDeepStrike(unitMap.get(m.unitId)));
-  if (allHaveIntrinsic) {
-    return { eligible: true };
+  // (on its own datasheet, or granted by a selected detachment's rule)
+  const grantingDetachments = getDeepStrikeDetachments(faction, roster);
+  const sources = group.map((m) =>
+    hasIntrinsicDeepStrike(unitMap.get(m.unitId))
+      ? 'own'
+      : grantingDetachments.find((d) => d.grantsDeepStrikeToUnitIds!.includes(m.unitId))
+  );
+  if (sources.every(Boolean)) {
+    const det = sources.find((s) => s !== 'own') as Detachment | undefined;
+    return det
+      ? { eligible: true, sourceNoteZh: `分遣隊賦予深打（${det.nameZh ?? det.nameEn}）` }
+      : { eligible: true };
   }
 
   return { eligible: false };

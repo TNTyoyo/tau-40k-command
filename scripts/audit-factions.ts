@@ -755,6 +755,14 @@ export function runSitewideFactionAudit(): SitewideAuditReport {
     const seenStratIds = new Set<string>();
 
     for (const det of faction.detachments) {
+      const deepStrikeIds = det.grantsDeepStrikeToUnitIds ?? [];
+      for (const uid of deepStrikeIds.filter((id) => !unitIdSet.has(id))) {
+        record({
+          factionId: fid,
+          category: 'enhancement-schema-error',
+          message: `分遣隊 ${det.id} 的 grantsDeepStrikeToUnitIds 包含無效單位 ID "${uid}"`,
+        });
+      }
       const detRaw = det as unknown as Record<string, unknown>;
       if (seenDetIds.has(det.id)) {
         record({

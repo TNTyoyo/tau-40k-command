@@ -617,6 +617,9 @@
       "ruleNameZh": "深井之怒 (Fury From The Dêlve)",
       "ruleText": "CTHONIAN BESERKS units gain BATTLELINE and Deep Strike.",
       "ruleTextZh": "所有克蘇尼亞狂戰士 (CTHONIAN BESERKS) 升級為 [戰線 (BATTLELINE)]（可編 6 隊）並全面獲得 [深度打擊 (Deep Strike)]！",
+      "grantsDeepStrikeToUnitIds": [
+        "lov-cthonian-beserks"
+      ],
       "enhancements": [
         {
           "id": "lov-enh-da-nav",

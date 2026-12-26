@@ -1,3 +1,4 @@
+import { GlossaryLessonLink } from '../Learn/LessonLink.tsx';
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, BookOpen, Search, Sparkles } from 'lucide-react';
 import { FACTION_CATALOG } from '../../core/faction-catalog.ts';
@@ -268,6 +269,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
                   {entry.coreRule || entry.exactRule}
                 </p>
               </div>
+              <GlossaryLessonLink entryId={entry.id} />
 
               {!noviceMode && entry.is11eChanged && entry.changeNote11e && (
                 <div className="rounded border border-red-500/60 bg-red-500/10 p-2.5 text-xs text-red-400 font-semibold">

@@ -1,3 +1,4 @@
+import { GlossaryLessonLink } from '../components/Learn/LessonLink.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowLeft, Sparkles, X } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore.ts';
@@ -252,6 +253,8 @@ export const GlossarySheet: React.FC<{
             <p className="text-sm leading-relaxed text-[var(--text-main)]">{text(entry.tableExampleZh)}</p>
           </div>
         )}
+
+        <GlossaryLessonLink entryId={entry.id} />
 
         {/* 2. Universal 11e Core Rule */}
         <div className="space-y-1">

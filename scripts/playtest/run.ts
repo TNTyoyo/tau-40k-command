@@ -238,6 +238,47 @@ async function veteranProbes(browser: any) {
       if (!kept) { log(VET, '現成軍表練習', 'bug', `用「先用現成軍表直接練習」開打，頁面一重新整理（手機清記憶體、不小心下拉都會），整場對戰就不見了。${notes.practice}`); await page.screenshot({ path: `${OUT}/probe-practice-reload.png` }); }
       await ctx.close();
     })(),
+    (async () => { // 1 分鐘體驗：每一隊都打完一局，不留下任何存檔
+      const { ctx, page, p } = await open(); const ends: string[] = [];
+      const saved = () => page.evaluate(() => JSON.stringify(localStorage)); const before = await saved();
+      await p.tap(p.id('onboarding-one-minute'), '1 分鐘體驗');
+      for (const [side, spot] of [['space-marines', 'objective'], ['tyranids', 'ruins'], ['tau', 'objective']]) {
+        await p.tap(p.id(`one-minute-side-${side}`), `當${side}`); await page.waitForTimeout(500); await p.tap(p.id(`one-minute-${spot}`), '選位置');
+        for (let i = 0; i < 8 && (await p.id('one-minute-play').getAttribute('data-step')) !== 'result'; i++) {
+          await page.waitForTimeout(500);
+          await p.tap(p.id('one-minute-move-up').or(p.id('one-minute-next')), '擲骰');
+        }
+        await page.waitForTimeout(500); ends.push((await p.id('one-minute-text').innerText()).split('\n')[0]);
+        if (side !== 'tau') { await p.tap(p.id('one-minute-switch'), '換一隊'); await page.waitForTimeout(500); }
+      }
+      notes.demo = ends.join('／');
+      if ((await p.id('one-minute-play').getAttribute('data-step')) !== 'result') log(VET, '1 分鐘體驗', 'bug', '有一局打不完');
+      if ((await saved()) !== before) log(VET, '1 分鐘體驗', 'bug', '體驗結束後改到了玩家的存檔');
+      await ctx.close();
+    })(),
+    (async () => { // 新手常搞錯的規則：四組每題都答得完，不改存檔；詞典裡的看圖練習開得了也關得掉
+      const { ctx, page, p } = await open(); let answered = 0;
+      const saved = () => page.evaluate(() => JSON.stringify(localStorage)); const before = await saved();
+      await p.tap(p.id('onboarding-lessons'), '新手常搞錯的規則');
+      await p.tap(p.id('lesson-terrain-open'), '三種地形'); await p.tap(p.id('lesson-terrain-back'), '回題目清單');
+      for (const group of ['sight', 'shoot', 'move', 'damage']) {
+        await p.tap(p.id(`lesson-group-${group}`), `題目：${group}`);
+        for (let i = 0; i < 12 && !(await p.id('lesson-summary').count()); i++) {
+          await p.tap(page.locator('[data-testid^="lesson-choice-"]').first(), '答題'); answered++;
+          await p.tap(p.id('lesson-next'), '下一題');
+        }
+        if (!(await p.id('lesson-summary').count())) log(VET, '新手常搞錯的規則', 'bug', `「${group}」這組走不到重點整理`);
+        await p.tap(p.id('lesson-to-menu'), '回題目清單');
+      }
+      await p.tap(page.getByLabel('返回首頁'), '返回首頁'); await p.tap(p.id('onboarding-rule-lookup'), '查規則');
+      await p.tap(p.id('lesson-link').first(), '看圖練習');
+      if (!(await p.id('lesson-play').or(p.id('lesson-terrain')).count())) log(VET, '看圖練習', 'bug', '詞典的看圖練習打不開');
+      await p.tap(p.id('lesson-close'), '關掉練習');
+      if (await p.id('lesson-overlay').count()) log(VET, '看圖練習', 'bug', '看圖練習關不掉');
+      if ((await saved()) !== before) log(VET, '新手常搞錯的規則', 'bug', '練習改到了玩家的存檔');
+      notes.lessons = `答了 ${answered} 題`;
+      await ctx.close();
+    })(),
     (async () => { // 不用範本，從零組軍；開打後要看得到自己選的強化
       const { ctx, page, p } = await open();
       await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-space-marines'), '星際戰士');
@@ -279,7 +320,11 @@ async function veteranProbes(browser: any) {
       await p.tap(p.id('open-ranged-dice-coach'), '擲骰卡'); const sheet = page.locator('[data-testid=dice-step-coach-sheet]');
       if (!(await p.id('dice-coach-next-btn').isDisabled())) log(VET, '擲骰卡', 'bug', '還沒選目標就能往下擲，新手會用錯的點數');
       const aim = async (t: string) => sheet.getByLabel('選取對手活卡套用傷害').selectOption({ label: await sheet.locator('option').filter({ hasText: t }).first().innerText() });
-      await aim('突擊仲裁者'); await p.tap(p.id('dice-coach-next-btn'), '致傷'); const read = async () => (await p.id('dice-threshold-value').first().innerText()).replace(/\s+/g, '');
+      await aim('突擊仲裁者');
+      await p.tap(p.id('dice-cover-why').locator('summary'), '怎樣才算有掩體'); await p.tap(p.id('dice-cover-why').getByTestId('lesson-link'), '看圖練習');
+      await page.screenshot({ path: `${OUT}/probe-dice-lesson.png` }); await page.keyboard.press('Escape');
+      if ((await p.id('lesson-overlay').count()) || !(await sheet.count())) log(VET, '擲骰卡的看圖練習', 'bug', '關掉練習後沒有回到擲骰卡');
+      await p.tap(p.id('dice-coach-next-btn'), '致傷'); const read = async () => (await p.id('dice-threshold-value').first().innerText()).replace(/\s+/g, '');
       const t0 = await read(); await aim('無畏機甲'); await p.tap(p.id('dice-step-tab-1'), '致傷'); await page.waitForTimeout(200);
       const t1 = await read(); notes.coachTarget = `突擊仲裁者（T5）致傷 ${t0}，改選投射無畏機甲（T10）後 ${t1}`;
       if (t0 === t1) { log(VET, '擲骰卡', 'bug', `選了對手的「投射無畏機甲」（T10），致傷門檻仍是上一個目標的 ${t1}，沒有跟著換；新手會用錯的點數擲骰`); await page.screenshot({ path: `${OUT}/probe-coach-target.png` }); }

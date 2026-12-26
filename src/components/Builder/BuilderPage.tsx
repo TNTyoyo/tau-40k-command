@@ -31,6 +31,8 @@ export const BuilderPage: React.FC = () => {
     startNewBattleWizard,
     showToast,
     replacedRoster,
+    removedUnits,
+    restoreRemovedUnit,
     restoreReplacedRoster,
   } = useAppStore();
   const [filter, setFilter] = useState<PickFilter>('ALL');
@@ -53,6 +55,8 @@ export const BuilderPage: React.FC = () => {
       ? roster.selectedDisposition
       : dispositions[0];
 
+  const lastRemoved = removedUnits[0]?.factionId === roster.factionId ? removedUnits[0] : undefined;
+  const removedName = faction.units.find((u) => u.id === lastRemoved?.unit.unitId)?.nameZh;
   const canRestore = replacedRoster !== null && replacedRoster.factionId === roster.factionId;
   const isEmpty = roster.units.length === 0;
   const step = isEmpty ? 'pick' : builderStep;
@@ -80,7 +84,7 @@ export const BuilderPage: React.FC = () => {
         break;
       case 'REMOVE_LAST_UNIT':
       case 'REMOVE_EXCESS_COPY':
-        if (id) removeUnitFromRoster(id);
+        if (id) removeUnitFromRoster(id, true);
         break;
       case 'ATTACH_SUPPORT': {
         const target = id && getLeadOptions(roster, faction, id).find((o) => o.canAttach);
@@ -265,6 +269,16 @@ export const BuilderPage: React.FC = () => {
                 </span>
               )}
             </p>
+          )}
+          {removedName && (
+            <button
+              type="button"
+              data-testid="config-restore-unit"
+              onClick={restoreRemovedUnit}
+              className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] px-3 text-sm font-bold cursor-pointer"
+            >
+              救回剛才移除的「{removedName}」
+            </button>
           )}
           {canRestore && (
             <button
