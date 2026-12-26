@@ -482,6 +482,38 @@ html[data-theme="parchment"] .gd-skyline-lit { fill: #F3E9CF; opacity: 1; }
 .gd-result-tag[data-result="LOSS"] { box-shadow: inset 3px 0 0 var(--gd-blood); }
 
 /* --- 關閉特效 --- */
+/* --- 1 分鐘體驗：小戰場和骰子 --- */
+.demo-main { max-width: 32rem; }
+.demo-play { display: flex; flex-direction: column; gap: 0.75rem; }
+.demo-play > .demo-actions { margin-top: auto; }
+.demo-field { max-height: 34dvh; background: radial-gradient(ellipse at 50% 45%, var(--bg-surface-2), var(--bg-inset)); }
+.demo-ring { fill: var(--faction-soft); stroke: var(--faction-text); stroke-width: 2; stroke-dasharray: 7 5; }
+.demo-ruin { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 2; stroke-linejoin: round; }
+.demo-label { fill: var(--text-muted); font-size: 13px; font-weight: 700; }
+.demo-token { transition: transform 420ms ease-out, opacity 420ms ease-out; }
+.demo-token > * { stroke: var(--bg-page); stroke-width: 1.5; }
+.demo-token[data-down] { opacity: 0.16; }
+.demo-die { width: 26px; height: 26px; animation: demo-tumble 340ms ease-out backwards; }
+.demo-die rect { fill: var(--faction-primary); stroke: var(--gd-iron); stroke-width: 1; }
+.demo-die circle { fill: var(--faction-on-primary); }
+.demo-die[data-miss] rect { fill: transparent; stroke: var(--text-muted); stroke-dasharray: 3 2; }
+.demo-die[data-miss] circle { fill: var(--text-muted); }
+@keyframes demo-tumble { from { opacity: 0; transform: translateY(-14px) rotate(-150deg) scale(0.7); } }
+@media (max-height: 600px) { .demo-field { max-height: 25dvh; } }
+/* 手機橫放：左邊戰場，右邊說明和骰子 */
+@media (min-width: 600px) and (max-height: 500px) {
+  .demo-main { max-width: 52rem; }
+  .demo-play { display: grid; grid-template-columns: 2fr 3fr; grid-template-rows: auto auto auto 1fr; gap: 0.5rem 1rem; }
+  .demo-play > .demo-field { grid-area: 2 / 1 / 5 / 2; max-height: 52dvh; }
+  .demo-play > .demo-count { grid-area: 1 / 1 / 2 / 3; }
+  .demo-play > .demo-text { grid-area: 2 / 2; }
+  .demo-play > .demo-dice { grid-area: 3 / 2; }
+  .demo-play > .demo-actions { grid-area: 4 / 2; }
+}
+.demo-actions { padding-block: 0.5rem max(0.5rem, env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg-page) 82%, transparent); }
+html[data-fx="off"] :is(.demo-die, .demo-token) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { :is(.demo-die, .demo-token) { animation: none; transition: none; } }
+
 html[data-fx="off"] .gd-fx { display: none; }
 html[data-fx="off"] :is(.gd-phase-head::after, .gd-phase-sigil::after, .gd-cta::after) { display: none; }
 html[data-fx="off"] .gd-seal { animation: none; }

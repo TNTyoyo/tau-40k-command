@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Dices,
   ArrowRight,
   BookOpen,
   CheckCircle2,
@@ -23,6 +24,7 @@ import { useAppStore } from '../../store/useAppStore.ts';
 import { GlossaryPage } from '../Glossary/GlossaryPage.tsx';
 import { CommandEmblem, Embers, Skyline } from '../common/GrimArt.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
+import { OneMinuteDemo } from './OneMinuteDemo.tsx';
 
 const PHASE_LABEL_ZH: Record<string, string> = {
   command: '指揮階段',
@@ -47,7 +49,12 @@ const readHomeLookup = (): string | null => {
   }
 };
 
-type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup';
+const LIT_CARD =
+  'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-md hover:brightness-105 active:scale-[0.99] transition cursor-pointer';
+const PLAIN_CARD =
+  'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer';
+
+type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup' | 'one-minute';
 
 export const OnboardingGate: React.FC = () => {
   const {
@@ -106,6 +113,8 @@ export const OnboardingGate: React.FC = () => {
   }, [battle, battlesByFaction]);
 
   const savedRosterCount = Object.keys(rostersByFaction).length;
+  // 第一次來、什麼都還沒存的人，最上面先給不用準備東西的體驗
+  const isFirstVisit = !hasCompletedOnboarding && savedRosterCount === 0 && !resumableBattle;
 
   const filteredFactions = useMemo(() => {
     const matches = FACTION_CATALOG.filter((f) => {
@@ -174,7 +183,7 @@ export const OnboardingGate: React.FC = () => {
               type="button"
               onClick={() => setIntent(intent === 'confirm-practice' ? 'pick-preset' : 'menu')}
               className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
-              aria-label={intent === 'rule-lookup' ? '返回首頁' : '返回上一題'}
+              aria-label={intent === 'one-minute' ? '返回首頁' : intent === 'rule-lookup' ? '返回首頁' : '返回上一題'}
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -191,7 +200,9 @@ export const OnboardingGate: React.FC = () => {
                     ? '確認練習對手'
                     : intent === 'rule-lookup'
                       ? '查一條規則'
-                      : '選要練習的陣營'}
+                      : intent === 'one-minute'
+                        ? '1 分鐘體驗'
+                        : '選要練習的陣營'}
             </div>
             <div className="text-xs text-[var(--text-muted)] truncate">
               11E · MFM v1.7 · 離線可用
@@ -222,8 +233,8 @@ export const OnboardingGate: React.FC = () => {
       {/* Main Content */}
       <main
         className={`relative flex-1 w-full mx-auto px-5 flex flex-col justify-between gap-6 ${
-          intent === 'menu' ? 'py-4' : 'py-6'
-        } ${intent === 'rule-lookup' ? 'max-w-3xl' : 'max-w-lg'}`}
+          intent === 'menu' || intent === 'one-minute' ? 'py-4' : 'py-6'
+        } ${intent === 'rule-lookup' ? 'max-w-3xl' : intent === 'one-minute' ? 'demo-main' : 'max-w-lg'}`}
       >
         {intent === 'menu' ? (
           <>
@@ -249,12 +260,32 @@ export const OnboardingGate: React.FC = () => {
               </div>
 
               <div className="space-y-3.5">
+                {isFirstVisit && (
+                  <button
+                    type="button"
+                    data-testid="onboarding-one-minute"
+                    onClick={() => setIntent('one-minute')}
+                    className={`w-full min-h-[92px] text-left rounded-2xl p-4 ${LIT_CARD}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-base font-black flex items-center gap-2">
+                        <Dices className="w-5 h-5 shrink-0" />
+                        第一次聽說？先玩 1 分鐘
+                      </span>
+                      <ArrowRight className="w-5 h-5 shrink-0" />
+                    </div>
+                    <p className="text-sm mt-1.5 opacity-95 leading-snug">
+                      不用模型，不用懂規則，手機幫你擲骰子。
+                    </p>
+                  </button>
+                )}
+
                 {/* Primary Option 1 */}
                 <button
                   type="button"
                   data-testid="onboarding-owned-models"
                   onClick={() => setIntent('pick-owned')}
-                  className="w-full min-h-[92px] text-left rounded-2xl p-4 gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] shadow-md hover:brightness-105 active:scale-[0.99] transition cursor-pointer"
+                  className={`w-full min-h-[92px] text-left rounded-2xl p-4 ${isFirstVisit ? PLAIN_CARD : LIT_CARD}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-base font-black">1. 用我手上的模型組軍隊</span>
@@ -270,7 +301,7 @@ export const OnboardingGate: React.FC = () => {
                   type="button"
                   data-testid="onboarding-preset-practice"
                   onClick={() => setIntent('pick-preset')}
-                  className="w-full min-h-[84px] text-left rounded-2xl p-4 border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
+                  className={`w-full min-h-[84px] text-left rounded-2xl p-4 ${PLAIN_CARD}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-base font-bold flex items-center gap-2">
@@ -319,6 +350,23 @@ export const OnboardingGate: React.FC = () => {
                     看不懂遊戲裡的詞？打字搜尋
                   </span>
                 </button>
+
+                {!isFirstVisit && (
+                  <button
+                    type="button"
+                    data-testid="onboarding-one-minute"
+                    onClick={() => setIntent('one-minute')}
+                    className="w-full min-h-[56px] text-left rounded-2xl px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
+                  >
+                    <span className="text-base font-bold flex items-center gap-2">
+                      <Dices className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
+                      1 分鐘體驗
+                    </span>
+                    <span className="block text-xs mt-0.5 text-[var(--text-muted)]">
+                      想介紹給朋友？不用模型就能玩
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -348,6 +396,13 @@ export const OnboardingGate: React.FC = () => {
           </>
         ) : intent === 'rule-lookup' ? (
           <GlossaryPage lookupOnly />
+        ) : intent === 'one-minute' ? (
+          <OneMinuteDemo
+            onTryPractice={(factionId) => {
+              setPractice({ mine: factionId, opponent: getDefaultPracticeOpponentId(factionId) });
+              setIntent('confirm-practice');
+            }}
+          />
         ) : intent === 'confirm-practice' ? (
           <div className="space-y-4" data-testid="onboarding-confirm-practice">
             <div className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-3">

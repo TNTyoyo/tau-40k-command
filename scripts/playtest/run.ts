@@ -238,6 +238,24 @@ async function veteranProbes(browser: any) {
       if (!kept) { log(VET, '現成軍表練習', 'bug', `用「先用現成軍表直接練習」開打，頁面一重新整理（手機清記憶體、不小心下拉都會），整場對戰就不見了。${notes.practice}`); await page.screenshot({ path: `${OUT}/probe-practice-reload.png` }); }
       await ctx.close();
     })(),
+    (async () => { // 1 分鐘體驗：每一隊都打完一局，不留下任何存檔
+      const { ctx, page, p } = await open(); const ends: string[] = [];
+      const saved = () => page.evaluate(() => JSON.stringify(localStorage)); const before = await saved();
+      await p.tap(p.id('onboarding-one-minute'), '1 分鐘體驗');
+      for (const [side, spot] of [['space-marines', 'objective'], ['tyranids', 'ruins'], ['tau', 'objective']]) {
+        await p.tap(p.id(`one-minute-side-${side}`), `當${side}`); await page.waitForTimeout(500); await p.tap(p.id(`one-minute-${spot}`), '選位置');
+        for (let i = 0; i < 8 && (await p.id('one-minute-play').getAttribute('data-step')) !== 'result'; i++) {
+          await page.waitForTimeout(500);
+          await p.tap(p.id('one-minute-move-up').or(p.id('one-minute-next')), '擲骰');
+        }
+        await page.waitForTimeout(500); ends.push((await p.id('one-minute-text').innerText()).split('\n')[0]);
+        if (side !== 'tau') { await p.tap(p.id('one-minute-switch'), '換一隊'); await page.waitForTimeout(500); }
+      }
+      notes.demo = ends.join('／');
+      if ((await p.id('one-minute-play').getAttribute('data-step')) !== 'result') log(VET, '1 分鐘體驗', 'bug', '有一局打不完');
+      if ((await saved()) !== before) log(VET, '1 分鐘體驗', 'bug', '體驗結束後改到了玩家的存檔');
+      await ctx.close();
+    })(),
     (async () => { // 不用範本，從零組軍；開打後要看得到自己選的強化
       const { ctx, page, p } = await open();
       await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-space-marines'), '星際戰士');

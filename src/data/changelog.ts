@@ -8,6 +8,13 @@ export interface ChangelogEntry {
 /** 網站的更新紀錄，最新的放最上面。只寫玩家看得懂、用得到的改變。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.14.0',
+    date: null,
+    highlights: [
+      '首頁新增「1 分鐘體驗」：不用模型、不用懂規則，選一隊、搶一個據點，骰子由手機擲。想介紹朋友入坑就給他玩這個。',
+    ],
+  },
+  {
     version: '0.13.1',
     date: '2026-12-26',
     highlights: [
