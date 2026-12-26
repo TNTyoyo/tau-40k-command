@@ -7,7 +7,7 @@ const CHECK_EVERY_MS = 30 * 60 * 1000;
 
 /**
  * Tells a tab that has been open for days that a newer build is online. It only asks our own
- * site for its own index.html, and only when the player comes back to the tab.
+ * site for its own index.html, at most every 30 minutes and only while the tab is visible.
  */
 export function watchForNewVersion(onFound: () => void): () => void {
   const current = findEntryScript(document.documentElement.outerHTML);
