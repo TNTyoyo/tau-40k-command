@@ -21,6 +21,8 @@ import {
 import {
   fulfilCodeChivalricOath,
   rollRandomCodeChivalricOath,
+  selectCodeChivalricDeed,
+  selectCodeChivalricQuality,
 } from '../src/factions/imperial-knights/code-chivalric-engine.ts';
 import { createBattleFromRoster } from '../src/core/battle-engine.ts';
 import type { ArmyRoster, WeaponProfile } from '../src/types/schema.ts';
@@ -235,7 +237,8 @@ test('Balance Update v1.7 #5: 5 HUD updates & 5 Stealth 12" outside errata verif
   // Imperial Knights +1 / +2 CP
   const ik = getFactionConfig('imperial-knights');
   const ikBattle = createBattleFromRoster(ik.defaultRoster, ik.baseline);
-  assert.equal(fulfilCodeChivalricOath(ikBattle).cpGained, 1);
+  const ikSworn = selectCodeChivalricQuality(selectCodeChivalricDeed(ikBattle, 'lay-low'), 'martial-valour');
+  assert.equal(fulfilCodeChivalricOath(ikSworn).cpGained, 1);
   const ikRand = rollRandomCodeChivalricOath(ikBattle, 1, 1).nextBattle;
   assert.equal(fulfilCodeChivalricOath(ikRand).cpGained, 2);
 

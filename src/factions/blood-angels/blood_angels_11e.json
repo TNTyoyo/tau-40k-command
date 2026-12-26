@@ -192,7 +192,7 @@
           "whenEn": "End of your opponent's Fight phase.",
           "whenZh": "對手近戰階段結束時。",
           "targetEn": "One unengaged friendly JUMP PACK unit (or THE SANGUINOR even if engaged).",
-          "targetZh": "1 個未接戰的友軍噴射背包單位（聖吉諾化身接戰中亦可使用）。",
+          "targetZh": "1 個未接戰的友軍跳躍背包單位（聖吉諾化身接戰中亦可使用）。",
           "effectEn": "Remove your unit from the battlefield and place it into Strategic Reserves.",
           "effectZh": "將該單位從戰場移回戰略預備隊，準備下回合再度深打切入。"
         }
@@ -218,7 +218,7 @@
           "nameZh": "天使處刑者",
           "points": 20,
           "restrictionEn": "ADEPTUS ASTARTES JUMP PACK model only.",
-          "restrictionZh": "限噴射背包角色 (JUMP PACK)",
+          "restrictionZh": "限跳躍背包角色 (JUMP PACK)",
           "textEn": "When this unit is selected to fight, this unit's melee attacks have [LETHAL HITS] OR [SUSTAINED HITS 1].",
           "textZh": "裝備者所屬單位被選中近戰時，可擇一讓全隊近戰攻擊獲得 [致命命中] 或 [持續命中 1]。",
           "eligibleUnitIds": [
@@ -234,7 +234,7 @@
           "nameZh": "憎惡之影",
           "points": 15,
           "restrictionEn": "ADEPTUS ASTARTES JUMP PACK model only.",
-          "restrictionZh": "限噴射背包角色 (JUMP PACK)",
+          "restrictionZh": "限跳躍背包角色 (JUMP PACK)",
           "textEn": "(Once per battle, per army) When this unit is selected to fight, this model's melee attacks have +1 Damage.",
           "textZh": "（每場全軍限 1 次）裝備者所屬單位近戰時發動，本模型近戰傷害 +1 D。",
           "eligibleUnitIds": [
@@ -1604,7 +1604,7 @@
     {
       "id": "ba-dc-captain-jump-pack",
       "nameEn": "Death Company Captain with Jump Pack",
-      "nameZh": "噴射背包死亡連連長",
+      "nameZh": "跳躍背包死亡連連長",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [
@@ -2708,7 +2708,7 @@
     {
       "id": "ba-death-company-jump-packs",
       "nameEn": "Death Company Marines with Jump Packs",
-      "nameZh": "噴射背包死亡連",
+      "nameZh": "跳躍背包死亡連",
       "role": "Other",
       "maxCopies": 3,
       "pointsTiers": [

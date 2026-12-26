@@ -16,6 +16,7 @@ import { getEnhancementView } from '../../core/enhancement-view.ts';
 import { EnhancementNote } from '../common/EnhancementNote.tsx';
 import { getOpponentLiveUnits, QUICK_TARGET_NAME_MAX, QUICK_TARGET_TEMPLATES, quickTargetSpec } from '../../core/quick-targets.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
+import { nameImportedRoster } from '../../core/ready-rosters.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { FORCE_DISPOSITION_MAP } from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -67,7 +68,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
   const handleImportCode = () => {
     setImportError(null);
     try {
-      const parsed = decodeRosterShareCode(codeInput);
+      const parsed = nameImportedRoster(decodeRosterShareCode(codeInput));
       onAttachOpponentRoster(parsed);
       setCodeInput('');
       setShowImportBox(false);

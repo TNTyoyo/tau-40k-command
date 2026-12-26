@@ -717,10 +717,10 @@ export type IkDeedId = 'lay-low' | 'reclaim' | 'reap-tally';
 export type IkQualityId = 'martial-valour' | 'eager-challenge' | 'unsullied-legacy';
 
 export interface CodeChivalricState {
-  /** Selected Deed for the current Oath */
-  selectedDeed: IkDeedId;
-  /** Selected Quality (always active army-wide from battle start) */
-  selectedQuality: IkQualityId;
+  /** Selected Deed for the current Oath; missing until the player chooses one */
+  selectedDeed?: IkDeedId;
+  /** Selected Quality (always active army-wide from battle start); missing until the player chooses one */
+  selectedQuality?: IkQualityId;
   /** Whether Deed or Quality was rolled randomly (+2 CP instead of +1 CP upon fulfilling Oath!) */
   wasRandomized: boolean;
   /** Whether the Oath has been fulfilled (army is Honoured for rest of battle) */

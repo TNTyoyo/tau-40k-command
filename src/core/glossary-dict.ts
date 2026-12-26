@@ -206,7 +206,7 @@ const KEYWORD_EXACT_ZH: Record<string, string> = {
   'DEATH COMPANY': '死亡連',
   'DEATH COMPANY DREADNOUGHT': '死亡連無畏機甲',
   'DEATH COMPANY MARINES': '死亡連陸戰隊',
-  'DEATH COMPANY MARINES WITH JUMP PACKS': '噴射背包死亡連',
+  'DEATH COMPANY MARINES WITH JUMP PACKS': '跳躍背包死亡連',
   'BAAL PREDATOR': '巴爾掠食者戰車',
   'SANGUINARY PRIEST': '聖血牧師',
   ASTORATH: '阿斯托拉斯',

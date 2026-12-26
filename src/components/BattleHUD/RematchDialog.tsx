@@ -62,7 +62,7 @@ export const RematchDialog: React.FC<{
           className="w-full min-h-[52px] px-4 py-2 rounded-xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black cursor-pointer hover:brightness-110 transition"
         >
           沿用原設定立即開打
-          <span className="block text-xs font-bold opacity-85">對手、任務、地圖和先攻都一樣</span>
+          <span className="block text-xs font-bold opacity-85">對手、任務、地圖和先手都一樣</span>
         </button>
         {!battle.isPracticePresetBattle && (
           <button
@@ -72,7 +72,7 @@ export const RematchDialog: React.FC<{
             className="w-full min-h-[52px] px-4 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-black cursor-pointer hover:border-[var(--faction-primary)] transition"
           >
             重新執行 11E 開戰精靈
-            <span className="block text-xs font-bold text-[var(--text-muted)]">重選對手、方針、任務和先攻</span>
+            <span className="block text-xs font-bold text-[var(--text-muted)]">重選對手、方針、任務和先手</span>
           </button>
         )}
       </div>

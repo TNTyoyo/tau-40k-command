@@ -14,6 +14,7 @@ export function registerIkUiPlugin(): void {
     phases: ['command', 'movement', 'shooting', 'charge', 'fight'],
     turn: 'either',
     component: CodeChivalricWidget,
+    chooseBeforeBattleZh: '選好騎士誓言（功績和美德）',
   });
 }
 

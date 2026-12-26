@@ -66,7 +66,7 @@ export const BLOOD_ANGELS_FACTION_CONFIG: FactionConfig = {
   plugin: BLOOD_ANGELS_LOGIC_PLUGIN,
   armyRuleWidgets: [],
   phaseCoach: {
-    movementNextCtaZh: '移動完成 → 進入射擊階段（檢查噴射背包落點與死亡連牧師光環 12"）',
+    movementNextCtaZh: '移動完成 → 進入射擊階段（檢查跳躍背包落點與死亡連牧師光環 12"）',
     shootingChecklistStep1Zh:
       '毀滅準則下全軍遠程獲 [突擊]；若使用天使繼承者，角色單位射擊亦可重骰命中 1 與致傷 1',
     shootingChecklistStep2Zh: '巴爾掠食者烈焰砲可先清掉敵軍炮灰，為聖血衛隊與死亡連打開衝鋒通道',
@@ -86,7 +86,7 @@ export const BLOOD_ANGELS_FACTION_CONFIG: FactionConfig = {
       }
       reminders.push({
         unitName: '聖血天使防禦反制',
-        note: '天使繼承者可預留 1 CP 發動「巨翼之影」減偵測距離，或對手近戰結束用「飛向燃燒蒼穹」讓噴射背包單位回預備隊！',
+        note: '天使繼承者可預留 1 CP 發動「巨翼之影」減偵測距離，或對手近戰結束用「飛向燃燒蒼穹」讓跳躍背包單位回預備隊！',
       });
       if (hasSg) {
         reminders.push({

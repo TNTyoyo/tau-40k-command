@@ -71,13 +71,14 @@ export const IK_QUALITIES: IkQualityDef[] = [
 
 export function createInitialCodeChivalricState(): CodeChivalricState {
   return {
-    selectedDeed: 'lay-low',
-    selectedQuality: 'martial-valour',
     wasRandomized: false,
     isHonoured: false,
     bonusCpAwarded: 0,
   };
 }
+
+/** The Oath is the player's own choice: nothing is picked for them, and the screen says what is missing. */
+export const isOathChosen = (s: CodeChivalricState): boolean => Boolean(s.selectedDeed && s.selectedQuality);
 
 export function selectCodeChivalricDeed(
   battle: ActiveBattleState,
@@ -154,7 +155,7 @@ export function fulfilCodeChivalricOath(
   battle: ActiveBattleState
 ): { cpGained: number; nextBattle: ActiveBattleState } {
   const cur = battle.codeChivalric ?? createInitialCodeChivalricState();
-  if (cur.isHonoured) {
+  if (cur.isHonoured || !isOathChosen(cur)) {
     return { cpGained: 0, nextBattle: battle };
   }
   const cpGained = cur.wasRandomized ? 2 : 1;

@@ -242,6 +242,7 @@ interface AppStoreState {
   loadValidationDemoRoster: () => boolean;
   updateRosterMeta: (patch: Partial<Pick<ArmyRoster, 'name' | 'battleSize'>>) => void;
   toggleDetachment: (detachmentId: string) => void;
+  setDetachments: (detachmentIds: string[]) => void;
   addUnitToRoster: (unit: UnitDatasheet) => void;
   removeUnitFromRoster: (instanceId: string) => void;
   updateRosterUnit: (instanceId: string, updater: (ru: RosterUnit) => RosterUnit) => void;
@@ -796,6 +797,10 @@ export const useAppStore = create<AppStoreState>()(
             roster: { ...s.roster, selectedDetachmentIds: nextIds, updatedAt: new Date().toISOString() },
           };
         }),
+      setDetachments: (detachmentIds) =>
+        set((s) => ({
+          roster: { ...s.roster, selectedDetachmentIds: detachmentIds, updatedAt: new Date().toISOString() },
+        })),
       addUnitToRoster: (unit) =>
         set((s) => {
           const ru = createDefaultRosterUnit(unit);
@@ -1218,7 +1223,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: 1,
                 turn: b.goingFirst ? 'mine' : 'opponent',
                 phase: 'command',
-                message: `部署完成！${getTurnOwnerZh(b, b.goingFirst ? 'mine' : 'opponent')}先攻，進入第 1 回合指揮階段。`,
+                message: `部署完成！${getTurnOwnerZh(b, b.goingFirst ? 'mine' : 'opponent')}先手，進入第 1 回合指揮階段。`,
               },
               ...b.logs,
             ],

@@ -182,7 +182,7 @@ export const PRIMARY_MISSIONS_11E: PrimaryMission11e[] = [
   {
     id: 'determined-acquisition',
     nameEn: 'Determined Acquisition',
-    nameZh: '堅定攻占 (堅決奪取)',
+    nameZh: '堅定攻占',
     myDisposition: 'take-and-hold',
     oppDisposition: 'disruption',
     summaryZh: '主動搶奪敵控據點並維持非己方領地據點控制權，壓縮對手干擾空間。',

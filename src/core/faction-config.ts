@@ -32,6 +32,8 @@ export interface ArmyRuleWidgetRegistration {
   component: React.ComponentType;
   /** Short version guided mode shows inside the step itself, before the player acts */
   guidedComponent?: React.ComponentType;
+  /** Must be decided before the battle starts, so guided mode already shows it, open, while deploying */
+  chooseBeforeBattleZh?: string;
 }
 
 export interface FactionThemeAccent {

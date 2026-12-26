@@ -318,7 +318,27 @@ function expandCompactPayload(raw: Record<string, unknown>): Record<string, unkn
   };
 }
 
+/**
+ * The code inside whatever was copied, so a chat message around it does no harm.
+ * A messenger may also break the long code over several lines: then only the text without spaces holds all of it.
+ */
+function findShareCodes(text: string): string[] {
+  const pattern = /(?:40K11E|TAU11E)[:：][\w+/=-]+/i;
+  return [text, text.replace(/\s+/g, '')].flatMap((t) => pattern.exec(t)?.[0].replace('：', ':') ?? []);
+}
+
 export function decodeRosterShareCode(code: string): ArmyRoster {
+  // Checked first: no work on text that is far too long to be a code
+  const found = code.length > MAX_SHARE_CODE_CHARS * 2 ? [] : [...new Set(findShareCodes(code))];
+  if (found.length < 2) return decodeBareShareCode(found[0] ?? code);
+  try {
+    return decodeBareShareCode(found[0]);
+  } catch {
+    return decodeBareShareCode(found[1]);
+  }
+}
+
+function decodeBareShareCode(code: string): ArmyRoster {
   const trimmed = code.trim().replace(/\s+/g, '');
   if (!trimmed) {
     throw new Error('請貼上軍表代碼（40K11E: 開頭的一串字）');

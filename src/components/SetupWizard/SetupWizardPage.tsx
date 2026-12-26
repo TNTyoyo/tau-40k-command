@@ -45,7 +45,7 @@ import {
   isLeaderDatasheet,
   isSupportCharacter,
 } from '../../core/formation-engine.ts';
-import { getReadyRoster, type ReadyRosterSize } from '../../core/ready-rosters.ts';
+import { getReadyRoster, nameImportedRoster, type ReadyRosterSize } from '../../core/ready-rosters.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import {
   FORCE_DISPOSITIONS,
@@ -308,7 +308,7 @@ export const SetupWizardPage: React.FC = () => {
   const handleImportOpponentCode = () => {
     setOppCodeError(null);
     try {
-      const parsed = decodeRosterShareCode(oppCodeInput);
+      const parsed = nameImportedRoster(decodeRosterShareCode(oppCodeInput));
       applyOpponentRoster(parsed);
       setOppCodeInput('');
       const parsedCfg = getFactionConfig(parsed.factionId);
@@ -490,7 +490,7 @@ export const SetupWizardPage: React.FC = () => {
       !opponentRoster && '選對手',
       !picked.phones && '選幾支手機',
       !picked.attacker && '決定進攻方',
-      !picked.first && '決定先攻',
+      !picked.first && '決定先手',
     ].filter(Boolean);
     const offBoardCount = [...liveUnitsA, ...liveUnitsB].filter((u) => u.deploymentStatus !== 'board' && !u.embarkedInInstanceId).length;
     const pointsGap = summaryB ? summaryA.totalPoints - summaryB.totalPoints : 0;
@@ -676,7 +676,7 @@ export const SetupWizardPage: React.FC = () => {
             'quick-attacker'
           )}
           {rollLine(rollAttacker, '當進攻方')}
-          <p className="text-xs text-[var(--text-muted)]">先攻：誰先開始第 1 回合</p>
+          <p className="text-xs text-[var(--text-muted)]">先手：誰先開始第 1 回合</p>
           {sidePicker(
             picked.first ? firstTurn : null,
             (side) => {
@@ -686,7 +686,7 @@ export const SetupWizardPage: React.FC = () => {
             },
             'quick-first'
           )}
-          {rollLine(rollFirstTurn, '先攻')}
+          {rollLine(rollFirstTurn, '先手')}
           {picked.phones && isOwnPhone && (
             <p className="text-xs font-bold">只用一支手機擲骰，另一支照著選一樣的陣營。</p>
           )}
@@ -779,7 +779,7 @@ export const SetupWizardPage: React.FC = () => {
         <div className="gd-bar guided-action-bar fixed bottom-[calc(67px+max(0.65rem,env(safe-area-inset-bottom)))] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] px-4 py-2.5">
           {missing.length === 0 && (
             <p data-testid="quick-summary" className="max-w-lg mx-auto pb-1.5 text-center text-xs font-bold leading-snug">
-              進攻方：{attacker === 'A' ? '我' : '對手'}・先攻：{firstTurn === 'A' ? '我' : '對手'}・
+              進攻方：{attacker === 'A' ? '我' : '對手'}・先手：{firstTurn === 'A' ? '我' : '對手'}・
               {simplifiedGame ? '簡化規則' : '完整規則'}
             </p>
           )}

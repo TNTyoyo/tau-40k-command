@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { describeDpUsage, getActiveDetachments, type RosterSummary } from '../../core/builder-engine.ts';
+import { describeDpUsage, getActiveDetachments, pickDetachment, type RosterSummary } from '../../core/builder-engine.ts';
 import { formatDetachmentDisplayForFaction } from '../../core/faction-registry.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
 import { getDetachmentPlainImpact, getDispositionPlainImpact } from '../../core/plain-fix-helper.ts';
 import { FORCE_DISPOSITION_MAP } from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
-import type { FactionBaselineData, ForceDispositionId } from '../../types/schema.ts';
+import type { Detachment, FactionBaselineData, ForceDispositionId } from '../../types/schema.ts';
 import { RuleHintPopover } from '../common/RuleHintPopover.tsx';
 
 const plain = (text: string) => text.replace(/^這會影響什麼：/, '');
@@ -32,9 +32,28 @@ export const DetachmentSection: React.FC<{
   dispositions: ForceDispositionId[];
   selectedDisposition?: ForceDispositionId;
 }> = ({ faction, summary, dispositions, selectedDisposition }) => {
-  const { roster, toggleDetachment, setRosterDisposition } = useAppStore();
+  const { roster, toggleDetachment, setDetachments, setRosterDisposition, showToast } = useAppStore();
   const [open, setOpen] = useState(false);
   const active = getActiveDetachments(roster, faction);
+  const nameOf = (d: Detachment) => d.nameZh ?? d.nameEn;
+  const handlePick = (det: Detachment) => {
+    if (roster.selectedDetachmentIds.includes(det.id)) {
+      toggleDetachment(det.id);
+      return;
+    }
+    const { ids, removed, blockedZh } = pickDetachment(roster.battleSize, active, det);
+    if (blockedZh) {
+      showToast(`不能選「${nameOf(det)}」：${blockedZh}`, 'warn');
+      return;
+    }
+    setDetachments(ids);
+    showToast(
+      removed.length > 0
+        ? `已換成「${nameOf(det)}」，取消了「${removed.map(nameOf).join('、')}」`
+        : `已選「${nameOf(det)}」`,
+      'success'
+    );
+  };
   const armyRules = faction.armyRules?.length
     ? faction.armyRules.map((r) => ({ id: r.id, name: r.nameZh || r.nameEn, text: r.textZh || r.textEn }))
     : [
@@ -81,16 +100,14 @@ export const DetachmentSection: React.FC<{
           </div>
           {faction.detachments.map((det) => {
             const selected = roster.selectedDetachmentIds.includes(det.id);
-            const clash = selected
-              ? undefined
-              : active.find((d) => d.exclusiveTag && d.exclusiveTag === det.exclusiveTag);
+            const pick = selected ? undefined : pickDetachment(roster.battleSize, active, det);
             return (
               <div key={det.id} className={cardClass(selected)}>
                 <button
                   type="button"
                   data-testid={`detachment-${det.id}`}
                   aria-pressed={selected}
-                  onClick={() => toggleDetachment(det.id)}
+                  onClick={() => handlePick(det)}
                   className="w-full min-h-[44px] p-3 text-left space-y-1 cursor-pointer"
                 >
                   <span className="flex items-center justify-between gap-2 text-sm font-black">
@@ -106,9 +123,9 @@ export const DetachmentSection: React.FC<{
                   >
                     {plain(getDetachmentPlainImpact(det))}
                   </span>
-                  {clash && (
-                    <span className="block text-xs font-bold text-amber-600">
-                      不能和「{clash.nameZh ?? clash.nameEn}」一起選
+                  {pick && (pick.blockedZh || pick.removed.length > 0) && (
+                    <span data-testid={`detachment-note-${det.id}`} className="block text-xs font-bold text-amber-600">
+                      {pick.blockedZh ? `不能選：${pick.blockedZh}` : `選這個會換掉「${pick.removed.map(nameOf).join('、')}」`}
                     </span>
                   )}
                 </button>

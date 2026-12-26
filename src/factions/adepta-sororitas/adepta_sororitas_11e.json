@@ -241,7 +241,7 @@
       "ruleName": "Sacred Rites",
       "ruleNameZh": "神聖儀式 (Sacred Rites)",
       "ruleText": "Each ADEPTA SORORITAS unit from your army can perform up to two Acts of Faith per phase, instead of just one.",
-      "ruleTextZh": "友軍每支戰鬥修女單位每階段最多可發動 **2 次信仰奇蹟**（而非 1 次）！搭配噴射背包天使軍團光環計謀，極致放大奇蹟骰價值。",
+      "ruleTextZh": "友軍每支戰鬥修女單位每階段最多可發動 **2 次信仰奇蹟**（而非 1 次）！搭配跳躍背包天使軍團光環計謀，極致放大奇蹟骰價值。",
       "enhancements": [
         {
           "id": "as-enh-aof-divine-aspect",
@@ -313,9 +313,9 @@
           "whenEn": "Any phase, after suffering a mortal wound.",
           "whenZh": "任一階段承受致命傷時。",
           "targetEn": "That unit or a friendly JUMP PACK unit within 3\".",
-          "targetZh": "受創單位或 3\" 內噴射背包修女。",
+          "targetZh": "受創單位或 3\" 內跳躍背包修女。",
           "effectEn": "FNP 5+ vs mortal wounds (also projects a 3\" aura if used on a JUMP PACK unit).",
-          "effectZh": "獲得對致命傷 5+ 無懼傷痛（若用於噴射背包單位，同時賦予 3\" 內友軍）！",
+          "effectZh": "獲得對致命傷 5+ 無懼傷痛（若用於跳躍背包單位，同時賦予 3\" 內友軍）！",
           "isCounterPlay": true
         },
         {
@@ -335,7 +335,7 @@
           "targetEn": "One ADEPTA SORORITAS unit.",
           "targetZh": "1 支修女單位。",
           "effectEn": "Until end of turn, ignore all modifiers to stats, BS/WS, and rolls (except saves); 3\" aura if JUMP PACK.",
-          "effectZh": "本回合無視體質、BS/WS 與骰值減益（不含豁免）；若為噴射背包則擴散成 3\" 光環！"
+          "effectZh": "本回合無視體質、BS/WS 與骰值減益（不含豁免）；若為跳躍背包則擴散成 3\" 光環！"
         },
         {
           "id": "as-st-aof-faith-and-fury",
@@ -372,9 +372,9 @@
           "whenEn": "Opponent's Shooting phase or Fight phase, when targeted.",
           "whenZh": "對手射擊或近戰階段被瞄準時。",
           "targetEn": "One ADEPTA SORORITAS INFANTRY or nearby JUMP PACK unit.",
-          "targetZh": "1 支修女步兵或 3\" 內噴射背包單位。",
+          "targetZh": "1 支修女步兵或 3\" 內跳躍背包單位。",
           "effectEn": "-1 to Hit rolls against your unit (3\" aura for Infantry if used on JUMP PACK unit).",
-          "effectZh": "敵軍對本隊攻擊命中 -1（若用於噴射背包，同時保護 3\" 內步兵）！",
+          "effectZh": "敵軍對本隊攻擊命中 -1（若用於跳躍背包，同時保護 3\" 內步兵）！",
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
@@ -418,7 +418,7 @@
           "whenEn": "End of opponent's Fight phase.",
           "whenZh": "對手近戰階段結束時。",
           "targetEn": "One unengaged ADEPTA SORORITAS JUMP PACK unit.",
-          "targetZh": "1 支未接戰的噴射背包修女單位。",
+          "targetZh": "1 支未接戰的跳躍背包修女單位。",
           "effectEn": "Remove from battlefield and place into Strategic Reserves.",
           "effectZh": "撤離戰場進入戰略預備隊，下回合重新空降！",
           "isCounterPlay": true
@@ -1028,7 +1028,7 @@
           "nameZh": "急迫聖號",
           "points": 15,
           "restrictionEn": "Canoness with Jump Pack model only.",
-          "restrictionZh": "僅限噴射背包修女長。",
+          "restrictionZh": "僅限跳躍背包修女長。",
           "textEn": "At the end of your opponent's Fight phase, if unengaged, place this unit in Strategic Reserves.",
           "textZh": "對手近戰階段結束若未接戰，可免費收起進戰略預備隊！",
           "eligibleUnitIds": [
@@ -2656,7 +2656,7 @@
     {
       "id": "as-canoness-jump-pack",
       "nameEn": "Canoness with Jump Pack",
-      "nameZh": "噴射背包修女長",
+      "nameZh": "跳躍背包修女長",
       "role": "Character",
       "maxCopies": 3,
       "pointsTiers": [

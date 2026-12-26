@@ -52,6 +52,24 @@ function describeLock(check: AddUnitCheck): string {
   return check.shortBy > 0 ? `${check.count > 0 ? '再加 1 隊' : '分數不夠，'}還差 ${check.shortBy} 分` : '';
 }
 
+/** The info sheet opens from the unit's name, which many players tap to add it: let them do so right there. */
+const AddFromInfo: React.FC<{ check?: AddUnitCheck; onAdd: () => void }> = ({ check, onAdd }) =>
+  check ? (
+    <button
+      type="button"
+      data-testid="unit-info-add"
+      disabled={!check.canAdd}
+      onClick={onAdd}
+      className="w-full min-h-[48px] rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      {check.canAdd
+        ? `${check.count > 0 ? `已有 ${check.count} 隊，再加 1 隊` : '加入軍表'}（${check.nextCost} 分）`
+        : check.limit === 1 && check.count > 0
+          ? '已經在軍表裡'
+          : describeLock(check) || '現在不能加入'}
+    </button>
+  ) : null;
+
 /** Step 1: only which models are on the table. Wargear, leaders and size wait for step 2. */
 /** The price in the list already includes default wargear that costs points; swapping it makes the unit cheaper. */
 const hasPaidDefault = (unit: UnitDatasheet) =>
@@ -74,7 +92,11 @@ export const PickStep: React.FC<{
     clearRoster,
     replacedRoster,
     restoreReplacedRoster,
+    showToast,
   } = useAppStore();
+  /** Units that fitted when the button was pressed; frozen, so no row moves away under the finger while adding */
+  const [fits, setFits] = useState<{ factionId: string; ids: Set<string> } | null>(null);
+  const fitIds = fits?.factionId === roster.factionId ? fits.ids : null;
   const [search, setSearch] = useState('');
   const [manageOpen, setManageOpen] = useState(false);
   const [showLegends, setShowLegends] = useState(false);
@@ -102,12 +124,14 @@ export const PickStep: React.FC<{
     return units.filter(
       (u) =>
         matchesFilter(u, filter) &&
+        (!fitIds || fitIds.has(u.id) || instancesByUnitId.has(u.id)) &&
         (!q ||
           (u.nameZh ?? '').toLowerCase().includes(q) ||
           u.nameEn.toLowerCase().includes(q) ||
           u.keywords.some((k) => k.toLowerCase().includes(q)))
     );
-  }, [units, filter, search]);
+  }, [units, filter, search, fitIds, instancesByUnitId]);
+  const tooDearCount = units.filter((u) => (checks.get(u.id)?.shortBy ?? 0) > 0 && !instancesByUnitId.has(u.id)).length;
 
   return (
     <div className="space-y-4" data-testid="builder-pick-step">
@@ -227,6 +251,23 @@ export const PickStep: React.FC<{
             </label>
           )}
         </div>
+        {(fitIds || (roster.units.length > 0 && tooDearCount > 0)) && (
+          <button
+            type="button"
+            data-testid="pick-only-fits"
+            aria-pressed={fitIds !== null}
+            onClick={() =>
+              setFits(
+                fitIds
+                  ? null
+                  : { factionId: roster.factionId, ids: new Set(units.filter((u) => checks.get(u.id)?.canAdd).map((u) => u.id)) }
+              )
+            }
+            className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold cursor-pointer"
+          >
+            {fitIds ? '顯示全部單位' : `只看剩下的分數放得進去的（隱藏 ${tooDearCount} 種）`}
+          </button>
+        )}
       </section>
 
       <section className="space-y-2">
@@ -418,6 +459,11 @@ export const PickStep: React.FC<{
           rosterUnit={instancesByUnitId.get(infoUnit.id)?.[0]}
           factionId={roster.factionId}
           onClose={() => setInfoUnit(null)}
+          footer={<AddFromInfo check={checks.get(infoUnit.id)} onAdd={() => {
+            addUnitToRoster(infoUnit);
+            setInfoUnit(null);
+            showToast(`已加入「${infoUnit.nameZh ?? infoUnit.nameEn}」`, 'success');
+          }} />}
         />
       )}
     </div>

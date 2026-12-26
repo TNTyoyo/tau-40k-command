@@ -110,7 +110,7 @@ async function setup(A: Phone, B: Phone) {
       await p.tap(p.id('quick-own-phone'), '各用自己的手機'); await p.tap(p.id('quick-roll'), '幫我們擲骰');
       await p.tap(p.id('quick-attacker-A'), '約定鈦帝國＝進攻方');
       firstIsA = (await p.id('quick-first-A').getAttribute('aria-pressed')) === 'true';
-      story.push(`${p.who}用快速開始：貼代碼、擲骰，${firstIsA ? FACTION.A : FACTION.B}先攻。`);
+      story.push(`${p.who}用快速開始：貼代碼、擲骰，${firstIsA ? FACTION.A : FACTION.B}先手。`);
       await p.snap('quick-ready'); await p.tap(p.id('quick-launch'), '開始對戰'); await p.page.waitForTimeout(300);
       continue;
     }
