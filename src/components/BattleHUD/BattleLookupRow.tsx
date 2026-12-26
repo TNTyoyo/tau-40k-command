@@ -34,6 +34,7 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
                 {!dead && saves[u.instanceId] && (
                   <span className="block text-xs font-normal text-[var(--text-muted)]">{saves[u.instanceId]}</span>
                 )}
+                {!dead && u.isBattleShocked && <span className="block text-xs text-red-500">震懾中：OC 0</span>}
               </span>
               <span className="text-xs text-[var(--text-muted)] text-right shrink-0">
                 {dead
@@ -177,7 +178,16 @@ export const BattleLookupRow: React.FC<{
           testId="lookup-opponent"
           onClose={close}
         >
-          <UnitList units={oppSlot.liveUnits} roster={oppSlot.rosterSnapshot} factionId={oppSlot.factionId} />
+          <div className="space-y-2">
+            <UnitWoundPanel
+              testId="lookup-opp-wounds"
+              title={`記錄${side.opponent}扣血`}
+              units={oppSlot.liveUnits.filter((u) => !u.embarkedInInstanceId)}
+              saves={getSaveLabels(oppSlot.liveUnits, oppSlot.rosterSnapshot, oppSlot.factionId)}
+              onAdjust={adjustOpponentUnitWounds}
+            />
+            <UnitList units={oppSlot.liveUnits} roster={oppSlot.rosterSnapshot} factionId={oppSlot.factionId} />
+          </div>
         </LookupSheet>
       )}
       {!oppSlot && (

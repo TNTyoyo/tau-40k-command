@@ -1273,7 +1273,7 @@ export function applyAttacksToOpponentUnit(
   return updateOpponentUnit(battle, instanceId, (u) => applyAttackDamage(u, damagePerAttack).unit);
 }
 
-function updateOpponentUnit(
+export function updateOpponentUnit(
   battle: ActiveBattleState,
   instanceId: string,
   updater: (u: LiveUnitState) => LiveUnitState

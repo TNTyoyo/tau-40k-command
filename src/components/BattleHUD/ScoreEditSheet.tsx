@@ -1,5 +1,6 @@
 import React from 'react';
 import { calculateScoreTotals, isRound1PrimaryLocked } from '../../core/battle-engine.ts';
+import { roundVpCap } from '../../core/round-score.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -26,7 +27,7 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
     const value = row[field];
     const locked =
       row.round === 1 && field.endsWith('Primary') && isRound1PrimaryLocked(battle) && value === 0;
-    const set = (v: number) => updateRoundScore(row.round, field, Math.max(0, Math.min(15, v)));
+    const set = (v: number) => updateRoundScore(row.round, field, v);
     return (
       <div key={field} className="flex items-center justify-between gap-2">
         <span className="min-w-0 text-sm font-semibold">{label}</span>
@@ -48,7 +49,7 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
                   key={delta}
                   type="button"
                   aria-label={`第 ${row.round} 回合${label}${delta < 0 ? '減' : '加'} ${Math.abs(delta)} 分`}
-                  disabled={delta < 0 ? value <= 0 : value >= 15}
+                  disabled={delta < 0 ? value <= 0 : value >= roundVpCap(row.round, field)}
                   onClick={() => set(value + delta)}
                   className={btnClass}
                 >

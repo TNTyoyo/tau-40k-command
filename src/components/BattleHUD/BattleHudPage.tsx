@@ -68,6 +68,10 @@ import { BattleFinishedCard } from './BattleFinishedCard.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { sortActedLast } from './DiceStepCoachSheet.tsx';
 import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
+import { planQuickVp, type VpKind } from '../../core/round-score.ts';
+import { ActionTally, getActionTasks } from './ActionTally.tsx';
+import { BattleShockList } from './BattleShockList.tsx';
+import { ScoreEditSheet } from './ScoreEditSheet.tsx';
 import { ReactionBar } from './ReactionBar.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
@@ -108,6 +112,7 @@ export const BattleHudPage: React.FC = () => {
     castStratagem,
     adjustUnitWounds,
     updateLiveUnit,
+    updateOpponentUnit,
     disembarkUnit,
     toggleOncePerBattle,
     toggleGuidedUnit,
@@ -136,6 +141,8 @@ export const BattleHudPage: React.FC = () => {
   const [showLogs, setShowLogs] = useState(false);
   const [showChargeRules, setShowChargeRules] = useState(false);
   const [scoreboardOpen, setScoreboardOpen] = useState(false);
+  const [quickVpKind, setQuickVpKind] = useState<VpKind>('primary');
+  const [scoreEditOpen, setScoreEditOpen] = useState(false);
   const [battleMoreOpen, setBattleMoreOpen] = useState(false);
   const [mobileHudToolsOpen, setMobileHudToolsOpen] = useState(false);
   const battleMoreRef = useRef<HTMLDivElement | null>(null);
@@ -304,7 +311,7 @@ export const BattleHudPage: React.FC = () => {
   const unitsInReserves = battle.liveUnits.filter(
     (u) => u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
   );
-  const belowHalfUnits = battle.liveUnits.filter((u) => isBelowHalfStrength(u));
+  const belowHalfUnits = battle.liveUnits.filter((u) => u.deploymentStatus === 'board' && isBelowHalfStrength(u));
   const embarkedUnits = battle.liveUnits.filter(
     (u) => u.deploymentStatus === 'board' && Boolean(u.embarkedInInstanceId)
   );
@@ -377,61 +384,11 @@ export const BattleHudPage: React.FC = () => {
   };
 
   const adjustQuickVp = (side: 'mine' | 'opponent', delta: number) => {
-    guardTouch(() => asOneStep(() => {
-      const rs = battle.roundScores.find((r) => r.round === battle.round);
-      if (!rs) return;
-      const primaryKey = side === 'mine' ? 'myPrimary' : 'oppPrimary';
-      const secondaryKey = side === 'mine' ? 'mySecondary' : 'oppSecondary';
-      const sideLabel = side === 'mine' ? '我方' : '對手';
-
-      // Decks without round 1 primary scoring: apply quick VP directly to Secondary
-      if (battle.round === 1 && isRound1PrimaryLocked(battle)) {
-        const curSec = rs[secondaryKey];
-        const nextSec = Math.max(0, Math.min(15, curSec + delta));
-        if (nextSec === curSec) {
-          notify(
-            delta > 0
-              ? `R1 不計主線，${sideLabel} R1 次要已達單回合上限 15 VP`
-              : `${sideLabel} R1 分數已為 0 VP`,
-            'warn'
-          );
-          return;
-        }
-        updateRoundScore(1, secondaryKey, nextSec);
-        return;
-      }
-
-      const curPri = rs[primaryKey];
-      const curSec = rs[secondaryKey];
-      if (delta > 0) {
-        if (curPri < 15) {
-          const addedPri = Math.min(15 - curPri, delta);
-          updateRoundScore(battle.round, primaryKey, curPri + addedPri);
-          const overflow = delta - addedPri;
-          if (overflow > 0 && curSec < 15) {
-            updateRoundScore(battle.round, secondaryKey, Math.min(15, curSec + overflow));
-          }
-        } else if (curSec < 15) {
-          updateRoundScore(battle.round, secondaryKey, Math.min(15, curSec + delta));
-        } else {
-          notify(`${sideLabel} R${battle.round} 主／次要皆已達單回合上限（各 15 VP）`, 'warn');
-        }
-      } else {
-        const dec = Math.abs(delta);
-        if (curPri > 0) {
-          const subPri = Math.min(curPri, dec);
-          updateRoundScore(battle.round, primaryKey, curPri - subPri);
-          const rem = dec - subPri;
-          if (rem > 0 && curSec > 0) {
-            updateRoundScore(battle.round, secondaryKey, Math.max(0, curSec - rem));
-          }
-        } else if (curSec > 0) {
-          updateRoundScore(battle.round, secondaryKey, Math.max(0, curSec - dec));
-        } else {
-          notify(`${sideLabel} R${battle.round} 分數已為 0 VP（若需調整前幾回合請展開完整計分板）`, 'info');
-        }
-      }
-    }));
+    guardTouch(() => {
+      const plan = planQuickVp(battle, side, quickVpKind, delta);
+      if ('field' in plan) updateRoundScore(battle.round, plan.field, plan.value);
+      if (plan.warnZh) notify(plan.warnZh, 'warn');
+    });
   };
 
   const toggleStep = (stepKey: string) =>
@@ -560,7 +517,7 @@ export const BattleHudPage: React.FC = () => {
     return (
       <div
         key={key}
-        className={`rounded-xl border px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs transition ${
+        className={`rounded-xl border px-3 py-1 flex flex-wrap items-center justify-between gap-2 text-xs transition ${
           done
             ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)]'
             : 'border-[var(--border-main)] bg-[var(--bg-inset)]'
@@ -569,7 +526,7 @@ export const BattleHudPage: React.FC = () => {
         <button
           type="button"
           onClick={() => toggleStep(key)}
-          className="flex items-center gap-2 text-left flex-1 min-w-[180px] cursor-pointer"
+          className="min-h-[44px] flex items-center gap-2 text-left flex-1 min-w-[180px] cursor-pointer"
         >
           {done ? (
             <CheckSquare className="w-4 h-4 text-[var(--status-ok-text)] shrink-0" />
@@ -781,11 +738,40 @@ export const BattleHudPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Which kind of points the + / - buttons below change: primary and secondary have separate limits */}
+          <div className="flex items-center gap-1.5" role="group" aria-label="加減分要算在哪一種任務">
+            <span className="text-[11px] font-bold text-[var(--text-muted)] shrink-0">加到</span>
+            {(['primary', 'secondary'] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={quickVpKind === k}
+                data-testid={`quick-vp-${k}`}
+                onClick={() => setQuickVpKind(k)}
+                className={`flex-1 min-h-[44px] rounded-lg border text-xs font-black cursor-pointer ${
+                  quickVpKind === k
+                    ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                    : 'border-[var(--border-main)] text-[var(--text-muted)]'
+                }`}
+              >
+                {k === 'primary' ? '主要任務' : '次要任務'}
+              </button>
+            ))}
+            <button
+              type="button"
+              data-testid="classic-edit-score"
+              onClick={() => setScoreEditOpen(true)}
+              className="min-h-[44px] px-2.5 rounded-lg border border-[var(--border-strong)] text-xs font-bold cursor-pointer shrink-0"
+            >
+              改各回合
+            </button>
+          </div>
+
           {/* Row 2: Hero VP & CP Scoreboard Grid (compact 2-col on mobile to save vertical space!) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
             {/* Mine Dashboard Tile */}
-            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-[var(--faction-primary)] bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex items-center justify-between sm:justify-center gap-1 sm:gap-6">
-              <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 min-w-0">
+            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-[var(--faction-primary)] bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex flex-wrap items-center justify-between sm:justify-center gap-1 sm:gap-6">
+              <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 shrink-0">
                 <div className="flex items-baseline gap-0.5 sm:flex-col sm:leading-none shrink-0">
                   <span className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)]">我</span>
                   <span className="text-[10px] sm:text-[11px] font-display font-bold text-[var(--faction-text)]">VP</span>
@@ -799,8 +785,13 @@ export const BattleHudPage: React.FC = () => {
                   >
                     <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
-                  <span className="min-w-[1.6rem] sm:min-w-[2.4rem] text-center font-display text-lg sm:text-[26px] font-bold leading-none text-[var(--faction-text)] tabular-nums">
+                  <span className="min-w-[1.6rem] sm:min-w-[2.4rem] flex flex-col items-center">
+                    <span className="text-center font-display text-lg sm:text-[26px] font-bold leading-none text-[var(--faction-text)] tabular-nums">
                     {totals.myTotal}
+                  </span>
+                    <span className="text-[10px] leading-tight text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+                      主{totals.myPrimary} 次{totals.mySecondary}
+                    </span>
                   </span>
                   <button
                     type="button"
@@ -849,8 +840,8 @@ export const BattleHudPage: React.FC = () => {
             </div>
 
             {/* Opponent Dashboard Tile */}
-            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-red-500 bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex items-center justify-between sm:justify-center gap-1 sm:gap-6">
-              <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 min-w-0">
+            <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-red-500 bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex flex-wrap items-center justify-between sm:justify-center gap-1 sm:gap-6">
+              <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 shrink-0">
                 <div className="flex items-baseline gap-0.5 sm:flex-col sm:leading-none shrink-0">
                   <span className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)]">敵</span>
                   <span className="text-[10px] sm:text-[11px] font-display font-bold text-red-400">VP</span>
@@ -864,8 +855,13 @@ export const BattleHudPage: React.FC = () => {
                   >
                     <Minus className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
-                  <span className="min-w-[1.6rem] sm:min-w-[2.4rem] text-center font-display text-lg sm:text-[26px] font-bold leading-none text-[var(--text-main)] tabular-nums">
+                  <span className="min-w-[1.6rem] sm:min-w-[2.4rem] flex flex-col items-center">
+                    <span className="text-center font-display text-lg sm:text-[26px] font-bold leading-none text-[var(--text-main)] tabular-nums">
                     {totals.oppTotal}
+                  </span>
+                    <span className="text-[10px] leading-tight text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+                      主{totals.oppPrimary} 次{totals.oppSecondary}
+                    </span>
                   </span>
                   <button
                     type="button"
@@ -916,8 +912,8 @@ export const BattleHudPage: React.FC = () => {
 
           {/* Row 3: Compact Mobile Shortcut Row + Collapsible Secondary Controls */}
           <div className="space-y-1.5 text-xs">
-            <div className="flex items-center justify-between gap-1.5">
-              <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0">
                 <button
                   type="button"
                   onClick={() => setOppDrawerOpen(true)}
@@ -1186,6 +1182,13 @@ export const BattleHudPage: React.FC = () => {
           })()}
 
           <ReactionBar battle={battle} faction={faction} />
+          {isOpponentTurn && battle.phase === 'command' && (
+            <BattleShockList
+              owner={side.opponent}
+              units={oppLiveUnits}
+              onSet={(id, isBattleShocked) => guardTouch(() => updateOpponentUnit(id, { isBattleShocked }))}
+            />
+          )}
         </div>
       </section>
 
@@ -1540,29 +1543,11 @@ export const BattleHudPage: React.FC = () => {
                   )}
               </div>
 
-              {belowHalfUnits.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  {belowHalfUnits.map((u) => (
-                    <button
-                      key={u.instanceId}
-                      type="button"
-                      onClick={() =>
-                        guardTouch(() =>
-                          updateLiveUnit(u.instanceId, { isBattleShocked: !u.isBattleShocked })
-                        )
-                      }
-                      className={`min-h-[44px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
-                        u.isBattleShocked
-                          ? 'border-red-500 bg-red-600 text-white'
-                          : 'border-red-500/60 bg-red-500/10 text-red-400'
-                      }`}
-                    >
-                      <ShieldAlert className="w-3.5 h-3.5" />
-                      {u.nameZh}：{u.isBattleShocked ? '已震懾 (OC 0)' : '點擊測震懾'}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <BattleShockList
+                owner={side.mine}
+                units={battle.liveUnits}
+                onSet={(id, isBattleShocked) => guardTouch(() => updateLiveUnit(id, { isBattleShocked }))}
+              />
             </div>
           )}
 
@@ -1679,6 +1664,17 @@ export const BattleHudPage: React.FC = () => {
                 })}
               </div>
             </div>
+          )}
+
+          {battle.phase === 'shooting' && getActionTasks(battle, true).length > 0 && (
+            <details data-testid="classic-actions" className="mb-3 rounded-xl border border-[var(--border-main)]">
+              <summary className="min-h-[44px] px-3 py-2.5 text-sm font-bold cursor-pointer">
+                任務動作做了幾次？（{getActionTasks(battle, true).length} 項）
+              </summary>
+              <div className="px-3 pb-3">
+                <ActionTally battle={battle} withSecondaries />
+              </div>
+            </details>
           )}
 
           {/* SHOOTING PHASE */}
@@ -2562,7 +2558,7 @@ export const BattleHudPage: React.FC = () => {
                                         [lu.instanceId]: !prev[lu.instanceId],
                                       }))
                                     }
-                                    className="min-h-[34px] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+                                    className="min-h-[44px] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
                                   >
                                     {showMoreWeapons ? (
                                       <ChevronUp className="w-4 h-4" />
@@ -2855,6 +2851,7 @@ export const BattleHudPage: React.FC = () => {
       />
 
       {/* Active Match Mission & Battlefield Layout Quick Reference Modal */}
+      {scoreEditOpen && <ScoreEditSheet battle={battle} onClose={() => setScoreEditOpen(false)} />}
       <MissionMapModal
         isOpen={missionModalOpen}
         onClose={() => setMissionModalOpen(false)}

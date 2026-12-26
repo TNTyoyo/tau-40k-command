@@ -48,7 +48,6 @@ import {
 import { getReadyRoster, type ReadyRosterSize } from '../../core/ready-rosters.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import {
-  BATTLEFIELD_LAYOUTS_11E,
   FORCE_DISPOSITIONS,
   FORCE_DISPOSITION_MAP,
   getPrimaryMissionForPairing,
@@ -701,15 +700,38 @@ export const SetupWizardPage: React.FC = () => {
           </span>
         </label>
 
+        <section className={cardClass}>
+          <h2 className="text-base font-black">4. 用哪張地圖？</h2>
+          <div className="grid grid-cols-3 gap-2">
+            {(['A', 'B', 'C'] as const).map((lid) => (
+              <button
+                key={lid}
+                type="button"
+                aria-pressed={layout === lid}
+                data-testid={`quick-layout-${lid}`}
+                onClick={() => setLayout(lid)}
+                className={choiceClass(layout === lid)}
+              >
+                Layout {lid}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">比賽會指定，自己玩就用 A。</p>
+          <details data-testid="quick-map">
+            <summary className="min-h-[44px] py-2.5 text-sm font-bold cursor-pointer">看地圖，擺地形</summary>
+            <BattlefieldLayoutSvg dispositions={[effectiveDispA, effectiveDispB]} layout={layout} />
+          </details>
+        </section>
+
         <p className="text-xs text-[var(--text-muted)] text-center">
-          任務和地圖已照雙方軍表配好。
+          任務已照雙方軍表配好。
           <button
             type="button"
             data-testid="quick-to-full"
             onClick={() => setFlow('full')}
             className="min-h-[44px] px-1 underline underline-offset-4 cursor-pointer"
           >
-            想自己選任務、地圖和部署
+            想自己選任務、安排預備隊
           </button>
         </p>
 
@@ -745,7 +767,7 @@ export const SetupWizardPage: React.FC = () => {
             type="button"
             data-testid="wizard-back-to-quick"
             onClick={() => setFlow('quick')}
-            className="min-h-[36px] px-3 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
             改用快速開始
@@ -820,7 +842,7 @@ export const SetupWizardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleLoadQuickTemplateB(opponentRoster.factionId, targetOppSize)}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs hover:brightness-110 cursor-pointer shrink-0"
+                  className="min-h-[44px] px-3.5 py-1.5 rounded-lg bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs hover:brightness-110 cursor-pointer shrink-0"
                 >
                   一鍵切換對手為 {targetOppLabel} 分範本
                 </button>
@@ -951,7 +973,7 @@ export const SetupWizardPage: React.FC = () => {
                       setOpponentRoster(null);
                       setLiveUnitsB([]);
                     }}
-                    className="text-xs font-bold text-red-400 hover:underline cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] text-xs font-bold text-red-400 hover:underline cursor-pointer"
                   >
                     清除
                   </button>
@@ -981,7 +1003,7 @@ export const SetupWizardPage: React.FC = () => {
                   type="button"
                   onClick={handleImportOpponentCode}
                   disabled={!oppCodeInput.trim()}
-                  className="min-h-[38px] px-3 py-1.5 rounded-lg gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-xs disabled:opacity-40 cursor-pointer shrink-0 hover:brightness-110 transition"
+                  className="min-h-[44px] px-3 py-1.5 rounded-lg gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] font-black text-xs disabled:opacity-40 cursor-pointer shrink-0 hover:brightness-110 transition"
                 >
                   匯入代碼
                 </button>
@@ -1162,7 +1184,7 @@ export const SetupWizardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRollLayout}
-                  className="min-h-[34px] px-3 py-1 rounded-lg border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[44px] px-3 py-1 rounded-lg border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Dices className="w-3.5 h-3.5" />
                   隨機抽配置
@@ -1171,30 +1193,28 @@ export const SetupWizardPage: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-2">
                 {(['A', 'B', 'C'] as const).map((lid) => {
-                  const spec = BATTLEFIELD_LAYOUTS_11E[lid];
                   const active = layout === lid;
                   return (
                     <button
                       key={lid}
                       type="button"
                       onClick={() => setLayout(lid)}
-                      className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                      className={`min-h-[44px] p-2.5 rounded-xl border text-left transition cursor-pointer ${
                         active
                           ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                           : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
                       }`}
                     >
                       <div className="text-xs font-black">Layout {lid}</div>
-                      <div className="text-[11px] opacity-80 truncate">{spec.deploymentStyleZh}</div>
                     </button>
                   );
                 })}
               </div>
 
-              <BattlefieldLayoutSvg layout={layout} />
-              <p className="text-xs text-[var(--text-muted)]">
-                {BATTLEFIELD_LAYOUTS_11E[layout].summaryZh}
-              </p>
+              <BattlefieldLayoutSvg
+                dispositions={[effectiveDispA, effectiveDispB]}
+                layout={layout}
+              />
               <div className="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-[11px] space-y-1">
                 <div className="font-black text-amber-300">v1.7 任務牌組 FAQ 備忘</div>
                 <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-main)]">
@@ -1233,7 +1253,7 @@ export const SetupWizardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleRollTwist}
-                    className="w-full min-h-[36px] rounded-xl border border-purple-400/50 bg-purple-500/15 text-purple-300 text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full min-h-[44px] rounded-xl border border-purple-400/50 bg-purple-500/15 text-purple-300 text-xs font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Dices className="w-3.5 h-3.5" />
                     隨機抽取 1 張異變卡
@@ -1302,7 +1322,7 @@ export const SetupWizardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleRollAttacker}
-                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Dices className="w-4 h-4" />
                 一鍵擲骰拼點
@@ -1387,7 +1407,7 @@ export const SetupWizardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => row.setMode('tactical')}
-                    className={`min-h-[34px] px-3 py-1 rounded-lg border text-xs font-black cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-1 rounded-lg border text-xs font-black cursor-pointer ${
                       row.mode === 'tactical'
                         ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)]'
                         : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
@@ -1398,7 +1418,7 @@ export const SetupWizardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => row.setMode('fixed')}
-                    className={`min-h-[34px] px-3 py-1 rounded-lg border text-xs font-black cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-1 rounded-lg border text-xs font-black cursor-pointer ${
                       row.mode === 'fixed'
                         ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                         : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-muted)]'
@@ -1427,11 +1447,11 @@ export const SetupWizardPage: React.FC = () => {
                 </p>
               </div>
               {opponentRoster && (
-                <div className="inline-flex rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-1">
+                <div className="max-w-full inline-flex flex-wrap rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-1">
                   <button
                     type="button"
                     onClick={() => setFormationTab('A')}
-                    className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       formationTab === 'A'
                         ? 'bg-[var(--accent-gold)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'
@@ -1442,7 +1462,7 @@ export const SetupWizardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setFormationTab('B')}
-                    className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       formationTab === 'B'
                         ? 'bg-[var(--accent-cyan)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'
@@ -1601,7 +1621,7 @@ export const SetupWizardPage: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="min-w-0 max-w-full flex flex-wrap items-center gap-1.5">
                       {/* Attached Leader follows Bodyguard deployment automatically */}
                       {attachedBodyguard ? (
                         <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-[11px] font-bold">
@@ -1619,7 +1639,7 @@ export const SetupWizardPage: React.FC = () => {
                               onClick={() =>
                                 handleDeploymentStatusChange(formationTab, lu.instanceId, st)
                               }
-                              className={`min-h-[30px] px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
+                              className={`min-h-[44px] px-2.5 py-1 rounded-lg border text-[11px] font-bold cursor-pointer ${
                                 lu.deploymentStatus === st
                                   ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
                                   : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
@@ -1641,7 +1661,7 @@ export const SetupWizardPage: React.FC = () => {
                                 )
                               }
                               aria-label={`${displayName} 登車選擇`}
-                              className="tac-input px-2 py-1 text-[11px]"
+                              className="tac-input min-h-[44px] min-w-0 max-w-full px-2 py-1 text-[11px]"
                             >
                               <option value="">徒步部署</option>
                               {transportOptions.map((opt) => (
@@ -1673,7 +1693,7 @@ export const SetupWizardPage: React.FC = () => {
                               )
                             }
                             aria-label={`${displayName} 附掛單位`}
-                            className="tac-input px-2 py-1 text-[11px]"
+                            className="tac-input min-h-[44px] min-w-0 max-w-full px-2 py-1 text-[11px]"
                           >
                             <option value="">獨立行動</option>
                             {eligibleBodyguards.map((opt) => (
@@ -1754,7 +1774,7 @@ export const SetupWizardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRollFirstTurn}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Dices className="w-4 h-4" />
                   一鍵擲骰決定先手
@@ -1868,11 +1888,11 @@ export const SetupWizardPage: React.FC = () => {
                     兩者皆可隨時查閱「對手部隊活卡」並可在實戰頁頂部改成共用一支手機。
                   </div>
                 </div>
-                <div className="inline-flex rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-1">
+                <div className="max-w-full inline-flex flex-wrap rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-1">
                   <button
                     type="button"
                     onClick={() => setDualViewMode('own-phone')}
-                    className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       dualViewMode === 'own-phone'
                         ? 'bg-[var(--accent-gold)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'
@@ -1883,7 +1903,7 @@ export const SetupWizardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setDualViewMode('single-phone')}
-                    className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-1 rounded-lg text-xs font-black cursor-pointer ${
                       dualViewMode === 'single-phone'
                         ? 'bg-[var(--accent-cyan)] text-[var(--bg-page)]'
                         : 'text-[var(--text-muted)]'

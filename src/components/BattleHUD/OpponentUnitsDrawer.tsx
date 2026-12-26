@@ -132,6 +132,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="對手部隊活卡"
+      data-toast-below
       onClick={onClose}
     >
       <div

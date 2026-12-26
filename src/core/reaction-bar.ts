@@ -22,11 +22,14 @@ export interface ReactionOption {
 /** Each player can use the same Stratagem only once per phase (15.01). */
 function usedThisPhase(battle: ActiveBattleState, strat: Stratagem): boolean {
   const name = `發動「${strat.nameZh ?? strat.nameEn}」`;
+  const viewer = battle.viewingPlayer ?? 'A';
   return battle.logs.some(
     (l) =>
       l.round === battle.round &&
       l.turn === battle.activeTurn &&
       l.phase === battle.phase &&
+      // On a shared phone "opponent's turn" means a different player depending on who is on screen
+      (l.by === undefined || l.by === viewer) &&
       l.message.startsWith(name)
   );
 }

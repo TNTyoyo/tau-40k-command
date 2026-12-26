@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Map as MapIcon, Sparkles, Swords, X } from 'lucide-react';
 import {
-  BATTLEFIELD_LAYOUTS_11E,
   FORCE_DISPOSITION_MAP,
   MISSION_FAQ_V1_7_NOTES,
   getEffectivePrimaryMissions,
@@ -45,7 +44,6 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
 
   const { A: effectiveMissionA, B: effectiveMissionB } = getEffectivePrimaryMissions(setup);
 
-  const layoutSpec = setup ? BATTLEFIELD_LAYOUTS_11E[setup.layout] : null;
   const labelA = slotA ? `玩家 A（${slotA.factionNameZh}）` : '玩家 A（我方）';
   const labelB = slotB ? `玩家 B（${slotB.factionNameZh}）` : `玩家 B（${battle.opponentFaction}）`;
 
@@ -65,7 +63,7 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
           <div className="flex items-center gap-2 min-w-0">
             <MapIcon className="w-4 h-4 text-[var(--accent-gold)] shrink-0" />
             <h2 className="text-sm sm:text-base font-black text-[var(--text-main)] truncate">
-              本場任務與地圖速查 · 11E Chapter Approved 2026-27
+              本場地圖與任務
             </h2>
           </div>
           <button
@@ -93,6 +91,27 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
             </div>
           ) : (
             <>
+              {/* The map comes first: it is what people open this for while setting up the table */}
+              <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3 space-y-2">
+                <div className="text-sm font-black">
+                  {dispA?.nameZh} × {dispB?.nameZh}・Layout {setup.layout}
+                </div>
+                <BattlefieldLayoutSvg
+                  dispositions={[setup.dispositionA, setup.dispositionB]}
+                  layout={setup.layout}
+                  attackerLabel={`進攻：${setup.attacker === 'A' ? labelA : labelB}`}
+                  defenderLabel={`防守：${setup.defender === 'A' ? labelA : labelB}`}
+                />
+                <details className="text-xs">
+                  <summary className="min-h-[44px] py-3 font-bold cursor-pointer">賽事常見問題</summary>
+                  <ul className="list-disc pl-4 space-y-0.5">
+                    {MISSION_FAQ_V1_7_NOTES.map((note, idx) => (
+                      <li key={idx}>{note}</li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+
               {/* Top Match Meta Summary */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                 <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3">
@@ -193,35 +212,6 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
                 ))}
               </div>
 
-              {/* Battlefield Layout Diagram */}
-              {layoutSpec && (
-                <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-3.5 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-xs font-black text-[var(--text-main)]">
-                      {layoutSpec.nameZh}
-                    </div>
-                    <span className="text-[11px] text-[var(--text-muted)]">
-                      {layoutSpec.deploymentStyleZh}
-                    </span>
-                  </div>
-                  <BattlefieldLayoutSvg
-                    layout={setup.layout}
-                    attackerLabel={`進攻方（${setup.attacker === 'A' ? '玩家 A' : '玩家 B'}）`}
-                    defenderLabel={`防守方（${setup.defender === 'A' ? '玩家 A' : '玩家 B'}）`}
-                  />
-                  <p className="text-[11px] text-[var(--text-muted)]">
-                    {layoutSpec.summaryZh}（細部賽事地形尺寸請對照官方 Warhammer 40,000 App 對應配置）
-                  </p>
-                  <div className="rounded-xl border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-[11px] space-y-1">
-                    <div className="font-black text-amber-300">v1.7 任務牌組 FAQ 備忘</div>
-                    <ul className="list-disc pl-4 space-y-0.5 text-[var(--text-main)]">
-                      {MISSION_FAQ_V1_7_NOTES.map((note, idx) => (
-                        <li key={idx}>{note}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
             </>
           )}
         </div>

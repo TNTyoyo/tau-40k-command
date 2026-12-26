@@ -1,3 +1,4 @@
+import { clampRoundVp } from '../core/round-score.ts';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import {
@@ -5,6 +6,7 @@ import {
   applyAttacksToOpponentUnit,
   isRound1PrimaryLocked,
   applyOpponentUnitWoundDelta,
+  updateOpponentUnit,
   endCurrentTurn,
   findPreviousTurnSnapshot,
   getActivePlayer,
@@ -227,6 +229,10 @@ interface AppStoreState {
   switchViewingPlayer: (target: 'A' | 'B') => void;
   setDualViewMode: (mode: 'own-phone' | 'single-phone') => void;
   adjustOpponentUnitWounds: (instanceId: string, delta: number) => void;
+  updateOpponentUnit: (instanceId: string, patch: Partial<LiveUnitState>) => void;
+  /** Counts mission actions and markers for the army on screen */
+  adjustActionTally: (task: string, delta: number) => void;
+  setPaintedBonus: (side: 'mine' | 'opponent', on: boolean) => void;
   applyAttacksToOpponent: (instanceId: string, damagePerAttack: number[]) => void;
   attachOpponentRosterMidBattle: (oppRoster: ArmyRoster) => void;
   addQuickTarget: (templateId: string) => void;
@@ -914,6 +920,24 @@ export const useAppStore = create<AppStoreState>()(
       adjustOpponentUnitWounds: (instanceId, delta) =>
         get().updateBattleWithUndo((b) => applyOpponentUnitWoundDelta(b, instanceId, delta)),
 
+      updateOpponentUnit: (instanceId, patch) =>
+        get().updateBattleWithUndo((b) => updateOpponentUnit(b, instanceId, (u) => ({ ...u, ...patch }))),
+
+      adjustActionTally: (task, delta) =>
+        get().updateBattleWithUndo((b) => {
+          const key = `${b.viewingPlayer ?? 'A'}:${task}`;
+          return {
+            ...b,
+            actionTally: { ...b.actionTally, [key]: Math.max(0, (b.actionTally?.[key] ?? 0) + delta) },
+          };
+        }),
+
+      setPaintedBonus: (side, on) =>
+        get().updateBattleWithUndo((b) => ({
+          ...b,
+          [side === 'mine' ? 'myPaintedBonus' : 'oppPaintedBonus']: on,
+        })),
+
       applyAttacksToOpponent: (instanceId, damagePerAttack) =>
         get().updateBattleWithUndo((b) => applyAttacksToOpponentUnit(b, instanceId, damagePerAttack)),
 
@@ -1296,6 +1320,7 @@ export const useAppStore = create<AppStoreState>()(
                 turn: cur.activeTurn,
                 phase: cur.phase,
                 message: `${reason} (-${strat.cp} CP)`,
+                by: cur.viewingPlayer ?? 'A',
               },
               ...cur.logs.slice(0, 49),
             ],
@@ -1556,7 +1581,7 @@ export const useAppStore = create<AppStoreState>()(
               ),
             };
           }
-          const clamped = Math.max(0, Math.min(15, value));
+          const clamped = clampRoundVp(round, field, value);
           return {
             ...b,
             roundScores: b.roundScores.map((rs) =>

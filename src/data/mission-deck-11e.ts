@@ -8,8 +8,7 @@ import type {
 
 /**
  * Warhammer 40,000 11th Edition — Chapter Approved 2026-27: Mission Deck
- * Verified against Wahapedia 11e (Mission Deck 2026-27), Warhammer Event Companion (June 2026),
- * GDM 2026 Force Disposition Matrix, and Rapid Ingress 11e Mission Reference.
+ * Source: Games Workshop, Chapter Approved 2026-27 Mission Deck and the Warhammer Event Companion.
  *
  * Scoring caps (Official 11e Chapter Approved 2026-27):
  * - Primary Mission: max 45 VP (max 15 VP per battle round; End of Battle VP does NOT count toward the 15 VP round limit)
@@ -188,8 +187,8 @@ export const PRIMARY_MISSIONS_11E: PrimaryMission11e[] = [
     oppDisposition: 'disruption',
     summaryZh: '主動搶奪敵控據點並維持非己方領地據點控制權，壓縮對手干擾空間。',
     scoringBulletsZh: [
-      '任意戰鬥輪次：控制 1 個或更多在回合開始時不由您控制的目標（己方領地目標除外）',
-      '第二戰鬥輪次起：每控制 1 個目標（己方領地目標除外）',
+      'R1–R5 回合結束：控制至少 1 個回合開始時還不屬於你的非自家本陣據點 → 2 VP',
+      'R2–R5 指揮階段結束（R5 改回合結束）：每控制 1 個非自家本陣據點 → 3 VP；那個據點在對手領土內，每個再 +3 VP',
     ],
   },
   {
@@ -579,115 +578,6 @@ export const TWIST_CARDS_11E: TwistCard11e[] = [
     specialEffect: 'swap-primaries',
   },
 ];
-
-export interface LayoutTerrainRect {
-  x: number; // 0..60 inches
-  y: number; // 0..44 inches
-  w: number;
-  h: number;
-  kind: 'dense' | 'light';
-}
-
-export interface LayoutObjectiveDot {
-  x: number; // 0..60 inches
-  y: number; // 0..44 inches
-  kind: 'home-a' | 'home-b' | 'central' | 'expansion';
-  label: string;
-}
-
-export interface BattlefieldLayoutSpec {
-  id: BattleLayoutId;
-  nameZh: string;
-  deploymentStyleZh: string;
-  summaryZh: string;
-  /** SVG polygon points in 60x44 coordinate space */
-  attackerZonePoints: string;
-  defenderZonePoints: string;
-  /** Territory dividing dashed line [x1, y1, x2, y2] */
-  territoryDivider: [number, number, number, number];
-  objectives: LayoutObjectiveDot[];
-  terrains: LayoutTerrainRect[];
-}
-
-/**
- * Schematic 44" × 60" Battlefield Layouts A / B / C for novice setup visualization.
- * 設計註記：官方 Warhammer Event Companion 針對 15 組方針配對各設有細部賽事吋數圖（共 45 張），
- * 本工具維持輕量新手友善設計，以 3 種標準佈局原型（對稱長邊／對角包抄／縱深短邊）協助直覺擺桌；正式賽事細部座標請對照官方 40K App。
- */
-export const BATTLEFIELD_LAYOUTS_11E: Record<BattleLayoutId, BattlefieldLayoutSpec> = {
-  A: {
-    id: 'A',
-    nameZh: 'Layout A｜對稱標準（長邊展開）',
-    deploymentStyleZh: '長邊對峙（黎明之戰 / 平衡中線）',
-    summaryZh: '雙方沿 60" 長邊部署，中間保留寬闊交戰帶與 3 處中線據點，最推薦新手首局使用。',
-    attackerZonePoints: '0,0 60,0 60,11 0,11',
-    defenderZonePoints: '0,33 60,33 60,44 0,44',
-    territoryDivider: [0, 22, 60, 22],
-    objectives: [
-      { x: 30, y: 6, kind: 'home-a', label: 'A 本陣' },
-      { x: 30, y: 38, kind: 'home-b', label: 'B 本陣' },
-      { x: 30, y: 22, kind: 'central', label: '中央' },
-      { x: 11, y: 22, kind: 'expansion', label: '左擴張' },
-      { x: 49, y: 22, kind: 'expansion', label: '右擴張' },
-    ],
-    terrains: [
-      { x: 10, y: 12, w: 8, h: 5, kind: 'dense' },
-      { x: 42, y: 27, w: 8, h: 5, kind: 'dense' },
-      { x: 25, y: 15, w: 10, h: 4, kind: 'dense' },
-      { x: 25, y: 25, w: 10, h: 4, kind: 'dense' },
-      { x: 43, y: 12, w: 7, h: 4, kind: 'light' },
-      { x: 10, y: 28, w: 7, h: 4, kind: 'light' },
-    ],
-  },
-  B: {
-    id: 'B',
-    nameZh: 'Layout B｜斜角包抄（對角展開）',
-    deploymentStyleZh: '對角／臨界點交戰（雙中央或錯位擴張）',
-    summaryZh: '部署區呈對角／階梯推進，側翼掩體密集且短兵相接快，適合機動與近戰陣營。',
-    attackerZonePoints: '0,0 26,0 18,44 0,44',
-    defenderZonePoints: '42,0 60,0 60,44 34,44',
-    territoryDivider: [30, 0, 30, 44],
-    objectives: [
-      { x: 8, y: 14, kind: 'home-a', label: 'A 本陣' },
-      { x: 52, y: 30, kind: 'home-b', label: 'B 本陣' },
-      { x: 30, y: 16, kind: 'central', label: '中央①' },
-      { x: 30, y: 28, kind: 'central', label: '中央②' },
-      { x: 18, y: 35, kind: 'expansion', label: '下擴張' },
-      { x: 42, y: 9, kind: 'expansion', label: '上擴張' },
-    ],
-    terrains: [
-      { x: 16, y: 9, w: 6, h: 9, kind: 'dense' },
-      { x: 38, y: 26, w: 6, h: 9, kind: 'dense' },
-      { x: 26, y: 19, w: 8, h: 6, kind: 'dense' },
-      { x: 36, y: 11, w: 6, h: 5, kind: 'light' },
-      { x: 18, y: 28, w: 6, h: 5, kind: 'light' },
-    ],
-  },
-  C: {
-    id: 'C',
-    nameZh: 'Layout C｜縱深對決（短邊推進）',
-    deploymentStyleZh: '短邊對決（鐵錘與鐵砧型縱深）',
-    summaryZh: '沿 44" 短邊縱向開戰，射線縱深長、兩側擴張點分明，考驗遠程火力掩護與預備隊切入。',
-    attackerZonePoints: '0,0 16,0 16,44 0,44',
-    defenderZonePoints: '44,0 60,0 60,44 44,44',
-    territoryDivider: [30, 0, 30, 44],
-    objectives: [
-      { x: 7, y: 22, kind: 'home-a', label: 'A 本陣' },
-      { x: 53, y: 22, kind: 'home-b', label: 'B 本陣' },
-      { x: 30, y: 22, kind: 'central', label: '中央' },
-      { x: 30, y: 8, kind: 'expansion', label: '上擴張' },
-      { x: 30, y: 36, kind: 'expansion', label: '下擴張' },
-    ],
-    terrains: [
-      { x: 19, y: 6, w: 6, h: 8, kind: 'dense' },
-      { x: 35, y: 30, w: 6, h: 8, kind: 'dense' },
-      { x: 19, y: 30, w: 6, h: 8, kind: 'light' },
-      { x: 35, y: 6, w: 6, h: 8, kind: 'light' },
-      { x: 27, y: 15, w: 6, h: 5, kind: 'dense' },
-      { x: 27, y: 24, w: 6, h: 5, kind: 'dense' },
-    ],
-  },
-};
 
 export const MISSION_FAQ_V1_7_NOTES: string[] = [
   '6" 邊緣地形布局可從 6" 處進場執行行動／爭奪目標',

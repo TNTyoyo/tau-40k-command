@@ -494,6 +494,8 @@ export interface BattleLogEntry {
   turn: 'mine' | 'opponent';
   phase: PhaseId;
   message: string;
+  /** Which army did it. "turn" is relative to whoever was on screen, so a shared phone needs this too */
+  by?: 'A' | 'B';
 }
 
 export interface ObserverCasualtyRecord {
@@ -900,6 +902,8 @@ export interface ActiveBattleState {
   teachingStages?: TeachingStages;
   activeSecondaries: string[];
   secondaryDeckState?: SecondaryDeckState;
+  /** Mission actions finished and markers placed, per army, keyed by "player:task" */
+  actionTally?: Record<string, number>;
   roundScores: RoundScore[];
   liveUnits: LiveUnitState[];
   ftgg: FtggState;

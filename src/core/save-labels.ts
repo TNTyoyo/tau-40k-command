@@ -1,5 +1,6 @@
 import type { ArmyRoster, LiveUnitState } from '../types/schema.ts';
 import { getFactionConfig } from './faction-registry.ts';
+import { getFeelNoPain } from './feel-no-pain.ts';
 import { resolveUnitLoadout } from './wargear-engine.ts';
 
 /** "護甲 3+・無敵 5+" for every unit, including wargear that changes the invulnerable save. */
@@ -26,6 +27,8 @@ export function getSaveLabels(
       if (ds.stats.invulnRanged) parts.push(`無敵 ${ds.stats.invulnRanged}（只擋射擊）`);
       if (ds.stats.invulnMelee) parts.push(`無敵 ${ds.stats.invulnMelee}（只擋近戰）`);
     }
+    const fnp = getFeelNoPain(ds);
+    if (fnp !== null) parts.push(`不知痛 ${fnp}+`);
     out[u.instanceId] = parts.join('・');
   }
   return out;

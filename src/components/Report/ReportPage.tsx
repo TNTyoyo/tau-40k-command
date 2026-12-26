@@ -1,6 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { AlertTriangle, CheckCircle2, ChevronDown, ImageDown, Lightbulb, Trash2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronDown, Copy, ImageDown, Lightbulb, Trash2 } from 'lucide-react';
 import { generatePostMatchDebrief, pickLeadAdvice, type DebriefAdvice } from '../../core/debrief-engine.ts';
+import { copyText } from '../../core/clipboard.ts';
+import { buildResultText } from '../../core/result-text.ts';
 import { summarizeReport, type ReportSummary } from '../../core/report-summary.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { MatchReportRecord } from '../../types/schema.ts';
@@ -333,7 +335,7 @@ const NoReports: React.FC<{ hasBattle: boolean; onSample: () => void }> = ({ has
 };
 
 export const ReportPage: React.FC = () => {
-  const { matchHistory, battle, archiveCurrentBattle, addSampleReport } = useAppStore();
+  const { matchHistory, battle, archiveCurrentBattle, addSampleReport, showToast } = useAppStore();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const record = matchHistory.find((r) => r.id === selectedId) ?? matchHistory[0];
@@ -367,6 +369,16 @@ export const ReportPage: React.FC = () => {
               className={`${QUIET_BTN} w-full`}
             >
               <ImageDown className="w-4 h-4" /> 存成圖片，傳給朋友
+            </button>
+            <button
+              type="button"
+              data-testid="report-copy-result"
+              onClick={async () => {
+                if (await copyText(buildResultText(record))) showToast('已複製成績，貼給主辦或朋友就好', 'success');
+              }}
+              className={`${QUIET_BTN} w-full`}
+            >
+              <Copy className="w-4 h-4" /> 複製成績文字
             </button>
             <section data-testid="report-history" className={`${PLATE} px-4 pt-4 pb-1`}>
               <h3 className="gd-title text-base font-black pb-3">打過的對戰（{matchHistory.length}）</h3>

@@ -15,6 +15,8 @@ import {
   X,
 } from 'lucide-react';
 import { calculateScoreTotals, isRound1PrimaryLocked } from '../../core/battle-engine.ts';
+import { canRedrawFree } from '../../core/secondary-deck.ts';
+import { roundVpCap } from '../../core/round-score.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import {
   canDiscardForCp,
@@ -47,6 +49,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
     setSecondaryMode,
     toggleFixedSecondary,
     drawTurnSecondaries,
+    replaceSecondary,
     discardSecondaryForCp,
     discardOppSecondaryForCp,
     scoreSecondaryCard,
@@ -509,7 +512,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                             }))
                           }
                           aria-label={`移除次要任務 ${sec}`}
-                          className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] -m-2 inline-flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -520,6 +523,17 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                       </p>
                       {meta.actionZh && (
                         <p className="text-xs text-[var(--text-muted)] leading-relaxed">動作：{meta.actionZh}</p>
+                      )}
+
+                      {canRedrawFree(battle, sec) && (
+                        <button
+                          type="button"
+                          data-testid="classic-free-redraw"
+                          onClick={() => replaceSecondary(sec, 'free')}
+                          className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-xs font-black cursor-pointer"
+                        >
+                          {meta.freeRedraw?.labelZh}
+                        </button>
                       )}
 
                       {/* 1-Tap Score into Current Round + Discard for CP */}
@@ -533,7 +547,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                                 scoreSecondaryCard(sec, vp, true);
                                 showNotice(`已計入 R${battle.round} 次要 +${vp} VP 並完成「${sec}」`, 'info');
                               }}
-                              className="min-h-[36px] px-2.5 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-xs font-black cursor-pointer"
+                              className="min-h-[44px] px-3 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-xs font-black cursor-pointer"
                             >
                               計 +{vp} VP
                             </button>
@@ -546,7 +560,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                               const res = discardSecondaryForCp(sec);
                               showNotice(res.message, res.cpGranted ? 'info' : 'warn');
                             }}
-                            className={`min-h-[36px] px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
+                            className={`min-h-[44px] px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 cursor-pointer ${
                               extraCpUsedThisRound
                                 ? 'border-[var(--status-warn-border)] bg-[var(--status-warn-bg)] text-[var(--status-warn-text)]'
                                 : 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)]'
@@ -601,7 +615,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                               scoreSecondaryCard(sec, vp, false);
                               showNotice(`已將「${sec}」+${vp} VP 記入第 ${battle.round} 回合次要分數`, 'info');
                             }}
-                            className="min-h-[36px] px-2.5 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-xs font-black cursor-pointer"
+                            className="min-h-[44px] px-3 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-xs font-black cursor-pointer"
                           >
                             R{battle.round} 計 +{vp} VP
                           </button>
@@ -766,7 +780,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                             <input
                               type="number"
                               min={0}
-                              max={15}
+                              max={roundVpCap(rs.round, field)}
                               value={rs[field]}
                               onChange={(e) =>
                                 updateRoundScore(rs.round, field, Number(e.target.value) || 0)

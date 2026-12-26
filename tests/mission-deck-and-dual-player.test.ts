@@ -1,3 +1,4 @@
+import { getBattlefieldMap } from '../src/core/battlefield-map.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
@@ -11,7 +12,6 @@ import { isUnitEligibleForEnhancement } from '../src/core/builder-engine.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
 import { decodeRosterShareCode, encodeRosterShareCode } from '../src/core/rosz-parser.ts';
 import {
-  BATTLEFIELD_LAYOUTS_11E,
   FORCE_DISPOSITIONS,
   getPrimaryMissionForPairing,
   getUnlockedDispositionsForRoster,
@@ -52,7 +52,12 @@ test('Part 3: Complete 11e Mission Deck 2026-27 has 5 Force Dispositions, 25 uni
   assert.equal(FORCE_DISPOSITIONS.length, 5);
   assert.equal(PRIMARY_MISSIONS_11E.length, 25);
   assert.equal(TWIST_CARDS_11E.length, 6);
-  assert.deepEqual(Object.keys(BATTLEFIELD_LAYOUTS_11E).sort(), ['A', 'B', 'C']);
+  // 官方每組方針配對各有 A、B、C 三張地圖（15 組 × 3 = 45 張）
+  for (const a of FORCE_DISPOSITIONS) {
+    for (const b of FORCE_DISPOSITIONS) {
+      for (const layout of ['A', 'B', 'C'] as const) assert.equal(getBattlefieldMap(a.id, b.id, layout)?.layout, layout);
+    }
+  }
 
   // Verify every 5x5 pairing maps to an official mission and symmetric mirrors share the same mission
   const ids = new Set<string>();

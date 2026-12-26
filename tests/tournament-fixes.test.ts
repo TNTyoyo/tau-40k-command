@@ -1,0 +1,163 @@
+import fs from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { applyAttackDamage, attachOpponentRosterToBattle, calculateScoreTotals, createBattleFromRoster, switchBattleViewingPlayer } from '../src/core/battle-engine.ts';
+import { BOARD_H, BOARD_W, describeArea, getBattlefieldMap, insidePoly, listBattlefieldMaps } from '../src/core/battlefield-map.ts';
+import { getFeelNoPain, removeIgnoredWounds } from '../src/core/feel-no-pain.ts';
+import { getFactionConfig } from '../src/core/faction-registry.ts';
+import { decodeGuidedSpot, encodeGuidedSpot } from '../src/core/guided-spot.ts';
+import { getReactionOptions } from '../src/core/reaction-bar.ts';
+import { getReadyRoster } from '../src/core/ready-rosters.ts';
+import { buildResultText } from '../src/core/result-text.ts';
+import { clampRoundVp, planQuickVp } from '../src/core/round-score.ts';
+import { PRIMARY_MISSIONS_11E } from '../src/data/mission-deck-11e.ts';
+import type { ActiveBattleState } from '../src/types/schema.ts';
+import { useAppStore } from '../src/store/useAppStore.ts';
+import { getToastPlacement } from '../src/components/common/toast-placement.ts';
+
+const orks = getFactionConfig('orks');
+const wolves = getFactionConfig('space-wolves');
+function newBattle(patch: Partial<ActiveBattleState> = {}): ActiveBattleState {
+  const mine = getReadyRoster(orks, '1000');
+  const b = attachOpponentRosterToBattle(createBattleFromRoster(mine, orks.baseline), getReadyRoster(wolves, '1000'), mine);
+  return {
+    ...b,
+    round: 2,
+    missionSetup: {
+      missionDeck: 'chapter-approved-2026-27',
+      dispositionA: 'take-and-hold',
+      dispositionB: 'purge-the-foe',
+      layout: 'A',
+      attacker: 'A',
+      defender: 'B',
+      firstTurn: 'A',
+    } as ActiveBattleState['missionSetup'],
+    ...patch,
+  };
+}
+
+test('熟手清單加分只加到選的那一種，不會把次要分記成主要分', () => {
+  const b = newBattle();
+  assert.deepEqual(planQuickVp(b, 'opponent', 'secondary', 5), { field: 'oppSecondary', value: 5 });
+  assert.deepEqual(planQuickVp(b, 'opponent', 'primary', 5), { field: 'oppPrimary', value: 5 });
+  const nearlyFull = { ...b, roundScores: b.roundScores.map((r) => ({ ...r, oppPrimary: 13 })) };
+  const plan = planQuickVp(nearlyFull, 'opponent', 'primary', 5);
+  assert.ok('field' in plan && plan.value === 15 && /只加了 2/.test(plan.warnZh ?? ''), '加不滿時要說清楚');
+  const full = { ...b, roundScores: b.roundScores.map((r) => ({ ...r, oppPrimary: 15 })) };
+  assert.ok(!('field' in planQuickVp(full, 'opponent', 'primary', 1)), '滿了就不加，也不塞到次要');
+});
+
+test('戰鬥結束時的主要分不受每回合 15 分限制，整場仍以 45 分為上限', () => {
+  assert.equal(clampRoundVp(5, 'myPrimary', 25), 25);
+  assert.equal(clampRoundVp(4, 'myPrimary', 25), 15);
+  assert.equal(clampRoundVp(5, 'mySecondary', 25), 15);
+  const b = newBattle();
+  const scored = { ...b, roundScores: b.roundScores.map((r) => ({ ...r, myPrimary: r.round === 5 ? 25 : 10 })) };
+  assert.equal(calculateScoreTotals(scored).myPrimary, 45);
+});
+
+test('共用一支手機：一方用過的反應計謀，不會鎖住另一方', () => {
+  useAppStore.setState({ battle: { ...newBattle(), activeTurn: 'opponent', phase: 'shooting', myCp: 3 }, battleUndoStack: [] });
+  const find = (b: ActiveBattleState) =>
+    getReactionOptions(b, getFactionConfig(b.factionId).baseline).find((o) => o.strat.id === 'core-command-reroll')!;
+  const before = useAppStore.getState().battle!;
+  const reroll = find(before);
+  assert.equal(reroll.blockedZh, undefined);
+  assert.equal(useAppStore.getState().castStratagem(reroll.strat).ok, true);
+  const after = useAppStore.getState().battle!;
+  assert.match(find(after).blockedZh ?? '', /已經用過/, '同一方同一階段只能用一次');
+  // 換對方看：輪到對方防守的同一回合、同一階段
+  const other = switchBattleViewingPlayer(after, 'B');
+  const theirs = { ...other, activeTurn: 'opponent' as const, myCp: 3 };
+  assert.equal(find(theirs).blockedZh, undefined);
+});
+
+test('45 張官方地圖：都在 44×60 桌面內、180 度對稱，本陣據點在自己的部署區', () => {
+  const maps = listBattlefieldMaps();
+  assert.equal(maps.length, 45);
+  assert.equal(new Set(maps.map((m) => m.id)).size, 45);
+  for (const m of maps) {
+    for (const [x, y] of m.areas.flat()) {
+      assert.ok(x > -0.3 && x < BOARD_W + 0.3 && y > -0.3 && y < BOARD_H + 0.3, `${m.id} 地形超出桌面 ${x},${y}`);
+    }
+    const near = ([x, y]: [number, number]) =>
+      m.areas.some((p) => p.some(([a, b]) => Math.hypot(a - (BOARD_W - x), b - (BOARD_H - y)) < 0.05));
+    assert.ok(m.areas.flat().every(near), `${m.id} 不對稱`);
+    const home = (kind: string) => m.objectives.filter((o) => o.kind === kind);
+    assert.equal(home('home-attacker').length, 1, m.id);
+    assert.equal(home('home-defender').length, 1, m.id);
+    assert.ok(insidePoly([home('home-attacker')[0].x, home('home-attacker')[0].y], m.attackerZone), m.id);
+    assert.ok(insidePoly([home('home-defender')[0].x, home('home-defender')[0].y], m.defenderZone), m.id);
+  }
+  const one = getBattlefieldMap('take-and-hold', 'purge-the-foe', 'B');
+  assert.equal(one, getBattlefieldMap('purge-the-foe', 'take-and-hold', 'B'), '方針先後不影響地圖');
+  assert.match(describeArea(one!.areas[0]), /^\(-?[\d.]+", -?[\d.]+"\)、/);
+});
+
+test('每張主要任務卡都寫出能拿幾分', () => {
+  for (const m of PRIMARY_MISSIONS_11E) {
+    assert.ok(m.scoringBulletsZh.some((l) => /\d+ ?VP/.test(l)), `${m.nameZh} 沒寫分數`);
+  }
+});
+
+test('重開 App 會回到近戰的同一小步，換回合就不沿用', () => {
+  const b = newBattle({ phase: 'fight' });
+  const saved = encodeGuidedSpot(b, { scoring: true, fight: 2 });
+  assert.deepEqual(decodeGuidedSpot(b, saved), { scoring: true, fight: 2 });
+  assert.equal(decodeGuidedSpot({ ...b, round: 3 }, saved), null);
+  assert.equal(decodeGuidedSpot({ ...b, phase: 'command' }, saved), null);
+  assert.equal(decodeGuidedSpot(b, '{壞掉的'), null);
+  assert.equal(decodeGuidedSpot(b, null), null);
+});
+
+test('對手的震懾、進場與動作次數可以記錄，也能復原', () => {
+  const b = newBattle();
+  useAppStore.setState({ battle: b, battleUndoStack: [] });
+  const s = () => useAppStore.getState();
+  const foe = b.players!.B.liveUnits[0].instanceId;
+  s().updateOpponentUnit(foe, { isBattleShocked: true });
+  assert.equal(s().battle!.players!.B.liveUnits[0].isBattleShocked, true);
+  s().adjustActionTally('cleanse', 1);
+  s().adjustActionTally('cleanse', -5);
+  s().adjustActionTally('cleanse', 1);
+  assert.equal(s().battle!.actionTally?.['A:cleanse'], 1);
+  s().undoBattleStep();
+  assert.equal(s().battle!.actionTally?.['A:cleanse'], 0);
+});
+
+test('成績文字有雙方總分、主次要分與勝方，塗裝分有算才寫', () => {
+  const b = newBattle({ isFinished: true, round: 5 });
+  useAppStore.setState({
+    battle: { ...b, roundScores: b.roundScores.map((r) => ({ ...r, myPrimary: 5, oppSecondary: 3 })) },
+    battleUndoStack: [],
+    matchHistory: [],
+  });
+  const plain = buildResultText(useAppStore.getState().archiveCurrentBattle()!);
+  assert.match(plain, /25 分（主要 25・次要 0）/);
+  assert.doesNotMatch(plain, /塗裝/);
+  useAppStore.getState().setPaintedBonus('mine', true);
+  const painted = buildResultText(useAppStore.getState().archiveCurrentBattle()!);
+  assert.match(painted, /35 分（主要 25・次要 0・塗裝 10）/);
+  assert.match(painted, /歐克.*勝$/m);
+});
+
+test('共用手機的熟手清單，提示訊息不蓋住切換玩家的按鈕', () => {
+  const at = (dualViewMode?: string) =>
+    getToastPlacement({ activeTab: 'battle', hudViewMode: 'classic', battle: { setupCompleted: true, dualViewMode } });
+  assert.equal(at('single-phone'), 'header');
+  assert.equal(at('own-phone'), 'below-header');
+  // 對手部隊活卡是全螢幕，關閉鈕在右上角：提示要讓開
+  const src = (f: string) => fs.readFileSync(new URL(`../src/components/${f}`, import.meta.url), 'utf8');
+  assert.match(src('BattleHUD/OpponentUnitsDrawer.tsx'), /data-toast-below/);
+  assert.match(src('common/GlobalToast.tsx'), /:has\(\[data-toast-below\]\)_&\]:top-auto/);
+});
+
+test('不知痛：只認「每點傷害都能擋」的能力，擋下的點數不會多扣', () => {
+  assert.equal(getFeelNoPain({ abilities: [{ nameEn: 'Feel No Pain 5+' }] } as never), 5);
+  assert.equal(getFeelNoPain({ abilities: [{ nameEn: 'Feel No Pain 4+ against mortal wounds' }] } as never), null);
+  assert.equal(getFeelNoPain(undefined), null);
+  assert.deepEqual(removeIgnoredWounds([1, 1, 1], 2), [0, 0, 1]);
+  assert.deepEqual(removeIgnoredWounds([1], 0), [1]);
+  const u = { ...newBattle().liveUnits[0], maxModels: 1, currentModels: 1, woundsPerModel: 5, currentModelWounds: 5, totalMaxWounds: 5 };
+  assert.equal(applyAttackDamage(u, removeIgnoredWounds([1, 1, 1], 2)).woundsLost, 1);
+});
