@@ -58,7 +58,7 @@ export const RuleText: React.FC<RuleTextProps> = ({ text, className, onPick, exc
                 e.stopPropagation();
                 (onPick ?? setSelected)(hit);
               }}
-              className={`inline font-semibold underline decoration-dotted underline-offset-4 cursor-pointer transition px-0.5 rounded ${
+              className={`term-hit inline font-semibold underline decoration-dotted underline-offset-4 cursor-pointer transition px-0.5 rounded ${
                 hit.is11eChanged
                   ? 'text-[var(--accent-danger)] decoration-[var(--accent-danger)] hover:bg-red-500/15'
                   : 'text-[var(--accent-cyan)] decoration-[var(--accent-cyan)] hover:bg-sky-500/15'
@@ -96,7 +96,7 @@ export const TermLink: React.FC<{ id: string; className?: string; children: Reac
           e.stopPropagation();
           setOpen(true);
         }}
-        className={`cursor-pointer ${className}`}
+        className={`term-hit cursor-pointer ${className}`}
       >
         {children}
       </button>

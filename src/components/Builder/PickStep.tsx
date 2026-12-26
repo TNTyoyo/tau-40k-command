@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Info, Lock, Minus, Plus, Search } from 'lucide-react';
+import { Check, ChevronDown, Info, Lock, Minus, Plus, Search } from 'lucide-react';
 import { resizeRosterUnit, type AddUnitCheck } from '../../core/builder-engine.ts';
 import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { groupPickUnits, pickPage, type PickGroupId } from '../../core/pick-groups.ts';
 import { hasUnverifiedStats } from '../../core/pending-data.ts';
 import { getReadyRosterSize, type ReadyRosterSize } from '../../core/ready-rosters.ts';
 import { describeUnitRoleZh } from '../../core/unit-role.ts';
@@ -93,6 +94,33 @@ const AddFromInfo: React.FC<{ check?: AddUnitCheck; onAdd: () => void; onDone: (
 
 const ADDED_PAUSE_MS = 700;
 
+/** The first rows and one button for the rest, so a long group never turns into a dozen screens at once. */
+const PickRows: React.FC<{
+  units: UnitDatasheet[];
+  inRoster: (unitId: string) => boolean;
+  renderRow: (unit: UnitDatasheet) => React.ReactNode;
+}> = ({ units, inRoster, renderRow }) => {
+  const [showAll, setShowAll] = useState(false);
+  // Taken once: a row must not disappear under the finger when it is unticked
+  const [pinned] = useState(() => new Set(units.filter((u) => inRoster(u.id)).map((u) => u.id)));
+  const shown = showAll ? units : pickPage(units, pinned);
+  return (
+    <div className="space-y-2">
+      {shown.map(renderRow)}
+      {shown.length < units.length && (
+        <button
+          type="button"
+          data-testid="pick-show-rest"
+          onClick={() => setShowAll(true)}
+          className="w-full min-h-[48px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold cursor-pointer"
+        >
+          再看 {units.length - shown.length} 種
+        </button>
+      )}
+    </div>
+  );
+};
+
 /** Step 1: only which models are on the table. Wargear, leaders and size wait for step 2. */
 /** The price in the list already includes default wargear that costs points; swapping it makes the unit cheaper. */
 const hasPaidDefault = (unit: UnitDatasheet) =>
@@ -154,7 +182,192 @@ export const PickStep: React.FC<{
           u.keywords.some((k) => k.toLowerCase().includes(q)))
     );
   }, [units, filter, search, fitIds, instancesByUnitId]);
+  /** Closed groups first: opening one is one tap, scrolling past ninety units is not */
+  const groups = useMemo(() => groupPickUnits(visibleUnits), [visibleUnits]);
+  const grouped = !search.trim() && !fitIds && groups.length > 1;
+  const [openGroups, setOpenGroups] = useState<Set<PickGroupId>>(() => new Set<PickGroupId>(['battleline']));
+  const toggleGroup = (id: PickGroupId) =>
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   const tooDearCount = units.filter((u) => (checks.get(u.id)?.shortBy ?? 0) > 0 && !instancesByUnitId.has(u.id)).length;
+
+  const renderRow = (unit: UnitDatasheet) => {
+    const instances = instancesByUnitId.get(unit.id) ?? [];
+    const last = instances[instances.length - 1];
+    const check = checks.get(unit.id);
+    if (!check) return null;
+    const { count, limit, canAdd } = check;
+    const name = unit.nameZh ?? unit.nameEn;
+    const lead = isCharacter(unit) ? describeLeadTargetsZh(unit, faction) : '';
+    // A unit that can only be taken once needs nothing but its tick
+    const lock = limit === 1 && count > 0 ? '' : describeLock(check);
+    const points =
+      count > 0
+        ? `${instances.reduce((sum, i) => sum + pointsOf(i.instanceId), 0)} 分`
+        : `${check.nextCost} 分${unit.pointsTiers.length > 1 ? '起' : ''}`;
+
+    return (
+      <div
+        key={unit.id}
+        data-testid={`pick-row-${unit.id}`}
+        className={`gd-plate rounded-2xl border p-3 space-y-2.5 bg-[var(--bg-surface)] ${
+          count > 0 ? 'border-[var(--faction-primary)]/70' : 'border-[var(--border-main)]'
+        }`}
+      >
+        <div className="flex flex-wrap items-center gap-x-3">
+          <button
+            type="button"
+            data-testid={`pick-toggle-${unit.id}`}
+            aria-pressed={count > 0}
+            aria-label={count > 0 ? `取消 1 隊 ${name}` : `勾選 ${name}`}
+            disabled={count === 0 && !canAdd}
+            onClick={() => (last ? removeUnitFromRoster(last.instanceId) : addUnitToRoster(unit))}
+            className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center shrink-0 border transition cursor-pointer disabled:cursor-not-allowed ${
+              count > 0
+                ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
+                : canAdd
+                  ? 'bg-[var(--bg-inset)] text-transparent border-[var(--border-strong)] hover:border-[var(--faction-primary)]'
+                  : 'bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-main)] opacity-60'
+            }`}
+          >
+            {count === 0 && !canAdd ? <Lock className="w-4 h-4" /> : <Check className="w-5 h-5" />}
+          </button>
+
+          <button
+            type="button"
+            data-testid={`unit-info-${unit.id}`}
+            aria-label={`看 ${name} 的說明`}
+            onClick={() => setInfoUnit(unit)}
+            className="min-w-[6rem] flex-1 min-h-[44px] text-left cursor-pointer"
+          >
+            <div className="text-sm font-black text-[var(--text-main)] leading-snug underline decoration-dotted underline-offset-4">
+              {name}
+            </div>
+            <div className="text-xs text-[var(--text-muted)] truncate">
+              <span className="font-mono-hud font-bold text-[var(--text-main)]">{points}</span>
+              {count === 0 && hasPaidDefault(unit) ? '（含要加分的預設裝備）' : ''} ·{' '}
+              {unit.nameEn}
+            </div>
+            <div data-testid={`pick-role-${unit.id}`} className="pt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
+              {describeUnitRoleZh(unit, faction.factionId)}
+            </div>
+          </button>
+
+          <div className="ml-auto flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              data-testid={`unit-hint-${unit.id}`}
+              aria-expanded={openHintId === unit.id}
+              aria-label={`看 ${name} 的主要數值`}
+              onClick={() => setOpenHintId((id) => (id === unit.id ? null : unit.id))}
+              className={`min-h-[44px] min-w-[36px] flex items-center justify-center cursor-pointer ${
+                openHintId === unit.id ? 'text-[var(--faction-text)]' : 'text-[var(--text-muted)]'
+              }`}
+            >
+              <Info className="w-5 h-5" />
+            </button>
+            {limit > 1 && (
+              <>
+                {last && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label={`減少 1 隊 ${name}`}
+                      onClick={() => removeUnitFromRoster(last.instanceId)}
+                      className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center cursor-pointer"
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <span
+                      data-testid={`pick-count-${unit.id}`}
+                      className="w-6 text-center text-sm font-black font-mono-hud tabular-nums"
+                    >
+                      {count}
+                    </span>
+                  </>
+                )}
+                <button
+                  type="button"
+                  data-testid={`pick-add-${unit.id}`}
+                  aria-label={canAdd ? `增加 1 隊 ${name}` : `不能再加 ${name}：${describeLock(check)}`}
+                  disabled={!canAdd}
+                  onClick={() => addUnitToRoster(unit)}
+                  className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center cursor-pointer enabled:hover:border-[var(--faction-primary)] disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {last && unit.pointsTiers.length > 1 && (
+          <div data-testid={`pick-size-${unit.id}`} className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="font-bold">{count > 1 ? `第 ${count} 隊` : '這隊'}幾人？</span>
+            {unit.pointsTiers.map((tier) => (
+              <button
+                key={tier.models}
+                type="button"
+                aria-pressed={last.modelCount === tier.models}
+                onClick={() => updateRosterUnit(last.instanceId, (ru) => resizeRosterUnit(ru, unit, tier.models))}
+                className={`min-h-[44px] px-3 rounded-xl border font-bold cursor-pointer ${
+                  last.modelCount === tier.models
+                    ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-inset)]'
+                }`}
+              >
+                {tier.models} 人
+              </button>
+            ))}
+          </div>
+        )}
+
+        {(lead || lock || (count > 0 && canAdd && check.nextTax > 0)) && (
+          <div className="pl-[56px] text-xs leading-relaxed text-[var(--text-muted)]">
+            {lead && <div>{lead}</div>}
+            {lock ? (
+              <div data-testid={`pick-lock-${unit.id}`} className="font-bold text-amber-600">
+                {lock}
+              </div>
+            ) : (
+              count > 0 &&
+              canAdd &&
+              check.nextTax > 0 && (
+                <div>
+                  再加 1 隊要 {check.nextCost} 分（重複編入加價 {check.nextTax} 分）
+                </div>
+              )
+            )}
+          </div>
+        )}
+
+        {openHintId === unit.id && (
+          <div data-testid="unit-hint" className="space-y-2 pt-2 border-t border-[var(--border-main)]">
+            <dl className="grid grid-cols-4 gap-1.5 text-center">
+              {(
+                [
+                  ['M', '移動', unit.stats.m],
+                  ['T', '韌性', unit.stats.t],
+                  ['Sv', '護甲', unit.stats.sv],
+                  ['W', '血量', unit.stats.w],
+                ] as const
+              ).map(([key, zh, value]) => (
+                <div key={key} className="rounded-xl bg-[var(--bg-inset)] py-1.5">
+                  <dt className="text-xs text-[var(--text-muted)]">
+                    {key} {zh}
+                  </dt>
+                  <dd className="text-base font-black tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-4" data-testid="builder-pick-step">
@@ -294,180 +507,53 @@ export const PickStep: React.FC<{
       </section>
 
       <section className="space-y-2">
-        {visibleUnits.map((unit) => {
-          const instances = instancesByUnitId.get(unit.id) ?? [];
-          const last = instances[instances.length - 1];
-          const check = checks.get(unit.id);
-          if (!check) return null;
-          const { count, limit, canAdd } = check;
-          const name = unit.nameZh ?? unit.nameEn;
-          const lead = isCharacter(unit) ? describeLeadTargetsZh(unit, faction) : '';
-          // A unit that can only be taken once needs nothing but its tick
-          const lock = limit === 1 && count > 0 ? '' : describeLock(check);
-          const points =
-            count > 0
-              ? `${instances.reduce((sum, i) => sum + pointsOf(i.instanceId), 0)} 分`
-              : `${check.nextCost} 分${unit.pointsTiers.length > 1 ? '起' : ''}`;
-
-          return (
-            <div
-              key={unit.id}
-              data-testid={`pick-row-${unit.id}`}
-              className={`gd-plate rounded-2xl border p-3 space-y-2.5 bg-[var(--bg-surface)] ${
-                count > 0 ? 'border-[var(--faction-primary)]/70' : 'border-[var(--border-main)]'
-              }`}
-            >
-              <div className="flex flex-wrap items-center gap-x-3">
-                <button
-                  type="button"
-                  data-testid={`pick-toggle-${unit.id}`}
-                  aria-pressed={count > 0}
-                  aria-label={count > 0 ? `取消 1 隊 ${name}` : `勾選 ${name}`}
-                  disabled={count === 0 && !canAdd}
-                  onClick={() => (last ? removeUnitFromRoster(last.instanceId) : addUnitToRoster(unit))}
-                  className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center shrink-0 border transition cursor-pointer disabled:cursor-not-allowed ${
-                    count > 0
-                      ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] border-transparent'
-                      : canAdd
-                        ? 'bg-[var(--bg-inset)] text-transparent border-[var(--border-strong)] hover:border-[var(--faction-primary)]'
-                        : 'bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-main)] opacity-60'
-                  }`}
-                >
-                  {count === 0 && !canAdd ? <Lock className="w-4 h-4" /> : <Check className="w-5 h-5" />}
-                </button>
-
-                <button
-                  type="button"
-                  data-testid={`unit-info-${unit.id}`}
-                  aria-label={`看 ${name} 的說明`}
-                  onClick={() => setInfoUnit(unit)}
-                  className="min-w-[6rem] flex-1 min-h-[44px] text-left cursor-pointer"
-                >
-                  <div className="text-sm font-black text-[var(--text-main)] leading-snug underline decoration-dotted underline-offset-4">
-                    {name}
-                  </div>
-                  <div className="text-xs text-[var(--text-muted)] truncate">
-                    <span className="font-mono-hud font-bold text-[var(--text-main)]">{points}</span>
-                    {count === 0 && hasPaidDefault(unit) ? '（含要加分的預設裝備）' : ''} ·{' '}
-                    {unit.nameEn}
-                  </div>
-                  <div data-testid={`pick-role-${unit.id}`} className="pt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                    {describeUnitRoleZh(unit, faction.factionId)}
-                  </div>
-                </button>
-
-                <div className="ml-auto flex items-center gap-1 shrink-0">
+        {grouped
+          ? groups.map((g) => {
+              const open = openGroups.has(g.id);
+              const picked = g.units.reduce((n, u) => n + (instancesByUnitId.get(u.id)?.length ?? 0), 0);
+              return (
+                <div key={g.id} className="space-y-2">
                   <button
                     type="button"
-                    data-testid={`unit-hint-${unit.id}`}
-                    aria-expanded={openHintId === unit.id}
-                    aria-label={`看 ${name} 的主要數值`}
-                    onClick={() => setOpenHintId((id) => (id === unit.id ? null : unit.id))}
-                    className={`min-h-[44px] min-w-[36px] flex items-center justify-center cursor-pointer ${
-                      openHintId === unit.id ? 'text-[var(--faction-text)]' : 'text-[var(--text-muted)]'
-                    }`}
+                    data-testid={`pick-group-${g.id}`}
+                    aria-expanded={open}
+                    onClick={() => toggleGroup(g.id)}
+                    className="w-full min-h-[56px] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-inset)] px-4 py-2 flex items-center justify-between gap-3 text-left cursor-pointer"
                   >
-                    <Info className="w-5 h-5" />
-                  </button>
-                  {limit > 1 && (
-                    <>
-                      {last && (
-                        <>
-                          <button
-                            type="button"
-                            aria-label={`減少 1 隊 ${name}`}
-                            onClick={() => removeUnitFromRoster(last.instanceId)}
-                            className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center cursor-pointer"
-                          >
-                            <Minus className="w-4 h-4" />
-                          </button>
-                          <span
-                            data-testid={`pick-count-${unit.id}`}
-                            className="w-6 text-center text-sm font-black font-mono-hud tabular-nums"
-                          >
-                            {count}
-                          </span>
-                        </>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-black">
+                        {g.labelZh}（{g.units.length} 種）
+                      </span>
+                      <span className="block text-xs text-[var(--text-muted)]">{g.noteZh}</span>
+                    </span>
+                    <span className="flex items-center gap-2 shrink-0">
+                      {picked > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-[var(--faction-soft)] text-[var(--faction-text)] text-xs font-black">
+                          已選 {picked} 隊
+                        </span>
                       )}
-                      <button
-                        type="button"
-                        data-testid={`pick-add-${unit.id}`}
-                        aria-label={canAdd ? `增加 1 隊 ${name}` : `不能再加 ${name}：${describeLock(check)}`}
-                        disabled={!canAdd}
-                        onClick={() => addUnitToRoster(unit)}
-                        className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center cursor-pointer enabled:hover:border-[var(--faction-primary)] disabled:opacity-40 disabled:cursor-not-allowed"
-                      >
-                        <Plus className="w-4 h-4" />
-                      </button>
-                    </>
+                      <ChevronDown className={`w-5 h-5 transition ${open ? 'rotate-180' : ''}`} />
+                    </span>
+                  </button>
+                  {open && (
+                    <PickRows
+                      key={`${roster.factionId}-${filter}`}
+                      units={g.units}
+                      inRoster={(id) => instancesByUnitId.has(id)}
+                      renderRow={renderRow}
+                    />
                   )}
                 </div>
-              </div>
-
-              {last && unit.pointsTiers.length > 1 && (
-                <div data-testid={`pick-size-${unit.id}`} className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="font-bold">{count > 1 ? `第 ${count} 隊` : '這隊'}幾人？</span>
-                  {unit.pointsTiers.map((tier) => (
-                    <button
-                      key={tier.models}
-                      type="button"
-                      aria-pressed={last.modelCount === tier.models}
-                      onClick={() => updateRosterUnit(last.instanceId, (ru) => resizeRosterUnit(ru, unit, tier.models))}
-                      className={`min-h-[44px] px-3 rounded-xl border font-bold cursor-pointer ${
-                        last.modelCount === tier.models
-                          ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
-                          : 'border-[var(--border-strong)] bg-[var(--bg-inset)]'
-                      }`}
-                    >
-                      {tier.models} 人
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {(lead || lock || (count > 0 && canAdd && check.nextTax > 0)) && (
-                <div className="pl-[56px] text-xs leading-relaxed text-[var(--text-muted)]">
-                  {lead && <div>{lead}</div>}
-                  {lock ? (
-                    <div data-testid={`pick-lock-${unit.id}`} className="font-bold text-amber-600">
-                      {lock}
-                    </div>
-                  ) : (
-                    count > 0 &&
-                    canAdd &&
-                    check.nextTax > 0 && (
-                      <div>
-                        再加 1 隊要 {check.nextCost} 分（重複編入加價 {check.nextTax} 分）
-                      </div>
-                    )
-                  )}
-                </div>
-              )}
-
-              {openHintId === unit.id && (
-                <div data-testid="unit-hint" className="space-y-2 pt-2 border-t border-[var(--border-main)]">
-                  <dl className="grid grid-cols-4 gap-1.5 text-center">
-                    {(
-                      [
-                        ['M', '移動', unit.stats.m],
-                        ['T', '韌性', unit.stats.t],
-                        ['Sv', '護甲', unit.stats.sv],
-                        ['W', '血量', unit.stats.w],
-                      ] as const
-                    ).map(([key, zh, value]) => (
-                      <div key={key} className="rounded-xl bg-[var(--bg-inset)] py-1.5">
-                        <dt className="text-xs text-[var(--text-muted)]">
-                          {key} {zh}
-                        </dt>
-                        <dd className="text-base font-black tabular-nums">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              )}
-            </div>
-          );
-        })}
+              );
+            })
+          : visibleUnits.length > 0 && (
+              <PickRows
+                key={`${roster.factionId}-${filter}-${search.trim()}-${fitIds ? 'fits' : 'all'}`}
+                units={visibleUnits}
+                inRoster={(id) => instancesByUnitId.has(id)}
+                renderRow={renderRow}
+              />
+            )}
 
         {visibleUnits.length === 0 && (
           <div className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] py-8 text-center text-sm text-[var(--text-muted)]">

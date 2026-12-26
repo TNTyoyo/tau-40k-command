@@ -3,6 +3,7 @@
  *   node --experimental-strip-types scripts/playtest/run.ts [--url=網址] [--seed=數字] [--out=資料夾]
  * 只透過畫面上的按鈕操作 App；讀取 localStorage 只用於老手核對，不會寫入。
  */
+import { DOUBLE_TAP_MS } from '../../src/core/double-tap.ts';
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { getWarlordBonusCpAbility } from '../../src/core/battle-engine.ts';
@@ -36,7 +37,10 @@ class Phone {
   get foe(): Side { return this.side === 'A' ? 'B' : 'A'; }
   async tap(loc: any, what: string, optional = false): Promise<boolean> {
     const t = Date.now();
-    try { await loc.first().click({ timeout: optional ? 500 : 4500 }); this.taps++; if (Date.now() - t > 1200) this.waits.push(`${what}（${((Date.now() - t) / 1000).toFixed(1)} 秒）`); return true; }
+    try { await loc.first().click({ timeout: optional ? 500 : 4500 }); this.taps++; if (Date.now() - t > 1200) this.waits.push(`${what}（${((Date.now() - t) / 1000).toFixed(1)} 秒）`);
+      // App 把太快的第二下「下一步」當成手滑；真人會先看一眼新畫面
+      if (what.includes('下一步')) await this.page.waitForTimeout(DOUBLE_TAP_MS);
+      return true; }
     catch (e: any) { if (!optional) { this.fails.push(`${what}：${String(e.message).split('\n')[0]}`); await this.snap(`fail-${this.fails.length}`); } return false; }
   }
   id(t: string) { return this.page.locator(`[data-testid="${t}"]:visible`); }
@@ -238,6 +242,15 @@ async function veteranProbes(browser: any) {
       if (!kept) { log(VET, '現成軍表練習', 'bug', `用「先用現成軍表直接練習」開打，頁面一重新整理（手機清記憶體、不小心下拉都會），整場對戰就不見了。${notes.practice}`); await page.screenshot({ path: `${OUT}/probe-practice-reload.png` }); }
       await ctx.close();
     })(),
+    (async () => { // 陣營小測驗：6 題答完，用推薦的陣營開打
+      const { ctx, p, page } = await open();
+      await p.tap(p.id('onboarding-quiz'), '陣營小測驗');
+      for (let i = 0; i < 6; i++) { await p.tap(page.locator('[data-testid^=faction-quiz-option-]:visible').nth(i % 4), `第 ${i + 1} 題`); await page.waitForTimeout(DOUBLE_TAP_MS); }
+      notes.quiz = `${await p.id('faction-quiz-style').innerText()}：${await p.id('faction-quiz-best').getAttribute('data-faction')}`;
+      await p.tap(p.id('faction-quiz-try'), '用推薦的陣營試玩'); await p.tap(p.id('onboarding-start-practice'), '開始練習');
+      if (!(await p.guided())) log(VET, '陣營小測驗', 'bug', '用推薦的陣營試玩，沒有進到對戰');
+      await ctx.close();
+    })(),
     (async () => { // 1 分鐘體驗：每一隊都打完一局，不留下任何存檔
       const { ctx, page, p } = await open(); const ends: string[] = [];
       const saved = () => page.evaluate(() => JSON.stringify(localStorage)); const before = await saved();
@@ -283,6 +296,7 @@ async function veteranProbes(browser: any) {
       const { ctx, page, p } = await open();
       await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-space-marines'), '星際戰士');
       const pts = async () => Number(await p.id('builder-total-points').innerText());
+      await p.tap(p.id('pick-group-character'), '打開角色');
       for (const id of await page.locator('[data-testid^=pick-toggle-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!))) {
         if ((await pts()) >= 850) break;
         const box = p.id(id); if (await box.isEnabled()) await p.tap(box, '勾單位');

@@ -150,6 +150,7 @@ export const BattleHudPage: React.FC = () => {
   const [mobileHudToolsOpen, setMobileHudToolsOpen] = useState(false);
   const battleMoreRef = useRef<HTMLDivElement | null>(null);
   const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
+  const [openUnitCards, setOpenUnitCards] = useState<Record<string, boolean>>({});
   const [expandedCardWeapons, setExpandedCardWeapons] = useState<Record<string, boolean>>({});
   const [expandedMoreWeapons, setExpandedMoreWeapons] = useState<Record<string, boolean>>({});
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
@@ -1201,6 +1202,7 @@ export const BattleHudPage: React.FC = () => {
                 round={battle.round}
                 units={battle.liveUnits}
                 onArrive={(id) => guardTouch(() => updateLiveUnit(id, { deploymentStatus: 'board' }))}
+                askRapidIngress="mine"
               />
             </>
           )}
@@ -1369,7 +1371,7 @@ export const BattleHudPage: React.FC = () => {
                         type="button"
                         aria-label={`扣除 ${lu.nameZh} 2 血`}
                         onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -2))}
-                        className="min-h-[44px] px-2 rounded-lg border border-red-500/50 bg-red-500/15 text-red-400 font-mono-hud font-black cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] px-2 rounded-lg border border-red-500/50 bg-red-500/15 text-red-400 font-mono-hud font-black cursor-pointer"
                       >
                         -2
                       </button>
@@ -1377,7 +1379,7 @@ export const BattleHudPage: React.FC = () => {
                         type="button"
                         aria-label={`扣除 ${lu.nameZh} 1 血`}
                         onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, -1))}
-                        className="min-h-[44px] px-2.5 rounded-lg border border-red-500/60 bg-red-500/20 text-red-400 font-mono-hud font-black cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] px-2.5 rounded-lg border border-red-500/60 bg-red-500/20 text-red-400 font-mono-hud font-black cursor-pointer"
                       >
                         -1
                       </button>
@@ -1385,7 +1387,7 @@ export const BattleHudPage: React.FC = () => {
                         type="button"
                         aria-label={`回復 ${lu.nameZh} 1 血`}
                         onClick={() => guardTouch(() => adjustUnitWounds(lu.instanceId, 1))}
-                        className="min-h-[44px] px-2 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] font-mono-hud font-bold cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] px-2 rounded-lg border border-[var(--border-main)] text-[var(--text-muted)] font-mono-hud font-bold cursor-pointer"
                       >
                         +1
                       </button>
@@ -1676,6 +1678,7 @@ export const BattleHudPage: React.FC = () => {
                   round={battle.round}
                   units={oppLiveUnits}
                   onArrive={(id) => guardTouch(() => updateOpponentUnit(id, { deploymentStatus: 'board' }))}
+                  askRapidIngress="opponent"
                 />
               )}
 
@@ -2145,6 +2148,7 @@ export const BattleHudPage: React.FC = () => {
                 const belowHalf = isAtOrBelowHalfStrength(lu, battle.liveUnits);
                 const damaged = isDamagedVehicle(lu, ds?.stats.damagedThreshold);
                 const destroyed = lu.deploymentStatus === 'destroyed';
+                const cardOpen = openUnitCards[lu.instanceId] ?? false;
                 const isObserver = observerIds.has(lu.instanceId);
                 const isGuided = battle.ftgg.guidedUnitIds.includes(lu.instanceId);
                 const canToggleGuided =
@@ -2224,7 +2228,7 @@ export const BattleHudPage: React.FC = () => {
                             </div>
                           </div>
                           <EnhancementNote view={getEnhancementView(faction, ldrDs, ldr.enhancementId)} />
-                          {ldrAbility && (
+                          {cardOpen && ldrAbility && (
                             <div className="text-xs">
                               <RuleText text={ldrAbility.textZh ?? ldrAbility.textEn} />
                             </div>
@@ -2342,8 +2346,20 @@ export const BattleHudPage: React.FC = () => {
                       </div>
                     </div>
 
+                    <button
+                      type="button"
+                      data-testid={`unit-card-open-${lu.instanceId}`}
+                      aria-expanded={cardOpen}
+                      aria-label={`${cardOpen ? '收起' : '看'}「${lu.nameZh}」的數值、武器和技能`}
+                      onClick={() => setOpenUnitCards((prev) => ({ ...prev, [lu.instanceId]: !cardOpen }))}
+                      className="w-full min-h-[44px] flex items-center justify-between gap-2 text-xs font-bold text-[var(--accent-cyan)] border-t border-[var(--border-main)] cursor-pointer"
+                    >
+                      {cardOpen ? '收起' : '看數值、武器和技能'}
+                      {cardOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                    </button>
+
                     {/* Official 40K App-Style 7-Stat Nameplate (M / T / Sv / InSv / W / Ld / OC) */}
-                    {ds && stats && (
+                    {cardOpen && ds && stats && (
                       <UnitStatNameplate
                         m={stats.m}
                         t={stats.t}
@@ -2363,6 +2379,7 @@ export const BattleHudPage: React.FC = () => {
                     )}
 
                     {/* Action & Status Switches */}
+                    {cardOpen && (
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <button
                         type="button"
@@ -2420,9 +2437,10 @@ export const BattleHudPage: React.FC = () => {
                         </button>
                       )}
                     </div>
+                    )}
 
                     {/* Once-Per-Battle Abilities */}
-                    {onceAbilities.length > 0 && (
+                    {cardOpen && onceAbilities.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--border-main)]">
                         <span className="text-xs text-[var(--text-muted)]">每場限一次：</span>
                         {onceAbilities.map((ab) => {
@@ -2446,7 +2464,7 @@ export const BattleHudPage: React.FC = () => {
                     )}
 
                     {/* Collapsible Equipped Weapons & Abilities (Available in ALL Phases) */}
-                    {ds && !destroyed && (() => {
+                    {cardOpen && ds && !destroyed && (() => {
                       const rangedList =
                         synth?.rangedWeapons ??
                         ds.rangedWeapons.map((w) => ({ weapon: w, equippedCount: 1 }));
@@ -2457,8 +2475,8 @@ export const BattleHudPage: React.FC = () => {
                         ...rangedList.map((e) => ({ ...e, kind: 'ranged' as const })),
                         ...meleeList.map((e) => ({ ...e, kind: 'melee' as const })),
                       ];
-                      const weaponsExpanded =
-                        expandedCardWeapons[lu.instanceId] ?? (battle.phase === 'shooting' && isGuided);
+                      // The card itself is already opened on purpose, so its weapons are what the player came for
+                      const weaponsExpanded = expandedCardWeapons[lu.instanceId] ?? true;
 
                       return (
                         <div className="border-t border-[var(--border-main)] pt-2">
@@ -2470,7 +2488,7 @@ export const BattleHudPage: React.FC = () => {
                                 [lu.instanceId]: !weaponsExpanded,
                               }))
                             }
-                            className="w-full py-1 text-xs font-bold text-[var(--accent-cyan)] inline-flex items-center justify-between cursor-pointer"
+                            className="w-full min-h-[44px] py-1 text-xs font-bold text-[var(--accent-cyan)] inline-flex items-center justify-between cursor-pointer"
                           >
                             <span className="inline-flex items-center gap-1.5">
                               <Shield className="w-3.5 h-3.5" />
@@ -2570,7 +2588,7 @@ export const BattleHudPage: React.FC = () => {
                                                   })
                                                 }
                                                 aria-label={`試算 ${w.nameZh ?? w.nameEn}`}
-                                                className="px-2 py-1 rounded-lg border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-sans"
+                                                className="min-h-[44px] min-w-[44px] justify-center rounded-lg border border-[var(--border-main)] hover:border-[var(--accent-gold)] text-[var(--accent-gold)] inline-flex items-center gap-1 cursor-pointer font-sans"
                                               >
                                                 <Calculator className="w-3.5 h-3.5" />
                                               </button>

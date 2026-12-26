@@ -44,6 +44,7 @@ import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
 import { CpEditSheet } from './CpEditSheet.tsx';
 import { ReservesList } from './ReservesList.tsx';
+import { isDoubleTap } from '../../core/double-tap.ts';
 import {
   clearGuidedSpot,
   isDeployDone,
@@ -299,7 +300,12 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
+  // 連點兩下時第二下不算：不然會跳過下一個畫面，最糟是整頁計分沒填就換人
+  const lastNextAt = useRef(-Infinity);
   const handleNext = () => {
+    const now = performance.now();
+    if (isDoubleTap(lastNextAt.current, now)) return;
+    lastNextAt.current = now;
     if (inDeployStep) {
       moveView({ deploy: false });
       return;
@@ -594,7 +600,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 onArrive={(id) => updateOpponentUnit(id, { deploymentStatus: 'board' })}
               />
               {/* 快速介入 (Rapid Ingress) brings my own reserves in during this phase */}
-              <ReservesList owner={side.mine} round={battle.round} units={battle.liveUnits} onArrive={arriveMine} />
+              <ReservesList owner={side.mine} round={battle.round} units={battle.liveUnits} onArrive={arriveMine} askRapidIngress={stages.cp && 'mine'} />
             </>
           )}
           {myWoundPanel(false)}
@@ -826,6 +832,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               round={battle.round}
               units={oppLiveUnits}
               onArrive={(id) => updateOpponentUnit(id, { deploymentStatus: 'board' })}
+              askRapidIngress={stages.cp && 'opponent'}
             />
             {myWoundPanel(false)}
             <details className="text-xs text-[var(--text-muted)] leading-relaxed">

@@ -16,7 +16,7 @@ test('首頁有「查一條規則」入口，按下後在首頁內顯示詞典',
 
 test('查規則畫面有自己的標題，返回鍵回首頁而非選陣營', () => {
   assert.match(source, /intent === 'rule-lookup'\s*\?\s*'查一條規則'/);
-  assert.match(source, /setIntent\(intent === 'confirm-practice' \? 'pick-preset' : 'menu'\)/);
+  assert.match(source, /setIntent\(intent === 'confirm-practice' \? practiceFrom : 'menu'\)/);
   assert.match(source, /intent === 'rule-lookup' \? '返回首頁' : '返回上一題'/);
 });
 

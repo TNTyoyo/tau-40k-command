@@ -10,11 +10,13 @@ test('引導對戰的提示條放在頂列上，其他畫面位置不變', () =>
   assert.equal(getToastPlacement({ activeTab: 'battle', hudViewMode: 'guided', battle }), 'header');
   assert.equal(getToastPlacement({ activeTab: 'battle', hudViewMode: 'classic', battle }), 'below-header');
   assert.equal(getToastPlacement({ activeTab: 'builder', hudViewMode: 'guided', battle }), 'above-bars');
-  assert.equal(getToastPlacement({ activeTab: 'battle', hudViewMode: 'guided', battle: null }), 'above-bars');
-  assert.equal(
-    getToastPlacement({ activeTab: 'battle', hudViewMode: 'guided', battle: { setupCompleted: false } }),
-    'above-bars'
-  );
+});
+
+test('開戰設定的提示條放在頂列上，不蓋住攻守、先手和方針按鈕', () => {
+  for (const hudViewMode of ['guided', 'classic']) {
+    assert.equal(getToastPlacement({ activeTab: 'battle', hudViewMode, battle: null }), 'header');
+    assert.equal(getToastPlacement({ activeTab: 'battle', hudViewMode, battle: { setupCompleted: false } }), 'header');
+  }
 });
 
 test('提示條在頂列上時不讓點擊穿透到看不見的按鈕，點卡片可提早關掉', () => {
