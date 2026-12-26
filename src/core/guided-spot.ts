@@ -41,6 +41,28 @@ export function saveGuidedSpot(b: ActiveBattleState, spot: GuidedSpot): void {
   }
 }
 
+const DEPLOYED_KEY = 'guided-deployed';
+const deployedIds = (): string[] => {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(DEPLOYED_KEY) ?? '[]');
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
+/** 部署只是引導畫面多出來的一步，對戰存檔裡沒有；記住做完了，切陣營或重開才不會退回部署。 */
+export const isDeployDone = (battleId: string): boolean => deployedIds().includes(battleId);
+
+export function markDeployDone(battleId: string, done: boolean): void {
+  const others = deployedIds().filter((id) => id !== battleId);
+  try {
+    localStorage.setItem(DEPLOYED_KEY, JSON.stringify(done ? [battleId, ...others].slice(0, 12) : others));
+  } catch {
+    // 存不了只是要多按一下
+  }
+}
+
 export function clearGuidedSpot(): void {
   try {
     localStorage.removeItem(KEY);

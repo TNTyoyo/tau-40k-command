@@ -304,19 +304,6 @@ export function getDetachmentPlainImpact(detachment: Detachment): string {
   return `這會影響什麼：消耗 ${detachment.dpCost} DP，決定軍隊專屬強化與計謀。`;
 }
 
-/** One-line beginner-friendly impact summary for an enhancement. */
-export function getEnhancementPlainImpact(enh: Enhancement): string {
-  const targetText = enh.isUpgrade
-    ? `可裝給多隊符合條件的單位（${enh.restrictionZh ?? '指定關鍵字'}）`
-    : '限給 1 位非史詩英雄角色 (CHARACTER)';
-  const raw = (enh.textZh ?? enh.textEn ?? '').replace(/\s+/g, ' ').trim();
-  const snippet = raw.split(/[。！？]/)[0]?.slice(0, 40) ?? '';
-  if (snippet) {
-    return `這會影響什麼：+${enh.points} 分，${snippet}${raw.length > snippet.length ? '…' : ''}`;
-  }
-  return `這會影響什麼：+${enh.points} 分，${targetText}。`;
-}
-
 /** One-line beginner-friendly impact summary for a Force Disposition. */
 export function getDispositionPlainImpact(dispositionId: ForceDispositionId): string {
   const meta = FORCE_DISPOSITION_MAP[dispositionId];

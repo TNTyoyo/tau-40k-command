@@ -4,6 +4,9 @@ import { formatKeywordZh, KeywordPill, RuleText } from '../../core/glossary-pars
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import type { RosterUnit, UnitDatasheet, WeaponProfile } from '../../types/schema.ts';
+import { getEnhancementView } from '../../core/enhancement-view.ts';
+import { getFactionConfig } from '../../core/faction-registry.ts';
+import { EnhancementNote } from './EnhancementNote.tsx';
 import { UnitStatNameplate } from './UnitStatNameplate.tsx';
 import { WeaponStatRow } from './WeaponStatRow.tsx';
 
@@ -99,6 +102,9 @@ export const UnitInfoBody: React.FC<{
           </p>
         )}
       </div>
+      {rosterUnit && (
+        <EnhancementNote view={getEnhancementView(getFactionConfig(factionId).baseline, unit, rosterUnit.enhancementId)} />
+      )}
       <WeaponList title={rosterUnit ? '射擊武器' : '可選的射擊武器'} items={ranged} onCalculate={onCalculate} />
       <WeaponList title={rosterUnit ? '近戰武器' : '可選的近戰武器'} items={melee} onCalculate={onCalculate} />
       {unit.abilities.length > 0 && (

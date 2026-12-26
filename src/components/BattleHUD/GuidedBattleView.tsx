@@ -41,7 +41,7 @@ import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
 import { CpEditSheet } from './CpEditSheet.tsx';
 import { ReservesList } from './ReservesList.tsx';
-import { clearGuidedSpot, loadGuidedSpot, saveGuidedSpot } from '../../core/guided-spot.ts';
+import { clearGuidedSpot, isDeployDone, loadGuidedSpot, markDeployDone, saveGuidedSpot } from '../../core/guided-spot.ts';
 import { roundVpCap } from '../../core/round-score.ts';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { BattleLookupRow } from './BattleLookupRow.tsx';
@@ -122,7 +122,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 
   // Show Deployment tutorial step automatically at very start of R1 before moving on
   const [inDeployStep, setInDeployStep] = useState<boolean>(
-    battle.round === 1 && battle.phase === 'command' && battle.logs.length <= 1
+    battle.round === 1 && battle.phase === 'command' && battle.logs.length <= 1 && !isDeployDone(battle.id)
   );
   // Phones drop background tabs in a 3-hour game: come back to the same sub-step after a reload
   const [savedSpot] = useState(() => loadGuidedSpot(battle));
@@ -248,6 +248,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const handleNext = () => {
     if (inDeployStep) {
       setInDeployStep(false);
+      markDeployDone(battle.id, true);
       setPhaseDirect('command');
       scrollToTopInstant();
       return;
@@ -329,6 +330,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     if (idx === 0) {
       if (isFirstTurnOfGame) {
         setInDeployStep(true);
+        markDeployDone(battle.id, false);
       } else if (returnToPreviousTurn()) {
         setInScoringStep(true);
         showToast('已退回上一個回合的計分', 'info');

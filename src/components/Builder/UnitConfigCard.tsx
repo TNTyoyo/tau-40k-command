@@ -7,7 +7,6 @@ import {
 } from '../../core/builder-engine.ts';
 import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
 import { formatRoleZh, KeywordPill } from '../../core/glossary-parser.tsx';
-import { getEnhancementPlainImpact } from '../../core/plain-fix-helper.ts';
 import { getLeadOptions } from '../../core/roster-attachments.ts';
 import {
   getEffectiveChoiceCap,
@@ -250,7 +249,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
     isSquad ? `${rosterUnit.modelCount} 人` : '',
     describeWeaponsZh(loadout),
     rosterUnit.selectedDrones.length > 0 ? `無人機 ×${rosterUnit.selectedDrones.length}` : '',
-    assignedEnhancement ? `強化：${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}` : '',
+    assignedEnhancement
+      ? `強化：${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}`
+      : enhancementOptions.length > 0
+        ? '強化：沒有選'
+        : '',
     attachedTo ? `跟「${labels.get(attachedTo) ?? ''}」一隊` : '',
     leaders.length > 0 ? `${leaders.join('、')}帶隊` : '',
   ]
@@ -413,13 +416,17 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           )}
 
           {(enhancementOptions.length > 0 || enhancementLost) && (
-            <details className="rounded-xl border border-[var(--border-main)]" open={enhancementLost || undefined}>
+            <details
+              data-testid="enhancement-picker"
+              className="rounded-xl border border-[var(--border-main)]"
+              open={enhancementLost || undefined}
+            >
               <summary className="min-h-[44px] px-3 py-2.5 text-sm font-black cursor-pointer">
                 強化（Enhancement）
                 <span className="ml-1.5 text-xs font-semibold text-[var(--text-muted)]">
                   {assignedEnhancement
                     ? `${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}${enhancementLost ? '（目前分遣隊不能用）' : ''}`
-                    : '選填'}
+                    : '沒有選（選填）'}
                 </span>
               </summary>
               <div className="p-3 pt-0 space-y-2">
@@ -439,6 +446,8 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                     <button
                       key={enh.id}
                       type="button"
+                      data-testid={`enhancement-option-${enh.id}`}
+                      data-name={enh.nameZh ?? enh.nameEn}
                       aria-pressed={active}
                       disabled={Boolean(lock)}
                       onClick={() => updateUnit((ru) => ({ ...ru, enhancementId: enh.id }))}
@@ -449,7 +458,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                         <span className="text-xs shrink-0">{lock || `+${enh.points} 分`}</span>
                       </span>
                       <span className="block text-xs font-normal leading-relaxed text-[var(--text-muted)]">
-                        {getEnhancementPlainImpact(enh).replace(/^這會影響什麼：\+\d+ 分，/, '')}
+                        {enh.textZh ?? enh.textEn}
                       </span>
                     </button>
                   );

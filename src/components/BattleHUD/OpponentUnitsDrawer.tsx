@@ -12,6 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { getEnhancementView } from '../../core/enhancement-view.ts';
+import { EnhancementNote } from '../common/EnhancementNote.tsx';
 import { getOpponentLiveUnits, QUICK_TARGET_NAME_MAX, QUICK_TARGET_TEMPLATES, quickTargetSpec } from '../../core/quick-targets.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
@@ -277,7 +279,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                         )}
                         {lu.enhancementNameZh && (
                           <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[11px] font-bold">
-                            {lu.enhancementNameZh}
+                            強化：{lu.enhancementNameZh}
                           </span>
                         )}
                       </div>
@@ -391,6 +393,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
 
                       {isExpanded && (
                         <div className="mt-2 space-y-2 border-t border-[var(--border-main)] pt-2">
+                          <EnhancementNote view={oppFaction ? getEnhancementView(oppFaction, ds, lu.enhancementId) : null} />
                           {/* Weapons Table */}
                           <div className="overflow-x-auto">
                             <table className="w-full text-[11px] font-mono-hud">

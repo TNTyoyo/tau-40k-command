@@ -94,11 +94,19 @@ test('已射擊／已近戰標記在換階段與換回合時清掉，雙方都�
 test('29 個陣營的每個單位都有一句白話定位', () => {
   for (const f of FACTION_CATALOG) {
     for (const u of getFactionConfig(f.id).baseline.units) {
-      const line = describeUnitRoleZh(u);
+      const line = describeUnitRoleZh(u, f.id);
       assert.ok(line.length >= 8 && line.length <= 60, `${f.id}/${u.id}: ${line}`);
       assert.doesNotMatch(line, /NaN|undefined|TODO/);
     }
   }
+});
+
+test('只有隊長能選的近戰武器，不會讓整隊步槍兵變成「主要靠近戰」', () => {
+  const role = (factionId: string, nameEn: string) =>
+    describeUnitRoleZh(getFactionConfig(factionId).baseline.units.find((u) => u.nameEn === nameEn)!, factionId);
+  assert.match(role('space-marines', 'Intercessor Squad'), /能射也能打近戰/);
+  assert.match(role('blood-angels', 'Intercessor Squad'), /能射也能打近戰/);
+  assert.match(role('space-marines', 'Assault Intercessor Squad'), /主要靠衝上去近戰/);
 });
 
 test('玩家看得到的數值不會變成「DD6」，也不外露資料來源待辦字樣', () => {

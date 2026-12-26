@@ -74,6 +74,9 @@ import { ScoreEditSheet } from './ScoreEditSheet.tsx';
 import { ReactionBar } from './ReactionBar.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
+import { EnhancementNote } from '../common/EnhancementNote.tsx';
+import { getEnhancementView } from '../../core/enhancement-view.ts';
+import { withStratagemBlocks } from '../../core/reaction-bar.ts';
 
 function improveSkillDisplay(skill: string): string {
   const m = skill.match(/^(\d)\+$/);
@@ -286,6 +289,8 @@ export const BattleHudPage: React.FC = () => {
   const rosterUnitMap = new Map(viewedRosterUnits.map((ru) => [ru.instanceId, ru]));
   const phaseDef = CORE_RULES.phases.find((p) => p.id === battle.phase) ?? CORE_RULES.phases[0];
   const relevantStrats = getRelevantStratagems(battle, faction);
+  const stratOptions = withStratagemBlocks(battle, faction, relevantStrats);
+  const usableStratCount = stratOptions.filter((o) => !o.blockedZh).length;
   const totals = calculateScoreTotals(battle);
 
   const oppSlotKey: 'A' | 'B' = (battle.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A';
@@ -1394,14 +1399,14 @@ export const BattleHudPage: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-black text-orange-400 inline-flex items-center gap-1.5">
-                <Flame className="w-4 h-4" /> 本階段可用反應計謀 ({relevantStrats.length})
+                <Flame className="w-4 h-4" /> 反應計謀：現在能用 {usableStratCount} 個
               </span>
               <span className="font-mono-hud text-[var(--text-muted)]">
                 我方可用 {battle.myCp} CP
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              {relevantStrats.slice(0, 4).map((st) => (
+              {stratOptions.map(({ strat: st, blockedZh }) => (
                 <div
                   key={st.id}
                   className="tac-inset p-2 pl-3 flex items-center gap-2 text-xs border-orange-500/35"
@@ -1409,12 +1414,19 @@ export const BattleHudPage: React.FC = () => {
                   <details className="min-w-0 flex-1">
                     <summary className="min-h-[44px] py-2 font-black text-[var(--accent-gold)] cursor-pointer">
                       {st.nameZh ?? st.nameEn}
+                      {blockedZh && (
+                        <span className="block font-normal text-[var(--status-warn-text)]">{blockedZh}</span>
+                      )}
                     </summary>
-                    <p className="pb-2 leading-snug text-[var(--text-muted)]">{st.effectZh ?? st.effectEn}</p>
+                    <div className="pb-2 space-y-1 leading-snug text-[var(--text-muted)]">
+                      <p><b>何時：</b>{st.whenZh ?? st.whenEn}</p>
+                      <p><b>對誰：</b>{st.targetZh ?? st.targetEn}</p>
+                      <p><b>效果：</b>{st.effectZh ?? st.effectEn}</p>
+                    </div>
                   </details>
                   <button
                     type="button"
-                    disabled={battle.myCp < st.cp}
+                    disabled={Boolean(blockedZh)}
                     onClick={() =>
                       guardTouch(() => {
                         const res = castStratagem(st, selectedStratTargetId || undefined);
@@ -2199,6 +2211,7 @@ export const BattleHudPage: React.FC = () => {
                               </button>
                             </div>
                           </div>
+                          <EnhancementNote view={getEnhancementView(faction, ldrDs, ldr.enhancementId)} />
                           {ldrAbility && (
                             <div className="text-xs">
                               <RuleText text={ldrAbility.textZh ?? ldrAbility.textEn} />
@@ -2286,6 +2299,7 @@ export const BattleHudPage: React.FC = () => {
                             🛡 {b}
                           </div>
                         ))}
+                        <EnhancementNote view={getEnhancementView(faction, ds, lu.enhancementId)} />
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
@@ -2649,7 +2663,7 @@ export const BattleHudPage: React.FC = () => {
                   </select>
 
                   <div className="space-y-2 max-h-[55vh] overflow-y-auto pr-1">
-                    {relevantStrats.map((st) => (
+                    {stratOptions.map(({ strat: st, blockedZh }) => (
                       <div key={st.id} className="tac-inset p-3 space-y-2 text-xs">
                         <div className="flex items-center justify-between gap-2">
                           <div>
@@ -2687,9 +2701,10 @@ export const BattleHudPage: React.FC = () => {
                               }
                             })
                           }
-                          className="w-full min-h-[44px] py-2 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] hover:bg-[var(--accent-gold)] hover:text-[var(--bg-page)] font-black text-xs transition cursor-pointer"
+                          disabled={Boolean(blockedZh)}
+                          className="w-full min-h-[44px] py-2 rounded-xl border border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] enabled:hover:bg-[var(--accent-gold)] enabled:hover:text-[var(--bg-page)] font-black text-xs transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
-                          發動計謀（-{st.cp} CP）
+                          {blockedZh ?? `發動計謀（-${st.cp} CP）`}
                         </button>
                       </div>
                     ))}

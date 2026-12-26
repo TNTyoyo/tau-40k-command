@@ -86,16 +86,17 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
                 >
                   −1{u.woundsPerModel > 1 ? ' 血' : ' 模'}
                 </button>
-                {(dead || u.currentModels < u.maxModels || u.currentModelWounds < u.woundsPerModel) && (
-                  <button
-                    type="button"
-                    aria-label={`${u.nameZh} 補回 1 血`}
-                    onClick={() => onAdjust(u.instanceId, 1)}
-                    className={`${btnClass} text-[var(--text-muted)]`}
-                  >
-                    按錯 +1
-                  </button>
-                )}
+                {/* Always takes its space: if it popped in, repeated taps on −1 would land on it and heal */}
+                <button
+                  type="button"
+                  aria-label={`${u.nameZh} 補回 1 血`}
+                  onClick={() => onAdjust(u.instanceId, 1)}
+                  className={`${btnClass} text-[var(--text-muted)] ${
+                    dead || u.currentModels < u.maxModels || u.currentModelWounds < u.woundsPerModel ? '' : 'invisible'
+                  }`}
+                >
+                  按錯 +1
+                </button>
               </div>
             </div>
           );

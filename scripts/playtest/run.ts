@@ -238,6 +238,38 @@ async function veteranProbes(browser: any) {
       if (!kept) { log(VET, '現成軍表練習', 'bug', `用「先用現成軍表直接練習」開打，頁面一重新整理（手機清記憶體、不小心下拉都會），整場對戰就不見了。${notes.practice}`); await page.screenshot({ path: `${OUT}/probe-practice-reload.png` }); }
       await ctx.close();
     })(),
+    (async () => { // 不用範本，從零組軍；開打後要看得到自己選的強化
+      const { ctx, page, p } = await open();
+      await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-space-marines'), '星際戰士');
+      const pts = async () => Number(await p.id('builder-total-points').innerText());
+      for (const id of await page.locator('[data-testid^=pick-toggle-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!))) {
+        if ((await pts()) >= 850) break;
+        const box = p.id(id); if (await box.isEnabled()) await p.tap(box, '勾單位');
+      }
+      await p.tap(p.id('checklist-primary-cta'), '下一步：配置部隊');
+      let enh = '';
+      for (const card of await page.locator('[data-testid^=unit-card-toggle-]').all()) {
+        await p.tap(card, '打開部隊'); const picker = page.locator('[data-testid=enhancement-picker] summary'); if (!(await picker.count())) continue; await p.tap(picker, '打開強化'); const opt = page.locator('[data-testid^=enhancement-option-]:enabled').first();
+        if (await opt.count()) { enh = (await opt.getAttribute('data-name')) ?? ''; await p.tap(opt, '選強化'); break; }
+      }
+      const legal = (await p.id('roster-legal').count()) > 0; const total = await pts();
+      if (!enh || !legal) log('從零組軍的新手', '從零組軍', 'stuck', `自己勾單位組軍（${total} 分）：${enh ? `選了強化「${enh}」` : '找不到能選強化的角色'}，${legal ? '軍表合法' : `不能開打：${(await p.id('checklist-primary-cta').innerText()).trim()}`}`);
+      else {
+        await p.tap(p.id('checklist-primary-cta'), '下一步'); await p.id('quick-opponent-select').selectOption('orks');
+        for (const t of ['quick-own-phone', 'quick-attacker-A', 'quick-first-A', 'quick-launch']) await p.tap(p.id(t), t);
+        await p.tap(p.id('guided-lookup-mine'), '我的部隊'); const list = await p.id('lookup-mine').innerText();
+        notes.ownArmy = `從零組出 ${total} 分軍表，選了強化「${enh}」，部隊卡${list.includes(`強化：${enh}`) ? '看得到' : '看不到'}`;
+        if (!list.includes(`強化：${enh}`)) log('從零組軍的新手', '我的部隊', 'bug', `選了強化「${enh}」，開打後部隊卡上看不到`);
+        // 不看畫面、同一個位置連按：按鈕不可以移位，否則扣血會變成補血
+        const panel = p.id('lookup-my-wounds'); await p.tap(panel.locator('summary').first(), '打開扣血');
+        const left = async () => { const { raw } = await p.state(); return raw.liveUnits.reduce((n: number, u: any) => n + (u.currentModels > 0 ? (u.currentModels - 1) * u.woundsPerModel + u.currentModelWounds : 0), 0); };
+        const minus = panel.getByLabel(/ 扣 1 血$/).last(); await minus.scrollIntoViewIfNeeded(); const box = (await minus.boundingBox())!; const before = await left();
+        for (let i = 0; i < 4; i++) { await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await page.waitForTimeout(150); }
+        const lost = before - (await left()); notes.repeatTap = `「−1」同一個位置連按 4 下，扣 ${lost} 血`;
+        if (lost !== 4) log('連按的老手', '記錄扣血', 'bug', notes.repeatTap);
+      }
+      await page.screenshot({ path: `${OUT}/probe-own-army.png` }); await ctx.close();
+    })(),
     (async () => { // 擲骰卡目標體質、交棒按鈕
       const { ctx, page, p } = await open();
       await p.tap(p.id('onboarding-owned-models'), '組軍'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('checklist-ready-1000'), '1000'); await p.tap(p.id('checklist-primary-cta'), '下一步'); await p.id('quick-opponent-select').selectOption('space-marines');

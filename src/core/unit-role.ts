@@ -1,4 +1,6 @@
 import type { UnitDatasheet, WeaponProfile } from '../types/schema.ts';
+import { createDefaultRosterUnit } from './builder-engine.ts';
+import { resolveUnitLoadout } from './wargear-engine.ts';
 
 /** Average of a dice expression such as "D6+3", "2D3" or "4". */
 function averageRoll(value: string | number): number {
@@ -13,8 +15,19 @@ export const estimateWeaponOutput = (w: WeaponProfile): number =>
 
 const bestOutput = (weapons: WeaponProfile[]) => Math.max(0, ...weapons.map(estimateWeaponOutput));
 
+/**
+ * Whether the unit as it comes hits harder in melee, counting how many models carry each weapon.
+ * A thunder hammer only the sergeant may swap to must not send a rifle squad charging in.
+ */
+function fightsBetterThanItShoots(unit: UnitDatasheet, factionId: string): boolean {
+  const loadout = resolveUnitLoadout(unit, createDefaultRosterUnit(unit), factionId);
+  const total = (list: { weapon: WeaponProfile; equippedCount: number }[]) =>
+    Math.max(0, ...list.map((e) => estimateWeaponOutput(e.weapon) * e.equippedCount));
+  return total(loadout.meleeWeapons) > total(loadout.rangedWeapons) * 2;
+}
+
 /** One plain sentence on what a unit is for, worked out only from its own datasheet numbers and keywords. */
-export function describeUnitRoleZh(unit: UnitDatasheet): string {
+export function describeUnitRoleZh(unit: UnitDatasheet, factionId: string): string {
   const has = (k: string) => unit.keywords.some((x) => x.toUpperCase() === k);
   const toughness = Number(unit.stats.t) || 0;
   const wounds = Number(unit.stats.w) || 0;
@@ -40,7 +53,7 @@ export function describeUnitRoleZh(unit: UnitDatasheet): string {
   let job = '不靠武器輸出，主要提供支援';
   if (shoot > 0 && melee > 0) {
     if (shoot > melee * 2) job = `主要靠射擊，最遠 ${reach}"`;
-    else if (melee > shoot * 2) job = '主要靠衝上去近戰';
+    else if (melee > shoot * 2 && fightsBetterThanItShoots(unit, factionId)) job = '主要靠衝上去近戰';
     else job = `能射也能打近戰，最遠射 ${reach}"`;
   } else if (shoot > 0) job = `只靠射擊，最遠 ${reach}"`;
   else if (melee > 0) job = '只能近戰，要靠近才有用';
