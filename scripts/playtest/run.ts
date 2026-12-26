@@ -442,16 +442,16 @@ async function main() {
     act.ask('計分', await act.text(), Q.scoring); if (round === 1 && side === 'A') await act.snap('scoring');
     if (await act.guided()) { // 引導模式：卡片上的「達成 +N 分」
       for (const card of ((await act.state()).raw.activeSecondaries as string[])) {
-        const v = Math.min(15 - tr.s, table.secondaryVp(card, side, kills, took)); if (v <= 0) continue;
-        const b = act.id('guided-secondary-hand').locator('div').filter({ hasText: card }).getByRole('button', { name: `達成 +${v} 分`, exact: true });
-        if (await act.tap(b, `計分 ${card} +${v}`)) tr.s += v;
+        const full = table.secondaryVp(card, side, kills, took); const v = Math.min(15 - tr.s, full); if (v <= 0) continue; // 快到 15 分上限時照樣按整張卡的分數，App 只會補到上限
+        const b = act.id('guided-secondary-hand').locator('div').filter({ hasText: card }).getByRole('button', { name: `達成 +${full} 分`, exact: true });
+        if (await act.tap(b, `計分 ${card} +${full}`)) tr.s += v;
       }
     } else { // 熟手清單：用卡片上的按鈕計次要分
       const sb = act.id('toggle-scoreboard-btn'); await act.tap(sb, '展開計分板');
       for (const card of ((await act.state()).raw.activeSecondaries as string[])) {
-        const v = Math.min(15 - tr.s, table.secondaryVp(card, side, kills, took)); if (v <= 0) continue;
-        const b = act.page.locator('.tac-inset').filter({ hasText: card }).getByRole('button', { name: `計 +${v} VP`, exact: true });
-        if (await act.tap(b, `計分 ${card} +${v}`)) tr.s += v;
+        const full = table.secondaryVp(card, side, kills, took); const v = Math.min(15 - tr.s, full); if (v <= 0) continue; // 快到 15 分上限時照樣按整張卡的分數，App 只會補到上限
+        const b = act.page.locator('.tac-inset').filter({ hasText: card }).getByRole('button', { name: `計 +${full} VP`, exact: true });
+        if (await act.tap(b, `計分 ${card} +${full}`)) tr.s += v;
       }
       await act.tap(sb, '收合計分板');
     }
