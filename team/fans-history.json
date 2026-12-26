@@ -355,5 +355,56 @@
     },
     "faction": "imperial-agents",
     "opponent": "dark-angels"
+  },
+  {
+    "id": "680380047-1",
+    "level": "new",
+    "experience": "看過兩部影片，還沒打過一局",
+    "goal": "把 1000 分的軍表擴充到 2000 分",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "tyranids",
+    "opponent": "necrons"
+  },
+  {
+    "id": "680380047-2",
+    "level": "old",
+    "experience": "有五個陣營，常換軍隊測試",
+    "goal": "在對手回合弄清楚自己能做什麼",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "dark-angels",
+    "opponent": "thousand-sons"
+  },
+  {
+    "id": "680380047-3",
+    "level": "new",
+    "experience": "常玩電子遊戲和桌遊，但第一次碰戰鎚",
+    "goal": "第一次換一個完全不熟的陣營",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "space-marines",
+    "opponent": "leagues-of-votann"
   }
 ]
