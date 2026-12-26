@@ -19,7 +19,25 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   </head>
   <body class="antialiased">
-    <div id="root"></div>
+    <div id="root">
+      <!-- 程式下載好之前先看到這個，之後由 App 取代 -->
+      <style>
+        @keyframes boot-in { to { opacity: 1 } }
+        @keyframes boot-bar { from { transform: translateX(-100%) } to { transform: translateX(300%) } }
+        #boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; box-sizing: border-box; text-align: center; background: #0d0b09; color: #ece3d2; font: 700 17px/1.7 system-ui, sans-serif }
+        #boot p { margin: 0 }
+        #boot i { display: block; width: 180px; height: 4px; overflow: hidden; background: #3a332a }
+        #boot i::before { content: ''; display: block; width: 34%; height: 100%; background: #c9a24a; animation: boot-bar 1.4s linear infinite }
+        #boot .slow { max-width: 300px; font-size: 14px; font-weight: 400; opacity: 0; animation: boot-in .3s 6s forwards }
+        @media (prefers-reduced-motion: reduce) { #boot i::before { width: 100%; animation: none } }
+      </style>
+      <div id="boot" role="status">
+        <p>40K 對戰助手<br />載入中…</p>
+        <i></i>
+        <p class="slow">第一次開啟要下載規則資料，網路慢時請多等一下。下載好以後，沒有網路也能用。</p>
+        <noscript>這個工具需要開啟瀏覽器的 JavaScript 才能使用。</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

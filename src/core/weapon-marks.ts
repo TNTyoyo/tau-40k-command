@@ -32,9 +32,31 @@ export function addResolvedWeapon(resolved: string[] = [], weaponId: string): st
   return resolved.includes(weaponId) ? resolved : [...resolved, weaponId];
 }
 
-const isPistol = (w: MarkableWeapon) =>
+export const isPistol = (w: MarkableWeapon) =>
   Boolean(w.keywords?.some((k) => /^(PISTOL|CLOSE-QUARTERS)\b/i.test(k)));
 
+/**
+ * 11E 核心規則 24.07：怪獸和載具以外，同一個模型只能選「手槍（近距激戰）」或「其他槍」來打。
+ * 打過其中一種後，只有人數顯示還有別的模型拿另一種時，才算還有武器沒打。
+ */
+export function getShootableWeapons<T extends MarkableWeapon>(
+  weapons: T[],
+  resolved: string[] = [],
+  unit: { models: number; isBig: boolean }
+): T[] {
+  if (unit.isBig || resolved.length === 0) return weapons;
+  const done = getResolvedIds(weapons, resolved);
+  const carried = (list: T[]) =>
+    [...new Map(list.map((w) => [weaponKey(w), w.count ?? 1])).values()].reduce((n, c) => n + c, 0);
+  const pistols = weapons.filter(isPistol);
+  const others = weapons.filter((w) => !isPistol(w));
+  const fired = (list: T[]) => list.some((w) => done.includes(w.id));
+  const drop = fired(others) ? (carried(others) >= unit.models ? pistols : []) : fired(pistols) && carried(pistols) >= unit.models ? others : [];
+  return weapons.filter((w) => done.includes(w.id) || !drop.includes(w));
+}
+
+/** 整場只能用一次的武器要玩家自己選，不先幫他選好 */
+const isOneShot = (w: MarkableWeapon) => Boolean(w.keywords?.some((k) => /ONE[ -]SHOT/i.test(k)));
 const isHazardous = (w: MarkableWeapon) => Boolean(w.keywords?.some((k) => /^HAZARDOUS\b/i.test(k)));
 
 /**
@@ -51,7 +73,7 @@ export function getDefaultWeaponId(
   const done = getResolvedIds(weapons, resolved);
   const best = weapons
     .filter((w) => !done.includes(w.id))
-    .sort((a, b) => Number(isPistol(a)) - Number(isPistol(b)) || (b.count ?? 1) - (a.count ?? 1));
+    .sort((a, b) => Number(isOneShot(a)) - Number(isOneShot(b)) || Number(isPistol(a)) - Number(isPistol(b)) || (b.count ?? 1) - (a.count ?? 1));
   if (!best.length) return '';
   const sameGun = best.filter((w) => weaponKey(w) === weaponKey(best[0]));
   return (sameGun.find((w) => !isHazardous(w)) ?? best[0]).id;

@@ -36,6 +36,35 @@ export function drawTurnSecondaries(b: ActiveBattleState, deck: string[]): Activ
   };
 }
 
+/** Records a card drawn from the real deck on the table (or puts a wrong pick back). */
+export function setHeldSecondary(b: ActiveBattleState, name: string, held: boolean): ActiveBattleState {
+  const state = deckStateOf(b);
+  const without = (names: string[]) => names.filter((n) => n !== name);
+  if (!held) {
+    const fresh = without(state.fresh);
+    return {
+      ...b,
+      activeSecondaries: without(b.activeSecondaries),
+      // Every card of this turn was taken back: the app may deal again
+      secondaryDeckState: {
+        ...state,
+        fresh,
+        drawnRound: fresh.length === 0 && state.fresh.includes(name) ? 0 : state.drawnRound,
+      },
+    };
+  }
+  if (b.activeSecondaries.includes(name) || state.used.includes(name)) return b;
+  return {
+    ...b,
+    activeSecondaries: [...b.activeSecondaries, name],
+    secondaryDeckState: {
+      ...state,
+      fresh: hasDrawnSecondariesThisTurn(b) ? [...state.fresh, name] : [name],
+      drawnRound: b.round,
+    },
+  };
+}
+
 /** Takes an achieved or discarded card out of the hand for the rest of the battle. */
 export function retireSecondary(b: ActiveBattleState, name: string): ActiveBattleState {
   const state = deckStateOf(b);

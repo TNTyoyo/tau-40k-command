@@ -492,6 +492,8 @@ export const SetupWizardPage: React.FC = () => {
       !picked.attacker && '決定進攻方',
       !picked.first && '決定先攻',
     ].filter(Boolean);
+    const offBoardCount = [...liveUnitsA, ...liveUnitsB].filter((u) => u.deploymentStatus !== 'board' && !u.embarkedInInstanceId).length;
+    const pointsGap = summaryB ? summaryA.totalPoints - summaryB.totalPoints : 0;
     const nameA = cfgA.nameZh;
     const nameB = cfgB?.nameZh ?? '對手';
     const sameName = nameA === nameB;
@@ -526,7 +528,7 @@ export const SetupWizardPage: React.FC = () => {
       );
     const cardClass = 'gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-2.5';
     return (
-      <div className="space-y-3 max-w-lg mx-auto pb-24" data-testid="quick-start">
+      <div className="space-y-3 max-w-lg mx-auto" data-testid="quick-start">
         <h1 className="text-xl font-black">開打前，回答幾題就好</h1>
 
         <section className={cardClass}>
@@ -609,6 +611,11 @@ export const SetupWizardPage: React.FC = () => {
           {opponentRoster && opponentRoster.battleSize !== roster.battleSize && (
             <p className="text-xs text-amber-500 font-bold">
               你是 {summaryA.sizeRules.pointsLimit} 分，對手是 {summaryB?.sizeRules.pointsLimit} 分，最好先講好用一樣的規模。
+            </p>
+          )}
+          {opponentRoster && opponentRoster.battleSize === roster.battleSize && Math.abs(pointsGap) > summaryA.sizeRules.pointsLimit * 0.1 && (
+            <p data-testid="quick-points-gap" className="text-xs text-[var(--status-warn-text)] font-bold">
+              {pointsGap < 0 ? '你' : '對手'}少 {Math.abs(pointsGap)} 分（{summaryA.totalPoints}：{summaryB?.totalPoints}），可以打，但會比較吃虧。
             </p>
           )}
         </section>
@@ -701,8 +708,11 @@ export const SetupWizardPage: React.FC = () => {
           </span>
         </label>
 
-        <section className={cardClass}>
-          <h2 className="text-base font-black">4. 用哪張地圖？</h2>
+        <details className={cardClass} data-testid="quick-map-section">
+          <summary className="min-h-[44px] flex items-center justify-between gap-2 cursor-pointer">
+            <h2 className="text-base font-black">4. 用哪張地圖？</h2>
+            <span className="text-sm font-bold shrink-0">Layout {layout} ▾</span>
+          </summary>
           <div className="grid grid-cols-3 gap-2">
             {(['A', 'B', 'C'] as const).map((lid) => (
               <button
@@ -722,10 +732,13 @@ export const SetupWizardPage: React.FC = () => {
             <summary className="min-h-[44px] py-2.5 text-sm font-bold cursor-pointer">看地圖，擺地形</summary>
             <BattlefieldLayoutSvg dispositions={[effectiveDispA, effectiveDispB]} layout={layout} />
           </details>
-        </section>
+        </details>
 
-        <section className={cardClass}>
-          <h2 className="text-base font-black">5. 有部隊先不上場嗎？</h2>
+        <details className={cardClass} data-testid="quick-reserves-section" open={reservesA.totalExceeded || reservesB.totalExceeded || undefined}>
+          <summary className="min-h-[44px] flex items-center justify-between gap-2 cursor-pointer">
+            <h2 className="text-base font-black">5. 有部隊先不上場嗎？</h2>
+            <span className="text-sm font-bold shrink-0">{offBoardCount > 0 ? `${offBoardCount} 隊` : '全部上場'} ▾</span>
+          </summary>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
             沒有就跳過。預備隊從第 2 回合起進場，第一次玩建議全部放場上。
           </p>
@@ -749,7 +762,7 @@ export const SetupWizardPage: React.FC = () => {
               onChange={(id, st) => handleDeploymentStatusChange('B', id, st)}
             />
           )}
-        </section>
+        </details>
 
         <p className="text-xs text-[var(--text-muted)] text-center">
           任務已照雙方軍表配好。
@@ -764,6 +777,12 @@ export const SetupWizardPage: React.FC = () => {
         </p>
 
         <div className="gd-bar guided-action-bar fixed bottom-[calc(67px+max(0.65rem,env(safe-area-inset-bottom)))] lg:bottom-0 left-0 right-0 z-30 border-t border-[var(--border-main)] bg-[var(--bg-surface)] px-4 py-2.5">
+          {missing.length === 0 && (
+            <p data-testid="quick-summary" className="max-w-lg mx-auto pb-1.5 text-center text-xs font-bold leading-snug">
+              進攻方：{attacker === 'A' ? '我' : '對手'}・先攻：{firstTurn === 'A' ? '我' : '對手'}・
+              {simplifiedGame ? '簡化規則' : '完整規則'}
+            </p>
+          )}
           <button
             type="button"
             data-testid="quick-launch"
@@ -886,7 +905,7 @@ export const SetupWizardPage: React.FC = () => {
                 <span className="px-2 py-0.5 rounded-md gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-[11px] font-black shrink-0">
                   玩家 A（我方）
                 </span>
-                <span className="text-sm font-black text-[var(--text-main)] truncate">
+                <span className="text-sm font-black text-[var(--text-main)] break-words">
                   {formatFactionRosterTitle(cfgA.nameZh, roster.name)}
                 </span>
               </div>
@@ -971,7 +990,7 @@ export const SetupWizardPage: React.FC = () => {
                   玩家 B（對手）
                 </span>
                 {opponentRoster && cfgB ? (
-                  <span className="text-sm font-black text-[var(--text-main)] truncate">
+                  <span className="text-sm font-black text-[var(--text-main)] break-words">
                     {formatFactionRosterTitle(cfgB.nameZh, opponentRoster.name)}
                   </span>
                 ) : (

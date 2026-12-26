@@ -29,6 +29,8 @@ export const BuilderPage: React.FC = () => {
     fixIllegalWargear,
     startNewBattleWizard,
     showToast,
+    replacedRoster,
+    restoreReplacedRoster,
   } = useAppStore();
   const [filter, setFilter] = useState<PickFilter>('ALL');
   const fixRef = useRef<HTMLDivElement | null>(null);
@@ -50,6 +52,7 @@ export const BuilderPage: React.FC = () => {
       ? roster.selectedDisposition
       : dispositions[0];
 
+  const canRestore = replacedRoster !== null && replacedRoster.factionId === roster.factionId;
   const isEmpty = roster.units.length === 0;
   const step = isEmpty ? 'pick' : builderStep;
   const fixes = step === 'pick' ? allFixes.filter((f) => PICK_ISSUE_CODES.includes(f.code)) : allFixes;
@@ -127,9 +130,9 @@ export const BuilderPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4 pb-32" data-testid="model-checklist-builder">
+    <div className="max-w-3xl mx-auto space-y-4" data-testid="model-checklist-builder">
       <section className="builder-sticky gd-muster-head sticky top-[calc(3.5rem+var(--safe-top))] z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md p-3 space-y-2.5 shadow-md">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-1.5">
             <span
               data-testid="builder-total-points"
@@ -244,6 +247,29 @@ export const BuilderPage: React.FC = () => {
         />
       ) : (
         <>
+          {canStartBattle && (
+            <p
+              data-testid="roster-legal"
+              className="rounded-xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] px-3 py-2 text-sm font-bold text-[var(--status-ok-text)]"
+            >
+              ✓ 這份軍表合法，可以開打
+              {summary.remainingPoints > 0 && (
+                <span className="block text-xs font-normal">
+                  還有 {summary.remainingPoints} 分沒用，不補滿也沒關係。
+                </span>
+              )}
+            </p>
+          )}
+          {canRestore && (
+            <button
+              type="button"
+              data-testid="config-restore"
+              onClick={restoreReplacedRoster}
+              className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] text-sm font-bold cursor-pointer"
+            >
+              復原剛才的軍表（{replacedRoster.units.length} 隊）
+            </button>
+          )}
           <ConfigStep
             faction={faction}
             summary={summary}

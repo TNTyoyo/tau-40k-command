@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -37,6 +37,15 @@ const BEGINNER_PICKS: Record<string, string> = {
   orks: '有官方入門盒',
 };
 
+const HOME_LOOKUP_KEY = 'home-rule-lookup';
+const readHomeLookup = (): string | null => {
+  try {
+    return sessionStorage.getItem(HOME_LOOKUP_KEY);
+  } catch {
+    return null;
+  }
+};
+
 type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup';
 
 export const OnboardingGate: React.FC = () => {
@@ -57,7 +66,21 @@ export const OnboardingGate: React.FC = () => {
     rostersByFaction,
   } = useAppStore();
 
-  const [intent, setIntent] = useState<GateIntent>('menu');
+  const [intent, setIntent] = useState<GateIntent>(() => (readHomeLookup() === null ? 'menu' : 'rule-lookup'));
+  const lookupQuery = useAppStore((s) => s.glossarySearchQuery);
+  // A reload in the middle of a rule question comes back to the same question
+  useEffect(() => {
+    const saved = readHomeLookup();
+    if (saved) useAppStore.getState().setGlossarySearchQuery(saved);
+  }, []);
+  useEffect(() => {
+    try {
+      if (intent === 'rule-lookup') sessionStorage.setItem(HOME_LOOKUP_KEY, lookupQuery);
+      else sessionStorage.removeItem(HOME_LOOKUP_KEY);
+    } catch {
+      // Private mode: the search is simply not kept
+    }
+  }, [intent, lookupQuery]);
   const [groupFilter, setGroupFilter] = useState<'all' | FactionGroupId>('all');
   const [search, setSearch] = useState('');
   const [practice, setPractice] = useState({ mine: 'tau', opponent: 'space-marines' });

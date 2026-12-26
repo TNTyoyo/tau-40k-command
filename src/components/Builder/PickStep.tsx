@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Check, Info, Lock, Minus, Plus, Search } from 'lucide-react';
-import type { AddUnitCheck } from '../../core/builder-engine.ts';
+import { resizeRosterUnit, type AddUnitCheck } from '../../core/builder-engine.ts';
 import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { hasUnverifiedStats } from '../../core/pending-data.ts';
@@ -53,6 +53,10 @@ function describeLock(check: AddUnitCheck): string {
 }
 
 /** Step 1: only which models are on the table. Wargear, leaders and size wait for step 2. */
+/** The price in the list already includes default wargear that costs points; swapping it makes the unit cheaper. */
+const hasPaidDefault = (unit: UnitDatasheet) =>
+  unit.wargearOptions.some((o) => (o.choices.find((c) => c.id === o.defaultChoiceId)?.pointsDelta ?? 0) > 0);
+
 export const PickStep: React.FC<{
   faction: FactionBaselineData;
   checks: Map<string, AddUnitCheck>;
@@ -65,6 +69,7 @@ export const PickStep: React.FC<{
     noviceMode,
     addUnitToRoster,
     removeUnitFromRoster,
+    updateRosterUnit,
     loadReadyRoster,
     clearRoster,
     replacedRoster,
@@ -248,7 +253,7 @@ export const PickStep: React.FC<{
                 count > 0 ? 'border-[var(--faction-primary)]/70' : 'border-[var(--border-main)]'
               }`}
             >
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-x-3">
                 <button
                   type="button"
                   data-testid={`pick-toggle-${unit.id}`}
@@ -272,13 +277,14 @@ export const PickStep: React.FC<{
                   data-testid={`unit-info-${unit.id}`}
                   aria-label={`看 ${name} 的說明`}
                   onClick={() => setInfoUnit(unit)}
-                  className="min-w-0 flex-1 min-h-[44px] text-left cursor-pointer"
+                  className="min-w-[6rem] flex-1 min-h-[44px] text-left cursor-pointer"
                 >
                   <div className="text-sm font-black text-[var(--text-main)] leading-snug underline decoration-dotted underline-offset-4">
                     {name}
                   </div>
                   <div className="text-xs text-[var(--text-muted)] truncate">
-                    <span className="font-mono-hud font-bold text-[var(--text-main)]">{points}</span> ·{' '}
+                    <span className="font-mono-hud font-bold text-[var(--text-main)]">{points}</span>
+                    {count === 0 && hasPaidDefault(unit) ? '（含要加分的預設裝備）' : ''} ·{' '}
                     {unit.nameEn}
                   </div>
                   <div data-testid={`pick-role-${unit.id}`} className="pt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
@@ -286,7 +292,7 @@ export const PickStep: React.FC<{
                   </div>
                 </button>
 
-                <div className="flex items-center gap-1 shrink-0">
+                <div className="ml-auto flex items-center gap-1 shrink-0">
                   <button
                     type="button"
                     data-testid={`unit-hint-${unit.id}`}
@@ -333,6 +339,27 @@ export const PickStep: React.FC<{
                   )}
                 </div>
               </div>
+
+              {last && unit.pointsTiers.length > 1 && (
+                <div data-testid={`pick-size-${unit.id}`} className="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="font-bold">{count > 1 ? `第 ${count} 隊` : '這隊'}幾人？</span>
+                  {unit.pointsTiers.map((tier) => (
+                    <button
+                      key={tier.models}
+                      type="button"
+                      aria-pressed={last.modelCount === tier.models}
+                      onClick={() => updateRosterUnit(last.instanceId, (ru) => resizeRosterUnit(ru, unit, tier.models))}
+                      className={`min-h-[44px] px-3 rounded-xl border font-bold cursor-pointer ${
+                        last.modelCount === tier.models
+                          ? 'border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)]'
+                          : 'border-[var(--border-strong)] bg-[var(--bg-inset)]'
+                      }`}
+                    >
+                      {tier.models} 人
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {(lead || lock || (count > 0 && canAdd && check.nextTax > 0)) && (
                 <div className="pl-[56px] text-xs leading-relaxed text-[var(--text-muted)]">

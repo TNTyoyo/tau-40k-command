@@ -65,7 +65,6 @@ import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { GuidedBattleView } from './GuidedBattleView.tsx';
 import { BattleFinishedCard } from './BattleFinishedCard.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
-import { sortActedLast } from './DiceStepCoachSheet.tsx';
 import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
 import { planQuickVp, type VpKind } from '../../core/round-score.ts';
 import { ActionTally, getActionTasks } from './ActionTally.tsx';
@@ -496,13 +495,13 @@ export const BattleHudPage: React.FC = () => {
       type="button"
       data-testid="hud-undo"
       aria-label="復原上一步"
-      title="復原上一步（最多 10 步）"
+      title="復原：取消剛才的操作（最多 10 步）"
       disabled={battleUndoStack.length === 0}
       onClick={undoLastAction}
-      className={`${visibility} min-w-[44px] min-h-[44px] sm:px-2.5 shrink-0 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] items-center justify-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed`}
+      className={`${visibility} min-w-[44px] min-h-[44px] px-2 sm:px-2.5 shrink-0 rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] text-xs font-bold text-[var(--text-main)] items-center justify-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed`}
     >
       <RotateCcw className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
-      <span className="hidden sm:inline">復原上一步</span>
+      <span>復原</span>
     </button>
   );
 
@@ -1331,25 +1330,29 @@ export const BattleHudPage: React.FC = () => {
           </div>
 
           {/* 2. Quick Wound Stepper Rows for Surviving Friendly Units */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-black text-[var(--accent-gold)]">快速幫我方單位扣血</span>
+          <details
+            key={`wounds-${battle.round}-${battle.phase}`}
+            data-testid="classic-quick-wounds"
+            open={battle.phase === 'shooting' || battle.phase === 'fight'}
+          >
+            <summary className="min-h-[44px] py-2.5 flex items-center justify-between gap-2 text-xs cursor-pointer">
+              <span className="font-black text-[var(--accent-gold)]">▾ 快速幫我方單位扣血</span>
               <span className="text-[var(--text-muted)] font-mono-hud">
                 存活 {activeBoardUnits.length} 隊
               </span>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            </summary>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-3">
               {activeBoardUnits.map((lu) => {
                 const belowHalf = isAtOrBelowHalfStrength(lu, battle.liveUnits);
                 return (
                   <div
                     key={lu.instanceId}
-                    className={`tac-inset p-2.5 flex items-center justify-between gap-2 text-xs ${
-                      belowHalf ? 'border-red-500/70' : ''
+                    className={`py-0.5 flex items-center justify-between gap-2 text-xs border-b ${
+                      belowHalf ? 'border-red-500/70' : 'border-[var(--border-main)]'
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="font-bold">{lu.nameZh}</div>
+                      <div className="font-bold leading-tight">{lu.nameZh}</div>
                       <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
                         {lu.currentModels}/{lu.maxModels} 模 · W {lu.currentModelWounds}/{lu.woundsPerModel}
                         {belowHalf && <span className="ml-1 text-red-400 font-bold">半血</span>}
@@ -1385,7 +1388,7 @@ export const BattleHudPage: React.FC = () => {
                 );
               })}
             </div>
-          </div>
+          </details>
 
           {/* 3. Counter-Play Reaction Stratagems */}
           <div className="space-y-2">
@@ -1401,19 +1404,14 @@ export const BattleHudPage: React.FC = () => {
               {relevantStrats.slice(0, 4).map((st) => (
                 <div
                   key={st.id}
-                  className="tac-inset p-3 space-y-1.5 text-xs border-orange-500/35"
+                  className="tac-inset p-2 pl-3 flex items-center gap-2 text-xs border-orange-500/35"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-black text-[var(--accent-gold)]">
+                  <details className="min-w-0 flex-1">
+                    <summary className="min-h-[44px] py-2 font-black text-[var(--accent-gold)] cursor-pointer">
                       {st.nameZh ?? st.nameEn}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-mono-hud font-black">
-                      {st.cp} CP
-                    </span>
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)] leading-snug">
-                    {st.effectZh ?? st.effectEn}
-                  </div>
+                    </summary>
+                    <p className="pb-2 leading-snug text-[var(--text-muted)]">{st.effectZh ?? st.effectEn}</p>
+                  </details>
                   <button
                     type="button"
                     disabled={battle.myCp < st.cp}
@@ -1424,9 +1422,9 @@ export const BattleHudPage: React.FC = () => {
                         else notify(`已發動反應計謀「${st.nameZh ?? st.nameEn}」(-${st.cp} CP)`);
                       })
                     }
-                    className="w-full min-h-[44px] py-1.5 rounded-lg border border-orange-500/60 bg-orange-500/15 text-orange-400 font-black text-xs disabled:opacity-40 cursor-pointer"
+                    className="shrink-0 self-start min-h-[44px] px-3 rounded-lg border border-orange-500/60 bg-orange-500/15 text-orange-400 font-black text-xs disabled:opacity-40 cursor-pointer"
                   >
-                    發動反應計謀 (-{st.cp} CP)
+                    發動 {st.cp} CP
                   </button>
                 </div>
               ))}
@@ -1751,7 +1749,7 @@ export const BattleHudPage: React.FC = () => {
                       <span className="text-[11px] font-bold text-[var(--text-muted)]">
                         盟軍／無 FTGG 射擊狀態：
                       </span>
-                      {sortActedLast(nonFtggBoardUnits, 'hasShot').map((lu) => (
+                      {nonFtggBoardUnits.map((lu) => (
                         <button
                           key={lu.instanceId}
                           type="button"
@@ -1815,7 +1813,7 @@ export const BattleHudPage: React.FC = () => {
 
                 {/* Compact Shooting Status Chips */}
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  {sortActedLast(activeBoardUnits, 'hasShot').map((lu) => (
+                  {activeBoardUnits.map((lu) => (
                     <button
                       key={lu.instanceId}
                       type="button"
@@ -2008,7 +2006,7 @@ export const BattleHudPage: React.FC = () => {
                 <div className="space-y-1.5" data-testid="classic-fought-chips">
                   <div className="text-xs font-bold text-[var(--text-muted)]">打完近戰點一下（再點取消）</div>
                   <div className="flex flex-wrap gap-1.5">
-                    {sortActedLast(activeBoardUnits, 'hasFought').map((lu) => (
+                    {activeBoardUnits.map((lu) => (
                       <button
                         key={lu.instanceId}
                         type="button"

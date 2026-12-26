@@ -492,7 +492,7 @@ export function resolveFactionConfig(
       : undefined;
 
   const mergedArmyRules = mergeById<ArmyRuleSection>(
-    parent.baseline.armyRules ?? [],
+    (parent.baseline.armyRules ?? []).filter((r) => !raw.excludedArmyRuleIds?.includes(r.id)),
     [...(raw.baseline.armyRules ?? []), ...(raw.chapterRules ?? [])]
   );
 

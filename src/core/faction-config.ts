@@ -83,6 +83,7 @@ export interface FactionConfig {
   extends?: string; // Parent faction ID to inherit shared units/detachments/enhancements/stratagems/armyRules/widgets
   excludedUnitIds?: string[]; // Parent unit IDs prohibited for this sub-faction (e.g. Black Templars excluding Librarians)
   excludeUnitIds?: string[]; // Ergonomic alias for excludedUnitIds (merged together by resolveFactionConfig)
+  excludedArmyRuleIds?: string[]; // Parent army rules this sub-faction cannot use (e.g. Librarius without Librarians)
   excludedDetachmentIds?: string[];
   excludedEnhancementIds?: string[];
   excludedStratagemIds?: string[];

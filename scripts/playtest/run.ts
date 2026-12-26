@@ -171,6 +171,8 @@ async function coach(p: Phone, r: any, melee: boolean) {
       const cur = async () => Number(await b.locator('xpath=../span').innerText());
       for (let i = 0; i < 40 && (n - (await cur())) * dir > 0 && (await b.isEnabled()); i++) await p.tap(b, label);
     }
+    // 平均不到 1 顆而且真的擲出 0：App 會先要玩家確認
+    if (n === 0 && (await p.id('dice-confirm-zero').count())) await p.tap(p.id('dice-confirm-zero'), `確認${name} 0`);
     await p.tap(p.id('dice-coach-next-btn'), `擲骰卡：${name}`);
   }
   for (let i = 0; i < r.dmg.length; i++) {

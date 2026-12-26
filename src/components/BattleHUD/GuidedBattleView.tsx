@@ -48,7 +48,7 @@ import { BattleLookupRow } from './BattleLookupRow.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 import { PhaseHeading, TurnFlare } from '../common/GrimArt.tsx';
 import { SwitchRow } from '../common/SwitchRow.tsx';
-import { DiceStepCoachSheet, getAttackingUnits, getShotWeaponsLeft } from './DiceStepCoachSheet.tsx';
+import { DiceStepCoachSheet, getAttackingUnits, getAllShotWeaponIds, getShotWeaponsLeft } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { PhaseUnitList } from './PhaseUnitList.tsx';
 import { ScoreEditSheet } from './ScoreEditSheet.tsx';
@@ -140,6 +140,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const [scoreEditOpen, setScoreEditOpen] = useState<boolean>(false);
   const [cpEditOpen, setCpEditOpen] = useState<boolean>(false);
   const [drawSkippedTurn, setDrawSkippedTurn] = useState<string>('');
+  const [shootSkippedTurn, setShootSkippedTurn] = useState<string>('');
 
   // Undoing "next player's turn" lands on the scoring step that button was pressed from
   const lastPhaseRef = useRef(battle.phase);
@@ -232,6 +233,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     (battle.secondaryMode ?? 'tactical') === 'tactical' &&
     !hasDrawnSecondariesThisTurn(battle);
 
+  // A unit that fired some of its guns is easy to leave half done; ask once before moving on
+  const shooters =
+    battle.phase === 'shooting' && battle.activeTurn === 'mine' && !inDeployStep
+      ? getAttackingUnits(battle, activeRoster, factionConfig.baseline, 'ranged')
+      : [];
+  const halfShot = shooters.filter((u) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline) > 0);
+  const notShotCount = shooters.filter((u) => !u.hasShot).length;
+
   const scrollToTopInstant = () => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
@@ -277,6 +286,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       showToast('還沒抽次要任務，少了拿分機會。先抽牌，或再按一次跳過', 'warn');
       document
         .querySelector('[data-testid="guided-secondary-hand"]')
+        ?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+    if (halfShot.length > 0 && shootSkippedTurn !== turnKey) {
+      setShootSkippedTurn(turnKey);
+      showToast(`「${halfShot[0].nameZh}」${halfShot.length > 1 ? `等 ${halfShot.length} 隊` : ''}還有武器沒打。要打就點它，或再按一次跳過`, 'warn');
+      document
+        .querySelector('[data-testid="phase-unit-weapons-left"]')
         ?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
       return;
     }
@@ -454,6 +471,12 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       weaponsLeft={
         mode === 'ranged' ? (u) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline) : undefined
       }
+      onSkipRest={(u) =>
+        updateLiveUnit(u.instanceId, {
+          hasShot: true,
+          resolvedWeaponIds: getAllShotWeaponIds(u, activeRoster, factionConfig.baseline),
+        })
+      }
     />
   );
 
@@ -548,6 +571,30 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             </ol>
             {measureHint}
             {mapButton}
+            {isSimplified && battle.isPracticePresetBattle && (
+              <div data-testid="practice-veteran" className="rounded-xl border border-[var(--border-main)] px-3 py-1 text-xs">
+                已經會玩？
+                <button
+                  type="button"
+                  data-testid="practice-full-rules"
+                  onClick={() => {
+                    setSimplifiedGame(false);
+                    showToast('已改成完整規則：有指揮點、計謀和次要任務', 'success');
+                  }}
+                  className="min-h-[44px] px-1.5 font-bold underline underline-offset-4 cursor-pointer"
+                >
+                  用完整規則
+                </button>
+                <button
+                  type="button"
+                  data-testid="practice-classic"
+                  onClick={onSwitchToClassic}
+                  className="min-h-[44px] px-1.5 font-bold underline underline-offset-4 cursor-pointer"
+                >
+                  改用熟手清單
+                </button>
+              </div>
+            )}
           </div>
         </>
       );
@@ -652,7 +699,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           </div>
           <div className="space-y-2 pt-2 border-t border-[var(--border-main)] text-sm">
             <div className="text-xs font-black tracking-wide text-[var(--text-muted)]">點選標記已移動的單位</div>
-            <div className="space-y-1.5 max-h-52 overflow-y-auto pr-0.5">
+            <div className="space-y-1.5 ">
               {boardUnits.map((u) => {
                 const ds = unitMap.get(u.unitId);
                 const leaders = battle.liveUnits.filter(
@@ -974,14 +1021,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     practiceDoneSeen !== battle.id;
 
   return (
-    <div className="guided-view space-y-3.5 pb-44 max-w-2xl mx-auto" data-testid="guided-battle-view">
+    <div className="guided-view space-y-3.5 max-w-2xl mx-auto" data-testid="guided-battle-view">
       {/* Temporary Practice Banner (non-destructive) */}
       {battle.isPracticePresetBattle && (
         <div
           data-testid="practice-battle-banner"
-          className="rounded-xl border border-[var(--faction-primary)]/50 bg-[var(--faction-soft)] px-3 py-2 flex items-center justify-between gap-2 text-xs"
+          className="rounded-xl border border-[var(--faction-primary)]/50 bg-[var(--faction-soft)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
         >
-          <span className="min-w-0 font-bold text-[var(--text-main)]">
+          <span className="min-w-0 basis-32 flex-1 font-bold text-[var(--text-main)]">
             練習局{battle.players ? `・對手是${battle.players.B.factionNameZh}` : ''}
             {isSimplified && (
               <span data-testid="simplified-note" className="block font-normal text-[var(--text-muted)]">
@@ -989,7 +1036,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               </span>
             )}
           </span>
-          <span className="flex items-center gap-1.5 shrink-0">
+          <span className="flex flex-wrap items-center gap-1.5">
           {battle.players && (
             <PracticeOpponentPicker
               opponentId={battle.players.B.factionId}
@@ -1081,7 +1128,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   }`}
                 >
                   <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">
+                  <span className="min-w-0 leading-tight">
                     玩家 {slotId}・{slot.factionNameZh}
                   </span>
                 </button>
@@ -1089,27 +1136,26 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             })}
           </div>
         )}
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-x-1 min-[375px]:gap-x-2.5 sm:gap-x-3 text-sm font-black font-mono-hud tabular-nums whitespace-nowrap">
             <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[var(--faction-soft)] text-[var(--faction-text)]">
               R{battle.round}/5
             </span>
             {stages.cp && (
               <span className="inline-flex items-center gap-1">
-                <TermLink id="basic-cp">CP</TermLink>
                 <button
                   type="button"
                   data-testid="guided-edit-cp"
                   aria-label={`修改 CP，目前${side.mine} ${battle.myCp}、${side.opponent} ${battle.oppCp}`}
                   onClick={() => setCpEditOpen(true)}
-                  className="min-h-[44px] min-w-[44px] -my-3 px-0.5 cursor-pointer underline decoration-dotted underline-offset-4"
+                  className="min-h-[44px] min-w-[44px] -my-3 px-0.5 inline-flex items-center gap-1 cursor-pointer"
                 >
+                  <span className="underline decoration-dotted underline-offset-4">CP</span>
                   {battle.myCp}:{battle.oppCp}
                 </button>
               </span>
             )}
             <span className="inline-flex items-center gap-1">
-              <TermLink id="basic-vp">VP</TermLink>
               <button
                 type="button"
                 data-testid="guided-edit-score"
@@ -1117,12 +1163,13 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 onClick={() => setScoreEditOpen(true)}
                 className="min-h-[44px] -my-3 px-1 inline-flex items-center gap-1 cursor-pointer"
               >
+                <span className="underline decoration-dotted underline-offset-4">VP</span>
                 {totals.myTotal}:{totals.oppTotal}
                 <PencilLine className="hidden min-[375px]:block w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
               </button>
             </span>
           </div>
-          <span className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
+          <span className="ml-auto flex items-center gap-1 text-xs text-[var(--text-muted)]">
             <span className="text-right leading-tight">
               <b className="block text-[var(--text-main)]">{isMyTurn ? side.mine : side.opponent}回合</b>
               <span className="block whitespace-nowrap">第 {activeStepIndex + 1}/{STEP_LABELS.length} 步</span>
@@ -1130,13 +1177,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <button
               type="button"
               data-testid="guided-undo"
-              aria-label="復原上一步操作"
-              title="復原上一步操作"
+              aria-label="復原：取消剛才那個操作，不會換階段"
+              title="復原：取消剛才那個操作"
               disabled={battleUndoStack.length === 0}
               onClick={undoLastAction}
-              className="w-[44px] h-[44px] shrink-0 -my-3 -mr-2 inline-flex items-center justify-center text-[var(--text-main)] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              className="min-w-[44px] h-[44px] shrink-0 -my-3 -mr-1.5 inline-flex flex-col items-center justify-center text-[var(--text-main)] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <RotateCcw className="w-4 h-4" />
+              <span className="text-xs font-bold leading-tight">復原</span>
             </button>
           </span>
         </div>
@@ -1266,7 +1314,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             type="button"
             data-testid="guided-primary-next"
             onClick={handleNext}
-            className="flex-1 min-h-[52px] rounded-2xl px-4 gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 shadow-lg hover:brightness-105 cursor-pointer transition"
+            className="flex-1 min-h-[52px] rounded-2xl px-2 gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 shadow-lg hover:brightness-105 cursor-pointer transition"
           >
             <span>
               {activeStep === 'fight' && fightSubStep < 2
@@ -1283,7 +1331,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                         : `完成計分，換${side.mine}回合`
                   : activeStep === 'command' && secondariesNotDrawn && drawSkippedTurn === turnKey
                     ? '不抽牌，直接下一步'
-                    : '完成，下一步'}
+                    : halfShot.length > 0 && shootSkippedTurn === turnKey
+                      ? '剩下的不打，下一步'
+                      : '完成，下一步'}
+              {activeStep === 'shooting' && notShotCount > 0 && (
+                <span data-testid="guided-not-shot" className="block text-xs font-bold leading-tight">
+                  還有 {notShotCount} 隊沒射擊
+                </span>
+              )}
             </span>
             <ArrowRight className="w-5 h-5" />
           </button>
@@ -1316,7 +1371,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           applyAttacksToOpponent(oppId, damagePerAttack);
           showToast(
             `「${target.nameZh}」扣 ${woundsLost} 血${modelsLost > 0 ? `，陣亡 ${modelsLost} 模` : ''}${
-              otherWeaponsLeft > 0 ? `。同一隊還有 ${otherWeaponsLeft} 把武器沒打，要打就再點它一次` : ''
+              otherWeaponsLeft > 0 ? `。還有 ${otherWeaponsLeft} 把武器沒打` : ''
             }`,
             'success'
           );

@@ -166,6 +166,13 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
   const leaderOpts = datasheet.wargearOptions.filter((o) => o.scope === 'shasui-only');
   const perModelOpts = datasheet.wargearOptions.filter((o) => o.scope === 'per-model');
   const models = resizeRosterUnit(rosterUnit, datasheet, rosterUnit.modelCount).modelSelections;
+  /** Several swaps can share one name ("replace: storm bolter"); then say what each one offers */
+  const optionTitle = (opt: WargearOption) => {
+    const own = opt.nameZh ?? opt.nameEn;
+    if (perModelOpts.filter((o) => (o.nameZh ?? o.nameEn) === own).length < 2) return own;
+    const offers = opt.choices.filter((c) => c.id !== opt.defaultChoiceId).map((c) => labelOf(c).replace(/\s*[（(].*$/, ''));
+    return `${own} → ${offers.slice(0, 2).join('、')}${offers.length > 2 ? '…' : ''}`;
+  };
   const isSquad = rosterUnit.modelCount > 1;
   const useSteppers =
     isSquad && perModelOpts.reduce((n, o) => n + o.choices.length - 1, 0) <= MAX_STEPPER_ROWS;
@@ -507,7 +514,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                     const onDefault = takers.filter((i) => valueOf(i, opt) === opt.defaultChoiceId).length;
                     return (
                       <div key={opt.id} className="rounded-xl border border-[var(--border-main)] p-3 space-y-2">
-                        <div className="text-sm font-bold">{opt.nameZh ?? opt.nameEn}</div>
+                        <div className="text-sm font-bold">{optionTitle(opt)}</div>
                         {opt.ruleSummaryZh && (
                           <p className="text-xs text-[var(--text-muted)] leading-relaxed">{opt.ruleSummaryZh}</p>
                         )}
@@ -597,7 +604,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                         {isSquad && <legend className="px-1 text-xs font-bold">{m.label}</legend>}
                         {opts.map((opt) => (
                           <label key={opt.id} className="block space-y-1">
-                            <span className="text-xs text-[var(--text-muted)]">{opt.nameZh ?? opt.nameEn}</span>
+                            <span className="text-xs text-[var(--text-muted)]">{optionTitle(opt)}</span>
                             <select
                               value={valueOf(idx, opt)}
                               onChange={(e) => setModelChoices([idx], opt.id, e.target.value)}

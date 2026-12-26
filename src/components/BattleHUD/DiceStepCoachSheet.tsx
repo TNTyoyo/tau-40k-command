@@ -10,7 +10,7 @@ import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
-import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getResolvedIds } from '../../core/weapon-marks.ts';
+import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getResolvedIds, getShootableWeapons, isPistol } from '../../core/weapon-marks.ts';
 import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
@@ -46,12 +46,13 @@ export function getAttackingUnits(
     const loadout = ru ? resolveUnitLoadout(ds, ru, faction.factionId) : ds;
     return (mode === 'melee' ? loadout.meleeWeapons : loadout.rangedWeapons).length > 0;
   });
-  return sortActedLast(armed.length > 0 ? armed : alive, mode === 'melee' ? 'hasFought' : 'hasShot');
+  return armed.length > 0 ? armed : alive;
 }
 
-export function sortActedLast<T extends LiveUnitState>(units: T[], key: 'hasShot' | 'hasFought'): T[] {
-  return [...units].sort((a, b) => Number(Boolean(a[key])) - Number(Boolean(b[key])));
-}
+const isBigUnit = (faction: FactionBaselineData, unitId: string | undefined) =>
+  Boolean(
+    faction.units.find((u) => u.id === unitId)?.keywords.some((k) => /^(MONSTER|VEHICLE)$/i.test(k))
+  );
 
 /** The unit's weapons for this phase, with how many of each are still carried. */
 function getCoachWeapons(
@@ -91,8 +92,23 @@ export function getShotWeaponsLeft(
   faction: FactionBaselineData
 ): number {
   if (!liveUnit.resolvedWeaponIds?.length) return 0;
-  const weapons = getCoachWeapons(liveUnit, roster, faction, 'ranged').map((w) => w.profile);
-  return countUnresolvedWeapons(weapons, liveUnit.resolvedWeaponIds);
+  const weapons = getCoachWeapons(liveUnit, roster, faction, 'ranged').map((w) => ({ ...w.profile, count: w.count }));
+  return countUnresolvedWeapons(
+    getShootableWeapons(weapons, liveUnit.resolvedWeaponIds, {
+      models: liveUnit.currentModels,
+      isBig: isBigUnit(faction, liveUnit.unitId),
+    }),
+    liveUnit.resolvedWeaponIds
+  );
+}
+
+/** 「剩下的不打了」：把這隊所有槍都記成打完。 */
+export function getAllShotWeaponIds(
+  liveUnit: LiveUnitState,
+  roster: ArmyRoster,
+  faction: FactionBaselineData
+): string[] {
+  return getCoachWeapons(liveUnit, roster, faction, 'ranged').map((w) => w.profile.id);
 }
 
 export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
@@ -118,7 +134,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const actedKey = mode === 'melee' ? 'hasFought' : 'hasShot';
   const actedLabel = mode === 'melee' ? '已近戰' : '已射擊';
 
-  const [selectedUnitId, setSelectedUnitId] = useState<string>(aliveUnits[0]?.instanceId ?? '');
+  const firstWaiting = aliveUnits.find((u) => !u[actedKey]) ?? aliveUnits[0];
+
+  const [selectedUnitId, setSelectedUnitId] = useState<string>(firstWaiting?.instanceId ?? '');
   const [selectedWeaponId, setSelectedWeaponId] = useState<string>('');
   const [targetPresetId, setTargetPresetId] = useState<string>('space-marine');
   const [selectedOppId, setSelectedOppId] = useState<string>('');
@@ -131,6 +149,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [stepIdx, setStepIdx] = useState<number>(0);
   const [rollAgain, setRollAgain] = useState<boolean>(false);
   const stepsRef = useRef<HTMLDivElement>(null);
+  // 同一個目標這回合記得玩家的選擇，不用每次攻擊都重點一次
+  const coverByTarget = useRef(new Map<string, boolean>());
+  const coverKey = (targetId: string) => `${battle.id}-${battle.round}-${battle.activeTurn}-${targetId}`;
+  const coverFor = (targetId: string) => mode === 'ranged' && (coverByTarget.current.get(coverKey(targetId)) ?? true);
 
   // Later steps only need the dice part; the unit and target pickers above are already done
   useEffect(() => {
@@ -179,7 +201,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     if (isOpen) {
       setStepIdx(0);
       setRollAgain(false);
-      setHasCover(mode === 'ranged');
+      setHasCover(coverFor(selectedOppId));
       setWithinHalfRange(false);
       setMoved3OrLess(true);
       setActualHits(null);
@@ -193,9 +215,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   // Each time the card opens, start from the tapped unit or the next one that has not acted yet
   useEffect(() => {
     if (!isOpen) return;
-    setSelectedUnitId(initialUnitId ?? aliveUnits[0]?.instanceId ?? '');
+    setSelectedUnitId(initialUnitId ?? firstWaiting?.instanceId ?? '');
     setSelectedWeaponId(
-      defaultWeaponIdFor(aliveUnits.find((lu) => lu.instanceId === initialUnitId) ?? aliveUnits[0])
+      defaultWeaponIdFor(aliveUnits.find((lu) => lu.instanceId === initialUnitId) ?? firstWaiting)
     );
     // Only on open: marking a unit reorders the list and must not change the selection mid-roll
   }, [isOpen, mode, initialUnitId]);
@@ -343,27 +365,43 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   if (!isOpen) return null;
 
   const storedIds = selectedLiveUnit?.resolvedWeaponIds ?? [];
-  const weapons = availableWeapons.map((w) => w.profile);
+  const weapons = availableWeapons.map((w) => ({ ...w.profile, count: w.count }));
+  const isBig = isBigUnit(faction, selectedLiveUnit?.unitId);
+  const weaponsLeft = (done: string[]) =>
+    countUnresolvedWeapons(
+      mode === 'melee'
+        ? weapons
+        : getShootableWeapons(weapons, done, { models: selectedLiveUnit?.currentModels ?? 1, isBig }),
+      done
+    );
   const resolvedIds = getResolvedIds(weapons, storedIds);
 
   // With the opponent's army loaded, pick a real target first so nobody rolls against generic numbers
   const needsTarget = oppUnits.length > 0 && !selectedOpp;
   // Every weapon is already resolved: do not invite the same dice again
   const unitDone =
-    !rollAgain && availableWeapons.length > 0 && storedIds.length > 0 && countUnresolvedWeapons(weapons, storedIds) === 0;
+    !rollAgain && availableWeapons.length > 0 && storedIds.length > 0 && weaponsLeft(storedIds) === 0;
   const hasWeaponKeyword = (kw: string) =>
     Boolean(activeWeaponEntry?.profile.keywords.some((k) => k.toUpperCase().startsWith(kw)));
   const modifiers =
     mode === 'melee'
       ? []
       : [
-          { label: '目標在掩體裡（命中難 1 點）', testId: 'dice-toggle-cover', on: hasCover, toggle: () => setHasCover((v) => !v), show: true },
+          { label: '目標在掩體裡（命中難 1 點）', testId: 'dice-toggle-cover', on: hasCover, toggle: () => {
+              coverByTarget.current.set(coverKey(selectedOppId), !hasCover);
+              setHasCover(!hasCover);
+            }, show: true },
           { label: '目標有隱匿 Stealth', testId: 'dice-toggle-stealth', on: targetHasStealth, toggle: () => setTargetHasStealth((v) => !v), show: targetHasStealth || !oppTarget || oppTarget.stealth },
           { label: '在一半射程內', testId: 'dice-toggle-half-range', on: withinHalfRange, toggle: () => setWithinHalfRange((v) => !v), show: hasWeaponKeyword('RAPID FIRE') || hasWeaponKeyword('MELTA') },
           { label: '這回合移動不超過 3"', testId: 'dice-toggle-stationary', on: moved3OrLess, toggle: () => setMoved3OrLess((v) => !v), show: hasWeaponKeyword('HEAVY') },
           { label: 'FTGG 引導', testId: 'dice-toggle-guided', on: isGuided, toggle: () => setIsGuided((v) => !v), show: isTau && armyRulesOn },
           { label: '標記光無視掩體', testId: 'dice-toggle-markerlight', on: observerHasMarkerlight, toggle: () => setObserverHasMarkerlight((v) => !v), show: isTau && armyRulesOn && isGuided },
         ].filter((m) => m.show);
+
+  const rangeInches = parseInt(activeWeaponEntry?.profile.range ?? '', 10);
+  const halfRangeZh = `「一半射程」：${
+    rangeInches > 0 ? `這把槍射程 ${rangeInches}"，目標在 ${rangeInches / 2}" 內就勾。` : '目標在射程的一半以內就勾。'
+  }${hasWeaponKeyword('MELTA') ? '勾了傷害會變高。' : '勾了會多擲幾顆。'}`;
 
   const optionStatus = (lu: LiveUnitState) => {
     const left = mode === 'ranged' ? getShotWeaponsLeft(lu, roster, faction) : 0;
@@ -407,7 +445,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         setActualWounds(null);
         setActualFailedSaves(null);
         setDamageRolls({});
-    setIgnoredWounds(0);
+        setIgnoredWounds(0);
       },
     },
     {
@@ -421,7 +459,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         setActualWounds(v);
         setActualFailedSaves(null);
         setDamageRolls({});
-    setIgnoredWounds(0);
+        setIgnoredWounds(0);
       },
     },
     {
@@ -433,7 +471,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       set: (v: number) => {
         setActualFailedSaves(v);
         setDamageRolls({});
-    setIgnoredWounds(0);
+        setIgnoredWounds(0);
       },
     },
   ];
@@ -443,6 +481,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const exactHits =
     stepIdx === 0 && Boolean(currentStep?.isAutoSuccess) && /^\d+$/.test(String(activeWeaponEntry?.profile.attacks ?? ''));
   const isEstimate = rollCounters[stepIdx]?.actual === null && !exactHits;
+  // An average that rounds to 0 is not a result: ask before the attack is thrown away
+  const zeroGuess = nothingLeft && isEstimate;
   const stepLabel = (verb: string) => {
     const c = rollCounters[stepIdx];
     return isEstimate ? `照平均 ${c.value} 顆算，下一步` : `${verb} ${c?.value} 顆，下一步`;
@@ -471,7 +511,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           {c.question}
           {isEstimate && (
             <span className="block text-[13px] font-bold text-[var(--status-warn-text)]">
-              暫定平均值，和你擲的不同就按 −＋
+              {zeroGuess ? '平均不到 1 顆，要看你實際擲的' : '暫定平均值，和你擲的不同就按 −＋'}
             </span>
           )}
         </span>
@@ -524,6 +564,16 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             </button>
           )}
         </div>
+        {zeroGuess && (
+          <button
+            type="button"
+            data-testid="dice-confirm-zero"
+            onClick={() => c.set(0)}
+            className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] text-sm font-bold cursor-pointer"
+          >
+            {['一顆都沒命中', '一顆都沒致傷', '對手全部擋下'][stepIdx]}
+          </button>
+        )}
       </div>
     );
   };
@@ -548,7 +598,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             <div className="text-xs font-bold text-[var(--faction-text)]">
               {mode === 'melee' ? '近戰' : '射擊'}逐步擲骰卡 · 11E
             </div>
-            <div className="text-sm font-black truncate">
+            <div className="text-sm font-black leading-tight break-words">
               {activeWeaponEntry
                 ? `${activeWeaponEntry.profile.nameZh ?? activeWeaponEntry.profile.nameEn}（×${activeWeaponEntry.count}）`
                 : '請選擇武器'}
@@ -604,9 +654,14 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         </div>
         {activeWeaponEntry && resolvedIds.includes(activeWeaponEntry.profile.id) && (
           <p data-testid="dice-weapon-resolved-note" className="text-[13px] font-bold text-[var(--status-warn-text)]">
-            {countUnresolvedWeapons(weapons, storedIds) === 0
+            {weaponsLeft(storedIds) === 0
               ? '這隊的武器都打過了，不用再擲。'
               : '這把本階段打過了，別重複結算。'}
+          </p>
+        )}
+        {mode === 'ranged' && !isBig && activeWeaponEntry && isPistol(activeWeaponEntry.profile) && weapons.some((w) => !isPistol(w)) && (
+          <p data-testid="dice-sidearm-note" className="text-[13px] leading-relaxed text-[var(--text-muted)]">
+            同一個模型只能選手槍或其他槍來打，不能兩種都打。
           </p>
         )}
         {activeWeaponEntry && !needsTarget && <WeaponStatRow weapon={activeWeaponEntry.profile} />}
@@ -626,6 +681,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               value={selectedOpp ? selectedOppId : ''}
               onChange={(e) => {
                 setSelectedOppId(e.target.value);
+                setHasCover(coverFor(e.target.value));
                 resetRolls();
               }}
               aria-label="選取對手活卡套用傷害"
@@ -692,11 +748,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               </button>
             ))}
           </div>
-          {hasCover && (
-            <p data-testid="dice-cover-why" className="text-xs leading-relaxed text-[var(--text-muted)]">
-              掩體先幫你勾好，因為多數部隊都躲在地形旁。目標整隊都在地形裡（步兵、野獸、蟲群），或都被地形擋住一部分才算有；站在空地就點一下取消。
+          {modifiers.some((m) => m.testId === 'dice-toggle-half-range') && (
+            <p data-testid="dice-half-range-why" className="text-xs leading-relaxed text-[var(--text-muted)]">
+              {halfRangeZh}
             </p>
           )}
+          <details data-testid="dice-cover-why" className="text-xs leading-relaxed text-[var(--text-muted)]">
+            <summary className="py-1.5 font-bold cursor-pointer">怎樣才算有掩體？</summary>
+            <p>
+              目標整隊都在地形裡（步兵、野獸、蟲群），或每個模型都被地形擋住一部分，才算有。站在空地就點一下取消。先幫你勾好，是因為多數部隊都躲在地形旁；改過後，這回合再打同一個目標會記得。
+            </p>
+          </details>
           </div>
         )}
 
@@ -734,13 +796,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
             <div className="grid grid-cols-2 gap-2.5">
               <div className="rounded-xl bg-[var(--bg-inset)] p-3 text-center">
-                <div className="text-xs font-bold text-[var(--text-muted)]">要擲</div>
+                <div className="text-xs font-bold text-[var(--text-muted)]">{currentStep.diceCaptionZh ?? '要擲'}</div>
                 <div className="font-display text-2xl font-black tabular-nums mt-0.5 text-[var(--text-main)]">
                   {currentStep.diceCountLabel}
                 </div>
               </div>
               <div className="rounded-xl border border-[var(--faction-primary)]/60 bg-[var(--faction-soft)] p-3 text-center">
-                <div className="text-xs font-bold text-[var(--faction-text)]">成功門檻</div>
+                <div className="text-xs font-bold text-[var(--faction-text)]">{currentStep.thresholdCaptionZh ?? '成功門檻'}</div>
                 <div
                   data-testid="dice-threshold-value"
                   className="font-display text-2xl font-black tabular-nums mt-0.5 text-[var(--text-main)]"
@@ -911,7 +973,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         <button
           type="button"
           data-testid="dice-coach-next-btn"
-          disabled={!unitDone && (mustEnterDamage || needsTarget)}
+          disabled={!unitDone && (mustEnterDamage || needsTarget || zeroGuess)}
           onClick={() => {
             if (unitDone) {
               onClose();
@@ -929,7 +991,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                 onApplyDamageToOpponent?.(
                   selectedOpp.instanceId,
                   damageList as number[],
-                  countUnresolvedWeapons(weapons, nextResolved)
+                  weaponsLeft(nextResolved)
                 );
               }
               if (selectedLiveUnit) {
@@ -948,8 +1010,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               : needsTarget
               ? '先選要打誰'
               : nothingLeft
-                ? isEstimate
-                  ? '照平均 0 顆算，結束攻擊'
+                ? zeroGuess
+                  ? ['先填你命中幾顆', '先填你致傷幾顆', '先填沒擋下幾顆'][stepIdx]
                   : ['0 顆命中，結束攻擊', '0 顆致傷，結束攻擊', '全部擋下，結束攻擊'][stepIdx]
                 : nextLabels[stepIdx]}
           </span>

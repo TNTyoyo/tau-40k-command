@@ -591,16 +591,20 @@ html[data-theme="parchment"] .text-gray-400 {
   color: #3E4756;
 }
 
-/* Enforce mobile minimum legible font size: labels >= 12px, small body text >= 13px */
-@media (max-width: 767px) {
-  .text-\[10px\],
-  .text-\[11px\] {
-    font-size: 12px !important;
-    line-height: 1.35 !important;
-  }
-  .text-xs {
-    font-size: max(0.75rem, 13px) !important;
-  }
+/* Smallest legible font size, on phones and tablets alike: labels >= 12px, small body text >= 13px */
+.text-\[10px\],
+.text-\[11px\] {
+  font-size: max(0.8rem, 12px) !important;
+  line-height: 1.35 !important;
+}
+.text-xs {
+  font-size: max(0.75rem, 13px) !important;
+}
+
+/* The fixed action bar needs room once, at the very end of the page (not again above the footer) */
+.app-shell:has(.guided-action-bar) { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) {
+  .app-shell:has(.guided-action-bar) { padding-bottom: 6.5rem; }
 }
 
 /* Phone held sideways: only the tab bar stays on screen, everything else scrolls */
@@ -609,7 +613,7 @@ html[data-theme="parchment"] .text-gray-400 {
   .builder-sticky { position: static !important; }
   .guided-action-bar { border-radius: 1rem; }
   .guided-action-bar::after { display: none; }
-  .guided-view { padding-bottom: 5rem !important; }
+  .app-shell:has(.guided-action-bar) { padding-bottom: 5rem; }
   .floating-dock button { min-height: 40px !important; flex-direction: row !important; gap: 0.4rem; padding-block: 0; }
   .floating-dock button svg { margin-bottom: 0; }
   .gd-sheet-head { padding-block: 0.35rem !important; }

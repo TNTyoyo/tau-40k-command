@@ -11,6 +11,7 @@ import {
 import { getSideLabels } from '../../core/side-labels.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { getSecondaryObjectiveMeta, type SecondaryObjectiveMeta } from '../../data/battle-presets.ts';
+import { CORE_RULES } from '../../core/builder-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState } from '../../types/schema.ts';
 
@@ -36,6 +37,38 @@ function whenZh(meta: SecondaryObjectiveMeta, side: { mine: string; opponent: st
   if (meta.myTurnVp.length > 0 && meta.oppTurnVp.length > 0) return '每個回合結束時計分';
   return meta.myTurnVp.length > 0 ? `${side.mine}回合結束時計分` : `${side.opponent}回合結束時計分`;
 }
+
+/** Players with the real card deck draw from it, then tell the app which cards came up. */
+const PhysicalCards: React.FC<{ battle: ActiveBattleState }> = ({ battle }) => {
+  const setHeldSecondary = useAppStore((s) => s.setHeldSecondary);
+  const used = battle.secondaryDeckState?.used ?? [];
+  return (
+    <details data-testid="secondary-physical" className="text-xs">
+      <summary className="min-h-[44px] py-3 font-bold cursor-pointer text-[var(--text-muted)]">
+        用實體卡抽？點你抽到的卡
+      </summary>
+      <div className="flex flex-wrap gap-1.5 pb-2">
+        {CORE_RULES.secondaryDeck
+          .filter((name) => getSecondaryObjectiveMeta(name) && !used.includes(name))
+          .map((name) => {
+            const held = battle.activeSecondaries.includes(name);
+            return (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={held}
+                onClick={() => setHeldSecondary(name, !held)}
+                className={held ? accentButton : quietButton}
+              >
+                {held ? '✓ ' : ''}
+                {name.replace(/ \(.*/, '')}
+              </button>
+            );
+          })}
+      </div>
+    </details>
+  );
+};
 
 /** My secondary mission cards: draw and swap in the Command phase, score and discard at the end of a turn. */
 export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boolean }> = ({ battle, scoring }) => {
@@ -68,6 +101,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
           抽 {SECONDARY_CARDS_PER_TURN} 張次要任務
         </button>
       )}
+      {!scoring && isTactical && <PhysicalCards battle={battle} />}
 
       {hand.map((name) => {
         const meta = getSecondaryObjectiveMeta(name);
@@ -81,6 +115,9 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
           >
             <div className="text-sm font-semibold">{name}</div>
             <p>{meta.conditionZh}</p>
+            {scoring && options.length === 0 && (
+              <p className="text-[var(--text-muted)]">得分：{getSecondaryVpSummaryZh(battle, meta)}。</p>
+            )}
             {!scoring && (
               <>
                 <p className="text-[var(--text-muted)]">

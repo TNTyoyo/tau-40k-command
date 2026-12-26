@@ -4,6 +4,10 @@ import { roundVpCap } from '../../core/round-score.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
+import { TermLink } from '../../core/glossary-parser.tsx';
+import { getSecondaryVpSummaryZh } from '../../core/secondary-deck.ts';
+import { getSecondaryObjectiveMeta } from '../../data/battle-presets.ts';
+import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
 import type { ActiveBattleState, RoundScore } from '../../types/schema.ts';
 import { LookupSheet } from '../common/UnitInfoSheet.tsx';
 
@@ -20,6 +24,13 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
   const showSecondary =
     getTeachingStages(battle).secondaries ||
     battle.roundScores.some((r) => r.mySecondary > 0 || r.oppSecondary > 0);
+  const stages = getTeachingStages(battle);
+  const missions = getEffectivePrimaryMissions(battle.missionSetup);
+  const mineKey = battle.viewingPlayer ?? 'A';
+  const missionRows = [
+    { owner: side.mine, mission: missions[mineKey] },
+    { owner: side.opponent, mission: missions[mineKey === 'A' ? 'B' : 'A'] },
+  ].filter((m) => m.mission);
   const btnClass =
     'min-h-[44px] min-w-[40px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-black cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed';
 
@@ -71,6 +82,43 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
       onClose={onClose}
     >
       <div className="space-y-2">
+        {!stages.secondaries && (
+          <p data-testid="score-edit-simplified" className="text-xs leading-relaxed text-[var(--text-muted)]">
+            簡化模式只算主要任務，不記次要任務。想記的話，回對戰頁打開「次要任務」規則。
+          </p>
+        )}
+        {missionRows.length > 0 && (
+          <details data-testid="score-edit-conditions" className="rounded-xl border border-[var(--border-main)]">
+            <summary className="min-h-[44px] px-3 py-2.5 text-sm font-bold cursor-pointer">怎樣才得分？</summary>
+            <div className="px-3 pb-3 space-y-2 text-xs leading-relaxed">
+              {missionRows.map(({ owner, mission }) => (
+                <div key={owner}>
+                  <b>{owner}主要任務：{mission!.nameZh}</b>
+                  <ul>
+                    {mission!.scoringBulletsZh.map((line) => (
+                      <li key={line}>• {line}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {stages.secondaries &&
+                battle.activeSecondaries.map((name) => {
+                  const meta = getSecondaryObjectiveMeta(name);
+                  return (
+                    meta && (
+                      <p key={name}>
+                        <b>{side.mine}次要任務：{name}</b>
+                        <br />• {meta.conditionZh}（{getSecondaryVpSummaryZh(battle, meta)}）
+                      </p>
+                    )
+                  );
+                })}
+              <p className="text-[var(--text-muted)]">
+                得到的分數叫<TermLink id="basic-vp">VP（勝利點）</TermLink>，打完最高的人贏。
+              </p>
+            </div>
+          </details>
+        )}
         {battle.roundScores
           .filter((r) => r.round <= battle.round)
           .slice()

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tau-tactical-command-v9';
+const CACHE_VERSION = 'tau-tactical-command-v10';
 const PRECACHE_URLS = [
   './manifest.json',
   './icon.svg',
@@ -61,6 +61,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // The page's own "is there a newer build?" check must see the server, not the cache
+  if (req.mode !== 'navigate' && url.pathname.endsWith('/index.html')) return;
 
   // Navigation requests: network-first with offline index.html fallback
   if (req.mode === 'navigate') {
