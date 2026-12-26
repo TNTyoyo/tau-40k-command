@@ -498,6 +498,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               <ReservesList owner={side.mine} round={battle.round} units={battle.liveUnits} onArrive={arriveMine} />
             </>
           )}
+          {myWoundPanel(false)}
         </>
       );
     }
@@ -510,7 +511,12 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </>
       );
     }
-    return renderIntro('對手在宣告衝鋒。衝鋒成功的單位會跟你近戰，下一步再處理扣血。');
+    return (
+      <>
+        {renderIntro('對手在宣告衝鋒。衝鋒成功的單位會跟你近戰，下一步再處理扣血。')}
+        {myWoundPanel(false)}
+      </>
+    );
   };
 
   const renderPhaseContent = () => {

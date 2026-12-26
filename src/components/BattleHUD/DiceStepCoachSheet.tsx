@@ -460,8 +460,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     const btnClass =
       'min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
     return (
-      <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
-        <span className="text-sm font-bold text-[var(--text-main)]">
+      <div className="pt-3 border-t border-[var(--border-main)] flex flex-wrap items-center justify-between gap-2">
+        <span className="min-w-[7rem] flex-1 text-sm font-bold text-[var(--text-main)]">
           {c.question}
           {isEstimate && (
             <span className="block text-[13px] font-bold text-[var(--status-warn-text)]">
@@ -495,6 +495,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             +
           </button>
+          {/* 骰子多的武器才出現，不用一直按 + */}
+          {(plan?.suggestedAttackCount ?? 0) >= 10 && (
+            <button
+              type="button"
+              aria-label={`${c.name}加 5`}
+              disabled={c.value >= c.max}
+              onClick={() => c.set(Math.min(c.max, c.value + 5))}
+              className={btnClass}
+            >
+              +5
+            </button>
+          )}
         </div>
       </div>
     );

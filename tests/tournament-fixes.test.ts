@@ -190,4 +190,6 @@ test('引導模式：自己移動、射擊、衝鋒時都能直接記自己掉�
   assert.match(step('movement', 'shooting'), /owner=\{side\.opponent\}/);
   assert.match(step('shooting', 'charge'), /myWoundPanel\(false\)/);
   assert.match(step('charge', 'fight'), /myWoundPanel\(false\)/);
+  const defense = src.slice(src.indexOf('const renderDefensePhase'), src.indexOf('const renderPhaseContent'));
+  assert.equal(defense.match(/myWoundPanel\(/g)?.length, 3, '對手的移動、射擊、衝鋒也都能記');
 });

@@ -65,6 +65,7 @@ import type {
   ForceDispositionId,
   LiveUnitState,
 } from '../../types/schema.ts';
+import { QuickReserves } from './QuickReserves.tsx';
 import { BattlefieldLayoutSvg } from './BattlefieldLayoutSvg.tsx';
 
 const STEP_LABELS = [
@@ -723,6 +724,33 @@ export const SetupWizardPage: React.FC = () => {
           </details>
         </section>
 
+        <section className={cardClass}>
+          <h2 className="text-base font-black">5. 有部隊先不上場嗎？</h2>
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            沒有就跳過。預備隊從第 2 回合起進場，第一次玩建議全部放場上。
+          </p>
+          <QuickReserves
+            owner="我"
+            testId="quick-reserves-A"
+            units={liveUnitsA}
+            roster={roster}
+            faction={cfgA.baseline}
+            overLimit={reservesA.totalExceeded}
+            onChange={(id, st) => handleDeploymentStatusChange('A', id, st)}
+          />
+          {liveUnitsB.length > 0 && (
+            <QuickReserves
+              owner="對手"
+              testId="quick-reserves-B"
+              units={liveUnitsB}
+              roster={opponentRoster}
+              faction={cfgB?.baseline}
+              overLimit={reservesB.totalExceeded}
+              onChange={(id, st) => handleDeploymentStatusChange('B', id, st)}
+            />
+          )}
+        </section>
+
         <p className="text-xs text-[var(--text-muted)] text-center">
           任務已照雙方軍表配好。
           <button
@@ -731,7 +759,7 @@ export const SetupWizardPage: React.FC = () => {
             onClick={() => setFlow('full')}
             className="min-h-[44px] px-1 underline underline-offset-4 cursor-pointer"
           >
-            想自己選任務、安排預備隊
+            想自己選任務、安排登車
           </button>
         </p>
 
