@@ -81,7 +81,7 @@ li{margin-bottom:6px}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PH={deploy:'部署',command:'指揮',movement:'移動',shooting:'射擊',charge:'衝鋒',fight:'近戰'};
 let D,G,T,i=0,on=false,pos,alive,vp,cur,anim=null,timer=0,cache={},shotAt='';
-const J=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+const SH={};const J=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 const file=n=>cache[n]??=J(n);
 const who=id=>D.players[id-1];
 async function load(id,at){
@@ -131,7 +131,7 @@ function show(){
   $('say').innerHTML=text(G.log[i-1]);
   let s=-1;T.shots.forEach((q,k)=>{if((q.r||0)<=cur.r&&!(q.t==='戰報'||q.t==='結束畫面')||i===G.log.length)s=k});phone(s)
 }
-function phone(k){const s=T.shots[k];if(!s){if(!T.shots.length){$('phone').innerHTML='';$('cap').textContent='這桌沒有存手機截圖。第 1、2、6 桌等有完整截圖。'}return}if(shotAt===s.f)return;shotAt=s.f;$('phone').innerHTML=`<img src="${esc(s.f)}" alt="手機畫面：${esc(s.t)}">`;$('cap').textContent=`${who(s.p).name}的手機：${s.t}`}
+function phone(k){const s=T.shots[k];if(!s){if(!T.shots.length){$('phone').innerHTML='';$('cap').textContent='這桌沒有存手機截圖。第 1、2、6 桌等有完整截圖。'}return}if(shotAt===s.f)return;shotAt=s.f;const f=s.f,id=T.id;(SH[id]??=J(`shots-${id}.json`)).then(m=>{if(shotAt===f)$('phone').innerHTML=`<img src="${esc(m[f])}" alt="手機畫面：${esc(s.t)}">`}).catch(()=>{delete SH[id];if(shotAt===f){shotAt='';$('cap').textContent='手機畫面讀取失敗，請再按一次。'}});$('cap').textContent=`${who(s.p).name}的手機：${s.t}`}
 const cv=$('cv'),c=cv.getContext('2d');
 function draw(t){
   const W=cv.clientWidth,k=W/46,H=62*k,dpr=devicePixelRatio||1;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}

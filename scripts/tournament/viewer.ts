@@ -28,6 +28,7 @@ const pains = Object.entries(count).map(([k, v]) => ({ k, t: notes.pains?.[k] ??
 writeFileSync(`${OUT}/pains.json`, JSON.stringify({ seats, pains }, null, 1));
 const strats = Object.fromEntries((rules as any).coreStratagems.map((s: any) => [s.id, s.nameZh]));
 const rounds = [...new Set(tables.map((t) => t.r))].map((n) => ({ n, app: n <= OLD ? '舊版 App' : '新版 App' }));
+for (const t of tables) if (t.shots.length) writeFileSync(`${OUT}/shots-${t.id}.json`, JSON.stringify(Object.fromEntries(t.shots.map((x: any) => [x.f, `data:image/jpeg;base64,${readFileSync(`${OUT}/${x.f}`).toString('base64')}`]))));
 writeFileSync(`${OUT}/index.json`, JSON.stringify({ lead: notes.lead, cmp: notes.cmp, notes: notes.notes, players, maps, tables, strats, rounds, pains, rank: json(`${IN}/standings.json`).map((x: any) => ({ id: x.id, w: x.w, vp: x.vp })), start: arg('start', tables.find((t) => t.shots.length)?.id) }));
 copyFileSync(fileURLToPath(new URL('./viewer.html', import.meta.url)), `${OUT}/index.html`);
 console.log(tables.length, '桌', seats);
