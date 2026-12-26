@@ -478,12 +478,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     </ol>
   );
 
-  const arriveMine = (id: string) =>
-    asOneStep(() =>
-      battle.liveUnits
-        .filter((u) => u.instanceId === id || u.attachedToInstanceId === id)
-        .forEach((u) => updateLiveUnit(u.instanceId, { deploymentStatus: 'board' }))
-    );
+  const arriveMine = (id: string) => updateLiveUnit(id, { deploymentStatus: 'board' });
 
   /** Opponent's turn on my own phone: I defend instead of attacking. */
   const renderDefensePhase = () => {
@@ -497,13 +492,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 owner={side.opponent}
                 round={battle.round}
                 units={oppLiveUnits}
-                onArrive={(id) => {
-                  asOneStep(() =>
-                    oppLiveUnits
-                      .filter((u) => u.instanceId === id || u.attachedToInstanceId === id)
-                      .forEach((u) => updateOpponentUnit(u.instanceId, { deploymentStatus: 'board' }))
-                  );
-                }}
+                onArrive={(id) => updateOpponentUnit(id, { deploymentStatus: 'board' })}
               />
               {/* 快速介入 (Rapid Ingress) brings my own reserves in during this phase */}
               <ReservesList owner={side.mine} round={battle.round} units={battle.liveUnits} onArrive={arriveMine} />
@@ -1085,7 +1074,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           </div>
         )}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-x-2.5 sm:gap-x-3 text-sm font-black font-mono-hud tabular-nums whitespace-nowrap">
+          <div className="flex items-center gap-x-1 min-[375px]:gap-x-2.5 sm:gap-x-3 text-sm font-black font-mono-hud tabular-nums whitespace-nowrap">
             <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[var(--faction-soft)] text-[var(--faction-text)]">
               R{battle.round}/5
             </span>
@@ -1097,7 +1086,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   data-testid="guided-edit-cp"
                   aria-label={`修改 CP，目前${side.mine} ${battle.myCp}、${side.opponent} ${battle.oppCp}`}
                   onClick={() => setCpEditOpen(true)}
-                  className="min-h-[44px] min-w-[44px] -my-3 px-1 cursor-pointer underline decoration-dotted underline-offset-4"
+                  className="min-h-[44px] min-w-[44px] -my-3 px-0.5 cursor-pointer underline decoration-dotted underline-offset-4"
                 >
                   {battle.myCp}:{battle.oppCp}
                 </button>
@@ -1113,7 +1102,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 className="min-h-[44px] -my-3 px-1 inline-flex items-center gap-1 cursor-pointer"
               >
                 {totals.myTotal}:{totals.oppTotal}
-                <PencilLine className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                <PencilLine className="hidden min-[375px]:block w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
               </button>
             </span>
           </div>

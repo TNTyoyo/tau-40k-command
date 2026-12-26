@@ -1,6 +1,5 @@
 import React from 'react';
-import { isBelowHalfStrength } from '../../core/battle-engine.ts';
-import { isLedUnitAlive } from '../../core/formation-engine.ts';
+import { getBattleShockTests } from '../../core/formation-engine.ts';
 import type { LiveUnitState } from '../../types/schema.ts';
 
 /** Units that must test in this Command phase, plus those still shocked; tap the result of the 2D6 roll. */
@@ -9,19 +8,13 @@ export const BattleShockList: React.FC<{
   units: LiveUnitState[];
   onSet: (instanceId: string, shocked: boolean) => void;
 }> = ({ owner, units, onSet }) => {
-  const list = units.filter(
-    (u) =>
-      u.deploymentStatus === 'board' &&
-      u.currentModels > 0 &&
-      !isLedUnitAlive(u, units) &&
-      (u.isBattleShocked || isBelowHalfStrength(u))
-  );
+  const list = getBattleShockTests(units);
   if (list.length === 0) return null;
   return (
     <div data-testid="battle-shock-list" className="rounded-xl border border-red-500/50 bg-red-500/10 p-3 space-y-2 text-sm">
       <div className="font-bold">{owner}要測戰鬥震懾的部隊</div>
       <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-        每隊擲 2D6，達到領導力（Ld）就沒事。沒過的按「震懾」：OC 變 0、不能用計謀、不能做動作。
+        剩一半以下，或還在震懾中的才要測。每隊擲 2D6，達到領導力（Ld）就沒事。沒過的按「震懾」：OC 變 0、不能用計謀、不能做動作。
       </p>
       {list.map((u) => (
         <div key={u.instanceId} className="flex items-center justify-between gap-2">

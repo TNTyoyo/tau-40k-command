@@ -5,6 +5,7 @@ import { applyAttackDamage, attachOpponentRosterToBattle, calculateScoreTotals, 
 import { BOARD_H, BOARD_W, describeArea, getBattlefieldMap, insidePoly, listBattlefieldMaps } from '../src/core/battlefield-map.ts';
 import { getFeelNoPain, removeIgnoredWounds } from '../src/core/feel-no-pain.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
+import { getBattleShockTests, isAtOrBelowHalfStrength } from '../src/core/formation-engine.ts';
 import { decodeGuidedSpot, encodeGuidedSpot } from '../src/core/guided-spot.ts';
 import { getReactionOptions } from '../src/core/reaction-bar.ts';
 import { getReadyRoster } from '../src/core/ready-rosters.ts';
@@ -136,6 +137,7 @@ test('成績文字有雙方總分、主次要分與勝方，塗裝分有算才�
   assert.match(plain, /25 分（主要 25・次要 0）/);
   assert.doesNotMatch(plain, /塗裝/);
   useAppStore.getState().setPaintedBonus('mine', true);
+  assert.equal(useAppStore.getState().battleUndoStack.length, 0, '塗裝開關不佔用「回上一步」');
   const painted = buildResultText(useAppStore.getState().archiveCurrentBattle()!);
   assert.match(painted, /35 分（主要 25・次要 0・塗裝 10）/);
   assert.match(painted, /歐克.*勝$/m);
@@ -160,4 +162,20 @@ test('不知痛：只認「每點傷害都能擋」的能力，擋下的點數�
   assert.deepEqual(removeIgnoredWounds([1], 0), [1]);
   const u = { ...newBattle().liveUnits[0], maxModels: 1, currentModels: 1, woundsPerModel: 5, currentModelWounds: 5, totalMaxWounds: 5 };
   assert.equal(applyAttackDamage(u, removeIgnoredWounds([1, 1, 1], 2)).woundsLost, 1);
+});
+
+test('戰鬥震懾：剛好剩一半也要測；合編單位合起來算；預備隊也要測（官方核心規則 01.02）', () => {
+  const base = { ...newBattle().liveUnits[0], attachedToInstanceId: undefined, isBattleShocked: false, deploymentStatus: 'board' as const };
+  const squad = (id: string, max: number, now: number, extra = {}) => ({ ...base, instanceId: id, maxModels: max, currentModels: now, woundsPerModel: 2, currentModelWounds: 2, ...extra });
+  assert.equal(isAtOrBelowHalfStrength(squad('a', 10, 5), []), true, '10 剩 5 要測');
+  assert.equal(isAtOrBelowHalfStrength(squad('a', 10, 6), []), false);
+  assert.equal(isAtOrBelowHalfStrength(squad('t', 1, 1, { woundsPerModel: 12, currentModelWounds: 6 }), []), true, '12 血剩 6 要測');
+  assert.equal(isAtOrBelowHalfStrength(squad('t', 1, 1, { woundsPerModel: 11, currentModelWounds: 6 }), []), false);
+  // 官方例子：隊長 1 人帶 5 人，起始 6 人
+  const guard = (now: number) => squad('g', 5, now, now === 0 ? { deploymentStatus: 'destroyed' } : {});
+  const cap = squad('c', 1, 1, { attachedToInstanceId: 'g', woundsPerModel: 5, currentModelWounds: 5 });
+  assert.deepEqual(getBattleShockTests([guard(3), cap]).map((u) => u.instanceId), [], '剩 4 人不用測');
+  assert.deepEqual(getBattleShockTests([guard(2), cap]).map((u) => u.instanceId), ['g'], '剩 3 人要測，只列一次');
+  assert.deepEqual(getBattleShockTests([guard(0), cap]).map((u) => u.instanceId), ['c'], '只剩滿血隊長也要測');
+  assert.deepEqual(getBattleShockTests([squad('r', 10, 5, { deploymentStatus: 'strategic-reserves' })]).length, 1);
 });

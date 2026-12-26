@@ -932,11 +932,13 @@ export const useAppStore = create<AppStoreState>()(
           };
         }),
 
+      // 開關本身就能按回去，不佔「上一步」，結束畫面的「回上一步」才會直接回到對戰
       setPaintedBonus: (side, on) =>
-        get().updateBattleWithUndo((b) => ({
-          ...b,
-          [side === 'mine' ? 'myPaintedBonus' : 'oppPaintedBonus']: on,
-        })),
+        set((s) =>
+          s.battle
+            ? { battle: { ...s.battle, [side === 'mine' ? 'myPaintedBonus' : 'oppPaintedBonus']: on } }
+            : {}
+        ),
 
       applyAttacksToOpponent: (instanceId, damagePerAttack) =>
         get().updateBattleWithUndo((b) => applyAttacksToOpponentUnit(b, instanceId, damagePerAttack)),

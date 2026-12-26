@@ -1,4 +1,5 @@
 import React from 'react';
+import { useAppStore } from '../../store/useAppStore.ts';
 import type { LiveUnitState } from '../../types/schema.ts';
 
 /** Reserves of one army; a unit that arrives shows up in the shooting and fighting lists from then on. */
@@ -8,6 +9,7 @@ export const ReservesList: React.FC<{
   units: LiveUnitState[];
   onArrive: (instanceId: string) => void;
 }> = ({ owner, round, units, onArrive }) => {
+  const asOneStep = useAppStore((s) => s.asOneStep);
   const waiting = units.filter(
     (u) => (u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike') && !u.attachedToInstanceId
   );
@@ -30,7 +32,14 @@ export const ReservesList: React.FC<{
             type="button"
             disabled={round < 2}
             aria-label={`${u.nameZh} 進場`}
-            onClick={() => onArrive(u.instanceId)}
+            onClick={() =>
+              // 帶隊的領袖跟著同一隊進場，算一步
+              asOneStep(() =>
+                units
+                  .filter((x) => x.instanceId === u.instanceId || x.attachedToInstanceId === u.instanceId)
+                  .forEach((x) => onArrive(x.instanceId))
+              )
+            }
             className="min-h-[44px] px-4 shrink-0 rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             進場

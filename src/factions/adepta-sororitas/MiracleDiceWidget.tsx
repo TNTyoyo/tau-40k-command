@@ -154,7 +154,7 @@ export const MiracleDiceWidget: React.FC = () => {
                   }`}
                 >
                   <span>{die.value}</span>
-                  <span className="text-[8px] font-normal opacity-80 leading-none">點擊消耗</span>
+                  <span className="text-[11px] font-normal opacity-80 leading-none">點擊消耗</span>
                 </button>
               );
             })}

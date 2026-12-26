@@ -47,13 +47,12 @@ import {
   isFinalTurn,
   isOpponentWarlordBonusDue,
   isRound1PrimaryLocked,
-  isBelowHalfStrength,
   isDamagedVehicle,
   PHASE_ORDER,
 } from '../../core/battle-engine.ts';
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { CORE_RULES } from '../../core/builder-engine.ts';
-import { isLedUnitAlive } from '../../core/formation-engine.ts';
+import { getBattleShockTests, isAtOrBelowHalfStrength, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
@@ -71,6 +70,7 @@ import { OwnPhoneModeRow } from './OwnPhoneModeRow.tsx';
 import { planQuickVp, type VpKind } from '../../core/round-score.ts';
 import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
+import { ReservesList } from './ReservesList.tsx';
 import { ScoreEditSheet } from './ScoreEditSheet.tsx';
 import { ReactionBar } from './ReactionBar.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
@@ -311,7 +311,7 @@ export const BattleHudPage: React.FC = () => {
   const unitsInReserves = battle.liveUnits.filter(
     (u) => u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
   );
-  const belowHalfUnits = battle.liveUnits.filter((u) => u.deploymentStatus === 'board' && isBelowHalfStrength(u));
+  const belowHalfUnits = getBattleShockTests(battle.liveUnits);
   const embarkedUnits = battle.liveUnits.filter(
     (u) => u.deploymentStatus === 'board' && Boolean(u.embarkedInInstanceId)
   );
@@ -551,7 +551,7 @@ export const BattleHudPage: React.FC = () => {
       {battle.isSample && (
         <div className="rounded-xl border border-amber-400/60 bg-amber-500/12 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 font-bold text-amber-300">
-            <span className="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[10px] font-black">
+            <span className="px-1.5 py-0.5 rounded bg-amber-500 text-black text-[11px] font-black">
               [範例]
             </span>
             <span>目前為教學／示範對戰進度，非正式對局紀錄。</span>
@@ -645,13 +645,13 @@ export const BattleHudPage: React.FC = () => {
                   color: isOpponentTurn ? '#FFFFFF' : 'var(--faction-on-primary)',
                 }}
               >
-                <span className="text-[10px] sm:text-[11px] font-bold tracking-wider opacity-85">R</span>
+                <span className="text-[11px] sm:text-[11px] font-bold tracking-wider opacity-85">R</span>
                 <span className="text-lg sm:text-2xl font-bold leading-none">{battle.round}</span>
                 <span className="text-[11px] sm:text-xs font-semibold opacity-80">/5</span>
               </div>
 
               {battle.isSample && (
-                <span className="px-1.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono-hud font-black text-[10px] sm:text-[11px] shrink-0">
+                <span className="px-1.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-300 font-mono-hud font-black text-[11px] sm:text-[11px] shrink-0">
                   [範例]
                 </span>
               )}
@@ -682,7 +682,7 @@ export const BattleHudPage: React.FC = () => {
                 >
                   <Shield className="w-3.5 h-3.5 text-sky-300 shrink-0" />
                   <span>對手回合 · 防禦</span>
-                  <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-black/25 text-[10px] font-bold">
+                  <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-black/25 text-[11px] font-bold">
                     切回我方 →
                   </span>
                 </button>
@@ -695,7 +695,7 @@ export const BattleHudPage: React.FC = () => {
                 >
                   <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 fill-current" />
                   <span>我方回合 · 進攻</span>
-                  <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-black/20 text-[10px] font-bold">
+                  <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-black/20 text-[11px] font-bold">
                     切至對手 →
                   </span>
                 </button>
@@ -773,8 +773,8 @@ export const BattleHudPage: React.FC = () => {
             <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-[var(--faction-primary)] bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex flex-wrap items-center justify-between sm:justify-center gap-1 sm:gap-6">
               <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 shrink-0">
                 <div className="flex items-baseline gap-0.5 sm:flex-col sm:leading-none shrink-0">
-                  <span className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)]">我</span>
-                  <span className="text-[10px] sm:text-[11px] font-display font-bold text-[var(--faction-text)]">VP</span>
+                  <span className="text-[11px] sm:text-[11px] font-bold text-[var(--text-muted)]">我</span>
+                  <span className="text-[11px] sm:text-[11px] font-display font-bold text-[var(--faction-text)]">VP</span>
                 </div>
                 <div className="flex items-center gap-0.5 sm:gap-1">
                   <button
@@ -789,7 +789,7 @@ export const BattleHudPage: React.FC = () => {
                     <span className="text-center font-display text-lg sm:text-[26px] font-bold leading-none text-[var(--faction-text)] tabular-nums">
                     {totals.myTotal}
                   </span>
-                    <span className="text-[10px] leading-tight text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+                    <span className="text-[11px] leading-tight text-[var(--text-muted)] tabular-nums whitespace-nowrap">
                       主{totals.myPrimary} 次{totals.mySecondary}
                     </span>
                   </span>
@@ -813,7 +813,7 @@ export const BattleHudPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-1 sm:gap-1.5 pl-1.5 sm:pl-5 border-l border-[var(--border-main)] shrink-0">
-                <span className="text-[10px] sm:text-[11px] font-display font-bold text-[var(--accent-cyan)]">CP</span>
+                <span className="text-[11px] sm:text-[11px] font-display font-bold text-[var(--accent-cyan)]">CP</span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
@@ -843,8 +843,8 @@ export const BattleHudPage: React.FC = () => {
             <div className="rounded-xl border border-[var(--border-main)] border-l-[3px] border-l-red-500 bg-[var(--bg-inset)] px-2 sm:px-4 py-1 sm:py-2 flex flex-wrap items-center justify-between sm:justify-center gap-1 sm:gap-6">
               <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 shrink-0">
                 <div className="flex items-baseline gap-0.5 sm:flex-col sm:leading-none shrink-0">
-                  <span className="text-[10px] sm:text-[11px] font-bold text-[var(--text-muted)]">敵</span>
-                  <span className="text-[10px] sm:text-[11px] font-display font-bold text-red-400">VP</span>
+                  <span className="text-[11px] sm:text-[11px] font-bold text-[var(--text-muted)]">敵</span>
+                  <span className="text-[11px] sm:text-[11px] font-display font-bold text-red-400">VP</span>
                 </div>
                 <div className="flex items-center gap-0.5 sm:gap-1">
                   <button
@@ -859,7 +859,7 @@ export const BattleHudPage: React.FC = () => {
                     <span className="text-center font-display text-lg sm:text-[26px] font-bold leading-none text-[var(--text-main)] tabular-nums">
                     {totals.oppTotal}
                   </span>
-                    <span className="text-[10px] leading-tight text-[var(--text-muted)] tabular-nums whitespace-nowrap">
+                    <span className="text-[11px] leading-tight text-[var(--text-muted)] tabular-nums whitespace-nowrap">
                       主{totals.oppPrimary} 次{totals.oppSecondary}
                     </span>
                   </span>
@@ -883,7 +883,7 @@ export const BattleHudPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-1 sm:gap-1.5 pl-1.5 sm:pl-5 border-l border-[var(--border-main)] shrink-0">
-                <span className="text-[10px] sm:text-[11px] font-display font-bold text-red-400">CP</span>
+                <span className="text-[11px] sm:text-[11px] font-display font-bold text-red-400">CP</span>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
@@ -922,7 +922,7 @@ export const BattleHudPage: React.FC = () => {
                   <Eye className="w-3 h-3 shrink-0" />
                   <span>對手</span>
                   {oppLiveUnits.length > 0 && (
-                    <span className="font-display text-[10px] leading-none">
+                    <span className="font-display text-[11px] leading-none">
                       {oppSurvivingCount}/{oppLiveUnits.length}
                     </span>
                   )}
@@ -1156,7 +1156,7 @@ export const BattleHudPage: React.FC = () => {
                               : 'bg-transparent text-[var(--text-muted)] font-semibold hover:bg-[var(--bg-surface)]/80 hover:text-[var(--text-main)]'
                         }`}
                       >
-                        <div className="flex items-center justify-center gap-0.5 text-[10px] sm:text-[11px] font-display font-bold leading-none">
+                        <div className="flex items-center justify-center gap-0.5 text-[11px] sm:text-[11px] font-display font-bold leading-none">
                           {completed ? (
                             <Check className="w-3 h-3 stroke-[3]" />
                           ) : (
@@ -1182,6 +1182,23 @@ export const BattleHudPage: React.FC = () => {
           })()}
 
           <ReactionBar battle={battle} faction={faction} />
+          {/* 對手移動階段：對手的預備隊進場，或我方用「快速介入」提早進場 */}
+          {isOpponentTurn && battle.phase === 'movement' && battle.round >= 2 && (
+            <>
+              <ReservesList
+                owner={side.opponent}
+                round={battle.round}
+                units={oppLiveUnits}
+                onArrive={(id) => guardTouch(() => updateOpponentUnit(id, { deploymentStatus: 'board' }))}
+              />
+              <ReservesList
+                owner={side.mine}
+                round={battle.round}
+                units={battle.liveUnits}
+                onArrive={(id) => guardTouch(() => updateLiveUnit(id, { deploymentStatus: 'board' }))}
+              />
+            </>
+          )}
           {isOpponentTurn && battle.phase === 'command' && (
             <BattleShockList
               owner={side.opponent}
@@ -1323,7 +1340,7 @@ export const BattleHudPage: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {activeBoardUnits.map((lu) => {
-                const belowHalf = isBelowHalfStrength(lu);
+                const belowHalf = isAtOrBelowHalfStrength(lu, battle.liveUnits);
                 return (
                   <div
                     key={lu.instanceId}
@@ -1513,8 +1530,8 @@ export const BattleHudPage: React.FC = () => {
                   'cmd-shock',
                   2,
                   belowHalfUnits.length > 0
-                    ? `執行戰鬥震懾測試（共 ${belowHalfUnits.length} 隊低於半血，點擊標記震懾）`
-                    : '戰鬥震懾測試（目前無低於半血單位）',
+                    ? `執行戰鬥震懾測試（共 ${belowHalfUnits.length} 隊剩一半以下，點擊標記震懾）`
+                    : '戰鬥震懾測試（目前沒有剩一半以下的單位）',
                   belowHalfUnits.length === 0 ? (
                     <span className="px-2.5 py-1 rounded-full bg-[var(--status-ok-bg)] border border-[var(--status-ok-border)] text-[var(--status-ok-text)] text-xs font-black">
                       本回合免測 ✓
@@ -1658,7 +1675,7 @@ export const BattleHudPage: React.FC = () => {
                       }`}
                     >
                       <span>{lu.nameZh}</span>
-                      <span className="text-[10px] font-mono-hud opacity-85">{statusLabel}</span>
+                      <span className="text-[11px] font-mono-hud opacity-85">{statusLabel}</span>
                     </button>
                   );
                 })}
@@ -1740,7 +1757,7 @@ export const BattleHudPage: React.FC = () => {
                         >
                           {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
                           <span>{lu.nameZh}</span>
-                          <span className="text-[10px] font-mono-hud opacity-80">
+                          <span className="text-[11px] font-mono-hud opacity-80">
                             {lu.hasShot ? '已射擊' : '未射擊'}
                           </span>
                         </button>
@@ -1804,7 +1821,7 @@ export const BattleHudPage: React.FC = () => {
                     >
                       {lu.hasShot && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
                       <span>{lu.nameZh}</span>
-                      <span className="text-[10px] font-mono-hud opacity-80">
+                      <span className="text-[11px] font-mono-hud opacity-80">
                         {lu.hasShot ? '已射擊' : '未射擊'}
                       </span>
                     </button>
@@ -1886,7 +1903,7 @@ export const BattleHudPage: React.FC = () => {
                         }`}
                       >
                         <span>{lu.hasCharged ? '⚡' : ''} {lu.nameZh}</span>
-                        <span className="text-[10px] font-mono-hud opacity-85">
+                        <span className="text-[11px] font-mono-hud opacity-85">
                           {lu.hasCharged ? '成功衝鋒' : '未衝鋒'}
                         </span>
                       </button>
@@ -1933,7 +1950,7 @@ export const BattleHudPage: React.FC = () => {
                           className="min-h-[44px] px-3 py-1 rounded-xl border border-[var(--accent-gold)] bg-black/20 text-[var(--accent-gold)] text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <span>⚡ {lu.nameZh}</span>
-                          <span className="text-[10px] font-mono-hud px-1.5 py-0.5 rounded bg-[var(--accent-gold)] text-[var(--bg-page)]">
+                          <span className="text-[11px] font-mono-hud px-1.5 py-0.5 rounded bg-[var(--accent-gold)] text-[var(--bg-page)]">
                             先攻 Fights First
                           </span>
                         </button>
@@ -2020,7 +2037,7 @@ export const BattleHudPage: React.FC = () => {
                       }`}
                     >
                       <span>{lu.hasCharged ? '⚡' : ''} {lu.nameZh}</span>
-                      <span className="text-[10px] font-mono-hud">
+                      <span className="text-[11px] font-mono-hud">
                         {lu.hasCharged ? '先攻' : '一般搏鬥'}
                       </span>
                     </button>
@@ -2094,7 +2111,7 @@ export const BattleHudPage: React.FC = () => {
                 const ru = rosterUnitMap.get(lu.instanceId);
                 const synth = ds && ru ? resolveUnitLoadout(ds, ru, battle.factionId) : null;
                 const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
-                const belowHalf = isBelowHalfStrength(lu);
+                const belowHalf = isAtOrBelowHalfStrength(lu, battle.liveUnits);
                 const damaged = isDamagedVehicle(lu, ds?.stats.damagedThreshold);
                 const destroyed = lu.deploymentStatus === 'destroyed';
                 const isObserver = observerIds.has(lu.instanceId);
@@ -2230,7 +2247,7 @@ export const BattleHudPage: React.FC = () => {
                             )}
                           {belowHalf && (
                             <span className="px-2 py-0.5 rounded bg-red-600 text-white font-black">
-                              低於半數（需震懾檢定）
+                              剩一半以下（需震懾檢定）
                             </span>
                           )}
                           {damaged && (
@@ -2475,7 +2492,7 @@ export const BattleHudPage: React.FC = () => {
                                                   {w.nameZh ?? w.nameEn}
                                                 </span>
                                                 {equippedCount > 1 && (
-                                                  <span className="text-[10px] font-mono-hud text-[var(--accent-gold)] font-bold">
+                                                  <span className="text-[11px] font-mono-hud text-[var(--accent-gold)] font-bold">
                                                     ×{equippedCount}
                                                   </span>
                                                 )}

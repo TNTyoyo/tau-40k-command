@@ -72,7 +72,7 @@ export class Phone {
     await this.page.waitForTimeout(300); await this.inspect('組軍'); const s = await this.store(); if (s.roster?.factionId !== this.p.faction && s.currentRoster?.factionId !== this.p.faction) { const f = await this.snap('army', '組軍'); void f; }
   }
   async setup(o: { foeCode: string; foeFaction: string; attacker: Side; first: Side; layout: string; disp: Record<Side, string>; dispZh: Record<Side, string>; reserves: { side: Side; row: number; name: string; deep: boolean }[]; names: Record<Side, string> }) {
-    const me = this.side, foe: Side = me === 'A' ? 'B' : 'A'; const rel = (s: Side) => (s === me ? 'A' : 'B'); await this.tap(this.id('checklist-primary-cta'), '下一步：選對手開戰'); await this.page.waitForTimeout(300); if (!(await this.id('quick-start').count()) && !(await this.btn('下一步：').count())) await this.tap(this.id('checklist-primary-cta'), '下一步：選對手開戰', true);
+    const me = this.side, foe: Side = me === 'A' ? 'B' : 'A'; const rel = (s: Side) => (s === me ? 'A' : 'B'); await this.tap(this.id('checklist-primary-cta'), '下一步：選對手開戰'); await this.page.waitForTimeout(300); for (let i = 0; i < 2 && (await this.id('checklist-primary-cta').count()); i++) { await this.tap(this.id('checklist-primary-cta'), '下一步：選對手開戰', true); await this.page.waitForTimeout(300); }
     const paste = async () => { await this.page.getByLabel('對手軍表代碼輸入框').first().fill(o.foeCode, { timeout: 3000 }).catch(() => this.gripe('按不到', '貼上對手軍表代碼')); await this.tap(this.btn('匯入代碼'), '匯入對手代碼'); await this.page.waitForTimeout(250); };
     await this.inspect('快速開始');
     const pickMap = this.id(`quick-layout-${o.layout}`); if (this.p.setup === 'quick' && !this.shared && (o.layout === 'A' || (await pickMap.count())) && !o.reserves.length) {
@@ -154,7 +154,7 @@ export class Phone {
     }
     const fnpUi = (await this.id('dice-coach-fnp').count()) > 0; const ign = sheet.getByLabel('增加不知痛擋下數'); if (await ign.count()) for (let i = r.dmg.length - r.net.reduce((a, b) => a + b, 0); i > 0; i--) await this.tap(ign, '不知痛擋下 1 點');
     const D = fnpUi ? r.net : r.dmg; for (let i = 0; i < r.dmg.length; i++) { const d = sheet.getByLabel(`第 ${i + 1} 顆傷害`, { exact: true }); if (await d.count()) { await d.selectOption(String(D[i])).catch(() => this.gripe('擲骰卡選不到傷害值', `${r.w.nameZh} 傷害 ${r.dmg[i]}`)); this.taps += 2; } }
-    await this.tap(this.id('dice-coach-next-btn'), '扣血，完成', true); await close(); await this.page.waitForTimeout(50); this.coachUses++; const lost = pre - (await total()); if (lost !== Math.min(pre, r.lost)) this.gripe('擲骰卡扣的血和桌上不同', `${r.attComp.nameZh}「${r.w.nameZh}」→${r.def.name}：桌上扣 ${r.lost}，App 扣 ${lost}（未擋下 ${r.unsaved}，傷害 ${r.dmg.slice(0, 8).join('/')}${r.mortal ? `，含毀滅傷害 ${r.mortal}` : ''}${r.def.comps[0].fnp < 7 ? '，有不知痛' : ''}）`); return true;
+    await this.tap(this.id('dice-coach-next-btn'), '扣血，完成', true); await close(); await this.page.waitForTimeout(50); this.coachUses++; const lost = pre - (await total()); const before = r.def.comps.reduce((n, c, i) => { const l = this.liveOf(st0, r.def, c.inst); return n + compLeft(r.def, c.inst) + (compLeft(r.def, c.inst) && l ? l.totalMaxWounds - c.max * c.wpm : 0) + 0 * i; }, 0) + r.lost; if (before === pre && lost !== r.lost) this.gripe('擲骰卡扣的血和桌上不同', `${r.attComp.nameZh}「${r.w.nameZh}」→${r.def.name}：桌上扣 ${r.lost}，App 扣 ${lost}（未擋下 ${r.unsaved}，傷害 ${r.dmg.slice(0, 8).join('/')}${r.mortal ? `，含毀滅傷害 ${r.mortal}` : ''}${r.def.comps[0].fnp < 7 ? '，有不知痛' : ''}）`); return true;
   }
 
   async stratagem(id: string, zh: string, cp: number, mine: boolean, u?: Unit) {

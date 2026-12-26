@@ -800,7 +800,7 @@ export const SetupWizardPage: React.FC = () => {
                     className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--faction-primary)]"
                   />
                 )}
-                <div className="text-[10px] font-display font-bold tracking-wider leading-none">
+                <div className="text-[11px] font-display font-bold tracking-wider leading-none">
                   {isDone ? '✓ DONE' : `0${s.num}`}
                 </div>
                 <div className="text-[11px] truncate mt-1">
@@ -925,7 +925,7 @@ export const SetupWizardPage: React.FC = () => {
                           <DispositionIcon iconKey={d.iconKey} />
                           {d.nameZh}
                         </span>
-                        <span className="text-[10px] font-mono-hud opacity-80">{d.nameEn}</span>
+                        <span className="text-[11px] font-mono-hud opacity-80">{d.nameEn}</span>
                       </div>
                       <div className="text-[11px] opacity-80 mt-0.5">{d.shortRoleZh}</div>
                     </button>
@@ -1105,7 +1105,7 @@ export const SetupWizardPage: React.FC = () => {
                           <DispositionIcon iconKey={d.iconKey} />
                           {d.nameZh}
                         </span>
-                        <span className="text-[10px] font-mono-hud opacity-80">{d.nameEn}</span>
+                        <span className="text-[11px] font-mono-hud opacity-80">{d.nameEn}</span>
                       </div>
                       <div className="text-[11px] opacity-80 mt-0.5">{d.shortRoleZh}</div>
                     </button>
@@ -1274,7 +1274,7 @@ export const SetupWizardPage: React.FC = () => {
                         >
                           <div className="text-xs font-black">
                             {tw.nameZh}{' '}
-                            <span className="text-[10px] font-mono-hud opacity-75">({tw.nameEn})</span>
+                            <span className="text-[11px] font-mono-hud opacity-75">({tw.nameEn})</span>
                           </div>
                           <div className="text-[11px] mt-0.5 leading-snug">{tw.effectZh}</div>
                         </button>
@@ -1578,13 +1578,13 @@ export const SetupWizardPage: React.FC = () => {
                           ×{lu.maxModels} · {lu.points} pts
                         </span>
                         {isSupport && (
-                          <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-[10px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] text-[11px] font-bold">
                             支援 Support
                           </span>
                         )}
                         {transportLoad && (
                           <span
-                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono-hud text-[10px] font-bold ${
+                            className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono-hud text-[11px] font-bold ${
                               transportLoad.usedSlots >= transportLoad.capacity
                                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                                 : transportLoad.usedSlots > 0
@@ -1599,13 +1599,13 @@ export const SetupWizardPage: React.FC = () => {
                       </div>
 
                       {transportLoad?.summaryZh && (
-                        <div className="text-[10px] text-[var(--text-muted)]">
+                        <div className="text-[11px] text-[var(--text-muted)]">
                           {transportLoad.summaryZh}
                         </div>
                       )}
 
                       {attachedLeaders.length > 0 && (
-                        <div className="text-[10px] text-[var(--accent-cyan)] flex flex-wrap items-center gap-1">
+                        <div className="text-[11px] text-[var(--accent-cyan)] flex flex-wrap items-center gap-1">
                           <Link2 className="w-3 h-3 shrink-0" />
                           <span>
                             附掛領袖：
@@ -1846,7 +1846,7 @@ export const SetupWizardPage: React.FC = () => {
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-black text-[var(--text-main)]">{group.label}</span>
-                        <span className="text-[10px] font-mono-hud text-[var(--accent-gold)]">
+                        <span className="text-[11px] font-mono-hud text-[var(--accent-gold)]">
                           {group.isFirst ? '① 先結算' : '② 後結算'}
                         </span>
                       </div>
