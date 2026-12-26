@@ -1,3 +1,4 @@
+import { getStratagemBlockZh } from '../core/reaction-bar.ts';
 import { healBattle, healMatchHistory, healRoster, safely } from '../core/heal-save.ts';
 import { clampRoundVp } from '../core/round-score.ts';
 import { create } from 'zustand';
@@ -120,6 +121,31 @@ let undoOffered = false;
 /** Set while one tap makes several battle changes that must be undone together. */
 let oneStep: { saved: boolean } | null = null;
 
+interface ParkedPractice {
+  battle: ActiveBattleState;
+  undo: ActiveBattleState[];
+}
+
+/** Each parked game holds a whole battle, so only the latest few are kept */
+const PARKED_PRACTICE_LIMIT = 4;
+
+/** Practice is kept apart from the real battles, so switching armies must park it instead of dropping it. */
+function parkPractice(
+  cur: Pick<AppStoreState, 'battle' | 'battleUndoStack' | 'parkedPractice' | 'activeFactionId'>,
+  nextFactionId: string
+): Record<string, ParkedPractice> {
+  const host = cur.battle?.hostFactionId ?? cur.battle?.factionId;
+  if (!cur.battle?.isPracticePresetBattle || !host || host === nextFactionId) return cur.parkedPractice;
+  const others = Object.entries(cur.parkedPractice).filter(([id]) => id !== host);
+  return Object.fromEntries([
+    ...others.slice(-(PARKED_PRACTICE_LIMIT - 1)),
+    [host, { battle: cur.battle, undo: cur.battleUndoStack.slice(0, SAVED_UNDO_STEPS) }],
+  ]);
+}
+
+const without = <T,>(map: Record<string, T>, key: string): Record<string, T> =>
+  Object.fromEntries(Object.entries(map).filter(([k]) => k !== key));
+
 interface AppStoreState {
   theme: ThemeMode;
   fontSize: FontSizeMode;
@@ -128,6 +154,8 @@ interface AppStoreState {
   rostersByFaction: Record<string, ArmyRoster>;
   battlesByFaction: Record<string, ActiveBattleState | null>;
   battleUndoStackByFaction: Record<string, ActiveBattleState[]>;
+  /** Practice games left behind by switching armies, waiting for the player to come back */
+  parkedPractice: Record<string, ParkedPractice>;
   noviceMode: boolean;
   completedTutorialIds: string[];
   roster: ArmyRoster;
@@ -329,6 +357,7 @@ export const useAppStore = create<AppStoreState>()(
       rostersByFaction: {},
       battlesByFaction: {},
       battleUndoStackByFaction: {},
+      parkedPractice: {},
       noviceMode: true,
       completedTutorialIds: [],
       roster: createEmptyRoster(INITIAL_FACTION),
@@ -455,6 +484,7 @@ export const useAppStore = create<AppStoreState>()(
           roster: nextRoster,
           battlesByFaction: savedBattles,
           battle: nextBattle,
+          parkedPractice: without(parkPractice(cur, targetConfig.id), targetConfig.id),
           battleUndoStack: cur.battleUndoStackByFaction[targetConfig.id] ?? [],
           builderStep: 'pick',
           noviceMode: true,
@@ -509,6 +539,7 @@ export const useAppStore = create<AppStoreState>()(
           // NEVER write the temporary practice battle into battlesByFaction!
           battlesByFaction: savedBattles,
           battle: freshBattle,
+          parkedPractice: without(parkPractice(cur, targetConfig.id), targetConfig.id),
           battleUndoStack: [],
           hudViewMode: 'guided',
           noviceMode: true,
@@ -579,15 +610,18 @@ export const useAppStore = create<AppStoreState>()(
         const nextBattle =
           candidateBattle && candidateHost === targetConfig.id ? candidateBattle : null;
         const nextUndoStack = savedUndoStacks[targetConfig.id] ?? [];
+        // A parked practice game was the one on screen when this army was left
+        const parked = cur.parkedPractice[targetConfig.id];
 
         set({
           activeFactionId: targetConfig.id,
           rostersByFaction: savedRosters,
           roster: nextRoster,
           battlesByFaction: savedBattles,
-          battle: nextBattle,
+          battle: parked?.battle ?? nextBattle,
+          parkedPractice: without(parkPractice(cur, targetConfig.id), targetConfig.id),
           battleUndoStackByFaction: savedUndoStacks,
-          battleUndoStack: nextUndoStack,
+          battleUndoStack: parked?.undo ?? nextUndoStack,
           builderStep: 'pick',
         });
       },
@@ -646,13 +680,19 @@ export const useAppStore = create<AppStoreState>()(
           const savedBattles: Record<string, ActiveBattleState | null> = switchedFaction
             ? {
                 ...s.battlesByFaction,
-                ...(s.battle ? { [s.battle.factionId]: s.battle } : { [s.activeFactionId]: null }),
+                ...(s.battle?.isPracticePresetBattle
+                  ? {}
+                  : s.battle
+                    ? { [s.battle.factionId]: s.battle }
+                    : { [s.activeFactionId]: null }),
               }
             : s.battlesByFaction;
           const savedUndoStacks: Record<string, ActiveBattleState[]> = switchedFaction
             ? {
                 ...s.battleUndoStackByFaction,
-                [s.battle?.factionId ?? s.activeFactionId]: s.battleUndoStack,
+                ...(s.battle?.isPracticePresetBattle
+                  ? {}
+                  : { [s.battle?.factionId ?? s.activeFactionId]: s.battleUndoStack }),
               }
             : s.battleUndoStackByFaction;
           const candidateBattle = switchedFaction ? (savedBattles[nextFactionId] ?? null) : s.battle;
@@ -673,6 +713,9 @@ export const useAppStore = create<AppStoreState>()(
             },
             battlesByFaction: savedBattles,
             battle: nextBattle,
+            parkedPractice: switchedFaction
+              ? without(parkPractice(s, nextFactionId), nextFactionId)
+              : s.parkedPractice,
             battleUndoStackByFaction: savedUndoStacks,
             battleUndoStack: switchedFaction ? (savedUndoStacks[nextFactionId] ?? []) : s.battleUndoStack,
           };
@@ -1275,6 +1318,9 @@ export const useAppStore = create<AppStoreState>()(
             };
           }
         }
+
+        const blockedZh = getStratagemBlockZh(b, getFactionConfig(b.factionId).baseline, strat);
+        if (blockedZh) return { ok: false, error: blockedZh };
 
         get().updateBattleWithUndo((cur) => {
           const nextCp = cur.myCp - strat.cp;
@@ -1890,6 +1936,7 @@ export const useAppStore = create<AppStoreState>()(
           : state.battle,
         // Kept apart from battlesByFaction so practice never replaces a real battle
         practiceBattle: state.battle?.isPracticePresetBattle ? state.battle : null,
+        parkedPractice: state.parkedPractice,
         matchHistory: state.matchHistory,
         // A few undo steps survive a reload; every step holds a whole battle, so keep the count small
         savedUndo: state.battle ? state.battleUndoStack.slice(0, SAVED_UNDO_STEPS) : [],
@@ -1980,6 +2027,16 @@ export const useAppStore = create<AppStoreState>()(
           return dropRetiredSecondaries(numberBattleUnits(b));
         };
 
+        const healParked = (saved: unknown): Record<string, ParkedPractice> =>
+          Object.fromEntries(
+            Object.entries((saved ?? {}) as Record<string, Partial<ParkedPractice> | null>).flatMap(([fid, p]) => {
+              const parkedBattle = healStaleBattle(p?.battle);
+              if (!parkedBattle) return [];
+              const undo = (Array.isArray(p?.undo) ? p.undo : []).flatMap((b) => healStaleBattle(b) ?? []);
+              return [[fid, { battle: parkedBattle, undo }]];
+            })
+          );
+
         const healedRostersByFaction: Record<string, ArmyRoster> = {};
         for (const [fid, r] of Object.entries(persisted.rostersByFaction ?? {})) {
           const healed = healStarterRoster(r);
@@ -2030,6 +2087,7 @@ export const useAppStore = create<AppStoreState>()(
           opponentRoster: persisted.opponentRoster ?? null,
           battlesByFaction,
           battle: activeBattle,
+          parkedPractice: healParked(persisted.parkedPractice),
           glossarySearchQuery: lastTab === 'glossary' ? (persisted.glossarySearchQuery ?? '') : '',
           battleUndoStack: undoSteps,
           battleUndoStackByFaction:

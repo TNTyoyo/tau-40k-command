@@ -406,5 +406,62 @@
     },
     "faction": "space-marines",
     "opponent": "leagues-of-votann"
+  },
+  {
+    "id": "1028344916-1",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "匯入朋友傳來的軍表",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "捷運上單手操作",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "world-eaters",
+    "opponent": "custodes",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "1028344916-2",
+    "level": "old",
+    "experience": "每週打兩場，準備參加比賽",
+    "goal": "從開局打完第一個完整回合",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "imperial-knights",
+    "opponent": "custodes",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "1028344916-3",
+    "level": "mid",
+    "experience": "停在第 9 版，剛回鍋，常用舊規則理解",
+    "goal": "教旁邊的人玩，邊玩邊解釋",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "blood-angels",
+    "opponent": "adepta-sororitas",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]

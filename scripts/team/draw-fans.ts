@@ -50,10 +50,23 @@ const DEVICE = [
   { name: '筆電', width: 1366, height: 768, fontScale: 1 },
 ] as const;
 
+/** 用手機和網頁的熟練度，和懂不懂戰鎚無關 */
+export const LOW_TECH = [
+  '平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示',
+  '孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕',
+  '習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西',
+] as const;
+const TECH = [...LOW_TECH, '一般會用，常見的 App 都沒問題', '一般會用，常見的 App 都沒問題', '很熟，會自己找捷徑和設定'] as const;
+
+export const OWN_ARMY = '從零自己選單位、配裝備和強化，不用一鍵範本';
+const ARMY = [OWN_ARMY, '先載入範本，再照手上的模型換掉幾隊', '直接用現成範本'] as const;
+
 type Level = keyof typeof EXPERIENCE;
 export interface Fan {
   id: string; level: Level; experience: string; goal: string; personality: string; situation: string;
   network: string; device: (typeof DEVICE)[number]; faction: string; opponent: string;
+  /** 2026-12-26 起才有，較早的紀錄沒有這兩項 */
+  tech?: string; army?: string;
 }
 
 /** 可重現的亂數產生器（mulberry32），種子來自系統亂數或 --seed。 */
@@ -67,7 +80,10 @@ function rng(seed: number): () => number {
   };
 }
 
-/** 每一輪至少一位新手、一位老手，其餘完全隨機。同一輪內特質不重複。 */
+/**
+ * 每一輪至少一位新手、一位老手、一位不擅長用軟體的人（多半是懂戰鎚的），至少一半的人從零組軍。
+ * 其餘完全隨機。同一輪內特質不重複（熟練度和組軍方式除外）。
+ */
 export function drawFans(count: number, seed: number, factions: readonly string[], history: readonly Fan[] = []): Fan[] {
   const next = rng(seed);
   const recent = history.slice(-REMEMBER);
@@ -84,7 +100,7 @@ export function drawFans(count: number, seed: number, factions: readonly string[
   const levels: Level[] = ['new', 'old'];
   while (levels.length < count) levels.push(anyOf(['new', 'mid', 'old'] as const));
 
-  return levels.slice(0, count).map((level, i) => {
+  const fans = levels.slice(0, count).map((level, i): Fan => {
     const faction = pick(factions, recent.map((f) => f.faction));
     return {
       id: `${seed}-${i + 1}`,
@@ -99,6 +115,16 @@ export function drawFans(count: number, seed: number, factions: readonly string[
       opponent: anyOf(factions.filter((f) => f !== faction)),
     };
   });
+
+  const all = fans.map((_, i) => i);
+  const knowsTheGame = all.filter((i) => fans[i].level !== 'new');
+  const clumsy = anyOf(next() < 0.75 ? knowsTheGame : all);
+  const offset = Math.floor(next() * count);
+  return fans.map((fan, i) => ({
+    ...fan,
+    tech: anyOf(i === clumsy ? LOW_TECH : TECH),
+    army: (i + offset) % count < Math.ceil(count / 2) ? OWN_ARMY : anyOf(ARMY),
+  }));
 }
 
 function main() {

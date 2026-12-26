@@ -129,7 +129,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
   isOpen,
   onClose,
 }) => {
-  const { activeFactionId, setActiveFactionId, showToast, theme } = useAppStore();
+  const { activeFactionId, setActiveFactionId, showToast, theme, battle } = useAppStore();
   const [showPlanned, setShowPlanned] = useState(false);
   const [search, setSearch] = useState('');
   const [activeGroup, setActiveGroup] = useState<'all' | FactionGroupId>('all');
@@ -210,8 +210,13 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
     }
 
     if (entry.id !== activeFactionId) {
+      const left = battle?.setupCompleted && !battle.isFinished && !battle.archivedAt;
+      const from = getFactionCatalogEntry(activeFactionId)?.nameZh;
       setActiveFactionId(entry.id);
-      showToast(`已切換陣營：${entry.nameZh} (${entry.nameEn})`, 'success');
+      showToast(
+        left ? `已切換到${entry.nameZh}。剛才那場對戰有留著，切回${from}就能接著打` : `已切換陣營：${entry.nameZh} (${entry.nameEn})`,
+        'success'
+      );
     }
     onClose();
   };
@@ -240,7 +245,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
               </span>
             </div>
             <p className="text-xs text-[var(--text-muted)] mt-0.5">
-              可搜尋名稱或玩法風格，點擊卡片立即切換並自動隔離軍表與對戰進度。
+              可以搜尋名稱或玩法。每個陣營的軍表和對戰分開保留，切回來就能接著打。
             </p>
           </div>
           <button

@@ -10,6 +10,8 @@ import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, LiveUnitState } from '../../types/schema.ts';
 import { LookupSheet, UnitInfoBody } from '../common/UnitInfoSheet.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
+import { enhancementLineZh, getEnhancementView } from '../../core/enhancement-view.ts';
+import { withStratagemBlocks } from '../../core/reaction-bar.ts';
 import { UnitWoundPanel } from './UnitWoundPanel.tsx';
 
 type LookupId = 'mine' | 'opponent' | 'stratagems';
@@ -19,13 +21,16 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
   roster,
   factionId,
 }) => {
-  const datasheets = getFactionConfig(factionId).baseline.units;
+  const { baseline } = getFactionConfig(factionId);
+  const datasheets = baseline.units;
   const saves = getSaveLabels(units, roster, factionId);
   return (
     <div className="space-y-2">
       {units.map((u) => {
         const ds = datasheets.find((d) => d.id === u.unitId);
         const dead = u.currentModels <= 0 || u.deploymentStatus === 'destroyed';
+        const rosterUnit = roster.units.find((r) => r.instanceId === u.instanceId);
+        const enhancement = getEnhancementView(baseline, ds, rosterUnit?.enhancementId ?? u.enhancementId);
         return (
           <details key={u.instanceId} className="rounded-xl border border-[var(--border-main)]">
             <summary className="min-h-[48px] px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer">
@@ -33,6 +38,14 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
                 {u.nameZh}
                 {!dead && saves[u.instanceId] && (
                   <span className="block text-xs font-normal text-[var(--text-muted)]">{saves[u.instanceId]}</span>
+                )}
+                {!dead && enhancement && (
+                  <span
+                    data-testid="unit-enhancement-line"
+                    className={`block text-xs ${enhancement.chosen ? 'text-[var(--accent-gold)]' : 'font-normal text-[var(--text-muted)]'}`}
+                  >
+                    {enhancementLineZh(enhancement)}
+                  </span>
                 )}
                 {!dead && u.isBattleShocked && <span className="block text-xs text-red-500">震懾中：OC 變成「-」，不能佔據點</span>}
               </span>
@@ -52,7 +65,7 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
               <div className="p-3 border-t border-[var(--border-main)]">
                 <UnitInfoBody
                   unit={ds}
-                  rosterUnit={roster.units.find((r) => r.instanceId === u.instanceId)}
+                  rosterUnit={rosterUnit}
                   factionId={factionId}
                 />
               </div>
@@ -67,21 +80,24 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
 const StratagemList: React.FC<{ battle: ActiveBattleState; factionId: string }> = ({ battle, factionId }) => {
   const castStratagem = useAppStore((s) => s.castStratagem);
   const showToast = useAppStore((s) => s.showToast);
-  const strats = filterTaughtStratagems(
-    battle,
-    getRelevantStratagems(battle, getFactionConfig(factionId).baseline)
-  );
+  const { baseline } = getFactionConfig(factionId);
+  const strats = withStratagemBlocks(battle, baseline, filterTaughtStratagems(battle, getRelevantStratagems(battle, baseline)));
   if (strats.length === 0) {
     return <p className="text-sm text-[var(--text-muted)]">這個階段沒有你能用的計謀。</p>;
   }
   return (
     <div className="space-y-2">
-      {strats.map((st) => (
+      {strats.map(({ strat: st, blockedZh }) => (
         <details key={st.id} className="rounded-xl border border-[var(--border-main)]">
           <summary className="min-h-[48px] px-3 py-2.5 flex items-center justify-between gap-2 cursor-pointer">
             <span className="text-sm font-bold">
               {st.nameZh ?? st.nameEn}
               <span className="block text-xs font-normal text-[var(--text-muted)]">{st.nameEn}</span>
+              {blockedZh && (
+                <span data-testid="stratagem-blocked" className="block text-xs text-[var(--status-warn-text)]">
+                  現在不能用：{blockedZh}
+                </span>
+              )}
               <span data-testid="stratagem-effect" className="block pt-1 text-xs font-normal leading-relaxed line-clamp-2">
                 {st.effectZh ?? st.effectEn}
               </span>
@@ -94,7 +110,7 @@ const StratagemList: React.FC<{ battle: ActiveBattleState; factionId: string }> 
             <p><b>效果：</b><RuleText text={st.effectZh ?? st.effectEn} /></p>
             <button
               type="button"
-              disabled={battle.myCp < st.cp}
+              disabled={Boolean(blockedZh)}
               onClick={() => {
                 const res = castStratagem(st);
                 showToast(
@@ -104,7 +120,7 @@ const StratagemList: React.FC<{ battle: ActiveBattleState; factionId: string }> 
               }}
               className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] font-black cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {battle.myCp < st.cp ? `CP 不夠（需要 ${st.cp}）` : `使用，花 ${st.cp} CP`}
+              {blockedZh ?? `使用，花 ${st.cp} CP`}
             </button>
           </div>
         </details>
@@ -202,7 +218,7 @@ export const BattleLookupRow: React.FC<{
       )}
       {open === 'stratagems' && (
         <LookupSheet
-          title="現在能用的計謀"
+          title="這個階段的計謀"
           subtitle={`你有 ${battle.myCp} CP。同一單位一個階段只能受 1 次計謀影響。`}
           testId="lookup-stratagems"
           onClose={close}

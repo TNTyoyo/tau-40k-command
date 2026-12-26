@@ -250,7 +250,11 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
     isSquad ? `${rosterUnit.modelCount} 人` : '',
     describeWeaponsZh(loadout),
     rosterUnit.selectedDrones.length > 0 ? `無人機 ×${rosterUnit.selectedDrones.length}` : '',
-    assignedEnhancement ? `強化：${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}` : '',
+    assignedEnhancement
+      ? `強化：${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}`
+      : enhancementOptions.length > 0
+        ? '強化：沒有選'
+        : '',
     attachedTo ? `跟「${labels.get(attachedTo) ?? ''}」一隊` : '',
     leaders.length > 0 ? `${leaders.join('、')}帶隊` : '',
   ]
@@ -413,13 +417,17 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           )}
 
           {(enhancementOptions.length > 0 || enhancementLost) && (
-            <details className="rounded-xl border border-[var(--border-main)]" open={enhancementLost || undefined}>
+            <details
+              data-testid="enhancement-picker"
+              className="rounded-xl border border-[var(--border-main)]"
+              open={enhancementLost || undefined}
+            >
               <summary className="min-h-[44px] px-3 py-2.5 text-sm font-black cursor-pointer">
                 強化（Enhancement）
                 <span className="ml-1.5 text-xs font-semibold text-[var(--text-muted)]">
                   {assignedEnhancement
                     ? `${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}${enhancementLost ? '（目前分遣隊不能用）' : ''}`
-                    : '選填'}
+                    : '沒有選（選填）'}
                 </span>
               </summary>
               <div className="p-3 pt-0 space-y-2">
@@ -439,6 +447,8 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                     <button
                       key={enh.id}
                       type="button"
+                      data-testid={`enhancement-option-${enh.id}`}
+                      data-name={enh.nameZh ?? enh.nameEn}
                       aria-pressed={active}
                       disabled={Boolean(lock)}
                       onClick={() => updateUnit((ru) => ({ ...ru, enhancementId: enh.id }))}
