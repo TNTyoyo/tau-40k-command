@@ -156,6 +156,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     );
 
   const resetRolls = () => {
+    // 換單位、武器或目標，距離就不同了
+    setWithinHalfRange(false);
     setActualHits(null);
     setActualWounds(null);
     setActualFailedSaves(null);
@@ -178,11 +180,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       setStepIdx(0);
       setRollAgain(false);
       setHasCover(mode === 'ranged');
+      setWithinHalfRange(false);
+      setMoved3OrLess(true);
       setActualHits(null);
       setActualWounds(null);
       setActualFailedSaves(null);
       setDamageRolls({});
-    setIgnoredWounds(0);
+      setIgnoredWounds(0);
     }
   }, [isOpen, mode, selectedUnitId]);
 
@@ -457,6 +461,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const renderActualCounter = () => {
     const c = rollCounters[stepIdx];
     if (!currentStep || !c) return null;
+    // 骰子多的武器才出現 ±5，不用一直按
+    const manyDice = (plan?.suggestedAttackCount ?? 0) >= 10;
     const btnClass =
       'min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
     return (
@@ -470,6 +476,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           )}
         </span>
         <div className="flex items-center gap-2 shrink-0">
+          {manyDice && (
+            <button
+              type="button"
+              aria-label={`${c.name}減 5`}
+              disabled={c.value <= 0}
+              onClick={() => c.set(Math.max(0, c.value - 5))}
+              className={btnClass}
+            >
+              −5
+            </button>
+          )}
           <button
             type="button"
             aria-label={`減少${c.name}`}
@@ -495,8 +512,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             +
           </button>
-          {/* 骰子多的武器才出現，不用一直按 + */}
-          {(plan?.suggestedAttackCount ?? 0) >= 10 && (
+          {manyDice && (
             <button
               type="button"
               aria-label={`${c.name}加 5`}
@@ -812,7 +828,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                           damagePreview.modelsLost > 0 ? `，陣亡 ${damagePreview.modelsLost} 模` : ''
                         }${
                           damagePreview.spilledTo.length > 0
-                            ? `。護衛隊全滅，剩下的攻擊落在「${damagePreview.spilledTo.join('、')}」`
+                            ? `。${selectedOpp.nameZh}全滅，剩下的攻擊落在「${damagePreview.spilledTo.join('、')}」`
                             : ''
                         }。`
                       : '先選出每顆擲到的傷害，再按下方扣血。'}

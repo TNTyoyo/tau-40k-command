@@ -206,7 +206,18 @@ test('擲骰卡扣血：護衛隊全滅後，剩下的攻擊落到同隊領袖�
   assert.equal(hit.units[2], army[2], '別隊不受影響');
   assert.equal(applyAttacksToGroup(army, '護衛', [2]).spilledTo.length, 0, '攻擊用完就不會打到領袖');
 
+  const precise = applyAttacksToGroup(army, '領袖', [3, 3, 2]);
+  assert.equal(precise.woundsLost, 7, '精準：領袖 5 血打完，剩下的攻擊打護衛 2 血');
+  assert.deepEqual(precise.spilledTo, ['護衛']);
+
   const battle = { quickTargets: army } as unknown as ActiveBattleState;
   const after = applyAttacksToOpponentUnit(battle, '護衛', [3, 2, 2]);
   assert.equal(after.quickTargets?.[1].currentModelWounds, 1, '存進對局的結果和預覽一樣');
+});
+
+test('擲骰卡：上一次勾的「在一半射程內」不會留到下一次攻擊', () => {
+  const src = fs.readFileSync(new URL('../src/components/BattleHUD/DiceStepCoachSheet.tsx', import.meta.url), 'utf8');
+  const reset = src.slice(src.indexOf('setRollAgain(false);'), src.indexOf('}, [isOpen, mode, selectedUnitId]);'));
+  assert.match(reset, /setWithinHalfRange\(false\)/);
+  assert.match(reset, /setMoved3OrLess\(true\)/, '回到預設值');
 });

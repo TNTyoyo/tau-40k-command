@@ -366,12 +366,17 @@ export function applyAttacksToGroup(
     .sort(
       (a, b) => Number(b.currentModelWounds < b.woundsPerModel) - Number(a.currentModelWounds < a.woundsPerModel)
     );
+  // 精準 (Precision) 指定的領袖先承受；他陣亡後，剩下的攻擊回到護衛隊，再到其他領袖（24.28）
+  const guard = units.find((u) => u.instanceId === target.attachedToInstanceId && u !== target);
+  const order = guard
+    ? [target, guard, ...units.filter((u) => u.attachedToInstanceId === guard.instanceId && u !== target)].filter(alive)
+    : [target, ...leaders];
   const next = new Map<string, LiveUnitState>();
   const spilledTo: string[] = [];
   let left = damagePerAttack;
   let woundsLost = 0;
   let modelsLost = 0;
-  for (const u of [target, ...leaders]) {
+  for (const u of order) {
     if (left.length === 0) break;
     let cur = u;
     let used = 0;
