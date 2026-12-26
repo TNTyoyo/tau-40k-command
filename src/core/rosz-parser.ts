@@ -333,7 +333,9 @@ export function decodeRosterShareCode(code: string): ArmyRoster {
   if (found.length < 2) return decodeBareShareCode(found[0] ?? code);
   try {
     return decodeBareShareCode(found[0]);
-  } catch {
+  } catch (err) {
+    // Too big stays too big: only a code cut by the chat is worth a second look
+    if (err instanceof Error && err.message.includes('安全')) throw err;
     return decodeBareShareCode(found[1]);
   }
 }
@@ -355,7 +357,8 @@ function decodeBareShareCode(code: string): ArmyRoster {
     }
     try {
       const compressed = base64UrlToBytes(body);
-      const inflated = inflateSync(compressed);
+      // A fixed buffer: a decompression bomb can never grow past the limit in memory
+      const inflated = inflateSync(compressed, { out: new Uint8Array(MAX_XML_BYTES + 1) });
       if (inflated.byteLength > MAX_XML_BYTES) {
         throw new Error('軍表代碼解壓後超過安全大小上限');
       }

@@ -83,6 +83,8 @@ export function buildPlainValidationFixes(
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
   const items: PlainFixItem[] = [];
   let hasWargearFix = false;
+  // Trying every detachment is the slow part, so each kind of problem is looked up once
+  const betterFor = new Map<string, Detachment | null>();
 
   for (let idx = 0; idx < summary.issues.length; idx += 1) {
     const issue: ValidationIssue = summary.issues[idx];
@@ -279,7 +281,10 @@ export function buildPlainValidationFixes(
     if (issue.severity === 'error') {
       // One switch solves every line of the same kind, so ask once
       if (items.some((i) => i.code === issue.code && i.actionType === 'SWITCH_DETACHMENT')) continue;
-      const better = findDetachmentWithout(roster, faction, summary, issue.code);
+      if (!betterFor.has(issue.code)) {
+        betterFor.set(issue.code, findDetachmentWithout(roster, faction, summary, issue.code));
+      }
+      const better = betterFor.get(issue.code);
       if (better) {
         items.push({
           id,

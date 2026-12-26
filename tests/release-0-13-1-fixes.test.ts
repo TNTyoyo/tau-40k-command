@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { beforeEach, test } from 'node:test';
+import { deflateSync } from 'fflate';
 import { buildLiveUnitsFromRoster, createDualPlayerBattle } from '../src/core/battle-engine.ts';
 import { createDefaultRosterUnit, evaluateRoster } from '../src/core/builder-engine.ts';
 import { buildDiceCoachPlan } from '../src/core/dice-coach.ts';
@@ -10,6 +11,7 @@ import { getFactionConfig } from '../src/core/faction-registry.ts';
 import { matchesFactionSearch, STARTER_WORDS } from '../src/core/faction-search.ts';
 import { buildPlainValidationFixes, getDetachmentPlainImpact } from '../src/core/plain-fix-helper.ts';
 import { createEmptyRoster } from '../src/core/ready-rosters.ts';
+import { decodeRosterShareCode } from '../src/core/rosz-parser.ts';
 import { getRollReminders } from '../src/core/roll-reminders.ts';
 import { tokenizeRuleText } from '../src/core/rule-tokens.ts';
 import { getSaveLabels } from '../src/core/save-labels.ts';
@@ -256,4 +258,25 @@ test('adding from the unit sheet keeps the sheet open for a moment, and reading 
   const read = (p: string) => fs.readFileSync(new URL(`../src/components/Builder/${p}`, import.meta.url), 'utf8');
   assert.match(read('PickStep.tsx'), /setTimeout\(\(\) => done\.current\(\), ADDED_PAUSE_MS\)/);
   assert.match(read('DetachmentSection.tsx'), /selected \? \(\s*\/\/[^\n]*\n\s*<div data-testid=\{`detachment-\$\{det\.id\}`\}/);
+});
+
+test('a share code that unpacks to far too much is refused without unpacking it all', () => {
+  const bomb = `40K11E:${Buffer.from(deflateSync(new Uint8Array(60_000_000))).toString('base64url')}`;
+  const before = process.memoryUsage().arrayBuffers;
+  assert.throws(() => decodeRosterShareCode(`${bomb.slice(0, 200)}\n${bomb.slice(200)}`));
+  assert.throws(() => decodeRosterShareCode(bomb), /安全/);
+  assert.ok(process.memoryUsage().arrayBuffers - before < 45_000_000);
+});
+
+test('a badly broken huge list does not freeze the builder', () => {
+  const hero = daemons.baseline.units.find((u) => u.id === 'cd-skarbrand')!;
+  const roster = {
+    ...createEmptyRoster(daemons),
+    selectedDetachmentIds: ['cd-shadow-legion'],
+    units: Array.from({ length: 150 }, (_, i) => ({ ...createDefaultRosterUnit(hero), instanceId: `u${i}` })),
+  };
+  const summary = evaluateRoster(roster, daemons.baseline, daemons.validators);
+  const start = performance.now();
+  buildPlainValidationFixes(roster, daemons.baseline, summary);
+  assert.ok(performance.now() - start < 1000);
 });
