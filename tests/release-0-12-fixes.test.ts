@@ -163,3 +163,11 @@ test('規則詞典：滲透 8"、震懾 OC「-」、掩體條件、地形條目�
   assert.equal(new Set(all.map((e) => e.id)).size, all.length);
   for (const e of all) assert.doesNotMatch(e.plainZh + e.coreRule + e.tableExampleZh, /交戰/, e.id);
 });
+
+test('陣營資料的中文也統一寫「接戰」', () => {
+  for (const id of fs.readdirSync('src/factions')) {
+    for (const f of fs.readdirSync(`src/factions/${id}`).filter((n) => n.endsWith('.json'))) {
+      assert.doesNotMatch(read(`src/factions/${id}/${f}`), /交戰/, `${id}/${f}`);
+    }
+  }
+});

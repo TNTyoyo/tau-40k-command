@@ -55,7 +55,7 @@
           "restrictionEn": "ADEPTUS ASTARTES model only.",
           "restrictionZh": "限星際戰士角色",
           "textEn": "(Once per battle, per army) When this model is destroyed, at the end of the phase roll 1D6: on a 2+, set it up unengaged as close as possible with 3 wounds remaining (not attached, starting strength 1).",
-          "textZh": "（每場全軍限 1 次）裝備者陣亡時於該階段結束擲 1D6：2+ 則於原位附近未交戰處復活並剩餘 3 血（獨立為起始 1 模型單位）。"
+          "textZh": "（每場全軍限 1 次）裝備者陣亡時於該階段結束擲 1D6：2+ 則於原位附近未接戰處復活並剩餘 3 血（獨立為起始 1 模型單位）。"
         },
         {
           "id": "enh-ba-prescient-flash",
@@ -192,7 +192,7 @@
           "whenEn": "End of your opponent's Fight phase.",
           "whenZh": "對手近戰階段結束時。",
           "targetEn": "One unengaged friendly JUMP PACK unit (or THE SANGUINOR even if engaged).",
-          "targetZh": "1 個未交戰的友軍噴射背包單位（聖吉諾化身交戰中亦可使用）。",
+          "targetZh": "1 個未接戰的友軍噴射背包單位（聖吉諾化身接戰中亦可使用）。",
           "effectEn": "Remove your unit from the battlefield and place it into Strategic Reserves.",
           "effectZh": "將該單位從戰場移回戰略預備隊，準備下回合再度深打切入。"
         }
@@ -262,7 +262,7 @@
           "targetEn": "That SANGUINARY GUARD unit.",
           "targetZh": "該聖血衛隊單位。",
           "effectEn": "Select one engaged enemy unit and roll 1D6 per engaged model in your unit: for each 3+, that enemy unit suffers 1 mortal wound.",
-          "effectZh": "對 1 個交戰敵軍，每名已接戰的聖血衛隊模型擲 1D6：每個 3+ 造成 1 點致命傷！"
+          "effectZh": "對 1 個接戰敵軍，每名已接戰的聖血衛隊模型擲 1D6：每個 3+ 造成 1 點致命傷！"
         },
         {
           "id": "st-ba-es-inexorable-valour",
@@ -277,7 +277,7 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "whenEn": "Your opponent's Movement phase, when an enemy unit engaged with a friendly SANGUINARY GUARD unit ends a Fall Back move.",
-          "whenZh": "對手移動階段，原與聖血衛隊交戰的敵軍剛撤退完畢（且我方未交戰）時。",
+          "whenZh": "對手移動階段，原與聖血衛隊接戰的敵軍剛撤退完畢（且我方未接戰）時。",
           "targetEn": "That SANGUINARY GUARD unit.",
           "targetZh": "該聖血衛隊單位。",
           "effectEn": "Your unit can make a Normal move of up to D3+3\".",
@@ -408,7 +408,7 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "whenEn": "Your opponent's Shooting phase, after an enemy unit finishes shooting a friendly unengaged DEATH COMPANY unit.",
-          "whenZh": "對手射擊階段，敵軍剛射擊完未交戰的友軍死亡連單位時。",
+          "whenZh": "對手射擊階段，敵軍剛射擊完未接戰的友軍死亡連單位時。",
           "targetEn": "That DEATH COMPANY unit.",
           "targetZh": "該死亡連單位。",
           "effectEn": "Your unit can make a surge move of up to D6\".",

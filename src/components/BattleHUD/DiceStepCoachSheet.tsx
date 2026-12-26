@@ -149,6 +149,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [stepIdx, setStepIdx] = useState<number>(0);
   const [rollAgain, setRollAgain] = useState<boolean>(false);
   const stepsRef = useRef<HTMLDivElement>(null);
+  const modifiersRef = useRef<HTMLDivElement>(null);
   // 同一個目標這回合記得玩家的選擇，不用每次攻擊都重點一次
   const coverByTarget = useRef(new Map<string, boolean>());
   const coverKey = (targetId: string) => `${battle.id}-${battle.round}-${battle.activeTurn}-${targetId}`;
@@ -158,6 +159,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   useEffect(() => {
     if (stepIdx > 0) stepsRef.current?.scrollIntoView({ block: 'start' });
   }, [stepIdx]);
+  // Once the target is picked, bring the switches and the whole first step (with its − / +) on screen
+  useEffect(() => {
+    if (selectedOppId) modifiersRef.current?.scrollIntoView({ block: 'start' });
+  }, [selectedOppId]);
 
   // Player-entered actual dice results carried between steps
   const [actualHits, setActualHits] = useState<number | null>(null);
@@ -728,7 +733,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
         {/* Only the modifiers that can matter for this weapon and target */}
         {!needsTarget && !unitDone && modifiers.length > 0 && (
-          <div className="space-y-1.5">
+          <div ref={modifiersRef} className="space-y-1.5 scroll-mt-2">
           <div className="flex flex-wrap gap-1.5" data-testid="dice-modifiers">
             {modifiers.map((m) => (
               <button

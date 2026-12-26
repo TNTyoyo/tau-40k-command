@@ -57,7 +57,7 @@ export const MatchTrendSection: React.FC = () => {
               className="grid grid-cols-[1rem_minmax(0,8rem)_minmax(0,1fr)_3.25rem] sm:grid-cols-[1rem_minmax(0,18rem)_minmax(0,1fr)_3.75rem] items-center gap-2 min-h-[28px] text-xs"
             >
               <span className="font-black">{RESULT_ZH[e.result]}</span>
-              <span className="truncate">
+              <span className="min-w-0 leading-tight break-words">
                 <span className="hidden sm:inline">{e.myFactionZh} </span>vs {e.oppName}
               </span>
               <span className="relative block h-2 rounded-r bg-[var(--bg-inset)]" aria-hidden="true">

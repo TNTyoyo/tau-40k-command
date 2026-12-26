@@ -449,7 +449,7 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "whenEn": "Your opponent's Shooting phase, after an enemy unit finishes shooting an unengaged friendly BLOOD CLAWS / THUNDERWOLF CAVALRY / WULFEN unit.",
-          "whenZh": "對手射擊階段，敵方射擊完未交戰的友軍血爪／雷狼／狼化戰士時。",
+          "whenZh": "對手射擊階段，敵方射擊完未接戰的友軍血爪／雷狼／狼化戰士時。",
           "targetEn": "That unit.",
           "targetZh": "該友軍單位。",
           "effectEn": "Your unit can make a surge move of up to D6\".",
@@ -471,7 +471,7 @@
           "whenEn": "End of your opponent's Fight phase.",
           "whenZh": "對手近戰階段結束時。",
           "targetEn": "One unengaged BLOOD CLAWS / THUNDERWOLF CAVALRY / WULFEN unit within 9\" of a battlefield edge.",
-          "targetZh": "距戰場邊緣 9\" 內的 1 個未交戰血爪／雷狼／狼化戰士單位。",
+          "targetZh": "距戰場邊緣 9\" 內的 1 個未接戰血爪／雷狼／狼化戰士單位。",
           "effectEn": "Place your unit into Strategic Reserves.",
           "effectZh": "將該單位收回戰略預備隊，下回合側翼突入！"
         },

@@ -312,7 +312,12 @@ async function main() {
   const table_: string[] = []; let bonusRound = 0;
   const bonusOf = (fid: string) => { const c = getFactionConfig(fid); const w = c.starter1000Roster!.units.find((u) => u.isWarlord); return !!getWarlordBonusCpAbility(c.baseline.units.find((u) => u.id === w?.unitId)); };
   const hasBonus: Record<Side, boolean> = { A: bonusOf('tau'), B: bonusOf('space-marines') }; const drift: Record<Side, number> = { A: 0, B: 0 };
-  const next = (p: Phone) => p.guided().then((g) => p.tap(p.id(g ? 'guided-primary-next' : 'next-phase-cta'), '下一步'));
+  const next = async (p: Phone) => {
+    const guided = await p.guided(); const before = (await p.state()).phase;
+    await p.tap(p.id(guided ? 'guided-primary-next' : 'next-phase-cta'), '下一步');
+    // 還有部隊沒射擊時 App 會先提醒一次，要再按一次才換階段
+    if (guided && before === 'shooting' && (await p.state()).phase === 'shooting') await p.tap(p.id('guided-primary-next'), '剩下的不打，下一步');
+  };
 
   const veteran = async (when: string, round: number, turn: Side) => {
     const [a, b] = await Promise.all([A.state(), B.state()]);
