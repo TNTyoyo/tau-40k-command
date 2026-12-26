@@ -463,5 +463,214 @@
     "opponent": "adepta-sororitas",
     "tech": "一般會用，常見的 App 都沒問題",
     "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "2126439930-1",
+    "level": "new",
+    "experience": "昨天才買第一盒模型，沒玩過任何桌遊",
+    "goal": "比較兩份軍表再決定帶哪份",
+    "personality": "怕按錯，一直找復原",
+    "situation": "燈光很暗的地下室",
+    "network": "網路正常",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "ultramarines",
+    "opponent": "genestealer-cults",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "2126439930-2",
+    "level": "old",
+    "experience": "有五個陣營，常換軍隊測試",
+    "goal": "記錄次要任務並確認得分條件",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "網路正常",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "drukhari",
+    "opponent": "custodes",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "2126439930-3",
+    "level": "old",
+    "experience": "從第 5 版玩到現在，規則很熟但不愛用手機",
+    "goal": "打完後看戰報，想知道自己為什麼輸",
+    "personality": "專門嘗試奇怪的操作，看會不會壞",
+    "situation": "店裡很吵，對手在等你",
+    "network": "網路正常",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "chaos-knights",
+    "opponent": "world-eaters",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "2126439930-4",
+    "level": "mid",
+    "experience": "只跟固定的兩個朋友在家玩",
+    "goal": "算這次射擊划不划算",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "necrons",
+    "opponent": "chaos-space-marines",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "直接用現成範本"
+  },
+  {
+    "id": "2126439930-5",
+    "level": "mid",
+    "experience": "主要玩殺戮小隊，很少打大型 40K",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "只在乎速度，討厭多餘的動畫",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "space-wolves",
+    "opponent": "adeptus-mechanicus",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "直接用現成範本"
+  },
+  {
+    "id": "2126439930-6",
+    "level": "old",
+    "experience": "常當裁判，對用詞和時機很挑剔",
+    "goal": "從開局打完第一個完整回合",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "捷運上單手操作",
+    "network": "網路正常",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "adepta-sororitas",
+    "opponent": "genestealer-cults",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "658288373-1",
+    "level": "new",
+    "experience": "朋友丟連結過來，只知道是打仗的模型，名詞全都不懂",
+    "goal": "看到不懂的名詞就點開，看能不能一路看懂",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "燈光很暗的地下室",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "black-templars",
+    "opponent": "death-guard",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "658288373-2",
+    "level": "new",
+    "experience": "線上遊戲的公會長，想帶三個朋友一起入坑",
+    "goal": "想知道第一次開打要準備什麼東西",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "emperors-children",
+    "opponent": "astra-militarum",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "658288373-3",
+    "level": "new",
+    "experience": "只玩過手遊，沒耐心看字，靠圖和顏色判斷",
+    "goal": "5 分鐘內搞懂這遊戲在玩什麼，再決定要不要入坑",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "chaos-daemons",
+    "opponent": "dark-angels",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "658288373-4",
+    "level": "new",
+    "experience": "玩跑團的人，喜歡角色故事，看到一堆數字會怕",
+    "goal": "還沒選陣營，想靠這個網站決定玩哪一個",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "網路正常",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "還沒選，自己在網站上挑",
+    "opponent": "orks",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "658288373-5",
+    "level": "new",
+    "experience": "幫孩子買了入門盒的家長，要先學會才能陪他玩",
+    "goal": "想介紹給朋友，先自己走一遍確認看得懂",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "aeldari",
+    "opponent": "tyranids",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]
