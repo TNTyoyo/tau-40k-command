@@ -7,7 +7,6 @@ import {
 } from '../../core/builder-engine.ts';
 import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
 import { formatRoleZh, KeywordPill } from '../../core/glossary-parser.tsx';
-import { getEnhancementPlainImpact } from '../../core/plain-fix-helper.ts';
 import { getLeadOptions } from '../../core/roster-attachments.ts';
 import {
   getEffectiveChoiceCap,
@@ -459,7 +458,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
                         <span className="text-xs shrink-0">{lock || `+${enh.points} 分`}</span>
                       </span>
                       <span className="block text-xs font-normal leading-relaxed text-[var(--text-muted)]">
-                        {getEnhancementPlainImpact(enh).replace(/^這會影響什麼：\+\d+ 分，/, '')}
+                        {enh.textZh ?? enh.textEn}
                       </span>
                     </button>
                   );

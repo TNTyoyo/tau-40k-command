@@ -288,7 +288,7 @@ export const PickStep: React.FC<{
                     {unit.nameEn}
                   </div>
                   <div data-testid={`pick-role-${unit.id}`} className="pt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                    {describeUnitRoleZh(unit)}
+                    {describeUnitRoleZh(unit, faction.factionId)}
                   </div>
                 </button>
 
