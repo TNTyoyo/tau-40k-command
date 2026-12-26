@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyAttackDamage, attachOpponentRosterToBattle, calculateScoreTotals, createBattleFromRoster, switchBattleViewingPlayer } from '../src/core/battle-engine.ts';
+import { applyAttackDamage, applyAttacksToGroup, applyAttacksToOpponentUnit, attachOpponentRosterToBattle, calculateScoreTotals, createBattleFromRoster, switchBattleViewingPlayer } from '../src/core/battle-engine.ts';
 import { BOARD_H, BOARD_W, describeArea, getBattlefieldMap, insidePoly, listBattlefieldMaps } from '../src/core/battlefield-map.ts';
 import { getFeelNoPain, removeIgnoredWounds } from '../src/core/feel-no-pain.ts';
 import { getFactionConfig } from '../src/core/faction-registry.ts';
@@ -192,4 +192,21 @@ test('引導模式：自己移動、射擊、衝鋒時都能直接記自己掉�
   assert.match(step('charge', 'fight'), /myWoundPanel\(false\)/);
   const defense = src.slice(src.indexOf('const renderDefensePhase'), src.indexOf('const renderPhaseContent'));
   assert.equal(defense.match(/myWoundPanel\(/g)?.length, 3, '對手的移動、射擊、衝鋒也都能記');
+});
+
+test('擲骰卡扣血：護衛隊全滅後，剩下的攻擊落到同隊領袖（官方核心規則 05.04.01）', () => {
+  const base = useAppStore.getState().activeBattle?.liveUnits[0] ?? ({ deploymentStatus: 'board' } as never);
+  const unit = (id: string, now: number, w: number, extra = {}) =>
+    ({ ...(base as object), instanceId: id, nameZh: id, deploymentStatus: 'board', attachedToInstanceId: undefined, maxModels: 5, currentModels: now, woundsPerModel: w, currentModelWounds: w, totalMaxWounds: 5 * w, ...extra }) as never;
+  const army = [unit('護衛', 1, 2), unit('領袖', 1, 5, { maxModels: 1, attachedToInstanceId: '護衛' }), unit('別隊', 5, 2)];
+  const hit = applyAttacksToGroup(army, '護衛', [3, 2, 2]);
+  assert.equal(hit.woundsLost, 6, '護衛 2 血（多的 1 點不算）＋領袖 4 血');
+  assert.deepEqual(hit.spilledTo, ['領袖']);
+  assert.equal(hit.units[1].currentModelWounds, 1);
+  assert.equal(hit.units[2], army[2], '別隊不受影響');
+  assert.equal(applyAttacksToGroup(army, '護衛', [2]).spilledTo.length, 0, '攻擊用完就不會打到領袖');
+
+  const battle = { quickTargets: army } as unknown as ActiveBattleState;
+  const after = applyAttacksToOpponentUnit(battle, '護衛', [3, 2, 2]);
+  assert.equal(after.quickTargets?.[1].currentModelWounds, 1, '存進對局的結果和預覽一樣');
 });

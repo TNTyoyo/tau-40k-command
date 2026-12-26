@@ -13,7 +13,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import {
-  applyAttackDamage,
+  applyAttacksToGroup,
   applyCommandPhaseCpClaim,
   calculateScoreTotals,
   findPreviousTurnSnapshot,
@@ -1312,7 +1312,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         onApplyDamageToOpponent={(oppId, damagePerAttack, otherWeaponsLeft) => {
           const target = oppLiveUnits.find((u) => u.instanceId === oppId);
           if (!target) return;
-          const { woundsLost, modelsLost } = applyAttackDamage(target, damagePerAttack);
+          const { woundsLost, modelsLost } = applyAttacksToGroup(oppLiveUnits, oppId, damagePerAttack);
           applyAttacksToOpponent(oppId, damagePerAttack);
           showToast(
             `「${target.nameZh}」扣 ${woundsLost} 血${modelsLost > 0 ? `，陣亡 ${modelsLost} 模` : ''}${

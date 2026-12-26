@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getFeelNoPain, removeIgnoredWounds } from '../../core/feel-no-pain.ts';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
-import { applyAttackDamage } from '../../core/battle-engine.ts';
+import { applyAttacksToGroup } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
@@ -384,7 +384,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     : rawDamageList;
   const damageReady = failedSaves > 0 && damageList.every((d) => d !== undefined);
   const damagePreview =
-    selectedOpp && damageReady ? applyAttackDamage(selectedOpp, damageList as number[]) : null;
+    selectedOpp && damageReady ? applyAttacksToGroup(oppArmy, selectedOpp.instanceId, damageList as number[]) : null;
   const canApplyDamage = Boolean(stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && failedSaves > 0);
   const mustEnterDamage = canApplyDamage && !damagePreview;
 
@@ -810,6 +810,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                     : damagePreview
                       ? `「${selectedOpp.nameZh}」會扣 ${damagePreview.woundsLost} 血${
                           damagePreview.modelsLost > 0 ? `，陣亡 ${damagePreview.modelsLost} 模` : ''
+                        }${
+                          damagePreview.spilledTo.length > 0
+                            ? `。護衛隊全滅，剩下的攻擊落在「${damagePreview.spilledTo.join('、')}」`
+                            : ''
                         }。`
                       : '先選出每顆擲到的傷害，再按下方扣血。'}
                 </p>

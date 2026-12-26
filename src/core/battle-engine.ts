@@ -1,3 +1,4 @@
+import { getOpponentLiveUnits } from './quick-targets.ts';
 import { getTurnOwnerZh } from './side-labels.ts';
 import type {
   ActiveBattleState,
@@ -346,6 +347,48 @@ export function applyAttackDamage(
     next = applyWoundDelta(next, -lost);
   }
   return { unit: next, woundsLost, modelsLost: unit.currentModels - next.currentModels };
+}
+
+/**
+ * 對合編單位套用攻擊：護衛隊全滅後，還沒分配的攻擊會繼續落到同隊的領袖（官方核心規則 05.04.01）。
+ * 已受傷的領袖先承受。每次攻擊仍然只傷一個模型。
+ */
+export function applyAttacksToGroup(
+  units: LiveUnitState[],
+  instanceId: string,
+  damagePerAttack: number[]
+): { units: LiveUnitState[]; woundsLost: number; modelsLost: number; spilledTo: string[] } {
+  const alive = (u: LiveUnitState) => u.currentModels > 0 && u.deploymentStatus !== 'destroyed';
+  const target = units.find((u) => u.instanceId === instanceId);
+  if (!target) return { units, woundsLost: 0, modelsLost: 0, spilledTo: [] };
+  const leaders = units
+    .filter((u) => u.attachedToInstanceId === instanceId && u.instanceId !== instanceId && alive(u))
+    .sort(
+      (a, b) => Number(b.currentModelWounds < b.woundsPerModel) - Number(a.currentModelWounds < a.woundsPerModel)
+    );
+  const next = new Map<string, LiveUnitState>();
+  const spilledTo: string[] = [];
+  let left = damagePerAttack;
+  let woundsLost = 0;
+  let modelsLost = 0;
+  for (const u of [target, ...leaders]) {
+    if (left.length === 0) break;
+    let cur = u;
+    let used = 0;
+    while (used < left.length && alive(cur)) {
+      const hit = applyAttackDamage(cur, [left[used]]);
+      cur = hit.unit;
+      woundsLost += hit.woundsLost;
+      modelsLost += hit.modelsLost;
+      used++;
+    }
+    if (cur !== u) {
+      next.set(u.instanceId, cur);
+      if (u !== target) spilledTo.push(u.nameZh);
+    }
+    left = left.slice(used);
+  }
+  return { units: units.map((u) => next.get(u.instanceId) ?? u), woundsLost, modelsLost, spilledTo };
 }
 
 /** Which player ('A' / 'B') is taking the current turn, independent of the current view. */
@@ -1264,13 +1307,18 @@ export function applyOpponentUnitWoundDelta(
   return updateOpponentUnit(battle, instanceId, (u) => applyWoundDelta(u, delta));
 }
 
-/** Applies separate unsaved attacks (no damage spill-over) to an opponent unit. */
+/** Applies separate unsaved attacks to an opponent unit; excess damage of one attack is lost. */
 export function applyAttacksToOpponentUnit(
   battle: ActiveBattleState,
   instanceId: string,
   damagePerAttack: number[]
 ): ActiveBattleState {
-  return updateOpponentUnit(battle, instanceId, (u) => applyAttackDamage(u, damagePerAttack).unit);
+  const before = getOpponentLiveUnits(battle);
+  const { units } = applyAttacksToGroup(before, instanceId, damagePerAttack);
+  return units.reduce(
+    (b, u, i) => (u === before[i] ? b : updateOpponentUnit(b, u.instanceId, () => u)),
+    battle
+  );
 }
 
 export function updateOpponentUnit(
