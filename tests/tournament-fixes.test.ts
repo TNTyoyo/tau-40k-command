@@ -179,3 +179,15 @@ test('戰鬥震懾：剛好剩一半也要測；合編單位合起來算；預�
   assert.deepEqual(getBattleShockTests([guard(0), cap]).map((u) => u.instanceId), ['c'], '只剩滿血隊長也要測');
   assert.deepEqual(getBattleShockTests([squad('r', 10, 5, { deploymentStatus: 'strategic-reserves' })]).length, 1);
 });
+
+test('引導模式：自己移動、射擊、衝鋒時都能直接記自己掉的血，也能記對手快速介入進場', () => {
+  const src = fs.readFileSync(new URL('../src/components/BattleHUD/GuidedBattleView.tsx', import.meta.url), 'utf8');
+  const step = (name: string, next: string) => {
+    const from = src.lastIndexOf(`if (activeStep === '${name}')`);
+    return src.slice(from, src.indexOf(`if (activeStep === '${next}')`, from));
+  };
+  assert.match(step('movement', 'shooting'), /myWoundPanel\(false\)/);
+  assert.match(step('movement', 'shooting'), /owner=\{side\.opponent\}/);
+  assert.match(step('shooting', 'charge'), /myWoundPanel\(false\)/);
+  assert.match(step('charge', 'fight'), /myWoundPanel\(false\)/);
+});

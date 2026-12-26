@@ -172,10 +172,11 @@ export class Phone {
     const now = await this.state(); if (st.cp[st.view] - now.cp[st.view] !== cp) this.gripe('計謀扣的 CP 不對', `「${zh}」應扣 ${cp}，App 扣 ${st.cp[st.view] - now.cp[st.view]}`); void u;
   }
   async shock(u: Unit, on: boolean) {
+    const inst = u.comps[Math.max(0, u.comps.findIndex((_, c) => u.models.some((m) => m.alive && m.c === c)))].inst; // 護衛隊全滅時，App 列的是剩下的領袖
     await this.closeDrawer();
-    const st = await this.state(); const l0 = this.liveOf(st, u, u.comps[0].inst); const nb = this.id('battle-shock-list').getByLabel(`${l0.nameZh} ${on ? '震懾' : '通過'}`, { exact: true }).locator('visible=true'); if (await nb.count()) { await this.tap(nb, `${l0.nameZh} ${on ? '震懾' : '通過'}`); return; }
+    const st = await this.state(); const l0 = this.liveOf(st, u, inst); const nb = this.id('battle-shock-list').getByLabel(`${l0.nameZh} ${on ? '震懾' : '通過'}`, { exact: true }).locator('visible=true'); if (await nb.count()) { await this.tap(nb, `${l0.nameZh} ${on ? '震懾' : '通過'}`); return; }
     if ((await this.id('battle-shock-list').count()) && !!l0.isBattleShocked === on) return; if (await this.guided()) { this.gripe('記不了戰鬥震懾', '引導模式會列出要測的單位，測完卻沒有地方記誰震懾了（OC 變 0、不能用計謀、不能做動作）'); return; } if (u.side !== st.view) { this.gripe('記不了對手的震懾', '熟手清單沒有地方標記對手單位震懾'); return; }
-    const l = this.liveOf(st, u, u.comps[0].inst); if (!!l.isBattleShocked === on) return; const b = this.btn(new RegExp(`${esc(l.nameZh)}：(點擊測震懾|已震懾)`)); if (await b.count()) await this.tap(b, `標記 ${l.nameZh} 震懾`); else this.gripe('震懾按鈕找不到', `${on ? '標記' : '解除'} ${l.nameZh}`);
+    const l = this.liveOf(st, u, inst); if (!!l.isBattleShocked === on) return; const b = this.btn(new RegExp(`${esc(l.nameZh)}：(點擊測震懾|已震懾)`)); if (await b.count()) await this.tap(b, `標記 ${l.nameZh} 震懾`); else this.gripe('震懾按鈕找不到', `${on ? '標記' : '解除'} ${l.nameZh}`);
   }
   async arrive(u: Unit) { const st = await this.state(); const l = this.liveOf(st, u, u.comps[0].inst); if (!l || l.deploymentStatus === 'board') return; const nb = this.page.getByLabel(`${l.nameZh} 進場`, { exact: true }).locator('visible=true'); if (await nb.count()) { await this.tap(nb, `${l.nameZh} 進場`); return; } if (await this.guided()) { this.gripe('預備隊進場沒有按鈕', '引導模式的移動階段沒有「預備隊進場」，進場的單位不會出現在射擊清單'); return; } if (u.side !== st.view) return; const b = this.btn(new RegExp(`${esc(l.nameZh)} 降落進場`)); if (await b.count()) await this.tap(b, `${l.nameZh} 進場`); else this.gripe('預備隊進場找不到按鈕', l.nameZh); }
   async tally(act: string) {

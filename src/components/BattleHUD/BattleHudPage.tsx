@@ -733,7 +733,7 @@ export const BattleHudPage: React.FC = () => {
                 className="min-h-[44px] px-3 py-1.5 rounded-xl border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] hover:brightness-110 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer transition"
               >
                 <MapIcon className="w-3.5 h-3.5 shrink-0" />
-                任務與地圖
+                任務與地圖 {battle.missionSetup?.layout}
               </button>
             </div>
           </div>
@@ -933,7 +933,7 @@ export const BattleHudPage: React.FC = () => {
                   className="sm:hidden min-h-[44px] px-2 py-1 rounded-lg border border-[var(--faction-border)] bg-[var(--faction-soft)] text-[var(--faction-text)] font-black text-[11px] inline-flex items-center gap-1 cursor-pointer shrink-0"
                 >
                   <MapIcon className="w-3 h-3 shrink-0" />
-                  <span>地圖</span>
+                  <span>地圖 {battle.missionSetup?.layout}</span>
                 </button>
                 <button
                   type="button"
@@ -1657,6 +1657,15 @@ export const BattleHudPage: React.FC = () => {
                     ))}
                   </div>
                 </div>
+              )}
+
+              {battle.round >= 2 && (
+                <ReservesList
+                  owner={side.opponent}
+                  round={battle.round}
+                  units={oppLiveUnits}
+                  onArrive={(id) => guardTouch(() => updateOpponentUnit(id, { deploymentStatus: 'board' }))}
+                />
               )}
 
               {/* Unit Status Chips */}

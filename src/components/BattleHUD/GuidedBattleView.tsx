@@ -686,6 +686,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               units={battle.liveUnits}
               onArrive={arriveMine}
             />
+            {/* 對手可以用「快速介入 (Rapid Ingress)」在我的移動階段進場 */}
+            <ReservesList
+              owner={side.opponent}
+              round={battle.round}
+              units={oppLiveUnits}
+              onArrive={(id) => updateOpponentUnit(id, { deploymentStatus: 'board' })}
+            />
+            {myWoundPanel(false)}
             <details className="text-xs text-[var(--text-muted)] leading-relaxed">
               <summary className="min-h-[44px] py-3 font-bold cursor-pointer">有單位要從空中降落（深打）？</summary>
             <p>
@@ -719,6 +727,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             {renderActingUnits('ranged')}
             {renderActionReminder()}
             {oppWoundPanel}
+            {myWoundPanel(false)}
           </div>
         </>
       );
@@ -747,6 +756,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <p className="text-xs text-[var(--text-muted)]">
               沒有近戰需求？直接按下方「完成，下一步」進入近戰階段即可。
             </p>
+            {myWoundPanel(false)}
           </div>
         </>
       );
