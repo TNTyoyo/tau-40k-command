@@ -13,13 +13,12 @@ import {
   Trophy,
 } from 'lucide-react';
 import {
-  applyAttackDamage,
+  applyAttacksToGroup,
   applyCommandPhaseCpClaim,
   calculateScoreTotals,
   findPreviousTurnSnapshot,
   getActivePlayer,
   getWarlordBonusCpAbility,
-  isBelowHalfStrength,
   isCommandCpClaimed,
   isFinalTurn,
   isOpponentWarlordBonusDue,
@@ -38,6 +37,12 @@ import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, PhaseId, RoundScore } from '../../types/schema.ts';
+import { ActionTally, getActionTasks } from './ActionTally.tsx';
+import { BattleShockList } from './BattleShockList.tsx';
+import { CpEditSheet } from './CpEditSheet.tsx';
+import { ReservesList } from './ReservesList.tsx';
+import { clearGuidedSpot, loadGuidedSpot, saveGuidedSpot } from '../../core/guided-spot.ts';
+import { roundVpCap } from '../../core/round-score.ts';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { BattleLookupRow } from './BattleLookupRow.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
@@ -96,6 +101,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     updateLiveUnit,
     adjustUnitWounds,
     adjustOpponentUnitWounds,
+    updateOpponentUnit,
     applyAttacksToOpponent,
     exitPracticeBattle,
     archiveCurrentBattle,
@@ -118,14 +124,21 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const [inDeployStep, setInDeployStep] = useState<boolean>(
     battle.round === 1 && battle.phase === 'command' && battle.logs.length <= 1
   );
-  const [inScoringStep, setInScoringStep] = useState<boolean>(false);
-  const [fightSubStep, setFightSubStep] = useState<0 | 1 | 2>(0);
+  // Phones drop background tabs in a 3-hour game: come back to the same sub-step after a reload
+  const [savedSpot] = useState(() => loadGuidedSpot(battle));
+  const [inScoringStep, setInScoringStep] = useState<boolean>(savedSpot?.scoring ?? false);
+  const [fightSubStep, setFightSubStep] = useState<0 | 1 | 2>(savedSpot?.fight ?? 0);
+  useEffect(() => {
+    if (battle.phase === 'fight') saveGuidedSpot(battle, { scoring: inScoringStep, fight: fightSubStep });
+    else clearGuidedSpot();
+  }, [battle, inScoringStep, fightSubStep]);
   const [diceCoachOpen, setDiceCoachOpen] = useState<boolean>(false);
   const [diceCoachMode, setDiceCoachMode] = useState<'ranged' | 'melee'>('ranged');
   const [diceCoachUnitId, setDiceCoachUnitId] = useState<string | undefined>(undefined);
   const [missionMapOpen, setMissionMapOpen] = useState<boolean>(false);
   const [practiceDoneSeen, setPracticeDoneSeen] = useState<string>('');
   const [scoreEditOpen, setScoreEditOpen] = useState<boolean>(false);
+  const [cpEditOpen, setCpEditOpen] = useState<boolean>(false);
   const [drawSkippedTurn, setDrawSkippedTurn] = useState<string>('');
 
   // Undoing "next player's turn" lands on the scoring step that button was pressed from
@@ -164,10 +177,6 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     [battle.liveUnits]
   );
 
-  const belowHalfUnits = useMemo(
-    () => boardUnits.filter((u) => isBelowHalfStrength(u)),
-    [boardUnits]
-  );
 
   // Check 11E v1.7 Strategic Commander / Warlord bonus CP eligibility
   const warlordLive = battle.liveUnits.find((u) => u.isWarlord);
@@ -356,7 +365,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
     >
       <MapIcon className="w-4 h-4 text-[var(--faction-text)]" />
-      <span>看本場地圖：部署區與據點位置</span>
+      <span>看本場地圖（Layout {battle.missionSetup.layout}）：部署區與據點</span>
     </button>
   );
 
@@ -389,13 +398,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 
   /** Mission actions are declared in my Shooting phase, before that unit shoots. */
   const renderActionReminder = () => {
-    const actions = [
-      ...(myMission?.actionZh ? [{ id: 'primary', text: myMission.actionZh }] : []),
-      ...(stages.secondaries ? battle.activeSecondaries : []).flatMap((name) => {
-        const text = getSecondaryObjectiveMeta(name)?.actionZh;
-        return text ? [{ id: name, text: `${name}：${text}` }] : [];
-      }),
-    ];
+    const actions = getActionTasks(battle, stages.secondaries);
     if (actions.length === 0) return null;
     return (
       <details data-testid="guided-actions" className="rounded-xl border border-[var(--border-main)]">
@@ -403,9 +406,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           想拿任務分？這階段可以做動作（{actions.length}）
         </summary>
         <div className="px-3 pb-2 space-y-1.5 text-xs leading-relaxed">
-          {actions.map((a) => (
-            <p key={a.id}>{a.text}</p>
-          ))}
+          <ActionTally battle={battle} withSecondaries={stages.secondaries} />
           <ActionHowTo />
         </div>
       </details>
@@ -477,10 +478,29 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     </ol>
   );
 
+  const arriveMine = (id: string) => updateLiveUnit(id, { deploymentStatus: 'board' });
+
   /** Opponent's turn on my own phone: I defend instead of attacking. */
   const renderDefensePhase = () => {
     if (activeStep === 'movement') {
-      return renderIntro('對手在移動。看清楚誰靠近你的據點和部隊，等對手移動完再按下一步。');
+      return (
+        <>
+          {renderIntro('對手在移動。看清楚誰靠近你的據點和部隊，等對手移動完再按下一步。')}
+          {battle.round >= 2 && (
+            <>
+              <ReservesList
+                owner={side.opponent}
+                round={battle.round}
+                units={oppLiveUnits}
+                onArrive={(id) => updateOpponentUnit(id, { deploymentStatus: 'board' })}
+              />
+              {/* 快速介入 (Rapid Ingress) brings my own reserves in during this phase */}
+              <ReservesList owner={side.mine} round={battle.round} units={battle.liveUnits} onArrive={arriveMine} />
+            </>
+          )}
+          {myWoundPanel(false)}
+        </>
+      );
     }
     if (activeStep === 'shooting') {
       return (
@@ -491,7 +511,12 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </>
       );
     }
-    return renderIntro('對手在宣告衝鋒。衝鋒成功的單位會跟你近戰，下一步再處理扣血。');
+    return (
+      <>
+        {renderIntro('對手在宣告衝鋒。衝鋒成功的單位會跟你近戰，下一步再處理扣血。')}
+        {myWoundPanel(false)}
+      </>
+    );
   };
 
   const renderPhaseContent = () => {
@@ -603,15 +628,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             {isMyTurn && renderMission('mine')}
             {isMyTurn && <SecondaryHand battle={battle} scoring={false} />}
 
-            {stages.secondaries && isMyTurn && belowHalfUnits.length > 0 && (
-              <div className="rounded-xl border border-red-500/50 bg-red-500/10 p-3 space-y-1.5 text-sm">
-                <div className="font-bold text-red-500">以下單位低於半數，須測 Battle-shock：</div>
-                {belowHalfUnits.map((u) => (
-                  <div key={u.instanceId} className="text-[var(--text-main)]">
-                    • {u.nameZh}（11 版不會自動解除，失敗 OC 歸 0）
-                  </div>
-                ))}
-              </div>
+            {stages.secondaries && (
+              <BattleShockList
+                owner={isMyTurn ? side.mine : side.opponent}
+                units={isMyTurn ? battle.liveUnits : oppLiveUnits}
+                onSet={(id, isBattleShocked) =>
+                  isMyTurn ? updateLiveUnit(id, { isBattleShocked }) : updateOpponentUnit(id, { isBattleShocked })
+                }
+              />
             )}
           </div>
         </>
@@ -662,6 +686,20 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             </p>
             {measureHint}
             {objectiveHint}
+            <ReservesList
+              owner={side.mine}
+              round={battle.round}
+              units={battle.liveUnits}
+              onArrive={arriveMine}
+            />
+            {/* 對手可以用「快速介入 (Rapid Ingress)」在我的移動階段進場 */}
+            <ReservesList
+              owner={side.opponent}
+              round={battle.round}
+              units={oppLiveUnits}
+              onArrive={(id) => updateOpponentUnit(id, { deploymentStatus: 'board' })}
+            />
+            {myWoundPanel(false)}
             <details className="text-xs text-[var(--text-muted)] leading-relaxed">
               <summary className="min-h-[44px] py-3 font-bold cursor-pointer">有單位要從空中降落（深打）？</summary>
             <p>
@@ -695,6 +733,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             {renderActingUnits('ranged')}
             {renderActionReminder()}
             {oppWoundPanel}
+            {myWoundPanel(false)}
           </div>
         </>
       );
@@ -723,6 +762,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <p className="text-xs text-[var(--text-muted)]">
               沒有近戰需求？直接按下方「完成，下一步」進入近戰階段即可。
             </p>
+            {myWoundPanel(false)}
           </div>
         </>
       );
@@ -839,7 +879,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               {label}
             </div>
             <div className="text-xs text-[var(--text-muted)]">
-              {locked ? '這副任務牌第 1 回合不計主要分' : '每回合最多 15 分（VP）'}
+              {locked ? '這副任務牌第 1 回合不計主要分' : field.endsWith('Primary') && battle.round === 5
+                  ? '這回合最多 15 分，「戰鬥結束時」的得分另外加'
+                  : '每回合最多 15 分（VP）'}
             </div>
           </div>
           <div className="flex items-center gap-1 shrink-0">
@@ -855,11 +897,11 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 <button
                   key={delta}
                   type="button"
-                  disabled={locked || (delta < 0 ? value <= 0 : value >= 15)}
+                  disabled={locked || (delta < 0 ? value <= 0 : value >= roundVpCap(battle.round, field))}
                   data-testid={`${testPrefix}-${delta < 0 ? 'minus' : 'plus'}${Math.abs(delta)}`}
                   aria-label={`${owner}${label}${delta < 0 ? '減' : '加'} ${Math.abs(delta)} 分`}
                   onClick={() =>
-                    updateRoundScore(battle.round, field, Math.max(0, Math.min(15, value + delta)))
+                    updateRoundScore(battle.round, field, value + delta)
                   }
                   className={`min-h-[44px] min-w-[44px] rounded-xl border text-sm font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                     delta < 0
@@ -1048,11 +1090,24 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           </div>
         )}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-x-2.5 sm:gap-x-3 text-sm font-black font-mono-hud tabular-nums whitespace-nowrap">
+          <div className="flex items-center gap-x-1 min-[375px]:gap-x-2.5 sm:gap-x-3 text-sm font-black font-mono-hud tabular-nums whitespace-nowrap">
             <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-[var(--faction-soft)] text-[var(--faction-text)]">
               R{battle.round}/5
             </span>
-            {stages.cp && <span><TermLink id="basic-cp">CP</TermLink> {battle.myCp}</span>}
+            {stages.cp && (
+              <span className="inline-flex items-center gap-1">
+                <TermLink id="basic-cp">CP</TermLink>
+                <button
+                  type="button"
+                  data-testid="guided-edit-cp"
+                  aria-label={`修改 CP，目前${side.mine} ${battle.myCp}、${side.opponent} ${battle.oppCp}`}
+                  onClick={() => setCpEditOpen(true)}
+                  className="min-h-[44px] min-w-[44px] -my-3 px-0.5 cursor-pointer underline decoration-dotted underline-offset-4"
+                >
+                  {battle.myCp}:{battle.oppCp}
+                </button>
+              </span>
+            )}
             <span className="inline-flex items-center gap-1">
               <TermLink id="basic-vp">VP</TermLink>
               <button
@@ -1063,7 +1118,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 className="min-h-[44px] -my-3 px-1 inline-flex items-center gap-1 cursor-pointer"
               >
                 {totals.myTotal}:{totals.oppTotal}
-                <PencilLine className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                <PencilLine className="hidden min-[375px]:block w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
               </button>
             </span>
           </div>
@@ -1241,6 +1296,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         battle={battle}
       />
 
+      {cpEditOpen && <CpEditSheet battle={battle} onClose={() => setCpEditOpen(false)} />}
       {scoreEditOpen && <ScoreEditSheet battle={battle} onClose={() => setScoreEditOpen(false)} />}
 
       {/* 4-Step Dice Coach Sheet */}
@@ -1256,7 +1312,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         onApplyDamageToOpponent={(oppId, damagePerAttack, otherWeaponsLeft) => {
           const target = oppLiveUnits.find((u) => u.instanceId === oppId);
           if (!target) return;
-          const { woundsLost, modelsLost } = applyAttackDamage(target, damagePerAttack);
+          const { woundsLost, modelsLost } = applyAttacksToGroup(oppLiveUnits, oppId, damagePerAttack);
           applyAttacksToOpponent(oppId, damagePerAttack);
           showToast(
             `「${target.nameZh}」扣 ${woundsLost} 血${modelsLost > 0 ? `，陣亡 ${modelsLost} 模` : ''}${

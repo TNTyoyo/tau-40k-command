@@ -132,6 +132,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="對手部隊活卡"
+      data-toast-below
       onClick={onClose}
     >
       <div
@@ -270,12 +271,12 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                           </span>
                         )}
                         {lu.isWarlord && (
-                          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black">
+                          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-black">
                             戰帥
                           </span>
                         )}
                         {lu.enhancementNameZh && (
-                          <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[11px] font-bold">
                             {lu.enhancementNameZh}
                           </span>
                         )}
@@ -366,7 +367,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                               : 'border-[var(--border-main)] bg-[var(--bg-inset)]/60'
                           }`}
                         >
-                          <div className="text-[9px] text-[var(--text-muted)] leading-none">{lbl}</div>
+                          <div className="text-[11px] text-[var(--text-muted)] leading-none">{lbl}</div>
                           <div className="font-black text-[var(--text-main)] mt-0.5">{val}</div>
                         </div>
                       ))}
@@ -418,12 +419,12 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                                           {w.nameZh ?? w.nameEn}
                                         </span>
                                         {cnt > 1 && (
-                                          <span className="ml-1 text-[10px] text-[var(--accent-gold)]">
+                                          <span className="ml-1 text-[11px] text-[var(--accent-gold)]">
                                             ×{cnt}
                                           </span>
                                         )}
                                         {w.keywords?.length > 0 && (
-                                          <div className="text-[10px] text-[var(--accent-cyan)]">
+                                          <div className="text-[11px] text-[var(--accent-cyan)]">
                                             [{w.keywords.join(', ')}]
                                           </div>
                                         )}
@@ -459,7 +460,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                           )}
 
                           {/* Keywords */}
-                          <div className="text-[10px] font-mono-hud text-[var(--text-muted)]">
+                          <div className="text-[11px] font-mono-hud text-[var(--text-muted)]">
                             關鍵字：{ds.keywords.join(' · ')}
                           </div>
                         </div>

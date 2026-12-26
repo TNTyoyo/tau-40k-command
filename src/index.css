@@ -620,3 +620,8 @@ html[data-theme="parchment"] .text-gray-400 {
   .no-print { display: none !important; }
   body { background: #fff !important; color: #000 !important; background-image: none !important; }
 }
+
+/* 29 個陣營的軍團規則面板共用：按鈕至少 44px 高，手指按得到（文字裡的詞條連結除外） */
+.dataslate-army-widget-shell button:not(.underline) {
+  min-height: 44px;
+}

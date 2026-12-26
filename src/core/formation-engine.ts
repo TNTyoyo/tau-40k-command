@@ -146,6 +146,30 @@ export function getAttachedUnitGroup(
 }
 
 /**
+ * 指揮階段要不要測戰鬥震懾：剩一半「或以下」就要測（官方核心規則 01.02.01、01.02.04、08.03）。
+ * 有領袖的合編單位合起來算一隊；護衛全滅後，剩下的領袖仍照整隊的起始人數算。
+ */
+export function isAtOrBelowHalfStrength(unit: LiveUnitState, allUnits: LiveUnitState[]): boolean {
+  if (unit.deploymentStatus === 'destroyed' || unit.currentModels <= 0) return false;
+  const root = allUnits.find((u) => u.instanceId === unit.attachedToInstanceId) ?? unit;
+  const group = getAttachedUnitGroup(root, allUnits);
+  const start = group.reduce((n, u) => n + u.maxModels, 0);
+  if (start === 1) return unit.currentModelWounds <= unit.woundsPerModel / 2;
+  return group.reduce((n, u) => n + (u.deploymentStatus === 'destroyed' ? 0 : u.currentModels), 0) <= start / 2;
+}
+
+/** 這個指揮階段要擲震懾的部隊：剩一半以下，或還在震懾中；預備隊也要測，合編單位只列一次。 */
+export function getBattleShockTests(units: LiveUnitState[]): LiveUnitState[] {
+  return units.filter(
+    (u) =>
+      u.deploymentStatus !== 'destroyed' &&
+      u.currentModels > 0 &&
+      !isLedUnitAlive(u, units) &&
+      (u.isBattleShocked || isAtOrBelowHalfStrength(u, units))
+  );
+}
+
+/**
  * Evaluates all Bodyguard units in the roster that match a Leader's 11e `leaderTargets`,
  * enforcing 11e anti-duplicate attachment rules (1 Leader + 1 Support, plus explicit dualLeaderRule exceptions).
  */

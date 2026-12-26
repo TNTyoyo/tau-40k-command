@@ -12,7 +12,7 @@ export const OwnPhoneModeRow: React.FC<{
   >
     <span className="min-w-0 inline-flex items-center gap-1.5 font-bold">
       <Smartphone className="w-3.5 h-3.5 shrink-0 text-[var(--faction-text)]" />
-      <span className="truncate">各自手機・我是{factionNameZh}</span>
+      <span>我是{factionNameZh}</span>
     </span>
     <button
       type="button"

@@ -8,6 +8,7 @@ import { getReadyRosterSize, type ReadyRosterSize } from '../../core/ready-roste
 import { describeUnitRoleZh } from '../../core/unit-role.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { FactionBaselineData, RosterUnit, UnitDatasheet } from '../../types/schema.ts';
+import { RosterManageSheet } from './RosterManageSheet.tsx';
 import { UnitInfoSheet } from '../common/UnitInfoSheet.tsx';
 
 export type PickFilter = 'ALL' | 'CHARACTER' | 'BATTLELINE' | 'OTHER';
@@ -70,6 +71,7 @@ export const PickStep: React.FC<{
     restoreReplacedRoster,
   } = useAppStore();
   const [search, setSearch] = useState('');
+  const [manageOpen, setManageOpen] = useState(false);
   const [showLegends, setShowLegends] = useState(false);
   const [openHintId, setOpenHintId] = useState<string | null>(null);
   const [infoUnit, setInfoUnit] = useState<UnitDatasheet | null>(null);
@@ -146,6 +148,16 @@ export const PickStep: React.FC<{
           })}
         </div>
       </details>
+
+      <button
+        type="button"
+        data-testid="pick-paste-code"
+        onClick={() => setManageOpen(true)}
+        className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold cursor-pointer"
+      >
+        已經有軍表代碼？貼上就好
+      </button>
+      {manageOpen && <RosterManageSheet onClose={() => setManageOpen(false)} />}
 
       {(roster.units.length > 0 || canRestore) && (
         <div className="flex items-center justify-end gap-4 text-sm text-[var(--text-muted)]">

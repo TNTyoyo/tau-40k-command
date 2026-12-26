@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { getFeelNoPain, removeIgnoredWounds } from '../../core/feel-no-pain.ts';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
-import { applyAttackDamage } from '../../core/battle-engine.ts';
+import { applyAttacksToGroup } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
@@ -141,6 +142,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [actualWounds, setActualWounds] = useState<number | null>(null);
   const [actualFailedSaves, setActualFailedSaves] = useState<number | null>(null);
   const [damageRolls, setDamageRolls] = useState<Record<number, number>>({});
+  const [ignoredWounds, setIgnoredWounds] = useState<number>(0);
 
   const defaultWeaponIdFor = (unit: LiveUnitState | undefined) =>
     getDefaultWeaponId(
@@ -154,10 +156,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     );
 
   const resetRolls = () => {
+    // 換單位、武器或目標，距離就不同了
+    setWithinHalfRange(false);
     setActualHits(null);
     setActualWounds(null);
     setActualFailedSaves(null);
     setDamageRolls({});
+    setIgnoredWounds(0);
     setStepIdx(0);
   };
 
@@ -175,10 +180,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       setStepIdx(0);
       setRollAgain(false);
       setHasCover(mode === 'ranged');
+      setWithinHalfRange(false);
+      setMoved3OrLess(true);
       setActualHits(null);
       setActualWounds(null);
       setActualFailedSaves(null);
       setDamageRolls({});
+      setIgnoredWounds(0);
     }
   }, [isOpen, mode, selectedUnitId]);
 
@@ -239,6 +247,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         save: parseInt(quick.save, 10) || 7,
         invuln: quick.invuln ? parseInt(quick.invuln, 10) || undefined : undefined,
         wounds: selectedOpp.woundsPerModel,
+        feelNoPain: null,
         stealth: false,
       };
     }
@@ -258,6 +267,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       save: parseInt(ds.stats.sv, 10) || 7,
       invuln: invulnLabel ? parseInt(invulnLabel, 10) || undefined : undefined,
       wounds: selectedOpp.woundsPerModel,
+      feelNoPain: getFeelNoPain(ds),
       stealth: (loadout?.effectiveKeywords ?? ds.keywords).some((k) => k.toUpperCase() === 'STEALTH'),
     };
   }, [oppSlot, selectedOpp, mode]);
@@ -366,12 +376,19 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const failedSaves = plan?.carried.failedSaves ?? 0;
   const damageRange = plan?.damageRange ?? { min: 1, max: 1 };
   const damageIsRandom = damageRange.min !== damageRange.max;
-  const damageList = Array.from({ length: failedSaves }, (_, i) =>
-    damageIsRandom ? damageRolls[i] : damageRange.max
+  const feelNoPain = oppTarget?.feelNoPain ?? null;
+  // Feel No Pain is rolled per point of damage, so with bigger hits every attack needs its own result
+  const damagePerAttackEntered = damageIsRandom || (feelNoPain !== null && damageRange.max > 1);
+  const askIgnoredWounds = feelNoPain !== null && !damagePerAttackEntered && failedSaves > 0;
+  const rawDamageList = Array.from({ length: failedSaves }, (_, i) =>
+    damagePerAttackEntered ? damageRolls[i] : damageRange.max
   );
+  const damageList = askIgnoredWounds
+    ? removeIgnoredWounds(rawDamageList as number[], Math.min(ignoredWounds, failedSaves))
+    : rawDamageList;
   const damageReady = failedSaves > 0 && damageList.every((d) => d !== undefined);
   const damagePreview =
-    selectedOpp && damageReady ? applyAttackDamage(selectedOpp, damageList as number[]) : null;
+    selectedOpp && damageReady ? applyAttacksToGroup(oppArmy, selectedOpp.instanceId, damageList as number[]) : null;
   const canApplyDamage = Boolean(stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && failedSaves > 0);
   const mustEnterDamage = canApplyDamage && !damagePreview;
 
@@ -390,6 +407,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         setActualWounds(null);
         setActualFailedSaves(null);
         setDamageRolls({});
+    setIgnoredWounds(0);
       },
     },
     {
@@ -403,6 +421,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         setActualWounds(v);
         setActualFailedSaves(null);
         setDamageRolls({});
+    setIgnoredWounds(0);
       },
     },
     {
@@ -414,6 +433,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       set: (v: number) => {
         setActualFailedSaves(v);
         setDamageRolls({});
+    setIgnoredWounds(0);
       },
     },
   ];
@@ -441,11 +461,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const renderActualCounter = () => {
     const c = rollCounters[stepIdx];
     if (!currentStep || !c) return null;
+    // 骰子多的武器才出現 ±5，不用一直按
+    const manyDice = (plan?.suggestedAttackCount ?? 0) >= 10;
     const btnClass =
       'min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
     return (
-      <div className="pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
-        <span className="text-sm font-bold text-[var(--text-main)]">
+      <div className="pt-3 border-t border-[var(--border-main)] flex flex-wrap items-center justify-between gap-2">
+        <span className="min-w-[7rem] flex-1 text-sm font-bold text-[var(--text-main)]">
           {c.question}
           {isEstimate && (
             <span className="block text-[13px] font-bold text-[var(--status-warn-text)]">
@@ -454,6 +476,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           )}
         </span>
         <div className="flex items-center gap-2 shrink-0">
+          {manyDice && (
+            <button
+              type="button"
+              aria-label={`${c.name}減 5`}
+              disabled={c.value <= 0}
+              onClick={() => c.set(Math.max(0, c.value - 5))}
+              className={btnClass}
+            >
+              −5
+            </button>
+          )}
           <button
             type="button"
             aria-label={`減少${c.name}`}
@@ -479,6 +512,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           >
             +
           </button>
+          {manyDice && (
+            <button
+              type="button"
+              aria-label={`${c.name}加 5`}
+              disabled={c.value >= c.max}
+              onClick={() => c.set(Math.min(c.max, c.value + 5))}
+              className={btnClass}
+            >
+              +5
+            </button>
+          )}
         </div>
       </div>
     );
@@ -715,10 +759,39 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
             {stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && (
               <div className="space-y-2.5">
-                {damageIsRandom && failedSaves > 0 && (
+                {feelNoPain !== null && failedSaves > 0 && (
+                  <p data-testid="dice-coach-fnp" className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-sm leading-relaxed">
+                    <b>對手有不知痛 {feelNoPain}+：</b>每扣 1 點血之前，對手先擲 1 顆 D6，{feelNoPain} 以上那點就不扣。
+                  </p>
+                )}
+                {askIgnoredWounds && (
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-bold">不知痛擋下幾點？</span>
+                    <span className="flex items-center gap-2 shrink-0">
+                      {([-1, 1] as const).map((step) => (
+                        <button
+                          key={step}
+                          type="button"
+                          aria-label={`${step < 0 ? '減少' : '增加'}不知痛擋下數`}
+                          disabled={step < 0 ? ignoredWounds <= 0 : ignoredWounds >= failedSaves}
+                          onClick={() => setIgnoredWounds((v) => v + step)}
+                          className={`min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${step > 0 ? 'order-3' : 'order-1'}`}
+                        >
+                          {step < 0 ? '−' : '+'}
+                        </button>
+                      ))}
+                      <span className="order-2 w-9 text-center text-base font-black tabular-nums">
+                        {Math.min(ignoredWounds, failedSaves)}
+                      </span>
+                    </span>
+                  </div>
+                )}
+                {damagePerAttackEntered && failedSaves > 0 && (
                   <div className="space-y-1.5">
                     <div className="text-sm font-bold">
-                      每顆擲 {plan?.damagePerHitLabel}，選出擲到的傷害：
+                      {feelNoPain !== null
+                        ? `每顆 ${plan?.damagePerHitLabel} 傷，選出擲完不知痛後真正要扣的血：`
+                        : `每顆擲 ${plan?.damagePerHitLabel}，選出擲到的傷害：`}
                     </div>
                     <div className="grid grid-cols-3 gap-1.5">
                       {damageList.map((d, i) => (
@@ -735,8 +808,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                             第 {i + 1} 顆
                           </option>
                           {Array.from(
-                            { length: damageRange.max - damageRange.min + 1 },
-                            (_, n) => damageRange.min + n
+                            { length: damageRange.max - (feelNoPain !== null ? 0 : damageRange.min) + 1 },
+                            (_, n) => (feelNoPain !== null ? 0 : damageRange.min) + n
                           ).map((n) => (
                             <option key={n} value={n}>
                               {n} 傷
@@ -753,6 +826,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                     : damagePreview
                       ? `「${selectedOpp.nameZh}」會扣 ${damagePreview.woundsLost} 血${
                           damagePreview.modelsLost > 0 ? `，陣亡 ${damagePreview.modelsLost} 模` : ''
+                        }${
+                          damagePreview.spilledTo.length > 0
+                            ? `。${selectedOpp.nameZh}全滅，剩下的攻擊落在「${damagePreview.spilledTo.join('、')}」`
+                            : ''
                         }。`
                       : '先選出每顆擲到的傷害，再按下方扣血。'}
                 </p>

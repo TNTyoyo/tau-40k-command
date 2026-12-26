@@ -3,7 +3,7 @@ import type { ActiveBattleState, Stratagem, TeachingStageId, TeachingStages } fr
 export const TEACHING_STAGES: { id: TeachingStageId; labelZh: string; hintZh: string }[] = [
   { id: 'cp', labelZh: '加入 CP 與基礎重擲計謀', hintZh: '每次指揮階段拿 CP，花 1 CP 可以重擲一次骰子。' },
   { id: 'armyRules', labelZh: '加入陣營專屬規則與互動特效', hintZh: '各軍團的招牌規則，例如鈦帝國 FTGG、歐克蠻人 WAAAGH!。' },
-  { id: 'secondaries', labelZh: '加入次要任務與戰鬥震懾', hintZh: '抽牌拿額外分數；打到剩不到一半的單位要測試士氣。' },
+  { id: 'secondaries', labelZh: '加入次要任務與戰鬥震懾', hintZh: '抽牌拿額外分數；打到剩一半以下的單位要測試士氣。' },
 ];
 
 const ALL_ON: TeachingStages = { cp: true, armyRules: true, secondaries: true };

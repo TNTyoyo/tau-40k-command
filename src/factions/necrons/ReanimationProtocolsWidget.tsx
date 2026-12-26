@@ -160,7 +160,7 @@ export const ReanimationProtocolsWidget: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                   {[1, 2, 3].map((amt) => (
                     <button
                       key={amt}

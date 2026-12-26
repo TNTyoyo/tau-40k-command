@@ -10,6 +10,7 @@ import { getToastPlacement } from './toast-placement.ts';
  * covers header buttons while it shows, so it must swallow taps (never pass them to buttons nobody can see);
  * tapping it closes it early. Installed on an iPhone the page runs under the status bar, so it starts below
  * the safe area.
+ * While the opponent card drawer ([data-toast-below]) is open it moves to the bottom, off the drawer's close button.
  * Desktop and the full battle view: right below the sticky header. Elsewhere on phones: above the bottom bars.
  */
 export const GlobalToast: React.FC = () => {
@@ -49,6 +50,10 @@ export const GlobalToast: React.FC = () => {
           : placement === 'below-header'
             ? 'top-[calc(4rem+var(--safe-top))]'
             : 'bottom-[156px] lg:bottom-auto lg:top-16'
+      }${
+        inHeader
+          ? ' [body:has([data-toast-below])_&]:top-auto [body:has([data-toast-below])_&]:bottom-[max(0.5rem,env(safe-area-inset-bottom))]'
+          : ''
       } left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-md pointer-events-none no-print flex justify-center`}
       role="status"
       aria-live="polite"

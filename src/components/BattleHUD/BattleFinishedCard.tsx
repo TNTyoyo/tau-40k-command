@@ -10,7 +10,7 @@ import { RematchDialog } from './RematchDialog.tsx';
 
 /** Shown after the last turn of battle round 5: final score, winner and what to do next. */
 export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ battle }) => {
-  const { archiveCurrentBattle, undoLastAction, battleUndoStack, showToast } = useAppStore();
+  const { archiveCurrentBattle, undoLastAction, battleUndoStack, showToast, setPaintedBonus } = useAppStore();
   const [rematchOpen, setRematchOpen] = useState(false);
   const totals = calculateScoreTotals(battle);
   const viewing = battle.viewingPlayer ?? 'A';
@@ -35,16 +35,33 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
           <h2 className="mt-1 text-2xl font-black">{verdict}</h2>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
-          {[
-            { name: myName, total: totals.myTotal, pri: totals.myPrimary, sec: totals.mySecondary },
-            { name: oppName, total: totals.oppTotal, pri: totals.oppPrimary, sec: totals.oppSecondary },
-          ].map((s, i) => (
+          {(
+            [
+              { key: 'mine', name: myName, total: totals.myTotal, pri: totals.myPrimary, sec: totals.mySecondary, painted: battle.myPaintedBonus },
+              { key: 'opponent', name: oppName, total: totals.oppTotal, pri: totals.oppPrimary, sec: totals.oppSecondary, painted: battle.oppPaintedBonus },
+            ] as const
+          ).map((s, i) => (
             <div key={i} className="rounded-xl bg-[var(--bg-inset)] p-3">
               <div className="truncate text-sm font-bold">{s.name}</div>
               <div className="text-3xl font-black tabular-nums">{s.total}</div>
               <div className="text-xs text-[var(--text-muted)]">
-                主要 {s.pri}・次要 {s.sec}
+                主要 {s.pri}・次要 {s.sec}{s.painted ? '・塗裝 10' : ''}
               </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={s.painted}
+                aria-label={`${s.name}全軍塗好，加 10 分`}
+                data-testid={`finish-painted-${s.key}`}
+                onClick={() => setPaintedBonus(s.key, !s.painted)}
+                className={`mt-2 w-full min-h-[44px] px-1 rounded-xl border text-xs font-bold cursor-pointer ${
+                  s.painted
+                    ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
+                }`}
+              >
+                {s.painted ? '✓ 已加塗裝 10 分' : '全軍塗好？+10 分'}
+              </button>
             </div>
           ))}
         </div>
@@ -82,7 +99,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
       </section>
       <details className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]">
         <summary className="min-h-[44px] px-4 py-3 text-sm font-bold cursor-pointer">
-          分數不對？修改各回合分數與塗裝分
+          分數不對？修改各回合分數
         </summary>
         <div className="p-2">
           <ScoreboardPage embedded />

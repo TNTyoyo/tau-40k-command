@@ -135,11 +135,11 @@ export const UnitStatNameplate: React.FC<UnitStatNameplateProps> = ({
                 }`}
               >
                 <div
-                  className={`py-0.5 text-[10px] font-display font-bold tracking-wider leading-tight ${hdrBg}`}
+                  className={`py-0.5 text-[11px] font-display font-bold tracking-wider leading-tight ${hdrBg}`}
                 >
                   <div>{st.key}</div>
                   {showLabels && (
-                    <div className="text-[9px] font-sans font-semibold opacity-90 leading-tight">
+                    <div className="text-[11px] font-sans font-semibold opacity-90 leading-tight">
                       {STAT_META[st.key].shortZh}
                     </div>
                   )}
@@ -165,7 +165,7 @@ export const UnitStatNameplate: React.FC<UnitStatNameplateProps> = ({
         >
           {STAT_META[selectedStat].explainZh}
           {selectedStat === 'Sv' && hasInvuln && '（本單位另有無敵豁免，遇到高 AP 武器可改用雙加號無敵豁免擲骰）'}
-          <span className="ml-1.5 text-[10px] text-[var(--text-muted)]">點擊收合</span>
+          <span className="ml-1.5 text-[11px] text-[var(--text-muted)]">點擊收合</span>
         </div>
       )}
     </div>

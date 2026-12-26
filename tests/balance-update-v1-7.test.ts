@@ -178,8 +178,8 @@ test('Balance Update v1.7 #2: Core Rule 24.18 ([IGNORES COVER] invalidated by ta
 
 test('Balance Update v1.7 #3: Mission Deck Determined Acquisition, Punishment Aircraft FAQ, and 6" edge notes', () => {
   const detAcq = PRIMARY_MISSION_BY_ID['determined-acquisition'];
-  assert.ok(detAcq.scoringBulletsZh.some((b) => b.includes('不由您控制的目標（己方領地目標除外）')));
-  assert.ok(detAcq.scoringBulletsZh.some((b) => b.includes('第二戰鬥輪次起') && b.includes('己方領地目標除外')));
+  assert.ok(detAcq.scoringBulletsZh.some((b) => /回合開始時還不屬於你的非自家本陣據點 → 2 VP/.test(b)));
+  assert.ok(detAcq.scoringBulletsZh.some((b) => /^R2–R5.*非自家本陣據點 → 3 VP.*對手領土內.*\+3 VP/.test(b)));
 
   const pun = PRIMARY_MISSION_BY_ID['punishment'];
   assert.ok(
