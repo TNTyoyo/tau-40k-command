@@ -30,7 +30,7 @@ import {
 import { plainName } from '../../core/roll-reminders.ts';
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getFactionArmyRuleWidgets, getFactionConfig } from '../../core/faction-registry.ts';
-import { isLedUnitAlive } from '../../core/formation-engine.ts';
+import { getDeepStrikeDetachments, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { getSecondaryVpOptions, hasDrawnSecondariesThisTurn } from '../../core/secondary-deck.ts';
 import { getSaveLabels } from '../../core/save-labels.ts';
@@ -44,7 +44,16 @@ import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
 import { CpEditSheet } from './CpEditSheet.tsx';
 import { ReservesList } from './ReservesList.tsx';
-import { clearGuidedSpot, isDeployDone, loadGuidedSpot, markDeployDone, saveGuidedSpot } from '../../core/guided-spot.ts';
+import {
+  clearGuidedSpot,
+  isDeployDone,
+  loadGuidedSpot,
+  markDeployDone,
+  planGuidedUndo,
+  saveGuidedSpot,
+  type ViewSpot,
+  type ViewStep,
+} from '../../core/guided-spot.ts';
 import { roundVpCap } from '../../core/round-score.ts';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { BattleLookupRow } from './BattleLookupRow.tsx';
@@ -147,6 +156,28 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     if (battle.phase === 'fight') saveGuidedSpot(battle, { scoring: inScoringStep, fight: fightSubStep });
     else clearGuidedSpot();
   }, [battle, inScoringStep, fightSubStep]);
+  const [viewSteps, setViewSteps] = useState<ViewStep[]>([]);
+  const spot: ViewSpot = { deploy: inDeployStep, scoring: inScoringStep, fight: fightSubStep };
+  /** 只換畫面的一步：記下來，按「復原」才會退回這裡，不會跳過它 */
+  const moveView = (to: Partial<ViewSpot>, remember = true) => {
+    if (remember) setViewSteps((steps) => [...steps, { battleId: battle.id, top: battleUndoStack[0], from: spot }].slice(-20));
+    const next = { ...spot, ...to };
+    if (next.deploy !== spot.deploy) markDeployDone(battle.id, !next.deploy);
+    setInDeployStep(next.deploy);
+    setInScoringStep(next.scoring);
+    setFightSubStep(next.fight);
+    scrollToTopInstant();
+  };
+  const undoPlan = planGuidedUndo(battle, battleUndoStack, viewSteps, spot);
+  const handleUndo = () => {
+    setViewSteps(undoPlan.steps);
+    if (!undoPlan.to) {
+      undoLastAction();
+      return;
+    }
+    moveView(undoPlan.to, false);
+    showToast('已復原上一步操作', 'info', 2000);
+  };
   const [diceCoachOpen, setDiceCoachOpen] = useState<boolean>(false);
   const [diceCoachMode, setDiceCoachMode] = useState<'ranged' | 'melee'>('ranged');
   const [diceCoachUnitId, setDiceCoachUnitId] = useState<string | undefined>(undefined);
@@ -270,10 +301,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 
   const handleNext = () => {
     if (inDeployStep) {
-      setInDeployStep(false);
-      markDeployDone(battle.id, true);
-      setPhaseDirect('command');
-      scrollToTopInstant();
+      moveView({ deploy: false });
       return;
     }
     if (inScoringStep) {
@@ -297,12 +325,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     }
     if (battle.phase === 'fight') {
       if (fightSubStep < 2) {
-        setFightSubStep((s) => (s + 1) as 0 | 1 | 2);
-        scrollToTopInstant();
+        moveView({ fight: (fightSubStep + 1) as 1 | 2 });
         return;
       }
-      setInScoringStep(true);
-      scrollToTopInstant();
+      moveView({ scoring: true });
       return;
     }
     if (battle.phase === 'command' && secondariesNotDrawn && drawSkippedTurn !== turnKey) {
@@ -339,21 +365,17 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const handleBack = () => {
     if (inDeployStep) return;
     if (inScoringStep) {
-      setInScoringStep(false);
-      setFightSubStep(2);
-      scrollToTopInstant();
+      moveView({ scoring: false, fight: 2 });
       return;
     }
     if (battle.phase === 'fight' && fightSubStep > 0) {
-      setFightSubStep((s) => (s - 1) as 0 | 1 | 2);
-      scrollToTopInstant();
+      moveView({ fight: (fightSubStep - 1) as 0 | 1 });
       return;
     }
     const idx = PHASE_ORDER.indexOf(battle.phase);
     if (idx === 0) {
       if (isFirstTurnOfGame) {
-        setInDeployStep(true);
-        markDeployDone(battle.id, false);
+        moveView({ deploy: true });
       } else if (returnToPreviousTurn()) {
         setInScoringStep(true);
         showToast('已退回上一個回合的計分', 'info');
@@ -374,7 +396,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
 
   const mySheets = factionConfig.baseline.units.filter((d) => battle.liveUnits.some((u) => u.unitId === d.id));
   const hasInfantry = mySheets.some((d) => d.keywords.some((k) => k.toUpperCase() === 'INFANTRY'));
-  const hasDeepStrike = mySheets.some(canUnitDeepStrike);
+  const grantedDeepStrike = getDeepStrikeDetachments(factionConfig.baseline, activeRoster).flatMap((d) => d.grantsDeepStrikeToUnitIds ?? []);
+  const hasDeepStrike = mySheets.some((d) => canUnitDeepStrike(d) || grantedDeepStrike.includes(d.id));
   const armyRules =
     !stages.armyRules || activeStep === 'scoring'
       ? []
@@ -1241,10 +1264,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <button
               type="button"
               data-testid="guided-undo"
-              aria-label="復原：取消剛才那個操作，不會換階段"
+              aria-label="復原：取消剛才那個操作"
               title="復原：取消剛才那個操作"
-              disabled={battleUndoStack.length === 0}
-              onClick={undoLastAction}
+              disabled={!undoPlan.to && battleUndoStack.length === 0}
+              onClick={handleUndo}
               className="min-w-[44px] h-[44px] shrink-0 -my-3 -mr-1.5 inline-flex flex-col items-center justify-center text-[var(--text-main)] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <RotateCcw className="w-4 h-4" />

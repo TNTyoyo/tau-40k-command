@@ -31,7 +31,7 @@ export const LessonLink: React.FC<{ group: LessonGroupId; lesson?: string; label
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="新手常搞錯的規則"
+          aria-label="看圖猜規則"
           data-testid="lesson-overlay"
           data-lesson-scroll
           onClick={(e) => e.stopPropagation()}

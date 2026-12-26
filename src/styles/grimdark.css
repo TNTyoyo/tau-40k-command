@@ -548,6 +548,10 @@ html[data-theme="dark"] .tt-scene { --tt-mat: #353b31; --tt-sky: #1d232b; --tt-w
   .demo-play > .demo-text { grid-area: 2 / 2; }
   .demo-play > .demo-dice { grid-area: 3 / 2; }
   .demo-play > .demo-actions { grid-area: 4 / 2; }
+  /* 結果頁：主要按鈕疊在右欄最下面，最後一列留給它 */
+  .demo-play[data-step="result"] { grid-template-rows: auto auto auto 1fr 4.25rem; }
+  .demo-play > .demo-more { grid-area: 4 / 2; }
+  .demo-play[data-step="result"] > .demo-actions { grid-area: 2 / 2 / 6 / 3; align-self: end; }
 }
 .demo-actions { padding-block: 0.5rem max(0.5rem, env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg-page) 82%, transparent); }
 html[data-fx="off"] .demo-die { animation: none; }

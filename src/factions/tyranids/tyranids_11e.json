@@ -1387,6 +1387,11 @@
       "ruleNameZh": "心智飢渴 (Mindhunger)",
       "ruleText": "Deathleaper, Lictor, and Neurolictor gain Deep Strike; Lictor/Neurolictor re-roll Hit 1s vs CHARACTERS.",
       "ruleTextZh": "死神躍者、利克特與神經利克特全部獲得 [深度打擊]；攻擊角色時重擲命中 1！",
+      "grantsDeepStrikeToUnitIds": [
+        "tyr-deathleaper",
+        "tyr-lictor",
+        "tyr-neurolictor"
+      ],
       "enhancements": [
         {
           "id": "tyr-enh-cryptophotaic-camouflage",

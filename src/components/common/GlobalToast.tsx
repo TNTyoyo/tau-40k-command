@@ -17,6 +17,7 @@ export const GlobalToast: React.FC = () => {
   const toast = useAppStore((s) => s.toast);
   const dismissToast = useAppStore((s) => s.dismissToast);
   const undoLastAction = useAppStore((s) => s.undoLastAction);
+  const restoreRemovedUnit = useAppStore((s) => s.restoreRemovedUnit);
   const setTouchLocked = useAppStore((s) => s.setTouchLocked);
 
   // The full battle view has wound and CP buttons all the way down, so its toast stays out of thumb reach
@@ -75,12 +76,12 @@ export const GlobalToast: React.FC = () => {
         {toast.action ? (
           <button
             type="button"
-            data-testid={toast.action === 'undo' ? 'toast-undo' : 'toast-unlock'}
-            onClick={toast.action === 'undo' ? undoLastAction : () => setTouchLocked(false)}
+            data-testid={`toast-${toast.action}`}
+            onClick={toast.action === 'undo' ? undoLastAction : toast.action === 'unlock' ? () => setTouchLocked(false) : restoreRemovedUnit}
             className="min-h-[44px] px-3 -my-1 rounded-xl border border-current text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
           >
-            {toast.action === 'undo' ? <RotateCcw className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
-            {toast.action === 'undo' ? '復原' : '立即解鎖'}
+            {toast.action === 'unlock' ? <Unlock className="w-4 h-4" /> : <RotateCcw className="w-4 h-4" />}
+            {toast.action === 'unlock' ? '立即解鎖' : '復原'}
           </button>
         ) : null}
         {/* The card covers the settings and close buttons of the page, so its right end only ever closes it */}

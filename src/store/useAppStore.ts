@@ -56,6 +56,7 @@ import {
   isUntouchedAutoRoster,
   type ReadyRosterSize,
 } from '../core/ready-rosters.ts';
+import { describeRemovedUnit, putBackUnit, wasCustomised, type RemovedUnit } from '../core/removed-units.ts';
 import {
   attachUnattachedSupports,
   pruneLeaderAttachments,
@@ -90,8 +91,8 @@ export interface GlobalToastMessage {
   id: number;
   message: string;
   kind: ToastKind;
-  /** One button inside the toast: take the last step back, or switch the touch lock off */
-  action?: 'undo' | 'unlock';
+  /** One button inside the toast: take the last step back, switch the touch lock off, or put a removed unit back */
+  action?: 'undo' | 'unlock' | 'restore-unit';
 }
 
 export interface CalcWeaponSeed {
@@ -116,6 +117,8 @@ let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
 const UNDO_TOAST_MS = 4000;
 const SAVED_UNDO_STEPS = 3;
+const REMOVED_TOAST_MS = 6000;
+const REMOVED_UNITS_LIMIT = 10;
 /** True from a risky battle change until the current tap has been handled, so its toast offers undo. */
 let undoOffered = false;
 /** Set while one tap makes several battle changes that must be undone together. */
@@ -228,6 +231,8 @@ interface AppStoreState {
   // Roster actions
   /** The player's list that a clear, import or ready-made list last replaced */
   replacedRoster: ArmyRoster | null;
+  /** Units taken out of the list on screen, latest first, so a wrong tap can be taken back */
+  removedUnits: RemovedUnit[];
   /** updatedAt of the last ready-made list; still equal to the roster's while the player has not edited it */
   readyMadeStamp: string | null;
   setRoster: (roster: ArmyRoster) => void;
@@ -244,7 +249,9 @@ interface AppStoreState {
   toggleDetachment: (detachmentId: string) => void;
   setDetachments: (detachmentIds: string[]) => void;
   addUnitToRoster: (unit: UnitDatasheet) => void;
-  removeUnitFromRoster: (instanceId: string) => void;
+  /** offerUndo: the tap was meant as a removal, so always say so and offer the unit back */
+  removeUnitFromRoster: (instanceId: string, offerUndo?: boolean) => void;
+  restoreRemovedUnit: () => void;
   updateRosterUnit: (instanceId: string, updater: (ru: RosterUnit) => RosterUnit) => void;
   /** Which unit a character joins before the battle; undefined lets it act alone */
   setUnitAttachment: (leaderInstanceId: string, bodyguardInstanceId?: string) => void;
@@ -379,6 +386,7 @@ export const useAppStore = create<AppStoreState>()(
       builderOpenUnitId: null,
       hudViewMode: 'guided',
       replacedRoster: null,
+      removedUnits: [],
       readyMadeStamp: null,
 
       setFactionFxEnabled: (enabled) =>
@@ -702,6 +710,7 @@ export const useAppStore = create<AppStoreState>()(
 
           return {
             ...rememberReplaced(s),
+            removedUnits: [],
             readyMadeStamp: null,
             builderStep: 'config',
             builderOpenUnitId: null,
@@ -747,6 +756,7 @@ export const useAppStore = create<AppStoreState>()(
             getReadyRosterSize(oppCfg, s.opponentRoster) !== null;
           return {
             ...rememberReplaced(s),
+            removedUnits: [],
             readyMadeStamp: stamp,
             builderStep: 'config',
             builderOpenUnitId: null,
@@ -815,17 +825,40 @@ export const useAppStore = create<AppStoreState>()(
             },
           };
         }),
-      removeUnitFromRoster: (instanceId) =>
+      removeUnitFromRoster: (instanceId, offerUndo = false) => {
+        const before = get().roster;
+        const removed = describeRemovedUnit(before, instanceId);
+        if (!removed) return;
+        const faction = getFactionById(before.factionId);
         set((s) => ({
+          removedUnits: [removed, ...s.removedUnits].slice(0, REMOVED_UNITS_LIMIT),
           roster: pruneLeaderAttachments(
             {
               ...s.roster,
               units: s.roster.units.filter((u) => u.instanceId !== instanceId),
               updatedAt: new Date().toISOString(),
             },
-            getFactionById(s.roster.factionId)
+            faction
           ),
-        })),
+        }));
+        // Unticking an untouched unit is taken back by ticking it again; anything else would be lost
+        if (!offerUndo && !wasCustomised(removed, faction)) return;
+        const sheet = faction.units.find((u) => u.id === removed.unit.unitId);
+        get().showToast(`已移除「${sheet?.nameZh ?? sheet?.nameEn ?? '這一隊'}」`, 'info', REMOVED_TOAST_MS);
+        set((s) => (s.toast ? { toast: { ...s.toast, action: 'restore-unit' } } : s));
+      },
+      restoreRemovedUnit: () => {
+        const [last, ...rest] = get().removedUnits;
+        if (!last || last.factionId !== get().roster.factionId) return;
+        set((s) => ({
+          removedUnits: rest,
+          roster: {
+            ...putBackUnit(s.roster, getFactionById(s.roster.factionId), last),
+            updatedAt: new Date().toISOString(),
+          },
+        }));
+        if (get().toast?.action === 'restore-unit') get().dismissToast();
+      },
       updateRosterUnit: (instanceId, updater) =>
         set((s) => ({
           roster: pruneLeaderAttachments(
@@ -893,6 +926,7 @@ export const useAppStore = create<AppStoreState>()(
       clearRoster: () =>
         set((s) => ({
           ...rememberReplaced(s),
+          removedUnits: [],
           builderStep: 'pick',
           roster: { ...s.roster, units: [], leaderAttachments: {}, updatedAt: new Date().toISOString() },
         })),

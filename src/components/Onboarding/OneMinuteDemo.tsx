@@ -192,7 +192,22 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
         </div>
       )}
 
-      <div className={`demo-actions select-none space-y-2 ${done ? '' : 'sticky bottom-0'}`}>
+      {done && (
+        <div className="demo-more space-y-2">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
+            {won ? again : practice}
+            <button type="button" data-testid="one-minute-switch" onClick={() => act(() => { setSide(null); setState(null); })} className={secondaryClass}>
+              換一隊
+            </button>
+          </div>
+          <button type="button" data-testid="one-minute-learn" onClick={onLearn} className={secondaryClass}>
+            老手也常錯的規則，你能猜對幾題？
+          </button>
+        </div>
+      )}
+
+      {/* 主要按鈕一直留在畫面底部，字放大也看得到下一步 */}
+      <div className="demo-actions select-none space-y-2 sticky bottom-0">
         {state.step === 'place' && (
           <div className="grid grid-cols-2 gap-2">
             <button type="button" data-testid="one-minute-objective" onClick={() => act(() => setState(chooseSpot(state, 'objective')))} className={`${secondaryClass} flex-col !gap-0.5 py-2`}>
@@ -220,20 +235,7 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
             </button>
           </>
         )}
-        {done && (
-          <>
-            {won ? practice : again}
-            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
-              {won ? again : practice}
-              <button type="button" data-testid="one-minute-switch" onClick={() => act(() => { setSide(null); setState(null); })} className={secondaryClass}>
-                換一隊
-              </button>
-            </div>
-            <button type="button" data-testid="one-minute-learn" onClick={onLearn} className={secondaryClass}>
-              看新手常搞錯的規則
-            </button>
-          </>
-        )}
+        {done && (won ? practice : again)}
       </div>
     </div>
   );

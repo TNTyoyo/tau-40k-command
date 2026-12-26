@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Check, Eye, X } from 'lucide-react';
+import { ArrowRight, Check, Eye, Shapes, X } from 'lucide-react';
+import { answerLesson, loadLessonProgress, saveLessonProgress } from '../../core/lesson-progress.ts';
 import { getModelSight } from '../../core/tabletop.ts';
 import { eyeCamera, tableCamera } from '../../core/tabletop-view.ts';
 import { LESSON_GROUPS, LESSONS, TERRAIN_KINDS, TERRAIN_SAMPLES, type Lesson, type LessonGroupId } from '../../data/newcomer-lessons.ts';
@@ -62,9 +63,9 @@ const LessonPicture: React.FC<{ lesson: Lesson; revealed: boolean }> = ({ lesson
   );
 };
 
-const TerrainIntro: React.FC<{ onNext: () => void }> = ({ onNext }) => (
+const TerrainIntro: React.FC<{ onBack: () => void; backZh: string }> = ({ onBack, backZh }) => (
   <div className="space-y-3" data-testid="lesson-terrain">
-    <h1 className="text-xl font-black">先認三種地形</h1>
+    <h1 className="text-xl font-black">三種地形差在哪？</h1>
     <p className="text-sm leading-relaxed text-[var(--text-muted)]">
       開打前和對手講好每塊地形是哪一種、範圍到哪裡。後面的規則都看這個。
     </p>
@@ -79,62 +80,88 @@ const TerrainIntro: React.FC<{ onNext: () => void }> = ({ onNext }) => (
         </div>
       </div>
     ))}
-    <button type="button" data-testid="lesson-next" onClick={onNext} className={primaryClass}>
-      開始練習 <ArrowRight className="w-5 h-5 shrink-0" />
+    <button type="button" data-testid="lesson-terrain-back" onClick={onBack} className={primaryClass}>
+      {backZh}
     </button>
   </div>
 );
 
+/** 題目用到地形名稱時，才給看三種地形的入口 */
+const mentionsTerrain = (l: Lesson) => /開闊|輕型|密集/.test([...(l.factsZh ?? []), l.whyZh].join());
+
 export const NewcomerLessons: React.FC<{ startGroup?: LessonGroupId; startLesson?: string }> = ({ startGroup, startLesson }) => {
   const [group, setGroup] = useState<LessonGroupId | null>(startGroup ?? null);
   const lessons = LESSONS.filter((l) => l.group === group);
-  /** -1：先看地形介紹 */
-  const [index, setIndex] = useState(() => (startLesson ? Math.max(0, LESSONS.filter((l) => l.group === startGroup).findIndex((l) => l.id === startLesson)) : startGroup === 'sight' ? -1 : 0));
+  const [index, setIndex] = useState(() => Math.max(0, LESSONS.filter((l) => l.group === startGroup).findIndex((l) => l.id === startLesson)));
   const [picked, setPicked] = useState<string | null>(null);
-  const [done, setDone] = useState<LessonGroupId[]>([]);
+  // 查規則時點「地形」進來，先看三種地形
+  const [showTerrain, setShowTerrain] = useState(startGroup === 'sight' && !startLesson);
+  const [progress, setProgress] = useState(loadLessonProgress);
+  const countOf = (id: LessonGroupId) => LESSONS.filter((l) => l.group === id).length;
+  const isDone = (id: LessonGroupId) => (progress[id]?.at ?? 0) >= countOf(id);
   const topRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     topRef.current?.closest('[data-lesson-scroll]')?.scrollTo({ top: 0 });
-  }, [group, index]);
+  }, [group, index, showTerrain]);
 
   const open = (id: LessonGroupId) => {
     setGroup(id);
-    setIndex(id === 'sight' ? -1 : 0);
+    setIndex(isDone(id) ? 0 : (progress[id]?.at ?? 0));
     setPicked(null);
   };
+
+  if (showTerrain) {
+    return (
+      <div ref={topRef}>
+        <TerrainIntro onBack={() => setShowTerrain(false)} backZh={group ? '回到題目' : '回題目清單'} />
+      </div>
+    );
+  }
 
   if (!group) {
     return (
       <div ref={topRef} className="space-y-3.5" data-testid="lesson-menu">
         <div className="space-y-1.5">
-          <h1 className="text-2xl font-black">新手常搞錯的規則</h1>
+          <h1 className="text-2xl font-black">老手也常錯，你能猜對幾題？</h1>
           <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-            每題看一個桌上會遇到的狀況，先猜再看答案。猜錯沒關係，老手也常錯。
+            看圖用猜的就好，不用先懂規則。猜完馬上告訴你答案和原因。
           </p>
         </div>
         {LESSON_GROUPS.map((g) => (
           <button key={g.id} type="button" data-testid={`lesson-group-${g.id}`} onClick={() => open(g.id)} className={`${plainClass} min-h-[76px] !rounded-2xl`}>
             <span className="flex items-center justify-between gap-2 font-black">
               {g.titleZh}
-              {done.includes(g.id) ? <Check className="w-5 h-5 shrink-0 text-[var(--faction-text)]" aria-label="看完了" /> : <ArrowRight className="w-4 h-4 shrink-0 text-[var(--text-muted)]" />}
+              {isDone(g.id) ? <Check className="w-5 h-5 shrink-0 text-[var(--faction-text)]" aria-label="做完了" /> : <ArrowRight className="w-4 h-4 shrink-0 text-[var(--text-muted)]" />}
             </span>
             <span className="block text-sm mt-0.5 font-normal leading-snug text-[var(--text-muted)]">
-              {LESSONS.filter((l) => l.group === g.id).length} 題 · {g.introZh}
+              {countOf(g.id)} 題 · {g.introZh}
             </span>
+            {progress[g.id] && (
+              <span data-testid={`lesson-progress-${g.id}`} className="block text-sm mt-1 font-bold text-[var(--faction-text)]">
+                {isDone(g.id)
+                  ? `做完了，猜對 ${progress[g.id].right.length} 題`
+                  : `從第 ${progress[g.id].at + 1} 題繼續，目前猜對 ${progress[g.id].right.length} 題`}
+              </span>
+            )}
           </button>
         ))}
+        <button type="button" data-testid="lesson-terrain-open" onClick={() => setShowTerrain(true)} className="min-h-[44px] text-sm font-bold underline underline-offset-4 inline-flex items-center gap-1.5 cursor-pointer">
+          <Shapes className="w-4 h-4 shrink-0" /> 三種地形差在哪？
+        </button>
       </div>
     );
   }
 
   const title = LESSON_GROUPS.find((g) => g.id === group)!.titleZh;
-  if (index < 0) return <div ref={topRef}><TerrainIntro onNext={() => setIndex(0)} /></div>;
 
   if (index >= lessons.length) {
-    const next = LESSON_GROUPS.find((g) => g.id !== group && !done.includes(g.id));
+    const next = LESSON_GROUPS.find((g) => g.id !== group && !isDone(g.id));
     return (
       <div ref={topRef} className="space-y-4" data-testid="lesson-summary">
-        <h1 className="text-xl font-black">「{title}」帶走這幾句</h1>
+        <div className="space-y-1">
+          <h1 className="text-xl font-black">你猜對 {progress[group]?.right.length ?? 0} 題，共 {lessons.length} 題</h1>
+          <p className="text-sm text-[var(--text-muted)]">「{title}」帶走這幾句：</p>
+        </div>
         <ul className="gd-plate rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] p-4 space-y-2.5 text-base leading-relaxed">
           {lessons.map((l) => <li key={l.id}>• {l.rememberZh}</li>)}
         </ul>
@@ -153,8 +180,13 @@ export const NewcomerLessons: React.FC<{ startGroup?: LessonGroupId; startLesson
   const l = lessons[index];
   const right = picked === l.answer;
   const label = (id: string) => l.choices.find((c) => c.id === id)!.labelZh;
+  const pick = (id: string) => {
+    const next = answerLesson(progress, group, index, l.id, id === l.answer);
+    setPicked(id);
+    setProgress(next);
+    saveLessonProgress(next);
+  };
   const goNext = () => {
-    if (index + 1 >= lessons.length) setDone((d) => (d.includes(group) ? d : [...d, group]));
     setPicked(null);
     setIndex(index + 1);
   };
@@ -176,11 +208,16 @@ export const NewcomerLessons: React.FC<{ startGroup?: LessonGroupId; startLesson
             {l.factsZh.map((f) => <li key={f}>• {f}</li>)}
           </ul>
         )}
+        {mentionsTerrain(l) && (
+          <button type="button" data-testid="lesson-terrain-open" onClick={() => setShowTerrain(true)} className="min-h-[44px] text-sm font-bold underline underline-offset-4 inline-flex items-center gap-1.5 cursor-pointer text-[var(--text-muted)]">
+            <Shapes className="w-4 h-4 shrink-0" /> 三種地形差在哪？
+          </button>
+        )}
         {picked === null ? (
           <>
             <p className="text-base font-black leading-relaxed">{l.askZh}</p>
             {l.choices.map((c) => (
-              <button key={c.id} type="button" data-testid={`lesson-choice-${c.id}`} onClick={() => setPicked(c.id)} className={plainClass}>
+              <button key={c.id} type="button" data-testid={`lesson-choice-${c.id}`} onClick={() => pick(c.id)} className={plainClass}>
                 {c.labelZh}
               </button>
             ))}

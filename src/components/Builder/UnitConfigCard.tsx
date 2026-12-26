@@ -693,7 +693,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
           <button
             type="button"
             data-testid="unit-card-remove"
-            onClick={() => removeUnitFromRoster(id)}
+            onClick={() => removeUnitFromRoster(id, true)}
             className="w-full min-h-[44px] text-sm font-bold text-red-500 inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Trash2 className="w-4 h-4" /> 移除這一隊

@@ -206,7 +206,7 @@ export const OnboardingGate: React.FC = () => {
                       : intent === 'one-minute'
                         ? '1 分鐘體驗'
                         : intent === 'lessons'
-                          ? '新手常搞錯的規則'
+                          ? '看圖猜規則'
                           : '選要練習的陣營'}
             </div>
             <div className="text-xs text-[var(--text-muted)] truncate">
@@ -285,6 +285,25 @@ export const OnboardingGate: React.FC = () => {
                   </button>
                 )}
 
+                {/* 第一次來的人看得到的位置：接在 1 分鐘體驗後面 */}
+                <button
+                  type="button"
+                  data-testid="onboarding-lessons"
+                  onClick={() => setIntent('lessons')}
+                  className={`w-full min-h-[76px] text-left rounded-2xl p-4 ${PLAIN_CARD}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-base font-black flex items-center gap-2">
+                      <Eye className="w-5 h-5 text-[var(--faction-text)] shrink-0" />
+                      老手也常錯，你能猜對幾題？
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
+                  </div>
+                  <p className="text-sm mt-1 text-[var(--text-muted)] leading-snug">
+                    看圖猜打不打得到，不用先懂規則。
+                  </p>
+                </button>
+
                 {/* Primary Option 1 */}
                 <button
                   type="button"
@@ -353,21 +372,6 @@ export const OnboardingGate: React.FC = () => {
                   </span>
                   <span className="block text-xs mt-0.5 text-[var(--text-muted)]">
                     看不懂遊戲裡的詞？打字搜尋
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  data-testid="onboarding-lessons"
-                  onClick={() => setIntent('lessons')}
-                  className="w-full min-h-[56px] text-left rounded-2xl px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
-                >
-                  <span className="text-base font-bold flex items-center gap-2">
-                    <Eye className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
-                    新手常搞錯的規則
-                  </span>
-                  <span className="block text-xs mt-0.5 text-[var(--text-muted)]">
-                    看得到嗎？有掩體嗎？看圖猜一猜
                   </span>
                 </button>
 

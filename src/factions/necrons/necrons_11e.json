@@ -1933,6 +1933,9 @@
       "ruleNameZh": "跨維部署 (Transdimensional Deployment)",
       "ruleText": "TOMB BLADES gain Deep Strike and +1 to ranged Hit rolls on the turn they arrive from Reserves!",
       "ruleTextZh": "墓刃飛艇全體獲 [深度打擊]，且進場當回合遠程射擊命中 +1！",
+      "grantsDeepStrikeToUnitIds": [
+        "nec-tomb-blades"
+      ],
       "enhancements": [
         {
           "id": "nec-enh-deepening-madness",

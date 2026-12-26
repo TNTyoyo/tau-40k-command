@@ -260,9 +260,9 @@ async function veteranProbes(browser: any) {
       const { ctx, page, p } = await open(); let answered = 0;
       const saved = () => page.evaluate(() => JSON.stringify(localStorage)); const before = await saved();
       await p.tap(p.id('onboarding-lessons'), '新手常搞錯的規則');
+      await p.tap(p.id('lesson-terrain-open'), '三種地形'); await p.tap(p.id('lesson-terrain-back'), '回題目清單');
       for (const group of ['sight', 'shoot', 'move', 'damage']) {
         await p.tap(p.id(`lesson-group-${group}`), `題目：${group}`);
-        if (group === 'sight') await p.tap(p.id('lesson-next'), '看完地形');
         for (let i = 0; i < 12 && !(await p.id('lesson-summary').count()); i++) {
           await p.tap(page.locator('[data-testid^="lesson-choice-"]').first(), '答題'); answered++;
           await p.tap(p.id('lesson-next'), '下一題');

@@ -240,6 +240,7 @@ export interface Detachment {
   ruleText: string;
   ruleTextZh?: string;
   unlockedDispositions: string[];
+  grantsDeepStrikeToUnitIds?: string[]; // 分遣隊規則讓這些單位獲得深打
   enhancements: Enhancement[];
   stratagems: Stratagem[];
 }
