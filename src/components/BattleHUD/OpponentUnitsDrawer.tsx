@@ -109,7 +109,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
           setImportError(null);
         }}
         rows={3}
-        placeholder="貼上 40K11E:... 或 TAU11E:... 代碼"
+        placeholder="貼上 40K11E:... 代碼"
         className="w-full tac-input p-2.5 text-xs font-mono-hud"
       />
       {importError && (
@@ -149,7 +149,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
               </h2>
             </div>
             {oppSlot ? (
-              <div className="text-xs text-[var(--text-muted)] truncate mt-0.5">
+              <div className="text-xs text-[var(--text-muted)] break-words mt-0.5">
                 {oppSlot.rosterName.startsWith(oppSlot.factionNameZh)
                   ? oppSlot.rosterName
                   : `${oppSlot.factionNameZh} · ${oppSlot.rosterName}`}{' '}

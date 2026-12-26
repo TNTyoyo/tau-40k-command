@@ -321,7 +321,7 @@ function expandCompactPayload(raw: Record<string, unknown>): Record<string, unkn
 export function decodeRosterShareCode(code: string): ArmyRoster {
   const trimmed = code.trim().replace(/\s+/g, '');
   if (!trimmed) {
-    throw new Error('請貼上軍表代碼（40K11E:... 或 TAU11E:...）');
+    throw new Error('請貼上軍表代碼（40K11E: 開頭的一串字）');
   }
   if (trimmed.length > MAX_SHARE_CODE_CHARS) {
     throw new Error('軍表分享碼無效或超過安全長度上限（256 KB）');
@@ -362,7 +362,11 @@ export function decodeRosterShareCode(code: string): ArmyRoster {
     if (err instanceof Error && (err.message.includes('軍表') || err.message.includes('上限'))) {
       throw err;
     }
-    throw new Error('無法解析軍表代碼：請確認貼上的是完整的 40K11E 或 TAU11E 代碼');
+    throw new Error(
+      /^TAU11E:/i.test(trimmed)
+        ? '無法解析軍表代碼：代碼可能沒有複製完整，請重新複製一次'
+        : '無法解析軍表代碼：這裡只收本站的代碼（40K11E: 開頭）。別的工具匯出的文字讀不了，請在組軍頁照著勾單位，或請對方用本站複製代碼'
+    );
   }
 }
 

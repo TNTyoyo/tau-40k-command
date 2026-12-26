@@ -74,7 +74,8 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
     if (q) {
       // Exact term hits first, so searching "OC" or 據點 shows its own entry on top
       const hit = (entry: (typeof list)[number]) =>
-        Math.max(...entry.terms.map((t) => (t.toLowerCase() === q ? 2 : t.toLowerCase().includes(q) ? 1 : 0)));
+        // Rare FAQ answers never push the basic rule down
+        Math.max(...entry.terms.map((t) => (t.toLowerCase() === q ? 2 : t.toLowerCase().includes(q) ? (/FAQ/.test(t) ? -1 : 1) : 0)));
       return [...list].sort((a, b) => hit(b) - hit(a));
     }
     if (!prioritizeFaction || coreOnly) return list;
@@ -117,7 +118,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-xs font-mono-hud text-[var(--accent-cyan)]">
-              11TH EDITION INTERACTIVE GLOSSARY // 2秒速懂規則辭典
+              11TH EDITION INTERACTIVE GLOSSARY // 2秒速懂規則詞典
             </div>
             <h2 className="text-xl font-black mt-0.5 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-[var(--accent-gold)]" />

@@ -42,7 +42,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
             ] as const
           ).map((s, i) => (
             <div key={i} className="rounded-xl bg-[var(--bg-inset)] p-3">
-              <div className="truncate text-sm font-bold">{s.name}</div>
+              <div className="break-words leading-tight text-sm font-bold">{s.name}</div>
               <div className="text-3xl font-black tabular-nums">{s.total}</div>
               <div className="text-xs text-[var(--text-muted)]">
                 主要 {s.pri}・次要 {s.sec}{s.painted ? '・塗裝 10' : ''}

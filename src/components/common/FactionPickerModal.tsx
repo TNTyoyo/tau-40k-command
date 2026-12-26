@@ -95,11 +95,11 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
       aria-label="切換操作陣營（共 29 陣營）"
       aria-haspopup="dialog"
       data-testid="header-faction-trigger"
-      className="min-h-[44px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] transition inline-flex items-center gap-1.5 text-left text-[var(--text-main)] cursor-pointer shrink-0 max-w-[175px] sm:max-w-[220px]"
+      className="min-h-[44px] px-2.5 py-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--faction-primary)] transition inline-flex items-center gap-1.5 text-left text-[var(--text-main)] cursor-pointer min-w-0 max-w-[175px] sm:max-w-[220px]"
       title="切換操作陣營（全 29 陣營 11 版完整總覽）"
     >
       <span
-        className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border"
+        className="max-[359px]:hidden w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border"
         style={{
           borderColor: `color-mix(in srgb, ${accent} 45%, transparent)`,
           backgroundColor: `color-mix(in srgb, ${accent} 14%, transparent)`,
@@ -115,7 +115,7 @@ export const FactionTriggerButton: React.FC<FactionTriggerButtonProps> = ({
           切換 · {FACTION_CATALOG.length} 陣營
         </span>
       </span>
-      <ChevronDown className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+      <ChevronDown className="max-[359px]:hidden w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
     </button>
   );
 };

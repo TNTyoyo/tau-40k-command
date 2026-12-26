@@ -1,3 +1,4 @@
+import { healBattle, healMatchHistory, healRoster, safely } from '../core/heal-save.ts';
 import { clampRoundVp } from '../core/round-score.ts';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -42,6 +43,7 @@ import {
   drawTurnSecondaries,
   dropRetiredSecondaries,
   replaceSecondary,
+  setHeldSecondary,
   retireSecondary,
 } from '../core/secondary-deck.ts';
 import { getSecondaryObjectiveMeta } from '../data/battle-presets.ts';
@@ -303,6 +305,8 @@ interface AppStoreState {
   toggleFixedSecondary: (secName: string) => { ok: boolean; error?: string };
   /** Draws this Command phase's two cards; does nothing when already drawn this turn */
   drawTurnSecondaries: () => void;
+  /** Records or takes back a card drawn from the real deck */
+  setHeldSecondary: (secName: string, held: boolean) => void;
   /** Swaps one card, by its own "when drawn" rule or with the once-per-battle 1CP option */
   replaceSecondary: (secName: string, pay: 'free' | 'cp') => void;
   discardSecondaryForCp: (secName: string) => { cpGranted: boolean; message: string };
@@ -1209,7 +1213,6 @@ export const useAppStore = create<AppStoreState>()(
             ...moved,
             phase,
             isFinished: false,
-            liveUnits: moved.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
           };
         }),
 
@@ -1622,6 +1625,9 @@ export const useAppStore = create<AppStoreState>()(
       drawTurnSecondaries: () =>
         get().updateBattleWithUndo((b) => drawTurnSecondaries(b, CORE_RULES.secondaryDeck)),
 
+      setHeldSecondary: (secName, held) =>
+        get().updateBattleWithUndo((b) => setHeldSecondary(b, secName, held)),
+
       replaceSecondary: (secName, pay) => {
         const cur = get().battle;
         if (!cur) return;
@@ -1892,17 +1898,32 @@ export const useAppStore = create<AppStoreState>()(
         lastTab: state.activeTab,
       }),
       merge: (persistedState, currentState) => {
-        const { practiceBattle, savedUndo, lastTab, ...persisted } = (persistedState ?? {}) as Partial<AppStoreState> & {
+        const { practiceBattle, savedUndo, lastTab, ...saved } = (persistedState ?? {}) as Partial<AppStoreState> & {
           practiceBattle?: ActiveBattleState | null;
           savedUndo?: ActiveBattleState[];
           lastTab?: AppNavTab;
+        };
+        // A half-written save must not take the other rosters, battles and reports down with it
+        const persisted: Partial<AppStoreState> = {
+          ...saved,
+          roster: healRoster(saved.roster),
+          opponentRoster: healRoster(saved.opponentRoster) ?? null,
+          rostersByFaction: Object.fromEntries(
+            Object.entries(saved.rostersByFaction ?? {}).flatMap(([fid, r]) => {
+              const healed = healRoster(r);
+              return healed ? [[fid, healed]] : [];
+            })
+          ),
+          matchHistory: healMatchHistory(saved.matchHistory),
+          completedTutorialIds: Array.isArray(saved.completedTutorialIds) ? saved.completedTutorialIds : [],
         };
         const activeFactionId =
           persisted.activeFactionId ?? persisted.roster?.factionId ?? currentState.activeFactionId;
 
         // Safely migrate outdated Stage-1 / Stage-2 or overflowed starter rosters without touching custom user rosters
-        const healStarterRoster = (r?: ArmyRoster): ArmyRoster | undefined => {
-          if (!r) return undefined;
+        const healStarterRoster = (r?: ArmyRoster): ArmyRoster | undefined =>
+          r && safely(() => refreshStarterRoster(r), r);
+        const refreshStarterRoster = (r: ArmyRoster): ArmyRoster => {
           const savedBattleOf = persisted.battlesByFaction?.[r.factionId] ?? persisted.battle;
           const inUse =
             (savedBattleOf?.hostFactionId ?? savedBattleOf?.factionId) === r.factionId &&
@@ -1941,7 +1962,10 @@ export const useAppStore = create<AppStoreState>()(
 
         // Heal stale Custodes battle snapshots created from outdated 13-unit starter rosters
         const healStaleBattle = (b: ActiveBattleState | null | undefined): ActiveBattleState | null => {
-          if (!b) return null;
+          const healed = safely(() => healBattle(b), null);
+          return healed && safely(() => refreshSavedBattle(healed), healed);
+        };
+        const refreshSavedBattle = (b: ActiveBattleState): ActiveBattleState => {
           if (
             b.factionId === 'adeptus-custodes' &&
             b.liveUnits.length === 13 &&

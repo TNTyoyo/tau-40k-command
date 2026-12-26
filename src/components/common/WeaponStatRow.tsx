@@ -14,12 +14,12 @@ export const WeaponStatRow: React.FC<{ weapon: WeaponProfile }> = ({ weapon: w }
     ['basic-damage', 'D 傷害', w.damage],
   ];
   return (
-    <div data-testid="weapon-stat-row" className="flex gap-1">
+    <div data-testid="weapon-stat-row" className="flex flex-wrap gap-1">
       {cells.map(([id, label, value]) => (
         <TermLink
           key={id}
           id={id}
-          className="flex-1 min-w-0 min-h-[44px] rounded-lg bg-[var(--bg-inset)] px-0.5 py-1 text-center"
+          className="flex-1 min-w-fit min-h-[44px] rounded-lg bg-[var(--bg-inset)] px-0.5 py-1 text-center"
         >
           <span className="block text-[10px] text-[var(--text-muted)] whitespace-nowrap">{label}</span>
           <span className="block text-sm font-black tabular-nums">{value}</span>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { TermLink } from '../../core/glossary-parser.tsx';
 import { getSideLabels } from '../../core/side-labels.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState } from '../../types/schema.ts';
@@ -41,6 +42,9 @@ export const CpEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () => v
             </span>
           </div>
         ))}
+        <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+          <TermLink id="basic-cp">CP（指揮點）</TermLink>用來發動計謀，雙方每個指揮階段各拿 1 點。
+        </p>
       </div>
     </LookupSheet>
   );

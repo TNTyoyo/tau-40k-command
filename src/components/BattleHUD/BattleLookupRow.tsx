@@ -34,7 +34,7 @@ const UnitList: React.FC<{ units: LiveUnitState[]; roster: ArmyRoster; factionId
                 {!dead && saves[u.instanceId] && (
                   <span className="block text-xs font-normal text-[var(--text-muted)]">{saves[u.instanceId]}</span>
                 )}
-                {!dead && u.isBattleShocked && <span className="block text-xs text-red-500">震懾中：OC 0</span>}
+                {!dead && u.isBattleShocked && <span className="block text-xs text-red-500">震懾中：OC 變成「-」，不能佔據點</span>}
               </span>
               <span className="text-xs text-[var(--text-muted)] text-right shrink-0">
                 {dead

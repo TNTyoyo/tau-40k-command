@@ -52,6 +52,7 @@ export const BLACK_TEMPLARS_FACTION_CONFIG: FactionConfig = {
   id: 'black-templars',
   extends: 'space-marines',
   excludeUnitIds: BLACK_TEMPLARS_EXCLUDED_UNIT_IDS,
+  excludedArmyRuleIds: ['sm-rule-librarius'],
   overrideUnits: BLACK_TEMPLARS_UNIT_OVERRIDES,
   addUnits: BLACK_TEMPLARS_BASELINE.units,
   addDetachments: BLACK_TEMPLARS_BASELINE.detachments,

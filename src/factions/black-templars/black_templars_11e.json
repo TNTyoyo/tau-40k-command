@@ -438,7 +438,7 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "whenEn": "Your opponent's Movement phase, when an enemy unit engaged with a friendly SWORD BRETHREN SQUAD Falls Back.",
-          "whenZh": "對手移動階段，與友軍劍衛兄弟會交戰的敵軍嘗試撤退時。",
+          "whenZh": "對手移動階段，與友軍劍衛兄弟會接戰的敵軍嘗試撤退時。",
           "targetEn": "That SWORD BRETHREN SQUAD.",
           "targetZh": "該劍衛兄弟會小隊。",
           "effectEn": "That enemy unit must use Desperate Escape (-1 to tests if Battle-shocked).",

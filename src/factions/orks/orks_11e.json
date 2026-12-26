@@ -1612,7 +1612,7 @@
           "restrictionEn": "INFANTRY WARBOSS model only.",
           "restrictionZh": "限步兵戰爭老大角色",
           "textEn": "(Once per battle, per army) At the end of a phase in which this model is destroyed, roll one D6: On a 2+, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining.",
-          "textZh": "（每場對戰全軍限一次）此模型陣亡的階段結束時擲 1D6：2+ 則在盡可能接近陣亡位置、未交戰處以剩餘 3 血復活部署。"
+          "textZh": "（每場對戰全軍限一次）此模型陣亡的階段結束時擲 1D6：2+ 則在盡可能接近陣亡位置、未接戰處以剩餘 3 血復活部署。"
         },
         {
           "id": "enh-ork-brutal-kunnin",
@@ -1640,7 +1640,7 @@
           "restrictionEn": "WARBOSS model only.",
           "restrictionZh": "限戰爭老大角色",
           "textEn": "(Once per battle, per army) At the end of your opponent's Movement phase, if this unit is unengaged, this unit can make a normal move of: Up to D6\". If this unit is riled up, you can re-roll that D6.",
-          "textZh": "（每場對戰全軍限一次）對手移動階段結束時，若此單位未交戰，可進行最多 D6\" 的普通移動；若處於激昂狀態可重擲該 D6。"
+          "textZh": "（每場對戰全軍限一次）對手移動階段結束時，若此單位未接戰，可進行最多 D6\" 的普通移動；若處於激昂狀態可重擲該 D6。"
         }
       ],
       "stratagems": []

@@ -35,6 +35,7 @@ import {
 import { FactionFxOverlay } from './components/common/FactionFxOverlay.tsx';
 import { CommandEmblem } from './components/common/GrimArt.tsx';
 import { GlobalToast } from './components/common/GlobalToast.tsx';
+import { watchForNewVersion } from './core/new-version.ts';
 import { describeReportContext } from './core/problem-report.ts';
 import { ProblemReportSheet } from './components/common/ProblemReportSheet.tsx';
 import { ChangelogSheet } from './components/common/ChangelogSheet.tsx';
@@ -137,6 +138,8 @@ export function App() {
   const [problemReportOpen, setProblemReportOpen] = useState(false);
   const [changelogOpen, setChangelogOpen] = useState(false);
   const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
+  const [newVersion, setNewVersion] = useState(false);
+  useEffect(() => watchForNewVersion(() => setNewVersion(true)), []);
   const [confirmFactoryResetOpen, setConfirmFactoryResetOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
   const settingsMenuRef = useRef<HTMLDivElement | null>(null);
@@ -312,7 +315,7 @@ export function App() {
       )}
 
       {/* The home screen replaces the app completely; nothing of the page below may show through or be read out */}
-      <div className={`min-h-screen ${homeOpen ? 'hidden' : 'flex'} flex-col pb-32 lg:pb-6`}>
+      <div className={`app-shell min-h-screen ${homeOpen ? 'hidden' : 'flex'} flex-col pb-32 lg:pb-6`}>
         {/* Clean De-cluttered Single-Row Top Header */}
         <header className="gd-header sticky top-0 z-40 pt-[var(--safe-top)] border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
@@ -758,6 +761,16 @@ export function App() {
             isShaking ? 'fx-screen-shake' : ''
           }`}
         >
+          {newVersion && (
+            <button
+              type="button"
+              data-testid="new-version-reload"
+              onClick={() => window.location.reload()}
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-sm font-bold text-left cursor-pointer"
+            >
+              網站有新版了。點這裡更新，軍表和對戰都會保留。
+            </button>
+          )}
           {currentTab === 'builder' && (
             <BuilderPage />
           )}

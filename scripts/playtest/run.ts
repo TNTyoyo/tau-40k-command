@@ -171,6 +171,8 @@ async function coach(p: Phone, r: any, melee: boolean) {
       const cur = async () => Number(await b.locator('xpath=../span').innerText());
       for (let i = 0; i < 40 && (n - (await cur())) * dir > 0 && (await b.isEnabled()); i++) await p.tap(b, label);
     }
+    // 平均不到 1 顆而且真的擲出 0：App 會先要玩家確認
+    if (n === 0 && (await p.id('dice-confirm-zero').count())) await p.tap(p.id('dice-confirm-zero'), `確認${name} 0`);
     await p.tap(p.id('dice-coach-next-btn'), `擲骰卡：${name}`);
   }
   for (let i = 0; i < r.dmg.length; i++) {
@@ -310,7 +312,12 @@ async function main() {
   const table_: string[] = []; let bonusRound = 0;
   const bonusOf = (fid: string) => { const c = getFactionConfig(fid); const w = c.starter1000Roster!.units.find((u) => u.isWarlord); return !!getWarlordBonusCpAbility(c.baseline.units.find((u) => u.id === w?.unitId)); };
   const hasBonus: Record<Side, boolean> = { A: bonusOf('tau'), B: bonusOf('space-marines') }; const drift: Record<Side, number> = { A: 0, B: 0 };
-  const next = (p: Phone) => p.guided().then((g) => p.tap(p.id(g ? 'guided-primary-next' : 'next-phase-cta'), '下一步'));
+  const next = async (p: Phone) => {
+    const guided = await p.guided(); const before = (await p.state()).phase;
+    await p.tap(p.id(guided ? 'guided-primary-next' : 'next-phase-cta'), '下一步');
+    // 還有部隊沒射擊時 App 會先提醒一次，要再按一次才換階段
+    if (guided && before === 'shooting' && (await p.state()).phase === 'shooting') await p.tap(p.id('guided-primary-next'), '剩下的不打，下一步');
+  };
 
   const veteran = async (when: string, round: number, turn: Side) => {
     const [a, b] = await Promise.all([A.state(), B.state()]);

@@ -6,7 +6,7 @@ export const SPACE_MARINES_GLOSSARY_TIPS: Record<string, string> = {
   'deep-strike':
     '終結者、攔截者、跳躍背包單位與空降倉均具深打；滲透者小隊 (Infiltrators) 則擁有 12" 防深打干擾圈！',
   infiltrators:
-    '滲透者小隊、偵察兵小隊與殲滅者可在雙方部署區外 9" 搶先佈陣，提早卡住中場掩體與反深打空間。',
+    '滲透者小隊、偵察兵小隊與殲滅者可以搶先擺在離敵方部署區和敵軍都超過 8" 的地方，提早卡住中場掩體與反深打空間。',
   scouts:
     '偵察兵小隊、侵襲者小隊與無敵者戰術機甲皆具備開戰前免費斥候移動，搶攻開局主動權。',
   'lethal-hits':

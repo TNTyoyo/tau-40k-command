@@ -32,7 +32,7 @@ export const RosterManageSheet: React.FC<{ onClose: () => void }> = ({ onClose }
       use(decodeRosterShareCode(code));
       setCode('');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : '軍表代碼無效', 'error');
+      showToast(err instanceof Error ? err.message : '軍表代碼無效', 'error', 8000);
     }
   };
 
@@ -86,11 +86,15 @@ export const RosterManageSheet: React.FC<{ onClose: () => void }> = ({ onClose }
             value={code}
             onChange={(e) => setCode(e.target.value)}
             rows={3}
-            placeholder="把代碼貼在這裡…"
+            placeholder="40K11E:..."
+            aria-describedby="roster-code-note"
             aria-label="貼上軍表代碼"
             data-testid="roster-code-input"
             className="tac-input w-full px-3 py-2 text-sm font-mono-hud"
           />
+          <p id="roster-code-note" data-testid="roster-code-note" className="text-xs leading-relaxed text-[var(--text-muted)]">
+            只收本站的代碼（40K11E: 開頭）。別的工具匯出的文字讀不了；有 .rosz 檔的話，在下面「列印與其他格式」匯入。
+          </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"

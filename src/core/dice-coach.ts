@@ -112,6 +112,9 @@ export interface DiceCoachStep {
   titleEn: string;
   diceCountLabel: string;
   thresholdLabel: string;
+  /** What the two big boxes are called when nothing is rolled in this step */
+  diceCaptionZh?: string;
+  thresholdCaptionZh?: string;
   plainExplainZh: string;
   remindersZh: string[];
   isAutoSuccess?: boolean;
@@ -260,6 +263,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     titleZh: '命中檢定',
     titleEn: 'Hit Roll',
     diceCountLabel,
+    ...(isTorrent ? { diceCaptionZh: isFixedNumeric ? '攻擊數（不用擲）' : '攻擊數', thresholdCaptionZh: '命中' } : {}),
     thresholdLabel: isTorrent ? '自動命中' : calc.effectiveSkill,
     plainExplainZh: hitExplainZh,
     remindersZh: hitReminders,
@@ -288,7 +292,9 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     woundReminders.push('提示：命中階段擲出的 6 已自動算致傷，不用再擲這一步！');
   }
 
-  const woundInputCount = input.actualHits ?? Math.max(0, Math.round(calc.expectedHits));
+  // Averages are carried on unrounded: rounding every step drifts away from the real average
+  const hitsExact = input.actualHits ?? Math.max(0, calc.expectedHits);
+  const woundInputCount = Math.round(hitsExact);
   const woundStep: DiceCoachStep = {
     id: 'wound',
     stepNum: 2,
@@ -305,7 +311,10 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   const usingInvuln = Boolean(input.targetInvuln && input.targetInvuln < saveAfterAp);
   const effectiveSave = Math.min(saveAfterAp, input.targetInvuln ?? 7);
   const isUnmodifiableFail = effectiveSave >= 7;
-  const saveInputCount = input.actualWounds ?? Math.max(0, Math.round(calc.expectedWounds));
+  const woundsExact =
+    input.actualWounds ??
+    (calc.expectedHits > 0 ? hitsExact * Math.min(1, calc.expectedWounds / calc.expectedHits) : 0);
+  const saveInputCount = Math.round(woundsExact);
   const saveReminders: string[] = [];
   if (!isMelee) {
     saveReminders.push('11 版重點：掩體改扣攻擊方 BS，這裡不再幫對手加護甲豁免！');
@@ -314,7 +323,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     saveReminders.push(`已改用較佳的無敵豁免 ${input.targetInvuln}++（無視 AP 貫穿）。`);
   }
   if (isDevastating) {
-    saveReminders.push('剛才致傷擲出 6 的 [Devastating Wounds] 直接跳過豁免，記到第 4 步！');
+    saveReminders.push('毀滅創傷 [Devastating Wounds]：剛才致傷擲出 6 的不能擋，對手只擲其他幾顆。填「沒擋下」時，把這些 6 也算進去。');
   }
 
   const saveStep: DiceCoachStep = {
@@ -323,7 +332,8 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     titleZh: '對手豁免',
     titleEn: 'Saving Throw',
     diceCountLabel: `${saveInputCount} 顆`,
-    thresholdLabel: isUnmodifiableFail ? '無法豁免' : `${effectiveSave}+`,
+    ...(isUnmodifiableFail ? { diceCaptionZh: '不用擲，全部受傷', thresholdCaptionZh: '豁免' } : {}),
+    thresholdLabel: isUnmodifiableFail ? '擋不了' : `${effectiveSave}+`,
     plainExplainZh: isUnmodifiableFail
       ? `對手護甲 ${input.targetSave}+ 被 AP${input.weapon.ap} 完全貫穿且無更佳無敵豁免，全部直接算受傷！`
       : usingInvuln
@@ -343,8 +353,8 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
       0,
       Math.round(
         isUnmodifiableFail
-          ? saveInputCount
-          : saveInputCount * ((effectiveSave - 1) / 6)
+          ? woundsExact
+          : woundsExact * ((effectiveSave - 1) / 6)
       )
     );
   const dmgIsFixed = /^\d+$/.test(baseDmg);
@@ -371,8 +381,10 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     stepNum: 4,
     titleZh: '傷害結算',
     titleEn: 'Damage',
-    diceCountLabel: `${failedSaveCount} 次`,
-    thresholdLabel: totalFixedDmg !== null ? `共 ${totalFixedDmg} 傷` : `每次 ${damagePerHitLabel}`,
+    diceCaptionZh: totalFixedDmg !== null ? '沒擋下' : '擲傷害',
+    thresholdCaptionZh: totalFixedDmg !== null ? '不用擲，直接扣' : '每次擲',
+    diceCountLabel: totalFixedDmg !== null ? `${failedSaveCount} 顆` : `${failedSaveCount} 次`,
+    thresholdLabel: totalFixedDmg !== null ? `共 ${totalFixedDmg} 傷` : damagePerHitLabel,
     plainExplainZh:
       totalFixedDmg !== null
         ? fixedDmgOverkill

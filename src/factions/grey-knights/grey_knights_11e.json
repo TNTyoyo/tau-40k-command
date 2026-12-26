@@ -349,7 +349,7 @@
           ],
           "turn": "opponent",
           "whenEn": "Opponent's Movement phase after an engaged enemy Falls Back.",
-          "whenZh": "對手移動階段，交戰敵軍撤退後。",
+          "whenZh": "對手移動階段，接戰敵軍撤退後。",
           "targetEn": "One unengaged GREY KNIGHTS unit with Deep Strike.",
           "targetZh": "該脫離接戰且具深打的灰騎士單位。",
           "effectEn": "Place that unit into Strategic Reserves.",
@@ -619,7 +619,7 @@
           "restrictionEn": "GREY KNIGHTS model only.",
           "restrictionZh": "GREY KNIGHTS model only.",
           "textEn": "When an engaged enemy Falls Back from bearer's unit, roll 1D6: 2-5 = D3 MW, 6 = D3+3 Psychic MW.",
-          "textZh": "交戰敵軍撤退時擲 1D6：2-5 造成 D3、6 造成 D3+3 靈能致命傷。"
+          "textZh": "接戰敵軍撤退時擲 1D6：2-5 造成 D3、6 造成 D3+3 靈能致命傷。"
         },
         {
           "id": "gk-enh-nemesis-rounds",
@@ -1484,7 +1484,7 @@
           ],
           "turn": "opponent",
           "whenEn": "Opponent's Movement phase after an engaged enemy Falls Back.",
-          "whenZh": "對手移動階段交戰敵軍撤退後。",
+          "whenZh": "對手移動階段接戰敵軍撤退後。",
           "targetEn": "That unengaged INTERCEPTOR SQUAD unit.",
           "targetZh": "該攔截小隊。",
           "effectEn": "Make a Normal move of up to D3+3\".",

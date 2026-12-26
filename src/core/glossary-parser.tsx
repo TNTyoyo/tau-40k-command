@@ -184,7 +184,7 @@ export const GlossarySheet: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-[2px] p-0 sm:p-4 whitespace-normal break-words text-left font-normal"
       onClick={onClose}
     >
       <div

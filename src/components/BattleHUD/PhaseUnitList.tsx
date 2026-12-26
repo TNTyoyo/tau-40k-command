@@ -10,9 +10,11 @@ export const PhaseUnitList: React.FC<{
   onToggleActed: (instanceId: string, acted: boolean) => void;
   /** 打了一部分的隊伍還剩幾把武器沒打 */
   weaponsLeft?: (unit: LiveUnitState) => number;
-}> = ({ units, actedKey, onRoll, onToggleActed, weaponsLeft }) => {
+  /** 剩下的武器不打了 */
+  onSkipRest?: (unit: LiveUnitState) => void;
+}> = ({ units, actedKey, onRoll, onToggleActed, weaponsLeft, onSkipRest }) => {
   const actedLabel = actedKey === 'hasFought' ? '已近戰' : '已射擊';
-  const actedCount = units.filter((u) => u[actedKey]).length;
+  const actedCount = units.filter((u) => u[actedKey] && !weaponsLeft?.(u)).length;
   return (
     <div data-testid="phase-unit-list" className="space-y-1.5">
       <div className="text-xs font-bold text-[var(--text-muted)]">
@@ -41,6 +43,17 @@ export const PhaseUnitList: React.FC<{
                 </span>
               )}
             </button>
+            {left > 0 && onSkipRest ? (
+            <button
+              type="button"
+              data-testid="phase-unit-skip-rest"
+              aria-label={`${u.nameZh} 剩下的武器不打了`}
+              onClick={() => onSkipRest(u)}
+              className="min-h-[44px] px-3 shrink-0 text-xs font-bold cursor-pointer underline underline-offset-4"
+            >
+              不打了
+            </button>
+            ) : (
             <button
               type="button"
               aria-pressed={acted}
@@ -58,6 +71,7 @@ export const PhaseUnitList: React.FC<{
                 </span>
               )}
             </button>
+            )}
           </div>
         );
       })}

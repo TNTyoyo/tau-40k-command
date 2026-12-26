@@ -474,9 +474,9 @@ export function changePhaseActionMarks(battle: ActiveBattleState, nextPhase: Pha
   const stash: Record<string, PhaseActionMark> = {};
   const save = (units: LiveUnitState[], side: 'A' | 'B') =>
     units.forEach((u) => {
-      if (!u.hasShot && !u.hasFought && !u.resolvedWeaponIds) return;
-      const { hasShot, hasFought, resolvedWeaponIds } = u;
-      stash[`${side}:${u.instanceId}`] = { hasShot, hasFought, resolvedWeaponIds };
+      if (!u.hasShot && !u.hasFought && !u.resolvedWeaponIds && !u.stratagemLockedThisPhase) return;
+      const { hasShot, hasFought, resolvedWeaponIds, stratagemLockedThisPhase } = u;
+      stash[`${side}:${u.instanceId}`] = { hasShot, hasFought, resolvedWeaponIds, stratagemLockedThisPhase };
     });
   if (battle.players) save(battle.players[other].liveUnits, other);
   // The top-level list is the current one for the viewing side; its slot copy may be stale
@@ -485,11 +485,13 @@ export function changePhaseActionMarks(battle: ActiveBattleState, nextPhase: Pha
   const phaseMarks = { ...battle.phaseMarks, [battle.phase]: stash };
   const saved = phaseMarks[nextPhase] ?? {};
   const restore = (units: LiveUnitState[], side: 'A' | 'B') =>
-    units.map((u) => (saved[`${side}:${u.instanceId}`] ? { ...u, ...saved[`${side}:${u.instanceId}`] } : u));
+    units.map((u) => ({ ...u, stratagemLockedThisPhase: false, ...saved[`${side}:${u.instanceId}`] }));
   const cleared = clearPhaseActionMarks(battle);
   return {
     ...cleared,
     phaseMarks,
+    ...(battle.phase === 'shooting' ? { savedFtgg: battle.ftgg } : {}),
+    ...(nextPhase === 'shooting' && battle.savedFtgg ? { ftgg: battle.savedFtgg } : {}),
     liveUnits: restore(cleared.liveUnits, mine),
     ...(cleared.players
       ? {
@@ -525,8 +527,7 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
     return {
       ...moved,
       phase: nextPhase,
-      liveUnits: moved.liveUnits.map((u) => ({ ...u, stratagemLockedThisPhase: false })),
-      ftgg: clearedFtgg,
+      ftgg: nextPhase === 'shooting' ? moved.ftgg : clearedFtgg,
       battleFocus:
         battle.factionId === 'aeldari'
           ? clearBattleFocusPhaseLocks(battle.battleFocus)
@@ -565,6 +566,7 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
     activeTurn: nextTurn,
     phase: 'command',
     phaseMarks: undefined,
+    savedFtgg: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
@@ -659,6 +661,7 @@ export function switchToMyTurn(current: ActiveBattleState): ActiveBattleState {
     activeTurn: 'mine',
     phase: 'command',
     phaseMarks: undefined,
+    savedFtgg: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:
@@ -749,6 +752,7 @@ export function switchToOpponentTurn(current: ActiveBattleState): ActiveBattleSt
     activeTurn: 'opponent',
     phase: 'command',
     phaseMarks: undefined,
+    savedFtgg: undefined,
     liveUnits: nextTurnUnits,
     ftgg: { spottedTargets: [], guidedUnitIds: [] },
     battleFocus:

@@ -44,7 +44,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
                 參考軍表 vs 我的軍表比較
               </h3>
               <div className="text-xs text-[var(--text-muted)]">
-                四類戰術配點與單位結構對照
+                同樣的分數，兩邊各花在哪裡
               </div>
             </div>
           </div>
@@ -62,9 +62,9 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
         <div className="grid grid-cols-2 gap-2.5 text-xs">
           <div className="tac-inset p-3 border-[var(--accent-cyan)]/50 space-y-1">
             <div className="text-[11px] font-bold text-[var(--accent-cyan)]">參考軍表</div>
-            <div className="font-black truncate">{comparison.refName}</div>
+            <div className="font-black break-words">{comparison.refName}</div>
             <div className="font-mono-hud text-base font-black text-[var(--accent-gold)]">
-              {comparison.refPoints} pts
+              {comparison.refPoints} 分
             </div>
             <div className="text-[11px] text-[var(--text-muted)]">
               {comparison.refDetachments.join(' + ') || '未選分遣隊'}
@@ -72,9 +72,9 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
           </div>
           <div className="tac-inset p-3 space-y-1">
             <div className="text-[11px] font-bold text-[var(--text-muted)]">我的軍表</div>
-            <div className="font-black truncate">{comparison.myName}</div>
+            <div className="font-black break-words">{comparison.myName}</div>
             <div className="font-mono-hud text-base font-black text-[var(--accent-emerald)]">
-              {comparison.myPoints} pts
+              {comparison.myPoints} 分
             </div>
             <div className="text-[11px] text-[var(--text-muted)]">
               {comparison.myDetachments.join(' + ') || '未選分遣隊'}
@@ -82,11 +82,20 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
           </div>
         </div>
 
+        {Math.abs(comparison.refPoints - comparison.myPoints) > 200 && (
+          <p data-testid="compare-size-warning" className="rounded-xl border border-[var(--status-warn-border)] px-3 py-2 text-xs font-bold text-[var(--status-warn-text)]">
+            兩份軍表差 {Math.abs(comparison.refPoints - comparison.myPoints)} 分，規模不同，下面的分數不能直接比。
+          </p>
+        )}
+
         {/* Role Allocation Diff */}
         <div className="space-y-2">
           <div className="text-xs font-black text-[var(--accent-cyan)]">
-            四大角色配點對照（參考 vs 我的軍表）
+            分數花在哪一類部隊
           </div>
+          <p className="text-[var(--text-muted)] text-xs leading-relaxed">
+            每隊只算進它最主要的一類。寫 0 分，是指沒有專門做這件事的部隊，不是做不到。
+          </p>
           <div className="space-y-2">
             {comparison.refRoles.orderedBuckets.map((refB) => {
               const myB = comparison.myRoles.buckets[refB.role];
@@ -97,7 +106,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
                   <div className="flex items-center justify-between gap-2">
                     <span className={`font-black ${meta.colorClass}`}>{refB.labelZh}</span>
                     <span className="font-mono-hud font-bold">
-                      參考 {refB.points}pts ({refB.pct}%) · 我方 {myB.points}pts ({myB.pct}%)
+                      參考 {refB.points} 分・我 {myB.points} 分
                       <span
                         className={`ml-1.5 ${
                           diff > 0
@@ -107,7 +116,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
                               : 'text-[var(--text-muted)]'
                         }`}
                       >
-                        ({diff > 0 ? `+${diff}` : diff})
+                        {diff > 0 ? `參考多 ${diff}` : diff < 0 ? `我多 ${-diff}` : '一樣'}
                       </span>
                     </span>
                   </div>
@@ -139,7 +148,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
             ) : (
               comparison.sharedUnits.map((u) => (
                 <div key={u.unitId} className="flex justify-between gap-1 text-[11px]">
-                  <span className="truncate">{u.nameZh}</span>
+                  <span className="min-w-0 break-words">{u.nameZh}</span>
                   <span className="font-mono-hud text-[var(--text-muted)] shrink-0">
                     {u.refCount} vs {u.myCount}
                   </span>
@@ -157,7 +166,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
             ) : (
               comparison.onlyInRef.map((u) => (
                 <div key={u.unitId} className="flex justify-between gap-1 text-[11px]">
-                  <span className="truncate">{u.nameZh}</span>
+                  <span className="min-w-0 break-words">{u.nameZh}</span>
                   <span className="font-mono-hud text-[var(--accent-cyan)] shrink-0">×{u.count}</span>
                 </div>
               ))
@@ -173,7 +182,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
             ) : (
               comparison.onlyInMine.map((u) => (
                 <div key={u.unitId} className="flex justify-between gap-1 text-[11px]">
-                  <span className="truncate">{u.nameZh}</span>
+                  <span className="min-w-0 break-words">{u.nameZh}</span>
                   <span className="font-mono-hud text-amber-300 shrink-0">×{u.count}</span>
                 </div>
               ))
@@ -194,7 +203,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
             onClick={onLoadReference}
             className="touch-btn px-4 py-2 rounded bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs cursor-pointer"
           >
-            直接載入此參考軍表到我的軍表
+            改用這份參考軍表
           </button>
         </div>
       </div>
