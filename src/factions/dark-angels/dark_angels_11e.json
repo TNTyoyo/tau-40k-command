@@ -1861,7 +1861,7 @@
         {
           "id": "lsv-hb",
           "nameEn": "Heavy Bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -1942,7 +1942,7 @@
         {
           "id": "da-land-speeder-vengeance-opt1",
           "nameEn": "Replace Heavy Bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "da-land-speeder-vengeance-opt1-std",
@@ -1950,7 +1950,7 @@
             {
               "id": "da-land-speeder-vengeance-opt1-std",
               "labelEn": "Heavy Bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "da-land-speeder-vengeance-opt1-1",
@@ -2974,7 +2974,7 @@
         {
           "id": "ds-hb",
           "nameEn": "Heavy Bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -3022,7 +3022,7 @@
         {
           "id": "da-ravenwing-darkshroud-opt1",
           "nameEn": "Replace Heavy Bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "da-ravenwing-darkshroud-opt1-std",
@@ -3030,7 +3030,7 @@
             {
               "id": "da-ravenwing-darkshroud-opt1-std",
               "labelEn": "Heavy Bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "da-ravenwing-darkshroud-opt1-1",

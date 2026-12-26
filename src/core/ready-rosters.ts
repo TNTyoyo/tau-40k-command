@@ -24,6 +24,7 @@ export const nameImportedRoster = (roster: ArmyRoster): ArmyRoster =>
 /** Blank 1,000-point list: every faction starts here until the player picks units or a ready-made army. */
 export function createEmptyRoster(cfg: FactionConfig): ArmyRoster {
   const detachment =
+    cfg.baseline.detachments.find((d) => d.id === cfg.openingDetachmentId) ??
     cfg.baseline.detachments.find((d) => d.dpCost <= 2) ?? cfg.baseline.detachments[0];
   return {
     id: `owned-${cfg.id}-${Date.now()}`,

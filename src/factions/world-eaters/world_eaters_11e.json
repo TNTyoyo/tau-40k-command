@@ -5039,7 +5039,7 @@
         {
           "id": "we-chaos-predator-annihilator-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -5171,7 +5171,7 @@
             {
               "id": "we-chaos-predator-annihilator-opt1-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "we-chaos-predator-annihilator-heavy-bolter",
                 "we-chaos-predator-annihilator-heavy-bolter"
@@ -5306,7 +5306,7 @@
         {
           "id": "we-w-pd-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -5438,7 +5438,7 @@
             {
               "id": "we-chaos-predator-destructor-opt1-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "we-w-pd-hb",
                 "we-w-pd-hb"

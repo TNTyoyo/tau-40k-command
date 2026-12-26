@@ -241,7 +241,7 @@
       "ruleName": "Sacred Rites",
       "ruleNameZh": "神聖儀式 (Sacred Rites)",
       "ruleText": "Each ADEPTA SORORITAS unit from your army can perform up to two Acts of Faith per phase, instead of just one.",
-      "ruleTextZh": "友軍每支戰鬥修女單位每階段最多可發動 **2 次信仰奇蹟**（而非 1 次）！搭配跳躍背包天使軍團光環計謀，極致放大奇蹟骰價值。",
+      "ruleTextZh": "友軍每支戰鬥修女單位每階段最多可發動 2 次信仰奇蹟（而非 1 次）！搭配跳躍背包天使軍團光環計謀，極致放大奇蹟骰價值。",
       "enhancements": [
         {
           "id": "as-enh-aof-divine-aspect",
@@ -290,7 +290,7 @@
           "restrictionEn": "ADEPTA SORORITAS model only.",
           "restrictionZh": "僅限戰鬥修女角色。",
           "textEn": "Each time the bearer uses an Act of Faith to substitute a saving throw, that saving throw automatically succeeds regardless of the Miracle die value!",
-          "textZh": "持有者消耗任一點數奇蹟骰替換豁免時，無論點數是多少皆**自動豁免成功**（1 點也能擋大砲！）！"
+          "textZh": "持有者消耗任一點數奇蹟骰替換豁免時，無論點數是多少皆自動豁免成功（1 點也能擋大砲！）！"
         }
       ],
       "stratagems": [
@@ -436,7 +436,7 @@
       "ruleName": "Fervent Purgation",
       "ruleNameZh": "狂熱淨化 (Fervent Purgation)",
       "ruleText": "Ranged weapons equipped by ADEPTA SORORITAS models from your army have the [ASSAULT] ability, and each time an attack made with such a weapon targets a unit within 6\", add 1 to the Strength characteristic of that attack.",
-      "ruleTextZh": "全軍修女遠程武器自動獲得 **[突擊]**（突進後仍可射擊），且射擊 **6\" 內目標時力量 S +1**！搭配火焰／熱熔與運輸車強攻無比痛快。",
+      "ruleTextZh": "全軍修女遠程武器自動獲得 [突擊]（突進後仍可射擊），且射擊 6\" 內目標時力量 S +1！搭配火焰／熱熔與運輸車強攻無比痛快。",
       "enhancements": [
         {
           "id": "as-enh-bof-iron-surplice",
@@ -623,7 +623,7 @@
       "ruleName": "Righteous Purpose",
       "ruleNameZh": "正義使命 (Righteous Purpose)",
       "ruleText": "Celestian Sacresants gain +1 OC while not Battle-shocked. In your Command phase, select up to 3 ADEPTA SORORITAS units to become Righteous (+1\" M, +1 Ld, and +1 WS/BS for Battle Sisters, Celestian Insidiants, Celestian Sacresants & Paragon Warsuits). Has REVEREND tag.",
-      "ruleTextZh": "未震懾的聖潔衛隊 OC +1；每輪我方指揮階段指定最多 3 隊進入「正義」狀態：+1\" 移動、+1 領導力，且修女／聖潔衛隊／聖潔潛行者／典範機甲 **WS/BS 改善 1**！具 `[REVEREND]` 互斥標籤。",
+      "ruleTextZh": "未震懾的聖潔衛隊 OC +1；每輪我方指揮階段指定最多 3 隊進入「正義」狀態：+1\" 移動、+1 領導力，且修女／聖潔衛隊／聖潔潛行者／典範機甲 WS/BS 改善 1！具 [REVEREND] 互斥標籤。",
       "enhancements": [
         {
           "id": "as-enh-cof-eyes-of-the-oracle",
@@ -861,7 +861,7 @@
           "restrictionEn": "ADEPTA SORORITAS model only.",
           "restrictionZh": "僅限戰鬥修女角色。",
           "textEn": "Each time an enemy unit is destroyed by a PENITENT unit, discard 1 Miracle die to gain a Miracle die of value 6.",
-          "textZh": "友軍贖罪者單位殲滅敵隊時，可棄置 1 顆奇蹟骰並直接換取 1 顆 **6 點**奇蹟骰！"
+          "textZh": "友軍贖罪者單位殲滅敵隊時，可棄置 1 顆奇蹟骰並直接換取 1 顆 6 點奇蹟骰！"
         }
       ],
       "stratagems": [
@@ -1108,7 +1108,7 @@
       "ruleName": "Holy Quest",
       "ruleNameZh": "神聖征途 (Holy Quest)",
       "ruleText": "Friendly CELESTIAN units' attacks have +1 BS and WS. This detachment has the REVEREND tag and cannot be taken with another REVEREND detachment.",
-      "ruleTextZh": "友軍所有 `[CELESTIAN]`（聖潔衛隊、聖潔潛行者）攻擊一律 **BS 與 WS 改善 1**！具 `[REVEREND]` 互斥標籤（不可與信仰捍衛者同選）。",
+      "ruleTextZh": "友軍所有 [CELESTIAN]（聖潔衛隊、聖潔潛行者）攻擊一律 BS 與 WS 改善 1！具 [REVEREND] 互斥標籤（不可與信仰捍衛者同選）。",
       "enhancements": [
         {
           "id": "as-enh-sc-perfervid-haste",
@@ -1214,7 +1214,7 @@
       "ruleName": "Hymns of Battle",
       "ruleNameZh": "戰場聖歌 (Hymns of Battle)",
       "ruleText": "Enhancements selected from this detachment do not count towards the total number of enhancements in your army. Friendly ADEPTA SORORITAS CHARACTER units have +1 Ld.",
-      "ruleTextZh": "本分遣隊選取的強化**不計入全軍強化數量上限**，且全軍修女角色領導力 +1！非常適合搭配 2 DP 分遣隊使用。",
+      "ruleTextZh": "本分遣隊選取的強化不計入全軍強化數量上限，且全軍修女角色領導力 +1！非常適合搭配 2 DP 分遣隊使用。",
       "enhancements": [
         {
           "id": "as-enh-so-hagiomnifex",
@@ -1700,7 +1700,7 @@
           "nameZh": "黑檀聖杯聖像（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方修女會單位每階段可執行最多兩次信仰行動（原為一次）。"
+          "textZh": "6\" 內友方修女會單位每階段可執行最多兩次信仰奇蹟（原為一次）。"
         },
         {
           "id": "as-triumph-of-st-katherine-simulacrum-of-the-argent-shroud",
@@ -1897,7 +1897,7 @@
         {
           "id": "as-w-fraye-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -3351,7 +3351,7 @@
           "nameZh": "激昂佈道（任意奇蹟骰變 6 點！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，所屬單位執行信仰行動時，其中 1 顆奇蹟骰先改為 6。"
+          "textZh": "帶領部隊時，所屬單位執行信仰奇蹟時，其中 1 顆奇蹟骰先改為 6。"
         }
       ],
       "leaderTargets": [
@@ -3859,7 +3859,7 @@
         {
           "id": "as-battle-sisters-squad-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -4135,7 +4135,7 @@
             {
               "id": "as-battle-sisters-squad-opt4-2",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "as-battle-sisters-squad-heavy-bolter"
               ],
@@ -4226,7 +4226,7 @@
           "nameZh": "智天使",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次，本單位執行信仰行動後，獲得 1 顆奇蹟骰。",
+          "textZh": "每場戰鬥一次，本單位執行信仰奇蹟後，獲得 1 顆奇蹟骰。",
           "oncePerBattle": true
         },
         {
@@ -4408,6 +4408,7 @@
         {
           "id": "as-celestian-sacresants-spear-of-the-faithful",
           "nameEn": "Spear of the faithful",
+          "nameZh": "信徒之矛",
           "type": "melee",
           "range": "Melee",
           "attacks": "3",
@@ -4510,7 +4511,7 @@
             {
               "id": "as-celestian-sacresants-opt3-1",
               "labelEn": "Spear of the faithful",
-              "labelZh": "Spear of the faithful",
+              "labelZh": "信徒之矛",
               "addsWeaponIds": [
                 "as-celestian-sacresants-spear-of-the-faithful"
               ],
@@ -5358,7 +5359,7 @@
           "nameZh": "智天使",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次，本單位執行信仰行動後，獲得 1 顆奇蹟骰。",
+          "textZh": "每場戰鬥一次，本單位執行信仰奇蹟後，獲得 1 顆奇蹟骰。",
           "oncePerBattle": true
         },
         {
@@ -5462,7 +5463,7 @@
         {
           "id": "as-w-ret-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -5766,7 +5767,7 @@
         {
           "id": "as-retributor-squad-opt3",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "as-retributor-squad-opt3-std",
@@ -5774,7 +5775,7 @@
             {
               "id": "as-retributor-squad-opt3-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "as-retributor-squad-opt3-1",
@@ -5826,7 +5827,7 @@
           "nameZh": "雙智天使",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥兩次，本單位執行信仰行動後，獲得 1 顆奇蹟骰。"
+          "textZh": "每場戰鬥兩次，本單位執行信仰奇蹟後，獲得 1 顆奇蹟骰。"
         },
         {
           "id": "as-retributor-squad-storm-of-retribution",
@@ -7297,7 +7298,7 @@
           "nameZh": "智天使",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次，本單位執行信仰行動後，獲得 1 顆奇蹟骰。",
+          "textZh": "每場戰鬥一次，本單位執行信仰奇蹟後，獲得 1 顆奇蹟骰。",
           "oncePerBattle": true
         },
         {
@@ -7373,7 +7374,7 @@
         {
           "id": "as-w-imm-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -7789,7 +7790,7 @@
         {
           "id": "as-w-pw-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -7947,7 +7948,7 @@
         {
           "id": "as-paragon-warsuits-opt3",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "as-paragon-warsuits-opt3-std",
@@ -7955,7 +7956,7 @@
             {
               "id": "as-paragon-warsuits-opt3-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "as-paragon-warsuits-opt3-1",
@@ -8061,7 +8062,7 @@
         {
           "id": "as-w-cast-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -8296,7 +8297,7 @@
         {
           "id": "as-w-exo-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -8670,7 +8671,7 @@
         {
           "id": "as-w-mort-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -8794,7 +8795,7 @@
         {
           "id": "as-mortifiers-opt2",
           "nameEn": "Replace 2x Heavy bolter",
-          "nameZh": "替換：2× 車體重型爆彈槍",
+          "nameZh": "替換：2× 重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "as-mortifiers-opt2-std",
@@ -8802,12 +8803,12 @@
             {
               "id": "as-mortifiers-opt2-std",
               "labelEn": "2x Heavy bolter (default)",
-              "labelZh": "2× 車體重型爆彈槍（預設）"
+              "labelZh": "2× 重型爆彈槍（預設）"
             },
             {
               "id": "as-mortifiers-opt2-1",
               "labelEn": "Heavy bolter + Mortifier flamer",
-              "labelZh": "車體重型爆彈槍＋苦修者噴火器",
+              "labelZh": "重型爆彈槍＋苦修者噴火器",
               "addsWeaponIds": [
                 "as-w-mort-hb",
                 "as-mortifiers-mortifier-flamer"

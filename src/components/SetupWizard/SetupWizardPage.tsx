@@ -460,7 +460,12 @@ export const SetupWizardPage: React.FC = () => {
     });
     if (flow === 'quick') setHudViewMode('guided');
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    showToast('開打！上方可隨時查部隊、對手和地圖', 'success');
+    showToast(
+      opponentRoster && dualViewMode === 'single-phone' && firstTurn === 'B'
+        ? `對手先動，所以畫面先顯示${cfgB?.nameZh ?? '對手'}的部隊；換你時會自動換回來`
+        : '開打！上方可隨時查部隊、對手和地圖',
+      'success'
+    );
   };
 
   // Reserves calculations for Step 4
@@ -530,6 +535,22 @@ export const SetupWizardPage: React.FC = () => {
     return (
       <div className="space-y-3 max-w-lg mx-auto" data-testid="quick-start">
         <h1 className="text-xl font-black">開打前，回答幾題就好</h1>
+
+        <label className={`${cardClass} flex items-start gap-3 space-y-0 cursor-pointer`}>
+          <input
+            type="checkbox"
+            data-testid="quick-simplified"
+            checked={simplifiedGame}
+            onChange={(e) => setSimplifiedGame(e.target.checked)}
+            className="mt-1 w-5 h-5 shrink-0"
+          />
+          <span className="text-sm">
+            <b>第一次玩，先簡化</b>
+            <span className="block text-xs text-[var(--text-muted)]">
+              只玩移動、射擊、衝鋒、近戰和佔據點。CP、計謀、陣營與分遣隊規則、次要任務、戰鬥震懾先不玩，打到一半隨時能加回來。
+            </span>
+          </span>
+        </label>
 
         <section className={cardClass}>
           <h2 className="text-base font-black">1. 對手玩什麼？</h2>
@@ -691,22 +712,6 @@ export const SetupWizardPage: React.FC = () => {
             <p className="text-xs font-bold">只用一支手機擲骰，另一支照著選一樣的陣營。</p>
           )}
         </section>
-
-        <label className={`${cardClass} flex items-start gap-3 space-y-0 cursor-pointer`}>
-          <input
-            type="checkbox"
-            data-testid="quick-simplified"
-            checked={simplifiedGame}
-            onChange={(e) => setSimplifiedGame(e.target.checked)}
-            className="mt-1 w-5 h-5 shrink-0"
-          />
-          <span className="text-sm">
-            <b>第一次玩，先簡化</b>
-            <span className="block text-xs text-[var(--text-muted)]">
-              先不玩 CP、計謀、次要任務和戰鬥震懾。教學用，不是完整 11 版規則，打到一半也能加回來。
-            </span>
-          </span>
-        </label>
 
         <details className={cardClass} data-testid="quick-map-section">
           <summary className="min-h-[44px] flex items-center justify-between gap-2 cursor-pointer">

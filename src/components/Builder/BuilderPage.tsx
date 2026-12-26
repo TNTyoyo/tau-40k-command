@@ -22,6 +22,7 @@ export const BuilderPage: React.FC = () => {
     setBuilderStep,
     updateRosterMeta,
     toggleDetachment,
+    setDetachments,
     removeUnitFromRoster,
     updateRosterUnit,
     setUnitAttachment,
@@ -95,6 +96,9 @@ export const BuilderPage: React.FC = () => {
       case 'KEEP_FIRST_DETACHMENT':
         roster.selectedDetachmentIds.slice(1).forEach((detId) => toggleDetachment(detId));
         break;
+      case 'SWITCH_DETACHMENT':
+        if (fix.targetDetachmentId) setDetachments([fix.targetDetachmentId]);
+        break;
       case 'REMOVE_LAST_ENHANCEMENT':
         if (id) updateRosterUnit(id, (ru) => ({ ...ru, enhancementId: undefined }));
         break;
@@ -120,7 +124,9 @@ export const BuilderPage: React.FC = () => {
     } else if (canStartBattle) {
       startNewBattleWizard();
     } else {
-      fixRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      fixRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const next = blocking[0];
+      showToast(`先看上面的提醒：${next?.titleZh ?? '還不能開打'}`, 'warn');
     }
   };
 
@@ -200,7 +206,7 @@ export const BuilderPage: React.FC = () => {
       </section>
 
       {fixes.length > 0 && (
-        <section ref={fixRef} className="space-y-2.5" aria-label="規則提醒與一鍵修復">
+        <section ref={fixRef} className="space-y-2.5 scroll-mt-56" aria-label="規則提醒與一鍵修復">
           {fixes.map((fix) => {
             const isError = fix.severity === 'error';
             return (
@@ -307,7 +313,7 @@ export const BuilderPage: React.FC = () => {
                 下一步：選對手開戰 <ArrowRight className="w-5 h-5" />
               </>
             ) : (
-              `先處理 ${blocking.length || 1} 個提醒`
+              `先處理上面 ${blocking.length || 1} 個提醒`
             )}
           </button>
         </div>

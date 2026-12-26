@@ -340,7 +340,7 @@ interface AppStoreState {
   replaceSecondary: (secName: string, pay: 'free' | 'cp') => void;
   discardSecondaryForCp: (secName: string) => { cpGranted: boolean; message: string };
   discardOppSecondaryForCp: () => { cpGranted: boolean; message: string };
-  scoreSecondaryCard: (secName: string, vp: number, removeAfterScore?: boolean) => void;
+  scoreSecondaryCard: (secName: string, vp: number, removeAfterScore?: boolean, player?: 'A' | 'B') => void;
   archiveCurrentBattle: () => MatchReportRecord | null;
   addSampleReport: () => MatchReportRecord;
   deleteHistoryRecord: (id: string) => void;
@@ -1799,12 +1799,15 @@ export const useAppStore = create<AppStoreState>()(
         };
       },
 
-      scoreSecondaryCard: (secName, vp, removeAfterScore = false) =>
-        get().updateBattleWithUndo((b) => {
+      scoreSecondaryCard: (secName, vp, removeAfterScore = false, player) =>
+        get().updateBattleWithUndo((current) => {
+          // A shared phone can score the other player's card without leaving this screen
+          const view = current.viewingPlayer ?? 'A';
+          const b = player ? switchBattleViewingPlayer(current, player) : current;
           const targetRound = b.round;
           const currentRow = b.roundScores.find((rs) => rs.round === targetRound);
           const nextVal = Math.min(15, (currentRow?.mySecondary ?? 0) + vp);
-          return {
+          const scored: ActiveBattleState = {
             ...(removeAfterScore ? retireSecondary(b, secName) : b),
             roundScores: b.roundScores.map((rs) =>
               rs.round === targetRound ? { ...rs, mySecondary: nextVal } : rs
@@ -1821,6 +1824,7 @@ export const useAppStore = create<AppStoreState>()(
               ...b.logs.slice(0, 49),
             ],
           };
+          return player ? switchBattleViewingPlayer(scored, view) : scored;
         }),
 
       archiveCurrentBattle: () => {

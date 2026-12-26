@@ -142,6 +142,15 @@ export function getSecondaryVpOptions(b: ActiveBattleState, meta: SecondaryObjec
   return b.secondaryMode === 'fixed' && meta.fixed ? meta.fixed.vpTiers : tiers;
 }
 
+/** On my own turn: the higher score this card can still give at the end of the opponent's turn, else 0. */
+export function getSecondaryLaterVp(b: ActiveBattleState, meta: SecondaryObjectiveMeta): number {
+  if (b.activeTurn !== 'mine' || isFinalTurn(b)) return 0;
+  if (b.secondaryMode === 'fixed' && meta.fixed) return 0;
+  const now = Math.max(0, ...getSecondaryVpOptions(b, meta));
+  const later = Math.max(0, ...meta.oppTurnVp);
+  return now > 0 && later > now ? later : 0;
+}
+
 /** Every VP value a card can give, for the free-form scoreboard that is not tied to a step. */
 export function getAllSecondaryVp(b: ActiveBattleState, meta: SecondaryObjectiveMeta): number[] {
   if (b.secondaryMode === 'fixed' && meta.fixed) return meta.fixed.vpTiers;

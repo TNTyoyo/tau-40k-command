@@ -215,6 +215,28 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
         </div>
       </section>
 
+      {filtered.length === 0 && (
+        <div data-testid="glossary-empty" className="tac-card p-4 space-y-3 text-sm leading-relaxed">
+          <p>
+            <b>找不到「{query.trim()}」。</b>換短一點的詞，或用武器卡上的英文找，例如「掩體」「AP」「Torrent」。
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {['掩體', '豁免', '據點', '衝鋒', 'CP'].map((word) => (
+              <button
+                key={word}
+                type="button"
+                onClick={() => {
+                  setCat('all');
+                  setQuery(word);
+                }}
+                className="min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] font-bold cursor-pointer"
+              >
+                {word}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {filtered.map((entry) => {
           const factionTip = coreOnly ? null : getGlossaryTipForFaction(entry, activeFactionId);

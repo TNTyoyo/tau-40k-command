@@ -23,6 +23,20 @@ export function getSideLabels(battle: NamedBattle): { mine: string; opponent: st
     : { mine: names.B, opponent: names.A };
 }
 
+/**
+ * A pair of numbers in an order that never flips: on a shared phone always A then B, like the name buttons;
+ * on my own phone always me then the opponent.
+ */
+export function getFixedOrderPair(
+  battle: Pick<NamedBattle, 'dualViewMode' | 'viewingPlayer'>,
+  mine: number,
+  opponent: number
+): { tag: string; value: number }[] {
+  if (battle.dualViewMode !== 'single-phone') return [{ tag: '我', value: mine }, { tag: '敵', value: opponent }];
+  const [a, b] = (battle.viewingPlayer ?? 'A') === 'A' ? [mine, opponent] : [opponent, mine];
+  return [{ tag: 'A', value: a }, { tag: 'B', value: b }];
+}
+
 /** Whose turn it is, for text that is kept (logs, reports) and may be read from the other side later. */
 export function getTurnOwnerZh(battle: NamedBattle, turn: 'mine' | 'opponent' = battle.activeTurn): string {
   const names = getPlayerNames(battle);

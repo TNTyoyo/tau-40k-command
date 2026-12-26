@@ -54,6 +54,8 @@ interface UnitStatNameplateProps {
   invulnBuffed?: boolean;
   woundsBuffed?: boolean;
   woundsTitle?: string;
+  /** Values an Enhancement changed, shown like the other buffs */
+  enhanced?: string[];
   battleShocked?: boolean;
   showLabels?: boolean;
 }
@@ -74,26 +76,28 @@ export const UnitStatNameplate: React.FC<UnitStatNameplateProps> = ({
   invulnBuffed = false,
   woundsBuffed = false,
   woundsTitle,
+  enhanced = [],
   battleShocked = false,
   showLabels = true,
 }) => {
   const [selectedStat, setSelectedStat] = useState<StatCell['key'] | null>(null);
   const hasInvuln = Boolean(invuln && invuln !== '—' && invuln !== '-');
   const cells: StatCell[] = [
-    { key: 'M', value: m, highlighted: moveBuffed },
-    { key: 'T', value: String(t) },
-    { key: 'Sv', value: sv },
+    { key: 'M', value: m, highlighted: moveBuffed || enhanced.includes('m') },
+    { key: 'T', value: String(t), highlighted: enhanced.includes('t') },
+    { key: 'Sv', value: sv, highlighted: enhanced.includes('sv') },
     {
       key: 'InSv',
       value: hasInvuln ? String(invuln) : '—',
-      highlighted: invulnBuffed && hasInvuln,
+      highlighted: (invulnBuffed || enhanced.includes('invuln')) && hasInvuln,
     },
-    { key: 'W', value: String(w), highlighted: woundsBuffed, title: woundsTitle },
+    { key: 'W', value: String(w), highlighted: woundsBuffed || enhanced.includes('w'), title: woundsTitle },
     { key: 'Ld', value: ld },
     {
       key: 'OC',
       value: battleShocked ? '0' : String(oc),
       danger: battleShocked,
+      highlighted: enhanced.includes('oc'),
     },
   ];
 

@@ -5674,7 +5674,7 @@
         {
           "id": "ia-inquisitorial-agents-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -5953,7 +5953,7 @@
         {
           "id": "ia-inquisitorial-agents-opt5",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "ia-inquisitorial-agents-opt5-std",
@@ -5961,7 +5961,7 @@
             {
               "id": "ia-inquisitorial-agents-opt5-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "ia-inquisitorial-agents-opt5-1",
@@ -6746,7 +6746,7 @@
         {
           "id": "ia-sisters-of-battle-squad-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -7057,7 +7057,7 @@
             {
               "id": "ia-sisters-of-battle-squad-opt4-2",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "ia-sisters-of-battle-squad-heavy-bolter"
               ],
@@ -7646,7 +7646,7 @@
         {
           "id": "ia-w-ch-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -7790,7 +7790,7 @@
         {
           "id": "ia-inquisitorial-chimera-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "ia-inquisitorial-chimera-opt1-std",
@@ -7798,7 +7798,7 @@
             {
               "id": "ia-inquisitorial-chimera-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "ia-inquisitorial-chimera-opt1-1",
@@ -7829,7 +7829,7 @@
             {
               "id": "ia-inquisitorial-chimera-opt2-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "ia-w-ch-hb"
               ],
@@ -7969,7 +7969,7 @@
         {
           "id": "ia-w-imm-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",

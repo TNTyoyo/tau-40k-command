@@ -6931,7 +6931,7 @@
         {
           "id": "hint-hb",
           "nameEn": "Heavy Bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -6978,7 +6978,7 @@
             {
               "id": "sm-heavy-intercessor-squad-opt1-1",
               "labelEn": "Heavy Bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "hint-hb"
               ],
@@ -8918,7 +8918,7 @@
         {
           "id": "erhb-hb",
           "nameEn": "Heavy Bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -10221,7 +10221,7 @@
         {
           "id": "sm-scout-squad-heavy-bolter",
           "nameEn": "Heavy Bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -10420,7 +10420,7 @@
             {
               "id": "sm-scout-squad-opt5-1",
               "labelEn": "Heavy Bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "sm-scout-squad-heavy-bolter"
               ],
@@ -10607,7 +10607,7 @@
         {
           "id": "stern-hb",
           "nameEn": "Heavy Bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -10751,7 +10751,7 @@
             {
               "id": "sm-sternguard-veteran-squad-opt2-1",
               "labelEn": "Heavy Bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "stern-hb"
               ],
@@ -12803,7 +12803,7 @@
         {
           "id": "inv-hb",
           "nameEn": "Heavy Bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",

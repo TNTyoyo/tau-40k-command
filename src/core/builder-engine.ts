@@ -476,9 +476,9 @@ export function evaluateRoster(
   }
 
   // 4. Faction-specific validators (e.g. T'au Farsight/Ethereal mutex, Custodes Shield Host & Anathema Psykana)
+  // Callers often pass the same registered validators again; running them twice doubled every warning
   const validators = [
-    ...getFactionValidators(faction.factionId),
-    ...(extraValidators ?? []),
+    ...new Set([...getFactionValidators(faction.factionId), ...(extraValidators ?? [])]),
   ];
   if (validators.length > 0) {
     const ctx = { roster, faction, unitMap, selectedDetachments };

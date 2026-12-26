@@ -25,14 +25,16 @@ import {
   isOpponentWarlordBonusDue,
   isRound1PrimaryLocked,
   PHASE_ORDER,
+  switchBattleViewingPlayer,
 } from '../../core/battle-engine.ts';
+import { plainName } from '../../core/roll-reminders.ts';
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getFactionArmyRuleWidgets, getFactionConfig } from '../../core/faction-registry.ts';
 import { isLedUnitAlive } from '../../core/formation-engine.ts';
 import { RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { getSecondaryVpOptions, hasDrawnSecondariesThisTurn } from '../../core/secondary-deck.ts';
 import { getSaveLabels } from '../../core/save-labels.ts';
-import { getSideLabels } from '../../core/side-labels.ts';
+import { getFixedOrderPair, getSideLabels } from '../../core/side-labels.ts';
 import { getSecondaryObjectiveMeta } from '../../data/battle-presets.ts';
 import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
@@ -76,6 +78,18 @@ const STEP_LABELS: { id: VirtualStep; shortZh: string; en: string }[] = [
   { id: 'fight', shortZh: '近戰', en: 'FIGHT' },
   { id: 'scoring', shortZh: '計分', en: 'SCORING' },
 ];
+
+/** Two numbers with their owner in front, so nobody has to guess whose is whose. */
+const OwnedPair: React.FC<{ pair: { tag: string; value: number }[] }> = ({ pair }) => (
+  <span className="inline-flex items-baseline gap-1">
+    {pair.map(({ tag, value }) => (
+      <span key={tag}>
+        <span className="text-[10px] font-bold text-[var(--text-muted)]">{tag}</span>
+        {value}
+      </span>
+    ))}
+  </span>
+);
 
 export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   battle,
@@ -388,6 +402,26 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           phase={battle.phase}
           activeTurn={battle.activeTurn}
         />
+      </div>
+    </details>
+  );
+
+  // The Detachment chosen while building is easy to forget; its rule stays one tap away in every phase
+  const activeDetachments = factionConfig.baseline.detachments.filter((d) => battle.selectedDetachmentIds.includes(d.id));
+  const detachmentPanel = stages.armyRules && activeStep !== 'scoring' && activeDetachments.length > 0 && (
+    <details
+      data-testid="guided-detachment"
+      className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]"
+    >
+      <summary className="min-h-[48px] px-4 py-3 text-sm font-bold cursor-pointer">
+        {isSinglePhone ? side.mine : '你'}的分遣隊：{activeDetachments.map(plainName).join('＋')}
+      </summary>
+      <div className="px-4 pb-3 space-y-2 text-sm leading-relaxed">
+        {activeDetachments.map((d) => (
+          <div key={d.id}>
+            <b>{d.ruleNameZh ?? d.ruleName}</b>：<RuleText text={d.ruleTextZh ?? d.ruleText} />
+          </div>
+        ))}
       </div>
     </details>
   );
@@ -952,7 +986,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <div className="text-xs text-[var(--text-muted)]">
               {locked ? '這副任務牌第 1 回合不計主要分' : field.endsWith('Primary') && battle.round === 5
                   ? '這回合最多 15 分，「戰鬥結束時」的得分另外加'
-                  : '每回合最多 15 分（VP）'}
+                  : kind === 'secondary' && (isMine ? battle.activeSecondaries.length > 0 : otherHasCards)
+                    ? '只用來更正，得分按上面的卡'
+                    : '每回合最多 15 分（VP）'}
             </div>
           </div>
           <div className="flex items-center gap-1 shrink-0">
@@ -988,12 +1024,15 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         </div>
       );
     };
-    const canScoreSecondaryNow =
+    const canScoreNow = (b: ActiveBattleState) =>
       stages.secondaries &&
-      battle.activeSecondaries.some((name) => {
+      b.activeSecondaries.some((name) => {
         const meta = getSecondaryObjectiveMeta(name);
-        return meta && getSecondaryVpOptions(battle, meta).length > 0;
+        return meta && getSecondaryVpOptions(b, meta).length > 0;
       });
+    // On a shared phone the other player holds cards too, and some score at the end of this turn
+    const otherView = isSinglePhone && battle.players ? switchBattleViewingPlayer(battle, oppKey) : null;
+    const otherHasCards = Boolean(stages.secondaries && otherView && otherView.activeSecondaries.length > 0);
     const mineRows = (
       <>
         {renderMission('mine')}
@@ -1006,6 +1045,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       <>
         {renderMission('opponent')}
         {renderScoreRow('oppPrimary', 'primary', false)}
+        {otherView && <SecondaryHand battle={otherView} scoring player={oppKey} />}
         {stages.secondaries && renderScoreRow('oppSecondary', 'secondary', false)}
       </>
     );
@@ -1024,7 +1064,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           <details
             className="rounded-xl border border-[var(--border-main)]"
             data-testid="guided-score-other-side"
-            open={!isMyTurn && canScoreSecondaryNow}
+            open={isMyTurn ? Boolean(otherView && canScoreNow(otherView)) : canScoreNow(battle)}
           >
             <summary className="min-h-[44px] px-3 py-2.5 text-sm font-bold cursor-pointer">
               {isMyTurn ? side.opponent : side.mine}這回合也有得分？
@@ -1175,7 +1215,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   className="min-h-[44px] min-w-[44px] -my-3 px-0.5 inline-flex items-center gap-1 cursor-pointer"
                 >
                   <span className="underline decoration-dotted underline-offset-4">CP</span>
-                  {battle.myCp}:{battle.oppCp}
+                  <OwnedPair pair={getFixedOrderPair(battle, battle.myCp, battle.oppCp)} />
                 </button>
               </span>
             )}
@@ -1188,7 +1228,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 className="min-h-[44px] -my-3 px-1 inline-flex items-center gap-1 cursor-pointer"
               >
                 <span className="underline decoration-dotted underline-offset-4">VP</span>
-                {totals.myTotal}:{totals.oppTotal}
+                <OwnedPair pair={getFixedOrderPair(battle, totals.myTotal, totals.oppTotal)} />
                 <PencilLine className="hidden min-[375px]:block w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
               </button>
             </span>
@@ -1257,6 +1297,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       </section>
 
       {guidedArmyRules.length > 0 && armyRulePanel}
+      {detachmentPanel}
 
       {showTeachingStages && (
         <TeachingStagesPanel

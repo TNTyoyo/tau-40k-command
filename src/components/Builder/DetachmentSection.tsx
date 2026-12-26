@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { describeDpUsage, getActiveDetachments, pickDetachment, type RosterSummary } from '../../core/builder-engine.ts';
-import { formatDetachmentDisplayForFaction } from '../../core/faction-registry.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
-import { getDetachmentPlainImpact, getDispositionPlainImpact } from '../../core/plain-fix-helper.ts';
+import { getDetachmentFocusZh, getDetachmentPlainImpact, getDispositionPlainImpact } from '../../core/plain-fix-helper.ts';
+import { plainName } from '../../core/roll-reminders.ts';
 import { FORCE_DISPOSITION_MAP } from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { Detachment, FactionBaselineData, ForceDispositionId } from '../../types/schema.ts';
@@ -35,12 +35,8 @@ export const DetachmentSection: React.FC<{
   const { roster, toggleDetachment, setDetachments, setRosterDisposition, showToast } = useAppStore();
   const [open, setOpen] = useState(false);
   const active = getActiveDetachments(roster, faction);
-  const nameOf = (d: Detachment) => d.nameZh ?? d.nameEn;
+  const nameOf = plainName;
   const handlePick = (det: Detachment) => {
-    if (roster.selectedDetachmentIds.includes(det.id)) {
-      toggleDetachment(det.id);
-      return;
-    }
     const { ids, removed, blockedZh } = pickDetachment(roster.battleSize, active, det);
     if (blockedZh) {
       showToast(`不能選「${nameOf(det)}」：${blockedZh}`, 'warn');
@@ -81,7 +77,7 @@ export const DetachmentSection: React.FC<{
             分遣隊（Detachment）· {describeDpUsage(roster.battleSize, active, summary.dpLimit)}
           </div>
           <div className="text-sm font-black leading-snug">
-            {active.map((d) => d.nameZh ?? d.nameEn).join('＋') || '還沒選分遣隊'}
+            {active.map(plainName).join('＋') || '還沒選分遣隊'}
           </div>
         </div>
         {open ? <ChevronUp className="w-5 h-5 shrink-0" /> : <ChevronDown className="w-5 h-5 shrink-0" />}
@@ -90,7 +86,7 @@ export const DetachmentSection: React.FC<{
       {open && (
         <div className="p-3 space-y-3 border-t border-[var(--border-main)]">
           <div className="flex items-center gap-1 text-xs text-[var(--text-muted)] leading-relaxed">
-            <span>分遣隊決定全軍的額外規則、強化與計謀。</span>
+            <span>分遣隊是全軍共用的打法，決定多一條規則、可選的強化和計謀。看「幫助」挑一個像你軍隊的就好，點別的就會換過去。</span>
             <RuleHintPopover
               title="分遣隊點數 (DP)"
               summaryZh="11 版允許混搭多個分遣隊，總 DP 不可超過規模上限（1,000 分 2 DP／2,000 分 3 DP；1,000 分可特例單選 1 個 3 DP 分遣隊），同互斥標籤限擇一。"
@@ -101,34 +97,62 @@ export const DetachmentSection: React.FC<{
           {faction.detachments.map((det) => {
             const selected = roster.selectedDetachmentIds.includes(det.id);
             const pick = selected ? undefined : pickDetachment(roster.battleSize, active, det);
+            const focus = getDetachmentFocusZh(det);
+            const body = (
+              <>
+                <span className="flex items-start justify-between gap-2 text-sm font-black">
+                  <span>
+                    {plainName(det)}
+                    {det.nameZh && (
+                      <span className="block text-xs font-normal text-[var(--text-muted)]">{det.nameEn}</span>
+                    )}
+                  </span>
+                  <span className="text-xs font-bold shrink-0">
+                    {selected ? '✓ 已選 · ' : ''}
+                    {det.dpCost} DP
+                  </span>
+                </span>
+                {focus && <span className="block text-xs font-bold text-[var(--faction-text)]">幫助：{focus}</span>}
+                <span
+                  data-testid={`det-plain-impact-${det.id}`}
+                  className="block text-xs text-[var(--text-muted)] leading-relaxed"
+                >
+                  {plain(getDetachmentPlainImpact(det))}
+                </span>
+              </>
+            );
             return (
               <div key={det.id} className={cardClass(selected)}>
-                <button
-                  type="button"
-                  data-testid={`detachment-${det.id}`}
-                  aria-pressed={selected}
-                  onClick={() => handlePick(det)}
-                  className="w-full min-h-[44px] p-3 text-left space-y-1 cursor-pointer"
-                >
-                  <span className="flex items-center justify-between gap-2 text-sm font-black">
-                    <span>{formatDetachmentDisplayForFaction(det, faction.factionId)}</span>
-                    <span className="text-xs font-bold shrink-0">
-                      {selected ? '已選 · ' : ''}
-                      {det.dpCost} DP
-                    </span>
-                  </span>
-                  <span
-                    data-testid={`det-plain-impact-${det.id}`}
-                    className="block text-xs text-[var(--text-muted)] leading-relaxed"
+                {selected ? (
+                  // Reading a chosen card must never switch it off, so only its own button does
+                  <div data-testid={`detachment-${det.id}`} data-selected="true" className="p-3 space-y-1">
+                    {body}
+                    {active.length > 1 && (
+                      <button
+                        type="button"
+                        data-testid={`detachment-drop-${det.id}`}
+                        onClick={() => toggleDetachment(det.id)}
+                        className="min-h-[44px] text-xs font-bold underline underline-offset-4 cursor-pointer"
+                      >
+                        不要這個
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid={`detachment-${det.id}`}
+                    onClick={() => handlePick(det)}
+                    className="w-full min-h-[44px] p-3 text-left space-y-1 cursor-pointer"
                   >
-                    {plain(getDetachmentPlainImpact(det))}
-                  </span>
-                  {pick && (pick.blockedZh || pick.removed.length > 0) && (
-                    <span data-testid={`detachment-note-${det.id}`} className="block text-xs font-bold text-amber-600">
-                      {pick.blockedZh ? `不能選：${pick.blockedZh}` : `選這個會換掉「${pick.removed.map(nameOf).join('、')}」`}
-                    </span>
-                  )}
-                </button>
+                    {body}
+                    {pick && (pick.blockedZh || (active.length > 0 && pick.removed.length === 0)) && (
+                      <span data-testid={`detachment-note-${det.id}`} className="block text-xs font-bold text-amber-600">
+                        {pick.blockedZh ? `不能選：${pick.blockedZh}` : '可以和現在選的一起用'}
+                      </span>
+                    )}
+                  </button>
+                )}
                 <RuleDetails title={`完整規則：${det.ruleNameZh ?? det.ruleName}`}>
                   <RuleText text={det.ruleTextZh ?? det.ruleText} />
                 </RuleDetails>

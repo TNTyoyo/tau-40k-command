@@ -97,7 +97,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
     <div className="space-y-4">
       <div className="tac-card p-3.5 space-y-2">
         <div className="text-xs font-black text-[var(--accent-cyan)]">
-          {factionConfig.nameZh}參考軍表與新手範本（支援一鍵載入、自動角色配點與軍表比較）
+          {factionConfig.nameZh}參考軍表與新手範本（點一下就能載入）
         </div>
         <ProvenanceBadge
           compact

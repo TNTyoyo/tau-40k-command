@@ -246,7 +246,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   } else if (calc.ignoresCoverNegatedByStealth) {
     hitExplainZh = `原始 BS ${rawSkillLabel}，目標具 [隱匿 Stealth] 使 [無視掩體] 失效，套用 11 版掩體減益改擲 ${calc.effectiveSkill}。`;
   } else if (input.hasCover && rawSkillLabel !== calc.effectiveSkill && !input.isGuided) {
-    hitExplainZh = `原始 BS ${rawSkillLabel}，已套用 11 版掩體（攻擊方 BS -1），改為擲 ${calc.effectiveSkill} 才算命中。`;
+    hitExplainZh = `原始 BS ${rawSkillLabel}，目標有掩體，難 1 點，改為擲 ${calc.effectiveSkill} 才算命中。`;
   } else if (input.isGuided && input.observerHasMarkerlight && input.hasCover) {
     hitExplainZh = `已受 FTGG 引導（BS 改善 1）且標記光無視掩體，命中門檻為 ${calc.effectiveSkill}。`;
   } else if (input.isGuided) {
@@ -302,7 +302,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     titleEn: 'Wound Roll',
     diceCountLabel: `${woundInputCount} 顆`,
     thresholdLabel: `${woundNeeded}+`,
-    plainExplainZh: `${woundRelationZh}。把剛才命中的骰子拿起來重擲，沒過的骰子移開。`,
+    plainExplainZh: `${woundRelationZh}。拿剛才命中的那幾顆，擲致傷骰；沒過的移開。`,
     remindersZh: woundReminders,
   };
 

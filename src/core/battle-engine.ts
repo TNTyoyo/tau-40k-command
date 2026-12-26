@@ -1,3 +1,4 @@
+import { getEnhancementStatChanges } from './enhancement-stats.ts';
 import { getOpponentLiveUnits } from './quick-targets.ts';
 import { getTurnOwnerZh } from './side-labels.ts';
 import type {
@@ -899,8 +900,10 @@ export function buildLiveUnitsFromRoster(
     const synth = ds
       ? synthesizeUnitForFaction(faction.factionId, ds, ru.selectedDrones, ru.modelCount)
       : null;
-    const woundsPerModel = synth?.effectiveWounds ?? ds?.stats.w ?? 1;
     const enh = ru.enhancementId ? enhMap.get(ru.enhancementId) : undefined;
+    // "Bearer: W +2" only reaches the bearer, so a squad keeps its own Wounds
+    const bonusWounds = ru.modelCount === 1 ? (getEnhancementStatChanges(enh).w ?? 0) : 0;
+    const woundsPerModel = (synth?.effectiveWounds ?? ds?.stats.w ?? 1) + bonusWounds;
     const pricing = summary.unitPricing[ru.instanceId];
 
     return {

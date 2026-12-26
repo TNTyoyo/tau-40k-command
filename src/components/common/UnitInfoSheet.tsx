@@ -4,6 +4,7 @@ import { formatKeywordZh, KeywordPill, RuleText } from '../../core/glossary-pars
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import type { RosterUnit, UnitDatasheet, WeaponProfile } from '../../types/schema.ts';
+import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
 import { getEnhancementView } from '../../core/enhancement-view.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { EnhancementNote } from './EnhancementNote.tsx';
@@ -77,6 +78,15 @@ export const UnitInfoBody: React.FC<{
   const melee = loadout
     ? loadout.meleeWeapons.map((e) => ({ weapon: e.weapon, count: e.equippedCount }))
     : unit.meleeWeapons.map((weapon) => ({ weapon, count: undefined }));
+  const stats = applyEnhancementStats(
+    {
+      m: loadout?.effectiveMove ?? unit.stats.m,
+      w: loadout?.effectiveWounds ?? unit.stats.w,
+      invuln: loadout?.effectiveInvuln ?? unit.stats.invuln,
+    },
+    unit.stats,
+    findEnhancement(getFactionConfig(factionId).baseline, rosterUnit?.enhancementId)
+  );
   return (
     <div className="space-y-4">
       <div className="space-y-2">
@@ -84,14 +94,20 @@ export const UnitInfoBody: React.FC<{
           {describeUnitZh(unit, ranged.map((e) => e.weapon), melee.map((e) => e.weapon))}
         </p>
         <UnitStatNameplate
-          m={loadout?.effectiveMove ?? unit.stats.m}
-          t={unit.stats.t}
-          sv={unit.stats.sv}
-          invuln={loadout?.effectiveInvuln ?? unit.stats.invuln}
-          w={loadout?.effectiveWounds ?? unit.stats.w}
+          m={stats.m}
+          t={stats.t}
+          sv={stats.sv}
+          invuln={stats.invuln}
+          w={stats.w}
           ld={unit.stats.ld}
-          oc={unit.stats.oc}
+          oc={stats.oc}
+          enhanced={stats.changed}
         />
+        {stats.changed.length > 0 && (
+          <p data-testid="unit-enhanced-stats" className="text-xs font-bold text-[var(--faction-text)]">
+            表上的數字已經算進強化。
+          </p>
+        )}
         <p className="text-xs text-[var(--text-muted)]">看不懂的數字或虛線字，點一下就有說明。</p>
         {hasUnverifiedStats(unit) && (
           <p

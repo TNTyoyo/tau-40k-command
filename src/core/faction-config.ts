@@ -101,6 +101,8 @@ export interface FactionConfig {
   hqSummaryZh?: string;
   coverageSummaryZh?: string;
   defaultRoster: ArmyRoster;
+  /** Detachment of a blank list when the first cheap one would forbid common units */
+  openingDetachmentId?: string;
   starter1000Roster?: ArmyRoster;
   validationDemoRoster?: ArmyRoster;
   searchPlaceholder: string;

@@ -5455,7 +5455,7 @@
         {
           "id": "admech-w-servitor-battleclade-r1",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",

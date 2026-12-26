@@ -3,6 +3,7 @@ import {
   canDiscardForCp,
   canRedrawFree,
   canSwapForCp,
+  getSecondaryLaterVp,
   getSecondaryVpOptions,
   getSecondaryVpSummaryZh,
   hasDrawnSecondariesThisTurn,
@@ -70,8 +71,13 @@ const PhysicalCards: React.FC<{ battle: ActiveBattleState }> = ({ battle }) => {
   );
 };
 
-/** My secondary mission cards: draw and swap in the Command phase, score and discard at the end of a turn. */
-export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boolean }> = ({ battle, scoring }) => {
+/** `player`: on a shared phone, the other player's hand, already seen from their side.
+ *  My secondary mission cards: draw and swap in the Command phase, score and discard at the end of a turn. */
+export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boolean; player?: 'A' | 'B' }> = ({
+  battle,
+  scoring,
+  player,
+}) => {
   const drawTurnSecondaries = useAppStore((s) => s.drawTurnSecondaries);
   const replaceSecondary = useAppStore((s) => s.replaceSecondary);
   const scoreSecondaryCard = useAppStore((s) => s.scoreSecondaryCard);
@@ -107,6 +113,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
         const meta = getSecondaryObjectiveMeta(name);
         if (!meta) return null;
         const options = getSecondaryVpOptions(battle, meta);
+        const later = scoring ? getSecondaryLaterVp(battle, meta) : 0;
         return (
           <div
             key={name}
@@ -117,6 +124,11 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
             <p>{meta.conditionZh}</p>
             {scoring && options.length === 0 && (
               <p className="text-[var(--text-muted)]">得分：{getSecondaryVpSummaryZh(battle, meta)}。</p>
+            )}
+            {later > 0 && (
+              <p data-testid="secondary-later" className="font-bold text-amber-600">
+                可以先留著：{side.opponent}回合結束時才算，最多 +{later} 分。現在按「達成」，這張卡就用掉了。
+              </p>
             )}
             {!scoring && (
               <>
@@ -144,7 +156,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
                     key={vp}
                     type="button"
                     onClick={() => {
-                      scoreSecondaryCard(name, vp, isTactical);
+                      scoreSecondaryCard(name, vp, isTactical, player);
                       showToast(`「${name}」+${vp} VP`, 'success');
                     }}
                     className={accentButton}

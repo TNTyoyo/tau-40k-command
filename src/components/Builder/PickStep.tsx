@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Info, Lock, Minus, Plus, Search } from 'lucide-react';
 import { resizeRosterUnit, type AddUnitCheck } from '../../core/builder-engine.ts';
 import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
@@ -53,13 +53,33 @@ function describeLock(check: AddUnitCheck): string {
 }
 
 /** The info sheet opens from the unit's name, which many players tap to add it: let them do so right there. */
-const AddFromInfo: React.FC<{ check?: AddUnitCheck; onAdd: () => void }> = ({ check, onAdd }) =>
-  check ? (
+const AddFromInfo: React.FC<{ check?: AddUnitCheck; onAdd: () => void; onDone: () => void }> = ({ check, onAdd, onDone }) => {
+  // The sheet stays a moment after adding, so a second tap lands on this button and not on the page below
+  const [added, setAdded] = useState(false);
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    if (!added) return;
+    const timer = setTimeout(() => done.current(), ADDED_PAUSE_MS);
+    return () => clearTimeout(timer);
+  }, [added]);
+  return added ? (
+    <div
+      role="status"
+      data-testid="unit-info-added"
+      className="w-full min-h-[48px] rounded-xl border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-sm font-black flex items-center justify-center"
+    >
+      ✓ 已加入軍表
+    </div>
+  ) : check ? (
     <button
       type="button"
       data-testid="unit-info-add"
       disabled={!check.canAdd}
-      onClick={onAdd}
+      onClick={() => {
+        onAdd();
+        setAdded(true);
+      }}
       className="w-full min-h-[48px] rounded-xl gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-sm font-black cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {check.canAdd
@@ -69,6 +89,9 @@ const AddFromInfo: React.FC<{ check?: AddUnitCheck; onAdd: () => void }> = ({ ch
           : describeLock(check) || '現在不能加入'}
     </button>
   ) : null;
+};
+
+const ADDED_PAUSE_MS = 700;
 
 /** Step 1: only which models are on the table. Wargear, leaders and size wait for step 2. */
 /** The price in the list already includes default wargear that costs points; swapping it makes the unit cheaper. */
@@ -459,11 +482,7 @@ export const PickStep: React.FC<{
           rosterUnit={instancesByUnitId.get(infoUnit.id)?.[0]}
           factionId={roster.factionId}
           onClose={() => setInfoUnit(null)}
-          footer={<AddFromInfo check={checks.get(infoUnit.id)} onAdd={() => {
-            addUnitToRoster(infoUnit);
-            setInfoUnit(null);
-            showToast(`已加入「${infoUnit.nameZh ?? infoUnit.nameEn}」`, 'success');
-          }} />}
+          footer={<AddFromInfo check={checks.get(infoUnit.id)} onAdd={() => addUnitToRoster(infoUnit)} onDone={() => setInfoUnit(null)} />}
         />
       )}
     </div>
