@@ -1753,6 +1753,9 @@ export const useAppStore = create<AppStoreState>()(
               finalMyCp: b.myCp,
             }
           : undefined;
+        const oppUnits = b.players?.B.liveUnits;
+        const isAlive = (u: LiveUnitState) => u.deploymentStatus !== 'destroyed';
+        const namesOfFallen = (units: LiveUnitState[]) => units.filter((u) => !isAlive(u)).map((u) => u.nameZh);
         const record: MatchReportRecord = {
           id: `rep-${b.id}`,
           isSample: b.isSample,
@@ -1767,9 +1770,23 @@ export const useAppStore = create<AppStoreState>()(
           oppTotalVp: totals.oppTotal,
           result: totals.myTotal > totals.oppTotal ? 'WIN' : totals.myTotal < totals.oppTotal ? 'LOSS' : 'DRAW',
           roundScores: structuredClone(b.roundScores),
-          survivingUnitCount: b.liveUnits.filter((u) => u.deploymentStatus !== 'destroyed').length,
+          survivingUnitCount: b.liveUnits.filter(isAlive).length,
           totalUnitCount: b.liveUnits.length,
-          keyLogs: b.logs.slice(0, 12).map((l) => `[R${l.round}] ${l.message}`),
+          ...(oppUnits
+            ? {
+                oppSurvivingUnitCount: oppUnits.filter(isAlive).length,
+                oppTotalUnitCount: oppUnits.length,
+                fallen: { mine: namesOfFallen(b.liveUnits), opponent: namesOfFallen(oppUnits) },
+              }
+            : {}),
+          scoreCaps: {
+            primary: totals.primaryCap,
+            secondary: totals.secondaryCap,
+            myPainted: Boolean(b.myPaintedBonus),
+            oppPainted: Boolean(b.oppPaintedBonus),
+          },
+          // The whole log (the battle keeps 50 entries), newest first
+          keyLogs: b.logs.map((l) => `[R${l.round}] ${l.message}`),
           analytics,
           completedRounds: b.isFinished ? 5 : Math.max(0, b.round - 1),
           stagesInPlay: getTeachingStages(b),

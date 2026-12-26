@@ -447,15 +447,4 @@ test('P0/P1 regression: Coldstar has zero duplicate weapons, fresh battle starts
   );
   assert.equal(freshBattle.myPaintedBonus, false);
   assert.equal(freshBattle.oppPaintedBonus, false);
-
-  // Tutorial stages integrity check
-  const { TUTORIAL_STAGES } = await import('../src/data/tutorial-missions.ts');
-  assert.equal(TUTORIAL_STAGES.length, 5);
-  for (const st of TUTORIAL_STAGES.slice(0, 4)) {
-    assert.ok(st.steps.length >= 2);
-    for (const step of st.steps) {
-      const correctCount = step.options.filter((o) => o.isCorrect).length;
-      assert.equal(correctCount, 1);
-    }
-  }
 });

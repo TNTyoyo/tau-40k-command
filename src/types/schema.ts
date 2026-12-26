@@ -963,6 +963,12 @@ export interface MatchReportRecord {
   completedRounds?: number;
   /** Rule groups that were in play, so nobody is judged on rules they had not learned yet */
   stagesInPlay?: TeachingStages;
+  /** Limits of the mission deck that was played, and who got the painting bonus. Missing before 0.10 */
+  scoreCaps?: { primary: number; secondary: number; myPainted: boolean; oppPainted: boolean };
+  /** Units left and lost on the other side, and the names of everything that fell. Missing before 0.10 */
+  oppSurvivingUnitCount?: number;
+  oppTotalUnitCount?: number;
+  fallen?: { mine: string[]; opponent: string[] };
 }
 
 export interface CoreRulesData {

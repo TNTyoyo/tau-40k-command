@@ -458,7 +458,7 @@ export function App() {
                           )}
                         </div>
                         <div className="text-[11px] text-[var(--text-muted)]">
-                          歷史對戰封存與戰後復盤建議
+                          打過的對戰，下次先改哪一件
                         </div>
                       </div>
                     </button>

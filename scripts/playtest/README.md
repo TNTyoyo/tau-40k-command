@@ -18,5 +18,3 @@ node --experimental-strip-types scripts/playtest/run.ts --seed=11 --out=playtest
 - 桌面由 `tabletop.ts` 模擬：移動與戰術很簡單，計謀與大多數單位技能沒有模擬，所以勝負不代表陣營強弱。
 - 「畫面有沒有回答新手的疑問」是用關鍵字判斷，只能當線索，不能取代真人測試。
 - 桌上的得分依 App 內的任務文字計算，沒有對照官方任務卡。
-
-與 `scripts/simulate-3persona-playtest.py` 的差別：那支是單手機的介面流程檢查；這支有兩支手機、擲骰、傷亡和逐回合核對。

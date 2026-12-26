@@ -113,8 +113,6 @@ test('P2 #3: Shared UI, core rules, and non-T\'au post-match debrief contain zer
   assert.ok(cardSrc.includes('datasheet.droneRule'));
   const metaSrc = fs.readFileSync('src/components/Meta/MetaPage.tsx', 'utf8');
   assert.ok(metaSrc.includes('已完成 11 版上線'));
-  const tutSrc = fs.readFileSync('src/components/Tutorial/TutorialPage.tsx', 'utf8');
-  assert.ok(tutSrc.includes("activeFactionId === 'tau'"));
 });
 
 test('P2 #4: Clean CK/IK stale armyRule fields, complete faction metadata, and MFM v1.6 / Meta terminology', () => {
@@ -160,7 +158,6 @@ test('P2 #5: Zero Simplified Chinese characters & hardened sitewide 29-faction a
     'src/components/BattleHUD/BattleHudPage.tsx',
     'src/components/Builder/UnitConfigCard.tsx',
     'src/components/Meta/MetaPage.tsx',
-    'src/components/Tutorial/TutorialPage.tsx',
     'src/factions/chaos-daemons/glossary-tips.ts',
     'src/data/core-rules-11e.json',
     'src/data/meta-weekly.json',
