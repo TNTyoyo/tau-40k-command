@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Compass,
   FileText,
+  History,
   Moon,
   RotateCcw,
   Settings,
@@ -36,6 +37,7 @@ import { CommandEmblem } from './components/common/GrimArt.tsx';
 import { GlobalToast } from './components/common/GlobalToast.tsx';
 import { describeReportContext } from './core/problem-report.ts';
 import { ProblemReportSheet } from './components/common/ProblemReportSheet.tsx';
+import { ChangelogSheet } from './components/common/ChangelogSheet.tsx';
 import { LegalFooterBar } from './components/common/LegalFooterBar.tsx';
 import { FACTION_CATALOG } from './core/faction-catalog.ts';
 import { getFactionConfig } from './core/faction-registry.ts';
@@ -133,6 +135,7 @@ export function App() {
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [rosterManageOpen, setRosterManageOpen] = useState(false);
   const [problemReportOpen, setProblemReportOpen] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(false);
   const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
   const [confirmFactoryResetOpen, setConfirmFactoryResetOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
@@ -249,6 +252,8 @@ export function App() {
       />
 
       {rosterManageOpen && <RosterManageSheet onClose={() => setRosterManageOpen(false)} />}
+
+      {changelogOpen && <ChangelogSheet siteVersion={siteVersion} onClose={() => setChangelogOpen(false)} />}
 
       {problemReportOpen && (
         <ProblemReportSheet
@@ -495,6 +500,23 @@ export function App() {
                       <div className="min-w-0">
                         <div className="text-xs font-black">回報問題</div>
                         <div className="text-[11px] text-[var(--text-muted)]">選類型、寫一句話，不用註冊</div>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-testid="menu-changelog"
+                      onClick={() => {
+                        setChangelogOpen(true);
+                        setMoreMenuOpen(false);
+                      }}
+                      className="w-full px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition cursor-pointer hover:bg-[var(--bg-surface-2)] text-[var(--text-main)]"
+                    >
+                      <History className="w-4 h-4 mt-0.5 shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-black">更新紀錄</div>
+                        <div className="text-[11px] text-[var(--text-muted)]">每一版改了什麼</div>
                       </div>
                     </button>
                   </div>
@@ -748,6 +770,7 @@ export function App() {
 
         <LegalFooterBar
           onReport={() => setProblemReportOpen(true)}
+          onChangelog={() => setChangelogOpen(true)}
           siteVersion={siteVersion}
           rulesetVersion={SITE_RULESET_DISPLAY_VERSION}
           dataUpdatedAt={SITE_RULESET_UPDATED_AT}

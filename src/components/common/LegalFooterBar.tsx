@@ -4,6 +4,7 @@ import { OFFICIAL_RULES_URL_ZH } from '../../data/ruleset-meta.ts';
 
 interface LegalFooterBarProps {
   onReport: () => void;
+  onChangelog: () => void;
   siteVersion: string;
   rulesetVersion: string;
   dataUpdatedAt: string;
@@ -11,6 +12,7 @@ interface LegalFooterBarProps {
 
 export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
   onReport,
+  onChangelog,
   siteVersion,
   rulesetVersion,
   dataUpdatedAt,
@@ -41,6 +43,14 @@ export const LegalFooterBar: React.FC<LegalFooterBarProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-1.5 pt-2 border-t border-[var(--border-main)] text-[11px] font-mono-hud text-[var(--text-muted)]">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span data-testid="site-version">網站版本：{siteVersion}</span>
+            <button
+              type="button"
+              data-testid="open-changelog"
+              onClick={onChangelog}
+              className="min-h-[44px] text-[var(--accent-cyan)] underline underline-offset-4 cursor-pointer"
+            >
+              更新紀錄
+            </button>
             <span>資料版本：{rulesetVersion}</span>
             <a
               href={OFFICIAL_RULES_URL_ZH}
