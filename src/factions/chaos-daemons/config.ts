@@ -27,6 +27,7 @@ export const CD_FACTION_CONFIG: FactionConfig = {
     '已上線：53 完整非傳奇單位＋9 分遣隊＋混沌之影三區互動面板＋2,000/1,000 分範本',
   defaultRoster: DEFAULT_CD_ROSTER,
   starter1000Roster: STARTER_1000_CD_ROSTER,
+  openingDetachmentId: 'cd-daemonic-incursion',
   searchPlaceholder:
     '搜尋中/英文單位或關鍵字 (如 貝拉科、嗜血狂魔、大不淨者、萬變魔君、守密者、斯卡布蘭德、納垢靈、KHORNE、NURGLE)...',
   baseline: CD_BASELINE_DATA,

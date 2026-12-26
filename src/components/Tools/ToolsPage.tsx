@@ -226,7 +226,7 @@ export const ToolsPage: React.FC = () => {
         {(
           [
             ['threshold', '擲骰門檻速查', Calculator],
-            ['dice', 'D6 擲骰 & 先攻', Dices],
+            ['dice', 'D6 擲骰 & 先手', Dices],
             ['clock', '比賽棋鐘', Clock],
           ] as const
         ).map(([id, label, Icon]) => {
@@ -683,7 +683,7 @@ export const ToolsPage: React.FC = () => {
           <section className="tac-card p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-black text-[var(--text-main)]">
-                <Swords className="w-4 h-4 text-[var(--accent-gold)]" /> 先攻擲骰（平手自動重擲）
+                <Swords className="w-4 h-4 text-[var(--accent-gold)]" /> 先手擲骰（平手自動重擲）
               </div>
               <button
                 type="button"
@@ -698,7 +698,7 @@ export const ToolsPage: React.FC = () => {
                 我方 <b className="text-[var(--accent-gold)]">{initRoll.me}</b> vs 對手{' '}
                 <b className="text-[var(--accent-cyan)]">{initRoll.opp}</b> —{' '}
                 <span className="text-[var(--accent-emerald)] font-black">
-                  {initRoll.me > initRoll.opp ? '我方先攻' : '對手先攻'}
+                  {initRoll.me > initRoll.opp ? '我方先手' : '對手先手'}
                 </span>
                 {initRoll.rerolls > 0 && (
                   <span className="text-xs text-[var(--text-muted)] ml-1">

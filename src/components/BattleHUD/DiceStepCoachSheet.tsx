@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getFeelNoPain, removeIgnoredWounds } from '../../core/feel-no-pain.ts';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
+import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
+import { getRollReminders } from '../../core/roll-reminders.ts';
 import { applyAttacksToGroup } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
-import { KeywordPill, TermLink } from '../../core/glossary-parser.tsx';
+import { KeywordPill, RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
@@ -279,9 +281,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       };
     }
     if (!oppSlot) return null;
-    const ds = getFactionConfig(oppSlot.factionId).baseline.units.find(
-      (u) => u.id === selectedOpp.unitId
-    );
+    const { baseline } = getFactionConfig(oppSlot.factionId);
+    const ds = baseline.units.find((u) => u.id === selectedOpp.unitId);
     if (!ds) return null;
     const ru = oppSlot.rosterSnapshot.units.find((u) => u.instanceId === selectedOpp.instanceId);
     const loadout = ru ? resolveUnitLoadout(ds, ru, oppSlot.factionId) : null;
@@ -289,12 +290,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     const byMode = mode === 'melee' ? ds.stats.invulnMelee : ds.stats.invulnRanged;
     const baseInvuln = loadout?.effectiveInvuln ?? ds.stats.invuln;
     const invulnLabel = byMode && baseInvuln === ds.stats.invuln ? byMode : baseInvuln;
+    const stats = applyEnhancementStats(
+      { m: ds.stats.m, w: selectedOpp.woundsPerModel, invuln: invulnLabel },
+      ds.stats,
+      findEnhancement(baseline, selectedOpp.enhancementId)
+    );
+    const fnp = Math.min(getFeelNoPain(ds) ?? 7, stats.fnp ?? 7);
     return {
-      toughness: ds.stats.t,
-      save: parseInt(ds.stats.sv, 10) || 7,
-      invuln: invulnLabel ? parseInt(invulnLabel, 10) || undefined : undefined,
+      toughness: stats.t,
+      save: parseInt(stats.sv, 10) || 7,
+      invuln: stats.invuln ? parseInt(stats.invuln, 10) || undefined : undefined,
       wounds: selectedOpp.woundsPerModel,
-      feelNoPain: getFeelNoPain(ds),
+      feelNoPain: fnp < 7 ? fnp : null,
       stealth: (loadout?.effectiveKeywords ?? ds.keywords).some((k) => k.toUpperCase() === 'STEALTH'),
     };
   }, [oppSlot, selectedOpp, mode]);
@@ -368,6 +375,27 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   ]);
 
   if (!isOpen) return null;
+
+  const reminders = [
+    ...getRollReminders({
+      role: 'attack',
+      mode,
+      baseline: faction,
+      unit: selectedLiveUnit,
+      units: battle.liveUnits,
+      detachmentIds: armyRulesOn ? battle.selectedDetachmentIds : [],
+    }),
+    ...(oppSlot
+      ? getRollReminders({
+          role: 'defence',
+          mode,
+          baseline: getFactionConfig(oppSlot.factionId).baseline,
+          unit: selectedOpp,
+          units: oppArmy,
+          detachmentIds: armyRulesOn ? oppSlot.selectedDetachmentIds : [],
+        }).map((r) => ({ ...r, labelZh: `對手的${r.labelZh}` }))
+      : []),
+  ];
 
   const storedIds = selectedLiveUnit?.resolvedWeaponIds ?? [];
   const weapons = availableWeapons.map((w) => ({ ...w.profile, count: w.count }));
@@ -765,6 +793,24 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             </p>
           </details>
           </div>
+        )}
+
+        {!needsTarget && !unitDone && reminders.length > 0 && (
+          <details
+            data-testid="dice-roll-reminders"
+            className="rounded-xl border border-[var(--accent-gold)]/50 bg-[var(--accent-gold-bg)] px-3 text-xs leading-relaxed"
+          >
+            <summary className="py-2.5 font-bold cursor-pointer">
+              下面的數字沒算這些，符合條件就自己加：{reminders.map((r) => r.labelZh).join('、')}
+            </summary>
+            <ul className="pb-2.5 space-y-1.5">
+              {reminders.map((r) => (
+                <li key={r.id}>
+                  <b>{r.labelZh}</b>：<RuleText text={r.textZh} />
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
 
         {/* 4-Step Tabs */}

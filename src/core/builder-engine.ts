@@ -205,6 +205,28 @@ export function isSingle3DpAllowed(battleSize: BattleSizeId, selected: Pick<Deta
   );
 }
 
+/**
+ * What tapping a detachment that is not selected yet does: it always goes in, and whatever no longer fits
+ * beside it comes out (same exclusive tag first, then the oldest until the DP fit).
+ */
+export function pickDetachment(
+  battleSize: BattleSizeId,
+  selected: Detachment[],
+  det: Detachment
+): { ids: string[]; removed: Detachment[]; blockedZh?: string } {
+  const limit = getBattleSizeRules(battleSize).dpLimit;
+  if (det.dpCost > limit && !isSingle3DpAllowed(battleSize, [det])) {
+    return {
+      ids: selected.map((d) => d.id),
+      removed: [],
+      blockedZh: `要 ${det.dpCost} DP，這個規模只有 ${limit} DP`,
+    };
+  }
+  let kept = selected.filter((d) => !(d.exclusiveTag && d.exclusiveTag === det.exclusiveTag));
+  while (kept.length > 0 && kept.reduce((sum, d) => sum + d.dpCost, det.dpCost) > limit) kept = kept.slice(1);
+  return { ids: [...kept.map((d) => d.id), det.id], removed: selected.filter((d) => !kept.includes(d)) };
+}
+
 /** "2/2 DP", or the reason why a lone 3 DP detachment is fine, instead of a "3/2" that looks like a mistake. */
 export function describeDpUsage(
   battleSize: BattleSizeId,
@@ -454,9 +476,9 @@ export function evaluateRoster(
   }
 
   // 4. Faction-specific validators (e.g. T'au Farsight/Ethereal mutex, Custodes Shield Host & Anathema Psykana)
+  // Callers often pass the same registered validators again; running them twice doubled every warning
   const validators = [
-    ...getFactionValidators(faction.factionId),
-    ...(extraValidators ?? []),
+    ...new Set([...getFactionValidators(faction.factionId), ...(extraValidators ?? [])]),
   ];
   if (validators.length > 0) {
     const ctx = { roster, faction, unitMap, selectedDetachments };

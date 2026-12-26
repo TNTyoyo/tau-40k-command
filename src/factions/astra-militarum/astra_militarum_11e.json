@@ -18,7 +18,7 @@
       "nameEn": "Voice of Command",
       "nameZh": "指揮號令 (Voice of Command · 6 大標準號令)",
       "textEn": "Issued in your Command phase (after Battle-shock tests) or after disembarking/arriving. Max 1 active Order per unit (new replaces old); Battle-shocked units cannot receive Orders and lose active Orders immediately.",
-      "textZh": "11 版務必於**戰鬥震懾測試後**下達號令，已震懾單位無法領取！每隊同時最多生效 1 道號令（新號令覆蓋舊號令），持續至下個我方指揮階段自動清空。"
+      "textZh": "11 版務必於戰鬥震懾測試後下達號令，已震懾單位無法領取！每隊同時最多生效 1 道號令（新號令覆蓋舊號令），持續至下個我方指揮階段自動清空。"
     },
     {
       "id": "am-army-dual-leader",
@@ -47,7 +47,7 @@
       "ruleName": "Born Soldiers",
       "ruleNameZh": "天生戰士 (Born Soldiers)",
       "ruleText": "REGIMENT ranged attacks vs non-Monster/Vehicle targets gain [LETHAL HITS]; SQUADRON ranged attacks vs Monster/Vehicle targets gain [LETHAL HITS].",
-      "ruleTextZh": "步兵團 (`REGIMENT`) 射擊非巨獸/載具獲 **[致命命中]**；裝甲中隊 (`SQUADRON`) 射擊巨獸/載具獲 **[致命命中]**！最均衡經典的新手首選（可再搭 1 DP 副分遣隊如橋頭堡突擊或標定部隊）。",
+      "ruleTextZh": "步兵團 (REGIMENT) 射擊非巨獸/載具獲 [致命命中]；裝甲中隊 (SQUADRON) 射擊巨獸/載具獲 [致命命中]！最均衡經典的新手首選（可再搭 1 DP 副分遣隊如橋頭堡突擊或標定部隊）。",
       "enhancements": [
         {
           "id": "am-enh-ca-death-mask",
@@ -275,7 +275,7 @@
       "ruleName": "Ruthless Discipline",
       "ruleNameZh": "鐵血紀律 (Ruthless Discipline)",
       "ruleText": "Add 1 to the number of Orders each ASTRA MILITARUM OFFICER can issue. While affected by an Order, models re-roll Hit rolls of 1. Has ABHUMAN tag.",
-      "ruleTextZh": "全軍所有軍官號令數量 **+1**，且任何領取號令的單位全攻擊**重擲命中 1**！具 `[ABHUMAN]` 互斥標籤。",
+      "ruleTextZh": "全軍所有軍官號令數量 +1，且任何領取號令的單位全攻擊重擲命中 1！具 [ABHUMAN] 互斥標籤。",
       "enhancements": [
         {
           "id": "am-enh-gc-laud-hailer",
@@ -486,7 +486,7 @@
       "ruleName": "Iron Tread",
       "ruleNameZh": "鋼鐵履帶 (Iron Tread)",
       "ruleText": "Each time a SQUADRON unit Advances, auto-Advance +6\" and it can move within Engagement Range of enemies during that move (must end outside).",
-      "ruleTextZh": "全軍裝甲中隊 (`SQUADRON`) 突進免擲骰固定 **+6\"**，搭配 1 CP 穿牆與突進射擊打造極速坦克洪流！",
+      "ruleTextZh": "全軍裝甲中隊 (SQUADRON) 突進免擲骰固定 +6\"，搭配 1 CP 穿牆與突進射擊打造極速坦克洪流！",
       "enhancements": [
         {
           "id": "am-enh-hoe-calm-under-fire",
@@ -625,7 +625,7 @@
           "targetEn": "One ASTRA MILITARUM VEHICLE.",
           "targetZh": "1 輛星界軍載具。",
           "effectEn": "Move horizontally through terrain features as if they were not there!",
-          "effectZh": "本階段坦克可直接**水平穿過廢墟地形**！"
+          "effectZh": "本階段坦克可直接水平穿過廢墟地形！"
         },
         {
           "id": "am-st-hoe-furious-cannonade",
@@ -679,7 +679,7 @@
       "ruleName": "Armoured Fist",
       "ruleNameZh": "裝甲之拳 (Armoured Fist)",
       "ruleText": "Each time an ASTRA MILITARUM model makes a ranged attack in a turn in which it disembarked from a TRANSPORT, add 1 to the Wound roll.",
-      "ruleTextZh": "凡於本回合自運輸載具下車的星界軍模型，遠程攻擊一律 **致傷骰 +1**！奇美拉＋卡斯津／歐格林的終極機步玩法。",
+      "ruleTextZh": "凡於本回合自運輸載具下車的星界軍模型，遠程攻擊一律 致傷骰 +1！奇美拉＋卡斯津／歐格林的終極機步玩法。",
       "enhancements": [
         {
           "id": "am-enh-ma-sacred-unguents",
@@ -889,7 +889,7 @@
       "ruleName": "Masters of Camouflage",
       "ruleNameZh": "偽裝大師 (Masters of Camouflage)",
       "ruleText": "Friendly ASTRA MILITARUM units (excluding TITANIC units) have Stealth against ranged attacks made from more than 12\" away (v1.7). Has RECON tag.",
-      "ruleTextZh": "全軍非泰坦星界軍單位被 12\" 外敵軍遠程射擊時一律擁有 [隱匿 Stealth]（且依 24.18 令敵方 [無視掩體] 無效）！具 `[RECON]` 互斥標籤（不可與標定部隊同選）。",
+      "ruleTextZh": "全軍非泰坦星界軍單位被 12\" 外敵軍遠程射擊時一律擁有 [隱匿 Stealth]（且依 24.18 令敵方 [無視掩體] 無效）！具 [RECON] 互斥標籤（不可與標定部隊同選）。",
       "enhancements": [
         {
           "id": "am-enh-re-scare-gas",
@@ -1329,7 +1329,7 @@
       "ruleName": "Squadron Command",
       "ruleNameZh": "裝甲中隊指揮 (Squadron Command)",
       "ruleText": "Non-Artillery SQUADRON units with W <= 12 gain ARMOURED SKIRMISHER. All OFFICERS can issue Orders to SQUADRON units, plus unlock On My Signal Order (reactive D6\" move when enemy ends within 8\").",
-      "ruleTextZh": "11 版全新分遣隊！血量 ≤12 之非火砲裝甲中隊獲 `ARMOURED SKIRMISHER`，全軍軍官皆可直接指揮坦克，並解鎖專屬號令「聽我訊號」（敵停 8\" 內反應移 D6\"）！",
+      "ruleTextZh": "11 版全新分遣隊！血量 ≤12 之非火砲裝甲中隊獲 ARMOURED SKIRMISHER，全軍軍官皆可直接指揮坦克，並解鎖專屬號令「聽我訊號」（敵停 8\" 內反應移 D6\"）！",
       "enhancements": [
         {
           "id": "am-enh-ai-master-manoeuvrist",
@@ -1400,7 +1400,7 @@
           "restrictionEn": "TECH-PRIEST ENGINSEER only.",
           "restrictionZh": "僅限引擎先知。",
           "textEn": "Friendly ARMOURED SKIRMISHER units within 3\" gain Feel No Pain 5+!",
-          "textZh": "3\" 內輕甲裝甲散兵獲得 **5+ 無懼傷痛**！",
+          "textZh": "3\" 內輕甲裝甲散兵獲得 5+ 無懼傷痛！",
           "eligibleUnitIds": [
             "am-tech-priest-enginseer"
           ]
@@ -1500,7 +1500,7 @@
           "targetEn": "That ARMOURED SKIRMISHER unit.",
           "targetZh": "該裝甲散兵。",
           "effectEn": "Enemy hit loses Cover and other ARMOURED SKIRMISHER attacks vs it gain +2 Strength!",
-          "effectZh": "命中目標剝除掩體，且友軍輕甲散兵再打它一律 **S +2**！"
+          "effectZh": "命中目標剝除掩體，且友軍輕甲散兵再打它一律 S +2！"
         },
         {
           "id": "am-st-ai-opening-salvo",
@@ -1534,7 +1534,7 @@
       "ruleName": "Ceaseless Cannonade",
       "ruleNameZh": "無休砲轟 (Ceaseless Cannonade)",
       "ruleText": "Select 1+ TITANIC units to gain CHARACTER (can take Enhancements & be Warlord!). TITANIC & SQUADRON units can shoot enemy units in Engagement Range (even Blast!) without -1 Hit penalty!",
-      "ruleTextZh": "11 版毒刃超重坦專屬！可將超重型戰車升級為 **CHARACTER（可裝強化甚至當戰帥！）**，且泰坦與坦克可無減益朝貼臉敵軍連開爆破砲，前提是該敵軍沒有與其他友軍接戰。",
+      "ruleTextZh": "11 版毒刃超重坦專屬！可將超重型戰車升級為 CHARACTER（可裝強化甚至當戰帥！），且泰坦與坦克可無減益朝貼臉敵軍連開爆破砲，前提是該敵軍沒有與其他友軍接戰。",
       "enhancements": [
         {
           "id": "am-enh-sh-engine-speaker",
@@ -1845,7 +1845,7 @@
       "ruleName": "Absolutist Principles",
       "ruleNameZh": "絕對紀律 (Absolutist Principles)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
-      "ruleTextZh": "盾牌歐格林、歐格林與鼠人狙擊手獲得 `[ABHUMAN]` 關鍵字；政委可下達「瞄準射擊」，也能對亞人單位下令；政委與鼠人每階段 1 次可標記 18\" 內 1 支可見敵軍，友軍射擊它獲 [無視掩體]。具 `[ABHUMAN]` 互斥標籤。",
+      "ruleTextZh": "盾牌歐格林、歐格林與鼠人狙擊手獲得 [ABHUMAN] 關鍵字；政委可下達「瞄準射擊」，也能對亞人單位下令；政委與鼠人每階段 1 次可標記 18\" 內 1 支可見敵軍，友軍射擊它獲 [無視掩體]。具 [ABHUMAN] 互斥標籤。",
       "enhancements": [
         {
           "id": "am-enh-aa-exemplar-duty",
@@ -1958,7 +1958,7 @@
       "ruleName": "Designated Targets",
       "ruleNameZh": "標定目標 (Designated Targets)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
-      "ruleTextZh": "偵察哨兵與具煙霧關鍵字的步兵：射擊階段可標定 24\" 內 1 支可見敵軍（偵測距離 +3\"），並可每階段 1 次標記 18\" 內 1 支敵軍，使友軍射擊它獲 [無視掩體]。具 `[RECON]` 互斥標籤。",
+      "ruleTextZh": "偵察哨兵與具煙霧關鍵字的步兵：射擊階段可標定 24\" 內 1 支可見敵軍（偵測距離 +3\"），並可每階段 1 次標記 18\" 內 1 支敵軍，使友軍射擊它獲 [無視掩體]。具 [RECON] 互斥標籤。",
       "enhancements": [
         {
           "id": "am-enh-df-long-range-scout",
@@ -3622,7 +3622,7 @@
         {
           "id": "am-rogal-dorn-commander-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -3768,7 +3768,7 @@
             {
               "id": "am-rogal-dorn-commander-opt4-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-rogal-dorn-commander-heavy-bolter",
                 "am-rogal-dorn-commander-heavy-bolter"
@@ -4016,7 +4016,7 @@
         {
           "id": "am-w-lrc-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -4222,7 +4222,7 @@
             {
               "id": "am-leman-russ-commander-opt2-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-lrc-hb-hull"
               ],
@@ -4259,7 +4259,7 @@
             {
               "id": "am-leman-russ-commander-opt3-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-lrc-hb-hull",
                 "am-w-lrc-hb-hull"
@@ -12384,7 +12384,7 @@
         {
           "id": "am-cadian-heavy-weapons-squad-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -12510,7 +12510,7 @@
         {
           "id": "am-cadian-heavy-weapons-squad-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "am-cadian-heavy-weapons-squad-opt1-std",
@@ -12518,7 +12518,7 @@
             {
               "id": "am-cadian-heavy-weapons-squad-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-cadian-heavy-weapons-squad-opt1-1",
@@ -12623,7 +12623,7 @@
         {
           "id": "am-catachan-heavy-weapons-squad-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -12749,7 +12749,7 @@
         {
           "id": "am-catachan-heavy-weapons-squad-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "am-catachan-heavy-weapons-squad-opt1-std",
@@ -12757,7 +12757,7 @@
             {
               "id": "am-catachan-heavy-weapons-squad-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-catachan-heavy-weapons-squad-opt1-1",
@@ -13277,7 +13277,7 @@
         {
           "id": "am-w-chim-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -13387,7 +13387,7 @@
         {
           "id": "am-chimera-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "am-chimera-opt1-std",
@@ -13395,7 +13395,7 @@
             {
               "id": "am-chimera-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-chimera-opt1-1",
@@ -13426,7 +13426,7 @@
             {
               "id": "am-chimera-opt2-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-chim-hb"
               ],
@@ -14255,7 +14255,7 @@
         {
           "id": "am-rogal-dorn-battle-tank-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -14401,7 +14401,7 @@
             {
               "id": "am-rogal-dorn-battle-tank-opt4-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-rogal-dorn-battle-tank-heavy-bolter",
                 "am-rogal-dorn-battle-tank-heavy-bolter"
@@ -14510,7 +14510,7 @@
         {
           "id": "am-w-leman-russ-battle-tank-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -14664,7 +14664,7 @@
             {
               "id": "am-leman-russ-battle-tank-opt1-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-battle-tank-hb-hull"
               ],
@@ -14701,7 +14701,7 @@
             {
               "id": "am-leman-russ-battle-tank-opt2-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-battle-tank-hb-hull",
                 "am-w-leman-russ-battle-tank-hb-hull"
@@ -14886,7 +14886,7 @@
         {
           "id": "am-w-leman-russ-exterminator-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -15040,7 +15040,7 @@
             {
               "id": "am-leman-russ-exterminator-opt1-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-exterminator-hb-hull"
               ],
@@ -15077,7 +15077,7 @@
             {
               "id": "am-leman-russ-exterminator-opt2-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-exterminator-hb-hull",
                 "am-w-leman-russ-exterminator-hb-hull"
@@ -15261,7 +15261,7 @@
         {
           "id": "am-w-leman-russ-demolisher-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -15415,7 +15415,7 @@
             {
               "id": "am-leman-russ-demolisher-opt1-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-demolisher-hb-hull"
               ],
@@ -15452,7 +15452,7 @@
             {
               "id": "am-leman-russ-demolisher-opt2-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-demolisher-hb-hull",
                 "am-w-leman-russ-demolisher-hb-hull"
@@ -15636,7 +15636,7 @@
         {
           "id": "am-w-leman-russ-vanquisher-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -15790,7 +15790,7 @@
             {
               "id": "am-leman-russ-vanquisher-opt1-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-vanquisher-hb-hull"
               ],
@@ -15827,7 +15827,7 @@
             {
               "id": "am-leman-russ-vanquisher-opt2-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-vanquisher-hb-hull",
                 "am-w-leman-russ-vanquisher-hb-hull"
@@ -16027,7 +16027,7 @@
         {
           "id": "am-w-leman-russ-executioner-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -16181,7 +16181,7 @@
             {
               "id": "am-leman-russ-executioner-opt1-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-executioner-hb-hull"
               ],
@@ -16218,7 +16218,7 @@
             {
               "id": "am-leman-russ-executioner-opt2-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-executioner-hb-hull",
                 "am-w-leman-russ-executioner-hb-hull"
@@ -16403,7 +16403,7 @@
         {
           "id": "am-w-leman-russ-eradicator-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -16557,7 +16557,7 @@
             {
               "id": "am-leman-russ-eradicator-opt1-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-eradicator-hb-hull"
               ],
@@ -16594,7 +16594,7 @@
             {
               "id": "am-leman-russ-eradicator-opt2-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-eradicator-hb-hull",
                 "am-w-leman-russ-eradicator-hb-hull"
@@ -16776,7 +16776,7 @@
         {
           "id": "am-w-leman-russ-punisher-hb-hull",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -16930,7 +16930,7 @@
             {
               "id": "am-leman-russ-punisher-opt1-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-punisher-hb-hull"
               ],
@@ -16967,7 +16967,7 @@
             {
               "id": "am-leman-russ-punisher-opt2-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-leman-russ-punisher-hb-hull",
                 "am-w-leman-russ-punisher-hb-hull"
@@ -17876,7 +17876,7 @@
         {
           "id": "am-hellhound-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -17989,7 +17989,7 @@
             {
               "id": "am-hellhound-opt2-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "am-hellhound-heavy-bolter"
               ],
@@ -18355,7 +18355,7 @@
         {
           "id": "am-w-bas-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -18419,7 +18419,7 @@
         {
           "id": "am-basilisk-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "am-basilisk-opt1-std",
@@ -18427,7 +18427,7 @@
             {
               "id": "am-basilisk-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-basilisk-opt1-1",
@@ -18529,7 +18529,7 @@
         {
           "id": "am-w-man-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -18610,7 +18610,7 @@
         {
           "id": "am-manticore-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "am-manticore-opt1-std",
@@ -18618,7 +18618,7 @@
             {
               "id": "am-manticore-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-manticore-opt1-1",
@@ -18720,7 +18720,7 @@
         {
           "id": "am-w-wyv-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -18801,7 +18801,7 @@
         {
           "id": "am-wyvern-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "am-wyvern-opt1-std",
@@ -18809,7 +18809,7 @@
             {
               "id": "am-wyvern-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-wyvern-opt1-1",
@@ -18905,7 +18905,7 @@
         {
           "id": "am-w-hyd-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -18985,7 +18985,7 @@
         {
           "id": "am-hydra-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "am-hydra-opt1-std",
@@ -18993,7 +18993,7 @@
             {
               "id": "am-hydra-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-hydra-opt1-1",
@@ -19095,7 +19095,7 @@
         {
           "id": "am-w-ds-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -19177,7 +19177,7 @@
         {
           "id": "am-deathstrike-opt1",
           "nameEn": "Replace Heavy bolter",
-          "nameZh": "替換：車體重型爆彈槍",
+          "nameZh": "替換：重型爆彈槍",
           "kind": "weapon-swap",
           "scope": "unit-wide",
           "defaultChoiceId": "am-deathstrike-opt1-std",
@@ -19185,7 +19185,7 @@
             {
               "id": "am-deathstrike-opt1-std",
               "labelEn": "Heavy bolter (default)",
-              "labelZh": "車體重型爆彈槍（預設）"
+              "labelZh": "重型爆彈槍（預設）"
             },
             {
               "id": "am-deathstrike-opt1-1",
@@ -19423,7 +19423,7 @@
         {
           "id": "am-w-valk-hb",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -19521,7 +19521,7 @@
             {
               "id": "am-valkyrie-opt3-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "am-w-valk-hb",
                 "am-w-valk-hb"

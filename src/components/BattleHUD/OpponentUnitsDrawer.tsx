@@ -12,10 +12,12 @@ import {
   X,
 } from 'lucide-react';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
 import { getEnhancementView } from '../../core/enhancement-view.ts';
 import { EnhancementNote } from '../common/EnhancementNote.tsx';
 import { getOpponentLiveUnits, QUICK_TARGET_NAME_MAX, QUICK_TARGET_TEMPLATES, quickTargetSpec } from '../../core/quick-targets.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
+import { nameImportedRoster } from '../../core/ready-rosters.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { FORCE_DISPOSITION_MAP } from '../../data/mission-deck-11e.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -67,7 +69,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
   const handleImportCode = () => {
     setImportError(null);
     try {
-      const parsed = decodeRosterShareCode(codeInput);
+      const parsed = nameImportedRoster(decodeRosterShareCode(codeInput));
       onAttachOpponentRoster(parsed);
       setCodeInput('');
       setShowImportBox(false);
@@ -227,6 +229,13 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
               const ds = unitMap.get(lu.unitId);
               const ru = rosterUnitMap.get(lu.instanceId);
               const loadout = ds && ru && oppSlot ? resolveUnitLoadout(ds, ru, oppSlot.factionId) : null;
+              const stats = ds
+                ? applyEnhancementStats(
+                    { m: ds.stats.m, w: lu.woundsPerModel, invuln: loadout?.effectiveInvuln ?? ds.stats.invuln },
+                    ds.stats,
+                    oppFaction ? findEnhancement(oppFaction, lu.enhancementId) : undefined
+                  )
+                : null;
               const isDead = lu.deploymentStatus === 'destroyed';
               const isExpanded = Boolean(expandedIds[lu.instanceId]);
               const totalRemW = isDead
@@ -350,16 +359,16 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
                   )}
 
                   {/* Core Defensive Stats Bar (T / Sv / InSv / W) */}
-                  {ds && (
+                  {ds && stats && (
                     <div className="grid grid-cols-7 gap-1 text-center font-mono-hud text-[11px]">
                       {[
-                        ['M', ds.stats.m],
-                        ['T', String(ds.stats.t)],
-                        ['Sv', ds.stats.sv],
-                        ['InSv', loadout?.effectiveInvuln ?? ds.stats.invuln ?? '-'],
+                        ['M', stats.m],
+                        ['T', String(stats.t)],
+                        ['Sv', stats.sv],
+                        ['InSv', stats.invuln ?? '-'],
                         ['W', String(lu.woundsPerModel)],
                         ['Ld', ds.stats.ld],
-                        ['OC', String(ds.stats.oc)],
+                        ['OC', String(stats.oc)],
                       ].map(([lbl, val]) => (
                         <div
                           key={lbl}

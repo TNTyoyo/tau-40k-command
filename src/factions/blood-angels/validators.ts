@@ -36,7 +36,7 @@ export const BLOOD_ANGELS_ROSTER_VALIDATORS: FactionRosterValidator[] = [
         issues.push({
           severity: 'error',
           code: 'BA_ENH_JUMP_PACK_ONLY',
-          messageZh: `緋紅矛尖強化僅限噴射背包角色 (JUMP PACK) 裝備（「${unitLabel}」不具 JUMP PACK 關鍵字）！`,
+          messageZh: `緋紅矛尖強化僅限跳躍背包角色 (JUMP PACK) 裝備（「${unitLabel}」不具 JUMP PACK 關鍵字）！`,
         });
       }
 

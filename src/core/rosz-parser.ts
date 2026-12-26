@@ -318,7 +318,29 @@ function expandCompactPayload(raw: Record<string, unknown>): Record<string, unkn
   };
 }
 
+/**
+ * The code inside whatever was copied, so a chat message around it does no harm.
+ * A messenger may also break the long code over several lines: then only the text without spaces holds all of it.
+ */
+function findShareCodes(text: string): string[] {
+  const pattern = /(?:40K11E|TAU11E)[:：][\w+/=-]+/i;
+  return [text, text.replace(/\s+/g, '')].flatMap((t) => pattern.exec(t)?.[0].replace('：', ':') ?? []);
+}
+
 export function decodeRosterShareCode(code: string): ArmyRoster {
+  // Checked first: no work on text that is far too long to be a code
+  const found = code.length > MAX_SHARE_CODE_CHARS * 2 ? [] : [...new Set(findShareCodes(code))];
+  if (found.length < 2) return decodeBareShareCode(found[0] ?? code);
+  try {
+    return decodeBareShareCode(found[0]);
+  } catch (err) {
+    // Too big stays too big: only a code cut by the chat is worth a second look
+    if (err instanceof Error && err.message.includes('安全')) throw err;
+    return decodeBareShareCode(found[1]);
+  }
+}
+
+function decodeBareShareCode(code: string): ArmyRoster {
   const trimmed = code.trim().replace(/\s+/g, '');
   if (!trimmed) {
     throw new Error('請貼上軍表代碼（40K11E: 開頭的一串字）');
@@ -335,7 +357,8 @@ export function decodeRosterShareCode(code: string): ArmyRoster {
     }
     try {
       const compressed = base64UrlToBytes(body);
-      const inflated = inflateSync(compressed);
+      // A fixed buffer: a decompression bomb can never grow past the limit in memory
+      const inflated = inflateSync(compressed, { out: new Uint8Array(MAX_XML_BYTES + 1) });
       if (inflated.byteLength > MAX_XML_BYTES) {
         throw new Error('軍表代碼解壓後超過安全大小上限');
       }

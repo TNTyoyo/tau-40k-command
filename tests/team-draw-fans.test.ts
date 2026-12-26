@@ -53,3 +53,20 @@ test('每輪至少一位不擅長用軟體的人，至少一半的人從零組�
   assert.ok(knowsTheGame > 600, '多數時候要有懂戰鎚但不擅長用軟體的人');
   assert.ok(ready > 0, '偶爾也要有人用範本');
 });
+
+test('每輪至少一半是新人，同一種新人不會很快又出現', () => {
+  for (const count of [2, 3, 4, 6]) {
+    let history: Fan[] = [];
+    for (let seed = 1; seed <= 150; seed++) {
+      const fans = drawFans(count, seed, FACTIONS, history);
+      assert.ok(fans.filter((f) => f.level === 'new').length >= count / 2, `seed ${seed}`);
+      const lastNew = history.filter((f) => f.level === 'new').slice(-10).map((f) => f.experience);
+      for (const f of fans.filter((x) => x.level === 'new')) {
+        assert.ok(!lastNew.includes(f.experience), `seed ${seed}: ${f.experience}`);
+      }
+      history = [...history, ...fans];
+    }
+  }
+  const allNew = drawFans(4, 7, FACTIONS, [], 4);
+  assert.ok(allNew.every((f) => f.level === 'new'));
+});

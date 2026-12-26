@@ -75,6 +75,7 @@ import { ReactionBar } from './ReactionBar.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 import { EnhancementNote } from '../common/EnhancementNote.tsx';
+import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
 import { getEnhancementView } from '../../core/enhancement-view.ts';
 import { withStratagemBlocks } from '../../core/reaction-bar.ts';
 
@@ -2129,6 +2130,17 @@ export const BattleHudPage: React.FC = () => {
                 const ds = unitMap.get(lu.unitId);
                 const ru = rosterUnitMap.get(lu.instanceId);
                 const synth = ds && ru ? resolveUnitLoadout(ds, ru, battle.factionId) : null;
+                const stats = ds
+                  ? applyEnhancementStats(
+                      {
+                        m: synth?.effectiveMove ?? ds.stats.m,
+                        w: lu.woundsPerModel,
+                        invuln: synth?.effectiveInvuln ?? ds.stats.invuln,
+                      },
+                      ds.stats,
+                      findEnhancement(faction, lu.enhancementId)
+                    )
+                  : null;
                 const attachedLeaders = attachedByBodyguard.get(lu.instanceId) ?? [];
                 const belowHalf = isAtOrBelowHalfStrength(lu, battle.liveUnits);
                 const damaged = isDamagedVehicle(lu, ds?.stats.damagedThreshold);
@@ -2331,15 +2343,16 @@ export const BattleHudPage: React.FC = () => {
                     </div>
 
                     {/* Official 40K App-Style 7-Stat Nameplate (M / T / Sv / InSv / W / Ld / OC) */}
-                    {ds && (
+                    {ds && stats && (
                       <UnitStatNameplate
-                        m={synth?.effectiveMove ?? ds.stats.m}
-                        t={ds.stats.t}
-                        sv={ds.stats.sv}
-                        invuln={synth?.effectiveInvuln ?? ds.stats.invuln}
+                        m={stats.m}
+                        t={stats.t}
+                        sv={stats.sv}
+                        invuln={stats.invuln}
+                        enhanced={stats.changed}
                         w={lu.woundsPerModel}
                         ld={ds.stats.ld}
-                        oc={ds.stats.oc}
+                        oc={stats.oc}
                         moveBuffed={Boolean(synth && synth.effectiveMove !== ds.stats.m)}
                         invulnBuffed={Boolean(
                           synth?.effectiveInvuln && synth.effectiveInvuln !== ds.stats.invuln

@@ -246,12 +246,12 @@
     {
       "id": "cd-shadow-legion",
       "nameEn": "Shadow Legion",
-      "nameZh": "暗影軍團（比拉克混編）",
+      "nameZh": "暗影軍團（貝拉科混編）",
       "dpCost": 2,
       "ruleName": "First Prince of Chaos & Thralls of the First Prince",
       "ruleNameZh": "首位混沌親王（四神專屬強化 ＋ 禁帶他神史詩英雄與惡魔親王）",
       "ruleText": "Your army cannot include Epic Heroes or Daemon Princes other than Be'lakor. Units gain allegiance buffs: KHORNE (shoot & charge after Advancing), TZEENTCH (Stealth & -1 to Hit in melee), NURGLE (-1 to Wound when S > T), SLAANESH (cannot be targeted by Overwatch), and Be'lakor/Undivided allies gain Dark Pacts (Be'lakor passes automatically).",
-      "ruleTextZh": "禁止編入除【比拉克】外的任何史詩英雄與惡魔親王，但全軍依神祇各獲強大常駐 Buff：恐虐【突進後可射擊衝鋒】、奸奇【隱匿 ＋ 近戰被命中 -1】、納垢【高 S 攻擊致傷 -1】、色孽【禁敵警戒】、比拉克與無分盟友獲【黑暗契約】（比拉克自動通過）！可編入混沌星際戰士單位（1,000 分場上限 500 分／2,000 分場上限 1,000 分）。",
+      "ruleTextZh": "禁止編入除【貝拉科】外的任何史詩英雄與惡魔親王，但全軍依神祇各獲強大常駐 Buff：恐虐【突進後可射擊衝鋒】、奸奇【隱匿 ＋ 近戰被命中 -1】、納垢【高 S 攻擊致傷 -1】、色孽【禁敵警戒】、貝拉科與無分盟友獲【黑暗契約】（貝拉科自動通過）！可編入混沌星際戰士單位（1,000 分場上限 500 分／2,000 分場上限 1,000 分）。",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -1588,7 +1588,7 @@
     {
       "id": "cd-belakor",
       "nameEn": "Be'lakor",
-      "nameZh": "比拉克",
+      "nameZh": "貝拉科",
       "role": "Epic Hero",
       "maxCopies": 1,
       "isEpicHero": true,

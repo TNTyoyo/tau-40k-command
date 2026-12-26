@@ -89,7 +89,7 @@
     ],
     "category": "core",
     "searchOnly": true,
-    "plainZh": "這個單位一次最多走幾吋（1 吋約 2.5 公分）。",
+    "plainZh": "這個單位一次最多走幾吋（1 吋約 2.5 公分）。數字後面的 \" 就是「吋」。",
     "coreRule": "移動階段每個模型最多可移動 M 所寫的距離。",
     "is11eChanged": false,
     "tableExampleZh": "例如：M 6\" 就是拿尺量 6 吋以內。",
@@ -125,7 +125,7 @@
     ],
     "category": "core",
     "searchOnly": true,
-    "plainZh": "被打傷後，擲骰看護甲有沒有擋下來。",
+    "plainZh": "被打傷後，擲骰看護甲有沒有擋下來。3+ 就是擲 3 以上擋下；7+ 代表沒有護甲，骰子擲不到。",
     "coreRule": "被致傷的一方為每次攻擊擲 1D6，達到 Sv 就擋下；武器的 AP 會讓這個數字變差。",
     "is11eChanged": false,
     "tableExampleZh": "例如：Sv 3+ 遇到 AP -1，要擲 4 以上才擋得住。",
@@ -937,9 +937,9 @@
     "coreRule": "第一戰輪開始前可執行一次至多 X\" 的正常移動（不可進入敵方 8\" 內）；若全員具斥候，乘載之專屬運輸載具亦可一同斥候移動。",
     "is11eChanged": false,
     "factionTips": {
-      "tau": "探路者小隊與克魯特肉食者具備 7\" 斥候，先攻搶點、後攻縮回掩體。"
+      "tau": "探路者小隊與克魯特肉食者具備 7\" 斥候，先手搶點、後手縮回掩體。"
     },
-    "tableExampleZh": "例如：開戰前（決定先攻後）可免費先走一段 Scouts 距離，搶占地形或退回掩體。"
+    "tableExampleZh": "例如：開戰前（決定先手後）可免費先走一段 Scouts 距離，搶占地形或退回掩體。"
   },
   {
     "id": "deep-strike",
@@ -990,7 +990,7 @@
       "space-marines": "v1.7 更新：暗鴉守衛「影標之爪 (Shadowmark Talon)」隱匿規則統一標註為 12\" 外生效。",
       "adeptus-mechanicus": "v1.7 更新：「護教軍獵手大隊」友軍隱匿改為 12\" 外生效。",
       "astra-militarum": "v1.7 更新：「偵察部隊 (Recon Element)」全軍隱匿改為 12\" 外生效。",
-      "chaos-daemons": "v1.7 更新：比拉克／惡魔親王之隱匿保護光環統一標註為 12\" 外生效。",
+      "chaos-daemons": "v1.7 更新：貝拉科／惡魔親王之隱匿保護光環統一標註為 12\" 外生效。",
       "thousand-sons": "v1.7 更新：奸奇惡魔親王 6\" 隱匿光環改為 12\" 外擁有 [隱匿]。",
       "chaos-knights": "v1.7 更新：恐懼使者「[3] 黑暗」改為 12\" 外擁有 [隱匿]。"
     },
@@ -1497,10 +1497,10 @@
     ],
     "category": "core",
     "plainZh": "近戰階段最優先出手！即使沒有衝鋒，也與衝鋒單位同列「先攻」優先順位。",
-    "coreRule": "具備 [先攻] (FIGHTS FIRST) 的單位於近戰階段「先攻」步驟優先選定搏鬥（由非當前回合玩家先選第一支先攻單位，雙方交替）。",
+    "coreRule": "具備 [先攻] (FIGHTS FIRST) 的單位於近戰階段「先攻」步驟優先選定搏鬥（由輪到回合的玩家先選，雙方交替；雙方先攻單位都打完，才輪到其他單位）。",
     "is11eChanged": false,
     "factionTips": {
-      "adeptus-custodes": "「帝國使節 (Emissaries Imperatus)」分遣隊讓全軍友軍禁軍單位獲得 [先攻]，在對手回合能搶在敵方衝鋒單位前先手反擊！"
+      "adeptus-custodes": "「帝國使節 (Emissaries Imperatus)」分遣隊讓全軍友軍禁軍單位獲得 [先攻]，在對手回合能搶在敵方衝鋒單位前搶先反擊！"
     },
     "sourceLabel": "11 版核心規則",
     "updatedAt": "2026-11-30",
@@ -2179,6 +2179,8 @@
     "id": "sm-combat-doctrines",
     "terms": [
       "戰術準則",
+      "突擊準則",
+      "毀滅準則",
       "Combat Doctrines",
       "Assault Doctrine",
       "Devastator Doctrine",

@@ -13,13 +13,22 @@ export function getDefaultPracticeOpponentId(factionId: string): string {
   return isMarine ? 'tau' : 'space-marines';
 }
 
+const OWN_ROSTER_NAME = '我的模型軍表';
+
+/** A list someone sent still carries the name their app gave it; "mine" would be wrong on this phone. */
+export const nameImportedRoster = (roster: ArmyRoster): ArmyRoster =>
+  roster.name.endsWith(OWN_ROSTER_NAME)
+    ? { ...roster, name: `${roster.name.slice(0, -OWN_ROSTER_NAME.length)}匯入的軍表` }
+    : roster;
+
 /** Blank 1,000-point list: every faction starts here until the player picks units or a ready-made army. */
 export function createEmptyRoster(cfg: FactionConfig): ArmyRoster {
   const detachment =
+    cfg.baseline.detachments.find((d) => d.id === cfg.openingDetachmentId) ??
     cfg.baseline.detachments.find((d) => d.dpCost <= 2) ?? cfg.baseline.detachments[0];
   return {
     id: `owned-${cfg.id}-${Date.now()}`,
-    name: `${cfg.nameZh}・我的模型軍表`,
+    name: `${cfg.nameZh}・${OWN_ROSTER_NAME}`,
     factionId: cfg.id,
     battleSize: 'incursion',
     selectedDetachmentIds: detachment ? [detachment.id] : [],

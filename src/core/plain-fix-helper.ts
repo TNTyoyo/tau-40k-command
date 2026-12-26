@@ -7,7 +7,8 @@ import type {
   ForceDispositionId,
   ValidationIssue,
 } from '../types/schema.ts';
-import { isUnitEligibleForEnhancements, type RosterSummary } from './builder-engine.ts';
+import { evaluateRoster, isUnitEligibleForEnhancements, pickDetachment, type RosterSummary } from './builder-engine.ts';
+import { plainName } from './roll-reminders.ts';
 import { findUnattachedSupports, getLeadOptions, getRosterUnitLabels } from './roster-attachments.ts';
 
 export type PlainFixActionType =
@@ -17,6 +18,7 @@ export type PlainFixActionType =
   | 'SWITCH_TO_INCURSION'
   | 'SWITCH_TO_STRIKE_FORCE'
   | 'KEEP_FIRST_DETACHMENT'
+  | 'SWITCH_DETACHMENT'
   | 'REMOVE_EXCESS_COPY'
   | 'REMOVE_LAST_ENHANCEMENT'
   | 'FIX_WARGEAR'
@@ -34,6 +36,7 @@ export interface PlainFixItem {
   actionType?: PlainFixActionType;
   targetInstanceId?: string;
   targetUnitId?: string;
+  targetDetachmentId?: string;
 }
 
 /** Units the faction validators treat as Supreme Commander even without that keyword in the data. */
@@ -44,6 +47,29 @@ const SUPREME_COMMANDER_IDS = new Set([
   'admech-belisarius-cawl',
   'admech-thulia-ghuld',
 ]);
+
+/** A detachment under which this problem is gone and no new one appears; null when the detachment is not the cause. */
+function findDetachmentWithout(
+  roster: ArmyRoster,
+  faction: FactionBaselineData,
+  summary: RosterSummary,
+  code: string
+): Detachment | null {
+  const known = new Set(summary.issues.filter((i) => i.severity === 'error').map((i) => i.code));
+  known.delete(code);
+  return (
+    faction.detachments.find((det) => {
+      if (roster.selectedDetachmentIds.includes(det.id) || pickDetachment(roster.battleSize, [], det).blockedZh) {
+        return false;
+      }
+      const { issues } = evaluateRoster({ ...roster, selectedDetachmentIds: [det.id] }, faction);
+      return issues.every((i) => i.severity !== 'error' || known.has(i.code));
+    }) ?? null
+  );
+}
+
+/** Data texts open with 「違規：」 and shout; the player did nothing wrong, so say it calmly. */
+const calm = (text: string) => text.replace(/^違規[：:]\s*/, '').replace(/[！!]$/, '。');
 
 /**
  * Translates technical 11E validation issues into plain-language Traditional Chinese
@@ -57,6 +83,8 @@ export function buildPlainValidationFixes(
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
   const items: PlainFixItem[] = [];
   let hasWargearFix = false;
+  // Trying every detachment is the slow part, so each kind of problem is looked up once
+  const betterFor = new Map<string, Detachment | null>();
 
   for (let idx = 0; idx < summary.issues.length; idx += 1) {
     const issue: ValidationIssue = summary.issues[idx];
@@ -250,13 +278,35 @@ export function buildPlainValidationFixes(
       continue;
     }
 
+    if (issue.severity === 'error') {
+      // One switch solves every line of the same kind, so ask once
+      if (items.some((i) => i.code === issue.code && i.actionType === 'SWITCH_DETACHMENT')) continue;
+      if (!betterFor.has(issue.code)) {
+        betterFor.set(issue.code, findDetachmentWithout(roster, faction, summary, issue.code));
+      }
+      const better = betterFor.get(issue.code);
+      if (better) {
+        items.push({
+          id,
+          severity: 'error',
+          code: issue.code,
+          titleZh: '現在的分遣隊不能帶這個單位',
+          reasonZh: calm(issue.messageZh),
+          actionLabelZh: `幫我換成「${plainName(better)}」分遣隊`,
+          actionType: 'SWITCH_DETACHMENT',
+          targetDetachmentId: better.id,
+        });
+        continue;
+      }
+    }
+
     if (issue.severity === 'error' || issue.code === 'NO_DETACHMENT') {
       items.push({
         id,
         severity: issue.severity === 'error' ? 'error' : 'warning',
         code: issue.code,
         titleZh: issue.severity === 'error' ? '尚有規則問題需要處理' : '提醒事項',
-        reasonZh: issue.messageZh,
+        reasonZh: calm(issue.messageZh),
       });
     }
   }
@@ -292,16 +342,33 @@ export function getDetachmentPlainImpact(detachment: Detachment): string {
     .filter(Boolean);
   const dispText = dispNames.length > 0 ? `解鎖兵力態勢「${dispNames.join('／')}」` : '';
 
-  const rawRule = (detachment.ruleTextZh ?? detachment.ruleText ?? '').replace(/\s+/g, ' ').trim();
-  const firstClause = rawRule.split(/[。！？；]/)[0]?.slice(0, 42) ?? '';
-  const ruleText = firstClause ? `${firstClause}${rawRule.length > firstClause.length ? '…' : ''}` : '';
+  // Whole sentences only: a text cut in the middle reads like a riddle
+  const rawRule = (detachment.ruleTextZh ?? detachment.ruleText ?? '').replace(/\s+/g, ' ').replace(/\*\*/g, '').trim();
+  const ruleText = rawRule.split(/(?<=[。！？])/)[0]?.replace(/[。！？]$/, '') ?? '';
 
   if (dispText && ruleText) {
-    return `這會影響什麼：${dispText}；效果：${ruleText}`;
+    return `這會影響什麼：${ruleText}。${dispText}`;
   }
   if (dispText) return `這會影響什麼：${dispText}，決定可選的任務計分方向。`;
   if (ruleText) return `這會影響什麼：${ruleText}`;
   return `這會影響什麼：消耗 ${detachment.dpCost} DP，決定軍隊專屬強化與計謀。`;
+}
+
+const FOCUS: [string, RegExp][] = [
+  ['近戰', /近戰|衝鋒|揮擊/],
+  ['射擊', /射擊|遠程|射程|警戒/],
+  ['移動和進場', /移動|突進|預備隊|深度打擊|深打|空降|進場|下車/],
+  ['撐久一點', /豁免|護甲|無懼傷痛|隱匿|回復|復活|被命中|受.*攻擊/],
+  ['搶據點', /據點|OC|戰線/],
+];
+
+/** What the detachment rule helps with, so nobody has to compare ten rule texts to pick one. */
+export function getDetachmentFocusZh(detachment: Pick<Detachment, 'ruleTextZh' | 'ruleText'>): string {
+  const text = detachment.ruleTextZh ?? detachment.ruleText ?? '';
+  return FOCUS.filter(([, re]) => re.test(text))
+    .slice(0, 3)
+    .map(([zh]) => zh)
+    .join('、');
 }
 
 /** One-line beginner-friendly impact summary for a Force Disposition. */

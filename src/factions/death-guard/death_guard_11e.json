@@ -5214,7 +5214,7 @@
         {
           "id": "dg-chaos-predator-annihilator-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -5317,7 +5317,7 @@
             {
               "id": "dg-chaos-predator-annihilator-opt1-2",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "dg-chaos-predator-annihilator-heavy-bolter",
                 "dg-chaos-predator-annihilator-heavy-bolter"
@@ -5466,7 +5466,7 @@
         {
           "id": "dg-chaos-predator-destructor-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -5573,7 +5573,7 @@
             {
               "id": "dg-chaos-predator-destructor-opt1-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "dg-chaos-predator-destructor-heavy-bolter",
                 "dg-chaos-predator-destructor-heavy-bolter"

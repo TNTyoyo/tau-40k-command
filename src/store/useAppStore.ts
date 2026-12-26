@@ -242,6 +242,7 @@ interface AppStoreState {
   loadValidationDemoRoster: () => boolean;
   updateRosterMeta: (patch: Partial<Pick<ArmyRoster, 'name' | 'battleSize'>>) => void;
   toggleDetachment: (detachmentId: string) => void;
+  setDetachments: (detachmentIds: string[]) => void;
   addUnitToRoster: (unit: UnitDatasheet) => void;
   removeUnitFromRoster: (instanceId: string) => void;
   updateRosterUnit: (instanceId: string, updater: (ru: RosterUnit) => RosterUnit) => void;
@@ -339,7 +340,7 @@ interface AppStoreState {
   replaceSecondary: (secName: string, pay: 'free' | 'cp') => void;
   discardSecondaryForCp: (secName: string) => { cpGranted: boolean; message: string };
   discardOppSecondaryForCp: () => { cpGranted: boolean; message: string };
-  scoreSecondaryCard: (secName: string, vp: number, removeAfterScore?: boolean) => void;
+  scoreSecondaryCard: (secName: string, vp: number, removeAfterScore?: boolean, player?: 'A' | 'B') => void;
   archiveCurrentBattle: () => MatchReportRecord | null;
   addSampleReport: () => MatchReportRecord;
   deleteHistoryRecord: (id: string) => void;
@@ -796,6 +797,10 @@ export const useAppStore = create<AppStoreState>()(
             roster: { ...s.roster, selectedDetachmentIds: nextIds, updatedAt: new Date().toISOString() },
           };
         }),
+      setDetachments: (detachmentIds) =>
+        set((s) => ({
+          roster: { ...s.roster, selectedDetachmentIds: detachmentIds, updatedAt: new Date().toISOString() },
+        })),
       addUnitToRoster: (unit) =>
         set((s) => {
           const ru = createDefaultRosterUnit(unit);
@@ -1218,7 +1223,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: 1,
                 turn: b.goingFirst ? 'mine' : 'opponent',
                 phase: 'command',
-                message: `部署完成！${getTurnOwnerZh(b, b.goingFirst ? 'mine' : 'opponent')}先攻，進入第 1 回合指揮階段。`,
+                message: `部署完成！${getTurnOwnerZh(b, b.goingFirst ? 'mine' : 'opponent')}先手，進入第 1 回合指揮階段。`,
               },
               ...b.logs,
             ],
@@ -1794,12 +1799,15 @@ export const useAppStore = create<AppStoreState>()(
         };
       },
 
-      scoreSecondaryCard: (secName, vp, removeAfterScore = false) =>
-        get().updateBattleWithUndo((b) => {
+      scoreSecondaryCard: (secName, vp, removeAfterScore = false, player) =>
+        get().updateBattleWithUndo((current) => {
+          // A shared phone can score the other player's card without leaving this screen
+          const view = current.viewingPlayer ?? 'A';
+          const b = player ? switchBattleViewingPlayer(current, player) : current;
           const targetRound = b.round;
           const currentRow = b.roundScores.find((rs) => rs.round === targetRound);
           const nextVal = Math.min(15, (currentRow?.mySecondary ?? 0) + vp);
-          return {
+          const scored: ActiveBattleState = {
             ...(removeAfterScore ? retireSecondary(b, secName) : b),
             roundScores: b.roundScores.map((rs) =>
               rs.round === targetRound ? { ...rs, mySecondary: nextVal } : rs
@@ -1816,6 +1824,7 @@ export const useAppStore = create<AppStoreState>()(
               ...b.logs.slice(0, 49),
             ],
           };
+          return player ? switchBattleViewingPlayer(scored, view) : scored;
         }),
 
       archiveCurrentBattle: () => {

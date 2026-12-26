@@ -330,6 +330,7 @@ test('Share code roundtrip & Dual-Player Battle (Imperial Knights vs Chaos Knigh
   });
 
   // Player A is Imperial Knights -> fulfil oath
+  dual = selectCodeChivalricQuality(selectCodeChivalricDeed(dual, 'lay-low'), 'martial-valour');
   dual = fulfilCodeChivalricOath(dual).nextBattle;
   assert.equal(dual.codeChivalric?.isHonoured, true);
 

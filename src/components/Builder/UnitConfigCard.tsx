@@ -7,13 +7,12 @@ import {
 } from '../../core/builder-engine.ts';
 import { isLeaderDatasheet, isSupportCharacter } from '../../core/formation-engine.ts';
 import { formatRoleZh, KeywordPill } from '../../core/glossary-parser.tsx';
+import { describeLoadoutZh } from '../../core/loadout-summary.ts';
 import { getLeadOptions } from '../../core/roster-attachments.ts';
 import {
   getEffectiveChoiceCap,
   resolveUnitLoadout,
-  type ResolvedUnitLoadout,
 } from '../../core/wargear-engine.ts';
-import { estimateWeaponOutput } from '../../core/unit-role.ts';
 import { TAU_DRONE_CATALOG } from '../../factions/tau/drone-engine.ts';
 import { getUnitSigilId } from '../../core/unit-sigil.ts';
 import { UnitSigil } from '../common/GrimArt.tsx';
@@ -69,20 +68,6 @@ const optionClass = (active: boolean) =>
   }`;
 
 const selectClass = 'tac-input w-full min-h-[44px] px-3 text-sm font-semibold';
-
-/** The unit's two hardest-hitting weapons; firing modes of the same weapon count once. */
-function describeWeaponsZh(loadout: ResolvedUnitLoadout): string {
-  const ranked = [...loadout.rangedWeapons, ...loadout.meleeWeapons]
-    .filter((e) => !e.weapon.sourceNote)
-    .sort(
-      (a, b) =>
-        estimateWeaponOutput(b.weapon) * b.equippedCount - estimateWeaponOutput(a.weapon) * a.equippedCount
-    )
-    .map((e) => (e.weapon.nameZh ?? e.weapon.nameEn).replace(/\s*[（(].*$/, ''));
-  const names = [...new Set(ranked)];
-  const real = names.filter((n) => n !== '近戰武器');
-  return (real.length > 0 ? real : names).slice(0, 2).join('、');
-}
 
 /** Step 2: one selected unit. Closed it is a one-line summary; open it shows only what this unit can change. */
 export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
@@ -247,7 +232,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
 
   const summaryLine = [
     isSquad ? `${rosterUnit.modelCount} 人` : '',
-    describeWeaponsZh(loadout),
+    describeLoadoutZh(datasheet, rosterUnit, loadout, faction.factionId),
     rosterUnit.selectedDrones.length > 0 ? `無人機 ×${rosterUnit.selectedDrones.length}` : '',
     assignedEnhancement
       ? `強化：${assignedEnhancement.nameZh ?? assignedEnhancement.nameEn}`

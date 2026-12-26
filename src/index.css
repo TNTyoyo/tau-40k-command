@@ -614,6 +614,7 @@ html[data-theme="parchment"] .text-gray-400 {
   .guided-action-bar { border-radius: 1rem; }
   .guided-action-bar::after { display: none; }
   .app-shell:has(.guided-action-bar) { padding-bottom: 5rem; }
+  .guided-step-top { scroll-margin-top: 4rem; }
   .floating-dock button { min-height: 40px !important; flex-direction: row !important; gap: 0.4rem; padding-block: 0; }
   .floating-dock button svg { margin-bottom: 0; }
   .gd-sheet-head { padding-block: 0.35rem !important; }

@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { AlertTriangle, Sparkles, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle, ArrowLeft, Sparkles, X } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore.ts';
 import type { GlossaryEntry } from '../types/schema.ts';
 import { getFactionConfig } from './faction-registry.ts';
@@ -12,6 +12,7 @@ import {
   getGlossaryTipForFaction,
   GLOSSARY_ENTRIES,
 } from './glossary-dict.ts';
+import { tokenizeRuleText } from './rule-tokens.ts';
 
 export {
   findGlossaryEntry,
@@ -22,27 +23,12 @@ export {
   GLOSSARY_ENTRIES,
 };
 
-interface CompiledTerm {
-  term: string;
-  entry: GlossaryEntry;
-}
-
-const COMPILED_TERMS: CompiledTerm[] = GLOSSARY_ENTRIES.filter((entry) => !entry.searchOnly).flatMap((entry) =>
-  entry.terms.map((term) => ({ term, entry }))
-).sort((a, b) => b.term.length - a.term.length);
-
-function escapeRegex(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-const MATCH_REGEX = new RegExp(
-  `(${COMPILED_TERMS.map((t) => escapeRegex(t.term)).join('|')})`,
-  'gi'
-);
-
 interface RuleTextProps {
   text: string;
   className?: string;
+  /** Inside an explanation: opens the tapped word there instead of on top of it */
+  onPick?: (entry: GlossaryEntry) => void;
+  excludeId?: string;
 }
 
 /**
@@ -50,17 +36,14 @@ interface RuleTextProps {
  * Automatically scans bilingual rule text against glossary.json and converts matches into
  * interactive clickable dotted-underline terms opening a Popover (Desktop) / Bottom Sheet (Mobile).
  */
-export const RuleText: React.FC<RuleTextProps> = ({ text, className }) => {
+export const RuleText: React.FC<RuleTextProps> = ({ text, className, onPick, excludeId }) => {
   const [selected, setSelected] = useState<GlossaryEntry | null>(null);
 
-  const tokens = useMemo(() => {
-    if (!text) return [];
-    const parts = text.split(MATCH_REGEX);
-    return parts.map((part, index) => {
-      const hit = findGlossaryEntry(part);
-      return { key: `${index}-${part}`, part, hit };
-    });
-  }, [text]);
+  const inSheet = Boolean(onPick);
+  const tokens = useMemo(
+    () => tokenizeRuleText(text, { excludeId, withBasics: inSheet }).map((t, i) => ({ ...t, key: `${i}-${t.part}` })),
+    [text, excludeId, inSheet]
+  );
 
   return (
     <>
@@ -72,7 +55,7 @@ export const RuleText: React.FC<RuleTextProps> = ({ text, className }) => {
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                setSelected(hit);
+                (onPick ?? setSelected)(hit);
               }}
               className={`inline font-semibold underline decoration-dotted underline-offset-4 cursor-pointer transition px-0.5 rounded ${
                 hit.is11eChanged
@@ -173,12 +156,23 @@ export const GlossarySheet: React.FC<{
   entry: GlossaryEntry;
   rawLabel?: string;
   onClose: () => void;
-}> = ({ entry, rawLabel, onClose }) => {
+}> = ({ entry: opened, rawLabel, onClose }) => {
+  // Words inside an explanation open in the same sheet, with a way back
+  const [trail, setTrail] = useState<GlossaryEntry[]>([]);
+  const entry = trail.at(-1) ?? opened;
+  const previous = trail.at(-2) ?? opened;
+  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (cardRef.current) cardRef.current.scrollTop = 0;
+  }, [entry.id]);
+  const text = (value: string) => (
+    <RuleText text={value} excludeId={entry.id} onPick={(next) => setTrail((t) => [...t, next])} />
+  );
   const activeFactionId = useAppStore((s) => s.activeFactionId);
   const noviceMode = useAppStore((s) => s.noviceMode);
   const factionConfig = getFactionConfig(activeFactionId);
   const factionTip = getGlossaryTipForFaction(entry, activeFactionId);
-  const zhTitle = rawLabel ? formatKeywordZh(rawLabel) : entry.terms[0];
+  const zhTitle = rawLabel && trail.length === 0 ? formatKeywordZh(rawLabel) : entry.terms[0];
   // Skip the title itself and bare abbreviations such as "AP"
   const enRef = entry.terms.find((t) => t !== zhTitle && /[A-Za-z]{3}/.test(t));
 
@@ -188,9 +182,21 @@ export const GlossarySheet: React.FC<{
       onClick={onClose}
     >
       <div
+        ref={cardRef}
+        data-testid="glossary-sheet"
         className="tac-card tac-card-accent w-full sm:max-w-lg rounded-t-2xl sm:rounded-lg p-5 space-y-3 max-h-[85vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
+        {trail.length > 0 && (
+          <button
+            type="button"
+            data-testid="glossary-back"
+            onClick={() => setTrail((t) => t.slice(0, -1))}
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-cyan)] cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" /> 回到「{previous.terms[0]}」
+          </button>
+        )}
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border-main)] pb-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -233,7 +239,7 @@ export const GlossarySheet: React.FC<{
         {/* 1. Plain 2-second explanation */}
         <div className="tac-inset p-3.5 space-y-1">
           <div className="text-xs font-bold text-[var(--accent-cyan)]">一句白話（2 秒速懂）</div>
-          <p className="text-sm font-semibold leading-relaxed">{entry.plainZh}</p>
+          <p className="text-sm font-semibold leading-relaxed">{text(entry.plainZh)}</p>
         </div>
 
         {/* 1b. Concrete tabletop example */}
@@ -243,7 +249,7 @@ export const GlossarySheet: React.FC<{
             className="rounded-xl border border-[var(--faction-primary)]/45 bg-[var(--faction-soft)] p-3.5 space-y-1"
           >
             <div className="text-xs font-bold text-[var(--faction-text)]">桌上實際例子</div>
-            <p className="text-sm leading-relaxed text-[var(--text-main)]">{entry.tableExampleZh}</p>
+            <p className="text-sm leading-relaxed text-[var(--text-main)]">{text(entry.tableExampleZh)}</p>
           </div>
         )}
 
@@ -251,7 +257,7 @@ export const GlossarySheet: React.FC<{
         <div className="space-y-1">
           <div className="text-xs font-bold text-[var(--text-muted)]">11 版通用核心規則</div>
           <p className="text-sm leading-relaxed text-[var(--text-main)]">
-            {entry.coreRule || entry.exactRule}
+            {text(entry.coreRule || entry.exactRule || '')}
           </p>
         </div>
 
@@ -269,7 +275,7 @@ export const GlossarySheet: React.FC<{
             <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent-gold)] mb-0.5">
               <Sparkles className="w-3.5 h-3.5" /> {factionConfig.nameZh}實戰提示
             </div>
-            <p className="text-sm leading-relaxed">{factionTip}</p>
+            <p className="text-sm leading-relaxed">{text(factionTip)}</p>
           </div>
         )}
       </div>

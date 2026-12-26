@@ -17,6 +17,7 @@ import {
   type FactionGroupId,
 } from '../../core/faction-catalog.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { matchesFactionSearch, STARTER_WORDS } from '../../core/faction-search.ts';
 import { getDefaultPracticeOpponentId } from '../../core/ready-rosters.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { GlossaryPage } from '../Glossary/GlossaryPage.tsx';
@@ -107,16 +108,10 @@ export const OnboardingGate: React.FC = () => {
   const savedRosterCount = Object.keys(rostersByFaction).length;
 
   const filteredFactions = useMemo(() => {
-    const q = search.trim().toLowerCase();
     const matches = FACTION_CATALOG.filter((f) => {
       if (f.status !== 'ready') return false;
       if (groupFilter !== 'all' && f.group !== groupFilter) return false;
-      if (!q) return true;
-      return (
-        f.nameZh.toLowerCase().includes(q) ||
-        f.nameEn.toLowerCase().includes(q) ||
-        f.playstyleTagZh.toLowerCase().includes(q)
-      );
+      return matchesFactionSearch(f, search);
     });
     const rank = (id: string) => (BEGINNER_PICKS[id] ? Object.keys(BEGINNER_PICKS).indexOf(id) : 99);
     return [...matches].sort((a, b) => rank(a.id) - rank(b.id));
@@ -239,8 +234,18 @@ export const OnboardingGate: React.FC = () => {
                 </h1>
                 <div aria-hidden="true" className="gd-rule" />
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  雙方輪流行動，打完 5 回合後任務分數高的人獲勝。請準備模型、一把六面骰和英吋量尺。
+                  雙方輪流行動，各動一次算 1 輪，打完 5 輪後任務分數高的人獲勝。請準備模型、一把六面骰和英吋量尺。
                 </p>
+                <details data-testid="onboarding-what-to-bring" className="text-sm">
+                  <summary className="min-h-[44px] py-3 font-bold cursor-pointer">第一次開打要準備什麼？</summary>
+                  <ul className="pb-2 space-y-1 leading-relaxed text-[var(--text-muted)]">
+                    <li>• 兩個人，各一支軍隊。還沒買模型，可以先用紙片或瓶蓋代替。</li>
+                    <li>• 六面骰：一把，10 到 20 顆比較順手。</li>
+                    <li>• 有「英吋」刻度的捲尺，移動和射程都用它量。</li>
+                    <li>• 一張桌子，加上幾個書本或盒子當地形。</li>
+                    <li>• 這支手機：記分數、血量，也會告訴你每一步做什麼。</li>
+                  </ul>
+                </details>
               </div>
 
               <div className="space-y-3.5">
@@ -270,12 +275,12 @@ export const OnboardingGate: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-base font-bold flex items-center gap-2">
                       <Play className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
-                      2. 先用現成軍表直接練習
+                      2. 還沒有模型？先試玩一局
                     </span>
                     <ArrowRight className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
                   </div>
                   <p className="text-sm mt-1.5 text-[var(--text-muted)] leading-snug">
-                    選陣營即載入 1,000 分零錯誤範本開打（僅暫存於對戰中，不覆蓋已存軍表）。
+                    軍隊和對手都幫你準備好，選個陣營就開打。桌上先拿紙片或瓶蓋代替模型也行。
                   </p>
                 </button>
 
@@ -394,7 +399,7 @@ export const OnboardingGate: React.FC = () => {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜尋陣營名稱或風格（如 遠程、近戰）"
+                placeholder="想玩什麼？打「機器人」「法師」也行"
                 className="w-full min-h-[44px] pl-10 pr-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--faction-primary)]"
               />
             </div>
@@ -481,8 +486,23 @@ export const OnboardingGate: React.FC = () => {
                 );
               })}
               {filteredFactions.length === 0 && (
-                <div className="text-center py-8 text-sm text-[var(--text-muted)]">
-                  找不到符合「{search}」的陣營
+                <div data-testid="onboarding-faction-empty" className="py-6 space-y-3 text-center text-sm text-[var(--text-muted)]">
+                  <p>找不到「{search}」。點一個你有興趣的看看：</p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {STARTER_WORDS.map((word) => (
+                      <button
+                        key={word}
+                        type="button"
+                        onClick={() => {
+                          setGroupFilter('all');
+                          setSearch(word);
+                        }}
+                        className="min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] font-bold text-[var(--text-main)] cursor-pointer"
+                      >
+                        {word}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

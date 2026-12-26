@@ -6,6 +6,7 @@ import {
   IK_QUALITIES,
   createInitialCodeChivalricState,
   fulfilCodeChivalricOath,
+  isOathChosen,
   rollRandomCodeChivalricOath,
   selectCodeChivalricDeed,
   selectCodeChivalricQuality,
@@ -23,8 +24,11 @@ export const CodeChivalricWidget: React.FC = () => {
   if (!battle || battle.factionId !== 'imperial-knights') return null;
 
   const state = battle.codeChivalric ?? createInitialCodeChivalricState();
-  const activeDeed = IK_DEEDS.find((d) => d.id === state.selectedDeed) ?? IK_DEEDS[0];
-  const activeQuality = IK_QUALITIES.find((q) => q.id === state.selectedQuality) ?? IK_QUALITIES[0];
+  const activeDeed = IK_DEEDS.find((d) => d.id === state.selectedDeed);
+  const activeQuality = IK_QUALITIES.find((q) => q.id === state.selectedQuality);
+  const chosen = isOathChosen(state);
+  // The Oath is sworn as the battle starts; rolling again later would swap it mid-game
+  const canRoll = !state.isHonoured && (!chosen || (battle.round === 1 && battle.phase === 'command'));
   const isSpearhead = battle.selectedDetachmentIds.includes('ik-spearhead-at-arms');
   const expectedCp = state.wasRandomized ? 2 : 1;
 
@@ -39,7 +43,7 @@ export const CodeChivalricWidget: React.FC = () => {
   };
 
   const handleFulfil = () => {
-    if (state.isHonoured) return;
+    if (state.isHonoured || !chosen) return;
     let gained = 0;
     updateBattleWithUndo((cur) => {
       const res = fulfilCodeChivalricOath(cur);
@@ -91,7 +95,9 @@ export const CodeChivalricWidget: React.FC = () => {
               >
                 {state.isHonoured
                   ? `🏆 榮耀狀態 Honoured（已領 +${state.bonusCpAwarded} CP）`
-                  : `誓言進行中（達標 +${expectedCp} CP）`}
+                  : chosen
+                    ? `誓言進行中（達標 +${expectedCp} CP）`
+                    : '還沒選誓言'}
               </span>
             </div>
             <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
@@ -101,22 +107,23 @@ export const CodeChivalricWidget: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-          {!state.isHonoured && (
+          {canRoll && (
             <button
               type="button"
               data-testid="ik-roll-oath-btn"
               onClick={handleRandomRoll}
-              className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:border-[#60A5FA] border border-[var(--border-main)] text-xs font-bold text-[#BFDBFE] inline-flex items-center gap-1 cursor-pointer"
+              className="min-h-[44px] px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:border-[#60A5FA] border border-[var(--border-main)] text-xs font-bold text-[#BFDBFE] inline-flex items-center gap-1 cursor-pointer"
             >
               <Dices className="w-3.5 h-3.5" /> 隨機擲誓言 (+2 CP)
             </button>
           )}
+          {(chosen || state.isHonoured) && (
           <button
             type="button"
             data-testid="ik-fulfil-oath-btn"
             disabled={state.isHonoured}
             onClick={handleFulfil}
-            className={`px-3 py-1.5 rounded-lg text-xs font-black inline-flex items-center gap-1 transition-all ${
+            className={`min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-black inline-flex items-center gap-1 transition-all ${
               state.isHonoured
                 ? 'bg-[#F59E0B]/25 border border-[#FBBF24]/60 text-[#FDE68A] cursor-default'
                 : 'bg-[#F59E0B] hover:bg-[#D97706] text-slate-950 shadow-sm cursor-pointer'
@@ -132,8 +139,15 @@ export const CodeChivalricWidget: React.FC = () => {
               </>
             )}
           </button>
+          )}
         </div>
       </div>
+
+      {!chosen && !state.isHonoured && (
+        <p data-testid="ik-oath-missing" className="rounded-xl border border-[#F59E0B]/60 bg-[#F59E0B]/12 px-3 py-2 text-sm font-bold">
+          開打前先選：{[!state.selectedDeed && '1 項功績', !state.selectedQuality && '1 項美德'].filter(Boolean).join('和')}。不想選就按「隨機擲誓言」。
+        </p>
+      )}
 
       {/* Deed & Quality Selectors */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
@@ -155,7 +169,7 @@ export const CodeChivalricWidget: React.FC = () => {
                   data-testid={`ik-deed-${d.id}`}
                   disabled={state.isHonoured}
                   onClick={() => updateBattleWithUndo((cur) => selectCodeChivalricDeed(cur, d.id))}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer disabled:cursor-default ${
+                  className={`min-h-[44px] px-3 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer disabled:cursor-default ${
                     active
                       ? 'bg-[#2563EB] border-[#60A5FA] text-white'
                       : 'bg-[var(--bg-elevated)] border-[var(--border-main)] text-[var(--text-secondary)] hover:border-[#60A5FA]'
@@ -167,8 +181,14 @@ export const CodeChivalricWidget: React.FC = () => {
             })}
           </div>
           <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
-            <b>{activeDeed.nameZh} ({activeDeed.nameEn})：</b>
-            {activeDeed.conditionZh}
+            {activeDeed ? (
+              <>
+                <b>{activeDeed.nameZh} ({activeDeed.nameEn})：</b>
+                {activeDeed.conditionZh}
+              </>
+            ) : (
+              '還沒選功績，點上面看條件。'
+            )}
           </p>
         </div>
 
@@ -186,7 +206,7 @@ export const CodeChivalricWidget: React.FC = () => {
                   type="button"
                   data-testid={`ik-quality-${q.id}`}
                   onClick={() => updateBattleWithUndo((cur) => selectCodeChivalricQuality(cur, q.id))}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-3 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#D97706] border-[#FBBF24] text-white'
                       : 'bg-[var(--bg-elevated)] border-[var(--border-main)] text-[var(--text-secondary)] hover:border-[#FBBF24]'
@@ -198,8 +218,14 @@ export const CodeChivalricWidget: React.FC = () => {
             })}
           </div>
           <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
-            <b>{activeQuality.nameZh} ({activeQuality.nameEn})：</b>
-            {activeQuality.effectZh}
+            {activeQuality ? (
+              <>
+                <b>{activeQuality.nameZh} ({activeQuality.nameEn})：</b>
+                {activeQuality.effectZh}
+              </>
+            ) : (
+              '還沒選美德，點上面看效果。'
+            )}
           </p>
         </div>
       </div>

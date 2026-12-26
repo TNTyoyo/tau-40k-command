@@ -7683,7 +7683,7 @@
         {
           "id": "csm-legionaries-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -8141,7 +8141,7 @@
             {
               "id": "csm-legionaries-opt7-4",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "csm-legionaries-heavy-bolter"
               ],
@@ -10790,7 +10790,7 @@
         {
           "id": "csm-nemesis-claw-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -11109,7 +11109,7 @@
             {
               "id": "csm-nemesis-claw-opt4-1",
               "labelEn": "Heavy bolter",
-              "labelZh": "車體重型爆彈槍",
+              "labelZh": "重型爆彈槍",
               "addsWeaponIds": [
                 "csm-nemesis-claw-heavy-bolter"
               ],
@@ -13123,7 +13123,7 @@
         {
           "id": "csm-chaos-predator-annihilator-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -13228,7 +13228,7 @@
             {
               "id": "csm-chaos-predator-annihilator-opt1-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "csm-chaos-predator-annihilator-heavy-bolter",
                 "csm-chaos-predator-annihilator-heavy-bolter"
@@ -13384,7 +13384,7 @@
         {
           "id": "csm-chaos-predator-destructor-heavy-bolter",
           "nameEn": "Heavy bolter",
-          "nameZh": "車體重型爆彈槍",
+          "nameZh": "重型爆彈槍",
           "type": "ranged",
           "range": "36\"",
           "attacks": "3",
@@ -13489,7 +13489,7 @@
             {
               "id": "csm-chaos-predator-destructor-opt1-1",
               "labelEn": "2x Heavy bolter",
-              "labelZh": "2× 車體重型爆彈槍",
+              "labelZh": "2× 重型爆彈槍",
               "addsWeaponIds": [
                 "csm-chaos-predator-destructor-heavy-bolter",
                 "csm-chaos-predator-destructor-heavy-bolter"

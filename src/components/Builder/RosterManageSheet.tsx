@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { nameImportedRoster } from '../../core/ready-rosters.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import {
   decodeRosterShareCode,
@@ -29,7 +30,7 @@ export const RosterManageSheet: React.FC<{ onClose: () => void }> = ({ onClose }
 
   const withDecoded = (use: (decoded: ArmyRoster) => void) => {
     try {
-      use(decodeRosterShareCode(code));
+      use(nameImportedRoster(decodeRosterShareCode(code)));
       setCode('');
     } catch (err) {
       showToast(err instanceof Error ? err.message : '軍表代碼無效', 'error', 8000);
@@ -93,7 +94,7 @@ export const RosterManageSheet: React.FC<{ onClose: () => void }> = ({ onClose }
             className="tac-input w-full px-3 py-2 text-sm font-mono-hud"
           />
           <p id="roster-code-note" data-testid="roster-code-note" className="text-xs leading-relaxed text-[var(--text-muted)]">
-            只收本站的代碼（40K11E: 開頭）。別的工具匯出的文字讀不了；有 .rosz 檔的話，在下面「列印與其他格式」匯入。
+            只收本站的代碼（40K11E: 開頭），前後多了聊天文字也沒關係。別的工具匯出的文字讀不了；有 .rosz 檔的話，在下面「列印與其他格式」匯入。
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button

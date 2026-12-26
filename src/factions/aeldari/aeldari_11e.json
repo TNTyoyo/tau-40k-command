@@ -2032,7 +2032,7 @@
     {
       "id": "aeldari-corsair-coterie",
       "nameEn": "Corsair Coterie",
-      "nameZh": "星盜密會（2 DP・據點陷井 2+ D3 致命傷＋星盜黏點）",
+      "nameZh": "星盜密會（2 DP・據點陷阱 2+ D3 致命傷＋星盜黏點）",
       "dpCost": 2,
       "unlockedDispositions": [
         "Priority Assets"
@@ -2849,7 +2849,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-av-molten",
@@ -2977,7 +2977,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-eldrad-ulthran-strategic-commander",
@@ -3100,7 +3100,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-asu-tac",
@@ -3229,7 +3229,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-fue-lance",
@@ -3348,7 +3348,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-jz-wd",
@@ -3471,7 +3471,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-bah-cs",
@@ -3613,7 +3613,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-lhy-ea",
@@ -3726,7 +3726,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-mr-hs",
@@ -3860,7 +3860,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-prince-yriel-strategic-commander",
@@ -3982,7 +3982,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-solitaire-disparate-paths",
@@ -4222,7 +4222,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-autarch-strategic-commander",
@@ -4572,7 +4572,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-autarch-wayleaper-strategic-commander",
@@ -4840,7 +4840,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-fs-bf",
@@ -5044,7 +5044,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-fss-bf",
@@ -5184,7 +5184,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-sps-lo",
@@ -5347,7 +5347,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-warlock-runes-of-fortune",
@@ -5536,7 +5536,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-troupe-master-disparate-paths",
@@ -5761,7 +5761,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-shadowseer-disparate-paths",
@@ -5916,7 +5916,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-death-jester-disparate-paths",
@@ -6116,7 +6116,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-warlock-skyrunners-runes-of-battle",
@@ -6306,7 +6306,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-warlock-conclave-protect",
@@ -6520,7 +6520,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-gd-ff",
@@ -6724,7 +6724,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-sg-sb",
@@ -7027,7 +7027,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-cvr-sc",
@@ -7404,7 +7404,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-ws-sh",
@@ -7631,7 +7631,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-starweaver-disparate-paths",
@@ -7794,7 +7794,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-dire-avengers-bladestorm",
@@ -8037,7 +8037,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-howling-banshees-acrobatic",
@@ -8306,7 +8306,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-fd-ad",
@@ -8546,7 +8546,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-ss-mb",
@@ -8800,7 +8800,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-wsp-fj",
@@ -9056,7 +9056,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-sh-gp",
@@ -9286,7 +9286,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-dr-ia",
@@ -9472,7 +9472,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-rg-po",
@@ -9771,7 +9771,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-cvs-ab",
@@ -10212,7 +10212,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-troupe-disparate-paths",
@@ -10705,7 +10705,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-wr-sd",
@@ -10914,7 +10914,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-shining-spears-extreme-mobility",
@@ -11149,7 +11149,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-shroud-runners-target-acquisition",
@@ -11294,7 +11294,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-skyweavers-disparate-paths",
@@ -11526,7 +11526,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-ww-ct",
@@ -11756,7 +11756,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-vyper-harassment-fire",
@@ -12024,7 +12024,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-fal-fs",
@@ -12286,7 +12286,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-ab-fp-cm",
@@ -12457,7 +12457,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-night-spinner-monofilament-web",
@@ -13031,7 +13031,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-wraithknight-titanic-strides",
@@ -13329,7 +13329,7 @@
           "nameZh": "戰鬥專注",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行敏捷機動。"
+          "textZh": "每個戰輪開始時依戰場規模獲得戰鬥專注標記（打擊部隊 4 枚），可花費標記執行靈敏機動。"
         },
         {
           "id": "ae-voidweaver-disparate-paths",

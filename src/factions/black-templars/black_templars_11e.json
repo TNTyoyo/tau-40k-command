@@ -1145,6 +1145,7 @@
         {
           "id": "bt-crusader-squad-neophyte-chainsword",
           "nameEn": "Neophyte Chainsword",
+          "nameZh": "鏈鋸劍（新兵）",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
@@ -1180,6 +1181,7 @@
         {
           "id": "cs-cs",
           "nameEn": "Initiate Chainsword",
+          "nameZh": "鏈鋸劍（正式修士）",
           "type": "melee",
           "range": "Melee",
           "attacks": "4",
@@ -1235,7 +1237,7 @@
             {
               "id": "bt-crusader-squad-opt1-1",
               "labelEn": "Heavy Bolt Pistol + Initiate Chainsword",
-              "labelZh": "重型爆彈手槍＋Initiate Chainsword",
+              "labelZh": "重型爆彈手槍＋鏈鋸劍",
               "addsWeaponIds": [
                 "cs-hbp",
                 "cs-cs"
@@ -1328,7 +1330,7 @@
         {
           "id": "bt-crusader-squad-opt4",
           "nameEn": "Replace Bolt Pistol + Neophyte Chainsword",
-          "nameZh": "替換：爆彈手槍＋Neophyte Chainsword",
+          "nameZh": "替換：爆彈手槍＋鏈鋸劍",
           "kind": "weapon-swap",
           "scope": "per-model",
           "defaultChoiceId": "bt-crusader-squad-opt4-std",
@@ -1336,7 +1338,7 @@
             {
               "id": "bt-crusader-squad-opt4-std",
               "labelEn": "Bolt Pistol + Neophyte Chainsword (default)",
-              "labelZh": "爆彈手槍＋Neophyte Chainsword（預設）"
+              "labelZh": "爆彈手槍＋鏈鋸劍（預設）"
             },
             {
               "id": "bt-crusader-squad-opt4-1",
