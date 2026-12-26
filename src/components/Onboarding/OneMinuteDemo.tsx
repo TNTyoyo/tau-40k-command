@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { FACTION_CATALOG } from '../../core/faction-catalog.ts';
 import { getDemoCopy } from '../../core/one-minute-copy.ts';
@@ -13,51 +13,38 @@ import {
   type DemoRoll,
   type DemoState,
 } from '../../core/one-minute-demo.ts';
+import { shoulderCamera, tableCamera } from '../../core/tabletop-view.ts';
+import { getDemoScene } from '../../data/one-minute-table.ts';
+import { TabletopScene } from '../common/TabletopScene.tsx';
 import { getOneMinuteSquads, ONE_MINUTE_SIDES, type OneMinuteSide } from '../../data/one-minute-sides.ts';
 
 const accentOf = (factionId: string) =>
   FACTION_CATALOG.find((f) => f.id === factionId)?.accentColor ?? 'var(--faction-primary)';
 
-/** 每排 5 個，置中排開 */
-const slot = (i: number, total: number, cx: number, y: number, dir: 1 | -1) => {
-  const perRow = 5;
-  const row = Math.floor(i / perRow);
-  const inRow = Math.min(perRow, total - row * perRow);
-  return { x: cx + ((i % perRow) - (inRow - 1) / 2) * 22, y: y + dir * row * 22 };
-};
-
+/** 決定去哪、看結果時坐在桌邊看；開槍時站到那一隊身後看過去 */
 const Battlefield: React.FC<{ state: DemoState }> = ({ state }) => {
+  const scene = useMemo(() => getDemoScene(state), [state]);
   const mine = myModels(state);
   const theirs = foeModels(state);
-  const at = state.spot === 'objective' ? { x: 225, y: 126 } : state.spot === 'ruins' ? { x: 68, y: 210 } : { x: 288, y: 214 };
+  const camera = useMemo(() => {
+    const full = getDemoScene({ ...state, myWounds: state.me.models * state.me.wounds, foeWounds: state.foe.models * state.foe.wounds });
+    const team = (t: 'me' | 'foe') => full.models.filter((m) => m.team === t);
+    if (state.step === 'hit' || state.step === 'wound' || state.step === 'save') return shoulderCamera(team('me'), team('foe'));
+    if (state.step === 'my-save') return shoulderCamera(team('foe'), team('me'));
+    return tableCamera(full, 33, -12);
+  }, [state]);
+  const fallen = state.fallen?.models ?? 0;
+  const left = state.fallen?.side === 'me' ? mine : theirs;
   return (
-    <svg
-      viewBox="0 0 360 230"
-      role="img"
-      aria-label={`戰場：你還有 ${mine} 個，對手還有 ${theirs} 個`}
+    <TabletopScene
+      scene={scene}
+      camera={camera}
+      colors={{ me: accentOf(state.me.factionId), foe: accentOf(state.foe.factionId) }}
+      falling={Array.from({ length: fallen }, (_, i) => `${state.fallen!.side}${left + i}`)}
+      tags={[{ unit: 'foe', textZh: '對手', below: state.step === 'my-save' }, { unit: 'me', textZh: '你', below: state.step !== 'my-save' }]}
+      label={`戰場：你還有 ${mine} 個，對手還有 ${theirs} 個`}
       className="demo-field w-full rounded-xl border border-[var(--border-main)]"
-    >
-      <ellipse cx="225" cy="102" rx="125" ry="84" className="demo-ring" />
-      <text x="225" y="105" textAnchor="middle" className="demo-label">據點</text>
-      <path d="M8 224V136l16-9v15h20v-27l22 8v19h36v-12l26 10v84Z" className="demo-ruin" />
-      <text x="68" y="172" textAnchor="middle" className="demo-label">廢墟</text>
-      {Array.from({ length: state.foe.models }, (_, i) => {
-        const p = slot(i, state.foe.models, 225, 76, -1);
-        return (
-          <g key={`f${i}`} className="demo-token" data-down={i >= theirs || undefined} style={{ transform: `translate(${p.x}px, ${p.y}px)` }}>
-            <path d="M0-9.5 9.5 0 0 9.5-9.5 0Z" fill={accentOf(state.foe.factionId)} />
-          </g>
-        );
-      })}
-      {Array.from({ length: state.me.models }, (_, i) => {
-        const p = slot(i, state.me.models, at.x, at.y, state.spot === 'objective' ? 1 : -1);
-        return (
-          <g key={`m${i}`} className="demo-token" data-down={i >= mine || undefined} style={{ transform: `translate(${p.x}px, ${p.y}px)` }}>
-            <circle r="8.5" fill={accentOf(state.me.factionId)} />
-          </g>
-        );
-      })}
-    </svg>
+    />
   );
 };
 
@@ -98,7 +85,7 @@ const secondaryClass =
 /** 連點兩下時，第二下不會跳過剛擲出來的結果 */
 const TAP_GAP_MS = 450;
 
-export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => void }> = ({ onTryPractice }) => {
+export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => void; onLearn: () => void }> = ({ onTryPractice, onLearn }) => {
   const [side, setSide] = useState<OneMinuteSide | null>(null);
   const [state, setState] = useState<DemoState | null>(null);
   const lastTap = useRef(0);
@@ -180,7 +167,7 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
           你：{state.me.factionZh} {myModels(state)} 個
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7Z" fill={accentOf(state.foe.factionId)} /></svg>
+          <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="7" cy="7" r="6" fill={accentOf(state.foe.factionId)} /></svg>
           對手：{state.foe.factionZh} {foeModels(state)} 個
         </span>
       </div>
@@ -194,7 +181,7 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
         {copy.whyZh && <p className="text-sm leading-relaxed text-[var(--text-muted)]">{copy.whyZh}</p>}
         {done && (
           <p className="text-sm leading-relaxed text-[var(--text-muted)]">
-            完整的一局有更多隊伍，還有衝鋒和近戰，打 5 輪，每輪都計分。需要一張桌子和骰子，沒有模型可以先用紙片代替。
+            完整的一局有更多隊伍，還有衝鋒和近戰，打 5 輪，每輪都計分。需要一張桌子和骰子，沒有模型可以先用紙片代替。每個陣營還有自己的特殊能力，這裡先沒算。
           </p>
         )}
       </div>
@@ -242,6 +229,9 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
                 換一隊
               </button>
             </div>
+            <button type="button" data-testid="one-minute-learn" onClick={onLearn} className={secondaryClass}>
+              看新手常搞錯的規則
+            </button>
           </>
         )}
       </div>

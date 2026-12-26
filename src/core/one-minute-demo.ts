@@ -18,6 +18,8 @@ export interface DemoSquad {
   save: number;
   invuln?: number;
   attacks: number;
+  /** 速射：目標在射程一半以內時，每人多幾發。這張桌子一律夠近 */
+  rapidFire: number;
   hit: number;
   strength: number;
   ap: number;
@@ -46,6 +48,7 @@ export function buildDemoSquad(cfg: FactionConfig, ref: DemoSquadRef): DemoSquad
     save: parseInt(unit.stats.sv, 10),
     invuln: unit.stats.invuln ? parseInt(unit.stats.invuln, 10) : undefined,
     attacks: parseInt(weapon.attacks, 10),
+    rapidFire: Number(weapon.keywords?.map((k) => k.match(/^RAPID FIRE (\d+)$/)?.[1]).find(Boolean) ?? 0),
     hit: parseInt(weapon.skill, 10),
     strength: weapon.strength,
     ap: weapon.ap,
@@ -77,6 +80,9 @@ export interface DemoState {
   /** 剛才那一下打倒幾個（顯示用） */
   fallen: { side: 'me' | 'foe'; models: number } | null;
 }
+
+/** 每個人擲幾顆 */
+export const shotsEach = (squad: DemoSquad) => squad.attacks + squad.rapidFire;
 
 export type Rng = () => number;
 
@@ -135,7 +141,7 @@ export function moveUp(s: DemoState): DemoState {
 export function advanceDemo(s: DemoState, rng: Rng = Math.random): DemoState {
   switch (s.step) {
     case 'hit': {
-      const r = roll('命中', myModels(s) * s.me.attacks, hitNeeded(s.me, false), rng);
+      const r = roll('命中', myModels(s) * shotsEach(s.me), hitNeeded(s.me, false), rng);
       return { ...s, rolls: [r], pending: r.successes, fallen: null, step: r.successes ? 'wound' : 'foe' };
     }
     case 'wound': {
@@ -148,7 +154,7 @@ export function advanceDemo(s: DemoState, rng: Rng = Math.random): DemoState {
       return { ...next, step: next.foeWounds > 0 ? 'foe' : 'result' };
     }
     case 'foe': {
-      const hits = roll('對手命中', foeModels(s) * s.foe.attacks, hitNeeded(s.foe, s.spot === 'ruins'), rng);
+      const hits = roll('對手命中', foeModels(s) * shotsEach(s.foe), hitNeeded(s.foe, s.spot === 'ruins'), rng);
       const wounds = roll('對手致傷', hits.successes, woundNeeded(s.foe, s.me), rng);
       return {
         ...s,
@@ -164,7 +170,7 @@ export function advanceDemo(s: DemoState, rng: Rng = Math.random): DemoState {
       return { ...next, step: next.myWounds > 0 ? 'volley' : 'result' };
     }
     case 'volley': {
-      const hits = roll('命中', myModels(s) * s.me.attacks, hitNeeded(s.me, false), rng);
+      const hits = roll('命中', myModels(s) * shotsEach(s.me), hitNeeded(s.me, false), rng);
       const wounds = roll('致傷', hits.successes, woundNeeded(s.me, s.foe), rng);
       const saves = roll('對手的護甲', wounds.successes, saveNeeded(s.me, s.foe), rng);
       return {

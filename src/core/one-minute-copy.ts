@@ -4,6 +4,7 @@ import {
   hitNeeded,
   myModels,
   saveNeeded,
+  shotsEach,
   woundNeeded,
   type DemoSquad,
   type DemoState,
@@ -50,14 +51,15 @@ function afterFoeShots(s: DemoState): string {
 }
 
 export function getDemoCopy(s: DemoState): DemoCopy {
-  const shots = myModels(s) * s.me.attacks;
+  const shots = myModels(s) * shotsEach(s.me);
   switch (s.step) {
     case 'place':
-      return { nowZh: '中間那圈是據點。打完兩輪，圈裡誰的人多就誰贏。對手已經站進去了，你這隊要去哪？' };
+      return { nowZh: '中間那圈是據點。打完兩輪，誰站進圈裡的人多就誰贏。對手已經在裡面了，你這隊要去哪？' };
     case 'hit':
       return {
         happenedZh: s.spot === 'ruins' ? '躲好了。對手會比較難打中你。' : '站上據點了，但四周沒有東西擋。',
-        nowZh: `先開槍。${myModels(s)} 個人，每人 ${s.me.attacks} 發，就是 ${shots} 顆骰子。擲出 ${hitNeeded(s.me, false)} 以上算打中。`,
+        nowZh: `先開槍。${myModels(s)} 個人，每人 ${shotsEach(s.me)} 發，就是 ${shots} 顆骰子。擲出 ${hitNeeded(s.me, false)} 以上算打中。`,
+        whyZh: s.me.rapidFire ? `這把槍平常每人 ${s.me.attacks} 發。敵人在射程一半以內，多打 ${s.me.rapidFire} 發。` : undefined,
         buttonZh: `擲 ${shots} 顆骰子`,
       };
     case 'wound':

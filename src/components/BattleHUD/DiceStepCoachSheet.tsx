@@ -1,3 +1,4 @@
+import { LessonLink } from '../Learn/LessonLink.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getFeelNoPain, removeIgnoredWounds } from '../../core/feel-no-pain.ts';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
@@ -791,6 +792,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             <p>
               目標整隊都在地形裡（步兵、野獸、蟲群），或每個模型都被地形擋住一部分，才算有。站在空地就點一下取消。先幫你勾好，是因為多數部隊都躲在地形旁；改過後，這回合再打同一個目標會記得。
             </p>
+            <div className="py-2"><LessonLink group="sight" lesson="peek" labelZh="看圖練習：怎樣算看得到、有掩體" /></div>
           </details>
           </div>
         )}
