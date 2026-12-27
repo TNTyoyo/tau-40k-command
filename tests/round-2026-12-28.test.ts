@@ -19,4 +19,11 @@ test('任務動作的計數不會在按之前就寫「已完成」', () => {
 test('分遣隊清單不用點任何圖示就看得懂 DP', () => {
   const src = read('Builder/DetachmentSection.tsx');
   assert.match(src, /data-testid="detachment-dp-plain"[\s\S]{0,200}DP 是「分遣隊點數」/);
+  // Drukhari and others have no 3 DP detachment, so they must not be told they can bring one
+  assert.match(src, /faction\.detachments\.some\(\(d\) => d\.dpCost > summary\.dpLimit && isSingle3DpAllowed/);
+});
+
+test('分遣隊說明不叫人去找部分分遣隊沒有的「幫助」那一行', () => {
+  const src = read('Builder/DetachmentSection.tsx');
+  assert.ok(!src.includes('看「幫助」') && !src.includes('「幫助：」那一行'));
 });

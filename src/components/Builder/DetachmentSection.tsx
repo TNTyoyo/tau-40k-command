@@ -87,10 +87,11 @@ export const DetachmentSection: React.FC<{
         <div className="p-3 space-y-3 border-t border-[var(--border-main)]">
           <p data-testid="detachment-dp-plain" className="text-xs font-bold leading-relaxed">
             DP 是「分遣隊點數」：每個分遣隊右邊寫著要花幾 DP。
-            {isSingle3DpAllowed(roster.battleSize, [{ dpCost: 3 }]) && '這個規模也可以只帶一個 3 DP 的。'}
+            {faction.detachments.some((d) => d.dpCost > summary.dpLimit && isSingle3DpAllowed(roster.battleSize, [d])) &&
+              '例外：這個規模可以超過上限，改帶一個 3 DP 的，但不能再搭別的。'}
           </p>
           <div className="flex items-center gap-1 text-xs text-[var(--text-muted)] leading-relaxed">
-            <span>分遣隊是全軍共用的打法，決定多一條規則、可選的強化和計謀。看每個分遣隊的「幫助：」那一行，挑一個像你軍隊的就好，點別的就會換過去。</span>
+            <span>分遣隊是全軍共用的打法，決定多一條規則、可選的強化和計謀。看每個分遣隊下面的說明，挑一個像你軍隊的就好，點別的就會換過去。</span>
             <RuleHintPopover
               title="分遣隊點數 (DP)"
               summaryZh="11 版允許混搭多個分遣隊，總 DP 不可超過規模上限（1,000 分 2 DP／2,000 分 3 DP；1,000 分可特例單選 1 個 3 DP 分遣隊），同互斥標籤限擇一。"
