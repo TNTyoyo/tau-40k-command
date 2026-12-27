@@ -292,7 +292,13 @@
             "ec-sorcerer",
             "ec-daemon-prince",
             "ec-daemon-prince-wings"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ec-enh-coe-blade",
@@ -929,7 +935,13 @@
             "ec-sorcerer",
             "ec-daemon-prince",
             "ec-daemon-prince-wings"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ec-enh-pb-rise",
@@ -1980,7 +1992,12 @@
           "nameZh": "色孽惡魔原體",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段開始時，從「色孽惡魔原體」選一項能力，持續到對手下個指揮階段。"
+          "textZh": "對手指揮階段開始時，從「色孽惡魔原體」選一項能力，持續到對手下個指揮階段。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         },
         {
           "id": "ec-fulgrim-beguiling-form",
@@ -4360,7 +4377,12 @@
           "nameZh": "竄行恐懼",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": []

@@ -397,7 +397,14 @@
           "restrictionEn": "ADEPTUS ASTARTES model only.",
           "restrictionZh": "限星際戰士角色",
           "textEn": "Once per battle round, select a friendly BATTLELINE unit within 12\": it can use Fire Overwatch or Heroic Intervention for -1 CP.",
-          "textZh": "每戰輪 1 次，裝備者 12\" 內 1 支戰線單位使用「警戒射擊」或「英勇干預」時費用 -1 CP。"
+          "textZh": "每戰輪 1 次，裝備者 12\" 內 1 支戰線單位使用「警戒射擊」或「英勇干預」時費用 -1 CP。",
+          "reaction": {
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "enh-sm-tactical-insight",
@@ -2685,7 +2692,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每戰輪一次，擇一：你的射擊階段射擊後若未接戰，可進行最多 D6\" 一般移動；或對手近戰階段結束時若接戰，可進行最多 6\" 撤退移動。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -6189,7 +6201,12 @@
           "nameZh": "迴避求生",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每階段一次，對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D3+3\" 的一般移動。"
+          "textZh": "每階段一次，對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D3+3\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -9542,7 +9559,12 @@
           "nameZh": "拋物線噴跳",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。"
+          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -10954,7 +10976,14 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，開戰時可放置一枚歸航標記；對本單位使用「快速進場 (Rapid Ingress)」時可使用標記，該次 CP -1，但須設置在標記 3\" 內且不在敵軍 8\" 內，之後移除標記。敵軍在標記 1\" 內結束移動時也移除。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true,
+            "fromReserves": true
+          }
         },
         {
           "id": "sm-terminator-assault-squad-terminatus-assault",
@@ -11314,7 +11343,14 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，開戰時可放置一枚歸航標記；對本單位使用「快速進場 (Rapid Ingress)」時可使用標記，該次 CP -1，但須設置在標記 3\" 內且不在敵軍 8\" 內，之後移除標記。敵軍在標記 1\" 內結束移動時也移除。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true,
+            "fromReserves": true
+          }
         },
         {
           "id": "sm-terminator-squad-fury-of-the-first",
@@ -13093,7 +13129,13 @@
           "nameZh": "哨兵協議",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每階段一次：可對本單位使用「火力警戒 (Fire Overwatch)」，不受其他使用次數限制，未修正 4+ 即命中，且不妨礙其他單位使用。"
+          "textZh": "每階段一次：可對本單位使用「火力警戒 (Fire Overwatch)」，不受其他使用次數限制，未修正 4+ 即命中，且不妨礙其他單位使用。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -14729,7 +14771,12 @@
           "nameZh": "戰鬥登車",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手衝鋒階段選定衝鋒目標後，可讓其中一個未接戰、全員在 3\" 內且可搭乘的友方阿斯塔特單位登車；該敵軍可重選衝鋒目標。"
+          "textZh": "對手衝鋒階段選定衝鋒目標後，可讓其中一個未接戰、全員在 3\" 內且可搭乘的友方阿斯塔特單位登車；該敵軍可重選衝鋒目標。",
+          "reaction": {
+            "phases": [
+              "charge"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -17080,7 +17127,12 @@
           "nameZh": "鴉塔迴響",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。"
+          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -17390,7 +17442,12 @@
           "nameZh": "馬庫拉格騎士冠軍",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每階段全軍一次：對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "每階段全軍一次：對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "sm-cato-sicarius-honour-or-death",
@@ -18160,7 +18217,12 @@
           "nameZh": "奧特拉瑪之光",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "vhg-honour",

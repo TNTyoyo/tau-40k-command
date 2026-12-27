@@ -447,7 +447,13 @@
           "textZh": "在運輸載具 6\" 內可免費 0 CP 開火力警戒並 5+ 命中！",
           "eligibleUnitIds": [
             "lov-kahl"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "lov-enh-bo-alchemy",
@@ -2078,7 +2084,12 @@
           "nameZh": "失控復仇",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本模型損失生命值後，可進行最多 D6+2\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本模型損失生命值後，可進行最多 D6+2\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "wargearOptions": []
@@ -2925,7 +2936,14 @@
           "nameZh": "預測導引",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每戰輪一次，對本單位使用「火力警戒 (Fire Overwatch)」或「英勇介入 (Heroic Intervention)」時可發動：該次 CP -1。"
+          "textZh": "每戰輪一次，對本單位使用「火力警戒 (Fire Overwatch)」或「英勇介入 (Heroic Intervention)」時可發動：該次 CP -1。",
+          "reaction": {
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "wargearOptions": [],
@@ -4522,7 +4540,12 @@
           "nameZh": "務實獵手（滲透＋敵進 8\" 反應走 D6\"！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [
@@ -5083,7 +5106,12 @@
           "nameZh": "迂迴磁浮騎手（斥候 9\"＋敵末版邊收預備隊！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時，若完全在戰場邊緣 9\" 內且未接戰，可移入戰略預備隊。"
+          "textZh": "對手回合結束時，若完全在戰場邊緣 9\" 內且未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "lov-hernkyn-pioneers-multiwave-comms-array",

@@ -2478,7 +2478,12 @@
           "nameZh": "反制戰略家",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可擇一：最多 D3+3\" 一般移動、最多 D6\" 湧動移動 (surge move)，或以速射 (snap shooting) 射擊該單位。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可擇一：最多 D3+3\" 一般移動、最多 D6\" 湧動移動 (surge move)，或以速射 (snap shooting) 射擊該單位。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "am-commissar-yarrick-decisive-command",
@@ -2753,7 +2758,12 @@
           "nameZh": "隱密滲透隊",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊；下個移動階段必須進場（第一回合也可），且到你的下個射擊階段開始前具深打。"
+          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊；下個移動階段必須進場（第一回合也可），且到你的下個射擊階段開始前具深打。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "am-gaunts-ghosts-orders",
@@ -3452,7 +3462,12 @@
           "nameZh": "一人軍隊（敵射友軍免費反擊＋射後溜 6\"）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方軍團單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方軍團單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "am-sly-marbo-like-fighting-a-shadow",
@@ -4386,7 +4401,12 @@
           "nameZh": "軍官應有之死",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段被消滅時，先擲 D6：2+ 暫不移除，待攻擊方射擊後，本單位可對其射擊，之後才結算致命殉爆並移除。"
+          "textZh": "對手射擊階段被消滅時，先擲 D6：2+ 暫不移除，待攻擊方射擊後，本單位可對其射擊，之後才結算致命殉爆並移除。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "am-leman-russ-commander-orders",
@@ -7354,7 +7374,12 @@
           "nameZh": "靈能屏障（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時可擲 D6：1 所屬單位承受 D3 點致命傷；2+ 本階段內全隊具 4+ 無敵豁免。"
+          "textZh": "對手射擊階段開始時可擲 D6：1 所屬單位承受 D3 點致命傷；2+ 本階段內全隊具 4+ 無敵豁免。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "leaderTargets": [
@@ -9424,7 +9449,12 @@
           "nameZh": "偵騎警戒線（敵停 9\" 內反應移 6\"）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ]
     },
@@ -19303,7 +19333,12 @@
           "nameZh": "遙控自爆（6\" 內 2+ D3 致命傷）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本模型或敵軍結束移動時若敵軍在 3\" 內，本模型被消滅（不擲殉爆），改擲 D6：2-5 對該敵軍造成 D3、6 造成 D6 點致命傷。"
+          "textZh": "本模型或敵軍結束移動時若敵軍在 3\" 內，本模型被消滅（不擲殉爆），改擲 D6：2-5 對該敵軍造成 D3、6 造成 D6 點致命傷。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "am-cyclops-demolition-vehicle-unstable-payload",
@@ -19553,7 +19588,12 @@
           "nameZh": "空中突入",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段結束時，車內單位可下車。"
+          "textZh": "對手移動階段結束時，車內單位可下車。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "transportCapacity": 12,
@@ -19689,7 +19729,12 @@
           "nameZh": "熾烈復仇",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，6\" 內另一個友方星界軍單位被可飛行單位消滅時，一個具此能力的模型可在其射擊後對該敵軍還擊射擊。"
+          "textZh": "每回合一次，對手射擊階段，6\" 內另一個友方星界軍單位被可飛行單位消滅時，一個具此能力的模型可在其射擊後對該敵軍還擊射擊。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -21313,7 +21358,12 @@
           "nameZh": "上車！",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段結束時若車內無模型，可讓完全在 6\" 內且未接戰的友方星界軍步兵單位（火砲除外）登車。"
+          "textZh": "對手移動階段結束時若車內無模型，可讓完全在 6\" 內且未接戰的友方星界軍步兵單位（火砲除外）登車。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "transportCapacity": 40,

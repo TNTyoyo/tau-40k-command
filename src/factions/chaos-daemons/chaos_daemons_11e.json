@@ -1520,7 +1520,14 @@
             "cd-blue-horrors",
             "cd-daemonettes",
             "cd-nurglings"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "stratagems": [
@@ -1760,7 +1767,12 @@
           "nameZh": "絕望之幕（光環、靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段的戰鬥震懾步驟，9\" 內未滿編（單模型單位則為已受傷）的敵軍須進行戰鬥震懾測試；9\" 內每有一個單位測試失敗，本模型恢復最多 D3 點生命值。"
+          "textZh": "對手指揮階段的戰鬥震懾步驟，9\" 內未滿編（單模型單位則為已受傷）的敵軍須進行戰鬥震懾測試；9\" 內每有一個單位測試失敗，本模型恢復最多 D3 點生命值。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         },
         {
           "id": "cd-belakor-shadow-lord",
@@ -2077,7 +2089,17 @@
           "nameZh": "一首回望",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。"
+          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。",
+          "reaction": {
+            "phases": [
+              "command",
+              "movement",
+              "shooting",
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "wargearOptions": [],
@@ -2814,7 +2836,12 @@
           "nameZh": "惡作劇與混亂",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時選 12\" 內可見敵軍擲 D6：2-5 本階段內其攻擊命中 -1；6 則本階段不可射擊。"
+          "textZh": "對手射擊階段開始時選 12\" 內可見敵軍擲 D6：2-5 本階段內其攻擊命中 -1；6 則本階段不可射擊。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -5547,7 +5574,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，對手回合結束時若未接戰，所屬單位可移入戰略預備隊。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -6169,7 +6201,12 @@
           "nameZh": "駭人魅惑（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時，一個具此能力的靈能者可選 12\" 內可見敵軍擲 D6：1 自身承受 D3 點致命傷；2-5 本階段內該敵軍攻擊命中 -1；6 則其本階段不可射擊。"
+          "textZh": "對手射擊階段開始時，一個具此能力的靈能者可選 12\" 內可見敵軍擲 D6：1 自身承受 D3 點致命傷；2-5 本階段內該敵軍攻擊命中 -1；6 則其本階段不可射擊。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -8479,7 +8516,12 @@
           "nameZh": "亞空間獵手",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊。"
+          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "wargearOptions": [],

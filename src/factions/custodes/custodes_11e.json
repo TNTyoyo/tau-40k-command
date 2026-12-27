@@ -2400,7 +2400,12 @@
           "type": "datasheet",
           "oncePerBattle": true,
           "textEn": "Once per battle, at the end of your opponent's turn, if this model's unit is not within Engagement Range of any enemy units, remove it from the battlefield and place it into Strategic Reserves.",
-          "textZh": "每場戰鬥限一次，對手回合結束時若未與敵軍接戰，可將本模型與所率領終結者小隊收起置入預備隊，下回合重新深打降落。"
+          "textZh": "每場戰鬥限一次，對手回合結束時若未與敵軍接戰，可將本模型與所率領終結者小隊收起置入預備隊，下回合重新深打降落。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "cust-shield-captain-allarus-deep-strike",
@@ -4478,7 +4483,12 @@
           "nameZh": "振翼升空",
           "type": "datasheet",
           "textEn": "At the end of your opponent's Fight phase, if this unit is unengaged, you can place it into strategic reserves.",
-          "textZh": "對手近戰階段結束時若未接戰，可收回置入戰略預備隊。"
+          "textZh": "對手近戰階段結束時若未接戰，可收回置入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ab-cust-vend-mine",
@@ -4611,7 +4621,12 @@
           "nameZh": "振翼升空",
           "type": "datasheet",
           "textEn": "At the end of your opponent's Fight phase, if this unit is unengaged, you can place it into strategic reserves.",
-          "textZh": "對手近戰階段結束時若未接戰，可收回置入戰略預備隊。"
+          "textZh": "對手近戰階段結束時若未接戰，可收回置入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ab-cust-venl-mine",
@@ -5004,7 +5019,12 @@
           "nameZh": "斥力懸浮科技",
           "type": "datasheet",
           "textEn": "In your opponent's Shooting phase, after an enemy unit has shot, if this model lost one or more wounds, it can make a D6\" surge move.",
-          "textZh": "對手射擊階段受創時，可立即執行至多 D6\" 反應湧進移動。"
+          "textZh": "對手射擊階段受創時，可立即執行至多 D6\" 反應湧進移動。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "ab-cust-cor-assault",
@@ -6242,7 +6262,12 @@
           "nameZh": "煉獄燃燒炸彈",
           "type": "datasheet",
           "textEn": "At the end of your opponent's Fight phase, select one visible enemy unit (excluding Lone Operative/AIRCRAFT) within 24\": ranged attacks targeting it have [Ignores Cover] until end of your next turn, and roll D6 per model (6 = 1 MW, max 6 MW).",
-          "textZh": "對手近戰階段結束時鎖定 24\" 內 1 支可見敵軍（非孤狼／飛行器）：直到下個我方回合結束對其射擊獲 [無視掩體]，且每名敵方模型擲 1D6，6 造成 1 致命傷（上限 6）。"
+          "textZh": "對手近戰階段結束時鎖定 24\" 內 1 支可見敵軍（非孤狼／飛行器）：直到下個我方回合結束對其射擊獲 [無視掩體]，且每名敵方模型擲 1D6，6 造成 1 致命傷（上限 6）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "cust-ares-gunship-deadly-demise-d6",

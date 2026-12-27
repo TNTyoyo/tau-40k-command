@@ -1510,7 +1510,12 @@
           "id": "ab-tl-shield",
           "nameEn": "Neocapacitor Shields",
           "type": "datasheet",
-          "textEn": "At the start of your opponent's Charge phase, select one enemy unit (excluding MONSTER and VEHICLE units) within 12\" of and visible to this unit. That unit must take a Battle-shock test and, until the end of the turn, subtract 1 from Charge rolls made for that unit."
+          "textEn": "At the start of your opponent's Charge phase, select one enemy unit (excluding MONSTER and VEHICLE units) within 12\" of and visible to this unit. That unit must take a Battle-shock test and, until the end of the turn, subtract 1 from Charge rolls made for that unit.",
+          "reaction": {
+            "phases": [
+              "charge"
+            ]
+          }
         },
         {
           "id": "ab-tl-retro",
@@ -2468,7 +2473,12 @@
           "id": "ab-kts-trail",
           "nameEn": "Trail Finding",
           "type": "datasheet",
-          "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and this unit is not within Engagement Range, this unit can make a Normal move of up to D6\"."
+          "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and this unit is not within Engagement Range, this unit can make a Normal move of up to D6\".",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tau-kroot-trail-shaper-infiltrators",
@@ -5571,7 +5581,12 @@
           "id": "ab-kr-pack",
           "nameEn": "Kroot Packmates",
           "type": "datasheet",
-          "textEn": "Once per turn, shoot back when a friendly KROOT Infantry within 6\" is targeted."
+          "textEn": "Once per turn, shoot back when a friendly KROOT Infantry within 6\" is targeted.",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "tau-krootox-riders-scouts-7",
@@ -6108,7 +6123,12 @@
           "id": "ab-ssb-bomb",
           "nameEn": "Pulse Bombs",
           "type": "datasheet",
-          "textEn": "At the end of your opponent's Fight phase, select one enemy unit (excluding LONE OPERATIVE units) that is visible to and within 24\" of this model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+          "textEn": "At the end of your opponent's Fight phase, select one enemy unit (excluding LONE OPERATIVE units) that is visible to and within 24\" of this model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound.",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "tau-sun-shark-for-the-greater-good",
@@ -11841,7 +11861,12 @@
           "id": "ab-leg-orca",
           "nameEn": "Jet Pack Insertion",
           "type": "datasheet",
-          "textEn": "At the end of your opponent's Movement phase, embarked units whose models all have Deep Strike can disembark. Transports 48 T'AU EMPIRE INFANTRY + up to 6 BATTLESUITS (excl. Kroot/Vespid)."
+          "textEn": "At the end of your opponent's Movement phase, embarked units whose models all have Deep Strike can disembark. Transports 48 T'AU EMPIRE INFANTRY + up to 6 BATTLESUITS (excl. Kroot/Vespid).",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tau-leg-orca-deadly-demise-d6-2",
@@ -12005,7 +12030,12 @@
           "id": "ab-leg-hgd",
           "nameEn": "Drone Escort",
           "type": "datasheet",
-          "textEn": "Once per turn, in your opponent's Shooting phase, when a friendly T'AU EMPIRE unit within 6\" is targeted, this unit can shoot back at that attacking enemy unit after its attacks resolve."
+          "textEn": "Once per turn, in your opponent's Shooting phase, when a friendly T'AU EMPIRE unit within 6\" is targeted, this unit can shoot back at that attacking enemy unit after its attacks resolve.",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "ab-leg-hgd-ml",
@@ -12483,7 +12513,12 @@
           "id": "ab-leg-rem",
           "nameEn": "Aerial Disengagement",
           "type": "datasheet",
-          "textEn": "In your opponent's Movement phase, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if not engaged, this unit can make a Normal move of up to 6\"."
+          "textEn": "In your opponent's Movement phase, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if not engaged, this unit can make a Normal move of up to 6\".",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tau-leg-remora-infiltrators",

@@ -1078,7 +1078,14 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，開戰時可放置一枚歸航標記；對本單位使用「快速進場 (Rapid Ingress)」時可使用標記，該次 CP -1，但須設置在標記 3\" 內且不在敵軍 8\" 內，之後移除標記。敵軍在標記 1\" 內結束移動時也移除。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true,
+            "fromReserves": true
+          }
         },
         {
           "id": "da-dwk-watcher",
@@ -1997,7 +2004,12 @@
           "nameZh": "復仇風暴",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，敵軍射擊消滅本單位 6\" 內友方黑暗天使單位後，本單位可對該敵軍還擊射擊。"
+          "textZh": "每回合一次，對手射擊階段，敵軍射擊消滅本單位 6\" 內友方黑暗天使單位後，本單位可對該敵軍還擊射擊。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -3210,7 +3222,12 @@
           "nameZh": "靜滯炸彈",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，選 24\" 內一個可見敵軍（飛行器與獨行特務除外）。對手下個移動階段它被選為移動時，除非保持靜止，否則擲 D6：1-4 承受 D3 點致命傷且移動 -2\"；5-6 承受 2D3 點致命傷且移動 -3\"。"
+          "textZh": "對手近戰階段結束時，選 24\" 內一個可見敵軍（飛行器與獨行特務除外）。對手下個移動階段它被選為移動時，除非保持靜止，否則擲 D6：1-4 承受 D3 點致命傷且移動 -2\"；5-6 承受 2D3 點致命傷且移動 -3\"。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ]
     },

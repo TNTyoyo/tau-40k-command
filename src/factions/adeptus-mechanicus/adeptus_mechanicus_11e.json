@@ -4029,7 +4029,12 @@
           "nameZh": "迂迴戰術",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動；若移動後全隊都在友方機械修會主力單位 6\" 內，則改為最多 6\"。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動；若移動後全隊都在友方機械修會主力單位 6\" 內，則改為最多 6\"。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [
@@ -6437,7 +6442,12 @@
           "nameZh": "炸彈架",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手的近戰階段結束時，選 24\" 內一個可見敵軍單位（獨行特務除外）擲 6 顆 D6：每個 4+ 造成 1 點致命傷。"
+          "textZh": "對手的近戰階段結束時，選 24\" 內一個可見敵軍單位（獨行特務除外）擲 6 顆 D6：每個 4+ 造成 1 點致命傷。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "wargearOptions": [

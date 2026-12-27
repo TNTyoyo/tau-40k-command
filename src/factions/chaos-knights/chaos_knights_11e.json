@@ -456,7 +456,12 @@
           "restrictionEn": "CHAOS KNIGHTS model only.",
           "restrictionZh": "限混沌騎士角色",
           "textEn": "Bearer has Deep Strike. Once per battle at end of opponent's turn (unengaged), pick up to Strategic Reserves.",
-          "textZh": "獲得 [深打 Deep Strike]！每場一次對手回合結束收回戰略預備隊重降！"
+          "textZh": "獲得 [深打 Deep Strike]！每場一次對手回合結束收回戰略預備隊重降！",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "stratagems": [

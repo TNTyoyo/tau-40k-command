@@ -1425,7 +1425,12 @@
             "tyr-lictor",
             "tyr-neurolictor",
             "tyr-von-ryans-leapers"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -1958,7 +1963,12 @@
           "nameZh": "無形恐懼光環",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內敵軍領導力惡化 1；對手指揮階段的戰鬥震懾步驟，其中未滿編的敵軍須進行戰鬥震懾測試（光環）。"
+          "textZh": "6\" 內敵軍領導力惡化 1；對手指揮階段的戰鬥震懾步驟，其中未滿編的敵軍須進行戰鬥震懾測試（光環）。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         },
         {
           "id": "tyr-deathleaper-hunter-organism",
@@ -3463,7 +3473,12 @@
           "nameZh": "侵略領頭獸",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "leaderTargets": [
@@ -3881,7 +3896,12 @@
           "nameZh": "狡猾反應移動",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ]
     },
@@ -5096,7 +5116,12 @@
           "nameZh": "地底潛行",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊。"
+          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -6363,7 +6388,12 @@
           "nameZh": "怒火衝鋒（遭射擊前衝 D6+2\"）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位損失生命值後，可進行最多 D6+2\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位損失生命值後，可進行最多 D6+2\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -6610,7 +6640,12 @@
           "nameZh": "飛越投彈",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時擇一：選 24\" 內可見敵軍（獨行特務除外）擲 6 顆 D6，每個 3+ 造成 1 點致命傷；或新增一個 D3 個模型的孢子雷單位，設置在本模型 6\" 內且距所有敵軍水平 8\" 以外（每回合限一個模型選此項）。"
+          "textZh": "對手近戰階段結束時擇一：選 24\" 內可見敵軍（獨行特務除外）擲 6 顆 D6，每個 3+ 造成 1 點致命傷；或新增一個 D3 個模型的孢子雷單位，設置在本模型 6\" 內且距所有敵軍水平 8\" 以外（每回合限一個模型選此項）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ]
     },
@@ -7419,7 +7454,12 @@
           "nameZh": "漂浮自爆",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位或敵軍結束移動時，每個 3\" 內有敵軍的本單位模型選其中一個敵軍並自毀，擲 D6：2-5 造成 D3、6 造成 D6 點致命傷。"
+          "textZh": "本單位或敵軍結束移動時，每個 3\" 內有敵軍的本單位模型選其中一個敵軍並自毀，擲 D6：2-5 造成 D3、6 造成 D6 點致命傷。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -7550,7 +7590,12 @@
           "nameZh": "魚叉倒鉤",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，與本模型接戰的敵軍被選為撤退時擲 D6：2+ 承受 D6 點致命傷。"
+          "textZh": "每回合一次，與本模型接戰的敵軍被選為撤退時擲 D6：2+ 承受 D6 點致命傷。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tyr-norn-assimilator-harpooned",
@@ -7998,7 +8043,12 @@
           "nameZh": "漂浮自爆",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位或敵軍結束移動時，每個 3\" 內有敵軍的本單位模型選其中一個敵軍並自毀，擲 D6：2-5 造成 1、6 造成 D3 點致命傷。"
+          "textZh": "本單位或敵軍結束移動時，每個 3\" 內有敵軍的本單位模型選其中一個敵軍並自毀，擲 D6：2-5 造成 1、6 造成 D3 點致命傷。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -8093,7 +8143,12 @@
           "nameZh": "攫取觸鬚",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "與具此能力單位接戰的敵軍（巨神除外）被選為撤退時擲 D6：3+ 該單位改為保持靜止。"
+          "textZh": "與具此能力單位接戰的敵軍（巨神除外）被選為撤退時擲 D6：3+ 該單位改為保持靜止。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tyr-toxicrene-hypertoxic-miasma",
@@ -8476,7 +8531,13 @@
           "nameZh": "蟲巢防禦（免費警戒射擊＋孵化穆克孢子）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "可用 0 CP 對本模型使用「火力警戒 (Fire Overwatch)」，即使本回合已對其他單位使用過；本模型每回合限一次。"
+          "textZh": "可用 0 CP 對本模型使用「火力警戒 (Fire Overwatch)」，即使本回合已對其他單位使用過；本模型每回合限一次。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "isFortification": true

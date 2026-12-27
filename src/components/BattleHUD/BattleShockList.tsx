@@ -6,8 +6,10 @@ import type { LiveUnitState } from '../../types/schema.ts';
 export const BattleShockList: React.FC<{
   owner: string;
   units: LiveUnitState[];
+  /** 還沒教指揮點數時不提計謀 */
+  cpTaught?: boolean;
   onSet: (instanceId: string, shocked: boolean) => void;
-}> = ({ owner, units, onSet }) => {
+}> = ({ owner, units, cpTaught = true, onSet }) => {
   const list = getBattleShockTests(units);
   if (list.length === 0) return null;
   return (
@@ -15,6 +17,7 @@ export const BattleShockList: React.FC<{
       <div className="font-bold">{owner}要測戰鬥震懾的部隊</div>
       <p className="text-xs leading-relaxed text-[var(--text-muted)]">
         剩一半以下，或還在震懾中的才要測。每隊擲 2D6，達到領導力（Ld）就沒事。沒過的按「震懾」：OC 變 0、不能用計謀、不能做動作。
+        {cpTaught && '這次擲骰不能用「指揮重擲」。'}
       </p>
       {list.map((u) => (
         <div key={u.instanceId} className="flex items-center justify-between gap-2">

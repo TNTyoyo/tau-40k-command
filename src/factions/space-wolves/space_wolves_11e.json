@@ -58,7 +58,14 @@
           "textZh": "每戰輪全軍限 1 次：對本單位使用「快速切入」或「英勇干預」時 CP -1，且不受同階段其他使用影響。",
           "eligibleUnitIds": [
             "sm-captain-terminator"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "enh-sw-howlmaw",
@@ -1094,7 +1101,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每戰輪一次，對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "sw-fenrisian-wolves-hunting-hounds",
@@ -4268,7 +4280,12 @@
           "nameZh": "野獸狂怒",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位損失生命值後，可進行最多 D6+1\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位損失生命值後，可進行最多 D6+1\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "sw-wulfen-dreadnought-blizzard-shield",

@@ -490,7 +490,12 @@
           "eligibleUnitIds": [
             "dg-lord-of-contagion",
             "dg-lord-of-virulence"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -661,7 +666,13 @@
           "restrictionEn": "DEATH GUARD model only.",
           "restrictionZh": "僅限死亡守衛模型。",
           "textEn": "Once per battle round: Fire Overwatch for 0CP!",
-          "textZh": "每輪 1 次免費 0 CP 使用「警戒射擊」！"
+          "textZh": "每輪 1 次免費 0 CP 使用「警戒射擊」！",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "dg-enh-tendrilous-emissions",
@@ -1693,7 +1704,12 @@
           "nameZh": "發炎報復",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段 6\" 內友方死亡守衛單位成為攻擊目標時可發動：攻擊方射擊後，該單位可對其還擊射擊，但 BS 惡化 1。"
+          "textZh": "對手射擊階段 6\" 內友方死亡守衛單位成為攻擊目標時可發動：攻擊方射擊後，該單位可對其還擊射擊，但 BS 惡化 1。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "dg-mortarion-supreme-commander",
@@ -3100,7 +3116,12 @@
           "nameZh": "苦難警鐘（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段的戰鬥震懾步驟，9\" 內未滿編的敵軍須進行戰鬥震懾測試（靈能者單位 -1）。"
+          "textZh": "對手指揮階段的戰鬥震懾步驟，9\" 內未滿編的敵軍須進行戰鬥震懾測試（靈能者單位 -1）。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         }
       ],
       "leaderTargets": [

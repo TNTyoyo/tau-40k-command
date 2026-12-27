@@ -1657,7 +1657,12 @@
           "restrictionEn": "WARBOSS model only.",
           "restrictionZh": "限戰爭老大角色",
           "textEn": "(Once per battle, per army) At the end of your opponent's Movement phase, if this unit is unengaged, this unit can make a normal move of: Up to D6\". If this unit is riled up, you can re-roll that D6.",
-          "textZh": "（每場對戰全軍限一次）對手移動階段結束時，若此單位未接戰，可進行最多 D6\" 的普通移動；若處於激昂狀態可重擲該 D6。"
+          "textZh": "（每場對戰全軍限一次）對手移動階段結束時，若此單位未接戰，可進行最多 D6\" 的普通移動；若處於激昂狀態可重擲該 D6。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "stratagems": []
@@ -2094,7 +2099,12 @@
           "nameZh": "至高狡詐",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每階段全軍一次：對手移動階段，敵軍在 8\" 內結束移動時，若未接戰，可進行最多 D6\" 的一般移動（亢奮時改為最多 5\"）。"
+          "textZh": "每階段全軍一次：對手移動階段，敵軍在 8\" 內結束移動時，若未接戰，可進行最多 D6\" 的一般移動（亢奮時改為最多 5\"）。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -2556,7 +2566,12 @@
           "nameZh": "狡詐滲透者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，若全隊隱藏且未接戰，可移入戰略預備隊。"
+          "textZh": "對手近戰階段結束時，若全隊隱藏且未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ork-boss-snikrot-deff-from-the-shadows",
@@ -2564,7 +2579,13 @@
           "nameZh": "暗影索命",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段結束時，若本單位在戰略預備隊，可進場移動（第一戰輪起）。"
+          "textZh": "對手移動階段結束時，若本單位在戰略預備隊，可進場移動（第一戰輪起）。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "fromReserves": true
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -6738,7 +6759,12 @@
           "nameZh": "蜂擁而出",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，車內單位可進行快速下車移動 (rapid disembark)。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，車內單位可進行快速下車移動 (rapid disembark)。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -8106,7 +8132,12 @@
           "nameZh": "空中機動",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。"
+          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -10663,7 +10694,12 @@
           "nameZh": "爆裂巨彈",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，選 24\" 內可見敵軍（獨行特務除外）擲 D6：1-3 造成 D3、4-5 造成 3、6 造成 D3+3 點致命傷。"
+          "textZh": "對手近戰階段結束時，選 24\" 內可見敵軍（獨行特務除外）擲 D6：1-3 造成 D3、4-5 造成 3、6 造成 D3+3 點致命傷。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -10824,7 +10860,12 @@
           "nameZh": "燃燒炸彈",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，選 36\" 內可見敵軍（獨行特務與怪獸／載具除外）擲 D6：2+ 承受 D3 點致命傷，且直到你的下個回合結束不可隱藏，對它的遠程攻擊具 [IGNORES COVER]。"
+          "textZh": "對手近戰階段結束時，選 36\" 內可見敵軍（獨行特務與怪獸／載具除外）擲 D6：2+ 承受 D3 點致命傷，且直到你的下個回合結束不可隱藏，對它的遠程攻擊具 [IGNORES COVER]。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Orks（GW MFM v1.7 (2026-12-09) / App v2.9.0）",

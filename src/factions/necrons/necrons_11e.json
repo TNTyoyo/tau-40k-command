@@ -93,7 +93,12 @@
           "restrictionEn": "NECRONS model only.",
           "restrictionZh": "僅限死靈模型。",
           "textEn": "Once per battle end of opponent's turn: lift unengaged unit into Reserves and Deep Strike next Movement phase (even T1!).",
-          "textZh": "每場 1 次於對手回合結束收回預備隊，下回合我方移動階段直接深打空降（含第 1 回合）！"
+          "textZh": "每場 1 次於對手回合結束收回預備隊，下回合我方移動階段直接深打空降（含第 1 回合）！",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -4459,7 +4464,13 @@
           "nameZh": "無可逃避之死",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，可用 0 CP 對一個具此能力的單位使用「火力警戒 (Fire Overwatch)」，即使本階段已用過；且未修正 2+ 即命中。"
+          "textZh": "每回合一次，可用 0 CP 對一個具此能力的單位使用「火力警戒 (Fire Overwatch)」，即使本階段已用過；且未修正 2+ 即命中。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "nec-hexmark-destroyer-multi-threat-eliminator",
@@ -4467,7 +4478,12 @@
           "nameZh": "多重威脅清除者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，敵軍以具此能力模型 3\" 內的友方死靈單位為目標射擊後，該模型可對該敵軍還擊射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手射擊階段，敵軍以具此能力模型 3\" 內的友方死靈單位為目標射擊後，該模型可對該敵軍還擊射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -4899,7 +4915,12 @@
           "nameZh": "夢魘帷幕（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行 -1 的戰鬥震懾測試。"
+          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行 -1 的戰鬥震懾測試。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         },
         {
           "id": "nec-psychomancer-harbinger-of-despair",
@@ -6189,7 +6210,12 @@
           "nameZh": "超空間獵手（敵空降 18\" 免費射擊！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手移動階段的增援步驟，敵方預備隊設置在 18\" 內可見處時，本單位可對其射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手移動階段的增援步驟，敵方預備隊設置在 18\" 內可見處時，本單位可對其射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -6762,7 +6788,12 @@
           "nameZh": "地底鑽行（每回合反覆收起再深打！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。"
+          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -8421,7 +8452,12 @@
           "nameZh": "重力脈衝",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段開始時，選 18\" 內可見敵軍：本回合其移動、突進與衝鋒擲骰減半；若可飛行，直到你的下個移動階段開始，每次結束移動擲 D6，4+ 承受 D3 點致命傷。"
+          "textZh": "對手移動階段開始時，選 18\" 內可見敵軍：本回合其移動、突進與衝鋒擲骰減半；若可飛行，直到你的下個移動階段開始，每次結束移動擲 D6，4+ 承受 D3 點致命傷。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "preGameTags": [

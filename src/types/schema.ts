@@ -93,6 +93,15 @@ export interface UnitDroneRule {
   ruleSummaryZh: string;
 }
 
+/** 能在對手回合使用（或要提醒對手）的能力，畫面會在這些階段列出來 */
+export interface ReactionTiming {
+  phases: PhaseId[];
+  /** 讓計謀變便宜或能多用一次：還沒教指揮點數時不列 */
+  usesStratagem?: boolean;
+  /** 部隊在預備隊時才用得到；沒寫就是要在戰場上 */
+  fromReserves?: boolean;
+}
+
 export interface Ability {
   id: string;
   nameEn: string;
@@ -101,6 +110,7 @@ export interface Ability {
   textEn: string;
   textZh?: string;
   oncePerBattle?: boolean;
+  reaction?: ReactionTiming;
 }
 
 export interface PointsTier {
@@ -203,6 +213,7 @@ export interface Enhancement {
   restrictionZh?: string;
   textEn: string;
   textZh?: string;
+  reaction?: ReactionTiming;
   triggersRedeploy?: boolean;
   earlyKauyonTurn?: number;
   /** 強化本身就是一把武器：帶著它的模型多這一把 */

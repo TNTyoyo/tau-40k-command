@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucid
 import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
 import { getRollReminders } from '../../core/roll-reminders.ts';
 import { applyAttacksToGroup } from '../../core/battle-engine.ts';
-import { buildDiceCoachPlan, getDamageRange, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
+import { buildDiceCoachPlan, getDamageRange, scaleWeaponCountToSurvivors, TARGET_PRESETS, type DiceCoachInput } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, RuleText, TermLink } from '../../core/glossary-parser.tsx';
@@ -18,6 +18,7 @@ import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getFight
 import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
+import { CommandRerollHint } from './CommandRerollHint.tsx';
 import { WeaponNotes, WeaponStatRow } from '../common/WeaponStatRow.tsx';
 
 interface DiceStepCoachSheetProps {
@@ -334,9 +335,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     setObserverHasMarkerlight(guideIgnoresCover);
   }, [isOpen, selectedOppId, selectedLiveUnit?.instanceId, isGuidedShot, guideIgnoresCover]);
 
-  const plan = useMemo(() => {
+  const planInput = useMemo<DiceCoachInput | null>(() => {
     if (!activeWeaponEntry) return null;
-    return buildDiceCoachPlan({
+    return {
       weapon: activeWeaponEntry.profile,
       weaponCount: activeWeaponEntry.count,
       targetToughness: effectiveTarget.toughness,
@@ -352,10 +353,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         isTau && armyRulesOn && mode === 'ranged' && isGuided ? observerHasMarkerlight : false,
       withinHalfRange: mode === 'ranged' ? withinHalfRange : false,
       moved3OrLess: mode === 'ranged' ? moved3OrLess : false,
-      actualHits: actualHits ?? undefined,
-      actualWounds: actualWounds ?? undefined,
-      actualFailedSaves: actualFailedSaves ?? undefined,
-    });
+    };
   }, [
     activeWeaponEntry,
     effectiveTarget.toughness,
@@ -373,10 +371,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     observerHasMarkerlight,
     withinHalfRange,
     moved3OrLess,
-    actualHits,
-    actualWounds,
-    actualFailedSaves,
   ]);
+  const plan = useMemo(
+    () =>
+      planInput &&
+      buildDiceCoachPlan({
+        ...planInput,
+        actualHits: actualHits ?? undefined,
+        actualWounds: actualWounds ?? undefined,
+        actualFailedSaves: actualFailedSaves ?? undefined,
+      }),
+    [planInput, actualHits, actualWounds, actualFailedSaves]
+  );
 
   if (!isOpen) return null;
 
@@ -555,6 +561,48 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         ? `${actualFailedSaves === null ? '照平均' : ''}扣 ${damagePreview.woundsLost} 血，完成`
         : '完成結算，關閉擲骰卡',
   ];
+
+  // 擲得比平均差才提醒「指揮重擲」。豁免是對手擲的，只有共用手機時才在這裡提醒對方
+  const averageOf = (actual: { hits?: number; wounds?: number }) =>
+    planInput ? buildDiceCoachPlan({ ...planInput, actualHits: actual.hits, actualWounds: actual.wounds }).carried : null;
+  const renderRerollHint = () => {
+    if (!plan || !planInput || !currentStep) return null;
+    const sharedPhone = battle.dualViewMode === 'single-phone';
+    const hits = actualHits ?? undefined;
+    const wounds = actualWounds ?? undefined;
+    if (stepIdx === 0 && actualHits !== null && !currentStep.isAutoSuccess) {
+      if (actualHits >= Math.min(averageOf({})!.hits, plan.suggestedAttackCount)) return null;
+      return (
+        <CommandRerollHint battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+          titleZh="命中比平均少，" howZh="挑 1 顆沒命中的重擲。" afterZh="重擲命中了，就按＋加 1 顆。" />
+      );
+    }
+    if (stepIdx === 1 && actualWounds !== null && actualWounds < averageOf({ hits })!.wounds) {
+      return (
+        <CommandRerollHint battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+          titleZh="致傷比平均少，" howZh="挑 1 顆沒致傷的重擲。" afterZh="重擲致傷了，就按＋加 1 顆。"
+          checkZh={hasWeaponKeyword('TWIN-LINKED') ? '那顆還沒重擲過。這把是雙聯，已經用雙聯重擲過的骰不能再重擲。' : undefined} />
+      );
+    }
+    if (stepIdx === 2 && sharedPhone && selectedOpp && oppSlot && actualFailedSaves !== null && !currentStep.isUnmodifiableFail) {
+      if (actualFailedSaves <= averageOf({ hits, wounds })!.failedSaves) return null;
+      return (
+        <CommandRerollHint battle={battle} by="opponent" targetInstanceId={selectedOpp.instanceId}
+          titleZh="擋下的比平均少，" howZh="挑 1 顆沒擋下的重擲。" afterZh="重擲擋下了，就按 − 減 1 顆。"
+          checkZh="那顆真的有擲過豁免，而且還沒重擲過。直接變致命傷、不能擋的不能重擲。" />
+      );
+    }
+    // 有不知痛時填的是擋完的結果，看不出傷害骰擲得好不好
+    if (stepIdx === 3 && damageIsRandom && feelNoPain === null) {
+      const average = (damageRange.min + damageRange.max) / 2;
+      if (!Object.values(damageRolls).some((d) => d < average)) return null;
+      return (
+        <CommandRerollHint battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+          titleZh="有傷害擲得比平均低，" howZh="挑 1 顆傷害骰重擲。" afterZh="把那一顆改成新的傷害。" />
+      );
+    }
+    return null;
+  };
 
   const renderActualCounter = () => {
     const c = rollCounters[stepIdx];
@@ -906,12 +954,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
             {/* What to enter comes first, so small screens never hide it below the notes */}
             {renderActualCounter()}
+            {renderRerollHint()}
 
             {stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && (
               <div className="space-y-2.5">
                 {feelNoPain !== null && failedSaves > 0 && (
                   <p data-testid="dice-coach-fnp" className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-sm leading-relaxed">
-                    <b>對手有不知痛 {feelNoPain}+：</b>每扣 1 點血之前，對手先擲 1 顆 D6，{feelNoPain} 以上那點就不扣。
+                    <b>對手有不知痛 {feelNoPain}+：</b>每扣 1 點血之前，對手先擲 1 顆 D6，{feelNoPain} 以上那點就不扣。{getTeachingStages(battle).cp && '不知痛的骰不能用「指揮重擲」。'}
                   </p>
                 )}
                 {estimateZh && (

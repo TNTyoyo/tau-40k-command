@@ -1992,7 +1992,14 @@
           "nameZh": "傳送定位信標",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "開戰時可放置一枚歸航標記；對本單位使用「快速進場 (Rapid Ingress)」時可使用標記，該次 CP -1，但須設置在標記 3\" 內且不在敵軍 8\" 內，之後移除標記。敵軍在標記 1\" 內結束移動時也移除。"
+          "textZh": "開戰時可放置一枚歸航標記；對本單位使用「快速進場 (Rapid Ingress)」時可使用標記，該次 CP -1，但須設置在標記 3\" 內且不在敵軍 8\" 內，之後移除標記。敵軍在標記 1\" 內結束移動時也移除。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true,
+            "fromReserves": true
+          }
         },
         {
           "id": "dw-terminator-squad-storm-shield",
@@ -3344,7 +3351,12 @@
           "nameZh": "幽影準則",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。"
+          "textZh": "對手近戰階段結束時若未接戰，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "dw-spec-helix",

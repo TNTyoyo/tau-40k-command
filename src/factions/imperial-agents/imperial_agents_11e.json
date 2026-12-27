@@ -277,7 +277,14 @@
           "overridesCharacterRule": true,
           "eligibleUnitIds": [
             "ia-eversor-assassin"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ia-enh-vb-melta",
@@ -848,7 +855,12 @@
           "textZh": "對手射擊階段開始迫 12\" 內敵非泰坦載具測 Ld：過則命中 -1，敗則禁射！",
           "eligibleUnitIds": [
             "ia-watch-master"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "ia-enh-ox-beacon",
@@ -1119,7 +1131,12 @@
           "nameZh": "特技脫身",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "近戰階段結束時若接戰中，可進行最多 D6\" 的撤退移動。對手回合結束時若距所有敵軍超過 3\"，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。"
+          "textZh": "近戰階段結束時若接戰中，可進行最多 D6\" 的撤退移動。對手回合結束時若距所有敵軍超過 3\"，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ia-callidus-assassin-reign-of-confusion",
@@ -1127,7 +1144,17 @@
           "nameZh": "混亂統治",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。"
+          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。",
+          "reaction": {
+            "phases": [
+              "command",
+              "movement",
+              "shooting",
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ia-callidus-assassin-shadow-assignment",

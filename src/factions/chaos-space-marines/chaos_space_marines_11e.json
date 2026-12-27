@@ -1727,7 +1727,12 @@
           "textZh": "對手回合結束未接戰可收回戰略預備隊！",
           "eligibleUnitIds": [
             "csm-chaos-lord-with-jump-pack"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "csm-enh-willbreaker",
@@ -3499,7 +3504,17 @@
           "nameZh": "不和代理人",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。"
+          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。",
+          "reaction": {
+            "phases": [
+              "command",
+              "movement",
+              "shooting",
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "csm-cypher-guns-blazing",
@@ -3507,7 +3522,12 @@
           "nameZh": "雙槍齊發",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方異端阿斯塔特單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方異端阿斯塔特單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -3802,7 +3822,12 @@
           "nameZh": "末日先驅（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行戰鬥震懾測試（同階段不會重複測試）。"
+          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行戰鬥震懾測試（同階段不會重複測試）。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         }
       ],
       "leaderTargets": [
@@ -7224,7 +7249,13 @@
           "nameZh": "殘酷示範",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，帶領部隊且仍有叛徒執法者時，可用 0 CP 對該單位使用「火力警戒 (Fire Overwatch)」，即使本回合已對其他單位使用；每次使用消滅一個護衛模型。"
+          "textZh": "每回合一次，帶領部隊且仍有叛徒執法者時，可用 0 CP 對該單位使用「火力警戒 (Fire Overwatch)」，即使本回合已對其他單位使用；每次使用消滅一個護衛模型。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "csm-traitor-enforcer-mutated-bodyguard",
@@ -8588,7 +8619,12 @@
           "nameZh": "咆哮狂群",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "preGameTags": [

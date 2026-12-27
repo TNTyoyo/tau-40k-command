@@ -2532,7 +2532,12 @@
           "nameZh": "血湧",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6+2\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6+2\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "we-khorne-berzerkers-murderous-charge",
@@ -2804,7 +2809,12 @@
           "nameZh": "迎接任何挑戰",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，車內單位可進行快速下車移動 (rapid disembark)。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，車內單位可進行快速下車移動 (rapid disembark)。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [
@@ -3239,7 +3249,12 @@
           "nameZh": "掠步反應移動（敵近 8\" 走 D6\"）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [
@@ -5773,7 +5788,12 @@
           "nameZh": "釋放怒火",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段結束時，選一個本階段設置在 12\" 內的敵軍，擇一：對其射擊（須為合格目標）；或對其宣告衝鋒（須以與其接戰結束）。"
+          "textZh": "對手移動階段結束時，選一個本階段設置在 12\" 內的敵軍，擇一：對其射擊（須為合格目標）；或對其宣告衝鋒（須以與其接戰結束）。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [

@@ -1682,7 +1682,12 @@
           "nameZh": "奸奇之叛（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時，選 24\" 內一個敵軍；本階段內其遠程武器具 [HAZARDOUS]。"
+          "textZh": "對手射擊階段開始時，選 24\" 內一個敵軍；本階段內其遠程武器具 [HAZARDOUS]。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "ts-magnus-the-red-time-flux",
@@ -4053,7 +4058,12 @@
           "nameZh": "伏擊獵手",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若距所有敵軍水平 6\" 以外，可移入戰略預備隊。"
+          "textZh": "對手回合結束時若距所有敵軍水平 6\" 以外，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ts-tzaangors-brayhorn",
@@ -4358,7 +4368,12 @@
           "nameZh": "惡毒詭計",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -4755,7 +4770,14 @@
           "nameZh": "預言哨兵",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對本單位使用「火力警戒 (Fire Overwatch)」或「英勇介入 (Heroic Intervention)」時，該次 CP -1。"
+          "textZh": "每回合一次，對本單位使用「火力警戒 (Fire Overwatch)」或「英勇介入 (Heroic Intervention)」時，該次 CP -1。",
+          "reaction": {
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "wargearOptions": [
@@ -6705,7 +6727,14 @@
           "nameZh": "未來毀滅者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對本單位使用「火力警戒 (Fire Overwatch)」或「反擊 (Counteroffensive)」時，該次 CP -1。"
+          "textZh": "對本單位使用「火力警戒 (Fire Overwatch)」或「反擊 (Counteroffensive)」時，該次 CP -1。",
+          "reaction": {
+            "phases": [
+              "movement",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "wargearOptions": [

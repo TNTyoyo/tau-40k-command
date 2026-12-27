@@ -332,7 +332,13 @@
           "eligibleUnitIds": [
             "ba-dc-captain",
             "ba-dc-captain-jump-pack"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "enh-ba-archtraitors-bridge",
@@ -1233,7 +1239,12 @@
           "nameZh": "懾魂凝視（靈能等級 2）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段開始時，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：6\" 內敵軍撤退時須做領導力擲骰，失敗則必須保持靜止。"
+          "textZh": "對手移動階段開始時，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：6\" 內敵軍撤退時須做領導力擲骰，失敗則必須保持靜止。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ]
     },
@@ -2208,7 +2219,12 @@
           "nameZh": "狂怒驅策",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊命中本單位後，可進行最多 D6+1\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊命中本單位後，可進行最多 D6+1\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -3635,7 +3651,12 @@
           "nameZh": "奇蹟救主",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次（全軍），對手衝鋒階段結束時（第一戰輪除外），選一個本階段衝鋒過的敵軍，本單位可進場移動 (ingress) 並設置在與其接戰處。"
+          "textZh": "每場戰鬥一次（全軍），對手衝鋒階段結束時（第一戰輪除外），選一個本階段衝鋒過的敵軍，本單位可進場移動 (ingress) 並設置在與其接戰處。",
+          "reaction": {
+            "phases": [
+              "charge"
+            ]
+          }
         }
       ],
       "preGameTags": [

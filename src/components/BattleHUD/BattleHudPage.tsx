@@ -71,7 +71,7 @@ import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
 import { ReservesList } from './ReservesList.tsx';
 import { ScoreEditSheet } from './ScoreEditSheet.tsx';
-import { ReactionBar } from './ReactionBar.tsx';
+import { ReactionLine } from './ReactionLine.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 import { EnhancementNote } from '../common/EnhancementNote.tsx';
@@ -1187,7 +1187,7 @@ export const BattleHudPage: React.FC = () => {
             );
           })()}
 
-          <ReactionBar battle={battle} faction={faction} />
+          <ReactionLine battle={battle} />
           {/* 對手移動階段：對手的預備隊進場，或我方用「快速介入」提早進場 */}
           {isOpponentTurn && battle.phase === 'movement' && battle.round >= 2 && (
             <>

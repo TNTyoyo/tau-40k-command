@@ -86,7 +86,12 @@
           "restrictionEn": "GENESTEALER CULTS model only.",
           "restrictionZh": "僅限基因竊取者教派角色。",
           "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and it is unengaged, this unit can make a Normal move of up to D6\".",
-          "textZh": "對手移動階段，若敵軍於 8\" 內結束移動且我方未接戰，裝備者小隊可立即常規移動最多 D6\"。"
+          "textZh": "對手移動階段，若敵軍於 8\" 內結束移動且我方未接戰，裝備者小隊可立即常規移動最多 D6\"。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -288,7 +293,12 @@
           "textZh": "每個指揮階段（含對手回合），裝備者小隊 1 名模型回復 1 點血量。",
           "eligibleUnitIds": [
             "gsc-patriarch"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -1898,7 +1908,12 @@
           "nameZh": "心靈控制（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時，一個具此能力的靈能者可選 18\" 內敵軍擲 D6：1 自身承受 D3 點致命傷；2-5 本階段內該敵軍攻擊命中 -1；6 則命中與致傷皆 -1。"
+          "textZh": "對手射擊階段開始時，一個具此能力的靈能者可選 18\" 內敵軍擲 D6：1 自身承受 D3 點致命傷；2-5 本階段內該敵軍攻擊命中 -1；6 則命中與致傷皆 -1。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "gsc-magus-psychic-familiar",
@@ -1907,7 +1922,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，對手射擊階段開始時發動：本階段內「心靈控制」距離 +6\"。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -2263,7 +2283,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，對手靠近而須移除教派伏擊標記時，若具此能力的模型在場，可改為將標記移到其 12\" 內、距所有敵軍水平 8\" 以外處。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -2841,7 +2866,12 @@
           "nameZh": "超感能力",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手移動階段，敵軍在 8\" 內結束一般、突進或撤退移動時，若未接戰，可射擊該敵軍，再進行最多 D6\" 的一般移動（不可登車）。"
+          "textZh": "每回合一次，對手移動階段，敵軍在 8\" 內結束一般、突進或撤退移動時，若未接戰，可射擊該敵軍，再進行最多 D6\" 的一般移動（不可登車）。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -3003,7 +3033,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，敵軍在 8\" 內結束一般、突進或撤退移動時引爆地雷擲 D6：2+ 承受 D3+3 點致命傷。每戰輪全軍只能一個模型使用。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -3135,7 +3170,12 @@
           "nameZh": "潛行暗影",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "裝備教派狙擊步槍時，對手移動階段敵軍在 8\" 內結束移動，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "裝備教派狙擊步槍時，對手移動階段敵軍在 8\" 內結束移動，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "gsc-sanctus-cloaked-assassin",
@@ -4394,7 +4434,12 @@
           "nameZh": "巢群湧動",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "gsc-hybrid-metamorphs-cult-icon",

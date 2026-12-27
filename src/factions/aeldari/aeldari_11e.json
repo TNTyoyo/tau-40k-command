@@ -687,7 +687,12 @@
           "detachmentId": "aeldari-spirit-conclave",
           "eligibleUnitIds": [
             "ae-spiritseer"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "ae-enh-sc-clarity",
@@ -1163,7 +1168,13 @@
             "ae-spiritseer",
             "ae-warlock",
             "ae-warlock-skyrunners"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "stratagems": [
@@ -3479,7 +3490,12 @@
           "nameZh": "踏雲者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，對手回合結束時若未接戰，可移入戰略預備隊。你的移動階段以深打進場時，可改為設置在距所有敵方模型水平 6\" 以外；這麼做則本回合不可宣告衝鋒。"
+          "textZh": "帶領部隊時，對手回合結束時若未接戰，可移入戰略預備隊。你的移動階段以深打進場時，可改為設置在距所有敵方模型水平 6\" 以外；這麼做則本回合不可宣告衝鋒。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ae-ab-bah-cry",
@@ -9480,7 +9496,12 @@
           "nameZh": "放逐者之道",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "ae-rangers-invuln-note",

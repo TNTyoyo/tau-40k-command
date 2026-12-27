@@ -1033,7 +1033,12 @@
           "textZh": "對手近戰階段結束若未接戰，可免費收起進戰略預備隊！",
           "eligibleUnitIds": [
             "as-canoness-jump-pack"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -5368,7 +5373,12 @@
           "nameZh": "正義警覺",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在本單位 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在本單位 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "as-dominion-squad-holy-vanguard",

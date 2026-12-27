@@ -1,4 +1,4 @@
-import type { ActiveBattleState, FactionBaselineData, PhaseId, Stratagem } from '../types/schema.ts';
+import type { ActiveBattleState, FactionBaselineData, LiveUnitState, PhaseId, Stratagem, UnitDatasheet } from '../types/schema.ts';
 import { CORE_RULES } from './builder-engine.ts';
 
 export const RAPID_INGRESS_ID = 'core-rapid-ingress';
@@ -13,6 +13,25 @@ const REACTIONS_BY_PHASE: Partial<Record<PhaseId, string[]>> = {
   shooting: ['core-smokescreen', 'core-command-reroll'],
   charge: ['core-heroic-intervention', 'core-command-reroll'],
   fight: ['core-counter-offensive', 'core-command-reroll'],
+};
+
+/**
+ * 核心計謀的「對誰」裡，程式看得出來的部分（15.02–15.12）。距離、視線、有沒有接戰看不出來，
+ * 由畫面請玩家自行確認。
+ */
+const TARGET_RULES: Record<string, { fits: (unit: UnitDatasheet, keywords: string[]) => boolean; noneZh: string }> = {
+  'core-command-reroll': { fits: () => true, noneZh: '戰場上沒有你的部隊' },
+  'core-overwatch': {
+    fits: (unit, kw) => !kw.includes('TITANIC') && unit.rangedWeapons.length > 0,
+    noneZh: '你沒有能射擊的部隊',
+  },
+  'core-smokescreen': { fits: (_, kw) => kw.includes('SMOKE'), noneZh: '你沒有 SMOKE 單位' },
+  'core-heroic-intervention': {
+    fits: (_, kw) => !kw.includes('FORTIFICATION') && (!kw.includes('VEHICLE') || kw.includes('CHARACTER') || kw.includes('WALKER')),
+    noneZh: '你沒有能衝鋒的部隊',
+  },
+  'core-counter-offensive': { fits: () => true, noneZh: '戰場上沒有你的部隊' },
+  'core-epic-challenge': { fits: (_, kw) => kw.includes('CHARACTER'), noneZh: '你沒有角色在戰場上' },
 };
 
 export interface ReactionOption {
@@ -47,17 +66,24 @@ export function getStratagemBlockZh(
 ): string | undefined {
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
   const alive = battle.liveUnits.filter((u) => u.deploymentStatus !== 'destroyed' && u.currentModels > 0);
-  const hasSmoke = alive.some((u) =>
-    unitMap.get(u.unitId)?.keywords.some((k) => k.toUpperCase() === 'SMOKE')
-  );
   const hasReserves = alive.some(
     (u) => u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'
   );
+  const targets = alive.filter((u) => u.deploymentStatus === 'board' && !u.embarkedInInstanceId);
+  const keywordsOf = (u: LiveUnitState) => unitMap.get(u.unitId)?.keywords.map((k) => k.toUpperCase()) ?? [];
 
   if (usedThisPhase(battle, strat)) return '這個階段已經用過';
   if (strat.id === RAPID_INGRESS_ID && battle.round === 1) return '第 1 回合不能用';
   if (strat.id === RAPID_INGRESS_ID && !hasReserves) return '你沒有預備隊';
-  if (strat.id === 'core-smokescreen' && !hasSmoke) return '你沒有 SMOKE 單位';
+  if (strat.id === 'core-smokescreen' && !targets.some((u) => keywordsOf(u).includes('SMOKE'))) return '你沒有 SMOKE 單位';
+  const rule = TARGET_RULES[strat.id];
+  if (rule && battle.liveUnits.length > 0) {
+    // 查不到資料的單位不擋，讓玩家自己判斷
+    const fits = targets.filter((u) => !unitMap.has(u.unitId) || rule.fits(unitMap.get(u.unitId)!, keywordsOf(u)));
+    if (fits.length === 0) return rule.noneZh;
+    if (fits.every((u) => u.isBattleShocked)) return '能用的部隊都在震懾中';
+    if (fits.every((u) => u.isBattleShocked || u.stratagemLockedThisPhase)) return '能用的部隊這階段都用過別的計謀';
+  }
   if (battle.myCp < strat.cp) return `CP 不足，需要 ${strat.cp}，目前 ${battle.myCp}`;
   return undefined;
 }

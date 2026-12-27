@@ -1767,7 +1767,17 @@
           "nameZh": "鐵腕心智（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。"
+          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。",
+          "reaction": {
+            "phases": [
+              "command",
+              "movement",
+              "shooting",
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "baseSize": "32mm",
@@ -2360,7 +2370,12 @@
           "nameZh": "恐懼化身（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內敵軍領導力惡化 1；對手指揮階段的戰鬥震懾步驟，其中未滿編者須進行戰鬥震懾測試。"
+          "textZh": "6\" 內敵軍領導力惡化 1；對手指揮階段的戰鬥震懾步驟，其中未滿編者須進行戰鬥震懾測試。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         },
         {
           "id": "dr-haemonculus-pain-adept",
@@ -4699,7 +4714,12 @@
           "nameZh": "淡出（痛苦）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時若未接戰，可花 1 枚痛苦標記強化，並移入戰略預備隊。"
+          "textZh": "對手近戰階段結束時若未接戰，可花 1 枚痛苦標記強化，並移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "dr-mandrakes-shade-weavers",
@@ -5544,7 +5564,12 @@
           "nameZh": "飛板閃避",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "dr-hellions-phantasm-grenade-launcher",
@@ -6996,7 +7021,12 @@
           "nameZh": "虛空地雷",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，選 24\" 內一個可見敵方模型（獨行特務除外），對其 D6\" 內每個敵軍擲 D6：4+ 承受 D6 點致命傷。"
+          "textZh": "對手近戰階段結束時，選 24\" 內一個可見敵方模型（獨行特務除外），對其 D6\" 內每個敵軍擲 D6：4+ 承受 D6 點致命傷。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "baseSize": "Large Flying Base",
