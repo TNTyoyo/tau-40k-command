@@ -824,5 +824,100 @@
     "opponent": "ultramarines",
     "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
     "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "837649906-1",
+    "level": "new",
+    "experience": "退休後想找新嗜好，眼睛容易累，學得慢但很認真",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "chaos-space-marines",
+    "opponent": "emperors-children",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "直接用現成範本"
+  },
+  {
+    "id": "837649906-2",
+    "level": "new",
+    "experience": "玩歷史兵棋的人，懂量距離和擲骰，完全不懂戰鎚用語",
+    "goal": "算錯分數，想改回來",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "deathwatch",
+    "opponent": "necrons",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "837649906-3",
+    "level": "new",
+    "experience": "看過兩部影片，還沒打過一局",
+    "goal": "用手上現有的模型湊出一份合法軍表",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "捷運上單手操作",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "adepta-sororitas",
+    "opponent": "black-templars",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "837649906-4",
+    "level": "new",
+    "experience": "陪伴侶來店裡，對方在打，自己沒事先看看",
+    "goal": "從開局打完第一個完整回合",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "space-marines",
+    "opponent": "ultramarines",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "837649906-5",
+    "level": "old",
+    "experience": "有五個陣營，常換軍隊測試",
+    "goal": "算這次射擊划不划算",
+    "personality": "怕按錯，一直找復原",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "leagues-of-votann",
+    "opponent": "genestealer-cults",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
   }
 ]
