@@ -9,7 +9,7 @@ import { getEnhancementView } from '../../core/enhancement-view.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { EnhancementNote } from './EnhancementNote.tsx';
 import { UnitStatNameplate } from './UnitStatNameplate.tsx';
-import { WeaponStatRow } from './WeaponStatRow.tsx';
+import { WeaponNotes, WeaponStatRow } from './WeaponStatRow.tsx';
 
 const TYPE_KEYWORDS = ['INFANTRY', 'MOUNTED', 'BEAST', 'BATTLESUIT', 'WALKER', 'MONSTER', 'VEHICLE', 'AIRCRAFT'];
 
@@ -59,6 +59,7 @@ const WeaponList: React.FC<{
             )}
           </div>
           <WeaponStatRow weapon={weapon} />
+          <WeaponNotes weapon={weapon} />
         </div>
       ))}
     </div>

@@ -251,7 +251,7 @@ export const UnitConfigCard: React.FC<UnitConfigCardProps> = ({
       data-instance={id}
       ref={cardRef}
       data-warlord={rosterUnit.isWarlord || undefined}
-      className={`scroll-mt-[215px] gd-plate gd-muster rounded-2xl border bg-[var(--bg-surface)] ${
+      className={`scroll-mt-[136px] gd-plate gd-muster rounded-2xl border bg-[var(--bg-surface)] ${
         attention
           ? 'border-amber-500/70'
           : open

@@ -8,6 +8,7 @@ import type {
   ValidationIssue,
 } from '../types/schema.ts';
 import { evaluateRoster, isUnitEligibleForEnhancements, pickDetachment, type RosterSummary } from './builder-engine.ts';
+import { findEnhancement } from './enhancement-stats.ts';
 import { plainName } from './roll-reminders.ts';
 import { findUnattachedSupports, getLeadOptions, getRosterUnitLabels } from './roster-attachments.ts';
 
@@ -21,6 +22,7 @@ export type PlainFixActionType =
   | 'SWITCH_DETACHMENT'
   | 'REMOVE_EXCESS_COPY'
   | 'REMOVE_LAST_ENHANCEMENT'
+  | 'REMOVE_ENHANCEMENT'
   | 'FIX_WARGEAR'
   | 'FILTER_CHARACTER'
   | 'ATTACH_SUPPORT'
@@ -37,6 +39,8 @@ export interface PlainFixItem {
   targetInstanceId?: string;
   targetUnitId?: string;
   targetDetachmentId?: string;
+  /** 另一個解法：換回能用的分遣隊 */
+  altDetachment?: { id: string; labelZh: string };
 }
 
 /** Units the faction validators treat as Supreme Commander even without that keyword in the data. */
@@ -82,6 +86,7 @@ export function buildPlainValidationFixes(
 ): PlainFixItem[] {
   const unitMap = new Map(faction.units.map((u) => [u.id, u]));
   const items: PlainFixItem[] = [];
+  const unitLabels = getRosterUnitLabels(roster, faction);
   let hasWargearFix = false;
   // Trying every detachment is the slow part, so each kind of problem is looked up once
   const betterFor = new Map<string, Detachment | null>();
@@ -237,6 +242,32 @@ export function buildPlainValidationFixes(
         actionType: excessInstanceId ? 'REMOVE_EXCESS_COPY' : undefined,
         targetInstanceId: excessInstanceId,
       });
+      continue;
+    }
+
+    if (issue.code === 'ENHANCEMENT_INACTIVE_DETACHMENT') {
+      // 換分遣隊後強化失效：說清楚是誰的哪個強化，讓玩家自己選要留強化還是留分遣隊
+      if (items.some((i) => i.code === issue.code)) continue;
+      const active = new Set(roster.selectedDetachmentIds);
+      const inUse = faction.detachments.filter((d) => active.has(d.id)).map((d) => `「${plainName(d)}」`).join('、');
+      for (const ru of roster.units) {
+        const enh = findEnhancement(faction, ru.enhancementId);
+        const home = enh && faction.detachments.find((d) => d.enhancements.some((e) => e.id === enh.id));
+        if (!enh || !home || active.has(home.id)) continue;
+        items.push({
+          id: `${issue.code}-${ru.instanceId}`,
+          severity: 'error',
+          code: issue.code,
+          titleZh: `「${unitLabels.get(ru.instanceId) ?? '角色'}」的強化「${plainName(enh)}」現在不能用`,
+          reasonZh: `這個強化屬於分遣隊「${plainName(home)}」。${inUse ? `你現在選的是${inUse}。` : '你還沒選它。'}`,
+          actionLabelZh: '拿掉這個強化',
+          actionType: 'REMOVE_ENHANCEMENT',
+          targetInstanceId: ru.instanceId,
+          altDetachment: pickDetachment(roster.battleSize, [], home).blockedZh
+            ? undefined
+            : { id: home.id, labelZh: `留著強化，改用「${plainName(home)}」分遣隊` },
+        });
+      }
       continue;
     }
 

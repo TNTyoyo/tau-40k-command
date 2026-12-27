@@ -1586,6 +1586,23 @@
         },
         {
           "id": "enh-ork-gobshot-thunderbuss",
+          "grantsWeapon": {
+            "id": "enh-ork-gobshot-thunderbuss-weapon",
+            "nameEn": "Da Gobshot Thunderbuss",
+            "nameZh": "轟雷噴子",
+            "type": "ranged",
+            "range": "24\"",
+            "attacks": "6",
+            "skill": "4+",
+            "strength": 7,
+            "ap": -2,
+            "damage": "2",
+            "keywords": [
+              "LETHAL HITS: NON-MONSTER/VEHICLE",
+              "RAPID FIRE 6"
+            ],
+            "statsPending": true
+          },
           "detachmentId": "orks-brute-bosses",
           "nameEn": "Da Gobshot Thunderbuss",
           "nameZh": "轟雷噴子",
@@ -1660,6 +1677,25 @@
       "enhancements": [
         {
           "id": "enh-ork-da-krunch",
+          "grantsWeapon": {
+            "id": "enh-ork-da-krunch-weapon",
+            "nameEn": "Da Krunch",
+            "nameZh": "巨腳踐踏",
+            "type": "ranged",
+            "range": "24\"",
+            "attacks": "3",
+            "skill": "4+",
+            "strength": 5,
+            "ap": -1,
+            "damage": "1",
+            "keywords": [
+              "BLAST 3",
+              "HAZARDOUS",
+              "LETHAL HITS",
+              "PSYCHIC"
+            ],
+            "statsPending": true
+          },
           "detachmentId": "orks-wurrband",
           "nameEn": "Da Krunch",
           "nameZh": "巨腳踐踏",
@@ -1674,6 +1710,24 @@
         },
         {
           "id": "enh-ork-eadbanger",
+          "grantsWeapon": {
+            "id": "enh-ork-eadbanger-weapon",
+            "nameEn": "'Eadbanger",
+            "nameZh": "爆腦靈光",
+            "type": "ranged",
+            "range": "24\"",
+            "attacks": "2",
+            "skill": "4+",
+            "strength": 6,
+            "ap": -3,
+            "damage": "3",
+            "keywords": [
+              "HAZARDOUS",
+              "PRECISION",
+              "PSYCHIC"
+            ],
+            "statsPending": true
+          },
           "detachmentId": "orks-wurrband",
           "nameEn": "'Eadbanger",
           "nameZh": "爆腦靈光",

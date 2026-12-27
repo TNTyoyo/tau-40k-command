@@ -41,6 +41,10 @@ export interface WeaponProfile {
   countByModels?: Record<string, number>;
   /** 此武器屬於官方預設裝備，但同時也是某個換裝選項的內容；仍應列入預設火力。 */
   baseline?: boolean;
+  /** 官方公開文件裡查不到這把武器的數值，畫面要提醒玩家自己核對 */
+  statsPending?: boolean;
+  /** 數值表寫不下的效果，用一句白話提醒玩家 */
+  noteZh?: string;
 }
 
 export interface WargearChoice {
@@ -201,6 +205,8 @@ export interface Enhancement {
   textZh?: string;
   triggersRedeploy?: boolean;
   earlyKauyonTurn?: number;
+  /** 強化本身就是一把武器：帶著它的模型多這一把 */
+  grantsWeapon?: WeaponProfile;
   grantsUnitDeepStrike?: boolean; // e.g., Tellyporta Boss / Lightning Descent
   grantsDeepStrikeToUnitIds?: string[]; // e.g., Student of Kauyon -> Kroot Carnivores / Farstalkers
 }

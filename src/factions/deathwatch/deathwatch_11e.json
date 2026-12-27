@@ -61,6 +61,20 @@
         },
         {
           "id": "enh-dw-thief-of-secrets",
+          "grantsWeapon": {
+            "id": "enh-dw-thief-of-secrets-weapon",
+            "nameEn": "The Thief of Secrets",
+            "nameZh": "竊秘者之刃",
+            "type": "melee",
+            "range": "Melee",
+            "attacks": "6",
+            "skill": "2+",
+            "strength": 6,
+            "ap": -3,
+            "damage": "2",
+            "keywords": [],
+            "statsPending": true
+          },
           "detachmentId": "dw-black-spear-task-force",
           "nameEn": "The Thief of Secrets",
           "nameZh": "竊秘者之刃",

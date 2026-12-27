@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RotateCcw, Share2 } from 'lucide-react';
+import { copyText } from '../../core/clipboard.ts';
 import { isDoubleTap } from '../../core/double-tap.ts';
-import { describeStyle, isQuizDone, rankFactions, type QuizAnswers } from '../../core/faction-quiz.ts';
+import { buildQuizShareText, describeStyle, isQuizDone, rankFactions, type QuizAnswers } from '../../core/faction-quiz.ts';
 import { QUIZ_QUESTIONS } from '../../data/faction-quiz.ts';
+import { useAppStore } from '../../store/useAppStore.ts';
 import { FactionEmblem } from '../common/FactionPickerModal.tsx';
 
 export interface QuizState {
@@ -38,6 +40,22 @@ export const FactionQuiz: React.FC<{
     headingRef.current?.closest('[data-lesson-scroll]')?.scrollTo({ top: 0 });
   }, [step]);
 
+  const showToast = useAppStore((s) => s.showToast);
+  const share = async () => {
+    const text = buildQuizShareText(answers);
+    const url = `${window.location.origin}${window.location.pathname}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ text, url });
+        return;
+      } catch (e) {
+        // 自己按取消就不用再做什麼；其他失敗改成複製
+        if (e instanceof DOMException && e.name === 'AbortError') return;
+      }
+    }
+    if (await copyText(`${text}\n${url}`)) showToast('已複製，貼給朋友就好', 'success');
+  };
+
   if (done) {
     const style = describeStyle(answers);
     const [best, ...others] = rankFactions(answers);
@@ -66,7 +84,9 @@ export const FactionQuiz: React.FC<{
             </div>
           </div>
           <p className="text-sm leading-relaxed">{best.introZh}</p>
-          <p className="text-sm leading-relaxed text-[var(--text-muted)]">因為你{best.reasonsZh.join('、')}。</p>
+          {best.reasonsZh.length > 0 && (
+            <p className="text-sm leading-relaxed text-[var(--text-muted)]">因為你{best.reasonsZh.join('、')}。</p>
+          )}
           <button
             type="button"
             data-testid="faction-quiz-try"
@@ -85,6 +105,15 @@ export const FactionQuiz: React.FC<{
           </button>
         </section>
 
+        <button
+          type="button"
+          data-testid="faction-quiz-share"
+          onClick={() => go(() => void share())}
+          className="w-full min-h-[48px] rounded-2xl border border-[var(--faction-primary)] text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+        >
+          <Share2 className="w-4 h-4 shrink-0" /> 傳給朋友，看他是哪一型
+        </button>
+
         <section className="space-y-2">
           <h2 className="text-sm font-black">這兩個也很適合你</h2>
           {others.map((m) => (
@@ -98,8 +127,15 @@ export const FactionQuiz: React.FC<{
             >
               <FactionEmblem entry={m.faction} size={30} />
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-black">{m.faction.nameZh}</span>
-                <span className="block text-xs leading-relaxed text-[var(--text-muted)]">{m.introZh}</span>
+                <span className="block text-sm font-black">
+                  {m.faction.nameZh} <span className="text-xs font-normal text-[var(--text-muted)]">{m.faction.nameEn}</span>
+                </span>
+                <span className="block text-xs leading-relaxed">{m.introZh}</span>
+                {m.reasonsZh.length > 0 && (
+                  <span data-testid="faction-quiz-other-why" className="block text-xs leading-relaxed text-[var(--text-muted)]">
+                    因為你{m.reasonsZh.join('、')}。
+                  </span>
+                )}
               </span>
               <span className="shrink-0 text-xs font-bold text-[var(--faction-text)] inline-flex items-center gap-0.5">
                 試玩 <ArrowRight className="w-4 h-4" />

@@ -1244,6 +1244,22 @@
       "enhancements": [
         {
           "id": "admech-enh-lotf-tl",
+          "grantsWeapon": {
+            "id": "admech-enh-lotf-tl-weapon",
+            "nameEn": "TL-4ø9",
+            "nameZh": "實驗重砲 TL-4ø9",
+            "type": "ranged",
+            "range": "24\"",
+            "attacks": "3",
+            "skill": "2+",
+            "strength": 11,
+            "ap": -2,
+            "damage": "D3+2",
+            "keywords": [
+              "DEVASTATING WOUNDS",
+              "HAZARDOUS"
+            ]
+          },
           "nameEn": "TL-4ø9",
           "nameZh": "實驗重砲 TL-4ø9",
           "points": 30,

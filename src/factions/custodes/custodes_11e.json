@@ -83,6 +83,22 @@
         },
         {
           "id": "enh-cust-emperors-light",
+          "grantsWeapon": {
+            "id": "enh-cust-emperors-light-weapon",
+            "nameEn": "Emperor's Light",
+            "nameZh": "帝皇之光",
+            "type": "melee",
+            "range": "Melee",
+            "attacks": "3",
+            "skill": "2+",
+            "strength": 5,
+            "ap": -2,
+            "damage": "2",
+            "keywords": [
+              "EXTRA ATTACKS"
+            ],
+            "statsPending": true
+          },
           "detachmentId": "cust-guardians-of-the-throne",
           "nameEn": "Emperor's Light",
           "nameZh": "帝皇之光",
@@ -632,6 +648,24 @@
         },
         {
           "id": "enh-cust-auriferous-orb",
+          "grantsWeapon": {
+            "id": "enh-cust-auriferous-orb-weapon",
+            "nameEn": "Auriferous Orb",
+            "nameZh": "含金寶珠",
+            "type": "ranged",
+            "range": "12\"",
+            "attacks": "3",
+            "skill": "2+",
+            "strength": 1,
+            "ap": 0,
+            "damage": "1",
+            "keywords": [
+              "ANTI-NON-MONSTER/VEHICLE 2+",
+              "DEVASTATING WOUNDS"
+            ],
+            "statsPending": true,
+            "noteZh": "被它命中的敵方部隊，到你下個回合開始前，命中擲骰 -1。"
+          },
           "detachmentId": "cust-emissaries-imperatus",
           "nameEn": "Auriferous Orb",
           "nameZh": "含金寶珠",
