@@ -122,8 +122,11 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
           >
             <div className="text-sm font-semibold">{name}</div>
             <p>{meta.conditionZh}</p>
-            {scoring && options.length === 0 && (
-              <p className="text-[var(--text-muted)]">得分：{getSecondaryVpSummaryZh(battle, meta)}。</p>
+            {/* The buttons only say how much, so the card keeps saying what earns each amount. */}
+            {scoring && (
+              <p data-testid="secondary-score-terms" className="font-bold">
+                得分：{getSecondaryVpSummaryZh(battle, meta)}。
+              </p>
             )}
             {later > 0 && (
               <p data-testid="secondary-later" className="font-bold text-amber-600">

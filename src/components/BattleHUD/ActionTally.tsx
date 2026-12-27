@@ -33,7 +33,7 @@ export const ActionTally: React.FC<{ battle: ActiveBattleState; withSecondaries:
         return (
           <div key={t.id} className="space-y-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="min-w-0 text-sm font-bold">{t.nameZh}：已完成</span>
+              <span className="min-w-0 text-sm font-bold">{t.nameZh}：做了幾次？</span>
               <span className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
