@@ -1,13 +1,15 @@
 import type { ActiveBattleState, FactionBaselineData, PhaseId, Stratagem } from '../types/schema.ts';
 import { CORE_RULES } from './builder-engine.ts';
 
+export const RAPID_INGRESS_ID = 'core-rapid-ingress';
+
 /**
  * Core Stratagems the defending player reaches for, by the phase the 11E core rules allow them in:
  * Rapid Ingress 15.07 and Fire Overwatch 15.08 (end of the opponent's Movement phase), Smokescreen
  * 15.10 (Shooting), Heroic Intervention 15.11 (Charge), Counteroffensive 15.12 (Fight).
  */
 const REACTIONS_BY_PHASE: Partial<Record<PhaseId, string[]>> = {
-  movement: ['core-overwatch', 'core-rapid-ingress'],
+  movement: ['core-overwatch', RAPID_INGRESS_ID],
   shooting: ['core-smokescreen', 'core-command-reroll'],
   charge: ['core-heroic-intervention', 'core-command-reroll'],
   fight: ['core-counter-offensive', 'core-command-reroll'],
@@ -53,8 +55,8 @@ export function getStratagemBlockZh(
   );
 
   if (usedThisPhase(battle, strat)) return '這個階段已經用過';
-  if (strat.id === 'core-rapid-ingress' && battle.round === 1) return '第 1 回合不能用';
-  if (strat.id === 'core-rapid-ingress' && !hasReserves) return '你沒有預備隊';
+  if (strat.id === RAPID_INGRESS_ID && battle.round === 1) return '第 1 回合不能用';
+  if (strat.id === RAPID_INGRESS_ID && !hasReserves) return '你沒有預備隊';
   if (strat.id === 'core-smokescreen' && !hasSmoke) return '你沒有 SMOKE 單位';
   if (battle.myCp < strat.cp) return `CP 不足，需要 ${strat.cp}，目前 ${battle.myCp}`;
   return undefined;

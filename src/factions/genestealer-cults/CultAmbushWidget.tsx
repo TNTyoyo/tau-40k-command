@@ -100,7 +100,7 @@ export const CultAmbushWidget: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           {/* RP +/- Stepper */}
           <div className="flex items-center gap-1.5 rounded-xl border border-[#EA580C]/55 bg-[#EA580C]/14 px-2.5 py-1.5">
             <span className="text-[11px] font-black text-[#FED7AA]">復甦點</span>

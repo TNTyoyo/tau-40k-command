@@ -787,10 +787,15 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               {halfRangeZh}
             </p>
           )}
+          {mode === 'ranged' && hasCover && !hasWeaponKeyword('IGNORES COVER') && !observerHasMarkerlight && !coverByTarget.current.has(coverKey(selectedOppId)) && (
+            <p data-testid="dice-cover-preset" className="text-xs font-bold leading-relaxed text-[var(--text-main)]">
+              已先幫你勾「有掩體」。有模型完全沒被擋到、又不是站在地形裡的步兵／野獸／蟲群，就點一下取消。
+            </p>
+          )}
           <details data-testid="dice-cover-why" className="text-xs leading-relaxed text-[var(--text-muted)]">
             <summary className="py-1.5 font-bold cursor-pointer">怎樣才算有掩體？</summary>
             <p>
-              目標整隊都在地形裡（步兵、野獸、蟲群），或每個模型都被地形擋住一部分，才算有。站在空地就點一下取消。先幫你勾好，是因為多數部隊都躲在地形旁；改過後，這回合再打同一個目標會記得。
+              目標整隊都在地形裡（步兵、野獸、蟲群），或每個模型都被地形擋住一部分，才算有。先幫你勾好，是因為多數部隊都躲在地形旁；改過後，這回合再打同一個目標會記得。
             </p>
             <div className="py-2"><LessonLink group="sight" lesson="peek" labelZh="看圖練習：怎樣算看得到、有掩體" /></div>
           </details>

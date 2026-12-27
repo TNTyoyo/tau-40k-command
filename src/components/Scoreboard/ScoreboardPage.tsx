@@ -305,14 +305,14 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 w-full max-w-xs">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2 w-full max-w-xs">
               <div className="tac-inset px-2 py-1.5 flex items-center justify-between gap-1">
                 <button
                   type="button"
                   aria-label="我方 CP 減 1"
                   disabled={battle.myCp <= 0}
                   onClick={() => adjustCp('mine', -1, '計分板手動調整 -1 CP')}
-                  className="w-7 h-7 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                  className="w-11 h-11 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -324,7 +324,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                   type="button"
                   aria-label="我方 CP 加 1"
                   onClick={() => adjustCp('mine', 1, '計分板手動調整 +1 CP')}
-                  className="w-7 h-7 rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer"
+                  className="w-11 h-11 rounded-lg border border-[var(--accent-cyan)]/60 bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] flex items-center justify-center cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -336,7 +336,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                   aria-label="對手 CP 減 1"
                   disabled={battle.oppCp <= 0}
                   onClick={() => adjustCp('opponent', -1, '對手 CP -1')}
-                  className="w-7 h-7 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
+                  className="w-11 h-11 rounded-lg border border-[var(--border-main)] flex items-center justify-center disabled:opacity-30 cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -348,7 +348,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                   type="button"
                   aria-label="對手 CP 加 1"
                   onClick={() => adjustCp('opponent', 1, '對手 CP +1')}
-                  className="w-7 h-7 rounded-lg border border-red-400/50 bg-red-500/10 text-red-400 flex items-center justify-center cursor-pointer"
+                  className="w-11 h-11 rounded-lg border border-red-400/50 bg-red-500/10 text-red-400 flex items-center justify-center cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>

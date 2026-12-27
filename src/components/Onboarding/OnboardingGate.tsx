@@ -10,6 +10,7 @@ import {
   Moon,
   Play,
   Search,
+  Sparkles,
   Sun,
 } from 'lucide-react';
 import { evaluateRoster } from '../../core/builder-engine.ts';
@@ -26,6 +27,7 @@ import { GlossaryPage } from '../Glossary/GlossaryPage.tsx';
 import { CommandEmblem, Embers, Skyline } from '../common/GrimArt.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 import { NewcomerLessons } from '../Learn/NewcomerLessons.tsx';
+import { FactionQuiz, QUIZ_START, type QuizState } from './FactionQuiz.tsx';
 import { OneMinuteDemo } from './OneMinuteDemo.tsx';
 
 const PHASE_LABEL_ZH: Record<string, string> = {
@@ -56,7 +58,7 @@ const LIT_CARD =
 const PLAIN_CARD =
   'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer';
 
-type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup' | 'one-minute' | 'lessons';
+type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup' | 'one-minute' | 'lessons' | 'quiz';
 
 export const OnboardingGate: React.FC = () => {
   const {
@@ -94,6 +96,18 @@ export const OnboardingGate: React.FC = () => {
   const [groupFilter, setGroupFilter] = useState<'all' | FactionGroupId>('all');
   const [search, setSearch] = useState('');
   const [practice, setPractice] = useState({ mine: 'tau', opponent: 'space-marines' });
+  const [quiz, setQuiz] = useState<QuizState>(QUIZ_START);
+  /** 練習確認頁按返回，要回到剛才選陣營的地方 */
+  const [practiceFrom, setPracticeFrom] = useState<GateIntent>('pick-preset');
+  const askPractice = (factionId: string, from: GateIntent) => {
+    setPractice({ mine: factionId, opponent: getDefaultPracticeOpponentId(factionId) });
+    setPracticeFrom(from);
+    setIntent('confirm-practice');
+  };
+  const startQuiz = () => {
+    setQuiz(QUIZ_START);
+    setIntent('quiz');
+  };
 
   // The overlay is one scroll container; each screen should start at its top
   const gateRef = useRef<HTMLDivElement>(null);
@@ -144,8 +158,7 @@ export const OnboardingGate: React.FC = () => {
     if (intent === 'pick-owned') {
       startOwnedModelsBuilder(factionId);
     } else if (intent === 'pick-preset') {
-      setPractice({ mine: factionId, opponent: getDefaultPracticeOpponentId(factionId) });
-      setIntent('confirm-practice');
+      askPractice(factionId, 'pick-preset');
       return;
     }
     setIntent('menu');
@@ -184,9 +197,9 @@ export const OnboardingGate: React.FC = () => {
           {intent !== 'menu' ? (
             <button
               type="button"
-              onClick={() => setIntent(intent === 'confirm-practice' ? 'pick-preset' : 'menu')}
+              onClick={() => setIntent(intent === 'confirm-practice' ? practiceFrom : 'menu')}
               className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
-              aria-label={intent === 'one-minute' || intent === 'lessons' ? '返回首頁' : intent === 'rule-lookup' ? '返回首頁' : '返回上一題'}
+              aria-label={intent === 'one-minute' || intent === 'lessons' || intent === 'quiz' ? '返回首頁' : intent === 'rule-lookup' ? '返回首頁' : '返回上一題'}
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -207,6 +220,8 @@ export const OnboardingGate: React.FC = () => {
                         ? '1 分鐘體驗'
                         : intent === 'lessons'
                           ? '看圖猜規則'
+                          : intent === 'quiz'
+                            ? '找你的陣營'
                           : '選要練習的陣營'}
             </div>
             <div className="text-xs text-[var(--text-muted)] truncate">
@@ -238,7 +253,7 @@ export const OnboardingGate: React.FC = () => {
       {/* Main Content */}
       <main
         className={`relative flex-1 w-full mx-auto px-5 flex flex-col justify-between gap-6 ${
-          intent === 'menu' || intent === 'one-minute' || intent === 'lessons' ? 'py-4' : 'py-6'
+          intent === 'menu' || intent === 'one-minute' || intent === 'lessons' || intent === 'quiz' ? 'py-4' : 'py-6'
         } ${intent === 'rule-lookup' ? 'max-w-3xl' : intent === 'one-minute' ? 'demo-main' : intent === 'lessons' ? 'lesson-main' : 'max-w-lg'}`}
       >
         {intent === 'menu' ? (
@@ -302,6 +317,22 @@ export const OnboardingGate: React.FC = () => {
                   <p className="text-sm mt-1 text-[var(--text-muted)] leading-snug">
                     看圖猜打不打得到，不用先懂規則。
                   </p>
+                </button>
+
+                <button
+                  type="button"
+                  data-testid="onboarding-quiz"
+                  onClick={startQuiz}
+                  className={`w-full min-h-[76px] text-left rounded-2xl p-4 ${PLAIN_CARD}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-base font-black flex items-center gap-2">
+                      <Sparkles className="w-5 h-5 text-[var(--faction-text)] shrink-0" />
+                      你適合哪個陣營？
+                    </span>
+                    <ArrowRight className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
+                  </div>
+                  <p className="text-sm mt-1 text-[var(--text-muted)] leading-snug">6 題小測驗，從 29 個陣營裡挑出你的。</p>
                 </button>
 
                 {/* Primary Option 1 */}
@@ -425,9 +456,16 @@ export const OnboardingGate: React.FC = () => {
         ) : intent === 'one-minute' ? (
           <OneMinuteDemo
             onLearn={() => setIntent('lessons')}
-            onTryPractice={(factionId) => {
-              setPractice({ mine: factionId, opponent: getDefaultPracticeOpponentId(factionId) });
-              setIntent('confirm-practice');
+            onTryPractice={(factionId) => askPractice(factionId, 'pick-preset')}
+          />
+        ) : intent === 'quiz' ? (
+          <FactionQuiz
+            state={quiz}
+            onChange={setQuiz}
+            onTry={(factionId) => askPractice(factionId, 'quiz')}
+            onBuild={(factionId) => {
+              startOwnedModelsBuilder(factionId);
+              setIntent('menu');
             }}
           />
         ) : intent === 'confirm-practice' ? (
@@ -473,6 +511,17 @@ export const OnboardingGate: React.FC = () => {
                 ? '選好陣營後，會進入「勾選手上模型」清單；若該陣營已有存檔軍表會直接保留。'
                 : '選一個陣營，對手和軍表都幫你準備好。不知道選誰，就選星際戰士。'}
             </div>
+
+            {intent === 'pick-preset' && (
+              <button
+                type="button"
+                data-testid="pick-preset-quiz"
+                onClick={startQuiz}
+                className="w-full min-h-[48px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] px-4 text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Sparkles className="w-4 h-4 text-[var(--faction-text)] shrink-0" /> 不知道選誰？做 6 題小測驗
+              </button>
+            )}
 
             {/* Search */}
             <div className="relative">

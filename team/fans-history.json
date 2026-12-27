@@ -767,5 +767,62 @@
     "opponent": "chaos-knights",
     "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
     "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "1977470667-1",
+    "level": "new",
+    "experience": "玩過戰鎚的電玩，喜歡世界觀，不知道桌上要怎麼玩",
+    "goal": "臨時查一條規則，30 秒內要找到答案",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "dark-angels",
+    "opponent": "drukhari",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "1977470667-2",
+    "level": "new",
+    "experience": "看過戰鎚小說和動畫，認得角色，沒碰過規則",
+    "goal": "教旁邊的人玩，邊玩邊解釋",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "捷運上單手操作",
+    "network": "網路正常",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "death-guard",
+    "opponent": "leagues-of-votann",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "1977470667-3",
+    "level": "old",
+    "experience": "只用實體卡和紙本，覺得 App 都很多餘",
+    "goal": "打完後看戰報，想知道自己為什麼輸",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "necrons",
+    "opponent": "ultramarines",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]

@@ -626,7 +626,21 @@ html[data-theme="parchment"] .text-gray-400 {
   body { background: #fff !important; color: #000 !important; background-image: none !important; }
 }
 
-/* 29 個陣營的軍團規則面板共用：按鈕至少 44px 高，手指按得到（文字裡的詞條連結除外） */
+/* 29 個陣營的軍團規則面板共用：按鈕至少 44px 見方，手指按得到（文字裡的詞條連結除外） */
 .dataslate-army-widget-shell button:not(.underline) {
   min-height: 44px;
+  min-width: 44px;
+}
+.dataslate-army-widget-shell input:not([type="checkbox"]):not([type="radio"]) {
+  min-height: 44px;
+}
+
+/* 句子裡的詞條只有一行字高：把按得到的範圍往外擴，不撐開行距 */
+.term-hit {
+  position: relative;
+}
+.term-hit::after {
+  content: '';
+  position: absolute;
+  inset: -7px -4px;
 }
