@@ -1071,5 +1071,100 @@
     "opponent": "chaos-daemons",
     "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
     "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "186040748-1",
+    "level": "new",
+    "experience": "大學社團招新時被拉來，下週就要跟學長打第一場",
+    "goal": "5 分鐘內搞懂這遊戲在玩什麼，再決定要不要入坑",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "燈光很暗的地下室",
+    "network": "網路正常",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "aeldari",
+    "opponent": "space-wolves",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-2",
+    "level": "new",
+    "experience": "玩卡牌遊戲的人，想知道這個好不好上手",
+    "goal": "還沒選陣營，想靠這個網站決定玩哪一個",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "網路正常",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "還沒選，自己在網站上挑",
+    "opponent": "aeldari",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-3",
+    "level": "new",
+    "experience": "幫孩子買了入門盒的家長，要先學會才能陪他玩",
+    "goal": "打完後看戰報，想知道自己為什麼輸",
+    "personality": "怕按錯，一直找復原",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "orks",
+    "opponent": "adepta-sororitas",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-4",
+    "level": "new",
+    "experience": "玩鋼彈和塗裝，買戰鎚只為了塗，第一次想下場打",
+    "goal": "教旁邊的人玩，邊玩邊解釋",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "imperial-agents",
+    "opponent": "leagues-of-votann",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-5",
+    "level": "old",
+    "experience": "有五個陣營，常換軍隊測試",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "捷運上單手操作",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "dark-angels",
+    "opponent": "custodes",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]
