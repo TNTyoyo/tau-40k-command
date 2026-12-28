@@ -35,6 +35,7 @@
   "detachments": [
     {
       "id": "cd-daemonic-incursion",
+      "appliesTo": ["*"],
       "nameEn": "Daemonic Incursion",
       "nameZh": "惡魔入侵",
       "dpCost": 3,
@@ -435,6 +436,7 @@
     },
     {
       "id": "cd-blood-legion",
+      "appliesTo": ["KHORNE"],
       "nameEn": "Blood Legion",
       "nameZh": "鮮血軍團（恐虐特化）",
       "dpCost": 2,
@@ -644,6 +646,7 @@
     },
     {
       "id": "cd-scintillating-legion",
+      "appliesTo": ["TZEENTCH"],
       "nameEn": "Scintillating Legion",
       "nameZh": "閃爍軍團（奸奇流變代幣）",
       "dpCost": 2,
@@ -861,6 +864,7 @@
     },
     {
       "id": "cd-plague-legion",
+      "appliesTo": ["NURGLE"],
       "nameEn": "Plague Legion",
       "nameZh": "瘟疫軍團（納垢逼震懾）",
       "dpCost": 2,
@@ -1065,6 +1069,7 @@
     },
     {
       "id": "cd-legion-of-excess",
+      "appliesTo": ["SLAANESH"],
       "nameEn": "Legion of Excess",
       "nameZh": "極樂軍團（色孽特化）",
       "dpCost": 2,
@@ -1267,6 +1272,7 @@
     },
     {
       "id": "cd-cavalcade-of-chaos",
+      "appliesTo": ["MOUNTED"],
       "nameEn": "Cavalcade of Chaos",
       "nameZh": "混沌騎行團（1DP 騎乘特化）",
       "dpCost": 1,
@@ -1398,6 +1404,7 @@
     },
     {
       "id": "cd-lords-of-the-warp",
+      "appliesTo": ["CHARACTER & !MONSTER"],
       "nameEn": "Lords of the Warp",
       "nameZh": "亞空間諸王（1DP 非怪獸角色特化）",
       "dpCost": 1,
@@ -1521,6 +1528,7 @@
     },
     {
       "id": "cd-warptide",
+      "appliesTo": ["BATTLELINE"],
       "nameEn": "Warptide",
       "nameZh": "亞空間狂潮（1DP 戰線特化）",
       "dpCost": 1,

@@ -21,6 +21,7 @@
   "detachments": [
     {
       "id": "um-blade-of-ultramar",
+      "appliesTo": ["n:Marneus Calgar"],
       "nameEn": "Blade of Ultramar",
       "nameZh": "極限戰士之刃",
       "dpCost": 3,

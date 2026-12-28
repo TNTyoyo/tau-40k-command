@@ -13,6 +13,7 @@
   "detachments": [
     {
       "id": "tau-montka",
+      "appliesTo": ["*"],
       "nameEn": "Mont'ka",
       "dpCost": 3,
       "ruleName": "Killing Blow",
@@ -168,6 +169,7 @@
     },
     {
       "id": "tau-retaliation-cadre",
+      "appliesTo": ["BATTLESUIT"],
       "nameEn": "Retaliation Cadre",
       "dpCost": 3,
       "exclusiveTag": "Battlesuit",
@@ -339,6 +341,7 @@
     },
     {
       "id": "tau-kauyon",
+      "appliesTo": ["*"],
       "nameEn": "Kauyon",
       "dpCost": 2,
       "ruleName": "Patient Hunter",
@@ -500,6 +503,7 @@
     },
     {
       "id": "tau-kroot-hunting-pack",
+      "appliesTo": ["KROOT"],
       "nameEn": "Kroot Hunting Pack",
       "dpCost": 2,
       "exclusiveTag": "AUXILIARY",
@@ -673,6 +677,7 @@
     },
     {
       "id": "tau-auxiliary-cadre",
+      "appliesTo": ["KROOT", "VESPID"],
       "nameEn": "Auxiliary Cadre",
       "dpCost": 1,
       "exclusiveTag": "AUXILIARY",
@@ -769,6 +774,7 @@
     },
     {
       "id": "tau-experimental-prototype",
+      "appliesTo": ["BATTLESUIT & CHARACTER"],
       "nameEn": "Experimental Prototype Cadre",
       "dpCost": 1,
       "exclusiveTag": "Battlesuit",
@@ -837,6 +843,7 @@
     },
     {
       "id": "tau-advanced-acquisition",
+      "appliesTo": ["n:Pathfinder Team", "n:Stealth Battlesuits"],
       "nameEn": "Advanced Acquisition Cadre",
       "dpCost": 1,
       "ruleName": "Expert Fieldcraft",

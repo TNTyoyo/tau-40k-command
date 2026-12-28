@@ -8,6 +8,7 @@
   "detachments": [
     {
       "id": "ck-infernal-lance",
+      "appliesTo": ["*"],
       "nameEn": "Infernal Lance",
       "nameZh": "煉獄矛陣（惡意湧動）",
       "dpCost": 3,
@@ -195,6 +196,7 @@
     },
     {
       "id": "ck-traitoris-lance",
+      "appliesTo": ["*"],
       "nameEn": "Traitoris Lance",
       "nameZh": "叛徒矛陣（恐懼典範）",
       "dpCost": 2,
@@ -383,6 +385,7 @@
     },
     {
       "id": "ck-lords-of-dread",
+      "appliesTo": ["CHARACTER"],
       "nameEn": "Lords of Dread",
       "nameZh": "恐懼領主宮廷（大騎士特化）",
       "dpCost": 2,
@@ -614,6 +617,7 @@
     },
     {
       "id": "ck-houndpack-lance",
+      "appliesTo": ["WAR DOG"],
       "nameEn": "Houndpack Lance",
       "nameZh": "獵犬群矛陣（全戰犬特化）",
       "dpCost": 2,
@@ -853,6 +857,7 @@
     },
     {
       "id": "ck-helhunt-lance",
+      "appliesTo": ["TITANIC", "WAR DOG"],
       "nameEn": "Helhunt Lance",
       "nameZh": "地獄狩獵矛陣（大騎士戰犬協同）",
       "dpCost": 2,
@@ -1050,6 +1055,7 @@
     },
     {
       "id": "ck-bastions-of-tyranny",
+      "appliesTo": ["KNIGHT TYRANT"],
       "nameEn": "Bastions of Tyranny",
       "nameZh": "暴政堡壘（暴君騎士特化）",
       "dpCost": 1,
@@ -1163,6 +1169,7 @@
     },
     {
       "id": "ck-hunting-warpack",
+      "appliesTo": ["WAR DOG"],
       "nameEn": "Hunting Warpack",
       "nameZh": "狩獵戰群（1DP 戰犬輕騎）",
       "dpCost": 1,

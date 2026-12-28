@@ -67,6 +67,7 @@ import { CommandRerollHint } from './CommandRerollHint.tsx';
 import { ReactionLine } from './ReactionLine.tsx';
 import { DiceStepCoachSheet, getAttackingUnits, getAllShotWeaponIds, getShotWeaponsLeft } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
+import { ChargeRollList } from './ChargeRollList.tsx';
 import { PhaseUnitList } from './PhaseUnitList.tsx';
 import { ScoreEditSheet } from './ScoreEditSheet.tsx';
 import { ActionHowTo, SecondaryHand } from './SecondaryHand.tsx';
@@ -625,7 +626,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   );
 
   /** 突進和衝鋒的骰子沒有輸入到畫面上，所以由玩家自己點開看能不能重擲 */
-  const renderDistanceReroll = (rollZh: '突進' | '衝鋒', howZh: string) =>
+  const renderDistanceReroll = (rollZh: '突進', howZh: string) =>
     stages.cp && (
       <details data-testid="guided-distance-reroll" className="rounded-xl border border-[var(--border-main)] px-3">
         <summary className="min-h-[44px] py-3 text-sm font-bold cursor-pointer">{rollZh}擲得不夠遠？看能不能重擲</summary>
@@ -990,7 +991,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 <span>距離夠讓模型進入敵軍的 <TermLink id="engagement-range">接戰範圍（2&quot; 內）</TermLink>才算衝鋒成功；這隊近戰時會先打（先攻，Fights First）。</span>
               </li>
             </ol>
-            {renderDistanceReroll('衝鋒', '兩顆要一起重擲，不能只挑一顆。')}
+            <ChargeRollList battle={battle} roster={activeRoster} baseline={factionConfig.baseline} />
             {measureHint}
             <p className="text-xs text-[var(--text-muted)]">
               沒有近戰需求？直接按下方「完成，下一步」進入近戰階段即可。

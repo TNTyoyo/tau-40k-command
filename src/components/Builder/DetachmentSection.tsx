@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { describeDpUsage, getActiveDetachments, isSingle3DpAllowed, pickDetachment, type RosterSummary } from '../../core/builder-engine.ts';
+import { getDetachmentUnits } from '../../core/detachment-units.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
 import { getDetachmentFocusZh, getDetachmentPlainImpact, getDispositionPlainImpact } from '../../core/plain-fix-helper.ts';
 import { plainName } from '../../core/roll-reminders.ts';
@@ -36,10 +37,12 @@ export const DetachmentSection: React.FC<{
   const [open, setOpen] = useState(false);
   const active = getActiveDetachments(roster, faction);
   const nameOf = plainName;
-  // 現在用的排最前面。只在打開時排一次，不然點了別張，卡片會從手指下跑掉
+  const army = roster.units.flatMap((ru) => faction.units.find((u) => u.id === ru.unitId) ?? []);
+  // 現在用的排最前面，軍隊裡沒有對應部隊的排最後。只在打開時排一次，不然點了別張，卡片會從手指下跑掉
   const listed = useMemo(() => {
     const used = (d: Detachment) => Number(active.some((a) => a.id === d.id));
-    return [...faction.detachments].sort((a, b) => used(b) - used(a));
+    const useless = (d: Detachment) => Number(getDetachmentUnits(d, army)?.kind === 'none');
+    return [...faction.detachments].sort((a, b) => used(b) - used(a) || useless(a) - useless(b));
   }, [faction.factionId, open]);
   const handlePick = (det: Detachment) => {
     const { ids, removed, blockedZh } = pickDetachment(roster.battleSize, active, det);
@@ -109,6 +112,7 @@ export const DetachmentSection: React.FC<{
             const pick = selected ? undefined : pickDetachment(roster.battleSize, active, det);
             const focus = getDetachmentFocusZh(det);
             const plainImpact = plain(getDetachmentPlainImpact(det));
+            const units = getDetachmentUnits(det, army);
             const body = (
               <>
                 <span className="flex items-start justify-between gap-2 text-sm font-black">
@@ -124,6 +128,15 @@ export const DetachmentSection: React.FC<{
                   </span>
                 </span>
                 {focus && <span className="block text-sm font-bold text-[var(--faction-text)]">幫助：{focus}</span>}
+                {units && (
+                  <span
+                    data-testid={`det-units-${det.id}`}
+                    data-kind={units.kind}
+                    className={`block text-xs font-bold leading-relaxed ${units.kind === 'none' ? 'text-amber-600' : ''}`}
+                  >
+                    {units.textZh}
+                  </span>
+                )}
                 {selected && plainImpact && (
                   <span
                     data-testid={`det-plain-impact-${det.id}`}

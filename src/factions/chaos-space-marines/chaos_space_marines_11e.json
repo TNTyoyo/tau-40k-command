@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "csm-veterans-of-the-long-war",
+      "appliesTo": ["!DAMNED"],
       "nameEn": "Veterans of the Long War",
       "nameZh": "漫長戰爭老兵（新手推薦・仇恨焦點）",
       "dpCost": 2,
@@ -279,6 +280,7 @@
     },
     {
       "id": "csm-pactbound-zealots",
+      "appliesTo": ["!EPIC HERO"],
       "nameEn": "Pactbound Zealots",
       "nameZh": "契約狂熱者（四神印記・5+ 爆擊）",
       "dpCost": 3,
@@ -463,6 +465,7 @@
     },
     {
       "id": "csm-renegade-raiders",
+      "appliesTo": ["*"],
       "nameEn": "Renegade Raiders",
       "nameZh": "叛變劫掠者（突擊槍火・據點穿甲）",
       "dpCost": 2,
@@ -644,6 +647,7 @@
     },
     {
       "id": "csm-creations-of-bile",
+      "appliesTo": ["INFANTRY & !DAMNED"],
       "nameEn": "Creations of Bile",
       "nameZh": "拜爾造物（實驗強化・步兵狂潮）",
       "dpCost": 2,
@@ -877,6 +881,7 @@
     },
     {
       "id": "csm-hurons-marauders",
+      "appliesTo": ["INFANTRY"],
       "nameEn": "Huron's Marauders",
       "nameZh": "休倫劫掠團（紅海盜・黑心統御）",
       "dpCost": 2,
@@ -1098,6 +1103,7 @@
     },
     {
       "id": "csm-soulforged-warpack",
+      "appliesTo": ["DAEMON & VEHICLE"],
       "nameEn": "Soulforged Warpack",
       "nameZh": "魂鑄戰群（惡魔引擎・契約超載）",
       "dpCost": 2,
@@ -1285,6 +1291,7 @@
     },
     {
       "id": "csm-fellhammer-siege-host",
+      "appliesTo": ["!DAMNED"],
       "nameEn": "Fellhammer Siege-Host",
       "nameZh": "落錘攻城軍（鋼鐵勇士・遠程減傷）",
       "dpCost": 2,
@@ -1480,6 +1487,7 @@
     },
     {
       "id": "csm-deceptors",
+      "appliesTo": ["n:Legionaries", "n:Cultist Mob"],
       "nameEn": "Deceptors",
       "nameZh": "欺詐者（阿爾法軍團・先遣滲透）",
       "dpCost": 2,
@@ -1715,6 +1723,7 @@
     },
     {
       "id": "csm-dread-talons",
+      "appliesTo": ["*"],
       "nameEn": "Dread Talons",
       "nameZh": "恐懼利爪（午夜領主・震撼威懾）",
       "dpCost": 2,
@@ -1910,6 +1919,7 @@
     },
     {
       "id": "csm-chaos-cult",
+      "appliesTo": ["DAMNED"],
       "nameEn": "Chaos Cult",
       "nameZh": "混沌邪教（凡人海・絕望契約）",
       "dpCost": 2,
@@ -2111,6 +2121,7 @@
     },
     {
       "id": "csm-cult-of-the-arkifane",
+      "appliesTo": ["VEHICLE", "n:Lord Discordant", "n:Vashtorr"],
       "nameEn": "Cult of the Arkifane",
       "nameZh": "奧秘鑄主邪教（瓦什托爾・魂鑄 5++）",
       "dpCost": 2,
@@ -2344,6 +2355,7 @@
     },
     {
       "id": "csm-nightmare-hunt",
+      "appliesTo": ["*"],
       "nameEn": "Nightmare Hunt",
       "nameZh": "噩夢獵殺（互斥 NIGHTMARE・恐懼獵手）",
       "dpCost": 2,
@@ -2546,6 +2558,7 @@
     },
     {
       "id": "csm-renegade-warband",
+      "appliesTo": ["*"],
       "nameEn": "Renegade Warband",
       "nameZh": "叛徒戰幫（棄絕邪神・血仇目標）",
       "dpCost": 2,
@@ -2734,6 +2747,7 @@
     },
     {
       "id": "csm-warpstrike-champions",
+      "appliesTo": ["TERMINATOR", "n:Obliterators", "n:Mutilators"],
       "nameEn": "Warpstrike Champions",
       "nameZh": "亞空間突擊冠軍（終結者／毀滅者瞬移）",
       "dpCost": 2,
@@ -2957,6 +2971,7 @@
     },
     {
       "id": "csm-cabal-of-chaos",
+      "appliesTo": ["PSYKER & !DAEMON", "DAEMON PRINCE & !KHORNE"],
       "nameEn": "Cabal of Chaos",
       "nameZh": "混沌秘社（1 DP・靈能／惡魔王親）",
       "dpCost": 1,
@@ -3059,6 +3074,7 @@
     },
     {
       "id": "csm-devotees-of-destruction",
+      "appliesTo": ["n:Havocs", "n:Obliterators"],
       "nameEn": "Devotees of Destruction",
       "nameZh": "毀滅信徒（1 DP・重砲手／毀滅者）",
       "dpCost": 1,
@@ -3169,6 +3185,7 @@
     },
     {
       "id": "csm-murdertalon-raiders",
+      "appliesTo": ["FLY & INFANTRY"],
       "nameEn": "Murdertalon Raiders",
       "nameZh": "殺戮利爪劫掠團（1 DP・互斥 NIGHTMARE）",
       "dpCost": 1,

@@ -26,6 +26,7 @@
   "detachments": [
     {
       "id": "gk-warpbane-task-force",
+      "appliesTo": ["*"],
       "nameEn": "Warpbane Task Force",
       "nameZh": "亞空間災厄特遣隊（新手推薦・聖化之地）",
       "dpCost": 3,
@@ -612,6 +613,7 @@
     },
     {
       "id": "gk-hallowed-conclave",
+      "appliesTo": ["TERMINATOR"],
       "nameEn": "Hallowed Conclave",
       "nameZh": "聖潔議會（終結者主力）",
       "dpCost": 2,
@@ -822,6 +824,7 @@
     },
     {
       "id": "gk-sanctic-spearhead",
+      "appliesTo": ["VEHICLE"],
       "nameEn": "Sanctic Spearhead",
       "nameZh": "神聖矛頭（無畏騎士與裝甲）",
       "dpCost": 2,
@@ -1224,6 +1227,7 @@
     },
     {
       "id": "gk-argent-assault",
+      "appliesTo": ["PALADIN SQUAD"],
       "nameEn": "Argent Assault",
       "nameZh": "銀白突擊（聖騎士特化）",
       "dpCost": 1,
@@ -1346,6 +1350,7 @@
     },
     {
       "id": "gk-fires-of-purgation",
+      "appliesTo": ["PURGATION SQUAD"],
       "nameEn": "Fires of Purgation",
       "nameZh": "淨化烈焰（清剿小隊特化）",
       "dpCost": 1,
@@ -1453,6 +1458,7 @@
     },
     {
       "id": "gk-immaterial-interdiction",
+      "appliesTo": ["INTERCEPTOR SQUAD"],
       "nameEn": "Immaterial Interdiction",
       "nameZh": "亞空間截擊（攔截小隊特化）",
       "dpCost": 1,

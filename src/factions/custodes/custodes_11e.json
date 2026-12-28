@@ -52,6 +52,7 @@
   "detachments": [
     {
       "id": "cust-guardians-of-the-throne",
+      "appliesTo": ["ADEPTUS CUSTODES"],
       "nameEn": "Guardians of the Throne",
       "nameZh": "王座守護者",
       "dpCost": 3,
@@ -286,6 +287,7 @@
     },
     {
       "id": "cust-aquilan-shield",
+      "appliesTo": ["ADEPTUS CUSTODES & !MONSTER & !VEHICLE"],
       "nameEn": "Aquilan Shield",
       "nameZh": "天鷹盾衛",
       "dpCost": 1,
@@ -396,6 +398,7 @@
     },
     {
       "id": "cust-dread-host",
+      "appliesTo": ["ADEPTUS CUSTODES"],
       "nameEn": "Dread Host",
       "nameZh": "恐懼軍團",
       "dpCost": 1,
@@ -506,6 +509,7 @@
     },
     {
       "id": "cust-emperors-chosen",
+      "appliesTo": ["ADEPTUS CUSTODES"],
       "nameEn": "Emperor's Chosen",
       "nameZh": "帝皇選民",
       "dpCost": 1,
@@ -625,6 +629,7 @@
     },
     {
       "id": "cust-emissaries-imperatus",
+      "appliesTo": ["ADEPTUS CUSTODES"],
       "nameEn": "Emissaries Imperatus",
       "nameZh": "帝國使節",
       "dpCost": 1,
@@ -754,6 +759,7 @@
     },
     {
       "id": "cust-shadowkeepers",
+      "appliesTo": ["ADEPTUS CUSTODES & !MONSTER & !VEHICLE"],
       "nameEn": "Shadowkeepers",
       "nameZh": "暗影看守",
       "dpCost": 1,
@@ -868,6 +874,7 @@
     },
     {
       "id": "cust-solar-watch",
+      "appliesTo": ["ADEPTUS CUSTODES"],
       "nameEn": "Solar Watch",
       "nameZh": "太陽守望",
       "dpCost": 1,
@@ -986,6 +993,7 @@
     },
     {
       "id": "cust-auric-champions",
+      "appliesTo": ["ADEPTUS CUSTODES & CHARACTER"],
       "nameEn": "Auric Champions",
       "nameZh": "黃金冠軍",
       "dpCost": 1,
@@ -1096,6 +1104,7 @@
     },
     {
       "id": "cust-honoured-companions",
+      "appliesTo": ["TRUSTED SENTINEL"],
       "nameEn": "Honoured Companions",
       "nameZh": "榮耀伴侶",
       "dpCost": 1,
@@ -1212,6 +1221,7 @@
     },
     {
       "id": "cust-lions-of-the-emperor",
+      "appliesTo": ["TERMINATOR"],
       "nameEn": "Lions of the Emperor",
       "nameZh": "帝皇之獅",
       "dpCost": 1,
@@ -1335,6 +1345,7 @@
     },
     {
       "id": "cust-might-of-the-moritoi",
+      "appliesTo": ["DREADNOUGHT"],
       "nameEn": "Might of the Moritoi",
       "nameZh": "莫里托伊之力",
       "dpCost": 1,
@@ -1450,6 +1461,7 @@
     },
     {
       "id": "cust-grav-assault-force",
+      "appliesTo": ["GRAV-ASSAULT"],
       "nameEn": "Grav-Assault Force",
       "nameZh": "反重力突擊部隊",
       "dpCost": 1,
@@ -1564,6 +1576,7 @@
     },
     {
       "id": "cust-null-maiden-vigil",
+      "appliesTo": ["ANATHEMA PSYKANA"],
       "nameEn": "Null Maiden Vigil",
       "nameZh": "靜默守望",
       "dpCost": 1,

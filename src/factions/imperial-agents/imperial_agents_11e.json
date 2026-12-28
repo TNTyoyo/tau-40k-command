@@ -35,6 +35,7 @@
   "detachments": [
     {
       "id": "ia-imperialis-fleet",
+      "appliesTo": ["*"],
       "nameEn": "Imperialis Fleet",
       "nameZh": "帝國艦隊（主力全能）",
       "dpCost": 2,
@@ -224,6 +225,7 @@
     },
     {
       "id": "ia-veiled-blade",
+      "appliesTo": ["OFFICIO ASSASSINORUM"],
       "nameEn": "Veiled Blade Elimination Force",
       "nameZh": "隱刃刺殺特遣隊（1DP 刺客廳特化）",
       "dpCost": 1,
@@ -444,6 +446,7 @@
     },
     {
       "id": "ia-ordo-hereticus",
+      "appliesTo": ["ADEPTUS ARBITES", "INQUISITOR", "n:Inquisitorial Agents", "ORDO HERETICUS"],
       "nameEn": "Ordo Hereticus, Purgation Force",
       "nameZh": "異端審判庭・淨化部隊",
       "dpCost": 2,
@@ -650,6 +653,7 @@
     },
     {
       "id": "ia-ordo-malleus",
+      "appliesTo": ["INQUISITOR", "n:Inquisitorial Agents", "ORDO MALLEUS"],
       "nameEn": "Ordo Malleus, Daemon Hunters",
       "nameZh": "惡魔審判庭・獵魔部隊",
       "dpCost": 2,
@@ -865,6 +869,7 @@
     },
     {
       "id": "ia-ordo-xenos",
+      "appliesTo": ["DEATHWATCH"],
       "nameEn": "Ordo Xenos, Alien Hunters",
       "nameZh": "異星審判庭・獵異部隊",
       "dpCost": 2,

@@ -30,6 +30,7 @@
   "detachments": [
     {
       "id": "da-wrath-of-the-rock",
+      "appliesTo": ["INFANTRY", "MOUNTED"],
       "nameEn": "Wrath of the Rock",
       "nameZh": "巨石之怒（新手推薦・全能重裝）",
       "dpCost": 2,
@@ -230,6 +231,7 @@
     },
     {
       "id": "da-darkflight-pursuit",
+      "appliesTo": ["RAVENWING & FLY", "n:Outrider Squad"],
       "nameEn": "Darkflight Pursuit",
       "nameZh": "暗翼追擊（鴉翼高速）",
       "dpCost": 1,
@@ -358,6 +360,7 @@
     },
     {
       "id": "da-inner-circle-task-force",
+      "appliesTo": ["DEATHWING & INFANTRY"],
       "nameEn": "Inner Circle Task Force",
       "nameZh": "內環特遣隊（死翼強攻）",
       "dpCost": 1,

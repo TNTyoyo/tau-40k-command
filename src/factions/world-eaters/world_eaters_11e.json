@@ -31,6 +31,7 @@
   "detachments": [
     {
       "id": "we-berzerker-warband",
+      "appliesTo": ["*"],
       "nameEn": "Berzerker Warband",
       "nameZh": "狂戰士戰幫（新手推薦・2 DP・全軍近戰 +1 A）",
       "dpCost": 2,
@@ -217,6 +218,7 @@
     },
     {
       "id": "we-vessels-of-wrath",
+      "appliesTo": ["CHARACTER & !EPIC HERO"],
       "nameEn": "Vessels of Wrath",
       "nameZh": "怒火容器（1 DP・角色近戰劈斬／AP +1）",
       "dpCost": 1,
@@ -333,6 +335,7 @@
     },
     {
       "id": "we-cult-of-blood",
+      "appliesTo": ["JAKHALS", "GOREMONGERS", "MONSTER", "TITANIC"],
       "nameEn": "Cult of Blood",
       "nameZh": "鮮血教派（2 DP・豺狼／血徒戰線海）",
       "dpCost": 2,
@@ -754,6 +757,7 @@
     },
     {
       "id": "we-goretrack-onslaught",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Goretrack Onslaught",
       "nameZh": "血跡突擊（2 DP・互斥 ONSLAUGHT・下車 +1 衝鋒＋長槍）",
       "dpCost": 2,
@@ -943,6 +947,7 @@
     },
     {
       "id": "we-possessed-slaughterband",
+      "appliesTo": ["POSSESSED"],
       "nameEn": "Possessed Slaughterband",
       "nameZh": "附魔屠戮幫（2 DP・八重魔專屬血湧）",
       "dpCost": 2,
@@ -1157,6 +1162,7 @@
     },
     {
       "id": "we-brazen-engines",
+      "appliesTo": ["DAEMON & VEHICLE"],
       "nameEn": "Brazen Engines",
       "nameZh": "青銅惡魔引擎（1 DP・互斥 ONSLAUGHT・惡魔載具恐嚇）",
       "dpCost": 1,
@@ -1290,6 +1296,7 @@
     },
     {
       "id": "we-butchers-of-khorne",
+      "appliesTo": ["TERMINATOR"],
       "nameEn": "Butchers of Khorne",
       "nameZh": "恐虐屠夫終結者（1 DP・終結者免費額外賜福！）",
       "dpCost": 1,

@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "nec-awakened-dynasty",
+      "appliesTo": ["CHARACTER"],
       "nameEn": "Awakened Dynasty",
       "nameZh": "覺醒王朝（新手推薦・互斥 DYNASTY・領袖 +1 命中）",
       "dpCost": 3,
@@ -237,6 +238,7 @@
     },
     {
       "id": "nec-starshatter-arsenal",
+      "appliesTo": ["!MONSTER"],
       "nameEn": "Starshatter Arsenal",
       "nameZh": "碎星兵工廠（裝甲突擊・據點 +1 命中）",
       "dpCost": 3,
@@ -431,6 +433,7 @@
     },
     {
       "id": "nec-canoptek-court",
+      "appliesTo": ["CRYPTEK", "CANOPTEK"],
       "nameEn": "Canoptek Court",
       "nameZh": "冥工宮廷（能量矩陣・靈巫／冥工全重擲）",
       "dpCost": 2,
@@ -660,6 +663,7 @@
     },
     {
       "id": "nec-hypercrypt-legion",
+      "appliesTo": ["*"],
       "nameEn": "Hypercrypt Legion",
       "nameZh": "超空間地窖軍團（互斥 HYPERCRYPT・全圖傳送）",
       "dpCost": 2,
@@ -856,6 +860,7 @@
     },
     {
       "id": "nec-annihilation-legion",
+      "appliesTo": ["DESTROYER CULT", "n:Flayed Ones"],
       "nameEn": "Annihilation Legion",
       "nameZh": "殲滅軍團（毀滅教派・重擲衝鋒）",
       "dpCost": 2,
@@ -1070,6 +1075,7 @@
     },
     {
       "id": "nec-obeisance-phalanx",
+      "appliesTo": ["NOBLE", "n:Lychguard", "TRIARCH"],
       "nameEn": "Obeisance Phalanx",
       "nameZh": "尊從方陣（貴族／巫妖衛隊／三聖庭 +1 致傷）",
       "dpCost": 2,
@@ -1285,6 +1291,7 @@
     },
     {
       "id": "nec-cryptek-conclave",
+      "appliesTo": ["CRYPTEK"],
       "nameEn": "Cryptek Conclave",
       "nameZh": "靈巫秘會（科技法術・自選武器詞條）",
       "dpCost": 2,
@@ -1494,6 +1501,7 @@
     },
     {
       "id": "nec-cursed-legion",
+      "appliesTo": ["DESTROYER CULT"],
       "nameEn": "Cursed Legion",
       "nameZh": "詛咒軍團（毀滅教派 +2 力量）",
       "dpCost": 2,
@@ -1708,6 +1716,7 @@
     },
     {
       "id": "nec-pantheon-of-woe",
+      "appliesTo": ["C'TAN SHARD"],
       "nameEn": "Pantheon of Woe",
       "nameZh": "哀慟萬神殿（星神碎塊・解離 +1 AP 光環）",
       "dpCost": 2,
@@ -1911,6 +1920,7 @@
     },
     {
       "id": "nec-hand-of-the-dynasty",
+      "appliesTo": ["NECRON WARRIORS", "IMMORTALS"],
       "nameEn": "Hand of the Dynasty",
       "nameZh": "王朝之手（1 DP・互斥 DYNASTY・戰士／不朽者突擊）",
       "dpCost": 1,
@@ -2022,6 +2032,7 @@
     },
     {
       "id": "nec-skyshroud-spearhead",
+      "appliesTo": ["n:Tomb Blades"],
       "nameEn": "Skyshroud Spearhead",
       "nameZh": "天幕矛頭（1 DP・墓刃深打／騎乘機動）",
       "dpCost": 1,
@@ -2140,6 +2151,7 @@
     },
     {
       "id": "nec-phaerons-armoury",
+      "appliesTo": ["TITANIC & FLY"],
       "nameEn": "The Phaeron's Armoury",
       "nameZh": "法皇武庫（1 DP・互斥 HYPERCRYPT・泰坦飛行 +6\"）",
       "dpCost": 1,

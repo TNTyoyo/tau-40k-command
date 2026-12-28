@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useBackStep } from '../../core/use-back-step.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
+import { ChargeRollList } from './ChargeRollList.tsx';
 import { ClassicPhaseBasics } from './ClassicPhaseBasics.tsx';
 import {
   AlertTriangle,
@@ -1920,37 +1921,7 @@ export const BattleHudPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Lightweight Charge Phase Unit Chips */}
-                <div className="space-y-1.5 pt-1">
-                  <div className="text-[11px] font-bold text-[var(--text-muted)]">
-                    點擊標記「本回合成功衝鋒」（近戰階段自動高亮為先攻 Fights First）：
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeBoardUnits.map((lu) => (
-                      <button
-                        key={lu.instanceId}
-                        type="button"
-                        onClick={() =>
-                          guardTouch(() => {
-                            const next = !lu.hasCharged;
-                            updateLiveUnit(lu.instanceId, { hasCharged: next });
-                            if (next) notify(`已標記「${lu.nameZh}」本回合成功衝鋒（近戰享有先攻）`);
-                          })
-                        }
-                        className={`min-h-[44px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer ${
-                          lu.hasCharged
-                            ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-bg)] text-[var(--accent-gold)] ring-1 ring-[var(--accent-gold)]/40'
-                            : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--accent-gold)]/60'
-                        }`}
-                      >
-                        <span>{lu.hasCharged ? '⚡' : ''} {lu.nameZh}</span>
-                        <span className="text-[11px] font-mono-hud opacity-85">
-                          {lu.hasCharged ? '成功衝鋒' : '未衝鋒'}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <ChargeRollList battle={battle} roster={battle.players?.[battle.viewingPlayer ?? 'A']?.rosterSnapshot ?? roster} baseline={factionConfig.baseline} />
               </div>
             );
           })()}

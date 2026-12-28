@@ -253,6 +253,8 @@ export interface Stratagem {
 export interface Detachment {
   /** 新手看的一句話：哪些部隊、得到什麼。只能照 ruleTextZh 改寫，同一陣營不可重複 */
   helpZh?: string;
+  /** 規則寫明幫哪些部隊，照 ruleText 填：「A & B」都要有、「!A」不能有、「n:名字」英文名含有、「=名字」英文名一樣、「*」全軍。說不準就不填 */
+  appliesTo?: string[];
   id: string;
   nameEn: string;
   nameZh?: string;
@@ -418,6 +420,8 @@ export interface LiveUnitState {
   /** Weapons already resolved on the dice card this phase */
   resolvedWeaponIds?: string[];
   hasCharged?: boolean; // 11e: charged this turn -> Fights First highlight in Fight phase
+  /** 這回合擲過衝鋒但沒衝到（換回合時清掉） */
+  chargeFailed?: boolean;
   hasPerformedAction: boolean;
   stratagemLockedThisPhase: boolean; // 11e: 1 stratagem per unit per phase!
   usedOncePerBattle: string[]; // ability/weapon IDs already spent

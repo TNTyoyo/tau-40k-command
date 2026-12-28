@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "ts-grand-coven",
+      "appliesTo": ["PSYKER"],
       "nameEn": "Grand Coven",
       "nameZh": "大巫會（新手推薦・3 DP・同源巫術三選一）",
       "dpCost": 3,
@@ -232,6 +233,7 @@
     },
     {
       "id": "ts-rubricae-phalanx",
+      "appliesTo": ["RUBRICAE"],
       "nameEn": "Rubricae Phalanx",
       "nameZh": "紅字軍團方陣（2 DP・皆為塵土 D1 護甲 +1）",
       "dpCost": 2,
@@ -429,6 +431,7 @@
     },
     {
       "id": "ts-hexwarp-thrallband",
+      "appliesTo": ["PSYKER"],
       "nameEn": "Hexwarp Thrallband",
       "nameZh": "咒縛奴役幫（2 DP・魔法洪流區域 +1 致傷）",
       "dpCost": 2,
@@ -815,6 +818,7 @@
     },
     {
       "id": "ts-warpforged-cabal",
+      "appliesTo": ["VEHICLE"],
       "nameEn": "Warpforged Cabal",
       "nameZh": "亞空間鑄造秘會（2 DP・千子載具重擲命中致傷傷害！）",
       "dpCost": 2,
@@ -1011,6 +1015,7 @@
     },
     {
       "id": "ts-warpmeld-pact",
+      "appliesTo": ["MUTANT"],
       "nameEn": "Warpmeld Pact",
       "nameZh": "亞空間融合契約（2 DP・互斥 MUTANT・奸角獸戰線海）",
       "dpCost": 2,
@@ -1222,6 +1227,7 @@
     },
     {
       "id": "ts-ritual-of-regeneration",
+      "appliesTo": ["PSYKER & !MONSTER"],
       "nameEn": "Ritual of Regeneration",
       "nameZh": "再生儀式（11E 新・1 DP・施法成功回 D3 血！）",
       "dpCost": 1,
@@ -1347,6 +1353,7 @@
     },
     {
       "id": "ts-sekhetar-cohort",
+      "appliesTo": ["SEKHETAR ROBOTS"],
       "nameEn": "Sekhetar Cohort",
       "nameZh": "塞赫塔機械隊（11E 新・1 DP・機器人全靈能攻擊！）",
       "dpCost": 1,
@@ -1460,6 +1467,7 @@
     },
     {
       "id": "ts-servants-of-change",
+      "appliesTo": ["MUTANT"],
       "nameEn": "Servants of Change",
       "nameZh": "萬變之僕（11E 新・1 DP・互斥 MUTANT・奸角獸戰線）",
       "dpCost": 1,

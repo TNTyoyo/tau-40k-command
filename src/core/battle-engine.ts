@@ -558,6 +558,7 @@ export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleStat
     hasMoved: false,
     hasShot: false,
     hasCharged: false,
+    chargeFailed: false,
     hasPerformedAction: false,
   }));
 
@@ -653,6 +654,7 @@ export function switchToMyTurn(current: ActiveBattleState): ActiveBattleState {
     hasMoved: false,
     hasShot: false,
     hasCharged: false,
+    chargeFailed: false,
     hasPerformedAction: false,
   }));
 
@@ -744,6 +746,7 @@ export function switchToOpponentTurn(current: ActiveBattleState): ActiveBattleSt
     hasMoved: false,
     hasShot: false,
     hasCharged: false,
+    chargeFailed: false,
     hasPerformedAction: false,
   }));
 

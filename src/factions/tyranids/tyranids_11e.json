@@ -31,6 +31,7 @@
   "detachments": [
     {
       "id": "tyr-invasion-fleet",
+      "appliesTo": ["*"],
       "nameEn": "Invasion Fleet",
       "nameZh": "入侵艦隊（新手推薦・超級適應）",
       "dpCost": 3,
@@ -213,6 +214,7 @@
     },
     {
       "id": "tyr-subterranean-assault",
+      "appliesTo": ["*"],
       "nameEn": "Subterranean Assault",
       "nameZh": "地底突襲（地洞傳送・全軍重擲 1）",
       "dpCost": 3,
@@ -405,6 +407,7 @@
     },
     {
       "id": "tyr-crusher-stampede",
+      "appliesTo": ["MONSTER"],
       "nameEn": "Crusher Stampede",
       "nameZh": "巨獸奔踏（全巨獸・受傷更猛）",
       "dpCost": 2,
@@ -624,6 +627,7 @@
     },
     {
       "id": "tyr-vanguard-onslaught",
+      "appliesTo": ["*"],
       "nameEn": "Vanguard Onslaught",
       "nameZh": "先鋒猛攻（滲透伏擊・推進即衝）",
       "dpCost": 2,
@@ -828,6 +832,7 @@
     },
     {
       "id": "tyr-assimilation-swarm",
+      "appliesTo": ["HARVESTER"],
       "nameEn": "Assimilation Swarm",
       "nameZh": "同化蟲群（收割再生・無限回血）",
       "dpCost": 2,
@@ -1036,6 +1041,7 @@
     },
     {
       "id": "tyr-synaptic-nexus",
+      "appliesTo": ["SYNAPSE"],
       "nameEn": "Synaptic Nexus",
       "nameZh": "突觸樞紐（靈能軍團・三輪突觸指令）",
       "dpCost": 2,
@@ -1243,6 +1249,7 @@
     },
     {
       "id": "tyr-unending-swarm",
+      "appliesTo": ["ENDLESS MULTITUDE"],
       "nameEn": "Unending Swarm",
       "nameZh": "無盡蟲潮（百隻小蟲・受擊湧進）",
       "dpCost": 1,
@@ -1452,6 +1459,7 @@
     },
     {
       "id": "tyr-ambush-predators",
+      "appliesTo": ["DEATHLEAPER", "LICTOR", "n:Neurolictor"],
       "nameEn": "Ambush Predators",
       "nameZh": "伏擊掠食者（1 DP・利克特深打）",
       "dpCost": 1,
@@ -1576,6 +1584,7 @@
     },
     {
       "id": "tyr-talons-of-the-norn-queen",
+      "appliesTo": ["n:Norn"],
       "nameEn": "Talons of the Norn Queen",
       "nameZh": "諾恩蟲后之爪（1 DP・諾恩巨獸強化）",
       "dpCost": 1,
@@ -1691,6 +1700,7 @@
     },
     {
       "id": "tyr-warrior-bioform-onslaught",
+      "appliesTo": ["TYRANID WARRIORS", "n:Tyranid Prime"],
       "nameEn": "Warrior Bioform Onslaught",
       "nameZh": "武士生物猛攻（1 DP・泰倫武士 5++ 戰線）",
       "dpCost": 1,

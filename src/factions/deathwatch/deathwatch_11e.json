@@ -20,6 +20,7 @@
   "detachments": [
     {
       "id": "dw-black-spear-task-force",
+      "appliesTo": ["KILL TEAM"],
       "nameEn": "Black Spear Task Force",
       "nameZh": "黑矛特遣隊（新手推薦・任務戰術聯動）",
       "dpCost": 3,

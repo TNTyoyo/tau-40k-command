@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "dg-virulent-vectorium",
+      "appliesTo": ["*"],
       "nameEn": "Virulent Vectorium",
       "nameZh": "劇毒病媒軍團（新手推薦・黏點染疫）",
       "dpCost": 3,
@@ -850,6 +851,7 @@
     },
     {
       "id": "dg-shamblerot-vectorium",
+      "appliesTo": ["POXWALKERS"],
       "nameEn": "Shamblerot Vectorium",
       "nameZh": "蹣跚腐潮軍團（行屍海・免費增援）",
       "dpCost": 2,
@@ -1229,6 +1231,7 @@
     },
     {
       "id": "dg-contagion-engines",
+      "appliesTo": ["FOETID BLOAT-DRONE", "n:Helbrute", "n:Hauler"],
       "nameEn": "Contagion Engines",
       "nameZh": "瘟疫引擎（1 DP・無人機／疫砲車突擊）",
       "dpCost": 1,
@@ -1344,6 +1347,7 @@
     },
     {
       "id": "dg-flyblown-host",
+      "appliesTo": ["PLAGUE MARINES"],
       "nameEn": "Flyblown Host",
       "nameZh": "蠅群大軍（1 DP・瘟疫陸戰隊滲透）",
       "dpCost": 1,
@@ -1454,6 +1458,7 @@
     },
     {
       "id": "dg-paragons-of-putrescence",
+      "appliesTo": ["CHARACTER"],
       "nameEn": "Paragons of Putrescence",
       "nameZh": "腐敗典範（1 DP・角色光環 +3\"）",
       "dpCost": 1,

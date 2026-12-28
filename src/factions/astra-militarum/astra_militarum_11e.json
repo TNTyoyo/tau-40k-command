@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "am-combined-arms",
+      "appliesTo": ["REGIMENT", "SQUADRON"],
       "nameEn": "Combined Arms",
       "nameZh": "合成兵團（新手推薦・2 DP・步兵打人/戰車打坦獲 [致命命中]）",
       "dpCost": 2,
@@ -278,6 +279,7 @@
     },
     {
       "id": "am-grizzled-company",
+      "appliesTo": ["OFFICER"],
       "nameEn": "Grizzled Company",
       "nameZh": "百戰老兵連（3 DP・互斥 ABHUMAN・全軍官 +1 號令＋領令重擲命中 1）",
       "dpCost": 3,
@@ -495,6 +497,7 @@
     },
     {
       "id": "am-hammer-of-the-emperor",
+      "appliesTo": ["SQUADRON"],
       "nameEn": "Hammer of the Emperor",
       "nameZh": "帝皇之鎚（2 DP・裝甲連・坦克自動突進 +6\" 穿牆）",
       "dpCost": 2,
@@ -692,6 +695,7 @@
     },
     {
       "id": "am-mechanised-assault",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Mechanised Assault",
       "nameZh": "機械化突擊（2 DP・下車全軍致傷 +1）",
       "dpCost": 2,
@@ -907,6 +911,7 @@
     },
     {
       "id": "am-recon-element",
+      "appliesTo": ["!TITANIC"],
       "nameEn": "Recon Element",
       "nameZh": "偵察部隊（2 DP・互斥 RECON・全軍非泰坦獲 [隱匿]）",
       "dpCost": 2,
@@ -1151,6 +1156,7 @@
     },
     {
       "id": "am-siege-regiment",
+      "appliesTo": ["*"],
       "nameEn": "Siege Regiment",
       "nameZh": "攻城兵團（2 DP・每輪三選一砲火支援：震盪／燃燒彈剝掩體／煙幕彈）",
       "dpCost": 2,
@@ -1369,6 +1375,7 @@
     },
     {
       "id": "am-armoured-infantry",
+      "appliesTo": ["SQUADRON", "OFFICER"],
       "nameEn": "Armoured Infantry",
       "nameZh": "裝甲步兵團（11E 新分遣隊・2 DP・全軍官指揮裝甲＋輕甲散兵機動）",
       "dpCost": 2,
@@ -1575,6 +1582,7 @@
     },
     {
       "id": "am-steel-hammer",
+      "appliesTo": ["TITANIC"],
       "nameEn": "Steel Hammer",
       "nameZh": "鋼鐵巨鎚（11E 新分遣隊・2 DP・毒刃超重坦角色化＋貼臉爆破無減益）",
       "dpCost": 2,
@@ -1787,6 +1795,7 @@
     },
     {
       "id": "am-bridgehead-strike",
+      "appliesTo": ["MILITARUM TEMPESTUS"],
       "nameEn": "Bridgehead Strike",
       "nameZh": "橋頭堡突擊（1 DP・暴風兵空降 +1 命中＋可設戰線）",
       "dpCost": 1,
@@ -1894,6 +1903,7 @@
     },
     {
       "id": "am-abhuman-auxiliaries",
+      "appliesTo": ["OGRYN", "n:Ratling", "COMMISSAR"],
       "nameEn": "Abhuman Auxiliaries",
       "nameZh": "亞人輔助部隊（1 DP・互斥 ABHUMAN・政委指揮歐格林與鼠人）",
       "dpCost": 1,
@@ -2018,6 +2028,7 @@
     },
     {
       "id": "am-designation-force",
+      "appliesTo": ["n:Scout Sentinel", "INFANTRY & SMOKE"],
       "nameEn": "Designation Force",
       "nameZh": "標定部隊（1 DP・互斥 RECON・哨兵滲透＋12\" 照明標定）",
       "dpCost": 1,

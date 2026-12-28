@@ -473,6 +473,7 @@
     },
     {
       "id": "ec-court-of-the-phoenician",
+      "appliesTo": ["EMPEROR'S CHILDREN"],
       "nameEn": "Court of the Phoenician",
       "nameZh": "鳳凰宮廷",
       "dpCost": 2,
@@ -680,6 +681,7 @@
     },
     {
       "id": "ec-mercurial-host",
+      "appliesTo": ["EMPEROR'S CHILDREN"],
       "nameEn": "Mercurial Host",
       "nameZh": "水銀疾速戰幫",
       "dpCost": 2,
@@ -894,6 +896,7 @@
     },
     {
       "id": "ec-peerless-bladesmen",
+      "appliesTo": ["EMPEROR'S CHILDREN"],
       "nameEn": "Peerless Bladesmen",
       "nameZh": "無雙劍士團",
       "dpCost": 2,
@@ -1108,6 +1111,7 @@
     },
     {
       "id": "ec-rapid-evisceration",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Rapid Evisceration",
       "nameZh": "疾速開膛裝甲團",
       "dpCost": 2,
@@ -1320,6 +1324,7 @@
     },
     {
       "id": "ec-slaaneshs-chosen",
+      "appliesTo": ["CHARACTER"],
       "nameEn": "Slaanesh's Chosen",
       "nameZh": "色孽天選者",
       "dpCost": 1,
@@ -1553,6 +1558,7 @@
     },
     {
       "id": "ec-elegant-brutes",
+      "appliesTo": ["TERMINATOR"],
       "nameEn": "Elegant Brutes",
       "nameZh": "優雅暴徒（終結者特化）",
       "dpCost": 1,
@@ -1678,6 +1684,7 @@
     },
     {
       "id": "ec-frenzied-host",
+      "appliesTo": ["INFRACTORS", "TORMENTORS"],
       "nameEn": "Frenzied Host",
       "nameZh": "狂熱戰幫（戰線步兵特化）",
       "dpCost": 1,
@@ -1791,6 +1798,7 @@
     },
     {
       "id": "ec-spectacle-of-slaughter",
+      "appliesTo": ["FLAWLESS BLADES"],
       "nameEn": "Spectacle of Slaughter",
       "nameZh": "屠戮奇觀（無瑕劍客特化）",
       "dpCost": 1,

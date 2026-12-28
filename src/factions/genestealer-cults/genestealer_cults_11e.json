@@ -31,6 +31,7 @@
   "detachments": [
     {
       "id": "gsc-host-of-ascension",
+      "appliesTo": ["*"],
       "nameEn": "Host of Ascension",
       "nameZh": "飛升大軍（3 DP・[HOSTS 互斥]・空降進場全武器連擊 1＋無視掩體！）",
       "dpCost": 3,
@@ -234,6 +235,7 @@
     },
     {
       "id": "gsc-biosanctic-broodsurge",
+      "appliesTo": ["ABERRANTS", "BIOPHAGUS", "PURESTRAIN GENESTEALERS"],
       "nameEn": "Biosanctic Broodsurge",
       "nameZh": "聖血基因浪潮（2 DP・畸變體／純種衝鋒 +1 與衝鋒近戰 +1A！）",
       "dpCost": 2,
@@ -457,6 +459,7 @@
     },
     {
       "id": "gsc-outlander-claw",
+      "appliesTo": ["MOUNTED", "VEHICLE"],
       "nameEn": "Outlander Claw",
       "nameZh": "荒野之爪（2 DP・機車與載具 OC +1＋阿塔蘭豺狼黏點！）",
       "dpCost": 2,
@@ -669,6 +672,7 @@
     },
     {
       "id": "gsc-xenocreed-congregation",
+      "appliesTo": ["n:Acolyte Hybrids", "n:Metamorphs", "NEOPHYTE HYBRIDS"],
       "nameEn": "Xenocreed Congregation",
       "nameZh": "異形信條集會（2 DP・帶領袖重擲突進衝鋒＋教派三巨頭 3+++！）",
       "dpCost": 2,
@@ -1288,6 +1292,7 @@
     },
     {
       "id": "gsc-heroes-of-the-uprising",
+      "appliesTo": ["KELERMORPH", "LOCUS", "REDUCTUS SABOTEUR", "SANCTUS"],
       "nameEn": "Heroes of the Uprising",
       "nameZh": "起義群雄（1 DP・11E 新增・四大孤狼刺客重擲命中致傷 1！）",
       "dpCost": 1,
@@ -1404,6 +1409,7 @@
     },
     {
       "id": "gsc-purestrain-broodswarm",
+      "appliesTo": ["PURESTRAIN GENESTEALERS"],
       "nameEn": "Purestrain Broodswarm",
       "nameZh": "純種基因巢群（1 DP・11E 新增・[PURESTRAIN]・純種回合末免費收預備隊！）",
       "dpCost": 1,
@@ -1523,6 +1529,7 @@
     },
     {
       "id": "gsc-xenocult-masses",
+      "appliesTo": ["NEOPHYTE HYBRIDS"],
       "nameEn": "Xenocult Masses",
       "nameZh": "異形教派群眾（1 DP・11E 新增・[HOSTS 互斥]・地形內新兵每回合免費回 3 血！）",
       "dpCost": 1,
