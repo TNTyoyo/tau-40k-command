@@ -51,7 +51,12 @@
           "restrictionEn": "IMPERIAL KNIGHTS model only.",
           "restrictionZh": "限帝國騎士角色",
           "textEn": "(Once per battle, per army) End of opponent's turn if unengaged: place in Strategic Reserves with Deep Strike, must ingress next Movement phase (including Turn 1).",
-          "textZh": "每場限一次：對手回合結束未接戰可收回戰略預備隊並獲 [深打]，下回合必須空降（含第一回合）！"
+          "textZh": "每場限一次：對手回合結束未接戰可收回戰略預備隊並獲 [深打]，下回合必須空降（含第一回合）！",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ik-enh-fc-sanc",
@@ -192,7 +197,10 @@
           "targetZh": "距桌邊 9\" 內未接戰的 1 支侍從騎士",
           "effectEn": "Remove unit and place into Strategic Reserves.",
           "effectZh": "將該侍從騎士收回戰略預備隊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ARMIGER"
+          ]
         }
       ]
     },
@@ -301,7 +309,10 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "TITANIC"
+          ]
         },
         {
           "id": "ik-st-qc-3",
@@ -321,7 +332,10 @@
           "targetZh": "1 名泰坦騎士",
           "effectEn": "Consolidate an additional 3\" (if ending within Engagement Range).",
           "effectZh": "重整距離額外 +3\"（須進入敵軍接戰範圍）！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TITANIC"
+          ]
         },
         {
           "id": "ik-st-qc-4",
@@ -747,7 +761,10 @@
           "targetZh": "防線上的 1 名泰坦騎士",
           "effectEn": "Enemies declaring a charge against this unit must take a Battle-shock test at -1.",
           "effectZh": "對該騎士宣告衝鋒的敵軍須進行 -1 戰鬥震懾測試！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TITANIC"
+          ]
         }
       ]
     },
@@ -1184,7 +1201,14 @@
             "ik-armiger-helverin",
             "ik-armiger-warglaive",
             "ik-armiger-moirax"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ik-enh-to-gyro",
@@ -1224,7 +1248,10 @@
           "targetZh": "1 名友軍泰坦騎士",
           "effectEn": "Select 1 battle-shocked ARMIGER within 12\"; it is no longer battle-shocked.",
           "effectZh": "立即解除 12\" 內 1 台侍從騎士的戰鬥震懾狀態！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TITANIC"
+          ]
         },
         {
           "id": "ik-st-to-2",

@@ -105,7 +105,11 @@
           "targetEn": "That CHAPLAIN / JUDICIAR unit.",
           "targetZh": "該牧師／審判官單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
-          "effectZh": "本階段近戰攻擊可重擲命中 1；攻擊怪獸／載具時改為重擲命中 1 與致傷 1。"
+          "effectZh": "本階段近戰攻擊可重擲命中 1；攻擊怪獸／載具時改為重擲命中 1 與致傷 1。",
+          "targetKeywords": [
+            "CHAPLAIN",
+            "JUDICIAR"
+          ]
         },
         {
           "id": "st-bt-vs-heresy-retribution",
@@ -125,7 +129,10 @@
           "targetZh": "該友軍星際戰士步兵單位。",
           "effectEn": "Your unit can make a surge move of up to D6\".",
           "effectZh": "該步兵單位可朝最近敵軍執行最多 D6\" 狂湧移動。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "st-bt-vs-emperors-honour",
@@ -144,7 +151,10 @@
           "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
           "targetZh": "該友軍步兵單位。",
           "effectEn": "Until end of phase, your unit's melee attacks have [PRECISION].",
-          "effectZh": "直到階段結束，該單位所有近戰攻擊獲得 [精準] 直斬敵方領袖！"
+          "effectZh": "直到階段結束，該單位所有近戰攻擊獲得 [精準] 直斬敵方領袖！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "st-bt-vs-dread-crusaders",
@@ -164,7 +174,10 @@
           "targetZh": "被衝鋒之友軍步兵單位。",
           "effectEn": "The charging enemy unit must take a Battle-shock test at -1.",
           "effectZh": "迫使衝鋒中的敵方單位立即進行震撼檢定且結果 -1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "st-bt-vs-devout-push",
@@ -183,7 +196,10 @@
           "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
           "targetZh": "該友軍步兵單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
-          "effectZh": "該次擁擠／鞏固移動最多可移動 D3+3\"。"
+          "effectZh": "該次擁擠／鞏固移動最多可移動 D3+3\"。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "st-bt-vs-spoor-unholy",
@@ -300,7 +316,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CRUSADER SQUAD"
+          ]
         },
         {
           "id": "st-bt-fg-avowed-destruction",
@@ -319,7 +338,10 @@
           "targetEn": "That CRUSADER SQUAD unit.",
           "targetZh": "該十字軍小隊。",
           "effectEn": "Melee attacks gain [LETHAL HITS] OR [SUSTAINED HITS 1].",
-          "effectZh": "擇一令全隊近戰武器獲得 [致命命中] 或 [持續命中 1]！"
+          "effectZh": "擇一令全隊近戰武器獲得 [致命命中] 或 [持續命中 1]！",
+          "targetKeywords": [
+            "CRUSADER SQUAD"
+          ]
         },
         {
           "id": "st-bt-fg-doctrinal-flexibility",
@@ -423,7 +445,10 @@
           "targetEn": "That SWORD BRETHREN SQUAD.",
           "targetZh": "該劍衛兄弟會小隊。",
           "effectEn": "Melee attacks targeting a MONSTER or VEHICLE unit have +2 Strength.",
-          "effectZh": "對巨獸或載具的近戰攻擊力量 S +2！"
+          "effectZh": "對巨獸或載具的近戰攻擊力量 S +2！",
+          "targetKeywords": [
+            "SWORD BRETHREN SQUAD"
+          ]
         },
         {
           "id": "st-bt-mh-unsparing-execution",
@@ -443,7 +468,10 @@
           "targetZh": "該劍衛兄弟會小隊。",
           "effectEn": "That enemy unit must use Desperate Escape (-1 to tests if Battle-shocked).",
           "effectZh": "迫使撤退中的敵方單位進行「絕望逃脫」（若處於震撼狀態再 -1）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "SWORD BRETHREN SQUAD"
+          ]
         }
       ]
     }
@@ -1376,7 +1404,12 @@
           "nameZh": "正義狂熱（狂湧移動）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6+1\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6+1\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -2411,7 +2444,12 @@
           "nameZh": "乘其怯懦",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，原與本單位接戰的敵軍撤退後，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "對手移動階段，原與本單位接戰的敵軍撤退後，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ]
     },
@@ -3531,7 +3569,12 @@
           "nameZh": "戰鬥登車",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手衝鋒階段選定衝鋒目標後，可讓其中一個未接戰、全員在 3\" 內且可搭乘的友方阿斯塔特單位登車；該敵軍可重選衝鋒目標。"
+          "textZh": "對手衝鋒階段選定衝鋒目標後，可讓其中一個未接戰、全員在 3\" 內且可搭乘的友方阿斯塔特單位登車；該敵軍可重選衝鋒目標。",
+          "reaction": {
+            "phases": [
+              "charge"
+            ]
+          }
         }
       ]
     },

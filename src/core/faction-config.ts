@@ -1,5 +1,6 @@
 import type React from 'react';
 import type {
+  ActiveBattleState,
   ArmyRoster,
   ArmyRuleSection,
   Detachment,
@@ -41,6 +42,16 @@ export interface FactionThemeAccent {
   secondary: string;
 }
 
+export interface FactionReaction {
+  id: string;
+  nameZh: string;
+  unitsZh?: string;
+  whenZh?: string;
+  checkZh: string;
+  effectZh: string;
+  goToZh?: string;
+}
+
 export interface FactionPhaseCoachHints {
   movementNextCtaZh?: string;
   shootingChecklistStep1Zh?: string;
@@ -51,6 +62,10 @@ export interface FactionPhaseCoachHints {
     activeUnits: LiveUnitState[],
     unitMap: Map<string, UnitDatasheet>
   ) => { unitName: string; note: string }[];
+  /** 對手回合用得到的陣營規則，而且要看戰況才知道能不能用（例如禁軍的武藝型態） */
+  getReactions?: (battle: ActiveBattleState) => FactionReaction[];
+  /** 這個陣營的計謀現在一定用不了的原因；看不出來就不回傳 */
+  getStratagemBlockZh?: (battle: ActiveBattleState, strat: Stratagem) => string | undefined;
   isMeleeSpecialist?: (lu: LiveUnitState, ds?: UnitDatasheet) => boolean;
   getBattlelineUnitIds?: (selectedDetachmentIds: string[]) => string[];
   getHiddenSetupNoteZh?: (selectedDetachmentIds: string[]) => string | undefined;

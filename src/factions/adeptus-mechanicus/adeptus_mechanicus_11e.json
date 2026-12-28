@@ -500,7 +500,12 @@
           "categoryZh": "戰略計謀",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "PTERAXII",
+            "SICARIAN",
+            "SYDONIAN"
+          ]
         },
         {
           "id": "admech-st-shc-binh",
@@ -524,7 +529,10 @@
           "categoryZh": "戰鬥戰術",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "SKITARII"
+          ]
         },
         {
           "id": "admech-st-shc-exp",
@@ -584,7 +592,10 @@
           "whenEn": "對手射擊階段",
           "targetEn": "1 隊護教軍步兵",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "SKITARII"
+          ]
         },
         {
           "id": "admech-st-shc-with",
@@ -604,7 +615,12 @@
           "whenEn": "對手近戰階段結束",
           "targetEn": "至多 2 隊西卡里或 1 隊護教軍步兵／騎兵（>3\"）",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "MOUNTED",
+            "SICARIAN",
+            "SKITARII"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -718,7 +734,10 @@
           "whenEn": "任一階段（承受致命傷時）",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         },
         {
           "id": "admech-st-dpc-fist",
@@ -738,7 +757,10 @@
           "whenEn": "近戰階段",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術"
+          "categoryZh": "戰鬥戰術",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         },
         {
           "id": "admech-st-dpc-veng",
@@ -758,7 +780,10 @@
           "whenEn": "近戰階段（被選目標後）",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         },
         {
           "id": "admech-st-dpc-trib",
@@ -818,7 +843,10 @@
           "whenEn": "對手射擊階段",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1011,7 +1039,10 @@
           "whenEn": "對手射擊階段",
           "targetEn": "1 隊步兵 ＋ 6\" 內煙霧單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "admech-st-em-reac",
@@ -1031,7 +1062,10 @@
           "whenEn": "對手衝鋒階段（被宣衝時）",
           "targetEn": "採集據點上 1 隊步兵 ＋ 3\" 內運輸車",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1225,7 +1259,10 @@
           "whenEn": "對手射擊階段（減員後）",
           "targetEn": "1 隊減員的護教軍步兵",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "SKITARII"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1244,6 +1281,22 @@
       "enhancements": [
         {
           "id": "admech-enh-lotf-tl",
+          "grantsWeapon": {
+            "id": "admech-enh-lotf-tl-weapon",
+            "nameEn": "TL-4ø9",
+            "nameZh": "實驗重砲 TL-4ø9",
+            "type": "ranged",
+            "range": "24\"",
+            "attacks": "3",
+            "skill": "2+",
+            "strength": 11,
+            "ap": -2,
+            "damage": "D3+2",
+            "keywords": [
+              "DEVASTATING WOUNDS",
+              "HAZARDOUS"
+            ]
+          },
           "nameEn": "TL-4ø9",
           "nameZh": "實驗重砲 TL-4ø9",
           "points": 30,
@@ -1298,7 +1351,10 @@
           "categoryZh": "戰略計謀",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TECH-PRIEST"
+          ]
         },
         {
           "id": "admech-st-lotf-over",
@@ -1634,7 +1690,11 @@
           "whenEn": "對手近戰階段結束",
           "targetEn": "1 隊未接戰滲透者或翼人",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFILTRATORS",
+            "PTERAXII"
+          ]
         },
         {
           "id": "admech-st-ca-def",
@@ -1752,7 +1812,10 @@
           "categoryZh": "戰鬥戰術",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "ELECTRO-PRIESTS"
+          ]
         },
         {
           "id": "admech-st-lac-mom",
@@ -1772,7 +1835,10 @@
           "whenEn": "對手射擊階段（被射後）",
           "targetEn": "1 隊未接戰電僧單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "ELECTRO-PRIESTS"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -4013,7 +4079,12 @@
           "nameZh": "迂迴戰術",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動；若移動後全隊都在友方機械修會主力單位 6\" 內，則改為最多 6\"。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動；若移動後全隊都在友方機械修會主力單位 6\" 內，則改為最多 6\"。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [
@@ -6421,7 +6492,12 @@
           "nameZh": "炸彈架",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手的近戰階段結束時，選 24\" 內一個可見敵軍單位（獨行特務除外）擲 6 顆 D6：每個 4+ 造成 1 點致命傷。"
+          "textZh": "對手的近戰階段結束時，選 24\" 內一個可見敵軍單位（獨行特務除外）擲 6 顆 D6：每個 4+ 造成 1 點致命傷。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "wargearOptions": [

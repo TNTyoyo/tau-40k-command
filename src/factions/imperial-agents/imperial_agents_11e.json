@@ -277,7 +277,14 @@
           "overridesCharacterRule": true,
           "eligibleUnitIds": [
             "ia-eversor-assassin"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ia-enh-vb-melta",
@@ -340,7 +347,10 @@
           "effectZh": "本階段耐力 T +1；若為艾弗索刺客額外獲 4+ 無懼傷痛！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "ia-st-vb-salvo",
@@ -378,7 +388,10 @@
           "targetEn": "1 INFANTRY unit",
           "targetZh": "1 支步兵 (INFANTRY) 單位",
           "effectEn": "Enemies must be within 18\" to shoot this unit (reduced to 6\" if unit has Lone Operative).",
-          "effectZh": "本階段敵軍須 18\" 內才可射擊該單位（若具獨行特工縮減為 6\" 內！）。"
+          "effectZh": "本階段敵軍須 18\" 內才可射擊該單位（若具獨行特工縮減為 6\" 內！）。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "ia-st-vb-blind",
@@ -397,7 +410,11 @@
           "targetEn": "1 GRENADES or VINDICARE unit",
           "targetZh": "1 支具 [手榴彈] 或文迪卡爾刺客單位",
           "effectEn": "Enemy units suffer -1 to Charge rolls against target (-2 vs Vindicare Assassin).",
-          "effectZh": "敵軍衝鋒擲骰 -1（對文迪卡爾改為衝鋒 -2！）。"
+          "effectZh": "敵軍衝鋒擲骰 -1（對文迪卡爾改為衝鋒 -2！）。",
+          "targetKeywords": [
+            "GRENADES",
+            "VINDICARE ASSASSIN"
+          ]
         },
         {
           "id": "ia-st-vb-trap",
@@ -416,7 +433,10 @@
           "targetEn": "1 INFANTRY unit within 6\"",
           "targetZh": "1 支距敵軍 6\" 內之步兵 (INFANTRY) 單位",
           "effectEn": "Declare a counter-charge in opponent's turn; Callidus Assassin also gets +1 to Wound in melee.",
-          "effectZh": "於對手回合反手宣告衝鋒！若為卡利杜斯刺客本回合近戰再致傷 +1！"
+          "effectZh": "於對手回合反手宣告衝鋒！若為卡利杜斯刺客本回合近戰再致傷 +1！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -503,7 +523,6 @@
           "cp": 1,
           "turn": "either",
           "phases": [
-            "command",
             "movement",
             "shooting",
             "charge",
@@ -562,7 +581,10 @@
           "effectZh": "據點內我方步兵本階段獲得 5+ 無懼傷痛！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "ia-st-oh-exec",
@@ -711,7 +733,11 @@
           "targetEn": "1 Malleus/Inquisitor unit on objective",
           "targetZh": "1 支位於據點上之惡魔審判庭或審判官單位",
           "effectEn": "Objective becomes sticky and enemy DAEMON units cannot set up within 6\" of it from Reserves.",
-          "effectZh": "黏點控場且禁止敵方惡魔於該據點 6\" 內增援落地！"
+          "effectZh": "黏點控場且禁止敵方惡魔於該據點 6\" 內增援落地！",
+          "targetKeywords": [
+            "INQUISITOR",
+            "ORDO MALLEUS"
+          ]
         },
         {
           "id": "ia-st-om-exor",
@@ -734,7 +760,11 @@
           "effectZh": "逼 12\" 內敵方惡魔測戰震，失敗時本階段全軍打它獲 [毀滅創傷]！",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "INQUISITOR",
+            "ORDO MALLEUS"
+          ]
         },
         {
           "id": "ia-st-om-steel",
@@ -777,7 +807,10 @@
           "phaseTurns": {
             "shooting": "opponent",
             "fight": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "ia-st-om-hex",
@@ -800,7 +833,10 @@
           "effectZh": "攻擊我方的敵方所有 [靈能] 武器強制附上 [危險]！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "ORDO MALLEUS"
+          ]
         },
         {
           "id": "ia-st-om-psy",
@@ -848,7 +884,12 @@
           "textZh": "對手射擊階段開始迫 12\" 內敵非泰坦載具測 Ld：過則命中 -1，敗則禁射！",
           "eligibleUnitIds": [
             "ia-watch-master"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "ia-enh-ox-beacon",
@@ -909,7 +950,10 @@
           "effectZh": "敵軍對該單位攻擊之 AP 惡化 1！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "DEATHWATCH"
+          ]
         },
         {
           "id": "ia-st-ox-adapt",
@@ -1004,7 +1048,11 @@
           "targetEn": "1 INQUISITOR or DEATHWATCH INFANTRY",
           "targetZh": "1 支審判官或死亡守望步兵單位",
           "effectEn": "Remove unengaged unit into Reserves and Deep Strike >8\" from enemies in next Movement phase.",
-          "effectZh": "將未接戰單位移出場外，下個我方移動階段增援距敵 >8\" 空降！"
+          "effectZh": "將未接戰單位移出場外，下個我方移動階段增援距敵 >8\" 空降！",
+          "targetKeywords": [
+            "DEATHWATCH",
+            "INQUISITOR"
+          ]
         }
       ]
     }
@@ -1119,7 +1167,12 @@
           "nameZh": "特技脫身",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "近戰階段結束時若接戰中，可進行最多 D6\" 的撤退移動。對手回合結束時若距所有敵軍超過 3\"，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。"
+          "textZh": "近戰階段結束時若接戰中，可進行最多 D6\" 的撤退移動。對手回合結束時若距所有敵軍超過 3\"，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ia-callidus-assassin-reign-of-confusion",
@@ -1127,7 +1180,17 @@
           "nameZh": "混亂統治",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。"
+          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。",
+          "reaction": {
+            "phases": [
+              "command",
+              "movement",
+              "shooting",
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ia-callidus-assassin-shadow-assignment",

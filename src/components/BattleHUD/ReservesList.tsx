@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CORE_RULES } from '../../core/builder-engine.ts';
-import { getFactionConfig } from '../../core/faction-registry.ts';
-import { RAPID_INGRESS_ID, getStratagemBlockZh } from '../../core/reaction-bar.ts';
+import { getCastBlockZh } from '../../core/cast-stratagem.ts';
+import { RAPID_INGRESS_ID } from '../../core/reaction-bar.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { LiveUnitState } from '../../types/schema.ts';
 
@@ -19,7 +19,7 @@ export const ReservesList: React.FC<{
   onArrive: (instanceId: string) => void;
   askRapidIngress?: 'mine' | 'opponent' | false;
 }> = ({ owner, round, units, onArrive, askRapidIngress = false }) => {
-  const { asOneStep, battle, castStratagem, adjustCp, showToast, touchLocked, showTouchLockedToast } = useAppStore();
+  const { asOneStep, battle, castStratagem, showToast, touchLocked, showTouchLockedToast } = useAppStore();
   const [askingId, setAskingId] = useState<string | null>(null);
   const waiting = units.filter(
     (u) => (u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike') && !u.attachedToInstanceId
@@ -34,11 +34,7 @@ export const ReservesList: React.FC<{
   const cp = (theirs ? battle?.oppCp : battle?.myCp) ?? 0;
   const blockedZh = !askRapidIngress || !battle || !RAPID_INGRESS
     ? undefined
-    : theirs
-      ? cp < cost
-        ? `CP 不足，需要 ${cost}，目前 ${cp}`
-        : undefined
-      : getStratagemBlockZh(battle, getFactionConfig(battle.factionId).baseline, RAPID_INGRESS);
+    : getCastBlockZh(battle, RAPID_INGRESS, theirs ? 'opponent' : 'mine');
 
   const arriveWithIngress = (u: LiveUnitState) => {
     if (!RAPID_INGRESS) return;
@@ -47,8 +43,7 @@ export const ReservesList: React.FC<{
       return;
     }
     asOneStep(() => {
-      const res: { ok: boolean; error?: string } = theirs ? { ok: true } : castStratagem(RAPID_INGRESS, u.instanceId);
-      if (theirs) adjustCp('opponent', -cost, `${owner}「快速介入」`);
+      const res = castStratagem(RAPID_INGRESS, u.instanceId, theirs ? 'opponent' : 'mine');
       if (!res.ok) {
         showToast(`「快速介入」：${res.error ?? '現在不能用'}`, 'warn');
         return;

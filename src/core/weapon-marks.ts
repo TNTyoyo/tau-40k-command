@@ -55,6 +55,23 @@ export function getShootableWeapons<T extends MarkableWeapon>(
   return weapons.filter((w) => done.includes(w.id) || !drop.includes(w));
 }
 
+const isExtraAttacks = (w: MarkableWeapon) => Boolean(w.keywords?.some((k) => /^EXTRA ATTACKS\b/i.test(k)));
+
+/**
+ * 11E 核心規則 04.01、24.11：每個模型近戰只能選一把，寫著「額外攻擊」的可以加打。
+ * 只在單一模型時判斷；整隊的武器分在不同模型手上，看不出誰打過。
+ */
+export function getFightableWeapons<T extends MarkableWeapon>(weapons: T[], resolved: string[] = [], models: number): T[] {
+  if (models !== 1) return weapons;
+  const done = getResolvedIds(weapons, resolved);
+  const picked = weapons.some((w) => done.includes(w.id) && !isExtraAttacks(w));
+  return picked ? weapons.filter((w) => done.includes(w.id) || isExtraAttacks(w)) : weapons;
+}
+
+/** 這個模型有好幾把近戰武器，但只能挑一把來打 */
+export const mustPickOneMelee = (weapons: MarkableWeapon[], models: number): boolean =>
+  models === 1 && new Set(weapons.filter((w) => !isExtraAttacks(w)).map(weaponKey)).size > 1;
+
 /** 整場只能用一次的武器要玩家自己選，不先幫他選好 */
 const isOneShot = (w: MarkableWeapon) => Boolean(w.keywords?.some((k) => /ONE[ -]SHOT/i.test(k)));
 const isHazardous = (w: MarkableWeapon) => Boolean(w.keywords?.some((k) => /^HAZARDOUS\b/i.test(k)));

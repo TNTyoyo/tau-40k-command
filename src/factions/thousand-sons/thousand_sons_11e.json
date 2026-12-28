@@ -146,7 +146,10 @@
           "targetZh": "該豁免失敗的靈能模型。",
           "effectEn": "Change the Damage characteristic of that attack to 0!",
           "effectZh": "直接將該發重擊傷害歸 0！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PSYKER"
+          ]
         },
         {
           "id": "ts-strat-gc-egotistical",
@@ -368,7 +371,10 @@
           "targetZh": "6\" 內 1 支紅字單位。",
           "effectEn": "Immediately shoot back at the attacking enemy unit!",
           "effectZh": "立刻向兇手敵軍還擊開火！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "RUBRICAE"
+          ]
         },
         {
           "id": "ts-strat-rp-implacable",
@@ -388,7 +394,10 @@
           "targetZh": "該受擊紅字戰士小隊。",
           "effectEn": "Non-Psyker models suffer -1 Damage from ranged attacks.",
           "effectZh": "紅字戰士本階段遠程承受傷害 -1（最低 1）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "RUBRICAE"
+          ]
         },
         {
           "id": "ts-strat-rp-unwavering",
@@ -408,7 +417,10 @@
           "targetZh": "該被衝鋒紅字小隊。",
           "effectEn": "Attacks with S > T suffer -1 to Wound until end of turn.",
           "effectZh": "直到回合結束，敵方 S > T 攻擊對該隊致傷 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "RUBRICAE"
+          ]
         }
       ],
       "exclusiveTag": "RUBRICAE"
@@ -489,7 +501,10 @@
           "targetEn": "One THOUSAND SONS PSYKER unit.",
           "targetZh": "1 支千子靈能單位。",
           "effectEn": "Sticky objective.",
-          "effectZh": "將魔法洪流內據點黏住保持控制！"
+          "effectZh": "將魔法洪流內據點黏住保持控制！",
+          "targetKeywords": [
+            "PSYKER"
+          ]
         },
         {
           "id": "ts-strat-ht-strands",
@@ -566,7 +581,10 @@
           "targetZh": "該受擊靈能單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "該單位獲得隱匿 (Stealth)；若完全位於魔法洪流內，偵測距離再 -3\"。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PSYKER"
+          ]
         },
         {
           "id": "ts-strat-ht-wrath",
@@ -880,7 +898,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "ts-strat-wc-mutate",
@@ -976,7 +997,10 @@
           "targetZh": "該被衝鋒載具。",
           "effectEn": "Roll 6D6: each 5+ deals 1 MW and forces Battle-shock test!",
           "effectZh": "擲 6D6 每顆 5+ 造 1 致命傷並迫敵測震懾！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         }
       ]
     },
@@ -1075,7 +1099,11 @@
           "targetZh": "該陣亡角色。",
           "effectEn": "Spawn a 1-model TZEENTCH CHAOS SPAWN where it fell!",
           "effectZh": "原地誕生 1 頭混沌魔卵繼續卡點！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "ts-strat-wp-vicissitude",
@@ -1099,7 +1127,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TZAANGORS"
+          ]
         },
         {
           "id": "ts-strat-wp-ferocity",
@@ -1118,7 +1149,11 @@
           "targetEn": "That TZEENTCH MUTANT unit.",
           "targetZh": "該變異體單位。",
           "effectEn": "6\" Pile-in/Consolidate and fight within 3\"!",
-          "effectZh": "聚攏重整變 6\" 且距敵 3\" 內模型皆可揮砍！"
+          "effectZh": "聚攏重整變 6\" 且距敵 3\" 內模型皆可揮砍！",
+          "targetKeywords": [
+            "MUTANT",
+            "TZAANGORS"
+          ]
         },
         {
           "id": "ts-strat-wp-blessed",
@@ -1254,7 +1289,10 @@
           "targetZh": "該千子靈能單位。",
           "effectEn": "Feel No Pain 5+ against mortal wounds.",
           "effectZh": "對致命傷獲得 5+ 無懼傷痛！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PSYKER"
+          ]
         },
         {
           "id": "ts-strat-ror-limbs",
@@ -1292,7 +1330,10 @@
           "targetEn": "One engaged TS Psyker unit.",
           "targetZh": "1 支接戰中的千子靈能單位。",
           "effectEn": "Roll 6D6 against engaged enemy: each 4+ deals 1 MW!",
-          "effectZh": "對接戰敵軍擲 6D6，每顆 4+ 造成 1 點致命傷！"
+          "effectZh": "對接戰敵軍擲 6D6，每顆 4+ 造成 1 點致命傷！",
+          "targetKeywords": [
+            "PSYKER"
+          ]
         }
       ],
       "exclusiveTag": "RUBRICAE"
@@ -1383,7 +1424,10 @@
           "targetZh": "該塞赫塔機器人小隊。",
           "effectEn": "Ranged attacks with S > T suffer -1 to Wound!",
           "effectZh": "對手 S > T 遠程火力對其致傷 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "SEKHETAR ROBOTS"
+          ]
         },
         {
           "id": "ts-strat-sc-venting",
@@ -1682,7 +1726,12 @@
           "nameZh": "奸奇之叛（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時，選 24\" 內一個敵軍；本階段內其遠程武器具 [HAZARDOUS]。"
+          "textZh": "對手射擊階段開始時，選 24\" 內一個敵軍；本階段內其遠程武器具 [HAZARDOUS]。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "ts-magnus-the-red-time-flux",
@@ -4053,7 +4102,12 @@
           "nameZh": "伏擊獵手",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若距所有敵軍水平 6\" 以外，可移入戰略預備隊。"
+          "textZh": "對手回合結束時若距所有敵軍水平 6\" 以外，可移入戰略預備隊。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "ts-tzaangors-brayhorn",
@@ -4358,7 +4412,12 @@
           "nameZh": "惡毒詭計",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -4755,7 +4814,14 @@
           "nameZh": "預言哨兵",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對本單位使用「火力警戒 (Fire Overwatch)」或「英勇介入 (Heroic Intervention)」時，該次 CP -1。"
+          "textZh": "每回合一次，對本單位使用「火力警戒 (Fire Overwatch)」或「英勇介入 (Heroic Intervention)」時，該次 CP -1。",
+          "reaction": {
+            "phases": [
+              "movement",
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "wargearOptions": [
@@ -6705,7 +6771,14 @@
           "nameZh": "未來毀滅者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對本單位使用「火力警戒 (Fire Overwatch)」或「反擊 (Counteroffensive)」時，該次 CP -1。"
+          "textZh": "對本單位使用「火力警戒 (Fire Overwatch)」或「反擊 (Counteroffensive)」時，該次 CP -1。",
+          "reaction": {
+            "phases": [
+              "movement",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "wargearOptions": [

@@ -156,7 +156,10 @@
           "targetEn": "1 REGIMENT and 1 SQUADRON unit within 6\".",
           "targetZh": "相距 6\" 內之 1 步兵團與 1 裝甲中隊。",
           "effectEn": "Orders affecting one unit also affect the other until end of phase.",
-          "effectZh": "本階段兩隊互相共享彼此的指揮號令！"
+          "effectZh": "本階段兩隊互相共享彼此的指揮號令！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "am-st-ca-reinforcements",
@@ -180,7 +183,11 @@
           "targetZh": "剛全滅之步兵團單位。",
           "effectEn": "Add an identical full-strength unit into Strategic Reserves (excluding attached Characters).",
           "effectZh": "在戰略預備隊中新增 1 支滿編滿血的相同小隊重返戰場！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "am-st-ca-flexible-cmd",
@@ -238,7 +245,10 @@
           "targetZh": "1 名我方軍官。",
           "effectEn": "Issue 1 Order as if it were your Command phase.",
           "effectZh": "立刻下達 1 道號令（如尋找掩護或職責與榮譽搶點）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "OFFICER"
+          ]
         },
         {
           "id": "am-st-ca-stalwart-prot",
@@ -258,7 +268,10 @@
           "targetZh": "1 輛星界軍載具。",
           "effectEn": "Friendly INFANTRY partially obscured by this VEHICLE gain Benefit of Cover.",
           "effectZh": "被該載具遮擋部分視線的友軍步兵獲得掩體加值！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         }
       ]
     },
@@ -375,7 +388,10 @@
           "targetEn": "One ASTRA MILITARUM OFFICER.",
           "targetZh": "1 名我方軍官。",
           "effectEn": "Issue 1 Order immediately.",
-          "effectZh": "立刻下達 1 道號令！"
+          "effectZh": "立刻下達 1 道號令！",
+          "targetKeywords": [
+            "OFFICER"
+          ]
         },
         {
           "id": "am-st-gc-no-retreat",
@@ -664,7 +680,10 @@
           "targetZh": "1 輛星界軍載具。",
           "effectEn": "Subtract 1 from Damage of incoming attacks.",
           "effectZh": "敵方射擊傷害一律 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         }
       ]
     },
@@ -829,7 +848,10 @@
           "targetZh": "距該敵軍 8\" 內、未接戰的 1 輛運輸車。",
           "effectEn": "Transport makes a Normal move up to 6\".",
           "effectZh": "運輸車反應移動 6\" 卡位或撤離！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "am-st-ma-hasty-extraction",
@@ -849,7 +871,10 @@
           "targetZh": "距運輸車 3\" 內被衝鋒的步兵。",
           "effectEn": "Immediately embark inside that Transport!",
           "effectZh": "敵人衝鋒前立刻縮回運輸車內！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "am-st-ma-move-out",
@@ -860,10 +885,6 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "phases": [
-            "command",
-            "movement",
-            "shooting",
-            "charge",
             "fight"
           ],
           "turn": "opponent",
@@ -873,7 +894,10 @@
           "targetZh": "運輸車 3\" 內未接戰步兵。",
           "effectEn": "Embark inside that Transport.",
           "effectZh": "回合結束免費重新上車，下輪再下車觸發 +1 致傷！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         }
       ]
     },
@@ -1019,7 +1043,10 @@
           "targetZh": "距該敵軍 8\" 內、未接戰的 1 支排級步兵。",
           "effectEn": "Make a Normal move of up to 6\".",
           "effectZh": "反應移動 6\" 溜走！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PLATOON"
+          ]
         },
         {
           "id": "am-st-re-scramble-field",
@@ -1039,7 +1066,10 @@
           "targetZh": "1 支步兵單位。",
           "effectEn": "Enemy Reinforcements cannot arrive within 12\".",
           "effectZh": "敵方預備隊禁止於 12\" 內空降！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "am-st-re-courageous-div",
@@ -1059,7 +1089,11 @@
           "targetZh": "1 支步兵或騎兵。",
           "effectEn": "FNP 6+ and -1 to Hit if closest eligible target.",
           "effectZh": "獲 6+ 無懼傷痛，若為最近目標則敵軍命中 -1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "am-st-re-tanglefoot",
@@ -1079,7 +1113,10 @@
           "targetZh": "1 支具手榴彈單位。",
           "effectEn": "1 visible enemy within 12\" suffers -1 to Charge rolls.",
           "effectZh": "12\" 內敵軍衝鋒骰 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "GRENADES"
+          ]
         },
         {
           "id": "am-st-re-scouting-outriders",
@@ -1090,10 +1127,6 @@
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "phases": [
-            "command",
-            "movement",
-            "shooting",
-            "charge",
             "fight"
           ],
           "turn": "opponent",
@@ -1103,7 +1136,11 @@
           "targetZh": "距邊界 10\" 內的騎兵或哨兵機甲。",
           "effectEn": "Remove from battlefield into Strategic Reserves.",
           "effectZh": "撤離戰場進入戰略預備隊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "MOUNTED",
+            "WALKER"
+          ]
         }
       ]
     },
@@ -1218,7 +1255,10 @@
           "targetZh": "1 支步兵單位。",
           "effectEn": "Destroyed models fight back on 4+ (2+ for REGIMENT!).",
           "effectZh": "陣亡步兵 2+（非步兵團 4+）死前反砍！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "am-st-sr-over-the-top",
@@ -1314,7 +1354,10 @@
           "targetZh": "1 支排級步兵。",
           "effectEn": "Enemy ending Charge engaged rolls D6 per model: 5+ = 1 MW (max 6 MW).",
           "effectZh": "敵軍衝鋒接戰時每人擲骰 5+ 受 1 致命傷（上限 6）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PLATOON"
+          ]
         }
       ]
     },
@@ -1630,7 +1673,11 @@
           "targetEn": "One TITANIC unit.",
           "targetZh": "1 輛超重坦。",
           "effectEn": "+6 melee Attacks and +2 AP vs 1 engaged enemy unit.",
-          "effectZh": "裝甲履帶近戰攻擊數 +6、AP 改善 2！"
+          "effectZh": "裝甲履帶近戰攻擊數 +6、AP 改善 2！",
+          "targetKeywords": [
+            "SQUADRON",
+            "TITANIC"
+          ]
         },
         {
           "id": "am-st-sh-imposing-arrival",
@@ -1791,7 +1838,10 @@
           "targetZh": "1 支被接戰的步兵團。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "對每支與它接戰的敵軍擲 D6：2+ 造成 D6 致命傷；之後本單位自己承受 3D3 致命傷。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "am-st-bs-firing-hot",
@@ -1903,7 +1953,12 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "BULLGRYN SQUAD",
+            "OGRYN",
+            "OGRYN SQUAD"
+          ]
         },
         {
           "id": "am-st-aa-stirred",
@@ -1923,7 +1978,12 @@
           "targetZh": "未接戰的歐格林／盾牌歐格林。",
           "effectEn": "Surge move up to D6\".",
           "effectZh": "挨打後向敵暴衝 D6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BULLGRYN SQUAD",
+            "OGRYN",
+            "OGRYN SQUAD"
+          ]
         },
         {
           "id": "am-st-aa-low-profile",
@@ -2012,7 +2072,11 @@
           "targetZh": "1 支煙霧步兵單位。",
           "effectEn": "Grants Benefit of Cover to itself and obscured units behind it.",
           "effectZh": "自身與後方被遮蔽友軍皆獲掩體加值！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "SMOKE"
+          ]
         },
         {
           "id": "am-st-df-close-detect",
@@ -2051,7 +2115,10 @@
           "targetZh": "1 支未接戰步兵。",
           "effectEn": "Normal move up to D3+3\".",
           "effectZh": "立刻反應撤退 D3+3\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     }
@@ -2478,7 +2545,12 @@
           "nameZh": "反制戰略家",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可擇一：最多 D3+3\" 一般移動、最多 D6\" 湧動移動 (surge move)，或以速射 (snap shooting) 射擊該單位。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可擇一：最多 D3+3\" 一般移動、最多 D6\" 湧動移動 (surge move)，或以速射 (snap shooting) 射擊該單位。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "am-commissar-yarrick-decisive-command",
@@ -2753,7 +2825,12 @@
           "nameZh": "隱密滲透隊",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊；下個移動階段必須進場（第一回合也可），且到你的下個射擊階段開始前具深打。"
+          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊；下個移動階段必須進場（第一回合也可），且到你的下個射擊階段開始前具深打。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "am-gaunts-ghosts-orders",
@@ -3452,7 +3529,12 @@
           "nameZh": "一人軍隊（敵射友軍免費反擊＋射後溜 6\"）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方軍團單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方軍團單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "am-sly-marbo-like-fighting-a-shadow",
@@ -4386,7 +4468,12 @@
           "nameZh": "軍官應有之死",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段被消滅時，先擲 D6：2+ 暫不移除，待攻擊方射擊後，本單位可對其射擊，之後才結算致命殉爆並移除。"
+          "textZh": "對手射擊階段被消滅時，先擲 D6：2+ 暫不移除，待攻擊方射擊後，本單位可對其射擊，之後才結算致命殉爆並移除。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "am-leman-russ-commander-orders",
@@ -7354,7 +7441,12 @@
           "nameZh": "靈能屏障（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時可擲 D6：1 所屬單位承受 D3 點致命傷；2+ 本階段內全隊具 4+ 無敵豁免。"
+          "textZh": "對手射擊階段開始時可擲 D6：1 所屬單位承受 D3 點致命傷；2+ 本階段內全隊具 4+ 無敵豁免。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "leaderTargets": [
@@ -9424,7 +9516,12 @@
           "nameZh": "偵騎警戒線（敵停 9\" 內反應移 6\"）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ]
     },
@@ -19303,7 +19400,12 @@
           "nameZh": "遙控自爆（6\" 內 2+ D3 致命傷）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本模型或敵軍結束移動時若敵軍在 3\" 內，本模型被消滅（不擲殉爆），改擲 D6：2-5 對該敵軍造成 D3、6 造成 D6 點致命傷。"
+          "textZh": "本模型或敵軍結束移動時若敵軍在 3\" 內，本模型被消滅（不擲殉爆），改擲 D6：2-5 對該敵軍造成 D3、6 造成 D6 點致命傷。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "am-cyclops-demolition-vehicle-unstable-payload",
@@ -19553,7 +19655,12 @@
           "nameZh": "空中突入",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段結束時，車內單位可下車。"
+          "textZh": "對手移動階段結束時，車內單位可下車。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "transportCapacity": 12,
@@ -19689,7 +19796,12 @@
           "nameZh": "熾烈復仇",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，6\" 內另一個友方星界軍單位被可飛行單位消滅時，一個具此能力的模型可在其射擊後對該敵軍還擊射擊。"
+          "textZh": "每回合一次，對手射擊階段，6\" 內另一個友方星界軍單位被可飛行單位消滅時，一個具此能力的模型可在其射擊後對該敵軍還擊射擊。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -21313,7 +21425,12 @@
           "nameZh": "上車！",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段結束時若車內無模型，可讓完全在 6\" 內且未接戰的友方星界軍步兵單位（火砲除外）登車。"
+          "textZh": "對手移動階段結束時若車內無模型，可讓完全在 6\" 內且未接戰的友方星界軍步兵單位（火砲除外）登車。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "transportCapacity": 40,

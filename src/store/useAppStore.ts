@@ -1,4 +1,4 @@
-import { getStratagemBlockZh } from '../core/reaction-bar.ts';
+import { applyStratagem, getCastBlockZh, type StratagemUser } from '../core/cast-stratagem.ts';
 import { healBattle, healMatchHistory, healRoster, safely } from '../core/heal-save.ts';
 import { clampRoundVp } from '../core/round-score.ts';
 import { create } from 'zustand';
@@ -298,7 +298,8 @@ interface AppStoreState {
   switchToOpponentTurn: () => void;
   setPhaseDirect: (phase: PhaseId) => void;
   adjustCp: (who: 'mine' | 'opponent', delta: number, reason: string) => void;
-  castStratagem: (strat: Stratagem, targetInstanceId?: string) => { ok: boolean; error?: string };
+  /** by: whose CP pays; 'opponent' is the other player on a shared phone */
+  castStratagem: (strat: Stratagem, targetInstanceId?: string, by?: StratagemUser) => { ok: boolean; error?: string };
   adjustUnitWounds: (instanceId: string, delta: number) => void;
   updateLiveUnit: (instanceId: string, patch: Partial<LiveUnitState>) => void;
   toggleOncePerBattle: (instanceId: string, abilityLabel: string) => void;
@@ -1339,83 +1340,19 @@ export const useAppStore = create<AppStoreState>()(
           };
         }),
 
-      castStratagem: (strat, targetInstanceId) => {
+      castStratagem: (strat, targetInstanceId, by = 'mine') => {
         const b = get().battle;
         if (!b) return { ok: false, error: '尚未開始對戰' };
         if (!Number.isFinite(strat.cp) || strat.cp < 0) {
           return { ok: false, error: '計謀 CP 資料異常，無法扣除' };
         }
-        if (b.myCp < strat.cp) {
-          return { ok: false, error: `CP 不足（需要 ${strat.cp} CP，目前僅有 ${b.myCp} CP）` };
+        const cp = by === 'mine' ? b.myCp : b.oppCp;
+        if (cp < strat.cp) {
+          return { ok: false, error: `CP 不足（需要 ${strat.cp} CP，目前僅有 ${cp} CP）` };
         }
-        if (targetInstanceId) {
-          const target = b.liveUnits.find((u) => u.instanceId === targetInstanceId);
-          if (target?.stratagemLockedThisPhase) {
-            return {
-              ok: false,
-              error: `11 版防疊加規則：「${target.nameZh}」本階段已受計謀影響，無法重複指定！`,
-            };
-          }
-        }
-
-        const blockedZh = getStratagemBlockZh(b, getFactionConfig(b.factionId).baseline, strat);
+        const blockedZh = getCastBlockZh(b, strat, by, targetInstanceId);
         if (blockedZh) return { ok: false, error: blockedZh };
-
-        get().updateBattleWithUndo((cur) => {
-          const nextCp = cur.myCp - strat.cp;
-          const targetUnit = targetInstanceId
-            ? cur.liveUnits.find((u) => u.instanceId === targetInstanceId)
-            : undefined;
-          const reason = `發動「${strat.nameZh ?? strat.nameEn}」${targetUnit ? ` → ${targetUnit.nameZh}` : ''}`;
-          const curAnalytics = cur.analytics ?? {
-            roundsPlayed: cur.round,
-            cpSpentByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
-            ftggSpotsByRound: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
-            observerCasualties: [],
-            finalMyCp: nextCp,
-          };
-
-          return {
-            ...cur,
-            myCp: nextCp,
-            analytics: {
-              ...curAnalytics,
-              roundsPlayed: Math.max(curAnalytics.roundsPlayed, cur.round),
-              cpSpentByRound: {
-                ...curAnalytics.cpSpentByRound,
-                [cur.round]: (curAnalytics.cpSpentByRound[cur.round] ?? 0) + strat.cp,
-              },
-              finalMyCp: nextCp,
-            },
-            liveUnits: cur.liveUnits.map((u) =>
-              u.instanceId === targetInstanceId ? { ...u, stratagemLockedThisPhase: true } : u
-            ),
-            cpLedger: [
-              {
-                id: `cp-${Date.now()}`,
-                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
-                round: cur.round,
-                phase: cur.phase,
-                delta: -strat.cp,
-                reason,
-                balanceAfter: nextCp,
-              },
-              ...cur.cpLedger,
-            ],
-            logs: [
-              {
-                id: `log-st-${Date.now()}`,
-                timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
-                round: cur.round,
-                turn: cur.activeTurn,
-                phase: cur.phase,
-                message: `${reason} (-${strat.cp} CP)`,
-                by: cur.viewingPlayer ?? 'A',
-              },
-              ...cur.logs.slice(0, 49),
-            ],
-          };
-        });
+        get().updateBattleWithUndo((cur) => applyStratagem(cur, strat, by, targetInstanceId));
         return { ok: true };
       },
 

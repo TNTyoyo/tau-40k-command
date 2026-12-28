@@ -93,7 +93,12 @@
           "restrictionEn": "NECRONS model only.",
           "restrictionZh": "僅限死靈模型。",
           "textEn": "Once per battle end of opponent's turn: lift unengaged unit into Reserves and Deep Strike next Movement phase (even T1!).",
-          "textZh": "每場 1 次於對手回合結束收回預備隊，下回合我方移動階段直接深打空降（含第 1 回合）！"
+          "textZh": "每場 1 次於對手回合結束收回預備隊，下回合我方移動階段直接深打空降（含第 1 回合）！",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -118,7 +123,12 @@
           "targetEn": "That destroyed INFANTRY CHARACTER.",
           "targetZh": "該剛陣亡步兵角色。",
           "effectEn": "Set it back up at end of phase with half wounds remaining (once per model)!",
-          "effectZh": "階段結束時該角色以半血原地滿血復活（每名角色限 1 次）！"
+          "effectZh": "階段結束時該角色以半血原地滿血復活（每名角色限 1 次）！",
+          "targetKeywords": [
+            "CHARACTER",
+            "INFANTRY"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "nec-strat-undying-legions",
@@ -217,7 +227,10 @@
           "targetEn": "One CHARACTER unit within 6\".",
           "targetZh": "6\" 內 1 角色單位。",
           "effectEn": "Immediately shoot back at the attacking enemy unit!",
-          "effectZh": "立即對該開火敵軍進行反擊射擊！"
+          "effectZh": "立即對該開火敵軍進行反擊射擊！",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         }
       ]
     },
@@ -330,7 +343,11 @@
           "effectZh": "受力量大於耐力攻擊時敵方致傷 -1。",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "MOUNTED",
+            "VEHICLE"
+          ]
         },
         {
           "id": "nec-strat-chronoshift",
@@ -518,7 +535,11 @@
           "effectZh": "友軍冥工整場對該兇手命中與致傷各 +1！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CRYPTEK"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "nec-strat-cynosure-eradication",
@@ -541,7 +562,11 @@
           "effectZh": "靈巫與冥工模型武器獲得 [毀滅創傷]！",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "CANOPTEK",
+            "CRYPTEK"
+          ]
         },
         {
           "id": "nec-strat-solar-pulse",
@@ -579,7 +604,10 @@
           "targetEn": "One CANOPTEK unit.",
           "targetZh": "距該敵軍 8\" 內的 1 個冥工單位。",
           "effectEn": "Make a Normal move of up to 6\".",
-          "effectZh": "進行至多 6\" 反應移動。"
+          "effectZh": "進行至多 6\" 反應移動。",
+          "targetKeywords": [
+            "CANOPTEK"
+          ]
         },
         {
           "id": "nec-strat-countertemporal-shift",
@@ -598,7 +626,10 @@
           "targetEn": "One CANOPTEK unit.",
           "targetZh": "1 個冥工單位。",
           "effectEn": "Untargetable beyond 18\".",
-          "effectZh": "本階段 18\" 外無法瞄準！"
+          "effectZh": "本階段 18\" 外無法瞄準！",
+          "targetKeywords": [
+            "CANOPTEK"
+          ]
         },
         {
           "id": "nec-strat-suboptimal-facade",
@@ -617,7 +648,10 @@
           "targetEn": "One CANOPTEK in Power Matrix.",
           "targetZh": "矩陣內 1 冥工單位。",
           "effectEn": "Immediately activate Reanimation Protocols!",
-          "effectZh": "立即觸發復生協議回血！"
+          "effectZh": "立即觸發復生協議回血！",
+          "targetKeywords": [
+            "CANOPTEK"
+          ]
         }
       ]
     },
@@ -702,7 +736,10 @@
           "effectZh": "立即將步兵瞬移召回至巨石碑 6\" 內脫戰！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "nec-strat-quantum-deflection",
@@ -725,7 +762,10 @@
           "effectZh": "本階段載具獲得 4+ 無敵豁免！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "nec-strat-reanimation-crypts",
@@ -803,7 +843,12 @@
           "effectEn": "Attacker's weapons gain [HAZARDOUS].",
           "effectZh": "令攻擊者的遠程武器全部附帶 [危險]！"
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     },
     {
       "id": "nec-annihilation-legion",
@@ -895,7 +940,11 @@
           "effectZh": "敵軍攻擊命中 -1。",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "DESTROYER CULT",
+            "FLAYED ONES"
+          ]
         },
         {
           "id": "nec-strat-spoor-of-frailty",
@@ -918,7 +967,11 @@
           "effectZh": "打減員目標命中 +1、半血以下致傷再 +1！",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "DESTROYER CULT",
+            "FLAYED ONES"
+          ]
         },
         {
           "id": "nec-strat-murderous-reanimation",
@@ -937,7 +990,11 @@
           "targetEn": "One DESTROYER CULT / FLAYED ONES.",
           "targetZh": "毀滅教派或剝皮者。",
           "effectEn": "Activate Reanimation Protocols.",
-          "effectZh": "立即觸發復生協議！"
+          "effectZh": "立即觸發復生協議！",
+          "targetKeywords": [
+            "DESTROYER CULT",
+            "FLAYED ONES"
+          ]
         },
         {
           "id": "nec-strat-pitiless-hunters",
@@ -956,7 +1013,11 @@
           "targetEn": "One DESTROYER CULT / FLAYED ONES.",
           "targetZh": "毀滅教派或剝皮者。",
           "effectEn": "Pile-in and Consolidate up to 6\"!",
-          "effectZh": "擁擠與鞏固距離增至 6\"！"
+          "effectZh": "擁擠與鞏固距離增至 6\"！",
+          "targetKeywords": [
+            "DESTROYER CULT",
+            "FLAYED ONES"
+          ]
         },
         {
           "id": "nec-strat-blood-fuelled-cruelty",
@@ -975,7 +1036,11 @@
           "targetEn": "One DESTROYER CULT / FLAYED ONES.",
           "targetZh": "毀滅教派或剝皮者。",
           "effectEn": "Inflict D3/3 MW on 2+ and move toward them.",
-          "effectZh": "敵撤退吃 D3／3 致命傷並追擊逼近。"
+          "effectZh": "敵撤退吃 D3／3 致命傷並追擊逼近。",
+          "targetKeywords": [
+            "DESTROYER CULT",
+            "FLAYED ONES"
+          ]
         },
         {
           "id": "nec-strat-insanitys-ire",
@@ -1140,7 +1205,10 @@
           "effectZh": "本階段載具承受傷害 -1！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "nec-strat-sentinels-of-eternity",
@@ -1159,7 +1227,11 @@
           "targetEn": "One LYCHGUARD or TRIARCH PRAETORIANS.",
           "targetZh": "巫妖衛隊或三聖庭禁衛。",
           "effectEn": "Fight on death on 4+.",
-          "effectZh": "近戰陣亡 4+ 死前反擊。"
+          "effectZh": "近戰陣亡 4+ 死前反擊。",
+          "targetKeywords": [
+            "LYCHGUARD",
+            "TRIARCH"
+          ]
         },
         {
           "id": "nec-strat-suffer-no-rival",
@@ -1178,7 +1250,11 @@
           "targetEn": "One LYCHGUARD or TRIARCH unit.",
           "targetZh": "巫妖衛隊或三聖庭單位。",
           "effectEn": "Melee gains [PRECISION].",
-          "effectZh": "近戰武器獲 [精準]。"
+          "effectZh": "近戰武器獲 [精準]。",
+          "targetKeywords": [
+            "LYCHGUARD",
+            "TRIARCH"
+          ]
         },
         {
           "id": "nec-strat-territorial-obsession",
@@ -1318,7 +1394,10 @@
           "effectZh": "死靈戰士獲 5++、不朽者獲 4++ 無敵豁免！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CRYPTEK"
+          ]
         },
         {
           "id": "nec-strat-animus-curse",
@@ -1341,7 +1420,11 @@
           "effectZh": "全軍對該兇手整場全重擲命中！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CRYPTEK"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "nec-strat-synergistic-empowerment",
@@ -1527,7 +1610,10 @@
           "effectZh": "敵方攻擊命中 -1。",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "DESTROYER CULT"
+          ]
         },
         {
           "id": "nec-strat-mortis-protocols",
@@ -1898,7 +1984,10 @@
           "targetEn": "One IMMORTALS unit.",
           "targetZh": "1 隊不朽者。",
           "effectEn": "+1 OC until end of turn.",
-          "effectZh": "本回合目標控制力 OC +1。"
+          "effectZh": "本回合目標控制力 OC +1。",
+          "targetKeywords": [
+            "IMMORTALS"
+          ]
         },
         {
           "id": "nec-strat-will-of-the-conqueror",
@@ -2009,7 +2098,10 @@
           "targetEn": "One MOUNTED unit.",
           "targetZh": "1 個騎乘單位。",
           "effectEn": "Incoming S > T ranged attacks suffer -1 to Wound.",
-          "effectZh": "受力量大於耐力遠程攻擊時敵致傷 -1。"
+          "effectZh": "受力量大於耐力遠程攻擊時敵致傷 -1。",
+          "targetKeywords": [
+            "MOUNTED"
+          ]
         },
         {
           "id": "nec-strat-swift-as-death",
@@ -2028,7 +2120,10 @@
           "targetEn": "One unengaged MOUNTED unit.",
           "targetZh": "未接戰騎乘單位。",
           "effectEn": "Reactive Normal move up to D3+3\".",
-          "effectZh": "進行至多 D3+3\" 反應移動。"
+          "effectZh": "進行至多 D3+3\" 反應移動。",
+          "targetKeywords": [
+            "MOUNTED"
+          ]
         }
       ]
     },
@@ -2115,7 +2210,10 @@
           "effectZh": "敵方攻擊穿透 AP 惡化 1。",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TITANIC"
+          ]
         },
         {
           "id": "nec-strat-particle-pulse",
@@ -4459,7 +4557,13 @@
           "nameZh": "無可逃避之死",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，可用 0 CP 對一個具此能力的單位使用「火力警戒 (Fire Overwatch)」，即使本階段已用過；且未修正 2+ 即命中。"
+          "textZh": "每回合一次，可用 0 CP 對一個具此能力的單位使用「火力警戒 (Fire Overwatch)」，即使本階段已用過；且未修正 2+ 即命中。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "nec-hexmark-destroyer-multi-threat-eliminator",
@@ -4467,7 +4571,12 @@
           "nameZh": "多重威脅清除者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，敵軍以具此能力模型 3\" 內的友方死靈單位為目標射擊後，該模型可對該敵軍還擊射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手射擊階段，敵軍以具此能力模型 3\" 內的友方死靈單位為目標射擊後，該模型可對該敵軍還擊射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -4899,7 +5008,12 @@
           "nameZh": "夢魘帷幕（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行 -1 的戰鬥震懾測試。"
+          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行 -1 的戰鬥震懾測試。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         },
         {
           "id": "nec-psychomancer-harbinger-of-despair",
@@ -6189,7 +6303,12 @@
           "nameZh": "超空間獵手（敵空降 18\" 免費射擊！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手移動階段的增援步驟，敵方預備隊設置在 18\" 內可見處時，本單位可對其射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手移動階段的增援步驟，敵方預備隊設置在 18\" 內可見處時，本單位可對其射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -6762,7 +6881,12 @@
           "nameZh": "地底鑽行（每回合反覆收起再深打！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。"
+          "textZh": "對手回合結束時若未接戰，可移入戰略預備隊，並須在下個移動階段進場（第一回合也可）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "preGameTags": [
@@ -8421,7 +8545,12 @@
           "nameZh": "重力脈衝",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段開始時，選 18\" 內可見敵軍：本回合其移動、突進與衝鋒擲骰減半；若可飛行，直到你的下個移動階段開始，每次結束移動擲 D6，4+ 承受 D3 點致命傷。"
+          "textZh": "對手移動階段開始時，選 18\" 內可見敵軍：本回合其移動、突進與衝鋒擲骰減半；若可飛行，直到你的下個移動階段開始，每次結束移動擲 D6，4+ 承受 D3 點致命傷。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "preGameTags": [

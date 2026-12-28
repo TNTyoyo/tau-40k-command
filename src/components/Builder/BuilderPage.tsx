@@ -70,6 +70,13 @@ export const BuilderPage: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [step]);
 
+  // 問題處理完了，「先看上面的提醒」就不該還掛在畫面上
+  const blockToastId = useRef<number | null>(null);
+  useEffect(() => {
+    const { toast, dismissToast } = useAppStore.getState();
+    if (toast && toast.id === blockToastId.current) dismissToast();
+  }, [blocking[0]?.id]);
+
   const goToPick = (nextFilter: PickFilter = 'ALL') => {
     setFilter(nextFilter);
     setBuilderStep('pick');
@@ -104,6 +111,7 @@ export const BuilderPage: React.FC = () => {
         if (fix.targetDetachmentId) setDetachments([fix.targetDetachmentId]);
         break;
       case 'REMOVE_LAST_ENHANCEMENT':
+      case 'REMOVE_ENHANCEMENT':
         if (id) updateRosterUnit(id, (ru) => ({ ...ru, enhancementId: undefined }));
         break;
       case 'FIX_WARGEAR':
@@ -131,6 +139,7 @@ export const BuilderPage: React.FC = () => {
       fixRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const next = blocking[0];
       showToast(`先看上面的提醒：${next?.titleZh ?? '還不能開打'}`, 'warn');
+      blockToastId.current = useAppStore.getState().toast?.id ?? null;
     }
   };
 
@@ -141,49 +150,55 @@ export const BuilderPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-4" data-testid="model-checklist-builder">
-      <section className="builder-sticky gd-muster-head sticky top-[calc(3.5rem+var(--safe-top))] z-30 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md p-3 space-y-2.5 shadow-md">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5">
-            <span
-              data-testid="builder-total-points"
-              className={`font-display text-xl font-black tabular-nums ${isOverPoints ? 'text-red-500' : ''}`}
-            >
-              {summary.totalPoints}
-            </span>
-            <span className="text-sm text-[var(--text-muted)]">/</span>
-            <select
-              data-testid="roster-size-select"
-              aria-label="對戰規模"
-              value={roster.battleSize}
-              onChange={(e) => updateRosterMeta({ battleSize: e.target.value as BattleSizeId })}
-              className="tac-input min-h-[44px] px-2 text-sm font-bold"
-            >
-              {Object.values(CORE_RULES.battleSizes)
-                .sort((a, b) => a.pointsLimit - b.pointsLimit)
-                .map((size) => (
-                  <option key={size.id} value={size.id}>
-                    {size.pointsLimit.toLocaleString('en-US')} 分{size.id === 'practice-500' ? '（練習）' : ''}
-                  </option>
-                ))}
-            </select>
-          </div>
-          <span
-            className={`shrink-0 px-2.5 py-1 rounded-full border text-xs font-bold ${
-              isOverPoints
-                ? 'bg-red-500/15 text-red-500 border-red-500/40'
-                : 'bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] border-[var(--status-ok-border)]'
-            }`}
+      <section className="gd-muster-head rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 space-y-2.5">
+        <label className="flex items-center justify-between gap-3 text-sm font-bold">
+          這場打多大？
+          <select
+            data-testid="roster-size-select"
+            aria-label="對戰規模"
+            value={roster.battleSize}
+            onChange={(e) => updateRosterMeta({ battleSize: e.target.value as BattleSizeId })}
+            className="tac-input min-h-[44px] px-2 text-sm font-bold"
           >
-            {isOverPoints ? `超分 ${-summary.remainingPoints} 分` : `剩 ${summary.remainingPoints} 分`}
-          </span>
-        </div>
+            {Object.values(CORE_RULES.battleSizes)
+              .sort((a, b) => a.pointsLimit - b.pointsLimit)
+              .map((size) => (
+                <option key={size.id} value={size.id}>
+                  {size.pointsLimit.toLocaleString('en-US')} 分{size.id === 'practice-500' ? '（練習）' : ''}
+                </option>
+              ))}
+          </select>
+        </label>
         <div className="gd-gauge w-full h-2 bg-[var(--bg-inset)] overflow-hidden">
           <div
             className="h-full transition-all duration-200"
             style={{ width: `${pct}%`, backgroundColor: isOverPoints ? '#ef4444' : 'var(--faction-primary)' }}
           />
         </div>
-        <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--bg-inset)] p-1">
+      </section>
+
+      {/* 往下捲時只留這一條：總分、剩幾分和兩個步驟 */}
+      <div
+        data-testid="builder-sticky"
+        className="builder-sticky sticky top-[calc(3.5rem+var(--safe-top))] z-30 flex items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md p-1.5 shadow-md"
+      >
+        <div className="shrink-0 pl-1.5 leading-tight">
+          <div className="whitespace-nowrap">
+            <span
+              data-testid="builder-total-points"
+              className={`font-display text-lg font-black tabular-nums ${isOverPoints ? 'text-red-500' : ''}`}
+            >
+              {summary.totalPoints}
+            </span>
+            <span className="text-xs text-[var(--text-muted)]"> / {summary.sizeRules.pointsLimit.toLocaleString('en-US')}</span>
+          </div>
+          <div
+            className={`text-xs font-bold whitespace-nowrap ${isOverPoints ? 'text-red-500' : 'text-[var(--status-ok-text)]'}`}
+          >
+            {isOverPoints ? `超分 ${-summary.remainingPoints} 分` : `剩 ${summary.remainingPoints} 分`}
+          </div>
+        </div>
+        <div className="grid flex-1 min-w-0 grid-cols-2 gap-1 rounded-xl bg-[var(--bg-inset)] p-1">
           {(
             [
               ['pick', '1 選模型'],
@@ -197,7 +212,7 @@ export const BuilderPage: React.FC = () => {
               aria-pressed={step === id}
               disabled={id === 'config' && isEmpty}
               onClick={() => setBuilderStep(id)}
-              className={`min-h-[44px] rounded-lg text-sm font-black cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+              className={`min-h-[44px] rounded-lg px-0.5 text-[13px] font-black whitespace-nowrap cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                 step === id
                   ? 'gd-lit bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
                   : 'text-[var(--text-muted)]'
@@ -207,10 +222,10 @@ export const BuilderPage: React.FC = () => {
             </button>
           ))}
         </div>
-      </section>
+      </div>
 
       {fixes.length > 0 && (
-        <section ref={fixRef} className="space-y-2.5 scroll-mt-56" aria-label="規則提醒與一鍵修復">
+        <section ref={fixRef} className="space-y-2.5 scroll-mt-36" aria-label="規則提醒與一鍵修復">
           {fixes.map((fix) => {
             const isError = fix.severity === 'error';
             return (
@@ -239,6 +254,16 @@ export const BuilderPage: React.FC = () => {
                     className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-bold hover:border-[var(--faction-primary)] cursor-pointer transition"
                   >
                     {fix.actionLabelZh}
+                  </button>
+                )}
+                {fix.altDetachment && (
+                  <button
+                    type="button"
+                    data-testid={`plain-fix-alt-${fix.code}`}
+                    onClick={() => fix.altDetachment && setDetachments([fix.altDetachment.id])}
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-bold hover:border-[var(--faction-primary)] cursor-pointer transition"
+                  >
+                    {fix.altDetachment.labelZh}
                   </button>
                 )}
               </div>

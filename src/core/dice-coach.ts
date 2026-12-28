@@ -90,6 +90,8 @@ export interface DiceCoachInput {
   targetInvuln?: number;
   targetWounds: number;
   targetModels: number;
+  /** 目標的不知痛，例如 5 代表 5+；沒有就不給 */
+  targetFeelNoPain?: number;
   hasCover: boolean;
   targetHasStealth?: boolean;
   isGuided?: boolean;
@@ -376,17 +378,21 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   }
   damageReminders.push('多出來的溢出傷害不會轉移到同隊其他模型身上。');
 
+  // 有不知痛時還不能直接扣，要等對手先擲
+  const fnp = totalFixedDmg !== null && failedSaveCount > 0 ? input.targetFeelNoPain : undefined;
+
   const damageStep: DiceCoachStep = {
     id: 'damage',
     stepNum: 4,
     titleZh: '傷害結算',
     titleEn: 'Damage',
     diceCaptionZh: totalFixedDmg !== null ? '沒擋下' : '擲傷害',
-    thresholdCaptionZh: totalFixedDmg !== null ? '不用擲，直接扣' : '每次擲',
+    thresholdCaptionZh: fnp ? '對手先擲不知痛' : totalFixedDmg !== null ? '不用擲，直接扣' : '每次擲',
     diceCountLabel: totalFixedDmg !== null ? `${failedSaveCount} 顆` : `${failedSaveCount} 次`,
-    thresholdLabel: totalFixedDmg !== null ? `共 ${totalFixedDmg} 傷` : damagePerHitLabel,
-    plainExplainZh:
-      totalFixedDmg !== null
+    thresholdLabel: fnp ? `${fnp}+` : totalFixedDmg !== null ? `共 ${totalFixedDmg} 傷` : damagePerHitLabel,
+    plainExplainZh: fnp
+      ? `對手沒擋下 ${failedSaveCount} 顆，每顆 ${damagePerHitLabel} 點傷害。先別扣血，對手還能擲骰擋掉一些。`
+      : totalFixedDmg !== null
         ? fixedDmgOverkill
           ? `對手沒擋下 ${failedSaveCount} 顆，每次 ${damagePerHitLabel} 點，但目標每模只有 ${input.targetWounds} 血，多的傷害會浪費掉，所以最多扣 ${totalFixedDmg} 點。`
           : `對手沒擋下 ${failedSaveCount} 顆，每次 ${damagePerHitLabel} 點，合計扣減 ${totalFixedDmg} 點血量（目標每模 ${input.targetWounds} 血）。`

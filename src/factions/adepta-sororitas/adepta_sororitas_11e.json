@@ -123,7 +123,11 @@
           "targetZh": "剛陣亡之修女角色（不含聖潔萊斯汀；每名角色限 1 次）。",
           "effectEn": "Discard 1-3 Miracle dice. At the end of the phase, set the model back up unengaged with D3 + (discarded dice) wounds!",
           "effectZh": "棄置 1～3 顆奇蹟骰；本階段結束時於原處附近重新復活該角色，血量為 D3 + 棄置骰數！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "as-st-hm-suffering-sacrifice",
@@ -143,7 +147,11 @@
           "targetZh": "1 支友軍修女步兵或步行機甲單位。",
           "effectEn": "Until the end of the phase, enemy models within Engagement Range must target this unit with all their melee attacks.",
           "effectZh": "本階段結束前，與本隊接戰的敵方模型所有近戰攻擊都必須強制指定本隊為目標！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "WALKER"
+          ]
         },
         {
           "id": "as-st-hm-righteous-vengeance",
@@ -186,7 +194,11 @@
           "targetZh": "剛被摧毀之載具。",
           "effectEn": "Deadly Demise automatically triggers without rolling.",
           "effectZh": "無需擲骰，自動觸發致命毀滅爆炸！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "as-st-hm-spirit-of-the-martyr",
@@ -378,7 +390,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY",
+            "JUMP PACK"
+          ]
         },
         {
           "id": "as-st-aof-divine-guidance",
@@ -421,7 +437,10 @@
           "targetZh": "1 支未接戰的跳躍背包修女單位。",
           "effectEn": "Remove from battlefield and place into Strategic Reserves.",
           "effectZh": "撤離戰場進入戰略預備隊，下回合重新空降！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "JUMP PACK"
+          ]
         }
       ]
     },
@@ -607,7 +626,11 @@
           "targetZh": "剛挨打的修女運輸車。",
           "effectEn": "One embarked unit disembarks and immediately shoots back at that enemy unit!",
           "effectZh": "車內 1 支乘客立刻下車並對該敵軍單位反擊射擊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRANSPORT"
+          ],
+          "targetAnywhere": true
         }
       ]
     },
@@ -774,7 +797,11 @@
           "targetZh": "1 支聖潔衛隊。",
           "effectEn": "-1 to Hit rolls against it (and another Sacresants within 6\" if Righteous).",
           "effectZh": "敵軍對其命中 -1（正義狀態可再保護 6\" 內另一隊聖潔衛隊）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CELESTIAN",
+            "CELESTIAN SACRESANTS"
+          ]
         },
         {
           "id": "as-st-cof-indefatigable",
@@ -887,7 +914,11 @@
           "targetZh": "剛全滅之贖罪者單位。",
           "effectEn": "Objective remains under your control until opponent takes it.",
           "effectZh": "陣亡後該據點依然由我方黏點控制！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PENITENT"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "as-st-ph-purity-of-suffering",
@@ -911,7 +942,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "PENITENT"
+          ]
         },
         {
           "id": "as-st-ph-passion-of-penitent",
@@ -930,7 +964,10 @@
           "targetEn": "One PENITENT unit.",
           "targetZh": "1 支贖罪者單位。",
           "effectEn": "Melee hits of 5+ score Critical Hits.",
-          "effectZh": "近戰 5+ 即算爆擊命中！"
+          "effectZh": "近戰 5+ 即算爆擊命中！",
+          "targetKeywords": [
+            "PENITENT"
+          ]
         },
         {
           "id": "as-st-ph-lash-of-guilt",
@@ -988,7 +1025,10 @@
           "targetZh": "挨打的贖罪者單位。",
           "effectEn": "Make a surge move of up to D6\".",
           "effectZh": "向敵軍方向暴衝最多 D6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PENITENT"
+          ]
         }
       ]
     },
@@ -1033,7 +1073,12 @@
           "textZh": "對手近戰階段結束若未接戰，可免費收起進戰略預備隊！",
           "eligibleUnitIds": [
             "as-canoness-jump-pack"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -1092,7 +1137,11 @@
           "targetEn": "One friendly INFANTRY FLY or Exorcist unit.",
           "targetZh": "1 支飛行修女或驅魔戰車。",
           "effectEn": "Remove Battle-shock from 1 friendly Adepta Sororitas unit within 6\".",
-          "effectZh": "立刻解除 6\" 內 1 支友軍修女單位的戰鬥震懾！"
+          "effectZh": "立刻解除 6\" 內 1 支友軍修女單位的戰鬥震懾！",
+          "targetKeywords": [
+            "EXORCIST",
+            "FLY"
+          ]
         }
       ]
     },
@@ -1156,7 +1205,11 @@
           "targetEn": "That Celestian Sacresants unit.",
           "targetZh": "該聖潔衛隊。",
           "effectEn": "Melee attacks have +1 A and +1 S.",
-          "effectZh": "近戰攻擊次數 +1、力量 +1！"
+          "effectZh": "近戰攻擊次數 +1、力量 +1！",
+          "targetKeywords": [
+            "CELESTIAN",
+            "CELESTIAN SACRESANTS"
+          ]
         },
         {
           "id": "as-st-sc-unflinching",
@@ -1199,7 +1252,11 @@
           "targetZh": "該聖潔衛隊。",
           "effectEn": "Feel No Pain 5+ against mortal wounds until end of phase.",
           "effectZh": "本階段對致命傷無懼傷痛 5+。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CELESTIAN",
+            "CELESTIAN SACRESANTS"
+          ]
         }
       ]
     },
@@ -5368,7 +5425,12 @@
           "nameZh": "正義警覺",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在本單位 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在本單位 8\" 內結束移動時，若本單位未接戰，可進行最多 D6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "as-dominion-squad-holy-vanguard",

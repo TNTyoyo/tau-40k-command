@@ -86,7 +86,12 @@
           "restrictionEn": "GENESTEALER CULTS model only.",
           "restrictionZh": "僅限基因竊取者教派角色。",
           "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and it is unengaged, this unit can make a Normal move of up to D6\".",
-          "textZh": "對手移動階段，若敵軍於 8\" 內結束移動且我方未接戰，裝備者小隊可立即常規移動最多 D6\"。"
+          "textZh": "對手移動階段，若敵軍於 8\" 內結束移動且我方未接戰，裝備者小隊可立即常規移動最多 D6\"。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -196,7 +201,10 @@
           "targetZh": "1 支未接戰的教派步兵單位。",
           "effectEn": "Remove unit from battlefield and place into Strategic Reserves.",
           "effectZh": "將該單位直接收回戰略預備隊，下輪再空降觸發完美伏擊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gsc-st-hoa-snare",
@@ -216,7 +224,10 @@
           "targetZh": "1 支被宣告衝鋒的教派步兵。",
           "effectEn": "Roll D6: 2-4 deals D3 mortal wounds; 5+ deals 3 mortal wounds.",
           "effectZh": "擲 1D6：2-4 對衝鋒敵軍造成 D3 致命傷，5+ 造成 3 點致命傷！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -288,7 +299,12 @@
           "textZh": "每個指揮階段（含對手回合），裝備者小隊 1 名模型回復 1 點血量。",
           "eligibleUnitIds": [
             "gsc-patriarch"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -334,7 +350,11 @@
           "targetZh": "該剛陣亡的教派角色。",
           "effectEn": "Roll D6: on 2+, enemy suffers D3 mortal wounds (2D3 if ABOMINANT or PATRIARCH).",
           "effectZh": "擲 D6：2+ 對敵造成 D3 致命傷（若為憎惡巨獸或族長則改為 2D3 致命傷！）",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-bb-muscle",
@@ -354,7 +374,12 @@
           "targetZh": "1 支畸變體／生化專家／純種單位。",
           "effectEn": "Add 1 to Wound rolls targeting MONSTER or VEHICLE until end of phase.",
           "effectZh": "本階段對 [巨獸] 或 [載具] 致傷 +1！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "ABERRANTS",
+            "BIOPHAGUS",
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-bb-vigour",
@@ -374,7 +399,12 @@
           "targetZh": "1 支畸變體／生化專家／純種單位。",
           "effectEn": "Pile-in and Consolidation moves up to 6\" instead of 3\".",
           "effectZh": "本階段聚攏與鞏固距離提升至 6\"！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "ABERRANTS",
+            "BIOPHAGUS",
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-bb-surge",
@@ -414,7 +444,12 @@
           "targetZh": "1 支畸變體／生化專家／純種單位。",
           "effectEn": "Enemy units within 9\" take Leadership test (-1); on fail, -1 to Hit targeting your unit.",
           "effectZh": "9\" 內敵軍射擊前須測領導力 (-1)，失敗則射擊我方單位命中 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ABERRANTS",
+            "BIOPHAGUS",
+            "PURESTRAIN GENESTEALERS"
+          ]
         }
       ]
     },
@@ -529,7 +564,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "GOLIATH ROCKGRINDER",
+            "GOLIATH TRUCK"
+          ]
         },
         {
           "id": "gsc-st-oc-close",
@@ -569,7 +608,11 @@
           "targetZh": "距該敵軍 8\" 內的 1 支阿基里斯越野車或阿塔蘭豺狼。",
           "effectEn": "Your unit can make a Normal move of up to 6\".",
           "effectZh": "我方單位立即常規移動最多 6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACHILLES RIDGERUNNERS",
+            "ATALAN JACKALS"
+          ]
         },
         {
           "id": "gsc-st-oc-deft",
@@ -589,7 +632,11 @@
           "targetZh": "1 支阿基里斯越野車或阿塔蘭豺狼。",
           "effectEn": "Models in your unit have a 4+ invulnerable save until end of phase.",
           "effectZh": "本階段獲得 4+ 無敵豁免！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACHILLES RIDGERUNNERS",
+            "ATALAN JACKALS"
+          ]
         },
         {
           "id": "gsc-st-oc-encircling",
@@ -609,7 +656,11 @@
           "targetZh": "1 支位於版邊 9\" 內的未接戰騎乘／載具。",
           "effectEn": "Remove from battlefield into Strategic Reserves.",
           "effectZh": "直接收回戰略預備隊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "MOUNTED",
+            "VEHICLE"
+          ]
         }
       ]
     },
@@ -706,7 +757,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "gsc-st-xc-frenzied",
@@ -726,7 +780,12 @@
           "targetZh": "1 支侍僧／變形體／新兵小隊。",
           "effectEn": "Non-Character models gain +1A and +1WS on melee weapons, and melee weapons gain [HAZARDOUS].",
           "effectZh": "非角色模型近戰 +1A 與 +1WS（武器同時獲得 [危險]）！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "ACOLYTE HYBRIDS",
+            "HYBRID METAMORPHS",
+            "NEOPHYTE HYBRIDS"
+          ]
         },
         {
           "id": "gsc-st-xc-tireless",
@@ -786,7 +845,13 @@
           "targetZh": "1 支伏擊中的侍僧／變形體／新兵。",
           "effectEn": "Set up without a marker anywhere >6\" horizontally from all enemy units.",
           "effectZh": "無需伏擊標記，直接於距敵 >6\" 任意位置落地進場！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACOLYTE HYBRIDS",
+            "HYBRID METAMORPHS",
+            "NEOPHYTE HYBRIDS"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-xc-anguish",
@@ -806,7 +871,11 @@
           "targetZh": "1 支侍僧或新兵小隊。",
           "effectEn": "Move up to D6\" toward closest enemy (can enter Engagement Range).",
           "effectZh": "朝最近敵軍血湧移動最多 D6\"（可直接衝進接戰範圍！）",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACOLYTE HYBRIDS",
+            "NEOPHYTE HYBRIDS"
+          ]
         }
       ]
     },
@@ -891,7 +960,10 @@
           "targetZh": "1 輛星界軍載具。",
           "effectEn": "Relocate marker >8\" from enemies and wholly within 6\" of that vehicle.",
           "effectZh": "將該伏擊標記移至星界軍載具 6\" 內且距敵 >8\" 處！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "gsc-st-bba-reinforce",
@@ -912,7 +984,11 @@
           "targetZh": "該剛陣亡的星界軍步兵單位。",
           "effectEn": "On 3+, return identical unit into Cult Ambush and place a marker >8\" from enemies.",
           "effectZh": "擲 3+ 直接將該星界軍步兵滿員復活進教派伏擊並放 1 枚標記！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-bba-suppress",
@@ -1135,7 +1211,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-fd-divine",
@@ -1378,7 +1458,10 @@
           "targetZh": "該純種基因竊取者小隊。",
           "effectEn": "Make a Normal move of up to D3+3\".",
           "effectZh": "立即常規移動最多 D3+3\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-pb-crawling",
@@ -1398,7 +1481,10 @@
           "targetZh": "1 支純種基因竊取者小隊。",
           "effectEn": "Your unit has -6\" detection range until end of turn.",
           "effectZh": "直到本回合結束，該隊偵測距離縮減 6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-pb-lurk",
@@ -1420,7 +1506,12 @@
           "effectZh": "本回合撤退後依然可以宣告衝鋒！",
           "isCounterPlay": false
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     },
     {
       "id": "gsc-xenocult-masses",
@@ -1487,7 +1578,10 @@
           "targetZh": "該新兵混血兒小隊。",
           "effectEn": "Ranged attacks targeting your unit worsen AP by 1.",
           "effectZh": "針對該隊的遠程攻擊 AP 惡化 1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "NEOPHYTE HYBRIDS"
+          ]
         },
         {
           "id": "gsc-st-xm-eyes",
@@ -1898,7 +1992,12 @@
           "nameZh": "心靈控制（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段開始時，一個具此能力的靈能者可選 18\" 內敵軍擲 D6：1 自身承受 D3 點致命傷；2-5 本階段內該敵軍攻擊命中 -1；6 則命中與致傷皆 -1。"
+          "textZh": "對手射擊階段開始時，一個具此能力的靈能者可選 18\" 內敵軍擲 D6：1 自身承受 D3 點致命傷；2-5 本階段內該敵軍攻擊命中 -1；6 則命中與致傷皆 -1。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "gsc-magus-psychic-familiar",
@@ -1907,7 +2006,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，對手射擊階段開始時發動：本階段內「心靈控制」距離 +6\"。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -2263,7 +2367,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，對手靠近而須移除教派伏擊標記時，若具此能力的模型在場，可改為將標記移到其 12\" 內、距所有敵軍水平 8\" 以外處。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -2841,7 +2950,12 @@
           "nameZh": "超感能力",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手移動階段，敵軍在 8\" 內結束一般、突進或撤退移動時，若未接戰，可射擊該敵軍，再進行最多 D6\" 的一般移動（不可登車）。"
+          "textZh": "每回合一次，對手移動階段，敵軍在 8\" 內結束一般、突進或撤退移動時，若未接戰，可射擊該敵軍，再進行最多 D6\" 的一般移動（不可登車）。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -3003,7 +3117,12 @@
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每場戰鬥一次，敵軍在 8\" 內結束一般、突進或撤退移動時引爆地雷擲 D6：2+ 承受 D3+3 點致命傷。每戰輪全軍只能一個模型使用。",
-          "oncePerBattle": true
+          "oncePerBattle": true,
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": [],
@@ -3135,7 +3254,12 @@
           "nameZh": "潛行暗影",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "裝備教派狙擊步槍時，對手移動階段敵軍在 8\" 內結束移動，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "裝備教派狙擊步槍時，對手移動階段敵軍在 8\" 內結束移動，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "gsc-sanctus-cloaked-assassin",
@@ -4394,7 +4518,12 @@
           "nameZh": "巢群湧動",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "gsc-hybrid-metamorphs-cult-icon",

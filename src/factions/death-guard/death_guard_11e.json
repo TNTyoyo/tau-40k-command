@@ -117,7 +117,12 @@
           "targetEn": "That destroyed VEHICLE or MONSTER.",
           "targetZh": "該剛被摧毀的載具或巨獸。",
           "effectEn": "Automatically trigger Deadly Demise; wounded enemies become Afflicted!",
-          "effectZh": "致命毀滅免擲骰自動爆炸，受創敵軍立即陷入 [受染]！"
+          "effectZh": "致命毀滅免擲骰自動爆炸，受創敵軍立即陷入 [受染]！",
+          "targetKeywords": [
+            "MONSTER",
+            "VEHICLE"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "dg-strat-disgustingly-resilient",
@@ -312,7 +317,10 @@
           "effectZh": "攻擊未修正 5+ 即為暴擊命中！",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "dg-strat-malignance-magnified",
@@ -335,7 +343,10 @@
           "effectZh": "對已減員敵軍全重擲命中與致傷！",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "dg-strat-grotesque-fortitude",
@@ -358,7 +369,10 @@
           "effectZh": "本階段耐力 T +2（瘟疫陸戰隊衝上 T8、終結者衝上 T9）！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "dg-strat-rabid-infusion",
@@ -377,7 +391,10 @@
           "targetEn": "One unit with TWO CHARACTER models.",
           "targetZh": "1 個附掛 2 名角色的死亡守衛單位。",
           "effectEn": "Unit gains Fights First!",
-          "effectZh": "本階段獲得 [先手攻擊 (Fights First)]！"
+          "effectZh": "本階段獲得 [先手攻擊 (Fights First)]！",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "dg-strat-mobile-vector",
@@ -490,7 +507,12 @@
           "eligibleUnitIds": [
             "dg-lord-of-contagion",
             "dg-lord-of-virulence"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         }
       ],
       "stratagems": [
@@ -515,7 +537,10 @@
           "targetEn": "One TERMINATOR unit.",
           "targetZh": "1 個終結者單位。",
           "effectEn": "+3\" Contagion Range this phase.",
-          "effectZh": "本階段該終結者單位光環 +3\"。"
+          "effectZh": "本階段該終結者單位光環 +3\"。",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "dg-strat-grim-reapers",
@@ -534,7 +559,10 @@
           "targetEn": "One TERMINATOR unit.",
           "targetZh": "1 個終結者單位。",
           "effectEn": "Full re-roll Hits vs non-MONSTER/VEHICLE targets.",
-          "effectZh": "近戰對非巨獸／非載具目標全重擲命中！"
+          "effectZh": "近戰對非巨獸／非載具目標全重擲命中！",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "dg-strat-undying-spite",
@@ -553,7 +581,10 @@
           "targetEn": "One TERMINATOR unit.",
           "targetZh": "1 個終結者單位。",
           "effectEn": "Fight on death on 4+.",
-          "effectZh": "未作戰陣亡模型 4+ 死前反擊。"
+          "effectZh": "未作戰陣亡模型 4+ 死前反擊。",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "dg-strat-signal-pox",
@@ -612,7 +643,12 @@
           "effectEn": "Roll D6 per engaged model: 2+ = 1 MW (max 6 MW)!",
           "effectZh": "每名接戰終結者擲 2+ 造成 1 致命傷（最多 6 點）！"
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "command"
+        ]
+      }
     },
     {
       "id": "dg-mortarions-hammer",
@@ -661,7 +697,13 @@
           "restrictionEn": "DEATH GUARD model only.",
           "restrictionZh": "僅限死亡守衛模型。",
           "textEn": "Once per battle round: Fire Overwatch for 0CP!",
-          "textZh": "每輪 1 次免費 0 CP 使用「警戒射擊」！"
+          "textZh": "每輪 1 次免費 0 CP 使用「警戒射擊」！",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "dg-enh-tendrilous-emissions",
@@ -773,7 +815,10 @@
           "targetEn": "One DEATH GUARD VEHICLE.",
           "targetZh": "1 輛死亡守衛載具。",
           "effectEn": "Afflicted enemies on a visible objective must take Battle-shock.",
-          "effectZh": "可見據點上的受染敵軍立即進行震撼檢定。"
+          "effectZh": "可見據點上的受染敵軍立即進行震撼檢定。",
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "dg-strat-stinking-mire",
@@ -792,7 +837,10 @@
           "targetEn": "One unengaged DEATH GUARD VEHICLE.",
           "targetZh": "1 輛未接戰載具。",
           "effectEn": "One enemy within 12\" suffers -1 to Charge rolls.",
-          "effectZh": "12\" 內 1 敵軍單位本階段衝鋒 -1。"
+          "effectZh": "12\" 內 1 敵軍單位本階段衝鋒 -1。",
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         }
       ]
     },
@@ -878,7 +926,10 @@
           "targetEn": "One POXWALKERS unit.",
           "targetZh": "1 個瘟疫行屍單位。",
           "effectEn": "Roll D6 per destroyed model: 6 = 1 MW back (and spawns Poxwalkers!).",
-          "effectZh": "每陣亡 1 行屍擲 6 反彈 1 致命傷，擊殺敵人亦可轉化新行屍！"
+          "effectZh": "每陣亡 1 行屍擲 6 反彈 1 致命傷，擊殺敵人亦可轉化新行屍！",
+          "targetKeywords": [
+            "POXWALKERS"
+          ]
         },
         {
           "id": "dg-strat-smeared-with-filth",
@@ -897,7 +948,11 @@
           "targetEn": "That destroyed POXWALKERS unit.",
           "targetZh": "該剛全滅的行屍單位。",
           "effectEn": "One enemy that attacked it is permanently Afflicted!",
-          "effectZh": "1 個攻擊過本隊的敵單位整場永久 [受染]！"
+          "effectZh": "1 個攻擊過本隊的敵單位整場永久 [受染]！",
+          "targetKeywords": [
+            "POXWALKERS"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "dg-strat-gnawing-hunger",
@@ -1159,7 +1214,10 @@
           "targetEn": "One engaged PLAGUE LEGIONS unit.",
           "targetZh": "1 個接戰惡魔單位。",
           "effectEn": "Enemy must pass Leadership test or Remain Stationary.",
-          "effectZh": "撤退敵軍須過領導檢定，否則原地無法撤退！"
+          "effectZh": "撤退敵軍須過領導檢定，否則原地無法撤退！",
+          "targetKeywords": [
+            "DAEMON"
+          ]
         }
       ]
     },
@@ -1379,7 +1437,10 @@
           "targetEn": "One engaged PLAGUE MARINES unit.",
           "targetZh": "1 個接戰瘟疫陸戰隊單位。",
           "effectEn": "One engaged enemy takes Battle-shock at -1.",
-          "effectZh": "1 個接戰敵軍須進行 -1 震撼檢定。"
+          "effectZh": "1 個接戰敵軍須進行 -1 震撼檢定。",
+          "targetKeywords": [
+            "PLAGUE MARINES"
+          ]
         }
       ]
     },
@@ -1459,7 +1520,10 @@
           "targetEn": "One DEATH GUARD CHARACTER unit.",
           "targetZh": "1 個死亡守衛角色單位。",
           "effectEn": "+1 OC until end of turn.",
-          "effectZh": "本回合目標控制力 OC +1。"
+          "effectZh": "本回合目標控制力 OC +1。",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "dg-strat-simultaneous-contamination",
@@ -1693,7 +1757,12 @@
           "nameZh": "發炎報復",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段 6\" 內友方死亡守衛單位成為攻擊目標時可發動：攻擊方射擊後，該單位可對其還擊射擊，但 BS 惡化 1。"
+          "textZh": "對手射擊階段 6\" 內友方死亡守衛單位成為攻擊目標時可發動：攻擊方射擊後，該單位可對其還擊射擊，但 BS 惡化 1。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "dg-mortarion-supreme-commander",
@@ -3100,7 +3169,12 @@
           "nameZh": "苦難警鐘（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段的戰鬥震懾步驟，9\" 內未滿編的敵軍須進行戰鬥震懾測試（靈能者單位 -1）。"
+          "textZh": "對手指揮階段的戰鬥震懾步驟，9\" 內未滿編的敵軍須進行戰鬥震懾測試（靈能者單位 -1）。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         }
       ],
       "leaderTargets": [

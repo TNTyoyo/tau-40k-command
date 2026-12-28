@@ -250,7 +250,11 @@
           "whenEn": "Any phase when a BATTLESUIT model is destroyed.",
           "targetEn": "That destroyed BATTLESUIT model.",
           "effectEn": "Auto-trigger Deadly Demise (or roll 4+ for D3 Mortal Wounds to each unit within 6\").",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BATTLESUIT"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "strat-retal-stimm",
@@ -269,7 +273,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "BATTLESUIT"
+          ]
         },
         {
           "id": "strat-retal-shortened-blade",
@@ -449,7 +456,10 @@
           "whenEn": "Opponent’s Charge phase after a charge is declared.",
           "targetEn": "One Infantry unit within 3\" of a friendly Transport.",
           "effectEn": "The Infantry unit immediately embarks inside that Transport.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "strat-kauyon-photon",
@@ -479,7 +489,12 @@
           "whenEn": "End of opponent’s Fight phase.",
           "targetEn": "One Stealth Battlesuits, Ghostkeel, or Commander Shadowsun unit.",
           "effectEn": "Remove the unit into Strategic Reserves.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "STEALTH BATTLESUITS",
+            "GHOSTKEEL BATTLESUIT",
+            "COMMANDER SHADOWSUN"
+          ]
         }
       ]
     },
@@ -559,7 +574,11 @@
           "categoryEn": "Strategic Ploy",
           "whenEn": "Any phase when a KROOT Infantry or Hounds unit is destroyed.",
           "targetEn": "That destroyed unit.",
-          "effectEn": "Add a new full-strength identical unit to Strategic Reserves (once per battle)."
+          "effectEn": "Add a new full-strength identical unit to Strategic Reserves (once per battle).",
+          "targetKeywords": [
+            "KROOT"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "strat-kroot-trap-laid",
@@ -596,7 +615,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "KROOT"
+          ]
         },
         {
           "id": "strat-kroot-grisly-feast",
@@ -610,7 +632,10 @@
           "categoryEn": "Strategic Ploy",
           "whenEn": "Fight phase after a KROOT unit destroys an enemy unit.",
           "targetEn": "Enemies within 6\".",
-          "effectEn": "In your opponent's next Command phase, each enemy unit within 6\" takes a Battle-shock test (-1 if Below Half-strength)."
+          "effectEn": "In your opponent's next Command phase, each enemy unit within 6\" takes a Battle-shock test (-1 if Below Half-strength).",
+          "targetKeywords": [
+            "KROOT"
+          ]
         },
         {
           "id": "strat-kroot-guerrilla",
@@ -639,7 +664,10 @@
           "whenEn": "Opponent’s Shooting phase.",
           "targetEn": "One KROOT unit.",
           "effectEn": "Can only be targeted by ranged attacks from within 18\".",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "KROOT"
+          ]
         }
       ]
     },
@@ -716,7 +744,12 @@
           "categoryEn": "Wargear",
           "whenEn": "Shooting or Fight phase.",
           "targetEn": "One Kroot or Vespid unit.",
-          "effectEn": "Improve AP by 1 until end of phase."
+          "effectEn": "Improve AP by 1 until end of phase.",
+          "targetKeywords": [
+            "KROOT",
+            "VESPID STINGWINGS",
+            "VESPID"
+          ]
         },
         {
           "id": "strat-aux-guided-fire",
@@ -857,7 +890,11 @@
           "whenEn": "Opponent’s Shooting phase when a Hidden Pathfinder or Stealth unit is targeted.",
           "targetEn": "That Hidden unit.",
           "effectEn": "Improve Save characteristic by 1 until end of phase.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PATHFINDER TEAM",
+            "STEALTH BATTLESUITS"
+          ]
         },
         {
           "id": "strat-acq-beacon",
@@ -1510,7 +1547,12 @@
           "id": "ab-tl-shield",
           "nameEn": "Neocapacitor Shields",
           "type": "datasheet",
-          "textEn": "At the start of your opponent's Charge phase, select one enemy unit (excluding MONSTER and VEHICLE units) within 12\" of and visible to this unit. That unit must take a Battle-shock test and, until the end of the turn, subtract 1 from Charge rolls made for that unit."
+          "textEn": "At the start of your opponent's Charge phase, select one enemy unit (excluding MONSTER and VEHICLE units) within 12\" of and visible to this unit. That unit must take a Battle-shock test and, until the end of the turn, subtract 1 from Charge rolls made for that unit.",
+          "reaction": {
+            "phases": [
+              "charge"
+            ]
+          }
         },
         {
           "id": "ab-tl-retro",
@@ -2468,7 +2510,12 @@
           "id": "ab-kts-trail",
           "nameEn": "Trail Finding",
           "type": "datasheet",
-          "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and this unit is not within Engagement Range, this unit can make a Normal move of up to D6\"."
+          "textEn": "In your opponent's Movement phase, if an enemy unit ends a move within 8\" of this unit and this unit is not within Engagement Range, this unit can make a Normal move of up to D6\".",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tau-kroot-trail-shaper-infiltrators",
@@ -5571,7 +5618,12 @@
           "id": "ab-kr-pack",
           "nameEn": "Kroot Packmates",
           "type": "datasheet",
-          "textEn": "Once per turn, shoot back when a friendly KROOT Infantry within 6\" is targeted."
+          "textEn": "Once per turn, shoot back when a friendly KROOT Infantry within 6\" is targeted.",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "tau-krootox-riders-scouts-7",
@@ -6108,7 +6160,12 @@
           "id": "ab-ssb-bomb",
           "nameEn": "Pulse Bombs",
           "type": "datasheet",
-          "textEn": "At the end of your opponent's Fight phase, select one enemy unit (excluding LONE OPERATIVE units) that is visible to and within 24\" of this model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+          "textEn": "At the end of your opponent's Fight phase, select one enemy unit (excluding LONE OPERATIVE units) that is visible to and within 24\" of this model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound.",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "tau-sun-shark-for-the-greater-good",
@@ -11841,7 +11898,12 @@
           "id": "ab-leg-orca",
           "nameEn": "Jet Pack Insertion",
           "type": "datasheet",
-          "textEn": "At the end of your opponent's Movement phase, embarked units whose models all have Deep Strike can disembark. Transports 48 T'AU EMPIRE INFANTRY + up to 6 BATTLESUITS (excl. Kroot/Vespid)."
+          "textEn": "At the end of your opponent's Movement phase, embarked units whose models all have Deep Strike can disembark. Transports 48 T'AU EMPIRE INFANTRY + up to 6 BATTLESUITS (excl. Kroot/Vespid).",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tau-leg-orca-deadly-demise-d6-2",
@@ -12005,7 +12067,12 @@
           "id": "ab-leg-hgd",
           "nameEn": "Drone Escort",
           "type": "datasheet",
-          "textEn": "Once per turn, in your opponent's Shooting phase, when a friendly T'AU EMPIRE unit within 6\" is targeted, this unit can shoot back at that attacking enemy unit after its attacks resolve."
+          "textEn": "Once per turn, in your opponent's Shooting phase, when a friendly T'AU EMPIRE unit within 6\" is targeted, this unit can shoot back at that attacking enemy unit after its attacks resolve.",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         },
         {
           "id": "ab-leg-hgd-ml",
@@ -12483,7 +12550,12 @@
           "id": "ab-leg-rem",
           "nameEn": "Aerial Disengagement",
           "type": "datasheet",
-          "textEn": "In your opponent's Movement phase, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if not engaged, this unit can make a Normal move of up to 6\"."
+          "textEn": "In your opponent's Movement phase, when an enemy unit ends a Normal, Advance or Fall Back move within 8\" of this unit, if not engaged, this unit can make a Normal move of up to 6\".",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         },
         {
           "id": "tau-leg-remora-infiltrators",

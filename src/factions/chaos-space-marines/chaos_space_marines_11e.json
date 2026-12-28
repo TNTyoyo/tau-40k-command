@@ -166,7 +166,10 @@
           "targetEn": "One HERETIC ASTARTES CHARACTER (excluding DAMNED).",
           "targetZh": "1 名非受詛者叛變阿斯塔特角色。",
           "effectEn": "Select one visible enemy unit within 12\" to become the new focus of hatred.",
-          "effectZh": "指定裝備者 12\" 內 1 個可見敵軍單位，立即成為新的「仇恨焦點」。"
+          "effectZh": "指定裝備者 12\" 內 1 個可見敵軍單位，立即成為新的「仇恨焦點」。",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "csm-strat-contemptuous-disregard",
@@ -265,7 +268,11 @@
           "targetEn": "One unengaged HERETIC ASTARTES INFANTRY/MOUNTED unit.",
           "targetZh": "距該敵軍 8\" 內、未接戰的 1 個步兵或騎乘單位（受詛者除外）。",
           "effectEn": "Make a Normal move of up to 6\".",
-          "effectZh": "本單位可立即進行至多 6\" 的反應常規移動。"
+          "effectZh": "本單位可立即進行至多 6\" 的反應常規移動。",
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         }
       ]
     },
@@ -388,7 +395,10 @@
           "effectZh": "本階段該單位攻擊可全重擲致傷！",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "CHAOS UNDIVIDED"
+          ]
         },
         {
           "id": "csm-strat-skinshift",
@@ -753,7 +763,10 @@
           "effectZh": "針對本單位的攻擊命中 -1。",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "csm-strat-masters-are-watching",
@@ -772,7 +785,10 @@
           "targetEn": "One HERETIC ASTARTES INFANTRY unit.",
           "targetZh": "1 個叛變阿斯塔特步兵單位。",
           "effectEn": "Destroyed models fight on death on 4+ (5+ if DAMNED).",
-          "effectZh": "未作戰陣亡模型 4+（受詛者 5+）死前反擊。"
+          "effectZh": "未作戰陣亡模型 4+（受詛者 5+）死前反擊。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "csm-strat-specimens-for-the-spider",
@@ -791,7 +807,10 @@
           "targetEn": "One HERETIC ASTARTES INFANTRY unit.",
           "targetZh": "1 個叛變阿斯塔特步兵單位。",
           "effectEn": "Re-roll melee Wounds vs CHARACTERs; killing Character triggers Battle-shock within 6\".",
-          "effectZh": "近戰對角色全重擲致傷；擊殺角色觸發 6\" 內敵軍震撼檢定。"
+          "effectZh": "近戰對角色全重擲致傷；擊殺角色觸發 6\" 內敵軍震撼檢定。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "csm-strat-delayed-mutations",
@@ -1155,7 +1174,10 @@
           "effectZh": "本階段超載契約時攻擊穿透 AP 改善 1。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "csm-strat-glut-of-souls",
@@ -1577,7 +1599,10 @@
           "targetEn": "One CHARACTER within 18\".",
           "targetZh": "18\" 內 1 名角色。",
           "effectEn": "Enemy's Deadly Demise triggers automatically.",
-          "effectZh": "敵方致命毀滅免擲骰強制引爆！"
+          "effectZh": "敵方致命毀滅免擲骰強制引爆！",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "csm-strat-from-all-sides",
@@ -1653,7 +1678,11 @@
           "targetEn": "One unengaged INFANTRY/MOUNTED unit.",
           "targetZh": "距該敵軍 8\" 內、未接戰的 1 個步兵／騎乘單位。",
           "effectEn": "Make a Normal move up to 6\".",
-          "effectZh": "進行至多 6\" 反應移動。"
+          "effectZh": "進行至多 6\" 反應移動。",
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "csm-strat-scrambled-coordinates",
@@ -1727,7 +1756,12 @@
           "textZh": "對手回合結束未接戰可收回戰略預備隊！",
           "eligibleUnitIds": [
             "csm-chaos-lord-with-jump-pack"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "csm-enh-willbreaker",
@@ -1759,7 +1793,10 @@
           "targetEn": "One INFANTRY unit.",
           "targetZh": "1 個步兵單位。",
           "effectEn": "Improve AP by 1 vs Battle-shocked or Below Half-strength targets.",
-          "effectZh": "攻擊震撼或半血以下目標時穿透 AP 改善 1。"
+          "effectZh": "攻擊震撼或半血以下目標時穿透 AP 改善 1。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "csm-strat-bloody-example",
@@ -1854,7 +1891,11 @@
           "targetEn": "One unengaged INFANTRY within 6\" of Falling Back enemy.",
           "targetZh": "距剛撤退敵軍 6\" 內未接戰步兵。",
           "effectEn": "Charge that Falling Back enemy (no charge bonus).",
-          "effectZh": "立即對該撤退敵軍宣告衝鋒（無衝鋒先手加成）。"
+          "effectZh": "立即對該撤退敵軍宣告衝鋒（無衝鋒先手加成）。",
+          "targetKeywords": [
+            "INFANTRY"
+          ],
+          "targetAnywhere": true
         }
       ]
     },
@@ -2174,10 +2215,7 @@
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
           "phases": [
-            "command",
-            "movement",
             "shooting",
-            "charge",
             "fight"
           ],
           "turn": "either",
@@ -2385,7 +2423,10 @@
           "effectZh": "對震撼或半血目標 AP 改善 1。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "csm-strat-nh-prey-on-the-weak",
@@ -2408,7 +2449,10 @@
           "effectZh": "對震撼或半血目標全重擲命中。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "csm-strat-sadistic-display",
@@ -2807,7 +2851,12 @@
           "targetEn": "One TERMINATOR/OBLITERATORS/MUTILATORS unit.",
           "targetZh": "1 個終結者／毀滅者／殘虐者單位。",
           "effectEn": "Reduce incoming Damage by 1.",
-          "effectZh": "本回合承受近戰傷害 -1。"
+          "effectZh": "本回合承受近戰傷害 -1。",
+          "targetKeywords": [
+            "MUTILATORS",
+            "OBLITERATORS",
+            "TERMINATOR"
+          ]
         },
         {
           "id": "csm-strat-warp-flicker",
@@ -2885,7 +2934,12 @@
           "effectEn": "+2 to Charge rolls!",
           "effectZh": "本階段衝鋒擲骰 +2！"
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     },
     {
       "id": "csm-cabal-of-chaos",
@@ -3067,7 +3121,10 @@
           "targetEn": "One unengaged HAVOCS unit.",
           "targetZh": "1 個未接戰浩劫小隊。",
           "effectEn": "Make a Normal move of up to D3+3\".",
-          "effectZh": "進行至多 D3+3\" 反應移動。"
+          "effectZh": "進行至多 D3+3\" 反應移動。",
+          "targetKeywords": [
+            "HAVOCS"
+          ]
         },
         {
           "id": "csm-strat-dod-undying-hatred",
@@ -3086,7 +3143,11 @@
           "targetEn": "One HAVOCS or OBLITERATORS unit.",
           "targetZh": "1 個浩劫或毀滅者單位。",
           "effectEn": "Incoming S > T attacks suffer -1 to Wound.",
-          "effectZh": "受力量大於耐力攻擊時敵方致傷 -1。"
+          "effectZh": "受力量大於耐力攻擊時敵方致傷 -1。",
+          "targetKeywords": [
+            "HAVOCS",
+            "OBLITERATORS"
+          ]
         }
       ]
     },
@@ -3151,7 +3212,10 @@
           "targetEn": "One INFANTRY FLY unit.",
           "targetZh": "1 個飛行步兵單位。",
           "effectEn": "Melee attacks gain [LANCE].",
-          "effectZh": "近戰武器獲 [長槍]（致傷 +1）。"
+          "effectZh": "近戰武器獲 [長槍]（致傷 +1）。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "csm-strat-raking-pass",
@@ -3499,7 +3563,17 @@
           "nameZh": "不和代理人",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。"
+          "textZh": "每回合一次，對手對其 12\" 內的單位使用計謀時，該次 CP 消耗 +1。",
+          "reaction": {
+            "phases": [
+              "command",
+              "movement",
+              "shooting",
+              "charge",
+              "fight"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "csm-cypher-guns-blazing",
@@ -3507,7 +3581,12 @@
           "nameZh": "雙槍齊發",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方異端阿斯塔特單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。"
+          "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方異端阿斯塔特單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -3802,7 +3881,12 @@
           "nameZh": "末日先驅（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行戰鬥震懾測試（同階段不會重複測試）。"
+          "textZh": "對手指揮階段的戰鬥震懾步驟，6\" 內未滿編的敵軍須進行戰鬥震懾測試（同階段不會重複測試）。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         }
       ],
       "leaderTargets": [
@@ -7224,7 +7308,13 @@
           "nameZh": "殘酷示範",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每回合一次，帶領部隊且仍有叛徒執法者時，可用 0 CP 對該單位使用「火力警戒 (Fire Overwatch)」，即使本回合已對其他單位使用；每次使用消滅一個護衛模型。"
+          "textZh": "每回合一次，帶領部隊且仍有叛徒執法者時，可用 0 CP 對該單位使用「火力警戒 (Fire Overwatch)」，即使本回合已對其他單位使用；每次使用消滅一個護衛模型。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "csm-traitor-enforcer-mutated-bodyguard",
@@ -8588,7 +8678,12 @@
           "nameZh": "咆哮狂群",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊造成本單位模型陣亡後，可進行最多 D6\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ],
       "preGameTags": [

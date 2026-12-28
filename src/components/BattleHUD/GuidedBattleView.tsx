@@ -61,6 +61,8 @@ import { BattleLookupRow } from './BattleLookupRow.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 import { PhaseHeading, TurnFlare } from '../common/GrimArt.tsx';
 import { SwitchRow } from '../common/SwitchRow.tsx';
+import { CommandRerollHint } from './CommandRerollHint.tsx';
+import { ReactionLine } from './ReactionLine.tsx';
 import { DiceStepCoachSheet, getAttackingUnits, getAllShotWeaponIds, getShotWeaponsLeft } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { PhaseUnitList } from './PhaseUnitList.tsx';
@@ -568,6 +570,24 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     </p>
   );
 
+  /** 突進和衝鋒的骰子沒有輸入到畫面上，所以由玩家自己點開看能不能重擲 */
+  const renderDistanceReroll = (rollZh: '突進' | '衝鋒', howZh: string) =>
+    stages.cp && (
+      <details data-testid="guided-distance-reroll" className="rounded-xl border border-[var(--border-main)] px-3">
+        <summary className="min-h-[44px] py-3 text-sm font-bold cursor-pointer">{rollZh}擲得不夠遠？看能不能重擲</summary>
+        <div className="pb-3">
+          <CommandRerollHint
+            battle={battle}
+            by="mine"
+            titleZh=""
+            howZh={howZh}
+            afterZh="重擲後照新的點數走。"
+            checkZh={`剛擲完${rollZh}、還沒移動，這次沒有重擲過；這隊沒有在震懾中，這階段也沒用過別的計謀。`}
+          />
+        </div>
+      </details>
+    );
+
   const renderIntro = (text: React.ReactNode) => (
     <div className="space-y-1.5">
       <p className="text-base font-bold leading-relaxed">{text}</p>
@@ -742,6 +762,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   : `領取指揮點（${side.mine} +1 CP · ${side.opponent} +${oppCpGain}）`}
             </button>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              {!isCpClaimedThisTurn && '直接按下一步也會自動領。'}
               {includeWarlordBonusNow && warlordLive && warlordCpAbility
                 ? `來源：核心 +1 ＋ 戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」+1（每戰輪限 1 次）`
                 : bonusCpEligible && cpClaimedThisRound && warlordLive && warlordCpAbility
@@ -765,6 +786,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             {stages.secondaries && (
               <BattleShockList
                 owner={isMyTurn ? side.mine : side.opponent}
+                cpTaught={stages.cp}
                 units={isMyTurn ? battle.liveUnits : oppLiveUnits}
                 onSet={(id, isBattleShocked) =>
                   isMyTurn ? updateLiveUnit(id, { isBattleShocked }) : updateOpponentUnit(id, { isBattleShocked })
@@ -818,6 +840,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
               <b>想走更遠？可以「突進 (Advance)」：</b>先擲 1D6，加到 <TermLink id="basic-m">M</TermLink> 上，最多走這麼遠。代價是這回合不能衝鋒、不能做動作，也只有{' '}
               <RuleText text="突擊 (Assault)" /> 武器能射擊。已經貼著敵人的單位不能突進。
             </p>
+            {renderDistanceReroll('突進', '那一顆重擲一次。')}
             {measureHint}
             {objectiveHint}
             <ReservesList
@@ -893,6 +916,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 <span>距離夠讓模型進入敵軍的 <TermLink id="engagement-range">接戰範圍（2&quot; 內）</TermLink>才算衝鋒成功；這隊近戰時會先打（先攻，Fights First）。</span>
               </li>
             </ol>
+            {renderDistanceReroll('衝鋒', '兩顆要一起重擲，不能只挑一顆。')}
             {measureHint}
             <p className="text-xs text-[var(--text-muted)]">
               沒有近戰需求？直接按下方「完成，下一步」進入近戰階段即可。
@@ -1313,6 +1337,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
           en={STEP_LABELS[activeStepIndex]?.en}
         />
 
+        {activeStep !== 'deploy' && activeStep !== 'scoring' && <ReactionLine battle={battle} />}
         {renderPhaseContent()}
         {activeStep === 'scoring' && noviceMode && !isSimplified && (
           <button

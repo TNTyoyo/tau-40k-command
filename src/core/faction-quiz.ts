@@ -58,3 +58,13 @@ export function describeStyle(answers: QuizAnswers): { titleZh: string; noteZh: 
   const style = STYLE_NAMES[answers.fight ?? ''];
   return { titleZh: `${STYLE_MOODS[answers.setback ?? ''] ?? ''}${style?.nameZh ?? ''}`, noteZh: style?.noteZh ?? '' };
 }
+
+/** 傳給朋友的文字：稱號、三個陣營，不含任何個人資料 */
+export function buildQuizShareText(answers: QuizAnswers): string {
+  const [best, ...others] = rankFactions(answers);
+  return [
+    `我是「${describeStyle(answers).titleZh}」，最適合我的戰鎚 40K 陣營是「${best.faction.nameZh}」！`,
+    `另外兩個：${others.map((m) => m.faction.nameZh).join('、')}。`,
+    '6 題測出你適合哪個陣營：',
+  ].join('\n');
+}

@@ -140,7 +140,10 @@
           "targetEn": "One PURIFIER SQUAD eligible to fight this phase.",
           "targetZh": "1 個本階段具作戰資格的淨化者小隊。",
           "effectEn": "Roll 1D6 per enemy unit within 6\" (+1 if Castellan Crowe is in unit): on 4+, that unit suffers D3 mortal wounds.",
-          "effectZh": "對 6\" 內每個敵軍擲 1D6（含克羅威時 +1）：4+ 造成 D3 致命傷。"
+          "effectZh": "對 6\" 內每個敵軍擲 1D6（含克羅威時 +1）：4+ 造成 D3 致命傷。",
+          "targetKeywords": [
+            "PURIFIER SQUAD"
+          ]
         },
         {
           "id": "gk-strat-hallowed-beacon",
@@ -178,7 +181,10 @@
           "targetEn": "One GREY KNIGHTS INFANTRY unit.",
           "targetZh": "1 個友軍灰騎士步兵。",
           "effectEn": "Each time an enemy ends a move or sets up within 6\", roll 1D6 (+2 if wholly within Hallowed Ground): on 4+, D3 mortal wounds.",
-          "effectZh": "本階段敵軍移動結束或部署於 6\" 內時擲 1D6（聖化之地內 +2），4+ 造成 D3 致命傷。"
+          "effectZh": "本階段敵軍移動結束或部署於 6\" 內時擲 1D6（聖化之地內 +2），4+ 造成 D3 致命傷。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gk-strat-aegis-eternal",
@@ -197,7 +203,10 @@
           "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
           "targetZh": "該被瞄準的灰騎士步兵。",
           "effectEn": "Models wholly within Hallowed Ground gain a 4+ invulnerable save until end of phase.",
-          "effectZh": "本階段內位於聖化之地中的模型獲得 4+ 無敵豁免 (4++ InSv)！"
+          "effectZh": "本階段內位於聖化之地中的模型獲得 4+ 無敵豁免 (4++ InSv)！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gk-strat-repelling-sphere",
@@ -216,7 +225,10 @@
           "targetEn": "One GREY KNIGHTS INFANTRY unit.",
           "targetZh": "1 個友軍灰騎士步兵。",
           "effectEn": "Subtract 1 from Charge rolls targeting this unit (-2 if wholly within Hallowed Ground).",
-          "effectZh": "針對本單位的敵方衝鋒擲骰 -1（若完全位於聖化之地內改為 -2）！"
+          "effectZh": "針對本單位的敵方衝鋒擲骰 -1（若完全位於聖化之地內改為 -2）！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -296,7 +308,10 @@
           "targetEn": "One GREY KNIGHTS INFANTRY unit.",
           "targetZh": "1 個灰騎士步兵單位。",
           "effectEn": "Psychic weapons equipped by models in your unit gain [DEVASTATING WOUNDS].",
-          "effectZh": "本階段該單位所有 [靈能] 武器獲得 [毀滅創傷 (DEVASTATING WOUNDS)]！"
+          "effectZh": "本階段該單位所有 [靈能] 武器獲得 [毀滅創傷 (DEVASTATING WOUNDS)]！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gk-strat-combat-manifestation",
@@ -391,7 +406,10 @@
           "targetEn": "One GREY KNIGHTS PSYKER INFANTRY unit with Deep Strike (even if engaged!).",
           "targetZh": "1 個具深打的灰騎士靈能步兵（即使接戰中亦可）。",
           "effectEn": "Remove into Strategic Reserves in addition to Gate of Infinity limit.",
-          "effectZh": "無視接戰且不佔「無限之門」名額，直接傳送收回戰略預備隊！"
+          "effectZh": "無視接戰且不佔「無限之門」名額，直接傳送收回戰略預備隊！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -563,7 +581,10 @@
           "targetEn": "One GREY KNIGHTS CHARACTER model.",
           "targetZh": "1 名灰騎士角色。",
           "effectEn": "Enemy Reinforcements cannot be set up within 12\" horizontally of this model.",
-          "effectZh": "本階段敵方增援禁止部署於此角色 12\" 內。"
+          "effectZh": "本階段敵方增援禁止部署於此角色 12\" 內。",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "gk-strat-shadow-of-anarch",
@@ -608,7 +629,13 @@
           "restrictionEn": "GREY KNIGHTS model only.",
           "restrictionZh": "GREY KNIGHTS model only.",
           "textEn": "You can target this unit with Heroic Intervention for -1 CP, even if already used this phase.",
-          "textZh": "對本單位使用「英勇干預」費用 -1 CP 且不受每階段限用 1 次限制（11 版 Pack v1.0 更新）。"
+          "textZh": "對本單位使用「英勇干預」費用 -1 CP 且不受每階段限用 1 次限制（11 版 Pack v1.0 更新）。",
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "gk-enh-inescapable-judgement",
@@ -674,7 +701,10 @@
           "targetEn": "One GREY KNIGHTS TERMINATOR unit.",
           "targetZh": "1 個灰騎士終結者單位。",
           "effectEn": "Add 1 to the Attacks characteristic of melee weapons.",
-          "effectZh": "本階段終結者全隊近戰武器攻擊次數 +1。"
+          "effectZh": "本階段終結者全隊近戰武器攻擊次數 +1。",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "gk-strat-unending-fidelity",
@@ -697,7 +727,10 @@
           "effectZh": "尚未攻擊即陣亡的模型擲 4+ 可臨死反擊後再移出！",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gk-strat-point-blank-purgation",
@@ -754,7 +787,10 @@
           "targetEn": "One unengaged GREY KNIGHTS INFANTRY unit within 8\".",
           "targetZh": "8\" 內未接戰灰騎士步兵。",
           "effectEn": "Make a Normal move of up to D6\".",
-          "effectZh": "立即反應正常移動最多 D6\"。"
+          "effectZh": "立即反應正常移動最多 D6\"。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gk-strat-shining-resolve",
@@ -773,7 +809,10 @@
           "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
           "targetZh": "該被瞄準灰騎士步兵。",
           "effectEn": "Attacks with S > T targeting your unit suffer -1 to Wound.",
-          "effectZh": "針對本單位且力量 S > 韌性 T 的射擊致傷 -1！"
+          "effectZh": "針對本單位且力量 S > 韌性 T 的射擊致傷 -1！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -877,7 +916,10 @@
           "targetEn": "That GREY KNIGHTS PSYKER VEHICLE.",
           "targetZh": "該靈能載具。",
           "effectEn": "Gain Feel No Pain 4+ against mortal wounds until end of phase.",
-          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。"
+          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。",
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "gk-strat-abominus-class",
@@ -1107,7 +1149,10 @@
           "effectZh": "針對本步行機甲的攻擊命中 -1。",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "WALKER"
+          ]
         },
         {
           "id": "gk-strat-necessary-end",
@@ -1126,7 +1171,10 @@
           "targetEn": "One targeted GREY KNIGHTS INFANTRY unit.",
           "targetZh": "該灰騎士步兵單位。",
           "effectEn": "Destroyed models roll D6: if > current battle round number, fight before removal.",
-          "effectZh": "陣亡模型擲 D6 若大於當前戰輪數，可臨死反擊後再移出。"
+          "effectZh": "陣亡模型擲 D6 若大於當前戰輪數，可臨死反擊後再移出。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gk-strat-redirected-strike",
@@ -1238,7 +1286,10 @@
           "targetEn": "That PALADIN SQUAD unit.",
           "targetZh": "該聖騎士小隊。",
           "effectEn": "Your unit has Feel No Pain 4+ against mortal wounds.",
-          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。"
+          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。",
+          "targetKeywords": [
+            "PALADIN SQUAD"
+          ]
         },
         {
           "id": "gk-strat-a-threat-ended",
@@ -1257,7 +1308,10 @@
           "targetEn": "That PALADIN SQUAD unit.",
           "targetZh": "該聖騎士小隊。",
           "effectEn": "Melee attacks gain [PRECISION].",
-          "effectZh": "本階段近戰武器獲得 [精準 (PRECISION)] 狙殺敵方領袖！"
+          "effectZh": "本階段近戰武器獲得 [精準 (PRECISION)] 狙殺敵方領袖！",
+          "targetKeywords": [
+            "PALADIN SQUAD"
+          ]
         },
         {
           "id": "gk-strat-aura-of-vengeance",
@@ -1276,7 +1330,10 @@
           "targetEn": "That PALADIN SQUAD unit.",
           "targetZh": "該聖騎士小隊。",
           "effectEn": "That enemy unit's melee attacks gain [HAZARDOUS].",
-          "effectZh": "令攻擊本隊的敵方近戰武器強制獲得 [危險 (HAZARDOUS)] 自爆懲罰！"
+          "effectZh": "令攻擊本隊的敵方近戰武器強制獲得 [危險 (HAZARDOUS)] 自爆懲罰！",
+          "targetKeywords": [
+            "PALADIN SQUAD"
+          ]
         }
       ]
     },
@@ -1450,7 +1507,10 @@
           "targetEn": "That INTERCEPTOR SQUAD unit.",
           "targetZh": "該攔截小隊。",
           "effectEn": "Melee attacks gain [LANCE].",
-          "effectZh": "本階段近戰攻擊獲得 [長槍 (LANCE)]（致傷 +1）！"
+          "effectZh": "本階段近戰攻擊獲得 [長槍 (LANCE)]（致傷 +1）！",
+          "targetKeywords": [
+            "INTERCEPTOR SQUAD"
+          ]
         },
         {
           "id": "gk-strat-by-thought-alone",
@@ -1488,7 +1548,10 @@
           "targetEn": "That unengaged INTERCEPTOR SQUAD unit.",
           "targetZh": "該攔截小隊。",
           "effectEn": "Make a Normal move of up to D3+3\".",
-          "effectZh": "敵軍撤退後立即反應正常移動最多 D3+3\"！"
+          "effectZh": "敵軍撤退後立即反應正常移動最多 D3+3\"！",
+          "targetKeywords": [
+            "INTERCEPTOR SQUAD"
+          ]
         }
       ]
     }
@@ -1606,7 +1669,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-castellan-crowe-strategic-commander",
@@ -1749,7 +1817,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-grand-master-voldus-strategic-commander",
@@ -1973,7 +2046,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-bc-hh",
@@ -2092,7 +2170,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-brotherhood-champion-clarion-of-haste",
@@ -2208,7 +2291,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-brotherhood-chaplain-zealous-path",
@@ -2396,7 +2484,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-lib-hood",
@@ -2541,7 +2634,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-brotherhood-techmarine-techmarine",
@@ -2565,7 +2663,13 @@
           "nameZh": "機械守衛者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "敵軍結束衝鋒並與本單位 6\" 內的友方灰騎士載具接戰時，可對本單位使用「英勇介入 (Heroic Intervention)」，不受其他使用次數限制；該次 CP -1，且不妨礙其他單位使用。"
+          "textZh": "敵軍結束衝鋒並與本單位 6\" 內的友方灰騎士載具接戰時，可對本單位使用「英勇介入 (Heroic Intervention)」，不受其他使用次數限制；該次 CP -1，且不妨礙其他單位使用。",
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         }
       ],
       "maxCopies": 3,
@@ -2765,7 +2869,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-grand-master-strategic-commander",
@@ -3218,7 +3327,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-grand-master-dreadknight-strategic-commander",
@@ -3486,7 +3600,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-vd-guide",
@@ -3798,7 +3917,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-brotherhood-terminator-squad-force-edge",
@@ -4053,7 +4177,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-str-sticky",
@@ -4295,7 +4424,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-int-tp",
@@ -4626,7 +4760,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-pal-attuned",
@@ -4874,7 +5013,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-purg-pin",
@@ -5131,7 +5275,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-pur-sanctity",
@@ -6570,7 +6719,12 @@
           "nameZh": "無限之門",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。"
+          "textZh": "對手近戰階段結束時，可將數個未接戰的灰騎士單位移入戰略預備隊（數量依戰場規模）。",
+          "reaction": {
+            "phases": [
+              "fight"
+            ]
+          }
         },
         {
           "id": "gk-ndk-spirit",

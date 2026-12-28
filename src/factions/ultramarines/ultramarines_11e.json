@@ -184,7 +184,11 @@
           "targetEn": "1 unengaged Adeptus Astartes Infantry/Mounted unit",
           "targetZh": "1 支未接戰之阿斯塔特修會步兵或騎乘單位",
           "effectEn": "Target unengaged unit makes a Normal move of up to D3+3\".",
-          "effectZh": "該未接戰步兵／騎乘單位立即進行至多 D3+3\" 的免費反應常規移動！"
+          "effectZh": "該未接戰步兵／騎乘單位立即進行至多 D3+3\" 的免費反應常規移動！",
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "um-st-bou-aoc",

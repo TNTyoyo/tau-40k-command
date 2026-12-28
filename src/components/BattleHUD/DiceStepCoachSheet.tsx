@@ -1,11 +1,12 @@
 import { LessonLink } from '../Learn/LessonLink.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { describeEstimateZh, estimateLosses, getDamageDistribution } from '../../core/damage-estimate.ts';
 import { getFeelNoPain, removeIgnoredWounds } from '../../core/feel-no-pain.ts';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
 import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
 import { getRollReminders } from '../../core/roll-reminders.ts';
 import { applyAttacksToGroup } from '../../core/battle-engine.ts';
-import { buildDiceCoachPlan, scaleWeaponCountToSurvivors, TARGET_PRESETS } from '../../core/dice-coach.ts';
+import { buildDiceCoachPlan, getDamageRange, scaleWeaponCountToSurvivors, TARGET_PRESETS, type DiceCoachInput } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, RuleText, TermLink } from '../../core/glossary-parser.tsx';
@@ -13,11 +14,12 @@ import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
-import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getResolvedIds, getShootableWeapons, isPistol } from '../../core/weapon-marks.ts';
+import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getFightableWeapons, getResolvedIds, getShootableWeapons, isPistol, mustPickOneMelee } from '../../core/weapon-marks.ts';
 import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
-import { WeaponStatRow } from '../common/WeaponStatRow.tsx';
+import { CommandRerollHint } from './CommandRerollHint.tsx';
+import { WeaponNotes, WeaponStatRow } from '../common/WeaponStatRow.tsx';
 
 interface DiceStepCoachSheetProps {
   isOpen: boolean;
@@ -333,9 +335,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     setObserverHasMarkerlight(guideIgnoresCover);
   }, [isOpen, selectedOppId, selectedLiveUnit?.instanceId, isGuidedShot, guideIgnoresCover]);
 
-  const plan = useMemo(() => {
+  const planInput = useMemo<DiceCoachInput | null>(() => {
     if (!activeWeaponEntry) return null;
-    return buildDiceCoachPlan({
+    return {
       weapon: activeWeaponEntry.profile,
       weaponCount: activeWeaponEntry.count,
       targetToughness: effectiveTarget.toughness,
@@ -343,6 +345,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       targetInvuln: effectiveTarget.invuln,
       targetWounds: effectiveTarget.wounds,
       targetModels: effectiveTarget.models,
+      targetFeelNoPain: oppTarget?.feelNoPain ?? undefined,
       hasCover: mode === 'melee' ? false : hasCover,
       targetHasStealth: mode === 'melee' ? false : targetHasStealth,
       isGuided: isTau && armyRulesOn && mode === 'ranged' ? isGuided : false,
@@ -350,10 +353,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         isTau && armyRulesOn && mode === 'ranged' && isGuided ? observerHasMarkerlight : false,
       withinHalfRange: mode === 'ranged' ? withinHalfRange : false,
       moved3OrLess: mode === 'ranged' ? moved3OrLess : false,
-      actualHits: actualHits ?? undefined,
-      actualWounds: actualWounds ?? undefined,
-      actualFailedSaves: actualFailedSaves ?? undefined,
-    });
+    };
   }, [
     activeWeaponEntry,
     effectiveTarget.toughness,
@@ -361,6 +361,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     effectiveTarget.invuln,
     effectiveTarget.wounds,
     effectiveTarget.models,
+    oppTarget?.feelNoPain,
     mode,
     hasCover,
     targetHasStealth,
@@ -370,10 +371,18 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     observerHasMarkerlight,
     withinHalfRange,
     moved3OrLess,
-    actualHits,
-    actualWounds,
-    actualFailedSaves,
   ]);
+  const plan = useMemo(
+    () =>
+      planInput &&
+      buildDiceCoachPlan({
+        ...planInput,
+        actualHits: actualHits ?? undefined,
+        actualWounds: actualWounds ?? undefined,
+        actualFailedSaves: actualFailedSaves ?? undefined,
+      }),
+    [planInput, actualHits, actualWounds, actualFailedSaves]
+  );
 
   if (!isOpen) return null;
 
@@ -404,7 +413,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const weaponsLeft = (done: string[]) =>
     countUnresolvedWeapons(
       mode === 'melee'
-        ? weapons
+        ? getFightableWeapons(weapons, done, selectedLiveUnit?.currentModels ?? 1)
         : getShootableWeapons(weapons, done, { models: selectedLiveUnit?.currentModels ?? 1, isBig }),
       done
     );
@@ -461,6 +470,27 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const damageReady = failedSaves > 0 && damageList.every((d) => d !== undefined);
   const damagePreview =
     selectedOpp && damageReady ? applyAttacksToGroup(oppArmy, selectedOpp.instanceId, damageList as number[]) : null;
+  // 還沒填實際結果時，先告訴玩家平均會怎樣；不影響扣血
+  const damageOdds =
+    stepIdx === 3 && selectedOpp && failedSaves > 0 && (feelNoPain !== null || damageIsRandom)
+      ? getDamageDistribution(
+          activeWeaponEntry?.profile.damage ?? '',
+          damageRange.max - getDamageRange(activeWeaponEntry?.profile.damage ?? '').max
+        )
+      : null;
+  const estimateZh =
+    damageOdds && selectedOpp
+      ? describeEstimateZh(
+          estimateLosses({
+            attacks: failedSaves,
+            damage: damageOdds,
+            feelNoPain,
+            squads: [selectedOpp, ...targetGroupOf(selectedOpp).filter((u) => u.instanceId !== selectedOpp.instanceId)].map(
+              (u) => ({ models: u.currentModels, woundsPerModel: u.woundsPerModel, currentWounds: u.currentModelWounds })
+            ),
+          })
+        )
+      : '';
   const canApplyDamage = Boolean(stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && failedSaves > 0);
   const mustEnterDamage = canApplyDamage && !damagePreview;
 
@@ -531,6 +561,49 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         ? `${actualFailedSaves === null ? '照平均' : ''}扣 ${damagePreview.woundsLost} 血，完成`
         : '完成結算，關閉擲骰卡',
   ];
+
+  // 擲得比平均差才提醒「指揮重擲」。豁免是對手擲的，只有共用手機時才在這裡提醒對方
+  const averageOf = (actual: { hits?: number; wounds?: number }) =>
+    planInput ? buildDiceCoachPlan({ ...planInput, actualHits: actual.hits, actualWounds: actual.wounds }).carried : null;
+  const renderRerollHint = () => {
+    if (!plan || !planInput || !currentStep) return null;
+    const sharedPhone = battle.dualViewMode === 'single-phone';
+    const rerollKey = [stepIdx, actualHits, actualWounds, actualFailedSaves, ...Object.values(damageRolls)].join('-');
+    const hits = actualHits ?? undefined;
+    const wounds = actualWounds ?? undefined;
+    if (stepIdx === 0 && actualHits !== null && !currentStep.isAutoSuccess) {
+      if (actualHits >= Math.min(averageOf({})!.hits, plan.suggestedAttackCount)) return null;
+      return (
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+          titleZh="命中比平均少，" howZh="挑 1 顆沒命中的重擲。" afterZh="重擲命中了，就按＋加 1 顆。" />
+      );
+    }
+    if (stepIdx === 1 && actualWounds !== null && actualWounds < averageOf({ hits })!.wounds) {
+      return (
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+          titleZh="致傷比平均少，" howZh="挑 1 顆沒致傷的重擲。" afterZh="重擲致傷了，就按＋加 1 顆。"
+          checkZh={hasWeaponKeyword('TWIN-LINKED') ? '那顆還沒重擲過。這把是雙聯，已經用雙聯重擲過的骰不能再重擲。' : undefined} />
+      );
+    }
+    if (stepIdx === 2 && sharedPhone && selectedOpp && oppSlot && actualFailedSaves !== null && !currentStep.isUnmodifiableFail) {
+      if (actualFailedSaves <= averageOf({ hits, wounds })!.failedSaves) return null;
+      return (
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="opponent" targetInstanceId={selectedOpp.instanceId}
+          titleZh="擋下的比平均少，" howZh="挑 1 顆沒擋下的重擲。" afterZh="重擲擋下了，就按 − 減 1 顆。"
+          checkZh="那顆真的有擲過豁免，而且還沒重擲過。直接變致命傷、不能擋的不能重擲。" />
+      );
+    }
+    // 有不知痛時填的是擋完的結果，看不出傷害骰擲得好不好
+    if (stepIdx === 3 && damageIsRandom && feelNoPain === null) {
+      const average = (damageRange.min + damageRange.max) / 2;
+      if (!Object.values(damageRolls).some((d) => d < average)) return null;
+      return (
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+          titleZh="有傷害擲得比平均低，" howZh="挑 1 顆傷害骰重擲。" afterZh="把那一顆改成新的傷害。" />
+      );
+    }
+    return null;
+  };
 
   const renderActualCounter = () => {
     const c = rollCounters[stepIdx];
@@ -698,7 +771,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             同一個模型只能選手槍或其他槍來打，不能兩種都打。
           </p>
         )}
+        {mode === 'melee' && mustPickOneMelee(weapons, selectedLiveUnit?.currentModels ?? 1) && (
+          <p data-testid="dice-one-melee-note" className="text-[13px] leading-relaxed text-[var(--text-muted)]">
+            同一個模型近戰只能選一把來打。寫著「額外攻擊」的可以再加打。
+          </p>
+        )}
         {activeWeaponEntry && !needsTarget && <WeaponStatRow weapon={activeWeaponEntry.profile} />}
+        {activeWeaponEntry && <WeaponNotes weapon={activeWeaponEntry.profile} />}
         {selectedDatasheet && hasUnverifiedStats(selectedDatasheet) && (
           <p data-testid="dice-unverified-note" className="text-xs leading-relaxed text-[var(--text-muted)]">
             <b>資料待核對：</b>{UNVERIFIED_UNIT_NOTE_ZH}
@@ -876,12 +955,19 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
             {/* What to enter comes first, so small screens never hide it below the notes */}
             {renderActualCounter()}
+            {renderRerollHint()}
 
             {stepIdx === 3 && selectedOpp && onApplyDamageToOpponent && (
               <div className="space-y-2.5">
                 {feelNoPain !== null && failedSaves > 0 && (
                   <p data-testid="dice-coach-fnp" className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-sm leading-relaxed">
-                    <b>對手有不知痛 {feelNoPain}+：</b>每扣 1 點血之前，對手先擲 1 顆 D6，{feelNoPain} 以上那點就不扣。
+                    <b>對手有不知痛 {feelNoPain}+：</b>每扣 1 點血之前，對手先擲 1 顆 D6，{feelNoPain} 以上那點就不扣。{getTeachingStages(battle).cp && '不知痛的骰不能用「指揮重擲」。'}
+                  </p>
+                )}
+                {estimateZh && (
+                  <p data-testid="dice-coach-estimate" className="rounded-xl border border-[var(--faction-primary)]/50 px-3 py-2 text-sm font-bold leading-relaxed">
+                    {estimateZh}。
+                    <span className="block text-xs font-normal text-[var(--text-muted)]">這是估計，還沒扣血。</span>
                   </p>
                 )}
                 {askIgnoredWounds && (

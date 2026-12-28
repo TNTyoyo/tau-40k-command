@@ -174,7 +174,10 @@
           "whenEn": "近戰階段開始",
           "targetEn": "1 隊帝皇之子步兵",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "ec-st-cot-perf",
@@ -292,7 +295,13 @@
             "ec-sorcerer",
             "ec-daemon-prince",
             "ec-daemon-prince-wings"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ec-enh-coe-blade",
@@ -383,7 +392,12 @@
           "whenEn": "近戰階段",
           "targetEn": "1 隊色孽步兵／野獸／騎兵",
           "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術"
+          "categoryZh": "戰鬥戰術",
+          "targetKeywords": [
+            "BEAST",
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "ec-st-coe-syco",
@@ -443,7 +457,10 @@
           "whenEn": "對手近戰階段結束",
           "targetEn": "1 隊未接戰魅魔 (Daemonettes)",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "DAEMONETTES"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -780,7 +797,10 @@
           "whenEn": "近戰階段",
           "targetEn": "1 隊帝皇之子步兵",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "ec-st-mh-hon",
@@ -929,7 +949,13 @@
             "ec-sorcerer",
             "ec-daemon-prince",
             "ec-daemon-prince-wings"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "ec-enh-pb-rise",
@@ -1168,7 +1194,11 @@
           "whenEn": "近戰階段結束",
           "targetEn": "剛殲滅敵軍且在運輸車 6\" 內之單位",
           "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術"
+          "categoryZh": "戰鬥戰術",
+          "targetKeywords": [
+            "TRANSPORT"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "ec-st-re-adv",
@@ -1248,7 +1278,10 @@
           "whenEn": "對手射擊階段（車被瞄時）",
           "targetEn": "1 輛被瞄準的運輸車",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "ec-st-re-out",
@@ -1268,7 +1301,10 @@
           "whenEn": "對手近戰階段結束",
           "targetEn": "靠邊緣 9\" 內之 1 輛運輸車（或 2 輛專用運輸車）",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1377,7 +1413,10 @@
           "whenEn": "近戰階段",
           "targetEn": "1+ 隊角色單位圍攻同 1 敵軍",
           "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術"
+          "categoryZh": "戰鬥戰術",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "ec-st-sc-beau",
@@ -1397,7 +1436,10 @@
           "whenEn": "近戰階段",
           "targetEn": "1 隊被宣攻的角色單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "ec-st-sc-jeal",
@@ -1421,7 +1463,10 @@
           "categoryZh": "戰鬥戰術",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "ec-st-sc-diab",
@@ -1445,7 +1490,10 @@
           "categoryZh": "戰鬥戰術",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "ec-st-sc-ref",
@@ -1485,7 +1533,10 @@
           "whenEn": "對手射擊階段",
           "targetEn": "1 隊未接戰角色單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1556,7 +1607,10 @@
           "categoryZh": "戰略計謀",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "ec-st-eb-warp",
@@ -1576,7 +1630,10 @@
           "whenEn": "對手近戰階段結束",
           "targetEn": "1 隊未接戰終結者",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "ec-st-eb-psych",
@@ -1600,7 +1657,10 @@
           "categoryZh": "戰鬥戰術",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1709,7 +1769,10 @@
           "categoryZh": "戰略計謀",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "BATTLELINE"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1778,7 +1841,10 @@
           "whenEn": "近戰階段",
           "targetEn": "1 隊無瑕劍客",
           "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術"
+          "categoryZh": "戰鬥戰術",
+          "targetKeywords": [
+            "FLAWLESS BLADES"
+          ]
         },
         {
           "id": "ec-st-sos-intox",
@@ -1798,7 +1864,10 @@
           "whenEn": "對手移動階段（敵撤退後）",
           "targetEn": "原接戰的無瑕劍客",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "FLAWLESS BLADES"
+          ]
         },
         {
           "id": "ec-st-sos-sing",
@@ -1980,7 +2049,12 @@
           "nameZh": "色孽惡魔原體",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手指揮階段開始時，從「色孽惡魔原體」選一項能力，持續到對手下個指揮階段。"
+          "textZh": "對手指揮階段開始時，從「色孽惡魔原體」選一項能力，持續到對手下個指揮階段。",
+          "reaction": {
+            "phases": [
+              "command"
+            ]
+          }
         },
         {
           "id": "ec-fulgrim-beguiling-form",
@@ -4360,7 +4434,12 @@
           "nameZh": "竄行恐懼",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。"
+          "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ],
       "wargearOptions": []

@@ -1,4 +1,5 @@
-import { getTokenLabelForFaction, synthesizeUnitForFaction } from './faction-registry.ts';
+import { findEnhancement } from './enhancement-stats.ts';
+import { getFactionConfig, getTokenLabelForFaction, synthesizeUnitForFaction } from './faction-registry.ts';
 import type {
   ArmyRoster,
   DroneType,
@@ -333,6 +334,12 @@ export function resolveUnitLoadout(
       addWeaponCount(dw, dw.fixedCount ?? 1);
     }
   }
+
+  // 強化本身是武器時，只有帶著它的那個模型多一把
+  const enhancementWeapon = rosterUnit.enhancementId
+    ? findEnhancement(getFactionConfig(factionId).baseline, rosterUnit.enhancementId)?.grantsWeapon
+    : undefined;
+  if (enhancementWeapon) addWeaponCount(enhancementWeapon, 1);
 
   const equippedRangedIds = new Set(rangedCounts.keys());
   const unequippedRangedWeapons = unit.rangedWeapons.filter((w) => !equippedRangedIds.has(w.id));

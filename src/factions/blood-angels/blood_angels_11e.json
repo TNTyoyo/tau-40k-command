@@ -175,7 +175,10 @@
           "targetZh": "該被瞄準之友軍星際戰士角色單位。",
           "effectEn": "Until end of phase, your unit gains Stealth and -3\" detection range (or 18\" max targeting range per v1.1).",
           "effectZh": "直到階段結束，目標單位獲得隱蔽 (Stealth) 且偵測距離 -3\"（11 版遠程防禦計謀）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "st-ba-ai-burning-skies",
@@ -194,7 +197,10 @@
           "targetEn": "One unengaged friendly JUMP PACK unit (or THE SANGUINOR even if engaged).",
           "targetZh": "1 個未接戰的友軍跳躍背包單位（聖吉諾化身接戰中亦可使用）。",
           "effectEn": "Remove your unit from the battlefield and place it into Strategic Reserves.",
-          "effectZh": "將該單位從戰場移回戰略預備隊，準備下回合再度深打切入。"
+          "effectZh": "將該單位從戰場移回戰略預備隊，準備下回合再度深打切入。",
+          "targetKeywords": [
+            "JUMP PACK"
+          ]
         }
       ]
     },
@@ -282,7 +288,10 @@
           "targetZh": "該聖血衛隊單位。",
           "effectEn": "Your unit can make a Normal move of up to D3+3\".",
           "effectZh": "該聖血衛隊可立即執行最多 D3+3\" 的正常移動追擊或搶位。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "SANGUINARY GUARD"
+          ]
         },
         {
           "id": "st-ba-es-blinding-blurs",
@@ -302,7 +311,10 @@
           "targetZh": "該聖血衛隊單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "直到階段結束，該單位獲得隱匿 (Stealth)，且偵測距離 -3\"。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "SANGUINARY GUARD"
+          ]
         }
       ]
     },
@@ -332,7 +344,13 @@
           "eligibleUnitIds": [
             "ba-dc-captain",
             "ba-dc-captain-jump-pack"
-          ]
+          ],
+          "reaction": {
+            "phases": [
+              "charge"
+            ],
+            "usesStratagem": true
+          }
         },
         {
           "id": "enh-ba-archtraitors-bridge",
@@ -413,7 +431,10 @@
           "targetZh": "該死亡連單位。",
           "effectEn": "Your unit can make a surge move of up to D6\".",
           "effectZh": "該死亡連可朝最近敵軍執行最多 D6\" 的「狂湧移動 (Surge Move)」。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "DEATH COMPANY"
+          ]
         }
       ]
     }
@@ -1233,7 +1254,12 @@
           "nameZh": "懾魂凝視（靈能等級 2）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手移動階段開始時，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：6\" 內敵軍撤退時須做領導力擲骰，失敗則必須保持靜止。"
+          "textZh": "對手移動階段開始時，若未受戰鬥震懾，可擲 D6 進行靈能檢定（1 則本單位陷入戰鬥震懾）：6\" 內敵軍撤退時須做領導力擲骰，失敗則必須保持靜止。",
+          "reaction": {
+            "phases": [
+              "movement"
+            ]
+          }
         }
       ]
     },
@@ -2208,7 +2234,12 @@
           "nameZh": "狂怒驅策",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對手射擊階段，敵軍射擊命中本單位後，可進行最多 D6+1\" 的湧動移動 (surge move)。"
+          "textZh": "對手射擊階段，敵軍射擊命中本單位後，可進行最多 D6+1\" 的湧動移動 (surge move)。",
+          "reaction": {
+            "phases": [
+              "shooting"
+            ]
+          }
         }
       ]
     },
@@ -3635,7 +3666,12 @@
           "nameZh": "奇蹟救主",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次（全軍），對手衝鋒階段結束時（第一戰輪除外），選一個本階段衝鋒過的敵軍，本單位可進場移動 (ingress) 並設置在與其接戰處。"
+          "textZh": "每場戰鬥一次（全軍），對手衝鋒階段結束時（第一戰輪除外），選一個本階段衝鋒過的敵軍，本單位可進場移動 (ingress) 並設置在與其接戰處。",
+          "reaction": {
+            "phases": [
+              "charge"
+            ]
+          }
         }
       ],
       "preGameTags": [

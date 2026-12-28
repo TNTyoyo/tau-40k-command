@@ -41,6 +41,10 @@ export interface WeaponProfile {
   countByModels?: Record<string, number>;
   /** 此武器屬於官方預設裝備，但同時也是某個換裝選項的內容；仍應列入預設火力。 */
   baseline?: boolean;
+  /** 官方公開文件裡查不到這把武器的數值，畫面要提醒玩家自己核對 */
+  statsPending?: boolean;
+  /** 數值表寫不下的效果，用一句白話提醒玩家 */
+  noteZh?: string;
 }
 
 export interface WargearChoice {
@@ -89,6 +93,15 @@ export interface UnitDroneRule {
   ruleSummaryZh: string;
 }
 
+/** 能在對手回合使用（或要提醒對手）的能力，畫面會在這些階段列出來 */
+export interface ReactionTiming {
+  phases: PhaseId[];
+  /** 讓計謀變便宜或能多用一次：還沒教指揮點數時不列 */
+  usesStratagem?: boolean;
+  /** 部隊在預備隊時才用得到；沒寫就是要在戰場上 */
+  fromReserves?: boolean;
+}
+
 export interface Ability {
   id: string;
   nameEn: string;
@@ -97,6 +110,7 @@ export interface Ability {
   textEn: string;
   textZh?: string;
   oncePerBattle?: boolean;
+  reaction?: ReactionTiming;
 }
 
 export interface PointsTier {
@@ -199,8 +213,11 @@ export interface Enhancement {
   restrictionZh?: string;
   textEn: string;
   textZh?: string;
+  reaction?: ReactionTiming;
   triggersRedeploy?: boolean;
   earlyKauyonTurn?: number;
+  /** 強化本身就是一把武器：帶著它的模型多這一把 */
+  grantsWeapon?: WeaponProfile;
   grantsUnitDeepStrike?: boolean; // e.g., Tellyporta Boss / Lightning Descent
   grantsDeepStrikeToUnitIds?: string[]; // e.g., Student of Kauyon -> Kroot Carnivores / Farstalkers
 }
@@ -227,6 +244,10 @@ export interface Stratagem {
   effectEn: string;
   effectZh?: string;
   isCounterPlay?: boolean;
+  /** 「對誰」寫得很明確時才標：隊上沒有任何一種，就一定用不了。拿不準的不標，留給玩家判斷 */
+  targetKeywords?: string[];
+  /** 對象可以是剛陣亡或還在預備隊的部隊 */
+  targetAnywhere?: boolean;
 }
 
 export interface Detachment {
@@ -239,6 +260,8 @@ export interface Detachment {
   ruleNameZh?: string;
   ruleText: string;
   ruleTextZh?: string;
+  /** 分遣隊規則在對手回合用得到的階段 */
+  ruleReaction?: ReactionTiming;
   unlockedDispositions: string[];
   grantsDeepStrikeToUnitIds?: string[]; // 分遣隊規則讓這些單位獲得深打
   enhancements: Enhancement[];
@@ -246,6 +269,8 @@ export interface Detachment {
 }
 
 export interface ArmyRuleSection {
+  /** 對手回合用得到的階段 */
+  reaction?: ReactionTiming;
   id: string;
   nameEn: string;
   nameZh: string;

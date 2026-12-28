@@ -38,6 +38,7 @@ import {
 } from 'lucide-react';
 import {
   applyCommandPhaseCpClaim,
+  claimMissedCommandCp,
   calculateScoreTotals,
   getMeleeSpecialistUnits,
   getRelevantStratagems,
@@ -71,7 +72,7 @@ import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
 import { ReservesList } from './ReservesList.tsx';
 import { ScoreEditSheet } from './ScoreEditSheet.tsx';
-import { ReactionBar } from './ReactionBar.tsx';
+import { ReactionLine } from './ReactionLine.tsx';
 import { RematchDialog } from './RematchDialog.tsx';
 import { OpponentUnitsDrawer } from './OpponentUnitsDrawer.tsx';
 import { EnhancementNote } from '../common/EnhancementNote.tsx';
@@ -376,16 +377,16 @@ export const BattleHudPage: React.FC = () => {
   const handleQuickSwitchToMyTurn = () => {
     guardTouch(() => {
       const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
-      switchToMyTurn();
-      notify(`已一鍵切回我方回合（R${nextRound} 指揮階段）`, 'success');
+      const missedZh = endWithMissedCp(switchToMyTurn);
+      notify(`已一鍵切回我方回合（R${nextRound} 指揮階段）${missedZh}`, 'success');
     });
   };
 
   const handleQuickSwitchToOpponentTurn = () => {
     guardTouch(() => {
       const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
-      switchToOpponentTurn();
-      notify(`已一鍵切至對手回合（R${nextRound} 防禦反應模式）`, 'info');
+      const missedZh = endWithMissedCp(switchToOpponentTurn);
+      notify(`已一鍵切至對手回合（R${nextRound} 防禦反應模式）${missedZh}`, 'info');
     });
   };
 
@@ -412,15 +413,25 @@ export const BattleHudPage: React.FC = () => {
   const coach = factionConfig.phaseCoach;
 
   const isSinglePhone = battle.dualViewMode === 'single-phone';
+  const side = getSideLabels(battle);
+  /** 結束回合前補上忘了領的指揮點；和換人算同一步，按一次復原就都回去 */
+  const endWithMissedCp = (end: () => void): string => {
+    const missed = claimMissedCommandCp(battle);
+    asOneStep(() => {
+      if (missed) updateBattleWithUndo((b) => claimMissedCommandCp(b)?.battle ?? b);
+      end();
+    });
+    return missed ? `。這回合忘了領的指揮點已補上：${side.mine} +${missed.myAdded}、${side.opponent} +${missed.oppAdded}` : '';
+  };
   const handleEndTurn = () => {
     guardTouch(() => {
-      handoffDualTurn();
+      const missedZh = endWithMissedCp(handoffDualTurn);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       const next = useAppStore.getState().battle;
       if (!next || next.isFinished) return;
       const slot = next.players?.[getActivePlayer(next)];
       notify(
-        `${isSinglePhone ? '已交棒，' : ''}第 ${next.round} 回合：輪到${slot?.factionNameZh ?? '對手'}的指揮階段`,
+        `${isSinglePhone ? '已交棒，' : ''}第 ${next.round} 回合：輪到${slot?.factionNameZh ?? '對手'}的指揮階段${missedZh}`,
         'success'
       );
     });
@@ -430,7 +441,6 @@ export const BattleHudPage: React.FC = () => {
     battle.players && battle.phase === 'fight' && !isOpponentTurn
   );
 
-  const side = getSideLabels(battle);
 
   const handlePrimaryAdvance = () => {
     if (isDualFightHandoff) {
@@ -438,7 +448,12 @@ export const BattleHudPage: React.FC = () => {
       return;
     }
     guardTouch(() => {
-      advancePhase();
+      if (battle.phase === 'fight') {
+        const missedZh = endWithMissedCp(advancePhase);
+        if (missedZh) notify(missedZh.slice(1), 'success');
+      } else {
+        advancePhase();
+      }
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     });
   };
@@ -1187,7 +1202,7 @@ export const BattleHudPage: React.FC = () => {
             );
           })()}
 
-          <ReactionBar battle={battle} faction={faction} />
+          <ReactionLine battle={battle} />
           {/* 對手移動階段：對手的預備隊進場，或我方用「快速介入」提早進場 */}
           {isOpponentTurn && battle.phase === 'movement' && battle.round >= 2 && (
             <>

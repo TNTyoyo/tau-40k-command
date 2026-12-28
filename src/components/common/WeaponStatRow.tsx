@@ -1,5 +1,6 @@
 import React from 'react';
 import { TermLink } from '../../core/glossary-parser.tsx';
+import { PENDING_WEAPON_NOTE_ZH } from '../../core/pending-data.ts';
 import type { WeaponProfile } from '../../types/schema.ts';
 
 /** One weapon's numbers with Chinese labels; tapping a cell explains it in plain language. */
@@ -28,3 +29,17 @@ export const WeaponStatRow: React.FC<{ weapon: WeaponProfile }> = ({ weapon: w }
     </div>
   );
 };
+
+/** 數值表寫不下的提醒：額外效果，以及還沒核對的數值 */
+export const WeaponNotes: React.FC<{ weapon: WeaponProfile }> = ({ weapon: w }) =>
+  w.noteZh || w.statsPending ? (
+    <p data-testid="weapon-notes" className="text-xs leading-relaxed text-[var(--text-muted)]">
+      {w.noteZh}
+      {w.statsPending && (
+        <span className="block">
+          <b>待核對：</b>
+          {PENDING_WEAPON_NOTE_ZH}
+        </span>
+      )}
+    </p>
+  ) : null;

@@ -1597,6 +1597,22 @@ export interface ClaimCommandCpOptions {
   phaseContextZh: string;
 }
 
+/**
+ * 熟手清單可以不領指揮點就直接結束回合；規則是自動拿，所以補上。
+ * 這一輪自己用「＋」加過點數的人是手動記帳，不補，免得多算。
+ */
+export function claimMissedCommandCp(battle: ActiveBattleState): ClaimCommandCpResult | null {
+  if (isCommandCpClaimed(battle)) return null;
+  if (battle.cpLedger.some((e) => e.round === battle.round && e.delta > 0 && e.reason.startsWith('HUD 手動'))) return null;
+  const ability = getActiveWarlordCpAbility(battle.liveUnits, battle.factionId);
+  return applyCommandPhaseCpClaim(battle, {
+    warlordNameZh: battle.liveUnits.find((u) => u.isWarlord)?.nameZh,
+    warlordAbilityZh: ability?.nameZh,
+    canClaimWarlordBonus: Boolean(ability),
+    phaseContextZh: '回合結束補領指揮點：',
+  });
+}
+
 export interface ClaimCommandCpResult {
   battle: ActiveBattleState;
   myAdded: number;

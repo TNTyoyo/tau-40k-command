@@ -3,6 +3,9 @@ import type { UnitDatasheet } from '../types/schema.ts';
 /** Shown wherever a unit's weapons or abilities were never checked against the 11th edition source. */
 export const UNVERIFIED_UNIT_NOTE_ZH = '武器數值與技能尚未核對 11 版官方資料，請以官方 40K App 為準。';
 
+/** 強化給的武器：數值寫在付費規則書裡，公開文件查不到。 */
+export const PENDING_WEAPON_NOTE_ZH = '這把武器的數值還沒查到官方公開文件，請對一下你的規則書或官方 App。';
+
 const MARKER = /(?:\/\/\s*)?TODO:?\s*(?:待勘誤核對\s*\(11E\)|11E)(?:\s*待查證)?/g;
 const ENGLISH_KEYS = new Set(['ruleText', 'ruleName', 'sourceNote']);
 

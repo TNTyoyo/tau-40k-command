@@ -44,7 +44,8 @@ export function getRollReminders(input: {
   for (const u of group.length > 0 ? group : [unit]) {
     const enh: Enhancement | undefined = findEnhancement(baseline, u.enhancementId);
     const text = enh?.textZh ?? enh?.textEn ?? '';
-    if (enh && relevant(text)) {
+    // 強化本身是武器時，擲骰卡的武器選單已經有它，數字也算好了
+    if (enh && !enh.grantsWeapon && relevant(text)) {
       out.push({ id: `${u.instanceId}-${enh.id}`, labelZh: `強化「${plainName(enh)}」（${u.nameZh}）`, textZh: text });
     }
   }

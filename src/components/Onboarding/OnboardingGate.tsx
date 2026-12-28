@@ -20,6 +20,7 @@ import {
   type FactionGroupId,
 } from '../../core/faction-catalog.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { matchesFactionSearch, STARTER_WORDS } from '../../core/faction-search.ts';
 import { getDefaultPracticeOpponentId } from '../../core/ready-rosters.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -142,7 +143,15 @@ export const OnboardingGate: React.FC = () => {
     return [...matches].sort((a, b) => rank(a.id) - rank(b.id));
   }, [groupFilter, search]);
 
-  if (hasCompletedOnboarding && !onboardingOpen) {
+  const isGateOpen = !hasCompletedOnboarding || onboardingOpen;
+  const goBack = () => setIntent(intent === 'confirm-practice' ? practiceFrom : 'menu');
+  useBackStep(isGateOpen && intent !== 'menu', () => {
+    // 測驗做到一半，返回鍵先回上一題
+    if (intent === 'quiz' && quiz.step > 0) setQuiz({ ...quiz, step: quiz.step - 1 });
+    else goBack();
+  });
+
+  if (!isGateOpen) {
     return null;
   }
 
@@ -197,7 +206,7 @@ export const OnboardingGate: React.FC = () => {
           {intent !== 'menu' ? (
             <button
               type="button"
-              onClick={() => setIntent(intent === 'confirm-practice' ? practiceFrom : 'menu')}
+              onClick={goBack}
               className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
               aria-label={intent === 'one-minute' || intent === 'lessons' || intent === 'quiz' ? '返回首頁' : intent === 'rule-lookup' ? '返回首頁' : '返回上一題'}
             >
