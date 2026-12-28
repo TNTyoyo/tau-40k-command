@@ -48,6 +48,7 @@
       "ruleNameZh": "仇恨焦點 (Focus of Hatred)",
       "ruleText": "At the start of your Command phase, select one enemy unit as your focus of hatred. Until your next Command phase, HERETIC ASTARTES models (excluding DAMNED) re-roll Hit rolls against it.",
       "ruleTextZh": "我方指揮階段開始時指定 1 個敵方單位為「仇恨焦點」：直到下個我方指揮階段，全軍叛變阿斯塔特（非受詛者）對其攻擊皆可全重擲命中！",
+      "helpZh": "每回合指定一個敵人，幾乎全軍打它都能重擲沒打中的骰子",
       "enhancements": [
         {
           "id": "csm-enh-eager-for-vengeance",
@@ -289,6 +290,7 @@
       "ruleNameZh": "混沌印記 (Marks of Chaos)",
       "ruleText": "Each non-Epic Hero unit selects KHORNE, TZEENTCH, NURGLE, SLAANESH, or CHAOS UNDIVIDED. Passing a Dark Pact grants 5+ Critical Hits (Khorne Melee Lethal, Tzeentch Ranged Lethal, Nurgle Ranged Sustained, Slaanesh Melee Sustained) or re-roll Hit 1s (Undivided).",
       "ruleTextZh": "非具名英雄單位各自選擇恐虐／奸奇／納垢／色孽／混沌無分印記。黑暗契約檢定通過時解鎖 5+ 爆擊（恐虐近戰致命、奸奇遠程致命、納垢遠程持續、色孽近戰持續；無分重擲命中 1）！",
+      "helpZh": "每隊選一位邪神，立下黑暗契約時更容易打出暴擊",
       "enhancements": [
         {
           "id": "csm-enh-eye-of-tzeentch",
@@ -471,6 +473,7 @@
       "ruleNameZh": "劫掠與洗劫 (Raiders and Reavers)",
       "ruleText": "Ranged weapons equipped by HERETIC ASTARTES models gain [ASSAULT]. Attacks targeting an enemy within range of an objective marker improve AP by 1.",
       "ruleTextZh": "全軍叛變阿斯塔特遠程武器獲得 [突擊 (ASSAULT)]；攻擊據點範圍內的敵軍時，穿透力 AP 再額外改善 1！",
+      "helpZh": "突進後還能射擊，打據點上的敵人更能穿甲",
       "enhancements": [
         {
           "id": "csm-enh-despots-claim",
@@ -651,6 +654,7 @@
       "ruleNameZh": "實驗改造強化 (Experimental Augmentations)",
       "ruleText": "Start of battle: pick 1 or roll 2D6 (Fabius Bile Warlord may re-roll 1 or both) for army-wide Infantry buffs: 1(+1A melee), 2(+2\"M), 3(+1WS), 4(+1T), 5(+1S melee), 6(+1BS).",
       "ruleTextZh": "開戰前為全軍非受詛者步兵自選 1 項，或擲 2D6 隨機抽 2 項全場強化（法比烏斯・拜爾為戰帥可重擲）：1 近戰+1A／2 +2\"M／3 +1WS／4 +1T／5 近戰+1S／6 +1BS。",
+      "helpZh": "開戰前替步兵選一種身體改造，用整場",
       "enhancements": [
         {
           "id": "csm-enh-helm-of-all-seeing",
@@ -883,6 +887,7 @@
       "ruleNameZh": "暴君激勵 (Tyrannical Motivation)",
       "ruleText": "In your Command phase, choose +1 to Hit (Huron's Elite) OR Fall Back, shoot & charge (Mobile Marauders) for INFANTRY. Units visible to HURON BLACKHEART gain both!",
       "ruleTextZh": "我方指揮階段為步兵擇一啟動「全攻擊命中 +1」或「撤退後可射擊與衝鋒」；只要該單位可見「黑心休倫」，則同時享有兩項效果！",
+      "helpZh": "每回合選步兵打得更準，或撤退後還能射擊和衝鋒",
       "enhancements": [
         {
           "id": "csm-enh-dread-reputation",
@@ -1103,6 +1108,7 @@
       "ruleNameZh": "魂鑄之債 (Debt to the Soul Forge)",
       "ruleText": "When a DAEMON VEHICLE makes a Dark Pact, it may invoke its contract (-1 to Ld test) to gain +1 to ranged Wounds and +2 melee Attacks.",
       "ruleTextZh": "惡魔載具締結黑暗契約時可追加「契約超載」（領導檢定 -1）：本階段遠程致傷 +1 且近戰攻擊次數 +2！",
+      "helpZh": "惡魔載具可以冒險換更痛的攻擊",
       "enhancements": [
         {
           "id": "csm-enh-forges-blessing",
@@ -1289,6 +1295,7 @@
       "ruleNameZh": "鋼鐵堅韌 (Iron Fortitude)",
       "ruleText": "Each time a ranged attack with Strength > Toughness targets a non-DAMNED HERETIC ASTARTES unit, subtract 1 from the Wound roll.",
       "ruleTextZh": "敵方遠程攻擊若力量 S 大於我方非受詛者單位耐力 T，敵方致傷擲骰 -1！",
+      "helpZh": "被強力武器遠程攻擊時，更不容易受傷",
       "enhancements": [
         {
           "id": "csm-enh-bastion-plate",
@@ -1483,6 +1490,7 @@
       "ruleNameZh": "誤導大師 (Masters of Misdirection)",
       "ruleText": "Declare Battle Formations: grant Infiltrators to up to 2/3/4 LEGIONARIES and 2/3/4 CULTIST MOB units (plus non-Epic attached Characters).",
       "ruleTextZh": "開戰前可賦予最多 2/3/4 隊軍團戰士與 2/3/4 隊邪教徒暴民（含附掛非具名角色）[滲透者 (Infiltrators)]！",
+      "helpZh": "好幾隊步兵能在開戰前先部署到前方",
       "enhancements": [
         {
           "id": "csm-enh-cursed-fang",
@@ -1717,6 +1725,7 @@
       "ruleNameZh": "恐懼降臨光環 (Terror Descends)",
       "ruleText": "In opponent's Battle-shock step, below-starting-strength enemies within 12\" take Battle-shock; all Battle-shock tests within 12\" suffer -1.",
       "ruleTextZh": "敵方指揮階段，我軍 12\" 內凡受損敵軍即須震撼檢定，且 12\" 內所有敵方震撼檢定 -1！",
+      "helpZh": "讓附近受傷的敵人更容易動搖",
       "enhancements": [
         {
           "id": "csm-enh-eater-of-dread",
@@ -1911,6 +1920,7 @@
       "ruleNameZh": "絕望虔誠 (Desperate Devotion)",
       "ruleText": "TRAITOR GUARDSMEN SQUAD gains BATTLELINE. DAMNED units may make a Desperate Pact (Ld test, fail=D3 MW) when moving/charging for +2\" Move and +2 to Charge.",
       "ruleTextZh": "叛徒衛兵獲得 [戰線]；受詛者單位移動或衝鋒時可締結「絕望契約」（領導檢定失敗 D3 致命傷），獲得移動 +2\" 與衝鋒 +2！",
+      "helpZh": "帶大量凡人，冒險扣血換走更遠、衝更遠",
       "enhancements": [
         {
           "id": "csm-enh-amulet-of-tainted-vigour",
@@ -2111,6 +2121,7 @@
       "ruleNameZh": "魂鑄恩賜 (Soul Forge Boons)",
       "ruleText": "VEHICLES gain DAEMON. VEHICLES, LORD DISCORDANT and VASHTORR gain SOUL FORGE and a 5+ invulnerable save.",
       "ruleTextZh": "全軍載具獲 [惡魔]；載具、不和諧領主與瓦什托爾獲 [魂鑄] 關鍵字與 5+ 無敵豁免！",
+      "helpZh": "載具多一道防護骰，擋得住更強的武器",
       "enhancements": [
         {
           "id": "csm-enh-crown-of-worms",
@@ -2333,7 +2344,6 @@
     },
     {
       "id": "csm-nightmare-hunt",
-      "helpZh": "打得更準更痛、削弱對手、撐久一點",
       "nameEn": "Nightmare Hunt",
       "nameZh": "噩夢獵殺（互斥 NIGHTMARE・恐懼獵手）",
       "dpCost": 2,
@@ -2345,6 +2355,7 @@
       "ruleNameZh": "恐懼具象化 (Terror Made Manifest)",
       "ruleText": "12\" aura forces -1 Battle-shock on wounded enemies. +1 to Hit vs Below Half-strength; +1 to Wound vs Battle-shocked; Battle-shocked enemies suffer -1 to Hit you.",
       "ruleTextZh": "12\" 光環迫使減員敵軍 -1 震撼檢定；攻擊半血敵軍命中 +1、攻擊震撼敵軍致傷 +1、震撼敵軍打我軍命中 -1！",
+      "helpZh": "專打受傷和動搖的敵人：打得更準更痛，也更難被它們打中",
       "enhancements": [
         {
           "id": "csm-enh-greyveil-hex",
@@ -2545,6 +2556,7 @@
       "ruleNameZh": "不為人奴／血仇目標 (Slaves to None)",
       "ruleText": "Lose Dark Pacts & Cults of the Dark Gods; all ranged weapons gain [ASSAULT]. Pick 1 Vendetta target each Command phase (full Hit re-rolls). Movement phase: take Battle-shock to Fall Back & shoot/charge or Advance & charge.",
       "ruleTextZh": "失去黑暗契約與四神盟軍，換取全遠程武器 [突擊]＋每回合指定「血仇目標」全重擲命中；移動階段可進行震撼檢定解鎖撤退射衝或推進衝鋒！",
+      "helpZh": "放棄黑暗契約，換成突進後能射擊，每回合還能集火一個目標",
       "enhancements": [
         {
           "id": "csm-enh-empyric-symbiote",
@@ -2732,6 +2744,7 @@
       "ruleNameZh": "亞空間傳送門 (Warp Portals)",
       "ruleText": "End of opponent's turn: lift up to 1 (1000pts) / 2 (2000pts) / 3 (3000pts) unengaged TERMINATOR, OBLITERATORS, or MUTILATORS units into Strategic Reserves.",
       "ruleTextZh": "對手回合結束時，可收起最多 1／2／3 隊未接戰終結者、毀滅者或殘虐者進戰略預備隊，下回合再次深打！",
+      "helpZh": "終結者和毀滅者能收回預備隊，下回合再空降",
       "enhancements": [
         {
           "id": "csm-enh-akshurs-binding-runes",
@@ -2954,6 +2967,7 @@
       "ruleNameZh": "靈能泉源 (Empyric Wellspring)",
       "ruleText": "Non-Daemon PSYKERS making a Dark Pact gain +1 S ranged; non-Khorne DAEMON PRINCES making a Dark Pact gain +2 S and +1 AP melee.",
       "ruleTextZh": "非惡魔靈能者締結黑暗契約時遠程力量 +1；非恐虐惡魔王親近戰締結契約時力量 +2、穿透 +1！",
+      "helpZh": "靈能者射擊更有力，惡魔王親近戰更有力",
       "enhancements": [
         {
           "id": "csm-enh-conduit-of-chaos",
@@ -3055,6 +3069,7 @@
       "ruleNameZh": "毀滅之雨 (Rain of Ruin)",
       "ruleText": "Friendly HAVOCS and OBLITERATORS units' ranged attacks gain [HEAVY].",
       "ruleTextZh": "友軍浩劫小隊與毀滅者單位的所有遠程攻擊獲得 [重型 (HEAVY)]！",
+      "helpZh": "浩劫小隊和毀滅者待在原地射擊時更準",
       "enhancements": [
         {
           "id": "csm-enh-eye-of-oblivion",
@@ -3154,7 +3169,6 @@
     },
     {
       "id": "csm-murdertalon-raiders",
-      "helpZh": "打得更準更痛、撐久一點",
       "nameEn": "Murdertalon Raiders",
       "nameZh": "殺戮利爪劫掠團（1 DP・互斥 NIGHTMARE）",
       "dpCost": 1,
@@ -3166,6 +3180,7 @@
       "ruleNameZh": "獵殺弱者 (Prey on the Weak)",
       "ruleText": "INFANTRY FLY units re-roll Hit 1s vs Battle-shocked or <= half-strength targets, and such enemies suffer -1 to Hit them.",
       "ruleTextZh": "飛行步兵攻擊震撼或半血以下目標時重擲命中 1，且該類敵軍反擊時命中 -1！",
+      "helpZh": "會飛的步兵專打動搖或殘血的敵人，更準也更安全",
       "enhancements": [
         {
           "id": "csm-enh-pact-of-cursed-pinions",
@@ -5358,7 +5373,7 @@
           "nameZh": "殘酷獵手",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，貼近 (Pile-in) 與鞏固移動改為最多 6\"。"
+          "textZh": "帶領部隊時，集結 (Pile-in) 與重整移動改為最多 6\"。"
         }
       ],
       "leaderTargets": [

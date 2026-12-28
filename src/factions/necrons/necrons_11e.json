@@ -50,6 +50,7 @@
       "ruleNameZh": "指揮協議 (Command Protocols)",
       "ruleText": "While a NECRONS CHARACTER model is leading a unit, each time a model in that unit makes an attack, add 1 to the Hit roll!",
       "ruleTextZh": "只要單位有死靈角色帶領，全單位遠近攻擊命中一律 +1！（超級直覺新手首選，附帶即時復活角色與戰損即時復生計謀！）",
+      "helpZh": "有角色帶的部隊，遠近攻擊都更準",
       "enhancements": [
         {
           "id": "nec-enh-enaegic-dermal-bond",
@@ -247,6 +248,7 @@
       "ruleNameZh": "無情猛攻 (Relentless Onslaught)",
       "ruleText": "Non-Monster models gain +1 to Hit against enemies on objectives; non-Titanic VEHICLE and MOUNTED ranged weapons gain [ASSAULT]!",
       "ruleTextZh": "非巨獸單位攻擊據點上敵軍命中 +1；非泰坦載具與騎乘單位（末日方舟、重毀滅者等）全部遠程武器獲 [突擊]！",
+      "helpZh": "打據點上的敵人更準，載具突進後還能射擊",
       "enhancements": [
         {
           "id": "nec-enh-chrono-impedance",
@@ -439,6 +441,7 @@
       "ruleNameZh": "能量矩陣 (Power Matrix)",
       "ruleText": "CRYPTEK and CANOPTEK units re-roll Hit 1s, or FULL Hit re-rolls while wholly within your Power Matrix (your DZ + NML/opp DZ if you control >= half its objectives)!",
       "ruleTextZh": "靈巫與冥工單位攻擊重擲命中 1；位於能量矩陣（我方部署區或掌控半數據點之中場／敵區）內時改為「全重擲命中」！",
+      "helpZh": "靈巫和冥工單位打得更準，占住地盤後更明顯",
       "enhancements": [
         {
           "id": "nec-enh-autodivinator",
@@ -668,6 +671,7 @@
       "ruleNameZh": "超相傳送 (Hyperphasing)",
       "ruleText": "End of opponent's turn: lift up to 1 (1000pts) / 2 (2000pts) / 3 (3000pts) unengaged NECRONS units into Strategic Reserves!",
       "ruleTextZh": "對手回合結束時，可將最多 1（1,000 分）／2（2,000 分）／3（3,000 分）個未接戰單位直接收回戰略預備隊，下回合全圖奇襲！",
+      "helpZh": "每回合能收回幾隊，下回合換地方進場",
       "enhancements": [
         {
           "id": "nec-enh-arisen-tyrant",
@@ -862,6 +866,7 @@
       "ruleNameZh": "殲滅協議 (Annihilation Protocol)",
       "ruleText": "DESTROYER CULT and FLAYED ONES re-roll Charges (+1 vs Below Half-strength); DESTROYER CULT ranged attacks vs closest eligible target gain +1 AP!",
       "ruleTextZh": "毀滅教派與剝皮者可重擲衝鋒（目標半血以下衝鋒再 +1）；毀滅教派射擊最近敵軍穿透 AP 改善 1！",
+      "helpZh": "毀滅教派和剝皮者更容易衝鋒成功，射最近的敵人更能穿甲",
       "enhancements": [
         {
           "id": "nec-enh-eldritch-nightmare",
@@ -1013,7 +1018,7 @@
           "targetEn": "One DESTROYER CULT / FLAYED ONES.",
           "targetZh": "毀滅教派或剝皮者。",
           "effectEn": "Pile-in and Consolidate up to 6\"!",
-          "effectZh": "擁擠與鞏固距離增至 6\"！",
+          "effectZh": "集結與重整距離增至 6\"！",
           "targetKeywords": [
             "DESTROYER CULT",
             "FLAYED ONES"
@@ -1075,6 +1080,7 @@
       "ruleNameZh": "可敬之敵 (Worthy Foes)",
       "ruleText": "Command phase: pick 1 enemy unit; NOBLE, LYCHGUARD and TRIARCH units gain +1 to Wound against it!",
       "ruleTextZh": "指揮階段指定 1 個敵方單位，全軍貴族、巫妖衛隊與三聖庭（含沉默之王！）對其致傷 +1！",
+      "helpZh": "每回合指定一個敵人，貴族和巫妖衛隊打它更容易打傷",
       "enhancements": [
         {
           "id": "nec-enh-eternal-conqueror",
@@ -1289,6 +1295,7 @@
       "ruleNameZh": "科技巫術強化 (Technosorcerous Augmentations)",
       "ruleText": "CRYPTEK ranged weapons gain [ASSAULT]. When a CRYPTEK unit shoots, grant its ranged weapons 1 of: [ANTI-INFANTRY 3+], [ANTI-MOUNTED 4+], [ASSAULT], [HEAVY], or [IGNORES COVER]!",
       "ruleTextZh": "靈巫單位射擊時每次皆可五選一賦予全隊遠程武器：[反步兵 3+]／[反騎乘 4+]／[突擊]／[重型]／[無視掩體]！",
+      "helpZh": "靈巫的小隊每次射擊前，能挑一種武器加成",
       "enhancements": [
         {
           "id": "nec-enh-atomic-disintegrators",
@@ -1497,6 +1504,7 @@
       "ruleNameZh": "冰冷狂熱 (Cold Fervour)",
       "ruleText": "+2 Strength to all DESTROYER CULT weapons! First time each turn a Destroyer unit destroys or halves an enemy, other non-Monster/Titanic NECRONS also gain +2 S!",
       "ruleTextZh": "所有毀滅教派武器力量 S +2！每回合首個毀滅教派擊殺或打半敵軍後，全軍其餘非巨獸／非泰坦單位同步力量 +2！",
+      "helpZh": "毀滅教派的武器更有力，殺敵後其他部隊也會變強",
       "enhancements": [
         {
           "id": "nec-enh-cursed-circlet",
@@ -1710,6 +1718,7 @@
       "ruleNameZh": "宇宙扭曲 (Cosmic Distortion)",
       "ruleText": "NECRONS MONSTERS (C'tan Shards) radiate a 6\" Distortion Field (9\" for 3 MW): enemies within are unravelling and suffer +1 AP from all attacks!",
       "ruleTextZh": "星神碎塊常駐 6\" 解離光環（可自損 3 致命傷擴至 9\"），範圍內敵軍承受所有攻擊時穿透 AP 額外改善 1！",
+      "helpZh": "星神碎塊附近的敵人，護甲更容易被打穿",
       "enhancements": [
         {
           "id": "nec-enh-animus-damper",
@@ -1913,6 +1922,7 @@
       "ruleNameZh": "高機動協議 (Hypermotility Protocols)",
       "ruleText": "IMMORTALS and NECRON WARRIORS ranged attacks gain [ASSAULT], and Advancing does not stop them from starting Actions!",
       "ruleTextZh": "死靈戰士與不朽者全遠程獲 [突擊]，且推進後依然可以執行任務動作！",
+      "helpZh": "戰士和不朽者突進後，還能射擊和做任務",
       "enhancements": [
         {
           "id": "nec-enh-enlivened-sentinels",
@@ -2022,6 +2032,7 @@
       "ruleNameZh": "跨維部署 (Transdimensional Deployment)",
       "ruleText": "TOMB BLADES gain Deep Strike and +1 to ranged Hit rolls on the turn they arrive from Reserves!",
       "ruleTextZh": "墓刃飛艇全體獲 [深度打擊]，且進場當回合遠程射擊命中 +1！",
+      "helpZh": "墓刃能空降進場，進場那回合射得更準",
       "grantsDeepStrikeToUnitIds": [
         "nec-tomb-blades"
       ],
@@ -2140,6 +2151,7 @@
       "ruleNameZh": "充能引擎 (Empowered Engines)",
       "ruleText": "Friendly NECRONS TITANIC FLY units (Monolith, Obelisk, Tesseract Vault) gain +6\" Move!",
       "ruleTextZh": "友軍泰坦飛行巨構（巨石碑、方尖碑、超立方寶庫）移動力直接 +6\"！",
+      "helpZh": "巨石碑這類飛行巨構，每次多走 6 吋",
       "enhancements": [
         {
           "id": "nec-enh-mortality-shroud",

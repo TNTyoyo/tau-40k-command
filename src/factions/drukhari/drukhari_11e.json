@@ -48,6 +48,7 @@
       "ruleNameZh": "苦痛聯盟（開局每組陰謀團／女巫／血伶師組合 +2 痛苦標記，最高 +6！）",
       "ruleText": "Start of battle: gain 2 Pain tokens for each pair your army contains: Archon+Kabalites, Succubus+Wyches, Haemonculus+Wracks (cumulative up to +6 Pain tokens!).",
       "ruleTextZh": "開局時軍表每同時包含一組「執政官＋陰謀團戰士」、「女巫領袖＋女巫」、「血伶師＋苦役」，即額外 +2 枚痛苦標記（三組齊全直接開局 +6 枚！）！",
+      "helpZh": "三大派系都帶，開局就有更多痛苦標記",
       "enhancements": [
         {
           "id": "dr-enh-rr-crucible",
@@ -253,6 +254,7 @@
       "ruleNameZh": "殘酷之雨（所有單位下車當回合遠程 [無視掩體]、近戰 [長矛]！）",
       "ruleText": "Each time a DRUKHARI unit disembarks from a TRANSPORT, until end of turn its ranged weapons gain [IGNORES COVER] and melee weapons gain [LANCE].",
       "ruleTextZh": "全軍黑暗靈族從運輸艇下車當回合，遠程獲得 [無視掩體]，近戰獲得 [長矛]（衝鋒 +1 致傷）！",
+      "helpZh": "剛下車的部隊射擊不管掩體，衝鋒後更痛",
       "enhancements": [
         {
           "id": "dr-enh-sa-shroud",
@@ -446,6 +448,7 @@
       "ruleNameZh": "冷酷賭局（最多帶 500/1000/1500 分小丑・勝方重擲命中 1、敗方重擲命中＋致傷 1！）",
       "ruleText": "Can include up to 500/1000/1500 pts of HARLEQUINS. Drukhari start winning the wager; killing an enemy flips winning side. Winning side re-rolls Hit 1s; losing side re-rolls Hit 1s AND Wound 1s!",
       "ruleTextZh": "開放編入高達半軍小丑盟軍！擊殺敵軍即翻轉賭局領先方：領先方全軍重擲命中 1，落後方全軍同時重擲命中 1 與致傷 1！",
+      "helpZh": "能帶小丑一起上場，兩軍比賽殺敵，打得更準",
       "enhancements": [
         {
           "id": "dr-enh-rw-arch",
@@ -637,6 +640,7 @@
       "ruleNameZh": "謀殺議程（開局選懸賞契約獲精準／連擊 1／致命命中，完成 +3 痛苦！）",
       "ruleText": "Start of R1 select 1 Contract (Character -> [PRECISION]; Infantry/Mounted -> [SUSTAINED HITS 1]; Monster/Vehicle -> [LETHAL HITS]) for KABAL & BLADES FOR HIRE. Completing Contract grants +3 Pain tokens! Shares [KABAL] tag.",
       "ruleTextZh": "第 1 輪開局自選暗殺契約賦予陰謀團與雇傭刀刃 [精準]／[連擊 1]／[致命命中]，完成懸賞直接 +3 枚痛苦標記！",
+      "helpZh": "陰謀團接一張懸賞，打得更強，完成還有獎勵",
       "enhancements": [
         {
           "id": "dr-enh-kc-net",
@@ -835,7 +839,6 @@
     },
     {
       "id": "drukhari-spectacle-of-spite",
-      "helpZh": "女巫每回合多一種強化",
       "nameEn": "Spectacle of Spite",
       "nameZh": "怨恨盛宴（2 DP · [WYCH CULT 互斥]・六大戰鬥藥劑！）",
       "dpCost": 2,
@@ -846,6 +849,7 @@
       "ruleNameZh": "戰鬥藥劑（每輪自選 1 項或隨機 2 項女巫教派藥劑：+1A/+2\"M/+1WS/+1T/+1S！）",
       "ruleText": "Start of Command phase choose 1 Combat Drug (no repeats) or roll 2 randomly for WYCH CULT: Adrenalight (+1A), Hypex (+2\"M), Serpentin (+1WS), Painbringer (+1T), Grave Lotus (+1S), Splintermind (+1Ld/+1BS). Shares [WYCH CULT] tag.",
       "ruleTextZh": "每輪我方指揮階段自選 1 項（或隨機擲 2 項）女巫教派戰鬥藥劑全軍生效！",
+      "helpZh": "女巫每回合換一種藥劑來強化",
       "enhancements": [
         {
           "id": "dr-enh-ss-chrono",
@@ -1049,6 +1053,7 @@
       "ruleNameZh": "縫合畸體（全血伶密會被 S>T 攻擊時敵致傷 -1！）",
       "ruleText": "Attacks targeting HAEMONCULUS COVENS with Strength > Toughness get -1 to Wound rolls. Shares [COVENS] tag.",
       "ruleTextZh": "所有針對血伶密會單位且力量高於韌性的攻擊一律致傷 -1！",
+      "helpZh": "血伶密會的部隊更不怕強力武器",
       "enhancements": [
         {
           "id": "dr-enh-cc-art",
@@ -1262,6 +1267,7 @@
       "ruleNameZh": "契約收割（陰謀團／雇傭刀刃遠程獲 [連擊 1：非怪獸／載具]）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "陰謀團與雇傭刀刃的遠程攻擊獲得 [連擊 1：非怪獸／載具]；本回合衝鋒過的這類單位近戰攻擊 +1S。",
+      "helpZh": "陰謀團射步兵類目標時，擲出 6 會多打中一下",
       "enhancements": [
         {
           "id": "dr-enh-ka-cont",
@@ -1375,6 +1381,7 @@
       "ruleNameZh": "精準殘暴（女巫教派近戰獲 [致命命中：非怪獸／載具]）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "女巫教派近戰攻擊獲得 [致命命中：非怪獸／載具]；本回合衝鋒過的女巫教派單位近戰攻擊 +1S。",
+      "helpZh": "女巫近戰打步兵類目標時，擲出 6 直接打傷",
       "enhancements": [
         {
           "id": "dr-enh-es-hyper",
@@ -1483,6 +1490,7 @@
       "ruleNameZh": "至暗技藝（克羅諾斯與塔洛斯被 S>T 攻擊時敵致傷 -1）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "克羅諾斯與塔洛斯韌性 T +2；本回合衝鋒過的血伶密會單位近戰攻擊 +1S。",
+      "helpZh": "克羅諾斯和塔洛斯更耐打，血伶密會衝鋒後更有力",
       "enhancements": [
         {
           "id": "dr-enh-tt-elixir",
@@ -1687,7 +1695,7 @@
           "nameZh": "猛攻",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，貼近 (Pile-in) 與鞏固移動改為最多 6\"。"
+          "textZh": "帶領部隊時，集結 (Pile-in) 與重整移動改為最多 6\"。"
         },
         {
           "id": "dr-drazhar-silent-executioner",

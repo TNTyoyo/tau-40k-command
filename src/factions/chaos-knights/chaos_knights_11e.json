@@ -19,6 +19,7 @@
       "ruleNameZh": "惡意湧動（過 Ld 檢定賦能：+3\" M ／ 致命或連擊 1 ／ 5++ 或 6+ FNP！）",
       "ruleText": "In your Command phase, CHAOS KNIGHTS units can make a Malefic Surge (Ld test; fail = D3 MW) to become Empowered and spend it for +3\" Move, [LETHAL HITS]/[SUSTAINED HITS 1], or 5++ / FNP 6+.",
       "ruleTextZh": "我方指揮階段可發動「惡意湧動」（測 Ld，失敗扣 D3 致命傷）獲得賦能標記，單回合三選一爆發：①移動 +3\"、②射擊或近戰 [致命命中]/[連擊 1]、③防禦 5++ 或 6+ FNP！",
+      "helpZh": "每回合可冒一點扣血的險，換走更遠、打更痛或更耐打",
       "enhancements": [
         {
           "id": "ck-enh-il-best",
@@ -194,7 +195,6 @@
     },
     {
       "id": "ck-traitoris-lance",
-      "helpZh": "多選一種恐懼能力",
       "nameEn": "Traitoris Lance",
       "nameZh": "叛徒矛陣（恐懼典範）",
       "dpCost": 2,
@@ -205,6 +205,7 @@
       "ruleNameZh": "恐懼典範（R1 額外自選 +1 項恐懼能力！）",
       "ruleText": "At the start of the first battle round, after selecting one or more Dread abilities to be active for your army, you can select one additional Dread ability to be active for your army (cannot be random).",
       "ruleTextZh": "第一戰輪開始選完恐懼能力後，額外自選 +1 項不重複的「恐懼使者」能力立即生效至終局！",
+      "helpZh": "開局多選一種恐懼能力，用整場",
       "enhancements": [
         {
           "id": "ck-enh-tl-herald",
@@ -392,6 +393,7 @@
       "ruleNameZh": "暴君宮廷（大騎士 OC +2 ＋ 每輪免費 0 CP 黏著據點！）",
       "ruleText": "Improve OC of CHAOS KNIGHTS CHARACTER models by 2. Once per battle round, if your WARLORD is on the battlefield, use Claimed for the Dark Gods for 0CP.",
       "ruleTextZh": "全軍混沌騎士角色 OC +2（大騎士達 OC 12！）；戰帥在場每戰輪免費 0 CP 發動「獻予暗神」黏著據點！",
+      "helpZh": "大型騎士搶據點非常有力",
       "enhancements": [
         {
           "id": "ck-enh-ld-cel",
@@ -622,6 +624,7 @@
       "ruleNameZh": "標記獵物（戰犬獲戰線、3 台升角色 ＋ 打獵物全獲 [連擊 1]！）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "軍中須含 3 台以上戰犬；戰犬全數獲得 [戰線]，並指定 3 台成為 [角色]（可任戰帥、可配強化）。指揮階段標記 1 支敵軍，本回合戰犬攻擊它時可選 [致命命中] 或 [連擊 1]。",
+      "helpZh": "三台以上戰犬當主力，每回合圍攻同一個敵人",
       "enhancements": [
         {
           "id": "ck-enh-hp-howl",
@@ -860,6 +863,7 @@
       "ruleNameZh": "狼群主宰（2+ 台戰犬在光環內時，大騎士自己也吃光環！）",
       "ruleText": "While 2+ friendly WAR DOG models are within range of a TITANIC CHAOS KNIGHT's War Dog Aura ability, that TITANIC CHAOS KNIGHT is affected by that Aura ability as well.",
       "ruleTextZh": "只要有 2+ 台友軍戰犬在泰坦騎士的戰犬光環內，大騎士本身也同步享有自己的光環（如褻瀆者自己重擲命中 1、狂暴者近戰重擲命中 1）！",
+      "helpZh": "大騎士身邊有兩台戰犬時，自己也吃得到自己的光環",
       "enhancements": [
         {
           "id": "ck-enh-hh-asp",
@@ -1056,6 +1060,7 @@
       "ruleNameZh": "殲滅不配者（暴君騎士打震懾敵軍命中 +1！）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "友軍暴君騎士 (Knight Tyrant) 攻擊低於起始兵力（已受損）的敵軍時，命中 +1。",
+      "helpZh": "暴君騎士打已經受損的敵人時更準",
       "enhancements": [
         {
           "id": "ck-enh-bt-dom",
@@ -1168,6 +1173,7 @@
       "ruleNameZh": "嗅出恐懼（戰犬 12\" 內敵軍偵測距離 +6\"）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "友軍戰犬在射擊階段可標記 24\" 內 1 支可見敵軍，使其偵測距離 +3\"。",
+      "helpZh": "戰犬能標記一個敵人，讓它更難躲藏",
       "enhancements": [
         {
           "id": "ck-enh-hw-snarl",
@@ -1270,7 +1276,6 @@
     },
     {
       "id": "ck-iconoclast-fiefdom",
-      "helpZh": "帶盟友一起上場、搶據點",
       "nameEn": "Iconoclast Fiefdom",
       "nameZh": "破像領地（混沌凡人奴僕混編）",
       "dpCost": 1,
@@ -1281,6 +1286,7 @@
       "ruleNameZh": "卑微奴僕（可混編至多 500 分 DAMNED 凡人炮灰並重擲 Ld）",
       "ruleText": "You can include up to 500 pts of Damned units (Codex: CSM) in your army. Friendly Damned units re-roll Leadership rolls.",
       "ruleTextZh": "可混編至多 500 分 [DAMNED] 混沌凡人／邪教徒（見 CSM 軍書）搶點與獻祭，且凡人可重擲 Ld 骰！",
+      "helpZh": "能帶一批混沌凡人上場，幫忙搶據點",
       "enhancements": [
         {
           "id": "ck-enh-if-lash",

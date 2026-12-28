@@ -48,6 +48,7 @@
       "ruleNameZh": "天生戰士 (Born Soldiers)",
       "ruleText": "REGIMENT ranged attacks vs non-Monster/Vehicle targets gain [LETHAL HITS]; SQUADRON ranged attacks vs Monster/Vehicle targets gain [LETHAL HITS].",
       "ruleTextZh": "步兵團 (REGIMENT) 射擊非巨獸/載具獲 [致命命中]；裝甲中隊 (SQUADRON) 射擊巨獸/載具獲 [致命命中]！最均衡經典的新手首選（可再搭 1 DP 副分遣隊如橋頭堡突擊或標定部隊）。",
+      "helpZh": "步兵打步兵、戰車打大型目標時，擲出 6 直接打傷",
       "enhancements": [
         {
           "id": "am-enh-ca-death-mask",
@@ -289,6 +290,7 @@
       "ruleNameZh": "鐵血紀律 (Ruthless Discipline)",
       "ruleText": "Add 1 to the number of Orders each ASTRA MILITARUM OFFICER can issue. While affected by an Order, models re-roll Hit rolls of 1. Has ABHUMAN tag.",
       "ruleTextZh": "全軍所有軍官號令數量 +1，且任何領取號令的單位全攻擊重擲命中 1！具 [ABHUMAN] 互斥標籤。",
+      "helpZh": "軍官能多下一個號令，聽令的部隊打得更準",
       "enhancements": [
         {
           "id": "am-enh-gc-laud-hailer",
@@ -503,6 +505,7 @@
       "ruleNameZh": "鋼鐵履帶 (Iron Tread)",
       "ruleText": "Each time a SQUADRON unit Advances, auto-Advance +6\" and it can move within Engagement Range of enemies during that move (must end outside).",
       "ruleTextZh": "全軍裝甲中隊 (SQUADRON) 突進免擲骰固定 +6\"，搭配 1 CP 穿牆與突進射擊打造極速坦克洪流！",
+      "helpZh": "戰車突進不用擲骰，固定多走 6 吋",
       "enhancements": [
         {
           "id": "am-enh-hoe-calm-under-fire",
@@ -699,6 +702,7 @@
       "ruleNameZh": "裝甲之拳 (Armoured Fist)",
       "ruleText": "Each time an ASTRA MILITARUM model makes a ranged attack in a turn in which it disembarked from a TRANSPORT, add 1 to the Wound roll.",
       "ruleTextZh": "凡於本回合自運輸載具下車的星界軍模型，遠程攻擊一律 致傷骰 +1！奇美拉＋卡斯津／歐格林的終極機步玩法。",
+      "helpZh": "剛下車的步兵，射擊更容易打傷敵人",
       "enhancements": [
         {
           "id": "am-enh-ma-sacred-unguents",
@@ -914,6 +918,7 @@
       "ruleNameZh": "偽裝大師 (Masters of Camouflage)",
       "ruleText": "Friendly ASTRA MILITARUM units (excluding TITANIC units) have Stealth against ranged attacks made from more than 12\" away (v1.7). Has RECON tag.",
       "ruleTextZh": "全軍非泰坦星界軍單位被 12\" 外敵軍遠程射擊時一律擁有 [隱匿 Stealth]（且依 24.18 令敵方 [無視掩體] 無效）！具 [RECON] 互斥標籤（不可與標定部隊同選）。",
+      "helpZh": "幾乎全軍都更難被 12 吋外的敵人射中",
       "enhancements": [
         {
           "id": "am-enh-re-scare-gas",
@@ -1156,6 +1161,7 @@
       "ruleNameZh": "砲兵火力支援 (Artillery Support)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "每戰輪開始時三選一（1,000 分 2 隊／2,000 分 3 隊；前兩項只能選距我方所有模型 12\" 外的敵軍）：①徐進彈幕：對每支敵軍擲 D6，5+ 使其移動 -2\"、衝鋒 -2；②燃燒彈：敵軍失去掩體；③煙幕彈：友軍獲得 [隱匿]。",
+      "helpZh": "每輪選一種砲火：拖慢敵人、讓敵人沒掩體，或掩護自己人",
       "enhancements": [
         {
           "id": "am-enh-sr-legacy-sidearm",
@@ -1363,7 +1369,6 @@
     },
     {
       "id": "am-armoured-infantry",
-      "helpZh": "坦克也能聽軍官指揮",
       "nameEn": "Armoured Infantry",
       "nameZh": "裝甲步兵團（11E 新分遣隊・2 DP・全軍官指揮裝甲＋輕甲散兵機動）",
       "dpCost": 2,
@@ -1374,6 +1379,7 @@
       "ruleNameZh": "裝甲中隊指揮 (Squadron Command)",
       "ruleText": "Non-Artillery SQUADRON units with W <= 12 gain ARMOURED SKIRMISHER. All OFFICERS can issue Orders to SQUADRON units, plus unlock On My Signal Order (reactive D6\" move when enemy ends within 8\").",
       "ruleTextZh": "11 版全新分遣隊！血量 ≤12 之非火砲裝甲中隊獲 ARMOURED SKIRMISHER，全軍軍官皆可直接指揮坦克，並解鎖專屬號令「聽我訊號」（敵停 8\" 內反應移 D6\"）！",
+      "helpZh": "軍官也能指揮坦克，較輕的坦克能閃避靠近的敵人",
       "enhancements": [
         {
           "id": "am-enh-ai-master-manoeuvrist",
@@ -1569,7 +1575,6 @@
     },
     {
       "id": "am-steel-hammer",
-      "helpZh": "超重型坦克更強",
       "nameEn": "Steel Hammer",
       "nameZh": "鋼鐵巨鎚（11E 新分遣隊・2 DP・毒刃超重坦角色化＋貼臉爆破無減益）",
       "dpCost": 2,
@@ -1580,6 +1585,7 @@
       "ruleNameZh": "無休砲轟 (Ceaseless Cannonade)",
       "ruleText": "Select 1+ TITANIC units to gain CHARACTER (can take Enhancements & be Warlord!). TITANIC & SQUADRON units can shoot enemy units in Engagement Range (even Blast!) without -1 Hit penalty!",
       "ruleTextZh": "11 版毒刃超重坦專屬！可將超重型戰車升級為 CHARACTER（可裝強化甚至當戰帥！），且泰坦與坦克可無減益朝貼臉敵軍連開爆破砲，前提是該敵軍沒有與其他友軍接戰。",
+      "helpZh": "超重型坦克能當角色甚至戰帥，敵人貼上來也照樣開砲",
       "enhancements": [
         {
           "id": "am-enh-sh-engine-speaker",
@@ -1791,6 +1797,7 @@
       "ruleNameZh": "火區肅清 (Fire Zone Purge)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "暴風軍官任戰帥時，暴風兵升為戰線且 OC +1；本回合才進場或下車的暴風部隊，遠程攻擊命中 +1；暴風兵指揮小隊每階段 1 次可標記 18\" 內 1 支可見敵軍，友軍射擊它獲 [無視掩體]。",
+      "helpZh": "暴風兵剛進場或剛下車時，射得更準",
       "enhancements": [
         {
           "id": "am-enh-bs-bombast-vox",
@@ -1898,6 +1905,7 @@
       "ruleNameZh": "絕對紀律 (Absolutist Principles)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "盾牌歐格林、歐格林與鼠人狙擊手獲得 [ABHUMAN] 關鍵字；政委可下達「瞄準射擊」，也能對亞人單位下令；政委與鼠人每階段 1 次可標記 18\" 內 1 支可見敵軍，友軍射擊它獲 [無視掩體]。具 [ABHUMAN] 互斥標籤。",
+      "helpZh": "政委能指揮歐格林和鼠人，還能讓目標失去掩體",
       "enhancements": [
         {
           "id": "am-enh-aa-exemplar-duty",
@@ -2021,6 +2029,7 @@
       "ruleNameZh": "標定目標 (Designated Targets)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "偵察哨兵與具煙霧關鍵字的步兵：射擊階段可標定 24\" 內 1 支可見敵軍（偵測距離 +3\"），並可每階段 1 次標記 18\" 內 1 支敵軍，使友軍射擊它獲 [無視掩體]。具 [RECON] 互斥標籤。",
+      "helpZh": "偵察哨兵和帶煙霧的步兵標記敵人，讓全軍射它時不管掩體",
       "enhancements": [
         {
           "id": "am-enh-df-long-range-scout",

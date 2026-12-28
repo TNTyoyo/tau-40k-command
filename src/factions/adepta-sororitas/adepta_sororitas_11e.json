@@ -49,6 +49,7 @@
       "ruleNameZh": "殉道者之血 (The Blood of Martyrs)",
       "ruleText": "Each time an ADEPTA SORORITAS model from your army makes an attack, add 1 to the Hit roll if that model's unit is below its Starting Strength, and add 1 to the Wound roll as well if that model's unit is Below Half-strength.",
       "ruleTextZh": "每當友軍戰鬥修女模型發動攻擊時：若所屬單位低於起始人數，命中骰 +1；若已低於半血，致傷骰也同時 +1！越戰越勇、極度適合新手的經典分遣隊。",
+      "helpZh": "修女部隊傷亡越多，打得越準、越痛",
       "enhancements": [
         {
           "id": "as-enh-hm-saintly-example",
@@ -254,6 +255,7 @@
       "ruleNameZh": "神聖儀式 (Sacred Rites)",
       "ruleText": "Each ADEPTA SORORITAS unit from your army can perform up to two Acts of Faith per phase, instead of just one.",
       "ruleTextZh": "友軍每支戰鬥修女單位每階段最多可發動 2 次信仰奇蹟（而非 1 次）！搭配跳躍背包天使軍團光環計謀，極致放大奇蹟骰價值。",
+      "helpZh": "每支修女部隊一個階段可以用兩次奇蹟骰",
       "enhancements": [
         {
           "id": "as-enh-aof-divine-aspect",
@@ -456,6 +458,7 @@
       "ruleNameZh": "狂熱淨化 (Fervent Purgation)",
       "ruleText": "Ranged weapons equipped by ADEPTA SORORITAS models from your army have the [ASSAULT] ability, and each time an attack made with such a weapon targets a unit within 6\", add 1 to the Strength characteristic of that attack.",
       "ruleTextZh": "全軍修女遠程武器自動獲得 [突擊]（突進後仍可射擊），且射擊 6\" 內目標時力量 S +1！搭配火焰／熱熔與運輸車強攻無比痛快。",
+      "helpZh": "修女突進後還能射擊，6 吋內打得更有力",
       "enhancements": [
         {
           "id": "as-enh-bof-iron-surplice",
@@ -647,6 +650,7 @@
       "ruleNameZh": "正義使命 (Righteous Purpose)",
       "ruleText": "Celestian Sacresants gain +1 OC while not Battle-shocked. In your Command phase, select up to 3 ADEPTA SORORITAS units to become Righteous (+1\" M, +1 Ld, and +1 WS/BS for Battle Sisters, Celestian Insidiants, Celestian Sacresants & Paragon Warsuits). Has REVEREND tag.",
       "ruleTextZh": "未震懾的聖潔衛隊 OC +1；每輪我方指揮階段指定最多 3 隊進入「正義」狀態：+1\" 移動、+1 領導力，且修女／聖潔衛隊／聖潔潛行者／典範機甲 WS/BS 改善 1！具 [REVEREND] 互斥標籤。",
+      "helpZh": "每輪挑最多 3 隊修女或典範機甲，走更遠也打更準",
       "enhancements": [
         {
           "id": "as-enh-cof-eyes-of-the-oracle",
@@ -764,7 +768,7 @@
           "id": "as-st-cof-path-of-righteous",
           "detachmentId": "as-champions-of-faith",
           "nameEn": "Path of the Righteous",
-          "nameZh": "正義之道（6\" 貼近）",
+          "nameZh": "正義之道（6\" 集結）",
           "cp": 1,
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
@@ -777,7 +781,7 @@
           "targetEn": "One ADEPTA SORORITAS unit.",
           "targetZh": "1 支修女單位。",
           "effectEn": "Pile-in and Consolidate up to 6\".",
-          "effectZh": "跟進與鞏固距離提升至 6\"。"
+          "effectZh": "集結與重整距離提升至 6\"。"
         },
         {
           "id": "as-st-cof-bastion-of-faith",
@@ -836,6 +840,7 @@
       "ruleNameZh": "渴求救贖 (Desperate For Redemption)",
       "ruleText": "At the start of your Command phase, select 1 of 3 Vows of Atonement (each once per battle) for PENITENT models: The Path of the Penitent (+3\" M), Absolution in Battle (+1 A & +1 S on charge), or Death Before Disgrace (2+ fight on death).",
       "ruleTextZh": "我方指揮階段三選一贖罪誓言（各限 1 次）：①贖罪之路（移動 +3\"）；②戰中赦免（衝鋒近戰 A+1、S+1）；③寧死無辱（2+ 死前反砍）！",
+      "helpZh": "每輪挑一個贖罪誓言：走更遠、衝鋒更痛，或死前反擊",
       "enhancements": [
         {
           "id": "as-enh-ph-catechism",
@@ -1044,6 +1049,7 @@
       "ruleNameZh": "天使審判 (Angelic Judgement)",
       "ruleText": "Friendly ADEPTA SORORITAS INFANTRY FLY units gain Condemnatory Psalms: in your Shooting phase, select 1 visible enemy within 12\" to become condemned (+3\" detection range).",
       "ruleTextZh": "友軍飛行修女步兵於射擊階段可指定 12\" 內 1 支敵軍陷入「譴責」狀態（偵測距離 +3\"），搭配驅魔戰車連攜打出毀滅創傷與 +1 命中！",
+      "helpZh": "會飛的修女能讓一隊敵人更難躲藏",
       "enhancements": [
         {
           "id": "as-enh-coc-symphonic-payload",
@@ -1158,6 +1164,7 @@
       "ruleNameZh": "神聖征途 (Holy Quest)",
       "ruleText": "Friendly CELESTIAN units' attacks have +1 BS and WS. This detachment has the REVEREND tag and cannot be taken with another REVEREND detachment.",
       "ruleTextZh": "友軍所有 [CELESTIAN]（聖潔衛隊、聖潔潛行者）攻擊一律 BS 與 WS 改善 1！具 [REVEREND] 互斥標籤（不可與信仰捍衛者同選）。",
+      "helpZh": "聖潔衛隊和聖潔潛行者打得更準",
       "enhancements": [
         {
           "id": "as-enh-sc-perfervid-haste",
@@ -1272,6 +1279,7 @@
       "ruleNameZh": "戰場聖歌 (Hymns of Battle)",
       "ruleText": "Enhancements selected from this detachment do not count towards the total number of enhancements in your army. Friendly ADEPTA SORORITAS CHARACTER units have +1 Ld.",
       "ruleTextZh": "本分遣隊選取的強化不計入全軍強化數量上限，且全軍修女角色領導力 +1！非常適合搭配 2 DP 分遣隊使用。",
+      "helpZh": "能多帶幾個強化，修女角色也更不容易動搖",
       "enhancements": [
         {
           "id": "as-enh-so-hagiomnifex",

@@ -535,11 +535,17 @@ export const SetupWizardPage: React.FC = () => {
   if (flow === 'quick') {
     const size = readySizeForBattle(roster.battleSize);
     const missing = [
-      !opponentRoster && '選對手',
-      !picked.phones && '選幾支手機',
-      !picked.attacker && '決定進攻方',
-      !picked.first && '決定先手',
-    ].filter(Boolean);
+      !opponentRoster && { zh: '選對手', at: 'quick-ask-opponent' },
+      !picked.phones && { zh: '選幾支手機', at: 'quick-ask-phones' },
+      !picked.attacker && { zh: '決定進攻方', at: 'quick-ask-sides' },
+      !picked.first && { zh: '決定先手', at: 'quick-ask-sides' },
+    ].filter((m) => m !== false);
+    // 還缺答案時按鈕也要有反應：直接帶到那一題
+    const goToMissing = () => {
+      const question = document.getElementById(missing[0].at);
+      question?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+      showToast(`還沒${missing[0].zh}，就在這一題`, 'warn');
+    };
     const offBoardCount = [...liveUnitsA, ...liveUnitsB].filter((u) => u.deploymentStatus !== 'board' && !u.embarkedInInstanceId).length;
     const pointsGap = summaryB ? summaryA.totalPoints - summaryB.totalPoints : 0;
     const isReadyOpponent = Boolean(opponentRoster && cfgB && getReadyRosterSize(cfgB, opponentRoster));
@@ -596,12 +602,12 @@ export const SetupWizardPage: React.FC = () => {
           <span className="text-sm">
             <b>第一次玩，先簡化</b>
             <span className="block text-xs text-[var(--text-muted)]">
-              只玩移動、射擊、衝鋒、近戰和佔據點。CP、計謀、陣營與分遣隊規則、次要任務、戰鬥震懾先不玩，打到一半隨時能加回來。
+              只玩移動、射擊、衝鋒、近戰和佔據點。CP、計謀、陣營與分遣隊規則、次要任務、戰鬥震懾先不玩。你選的分遣隊會留著，打到一半想加回來就用得到。
             </span>
           </span>
         </label>
 
-        <section className={cardClass}>
+        <section id="quick-ask-opponent" className={cardClass}>
           <h2 className="text-base font-black">1. 對手玩什麼？</h2>
           {opponentRoster && cfgB && summaryB ? (
             <div className="flex items-center justify-between gap-2">
@@ -726,7 +732,7 @@ export const SetupWizardPage: React.FC = () => {
           )}
         </section>
 
-        <section className={cardClass}>
+        <section id="quick-ask-phones" className={cardClass}>
           <h2 className="text-base font-black">2. 用幾支手機記錄？</h2>
           <div className="grid grid-cols-2 gap-2">
             {(['own-phone', 'single-phone'] as const).map((m) => (
@@ -750,7 +756,7 @@ export const SetupWizardPage: React.FC = () => {
           </p>
         </section>
 
-        <section className={cardClass}>
+        <section id="quick-ask-sides" className={cardClass}>
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-black">3. 誰進攻、誰先動？</h2>
             <button
@@ -876,11 +882,10 @@ export const SetupWizardPage: React.FC = () => {
           <button
             type="button"
             data-testid="quick-launch"
-            disabled={missing.length > 0}
-            onClick={handleLaunchBattle}
-            className="w-full max-w-lg mx-auto min-h-[52px] rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            onClick={missing.length > 0 ? goToMissing : handleLaunchBattle}
+            className={`w-full max-w-lg mx-auto min-h-[52px] rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black flex items-center justify-center gap-2 cursor-pointer ${missing.length > 0 ? 'opacity-60' : ''}`}
           >
-            {missing.length > 0 ? `先${missing[0]}` : '開始對戰'}
+            {missing.length > 0 ? `先${missing[0].zh}` : '開始對戰'}
           </button>
         </div>
       </div>

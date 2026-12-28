@@ -30,6 +30,7 @@
       "ruleNameZh": "靈能網傳輸（光環覆寫 HALO OVERRIDE）",
       "ruleText": "In your Command phase, select up to 1/2/3 (Incursion/Strike Force/Onslaught) ADEPTUS MECHANICUS units to gain HALO OVERRIDE until your next Command phase, and choose 1 Override ability (+2\" Move, +1 Toughness, Advance & Charge, or Stealth).",
       "ruleTextZh": "我方指揮階段可指定至多 1／2／3 隊（1k／2k／3k，含車內）獲得 [HALO OVERRIDE] 並全軍擇一啟動覆寫模組：移動 +2\"、韌性 +1、突進後可衝鋒、或隱匿 (Stealth)！",
+      "helpZh": "每輪挑幾隊加強：走更遠、更耐打、突進後能衝鋒，或更難被射中",
       "enhancements": [
         {
           "id": "admech-enh-hbc-cog",
@@ -235,6 +236,7 @@
       "ruleNameZh": "輻射轟炸與落塵（開局轟敵方部署區！）",
       "ruleText": "Round 1: Enemy units in their DZ choose Stand Firm (3+ D3 MW) or Take Cover (Battle-shocked, 5+ D3 MW). Round 2+: Start of Command phase, 3+ deals 1 MW + Battle-shock test to enemies in their DZ.",
       "ruleTextZh": "第 1 輪開局轟炸敵部署區（硬扛 3+ 吃 D3 致命傷／躲掩體必震懾且 5+ 吃 D3 致命傷）；第 2 輪起我方指揮開始 3+ 對敵部署區敵軍造成 1 致命傷並震懾測試！",
+      "helpZh": "開局先轟炸對手的部署區，之後每輪繼續扣血",
       "enhancements": [
         {
           "id": "admech-enh-rz-auto",
@@ -416,6 +418,7 @@
       "ruleNameZh": "隱匿最佳化（護教軍全面隱匿！）",
       "ruleText": "Friendly SKITARII INFANTRY, SKITARII MOUNTED and IRONSTRIDER BALLISTARII units have Stealth against ranged attacks made from more than 12\" away (v1.7).",
       "ruleTextZh": "全軍友軍「護教軍步兵」、「護教軍騎兵」與「鐵行者弩砲」被 12\" 外敵軍遠程射擊時擁有 [隱匿 Stealth]（遠程 BS -1，且令敵方 [無視掩體] 無效）！",
+      "helpZh": "護教軍步兵、騎兵和弩砲，被 12 吋外射擊時更難被打中",
       "enhancements": [
         {
           "id": "admech-enh-shc-uplink",
@@ -637,6 +640,7 @@
       "ruleNameZh": "歐姆彌賽亞祝福（近戰衝鋒 +1A/+1S 或半程射擊 AP+1）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "第 1 戰輪開始時為所有機械教派 (CULT MECHANICUS) 擇一祝福，生效整場：①射擊半射程內目標 AP 改善 1；②衝鋒後近戰攻擊 +1A、+1S。",
+      "helpZh": "機械教派部隊開局選一項祝福用整場：近距離射擊更能穿甲，或衝鋒後更痛",
       "enhancements": [
         {
           "id": "admech-enh-dpc-auto",
@@ -862,6 +866,7 @@
       "ruleNameZh": "不計代價採集（鎖定採集據點重擲致傷 1！）",
       "ruleText": "Start of Command phase, select 1 Acquisition objective marker. Attacks made by units on it or targeting enemies on it re-roll Wound rolls of 1.",
       "ruleTextZh": "每回合指揮階段鎖定 1 個「採集據點」：站在該據點上的我軍，或攻擊該據點上敵軍時，全面重擲致傷 1！",
+      "helpZh": "每回合指定一個據點，在那裡打架更容易打傷敵人",
       "enhancements": [
         {
           "id": "admech-enh-em-art",
@@ -974,9 +979,9 @@
           "isCounterPlay": false,
           "targetZh": "1 隊機械修會單位",
           "effectEn": "Consolidate up to 6\" onto Acquisition objective.",
-          "effectZh": "鞏固移動增至 6\"（須踏入採集據點範圍）。",
-          "whenZh": "近戰鞏固前",
-          "whenEn": "近戰鞏固前",
+          "effectZh": "重整移動增至 6\"（須踏入採集據點範圍）。",
+          "whenZh": "近戰重整前",
+          "whenEn": "近戰重整前",
           "targetEn": "1 隊機械修會單位",
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術"
@@ -1081,6 +1086,7 @@
       "ruleNameZh": "殺戮指令（護衛重擲命中 1／征服重擲致傷 1）",
       "ruleText": "For SKITARII units: Protector Imperative re-rolls Hit rolls of 1; Conqueror Imperative re-rolls Wound rolls of 1.",
       "ruleTextZh": "全軍護教軍 (SKITARII) 依當前教條指令獲得額外重擲：護衛指令重擲命中 1；征服指令重擲致傷 1！",
+      "helpZh": "護教軍依當下的教條指令，重擲沒打中或沒打傷的 1",
       "enhancements": [
         {
           "id": "admech-enh-ec-beli",
@@ -1278,6 +1284,7 @@
       "ruleNameZh": "戰形態披風（科技神甫 4++/5+FNP ＋ 12\" 干擾載具）",
       "ruleText": "Friendly TECH-PRIEST models have 4++ and Feel No Pain 5+, plus Baffling Data Screed (2+ Battle-shock -1 enemy VEHICLE within 12\" or stay hidden when shooting).",
       "ruleTextZh": "所有科技神甫獲得 4+ 無敵與 5+ 無懼傷痛，且射擊階段 2+ 令 12\" 內敵載具 -1 震懾測試或開火不破隱！",
+      "helpZh": "科技神甫更難死，還能干擾 12 吋內的敵方載具",
       "enhancements": [
         {
           "id": "admech-enh-lotf-tl",
@@ -1410,6 +1417,7 @@
       "ruleNameZh": "機僕聖詠編程（機器人 +2\" M、+1 OC）",
       "ruleText": "Add 2\" to Move and (unless Battle-shocked) +1 to OC of LEGIO CYBERNETICA units.",
       "ruleTextZh": "全軍機僕軍團 (LEGIO CYBERNETICA) 單位移動 +2\"，且未震懾時目標控制 OC +1！",
+      "helpZh": "戰鬥機僕走得更遠，搶據點更有力",
       "enhancements": [
         {
           "id": "admech-enh-cc-arch",
@@ -1619,6 +1627,7 @@
       "ruleNameZh": "靈能網偵察（強化探測與揭隱）",
       "ruleText": "Friendly Pteraxii, Infiltrators, Rangers, and Serberys units gain Recon Augury (analyse visible enemy within 12\" for +3\" detection range).",
       "ruleTextZh": "翼人、滲透者、遊俠與機械犬騎兵獲得「偵察占卜」，射擊階段標記 12\" 內敵軍令其偵測距離 +3\"！",
+      "helpZh": "翼人、滲透者、遊俠和機械犬騎兵能讓敵人更難躲藏",
       "enhancements": [
         {
           "id": "admech-enh-ca-disp",
@@ -1731,6 +1740,7 @@
       "ruleNameZh": "靜電聖歌（電僧遠程致命＋近戰回血 D3）",
       "ruleText": "Friendly CORPUSCARII ranged attacks gain [LETHAL HITS]; FULGURITE units heal D3 wounds after fighting. Mutually exclusive with DATA-PSALM detachments.",
       "ruleTextZh": "友軍電流電僧遠程武器獲得 [致命命中]；電杖電僧每次近戰結束回復 D3 血量！與 [DATA-PSALM] 互斥。",
+      "helpZh": "電僧專用：電流型射擊更容易打傷，電杖型打完近戰會回血",
       "enhancements": [
         {
           "id": "admech-enh-lac-braz",

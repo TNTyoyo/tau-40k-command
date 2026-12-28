@@ -52,6 +52,7 @@
       "ruleNameZh": "殺進去！（新手推薦）",
       "ruleText": "Melee weapons equipped by friendly ORKS models have the [SUSTAINED HITS 1] ability.",
       "ruleTextZh": "所有友軍 [歐克蠻人] 模型的近戰武器均獲得 [連擊 1] (Sustained Hits 1)。",
+      "helpZh": "全軍近戰擲出 6 會多打中一下",
       "unlockedDispositions": [
         "Take and Hold",
         "Purge the Foe"
@@ -241,6 +242,7 @@
       "ruleNameZh": "人海暴打",
       "ruleText": "Melee weapons equipped by friendly BOYZ models have [SUSTAINED HITS 1]. Each time a friendly ORKS INFANTRY unit makes a Charge move, until the end of the turn its melee weapons have [LETHAL HITS: non-Monster/Vehicle].",
       "ruleTextZh": "友軍小子 (BOYZ) 近戰武器獲得 [連擊 1]；友軍 [歐克蠻人] [步兵] 執行衝鋒的回合，其近戰武器獲得 [致命命中：非怪獸／載具]。",
+      "helpZh": "小子近戰打更多下，步兵衝鋒後擲出 6 直接打傷",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -361,6 +363,7 @@
       "ruleNameZh": "野蠻示威",
       "ruleText": "Melee weapons equipped by friendly MEGANOBZ and NOBZ units have the [SUSTAINED HITS 1] ability.",
       "ruleTextZh": "友軍兆甲老大 (MEGANOBZ) 與大隻佬 (NOBZ) 單位之近戰武器獲得 [連擊 1]。",
+      "helpZh": "兆甲老大和大隻佬近戰擲出 6 會多打中一下",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -485,6 +488,7 @@
       "ruleNameZh": "鬼祟小傢伙",
       "ruleText": "Friendly GRETCHIN units gain the BATTLELINE keyword. Advancing or Falling Back does not prevent friendly GRETCHIN units from starting an Action.",
       "ruleTextZh": "友軍屁精 (GRETCHIN) 獲得 [戰線] (BATTLELINE) 關鍵字；且屁精執行突進或撤退後仍可開始執行任務動作。",
+      "helpZh": "屁精當主力，突進或撤退後還能做任務",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -609,6 +613,7 @@
       "ruleNameZh": "噠咔！噠咔！噠咔！",
       "ruleText": "Ranged weapons equipped by friendly ORKS INFANTRY models have the [ASSAULT] ability. While riled up, add 3\" to the Range characteristic of those weapons.",
       "ruleTextZh": "友軍 [歐克蠻人] [步兵] 遠程武器獲得 [突擊] (Assault)；處於「激昂」狀態時，遠程武器射程額外 +3\"。",
+      "helpZh": "步兵突進後還能射擊，激昂時射更遠",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -731,6 +736,7 @@
       "ruleNameZh": "可疑的井然有序",
       "ruleText": "Friendly STORMBOYZ units gain the BATTLELINE keyword. Falling Back does not prevent friendly BOYZ, KOMMANDOS or STORMBOYZ units from declaring a Charge.",
       "ruleTextZh": "友軍風暴小子 (STORMBOYZ) 獲得 [戰線] (BATTLELINE) 關鍵字；小子、突擊隊與風暴小子撤退後仍可宣告衝鋒。",
+      "helpZh": "小子、突擊隊和風暴小子撤退後還能衝鋒",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -848,6 +854,7 @@
       "ruleNameZh": "砸爛再搜刮",
       "ruleText": "In your Shooting phase, each time a model in a friendly BREAKA BOYZ, FLASH GITZ or TANKBUSTAS unit makes a ranged attack while within range of an objective marker (or targeting a unit within range of an objective marker), re-roll a Hit roll of 1.",
       "ruleTextZh": "我方射擊階段，友軍爆破小子／閃耀闊佬／反坦小子位於據點上或射擊據點上敵軍時，重擲命中 1。",
+      "helpZh": "爆破小子這類射手，在據點附近射得更準",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -965,6 +972,7 @@
       "ruleNameZh": "狩獵開始",
       "ruleText": "Each time a friendly BEAST SNAGGA model makes an attack that targets a MONSTER or VEHICLE unit, improve the Armour Penetration characteristic of that attack by 1.",
       "ruleTextZh": "友軍 [野獸獵手] (BEAST SNAGGA) 模型攻擊敵方 [怪獸] 或 [載具] 單位時，攻擊穿甲 (AP) 改善 1。",
+      "helpZh": "野獸獵手打怪獸和載具更能穿甲",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -1079,6 +1087,7 @@
       "ruleNameZh": "不可預測的天才",
       "ruleText": "In your Shooting phase, when every model in a friendly BIG MEK, MEK GUNZ, MORKANAUT or WAZBOM BLASTAJET unit targets the same enemy unit, roll one D6: 1 (Dat's Weird): target has 4+ InSv until your unit has shot; 2-3 (Hop Splat): another enemy unit within 3\" of target suffers D3 MW; 4 (Seekerz): attacks have +1 to hit rolls; 5 (Lifted): target gains FLY and cannot have Benefit of Cover; 6 (Runtified): target has -1 T until your unit has shot.",
       "ruleTextZh": "我方射擊階段，友軍【大技霸／技霸砲／莫克巨人／炸彈噴射機】全員集火單一目標時擲 1D6：1 目標獲 4++ 無敵豁免；2–3 目標 3\" 內另一敵軍受 D3 致命傷；4 本次射擊命中 +1；5 目標獲飛行且失去掩體；6 目標韌性 T -1。",
+      "helpZh": "技霸的大砲集中射一個目標，再擲骰看出什麼怪效果",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -1161,6 +1170,7 @@
       "ruleNameZh": "按那個鈕試試！",
       "ruleText": "In your Shooting phase or the Fight phase, when a friendly non-TITANIC ORKS WALKER unit is selected to shoot or fight, roll 1D6 (or 2D6 re-rolling duplicates; if 2D6, take 1 Hazardous test after attacking): 1-2: +1 Attacks; 3-4: +2 Strength; 5-6: improve AP by 1.",
       "ruleTextZh": "我方射擊或近戰階段選定友軍非泰坦 [步行機甲] 攻擊時，可擲 1D6（或擲 2D6 重擲重複值，但攻擊後需做 1 次危險檢定）：1-2 攻擊次數 +1；3-4 力量 +2；5-6 穿甲 AP 改善 1。",
+      "helpZh": "機甲每次攻擊擲一顆骰，看是多打、更有力還是更穿甲",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -1275,6 +1285,7 @@
       "ruleNameZh": "無可阻擋的衝勢",
       "ruleText": "Friendly WAGON units can re-roll Charge rolls, and when a friendly WAGON unit Advances, do not roll — add 6\" to its Move characteristic.",
       "ruleTextZh": "友軍 [戰車] (WAGON) 單位可重擲衝鋒擲骰，且突進時免擲骰自動獲得 +6\" 移動。",
+      "helpZh": "戰車突進固定多走 6 吋，衝鋒擲不好可以重擲",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1386,6 +1397,7 @@
       "ruleNameZh": "腎上腺素狂魔",
       "ruleText": "Friendly WARBIKERS units gain the BATTLELINE keyword. Friendly SPEED FREEKS units that Advance or Fall Back gain [ASSAULT] on ranged weapons and remain eligible to declare a Charge.",
       "ruleTextZh": "友軍戰爭摩托 (WARBIKERS) 獲得 [戰線] (BATTLELINE) 關鍵字；友軍 [極速狂徒] (SPEED FREEKS) 突進或撤退後遠程武器獲 [突擊] 且仍可宣告衝鋒。",
+      "helpZh": "摩托和快車突進或撤退後，還能射擊和衝鋒",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -1500,6 +1512,7 @@
       "ruleNameZh": "空中瘋子",
       "ruleText": "Friendly ORKS AIRCRAFT units do not count towards strategic reserves points limits. While a friendly ORKS AIRCRAFT or DEFFKOPTAS unit is riled up, that unit's ranged attacks have +1 to hit rolls.",
       "ruleTextZh": "友軍歐克【飛行器】不計入戰略預備隊點數上限；激昂 (Riled Up) 期間，友軍歐克【飛行器】與【死亡直升機】遠程攻擊命中擲骰 +1。",
+      "helpZh": "飛機更好安排進場，激昂時射得更準",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -1619,6 +1632,7 @@
       "ruleNameZh": "硬如鐵釘",
       "ruleText": "Each time a friendly WARBOSS model is destroyed in the Fight phase before fighting, roll one D6 (add 1 if riled up): on a 3+, it fights on death before being removed.",
       "ruleTextZh": "友軍 [戰爭老大] (WARBOSS) 於近戰階段尚未搏鬥即被毀時擲 D6（激昂時 +1）：3+ 即可臨終反擊再移除。",
+      "helpZh": "戰爭老大被打死前，有機會先還手",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -1743,6 +1757,7 @@
       "ruleNameZh": "Waaagh! 靈能之力",
       "ruleText": "Friendly ORKS PSYKER models gain the Roar of Mork (Psychic Level 1: 12\" enemy non-M/V battle-shock test at -1 per 10 models; 1 = caster battle-shocked) and Visions of Violence (Psychic Level 1: Fight phase unit gains Fights First; 1 = battle-shocked) psychic abilities. [PSYCHIC] attacks of those models gain +1 S, plus +1 S per 5 models in their unit (or embarked within).",
       "ruleTextZh": "友軍歐克靈能者之 [靈能] 攻擊力量 S +1（單位每 5 名模型或車載每 5 名再額外 +1 S），並解鎖 2 項 1 級靈能技：「莫克咆哮」（12\" 敵方非怪獸／載具震懾檢定，我方每 10 模 -1）與「暴力幻象」（近戰獲先手打擊）。",
+      "helpZh": "靈能者的攻擊更有力，還多兩招靈能",
       "unlockedDispositions": [
         "Disruption"
       ],

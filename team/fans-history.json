@@ -1641,5 +1641,100 @@
     "opponent": "grey-knights",
     "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
     "army": "直接用現成範本"
+  },
+  {
+    "id": "731843775-1",
+    "level": "new",
+    "experience": "幫孩子買了入門盒的家長，要先學會才能陪他玩",
+    "goal": "想介紹給朋友，先自己走一遍確認看得懂",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "店裡很吵，對手在等你",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "imperial-knights",
+    "opponent": "death-guard",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "731843775-2",
+    "level": "new",
+    "experience": "玩鋼彈和塗裝，買戰鎚只為了塗，第一次想下場打",
+    "goal": "算這次射擊划不划算",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "捷運上單手操作",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "drukhari",
+    "opponent": "black-templars",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "直接用現成範本"
+  },
+  {
+    "id": "731843775-3",
+    "level": "new",
+    "experience": "玩卡牌遊戲的人，想知道這個好不好上手",
+    "goal": "從開局打完第一個完整回合",
+    "personality": "只在乎速度，討厭多餘的動畫",
+    "situation": "燈光很暗的地下室",
+    "network": "網路正常",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "space-wolves",
+    "opponent": "tyranids",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "直接用現成範本"
+  },
+  {
+    "id": "731843775-4",
+    "level": "new",
+    "experience": "線上遊戲的公會長，想帶三個朋友一起入坑",
+    "goal": "用手上現有的模型湊出一份合法軍表",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "tau",
+    "opponent": "genestealer-cults",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "731843775-5",
+    "level": "new",
+    "experience": "路過模型店被展示桌吸引，什麼都還沒買，怕太貴太難",
+    "goal": "想知道第一次開打要準備什麼東西",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "black-templars",
+    "opponent": "chaos-daemons",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { describeDpUsage, getActiveDetachments, isSingle3DpAllowed, pickDetachment, type RosterSummary } from '../../core/builder-engine.ts';
 import { RuleText } from '../../core/glossary-parser.tsx';
@@ -36,6 +36,11 @@ export const DetachmentSection: React.FC<{
   const [open, setOpen] = useState(false);
   const active = getActiveDetachments(roster, faction);
   const nameOf = plainName;
+  // 現在用的排最前面。只在打開時排一次，不然點了別張，卡片會從手指下跑掉
+  const listed = useMemo(() => {
+    const used = (d: Detachment) => Number(active.some((a) => a.id === d.id));
+    return [...faction.detachments].sort((a, b) => used(b) - used(a));
+  }, [faction.factionId, open]);
   const handlePick = (det: Detachment) => {
     const { ids, removed, blockedZh } = pickDetachment(roster.battleSize, active, det);
     if (blockedZh) {
@@ -99,10 +104,11 @@ export const DetachmentSection: React.FC<{
               align="right"
             />
           </div>
-          {faction.detachments.map((det) => {
+          {listed.map((det) => {
             const selected = roster.selectedDetachmentIds.includes(det.id);
             const pick = selected ? undefined : pickDetachment(roster.battleSize, active, det);
             const focus = getDetachmentFocusZh(det);
+            const plainImpact = plain(getDetachmentPlainImpact(det));
             const body = (
               <>
                 <span className="flex items-start justify-between gap-2 text-sm font-black">
@@ -118,12 +124,12 @@ export const DetachmentSection: React.FC<{
                   </span>
                 </span>
                 {focus && <span className="block text-sm font-bold text-[var(--faction-text)]">幫助：{focus}</span>}
-                {selected && (
+                {selected && plainImpact && (
                   <span
                     data-testid={`det-plain-impact-${det.id}`}
                     className="block text-xs text-[var(--text-muted)] leading-relaxed"
                   >
-                    {plain(getDetachmentPlainImpact(det))}
+                    {plainImpact}
                   </span>
                 )}
               </>
@@ -158,7 +164,11 @@ export const DetachmentSection: React.FC<{
                         {pick.blockedZh
                           ? `不能選：${pick.blockedZh}`
                           : pick.removed.length > 0
-                            ? `選了會換掉「${pick.removed.map(plainName).join('」「')}」`
+                            ? `選了會換掉「${pick.removed.map(plainName).join('」「')}」：${
+                                det.exclusiveTag && pick.removed.every((d) => d.exclusiveTag === det.exclusiveTag)
+                                  ? '規則不准這兩個一起用'
+                                  : 'DP 不夠一起用'
+                              }`
                             : '可以和現在選的一起用'}
                       </span>
                     )}

@@ -44,7 +44,7 @@ export const WORLD_EATERS_FACTION_CONFIG: FactionConfig = {
     shootingChecklistStep1Zh:
       '吞世者以近戰見長，但先用「鍛爐惡魔 (Forgefiend)」或「掠奪者坦克」壓制敵方護衛與輕載具，削弱反擊火力！',
     shootingChecklistStep2Zh:
-      '狂戰士與八重魔手槍／短程射擊清出衝鋒路徑；注意別把想衝鋒的敵軍目標射死導致斷衝（尤其沒開怒火鼓舞 6" 聚攏時）！',
+      '狂戰士與八重魔手槍／短程射擊清出衝鋒路徑；注意別把想衝鋒的敵軍目標射死導致斷衝（尤其沒開怒火鼓舞 6" 集結時）！',
     chargeEmptyNoteZh:
       '點選下方單位標記本回合成功衝鋒！記得檢查本輪是否啟動「狂野嗜血（衝鋒 +1）」與狂戰士戰幫衝鋒 +2S / +1A！',
     chargeEmptyNextCtaZh: '衝鋒到位 → 進入近戰階段（血祭血神，顱獻顱座！）',

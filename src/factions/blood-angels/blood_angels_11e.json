@@ -30,6 +30,7 @@
       "ruleNameZh": "天使遺產",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "友軍星際戰士角色單位（含其附掛的小隊）攻擊時可重擲命中 1 與致傷 1。",
+      "helpZh": "角色和所帶的小隊，命中和打傷的 1 都可以重擲",
       "unlockedDispositions": [
         "Priority Assets",
         "Purge the Foe"
@@ -213,6 +214,7 @@
       "ruleNameZh": "天使之怒",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "友軍聖血衛隊 (SANGUINARY GUARD) 永遠視為啟用「戰術準則」，可與你當下選的其他準則同時生效。",
+      "helpZh": "聖血衛隊整場都能撤退後再射擊和衝鋒",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -327,6 +329,7 @@
       "ruleNameZh": "狂熱疾行",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "友軍死亡連 (DEATH COMPANY) 每個階段都視為啟用「突擊準則」，但永遠無法使用「毀滅準則」或「戰術準則」。",
+      "helpZh": "死亡連整場都能突進後再衝鋒，但用不到另外兩種準則",
       "unlockedDispositions": [
         "Purge the Foe"
       ],

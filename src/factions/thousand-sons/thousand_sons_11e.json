@@ -49,6 +49,7 @@
       "ruleNameZh": "同源巫術 (Kindred Sorcery)",
       "ruleText": "In your Command phase, select 1 once-per-battle buff until next Command phase: Imbued Manifestation (+6\" Psychic ranged range), Psychic Maelstrom (+1 to Wound for Psychic weapons), or Wrath of the Immaterium (Psychic weapons gain [DEVASTATING WOUNDS]).",
       "ruleTextZh": "我方指揮階段三選一（每項每場限 1 次，全軍靈能武器共享）：①射程 +6\"；②致傷 +1；③獲得 [毀滅創傷]！（千子最經典全面的 3 DP 核心分遣隊！）",
+      "helpZh": "每回合選一項靈能加成：射更遠、更容易打傷，或傷害更狠",
       "enhancements": [
         {
           "id": "ts-enh-gc-vortex",
@@ -241,6 +242,7 @@
       "ruleNameZh": "皆為塵土 (All is Dust)",
       "ruleText": "Each time an attack with unmodified Damage 1 is allocated to a RUBRICAE model, add 1 to the armour saving throw!",
       "ruleTextZh": "所有紅字軍團模型（紅字戰士／聖甲蟲終結者）承受原始傷害 1 的攻擊時護甲豁免 +1！",
+      "helpZh": "紅字戰士和聖甲蟲終結者，更能擋下小傷害的攻擊",
       "enhancements": [
         {
           "id": "ts-enh-rp-thralls",
@@ -437,6 +439,7 @@
       "ruleNameZh": "魔法洪流 (Flow of Magic)",
       "ruleText": "Control deployment zone (and No Man's Land / Enemy DZ when controlling half+ objectives there) as your Flow of Magic. Psychic attacks re-roll Wound 1s, or +1 to Wound wholly within your Flow of Magic!",
       "ruleTextZh": "掌控我方部署區（並可擴張至無人地帶與敵方區）成為「魔法洪流」領域：靈能攻擊重擲致傷 1，位於魔法洪流內直接致傷 +1！",
+      "helpZh": "占住地盤擴大魔法區，在裡面的靈能更容易打傷",
       "enhancements": [
         {
           "id": "ts-enh-ht-might",
@@ -619,6 +622,7 @@
       "ruleNameZh": "煉獄契約 (Infernal Pacts)",
       "ruleText": "Allows up to 500/1000/1500 pts of SCINTILLATING LEGIONS allies (cannot be Warlord). Daemons give visible TS Psykers within 6\" a 4++ vs ranged; TS units give visible Daemon Psykers within 6\" Cabal of Sorcerers!",
       "ruleTextZh": "可混編最多 500/1,000/1,500 分奸奇惡魔 (SCINTILLATING LEGIONS)！惡魔 6\" 內千子靈能享遠程 4+ 無敵豁免；千子 6\" 內惡魔靈能共享「巫師秘會」施放四大儀式！",
+      "helpZh": "能帶奸奇惡魔一起上場，兩邊靠近時互相加強",
       "enhancements": [
         {
           "id": "ts-enh-cd-savant",
@@ -821,6 +825,7 @@
       "ruleNameZh": "亞空間火灌注 (Warpfire Infusion)",
       "ruleText": "Each time a THOUSAND SONS VEHICLE shoots or fights: re-roll 1 Hit, 1 Wound, AND 1 Damage roll if within 6\" of a TS PSYKER (otherwise 1 of the three); Deadly Demise triggers on 5+ near Psyker.",
       "ruleTextZh": "千子載具位於友軍靈能 6\" 內射擊／近戰時可同時重擲 1 命中、1 致傷與 1 傷害骰（否則擇一重擲）！",
+      "helpZh": "載具待在靈能者旁邊，能重擲命中、打傷和傷害各一顆",
       "enhancements": [
         {
           "id": "ts-enh-wc-bio",
@@ -1016,6 +1021,7 @@
       "ruleNameZh": "亞空間獻祭 (Warpmeld Sacrifice)",
       "ruleText": "TZAANGORS gain BATTLELINE and +1 OC while not Battle-shocked. Mutant Infantry/Mounted can suffer D3 MW at end of phase to gain +1 to Wound (attacking) or -1 to be Wounded (defending)!",
       "ruleTextZh": "奸角獸轉為 [戰線] 且未震懾時 OC +1！變異體步兵／騎乘可自損 D3 致命傷換取整階段致傷 +1 或受擊致傷 -1！",
+      "helpZh": "奸角獸當主力搶據點，還能扣血換攻擊或防禦",
       "enhancements": [
         {
           "id": "ts-enh-wp-bray",
@@ -1136,7 +1142,7 @@
           "id": "ts-strat-wp-ferocity",
           "detachmentId": "ts-warpmeld-pact",
           "nameEn": "Deranged Ferocity",
-          "nameZh": "癲狂兇性（6\" 聚攏＋3\" 揮砍）",
+          "nameZh": "癲狂兇性（6\" 集結＋3\" 揮砍）",
           "cp": 1,
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
@@ -1149,7 +1155,7 @@
           "targetEn": "That TZEENTCH MUTANT unit.",
           "targetZh": "該變異體單位。",
           "effectEn": "6\" Pile-in/Consolidate and fight within 3\"!",
-          "effectZh": "聚攏重整變 6\" 且距敵 3\" 內模型皆可揮砍！",
+          "effectZh": "集結與重整變 6\" 且距敵 3\" 內模型皆可揮砍！",
           "targetKeywords": [
             "MUTANT",
             "TZAANGORS"
@@ -1226,6 +1232,7 @@
       "ruleNameZh": "巫術復甦 (Sorcerous Invigoration)",
       "ruleText": "Once per turn per unit: when a friendly non-Monster THOUSAND SONS PSYKER unit successfully manifests a Ritual, that unit heals D3 wounds!",
       "ruleTextZh": "每隊每回合 1 次：非怪獸千子靈能單位成功施放四大儀式時，立刻回復 D3 血量（完美抵消導引亞空間 3D6 反噬！）",
+      "helpZh": "靈能部隊施法成功就回血",
       "enhancements": [
         {
           "id": "ts-enh-ror-curse",
@@ -1350,6 +1357,7 @@
       "ruleNameZh": "魔化機靈 (Ensorcelled Animus)",
       "ruleText": "Friendly SEKHETAR ROBOTS attacks gain [PSYCHIC]. Friendly TS Psykers gain Infusion (Aura): SEKHETAR ROBOTS within 12\" gain +1 WS!",
       "ruleTextZh": "友軍塞赫塔機器人全部攻擊附加 [靈能] 關鍵字，且位於千子靈能 12\" 內時近戰 WS +1！",
+      "helpZh": "塞赫塔機器人的攻擊都算靈能，靠近隊友時近戰更準",
       "enhancements": [
         {
           "id": "ts-enh-sc-occulus",
@@ -1462,6 +1470,7 @@
       "ruleNameZh": "全視變異狂潮 (All-seeing Mutant Hordes)",
       "ruleText": "Friendly TZAANGORS gain BATTLELINE. In Shooting phase while friendly MUTANT shoots, enemy units have +6\" detection range.",
       "ruleTextZh": "奸角獸轉為 [戰線]；我方變異體射擊時敵方孤獨特工／偵測距離一律 +6\"！",
+      "helpZh": "奸角獸能多帶幾隊，變異體更容易發現躲藏的敵人",
       "enhancements": [
         {
           "id": "ts-enh-soc-thicket",

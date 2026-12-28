@@ -1,3 +1,4 @@
+import { plainPendingText } from './pending-data.ts';
 import { FORCE_DISPOSITION_MAP, normalizeDispositionId } from '../data/mission-deck-11e.ts';
 import type {
   ArmyRoster,
@@ -389,6 +390,11 @@ export function getDetachmentPlainImpact(detachment: Detachment): string {
       return id ? FORCE_DISPOSITION_MAP[id].nameZh : raw;
     })
     .filter(Boolean);
+  // helpZh already says what it does in plain words, and the full rule is one tap below
+  if (detachment.helpZh) {
+    return dispNames.length > 0 ? `選了它，兵力態勢可以選「${dispNames.join('／')}」，這會決定你的任務怎麼得分。` : '';
+  }
+
   const dispText = dispNames.length > 0 ? `解鎖兵力態勢「${dispNames.join('／')}」` : '';
 
   // Whole sentences only: a text cut in the middle reads like a riddle
@@ -422,7 +428,10 @@ const MORE_FOCUS: [string, RegExp][] = [
 
 /** What the detachment rule helps with, so nobody has to compare ten rule texts to pick one. */
 export function getDetachmentFocusZh(detachment: Pick<Detachment, 'ruleTextZh' | 'ruleText' | 'helpZh'>): string {
-  if (detachment.helpZh) return detachment.helpZh;
+  if (detachment.helpZh) {
+    const pending = plainPendingText(detachment.ruleTextZh ?? '').includes('待官方確認');
+    return pending ? `${detachment.helpZh}（待官方確認）` : detachment.helpZh;
+  }
   const text = detachment.ruleTextZh ?? detachment.ruleText ?? '';
   // 讓對手的骰子 -1 是防守，不是打得更準
   const defence = /(命中|致傷)(擲骰)? ?-1/;

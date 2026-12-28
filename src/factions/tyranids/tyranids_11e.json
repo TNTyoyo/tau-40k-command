@@ -42,6 +42,7 @@
       "ruleNameZh": "超級適應 (Hyper-adaptations)",
       "ruleText": "Start of R1: pick 1 army-wide buff: Swarming Instincts ([SUSTAINED HITS 1] vs Infantry/Swarm), Hyper-aggression ([LETHAL HITS] vs Monster/Vehicle), or Hive Predators ([PRECISION] on Crits vs Characters).",
       "ruleTextZh": "第 1 輪開始三選一全軍常駐演化：①群湧本能（打步兵／蟲群 [連擊 1]）、②極度侵略（打巨獸／載具 [致命命中]）、③蟲巢獵手（打角色致命命中獲 [精準]）！",
+      "helpZh": "開局選一種演化用整場：剋步兵、剋大型目標，或剋角色",
       "enhancements": [
         {
           "id": "tyr-enh-adaptive-biology",
@@ -164,11 +165,11 @@
           ],
           "turn": "either",
           "whenEn": "Before Consolidating.",
-          "whenZh": "近戰鞏固前。",
+          "whenZh": "近戰重整前。",
           "targetEn": "That TYRANIDS unit.",
           "targetZh": "該泰倫單位。",
           "effectEn": "+3\" Consolidate (or 6\" Normal move if in Synapse & unengaged).",
-          "effectZh": "鞏固 +3\"（突觸內且未接戰改為直接移動至多 6\"）。"
+          "effectZh": "重整 +3\"（突觸內且未接戰改為直接移動至多 6\"）。"
         },
         {
           "id": "tyr-strat-predatory-imperative",
@@ -223,6 +224,7 @@
       "ruleNameZh": "突襲伏擊／地底隧道標記",
       "ruleText": "All TYRANIDS attacks re-roll Hit 1s. Mawloc/Trygon gain BURROWER (up to 2 Trygons gain CHARACTER) and place Tunnel Markers when arriving; Reserves may arrive wholly within 9\" of a Tunnel Marker and >6\" from enemies!",
       "ruleTextZh": "全軍攻擊常駐重擲命中 1！掘地巨蟲進場時放置「隧道標記」，預備隊可從隧道標記 9\" 內且距敵 >6\" 破土奇襲！",
+      "helpZh": "全軍打得更準，預備隊還能從地洞鑽出來",
       "enhancements": [
         {
           "id": "tyr-enh-synaptic-strategy",
@@ -413,6 +415,7 @@
       "ruleNameZh": "狂怒巨獸 (Enraged Behemoths)",
       "ruleText": "Full-health MONSTERS gain +2 OC. Wounded MONSTERS get +1 to Hit; Below Half-strength MONSTERS also get +1 to Wound!",
       "ruleTextZh": "滿血泰倫巨獸目標控制力 OC +2；失血後攻擊命中 +1；半血以下再加致傷 +1！",
+      "helpZh": "大型怪獸沒受傷時會搶點，受傷後打得更準更痛",
       "enhancements": [
         {
           "id": "tyr-enh-enraged-reserves",
@@ -631,6 +634,7 @@
       "ruleNameZh": "探索觸鬚 (Questing Tendrils)",
       "ruleText": "All TYRANIDS can charge after Falling Back; VANGUARD INVADER units can also charge after Advancing! Deathleaper can be Warlord.",
       "ruleTextZh": "全軍撤退後皆可衝鋒；[先鋒入侵者] 單位推進後更可直接衝鋒！死神躍者可任戰帥！",
+      "helpZh": "全軍撤退後還能衝鋒，先鋒蟲突進後也能衝鋒",
       "enhancements": [
         {
           "id": "tyr-enh-chameleonic",
@@ -834,6 +838,7 @@
       "ruleNameZh": "滋養蟲群 (Feed the Swarm)",
       "ruleText": "In your Command phase, each HARVESTER unit Regenerates 1 friendly unit within 6\": heal D3+1W, return 1 non-Character Infantry model, or return 3 Endless Multitude models.",
       "ruleTextZh": "我方指揮階段，每個 [收割者] 單位可為 6\" 內 1 友軍「再生」：回復 D3+1 血、復活 1 名非角色步兵，或復活 3 名小蟲！",
+      "helpZh": "收割者每回合幫附近的蟲回血，或讓小蟲復活",
       "enhancements": [
         {
           "id": "tyr-enh-biophagic-flow",
@@ -1041,6 +1046,7 @@
       "ruleNameZh": "突觸指令 (Synaptic Imperatives)",
       "ruleText": "Start of battle round: activate 1 of 3 once-per-game Synapse-range buffs: 5++ Invuln / +1 Advance & Charge / +1 to melee Hit!",
       "ruleTextZh": "戰鬥輪開始於突觸範圍內三選一全輪啟動（各限 1 次）：全體 5++ 無敵／推進與衝鋒 +1／近戰命中 +1！",
+      "helpZh": "每輪選一道指令：更耐打、衝更遠，或近戰更準",
       "enhancements": [
         {
           "id": "tyr-enh-power-of-the-hive-mind",
@@ -1247,6 +1253,7 @@
       "ruleNameZh": "勢不可擋蟲潮 (Insurmountable Odds)",
       "ruleText": "In opponent's Shooting phase, whenever an ENDLESS MULTITUDE unit loses models, it may surge up to D6\" toward the nearest enemy!",
       "ruleTextZh": "對手射擊階段每當 [無盡蟲群] 單位出現陣亡，立即向前湧進至多 D6\" 貼臉！",
+      "helpZh": "小蟲被射死時，剩下的會趁機往前湧",
       "enhancements": [
         {
           "id": "tyr-enh-adrenalised-onslaught",
@@ -1257,7 +1264,7 @@
           "restrictionEn": "TYRANIDS model only.",
           "restrictionZh": "僅限泰倫模型。",
           "textEn": "+3\" Pile-in and Consolidate.",
-          "textZh": "擁擠與鞏固距離各 +3\"。"
+          "textZh": "集結與重整距離各 +3\"。"
         },
         {
           "id": "tyr-enh-naturalised-camouflage",
@@ -1455,6 +1462,7 @@
       "ruleNameZh": "心智飢渴 (Mindhunger)",
       "ruleText": "Deathleaper, Lictor, and Neurolictor gain Deep Strike; Lictor/Neurolictor re-roll Hit 1s vs CHARACTERS.",
       "ruleTextZh": "死神躍者、利克特與神經利克特全部獲得 [深度打擊]；攻擊角色時重擲命中 1！",
+      "helpZh": "利克特和死神躍者能空降進場，打角色更準",
       "grantsDeepStrikeToUnitIds": [
         "tyr-deathleaper",
         "tyr-lictor",
@@ -1578,6 +1586,7 @@
       "ruleNameZh": "至高指令 (Higher Imperatives)",
       "ruleText": "Norn Emissary and Norn Assimilator gain Protean Purpose: once per battle in your Command phase, re-select Singular Purpose!",
       "ruleTextZh": "諾恩使者與諾恩同化者每場可於指揮階段免費重新指定一次「單一使命」據點或獵殺目標！",
+      "helpZh": "諾恩巨獸中途可以換一個目標",
       "enhancements": [
         {
           "id": "tyr-enh-destabilising-predation",
@@ -1692,6 +1701,7 @@
       "ruleNameZh": "領袖異獸 (Leader-beasts)",
       "ruleText": "Tyranid Warriors (Melee & Ranged) gain BATTLELINE, and Warriors + Tyranid Primes gain a 5+ Invulnerable Save!",
       "ruleTextZh": "遠／近戰泰倫武士升級為 [戰線]，且所有泰倫武士與泰倫首領全面獲得 5+ 無敵豁免！",
+      "helpZh": "泰倫武士當主力，還多一道防護骰",
       "enhancements": [
         {
           "id": "tyr-enh-elevated-might",

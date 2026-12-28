@@ -42,6 +42,7 @@
       "ruleNameZh": "不惜一切代價（每輪二選一：集火命中 +1 或據點 5++/OC+1/Ld+1！）",
       "ruleText": "At the start of your Command phase, choose until next turn: Eliminate At All Costs (+1 to Hit against 1 selected enemy unit) or Acquire At All Costs (+1 OC, +1 Ld, and 5+ Invulnerable Save within 1 selected objective).",
       "ruleTextZh": "我方指揮階段開始二選一生效至下回合：①【不惜代價殲滅 (Eliminate)】：指定 1 支敵軍，全軍攻擊它命中 +1；②【不惜代價奪取 (Acquire)】：指定 1 個據點，據點內全軍 OC +1、Ld 改善 1 且獲 5+ 無敵豁免！",
+      "helpZh": "每回合選一件事：集火一個敵人，或守穩一個據點",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -223,7 +224,6 @@
     },
     {
       "id": "ia-veiled-blade",
-      "helpZh": "刺客的招式能多用一次",
       "nameEn": "Veiled Blade Elimination Force",
       "nameZh": "隱刃刺殺特遣隊（1DP 刺客廳特化）",
       "dpCost": 1,
@@ -231,6 +231,7 @@
       "ruleNameZh": "極限批准（四大刺客一次性神技皆可施放 2 次 ＋ 專屬升級！）",
       "ruleText": "Officio Assassinorum operatives may use their once-per-battle ability twice per battle (max once per battle round), and unlock Assassin-specific Enhancements.",
       "ruleTextZh": "刺客廳四大刺客之一次性技能（超載屠殺／無魂恐懼／破盾彈）每場皆可使用 2 次（同戰輪限 1 次）！且可配帶四大專屬刺客強化（卡利杜斯替身換位 +15、庫萊克蘇斯 3+ 手雷 +10、艾弗索免費干預 +15、文迪卡爾反怪載 4+ 狙擊 +20）。",
+      "helpZh": "刺客的招牌技能，每場能多用一次",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -450,6 +451,7 @@
       "ruleNameZh": "根除異端（法務部／審判官／特務／異端庭全遠程 [無視掩體]，打 5+ 模混沌獲 [連擊 1]）",
       "ruleText": "Adeptus Arbites, Inquisitor, Inquisitorial Agents, and Ordo Hereticus units gain [IGNORES COVER] on ranged weapons and [SUSTAINED HITS 1] against CHAOS units of 5+ models.",
       "ruleTextZh": "法務部、審判官、審判庭特務與異端審判庭單位全遠程武器獲得 [無視掩體]，且攻擊 5 模以上之 [CHAOS] 敵軍時額外獲得 [連擊 1]！",
+      "helpZh": "審判庭部隊射擊不管掩體，打成群的混沌敵人更有效",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -655,6 +657,7 @@
       "ruleNameZh": "摧毀惡魔（全軍重擲命中 1，打 [DAEMON] 再重擲致傷 1！）",
       "ruleText": "Inquisitor, Inquisitorial Agents, and Ordo Malleus (including Grey Knights Terminators) re-roll Hit rolls of 1, and also re-roll Wound rolls of 1 against DAEMON targets.",
       "ruleTextZh": "審判官、審判庭特務與惡魔審判庭（含灰騎士終結者）全攻擊重擲命中 1；目標為 [惡魔 DAEMON] 時再同步重擲致傷 1！",
+      "helpZh": "審判庭部隊打得更準，打惡魔時更痛",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -869,6 +872,7 @@
       "ruleNameZh": "死亡守望任務戰術（每場各一次：狂怒連擊 1／重錘致命／淨化精準！）",
       "ruleText": "At the start of your Command phase, activate 1 Deathwatch Mission Tactic army-wide for DEATHWATCH units (once per battle each: Furor [SUSTAINED HITS 1], Malleus [LETHAL HITS], Purgatus [PRECISION] on Critical Wounds).",
       "ruleTextZh": "我方指揮階段可啟動 1 項任務戰術套用至全軍 [DEATHWATCH] 單位（每項每場限 1 次）：①狂怒戰術 [連擊 1]、②重錘戰術 [致命命中]、③淨化戰術（暴擊致傷獲 [精準]）！",
+      "helpZh": "死亡守望部隊每回合可啟動一種攻擊加成",
       "unlockedDispositions": [
         "Purge the Foe"
       ],

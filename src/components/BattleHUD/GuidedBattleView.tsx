@@ -1004,11 +1004,11 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     if (activeStep === 'fight') {
       const subSteps = [
         {
-          title: '第 1 小步：全體聚攏 (Pile In)',
-          body: '先讓所有合資格近戰的單位，依序向最近敵軍移動最多 3"，把後排隊員靠上去。',
+          title: '第 1 小步：全體集結 (Pile In)',
+          body: '已經貼到敵人（離敵人 2" 內）的隊伍，每個模型可以再往最近的敵人靠近最多 3"，讓後排也打得到。',
         },
         {
-          title: '第 2 小步：交替搏鬥 (Fight)',
+          title: '第 2 小步：交替作戰 (Fight)',
           body: '衝鋒成功或有「先攻 (Fights First)」的單位先打，由輪到回合的這一方先選。之後雙方一人選一隊輪流攻擊。',
         },
         {
@@ -1019,7 +1019,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       return (
         <>
           <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="11版近戰三步驟">
-            {(['1.聚攏', '2.交替搏鬥', '3.重整'] as const).map((label, i) => (
+            {(['1.集結', '2.交替作戰', '3.重整'] as const).map((label, i) => (
               <button
                 key={label}
                 type="button"
@@ -1514,8 +1514,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <span>
               {activeStep === 'fight' && fightSubStep < 2
                 ? fightSubStep === 0
-                  ? '聚攏完成 → 交替搏鬥'
-                  : '搏鬥完成 → 全體重整'
+                  ? '集結完成 → 交替作戰'
+                  : '作戰完成 → 全體重整'
                 : activeStep === 'scoring'
                   ? isFinalTurn(battle)
                     ? '完成計分，看最終比分'

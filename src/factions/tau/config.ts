@@ -59,6 +59,7 @@ function buildTauBaseline(): FactionBaselineData {
         nameZh: canonical?.nameZh ?? detOv?.nameZh ?? det.nameEn,
         ruleNameZh: detOv?.ruleNameZh ?? det.ruleName,
         ruleTextZh: detOv?.ruleTextZh ?? det.ruleText,
+        helpZh: detOv?.helpZh ?? det.helpZh,
         enhancements: det.enhancements.map((enh) => {
           const enhOv = overlay.enhancements[enh.id];
           return {

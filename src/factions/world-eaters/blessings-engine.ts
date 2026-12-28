@@ -38,7 +38,7 @@ export const KHORNE_BLESSINGS: KhorneBlessingDef[] = [
     nameEn: 'Rage-Fuelled Invigoration',
     requirementZh: '2+ 對子 (Double 2+)',
     requirementEn: 'Double 2+',
-    effectZh: '近戰聚攏（Pile-in）與重整（Consolidation）距離增至 6"！',
+    effectZh: '近戰集結（Pile-in）與重整（Consolidation）距離增至 6"！',
     effectEn: 'Units can make Pile-in and Consolidation moves up to 6".',
     minDouble: 2,
   },

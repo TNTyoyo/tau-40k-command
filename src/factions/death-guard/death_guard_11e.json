@@ -49,6 +49,7 @@
       "ruleNameZh": "世界枯萎 (Worldblight)",
       "ruleText": "At the end of your Command phase, objectives controlled by friendly DEATH GUARD units are secured (sticky). Until lost, enemy units within range of that objective are Afflicted!",
       "ruleTextZh": "我方指揮階段結束時，由死亡守衛控制的據點自動「黏性佔領」，且該據點持續散播瘟疫——進入據點範圍的敵軍皆視為 [受染 (Afflicted)]！",
+      "helpZh": "拿下的據點離開後仍算你的，敵人踏上去還會染病",
       "enhancements": [
         {
           "id": "dg-enh-arch-contaminator",
@@ -227,7 +228,6 @@
     },
     {
       "id": "dg-champions-of-contagion",
-      "helpZh": "每回合可以換一種瘟疫效果",
       "nameEn": "Champions of Contagion",
       "nameZh": "瘟疫冠軍（每輪切瘟疫・雙領袖先手）",
       "dpCost": 2,
@@ -238,6 +238,7 @@
       "ruleNameZh": "多重疫病 (Manifold Maladies)",
       "ruleText": "At the start of each battle round, you can change your chosen Nurgle's Gift Plague to any of the 3 Plagues!",
       "ruleTextZh": "每輪戰鬥輪次開始時，可自由切換本輪生效的納垢瘟疫（碎骨／噬顱／腐魂），靈活應對戰局！",
+      "helpZh": "每輪可以換一種瘟疫效果",
       "enhancements": [
         {
           "id": "dg-enh-cornucophagus",
@@ -449,6 +450,7 @@
       "ruleNameZh": "致命病媒 (Deadly Vectors)",
       "ruleText": "In your opponent's Command phase, roll 2D6 for each Afflicted enemy unit (-1 if Below Half-strength): on 6 or less, it suffers D3 mortal wounds!",
       "ruleTextZh": "對手指揮階段，每個 [受染] 敵方單位擲 2D6（半血以下結果 -1）：6 以下直接承受 D3 致命傷！",
+      "helpZh": "染病的敵人每回合都可能再扣血",
       "enhancements": [
         {
           "id": "dg-enh-face-of-death",
@@ -663,6 +665,7 @@
       "ruleNameZh": "瘴氣轟炸 (Miasmic Bombardment)",
       "ruleText": "Start of battle round: pick up to 1 (1000pts) / 2 (2000pts) / 3 (3000pts) enemy units >12\" from your army; they are Afflicted all round!",
       "ruleTextZh": "每輪戰鬥開始，遠距指定 1（1,000 分）／2（2,000 分）／3（3,000 分）個距我軍 >12\" 的敵軍單位，整輪直接陷入 [受染]！",
+      "helpZh": "每輪能讓遠處的敵人直接染病",
       "enhancements": [
         {
           "id": "dg-enh-bilemaw-blight",
@@ -857,6 +860,7 @@
       "ruleNameZh": "無盡屍潮 (Numberless Horde)",
       "ruleText": "POXWALKERS gain BATTLELINE. Command phase of R2-R3 (1k) / R2-R4 (2k) / R2-R5 (3k): add a free 10-model POXWALKERS unit into Strategic Reserves!",
       "ruleTextZh": "瘟疫行屍獲得 [戰線]；第 2-4 輪（2,000 分）指揮階段每回合免費新增 1 隊 10 人行屍至戰略預備隊！",
+      "helpZh": "帶大量瘟疫行屍，中途還會免費補一隊",
       "enhancements": [
         {
           "id": "dg-enh-lord-of-the-walking-pox",
@@ -1045,6 +1049,7 @@
       "ruleNameZh": "迴響腐臭／瘟疫軍團盟軍",
       "ruleText": "Include PLAGUE LEGIONS up to 500/1000/1500 pts. Plague Legions within 7\" of Death Guard gain Nurgle's Gift; Death Guard within 7\" of Plague Legions gain +3\" Contagion Range!",
       "ruleTextZh": "可編入納垢瘟疫軍團惡魔（500／1,000／1,500 分上限；詳細惡魔單位待混沌惡魔陣營上線後開放）。雙方互距 7\" 內時，惡魔獲納垢之賜、死亡守衛光環再 +3\"！",
+      "helpZh": "能帶納垢惡魔一起上場，兩邊靠近時互相加強",
       "enhancements": [
         {
           "id": "dg-enh-beckoning-blight",
@@ -1234,6 +1239,7 @@
       "ruleNameZh": "扭曲鏽蝕機魂 (Warped and Rusted Animus)",
       "ruleText": "Foetid Bloat-Drones, Helbrutes, and Myphitic Blight-Haulers gain CONTAGION ENGINE and [ASSAULT] on ranged attacks.",
       "ruleTextZh": "腐臭膨脹無人機（含重疫砲型）、地獄蠻獸與疫病拖車獲 [瘟疫引擎] 且所有遠程攻擊獲 [突擊]！",
+      "helpZh": "膨脹無人機、地獄蠻獸和疫病拖車，突進後還能射擊",
       "enhancements": [
         {
           "id": "dg-enh-lancet-of-the-worldsore",
@@ -1348,6 +1354,7 @@
       "ruleNameZh": "蟲群瘴霧 (Verminous Haze)",
       "ruleText": "Declare Battle Formations: select up to two friendly PLAGUE MARINES units; they gain [INFILTRATORS]!",
       "ruleTextZh": "開戰前可指定最多 2 隊友軍「瘟疫陸戰隊」獲得 [滲透者 (Infiltrators)] 前置部署！",
+      "helpZh": "最多兩隊瘟疫陸戰隊能先部署到前方",
       "enhancements": [
         {
           "id": "dg-enh-insectile-murmuration",
@@ -1447,7 +1454,6 @@
     },
     {
       "id": "dg-paragons-of-putrescence",
-      "helpZh": "角色的光環範圍更大",
       "nameEn": "Paragons of Putrescence",
       "nameZh": "腐敗典範（1 DP・角色光環 +3\"）",
       "dpCost": 1,
@@ -1458,6 +1464,7 @@
       "ruleNameZh": "超劇毒株 (Hypervirulent Strains)",
       "ruleText": "Friendly DEATH GUARD CHARACTER units gain +3\" to their Contagion Range (up to 12\" max)!",
       "ruleTextZh": "全軍死亡守衛角色單位的納垢之賜光環距離直接 +3\"（上限 12\"）！",
+      "helpZh": "角色讓敵人染病的範圍更大",
       "enhancements": [
         {
           "id": "dg-enh-host-of-the-hybridised-pox",
