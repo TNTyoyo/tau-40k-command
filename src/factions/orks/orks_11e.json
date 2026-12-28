@@ -125,7 +125,10 @@
           "targetZh": "該友軍附著歐克步兵單位。",
           "effectEn": "Your unit suffers D3 mortal wounds and is no longer Battle-shocked.",
           "effectZh": "該單位承受 D3 點致命傷，並立即解除戰鬥震懾狀態。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "st-ork-close-range-dakka",
@@ -202,7 +205,10 @@
           "targetEn": "One ORKS VEHICLE (excluding WALKER) unit from your army that made a Charge move this turn.",
           "targetZh": "1 支本回合曾衝鋒的友軍非步行機甲 [載具] 單位。",
           "effectEn": "Until the end of the phase, melee weapons equipped by models in your unit gain [CLEAVE 1] (or add 1 to their Cleave value).",
-          "effectZh": "直到本階段結束，該載具近戰武器獲得 [劈斬 1]（若已有劈斬則數值 +1）。"
+          "effectZh": "直到本階段結束，該載具近戰武器獲得 [劈斬 1]（若已有劈斬則數值 +1）。",
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "st-ork-never-beaten",
@@ -301,7 +307,10 @@
           "targetEn": "One BOYZ unit from your army that made a Charge move this turn.",
           "targetZh": "1 支本回合曾衝鋒的友軍歐克小子單位。",
           "effectEn": "Until the end of the phase, add 1 to the Attacks characteristic of melee weapons equipped by models in your unit.",
-          "effectZh": "直到本階段結束，該單位所有模型近戰武器攻擊次數 A +1。"
+          "effectZh": "直到本階段結束，該單位所有模型近戰武器攻擊次數 A +1。",
+          "targetKeywords": [
+            "BOYZ"
+          ]
         },
         {
           "id": "st-ork-mob-mentality",
@@ -408,7 +417,11 @@
           "targetZh": "1 支成為目標的友軍兆甲老大或大隻佬單位。",
           "effectEn": "Destroyed models in your unit fight on death on a D6 roll of 4+ (add 1 if riled up).",
           "effectZh": "本階段被毀模型擲 D6（激昂時 +1）：4+ 可臨終反擊再移除。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "MEGANOBZ",
+            "NOBZ"
+          ]
         },
         {
           "id": "st-ork-armed-teef",
@@ -431,7 +444,11 @@
           "effectZh": "該單位攻擊可重擲命中 1（處於激昂狀態時改為命中全重擲）。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "MEGANOBZ",
+            "NOBZ"
+          ]
         },
         {
           "id": "st-ork-hulking-brutes",
@@ -451,7 +468,11 @@
           "targetZh": "1 支成為目標的友軍兆甲老大或大隻佬單位。",
           "effectEn": "Subtract 1 from Wound rolls against your unit if S > T; optionally spend +1 CP for unconditional -1 to Wound.",
           "effectZh": "敵軍力量 S > 我方韌性 T 時致傷 -1（可額外付 +1 CP 改為無條件致傷 -1）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "MEGANOBZ",
+            "NOBZ"
+          ]
         }
       ]
     },
@@ -524,7 +545,11 @@
           "targetZh": "該支被消滅的友軍屁精單位。",
           "effectEn": "Add a new identical GRETCHIN unit to your army in Strategic Reserves at full starting strength.",
           "effectZh": "將 1 支滿編且配置相同的全新屁精單位置入我方戰略預備隊。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "GRETCHIN",
+            "GROTS"
+          ]
         },
         {
           "id": "st-ork-scarper",
@@ -544,7 +569,11 @@
           "targetZh": "1 支未接戰的友軍屁精單位。",
           "effectEn": "Your unit can make a Normal move of up to D6\" (or up to 6\" if it is an Attached unit).",
           "effectZh": "該屁精單位立即執行至多 D6\" 一般移動（若為附著單位則改為至多 6\"）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "GRETCHIN",
+            "GROTS"
+          ]
         },
         {
           "id": "st-ork-grot-shields",
@@ -564,7 +593,10 @@
           "targetZh": "1 支成為目標的歐克步兵單位與 3\" 內 1 支友軍屁精單位。",
           "effectEn": "Intercept hits onto the GRETCHIN unit as 1 mortal wound per hit (FAQ: [TORRENT] weapons do not trigger interception).",
           "effectZh": "由 3\" 內友軍屁精代為攔截命中（每次命中轉為對屁精造成 1 點致命傷；FAQ：[洪流] 武器不觸發攔截）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -798,7 +830,12 @@
           "targetZh": "1 支於本階段開始時處於接戰但目前脫離接戰的小子／突擊隊／風暴小子單位。",
           "effectEn": "Your unit can make a Normal move of up to 6\".",
           "effectZh": "該單位立即執行至多 6\" 一般移動。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BOYZ",
+            "KOMMANDOS",
+            "STORMBOYZ"
+          ]
         }
       ]
     },
@@ -910,7 +947,12 @@
           "targetZh": "1 支剛被敵軍射中的閃耀闊佬或反坦小子單位。",
           "effectEn": "Your unit can shoot back at that attacking enemy unit as if it were your Shooting phase.",
           "effectZh": "該單位立即向開火之敵軍單位執行反擊射擊。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "FLASH GITZ",
+            "TANKBUSTAS"
+          ],
+          "targetAnywhere": true
         }
       ]
     },
@@ -997,7 +1039,11 @@
           "targetZh": "1 支未接戰且剛受傷的友軍野獸獵手單位。",
           "effectEn": "Your unit makes a Surge move of up to D6\" toward the closest enemy (re-roll if riled up).",
           "effectZh": "該單位朝最近敵軍執行至多 D6\" 狂衝移動（激昂時可重擲距離骰）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BEAST SNAGGA"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "st-ork-instinctive-hunters",
@@ -1017,7 +1063,10 @@
           "targetZh": "1 支未接戰且完全位於戰場邊緣 6\" 內的友軍野獸獵手單位。",
           "effectEn": "Remove that unit from the battlefield and place it into Strategic Reserves.",
           "effectZh": "將該單位移離戰場並置入戰略預備隊。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BEAST SNAGGA"
+          ]
         }
       ]
     },
@@ -1210,7 +1259,10 @@
           "targetZh": "1 支成為目標的友軍非泰坦 [步行機甲] 單位。",
           "effectEn": "Destroyed models fight on death on a D6 roll of 4+ (add 3 to the roll if it is a DEFF DREAD).",
           "effectZh": "本階段被毀模型擲 D6 臨終反擊：4+ 生效（若為殺戮無畏則擲骰 +3，即自動觸發）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "WALKER"
+          ]
         }
       ]
     },
@@ -1278,7 +1330,12 @@
           "targetEn": "One unengaged ORKS INFANTRY unit wholly within 6\" of a friendly ORKS TRANSPORT.",
           "targetZh": "1 支未接戰且位於友軍運輸載具 6\" 內的歐克步兵單位。",
           "effectEn": "That unit immediately embarks within that friendly ORKS TRANSPORT.",
-          "effectZh": "該步兵單位立即登車進入該友軍運輸載具。"
+          "effectZh": "該步兵單位立即登車進入該友軍運輸載具。",
+          "targetKeywords": [
+            "INFANTRY",
+            "TRANSPORT",
+            "VEHICLE"
+          ]
         },
         {
           "id": "st-ork-readied-brawlers",
@@ -1408,7 +1465,10 @@
           "targetZh": "1 支成為目標的友軍 [極速狂徒] 單位。",
           "effectEn": "Until the end of the phase, an unmodified Hit roll of 1–3 for ranged attacks targeting your unit always fails.",
           "effectZh": "直到本階段結束，敵軍射擊本單位時未修正命中骰 1–3 一律判定失手。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "SPEED FREEKS"
+          ]
         },
         {
           "id": "st-ork-eating-squigs",
@@ -1500,7 +1560,11 @@
           "targetZh": "該架被毀之歐克飛行器。",
           "effectEn": "Do not roll Deadly Demise. Select one enemy unit within 12\" and roll 8D6: each 4+ inflicts 1 mortal wound.",
           "effectZh": "改為不擲致命殞落，改選 12\" 內 1 支敵軍單位擲 8D6：每個 4+ 造成 1 點致命傷。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "FLY"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "st-ork-long-bursts",
@@ -1539,7 +1603,10 @@
           "targetZh": "距該敵軍 8\" 內、未接戰的 1 支友軍死亡直升機單位。",
           "effectEn": "Your unit makes a Normal move of up to D6\" (or up to 6\" if riled up).",
           "effectZh": "該死亡直升機立即執行至多 D6\" 一般移動（激昂時至多 6\"）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "DEFFKOPTAS"
+          ]
         }
       ]
     },

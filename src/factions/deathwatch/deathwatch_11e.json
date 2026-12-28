@@ -231,7 +231,10 @@
           "targetEn": "One friendly unengaged ADEPTUS ASTARTES INFANTRY unit.",
           "targetZh": "1 個未處於接戰範圍內的友軍星際戰士步兵單位。",
           "effectEn": "Place your unit into Strategic Reserves. If your unit has the KILL TEAM keyword, it gains [DEEP STRIKE] until the end of your next Movement phase.",
-          "effectZh": "將該單位收回戰略預備隊；若該單位具「殺戮小隊 (KILL TEAM)」關鍵字，直到下個我方移動階段結束前獲得 [深度打擊] 隨時空降奇襲！"
+          "effectZh": "將該單位收回戰略預備隊；若該單位具「殺戮小隊 (KILL TEAM)」關鍵字，直到下個我方移動階段結束前獲得 [深度打擊] 隨時空降奇襲！",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     }

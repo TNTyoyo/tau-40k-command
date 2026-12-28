@@ -207,7 +207,10 @@
           "targetZh": "該支恐虐狂戰士小隊。",
           "effectEn": "Move up to flat 8\" instead of rolling D6+2\" for Blood Surge.",
           "effectZh": "血湧不擲骰，直接固定向最近敵軍推進最多 8\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "KHORNE BERZERKERS"
+          ]
         }
       ]
     },
@@ -274,7 +277,10 @@
           "targetZh": "該角色單位。",
           "effectEn": "Gain Feel No Pain 4+ against mortal wounds.",
           "effectZh": "對致命傷獲得 4+ 無懼傷痛！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "we-strat-vow-aspire-infamy",
@@ -293,7 +299,10 @@
           "targetEn": "That WORLD EATERS CHARACTER unit.",
           "targetZh": "該角色單位。",
           "effectEn": "Character models' melee attacks gain +1 A and +2 S.",
-          "effectZh": "該單位內角色模型近戰武器獲得 A +1、S +2！"
+          "effectZh": "該單位內角色模型近戰武器獲得 A +1、S +2！",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "we-strat-vow-punish-craven",
@@ -313,7 +322,10 @@
           "targetZh": "該角色單位。",
           "effectEn": "Enemy unit must take Desperate Escape tests (-1 if Battle-shocked).",
           "effectZh": "撤退敵軍強制進行絕望逃生測試（震懾中再 -1）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         }
       ]
     },
@@ -411,7 +423,12 @@
           "targetZh": "該剛陣亡怪獸／泰坦。",
           "effectEn": "All JAKHALS/GOREMONGERS re-roll Hits vs that killer for the rest of battle.",
           "effectZh": "全場豺狼與血徒攻擊該兇手單位一律全重擲命中！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "MONSTER",
+            "TITANIC"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "we-strat-cob-drawn-slaughter",
@@ -435,7 +452,11 @@
           "targetZh": "該剛全滅的豺狼小隊。",
           "effectEn": "Add an identical new JAKHALS unit into Strategic Reserves at Starting Strength.",
           "effectZh": "於戰略預備隊補充 1 隊滿編新豺狼！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "JAKHALS"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "we-strat-cob-shadow-idols",
@@ -459,7 +480,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "GOREMONGERS",
+            "JAKHALS"
+          ]
         },
         {
           "id": "we-strat-cob-bloodthirsty-horde",
@@ -478,7 +503,11 @@
           "targetEn": "One JAKHALS/GOREMONGERS unit.",
           "targetZh": "該豺狼／血徒小隊。",
           "effectEn": "Models within 3\" of enemy models can fight.",
-          "effectZh": "距敵 3\" 內模型皆可參與近戰揮砍！"
+          "effectZh": "距敵 3\" 內模型皆可參與近戰揮砍！",
+          "targetKeywords": [
+            "GOREMONGERS",
+            "JAKHALS"
+          ]
         },
         {
           "id": "we-strat-cob-fail-not",
@@ -497,7 +526,11 @@
           "targetEn": "One JAKHALS/GOREMONGERS unit.",
           "targetZh": "該豺狼／血徒小隊。",
           "effectEn": "Re-roll Hit rolls of 1 (full Hit re-rolls near Monster/Titanic).",
-          "effectZh": "重擲命中 1（靠近怪獸／泰坦時全重擲命中）！"
+          "effectZh": "重擲命中 1（靠近怪獸／泰坦時全重擲命中）！",
+          "targetKeywords": [
+            "GOREMONGERS",
+            "JAKHALS"
+          ]
         },
         {
           "id": "we-strat-cob-brazen-idol",
@@ -666,7 +699,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "DAEMON"
+          ]
         },
         {
           "id": "we-strat-kdk-daemontide",
@@ -705,7 +741,10 @@
           "targetZh": "1 支未接戰惡魔單位。",
           "effectEn": "Remove into Strategic Reserves.",
           "effectZh": "收回戰略預備隊準備下輪再降臨！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "DAEMON"
+          ]
         }
       ]
     },
@@ -785,7 +824,11 @@
           "targetEn": "One WORLD EATERS INFANTRY wholly within 6\" of friendly TRANSPORT.",
           "targetZh": "距友軍運輸車 6\" 內 1 支步兵。",
           "effectEn": "Unit immediately embarks back into that TRANSPORT.",
-          "effectZh": "近戰結束立刻重新登車躲避下輪射擊！"
+          "effectZh": "近戰結束立刻重新登車躲避下輪射擊！",
+          "targetKeywords": [
+            "INFANTRY",
+            "TRANSPORT"
+          ]
         },
         {
           "id": "we-strat-go-smash",
@@ -862,7 +905,10 @@
           "targetZh": "該被命中的吞世者載具。",
           "effectEn": "Make a Normal move of up to 6\".",
           "effectZh": "該載具立即反應移動最多 6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "we-strat-go-fury",
@@ -882,7 +928,11 @@
           "targetZh": "載有狂戰士的犀牛車。",
           "effectEn": "Embarked Berzerkers disembark and make a D6+2\" Blood Surge move!",
           "effectZh": "車內狂戰士直接跳車並立刻執行 D6+2\" 血湧移動！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "KHORNE BERZERKERS"
+          ],
+          "targetAnywhere": true
         }
       ]
     },
@@ -985,7 +1035,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "POSSESSED"
+          ]
         },
         {
           "id": "we-strat-ps-strength",
@@ -1004,7 +1057,10 @@
           "targetEn": "One World Eaters Possessed unit that has not been selected to fight this phase.",
           "targetZh": "1 支尚未搏鬥的吞世者附魔單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
-          "effectZh": "八重魔攻擊非怪獸／載具時傷害 +1；崇高八重魔則是攻擊怪獸／載具時傷害 +1。"
+          "effectZh": "八重魔攻擊非怪獸／載具時傷害 +1；崇高八重魔則是攻擊怪獸／載具時傷害 +1。",
+          "targetKeywords": [
+            "POSSESSED"
+          ]
         },
         {
           "id": "we-strat-ps-immortal",
@@ -1024,7 +1080,10 @@
           "targetZh": "1 支被指定為目標的吞世者附魔單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "本階段尚未搏鬥的模型陣亡時不移除，待敵方攻擊完先反擊再移除。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "POSSESSED"
+          ]
         },
         {
           "id": "we-strat-ps-rapid-manifest",
@@ -1083,7 +1142,10 @@
           "targetZh": "1 支吞世者附魔單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "每支與本單位接戰的敵軍進行震懾測試，且結果 -1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "POSSESSED"
+          ]
         }
       ]
     },
@@ -1164,7 +1226,10 @@
           "effectZh": "攻擊無視 BS/WS、命中與致傷的所有負面修正！",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "DAEMON"
+          ]
         },
         {
           "id": "we-strat-be-goaded",
@@ -1184,7 +1249,10 @@
           "targetZh": "該惡魔載具。",
           "effectEn": "Make a surge move of up to D6\".",
           "effectZh": "該惡魔載具立即向敵軍血湧移動最多 D6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "DAEMON"
+          ]
         },
         {
           "id": "we-strat-be-trail",
@@ -1206,7 +1274,12 @@
           "effectEn": "Unit gains Mobile.",
           "effectZh": "該惡魔載具獲得高機動（穿過地形阻礙）！"
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     },
     {
       "id": "we-butchers-of-khorne",
@@ -1273,7 +1346,10 @@
           "targetZh": "該終結者小隊。",
           "effectEn": "Ranged attacks targeting this unit suffer -1 Damage.",
           "effectZh": "對手本波遠程攻擊傷害一律 -1（最低 1）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "we-strat-bok-ferocity",
@@ -1292,7 +1368,10 @@
           "targetEn": "That Terminator Squad unit.",
           "targetZh": "該終結者小隊。",
           "effectEn": "Melee attacks gain +1 A.",
-          "effectZh": "該隊終結者近戰武器攻擊次數 +1 A！"
+          "effectZh": "該隊終結者近戰武器攻擊次數 +1 A！",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "we-strat-bok-trophy",
@@ -1311,9 +1390,17 @@
           "targetEn": "That Terminator Squad unit.",
           "targetZh": "該終結者小隊。",
           "effectEn": "+1 to Wound rolls against MONSTER or VEHICLE units.",
-          "effectZh": "攻擊怪獸／載具時致傷擲骰 +1！"
+          "effectZh": "攻擊怪獸／載具時致傷擲骰 +1！",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     }
   ],
   "units": [

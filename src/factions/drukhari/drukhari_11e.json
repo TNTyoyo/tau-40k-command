@@ -126,7 +126,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "HAEMONCULUS COVENS"
+          ]
         },
         {
           "id": "dr-st-rr-shadow",
@@ -315,7 +318,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "dr-st-sa-retreat",
@@ -335,7 +341,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "dr-st-sa-pounce",
@@ -395,7 +404,10 @@
             "movement"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "dr-st-sa-shield",
@@ -415,7 +427,10 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         }
       ]
     },
@@ -699,7 +714,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "KABAL"
+          ]
         },
         {
           "id": "dr-st-kc-alive",
@@ -743,7 +761,11 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "BLADES FOR HIRE",
+            "KABAL"
+          ]
         },
         {
           "id": "dr-st-kc-enemies",
@@ -803,7 +825,11 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BLADES FOR HIRE",
+            "KABAL"
+          ]
         }
       ]
     },
@@ -896,7 +922,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "WYCH CULT"
+          ]
         },
         {
           "id": "dr-st-ss-debut",
@@ -977,7 +1006,10 @@
             "movement"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "WYCH CULT"
+          ]
         },
         {
           "id": "dr-st-ss-acro",
@@ -997,7 +1029,10 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "WYCH CULT"
+          ]
         }
       ]
     },
@@ -1094,7 +1129,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "HAEMONCULUS"
+          ]
         },
         {
           "id": "dr-st-cc-symp",
@@ -1134,7 +1172,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "HAEMONCULUS COVENS"
+          ]
         },
         {
           "id": "dr-st-cc-dist",
@@ -1154,7 +1195,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "HAEMONCULUS COVENS"
+          ]
         },
         {
           "id": "dr-st-cc-conn",
@@ -1198,7 +1242,10 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HAEMONCULUS COVENS"
+          ]
         }
       ]
     },
@@ -1287,7 +1334,11 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "BLADES FOR HIRE",
+            "KABAL"
+          ]
         },
         {
           "id": "dr-st-ka-kill",
@@ -1372,7 +1423,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "WYCH CULT"
+          ]
         },
         {
           "id": "dr-st-es-acro",
@@ -1504,7 +1558,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "HAEMONCULUS COVENS"
+          ]
         },
         {
           "id": "dr-st-tt-div",
@@ -1524,7 +1581,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HAEMONCULUS COVENS"
+          ]
         }
       ]
     }

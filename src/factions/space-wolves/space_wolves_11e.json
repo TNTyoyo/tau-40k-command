@@ -119,7 +119,11 @@
           "targetZh": "該步兵／騎乘單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "該單位對致命傷獲得 5+ 無懼傷痛。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "st-sw-gw-grimnars-command",
@@ -178,7 +182,11 @@
           "targetZh": "該步兵／騎乘單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "該單位近戰攻擊獲得 [精準]。",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "st-sw-gw-eye-of-pack",
@@ -201,7 +209,10 @@
           "effectZh": "該單位本次攻擊可重擲致傷 1 與 2。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "st-sw-gw-battle-instincts",
@@ -221,7 +232,11 @@
           "targetZh": "該星際戰士步兵／騎乘單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "該單位可常規移動最多 D3+3\"。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         }
       ]
     },
@@ -351,7 +366,10 @@
           "targetEn": "That CHARACTER unit.",
           "targetZh": "該角色單位。",
           "effectEn": "Melee attacks made by models in your unit can re-roll Hit rolls of 1 and Wound rolls of 1.",
-          "effectZh": "直到階段結束，該角色單位近戰攻擊可重骰命中 1 與致傷 1。"
+          "effectZh": "直到階段結束，該角色單位近戰攻擊可重骰命中 1 與致傷 1。",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "st-sw-cf-heroic-resolve",
@@ -375,7 +393,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         }
       ]
     },
@@ -480,7 +501,12 @@
           "targetEn": "One unengaged BLOOD CLAWS / THUNDERWOLF CAVALRY / WULFEN unit within 9\" of a battlefield edge.",
           "targetZh": "距戰場邊緣 9\" 內的 1 個未接戰血爪／雷狼／狼化戰士單位。",
           "effectEn": "Place your unit into Strategic Reserves.",
-          "effectZh": "將該單位收回戰略預備隊，下回合側翼突入！"
+          "effectZh": "將該單位收回戰略預備隊，下回合側翼突入！",
+          "targetKeywords": [
+            "BLOOD CLAWS",
+            "THUNDERWOLF CAVALRY",
+            "WULFEN"
+          ]
         },
         {
           "id": "st-sw-bs-unbridled-ferocity",

@@ -244,6 +244,10 @@ export interface Stratagem {
   effectEn: string;
   effectZh?: string;
   isCounterPlay?: boolean;
+  /** 「對誰」寫得很明確時才標：隊上沒有任何一種，就一定用不了。拿不準的不標，留給玩家判斷 */
+  targetKeywords?: string[];
+  /** 對象可以是剛陣亡或還在預備隊的部隊 */
+  targetAnywhere?: boolean;
 }
 
 export interface Detachment {
@@ -256,6 +260,8 @@ export interface Detachment {
   ruleNameZh?: string;
   ruleText: string;
   ruleTextZh?: string;
+  /** 分遣隊規則在對手回合用得到的階段 */
+  ruleReaction?: ReactionTiming;
   unlockedDispositions: string[];
   grantsDeepStrikeToUnitIds?: string[]; // 分遣隊規則讓這些單位獲得深打
   enhancements: Enhancement[];
@@ -263,6 +269,8 @@ export interface Detachment {
 }
 
 export interface ArmyRuleSection {
+  /** 對手回合用得到的階段 */
+  reaction?: ReactionTiming;
   id: string;
   nameEn: string;
   nameZh: string;

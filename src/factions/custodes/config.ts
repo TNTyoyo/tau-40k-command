@@ -6,6 +6,7 @@ import {
   STARTER_1000_CUSTODES_ROSTER,
   VALIDATION_DEMO_CUSTODES_ROSTER,
 } from './default-roster.ts';
+import { getKatahReactions, getSuperhumanFocusBlockZh } from './katah-reactions.ts';
 import { CUSTODES_GLOSSARY_TIPS } from './glossary-tips.ts';
 import { CUSTODES_LOGIC_PLUGIN } from './plugin-logic.ts';
 import { CUSTODES_ROSTER_VALIDATORS } from './validators.ts';
@@ -75,6 +76,9 @@ export const CUSTODES_FACTION_CONFIG: FactionConfig = {
       }
       return reminders;
     },
+    getReactions: (battle) => getKatahReactions(battle, CUSTODES_BASELINE),
+    getStratagemBlockZh: (battle, strat) =>
+      strat.nameEn === 'Superhuman Focus' ? getSuperhumanFocusBlockZh(battle, CUSTODES_BASELINE) : undefined,
     isMeleeSpecialist: (_lu, ds) => {
       if (!ds) return false;
       const kws = [...ds.keywords, ...ds.factionKeywords].map((k) => k.toUpperCase());

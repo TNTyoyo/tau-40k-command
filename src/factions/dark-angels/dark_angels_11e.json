@@ -198,7 +198,12 @@
           "targetZh": "該死翼／鴉翼單位（即使剛被殲滅）。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "選 1 個該單位上階段結束時控制、且沒有敵軍（飛行器除外）在範圍內的據點：該據點保持由你控制。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "DEATHWING",
+            "RAVENWING"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "st-da-wr-inescapable-justice",
@@ -318,7 +323,10 @@
           "targetZh": "該鴉翼飛行單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "該單位可常規移動最多 D3+3\"。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "RAVENWING"
+          ]
         },
         {
           "id": "st-da-dp-wings-of-shadow",
@@ -337,7 +345,11 @@
           "targetEn": "That RAVENWING FLY/MOUNTED unit.",
           "targetZh": "該鴉翼飛行／騎乘單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
-          "effectZh": "該單位獲得隱匿 (Stealth)。"
+          "effectZh": "該單位獲得隱匿 (Stealth)。",
+          "targetKeywords": [
+            "MOUNTED",
+            "RAVENWING"
+          ]
         }
       ],
       "exclusiveTag": "Ironstorm"
@@ -411,7 +423,10 @@
           "targetZh": "該死翼單位。",
           "effectEn": "Destroyed models that haven't fought roll 1D6: on a 4+ (3+ if within range of Vowed Objective), they fight back before removal.",
           "effectZh": "尚未出手的陣亡模型擲 4+（於誓言據點附近改為 3+）可臨死反擊後再移出！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "DEATHWING"
+          ]
         },
         {
           "id": "st-da-ic-relic-teleportarium",

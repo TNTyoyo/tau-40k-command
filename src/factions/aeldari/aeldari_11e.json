@@ -18,7 +18,13 @@
       "nameEn": "Battle Focus & 6 Agile Manoeuvres (11E)",
       "nameZh": "11 版戰鬥專注與六大靈敏機動 (Agile Manoeuvres)",
       "textEn": "Receive 2/4/6 Battle Focus tokens per battle round (1k/2k/3k; unspent lost at round end). Spend 1 token for: Swift as the Wind (+2\" M, repeatable), Flitting Shadows (no Overwatch), Star Engines (v1.7: Vehicle +D6+1\" Move), Sudden Strike (6\" Pile-in/Consolidate), Opportunity Seized (D6+1\" when enemy Falls Back), Fade Back (D6+1\" after being shot).",
-      "textZh": "每戰輪開始獲得 2/4/6 枚標記（1k/2k/3k，戰輪末歸零），消耗 1 枚發動：①疾風迅步（+2\" M，可重複）；②閃影避擊（免疫警戒射擊）；③星光引擎（v1.7：載具移動 +D6+1\"）；④突襲迅擊（6\" 聚攏／鞏固）；⑤伺機而動（敵撤退移動 D6+1\"）；⑥隱遁後撤（被射後移動 D6+1\"）！"
+      "textZh": "每戰輪開始獲得 2/4/6 枚標記（1k/2k/3k，戰輪末歸零），消耗 1 枚發動：①疾風迅步（+2\" M，可重複）；②閃影避擊（免疫警戒射擊）；③星光引擎（v1.7：載具移動 +D6+1\"）；④突襲迅擊（6\" 聚攏／鞏固）；⑤伺機而動（敵撤退移動 D6+1\"）；⑥隱遁後撤（被射後移動 D6+1\"）！",
+      "reaction": {
+        "phases": [
+          "movement",
+          "shooting"
+        ]
+      }
     },
     {
       "id": "ae-disparate-paths",
@@ -171,7 +177,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "ae-st-wh-feigned",
@@ -251,7 +260,10 @@
             "fight"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -353,7 +365,12 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "ASPECT WARRIOR",
+            "ASPECT WARRIORS",
+            "AVATAR OF KHAINE"
+          ]
         },
         {
           "id": "ae-st-ah-breath",
@@ -373,7 +390,12 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ASPECT WARRIOR",
+            "ASPECT WARRIORS",
+            "AVATAR OF KHAINE"
+          ]
         },
         {
           "id": "ae-st-ah-skyborne",
@@ -393,7 +415,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "ae-st-ah-doom",
@@ -453,7 +478,12 @@
             "movement"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ASPECT WARRIOR",
+            "ASPECT WARRIORS",
+            "AVATAR OF KHAINE"
+          ]
         }
       ]
     },
@@ -554,7 +584,12 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "MOUNTED",
+            "VYPER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "ae-st-wr-over",
@@ -578,7 +613,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "MOUNTED"
+          ]
         },
         {
           "id": "ae-st-wr-wind",
@@ -658,9 +696,18 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "MOUNTED",
+            "VYPER"
+          ]
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     },
     {
       "id": "aeldari-spirit-conclave",
@@ -760,7 +807,10 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "WRAITH CONSTRUCT"
+          ]
         },
         {
           "id": "ae-st-sc-armour",
@@ -804,7 +854,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "WRAITH CONSTRUCT"
+          ]
         },
         {
           "id": "ae-st-sc-bridge",
@@ -973,7 +1026,10 @@
             "command"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "PSYKER"
+          ]
         },
         {
           "id": "ae-st-seer-fore",
@@ -993,7 +1049,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PSYKER"
+          ]
         },
         {
           "id": "ae-st-seer-truth",
@@ -1053,7 +1112,10 @@
             "movement"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PSYKER"
+          ]
         },
         {
           "id": "ae-st-seer-shield",
@@ -1073,7 +1135,10 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PSYKER"
+          ]
         }
       ]
     },
@@ -1200,7 +1265,11 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "DIRE AVENGERS",
+            "GUARDIANS"
+          ]
         },
         {
           "id": "ae-st-gb-shield",
@@ -1224,7 +1293,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "DIRE AVENGERS",
+            "GUARDIANS"
+          ]
         },
         {
           "id": "ae-st-gb-vaul",
@@ -1248,7 +1321,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "WALKER"
+          ]
         },
         {
           "id": "ae-st-gb-strike",
@@ -1308,7 +1384,10 @@
             "fight"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "GUARDIANS"
+          ]
         }
       ]
     },
@@ -1387,7 +1466,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "ae-st-aw-sight",
@@ -1526,7 +1608,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "HARLEQUINS"
+          ]
         },
         {
           "id": "ae-st-gw-heroes",
@@ -1546,7 +1631,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS"
+          ]
         },
         {
           "id": "ae-st-gw-mock",
@@ -1586,7 +1674,10 @@
             "movement"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TROUPE"
+          ]
         },
         {
           "id": "ae-st-gw-bloody",
@@ -1606,7 +1697,11 @@
             "charge"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS",
+            "MOUNTED"
+          ]
         },
         {
           "id": "ae-st-gw-exit",
@@ -1626,7 +1721,10 @@
             "fight"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS"
+          ]
         }
       ]
     },
@@ -1722,7 +1820,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TROUPE"
+          ]
         },
         {
           "id": "ae-st-sb-venom",
@@ -1802,7 +1903,10 @@
             "movement"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS"
+          ]
         },
         {
           "id": "ae-st-sb-sky",
@@ -1822,7 +1926,11 @@
             "fight"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS",
+            "MOUNTED"
+          ]
         }
       ]
     },
@@ -1887,7 +1995,10 @@
             "fight"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS"
+          ]
         },
         {
           "id": "ae-st-fp-feint",
@@ -1907,7 +2018,10 @@
             "movement"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS"
+          ]
         },
         {
           "id": "ae-st-fp-heroes",
@@ -1927,7 +2041,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HARLEQUINS"
+          ]
         }
       ]
     },
@@ -2016,7 +2133,10 @@
             "fight"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TROUPE"
+          ]
         },
         {
           "id": "ae-st-tf-captiv",
@@ -2220,7 +2340,10 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "ae-st-cc-sorrow",
@@ -2240,9 +2363,17 @@
             "shooting"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "movement"
+        ]
+      }
     },
     {
       "id": "aeldari-eldritch-raiders",
@@ -2343,7 +2474,10 @@
             "command"
           ],
           "turn": "either",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "ANHRATHE"
+          ]
         },
         {
           "id": "ae-st-er-ruthless",
@@ -2367,7 +2501,10 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "ANHRATHE"
+          ]
         },
         {
           "id": "ae-st-er-yriel",
@@ -2427,7 +2564,11 @@
             "charge"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "RANGERS",
+            "SHROUD RUNNERS"
+          ]
         },
         {
           "id": "ae-st-er-withdraw",
@@ -2447,7 +2588,10 @@
             "fight"
           ],
           "turn": "opponent",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ANHRATHE"
+          ]
         }
       ]
     },
@@ -2671,7 +2815,10 @@
           "targetZh": "該因納里步兵單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "本階段攻擊重擲命中 1；若低於起始兵力，改為可重擲所有命中。",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "ae-st-yn-resilience",
@@ -2695,7 +2842,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "ae-st-yn-pall",
@@ -2761,7 +2912,13 @@
           "effectZh": "本階段遠程武器獲得 [致命命中] 與 [無視掩體]。",
           "isCounterPlay": false
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "shooting",
+          "fight"
+        ]
+      }
     }
   ],
   "units": [

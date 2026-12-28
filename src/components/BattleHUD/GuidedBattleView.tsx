@@ -762,6 +762,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   : `領取指揮點（${side.mine} +1 CP · ${side.opponent} +${oppCpGain}）`}
             </button>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+              {!isCpClaimedThisTurn && '直接按下一步也會自動領。'}
               {includeWarlordBonusNow && warlordLive && warlordCpAbility
                 ? `來源：核心 +1 ＋ 戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」+1（每戰輪限 1 次）`
                 : bonusCpEligible && cpClaimedThisRound && warlordLive && warlordCpAbility

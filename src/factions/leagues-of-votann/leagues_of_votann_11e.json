@@ -507,7 +507,11 @@
           "targetZh": "1 輛沃坦運輸載具。",
           "effectEn": "Embarked unit disembarks wholly within 6\" (cannot charge this turn).",
           "effectZh": "車內友軍可於階段末直接於 6\" 內下車展開（不可衝鋒）！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "TRANSPORT",
+            "VEHICLE"
+          ]
         },
         {
           "id": "lov-st-bo-bastion",
@@ -587,7 +591,10 @@
           "targetZh": "該沃坦載具。",
           "effectEn": "Make a Normal move of up to D6\".",
           "effectZh": "立即常規移動最多 D6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "lov-st-bo-flare",
@@ -607,7 +614,10 @@
           "targetZh": "被射步兵與 6\" 內運輸載具。",
           "effectEn": "Selected vehicle shoots back at attacker (spend 2YP to use Hekaton).",
           "effectZh": "6\" 內卡普里庫斯／射手座（花 2 YP 可改用赫卡通！）立即向攻擊敵軍反擊射擊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -691,7 +701,10 @@
           "targetZh": "1 支克蘇尼亞狂戰士。",
           "effectEn": "Re-roll Wound 1s (spend 2YP for full Wound re-rolls!).",
           "effectZh": "近戰重擲致傷 1（花 2 YP 全重擲致傷！）",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "CTHONIAN BESERKS"
+          ]
         },
         {
           "id": "lov-st-da-unstop",
@@ -771,7 +784,10 @@
           "targetZh": "1 支沃坦步兵單位。",
           "effectEn": "Subtract 1 from Wound rolls targeting your unit.",
           "effectZh": "敵方本階段射擊該單位致傷 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "lov-st-da-hidden",
@@ -791,7 +807,12 @@
           "targetZh": "1 支未接戰的狂戰士／戰士／耶格爾。",
           "effectEn": "Remove from battlefield into Strategic Reserves.",
           "effectZh": "直接收回戰略預備隊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CTHONIAN BESERKS",
+            "HEARTHKYN WARRIORS",
+            "HERNKYN YAEGIRS"
+          ]
         }
       ]
     },
@@ -964,7 +985,11 @@
           "targetZh": "1 支雷霆親或鋼傑克。",
           "effectEn": "Shoot that enemy unit at -1 to Hit.",
           "effectZh": "立即向該撤退敵軍射擊（命中 -1）！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BRÔKHYR THUNDERKYN",
+            "IRONKIN STEELJACKS"
+          ]
         },
         {
           "id": "lov-st-ha-cog",
@@ -984,7 +1009,10 @@
           "targetZh": "1 支鐵親鋼傑克。",
           "effectEn": "Make a Normal move ending as close as possible to closest objective.",
           "effectZh": "立即常規移動並朝最近據點逼近！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "IRONKIN STEELJACKS"
+          ]
         }
       ]
     },
@@ -1075,7 +1103,11 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "lov-st-mo-opt",
@@ -1095,7 +1127,10 @@
           "targetZh": "1 支沃坦步兵。",
           "effectEn": "Re-roll Hit 1s & Wound 1s (spend 3YP for full Wound re-rolls!).",
           "effectZh": "重擲命中 1 與致傷 1（花 3 YP 升級為全重擲致傷！）",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "lov-st-mo-grand",
@@ -1155,7 +1190,11 @@
           "targetZh": "載具 6\" 內 1 支未接戰步兵。",
           "effectEn": "Embark within that TRANSPORT.",
           "effectZh": "立即免費跳上友軍運輸載具！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "VEHICLE"
+          ]
         },
         {
           "id": "lov-st-mo-mob",
@@ -1175,7 +1214,10 @@
           "targetZh": "1 支未接戰赫恩親族（花 2 YP 選 2 支）。",
           "effectEn": "Remove from battlefield into Strategic Reserves.",
           "effectZh": "直接收回戰略預備隊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HERNKYN"
+          ]
         }
       ]
     },
@@ -1260,7 +1302,10 @@
           "targetZh": "1 名沃坦角色。",
           "effectEn": "Spend any YP to drop to <=6YP and immediately switch army to Hostile Acquisition until next turn.",
           "effectZh": "花費任意 YP 降至 ≤6 YP，本回合立刻切回「敵意收購」姿態！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "lov-st-pp-mom",
@@ -1360,7 +1405,11 @@
           "targetZh": "1 支步兵或騎乘單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "射擊後仍可執行任務動作。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         }
       ]
     },
@@ -1559,7 +1608,10 @@
           "targetZh": "該赫恩先驅機車小隊。",
           "effectEn": "Make a Normal move of up to D3+3\".",
           "effectZh": "立即常規移動最多 D3+3\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "HERNKYN"
+          ]
         },
         {
           "id": "lov-st-fs-scorn",
@@ -1649,7 +1701,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "EINHYR HEARTHGUARD"
+          ]
         },
         {
           "id": "lov-st-hc-2",

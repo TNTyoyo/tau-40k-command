@@ -169,7 +169,11 @@
           "targetZh": "1 支友軍 [帝皇禁軍] [步兵] 或 [騎乘] 單位。",
           "effectEn": "Until the end of the phase, each time an enemy model within Engagement Range of your unit makes a melee attack that does not target your unit with all of its attacks, subtract 1 from the Hit roll and subtract 1 from the Wound roll.",
           "effectZh": "直到本階段結束，與本步兵／騎乘單位接戰之敵方模型若未將全部攻擊指向本單位，命中擲骰 -1 且致傷擲骰 -1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "st-cust-superhuman-focus",
@@ -807,7 +811,10 @@
           "targetZh": "距離該敵軍 6\" 內 1 支未接戰友軍【帝皇禁軍】【步兵】單位。",
           "effectEn": "Declare a charge with your unit. When selecting charge targets, you can only select enemy units that made a fall-back move this phase and are within maximum distance.",
           "effectZh": "本單位立即宣告衝鋒（目標限本階段剛撤退之敵軍單位）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "strat-cust-sk-grim-responsibility",
@@ -826,7 +833,10 @@
           "targetEn": "That ADEPTUS CUSTODES INFANTRY unit.",
           "targetZh": "該【帝皇禁軍】【步兵】單位。",
           "effectEn": "Your unit's melee attacks have [Lethal Hits: Character/Monster].",
-          "effectZh": "本單位近戰攻擊獲得 [致命一擊：角色／怪獸] ([Lethal Hits: Character/Monster])。"
+          "effectZh": "本單位近戰攻擊獲得 [致命一擊：角色／怪獸] ([Lethal Hits: Character/Monster])。",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "strat-cust-sk-indomitable-guardians",
@@ -1049,7 +1059,10 @@
           "targetEn": "That ADEPTUS CUSTODES CHARACTER model.",
           "targetZh": "該【帝皇禁軍】【角色】模型。",
           "effectEn": "Your model can use that (Once per battle, per unit) datasheet ability one additional time, but not in the same phase (max once per battle per model).",
-          "effectZh": "該模型本戰可再額外使用一次該「每戰限一次」異能（不得同階段使用，每模型全戰限用一次此計謀）。"
+          "effectZh": "該模型本戰可再額外使用一次該「每戰限一次」異能（不得同階段使用，每模型全戰限用一次此計謀）。",
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "strat-cust-ac-duty-unto-death",
@@ -1137,7 +1150,10 @@
           "targetZh": "該【信賴哨兵】單位。",
           "effectEn": "Your unit can make a normal move of up to D3+3\".",
           "effectZh": "本單位可立即執行至多 D3+3\" 之反應性一般移動。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRUSTED SENTINEL"
+          ]
         },
         {
           "id": "strat-cust-hc-avenge-fallen",
@@ -1156,7 +1172,10 @@
           "targetEn": "That TRUSTED SENTINEL unit.",
           "targetZh": "該【信賴哨兵】單位。",
           "effectEn": "Melee weapons equipped by non-CHARACTER models in your unit have +2 A.",
-          "effectZh": "本單位非角色模型之近戰武器攻擊次數 A +2。"
+          "effectZh": "本單位非角色模型之近戰武器攻擊次數 A +2。",
+          "targetKeywords": [
+            "TRUSTED SENTINEL"
+          ]
         },
         {
           "id": "strat-cust-hc-emperors-domain",
@@ -1175,7 +1194,10 @@
           "targetEn": "That TRUSTED SENTINEL unit.",
           "targetZh": "該【信賴哨兵】單位。",
           "effectEn": "When making that consolidation move, you can freely select which consolidation mode to use.",
-          "effectZh": "執行重整移動時可自由選擇重整模式（朝敵軍或據點重整）。"
+          "effectZh": "執行重整移動時可自由選擇重整模式（朝敵軍或據點重整）。",
+          "targetKeywords": [
+            "TRUSTED SENTINEL"
+          ]
         }
       ]
     },
@@ -1270,7 +1292,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "strat-cust-le-fury-emperor",
@@ -1291,7 +1316,12 @@
           "effectEn": "Your unit has +2 to charge rolls.",
           "effectZh": "本單位本次衝鋒擲骰 +2。"
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     },
     {
       "id": "cust-might-of-the-moritoi",
@@ -1361,7 +1391,10 @@
           "effectZh": "本無畏機甲獲得 6\" 靈氣：範圍內友軍【帝皇禁軍】攻擊可重擲命中 1。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "DREADNOUGHT"
+          ]
         },
         {
           "id": "strat-cust-mm-unceasing-onslaught",
@@ -1509,7 +1542,11 @@
           "targetZh": "該被摧毀之【反重力突擊】載具。",
           "effectEn": "That objective becomes secured by your army (if no enemy models are within range of it).",
           "effectZh": "若該據點內無敵軍，立即由我方奪控鎖定 (Secured)。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ],
+          "targetAnywhere": true
         }
       ]
     },
@@ -1613,7 +1650,12 @@
           "effectEn": "Your unit's [Torrent] attacks have +1 A, or +2 A if targeting a PSYKER or battle-shocked unit.",
           "effectZh": "本單位 [噴流] ([Torrent]) 武器攻擊次數 A +1；若目標為 [靈能者] 或已 [震懾]，改為 A +2。"
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "command"
+        ]
+      }
     }
   ],
   "units": [

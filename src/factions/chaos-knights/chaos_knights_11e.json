@@ -507,7 +507,11 @@
           "targetZh": "剛陣亡的混沌騎士角色",
           "effectEn": "Deadly Demise triggers on 4+ instead of 6.",
           "effectZh": "死亡殉爆改為 4+ 觸發！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "ck-st-ld-3",
@@ -555,7 +559,10 @@
           "isCounterPlay": false,
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "ck-st-ld-5",
@@ -575,7 +582,10 @@
           "targetZh": "該混沌騎士角色",
           "effectEn": "Consolidate an additional 3\" into engagement.",
           "effectZh": "重整距離額外 +3\"！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "ck-st-ld-6",
@@ -713,7 +723,10 @@
           "targetZh": "1 台戰犬角色",
           "effectEn": "Enemies within 6\" take Battle-shock; friendly battle-shocked WAR DOGS within 6\" test Ld to clear it.",
           "effectZh": "6\" 內敵軍強制震懾測試，友軍戰犬可檢定解除震懾！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "WAR DOG"
+          ]
         },
         {
           "id": "ck-st-hp-2",
@@ -733,7 +746,10 @@
           "targetZh": "圍攻同一敵軍的 2+ 台戰犬",
           "effectEn": "Those WAR DOGS score Critical Hits on unmodified 5+ against that enemy.",
           "effectZh": "圍攻目標敵軍時，未修正 5+ 即暴擊命中！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "WAR DOG"
+          ]
         },
         {
           "id": "ck-st-hp-3",
@@ -777,7 +793,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "WAR DOG"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "ck-st-hp-5",
@@ -797,7 +817,10 @@
           "targetZh": "距該敵軍 8\" 內的 1 台戰犬",
           "effectEn": "Make a Normal move of up to 6\".",
           "effectZh": "立即進行至多 6\" 反應移動！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "WAR DOG"
+          ]
         },
         {
           "id": "ck-st-hp-6",
@@ -817,7 +840,10 @@
           "targetZh": "完全位於桌邊 12\" 內未接戰的戰犬",
           "effectEn": "Place into Strategic Reserves.",
           "effectZh": "收回戰略預備隊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "WAR DOG"
+          ]
         }
       ]
     },
@@ -1122,7 +1148,10 @@
           "targetZh": "該暴君騎士",
           "effectEn": "Feel No Pain 5+ vs mortal wounds.",
           "effectZh": "本階段對致命傷獲 [無懼傷痛 5+]！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "KNIGHT TYRANT"
+          ]
         }
       ]
     },
@@ -1231,7 +1260,10 @@
           "targetZh": "據點上的戰犬",
           "effectEn": "Incoming ranged attacks worsen AP by 1.",
           "effectZh": "敵軍射擊穿甲 AP 惡化 1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "WAR DOG"
+          ]
         }
       ]
     },

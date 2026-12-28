@@ -250,7 +250,11 @@
           "whenEn": "Any phase when a BATTLESUIT model is destroyed.",
           "targetEn": "That destroyed BATTLESUIT model.",
           "effectEn": "Auto-trigger Deadly Demise (or roll 4+ for D3 Mortal Wounds to each unit within 6\").",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "BATTLESUIT"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "strat-retal-stimm",
@@ -269,7 +273,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "BATTLESUIT"
+          ]
         },
         {
           "id": "strat-retal-shortened-blade",
@@ -449,7 +456,10 @@
           "whenEn": "Opponent’s Charge phase after a charge is declared.",
           "targetEn": "One Infantry unit within 3\" of a friendly Transport.",
           "effectEn": "The Infantry unit immediately embarks inside that Transport.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TRANSPORT"
+          ]
         },
         {
           "id": "strat-kauyon-photon",
@@ -479,7 +489,12 @@
           "whenEn": "End of opponent’s Fight phase.",
           "targetEn": "One Stealth Battlesuits, Ghostkeel, or Commander Shadowsun unit.",
           "effectEn": "Remove the unit into Strategic Reserves.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "STEALTH BATTLESUITS",
+            "GHOSTKEEL BATTLESUIT",
+            "COMMANDER SHADOWSUN"
+          ]
         }
       ]
     },
@@ -559,7 +574,11 @@
           "categoryEn": "Strategic Ploy",
           "whenEn": "Any phase when a KROOT Infantry or Hounds unit is destroyed.",
           "targetEn": "That destroyed unit.",
-          "effectEn": "Add a new full-strength identical unit to Strategic Reserves (once per battle)."
+          "effectEn": "Add a new full-strength identical unit to Strategic Reserves (once per battle).",
+          "targetKeywords": [
+            "KROOT"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "strat-kroot-trap-laid",
@@ -596,7 +615,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "KROOT"
+          ]
         },
         {
           "id": "strat-kroot-grisly-feast",
@@ -610,7 +632,10 @@
           "categoryEn": "Strategic Ploy",
           "whenEn": "Fight phase after a KROOT unit destroys an enemy unit.",
           "targetEn": "Enemies within 6\".",
-          "effectEn": "In your opponent's next Command phase, each enemy unit within 6\" takes a Battle-shock test (-1 if Below Half-strength)."
+          "effectEn": "In your opponent's next Command phase, each enemy unit within 6\" takes a Battle-shock test (-1 if Below Half-strength).",
+          "targetKeywords": [
+            "KROOT"
+          ]
         },
         {
           "id": "strat-kroot-guerrilla",
@@ -639,7 +664,10 @@
           "whenEn": "Opponent’s Shooting phase.",
           "targetEn": "One KROOT unit.",
           "effectEn": "Can only be targeted by ranged attacks from within 18\".",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "KROOT"
+          ]
         }
       ]
     },
@@ -716,7 +744,12 @@
           "categoryEn": "Wargear",
           "whenEn": "Shooting or Fight phase.",
           "targetEn": "One Kroot or Vespid unit.",
-          "effectEn": "Improve AP by 1 until end of phase."
+          "effectEn": "Improve AP by 1 until end of phase.",
+          "targetKeywords": [
+            "KROOT",
+            "VESPID STINGWINGS",
+            "VESPID"
+          ]
         },
         {
           "id": "strat-aux-guided-fire",
@@ -857,7 +890,11 @@
           "whenEn": "Opponent’s Shooting phase when a Hidden Pathfinder or Stealth unit is targeted.",
           "targetEn": "That Hidden unit.",
           "effectEn": "Improve Save characteristic by 1 until end of phase.",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PATHFINDER TEAM",
+            "STEALTH BATTLESUITS"
+          ]
         },
         {
           "id": "strat-acq-beacon",

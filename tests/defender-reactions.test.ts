@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { beforeEach, test } from 'node:test';
 
 import { getDefenderReactions } from '../src/core/available-reactions.ts';
-import { createDualPlayerBattle, switchBattleViewingPlayer } from '../src/core/battle-engine.ts';
+import { applyCommandPhaseCpClaim, claimMissedCommandCp, createDualPlayerBattle, switchBattleViewingPlayer } from '../src/core/battle-engine.ts';
 import { CORE_RULES, createDefaultRosterUnit } from '../src/core/builder-engine.ts';
 import { getCastBlockZh } from '../src/core/cast-stratagem.ts';
 import { FACTION_CATALOG, getFactionConfig } from '../src/core/faction-registry.ts';
@@ -120,10 +120,17 @@ test('沒有反應時的一句話：移動和衝鋒是「不用做事」，射�
     assert.equal(r.items.length, 0, phase);
     return r.emptyZh;
   };
+  // 部隊都不在了，不是缺點數
+  none.oppCp = 5;
+  none.selectedDetachmentIds = [];
+  none.players!.B.selectedDetachmentIds = [];
   assert.equal(say('movement'), '太空死靈這階段不用做事');
   assert.equal(say('charge'), '太空死靈這階段不用做事');
   assert.equal(say('shooting'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋');
   assert.equal(say('fight'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋');
+  // 只差點數時要說原因
+  const poor = getDefenderReactions(sharedBattle(rosterOf('necrons'), rosterOf('tau'), { oppCp: 0 }))!;
+  assert.equal(poor.emptyZh, '鈦帝國這階段不用做事（只剩 0 CP，不夠用計謀）');
 });
 
 test('每一項都要玩家自行確認條件，不直接說可以用', () => {
@@ -240,4 +247,97 @@ test('引導畫面和熟手清單用同一行', () => {
   for (const f of ['GuidedBattleView', 'BattleHudPage']) {
     assert.match(fs.readFileSync(`src/components/BattleHUD/${f}.tsx`, 'utf8'), /<ReactionLine battle=\{battle\} \/>/, f);
   }
+});
+
+/* ---------- 新人試玩 0.13.4 找到的 6 項 ---------- */
+
+test('付了點數，說明不會消失：留下接著怎麼做，復原就收回', () => {
+  assert.equal(store().castStratagem(core('core-overwatch'), undefined, 'opponent').ok, true);
+  const { used, emptyZh } = getDefenderReactions(live())!;
+  assert.deepEqual(used.map((u) => u.nameZh), ['火力警戒']);
+  assert.match(used[0].stepsZh.join(), /擲出 6 才命中/);
+  assert.match(used[0].stepsZh.join(), /鈦帝國擲豁免/);
+  assert.doesNotMatch(emptyZh, /不用做事/);
+  assert.deepEqual(getDefenderReactions({ ...live(), phase: 'shooting' })!.used, [], '換階段就沒有了');
+  store().undoLastAction();
+  assert.deepEqual(getDefenderReactions(live())!.used, []);
+});
+
+test('隊上沒有它能指定的部隊，就不列；有的時候才列', () => {
+  const fight = (ids: string[]) => {
+    const roster = rosterOf('adeptus-mechanicus', ids);
+    roster.selectedDetachmentIds = ['admech-skitarii-hunter-cohort'];
+    return names(sharedBattle(rosterOf('tau'), roster, { phase: 'shooting' }));
+  };
+  const units = getFactionConfig('adeptus-mechanicus').baseline.units;
+  const robots = units.find((u) => /Kastelan/.test(u.nameEn))!.id;
+  const sicarian = units.find((u) => u.keywords.some((k) => k.toUpperCase() === 'SICARIAN'))!.id;
+  assert.ok(!fight([robots]).includes('仿生耐力'));
+  assert.ok(fight([sicarian]).includes('仿生耐力'));
+});
+
+test('計謀標的對象，在那個陣營一定找得到部隊（不然會永遠不列）', () => {
+  let tagged = 0;
+  for (const { id } of FACTION_CATALOG) {
+    const { baseline } = getFactionConfig(id);
+    const all = new Set(baseline.units.flatMap((u) => [...u.keywords, ...u.factionKeywords, u.nameEn].map((k) => k.toUpperCase())));
+    for (const s of baseline.detachments.flatMap((d) => d.stratagems)) {
+      if (!s.targetKeywords) continue;
+      tagged += 1;
+      assert.ok(s.targetKeywords.some((k) => all.has(k)), `${id} ${s.nameZh} ${s.targetKeywords}`);
+      if (/剛陣亡|剛被摧毀|剛全滅|剛被殲滅/.test(s.targetZh ?? '')) assert.ok(s.targetAnywhere, `${id} ${s.nameZh}`);
+    }
+  }
+  assert.ok(tagged > 400, String(tagged));
+});
+
+test('要等部隊陣亡之類才用得到的，另外收起來，不算進「可以反應」', () => {
+  const r = getDefenderReactions(sharedBattle(rosterOf('tau'), rosterOf('dark-angels'), { phase: 'movement' }))!;
+  assert.ok(r.later.some((i) => i.nameZh === '以犧牲換勝利'));
+  assert.ok(!r.items.some((i) => i.nameZh === '以犧牲換勝利'));
+});
+
+test('近戰先說清楚：沒人貼到敵人時要不要管', () => {
+  const note = (id: string) => getDefenderReactions(sharedBattle(rosterOf('tau'), rosterOf(id), { phase: 'fight' }))!.noteZh;
+  assert.equal(note('space-marines'), '雙方都沒貼到敵人，就不用管這些');
+  assert.match(note('grey-knights')!, /只看.*無限之門/);
+});
+
+test('禁軍：對手近戰列出武藝型態；全部就緒時不列「超人專注」', () => {
+  const b = sharedBattle(rosterOf('tau'), rosterOf('adeptus-custodes'), { phase: 'fight' });
+  const all = (x: ActiveBattleState) => { const r = getDefenderReactions(x)!; return [...r.items, ...r.later]; };
+  const katah = all(b).find((i) => i.nameZh === '武藝型態')!;
+  assert.match(katah.effectZh, /卡普塔里斯.*命中 -1/);
+  assert.equal(katah.strat, null);
+  assert.ok(!all({ ...b, phase: 'shooting' }).some((i) => i.nameZh === '武藝型態'));
+  assert.ok(!all(b).some((i) => i.nameZh === '超人專注'));
+  const spent = structuredClone(b);
+  spent.players!.B.katah = { readiedUnitIds: [], usedByUnitId: {}, superhumanFocusUsedRoundByUnitId: {} };
+  assert.ok(!all(spent).some((i) => i.nameZh === '武藝型態'));
+  assert.ok(all(spent).some((i) => i.nameZh === '超人專注'));
+});
+
+test('對手回合結束時才能用的計謀，不會每個階段都列', () => {
+  for (const { id } of FACTION_CATALOG) {
+    for (const s of getFactionConfig(id).baseline.detachments.flatMap((d) => d.stratagems)) {
+      if (/^對手回合結束時/.test(s.whenZh ?? '')) assert.deepEqual(s.phases, ['fight'], `${id} ${s.nameZh}`);
+    }
+  }
+});
+
+test('指揮階段還沒領點數時，先叫人領，不說「不用做事」', () => {
+  const b = sharedBattle(rosterOf('necrons'), rosterOf('tau'), { phase: 'command', oppCp: 0 });
+  assert.equal(getDefenderReactions(b)!.emptyZh, '雙方先領指揮點，再看要不要反應');
+  const claimed = applyCommandPhaseCpClaim(b, { canClaimWarlordBonus: false, phaseContextZh: '' }).battle;
+  assert.equal(getDefenderReactions(claimed)!.emptyZh, '鈦帝國這階段不用做事');
+});
+
+test('熟手清單忘了領點數就結束回合：補一次，領過或自己記過帳的不重複加', () => {
+  const b = { ...live(), phase: 'fight' as const };
+  const missed = claimMissedCommandCp(b)!;
+  assert.equal(missed.battle.myCp, b.myCp + missed.myAdded);
+  assert.equal(missed.battle.oppCp, b.oppCp + missed.oppAdded);
+  assert.equal(claimMissedCommandCp(missed.battle), null);
+  store().adjustCp('mine', 1, 'HUD 手動 +1 CP');
+  assert.equal(claimMissedCommandCp(live()), null);
 });

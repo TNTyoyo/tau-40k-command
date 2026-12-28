@@ -1,5 +1,6 @@
 import type { ActiveBattleState, FactionBaselineData, LiveUnitState, PhaseId, Stratagem, UnitDatasheet } from '../types/schema.ts';
 import { CORE_RULES } from './builder-engine.ts';
+import { findFactionConfig } from './faction-registry.ts';
 
 export const RAPID_INGRESS_ID = 'core-rapid-ingress';
 
@@ -41,7 +42,7 @@ export interface ReactionOption {
 }
 
 /** Each player can use the same Stratagem only once per phase (15.01). */
-function usedThisPhase(battle: ActiveBattleState, strat: Stratagem): boolean {
+export function usedThisPhase(battle: ActiveBattleState, strat: Stratagem): boolean {
   const name = `發動「${strat.nameZh ?? strat.nameEn}」`;
   const viewer = battle.viewingPlayer ?? 'A';
   return battle.logs.some(
@@ -84,6 +85,17 @@ export function getStratagemBlockZh(
     if (fits.every((u) => u.isBattleShocked)) return '能用的部隊都在震懾中';
     if (fits.every((u) => u.isBattleShocked || u.stratagemLockedThisPhase)) return '能用的部隊這階段都用過別的計謀';
   }
+  if (strat.targetKeywords && battle.liveUnits.length > 0) {
+    const pool = strat.targetAnywhere ? battle.liveUnits : targets;
+    const fits = pool.filter((u) => {
+      const sheet = unitMap.get(u.unitId);
+      const names = sheet && [...keywordsOf(u), ...sheet.factionKeywords.map((k) => k.toUpperCase()), sheet.nameEn.toUpperCase()];
+      return !names || strat.targetKeywords!.some((k) => names.includes(k));
+    });
+    if (fits.length === 0) return '戰場上沒有它能指定的部隊';
+  }
+  const factionBlock = findFactionConfig(battle.factionId)?.phaseCoach?.getStratagemBlockZh?.(battle, strat);
+  if (factionBlock) return factionBlock;
   if (battle.myCp < strat.cp) return `CP 不足，需要 ${strat.cp}，目前 ${battle.myCp}`;
   return undefined;
 }

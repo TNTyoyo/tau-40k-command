@@ -500,7 +500,12 @@
           "categoryZh": "戰略計謀",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "PTERAXII",
+            "SICARIAN",
+            "SYDONIAN"
+          ]
         },
         {
           "id": "admech-st-shc-binh",
@@ -524,7 +529,10 @@
           "categoryZh": "戰鬥戰術",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "SKITARII"
+          ]
         },
         {
           "id": "admech-st-shc-exp",
@@ -584,7 +592,10 @@
           "whenEn": "對手射擊階段",
           "targetEn": "1 隊護教軍步兵",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "SKITARII"
+          ]
         },
         {
           "id": "admech-st-shc-with",
@@ -604,7 +615,12 @@
           "whenEn": "對手近戰階段結束",
           "targetEn": "至多 2 隊西卡里或 1 隊護教軍步兵／騎兵（>3\"）",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "MOUNTED",
+            "SICARIAN",
+            "SKITARII"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -718,7 +734,10 @@
           "whenEn": "任一階段（承受致命傷時）",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         },
         {
           "id": "admech-st-dpc-fist",
@@ -738,7 +757,10 @@
           "whenEn": "近戰階段",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Battle Tactic",
-          "categoryZh": "戰鬥戰術"
+          "categoryZh": "戰鬥戰術",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         },
         {
           "id": "admech-st-dpc-veng",
@@ -758,7 +780,10 @@
           "whenEn": "近戰階段（被選目標後）",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         },
         {
           "id": "admech-st-dpc-trib",
@@ -818,7 +843,10 @@
           "whenEn": "對手射擊階段",
           "targetEn": "1 隊機械教派單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "CULT MECHANICUS"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1011,7 +1039,10 @@
           "whenEn": "對手射擊階段",
           "targetEn": "1 隊步兵 ＋ 6\" 內煙霧單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "admech-st-em-reac",
@@ -1031,7 +1062,10 @@
           "whenEn": "對手衝鋒階段（被宣衝時）",
           "targetEn": "採集據點上 1 隊步兵 ＋ 3\" 內運輸車",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1225,7 +1259,10 @@
           "whenEn": "對手射擊階段（減員後）",
           "targetEn": "1 隊減員的護教軍步兵",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "SKITARII"
+          ]
         }
       ],
       "unlockedDispositions": [
@@ -1314,7 +1351,10 @@
           "categoryZh": "戰略計謀",
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TECH-PRIEST"
+          ]
         },
         {
           "id": "admech-st-lotf-over",
@@ -1650,7 +1690,11 @@
           "whenEn": "對手近戰階段結束",
           "targetEn": "1 隊未接戰滲透者或翼人",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "INFILTRATORS",
+            "PTERAXII"
+          ]
         },
         {
           "id": "admech-st-ca-def",
@@ -1768,7 +1812,10 @@
           "categoryZh": "戰鬥戰術",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "ELECTRO-PRIESTS"
+          ]
         },
         {
           "id": "admech-st-lac-mom",
@@ -1788,7 +1835,10 @@
           "whenEn": "對手射擊階段（被射後）",
           "targetEn": "1 隊未接戰電僧單位",
           "categoryEn": "Strategic Ploy",
-          "categoryZh": "戰略計謀"
+          "categoryZh": "戰略計謀",
+          "targetKeywords": [
+            "ELECTRO-PRIESTS"
+          ]
         }
       ],
       "unlockedDispositions": [

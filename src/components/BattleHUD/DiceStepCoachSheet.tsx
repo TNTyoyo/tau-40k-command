@@ -568,18 +568,19 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const renderRerollHint = () => {
     if (!plan || !planInput || !currentStep) return null;
     const sharedPhone = battle.dualViewMode === 'single-phone';
+    const rerollKey = [stepIdx, actualHits, actualWounds, actualFailedSaves, ...Object.values(damageRolls)].join('-');
     const hits = actualHits ?? undefined;
     const wounds = actualWounds ?? undefined;
     if (stepIdx === 0 && actualHits !== null && !currentStep.isAutoSuccess) {
       if (actualHits >= Math.min(averageOf({})!.hits, plan.suggestedAttackCount)) return null;
       return (
-        <CommandRerollHint battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
           titleZh="命中比平均少，" howZh="挑 1 顆沒命中的重擲。" afterZh="重擲命中了，就按＋加 1 顆。" />
       );
     }
     if (stepIdx === 1 && actualWounds !== null && actualWounds < averageOf({ hits })!.wounds) {
       return (
-        <CommandRerollHint battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
           titleZh="致傷比平均少，" howZh="挑 1 顆沒致傷的重擲。" afterZh="重擲致傷了，就按＋加 1 顆。"
           checkZh={hasWeaponKeyword('TWIN-LINKED') ? '那顆還沒重擲過。這把是雙聯，已經用雙聯重擲過的骰不能再重擲。' : undefined} />
       );
@@ -587,7 +588,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     if (stepIdx === 2 && sharedPhone && selectedOpp && oppSlot && actualFailedSaves !== null && !currentStep.isUnmodifiableFail) {
       if (actualFailedSaves <= averageOf({ hits, wounds })!.failedSaves) return null;
       return (
-        <CommandRerollHint battle={battle} by="opponent" targetInstanceId={selectedOpp.instanceId}
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="opponent" targetInstanceId={selectedOpp.instanceId}
           titleZh="擋下的比平均少，" howZh="挑 1 顆沒擋下的重擲。" afterZh="重擲擋下了，就按 − 減 1 顆。"
           checkZh="那顆真的有擲過豁免，而且還沒重擲過。直接變致命傷、不能擋的不能重擲。" />
       );
@@ -597,7 +598,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       const average = (damageRange.min + damageRange.max) / 2;
       if (!Object.values(damageRolls).some((d) => d < average)) return null;
       return (
-        <CommandRerollHint battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
           titleZh="有傷害擲得比平均低，" howZh="挑 1 顆傷害骰重擲。" afterZh="把那一顆改成新的傷害。" />
       );
     }

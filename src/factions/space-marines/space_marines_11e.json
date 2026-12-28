@@ -228,7 +228,11 @@
           "targetZh": "該友軍步兵或騎乘單位。",
           "effectEn": "Your unit can make a Normal move of up to D6\".",
           "effectZh": "該友軍單位可立即執行最多 D6\" 的反應性正常移動。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         },
         {
           "id": "st-sm-gladius-worthy-death",
@@ -493,7 +497,11 @@
           "targetZh": "該友軍步兵或騎乘單位。",
           "effectEn": "Your unit can make a Normal move of up to D6\" (or up to 6\" if the Tactical Doctrine is active for it).",
           "effectZh": "該單位可反應性正常移動最多 D6\"（若處於戰術準則，改為固定最多 6\"）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY",
+            "MOUNTED"
+          ]
         }
       ]
     },
@@ -672,7 +680,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         },
         {
           "id": "st-sm-term-merciless-veterans",
@@ -710,7 +721,10 @@
           "targetEn": "One friendly unengaged TERMINATOR unit.",
           "targetZh": "1 個未接戰的友軍終結者單位。",
           "effectEn": "Remove your unit from the battlefield and place it into Strategic Reserves.",
-          "effectZh": "將該終結者單位移回戰略預備隊，下回合可再次空降打擊。"
+          "effectZh": "將該終結者單位移回戰略預備隊，下回合可再次空降打擊。",
+          "targetKeywords": [
+            "TERMINATOR"
+          ]
         }
       ]
     },
@@ -821,7 +835,10 @@
           "effectZh": "對非怪獸／載具目標獲 [連擊 1]，對怪獸／載具目標獲 [致命命中]。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "TACTICUS"
+          ]
         },
         {
           "id": "st-sm-tacticus-focus",
@@ -840,7 +857,10 @@
           "targetEn": "That TACTICUS unit.",
           "targetZh": "該友軍戰術甲單位。",
           "effectEn": "Your unit can make a Consolidation move of up to D3+3\".",
-          "effectZh": "該單位鞏固移動距離提升至最多 D3+3\"。"
+          "effectZh": "該單位鞏固移動距離提升至最多 D3+3\"。",
+          "targetKeywords": [
+            "TACTICUS"
+          ]
         },
         {
           "id": "st-sm-transhuman-swiftness",
@@ -860,7 +880,10 @@
           "targetZh": "1 個可搏鬥的友軍戰術甲單位。",
           "effectEn": "Your unit gains Fights First and must be the next unit selected to fight.",
           "effectZh": "該戰術甲單位立即獲得先攻並作為下一個插隊搏鬥單位（1 CP 精簡版反擊）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "TACTICUS"
+          ]
         }
       ]
     },
@@ -968,7 +991,10 @@
           "targetEn": "One friendly TACTICUS unit within range of an objective.",
           "targetZh": "1 個位於據點範圍內的友軍戰術甲單位。",
           "effectEn": "Add 1 to the Objective Control (OC) characteristic of models in your unit until the end of the turn.",
-          "effectZh": "直到本回合結束，該戰術甲單位所有模型 OC +1。"
+          "effectZh": "直到本回合結束，該戰術甲單位所有模型 OC +1。",
+          "targetKeywords": [
+            "TACTICUS"
+          ]
         },
         {
           "id": "st-sm-firestorm-point-blank",
@@ -1010,7 +1036,10 @@
           "effectZh": "對非怪獸／載具獲 [連擊 1]，對怪獸／載具獲 [致命命中]。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "TACTICUS"
+          ]
         }
       ]
     },
@@ -1104,7 +1133,10 @@
           "effectZh": "該單位本次攻擊力量 S +1 並獲得 [致命命中]。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "PHOBOS"
+          ]
         },
         {
           "id": "st-sm-tactical-withdrawal",
@@ -1123,7 +1155,11 @@
           "targetEn": "One friendly unengaged PHOBOS or SCOUT SQUAD unit.",
           "targetZh": "1 個未接戰的友軍恐懼甲或偵察兵單位。",
           "effectEn": "Remove your unit from the battlefield and place it into Strategic Reserves.",
-          "effectZh": "將該單位移回戰略預備隊，下回合重新進場搶分。"
+          "effectZh": "將該單位移回戰略預備隊，下回合重新進場搶分。",
+          "targetKeywords": [
+            "PHOBOS",
+            "SCOUT SQUAD"
+          ]
         }
       ]
     },
@@ -1198,7 +1234,10 @@
           "effectZh": "該單位本次攻擊力量 S +1 並獲得 [致命命中]。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "PHOBOS"
+          ]
         },
         {
           "id": "st-sm-transhuman-reactions",
@@ -1218,7 +1257,10 @@
           "targetZh": "該友軍恐懼甲單位。",
           "effectEn": "Your unit can make a Normal move of up to D6\" (or up to 6\" if the Tactical Doctrine is active).",
           "effectZh": "可執行最多 D6\" 反應正常移動（戰術準則下為固定 6\"）。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PHOBOS"
+          ]
         },
         {
           "id": "st-sm-umbral-evasion",
@@ -1238,7 +1280,10 @@
           "targetZh": "該友軍恐懼甲單位。",
           "effectEn": "Subtract 1 from Hit rolls made for ranged attacks targeting your unit.",
           "effectZh": "敵方針對該恐懼甲單位的射擊命中檢定 -1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PHOBOS"
+          ]
         }
       ]
     },
@@ -1309,7 +1354,10 @@
           "effectZh": "該重甲單位本階段所有攻擊獲得 [致命命中]。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "GRAVIS"
+          ]
         },
         {
           "id": "st-sm-purgation-push",
@@ -1418,7 +1466,10 @@
           "effectZh": "該重甲單位所有攻擊獲得 [致命命中]。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "GRAVIS"
+          ]
         },
         {
           "id": "st-sm-stand-unyielding",
@@ -1535,7 +1586,10 @@
           "targetEn": "One friendly MOUNTED unit that was eligible to fight.",
           "targetZh": "1 個本階段具搏鬥資格的友軍騎乘單位。",
           "effectEn": "If unengaged, your unit can make a Normal move; if still engaged, it can make a Fall Back move.",
-          "effectZh": "若未接戰可執行正常移動，若仍在接戰則可立即撤退脫離。"
+          "effectZh": "若未接戰可執行正常移動，若仍在接戰則可立即撤退脫離。",
+          "targetKeywords": [
+            "MOUNTED"
+          ]
         },
         {
           "id": "st-sm-stormlance-strat2-todo",
@@ -1575,7 +1629,11 @@
           "targetZh": "該騎乘／高速艇單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
           "effectZh": "對該單位的遠程攻擊命中 -1。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "FLY",
+            "MOUNTED"
+          ]
         }
       ]
     },
@@ -1643,7 +1701,10 @@
           "targetEn": "One friendly DREADNOUGHT unit within Engagement Range of one or more enemy units.",
           "targetZh": "1 個接戰中的友軍無畏機甲單位。",
           "effectEn": "Each enemy unit within Engagement Range of your DREADNOUGHT must take a Battle-shock test with a -1 penalty.",
-          "effectZh": "與該無畏機甲接戰的所有敵方單位須進行一次 -1 懲罰的戰鬥震懾檢定。"
+          "effectZh": "與該無畏機甲接戰的所有敵方單位須進行一次 -1 懲罰的戰鬥震懾檢定。",
+          "targetKeywords": [
+            "DREADNOUGHT"
+          ]
         },
         {
           "id": "st-sm-mercy-is-weakness",
@@ -1666,7 +1727,10 @@
           "effectZh": "該無畏機甲本次攻擊自選獲得 [致命命中] 或 [連擊 1]。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "DREADNOUGHT"
+          ]
         },
         {
           "id": "st-sm-unstoppable-advance",
@@ -1815,7 +1879,11 @@
           "targetEn": "One unengaged friendly INFANTRY unit eligible to fight wholly within 6\" of a friendly TRANSPORT.",
           "targetZh": "1 個未接戰、本階段可搏鬥且完全位於友軍運輸車 6\" 內的步兵單位。",
           "effectEn": "Your INFANTRY unit can immediately embark within that TRANSPORT.",
-          "effectZh": "該步兵單位可立即重新登車撤離。"
+          "effectZh": "該步兵單位可立即重新登車撤離。",
+          "targetKeywords": [
+            "INFANTRY",
+            "TRANSPORT"
+          ]
         },
         {
           "id": "st-sm-storm-and-secure",
@@ -1959,7 +2027,10 @@
           "targetZh": "該友軍載具單位。",
           "effectEn": "Until the end of the phase, models in your unit have Feel No Pain 5+ against mortal wounds.",
           "effectZh": "直到本階段結束，該載具對致命傷享有 5+ 無懼傷痛。",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "st-sm-ironstorm-strat3-todo",

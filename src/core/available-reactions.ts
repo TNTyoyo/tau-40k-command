@@ -1,16 +1,19 @@
 import type { ActiveBattleState, LiveUnitState, PhaseId, ReactionTiming, Stratagem } from '../types/schema.ts';
-import { getRelevantStratagems } from './battle-engine.ts';
+import { getRelevantStratagems, isCommandCpClaimed } from './battle-engine.ts';
 import { viewAsOtherPlayer, type StratagemUser } from './cast-stratagem.ts';
 import { getFactionConfig } from './faction-registry.ts';
-import { getReactionOptions, getStratagemBlockZh, RAPID_INGRESS_ID } from './reaction-bar.ts';
+import { getReactionOptions, getStratagemBlockZh, RAPID_INGRESS_ID, usedThisPhase } from './reaction-bar.ts';
+import { plainName } from './roll-reminders.ts';
 import { getSideLabels } from './side-labels.ts';
 import { BASIC_REROLL_STRATAGEM_ID, filterTaughtStratagems, getTeachingStages } from './teaching-stages.ts';
 
 export interface ReactionItem {
   id: string;
   nameZh: string;
-  /** 計謀才有；部隊能力是 null */
+  /** 計謀才有；能力和規則是 null */
   strat: Stratagem | null;
+  /** 不是計謀的，說是哪一種 */
+  kindZh?: string;
   /** 哪個部隊的能力 */
   unitsZh?: string;
   whenZh?: string;
@@ -29,6 +32,12 @@ export interface DefenderReactions {
   /** null：還沒教指揮點數 */
   cp: number | null;
   items: ReactionItem[];
+  /** 要先發生某件事（多半是部隊陣亡或受致命傷）才用得到的，另外收起來 */
+  later: ReactionItem[];
+  /** 這階段已經付點數用掉的計謀：告訴玩家接著怎麼做 */
+  used: { id: string; nameZh: string; stepsZh: string[] }[];
+  /** 近戰：雙方都沒貼到敵人時該看什麼 */
+  noteZh?: string;
   /** 這階段本來有、但現在不能用的核心反應 */
   blocked: { nameZh: string; reasonZh: string }[];
   /** 沒有反應可用時的那句話 */
@@ -67,6 +76,38 @@ const CORE_GUIDE: Record<string, { whenZh: string; checkZh: string; goToZh?: str
   },
 };
 
+/** 付完點數接著做什麼（核心規則 15.03、15.08–15.12）。陣營計謀直接顯示效果。 */
+function getUsedSteps(strat: Stratagem, attackerZh: string): string[] {
+  switch (strat.id) {
+    case 'core-overwatch':
+      return [
+        '選 1 隊沒貼著敵人的遠程部隊，再選 24" 內看得到的 1 隊敵人。',
+        '每把武器照攻擊次數擲骰。只有擲出 6 才命中，不能重擲，也不算暴擊。',
+        `命中後照平常擲致傷，由${attackerZh}擲豁免。沒擋下的，在${attackerZh}的部隊扣血。`,
+      ];
+    case 'core-smokescreen':
+      return ['選 1 隊有 SMOKE 的部隊。', '到這階段結束，射它的敵人都當作它有掩體，命中難 1 點。被它擋住、看不完整的隊友也一樣。'];
+    case 'core-heroic-intervention':
+      return [
+        '選 1 隊沒貼著敵人、12" 內有敵人的部隊，擲 2D6 衝鋒。',
+        '只能衝這階段衝鋒過的敵人。多付 1 CP 可以改衝 6" 內任何敵人，擲超過 6 算 6。',
+        '距離夠，就移動到貼著敵人；不夠就留在原地。',
+      ];
+    case 'core-counter-offensive':
+      return ['選 1 隊輪得到近戰的部隊。', '下一個就由它打，現在開始擲命中。'];
+    case 'core-epic-challenge':
+      return ['選這隊裡的 1 個角色。', '到這階段結束，它的近戰攻擊可以指定打對方帶隊的角色。'];
+    case BASIC_REROLL_STRATAGEM_ID:
+      return ['撿起要重擲的那 1 顆再擲一次，用新的結果。', '同一顆骰不能再重擲。'];
+    default:
+      return [strat.effectZh ?? strat.effectEn];
+  }
+}
+
+/** 每個階段都掛著的陣營計謀，都是等某件事發生才用（部隊陣亡、受致命傷……） */
+const isWaiting = (strat: Stratagem) => Boolean(strat.detachmentId) && strat.phases.length === 5;
+const atPhaseEnd = (item: ReactionItem) => /(階段|回合)(即將)?結束/.test(`${item.whenZh ?? ''}${item.strat ? '' : item.effectZh}`);
+
 /** 自己會擲骰的階段才提醒「指揮重擲」，不然每個階段都會列出來 */
 const REROLL_PHASES: PhaseId[] = ['shooting', 'fight'];
 const YOU_STILL_ROLL: PhaseId[] = ['shooting', 'fight'];
@@ -103,6 +144,7 @@ function getAbilityReactions(view: ActiveBattleState, cpTaught: boolean): Reacti
       id: source.id,
       nameZh: `${prefixZh}${source.nameZh ?? source.nameEn}`,
       strat: null,
+      kindZh: prefixZh ? '強化' : '部隊能力',
       checkZh: '下面寫的時機、距離和次數。',
       effectZh: source.textZh ?? source.textEn,
       units: new Set<string>(),
@@ -120,6 +162,23 @@ function getAbilityReactions(view: ActiveBattleState, cpTaught: boolean): Reacti
   return [...found.values()].map(({ units, ...item }) => ({ ...item, unitsZh: [...units].join('、') }));
 }
 
+/** 軍隊規則和分遣隊規則裡，對手回合用得到的 */
+function getRuleReactions(view: ActiveBattleState): ReactionItem[] {
+  const { baseline, phaseCoach } = getFactionConfig(view.factionId);
+  const rule = (id: string, nameZh: string, effectZh: string, kindZh: string): ReactionItem => ({
+    id, nameZh, strat: null, kindZh, checkZh: '下面寫的時機和對象。', effectZh,
+  });
+  return [
+    ...(phaseCoach?.getReactions?.(view) ?? []).map((r) => ({ ...r, strat: null, kindZh: '陣營規則' })),
+    ...(baseline.armyRules ?? [])
+      .filter((r) => r.reaction?.phases.includes(view.phase))
+      .map((r) => rule(r.id, r.nameZh, r.textZh, '陣營規則')),
+    ...baseline.detachments
+      .filter((d) => view.selectedDetachmentIds.includes(d.id) && d.ruleReaction?.phases.includes(view.phase))
+      .map((d) => rule(d.id, `分遣隊「${plainName(d)}」`, d.ruleTextZh ?? d.ruleText ?? '', '分遣隊規則')),
+  ];
+}
+
 /**
  * 防守的那一方現在能反應什麼。自己的手機只在對手回合有；共用手機兩個人都看同一個畫面，所以永遠有。
  * 只看目前的戰況，不存任何東西。
@@ -132,12 +191,15 @@ export function getDefenderReactions(battle: ActiveBattleState): DefenderReactio
   if (!view) return null;
 
   const { baseline } = getFactionConfig(view.factionId);
-  const cpTaught = getTeachingStages(view).cp;
+  const stages = getTeachingStages(view);
+  const cpTaught = stages.cp;
   const taught = filterTaughtStratagems(view, getRelevantStratagems(view, baseline)).filter(
     (s) => s.id !== BASIC_REROLL_STRATAGEM_ID || REROLL_PHASES.includes(view.phase)
   );
-  const strats = taught
-    .filter((s) => !getStratagemBlockZh(view, baseline, s))
+  const blocks = taught.map((strat) => ({ strat, why: getStratagemBlockZh(view, baseline, strat) }));
+  const strats = blocks
+    .filter((b) => !b.why)
+    .map((b) => b.strat)
     .map((strat) => ({
       order: rank(strat),
       item: {
@@ -151,21 +213,47 @@ export function getDefenderReactions(battle: ActiveBattleState): DefenderReactio
         }),
       },
     }));
-  const abilities = getAbilityReactions(view, cpTaught).map((item) => ({ order: ABILITY_RANK, item }));
+  const abilities = [...(stages.armyRules ? getRuleReactions(view) : []), ...getAbilityReactions(view, cpTaught)].map((item) => ({
+    order: ABILITY_RANK,
+    item,
+  }));
   const taughtIds = new Set(taught.map((s) => s.id));
   const side = getSideLabels(battle);
   const ownerZh = shared ? (by === 'mine' ? side.mine : side.opponent) : '你';
+
+  const attackerZh = shared ? (by === 'mine' ? side.opponent : side.mine) : '對手';
+  const all = [...strats, ...abilities].sort((a, b) => a.order - b.order).map((x) => x.item);
+  const later = all.filter((i) => i.strat && isWaiting(i.strat));
+  const items = all.filter((i) => !later.includes(i));
+  // 預備隊進場是在清單上按的，按完就到了，不用再說明
+  const used = taught
+    .filter((s) => s.id !== RAPID_INGRESS_ID && usedThisPhase(view, s))
+    .map((s) => ({ id: s.id, nameZh: s.nameZh ?? s.nameEn, stepsZh: getUsedSteps(s, attackerZh) }));
+  const shortOfCp = blocks.some((b) => b.why?.startsWith('CP 不足'));
+  const who = shared ? ownerZh : '';
+  const cpNoteZh = shortOfCp ? `（只剩 ${view.myCp} CP，不夠用計謀）` : '';
+  const emptyZh = (() => {
+    if (used.length > 0) return `${who}沒有別的反應可用${cpNoteZh}`;
+    if (view.phase === 'command' && cpTaught && !isCommandCpClaimed(battle)) return '雙方先領指揮點，再看要不要反應';
+    if (YOU_STILL_ROLL.includes(view.phase)) return `${who || '現在'}沒有可用的反應${cpNoteZh}，被打中時照樣擲骰擋`;
+    return `${who}這階段不用做事${cpNoteZh}`;
+  })();
+  const endOnes = items.filter(atPhaseEnd).map((i) => `「${i.nameZh}」`);
 
   return {
     by,
     ownerZh,
     cp: cpTaught ? view.myCp : null,
-    items: [...strats, ...abilities].sort((a, b) => a.order - b.order).map((x) => x.item),
+    items,
+    later,
+    used,
+    ...(view.phase === 'fight' &&
+      items.length > 0 && {
+        noteZh: endOnes.length > 0 ? `雙方都沒貼到敵人時，只看${endOnes.join('')}` : '雙方都沒貼到敵人，就不用管這些',
+      }),
     blocked: getReactionOptions(view, baseline)
       .filter((o) => o.blockedZh && taughtIds.has(o.strat.id))
       .map((o) => ({ nameZh: o.strat.nameZh ?? o.strat.nameEn, reasonZh: shared ? o.blockedZh!.replace(/你/g, ownerZh) : o.blockedZh! })),
-    emptyZh: YOU_STILL_ROLL.includes(view.phase)
-      ? `${shared ? ownerZh : '現在'}沒有可用的反應，被打中時照樣擲骰擋`
-      : `${shared ? ownerZh : ''}這階段不用做事`,
+    emptyZh,
   };
 }

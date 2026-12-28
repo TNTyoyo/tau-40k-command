@@ -207,10 +207,6 @@
           "cp": 1,
           "turn": "opponent",
           "phases": [
-            "command",
-            "movement",
-            "shooting",
-            "charge",
             "fight"
           ],
           "categoryEn": "Battle Tactic",
@@ -323,7 +319,11 @@
           "targetEn": "Destroyed SHADOW LEGION unit",
           "targetZh": "剛被摧毀之暗影軍團 (SHADOW LEGION) 單位",
           "effectEn": "Roll 1D6 per engaged enemy unit (+2 if SLAANESH): 4-5 inflicts D3 mortal wounds, 6+ inflicts 3 mortal wounds.",
-          "effectZh": "對每個接戰敵軍擲 D6（色孽 +2）：4–5 炸 D3 致命傷、6+ 炸 3 致命傷！"
+          "effectZh": "對每個接戰敵軍擲 D6（色孽 +2）：4–5 炸 D3 致命傷、6+ 炸 3 致命傷！",
+          "targetKeywords": [
+            "SHADOW LEGION"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "cd-st-sl-wrath",
@@ -342,7 +342,10 @@
           "targetEn": "1 SHADOW LEGION unit",
           "targetZh": "1 支暗影軍團 (SHADOW LEGION) 單位",
           "effectEn": "Melee weapons gain [LANCE] until end of phase; KHORNE units also improve AP by 1.",
-          "effectZh": "本階段近戰獲得 [長矛]；若為恐虐單位額外 AP 改善 1！"
+          "effectZh": "本階段近戰獲得 [長矛]；若為恐虐單位額外 AP 改善 1！",
+          "targetKeywords": [
+            "SHADOW LEGION"
+          ]
         },
         {
           "id": "cd-st-sl-death",
@@ -399,7 +402,10 @@
           "targetEn": "1 SHADOW LEGION unit",
           "targetZh": "1 支暗影軍團 (SHADOW LEGION) 單位",
           "effectEn": "Enemy units within 12\" suffer -1 to Charge rolls; NURGLE units also force a Battle-shock test.",
-          "effectZh": "指定 12\" 內敵軍衝鋒 -1；若為納垢單位再逼測戰鬥震懾！"
+          "effectZh": "指定 12\" 內敵軍衝鋒 -1；若為納垢單位再逼測戰鬥震懾！",
+          "targetKeywords": [
+            "SHADOW LEGION"
+          ]
         },
         {
           "id": "cd-st-sl-bind",
@@ -418,7 +424,10 @@
           "targetEn": "Unengaged SHADOW LEGION units",
           "targetZh": "未處於接戰狀態之暗影軍團單位（至多 1 惡魔＋1 叛徒）",
           "effectEn": "Return unengaged units (up to 1 Daemon + 1 Heretic Astartes) to Strategic Reserves.",
-          "effectZh": "將未接戰的至多 1 惡魔＋1 叛徒單位收回戰略預備隊！"
+          "effectZh": "將未接戰的至多 1 惡魔＋1 叛徒單位收回戰略預備隊！",
+          "targetKeywords": [
+            "SHADOW LEGION"
+          ]
         }
       ]
     },
@@ -516,7 +525,10 @@
           "targetEn": "1 KHORNE unit",
           "targetZh": "1 支恐虐 (KHORNE) 惡魔單位",
           "effectEn": "Models destroyed before fighting roll D6: on 4+ fight after attacking unit finishes before removal.",
-          "effectZh": "未揮刀即遭近戰擊殺之模型擲 4+ 臨死反打後再移除！"
+          "effectZh": "未揮刀即遭近戰擊殺之模型擲 4+ 臨死反打後再移除！",
+          "targetKeywords": [
+            "KHORNE"
+          ]
         },
         {
           "id": "cd-st-bl-gore",
@@ -593,7 +605,10 @@
           "targetEn": "1 KHORNE unit within 6\"",
           "targetZh": "1 支距撤退敵軍 6\" 內之恐虐單位",
           "effectEn": "Declare a counter-charge against the Falling Back enemy unit immediately.",
-          "effectZh": "立即對該撤退敵軍宣告反應衝鋒！"
+          "effectZh": "立即對該撤退敵軍宣告反應衝鋒！",
+          "targetKeywords": [
+            "KHORNE"
+          ]
         },
         {
           "id": "cd-st-bl-brass",
@@ -612,9 +627,17 @@
           "targetEn": "1 KHORNE unit",
           "targetZh": "1 支恐虐 (KHORNE) 惡魔單位",
           "effectEn": "Until end of phase, target KHORNE unit has a Save characteristic of 3+.",
-          "effectZh": "本階段該恐虐單位護甲豁免值 Sv 直接變為 3+！"
+          "effectZh": "本階段該恐虐單位護甲豁免值 Sv 直接變為 3+！",
+          "targetKeywords": [
+            "KHORNE"
+          ]
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "movement"
+        ]
+      }
     },
     {
       "id": "cd-scintillating-legion",
@@ -716,7 +739,10 @@
           "targetEn": "1 TZEENTCH MONSTER",
           "targetZh": "1 隻奸奇巨獸 (TZEENTCH MONSTER) 單位",
           "effectEn": "Treat No Man's Land or Opponent's Deployment Zone as Shadow of Chaos (spend 1 Flux token for both).",
-          "effectZh": "令無主之地或敵部署區本階段視為混沌陰影（花 1 流變代幣兩區同時生效！）。"
+          "effectZh": "令無主之地或敵部署區本階段視為混沌陰影（花 1 流變代幣兩區同時生效！）。",
+          "targetKeywords": [
+            "TZEENTCH"
+          ]
         },
         {
           "id": "cd-st-slg-pyro",
@@ -739,7 +765,10 @@
           "effectZh": "武器力量 +2S（花 1 流變代幣改為 +3S 且 AP 改善 1！）。",
           "phaseTurns": {
             "shooting": "your"
-          }
+          },
+          "targetKeywords": [
+            "TZEENTCH"
+          ]
         },
         {
           "id": "cd-st-slg-flicker",
@@ -758,7 +787,10 @@
           "targetEn": "1 TZEENTCH unit",
           "targetZh": "1 支奸奇 (TZEENTCH) 惡魔單位",
           "effectEn": "Roll 1D6 (spend 1 Flux token to re-roll); enemy Hit rolls matching that value automatically fail this phase.",
-          "effectZh": "擲 1D6（可花 1 代幣重擲），本階段敵方命中骰擲出該點數直接失效！"
+          "effectZh": "擲 1D6（可花 1 代幣重擲），本階段敵方命中骰擲出該點數直接失效！",
+          "targetKeywords": [
+            "TZEENTCH"
+          ]
         },
         {
           "id": "cd-st-slg-fate",
@@ -816,7 +848,10 @@
           "targetEn": "1 TZEENTCH unit (2 with Flux)",
           "targetZh": "1 支未接戰奸奇單位（花費 1 流變代幣可選 2 支且含接戰單位）",
           "effectEn": "Remove unengaged unit into Strategic Reserves (spend 1 Flux token for up to 2 units, even if engaged).",
-          "effectZh": "將未接戰單位收回預備隊（花 1 代幣可收 2 隊，含接戰中單位！）。"
+          "effectZh": "將未接戰單位收回預備隊（花 1 代幣可收 2 隊，含接戰中單位！）。",
+          "targetKeywords": [
+            "TZEENTCH"
+          ]
         }
       ]
     },
@@ -1016,7 +1051,12 @@
           "effectEn": "After Melancholic Miasma forces a Battle-shock test, select another enemy within 9\" to also test Battle-shock.",
           "effectZh": "憂鬱瘴氣觸發戰震後，額外再點名 9\" 內另 1 支敵軍一起測戰震！"
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "command"
+        ]
+      }
     },
     {
       "id": "cd-legion-of-excess",
@@ -1105,10 +1145,7 @@
           "cp": 1,
           "turn": "either",
           "phases": [
-            "command",
-            "movement",
             "shooting",
-            "charge",
             "fight"
           ],
           "categoryEn": "Strategic Ploy",
@@ -1215,7 +1252,10 @@
           "targetEn": "1 SLAANESH unit",
           "targetZh": "1 支色孽 (SLAANESH) 單位",
           "effectEn": "Subtract 1 from enemy Hit rolls targeting this unit until end of phase.",
-          "effectZh": "本階段敵方攻擊該單位命中 -1！"
+          "effectZh": "本階段敵方攻擊該單位命中 -1！",
+          "targetKeywords": [
+            "SLAANESH"
+          ]
         }
       ]
     },
@@ -1341,7 +1381,11 @@
           "targetEn": "1 MOUNTED unit in Strategic Reserves",
           "targetZh": "1 支位於戰略預備隊中之騎乘 (MOUNTED) 單位",
           "effectEn": "Target MOUNTED unit arrives immediately from Strategic Reserves (even in Battle Round 1).",
-          "effectZh": "該騎乘單位立即自戰略預備隊進場（含第 1 回合）！"
+          "effectZh": "該騎乘單位立即自戰略預備隊進場（含第 1 回合）！",
+          "targetKeywords": [
+            "MOUNTED"
+          ],
+          "targetAnywhere": true
         }
       ]
     },
@@ -1567,7 +1611,10 @@
           "targetEn": "1 BATTLELINE unit",
           "targetZh": "1 支戰線 (BATTLELINE) 惡魔單位",
           "effectEn": "Subtract 1 from Wound rolls for ranged attacks targeting this unit when S > T.",
-          "effectZh": "敵軍高力量 (S > T) 遠程攻擊對該戰線單位致傷 -1！"
+          "effectZh": "敵軍高力量 (S > T) 遠程攻擊對該戰線單位致傷 -1！",
+          "targetKeywords": [
+            "BATTLELINE"
+          ]
         },
         {
           "id": "cd-st-wt-infest",

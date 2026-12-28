@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CORE_RULES } from '../../core/builder-engine.ts';
 import { getCastBlockZh, type StratagemUser } from '../../core/cast-stratagem.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
@@ -21,7 +21,16 @@ export const CommandRerollHint: React.FC<{
   /** 用完之後要做什麼 */
   afterZh: string;
   checkZh?: string;
-}> = ({ battle, by, targetInstanceId, titleZh, howZh, afterZh, checkZh = '這顆骰還沒重擲過。' }) => {
+  /** 給了就會在玩家停手後把提示捲進畫面；數字一變就重新等 */
+  revealKey?: string;
+}> = ({ battle, by, targetInstanceId, titleZh, howZh, afterZh, checkZh = '這顆骰還沒重擲過。', revealKey }) => {
+  const boxRef = useRef<HTMLDivElement>(null);
+  // 等玩家按完 −／＋ 再捲，不然按鈕會在手指下面跑掉
+  useEffect(() => {
+    if (!revealKey) return;
+    const timer = setTimeout(() => boxRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 900);
+    return () => clearTimeout(timer);
+  }, [revealKey]);
   const { castStratagem, showToast, touchLocked, showTouchLockedToast } = useAppStore();
   if (!REROLL || !getTeachingStages(battle).cp) return null;
   const shared = battle.dualViewMode === 'single-phone';
@@ -32,9 +41,10 @@ export const CommandRerollHint: React.FC<{
 
   return (
     <div
+      ref={boxRef}
       data-testid="command-reroll-hint"
       data-usable={!blockedZh}
-      className={`rounded-xl border px-3 py-2 space-y-1.5 text-sm leading-relaxed ${
+      className={`scroll-mb-3 rounded-xl border px-3 py-2 space-y-1.5 text-sm leading-relaxed ${
         blockedZh ? 'border-[var(--border-main)] bg-[var(--bg-inset)]' : 'border-[var(--accent-gold)]/60 bg-[var(--accent-gold-bg)]'
       }`}
     >

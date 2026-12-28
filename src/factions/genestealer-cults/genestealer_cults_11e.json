@@ -201,7 +201,10 @@
           "targetZh": "1 支未接戰的教派步兵單位。",
           "effectEn": "Remove unit from battlefield and place into Strategic Reserves.",
           "effectZh": "將該單位直接收回戰略預備隊，下輪再空降觸發完美伏擊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         },
         {
           "id": "gsc-st-hoa-snare",
@@ -221,7 +224,10 @@
           "targetZh": "1 支被宣告衝鋒的教派步兵。",
           "effectEn": "Roll D6: 2-4 deals D3 mortal wounds; 5+ deals 3 mortal wounds.",
           "effectZh": "擲 1D6：2-4 對衝鋒敵軍造成 D3 致命傷，5+ 造成 3 點致命傷！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ]
         }
       ]
     },
@@ -344,7 +350,11 @@
           "targetZh": "該剛陣亡的教派角色。",
           "effectEn": "Roll D6: on 2+, enemy suffers D3 mortal wounds (2D3 if ABOMINANT or PATRIARCH).",
           "effectZh": "擲 D6：2+ 對敵造成 D3 致命傷（若為憎惡巨獸或族長則改為 2D3 致命傷！）",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "CHARACTER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-bb-muscle",
@@ -364,7 +374,12 @@
           "targetZh": "1 支畸變體／生化專家／純種單位。",
           "effectEn": "Add 1 to Wound rolls targeting MONSTER or VEHICLE until end of phase.",
           "effectZh": "本階段對 [巨獸] 或 [載具] 致傷 +1！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "ABERRANTS",
+            "BIOPHAGUS",
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-bb-vigour",
@@ -384,7 +399,12 @@
           "targetZh": "1 支畸變體／生化專家／純種單位。",
           "effectEn": "Pile-in and Consolidation moves up to 6\" instead of 3\".",
           "effectZh": "本階段聚攏與鞏固距離提升至 6\"！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "ABERRANTS",
+            "BIOPHAGUS",
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-bb-surge",
@@ -424,7 +444,12 @@
           "targetZh": "1 支畸變體／生化專家／純種單位。",
           "effectEn": "Enemy units within 9\" take Leadership test (-1); on fail, -1 to Hit targeting your unit.",
           "effectZh": "9\" 內敵軍射擊前須測領導力 (-1)，失敗則射擊我方單位命中 -1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ABERRANTS",
+            "BIOPHAGUS",
+            "PURESTRAIN GENESTEALERS"
+          ]
         }
       ]
     },
@@ -539,7 +564,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "GOLIATH ROCKGRINDER",
+            "GOLIATH TRUCK"
+          ]
         },
         {
           "id": "gsc-st-oc-close",
@@ -579,7 +608,11 @@
           "targetZh": "距該敵軍 8\" 內的 1 支阿基里斯越野車或阿塔蘭豺狼。",
           "effectEn": "Your unit can make a Normal move of up to 6\".",
           "effectZh": "我方單位立即常規移動最多 6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACHILLES RIDGERUNNERS",
+            "ATALAN JACKALS"
+          ]
         },
         {
           "id": "gsc-st-oc-deft",
@@ -599,7 +632,11 @@
           "targetZh": "1 支阿基里斯越野車或阿塔蘭豺狼。",
           "effectEn": "Models in your unit have a 4+ invulnerable save until end of phase.",
           "effectZh": "本階段獲得 4+ 無敵豁免！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACHILLES RIDGERUNNERS",
+            "ATALAN JACKALS"
+          ]
         },
         {
           "id": "gsc-st-oc-encircling",
@@ -619,7 +656,11 @@
           "targetZh": "1 支位於版邊 9\" 內的未接戰騎乘／載具。",
           "effectEn": "Remove from battlefield into Strategic Reserves.",
           "effectZh": "直接收回戰略預備隊！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "MOUNTED",
+            "VEHICLE"
+          ]
         }
       ]
     },
@@ -716,7 +757,10 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ]
         },
         {
           "id": "gsc-st-xc-frenzied",
@@ -736,7 +780,12 @@
           "targetZh": "1 支侍僧／變形體／新兵小隊。",
           "effectEn": "Non-Character models gain +1A and +1WS on melee weapons, and melee weapons gain [HAZARDOUS].",
           "effectZh": "非角色模型近戰 +1A 與 +1WS（武器同時獲得 [危險]）！",
-          "isCounterPlay": false
+          "isCounterPlay": false,
+          "targetKeywords": [
+            "ACOLYTE HYBRIDS",
+            "HYBRID METAMORPHS",
+            "NEOPHYTE HYBRIDS"
+          ]
         },
         {
           "id": "gsc-st-xc-tireless",
@@ -796,7 +845,13 @@
           "targetZh": "1 支伏擊中的侍僧／變形體／新兵。",
           "effectEn": "Set up without a marker anywhere >6\" horizontally from all enemy units.",
           "effectZh": "無需伏擊標記，直接於距敵 >6\" 任意位置落地進場！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACOLYTE HYBRIDS",
+            "HYBRID METAMORPHS",
+            "NEOPHYTE HYBRIDS"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-xc-anguish",
@@ -816,7 +871,11 @@
           "targetZh": "1 支侍僧或新兵小隊。",
           "effectEn": "Move up to D6\" toward closest enemy (can enter Engagement Range).",
           "effectZh": "朝最近敵軍血湧移動最多 D6\"（可直接衝進接戰範圍！）",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "ACOLYTE HYBRIDS",
+            "NEOPHYTE HYBRIDS"
+          ]
         }
       ]
     },
@@ -901,7 +960,10 @@
           "targetZh": "1 輛星界軍載具。",
           "effectEn": "Relocate marker >8\" from enemies and wholly within 6\" of that vehicle.",
           "effectZh": "將該伏擊標記移至星界軍載具 6\" 內且距敵 >8\" 處！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "VEHICLE"
+          ]
         },
         {
           "id": "gsc-st-bba-reinforce",
@@ -922,7 +984,11 @@
           "targetZh": "該剛陣亡的星界軍步兵單位。",
           "effectEn": "On 3+, return identical unit into Cult Ambush and place a marker >8\" from enemies.",
           "effectZh": "擲 3+ 直接將該星界軍步兵滿員復活進教派伏擊並放 1 枚標記！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "INFANTRY"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-bba-suppress",
@@ -1145,7 +1211,11 @@
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
-          }
+          },
+          "targetKeywords": [
+            "CHARACTER"
+          ],
+          "targetAnywhere": true
         },
         {
           "id": "gsc-st-fd-divine",
@@ -1388,7 +1458,10 @@
           "targetZh": "該純種基因竊取者小隊。",
           "effectEn": "Make a Normal move of up to D3+3\".",
           "effectZh": "立即常規移動最多 D3+3\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-pb-crawling",
@@ -1408,7 +1481,10 @@
           "targetZh": "1 支純種基因竊取者小隊。",
           "effectEn": "Your unit has -6\" detection range until end of turn.",
           "effectZh": "直到本回合結束，該隊偵測距離縮減 6\"！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "PURESTRAIN GENESTEALERS"
+          ]
         },
         {
           "id": "gsc-st-pb-lurk",
@@ -1430,7 +1506,12 @@
           "effectZh": "本回合撤退後依然可以宣告衝鋒！",
           "isCounterPlay": false
         }
-      ]
+      ],
+      "ruleReaction": {
+        "phases": [
+          "fight"
+        ]
+      }
     },
     {
       "id": "gsc-xenocult-masses",
@@ -1497,7 +1578,10 @@
           "targetZh": "該新兵混血兒小隊。",
           "effectEn": "Ranged attacks targeting your unit worsen AP by 1.",
           "effectZh": "針對該隊的遠程攻擊 AP 惡化 1！",
-          "isCounterPlay": true
+          "isCounterPlay": true,
+          "targetKeywords": [
+            "NEOPHYTE HYBRIDS"
+          ]
         },
         {
           "id": "gsc-st-xm-eyes",
