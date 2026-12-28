@@ -9,7 +9,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '0.13.6',
-    date: null,
+    date: '2026-12-28',
     highlights: [
       '首頁變簡單了：只留「我是新手」「組軍隊」「查一條規則」，對戰沒打完時最上面多一顆「繼續上次對戰」。',
       '新的「新手專區」把 1 分鐘體驗、陣營小測驗、練習局照順序排好，看圖猜規則也在裡面。',
