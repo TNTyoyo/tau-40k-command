@@ -976,5 +976,100 @@
     "opponent": "custodes",
     "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
     "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "476755344-1",
+    "level": "new",
+    "experience": "玩跑團的人，喜歡角色故事，看到一堆數字會怕",
+    "goal": "想知道第一次開打要準備什麼東西",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "ultramarines",
+    "opponent": "imperial-agents",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "476755344-2",
+    "level": "new",
+    "experience": "常玩電子遊戲和桌遊，但第一次碰戰鎚",
+    "goal": "想介紹給朋友，先自己走一遍確認看得懂",
+    "personality": "專門嘗試奇怪的操作，看會不會壞",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "space-wolves",
+    "opponent": "ultramarines",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "476755344-3",
+    "level": "new",
+    "experience": "朋友丟連結過來，只知道是打仗的模型，名詞全都不懂",
+    "goal": "在對手回合弄清楚自己能做什麼",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "燈光很暗的地下室",
+    "network": "網路正常",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "adeptus-mechanicus",
+    "opponent": "chaos-knights",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "476755344-4",
+    "level": "new",
+    "experience": "線上遊戲的公會長，想帶三個朋友一起入坑",
+    "goal": "第一次換一個完全不熟的陣營",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "thousand-sons",
+    "opponent": "dark-angels",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "476755344-5",
+    "level": "old",
+    "experience": "社團老師，一次要帶六個學生",
+    "goal": "只想看看這個 App 值不值得留下",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "custodes",
+    "opponent": "chaos-daemons",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
   }
 ]
