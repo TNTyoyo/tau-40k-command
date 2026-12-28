@@ -72,3 +72,34 @@ test('新舊用詞都查得到同一個詞條', () => {
     for (const word of words) assert.ok(GLOSSARY_ENTRIES.find((e) => e.id === id)?.terms.includes(word), word);
   }
 });
+
+// ---- 新人試玩後的修正 ----
+
+test('擲骰卡關掉就清空骰子，下一次打開不會拿上一次的骰子重新判定', () => {
+  // 0.13.5 起的錯誤：射擊擲完再開近戰，門檻不同時，射擊的骰子會直接算成近戰的命中
+  const src = readFileSync('src/components/BattleHUD/DiceStepCoachSheet.tsx', 'utf8');
+  const start = src.indexOf('  useEffect(() => {\n    setStepIdx(0);');
+  const end = src.indexOf('}, [isOpen, mode, selectedUnitId]);', start);
+  assert.ok(start > 0 && end > start, '清空骰子的動作不可以包在「打開時才做」裡');
+  const reset = src.slice(start, end);
+  assert.match(reset, /clearTraysFrom\(0\)/);
+  assert.doesNotMatch(reset, /if \(isOpen\)/);
+  for (const [tray, fill] of [['hitTray', 'fillHits'], ['woundTray', 'fillWounds'], ['saveTray', 'fillSaves']]) {
+    assert.ok(src.includes(`if (isOpen && ${tray}) ${fill}(${tray});`), `${tray} 在卡片關著時不可以重新判定`);
+  }
+});
+
+test('現在用的分遣隊排最前面，換掉時說明是規則不准還是 DP 不夠', () => {
+  const src = readFileSync('src/components/Builder/DetachmentSection.tsx', 'utf8');
+  assert.match(src, /\{listed\.map\(\(det\)/);
+  assert.match(src, /\[faction\.factionId, open\]/);
+  assert.match(src, /規則不准這兩個一起用/);
+  assert.match(src, /DP 不夠一起用/);
+});
+
+test('簡化玩法講清楚分遣隊沒有白選；開戰鈕還缺答案時會帶到那一題', () => {
+  const src = readFileSync('src/components/SetupWizard/SetupWizardPage.tsx', 'utf8');
+  assert.match(src, /你選的分遣隊會留著/);
+  assert.match(src, /onClick=\{missing\.length > 0 \? goToMissing : handleLaunchBattle\}/);
+  for (const id of ['quick-ask-opponent', 'quick-ask-phones', 'quick-ask-sides']) assert.ok(src.includes(`id="${id}"`), id);
+});

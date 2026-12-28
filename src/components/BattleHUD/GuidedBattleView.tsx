@@ -1005,7 +1005,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       const subSteps = [
         {
           title: '第 1 小步：全體集結 (Pile In)',
-          body: '先讓所有合資格近戰的單位，依序向最近敵軍移動最多 3"，把後排隊員靠上去。',
+          body: '已經貼到敵人（離敵人 2" 內）的隊伍，每個模型可以再往最近的敵人靠近最多 3"，讓後排也打得到。',
         },
         {
           title: '第 2 小步：交替作戰 (Fight)',

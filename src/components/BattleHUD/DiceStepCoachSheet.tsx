@@ -247,21 +247,20 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
+  // 關掉時也清空：不然下次打開的瞬間，門檻一變，上一次的骰子會被重新判定成這一次的結果
   useEffect(() => {
-    if (isOpen) {
-      setStepIdx(0);
-      setRollAgain(false);
-      setHasCover(coverFor(selectedOppId));
-      setWithinHalfRange(false);
-      setMoved3OrLess(true);
-      setActualHits(null);
-      setActualWounds(null);
-      setActualFailedSaves(null);
-      clearDamage();
-      clearTraysFrom(0);
-      setHitDiceCount(null);
-      setRollMods({ hit: 0, wound: 0 });
-    }
+    setStepIdx(0);
+    setRollAgain(false);
+    setHasCover(coverFor(selectedOppId));
+    setWithinHalfRange(false);
+    setMoved3OrLess(true);
+    setActualHits(null);
+    setActualWounds(null);
+    setActualFailedSaves(null);
+    clearDamage();
+    clearTraysFrom(0);
+    setHitDiceCount(null);
+    setRollMods({ hit: 0, wound: 0 });
   }, [isOpen, mode, selectedUnitId]);
 
   // Each time the card opens, start from the tapped unit or the next one that has not acted yet
@@ -499,13 +498,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   };
   // 擲完才改掩體、目標種類或 ±1，已經擲出的骰子重新判定
   useEffect(() => {
-    if (hitTray) fillHits(hitTray);
+    if (isOpen && hitTray) fillHits(hitTray);
   }, [hitCheck.need, hitCheck.modifier]);
   useEffect(() => {
-    if (woundTray) fillWounds(woundTray);
+    if (isOpen && woundTray) fillWounds(woundTray);
   }, [woundCheck.need, woundCheck.modifier, woundCheck.critNeeded]);
   useEffect(() => {
-    if (saveTray) fillSaves(saveTray);
+    if (isOpen && saveTray) fillSaves(saveTray);
   }, [saveCheck.need]);
 
   if (!isOpen) return null;

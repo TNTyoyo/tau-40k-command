@@ -107,7 +107,7 @@ async function setup(A: Phone, B: Phone) {
     await p.tap(p.id('checklist-primary-cta'), '下一步：選對手開戰'); await p.page.waitForTimeout(200);
     if (p.side === 'A') { // 小安用一頁式快速開始，阿哲走完整 5 步，兩條路都測到
       await p.snap('quick-start');
-      if (!(await p.id('quick-launch').isDisabled())) log(VET, '快速開始', 'bug', '還沒選對手就能開打');
+      if ((await p.id('quick-launch').innerText()).includes('開始對戰')) log(VET, '快速開始', 'bug', '還沒選對手就能開打');
       await p.tap(p.id('quick-start').locator('summary'), '展開貼代碼'); await p.page.getByLabel('對手軍表代碼輸入框').fill(codes[p.foe]);
       await p.tap(p.btn('匯入代碼'), '匯入對手代碼'); await p.page.waitForTimeout(300);
       if ((await p.store()).opponentRoster?.factionId !== 'space-marines') throw new Error(`${p.who}沒有成功匯入對手代碼`);
@@ -151,6 +151,8 @@ async function coach(p: Phone, r: any, melee: boolean) {
   if (!(await open.waitFor({ timeout: 500 }).then(() => true, () => false))) return;
   if (!(await p.tap(open, '開啟擲骰卡'))) return;
   const sheet = p.page.locator('[data-testid=dice-step-coach-sheet]');
+  // 剛打開就有骰子，代表上一次攻擊的結果跑進來了
+  if (await sheet.locator('[data-testid=dice-tray-die]').count()) log(VET, `R${(await p.state()).round} ${melee ? '近戰' : '射擊'}`, 'bug', '擲骰卡一打開就有上一次的骰子');
   const pick = async (label: string, name: string) => {
     const o = sheet.getByLabel(label).locator('option').filter({ hasText: new RegExp(`(^\\s*|＋)${name}(（|＋|\\s)`) });
     if (!(await o.count())) return false;
