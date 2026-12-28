@@ -9,6 +9,7 @@ test('集結：本回合衝鋒過的隊伍也能集結，而且不是強制移�
     assert.doesNotMatch(text, /所有接戰單位|最近敵軍/);
   }
   assert.match(PILE_IN_BODY, /不一定要/);
+  assert.match(PILE_IN_BODY, /選 5" 內的敵隊當目標/);
 });
 
 test('重整：先敵人後據點，不能任選（12.08）', () => {
