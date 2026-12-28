@@ -6,5 +6,5 @@ export const ADMECH_GLOSSARY_TIPS: Record<string, string> = {
   'admech-transports':
     '天蠍沙丘突擊艇 (Skorpius Dunerider) 容量 12 模（禁載卡塔弗隆／跳包／高蹺狙擊），命中敵軍後下車友軍打該目標「全重擲致傷」！',
   'kw-deep-strike':
-    '翼人天行者／噴火手自帶深度打擊與 12" 飛行；古翼運輸機 (Archaeopter Transvector) 甚至允許第 1 回合就深打空降進場！',
+    '翼人天行者／噴火手自帶深度打擊與 12" 飛行；古翼運輸機 (Archaeopter Transvector) 甚至允許第 1 輪就深打空降進場！',
 };

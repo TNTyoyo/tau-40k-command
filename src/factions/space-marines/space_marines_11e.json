@@ -58,7 +58,7 @@
       "ruleName": "Codex Discipline",
       "ruleNameZh": "聖典紀律",
       "ruleText": "You can select one Combat Doctrine one additional time per battle (4 Doctrine turns total instead of 3).",
-      "ruleTextZh": "每場對戰中，你可額外多選用任一項「戰術準則 (Combat Doctrine)」1 次（全場共可使用 4 回合準則，通用泛用、最適合新手入門）。",
+      "ruleTextZh": "每場對戰中，你可額外多選用任一項「戰術準則 (Combat Doctrine)」1 次（全場共可使用 4 輪準則，通用泛用、最適合新手入門）。",
       "unlockedDispositions": [
         "Take and Hold",
         "Priority Assets"

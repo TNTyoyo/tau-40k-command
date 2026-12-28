@@ -65,6 +65,10 @@ function scoringTime(when: string, round: number): string {
   return isCommand ? '指揮階段結束時' : '回合結束時';
 }
 
+/** 任務卡寫 R1–R5，畫面上統一說「第 1–5 輪」 */
+export const roundsZh = (line: string): string =>
+  line.replace(/R(\d)(?:–R(\d))? ?/g, (_, from, to) => `第 ${to ? `${from}–${to}` : from} 輪`);
+
 /** 簡化模式用：把任務的得分條件只留這一回合用得到的，換成白話 */
 export function getPlainScoring(mission: Pick<PrimaryMission11e, 'scoringBulletsZh'>, round: number): PlainScoring {
   const setupZh: string[] = [];

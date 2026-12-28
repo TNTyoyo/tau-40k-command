@@ -235,7 +235,7 @@ export function getDefenderReactions(battle: ActiveBattleState): DefenderReactio
   const cpNoteZh = shortOfCp ? `（只剩 ${view.myCp} CP，不夠用計謀）` : '';
   const emptyZh = (() => {
     if (used.length > 0) return `${who}沒有別的反應可用${cpNoteZh}`;
-    if (view.phase === 'command' && cpTaught && !isCommandCpClaimed(battle)) return '雙方先領指揮點，再看要不要反應';
+    if (view.phase === 'command' && cpTaught && !isCommandCpClaimed(battle)) return '領完指揮點，再看要不要反應';
     if (YOU_STILL_ROLL.includes(view.phase)) return `${who || '現在'}沒有可用的反應${cpNoteZh}，被打中時照樣擲骰擋`;
     return `${who}這階段不用做事${cpNoteZh}`;
   })();

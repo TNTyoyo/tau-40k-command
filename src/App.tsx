@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useBackStep } from './core/use-back-step.ts';
 import {
   AlertTriangle,
-  BarChart3,
   BookOpen,
   Bug,
   ChevronDown,
@@ -25,7 +24,6 @@ import { BattleHudPage } from './components/BattleHUD/BattleHudPage.tsx';
 import { BuilderPage } from './components/Builder/BuilderPage.tsx';
 import { RosterManageSheet } from './components/Builder/RosterManageSheet.tsx';
 import { GlossaryPage } from './components/Glossary/GlossaryPage.tsx';
-import { MetaPage } from './components/Meta/MetaPage.tsx';
 import { OnboardingGate } from './components/Onboarding/OnboardingGate.tsx';
 import { ReportPage } from './components/Report/ReportPage.tsx';
 import { ToolsPage } from './components/Tools/ToolsPage.tsx';
@@ -106,7 +104,6 @@ const PRIMARY_NAV: {
 }[] = [
   { id: 'builder', label: '軍表建構', mobileLabel: '軍表建構', icon: Shield },
   { id: 'battle', label: '實戰中', mobileLabel: '實戰中', icon: Swords },
-  { id: 'meta', label: '環境／參考軍表', mobileLabel: '參考軍表', icon: BarChart3 },
   { id: 'glossary', label: '規則詞典', mobileLabel: '規則詞典', icon: BookOpen },
 ];
 
@@ -128,10 +125,15 @@ export function App() {
     matchHistory,
     showToast,
     openOnboardingHome,
+    friendBuild,
+    finishFriendBuild,
     hasCompletedOnboarding,
     onboardingOpen,
   } = useAppStore();
   const homeOpen = !hasCompletedOnboarding || onboardingOpen;
+
+  // 沒有視窗開著時按手機返回鍵，先回首頁，不要直接離開網站
+  useBackStep(!homeOpen, () => (friendBuild ? finishFriendBuild() : openOnboardingHome()), true);
 
   const [factionPickerOpen, setFactionPickerOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
@@ -195,9 +197,9 @@ export function App() {
     );
   }, [visualFactionId]);
 
-  // Redirect persisted legacy 'tutorial' -> 'builder' and merged 'score' -> 'battle'
+  // Redirect persisted legacy 'tutorial' / 'meta' -> 'builder' and merged 'score' -> 'battle'
   useEffect(() => {
-    if (activeTab === 'tutorial') {
+    if (activeTab === 'tutorial' || activeTab === 'meta') {
       setActiveTab('builder');
     } else if (activeTab === 'score') {
       setActiveTab('battle');
@@ -230,7 +232,7 @@ export function App() {
   }, [moreMenuOpen, settingsMenuOpen]);
 
   const currentTab: AppNavTab =
-    activeTab === 'tutorial' ? 'builder' : activeTab === 'score' ? 'battle' : activeTab;
+    activeTab === 'tutorial' || activeTab === 'meta' ? 'builder' : activeTab === 'score' ? 'battle' : activeTab;
 
   // Always reset viewport to top when switching main tabs (e.g. unit weapon 試算 -> Tools)
   useEffect(() => {
@@ -348,7 +350,7 @@ export function App() {
               />
             </div>
 
-            {/* Streamlined Desktop Primary Navigation (4 Core Tabs) */}
+            {/* Streamlined Desktop Primary Navigation */}
             <nav
               aria-label="主導覽列"
               className="hidden lg:flex items-center gap-1 bg-[var(--bg-surface)] p-1 rounded-xl border border-[var(--border-main)]"
@@ -457,7 +459,7 @@ export function App() {
                       <div className="min-w-0">
                         <div className="text-xs font-black">工具箱</div>
                         <div className="text-[11px] text-[var(--text-muted)]">
-                          擲骰門檻速查 · D6 擲骰 · 比賽棋鐘
+                          {noviceMode ? '擲骰 · 算要擲幾點' : '擲骰 · 算要擲幾點 · 比賽棋鐘'}
                         </div>
                       </div>
                     </button>
@@ -569,7 +571,7 @@ export function App() {
                     {/* 1. Interface Mode */}
                     <div className="space-y-1.5">
                       <div className="text-[11px] font-bold text-[var(--text-muted)]">
-                        介面模式
+                        要看多少資料
                       </div>
                       <div className="grid grid-cols-2 gap-1 bg-[var(--bg-inset)] p-1 rounded-xl border border-[var(--border-main)]">
                         <button
@@ -583,7 +585,7 @@ export function App() {
                           }`}
                         >
                           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                          新手精簡
+                          少看進階資料
                         </button>
                         <button
                           type="button"
@@ -596,11 +598,11 @@ export function App() {
                           }`}
                         >
                           <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-                          完整進階
+                          全部顯示
                         </button>
                       </div>
                       <p className="text-[11px] text-[var(--text-muted)] leading-snug">
-                        新手精簡會隱藏 10→11 版差異與傳奇單位，專注組軍與打完對局。
+                        「少看」會收起版本差異、傳奇單位、完整計分表和比賽棋鐘。對戰的「簡化模式」是另一件事，在開打前選。
                       </p>
                     </div>
 
@@ -777,7 +779,6 @@ export function App() {
             <BuilderPage />
           )}
           {currentTab === 'battle' && <BattleHudPage />}
-          {currentTab === 'meta' && <MetaPage />}
           {currentTab === 'glossary' && <GlossaryPage />}
           {currentTab === 'tools' && <ToolsPage />}
           {currentTab === 'report' && <ReportPage />}
@@ -792,7 +793,7 @@ export function App() {
         />
       </div>
 
-      {/* Mobile Floating Glassmorphic Bottom Navigation Dock (4 Core Tabs) */}
+      {/* Mobile Floating Glassmorphic Bottom Navigation Dock */}
       <div
         className={`${homeOpen ? 'hidden' : 'lg:hidden'} fixed bottom-0 inset-x-0 z-40 px-3 pb-2.5 pt-1 pointer-events-none no-print`}
         style={{ paddingBottom: 'max(0.65rem, env(safe-area-inset-bottom))' }}
@@ -801,7 +802,7 @@ export function App() {
           aria-label="行動版底部導覽列"
           className="floating-dock rounded-2xl p-1 pointer-events-auto"
         >
-          <div className="grid grid-cols-4 gap-0.5">
+          <div className="grid grid-cols-3 gap-0.5">
             {PRIMARY_NAV.map(({ id, mobileLabel, icon: Icon }) => {
               const active = currentTab === id;
               return (

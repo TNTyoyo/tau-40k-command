@@ -69,8 +69,8 @@ function describeCourse(rounds: ReportRound[], mineZh: string, opponentZh: strin
   if (aheadSince === null) return opening;
   const last = scored.at(-1)!.round;
   return aheadSince === last && last > 1
-    ? `${opening}到第 ${last} 回合才超前。`
-    : `${opening}從第 ${aheadSince} 回合起一路領先。`;
+    ? `${opening}到第 ${last} 輪才超前。`
+    : `${opening}從第 ${aheadSince} 輪起一路領先。`;
 }
 
 /** Everything the report page and the picture show, worked out once from the saved record. */
@@ -131,7 +131,7 @@ export function summarizeReport(record: MatchReportRecord): ReportSummary {
     raw.oppPrimary + raw.oppSecondary !== record.oppTotalVp
   ) {
     // Reports saved before the caps were kept: say that it differs without guessing the reason
-    notesZh.push('總分有算進任務上限或塗裝分，所以和各回合加起來不同。');
+    notesZh.push('總分有算進任務上限或塗裝分，所以和各輪加起來不同。');
   }
 
   const events = new Map<number, string[]>();
@@ -155,8 +155,8 @@ export function summarizeReport(record: MatchReportRecord): ReportSummary {
       done === undefined || done >= 5
         ? null
         : done === 0
-          ? '第 1 回合還沒打完就存了'
-          : `只打完 ${done} 回合`,
+          ? '第 1 輪還沒打完就存了'
+          : `只打完 ${done} 輪`,
     rounds,
     emptyRoundZh: done === undefined ? '沒紀錄' : '沒打',
     scoreRows,

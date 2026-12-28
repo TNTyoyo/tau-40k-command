@@ -327,7 +327,7 @@ test('對手回合結束時才能用的計謀，不會每個階段都列', () =>
 
 test('指揮階段還沒領點數時，先叫人領，不說「不用做事」', () => {
   const b = sharedBattle(rosterOf('necrons'), rosterOf('tau'), { phase: 'command', oppCp: 0 });
-  assert.equal(getDefenderReactions(b)!.emptyZh, '雙方先領指揮點，再看要不要反應');
+  assert.equal(getDefenderReactions(b)!.emptyZh, '領完指揮點，再看要不要反應');
   const claimed = applyCommandPhaseCpClaim(b, { canClaimWarlordBonus: false, phaseContextZh: '' }).battle;
   assert.equal(getDefenderReactions(claimed)!.emptyZh, '鈦帝國這階段不用做事');
 });

@@ -64,7 +64,7 @@ export function describeUndoableChange(prev: ActiveBattleState, next: ActiveBatt
   const side = getSideLabels(next);
   const sameView = (prev.viewingPlayer ?? 'A') === (next.viewingPlayer ?? 'A');
   if (prev.round !== next.round || (sameView && prev.activeTurn !== next.activeTurn)) {
-    return `第 ${next.round} 回合：${next.activeTurn === 'mine' ? side.mine : side.opponent}回合`;
+    return `第 ${next.round} 輪：${next.activeTurn === 'mine' ? side.mine : side.opponent}回合`;
   }
   if (!sameView) return null;
   if (prev.phase !== next.phase) return `已切到${PHASE_ZH[next.phase]}階段`;

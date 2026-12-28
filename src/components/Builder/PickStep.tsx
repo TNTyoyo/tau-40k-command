@@ -9,8 +9,9 @@ import { getReadyRosterSize, type ReadyRosterSize } from '../../core/ready-roste
 import { describeUnitRoleZh } from '../../core/unit-role.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { FactionBaselineData, RosterUnit, UnitDatasheet } from '../../types/schema.ts';
+import { ReferenceListsSection } from './ReferenceListsSection.tsx';
 import { RosterManageSheet } from './RosterManageSheet.tsx';
-import { UnitInfoSheet } from '../common/UnitInfoSheet.tsx';
+import { LookupSheet, UnitInfoSheet } from '../common/UnitInfoSheet.tsx';
 
 export type PickFilter = 'ALL' | 'CHARACTER' | 'BATTLELINE' | 'OTHER';
 
@@ -149,6 +150,8 @@ export const PickStep: React.FC<{
   const [fits, setFits] = useState<{ factionId: string; ids: Set<string> } | null>(null);
   const fitIds = fits?.factionId === roster.factionId ? fits.ids : null;
   const [search, setSearch] = useState('');
+  const [referenceOpen, setReferenceOpen] = useState(false);
+  const referenceCount = getFactionConfig(faction.id).metaLists.length;
   const [manageOpen, setManageOpen] = useState(false);
   const [showLegends, setShowLegends] = useState(false);
   const [openHintId, setOpenHintId] = useState<string | null>(null);
@@ -412,7 +415,29 @@ export const PickStep: React.FC<{
             );
           })}
         </div>
+        {referenceCount > 0 && (
+          <div className="px-3 pb-3">
+            <button
+              type="button"
+              data-testid="checklist-reference-lists"
+              onClick={() => setReferenceOpen(true)}
+              className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold cursor-pointer"
+            >
+              看參考軍表（{referenceCount} 份）
+            </button>
+          </div>
+        )}
       </details>
+      {referenceOpen && (
+        <LookupSheet
+          title="參考軍表"
+          subtitle="比較適合已經會玩的人。第一次玩，用上面配好的就好。"
+          testId="reference-lists-sheet"
+          onClose={() => setReferenceOpen(false)}
+        >
+          <ReferenceListsSection onLoaded={() => setReferenceOpen(false)} />
+        </LookupSheet>
+      )}
 
       <button
         type="button"

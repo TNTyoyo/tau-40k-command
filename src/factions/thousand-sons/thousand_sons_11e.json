@@ -96,7 +96,7 @@
           "restrictionEn": "THOUSAND SONS model only.",
           "restrictionZh": "僅限千子模型。",
           "textEn": "Once per battle in Command phase (unengaged): lift unit to Strategic Reserves with Deep Strike, must arrive next Movement phase (including Turn 1!).",
-          "textZh": "每場 1 次於指揮階段將未接戰小隊收起，下個移動階段直接深打空降（支援第 1 回合！）"
+          "textZh": "每場 1 次於指揮階段將未接戰小隊收起，下個移動階段直接深打空降（支援第 1 輪！）"
         }
       ],
       "stratagems": [

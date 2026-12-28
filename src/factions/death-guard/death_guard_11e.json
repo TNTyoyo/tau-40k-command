@@ -856,7 +856,7 @@
       "ruleName": "Numberless Horde",
       "ruleNameZh": "無盡屍潮 (Numberless Horde)",
       "ruleText": "POXWALKERS gain BATTLELINE. Command phase of R2-R3 (1k) / R2-R4 (2k) / R2-R5 (3k): add a free 10-model POXWALKERS unit into Strategic Reserves!",
-      "ruleTextZh": "瘟疫行屍獲得 [戰線]；第 2-4 回合（2,000 分）指揮階段每回合免費新增 1 隊 10 人行屍至戰略預備隊！",
+      "ruleTextZh": "瘟疫行屍獲得 [戰線]；第 2-4 輪（2,000 分）指揮階段每回合免費新增 1 隊 10 人行屍至戰略預備隊！",
       "enhancements": [
         {
           "id": "dg-enh-lord-of-the-walking-pox",
@@ -867,7 +867,7 @@
           "restrictionEn": "DEATH GUARD model only.",
           "restrictionZh": "僅限死亡守衛模型。",
           "textEn": "Leading Poxwalkers in Reserves counts battle round as Round 3.",
-          "textZh": "帶領預備隊行屍進場時視為第 3 回合。"
+          "textZh": "帶領預備隊行屍進場時視為第 3 輪。"
         },
         {
           "id": "dg-enh-sorrowsyphon",

@@ -161,14 +161,14 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
         {lookupOnly ? null : noviceMode ? (
           <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] px-3 py-2 text-xs text-[var(--text-muted)] flex flex-wrap items-center justify-between gap-2">
             <span>
-              新手精簡模式：聚焦「一句話白話 ＋ 11 版現行規則 ＋ {coreOnly ? '桌上例子' : `${factionConfig.nameZh}實戰提示`}」，已隱藏 10→11 版差異警示。
+              目前少看進階資料，只列「一句話白話 ＋ 11 版現行規則 ＋ {coreOnly ? '桌上例子' : `${factionConfig.nameZh}實戰提示`}」，已隱藏 10→11 版差異警示。
             </span>
             <button
               type="button"
               onClick={() => setNoviceMode(false)}
               className="text-[var(--accent-gold)] font-bold hover:underline cursor-pointer shrink-0"
             >
-              想看 10→11 版差異？切至完整進階 →
+              想看 10→11 版差異？改成全部顯示 →
             </button>
           </div>
         ) : (

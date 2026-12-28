@@ -62,9 +62,9 @@ test('對手名稱只留陣營，同陣營對戰用 A、B 分開', () => {
 
 test('一句話說明怎麼贏的：一路領先、最後才超前、同分、沒分數', () => {
   const story = (...points: Points[]) => summarizeReport(report(points)).storyZh;
-  assert.equal(story([5, 0, 0, 0], [5, 0, 5, 0], [5, 0, 5, 0], [5, 0, 5, 0], [5, 0, 5, 0]), '鈦帝國多 5 分。從第 1 回合起一路領先。');
-  assert.equal(story([5, 0, 0, 0], [0, 0, 5, 0], [0, 0, 5, 0], none, none), '星際戰士多 5 分。從第 3 回合起一路領先。');
-  assert.equal(story([5, 0, 0, 0], none, none, none, [0, 0, 10, 0]), '星際戰士多 5 分。到第 5 回合才超前。');
+  assert.equal(story([5, 0, 0, 0], [5, 0, 5, 0], [5, 0, 5, 0], [5, 0, 5, 0], [5, 0, 5, 0]), '鈦帝國多 5 分。從第 1 輪起一路領先。');
+  assert.equal(story([5, 0, 0, 0], [0, 0, 5, 0], [0, 0, 5, 0], none, none), '星際戰士多 5 分。從第 3 輪起一路領先。');
+  assert.equal(story([5, 0, 0, 0], none, none, none, [0, 0, 10, 0]), '星際戰士多 5 分。到第 5 輪才超前。');
   assert.equal(story([5, 0, 5, 0]), '鈦帝國和星際戰士同分。');
   assert.equal(story(none), '雙方都還沒拿到分數。');
 });
@@ -87,8 +87,8 @@ test('沒打到的回合標成沒打，打到一半的回合另外標示', () =>
   assert.deepEqual(early.rounds.map((r) => r.played), [true, true, true, false, false]);
   assert.deepEqual(early.rounds.map((r) => r.partial), [false, false, true, false, false]);
   assert.equal(early.emptyRoundZh, '沒打');
-  assert.equal(early.stoppedZh, '只打完 2 回合');
-  assert.equal(summarizeReport(report([], { completedRounds: 0 })).stoppedZh, '第 1 回合還沒打完就存了');
+  assert.equal(early.stoppedZh, '只打完 2 輪');
+  assert.equal(summarizeReport(report([], { completedRounds: 0 })).stoppedZh, '第 1 輪還沒打完就存了');
 
   // A full game where the last rounds really scored nothing
   const full = summarizeReport(report([[5, 0, 0, 0]]));
@@ -121,12 +121,12 @@ test('舊戰報沒有新欄位也看得懂，分數對不上時說明原因', ()
 test('戰鬥經過照時間排，拿掉只說換回合的紀錄', () => {
   const s = summarizeReport(
     report([[5, 0, 0, 0]], {
-      keyLogs: ['[R2] 部隊「乙」於第 2 回合被消滅', '[R2] 進入第 2 回合 — 鈦帝國回合', '[R1] 第二件', '[R1] 第一件'],
+      keyLogs: ['[R2] 部隊「乙」於第 2 輪被消滅', '[R2] 進入第 2 輪 — 鈦帝國回合', '[R1] 第二件', '[R1] 第一件'],
     })
   );
   assert.deepEqual(s.events, [
     { round: 1, messages: ['第一件', '第二件'] },
-    { round: 2, messages: ['部隊「乙」於第 2 回合被消滅'] },
+    { round: 2, messages: ['部隊「乙」於第 2 輪被消滅'] },
   ]);
 });
 

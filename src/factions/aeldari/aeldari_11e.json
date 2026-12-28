@@ -1066,7 +1066,7 @@
           "targetEn": "1 INFANTRY within 9\" of Psyker",
           "targetZh": "靈能者 9\" 內非冥骨步兵",
           "effectEn": "Lift & immediately Deep Strike this phase (even Turn 1!).",
-          "effectZh": "立即傳送並於本階段深打降落（支援第 1 回合！）！",
+          "effectZh": "立即傳送並於本階段深打降落（支援第 1 輪！）！",
           "detachmentId": "aeldari-seer-council",
           "phases": [
             "movement"

@@ -44,7 +44,7 @@
   "enhancements": {
     "enh-montka-exemplar": {
       "nameZh": "蒙特卡楷模",
-      "textZh": "所領單位於第 4 回合仍可適用「致命一擊」分遣隊規則。"
+      "textZh": "所領單位於第 4 輪仍可適用「致命一擊」分遣隊規則。"
     },
     "enh-strike-swiftly": {
       "nameZh": "迅捷出擊",
@@ -52,7 +52,7 @@
     },
     "enh-strategic-conqueror": {
       "nameZh": "戰略征服者",
-      "textZh": "第 1 回合開始選定 1 個據點；攜帶者在場時該據點上己方鈦模型 OC +1。"
+      "textZh": "第 1 輪開始選定 1 個據點；攜帶者在場時該據點上己方鈦模型 OC +1。"
     },
     "enh-coordinated-exploitation": {
       "nameZh": "協同觀瞄",
@@ -76,11 +76,11 @@
     },
     "enh-exemplar-kauyon": {
       "nameZh": "考雍楷模",
-      "textZh": "所領單位自第 2 回合起提前適用「耐心獵手」。"
+      "textZh": "所領單位自第 2 輪起提前適用「耐心獵手」。"
     },
     "enh-precision-patient": {
       "nameZh": "耐心獵手的精準",
-      "textZh": "攜帶者遠程命中 +1；第 3 回合起額外致傷 +1。"
+      "textZh": "攜帶者遠程命中 +1；第 3 輪起額外致傷 +1。"
     },
     "enh-solid-image": {
       "nameZh": "實體圖像投影組件",
@@ -223,14 +223,14 @@
     "strat-kauyon-bait": {
       "nameZh": "誘人陷阱",
       "categoryZh": "戰略詭計",
-      "whenZh": "你的射擊階段（第 3 回合起）。",
+      "whenZh": "你的射擊階段（第 3 輪起）。",
       "targetZh": "非敵方部署區內 1 個據點。",
       "effectZh": "將其設為陷阱，打該據點上敵軍致傷 +1。"
     },
     "strat-kauyon-point-blank": {
       "nameZh": "近距離伏擊",
       "categoryZh": "戰鬥策略",
-      "whenZh": "你的射擊階段（第 3 回合起）。",
+      "whenZh": "你的射擊階段（第 3 輪起）。",
       "targetZh": "1 個鈦帝國單位。",
       "effectZh": "對 9\" 內敵軍射擊 AP 強化 1。"
     },

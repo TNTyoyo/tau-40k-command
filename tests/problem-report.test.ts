@@ -16,7 +16,7 @@ test('回報內容用中文寫出類型、說明、頁面和對戰進度', () =>
   const text = buildProblemReport('score', '  扣 2 血卻少了 3 血 ', context);
   assert.match(text, /分數或血量算錯\n扣 2 血卻少了 3 血\n/);
   assert.match(text, /頁面：實戰中/);
-  assert.match(text, /第 2 回合・對手射擊階段/);
+  assert.match(text, /第 2 輪・對手射擊階段/);
   assert.match(text, /網站版本：0\.11\.0/);
 });
 

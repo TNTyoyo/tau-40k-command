@@ -50,16 +50,10 @@ test('Batch 3 (3.2): DD6 typo fix, top toast, modal Escape listeners, dark scrol
   assert.equal(glossaryJson.includes('"[BLAST"'), false, 'glossary must not split [BLAST bracket');
 
   const refListsSrc = fs.readFileSync(
-    path.resolve('src/components/Meta/ReferenceListsSection.tsx'),
+    path.resolve('src/components/Builder/ReferenceListsSection.tsx'),
     'utf8'
   );
   assert.equal(refListsSrc.includes('手動整理'), false);
-
-  const winrateSrc = fs.readFileSync(
-    path.resolve('src/components/Meta/WinrateSection.tsx'),
-    'utf8'
-  );
-  assert.equal(winrateSrc.includes('手動維護單一 JSON'), false);
 
   const provSrc = fs.readFileSync(
     path.resolve('src/components/common/ProvenanceBadge.tsx'),
@@ -72,7 +66,7 @@ test('Batch 3 (3.2): DD6 typo fix, top toast, modal Escape listeners, dark scrol
     'src/components/BattleHUD/MissionMapModal.tsx',
     'src/components/BattleHUD/OpponentUnitsDrawer.tsx',
     'src/components/BattleHUD/DiceStepCoachSheet.tsx',
-    'src/components/Meta/RosterCompareModal.tsx',
+    'src/components/Builder/RosterCompareModal.tsx',
     'src/components/BattleHUD/BattleHudPage.tsx',
     'src/components/Scoreboard/ScoreboardPage.tsx',
   ]) {

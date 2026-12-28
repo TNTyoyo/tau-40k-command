@@ -45,7 +45,7 @@ import {
   isLeaderDatasheet,
   isSupportCharacter,
 } from '../../core/formation-engine.ts';
-import { getReadyRoster, nameImportedRoster, type ReadyRosterSize } from '../../core/ready-rosters.ts';
+import { getClosestReadyRoster, getReadyRoster, getReadyRosterSize, nameImportedRoster, type ReadyRosterSize } from '../../core/ready-rosters.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import {
   FORCE_DISPOSITIONS,
@@ -57,6 +57,7 @@ import {
   PRIMARY_MISSION_BY_ID,
   TWIST_CARDS_11E,
 } from '../../data/mission-deck-11e.ts';
+import { roundsZh } from '../../core/mission-plain.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type {
   ArmyRoster,
@@ -163,6 +164,7 @@ export const SetupWizardPage: React.FC = () => {
     opponentRoster,
     setOpponentRoster,
     setRosterDisposition,
+    startFriendBuild,
     noviceMode,
     startDualPlayerBattle,
     setHudViewMode,
@@ -320,7 +322,10 @@ export const SetupWizardPage: React.FC = () => {
 
   const handleLoadQuickTemplateB = (factionId: string, size: ReadyRosterSize) => {
     const cfg = getFactionConfig(factionId);
-    applyOpponentRoster(getReadyRoster(cfg, size));
+    applyOpponentRoster(
+      // 簡單開局照實際分數找最接近的，不照規模
+      flow === 'quick' ? getClosestReadyRoster(cfg, summaryA.totalPoints, roster.battleSize) : getReadyRoster(cfg, size)
+    );
     // The quick start shows the chosen opponent in place, so a toast would only cover it
     if (flow === 'full') showToast(`已為玩家 B 載入 ${cfg.nameZh} ${size} 分範本軍表`, 'success');
   };
@@ -499,6 +504,12 @@ export const SetupWizardPage: React.FC = () => {
     ].filter(Boolean);
     const offBoardCount = [...liveUnitsA, ...liveUnitsB].filter((u) => u.deploymentStatus !== 'board' && !u.embarkedInInstanceId).length;
     const pointsGap = summaryB ? summaryA.totalPoints - summaryB.totalPoints : 0;
+    const isReadyOpponent = Boolean(opponentRoster && cfgB && getReadyRosterSize(cfgB, opponentRoster));
+    const closerOpponent = isReadyOpponent && cfgB ? getClosestReadyRoster(cfgB, summaryA.totalPoints, roster.battleSize) : null;
+    const canGetCloser = Boolean(
+      closerOpponent && (closerOpponent.id !== opponentRoster?.id || closerOpponent.battleSize !== opponentRoster.battleSize)
+    );
+    const isGapBig = Math.abs(pointsGap) > summaryA.sizeRules.pointsLimit * 0.1;
     const nameA = cfgA.nameZh;
     const nameB = cfgB?.nameZh ?? '對手';
     const sameName = nameA === nameB;
@@ -559,9 +570,7 @@ export const SetupWizardPage: React.FC = () => {
               <div className="min-w-0 text-sm">
                 <b>{cfgB.nameZh}</b>
                 <span className="block text-xs text-[var(--text-muted)]">
-                  {opponentRoster.name}
-                  {/* Ready-made lists already have their size in the name */}
-                  {/分/.test(opponentRoster.name) ? '' : `・${summaryB.totalPoints} 分`}
+                  {opponentRoster.name}・實際 {summaryB.totalPoints} 分
                 </span>
               </div>
               <button
@@ -629,15 +638,36 @@ export const SetupWizardPage: React.FC = () => {
               </details>
             </>
           )}
-          {opponentRoster && opponentRoster.battleSize !== roster.battleSize && (
-            <p className="text-xs text-amber-500 font-bold">
+          {opponentRoster && opponentRoster.battleSize !== roster.battleSize && !isGapBig && (
+            <p className="text-xs text-[var(--status-warn-text)] font-bold">
               你是 {summaryA.sizeRules.pointsLimit} 分，對手是 {summaryB?.sizeRules.pointsLimit} 分，最好先講好用一樣的規模。
             </p>
           )}
-          {opponentRoster && opponentRoster.battleSize === roster.battleSize && Math.abs(pointsGap) > summaryA.sizeRules.pointsLimit * 0.1 && (
-            <p data-testid="quick-points-gap" className="text-xs text-[var(--status-warn-text)] font-bold">
+          {opponentRoster && isGapBig && (
+            <p data-testid="quick-points-gap" className="text-xs text-[var(--status-warn-text)] font-bold leading-relaxed">
               {pointsGap < 0 ? '你' : '對手'}少 {Math.abs(pointsGap)} 分（{summaryA.totalPoints}：{summaryB?.totalPoints}），可以打，但會比較吃虧。
+              {!canGetCloser && '想公平一點，少的那邊多加 1 隊，或讓朋友也組一隊。'}
             </p>
+          )}
+          {canGetCloser && closerOpponent && isGapBig && (
+            <button
+              type="button"
+              data-testid="quick-closer-opponent"
+              onClick={() => applyOpponentRoster(closerOpponent)}
+              className="w-full min-h-[44px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] text-[var(--faction-text)] text-sm font-bold cursor-pointer"
+            >
+              換成分數接近的軍隊
+            </button>
+          )}
+          {opponentRoster && cfgB && isReadyOpponent && (
+            <button
+              type="button"
+              data-testid="quick-friend-build"
+              onClick={() => startFriendBuild(cfgB.id)}
+              className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] px-3 text-sm font-bold cursor-pointer"
+            >
+              朋友想自己選？用這支手機組{cfgB.nameZh}
+            </button>
           )}
         </section>
 
@@ -697,7 +727,7 @@ export const SetupWizardPage: React.FC = () => {
             'quick-attacker'
           )}
           {rollLine(rollAttacker, '當進攻方')}
-          <p className="text-xs text-[var(--text-muted)]">先手：誰先開始第 1 回合</p>
+          <p className="text-xs text-[var(--text-muted)]">先手：誰先開始第 1 輪</p>
           {sidePicker(
             picked.first ? firstTurn : null,
             (side) => {
@@ -745,7 +775,7 @@ export const SetupWizardPage: React.FC = () => {
             <span className="text-sm font-bold shrink-0">{offBoardCount > 0 ? `${offBoardCount} 隊` : '全部上場'} ▾</span>
           </summary>
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-            沒有就跳過。預備隊從第 2 回合起進場，第一次玩建議全部放場上。
+            沒有就跳過。預備隊從第 2 輪起進場，第一次玩建議全部放場上。
           </p>
           <QuickReserves
             owner="我"
@@ -1187,7 +1217,7 @@ export const SetupWizardPage: React.FC = () => {
                 </span>
               </div>
               <span className="text-[11px] font-mono-hud text-[var(--text-muted)]">
-                11E 主線上限 45 VP · 單回合最高 15 VP
+                11E 主線上限 45 VP · 每輪最高 15 VP
               </span>
             </div>
 
@@ -1212,7 +1242,7 @@ export const SetupWizardPage: React.FC = () => {
                   <p className="text-xs text-[var(--text-muted)]">{side.mission.summaryZh}</p>
                   <ul className="space-y-1 text-xs text-[var(--text-main)] list-disc pl-4">
                     {side.mission.scoringBulletsZh.map((b, bi) => (
-                      <li key={bi}>{b}</li>
+                      <li key={bi}>{roundsZh(b)}</li>
                     ))}
                   </ul>
                   {side.mission.actionZh && (
@@ -1435,7 +1465,7 @@ export const SetupWizardPage: React.FC = () => {
           {/* Secondary Mission Mode (Tactical vs Fixed) */}
           <div className="tac-card p-4 space-y-3">
             <h2 className="text-sm font-black text-[var(--text-main)]">
-              雙方選擇次要任務模式（11E 上限 45 VP · 單回合 15 VP）
+              雙方選擇次要任務模式（11E 上限 45 VP · 每輪 15 VP）
             </h2>
             <div className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)] p-3 text-xs text-[var(--text-muted)] space-y-1">
               <div>

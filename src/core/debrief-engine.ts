@@ -73,8 +73,8 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
       titleZh: '這場還沒打完',
       detailZh:
         rounds === 0
-          ? '第 1 回合還沒打完，先不給建議。打完再存一次，戰報會更新成最新的分數和建議。'
-          : `下面只看已經打完的前 ${rounds} 回合。打完再存一次，戰報會更新成最新的分數和建議。`,
+          ? '第 1 輪還沒打完，先不給建議。打完再存一次，戰報會更新成最新的分數和建議。'
+          : `下面只看已經打完的前 ${rounds} 輪。打完再存一次，戰報會更新成最新的分數和建議。`,
     });
     if (rounds === 0) return advice;
   }
@@ -92,8 +92,8 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
         id: `cp-zero-r${r}`,
         severity: 'warning',
         category: 'cp',
-        titleZh: `第 ${r} 回合沒用 CP`,
-        detailZh: `你在第 ${r} 回合完全沒有消耗任何 CP。建議至少預留 1 CP 在對手回合發動防禦／反制計謀（如煙幕、反擊或關鍵重擲），避免資源閒置。`,
+        titleZh: `第 ${r} 輪沒用 CP`,
+        detailZh: `你在第 ${r} 輪完全沒有消耗任何 CP。建議至少預留 1 CP 在對手回合發動防禦／反制計謀（如煙幕、反擊或關鍵重擲），避免資源閒置。`,
       });
     }
     if (zeroCpRounds.length > 2) {
@@ -101,7 +101,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
         id: 'cp-zero-summary',
         severity: 'tip',
         category: 'cp',
-        titleZh: `共 ${zeroCpRounds.length} 個回合零 CP 消耗（第 ${zeroCpRounds.join('、')} 回合）`,
+        titleZh: `共 ${zeroCpRounds.length} 輪零 CP 消耗（第 ${zeroCpRounds.join('、')} 輪）`,
         detailZh: '前期可多留意分遣隊核心計謀與 1 CP 重擲，讓每回合穩定的 CP 收入轉化為實戰優勢。',
       });
     }
@@ -113,7 +113,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
       severity: 'tip',
       category: 'cp',
       titleZh: `終局仍殘留 ${analytics.finalMyCp} 點 CP 未使用`,
-      detailZh: '遊戲結束時留下過多 CP，代表中後期計謀使用偏保守；第 4–5 回合可更積極投入爭奪決勝據點。',
+      detailZh: '遊戲結束時留下過多 CP，代表中後期計謀使用偏保守；第 4–5 輪可更積極投入爭奪決勝據點。',
     });
   }
 
@@ -124,8 +124,8 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
       id: `obs-loss-${loss.unitId}-r${loss.roundDestroyed}`,
       severity: 'warning',
       category: 'observer',
-      titleZh: `觀測者在第 ${loss.roundDestroyed} 回合就被消滅（${loss.nameZh}）`,
-      detailZh: `標記手「${loss.nameZh}」於第 ${loss.roundDestroyed} 回合即陣亡，會大幅削弱中後期全軍的 BS 改善與 [無視掩體]。建議利用 11 版隱藏距離（15"/12"）與建築掩體採斜角露頭觀測。`,
+      titleZh: `觀測者在第 ${loss.roundDestroyed} 輪就被消滅（${loss.nameZh}）`,
+      detailZh: `標記手「${loss.nameZh}」於第 ${loss.roundDestroyed} 輪即陣亡，會大幅削弱中後期全軍的 BS 改善與 [無視掩體]。建議利用 11 版隱藏距離（15"/12"）與建築掩體採斜角露頭觀測。`,
     });
   }
 
@@ -143,7 +143,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
         id: 'ftgg-missed-rounds',
         severity: 'warning',
         category: 'ftgg',
-        titleZh: `有 ${missedSpotRounds.length} 回合沒做標記（第 ${missedSpotRounds.join('、')} 回合）`,
+        titleZh: `有 ${missedSpotRounds.length} 輪沒做標記（第 ${missedSpotRounds.join('、')} 輪）`,
         detailZh:
           '鈦帝國核心輸出極度依賴「為了上上善道」提供的 BS 改善 1 與 [無視掩體]。下次進入射擊階段時，先按「標記」選好觀測隊和目標，再讓其他隊開火。',
       });
@@ -152,7 +152,7 @@ export function generatePostMatchDebrief(record: MatchReportRecord): DebriefAdvi
         id: 'ftgg-consistent',
         severity: 'strength',
         category: 'ftgg',
-        titleZh: `全場 ${rounds} 回合皆穩定執行 FTGG 標記`,
+        titleZh: `全場 ${rounds} 輪皆穩定執行 FTGG 標記`,
         detailZh: '你的射擊階段標記紀律非常出色，成功維持全軍命中率與無視掩體效益。',
       });
     }
@@ -233,10 +233,10 @@ export function createSampleDebriefReport(): MatchReportRecord {
     keyLogs: [
       '[R1] FTGG 觀測：「隱形戰鬥服」標記「敵方仲裁者小隊」 [MARKERLIGHT 無視掩體] [前線觀測 重擲1]',
       '[R1] 發動「指揮重擲」 (-1 CP)',
-      '[R2] 第 2 回合射擊階段未建立 FTGG 標記',
-      '[R3] 觀測單位「隱形戰鬥服」於第 3 回合被消滅',
+      '[R2] 第 2 輪射擊階段未建立 FTGG 標記',
+      '[R3] 觀測單位「隱形戰鬥服」於第 3 輪被消滅',
       '[R3] 發動「點防禦火力」 (-1 CP)',
-      '[R4] 第 4 回合射擊階段未建立 FTGG 標記',
+      '[R4] 第 4 輪射擊階段未建立 FTGG 標記',
     ],
     analytics: {
       roundsPlayed: 4,

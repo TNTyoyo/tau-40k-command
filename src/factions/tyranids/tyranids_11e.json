@@ -41,7 +41,7 @@
       "ruleName": "Hyper-adaptations",
       "ruleNameZh": "超級適應 (Hyper-adaptations)",
       "ruleText": "Start of R1: pick 1 army-wide buff: Swarming Instincts ([SUSTAINED HITS 1] vs Infantry/Swarm), Hyper-aggression ([LETHAL HITS] vs Monster/Vehicle), or Hive Predators ([PRECISION] on Crits vs Characters).",
-      "ruleTextZh": "第 1 回合開始三選一全軍常駐演化：①群湧本能（打步兵／蟲群 [連擊 1]）、②極度侵略（打巨獸／載具 [致命命中]）、③蟲巢獵手（打角色致命命中獲 [精準]）！",
+      "ruleTextZh": "第 1 輪開始三選一全軍常駐演化：①群湧本能（打步兵／蟲群 [連擊 1]）、②極度侵略（打巨獸／載具 [致命命中]）、③蟲巢獵手（打角色致命命中獲 [精準]）！",
       "enhancements": [
         {
           "id": "tyr-enh-adaptive-biology",
@@ -271,7 +271,7 @@
           "restrictionEn": "Deep Strike model only.",
           "restrictionZh": "僅限具深度打擊模型。",
           "textEn": "May Deep Strike in Turn 1, 2, or 3 regardless of mission rules.",
-          "textZh": "裝備者小隊可於第 1 回合直接深打破土！",
+          "textZh": "裝備者小隊可於第 1 輪直接深打破土！",
           "eligibleUnitIds": [
             "tyr-winged-hive-tyrant",
             "tyr-hyperadapted-raveners",
@@ -758,7 +758,7 @@
           "targetEn": "Up to 2 VANGUARD INVADERS (or 1 other) in Reserves.",
           "targetZh": "預備隊中至多 2 先鋒單位。",
           "effectEn": "Treat battle round as +1 for Reserves arrival (R1 Deep Strike!).",
-          "effectZh": "增援進場將回合數視為 +1（第 1 回合就能空降！）。"
+          "effectZh": "增援進場將回合數視為 +1（第 1 輪就能空降！）。"
         },
         {
           "id": "tyr-strat-hypersensory-scillia",
@@ -4255,7 +4255,7 @@
         {
           "id": "tyr-ab-aerial-seeding",
           "nameEn": "Aerial Seeding",
-          "nameZh": "空中播種（第 1 回合即可空降！）",
+          "nameZh": "空中播種（第 1 輪即可空降！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "必須從預備隊開戰（連同車內單位不計入上限），可在你的第一、二或三個移動階段的增援步驟進場。設置後車內單位須立即下車，且距所有敵方模型 8\" 以外；之後不可再登車。"
@@ -4272,7 +4272,7 @@
         "excludedKeywords": [
           "FLY"
         ],
-        "summaryZh": "可搭載最多 20 名非飛行泰倫步兵（或 1 頭 12 血以下巨獸），且第 1 回合即可深打空降！"
+        "summaryZh": "可搭載最多 20 名非飛行泰倫步兵（或 1 頭 12 血以下巨獸），且第 1 輪即可深打空降！"
       },
       "preGameTags": [
         "Deep Strike"

@@ -11,7 +11,7 @@
   "armyRuleNameEn": "Prioritised Efficiency",
   "armyRuleNameZh": "效率優先 (Prioritised Efficiency · YP 與雙姿態)",
   "armyRuleTextEn": "11th Edition completely replaces Judgement Tokens with Yield Points (YP) and two army-wide stances checked at the end of your Command phase: 0–6 YP = Hostile Acquisition (+1 Hit vs enemies on objectives; re-roll Advance & Charge); 7+ YP = Fortify Takeover (+1 Hit while within controlled objectives; non-VEHICLE units suffer -1 to be Wounded when S > T). Gain YP at end of EACH player's Command phase (+1 DZ obj; R2+: +1 1+ non-DZ obj, +1 2+ non-DZ obj, +1 more objs than opponent).",
-  "armyRuleTextZh": "11 版全面取消舊版審判標記，改為「效率優先（產出點數 YP ＋ 雙姿態）」！雙方指揮階段末皆結算產出點數（控本陣據點 +1；第 2 回合起：控 1+ 場外點 +1、2+ 場外點 +1、控點多於對手 +1），並於我方指揮階段末依 YP 切換全軍姿態：0–6 YP「敵意收購」（打據點上敵軍命中 +1、重擲突進與衝鋒）↔ 7+ YP「鞏固接管」（我方控點內命中 +1、非載具被 S>T 打致傷 -1）！",
+  "armyRuleTextZh": "11 版全面取消舊版審判標記，改為「效率優先（產出點數 YP ＋ 雙姿態）」！雙方指揮階段末皆結算產出點數（控本陣據點 +1；第 2 輪起：控 1+ 場外點 +1、2+ 場外點 +1、控點多於對手 +1），並於我方指揮階段末依 YP 切換全軍姿態：0–6 YP「敵意收購」（打據點上敵軍命中 +1、重擲突進與衝鋒）↔ 7+ YP「鞏固接管」（我方控點內命中 +1、非載具被 S>T 打致傷 -1）！",
   "armyRules": [
     {
       "id": "lov-prioritised-efficiency",
@@ -679,7 +679,7 @@
           "restrictionEn": "LEAGUES OF VOTANN model only.",
           "restrictionZh": "僅限沃坦聯盟角色。",
           "textEn": "Once/battle treat battle round as +1 higher for 1 Reserves CTHONIAN unit.",
-          "textZh": "每場 1 次讓 1 支預備隊克蘇尼亞單位戰輪視同 +1（第 1 回合即可深打空降！）"
+          "textZh": "每場 1 次讓 1 支預備隊克蘇尼亞單位戰輪視同 +1（第 1 輪即可深打空降！）"
         }
       ],
       "stratagems": [
@@ -1493,7 +1493,7 @@
           ],
           "turn": "opponent",
           "whenEn": "End of opponent's Movement phase (Round 2+).",
-          "whenZh": "第 2 回合起對手移動階段末。",
+          "whenZh": "第 2 輪起對手移動階段末。",
           "targetEn": "Up to 2 friendly Sagitaur units in Strategic Reserves.",
           "targetZh": "戰略預備隊中最多 2 輛射手座。",
           "effectEn": "Both units make an ingress move immediately.",

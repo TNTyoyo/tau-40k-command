@@ -59,7 +59,7 @@ export const ReservesList: React.FC<{
       <div className="text-sm font-bold">{owner}還有 {waiting.length} 隊在預備隊</div>
       <p className="text-xs leading-relaxed text-[var(--text-muted)]">
         {round < 2
-          ? '第 2 回合起才能進場。'
+          ? '第 2 輪起才能進場。'
           : askRapidIngress
             ? `${theirs ? '在你的回合' : '在對手的回合'}進場，要用「快速介入」花 ${cost} CP。按「進場」會先問。`
             : '放上桌之後按「進場」，後面的步驟才會出現這一隊。'}

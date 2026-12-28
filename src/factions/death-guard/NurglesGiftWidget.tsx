@@ -100,7 +100,7 @@ export const NurglesGiftWidget: React.FC = () => {
                 className="px-2.5 py-0.5 rounded-full bg-[#84CC16] text-slate-950 font-mono-hud text-xs font-black inline-flex items-center gap-1 shadow-sm"
               >
                 <Radio className="w-3.5 h-3.5" />
-                R{battle.round} 光環 {rangeInfo.totalInches}&quot;
+                第 {battle.round} 輪光環 {rangeInfo.totalInches}&quot;
               </span>
               <span className="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/50 text-red-300 font-mono-hud text-[11px] font-black">
                 固定：受染敵軍 -1 耐力 (T)

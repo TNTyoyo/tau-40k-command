@@ -74,7 +74,7 @@ export function getStratagemBlockZh(
   const keywordsOf = (u: LiveUnitState) => unitMap.get(u.unitId)?.keywords.map((k) => k.toUpperCase()) ?? [];
 
   if (usedThisPhase(battle, strat)) return '這個階段已經用過';
-  if (strat.id === RAPID_INGRESS_ID && battle.round === 1) return '第 1 回合不能用';
+  if (strat.id === RAPID_INGRESS_ID && battle.round === 1) return '第 1 輪不能用';
   if (strat.id === RAPID_INGRESS_ID && !hasReserves) return '你沒有預備隊';
   if (strat.id === 'core-smokescreen' && !targets.some((u) => keywordsOf(u).includes('SMOKE'))) return '你沒有 SMOKE 單位';
   const rule = TARGET_RULES[strat.id];

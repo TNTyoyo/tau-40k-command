@@ -249,7 +249,7 @@ test('Balance Update v1.7 #5: 5 HUD updates & 5 Stealth 12" outside errata verif
 
   // GSC Cult Ambush R1 deploy + R3 non-destruction
   const gsc = getFactionConfig('genestealer-cults');
-  assert.ok(gsc.baseline.armyRuleTextZh?.includes('第 1 回合即可從戰略預備隊部署'));
+  assert.ok(gsc.baseline.armyRuleTextZh?.includes('第 1 輪即可從戰略預備隊部署'));
   assert.ok(gsc.baseline.armyRuleTextZh?.includes('第 3 輪結束不會被摧毀'));
 
   // 5 Stealth Auras 12"

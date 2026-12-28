@@ -8,7 +8,7 @@ const source = readFileSync(
 );
 
 test('首頁有「查一條規則」入口，按下後在首頁內顯示詞典', () => {
-  assert.match(source, /data-testid="onboarding-rule-lookup"/);
+  assert.match(source, /testId="onboarding-rule-lookup"/);
   assert.match(source, /看不懂遊戲裡的詞？打字搜尋/);
   assert.match(source, /setIntent\('rule-lookup'\)/);
   assert.match(source, /<GlossaryPage lookupOnly \/>/);
@@ -16,13 +16,13 @@ test('首頁有「查一條規則」入口，按下後在首頁內顯示詞典',
 
 test('查規則畫面有自己的標題，返回鍵回首頁而非選陣營', () => {
   assert.match(source, /intent === 'rule-lookup'\s*\?\s*'查一條規則'/);
-  assert.match(source, /setIntent\(intent === 'confirm-practice' \? practiceFrom : 'menu'\)/);
-  assert.match(source, /intent === 'rule-lookup' \? '返回首頁' : '返回上一題'/);
+  assert.match(source, /BACK_TO_NEWCOMER: readonly GateIntent\[\] = \['one-minute', 'quiz', 'pick-preset', 'lessons'\]/);
+  assert.match(source, /BACK_TO_NEWCOMER\.includes\(intent\) \? 'newcomer' : 'menu'/);
 });
 
-test('首頁仍說明勝利條件與需要準備的物品', () => {
+test('新手專區說明勝利條件與需要準備的物品', () => {
   assert.match(source, /任務分數高的人獲勝/);
-  assert.match(source, /模型、一把六面骰和英吋量尺/);
+  for (const item of ['六面骰', '捲尺', '紙片或瓶蓋', '當地形']) assert.ok(source.includes(item), item);
 });
 
 test('首頁查規則使用通用詞典：不帶陣營內容，也不提供改新手模式的按鈕', () => {

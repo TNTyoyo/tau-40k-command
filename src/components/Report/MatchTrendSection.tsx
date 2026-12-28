@@ -133,7 +133,7 @@ export const AdvancedModeHint: React.FC = () => {
     >
       <div className="space-y-1">
         <p className="text-sm font-bold">
-          你已經打完 {countSettledBattles(matchHistory)} 場，可以試試完整進階模式。
+          你已經打完 {countSettledBattles(matchHistory)} 場，可以改成「全部顯示」。
         </p>
         <p className="text-xs text-[var(--text-muted)]">
           會多出棄牌換 CP、逐模型裝備和 10→11 版差異，之後在設定裡隨時能切回來。
@@ -147,7 +147,7 @@ export const AdvancedModeHint: React.FC = () => {
           }}
           className="min-h-[44px] text-sm font-black text-[var(--faction-text)] underline underline-offset-4 cursor-pointer"
         >
-          切換完整進階 →
+          改成全部顯示 →
         </button>
       </div>
       <button

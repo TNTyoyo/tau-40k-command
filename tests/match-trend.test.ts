@@ -99,11 +99,11 @@ test('進階提示：示範戰報不算場次，關閉後不再出現', () => {
   assert.equal(trend.isAdvancedHintDismissed(), true);
 });
 
-test('切換完整進階會附說明；已在該模式時不動作', () => {
+test('改成全部顯示會附說明；已在該模式時不動作', () => {
   useAppStore.setState({ noviceMode: true, toast: null });
   store().switchUiMode(false);
   assert.equal(store().noviceMode, false);
-  assert.match(store().toast!.message, /完整進階/);
+  assert.match(store().toast!.message, /全部顯示/);
   useAppStore.setState({ toast: null });
   store().switchUiMode(false);
   assert.equal(store().toast, null);

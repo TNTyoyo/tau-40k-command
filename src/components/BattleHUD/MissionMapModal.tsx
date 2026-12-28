@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { roundsZh } from '../../core/mission-plain.ts';
 import { useBackStep } from '../../core/use-back-step.ts';
 import { Map as MapIcon, Sparkles, Swords, X } from 'lucide-react';
 import {
@@ -141,7 +142,7 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
                     主線 45 · 次要 45 · 塗裝 10
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)]">
-                    單回合主線/次要上限各 15 VP
+                    單輪主線/次要上限各 15 VP
                   </div>
                 </div>
               </div>
@@ -194,7 +195,7 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
                         </div>
                         <ul className="space-y-1 text-xs text-[var(--text-main)] list-disc pl-4">
                           {side.mission.scoringBulletsZh.map((b, bi) => (
-                            <li key={bi}>{b}</li>
+                            <li key={bi}>{roundsZh(b)}</li>
                           ))}
                         </ul>
                         {side.mission.actionZh && (

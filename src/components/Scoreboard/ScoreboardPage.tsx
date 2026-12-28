@@ -304,7 +304,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                 </span>
               )}
               <span className="px-3 py-1 rounded-full bg-[var(--bg-inset)] border border-[var(--border-main)] text-xs font-mono-hud font-bold text-[var(--text-main)]">
-                第 {battle.round} / 5 戰輪 · {battle.activeTurn === 'mine' ? '我方回合' : '對手回合'}
+                第 {battle.round} / 5 輪 · {battle.activeTurn === 'mine' ? '我方回合' : '對手回合'}
               </span>
             </div>
 
@@ -421,7 +421,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-sm font-black text-[var(--accent-gold)]">
-              次要任務（單回合上限 15 VP · 總上限 {totals.secondaryCap} VP）
+              次要任務（每輪上限 15 VP · 總上限 {totals.secondaryCap} VP）
             </div>
             <div className="mt-1.5 flex items-center gap-2 max-w-xs">
               <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-inset)] overflow-hidden">
@@ -548,7 +548,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                               type="button"
                               onClick={() => {
                                 scoreSecondaryCard(sec, vp, true);
-                                showNotice(`已計入 R${battle.round} 次要 +${vp} VP 並完成「${sec}」`, 'info');
+                                showNotice(`已計入第 ${battle.round} 輪次要 +${vp} VP 並完成「${sec}」`, 'info');
                               }}
                               className="min-h-[44px] px-3 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-xs font-black cursor-pointer"
                             >
@@ -616,11 +616,11 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                             type="button"
                             onClick={() => {
                               scoreSecondaryCard(sec, vp, false);
-                              showNotice(`已將「${sec}」+${vp} VP 記入第 ${battle.round} 回合次要分數`, 'info');
+                              showNotice(`已將「${sec}」+${vp} VP 記入第 ${battle.round} 輪次要分數`, 'info');
                             }}
                             className="min-h-[44px] px-3 py-1 rounded-lg border border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)] text-xs font-black cursor-pointer"
                           >
-                            R{battle.round} 計 +{vp} VP
+                            第 {battle.round} 輪計 +{vp} VP
                           </button>
                         ))}
                       </div>
@@ -677,7 +677,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
       {/* Round-by-Round 100-Point Matrix (with R1 Primary Lock & Overflow Warnings) */}
       <section className="tac-card p-4 overflow-x-auto space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-black text-[var(--accent-cyan)]">五回合 100 分制計分矩陣</h3>
+          <h3 className="text-sm font-black text-[var(--accent-cyan)]">五輪 100 分制計分矩陣</h3>
           <div className="flex flex-wrap items-center gap-4 text-xs">
             <label className="inline-flex items-center gap-2 min-h-[44px] cursor-pointer">
               <input
@@ -705,12 +705,12 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
           規則提醒：
           {battle.missionSetup?.missionDeck === 'chapter-approved-2026-27' ? (
             <>
-              <b>11E Chapter Approved 2026-27</b>：部分任務於第 1 回合結束即可計分；主要總上限{' '}
-              <b>{totals.primaryCap} VP</b>、次要總上限 <b>{totals.secondaryCap} VP</b>（單回合上限各 15 VP）、戰備塗裝 +10 VP。
+              <b>11E Chapter Approved 2026-27</b>：部分任務於第 1 輪結束即可計分；主要總上限{' '}
+              <b>{totals.primaryCap} VP</b>、次要總上限 <b>{totals.secondaryCap} VP</b>（每輪上限各 15 VP）、戰備塗裝 +10 VP。
             </>
           ) : (
             <>
-              <b>第 1 回合不計主要任務分</b>（已自動鎖定為 0）；主要總上限 {totals.primaryCap} VP、次要總上限{' '}
+              <b>第 1 輪不計主要任務分</b>（已自動鎖定為 0）；主要總上限 {totals.primaryCap} VP、次要總上限{' '}
               {totals.secondaryCap} VP、戰備塗裝 +10 VP。
             </>
           )}
@@ -742,7 +742,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
             {battle.roundScores.map((rs) => (
               <tr key={rs.round} className={rs.round === battle.round ? 'bg-[var(--accent-gold-bg)]/40' : ''}>
                 <td className="py-1.5 px-1 sm:p-2 font-mono-hud font-black whitespace-nowrap">
-                  R{rs.round}
+                  第 {rs.round} 輪
                   {rs.round === battle.round && (
                     <span className="text-[var(--faction-text)] ml-0.5" aria-hidden="true">◀</span>
                   )}
@@ -757,14 +757,14 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                       {lockedR1Primary ? (
                         <div
                           className="inline-flex flex-col items-center gap-0.5 opacity-60"
-                          title="第 1 回合不計主要任務分"
+                          title="第 1 輪不計主要任務分"
                         >
                           <div className="inline-flex items-center justify-center gap-0.5 sm:gap-1">
                             <input
                               type="number"
                               value={0}
                               disabled
-                              aria-label={`第 1 回合${field === 'myPrimary' ? '我方' : '對手'}主要任務鎖定為 0`}
+                              aria-label={`第 1 輪${field === 'myPrimary' ? '我方' : '對手'}主要任務鎖定為 0`}
                               className="tac-input w-9 sm:w-14 text-center py-1 px-0.5 font-mono-hud font-bold cursor-not-allowed text-[11px] sm:text-xs"
                             />
                             <button
@@ -775,7 +775,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                               <Lock className="w-3 h-3" />
                             </button>
                           </div>
-                          <span className="text-[11px] sm:text-[11px] text-[var(--text-muted)] leading-tight">R1鎖0</span>
+                          <span className="text-[11px] sm:text-[11px] text-[var(--text-muted)] leading-tight">第1輪鎖0</span>
                         </div>
                       ) : (
                         <div className="inline-flex flex-col items-center gap-1">
@@ -793,7 +793,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                             <button
                               type="button"
                               onClick={() => updateRoundScore(rs.round, field, rs[field] + 5)}
-                              aria-label={`第 ${rs.round} 回合加 5 分`}
+                              aria-label={`第 ${rs.round} 輪加 5 分`}
                               className="min-h-[32px] sm:min-h-[38px] px-1 sm:px-2 py-1 rounded border border-[var(--border-main)] text-[11px] sm:text-xs font-mono-hud hover:border-[var(--accent-gold)] cursor-pointer font-bold"
                             >
                               +5
@@ -804,7 +804,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                               <button
                                 type="button"
                                 onClick={() => updateRoundScore(rs.round, field, rs[field] + 2)}
-                                aria-label={`對手第 ${rs.round} 回合加 2 分`}
+                                aria-label={`對手第 ${rs.round} 輪加 2 分`}
                                 className="min-h-[26px] sm:min-h-[30px] px-1 sm:px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[11px] sm:text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
                               >
                                 +2
@@ -812,7 +812,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
                               <button
                                 type="button"
                                 onClick={() => updateRoundScore(rs.round, field, rs[field] + 3)}
-                                aria-label={`對手第 ${rs.round} 回合加 3 分`}
+                                aria-label={`對手第 ${rs.round} 輪加 3 分`}
                                 className="min-h-[26px] sm:min-h-[30px] px-1 sm:px-2 py-0.5 rounded border border-red-400/35 bg-red-500/8 text-[11px] sm:text-[11px] font-mono-hud font-bold text-red-300 hover:border-red-400 cursor-pointer"
                               >
                                 +3
@@ -903,7 +903,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
           onClick={() => switchUiMode(false)}
           className="w-full min-h-[44px] text-center text-xs text-[var(--text-muted)] underline underline-offset-4 cursor-pointer"
         >
-          想算 100 分完整主／次要矩陣？切換完整進階 →
+          想算 100 分完整主／次要矩陣？改成全部顯示 →
         </button>
       )}
 
@@ -996,7 +996,7 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
 
             <div className="tac-inset p-3.5 space-y-1.5 text-center">
               <div className="text-xs font-mono-hud text-[var(--text-muted)]">
-                目前進度：第 {battle.round} / 5 戰輪
+                目前進度：第 {battle.round} / 5 輪
               </div>
               <div className="text-2xl font-black font-mono-hud">
                 <span className="text-[var(--accent-gold)]">我方 {totals.myTotal}</span>

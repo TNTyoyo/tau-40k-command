@@ -6,7 +6,6 @@ import {
   Copy,
   Download,
   ExternalLink,
-  Trophy,
 } from 'lucide-react';
 import {
   formatDetachmentIdsForFaction,
@@ -19,20 +18,19 @@ import {
   TACTICAL_ROLE_META,
   type RosterComparisonResult,
 } from '../../core/roster-role-classifier.ts';
-import { getReadyRoster } from '../../core/ready-rosters.ts';
 import { decodeRosterShareCode } from '../../core/rosz-parser.ts';
 import { sanitizeExternalUrl } from '../../core/security.ts';
+import metaWeeklyRaw from '../../data/meta-weekly.json' with { type: 'json' };
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ArmyRoster, MetaWeeklyData } from '../../types/schema.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 import { RosterCompareModal } from './RosterCompareModal.tsx';
 
-interface ReferenceListsSectionProps {
-  data: MetaWeeklyData;
-}
+const data = metaWeeklyRaw as unknown as MetaWeeklyData;
 
-export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ data }) => {
-  const { activeFactionId, roster: myRoster, loadReferenceRoster, setActiveTab, showToast } = useAppStore();
+/** 別人搭配好的軍表，給想抄作業的人。戰績查不到出處，所以不顯示。新手用的現成軍隊在同一頁的 500／1,000／2,000 分按鈕。 */
+export const ReferenceListsSection: React.FC<{ onLoaded: () => void }> = ({ onLoaded }) => {
+  const { activeFactionId, roster: myRoster, loadReferenceRoster, showToast } = useAppStore();
   const factionConfig = useMemo(() => getFactionConfig(activeFactionId), [activeFactionId]);
   const faction = factionConfig.baseline;
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -72,7 +70,7 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
       updatedAt: new Date().toISOString(),
     });
     setCompareState(null);
-    setActiveTab('builder');
+    onLoaded();
     showToast(
       hadRoster
         ? `已載入「${targetRoster.name}」。想換回原本的，按「復原剛才的軍表」`
@@ -97,87 +95,18 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
     <div className="space-y-4">
       <div className="tac-card p-3.5 space-y-2">
         <div className="text-xs font-black text-[var(--accent-cyan)]">
-          {factionConfig.nameZh}參考軍表與新手範本（點一下就能載入）
+          {factionConfig.nameZh}參考軍表（點一下就能載入）
         </div>
         <ProvenanceBadge
           compact
           rulesetVersion="11E"
-          source="內建 11 版合規新手範本與賽事參考軍表（出處：Listhammer / Goonhammer / Metawatch）"
+          source="參考軍表整理（參考網站：Listhammer / Goonhammer / Metawatch）"
           updatedAt={data.updated}
           pendingNote={`點數基準日 ${data.latestPointsVersion}；早於此日期之外部範本將標示版本差異`}
         />
       </div>
 
-      {/* Built-in Novice Starter Templates (2,000 pts + 1,000 pts Incursion) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <article className="tac-card tac-card-accent p-4 flex flex-col justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-hud">
-              <span className="px-2 py-0.5 rounded bg-[var(--accent-gold-bg)] border border-[var(--accent-gold)]/50 text-[var(--accent-gold)] font-black">
-                內建範本 · 2,000 分標準局
-              </span>
-              <span className="text-emerald-400 font-bold">11 版零紅字合規</span>
-            </div>
-            <div className="text-sm font-black">{factionConfig.defaultRoster.name}</div>
-            <p className="text-xs text-[var(--text-muted)]">
-              共 {factionConfig.defaultRoster.units.length} 支單位・
-              {formatDetachmentIdsForFaction(
-                factionConfig.defaultRoster.selectedDetachmentIds,
-                factionConfig.id
-              )}
-              ，開箱即可直接進入實戰 HUD。
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => handleLoadRoster(getReadyRoster(factionConfig, '2000'))}
-            className="touch-btn w-full py-2 rounded-xl bg-[var(--accent-gold)] text-[var(--bg-page)] font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5" /> 載入 2,000 分推薦範本
-          </button>
-        </article>
-
-        {factionConfig.starter1000Roster && (
-          <article className="tac-card p-4 border-[var(--accent-cyan)]/45 flex flex-col justify-between gap-3">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-hud">
-                <span className="px-2 py-0.5 rounded bg-[var(--accent-cyan-bg)] border border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)] font-black">
-                  新手推薦 · 1,000 分快速開局
-                </span>
-                <span className="text-emerald-400 font-bold">突襲規模 Incursion</span>
-              </div>
-              <div className="text-sm font-black">{factionConfig.starter1000Roster.name}</div>
-              <p className="text-xs text-[var(--text-muted)]">
-                共 {factionConfig.starter1000Roster.units.length} 支單位・
-                {formatDetachmentIdsForFaction(
-                  factionConfig.starter1000Roster.selectedDetachmentIds,
-                  factionConfig.id
-                )}
-                ，模型量少好上手，適合第一次桌邊練習。
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => handleLoadRoster(structuredClone(factionConfig.starter1000Roster!))}
-              className="touch-btn w-full py-2 rounded-xl border border-[var(--accent-cyan)] bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-black text-xs inline-flex items-center justify-center gap-1.5 hover:brightness-110 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" /> 載入 1,000 分新手快速開局
-            </button>
-          </article>
-        )}
-      </div>
-
-      {decodedEntries.length === 0 ? (
-        <div className="tac-card p-6 text-center text-xs text-[var(--text-muted)] space-y-1">
-          <div className="font-bold text-[var(--text-main)]">
-            {factionConfig.nameZh} 近期 GT 賽事參考軍表持續整理中
-          </div>
-          <div>
-            建議先點選上方「2,000 分推薦範本」或「1,000 分新手快速開局」體驗完整 11 版實戰流程。
-          </div>
-        </div>
-      ) : (
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-1 gap-3.5">
         {decodedEntries.map(({ entry, decoded, roles, outdated, displayDetachment }) => (
           <article key={entry.id} className="tac-card p-4 space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
@@ -185,9 +114,6 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono-hud">
-                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-black inline-flex items-center gap-1">
-                      <Trophy className="w-3 h-3" /> {entry.record}
-                    </span>
                     <span className="px-1.5 py-0.5 rounded bg-[var(--accent-cyan-bg)] text-[var(--accent-cyan)] font-bold">
                       {displayDetachment}
                     </span>
@@ -325,7 +251,6 @@ export const ReferenceListsSection: React.FC<ReferenceListsSectionProps> = ({ da
           </article>
         ))}
       </div>
-      )}
 
       {compareState && (
         <RosterCompareModal

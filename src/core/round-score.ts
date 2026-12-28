@@ -7,7 +7,7 @@ export type VpKind = 'primary' | 'secondary';
 
 /**
  * 每回合每種任務最多 15 分；主要任務的「戰鬥結束時」得分不受這個限制（只受整場 45 分限制），
- * 所以第 5 回合的主要任務欄可以超過 15。
+ * 所以第 5 輪的主要任務欄可以超過 15。
  */
 export function roundVpCap(round: number, field: ScoreField): number {
   return round === 5 && field.endsWith('Primary') ? PRIMARY_VP_CAP_11E : ROUND_VP_CAP_11E;
@@ -30,9 +30,9 @@ export function planQuickVp(
 ): { field: ScoreField; value: number; warnZh?: string } | { warnZh: string } {
   const row = battle.roundScores.find((r) => r.round === battle.round);
   const kindZh = kind === 'primary' ? '主要' : '次要';
-  if (!row) return { warnZh: '這個回合沒有計分欄' };
+  if (!row) return { warnZh: '這一輪沒有計分欄' };
   if (kind === 'primary' && battle.round === 1 && isRound1PrimaryLocked(battle)) {
-    return { warnZh: '這副任務牌第 1 回合不計主要分，請改加次要' };
+    return { warnZh: '這副任務牌第 1 輪不計主要分，請改加次要' };
   }
   const field = scoreFieldFor(side, kind);
   const cur = row[field];
@@ -41,11 +41,11 @@ export function planQuickVp(
     return {
       warnZh:
         delta > 0
-          ? `第 ${battle.round} 回合${kindZh}分已滿 ${roundVpCap(battle.round, field)}，沒有再加`
-          : `第 ${battle.round} 回合${kindZh}分已經是 0。要改前面的回合，按比分`,
+          ? `第 ${battle.round} 輪${kindZh}分已滿 ${roundVpCap(battle.round, field)}，沒有再加`
+          : `第 ${battle.round} 輪${kindZh}分已經是 0。要改前面幾輪，按比分`,
     };
   }
   return Math.abs(value - cur) < Math.abs(delta)
-    ? { field, value, warnZh: `第 ${battle.round} 回合${kindZh}分最多 ${roundVpCap(battle.round, field)}，只加了 ${value - cur}` }
+    ? { field, value, warnZh: `第 ${battle.round} 輪${kindZh}分最多 ${roundVpCap(battle.round, field)}，只加了 ${value - cur}` }
     : { field, value };
 }

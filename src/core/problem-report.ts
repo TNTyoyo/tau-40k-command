@@ -13,7 +13,7 @@ export type ProblemKind = (typeof PROBLEM_KINDS)[number]['id'];
 const PAGE_LABELS: Record<string, string> = {
   builder: '軍表建構',
   battle: '實戰中',
-  meta: '參考軍表',
+  meta: '軍表建構',
   glossary: '規則詞典',
   tools: '擲骰與工具',
   report: '戰報',
@@ -43,7 +43,7 @@ export function describeReportContext(input: {
       ? [
           battle.isFinished
             ? '對戰：已結束'
-            : `對戰：第 ${battle.round} 回合・${battle.activeTurn === 'mine' ? '我方' : '對手'}${PHASE_LABELS[battle.phase] ?? battle.phase}`,
+            : `對戰：第 ${battle.round} 輪・${battle.activeTurn === 'mine' ? '我方' : '對手'}${PHASE_LABELS[battle.phase] ?? battle.phase}`,
         ]
       : []),
     `網站版本：${input.siteVersion}（資料 ${input.dataUpdatedAt}）`,

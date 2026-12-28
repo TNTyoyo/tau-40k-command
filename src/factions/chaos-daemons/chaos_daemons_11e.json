@@ -1381,7 +1381,7 @@
           "targetEn": "1 MOUNTED unit in Strategic Reserves",
           "targetZh": "1 支位於戰略預備隊中之騎乘 (MOUNTED) 單位",
           "effectEn": "Target MOUNTED unit arrives immediately from Strategic Reserves (even in Battle Round 1).",
-          "effectZh": "該騎乘單位立即自戰略預備隊進場（含第 1 回合）！",
+          "effectZh": "該騎乘單位立即自戰略預備隊進場（含第 1 輪）！",
           "targetKeywords": [
             "MOUNTED"
           ],

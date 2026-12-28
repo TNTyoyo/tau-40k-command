@@ -2742,7 +2742,7 @@
           "restrictionEn": "Model with Deep Strike only.",
           "restrictionZh": "僅限具深度打擊模型。",
           "textEn": "May Deep Strike in Turn 1, 2, or 3 regardless of mission rules.",
-          "textZh": "裝備者小隊可於第 1 回合深打進場！",
+          "textZh": "裝備者小隊可於第 1 輪深打進場！",
           "eligibleUnitIds": [
             "csm-chaos-lord-in-terminator-armour",
             "csm-chaos-lord-with-jump-pack",
