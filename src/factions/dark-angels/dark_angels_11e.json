@@ -38,6 +38,7 @@
       "ruleNameZh": "盡責堅韌",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "敵方攻擊友軍星際戰士步兵 (INFANTRY) 或騎乘 (MOUNTED) 單位時，若攻擊力量 S 高於該單位韌性 T，致傷 -1。具 `[Terminator]` 互斥標籤。",
+      "helpZh": "步兵和騎乘部隊更不怕強力武器",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -236,6 +237,7 @@
       "ruleNameZh": "黑翼警戒",
       "ruleText": "Friendly RAVENWING FLY units' ranged attacks have [IGNORES COVER]. Friendly OUTRIDER SQUAD units have the BATTLELINE keyword.",
       "ruleTextZh": "友軍「鴉翼飛行 (RAVENWING FLY)」單位的遠程攻擊獲得 [無視掩體]；且友軍「前驅騎士小隊 (OUTRIDER SQUAD)」獲得「戰線 (BATTLELINE)」關鍵字（上限提升至 6 隊）！",
+      "helpZh": "會飛的鴉翼射擊不管掩體，前驅騎士也能多帶幾隊",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -363,6 +365,7 @@
       "ruleNameZh": "誓言目標",
       "ruleText": "In your Command phase, select one objective marker not under your control as your Vowed Objective until your next Command phase. Friendly DEATHWING INFANTRY units gain +1 to Wound rolls against enemy units within range of your Vowed Objective.",
       "ruleTextZh": "我方指揮階段可指定 1 個未控制的據點為「誓言目標 (Vowed Objective)」：友軍「死翼步兵 (DEATHWING INFANTRY)」攻擊該據點範圍內的敵軍時，致傷擲骰 +1！（僅 1 DP 且無 UNIQUE 互斥標籤，可與巨石之怒或終結者風暴打擊群疊加！）",
+      "helpZh": "每回合指定一個還沒拿下的據點，死翼步兵打那裡的敵人更痛",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -394,7 +397,7 @@
           "restrictionEn": "DEATHWING model only.",
           "restrictionZh": "限死翼角色 (DEATHWING)",
           "textEn": "When the bearer's unit makes a Consolidation move, models in that unit can move up to D3+3\" instead of 3\".",
-          "textZh": "裝備者所屬單位執行「鞏固 (Consolidation)」移動時，移動距離改為 D3+3\"（搶點神技）。",
+          "textZh": "裝備者所屬單位執行「重整 (Consolidation)」移動時，移動距離改為 D3+3\"（搶點神技）。",
           "eligibleUnitIds": [
             "sm-captain-terminator",
             "sm-chaplain-terminator",

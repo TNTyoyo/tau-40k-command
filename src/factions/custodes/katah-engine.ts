@@ -100,7 +100,7 @@ export const FAVOURED_KATAH_BY_DETACHMENT: Record<string, FavouredKatahBonus> = 
     detachmentId: 'cust-dread-host',
     detachmentNameZh: '恐懼軍團',
     stanceId: 'dacatarai',
-    bonusZh: '偏好武藝額外效果：接戰敵軍聚攏／重整距離 -2"',
+    bonusZh: '偏好武藝額外效果：接戰敵軍集結／重整距離 -2"',
   },
   'cust-emperors-chosen': {
     detachmentId: 'cust-emperors-chosen',

@@ -18,7 +18,7 @@
       "nameEn": "Battle Focus & 6 Agile Manoeuvres (11E)",
       "nameZh": "11 版戰鬥專注與六大靈敏機動 (Agile Manoeuvres)",
       "textEn": "Receive 2/4/6 Battle Focus tokens per battle round (1k/2k/3k; unspent lost at round end). Spend 1 token for: Swift as the Wind (+2\" M, repeatable), Flitting Shadows (no Overwatch), Star Engines (v1.7: Vehicle +D6+1\" Move), Sudden Strike (6\" Pile-in/Consolidate), Opportunity Seized (D6+1\" when enemy Falls Back), Fade Back (D6+1\" after being shot).",
-      "textZh": "每戰輪開始獲得 2/4/6 枚標記（1k/2k/3k，戰輪末歸零），消耗 1 枚發動：①疾風迅步（+2\" M，可重複）；②閃影避擊（免疫警戒射擊）；③星光引擎（v1.7：載具移動 +D6+1\"）；④突襲迅擊（6\" 聚攏／鞏固）；⑤伺機而動（敵撤退移動 D6+1\"）；⑥隱遁後撤（被射後移動 D6+1\"）！",
+      "textZh": "每戰輪開始獲得 2/4/6 枚標記（1k/2k/3k，戰輪末歸零），消耗 1 枚發動：①疾風迅步（+2\" M，可重複）；②閃影避擊（免疫警戒射擊）；③星光引擎（v1.7：載具移動 +D6+1\"）；④突襲迅擊（6\" 集結／重整）；⑤伺機而動（敵撤退移動 D6+1\"）；⑥隱遁後撤（被射後移動 D6+1\"）！",
       "reaction": {
         "phases": [
           "movement",
@@ -54,6 +54,7 @@
       "ruleNameZh": "武藝優雅（+1 戰鬥專注標記・疾風迅步 +3\"・D6 機動 +1）",
       "ruleText": "At the start of the battle round, gain 1 additional Battle Focus token. Swift as the Wind adds an extra +1\" Move (total +3\"), and any Agile Manoeuvre D6 roll gains +1.",
       "ruleTextZh": "每戰輪開始額外獲得 +1 枚戰鬥專注標記！發動「疾風迅步」額外再 +1\" 移動（總計 +3\"），且所有需擲 D6 的靈敏機動結果 +1！",
+      "helpZh": "每輪多一枚戰鬥專注標記，靈敏機動也更強",
       "enhancements": [
         {
           "id": "ae-enh-wh-foresight",
@@ -280,6 +281,7 @@
       "ruleNameZh": "戰士之道（支派戰士／凱恩化身每次射擊或近戰選重擲命中 1 或致傷 1）",
       "ruleText": "Each time an ASPECT WARRIORS or AVATAR OF KHAINE unit is selected to shoot or fight, choose either: re-roll Hit rolls of 1, OR re-roll Wound rolls of 1 until end of phase.",
       "ruleTextZh": "每當「支派戰士 (ASPECT WARRIORS)」或「凱恩化身」射擊或近戰時，自選一項持續整階段：重擲命中 1，或重擲致傷 1！",
+      "helpZh": "支派戰士和凱恩化身，每次攻擊可重擲沒打中或沒打傷的 1",
       "enhancements": [
         {
           "id": "ae-enh-ah-murder",
@@ -499,6 +501,7 @@
       "ruleNameZh": "御風而行（御風騎兵戰線化・騎乘／毒蛇可提早一輪登場並回合末回預備）",
       "ruleText": "WINDRIDERS gain BATTLELINE. ASURYANI MOUNTED and VYPER units treat battle round as +1 when arriving from Strategic Reserves, and up to 1/2/3 unengaged units can return to Strategic Reserves at end of opponent's turn.",
       "ruleTextZh": "御風騎兵獲得 [戰線]！所有方舟騎乘與毒蛇快艇由戰略預備隊進場時視為戰輪 +1，且對手回合結束可收 1/2/3 隊回預備隊！",
+      "helpZh": "噴射機車隊能收回預備隊，再換地方進場",
       "enhancements": [
         {
           "id": "ae-enh-wr-echoes",
@@ -721,6 +724,7 @@
       "ruleNameZh": "亡靈牧者（冥骨衛士／刃衛戰線化・靈能 12\" 賦予冥骨戰鬥專注）",
       "ruleText": "WRAITHBLADES & WRAITHGUARD gain BATTLELINE. Enemy destroying an ASURYANI PSYKER gains a Vengeful Dead token (+1 Hit & +1 Wound for WRAITH CONSTRUCTS vs it). Friendly ASURYANI PSYKERS grant Battle Focus to Wraith units within 12\".",
       "ruleTextZh": "冥骨衛士與冥骨刃衛成為 [戰線]！敵軍擊殺我方靈能者會吃復仇標記（全冥骨對其 +1 命中致傷），且靈能者 12\" 內冥骨獲得戰鬥專注！",
+      "helpZh": "冥骨衛士當主力，誰殺了靈能者就加倍打誰",
       "enhancements": [
         {
           "id": "ae-enh-sc-duty",
@@ -933,6 +937,7 @@
       "ruleNameZh": "命運之絲（僅限先知議會分遣隊：開局擲 3/6/9 顆命運骰抵扣計謀 -1 CP）",
       "ruleText": "Start of R1 roll 3/6/9 Fate dice (Incursion/Strike Force/Onslaught). Discard matching Fate die (1–6) when using the 6 Seer Council stratagems to reduce CP cost by 1CP.",
       "ruleTextZh": "第 1 輪開局擲 3/6/9 顆命運骰，對應 1–6 點數棄置即可讓下方 6 項先知議會計謀減免 1 CP（免費 0 CP 發動）！",
+      "helpZh": "開局先擲命運骰，之後用來免費發動計謀",
       "enhancements": [
         {
           "id": "ae-enh-seer-eye",
@@ -1154,6 +1159,7 @@
       "ruleNameZh": "死守據點（防衛者／兇暴復仇者／戰爭步行者於據點相關攻擊 +1 命中）",
       "ruleText": "DIRE AVENGERS, GUARDIANS, SUPPORT WEAPONS & WAR WALKERS gain +1 to Hit when either unit or target is within range of an objective marker.",
       "ruleTextZh": "兇暴復仇者、防衛者、支援武器與戰爭步行者只要自身或目標位於據點範圍內，攻擊命中 +1！",
+      "helpZh": "防衛者、復仇者和戰爭步行者，在據點附近打得更準",
       "enhancements": [
         {
           "id": "ae-enh-gb-vaul",
@@ -1403,6 +1409,7 @@
       "ruleNameZh": "精練車組（全艾達載具遠程獲得 [突擊]）",
       "ruleText": "Friendly AELDARI VEHICLE units' ranged attacks have [ASSAULT].",
       "ruleTextZh": "全軍艾達載具的遠程武器常駐 [突擊 (ASSAULT)]，高速突進照常全火力傾瀉！",
+      "helpZh": "載具突進後還能射擊",
       "enhancements": [
         {
           "id": "ae-enh-aw-guide",
@@ -1525,6 +1532,7 @@
       "ruleNameZh": "巡遊劇團＆雜技突襲（劇團戰線 OC 2・小丑衝鋒可穿過敵人模型）",
       "ruleText": "TROUPE gain BATTLELINE & OC 2; up to 3 each of Death Jester/Shadowseer/Troupe Master. HARLEQUINS can move through enemy models during Charge moves.",
       "ruleTextZh": "小丑劇團轉 [戰線] 且 OC 變 2（死亡小丑／暗影先知／劇團長上限放寬至 3）；所有小丑衝鋒可直接穿過敵方模型！",
+      "helpZh": "小丑劇團搶據點更有力，小丑衝鋒能穿過敵人",
       "enhancements": [
         {
           "id": "ae-enh-gw-coil",
@@ -1740,6 +1748,7 @@
       "ruleNameZh": "巨蛇恩賜（劇團戰線 OC 2・小丑騎乘／載具／下車皆獲 [連擊 1]）",
       "ruleText": "TROUPE gain BATTLELINE & OC 2. HARLEQUINS MOUNTED & VEHICLE weapons gain [SUSTAINED HITS 1]; HARLEQUINS disembarking from a Transport also gain [SUSTAINED HITS 1] for the turn.",
       "ruleTextZh": "小丑劇團轉 [戰線] 且 OC 2！所有小丑騎乘、載具與剛下車的小丑小隊全武器獲得 [連擊 1]！",
+      "helpZh": "小丑坐車或剛下車時，擲出 6 會多打中一下",
       "enhancements": [
         {
           "id": "ae-enh-sb-leer",
@@ -1946,6 +1955,7 @@
       "ruleNameZh": "雜技突襲（小丑衝鋒穿敵・具 [ACROBATIC] 互斥標籤）",
       "ruleText": "Friendly HARLEQUINS units can move through enemy models while charging. Has the ACROBATIC tag (cannot pair with another ACROBATIC detachment).",
       "ruleTextZh": "小丑衝鋒可穿過敵方模型！",
+      "helpZh": "小丑衝鋒時能直接穿過敵人",
       "enhancements": [
         {
           "id": "ae-enh-fp-foot",
@@ -2060,6 +2070,7 @@
       "ruleNameZh": "扭曲之舞（全小丑獲得 [隱匿]・具 [ACROBATIC] 互斥標籤）",
       "ruleText": "Friendly HARLEQUINS units have Stealth. Has the ACROBATIC tag (cannot pair with another ACROBATIC detachment).",
       "ruleTextZh": "全軍小丑單位常駐 [隱匿 (Stealth)]！",
+      "helpZh": "小丑全部更難被遠處射中",
       "enhancements": [
         {
           "id": "ae-enh-tf-prelude",
@@ -2172,6 +2183,7 @@
       "ruleNameZh": "無情劫掠者（敵踩我方據點 2+ 吃 D3 致命傷＋星盜黏點）",
       "ruleText": "When an enemy ends a move on an objective you control, on 2+ it suffers D3 mortal wounds. ANHRATHE units gain Sticky Objectives (Void Thieves).",
       "ruleTextZh": "敵軍移動結束踏上我方控制據點時，擲 2+ 立刻炸出 D3 致命傷！所有星盜 (ANHRATHE) 享有黏點！",
+      "helpZh": "敵人踏上你的據點會受傷，星盜離開後據點仍算你的",
       "enhancements": [
         {
           "id": "ae-enh-cc-arch",
@@ -2387,6 +2399,7 @@
       "ruleNameZh": "伊里爾親衛（全軍突進照衝・星盜／遊俠重擲突進骰）",
       "ruleText": "AELDARI units are eligible to declare a charge in a turn in which they Advanced. ANHRATHE, RANGERS & SHROUD RUNNERS re-roll Advance rolls.",
       "ruleTextZh": "全軍艾達單位突進後皆可直接衝鋒！星盜、遊俠與匿蹤摩托更可重擲突進骰！",
+      "helpZh": "全軍突進後還能衝鋒",
       "enhancements": [
         {
           "id": "ae-enh-er-adrenal",
@@ -2607,6 +2620,7 @@
       "ruleNameZh": "遠距厄運（遊俠／匿蹤摩托開火時偵測範圍 +6\"）",
       "ruleText": "When a friendly RANGERS or SHROUD RUNNERS unit is selected to shoot, enemy units have +6\" detection range until it finishes shooting.",
       "ruleTextZh": "遊俠與匿蹤摩托射擊時反隱匿偵測距離 +6\"！",
+      "helpZh": "遊俠和匿蹤摩托能從更遠處發現躲藏的敵人",
       "enhancements": [
         {
           "id": "ae-enh-po-eye",
@@ -2717,6 +2731,7 @@
       "ruleNameZh": "死中得力（因納里陣營專屬：友軍受創／陣亡觸發死神反擊）",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "①對手射擊階段結束時若有因納里單位陣亡，其 6\" 內 1 支因納里步兵／騎乘可常規移動最多 7\"；②每回合 1 次，執行「隱遁後撤」時可改為 D6+1\" 的湧動移動；③近戰階段開始時，選 1 支低於起始兵力的因納里單位（泰坦除外）獲得 [先攻]。軍中必須有伊芙蕾妮或因卡納，且由其中之一擔任戰帥。",
+      "helpZh": "因納里部隊有隊友陣亡時能趁機移動，還能讓一隊受傷的先出手",
       "enhancements": [
         {
           "id": "ae-enh-yn-gaze",
@@ -5725,7 +5740,7 @@
           "nameZh": "戰爭編舞師",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，貼近 (Pile-in) 與鞏固移動改為最多 6\"，且只需盡量靠近最近的敵軍單位，不必靠近最近的敵方模型。"
+          "textZh": "帶領部隊時，集結 (Pile-in) 與重整移動改為最多 6\"，且只需盡量靠近最近的敵軍單位，不必靠近最近的敵方模型。"
         },
         {
           "id": "ae-troupe-master-cegorachs-favour",

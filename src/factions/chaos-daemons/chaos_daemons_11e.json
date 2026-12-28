@@ -42,6 +42,7 @@
       "ruleNameZh": "亞空間裂隙（6\" 貼臉深打！）",
       "ruleText": "Friendly LEGIONES DAEMONICA units arriving via Deep Strike wholly within Shadow of Chaos or within 6\" of a matching-God Greater Daemon may set up more than 6\" horizontally from enemy models (instead of >8\").",
       "ruleTextZh": "我方惡魔單位使用【深度打擊】落地時，若完全位於【混沌陰影】內、或完全位於同神大惡魔（嗜血狂魔／大不淨者／萬變魔君／守密者／凱羅斯／羅提古斯／莎拉希／斯卡布蘭德）6\" 內，可直接距敵 >6\" 落地（原為 >8\"）！",
+      "helpZh": "從預備隊空降時，能落在離敵人更近的地方",
       "unlockedDispositions": [
         "Take and Hold",
         "Disruption"
@@ -248,6 +249,7 @@
       "ruleNameZh": "首位混沌親王（四神專屬強化 ＋ 禁帶他神史詩英雄與惡魔親王）",
       "ruleText": "Your army cannot include Epic Heroes or Daemon Princes other than Be'lakor. Units gain allegiance buffs: KHORNE (shoot & charge after Advancing), TZEENTCH (Stealth & -1 to Hit in melee), NURGLE (-1 to Wound when S > T), SLAANESH (cannot be targeted by Overwatch), and Be'lakor/Undivided allies gain Dark Pacts (Be'lakor passes automatically).",
       "ruleTextZh": "禁止編入除【貝拉科】外的任何史詩英雄與惡魔親王，但全軍依神祇各獲強大常駐 Buff：恐虐【突進後可射擊衝鋒】、奸奇【隱匿 ＋ 近戰被命中 -1】、納垢【高 S 攻擊致傷 -1】、色孽【禁敵警戒】、貝拉科與無分盟友獲【黑暗契約】（貝拉科自動通過）！可編入混沌星際戰士單位（1,000 分場上限 500 分／2,000 分場上限 1,000 分）。",
+      "helpZh": "跟著貝拉科出戰，每位神的惡魔各有加成，還能帶混沌星際戰士",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -440,6 +442,7 @@
       "ruleNameZh": "殺戮呼喚（敵靠近 8\" 狂湧 D6\"）· 鮮血染點（殲敵黏點）",
       "ruleText": "Once per opponent Movement phase when an enemy ends a move within 8\" of KHORNE Daemons, one KHORNE unit may make a D6\" surge move. Controlled objectives where KHORNE units destroy enemy units remain sticky.",
       "ruleTextZh": "對手移動階段每當敵軍於我方恐虐惡魔 8\" 內結束移動，其中 1 支恐虐單位可立即狂湧移動 D6\" 貼臉！此外恐虐單位殲滅據點內敵軍且我方控制度較高時，該據點自動黏點。",
+      "helpZh": "恐虐惡魔會撲向靠近的敵人，也更容易守住據點",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -648,6 +651,7 @@
       "ruleNameZh": "命運流變（開局 3 枚流變代幣，重擲骰子與對手互拋！）",
       "ruleText": "Start with 3 Flux tokens. Spend tokens to re-roll TZEENTCH Advance/Hit/Wound/Damage/Save/Hazardous rolls or empower Stratagems (spent tokens pass to opponent; gain +1 free token in your Command phase if opponent holds tokens).",
       "ruleTextZh": "開局持有 3 枚流變代幣 (Flux tokens)，可隨時消耗 1 枚重擲奸奇單位的突進／命中／致傷／傷害／豁免／危險檢定或強化計謀（用完交給對手；我方指揮階段若對手有代幣則額外免費生 1 枚！）。",
+      "helpZh": "奸奇惡魔有 3 枚代幣，用來重擲重要的骰子",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -864,6 +868,7 @@
       "ruleNameZh": "憂鬱瘴氣（納垢 9\" 內敵軍皆算陰影 ＋ 雙方指揮階段強制逼震懾！）",
       "ruleText": "Enemy units within 9\" of friendly NURGLE Daemons are within Shadow of Chaos. In each Command phase, force one enemy unit in Shadow of Chaos to take a Battle-shock test (applying Shadow penalties).",
       "ruleTextZh": "凡位於我方納垢惡魔 9\" 內之敵軍一律視為處於【混沌陰影】！且雙方每個指揮階段，皆可指定 1 支陰影內敵軍強制進行戰鬥震懾測試（自動疊加陰影 -1 與失敗炸 D3 致命傷）！",
+      "helpZh": "納垢惡魔讓附近的敵人更容易動搖",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1067,6 +1072,7 @@
       "ruleNameZh": "魅惑光環（撤退仍可衝鋒）· 誘惑豪賭（棄先攻換全重擲命中＋致傷 1）",
       "ruleText": "SLAANESH Daemon units are eligible to declare a charge after Falling Back. After charging, you may declare Seductive Gambit: lose Fights First this turn to gain full Hit re-rolls and Wound re-rolls of 1 in melee.",
       "ruleTextZh": "色孽惡魔撤退後仍可直接衝鋒！衝鋒結束時可宣告【誘惑豪賭】：本回合暫棄 [先攻] 權限，換取全隊近戰全重擲命中與重擲致傷 1！",
+      "helpZh": "色孽惡魔撤退後還能衝鋒，也能賭一把換更強的近戰",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -1268,6 +1274,7 @@
       "ruleNameZh": "邪惡雪崩（騎乘單位撤退後仍可射擊與衝鋒！）",
       "ruleText": "Friendly MOUNTED Daemon units are eligible to shoot and declare a charge in a turn in which they Fell Back.",
       "ruleTextZh": "我方所有【騎乘 (MOUNTED)】惡魔單位（血碾騎士、瘟疫魔蠅、追獵騎兵、撕裂大師、剝皮戰車等）於撤退後仍可直接射擊與宣告衝鋒！",
+      "helpZh": "騎乘惡魔撤退後還能射擊和衝鋒",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -1398,6 +1405,7 @@
       "ruleNameZh": "力量樞紐（非怪獸角色 Ld 與 OC +1）",
       "ruleText": "Friendly non-MONSTER Daemon CHARACTER models improve Leadership by 1 and gain +1 Objective Control.",
       "ruleTextZh": "我方所有非怪獸之惡魔【角色 (CHARACTER)】模型獲得領導力 +1 與據點控制力 OC +1！",
+      "helpZh": "不是怪獸的惡魔角色更沉穩，搶據點也更有力",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1520,6 +1528,7 @@
       "ruleNameZh": "顫慄閃現（戰線單位突進後獲 [突擊] 且仍可衝鋒！）",
       "ruleText": "Friendly BATTLELINE Daemon units gain [ASSAULT] on ranged weapons after Advancing and remain eligible to declare a charge in a turn in which they Advanced.",
       "ruleTextZh": "我方所有【戰線 (BATTLELINE)】惡魔單位（放血鬼、瘟疫行者、粉紅／藍色恐魔、魔姬、納垢靈）突進後遠程武器獲 [突擊] 且依然可直接宣告衝鋒！",
+      "helpZh": "放血鬼、恐魔這類基本惡魔，突進後還能射擊和衝鋒",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -4947,7 +4956,7 @@
           "nameZh": "血腥之路",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "所屬單位鞏固移動改為最多 6\"。"
+          "textZh": "所屬單位重整移動改為最多 6\"。"
         }
       ],
       "wargearOptions": [],

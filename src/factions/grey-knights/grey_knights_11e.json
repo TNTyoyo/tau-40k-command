@@ -37,6 +37,7 @@
       "ruleNameZh": "聖化之地 (Hallowed Ground)",
       "ruleText": "Areas within your Hallowed Ground: your deployment zone; within 6\" of friendly PURIFIER SQUAD units; No Man's Land if you control >= half its objectives; opponent's DZ if you control >= half its objectives. GREY KNIGHTS attacks re-roll Hit rolls of 1, or full Hit re-rolls if PURIFIER SQUAD and/or wholly within Hallowed Ground.",
       "ruleTextZh": "聖化之地範圍：我方部署區、友軍淨化者小隊 6\" 內、或掌控至少半數據點的無人區／對手部署區。全軍遠程（可見目標）與近戰攻擊皆可重擲命中 1；若為「淨化者小隊」或完全位於聖化之地內，改為「全重擲命中」！",
+      "helpZh": "全軍攻擊可重擲命中的 1，在聖化之地裡全部沒中的都能重擲",
       "enhancements": [
         {
           "id": "gk-enh-mandulian-reliquary",
@@ -244,6 +245,7 @@
       "ruleNameZh": "泰坦之怒",
       "ruleText": "Each time a unit from your army is set up using Deep Strike, until the end of the turn its attacks re-roll Hit rolls of 1 and Wound rolls of 1.",
       "ruleTextZh": "每次友軍單位以「深度打擊 (Deep Strike)」降落戰場後，直到回合結束所有攻擊可重擲命中 1 與致傷 1。",
+      "helpZh": "空降進場那回合，打得更準更痛",
       "enhancements": [
         {
           "id": "gk-enh-banishing-wave",
@@ -425,6 +427,7 @@
       "ruleNameZh": "引導靈力",
       "ruleText": "When a GREY KNIGHTS unit is selected to fight, it may take a Leadership test: if passed, its [PSYCHIC] melee weapons gain either [SUSTAINED HITS 1] or [LETHAL HITS].",
       "ruleTextZh": "灰騎士單位獲選近戰時可進行領袖檢定：通過後本階段 [靈能] 近戰武器可二選一獲得 [持續命中 1] 或 [致命命中]！",
+      "helpZh": "近戰前檢定通過，靈能武器擲出 6 會更強",
       "enhancements": [
         {
           "id": "gk-enh-ephemeral-tome",
@@ -619,6 +622,7 @@
       "ruleNameZh": "職責至上",
       "ruleText": "GREY KNIGHTS TERMINATOR units from your army are eligible to shoot and declare a charge in a turn in which they Fell Back.",
       "ruleTextZh": "我方所有灰騎士「終結者 (TERMINATOR)」單位撤退 (Fall Back) 後，本回合依然可射擊與宣告衝鋒！",
+      "helpZh": "終結者撤退後還能射擊和衝鋒",
       "enhancements": [
         {
           "id": "gk-enh-eye-of-the-augurium",
@@ -828,6 +832,7 @@
       "ruleNameZh": "鐵甲重拳",
       "ruleText": "GREY KNIGHTS VEHICLE units auto-Advance 6\" and their ranged weapons gain [ASSAULT] until end of turn.",
       "ruleTextZh": "友軍灰騎士「載具 (VEHICLE)」突進自動 +6\"（免擲骰），且該回合遠程武器全部獲得 [突擊 (ASSAULT)]！",
+      "helpZh": "載具突進固定多走 6 吋，還能射擊",
       "enhancements": [
         {
           "id": "gk-enh-driven-by-duty",
@@ -838,7 +843,7 @@
           "restrictionEn": "GREY KNIGHTS WALKER model only.",
           "restrictionZh": "GREY KNIGHTS WALKER model only.",
           "textEn": "Bearer can Pile In and Consolidate up to 6\" instead of 3\".",
-          "textZh": "僅限步行機甲 (WALKER) 裝備。擁擠與鞏固移動距離提升至 6\"。",
+          "textZh": "僅限步行機甲 (WALKER) 裝備。集結與重整移動距離提升至 6\"。",
           "eligibleUnitIds": [
             "gk-grand-master-dreadknight",
             "gk-venerable-dreadnought"
@@ -1035,6 +1040,7 @@
       "ruleNameZh": "預知再部署",
       "ruleText": "From Round 2+, at the start of your Movement phase, if you did not use max Gate of Infinity picks at the end of opponent's turn, place one eligible unit into Strategic Reserves now.",
       "ruleTextZh": "第 2 輪起我方移動階段開始，若上回合未用滿「無限之門」收起額度，可於此刻（得分後！）補收 1 隊進戰略預備隊並於同回合降落！",
+      "helpZh": "能更靈活地把部隊收走，同一回合再送到別處",
       "enhancements": [
         {
           "id": "gk-enh-doomseers-amulet",
@@ -1228,6 +1234,7 @@
       "ruleNameZh": "無畏冠軍",
       "ruleText": "When a friendly PALADIN SQUAD unit is selected to fight, if the Strength of those attacks is lower than the target's Toughness, add 1 to Wound rolls.",
       "ruleTextZh": "友軍「聖騎士小隊 (PALADIN SQUAD)」近戰攻擊力量 S 低於目標韌性 T 時，致傷擲骰 +1！",
+      "helpZh": "聖騎士近戰打比自己硬的目標時，更容易打傷",
       "enhancements": [
         {
           "id": "gk-enh-psychic-celerity",
@@ -1349,6 +1356,7 @@
       "ruleNameZh": "灼魂靈焰",
       "ruleText": "When an enemy unit is pinned by a friendly PURGATION SQUAD's Righteous Persecution ability, it takes a Battle-shock test with -1.",
       "ruleTextZh": "被我方「清剿小隊 (PURGATION SQUAD)」正義追擊釘住 (Pinned) 的敵軍，立刻強制進行震撼檢定 -1！",
+      "helpZh": "被清剿小隊壓制的敵人更容易動搖",
       "enhancements": [
         {
           "id": "gk-enh-boons-of-deimos",
@@ -1455,6 +1463,7 @@
       "ruleNameZh": "迴聲躍遷",
       "ruleText": "In your Shooting phase, after a friendly INTERCEPTOR SQUAD shoots (if it did not ingress this turn), instead of Personal Teleporters it may make a surge move of up to D6+1\".",
       "ruleTextZh": "我方射擊階段「攔截小隊 (INTERCEPTOR SQUAD)」射擊後（本回合未進場者），可放棄個人傳送器改為執行最多 D6+1\" 的猛衝移動 (Surge Move)！",
+      "helpZh": "攔截小隊射完還能再移動",
       "enhancements": [
         {
           "id": "gk-enh-astr-overlap",

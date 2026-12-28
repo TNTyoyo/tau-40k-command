@@ -112,7 +112,7 @@
       "nameZh": "近戰階段",
       "nameEn": "Fight",
       "myChecklist": [
-        "11 版順序：先全部合格單位聚攏（Pile In）→ 交替搏鬥（Fight）→ 重整（Consolidate）",
+        "11 版順序：先全部合格單位集結（Pile In）→ 交替作戰（Fight）→ 重整（Consolidate）",
         "回合結束前結算所有已完成之次要任務分數"
       ],
       "oppChecklist": [
@@ -289,7 +289,7 @@
       "categoryEn": "Strategic Ploy",
       "categoryZh": "戰略詭計",
       "whenEn": "Fight step of your opponent's Fight phase, just after an enemy unit has resolved its attacks.",
-      "whenZh": "對手近戰階段的搏鬥步驟，敵方單位剛完成攻擊後。",
+      "whenZh": "對手近戰階段的交替作戰步驟，敵方單位剛完成攻擊後。",
       "targetEn": "One friendly unit that is eligible to fight.",
       "targetZh": "一個可以搏鬥的己方單位。",
       "effectEn": "Until the end of the phase it has Fights First and must be the next unit you select to fight.",

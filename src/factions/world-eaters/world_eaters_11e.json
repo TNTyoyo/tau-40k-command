@@ -18,7 +18,7 @@
       "nameEn": "Blessings of Khorne (11E)",
       "nameZh": "恐虐賜福（戰輪開始擲 8D6 ＋ 流血點，啟動最多 2 項）",
       "textEn": "Roll 8D6 (+Bloodshed points) at start of each battle round to activate up to 2 Blessings: Unbridled Bloodlust (any double: +1 Charge), Rage-Fuelled Invigoration (2+ double: 6\" Pile-in/Consolidate), Total Carnage (3+ double: 4+ Fight on Death), Martial Excellence (4+ double / any triple: Melee Sustained Hits 1), Warp Blades (5+ double / 2+ triple: Melee Lethal Hits), Decapitating Strikes (double 6 / 3+ triple: Melee Devastating Wounds vs Infantry).",
-      "textZh": "每戰輪開始擲 8D6（＋流血點數）啟動最多 2 項：①狂野嗜血（任意對子：衝鋒 +1）；②怒火鼓舞（2+ 對子：6\" 聚攏重整）；③徹底屠戮（3+ 對子：近戰 4+ 死前反擊）；④武藝超群（4+ 對子／任意三條：近戰連擊 1）；⑤亞空間之刃（5+ 對子／2+ 三條：近戰致命命中）；⑥斬首打擊（雙 6／3+ 三條：近戰對步兵毀滅創傷）！"
+      "textZh": "每戰輪開始擲 8D6（＋流血點數）啟動最多 2 項：①狂野嗜血（任意對子：衝鋒 +1）；②怒火鼓舞（2+ 對子：6\" 集結與重整）；③徹底屠戮（3+ 對子：近戰 4+ 死前反擊）；④武藝超群（4+ 對子／任意三條：近戰連擊 1）；⑤亞空間之刃（5+ 對子／2+ 三條：近戰致命命中）；⑥斬首打擊（雙 6／3+ 三條：近戰對步兵毀滅創傷）！"
     },
     {
       "id": "we-icon-bloodshed",
@@ -41,6 +41,7 @@
       "ruleNameZh": "無情狂怒 (Relentless Rage)",
       "ruleText": "Friendly WORLD EATERS units' melee attacks have +1 Attacks.",
       "ruleTextZh": "全軍所有吞世者單位的近戰攻擊次數一律 +1 A！（最直覺純粹的近戰爆發，且僅需 2 DP，2,000 分可自由再搭 1 個 1 DP 分遣隊！）",
+      "helpZh": "全軍近戰每個人多打一下",
       "enhancements": [
         {
           "id": "we-enh-bw-battle-lust",
@@ -226,6 +227,7 @@
       "ruleNameZh": "恐虐之怒 (Wrath of Khorne)",
       "ruleText": "When a friendly World Eaters Character unit (excluding EPIC HERO) is selected to fight, Character models gain [CLEAVE 1] or +1 AP.",
       "ruleTextZh": "非史詩英雄的吞世者角色近戰時可二選一獲得 [劈斬 1] 或 AP +1！（絕佳 1 DP 副分遣隊，可與狂戰士戰幫或附魔屠戮幫混搭！）",
+      "helpZh": "角色近戰時，可選掃到更多人或更能穿甲",
       "enhancements": [
         {
           "id": "we-enh-vow-archslaughterer",
@@ -341,6 +343,7 @@
       "ruleNameZh": "恐虐神像光環 (Idols of Khorne)",
       "ruleText": "JAKHALS & GOREMONGERS gain BATTLELINE. Command phase choose 1 once-per-battle aura for MONSTER/TITANIC (6\" / 9\" Titanic): +1 Hit & Wound, +1\" M / +1 Adv & Charge, or 4+ Invulnerable Save for Jakhals/Goremongers.",
       "ruleTextZh": "豺狼與血徒轉為 [戰線]！我方指揮階段自選 1 項每場限 1 次的神像光環（怪獸 6\"／泰坦 9\"）：①命中致傷 +1；②移動 +1\" 且突進衝鋒 +1；③獲得 4+ 無敵豁免！",
+      "helpZh": "帶大量豺狼和血徒，大型惡魔每回合給附近一種加成",
       "enhancements": [
         {
           "id": "we-enh-cob-brazen-form",
@@ -565,6 +568,7 @@
       "ruleNameZh": "血稅點數 (Blood Tithe · BTP)",
       "ruleText": "Allows up to 500/1000/1500 pts of BLOOD LEGIONS allies (cannot be Warlord). Each enemy unit destroyed: 3+ gain 1 BTP. Spend in Command phase for permanent buffs: 2 BTP FNP 5+ vs Psychic/MW; 3 BTP Blood Legions [LANCE]; 4 BTP Blood Legions 4++; 5 BTP Blood Legions gain Blessings of Khorne!",
       "ruleTextZh": "可混編最多 500/1,000/1,500 分恐虐惡魔軍團 (BLOOD LEGIONS)！每次殲滅敵軍 3+ 獲 1 點血稅 (BTP)，於指揮階段永久解鎖全場增益（2 點 5+ 抗靈能致命、3 點惡魔長槍、4 點惡魔 4++、5 點惡魔共享恐虐賜福）！",
+      "helpZh": "能帶恐虐惡魔一起上場，殺敵累積點數換加成",
       "enhancements": [
         {
           "id": "we-enh-kdk-blade",
@@ -760,6 +764,7 @@
       "ruleNameZh": "衝入戰團 (Rush to the Fray)",
       "ruleText": "Each time a WORLD EATERS unit disembarks from a TRANSPORT, until end of turn: +1 to Charge rolls and melee weapons gain [LANCE].",
       "ruleTextZh": "每次吞世者單位從運輸車下車，本回合衝鋒 +1 且全隊近戰武器獲得 [長槍]（致傷 +1）！搭配犀牛車移動後下車衝鋒計謀極度兇猛！",
+      "helpZh": "剛下車的部隊更容易衝鋒成功，打得也更痛",
       "enhancements": [
         {
           "id": "we-enh-go-aggressive",
@@ -948,6 +953,7 @@
       "ruleNameZh": "青銅狂暴 (Brazen Fury)",
       "ruleText": "WORLD EATERS POSSESSED units gain Brazen Fury: in opponent's Shooting phase when a model is destroyed by shooting, make a surge move of up to D6\".",
       "ruleTextZh": "所有吞世者 [附魔 (POSSESSED)] 單位（八重魔／崇高八重魔／屠戮魔主）在對手射擊造成戰損後可向敵軍血湧 D6\"！",
+      "helpZh": "附魔部隊被射傷時，會趁機衝向敵人",
       "enhancements": [
         {
           "id": "we-enh-ps-frenzied-focus",
@@ -1161,6 +1167,7 @@
       "ruleNameZh": "狂暴夢魘 (Rampaging Terrors)",
       "ruleText": "Friendly Daemon Vehicle units gain Terror of Khorne: start of Fight phase, select 1 engaged enemy unit to take a Battle-shock test at -1.",
       "ruleTextZh": "友軍惡魔載具（鍛造魔、碾壓魔、污穢者、血顱領主等）於近戰階段開始迫使接戰敵軍進行 -1 戰鬥震懾測試！僅 1 DP 超易混搭！",
+      "helpZh": "惡魔載具讓貼身的敵人更容易動搖",
       "enhancements": [
         {
           "id": "we-enh-be-murder-forged",
@@ -1293,6 +1300,7 @@
       "ruleNameZh": "精金雪崩 (Adamantine Avalanche)",
       "ruleText": "At the start of the Fight phase, if a friendly TERMINATOR SQUAD is engaged, roll Blessings of Khorne and activate 1 extra Blessing for friendly TERMINATOR SQUAD units until end of phase!",
       "ruleTextZh": "近戰階段開始時只要有友軍終結者小隊接戰，免費額外擲一次恐虐賜福並為所有終結者再疊加 1 項賜福至階段結束！",
+      "helpZh": "終結者近戰時，免費多一項恐虐賜福",
       "enhancements": [
         {
           "id": "we-enh-bok-veterans",

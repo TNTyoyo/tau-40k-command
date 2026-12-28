@@ -59,6 +59,7 @@
       "ruleNameZh": "武藝精通（新手推薦）",
       "ruleText": "Each time a friendly ADEPTUS CUSTODES unit is selected to fight in the Fight phase, select either [SUSTAINED HITS 1] or [LETHAL HITS]; until the end of the phase, melee weapons equipped by models in that unit have that ability.",
       "ruleTextZh": "近戰階段選定友軍 [帝皇禁軍] 單位搏鬥時，為其近戰武器選擇獲得 [連擊 1] (Sustained Hits 1) 或 [致命命中] (Lethal Hits)，持續至本階段結束。",
+      "helpZh": "全軍近戰時，擲出 6 可選多打中一下或直接打傷",
       "unlockedDispositions": [
         "Priority Assets",
         "Purge the Foe"
@@ -293,6 +294,7 @@
       "ruleNameZh": "鍍金衛士 · 偏好武藝：薩爾武斯 (Salvus)",
       "ruleText": "Each time a ranged attack with a Strength greater than the target's Toughness targets a friendly non-MONSTER, non-VEHICLE ADEPTUS CUSTODES unit within range of an objective marker, subtract 1 from the Wound roll. Favoured Ka'tah (Salvus): Add 6\" to the Range characteristic of ranged weapons.",
       "ruleTextZh": "非怪獸／載具友軍禁軍單位於據點範圍內被力量大於韌性 (S > T) 的遠程攻擊瞄準時，對手致傷擲骰 -1。偏好武藝【薩爾武斯 (Salvus)】：遠程武器射程 +6\"。",
+      "helpZh": "步兵守在據點上時，更不怕強力的遠程武器",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -401,7 +403,8 @@
       "ruleName": "Instruments of the Emperor's Wrath",
       "ruleNameZh": "帝皇之怒器 · 偏好武藝：達卡塔萊 (Dacatarai)",
       "ruleText": "You can re-roll Charge rolls made for friendly ADEPTUS CUSTODES units. Favoured Ka'tah (Dacatarai): Subtract 2\" from the Pile-in and Consolidation distance of enemy units within Engagement Range.",
-      "ruleTextZh": "友軍 [帝皇禁軍] 單位進行衝鋒擲骰時可重擲。偏好武藝【達卡塔萊 (Dacatarai)】：接戰中的敵軍聚攏／重整距離 -2\"。",
+      "ruleTextZh": "友軍 [帝皇禁軍] 單位進行衝鋒擲骰時可重擲。偏好武藝【達卡塔萊 (Dacatarai)】：接戰中的敵軍集結／重整距離 -2\"。",
+      "helpZh": "衝鋒距離擲不好可以重擲",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -455,11 +458,11 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "whenEn": "Fight phase, when an ADEPTUS CUSTODES unit is selected to Pile In.",
-          "whenZh": "近戰階段，選定友軍禁軍單位進行聚攏移動時。",
+          "whenZh": "近戰階段，選定友軍禁軍單位進行集結移動時。",
           "targetEn": "That ADEPTUS CUSTODES unit.",
           "targetZh": "該友軍 [帝皇禁軍] 單位。",
           "effectEn": "That unit can Pile In up to D3+3\" instead of 3\".",
-          "effectZh": "該單位本次聚攏距離改為至多 D3+3\"。"
+          "effectZh": "該單位本次集結距離改為至多 D3+3\"。"
         },
         {
           "id": "st-cust-golden-light-moiraides",
@@ -511,6 +514,7 @@
       "ruleNameZh": "至高帝皇 · 偏好武藝：倫達克斯 (Rendax)",
       "ruleText": "Each time a friendly ADEPTUS CUSTODES unit is selected to shoot or fight, you can re-roll one Hit roll and one Wound roll. Favoured Ka'tah (Rendax): Select one enemy MONSTER or VEHICLE unit within Engagement Range and roll one D6: on a 1–2 it suffers 1 mortal wound; on a 3–5 it suffers D3 mortal wounds; on a 6 it suffers 3 mortal wounds.",
       "ruleTextZh": "友軍 [帝皇禁軍] 單位被選定射擊或搏鬥時，可重擲 1 次命中擲骰與 1 次致傷擲骰。偏好武藝【倫達克斯 (Rendax)】：選 1 支接戰的怪獸／載具擲 1 顆 D6（1–2 受 1 點致命傷、3–5 受 D3 點、6 受 3 點）。",
+      "helpZh": "每次攻擊可重擲一顆命中骰和一顆打傷骰",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -629,6 +633,7 @@
       "ruleNameZh": "王座先驅 · 偏好武藝：保守型態 (Conservai)",
       "ruleText": "Friendly ADEPTUS CUSTODES units have the Fights First ability. Favoured Ka'tah (Conservai): Advancing or Falling Back does not prevent the unit from performing Actions.",
       "ruleTextZh": "友軍 [帝皇禁軍] 單位獲得 [先攻] (Fights First)。偏好武藝【保守型態 (Conservai)】：突進或撤退不阻止本單位執行動作。",
+      "helpZh": "全軍近戰有「先攻」，沒衝鋒也能搶先出手",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -757,6 +762,7 @@
       "ruleNameZh": "暗獄守望者（偏好武藝：卡普塔里斯）",
       "ruleText": "While a friendly ADEPTUS CUSTODES unit (excluding MONSTER/VEHICLE units) is within range of an objective, melee attacks that target that unit with a S greater than that unit's T have -1 to wound rolls. Favoured Ka'tah — KAPTARIS: You can select one enemy unit engaged with your unit; that enemy unit must make a battle-shock roll with -1 to that roll (max once per enemy unit per phase).",
       "ruleTextZh": "友軍【帝皇禁軍】（不含怪獸／載具）位於目標範圍內時，敵方力量 S > 我方韌性 T 之近戰攻擊致傷擲骰 -1。偏好武藝【卡普塔里斯 (KAPTARIS)】：額外指定 1 支接戰敵軍單位進行 -1 修正之士氣震懾測試（每階段對同一敵軍限一次）。",
+      "helpZh": "在據點上近戰時，更不怕強力的近戰武器",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -770,7 +776,7 @@
           "restrictionEn": "ADEPTUS CUSTODES INFANTRY model only.",
           "restrictionZh": "僅限【帝皇禁軍】【步兵】角色模型。",
           "textEn": "When this unit makes a pile-in or consolidation move, it can move up to 4\", and you can select any consolidation mode.",
-          "textZh": "裝備者所屬單位執行聚攏或重整移動時可移動至多 4\"，且可自由選擇重整模式。",
+          "textZh": "裝備者所屬單位執行集結或重整移動時可移動至多 4\"，且可自由選擇重整模式。",
           "eligibleUnitIds": [
             "cust-blade-champion",
             "cust-shield-captain",
@@ -870,6 +876,7 @@
       "ruleNameZh": "利爪出擊（偏好武藝：卡利斯圖斯）",
       "ruleText": "When a friendly ADEPTUS CUSTODES unit is selected to make a fall-back move, that fall-back move does not prevent that unit from being eligible to declare a charge. Favoured Ka'tah — CALISTUS: Your unit has +2\" M in addition to the normal effect of Calistus.",
       "ruleTextZh": "友軍【帝皇禁軍】單位撤退後仍可宣告衝鋒。偏好武藝【卡利斯圖斯 (CALISTUS)】：發動時額外獲得移動力 M +2\"。",
+      "helpZh": "撤退後還能衝鋒",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -986,6 +993,7 @@
       "ruleNameZh": "強者雲集",
       "ruleText": "In your Command phase, you can select one enemy unit to be a dreadful foe unit until the start of your next Command phase. Friendly ADEPTUS CUSTODES CHARACTER models' attacks that target a dreadful foe unit have +1 to wound rolls.",
       "ruleTextZh": "我方指揮階段可指定 1 支敵方單位為「強敵 (Dreadful Foe)」直至下次我方指揮階段；所有友軍【帝皇禁軍】【角色】模型攻擊該目標時致傷擲骰 +1。",
+      "helpZh": "每回合指定一個敵人，角色打它更容易打傷",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -1095,6 +1103,7 @@
       "ruleNameZh": "伴侶守望",
       "ruleText": "While a friendly TRUSTED SENTINEL unit is within range of an objective, that unit's attacks can re-roll wound rolls of 1.",
       "ruleTextZh": "友軍【信賴哨兵】 (TRUSTED SENTINEL：禁軍衛隊／哨衛／看守者) 位於目標範圍內時，攻擊可重擲致傷擲骰 1。",
+      "helpZh": "衛隊、哨衛和看守者在據點上，打傷骰的 1 可以重擲",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1210,6 +1219,7 @@
       "ruleNameZh": "鍍金之翼",
       "ruleText": "At the end of your opponent's Fight phase, friendly unengaged ADEPTUS CUSTODES TERMINATOR units can be removed from the battlefield and placed into strategic reserves.",
       "ruleTextZh": "對手近戰階段結束時，未接戰之友軍【帝皇禁軍】【終結者】單位可收回並置入戰略預備隊（可重複深打轉點）。",
+      "helpZh": "沒在近戰的終結者能收回預備隊，再換地方進場",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -1332,6 +1342,7 @@
       "ruleNameZh": "莫里托伊古戰士",
       "ruleText": "While a friendly ADEPTUS CUSTODES DREADNOUGHT unit is at starting strength, it has +2 OC. While below starting strength, its attacks can re-roll hit rolls of 1. While below half-strength, its attacks can re-roll hit rolls of 1 and wound rolls of 1.",
       "ruleTextZh": "友軍【帝皇禁軍】【無畏機甲】滿血時 OC +2；低於滿血時攻擊重擲命中 1；低於半血時攻擊同時重擲命中 1 與致傷 1。",
+      "helpZh": "無畏機甲沒受傷時很會搶據點，受傷後打得更準更痛",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1446,6 +1457,7 @@
       "ruleNameZh": "閃焰力場護盾",
       "ruleText": "Friendly GRAV-ASSAULT units have a 4+ Invulnerable Save against ranged attacks.",
       "ruleTextZh": "友軍【反重力突擊】 (GRAV-ASSAULT：卡拉迪烏斯／科羅努斯／帕拉斯) 對遠程攻擊享有 4+ 無敵豁免 (4++ InSv)。",
+      "helpZh": "懸浮戰車被射擊時多一道防護骰",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -1559,6 +1571,7 @@
       "ruleNameZh": "靜默修女會",
       "ruleText": "When mustering your army, you can select a friendly ANATHEMA PSYKANA CHARACTER model to be your WARLORD. Friendly PROSECUTOR SQUAD units have BATTLELINE. Friendly ANATHEMA PSYKANA units gain Creeping Dread (Aura): In the Battle-shock step of your opponent's Command phase, each enemy unit within 12\" that is a PSYKER or below starting strength makes a battle-shock roll with -1.",
       "ruleTextZh": "允許【靜默修女】(ANATHEMA PSYKANA) 角色擔任戰帥；友軍【檢察官小隊 (Prosecutor Squad)】獲得 [戰線 (BATTLELINE)] 關鍵字；所有靜默修女獲得 12\"「蔓延恐懼」靈氣：對手指揮階段迫使 12\" 內敵方靈能者／損員單位進行 -1 修正之士氣震懾測試。",
+      "helpZh": "靜默修女能當主力，還會讓附近的靈能者動搖",
       "unlockedDispositions": [
         "Disruption"
       ],

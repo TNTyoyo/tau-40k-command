@@ -30,6 +30,7 @@
       "ruleNameZh": "群狼之主（戰術準則強化）",
       "ruleText": "Adds Fenrisian riders to Combat Doctrines (excluding MONSTER/VEHICLE): Assault Doctrine (\"Encircling Jaws\"): +1 to Advance & Charge rolls; Devastator Doctrine (\"Hunter's Eye\"): re-roll ranged Hit rolls of 1; Tactical Doctrine (\"Ferocious Strike\"): [SUSTAINED HITS 1] against targets within 9\".",
       "ruleTextZh": "為星際戰士三項「戰術準則」附加太空野狼專屬加成（非巨獸／載具）：突擊準則「合圍之顎」突進與衝鋒 +1；毀滅準則「獵手之眼」遠程重骰命中 1；戰術準則「猛烈打擊」9\" 內攻擊獲 [持續命中 1]！（TODO: 待勘誤核對 (11E) 待查證：本規則尚無可對照的官方原文，請以官方 App 為準）",
+      "helpZh": "三種戰術準則各多一個太空野狼的加成",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -250,6 +251,7 @@
       "ruleNameZh": "大狼凝視",
       "ruleText": "Friendly ADEPTUS ASTARTES INFANTRY CHARACTER units gain Countercharge: once per battle round, can be targeted with Heroic Intervention regardless of other uses this phase (without blocking other uses). Has Unique: Terminator tag (mutually exclusive with Terminator Storm Force).",
       "ruleTextZh": "友軍星際戰士步兵角色單位獲得「反衝鋒」：每戰輪 1 次可發動「英勇干預」且不與其他單位衝突！（1 DP，具 Unique: Terminator 標籤，與終結者風暴打擊群互斥）",
+      "helpZh": "步兵角色每輪能在對手回合反衝鋒一次",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -409,6 +411,7 @@
       "ruleNameZh": "傳奇屠獸者",
       "ruleText": "Attacks made by friendly BLOOD CLAWS, THUNDERWOLF CAVALRY, and WULFEN units have [LETHAL HITS: CHARACTER/MONSTER/VEHICLE]. (Verified 11E 40k.app)",
       "ruleTextZh": "友軍「血爪 (BLOOD CLAWS)」、「雷狼騎兵 (THUNDERWOLF CAVALRY)」與「狼化戰士 (WULFEN)」單位攻擊自動獲得 [致命命中：角色／巨獸／載具]！（1 DP，可與巨狼傳奇完美混搭）",
+      "helpZh": "血爪、雷狼騎兵和狼化戰士，專門對付角色和大型目標",
       "unlockedDispositions": [
         "Purge the Foe"
       ],

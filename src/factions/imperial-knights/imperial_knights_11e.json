@@ -19,6 +19,7 @@
       "ruleNameZh": "傳奇騎士（全軍 6+ 無懼傷痛 ＋ 指揮階段自回 1 血）",
       "ruleText": "IMPERIAL KNIGHTS models from your army have the Feel No Pain 6+ ability. In addition, at the start of your Command phase, each IMPERIAL KNIGHTS model from your army regains 1 lost wound.",
       "ruleTextZh": "全軍帝國騎士模型常駐獲得 [無懼傷痛 6+]；且我方指揮階段開始時，每名帝國騎士模型自動回復 1 點已損失生命！",
+      "helpZh": "每台騎士每回合回一點血，也有機會擋掉傷害",
       "enhancements": [
         {
           "id": "ik-enh-fc-justice",
@@ -216,6 +217,7 @@
       "ruleNameZh": "傳奇英雄（連環誓言疊加美德 ＋ 達標重置強化）",
       "ruleText": "Start of your turn if current Oath fulfilled: determine an additional Oath (no duplicates; Qualities stack; additional Deeds grant +1CP). Detachment Enhancements become expended on use and refresh each time you fulfil an Oath.",
       "ruleTextZh": "達成誓言後於下回合開始可繼續立下新誓言（美德全數永久疊加！後續功績再給 +1 CP）；本分遣隊一次性強化於每次達成誓言時全部重置！",
+      "helpZh": "完成一個誓言後能再立新的，加成一直累積",
       "enhancements": [
         {
           "id": "ik-enh-qc-crush",
@@ -411,6 +413,7 @@
       "ruleNameZh": "無畏豪勇（全軍突進獲 [突擊 ASSAULT]！）",
       "ruleText": "Each time an IMPERIAL KNIGHTS unit from your army Advances, until the end of the turn, ranged weapons equipped by IMPERIAL KNIGHTS models from your army have the [ASSAULT] ability.",
       "ruleTextZh": "全軍帝國騎士單位於突進當回合，所有遠程武器自動獲得 [突擊 ASSAULT]（大騎士衝刺全火力傾瀉）！",
+      "helpZh": "騎士突進後還能全力射擊",
       "enhancements": [
         {
           "id": "ik-enh-vl-ion",
@@ -592,6 +595,7 @@
       "ruleNameZh": "無畏守衛（雙據點防線無視命中減益 ＋ [連擊 1]）",
       "ruleText": "Start of R1 select 2 objectives as foundations; units crossing the line between them are on your defensive line and ignore Hit modifiers + gain [SUSTAINED HITS 1] against visible targets.",
       "ruleTextZh": "第一輪指定 2 處據點連成防禦線：位於防線上的騎士無視命中修正並獲 [連擊 1]！",
+      "helpZh": "把兩個據點連成一條線，站在線上的騎士打得更穩更多下",
       "enhancements": [
         {
           "id": "ik-enh-gw-acq",
@@ -781,6 +785,7 @@
       "ruleNameZh": "騎士教誨（侍從獲戰線 ＋ 誓約一次罩 3 台侍從！）",
       "ruleText": "ARMIGER models gain BATTLELINE. Each time a model uses a Bondsman ability (first time per turn), select up to 3 friendly ARMIGER models within 12\" (15\" while Honoured). Mutually exclusive with ARMIGERS detachments.",
       "ruleTextZh": "全軍侍從騎士 (ARMIGER) 獲得 [戰線 BATTLELINE]；大騎士發動 Bondsman 時可一次連結至多 3 台侍從（12\" 內，榮耀狀態擴至 15\"）！與 [ARMIGERS] 分遣隊互斥。",
+      "helpZh": "侍從騎士當主力，大騎士一次能加強三台",
       "enhancements": [
         {
           "id": "ik-enh-sa-fables",
@@ -962,6 +967,7 @@
       "ruleNameZh": "毀滅彈雨（統御級打地形敵軍命中 +1！）",
       "ruleText": "Friendly Imperial Knights Dominus units' attacks that target a unit in a terrain area have +1 to hit rolls.",
       "ruleTextZh": "友軍統御級騎士（城主 Castellan / 勇武 Valiant）攻擊地形區域內敵軍時命中 +1！",
+      "helpZh": "城主和勇武騎士射地形裡的敵人更準",
       "enhancements": [
         {
           "id": "ik-enh-df-auto",
@@ -1069,6 +1075,7 @@
       "ruleNameZh": "齒輪盟約（最多 500 分機械修會盟軍 ＋ 6\" 輔助瞄準 ＋ 神甫回血）",
       "ruleText": "Knights have Assisted Targeting (6\" Aura: AdMech ranged +1 BS and [Heavy]). Tech-Priests heal a Knight within 3\" D3W in Command phase. May include up to 500 pts of Tech-Priest Dominus/Manipulus/Marshal/Rangers/Vanguard allies.",
       "ruleTextZh": "騎士 6\" 內機械修會盟軍遠程 +1 BS 並獲 [重型]；科技神甫指揮階段可為 3\" 內騎士回 D3 血（可混編至多 500 分機械修會盟軍）！",
+      "helpZh": "能帶機械修會一起上場，他們會幫騎士回血",
       "enhancements": [
         {
           "id": "ik-enh-qf-opus",
@@ -1184,6 +1191,7 @@
       "ruleNameZh": "驅離巢穴（受誓約侍從遠程獲 [無視掩體]！）",
       "ruleText": "While a friendly ARMIGER unit is affected by a Bondsman ability, that unit's ranged attacks have [Ignores Cover]. Mutually exclusive with ARMIGERS detachments.",
       "ruleTextZh": "受 Bondsman 誓約連結的友軍侍從騎士，遠程武器全面獲得 [無視掩體]！與 [ARMIGERS] 分遣隊互斥。",
+      "helpZh": "和大騎士連結的侍從騎士，射擊不管掩體",
       "enhancements": [
         {
           "id": "ik-enh-to-over",
@@ -2409,7 +2417,7 @@
           "nameZh": "武勳驕傲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "鞏固移動時可多移動 3\"，但須以與敵軍接戰結束。"
+          "textZh": "重整移動時可多移動 3\"，但須以與敵軍接戰結束。"
         },
         {
           "id": "ik-knight-gallant-invuln-note",

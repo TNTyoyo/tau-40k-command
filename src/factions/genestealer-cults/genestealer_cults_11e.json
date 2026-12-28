@@ -43,6 +43,7 @@
       "ruleNameZh": "完美伏擊 (A Perfect Ambush)",
       "ruleText": "Each time a GENESTEALER CULTS unit from your army is set up on the battlefield as Reinforcements, until the end of your next Fight phase, weapons equipped by models in that unit have the [SUSTAINED HITS 1] and [IGNORES COVER] abilities.",
       "ruleTextZh": "每當我方基因竊取者教派單位作為增援部署進場時（含深打、戰略預備隊與教派伏擊），直到你下個近戰階段結束前，該單位全武器獲得 [連擊 1 (SUSTAINED HITS 1)] 與 [無視掩體 (IGNORES COVER)]！",
+      "helpZh": "剛進場的部隊擲出 6 會多打中一下，而且不管掩體",
       "enhancements": [
         {
           "id": "gsc-enh-hoa-chink",
@@ -243,6 +244,7 @@
       "ruleNameZh": "超變狂怒 (Hypermorphic Fury)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "畸變體、生化專家與純種基因竊取者衝鋒骰 +1；本回合完成衝鋒的這類單位，近戰攻擊獲得 [連擊 1]。",
+      "helpZh": "畸變體和純種更容易衝鋒成功，衝到後擲出 6 會多打中一下",
       "enhancements": [
         {
           "id": "gsc-enh-bb-predatory",
@@ -385,7 +387,7 @@
           "id": "gsc-st-bb-vigour",
           "detachmentId": "gsc-biosanctic-broodsurge",
           "nameEn": "Hyper-metabolic Vigour",
-          "nameZh": "超代謝活力（6\" 聚攏鞏固）",
+          "nameZh": "超代謝活力（6\" 集結與重整）",
           "cp": 1,
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
@@ -398,7 +400,7 @@
           "targetEn": "One ABERRANTS, BIOPHAGUS or PURESTRAIN GENESTEALERS unit.",
           "targetZh": "1 支畸變體／生化專家／純種單位。",
           "effectEn": "Pile-in and Consolidation moves up to 6\" instead of 3\".",
-          "effectZh": "本階段聚攏與鞏固距離提升至 6\"！",
+          "effectZh": "本階段集結與重整距離提升至 6\"！",
           "isCounterPlay": false,
           "targetKeywords": [
             "ABERRANTS",
@@ -465,6 +467,7 @@
       "ruleNameZh": "閃電接管 (Rapid Takeover)",
       "ruleText": "While a GENESTEALER CULTS MOUNTED/VEHICLE model from your army is not Battle-shocked, add 1 to its OC. At the end of your Command phase, if one or more ATALAN JACKALS units are within range of an objective you control, it remains under your control (sticky).",
       "ruleTextZh": "未震懾的教派 [騎乘 (MOUNTED)] 與 [載具 (VEHICLE)] 模型 OC +1；我方指揮階段結束時，阿塔蘭豺狼 (Atalan Jackals) 所控據點自動黏點！",
+      "helpZh": "機車和載具搶據點更有力，阿塔蘭豺狼離開後據點仍算你的",
       "enhancements": [
         {
           "id": "gsc-enh-oc-commando",
@@ -676,6 +679,7 @@
       "ruleNameZh": "盲目狂熱 (Unquestioning Fanaticism)",
       "ruleText": "For each ACOLYTE HYBRIDS, HYBRID METAMORPHS and NEOPHYTE HYBRIDS unit led by a CHARACTER, re-roll Advance and Charge rolls. If that CHARACTER is a MAGUS, PRIMUS or ACOLYTE ICONWARD, it has Feel No Pain 3+ while leading.",
       "ruleTextZh": "由角色帶領的侍僧、變形體與新兵小隊皆可重擲突進與衝鋒骰；且賢者 (MAGUS)、大長老 (PRIMUS) 與旗手 (ICONWARD) 帶隊時自身獲 3+ 無懼傷痛！",
+      "helpZh": "有角色帶的步兵，突進和衝鋒可以重擲",
       "enhancements": [
         {
           "id": "gsc-enh-xc-deeds",
@@ -891,6 +895,7 @@
       "ruleNameZh": "協同戰術 (Integrated Tactics)",
       "ruleText": "Include up to 500/1000/1500 pts of ASTRA MILITARUM units (no Voice of Command/Epic Hero/Ogryn/Tempestus/Aircraft). When an AM unit targets an enemy within 18\", GSC ranged attacks against that target gain +1 to Hit until end of phase.",
       "ruleTextZh": "可混編星界軍（1k 500分 / 2k 1,000分 / 3k 1,500分；不含命令／史詩英雄／歐格林／暴風兵／飛行器）。星界軍指定 18\" 內目標射擊後，本階段我方教派遠程打該目標命中 +1！",
+      "helpZh": "能帶星界軍一起上場，他們先射，你的部隊跟著射更準",
       "enhancements": [
         {
           "id": "gsc-enh-bba-reprisal",
@@ -1084,6 +1089,7 @@
       "ruleNameZh": "靈能寄生與催化光環 (Psionic Parasitism)",
       "ruleText": "Include up to 500/1000/1500 pts of TYRANIDS VANGUARD INVADER units (excl. Aircraft/Broodlord/Genestealers). TYRANIDS units gain Catalyst Aura (6\": GSC attacks targeting enemies within 6\" gain +1 to Hit); Synapse units can drain D3+1 MW from nearby GSC to heal & buff Tyranids +1 Hit.",
       "ruleTextZh": "可混編泰倫 [先鋒入侵者]（1k 500分 / 2k 1,000分 / 3k 1,500分；不含飛行器／巢主／基因竊取者）。泰倫單位自帶 6\" 催化靈氣讓教派打範圍內敵軍命中 +1，突觸單位可吸取教派血量治療並獲 +1 命中！",
+      "helpZh": "能帶泰倫蟲族一起上場，靠近牠們的敵人更容易被打中",
       "enhancements": [
         {
           "id": "gsc-enh-fd-enraptured",
@@ -1292,6 +1298,7 @@
       "ruleNameZh": "殺手威名 (Killer Reputation)",
       "ruleText": "Friendly Kelermorph, Locus, Reductus Saboteur and Sanctus models gain the KILLER keyword. Friendly KILLER models re-roll Hit rolls of 1 and Wound rolls of 1.",
       "ruleTextZh": "三臂槍手 (Kelermorph)、近衛刺客 (Locus)、爆破專家 (Reductus Saboteur) 與聖徒刺客 (Sanctus) 獲得 [殺手 (KILLER)]，攻擊皆可重擲命中 1 與致傷 1！",
+      "helpZh": "四種單人刺客更容易打中也更容易打傷",
       "enhancements": [
         {
           "id": "gsc-enh-hotu-ammo",
@@ -1407,6 +1414,7 @@
       "ruleNameZh": "內在之敵 (Enemy Within)",
       "ruleText": "At the end of your opponent's Fight phase, friendly unengaged Purestrain Genestealers units can be placed into Strategic Reserves. (PURESTRAIN tag)",
       "ruleTextZh": "對手近戰階段結束時，所有未接戰的純種基因竊取者 (Purestrain Genestealers) 皆可免費收回戰略預備隊！",
+      "helpZh": "沒在近戰的純種能收回預備隊，再換地方進場",
       "enhancements": [
         {
           "id": "gsc-enh-pb-mark",
@@ -1526,6 +1534,7 @@
       "ruleNameZh": "虔誠人海 (Hordes of the Faithful)",
       "ruleText": "In your Command phase, if a friendly Neophyte Hybrids unit is within a terrain area, that unit heals 3 wounds. (HOSTS tag — cannot be taken with Host of Ascension)",
       "ruleTextZh": "我方指揮階段，位於地形區域內的每支新兵混血兒 (Neophyte Hybrids) 自動回復 3 點血量（與飛升大軍共享 [HOSTS] 互斥標籤）！",
+      "helpZh": "待在地形裡的新兵，每回合會補回人手",
       "enhancements": [
         {
           "id": "gsc-enh-xm-disguises",

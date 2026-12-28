@@ -59,6 +59,7 @@
       "ruleNameZh": "聖典紀律",
       "ruleText": "You can select one Combat Doctrine one additional time per battle (4 Doctrine turns total instead of 3).",
       "ruleTextZh": "每場對戰中，你可額外多選用任一項「戰術準則 (Combat Doctrine)」1 次（全場共可使用 4 輪準則，通用泛用、最適合新手入門）。",
+      "helpZh": "三種戰術準則任選一種多用一次，最有彈性",
       "unlockedDispositions": [
         "Take and Hold",
         "Priority Assets"
@@ -266,6 +267,7 @@
       "ruleNameZh": "突擊專精",
       "ruleText": "You can select the Assault Doctrine one additional time per battle.",
       "ruleTextZh": "每場對戰可額外多啟動「突擊準則 (Assault Doctrine)」1 次（共 2 次）。",
+      "helpZh": "多一次「突進後還能衝鋒」，適合近戰",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -388,6 +390,7 @@
       "ruleNameZh": "戰術專精",
       "ruleText": "You can select the Tactical Doctrine one additional time per battle.",
       "ruleTextZh": "每場對戰可額外多啟動「戰術準則 (Tactical Doctrine)」1 次（共 2 次）。",
+      "helpZh": "多一次「撤退後還能射擊和衝鋒」，適合脫身再打",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -515,6 +518,7 @@
       "ruleNameZh": "毀滅專精",
       "ruleText": "You can select the Devastator Doctrine one additional time per battle.",
       "ruleTextZh": "每場對戰可額外多啟動「毀滅準則 (Devastator Doctrine)」1 次（共 2 次）。",
+      "helpZh": "多一次「突進後還能射擊」，適合邊跑邊射",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -618,6 +622,7 @@
       "ruleNameZh": "致命重擊",
       "ruleText": "Add 1 to Charge rolls made for friendly TERMINATOR units.",
       "ruleTextZh": "友軍 [終結者] (TERMINATOR) 單位執行衝鋒擲骰時 +1。",
+      "helpZh": "終結者衝鋒更容易成功",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -738,6 +743,7 @@
       "ruleNameZh": "戰團之怒",
       "ruleText": "Friendly TACTICUS units can re-roll Advance rolls.",
       "ruleTextZh": "友軍 [戰術甲] (TACTICUS) 單位可重擲突進 (Advance) 擲骰。",
+      "helpZh": "戰術甲部隊突進距離擲不好可以重擲",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -853,11 +859,11 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "whenEn": "Fight phase, when a friendly TACTICUS unit makes a Consolidation move.",
-          "whenZh": "近戰階段，友軍戰術甲單位執行鞏固移動時。",
+          "whenZh": "近戰階段，友軍戰術甲單位執行重整移動時。",
           "targetEn": "That TACTICUS unit.",
           "targetZh": "該友軍戰術甲單位。",
           "effectEn": "Your unit can make a Consolidation move of up to D3+3\".",
-          "effectZh": "該單位鞏固移動距離提升至最多 D3+3\"。",
+          "effectZh": "該單位重整移動距離提升至最多 D3+3\"。",
           "targetKeywords": [
             "TACTICUS"
           ]
@@ -897,6 +903,7 @@
       "ruleNameZh": "聖典射擊火網",
       "ruleText": "Friendly TACTICUS units gain the bonus attacks from [RAPID FIRE] at full range instead of only within half range.",
       "ruleTextZh": "友軍 [戰術甲] (TACTICUS) 單位的 [速射] (Rapid Fire) 武器在最大射程內即觸發額外射擊次數（無需進入半程）。",
+      "helpZh": "戰術甲部隊的速射武器，在遠處也能多射幾下",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -1053,6 +1060,7 @@
       "ruleNameZh": "暗影大師",
       "ruleText": "Friendly PHOBOS and SCOUT SQUAD units can shoot without losing Hidden, OR after shooting can make a Normal move of up to D6\" (if they do, they cannot declare a charge this turn).",
       "ruleTextZh": "友軍 [恐懼甲] (PHOBOS) 與偵察兵小隊射擊時可選擇「維持隱蔽狀態」，或射擊後執行最多 D6\" 正常移動（移動後本回合不可衝鋒）。",
+      "helpZh": "恐懼甲和偵察兵射擊後能繼續躲著，或再移動一段",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -1173,6 +1181,7 @@
       "ruleNameZh": "先鋒伏擊者",
       "ruleText": "At the end of your Movement phase, if a friendly PHOBOS unit is Hidden, that unit's attacks re-roll Wound rolls of 1 until the end of the turn.",
       "ruleTextZh": "我方移動階段結束時，若友軍 [恐懼甲] 單位處於隱蔽狀態，則直到本回合結束其所有攻擊（含近戰）可重擲致傷 1。",
+      "helpZh": "恐懼甲部隊從躲藏處出手，更容易打傷敵人",
       "unlockedDispositions": [
         "Disruption"
       ],
@@ -1297,6 +1306,7 @@
       "ruleNameZh": "行進堡壘",
       "ruleText": "Friendly GRAVIS units that made a Normal move ignore the [HEAVY] restriction and add 1 to ranged Hit rolls.",
       "ruleTextZh": "友軍 [重甲] (GRAVIS) 單位執行正常移動後無視 [重型] 罰則並獲得射擊命中 +1。",
+      "helpZh": "重甲部隊移動後射擊反而更準",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1409,6 +1419,7 @@
       "ruleNameZh": "不屈防線",
       "ruleText": "While a friendly GRAVIS unit is within range of an objective, attacks targeting it with Strength greater than its Toughness suffer -1 to Wound rolls.",
       "ruleTextZh": "友軍 [重甲] (GRAVIS) 單位位於據點範圍內時，敵方攻擊力量 S > T 時致傷檢定 -1。",
+      "helpZh": "重甲部隊守在據點上時，更不怕強力武器",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -1520,6 +1531,7 @@
       "ruleNameZh": "疾電突擊",
       "ruleText": "Add 2\" to the Move characteristic of friendly MOUNTED and SPEEDER (Land Speeder / Storm Speeder) units.",
       "ruleTextZh": "友軍 [騎乘] (MOUNTED) 與高速艇 (SPEEDER) 單位的移動力 M +2\"。",
+      "helpZh": "騎乘部隊和高速艇每次多走 2 吋",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -1646,6 +1658,7 @@
       "ruleNameZh": "不朽復仇",
       "ruleText": "Friendly DREADNOUGHT units can re-roll Hit rolls of 1.",
       "ruleTextZh": "友軍 [無畏機甲] (DREADNOUGHT) 單位攻擊時可重擲命中骰 1。",
+      "helpZh": "無畏機甲打得更準",
       "unlockedDispositions": [
         "Priority Assets"
       ],
@@ -1763,6 +1776,7 @@
       "ruleNameZh": "聯合作戰部署",
       "ruleText": "When a friendly TRANSPORT shoots, select one enemy unit it hit (Assailed). Friendly units that disembarked this turn gain [SUSTAINED HITS 1] on ranged attacks against Assailed enemy units.",
       "ruleTextZh": "友軍運輸車射擊命中敵方單位後標記該敵軍；本回合剛下車的友軍步兵射擊該標記目標時，遠程攻擊獲得 [連擊 1]。",
+      "helpZh": "運輸車先射中敵人，剛下車的步兵射它會打中更多下",
       "unlockedDispositions": [
         "Reconnaissance"
       ],
@@ -1916,6 +1930,7 @@
       "ruleNameZh": "鐵風暴自動瞄準",
       "ruleText": "Each time a friendly non-WALKER VEHICLE unit is selected to shoot, you can re-roll one Hit roll and one Wound roll.",
       "ruleTextZh": "友軍非步行機甲 [載具] 單位每次射擊時，可重擲 1 顆命中骰與 1 顆致傷骰。",
+      "helpZh": "戰車每次射擊能重擲一顆命中骰和一顆打傷骰",
       "unlockedDispositions": [
         "Purge the Foe"
       ],

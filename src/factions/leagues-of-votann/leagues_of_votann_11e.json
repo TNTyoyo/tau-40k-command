@@ -43,6 +43,7 @@
       "ruleNameZh": "精密殲滅 (Methodical Annihilation)",
       "ruleText": "Each time a LEAGUES OF VOTANN model makes an attack targeting the closest eligible target or an enemy in Engagement Range: re-roll Wound rolls of 1, and if KÂHL, EINHYR HEARTHGUARD or ÛTHAR THE DESTINED, improve AP by 1.",
       "ruleTextZh": "全軍攻擊最近合法目標或接戰中敵軍時重擲致傷 1；若為卡爾 (KÂHL)、埃因赫爐衛 (EINHYR HEARTHGUARD) 或天命烏薩爾 (ÛTHAR)，該次攻擊 AP 額外 +1！",
+      "helpZh": "打最近的敵人更容易打傷，爐衛和卡爾還更能穿甲",
       "enhancements": [
         {
           "id": "lov-enh-hb-bastion",
@@ -124,7 +125,7 @@
           "id": "lov-st-hb-sure",
           "detachmentId": "lov-hearthband",
           "nameEn": "Sure of Purpose",
-          "nameZh": "堅定意志（6\" 聚攏鞏固）",
+          "nameZh": "堅定意志（6\" 集結與重整）",
           "cp": 1,
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
@@ -137,7 +138,7 @@
           "targetEn": "One LEAGUES OF VOTANN unit.",
           "targetZh": "1 支沃坦聯盟單位。",
           "effectEn": "Pile-in and Consolidation moves up to 6\" instead of 3\".",
-          "effectZh": "本階段聚攏與鞏固距離提升至 6\"！",
+          "effectZh": "本階段集結與重整距離提升至 6\"！",
           "isCounterPlay": false
         },
         {
@@ -234,6 +235,7 @@
       "ruleNameZh": "武力槓桿 (Martial Leverage)",
       "ruleText": "Each time an enemy unit is destroyed, you gain 1YP.",
       "ruleTextZh": "每當一支敵方單位被殲滅時，立即獲得 +1 產出點數 (YP)（光速堆上 7+ YP 切換鞏固接管姿態或狂甩 YP 計謀）！",
+      "helpZh": "每消滅一隊敵人，就多一點產出點數",
       "enhancements": [
         {
           "id": "lov-enh-no-speculator",
@@ -423,6 +425,7 @@
       "ruleNameZh": "機動感測中繼 (Mobile Sensor Relays)",
       "ruleText": "TRANSPORT units gain Firebase Control (Aura): friendly INFANTRY wholly within 6\" of a friendly TRANSPORT gain [SUSTAINED HITS 1] on ranged weapons.",
       "ruleTextZh": "所有運輸載具自帶 6\"「火力基地控制光環」：完全位於任一友軍運輸載具 6\" 內的沃坦步兵，遠程武器全面獲得 [連擊 1 (SUSTAINED HITS 1)]！",
+      "helpZh": "靠近運輸車的步兵射擊時，擲出 6 會多打中一下",
       "enhancements": [
         {
           "id": "lov-enh-bo-trivarg",
@@ -633,6 +636,7 @@
       "ruleNameZh": "深井之怒 (Fury From The Dêlve)",
       "ruleText": "CTHONIAN BESERKS units gain BATTLELINE and Deep Strike.",
       "ruleTextZh": "所有克蘇尼亞狂戰士 (CTHONIAN BESERKS) 升級為 [戰線 (BATTLELINE)]（可編 6 隊）並全面獲得 [深度打擊 (Deep Strike)]！",
+      "helpZh": "克蘇尼亞狂戰士能多帶幾隊，還能空降進場",
       "grantsDeepStrikeToUnitIds": [
         "lov-cthonian-beserks"
       ],
@@ -710,7 +714,7 @@
           "id": "lov-st-da-unstop",
           "detachmentId": "lov-delve-assault-shift",
           "nameEn": "Unstoppable Force",
-          "nameZh": "勢不可擋（6\" 聚攏鞏固）",
+          "nameZh": "勢不可擋（6\" 集結與重整）",
           "cp": 1,
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
@@ -723,7 +727,7 @@
           "targetEn": "One LEAGUES OF VOTANN unit.",
           "targetZh": "1 支沃坦單位。",
           "effectEn": "Pile-in and Consolidation up to 6\".",
-          "effectZh": "聚攏與鞏固距離增至 6\"！",
+          "effectZh": "集結與重整距離增至 6\"！",
           "isCounterPlay": false
         },
         {
@@ -828,6 +832,7 @@
       "ruleNameZh": "最優配置 (Optimal Application)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "指揮階段結束時，每控制 1 個己方部署區外的據點 +1 YP；布羅克希爾、鐵親鋼傑克與奧秘評估師攻擊可重擲命中 1；射擊階段任一友軍單位射擊時可花 1 YP，本次攻擊重擲命中 1。",
+      "helpZh": "占住外面的據點賺產出點數，再花點數打得更準",
       "enhancements": [
         {
           "id": "lov-enh-ha-farstrydr",
@@ -1028,6 +1033,7 @@
       "ruleNameZh": "無情再投資 (Ruthless Reinvestment)",
       "ruleText": "Start in Hostile Acquisition. At the end of your Command phase, instead of the 7YP threshold, you can spend 3YP to switch between Hostile Acquisition and Fortify Takeover.",
       "ruleTextZh": "改寫門檻規則！開局處於敵意收購，每輪我方指揮階段結束時，可自主選擇花費 3 YP 立即在「敵意收購 ↔ 鞏固接管」之間自由切換！",
+      "helpZh": "花產出點數就能自己決定何時切換全軍姿態",
       "enhancements": [
         {
           "id": "lov-enh-mo-asset",
@@ -1233,6 +1239,7 @@
       "ruleNameZh": "四面受敵 (Assailed From Every Angle)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "赫恩親族 (HERNKYN) 在我方射擊階段射擊後，選 1 支被命中的敵軍標記為 [受襲]；友軍沃坦聯盟單位射擊受襲敵軍時獲得 [無視掩體]。",
+      "helpZh": "赫恩親族先射中敵人，其他人射它就不管掩體",
       "enhancements": [
         {
           "id": "lov-enh-pp-eye",
@@ -1425,6 +1432,7 @@
       "ruleNameZh": "射手座矛頭 (Sagitaur Spearhead)",
       "ruleText": "Friendly SAGITAUR units have Scouts 6\".",
       "ruleTextZh": "全軍所有射手座突擊車 (SAGITAUR) 免費獲得 [斥候 6\" (Scouts 6\")]！",
+      "helpZh": "射手座突擊車能在開戰前先往前移動",
       "enhancements": [
         {
           "id": "lov-enh-at-lines",
@@ -1535,6 +1543,7 @@
       "ruleNameZh": "狩獵之眼 (Eye of the Hunt)",
       "ruleText": "Friendly HERNKYN units' ranged attacks targeting enemies within 12\" gain +1 to Hit rolls.",
       "ruleTextZh": "全軍赫恩親族 (HERNKYN：先驅機車／耶格爾／卡普里庫斯) 射擊 12\" 內敵軍命中 +1！",
+      "helpZh": "赫恩親族射 12 吋內的敵人更準",
       "enhancements": [
         {
           "id": "lov-enh-fs-lock",
@@ -1648,6 +1657,7 @@
       "ruleNameZh": "爐衛盟約 (Hearthguard Covenant)",
       "ruleText": "See the official 11th Edition rules for the full wording.",
       "ruleTextZh": "卡爾、埃因赫勇士、埃因赫爐衛與命定者烏瑟射擊 9\" 內目標時，可重擲致傷 1。",
+      "helpZh": "爐衛和幾位角色，射 9 吋內的敵人更容易打傷",
       "enhancements": [
         {
           "id": "lov-enh-hc-1",

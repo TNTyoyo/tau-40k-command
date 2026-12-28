@@ -30,6 +30,7 @@
       "ruleNameZh": "聖殿騎士誓言（三選一）",
       "ruleText": "At the start of Battle Round 1, select 1 of 3 Templar Vows active for friendly ADEPTUS ASTARTES units all battle: (1) Abhor the Witch, Destroy the Witch: melee vs PSYKER gains [PRECISION] & [LANCE]; (2) Accept Any Challenge, No Matter the Odds: melee vs targets with T > S gains +1 to Wound; (3) Uphold the Honour of the Emperor: INFANTRY secures controlled objectives at end of your Movement phase & can Advance and still start Actions. (100% Verified 11E!)",
       "ruleTextZh": "第 1 戰輪開始時三選一生效全場：①「憎恨巫術」近戰打靈能者獲 [精準]＋[長槍]；②「迎接一切挑戰」近戰打 T > S 目標致傷 +1；③「捍衛帝皇榮耀」步兵佔點鎖定 (Sticky) 且突進後仍可做任務動作！（2 DP，可與 1 DP 元帥親衛／神皇之拳混搭）",
+      "helpZh": "開局立一個誓言用整場：剋靈能者、打硬目標更痛，或守住據點",
       "unlockedDispositions": [
         "Purge the Foe"
       ],
@@ -192,11 +193,11 @@
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "whenEn": "Fight phase, when a friendly INFANTRY unit is selected to make a Pile-in or Consolidation move.",
-          "whenZh": "近戰階段，友軍步兵準備執行擁擠 (Pile-in) 或鞏固 (Consolidation) 移動時。",
+          "whenZh": "近戰階段，友軍步兵準備執行集結 (Pile-in) 或重整 (Consolidation) 移動時。",
           "targetEn": "That ADEPTUS ASTARTES INFANTRY unit.",
           "targetZh": "該友軍步兵單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
-          "effectZh": "該次擁擠／鞏固移動最多可移動 D3+3\"。",
+          "effectZh": "該次集結／重整移動最多可移動 D3+3\"。",
           "targetKeywords": [
             "INFANTRY"
           ]
@@ -235,6 +236,7 @@
       "ruleNameZh": "淨化與祝聖",
       "ruleText": "Each time a friendly CRUSADER SQUAD makes a surge move, instead of moving toward the closest enemy, you can select the closest objective and end as close as possible to that objective instead! (100% Verified 11E 40k.app)",
       "ruleTextZh": "友軍「十字軍小隊 (CRUSADER SQUAD)」執行狂湧移動 (Surge Move) 時，可改為朝最近據點狂湧佔點！（1 DP，專精十字軍大隊搶點控場）",
+      "helpZh": "十字軍小隊能趁機衝向最近的據點",
       "unlockedDispositions": [
         "Take and Hold"
       ],
@@ -373,6 +375,7 @@
       "ruleNameZh": "信仰驅動之決意",
       "ruleText": "In the Fight phase, if a friendly SWORD BRETHREN SQUAD is within range of an objective, that unit's melee attacks have +1 Attacks! (100% Verified 11E 40k.app)",
       "ruleTextZh": "近戰階段中，凡位於據點範圍內的友軍「劍衛兄弟會 (SWORD BRETHREN SQUAD)」，全隊近戰攻擊次數 +1 A！（1 DP，與誓言十字軍絕配）",
+      "helpZh": "劍衛兄弟會在據點上近戰時，每人多打一下",
       "unlockedDispositions": [
         "Priority Assets"
       ],

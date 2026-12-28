@@ -46,7 +46,7 @@ export const AELDARI_FACTION_CONFIG: FactionConfig = {
     shootingChecklistStep2Zh:
       '炎龍戰士打怪獸／載具三全重擲，獵鷹下車小隊全重擲致傷！射擊完可留 1 CP 發動「射後隱遁 (Fire and Fade)」或留專注標記給敵回合「隱遁後撤」！',
     chargeEmptyNoteZh:
-      '點選下方單位標記本回合成功衝鋒！嚎叫女妖突進撤退皆可衝且自帶先攻；衝鋒到位可用「突襲迅擊 (Sudden Strike)」拿 6" 聚攏鞏固！',
+      '點選下方單位標記本回合成功衝鋒！嚎叫女妖突進撤退皆可衝且自帶先攻；衝鋒到位可用「突襲迅擊 (Sudden Strike)」拿 6" 集結與重整！',
     chargeEmptyNextCtaZh: '衝鋒到位 → 進入近戰階段（以阿蘇焉之名！）',
     opponentDefenseReminders: (activeUnits, unitMap) => {
       const reminders: { unitName: string; note: string }[] = [];

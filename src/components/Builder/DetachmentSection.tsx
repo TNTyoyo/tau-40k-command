@@ -103,6 +103,7 @@ export const DetachmentSection: React.FC<{
             const selected = roster.selectedDetachmentIds.includes(det.id);
             const pick = selected ? undefined : pickDetachment(roster.battleSize, active, det);
             const focus = getDetachmentFocusZh(det);
+            const plainImpact = plain(getDetachmentPlainImpact(det));
             const body = (
               <>
                 <span className="flex items-start justify-between gap-2 text-sm font-black">
@@ -118,12 +119,12 @@ export const DetachmentSection: React.FC<{
                   </span>
                 </span>
                 {focus && <span className="block text-sm font-bold text-[var(--faction-text)]">幫助：{focus}</span>}
-                {selected && (
+                {selected && plainImpact && (
                   <span
                     data-testid={`det-plain-impact-${det.id}`}
                     className="block text-xs text-[var(--text-muted)] leading-relaxed"
                   >
-                    {plain(getDetachmentPlainImpact(det))}
+                    {plainImpact}
                   </span>
                 )}
               </>

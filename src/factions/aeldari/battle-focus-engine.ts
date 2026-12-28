@@ -54,9 +54,9 @@ export const AGILE_MANOEUVRES: AgileManoeuvreDef[] = [
     id: 'sudden-strike',
     nameZh: '突襲迅擊',
     nameEn: 'Sudden Strike',
-    shortEffectZh: '6" 聚攏／鞏固',
+    shortEffectZh: '6" 集結／重整',
     triggerZh: '我方單位結束衝鋒移動時（每階段限 1 次）',
-    effectZh: '本回合結束前，該單位的近戰聚攏 (Pile-in) 與鞏固 (Consolidation) 距離增至 6"！',
+    effectZh: '本回合結束前，該單位的近戰集結 (Pile-in) 與重整 (Consolidation) 距離增至 6"！',
     repeatableInPhase: false,
   },
   {

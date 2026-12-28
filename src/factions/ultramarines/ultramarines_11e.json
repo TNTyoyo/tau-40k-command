@@ -28,6 +28,7 @@
       "ruleNameZh": "精熟戰術準則（含卡爾加時三大準則每場各多用 +1 次！）",
       "ruleText": "If your army includes Marneus Calgar, each of the three Combat Doctrines (Assault, Devastator, Tactical) may be activated one additional time per battle.",
       "ruleTextZh": "若我方軍表包含【馬爾涅斯・卡爾加 (Marneus Calgar)】，本場對戰中「突擊準則」、「毀滅準則」與「戰術準則」三大戰術準則皆可各自額外多啟動 1 次（等於全部 5 輪幾乎皆可覆蓋精準戰術準則）！",
+      "helpZh": "帶上卡爾加，三種戰術準則都能多用一次",
       "unlockedDispositions": [
         "Take and Hold",
         "Priority Assets"

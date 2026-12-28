@@ -8,6 +8,15 @@ export interface ChangelogEntry {
 /** 網站的更新紀錄，最新的放最上面。只寫玩家看得懂、用得到的改變。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '0.13.7',
+    date: null,
+    highlights: [
+      '每個分遣隊都重寫成一句白話，寫明是哪些部隊、得到什麼好處，同一個陣營裡不再有好幾張寫得一樣。',
+      '選好的分遣隊只多說它讓你選哪些兵力態勢，完整規則點開才看。',
+      '近戰三步驟的用詞全站統一成「全體集結 → 交替作戰 → 全體重整」；用舊的說法「聚攏」「鞏固」在詞典也查得到。',
+    ],
+  },
+  {
     version: '0.13.6',
     date: '2026-12-28',
     highlights: [
