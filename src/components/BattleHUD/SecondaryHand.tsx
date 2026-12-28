@@ -3,6 +3,7 @@ import {
   canDiscardForCp,
   canRedrawFree,
   canSwapForCp,
+  getHandTitleZh,
   getSecondaryLaterVp,
   getSecondaryVpOptions,
   getSecondaryVpSummaryZh,
@@ -96,7 +97,9 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
 
   return (
     <div className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2" data-testid="guided-secondary-hand">
-      <div className="text-sm font-bold">{side.mine === '我方' ? '我' : side.mine}的次要任務（{hand.length} 張）</div>
+      <div className="text-sm font-bold" data-testid="secondary-hand-title">
+        {getHandTitleZh(side.mine === '我方' ? '我' : side.mine, hand)}
+      </div>
       {mustDraw && (
         <button
           type="button"
@@ -135,7 +138,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
             )}
             {!scoring && (
               <>
-                <p className="text-[var(--text-muted)]">
+                <p data-testid="secondary-terms" className="text-sm font-bold">
                   得分：{getSecondaryVpSummaryZh(battle, meta)}。{whenZh(meta, side)}。
                 </p>
                 {meta.drawnZh && <p><b>抽到時：</b>{meta.drawnZh}</p>}
