@@ -111,10 +111,10 @@ test('共用手機存的戰報，事件記在正確的那一方', () => {
   store().handoffDualTurn();
   store().handoffDualTurn();
   const messages = store().battle!.logs.map((l) => l.message);
-  assert.ok(messages.includes('進入第 1 回合 — 星際戰士回合'), messages.join('\n'));
-  assert.ok(messages.includes('進入第 2 回合 — 鈦帝國回合'), messages.join('\n'));
+  assert.ok(messages.includes('進入第 1 輪 — 星際戰士回合'), messages.join('\n'));
+  assert.ok(messages.includes('進入第 2 輪 — 鈦帝國回合'), messages.join('\n'));
   const rec = store().archiveCurrentBattle()!;
-  assert.ok(rec.keyLogs.includes('[R2] 進入第 2 回合 — 鈦帝國回合'));
+  assert.ok(rec.keyLogs.includes('[R2] 進入第 2 輪 — 鈦帝國回合'));
   assert.equal(rec.keyLogs.some((l) => /我方回合|對手回合/.test(l)), false);
 });
 

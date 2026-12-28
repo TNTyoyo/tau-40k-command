@@ -135,6 +135,7 @@ export function replaceSecondary(
 /** VP choices for a card at the end of the current turn; empty when it cannot score now. */
 export function getSecondaryVpOptions(b: ActiveBattleState, meta: SecondaryObjectiveMeta): number[] {
   const mine = b.activeTurn === 'mine';
+  if (meta.name === NOT_IN_ROUND_ONE && b.round === 1) return [];
   // "End of your opponent's turn or the end of the fifth battle round, whichever comes first"
   const lastChance = mine && isFinalTurn(b) && meta.myTurnVp.length === 0;
   const tiers = mine && !lastChance ? meta.myTurnVp : meta.oppTurnVp;

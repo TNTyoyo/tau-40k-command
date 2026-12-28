@@ -1019,18 +1019,6 @@ export interface CoreRulesData {
   coreStratagems: Stratagem[];
 }
 
-export interface FactionWinrateEntry {
-  faction: string;
-  factionZh?: string;
-  winrate: number;
-  games: number;
-  delta?: number; // percentage point change vs previous week
-  codexVersion?: string;
-  window: string;
-  source: string;
-  sourceUrl?: string;
-}
-
 export interface ReferenceListEntry {
   id: string;
   title?: string;
@@ -1045,19 +1033,9 @@ export interface ReferenceListEntry {
   sourceUrl: string;
 }
 
-export interface MetaSourceLink {
-  name: string;
-  url: string;
-  noteZh: string;
-}
-
 export interface MetaWeeklyData {
   updated: string;
   latestPointsVersion: string;
-  minSampleGames?: number;
-  isManualCuratedSample?: boolean;
-  sources?: MetaSourceLink[];
-  winrates: FactionWinrateEntry[];
   lists: ReferenceListEntry[];
 }
 

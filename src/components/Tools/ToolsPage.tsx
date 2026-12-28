@@ -15,7 +15,7 @@ import { calculateQuickAttack11e } from '../../core/math-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { WeaponProfile } from '../../types/schema.ts';
 
-type ToolSubTab = 'threshold' | 'dice' | 'clock';
+type ToolSubTab = 'dice' | 'clock';
 
 const TARGET_PRESETS = [
   { id: 'inf', label: '步兵 T4 3+', t: 4, sv: 3, inv: undefined as number | undefined },
@@ -25,10 +25,12 @@ const TARGET_PRESETS = [
 ];
 
 export const ToolsPage: React.FC = () => {
-  const { roster, calcSeed } = useAppStore();
+  const { roster, calcSeed, noviceMode } = useAppStore();
   const factionConfig = useMemo(() => getFactionConfig(roster.factionId), [roster.factionId]);
   const faction = factionConfig.baseline;
-  const [subTab, setSubTab] = useState<ToolSubTab>('threshold');
+  const [subTab, setSubTab] = useState<ToolSubTab>('dice');
+  // 棋鐘是比賽用的，新手看不到
+  const view: ToolSubTab = noviceMode ? 'dice' : subTab;
 
   const { rosterWeapons, otherWeapons, allWeapons } = useMemo(() => {
     const inRosterIds = new Set(roster.units.map((u) => u.unitId));
@@ -121,7 +123,7 @@ export const ToolsPage: React.FC = () => {
       if (typeof calcSeed.observerHasMarkerlight === 'boolean') {
         setObsMarkerlight(calcSeed.observerHasMarkerlight);
       }
-      setSubTab('threshold');
+      setSubTab('dice');
     }
   }, [calcSeed]);
 
@@ -221,16 +223,15 @@ export const ToolsPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Clean Segmented Switcher */}
-      <div className="tac-card p-1.5 grid grid-cols-3 gap-1">
+      {!noviceMode && (
+      <div className="tac-card p-1.5 grid grid-cols-2 gap-1">
         {(
           [
-            ['threshold', '擲骰門檻速查', Calculator],
-            ['dice', 'D6 擲骰 & 先手', Dices],
+            ['dice', '擲骰和門檻', Dices],
             ['clock', '比賽棋鐘', Clock],
           ] as const
         ).map(([id, label, Icon]) => {
-          const active = subTab === id;
+          const active = view === id;
           return (
             <button
               key={id}
@@ -248,17 +249,19 @@ export const ToolsPage: React.FC = () => {
           );
         })}
       </div>
+      )}
 
-      {/* TAB 1: Simplified Tabletop Threshold Calculator (NO Expected Damage) */}
-      {subTab === 'threshold' && (
-        <section className="tac-card tac-card-accent p-4 sm:p-5 space-y-4">
+      {/* 從武器卡的「試算」進來時先看門檻，平常先給骰子 */}
+      {view === 'dice' && (
+      <div className="flex flex-col gap-4">
+        <section className={`${calcSeed ? '' : 'order-2'} tac-card tac-card-accent p-4 sm:p-5 space-y-4`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-black text-[var(--text-main)]">
-                快速攻防門檻速查
+                要擲幾點？
               </h2>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                選武器與目標防禦，立刻看命中、致傷與對方豁免要擲幾點（含 11 版掩體與命中增益）
+                選武器與目標防禦，就會算出命中、致傷和對方豁免各要擲幾點（已算進掩體和命中加成）
               </p>
             </div>
             {calcSeed && (
@@ -581,10 +584,7 @@ export const ToolsPage: React.FC = () => {
             </div>
           )}
         </section>
-      )}
 
-      {/* TAB 2: Multi-D6 Roller & Initiative */}
-      {subTab === 'dice' && (
         <div className="space-y-4">
           <section className="tac-card p-4 sm:p-5 space-y-3.5">
             <div className="flex items-center gap-2 text-sm font-black text-[var(--text-main)]">
@@ -709,10 +709,11 @@ export const ToolsPage: React.FC = () => {
             )}
           </section>
         </div>
+      </div>
       )}
 
-      {/* TAB 3: 2-Player Tournament Chess Clock */}
-      {subTab === 'clock' && (
+      {/* 比賽用的雙人棋鐘 */}
+      {view === 'clock' && (
         <section className="tac-card p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>

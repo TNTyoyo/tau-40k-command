@@ -127,7 +127,7 @@ test('沒有反應時的一句話：移動和衝鋒是「不用做事」，射�
   assert.equal(say('movement'), '太空死靈這階段不用做事');
   assert.equal(say('charge'), '太空死靈這階段不用做事');
   assert.equal(say('shooting'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋');
-  assert.equal(say('fight'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋');
+  assert.equal(say('fight'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋，貼著敵人的也能還手');
   // 只差點數時要說原因
   const poor = getDefenderReactions(sharedBattle(rosterOf('necrons'), rosterOf('tau'), { oppCp: 0 }))!;
   assert.equal(poor.emptyZh, '鈦帝國這階段不用做事（只剩 0 CP，不夠用計謀）');
@@ -327,7 +327,7 @@ test('對手回合結束時才能用的計謀，不會每個階段都列', () =>
 
 test('指揮階段還沒領點數時，先叫人領，不說「不用做事」', () => {
   const b = sharedBattle(rosterOf('necrons'), rosterOf('tau'), { phase: 'command', oppCp: 0 });
-  assert.equal(getDefenderReactions(b)!.emptyZh, '雙方先領指揮點，再看要不要反應');
+  assert.equal(getDefenderReactions(b)!.emptyZh, '領完指揮點，再看要不要反應');
   const claimed = applyCommandPhaseCpClaim(b, { canClaimWarlordBonus: false, phaseContextZh: '' }).battle;
   assert.equal(getDefenderReactions(claimed)!.emptyZh, '鈦帝國這階段不用做事');
 });

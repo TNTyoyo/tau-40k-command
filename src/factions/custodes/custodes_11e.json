@@ -1246,7 +1246,7 @@
           "restrictionEn": "SHIELD-CAPTAIN IN ALLARUS TERMINATOR ARMOUR model only.",
           "restrictionZh": "僅限【阿萊勒斯終結者盾長】模型。",
           "textEn": "This model's unit can make an ingress move (Deep Strike) during your first Movement phase.",
-          "textZh": "裝備者所屬單位可於第 1 回合我方移動階段即進行深打切入部署。",
+          "textZh": "裝備者所屬單位可於第 1 輪我方移動階段即進行深打切入部署。",
           "grantsUnitDeepStrike": true
         }
       ],

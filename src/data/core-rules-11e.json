@@ -78,7 +78,7 @@
       ],
       "oppChecklist": [
         "反制模式：對手移動階段結束時，可用 1 CP「火力警戒 Overwatch」打 24\" 內看得見的敵軍",
-        "對手移動階段結束時：戰略預備隊單位可用 1 CP「快速介入 Rapid Ingress」進場（第 1 戰輪不能用）"
+        "對手移動階段結束時：戰略預備隊單位可用 1 CP「快速介入 Rapid Ingress」進場（第 1 輪不能用）"
       ]
     },
     {
@@ -196,7 +196,7 @@
       "categoryEn": "Strategic Ploy",
       "categoryZh": "戰略詭計",
       "whenEn": "End of your opponent's Movement phase (not during the first battle round).",
-      "whenZh": "對手移動階段結束時（第 1 戰輪不能用）。",
+      "whenZh": "對手移動階段結束時（第 1 輪不能用）。",
       "targetEn": "One friendly unit in Strategic Reserves (excluding AIRCRAFT).",
       "targetZh": "一個在戰略預備隊中的己方單位（飛行器 [AIRCRAFT] 除外）。",
       "effectEn": "Your unit makes an ingress move.",

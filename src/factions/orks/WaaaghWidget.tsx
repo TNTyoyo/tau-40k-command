@@ -58,7 +58,7 @@ export const WaaaghWidget: React.FC = () => {
       subtitleEn: '激昂啟動 · RILED UP',
     });
     showToast(
-      `WAAAGH! 已宣告（R${battle.round}）！全軍進入「激昂 (Riled Up)」持續至下回合結束！`,
+      `WAAAGH! 已宣告（第 ${battle.round} 輪）！全軍進入「激昂 (Riled Up)」持續至下回合結束！`,
       'success'
     );
   };

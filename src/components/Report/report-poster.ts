@@ -78,10 +78,10 @@ export function downloadReportPoster(record: MatchReportRecord): void {
   const mid = W / 2;
   const reach = 300;
   const most = Math.max(10, ...s.rounds.map((r) => Math.max(r.mine, r.opponent)));
-  text('每回合得分', 90, 650, `800 32px ${ENGRAVED}`, INK);
+  text('每輪得分', 90, 650, `800 32px ${ENGRAVED}`, INK);
   s.rounds.forEach((r, i) => {
     const y = 690 + i * 58;
-    text(`第 ${r.round} 回合`, mid, y + 28, `700 24px ${PLATE}`, r.played ? INK : MUTED, 'center');
+    text(`第 ${r.round} 輪`, mid, y + 28, `700 24px ${PLATE}`, r.played ? INK : MUTED, 'center');
     if (!r.played) {
       text(s.emptyRoundZh, mid - 90, y + 28, `700 24px ${PLATE}`, MUTED, 'right');
       text(s.emptyRoundZh, mid + 90, y + 28, `700 24px ${PLATE}`, MUTED);

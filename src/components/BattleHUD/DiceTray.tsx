@@ -61,7 +61,7 @@ export const DiceTray: React.FC<{
           type="button"
           data-testid="dice-tray-roll"
           onClick={roll}
-          className="w-full min-h-[48px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] px-3 text-sm font-black inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full min-h-[48px] rounded-xl bg-[var(--faction-primary)] text-[var(--faction-on-primary)] px-3 text-base font-black inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <Dices className="w-5 h-5 shrink-0" /> {rollZh}
         </button>

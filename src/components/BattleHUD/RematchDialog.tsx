@@ -54,7 +54,7 @@ export const RematchDialog: React.FC<{
           </button>
         </div>
         <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-          軍表、裝備和開局編組照舊，回合、CP、VP 和血量全部重來。
+          軍表、裝備和開局編組照舊，輪數、CP、VP 和血量全部重來。
           {saveReport ? '這一局會先存成戰報。' : '目前這一局不會存成戰報。'}
         </p>
         <button

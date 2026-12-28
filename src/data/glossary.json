@@ -45,7 +45,7 @@
     ],
     "category": "core",
     "searchOnly": true,
-    "plainZh": "比賽的分數。打完 5 回合，VP 多的人贏。",
+    "plainZh": "比賽的分數。打完 5 輪，VP 多的人贏。",
     "coreRule": "VP 來自主要任務與次要任務；目前任務包中，主要與次要各最多計 45 分。",
     "is11eChanged": false,
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7",
@@ -955,7 +955,7 @@
     "factionTips": {
       "tau": "危機戰鬥服＋冷星指揮官搭配「快速介入」，在對手移動結束後安全空降抓側翼！"
     },
-    "tableExampleZh": "例如：終結者開局先放預備隊，第 2 回合移動階段可空降到對手背後任何離敵人 > 8\" 的空位。"
+    "tableExampleZh": "例如：終結者開局先放預備隊，第 2 輪移動階段可空降到對手背後任何離敵人 > 8\" 的空位。"
   },
   {
     "id": "lone-operative",
@@ -2193,7 +2193,7 @@
     "is11eChanged": true,
     "changeNote11e": "11 版 Codex: Space Marines 移除 10 版「時刻誓言 (Oath of Moment)」，全面回歸全軍「戰術準則 (Combat Doctrines)」，短劍特遣隊與三兄弟會分遣隊可增加使用次數。",
     "factionTips": {
-      "space-marines": "實戰中可在指揮階段於「戰術準則互動面板」一鍵啟動；短劍特遣隊享額外 1 次彈性重用（全場 4 回合準則）。"
+      "space-marines": "實戰中可在指揮階段於「戰術準則互動面板」一鍵啟動；短劍特遣隊享額外 1 次彈性重用（全場 4 輪準則）。"
     },
     "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines (GW MFM v1.6)",
     "updatedAt": "2026-12-01"
@@ -2588,7 +2588,7 @@
     ],
     "category": "faction",
     "factionId": "grey-knights",
-    "plainZh": "灰騎士 11 版核心軍團規則：對手近戰階段結束時，可依對戰規模將最多 2 隊（1,000 分）／3 隊（2,000 分）／4 隊（3,000 分）未接戰單位直接收回戰略預備隊，下個我方移動階段即可空降奇襲（含第 1 回合！）！",
+    "plainZh": "灰騎士 11 版核心軍團規則：對手近戰階段結束時，可依對戰規模將最多 2 隊（1,000 分）／3 隊（2,000 分）／4 隊（3,000 分）未接戰單位直接收回戰略預備隊，下個我方移動階段即可空降奇襲（含第 1 輪！）！",
     "coreRule": "Gate of Infinity 於對手近戰階段結束觸發（突襲 2 隊／打擊部隊 3 隊／猛攻 4 隊；裝備禁忌途徑法典 +1 隊），收起單位下個我方移動階段增援步驟可直接進場。",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Grey Knights Faction Pack v1.0 (GW MFM v1.6)",
@@ -2783,7 +2783,7 @@
     ],
     "category": "faction",
     "factionId": "death-guard",
-    "plainZh": "死亡守衛 11 版核心軍團規則：全軍自帶隨回合自動擴張的瘟疫光環（第 1 回合 3\" → 第 2 回合 6\" → 第 3 回合起 9\"，加成上限 12\"）。光環內的敵軍陷入 [受染 (Afflicted)]：一律 -1 耐力 (T) 並承受開戰三選一的納垢瘟疫減益！",
+    "plainZh": "死亡守衛 11 版核心軍團規則：全軍自帶隨回合自動擴張的瘟疫光環（第 1 輪 3\" → 第 2 輪 6\" → 第 3 輪起 9\"，加成上限 12\"）。光環內的敵軍陷入 [受染 (Afflicted)]：一律 -1 耐力 (T) 並承受開戰三選一的納垢瘟疫減益！",
     "coreRule": "三選一納垢瘟疫：①碎骨寒熱 (Rattlejoint Ague)：護甲 Sv 惡化 1（與 AP 疊加）；②噬顱枯萎 (Skullsquirm Blight)：敵遠程給目標掩體、敵近戰命中 -1；③腐魂瘡痍 (Scabrous Soulrot)：敵 M/Ld/OC 各 -1（OC 最低 1）。",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Death Guard Faction Pack (GW MFM v1.6)",
@@ -3593,10 +3593,10 @@
     ],
     "category": "faction",
     "factionId": "genestealer-cults",
-    "plainZh": "基因竊取者教派 11 版核心軍團規則：依戰場規模開局獲得「復甦點數 (Resurgence Points)」（1k=6 / 2k=10 / 3k=14），單位全滅時可消耗對應點數放置 32mm 伏擊標記；v1.7 明確規定第 1 回合即可從戰略預備隊部署，且第 3 輪結束不會被摧毀！",
-    "coreRule": "① 敵方移動於教派伏擊標記 8\" 內即移除該標記；② v1.7 明確確認：教派伏擊單位第 1 回合即可從戰略預備隊進場，且第 3 輪結束不會因為未進場而被摧毀！",
+    "plainZh": "基因竊取者教派 11 版核心軍團規則：依戰場規模開局獲得「復甦點數 (Resurgence Points)」（1k=6 / 2k=10 / 3k=14），單位全滅時可消耗對應點數放置 32mm 伏擊標記；v1.7 明確規定第 1 輪即可從戰略預備隊部署，且第 3 輪結束不會被摧毀！",
+    "coreRule": "① 敵方移動於教派伏擊標記 8\" 內即移除該標記；② v1.7 明確確認：教派伏擊單位第 1 輪即可從戰略預備隊進場，且第 3 輪結束不會因為未進場而被摧毀！",
     "is11eChanged": true,
-    "changeNote11e": "11 版採用「復甦點數池」取代隨機復活骰；v1.7 明確補充第 1 回合即可進場且第 3 輪結束不會被摧毀。",
+    "changeNote11e": "11 版採用「復甦點數池」取代隨機復活骰；v1.7 明確補充第 1 輪即可進場且第 3 輪結束不會被摧毀。",
     "sourceLabel": "Warhammer 40,000 11E Core Rules & Balance Update v1.7 (2026-12-09)",
     "updatedAt": "2026-12-09"
   },

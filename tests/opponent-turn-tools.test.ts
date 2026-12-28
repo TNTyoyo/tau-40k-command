@@ -45,7 +45,7 @@ test('反應快捷列只列官方核心規則允許的時機，每階段 2 顆',
   assert.deepEqual(ids(), []);
 });
 
-test('不能用時說明原因：CP 不足、沒有預備隊、第 1 回合、用過', () => {
+test('不能用時說明原因：CP 不足、沒有預備隊、第 1 輪、用過', () => {
   const why = (id: string) => options().find((o) => o.strat.id === id)?.blockedZh;
   patch({ phase: 'movement' });
   assert.equal(why('core-overwatch'), undefined);
@@ -53,7 +53,7 @@ test('不能用時說明原因：CP 不足、沒有預備隊、第 1 回合、�
   store().updateLiveUnit(battle().liveUnits[0].instanceId, { deploymentStatus: 'strategic-reserves' });
   assert.equal(why('core-rapid-ingress'), undefined);
   patch({ round: 1 });
-  assert.equal(why('core-rapid-ingress'), '第 1 回合不能用');
+  assert.equal(why('core-rapid-ingress'), '第 1 輪不能用');
   patch({ round: 2, phase: 'fight', myCp: 1 });
   assert.match(why('core-counter-offensive')!, /CP 不足，需要 2，目前 1/);
   patch({ phase: 'movement', myCp: 5 });

@@ -1,4 +1,5 @@
 import React from 'react';
+import { roundsZh } from '../../core/mission-plain.ts';
 import { calculateScoreTotals, isRound1PrimaryLocked } from '../../core/battle-engine.ts';
 import { roundVpCap } from '../../core/round-score.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
@@ -43,7 +44,7 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
       <div key={field} className="flex items-center justify-between gap-2">
         <span className="min-w-0 text-sm font-semibold">{label}</span>
         {locked ? (
-          <span className="py-3 text-xs text-[var(--text-muted)]">第 1 回合不計</span>
+          <span className="py-3 text-xs text-[var(--text-muted)]">第 1 輪不計</span>
         ) : (
           <span className="flex items-center gap-1 shrink-0">
             {([-5, -1, 0, 1, 5] as const).map((delta) =>
@@ -59,7 +60,7 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
                 <button
                   key={delta}
                   type="button"
-                  aria-label={`第 ${row.round} 回合${label}${delta < 0 ? '減' : '加'} ${Math.abs(delta)} 分`}
+                  aria-label={`第 ${row.round} 輪${label}${delta < 0 ? '減' : '加'} ${Math.abs(delta)} 分`}
                   disabled={delta < 0 ? value <= 0 : value >= roundVpCap(row.round, field)}
                   onClick={() => set(value + delta)}
                   className={btnClass}
@@ -96,7 +97,7 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
                   <b>{owner}主要任務：{mission!.nameZh}</b>
                   <ul>
                     {mission!.scoringBulletsZh.map((line) => (
-                      <li key={line}>• {line}</li>
+                      <li key={line}>• {roundsZh(line)}</li>
                     ))}
                   </ul>
                 </div>
@@ -130,7 +131,7 @@ export const ScoreEditSheet: React.FC<{ battle: ActiveBattleState; onClose: () =
               className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)]"
             >
               <summary className="min-h-[44px] px-3 py-2.5 text-sm font-bold cursor-pointer">
-                第 {row.round} 回合・{side.mine} {row.myPrimary + row.mySecondary}：{row.oppPrimary + row.oppSecondary}{' '}
+                第 {row.round} 輪・{side.mine} {row.myPrimary + row.mySecondary}：{row.oppPrimary + row.oppSecondary}{' '}
                 {side.opponent}
               </summary>
               <div className="px-3 pb-3 space-y-1.5">

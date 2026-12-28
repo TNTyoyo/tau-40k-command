@@ -173,7 +173,7 @@ test('每一個蓋住整頁的視窗都接了返回鍵', () => {
     'App.tsx', 'core/glossary-parser.tsx', 'components/Learn/LessonLink.tsx', 'components/Onboarding/OnboardingGate.tsx',
     'components/common/FactionPickerModal.tsx', 'components/common/UnitInfoSheet.tsx', 'components/Scoreboard/ScoreboardPage.tsx',
     'components/BattleHUD/MissionMapModal.tsx', 'components/BattleHUD/DiceStepCoachSheet.tsx', 'components/BattleHUD/OpponentUnitsDrawer.tsx',
-    'components/BattleHUD/BattleHudPage.tsx', 'components/BattleHUD/RematchDialog.tsx', 'components/Meta/RosterCompareModal.tsx',
+    'components/BattleHUD/BattleHudPage.tsx', 'components/BattleHUD/RematchDialog.tsx', 'components/Builder/RosterCompareModal.tsx',
   ]) assert.match(read(f), /useBackStep\(/, f);
 });
 

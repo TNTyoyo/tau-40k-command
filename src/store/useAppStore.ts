@@ -103,6 +103,12 @@ export interface CalcWeaponSeed {
   observerHasMarkerlight?: boolean;
 }
 
+/** 朋友組軍時，原主人的軍表全部放在這裡 */
+export interface FriendBuild {
+  myFactionId: string;
+  savedRosters: Record<string, ArmyRoster>;
+}
+
 /** Browsing several ready-made lists in a row keeps the player's own list as the one to restore. */
 function rememberReplaced(
   s: Pick<AppStoreState, 'roster' | 'replacedRoster' | 'readyMadeStamp'>
@@ -111,6 +117,18 @@ function rememberReplaced(
   const untouched = s.roster.updatedAt === s.readyMadeStamp;
   if (untouched && s.replacedRoster?.factionId === s.roster.factionId) return {};
   return { replacedRoster: s.roster };
+}
+
+function healFriendBuild(saved: unknown): FriendBuild | null {
+  const s = saved as Partial<FriendBuild> | null | undefined;
+  if (!s?.myFactionId || !s.savedRosters) return null;
+  const savedRosters = Object.fromEntries(
+    Object.entries(s.savedRosters).flatMap(([fid, r]) => {
+      const healed = healRoster(r);
+      return healed ? [[fid, healed]] : [];
+    })
+  );
+  return { myFactionId: s.myFactionId, savedRosters };
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
@@ -239,6 +257,7 @@ interface AppStoreState {
   loadReferenceRoster: (roster: ArmyRoster) => void;
   restoreReplacedRoster: () => void;
   setOpponentRoster: (roster: ArmyRoster | null) => void;
+  friendBuild: FriendBuild | null;
   setRosterDisposition: (disposition: ForceDispositionId | undefined) => void;
   /** Replaces the current list with a ready-made one of the given size */
   loadReadyRoster: (size: ReadyRosterSize) => void;
@@ -262,6 +281,10 @@ interface AppStoreState {
 
   // Battle & Setup actions
   startNewBattleWizard: () => void;
+  /** 共用一支手機時，讓朋友在這裡組自己的軍隊；自己的軍表先收起來 */
+  startFriendBuild: (factionId: string, resume?: boolean) => void;
+  /** 收回自己的軍表。朋友有選單位就設成對手，keep=false 是取消 */
+  finishFriendBuild: (keep?: boolean) => void;
   startQuickBattle: () => void;
   startDualPlayerBattle: (input: CreateDualPlayerBattleInput) => void;
   switchViewingPlayer: (target: 'A' | 'B') => void;
@@ -455,7 +478,10 @@ export const useAppStore = create<AppStoreState>()(
       openGlossaryTerm: (term) => set({ glossarySearchQuery: term, activeTab: 'glossary' }),
 
       completeOnboarding: () => set({ hasCompletedOnboarding: true, onboardingOpen: false }),
-      openOnboardingHome: () => set({ onboardingOpen: true }),
+      openOnboardingHome: () => {
+        get().finishFriendBuild();
+        set({ onboardingOpen: true });
+      },
       closeOnboardingHome: () => set({ onboardingOpen: false }),
       setBuilderStep: (builderStep) => set({ builderStep, builderOpenUnitId: null }),
       setBuilderOpenUnitId: (builderOpenUnitId) => set({ builderOpenUnitId }),
@@ -639,15 +665,19 @@ export const useAppStore = create<AppStoreState>()(
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'parchment' : 'dark' })),
       setFontSize: (fontSize) => set({ fontSize }),
-      setActiveTab: (activeTab) => set({ activeTab }),
+      setActiveTab: (activeTab) => {
+        // 這兩頁看的是自己的對戰和戰報，先把軍表換回來
+        if (activeTab === 'battle' || activeTab === 'report') get().finishFriendBuild();
+        set({ activeTab });
+      },
       setNoviceMode: (noviceMode) => set({ noviceMode }),
       switchUiMode: (novice) => {
         if (novice === get().noviceMode) return;
         set({ noviceMode: novice });
         get().showToast(
           novice
-            ? '已切換為「新手精簡」模式：隱藏進階干擾項，聚焦組軍與實戰流程'
-            : '已切換為「完整進階」模式：顯示 10→11 版差異、逐模型微調與完整計分矩陣',
+            ? '已改成「少看進階資料」：先收起版本差異、傳奇單位和比賽棋鐘'
+            : '已改成「全部顯示」：多了版本差異、逐模型微調、完整計分表和比賽棋鐘',
           'info'
         );
       },
@@ -751,6 +781,7 @@ export const useAppStore = create<AppStoreState>()(
           // Keep a ready-made opponent at the same size; never replace a list the opponent sent
           const oppCfg = s.opponentRoster ? getFactionConfig(s.opponentRoster.factionId) : null;
           const resizeOpponent =
+            !s.friendBuild &&
             s.opponentRoster &&
             oppCfg &&
             s.opponentRoster.battleSize !== fresh.battleSize &&
@@ -969,6 +1000,48 @@ export const useAppStore = create<AppStoreState>()(
           battleUndoStackByFaction: { ...s.battleUndoStackByFaction, [roster.factionId]: [] },
           activeTab: 'battle',
         }));
+      },
+
+      friendBuild: null,
+      startFriendBuild: (factionId, resume = false) => {
+        const cur = get();
+        if (cur.friendBuild) return;
+        const mine = cur.roster;
+        // 組到一半回去過：接著組那一份，不從 0 開始
+        const half = resume && cur.opponentRoster?.factionId === factionId ? cur.opponentRoster : null;
+        const friendBuild = {
+          myFactionId: cur.activeFactionId,
+          savedRosters: { ...cur.rostersByFaction, [mine.factionId]: mine },
+        };
+        cur.setActiveFactionId(factionId);
+        set({
+          friendBuild,
+          rostersByFaction: {},
+          roster: half ?? { ...createEmptyRoster(getFactionConfig(factionId)), battleSize: mine.battleSize },
+          replacedRoster: null,
+          removedUnits: [],
+          builderStep: half ? 'config' : 'pick',
+          builderOpenUnitId: null,
+          activeTab: 'builder',
+        });
+      },
+      finishFriendBuild: (keep = true) => {
+        const { friendBuild, roster: theirs, setActiveFactionId, opponentRoster } = get();
+        if (!friendBuild) return;
+        setActiveFactionId(friendBuild.myFactionId);
+        const kept = keep && theirs.units.length > 0;
+        set({
+          friendBuild: null,
+          rostersByFaction: friendBuild.savedRosters,
+          roster: friendBuild.savedRosters[friendBuild.myFactionId] ?? createEmptyRoster(getFactionConfig(friendBuild.myFactionId)),
+          opponentRoster: kept ? theirs : opponentRoster,
+          replacedRoster: null,
+          removedUnits: [],
+          builderStep: 'config',
+          builderOpenUnitId: null,
+          activeTab: 'battle',
+        });
+        if (kept) get().showToast('朋友的軍隊設成對手了，你的軍表沒有變', 'success');
       },
 
       startQuickBattle: () => {
@@ -1266,7 +1339,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: 1,
                 turn: b.goingFirst ? 'mine' : 'opponent',
                 phase: 'command',
-                message: `部署完成！${getTurnOwnerZh(b, b.goingFirst ? 'mine' : 'opponent')}先手，進入第 1 回合指揮階段。`,
+                message: `部署完成！${getTurnOwnerZh(b, b.goingFirst ? 'mine' : 'opponent')}先手，進入第 1 輪指揮階段。`,
               },
               ...b.logs,
             ],
@@ -1419,7 +1492,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: b.round,
                 turn: b.activeTurn,
                 phase: b.phase,
-                message: `${isKeyObserver ? '觀測單位' : '部隊'}「${nextUnit.nameZh}」於第 ${b.round} 回合被消滅`,
+                message: `${isKeyObserver ? '觀測單位' : '部隊'}「${nextUnit.nameZh}」於第 ${b.round} 輪被消滅`,
               },
               ...b.logs.slice(0, 49),
             ],
@@ -1737,7 +1810,7 @@ export const useAppStore = create<AppStoreState>()(
         if (cur.oppCpDiscardRound === cur.round) {
           return {
             cpGranted: false,
-            message: `${getSideLabels(cur).opponent}第 ${cur.round} 回合已經用棄牌換過 1 CP`,
+            message: `${getSideLabels(cur).opponent}第 ${cur.round} 輪已經用棄牌換過 1 CP`,
           };
         }
         get().updateBattleWithUndo((b) => {
@@ -1798,7 +1871,7 @@ export const useAppStore = create<AppStoreState>()(
                 round: b.round,
                 turn: b.activeTurn,
                 phase: b.phase,
-                message: `完成次要任務「${secName}」計入 +${vp} VP（R${targetRound} 次要累計 ${nextVal} VP）`,
+                message: `完成次要任務「${secName}」計入 +${vp} VP（第 ${targetRound} 輪次要累計 ${nextVal} VP）`,
               },
               ...b.logs.slice(0, 49),
             ],
@@ -1919,6 +1992,7 @@ export const useAppStore = create<AppStoreState>()(
         replacedRoster: state.replacedRoster,
         readyMadeStamp: state.readyMadeStamp,
         opponentRoster: state.opponentRoster,
+        friendBuild: state.friendBuild,
         battle: state.battle?.isPracticePresetBattle
           ? state.battlesByFaction[state.activeFactionId] ?? null
           : state.battle,
@@ -1943,6 +2017,7 @@ export const useAppStore = create<AppStoreState>()(
           ...saved,
           roster: healRoster(saved.roster),
           opponentRoster: healRoster(saved.opponentRoster) ?? null,
+          friendBuild: healFriendBuild(saved.friendBuild),
           rostersByFaction: Object.fromEntries(
             Object.entries(saved.rostersByFaction ?? {}).flatMap(([fid, r]) => {
               const healed = healRoster(r);
@@ -2082,8 +2157,8 @@ export const useAppStore = create<AppStoreState>()(
             activeBattle && !activeBattle.isPracticePresetBattle && undoSteps.length > 0
               ? { [activeBattle.hostFactionId ?? activeBattle.factionId]: undoSteps }
               : {},
-          ...(lastTab === 'glossary'
-            ? { activeTab: lastTab }
+          ...(lastTab === 'glossary' || persisted.friendBuild
+            ? { activeTab: lastTab === 'glossary' ? lastTab : ('builder' as const) }
             : isOngoing
               ? { activeTab: 'battle' as const }
               : {}),

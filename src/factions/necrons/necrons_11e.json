@@ -93,7 +93,7 @@
           "restrictionEn": "NECRONS model only.",
           "restrictionZh": "僅限死靈模型。",
           "textEn": "Once per battle end of opponent's turn: lift unengaged unit into Reserves and Deep Strike next Movement phase (even T1!).",
-          "textZh": "每場 1 次於對手回合結束收回預備隊，下回合我方移動階段直接深打空降（含第 1 回合）！",
+          "textZh": "每場 1 次於對手回合結束收回預備隊，下回合我方移動階段直接深打空降（含第 1 輪）！",
           "reaction": {
             "phases": [
               "fight"

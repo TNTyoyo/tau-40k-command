@@ -381,7 +381,7 @@ export const BattleHudPage: React.FC = () => {
     guardTouch(() => {
       const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
       const missedZh = endWithMissedCp(switchToMyTurn);
-      notify(`已一鍵切回我方回合（R${nextRound} 指揮階段）${missedZh}`, 'success');
+      notify(`已一鍵切回我方回合（第 ${nextRound} 輪指揮階段）${missedZh}`, 'success');
     });
   };
 
@@ -389,7 +389,7 @@ export const BattleHudPage: React.FC = () => {
     guardTouch(() => {
       const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
       const missedZh = endWithMissedCp(switchToOpponentTurn);
-      notify(`已一鍵切至對手回合（R${nextRound} 防禦反應模式）${missedZh}`, 'info');
+      notify(`已一鍵切至對手回合（第 ${nextRound} 輪防禦反應模式）${missedZh}`, 'info');
     });
   };
 
@@ -434,7 +434,7 @@ export const BattleHudPage: React.FC = () => {
       if (!next || next.isFinished) return;
       const slot = next.players?.[getActivePlayer(next)];
       notify(
-        `${isSinglePhone ? '已交棒，' : ''}第 ${next.round} 回合：輪到${slot?.factionNameZh ?? '對手'}的指揮階段${missedZh}`,
+        `${isSinglePhone ? '已交棒，' : ''}第 ${next.round} 輪：輪到${slot?.factionNameZh ?? '對手'}的指揮階段${missedZh}`,
         'success'
       );
     });
@@ -492,7 +492,7 @@ export const BattleHudPage: React.FC = () => {
   };
 
   const nextPhaseButtonLabel = (() => {
-    if (battle.phase === 'fight' && isFinalTurn(battle)) return '結束第 5 回合 → 看最終比分';
+    if (battle.phase === 'fight' && isFinalTurn(battle)) return '結束第 5 輪 → 看最終比分';
     if (isOpponentTurn) {
       if (battle.phase === 'command') return `${side.opponent}指揮完成 → 進入移動階段`;
       if (battle.phase === 'movement') return `${side.opponent}移動完成 → 進入射擊階段`;
@@ -787,7 +787,7 @@ export const BattleHudPage: React.FC = () => {
               onClick={() => setScoreEditOpen(true)}
               className="min-h-[44px] px-2.5 rounded-lg border border-[var(--border-strong)] text-xs font-bold cursor-pointer shrink-0"
             >
-              改各回合
+              改各輪
             </button>
           </div>
 
@@ -1293,7 +1293,7 @@ export const BattleHudPage: React.FC = () => {
                       >
                         <Crown className="w-3 h-3 shrink-0" />
                         <span>
-                          來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每戰輪限 1 次）
+                          來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每輪限 1 次）
                         </span>
                       </span>
                     ) : canClaimWarlordBonusCp && warlordBonusClaimedThisRound && warlordCpAbility ? (
@@ -1303,7 +1303,7 @@ export const BattleHudPage: React.FC = () => {
                       >
                         <Crown className="w-3 h-3 shrink-0 opacity-70" />
                         <span>
-                          來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本戰輪 +1 CP 已領 ✓）
+                          來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本輪 +1 CP 已領 ✓）
                         </span>
                       </span>
                     ) : isWarlordDestroyed && warlordCpAbility ? (
@@ -1521,7 +1521,7 @@ export const BattleHudPage: React.FC = () => {
                         >
                           <Crown className="w-3 h-3 shrink-0" />
                           <span>
-                            來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每戰輪限 1 次）
+                            來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每輪限 1 次）
                           </span>
                         </span>
                       ) : canClaimWarlordBonusCp && warlordBonusClaimedThisRound && warlordCpAbility ? (
@@ -1531,7 +1531,7 @@ export const BattleHudPage: React.FC = () => {
                         >
                           <Crown className="w-3 h-3 shrink-0 opacity-70" />
                           <span>
-                            來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本戰輪 +1 CP 已領 ✓）
+                            來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本輪 +1 CP 已領 ✓）
                           </span>
                         </span>
                       ) : isWarlordDestroyed && warlordCpAbility ? (
@@ -1667,7 +1667,7 @@ export const BattleHudPage: React.FC = () => {
                   <div className="flex items-center gap-1.5 text-xs font-black">
                     <Rocket className="w-4 h-4" />
                     {battle.round >= 3
-                      ? `第 3 回合最後期限！尚有 ${unitsInReserves.length} 隊預備隊須進場`
+                      ? `第 3 輪最後期限！尚有 ${unitsInReserves.length} 隊預備隊須進場`
                       : `增援降落（尚有 ${unitsInReserves.length} 隊在預備隊 / 深打）`}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -2771,7 +2771,7 @@ export const BattleHudPage: React.FC = () => {
                       <div key={l.id} className="tac-inset px-2.5 py-2">
                         <div className="text-xs font-mono-hud text-[var(--text-muted)] flex justify-between">
                           <span>
-                            R{l.round} · {l.phase}
+                            第 {l.round} 輪 · {l.phase}
                           </span>
                           <span>{l.timestamp}</span>
                         </div>
@@ -2874,7 +2874,7 @@ export const BattleHudPage: React.FC = () => {
             </div>
             <div className="tac-inset p-3.5 space-y-1 text-center">
               <div className="text-xs font-mono-hud text-[var(--text-muted)]">
-                目前進度：第 {battle.round} / 5 戰輪
+                目前進度：第 {battle.round} / 5 輪
               </div>
               <div className="text-2xl font-black font-mono-hud">
                 <span className="text-[var(--faction-text)]">我方 {totals.myTotal}</span>

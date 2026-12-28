@@ -120,7 +120,7 @@ const FrontLine: React.FC<{ summary: ReportSummary }> = ({ summary }) => {
   const row = 'grid grid-cols-[minmax(0,1fr)_4.75rem_minmax(0,1fr)] items-center gap-2';
   return (
     <section data-testid="report-front-line" className={`${PLATE} p-4 space-y-3`}>
-      <h3 className="gd-title text-base font-black">每回合得分</h3>
+      <h3 className="gd-title text-base font-black">每輪得分</h3>
       <div className={`${row} text-sm font-bold`}>
         <span className="text-right leading-snug text-[var(--faction-text)]">{summary.mineZh}</span>
         <span />
@@ -149,7 +149,7 @@ const FrontLine: React.FC<{ summary: ReportSummary }> = ({ summary }) => {
               </span>
             ))}
             <span className="order-2 text-center text-xs font-bold leading-tight text-[var(--text-muted)]">
-              第 {r.round} 回合
+              第 {r.round} 輪
               {r.partial && <span className="block">打到一半</span>}
             </span>
           </li>
@@ -195,7 +195,7 @@ const Muster: React.FC<{ name: string; left: number; total: number; fallen?: str
     {fallen && (
       <p className="text-sm leading-relaxed text-[var(--text-muted)]">
         <b className="text-[var(--text-main)]">陣亡：</b>
-        {fallen.length > 0 ? fallen.join('、') : '沒有登記'}
+        {fallen.length > 0 ? fallen.join('、') : '沒有整隊陣亡'}
       </p>
     )}
   </div>
@@ -233,7 +233,7 @@ const Chronicle: React.FC<{ summary: ReportSummary }> = ({ summary }) =>
       <div className="px-4 pb-4 space-y-4">
         {summary.events.map((e) => (
           <div key={e.round} className="gd-chronicle space-y-1.5">
-            <h4 className="text-sm font-black">第 {e.round} 回合</h4>
+            <h4 className="text-sm font-black">第 {e.round} 輪</h4>
             <ul className="space-y-1.5">
               {e.messages.map((m, i) => (
                 <li key={i} className="text-sm leading-relaxed text-[var(--text-muted)]">
@@ -321,7 +321,7 @@ const NoReports: React.FC<{ hasBattle: boolean; onSample: () => void }> = ({ has
     <section data-testid="report-empty" className={`${PLATE} gd-dispatch gd-dispatch-empty p-5 pb-40 space-y-4 text-center`}>
       <h2 className="text-2xl font-black">還沒有戰報</h2>
       <p className="text-sm leading-relaxed">
-        打完 5 個回合按「存成戰報」，這裡會告訴你贏在哪、輸在哪。想提早結束，到「實戰中」最下面按「提早結束，存戰報」。
+        打完 5 輪按「存成戰報」，這裡會告訴你贏在哪、輸在哪。想提早結束，到「實戰中」最下面按「提早結束，存戰報」。
       </p>
       <button type="button" onClick={() => setActiveTab(hasBattle ? 'battle' : 'builder')} className={MAIN_BTN}>
         {hasBattle ? '回到這場對戰' : '去組軍隊開戰'}

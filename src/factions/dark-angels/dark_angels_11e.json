@@ -62,7 +62,7 @@
           "restrictionEn": "DEATHWING model with Deep Strike only.",
           "restrictionZh": "限具深打的死翼角色 (DEATHWING)",
           "textEn": "The bearer's unit can arrive from Strategic Reserves / Deep Strike in the Reinforcements step of your first, second, or third Movement phase (Turn 1 Deep Strike).",
-          "textZh": "裝備者所屬死翼單位可於「第 1 回合」增援步驟即執行深打降落（T1 深打壓制）！",
+          "textZh": "裝備者所屬死翼單位可於「第 1 輪」增援步驟即執行深打降落（T1 深打壓制）！",
           "eligibleUnitIds": [
             "sm-captain-terminator",
             "sm-chaplain-terminator",
@@ -265,7 +265,7 @@
           "restrictionEn": "RAVENWING FLY or MOUNTED unit only.",
           "restrictionZh": "限鴉翼飛行或騎乘單位 (RAVENWING)",
           "textEn": "This unit can arrive from Strategic Reserves in the Reinforcements step of your first Movement phase (Turn 1 Ingress).",
-          "textZh": "鴉翼單位專屬升級：可於「第 1 回合」增援步驟即從戰略預備隊進場（T1 側翼切入）！",
+          "textZh": "鴉翼單位專屬升級：可於「第 1 輪」增援步驟即從戰略預備隊進場（T1 側翼切入）！",
           "eligibleUnitIds": [
             "da-land-speeder-vengeance",
             "da-nephilim-jetfighter",

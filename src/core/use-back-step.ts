@@ -28,9 +28,11 @@ export function createBackStack(history: BackHistory, later: (fn: () => void) =>
   };
   return {
     sync,
-    add(run: () => void): () => void {
+    /** base 是墊底的一步：不管什麼時候加，都最後才輪到它 */
+    add(run: () => void, base = false): () => void {
       const step = { run };
-      steps.push(step);
+      if (base) steps.unshift(step);
+      else steps.push(step);
       sync();
       return () => {
         steps.splice(steps.indexOf(step), 1);
@@ -62,7 +64,7 @@ function getBackStack() {
 }
 
 /** active 時，手機的返回鍵改成執行 onBack（關視窗、回上一步）。後開的先關。 */
-export function useBackStep(active: boolean, onBack: () => void): void {
+export function useBackStep(active: boolean, onBack: () => void, base = false): void {
   const latest = useRef(onBack);
   latest.current = onBack;
   useEffect(() => {
@@ -71,6 +73,6 @@ export function useBackStep(active: boolean, onBack: () => void): void {
       stack.sync();
       return;
     }
-    return stack.add(() => latest.current());
+    return stack.add(() => latest.current(), base);
   }, [active]);
 }

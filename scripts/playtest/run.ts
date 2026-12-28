@@ -125,7 +125,7 @@ async function setup(A: Phone, B: Phone) {
     story.push(`${p.who}貼上代碼，成功載入對手的${FACTION[p.foe]}。`);
     await p.tap(p.btn('下一步：'), '精靈 1→2'); await p.snap('wizard-mission');
     const m = await p.text();
-    if (/R1.{0,3}R5 回合結束/.test(m)) r1Scores = true;
+    if (/第 1.5 輪回合結束/.test(m)) r1Scores = true;
     await p.tap(p.btn('下一步：'), '精靈 2→3');
     await p.tap(p.btn(/鈦帝國.*＝ 進攻方/), '設定進攻方'); // 約定鈦帝國＝進攻方
     await p.tap(p.btn('下一步：'), '精靈 3→4'); await p.tap(p.btn('下一步：'), '精靈 4→5');
@@ -234,7 +234,7 @@ async function veteranProbes(browser: any) {
   await Promise.all([
     (async () => { // 練習局重新整理
       const { ctx, page, p } = await open();
-      await p.tap(p.id('onboarding-preset-practice'), '練習'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('onboarding-start-practice'), '開始練習');
+      await p.tap(p.id('onboarding-newcomer'), '新手專區'); await p.tap(p.id('onboarding-preset-practice'), '練習'); await p.tap(p.id('onboarding-faction-tau'), '鈦帝國'); await p.tap(p.id('onboarding-start-practice'), '開始練習');
       for (let i = 0; i < 4; i++) await p.tap(p.id('guided-primary-next'), '下一步');
       const before = (await p.text()).match(/第 \d\/7 步/)?.[0]?.replace(/\s+/g, ' ');
       await page.reload(); await page.waitForTimeout(1200);
@@ -244,7 +244,7 @@ async function veteranProbes(browser: any) {
     })(),
     (async () => { // 陣營小測驗：6 題答完，用推薦的陣營開打
       const { ctx, p, page } = await open();
-      await p.tap(p.id('onboarding-quiz'), '陣營小測驗');
+      await p.tap(p.id('onboarding-newcomer'), '新手專區'); await p.tap(p.id('onboarding-quiz'), '陣營小測驗');
       for (let i = 0; i < 6; i++) { await p.tap(page.locator('[data-testid^=faction-quiz-option-]:visible').nth(i % 4), `第 ${i + 1} 題`); await page.waitForTimeout(DOUBLE_TAP_MS); }
       notes.quiz = `${await p.id('faction-quiz-style').innerText()}：${await p.id('faction-quiz-best').getAttribute('data-faction')}`;
       await p.tap(p.id('faction-quiz-try'), '用推薦的陣營試玩'); await p.tap(p.id('onboarding-start-practice'), '開始練習');
@@ -254,7 +254,7 @@ async function veteranProbes(browser: any) {
     (async () => { // 1 分鐘體驗：每一隊都打完一局，不留下任何存檔
       const { ctx, page, p } = await open(); const ends: string[] = [];
       const saved = () => page.evaluate(() => JSON.stringify(localStorage)); const before = await saved();
-      await p.tap(p.id('onboarding-one-minute'), '1 分鐘體驗');
+      await p.tap(p.id('onboarding-newcomer'), '新手專區'); await p.tap(p.id('onboarding-one-minute'), '1 分鐘體驗');
       for (const [side, spot] of [['space-marines', 'objective'], ['tyranids', 'ruins'], ['tau', 'objective']]) {
         await p.tap(p.id(`one-minute-side-${side}`), `當${side}`); await page.waitForTimeout(500); await p.tap(p.id(`one-minute-${spot}`), '選位置');
         for (let i = 0; i < 8 && (await p.id('one-minute-play').getAttribute('data-step')) !== 'result'; i++) {
@@ -272,7 +272,7 @@ async function veteranProbes(browser: any) {
     (async () => { // 新手常搞錯的規則：四組每題都答得完，不改存檔；詞典裡的看圖練習開得了也關得掉
       const { ctx, page, p } = await open(); let answered = 0;
       const saved = () => page.evaluate(() => JSON.stringify(localStorage)); const before = await saved();
-      await p.tap(p.id('onboarding-lessons'), '新手常搞錯的規則');
+      await p.tap(p.id('onboarding-newcomer'), '新手專區'); await p.tap(p.id('onboarding-lessons'), '新手常搞錯的規則');
       await p.tap(p.id('lesson-terrain-open'), '三種地形'); await p.tap(p.id('lesson-terrain-back'), '回題目清單');
       for (const group of ['sight', 'shoot', 'move', 'damage']) {
         await p.tap(p.id(`lesson-group-${group}`), `題目：${group}`);
@@ -283,7 +283,7 @@ async function veteranProbes(browser: any) {
         if (!(await p.id('lesson-summary').count())) log(VET, '新手常搞錯的規則', 'bug', `「${group}」這組走不到重點整理`);
         await p.tap(p.id('lesson-to-menu'), '回題目清單');
       }
-      await p.tap(page.getByLabel('返回首頁'), '返回首頁'); await p.tap(p.id('onboarding-rule-lookup'), '查規則');
+      await p.tap(page.getByLabel('返回新手專區'), '返回新手專區'); await p.tap(page.getByLabel('返回首頁'), '返回首頁'); await p.tap(p.id('onboarding-rule-lookup'), '查規則');
       await p.tap(p.id('lesson-link').first(), '看圖練習');
       if (!(await p.id('lesson-play').or(p.id('lesson-terrain')).count())) log(VET, '看圖練習', 'bug', '詞典的看圖練習打不開');
       await p.tap(p.id('lesson-close'), '關掉練習');
@@ -363,7 +363,7 @@ async function veteranProbes(browser: any) {
       if (bro.lostWounds !== 8) log(VET, '擲骰卡扣血', 'bug', notes.coachD6);
       await p.tap(p.id('switch-hud-classic'), '熟手清單');
       const s0 = await p.state(); await p.tap(p.id('dual-quick-handoff-btn'), '交棒'); await page.waitForTimeout(200); const s1 = await p.state();
-      const toast = (await page.locator('body').innerText()).match(/第 \d 回合：輪到[^\n]*/)?.[0] ?? '';
+      const toast = (await page.locator('body').innerText()).match(/第 \d 輪：輪到[^\n]*/)?.[0] ?? '';
       notes.handoff = `射擊階段按上方「結束回合」：提示「${toast}」，實際 ${s1.phase} 階段、輪到${FACTION[s1.turn]}`;
       if (s0.phase !== 'fight' && s1.turn === s0.turn) { log(VET, '單機雙人交棒', 'bug', `${notes.handoff}。回合沒有結束，只前進了一個階段並換了視角`); await page.screenshot({ path: `${OUT}/probe-handoff.png` }); }
       await ctx.close();

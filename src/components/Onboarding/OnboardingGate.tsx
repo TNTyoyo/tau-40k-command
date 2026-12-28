@@ -1,17 +1,16 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  Dices,
   Eye,
   ArrowRight,
   BookOpen,
   CheckCircle2,
   Compass,
   Moon,
-  Play,
   Search,
   Sparkles,
   Sun,
+  Swords,
 } from 'lucide-react';
 import { evaluateRoster } from '../../core/builder-engine.ts';
 import {
@@ -45,6 +44,9 @@ const BEGINNER_PICKS: Record<string, string> = {
   orks: '有官方入門盒',
 };
 
+/** 從新手專區進去的畫面，返回時回新手專區 */
+const BACK_TO_NEWCOMER: readonly GateIntent[] = ['one-minute', 'quiz', 'pick-preset', 'lessons'];
+
 const HOME_LOOKUP_KEY = 'home-rule-lookup';
 const readHomeLookup = (): string | null => {
   try {
@@ -59,7 +61,43 @@ const LIT_CARD =
 const PLAIN_CARD =
   'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer';
 
-type GateIntent = 'menu' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup' | 'one-minute' | 'lessons' | 'quiz';
+type GateIntent = 'menu' | 'newcomer' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup' | 'one-minute' | 'lessons' | 'quiz';
+
+/** 首頁和新手專區共用的大按鈕：一句標題、一句說明 */
+const HomeCard: React.FC<{
+  testId: string;
+  titleZh: string;
+  noteZh: string;
+  onClick: () => void;
+  icon?: React.ComponentType<{ className?: string }>;
+  /** 有先後順序時顯示的號碼 */
+  step?: number;
+  /** 最推薦的那一張 */
+  lit?: boolean;
+}> = ({ testId, titleZh, noteZh, onClick, icon: Icon, step, lit }) => (
+  <button
+    type="button"
+    data-testid={testId}
+    onClick={onClick}
+    className={`w-full min-h-[84px] text-left rounded-2xl p-4 flex items-center gap-3 ${lit ? LIT_CARD : PLAIN_CARD}`}
+  >
+    {step && (
+      <span
+        className={`w-9 h-9 shrink-0 rounded-full border-2 flex items-center justify-center text-base font-black ${
+          lit ? 'border-current' : 'border-[var(--faction-primary)] text-[var(--faction-text)]'
+        }`}
+      >
+        {step}
+      </span>
+    )}
+    {Icon && <Icon className={`w-6 h-6 shrink-0 ${lit ? '' : 'text-[var(--faction-text)]'}`} />}
+    <span className="min-w-0 flex-1">
+      <span className="block text-base font-black">{titleZh}</span>
+      <span className={`block text-sm mt-1 leading-snug ${lit ? 'opacity-95' : 'text-[var(--text-muted)]'}`}>{noteZh}</span>
+    </span>
+    <ArrowRight className="w-5 h-5 shrink-0" />
+  </button>
+);
 
 export const OnboardingGate: React.FC = () => {
   const {
@@ -144,7 +182,8 @@ export const OnboardingGate: React.FC = () => {
   }, [groupFilter, search]);
 
   const isGateOpen = !hasCompletedOnboarding || onboardingOpen;
-  const goBack = () => setIntent(intent === 'confirm-practice' ? practiceFrom : 'menu');
+  const goBack = () =>
+    setIntent(intent === 'confirm-practice' ? practiceFrom : BACK_TO_NEWCOMER.includes(intent) ? 'newcomer' : 'menu');
   useBackStep(isGateOpen && intent !== 'menu', () => {
     // 測驗做到一半，返回鍵先回上一題
     if (intent === 'quiz' && quiz.step > 0) setQuiz({ ...quiz, step: quiz.step - 1 });
@@ -179,7 +218,7 @@ export const OnboardingGate: React.FC = () => {
         const fid = resumableBattle.hostFactionId ?? resumableBattle.factionId;
         const cfg = getFactionConfig(fid);
         const phaseZh = PHASE_LABEL_ZH[resumableBattle.phase] ?? resumableBattle.phase;
-        return `${cfg.nameZh} · 第 ${resumableBattle.round} 回合 ${phaseZh}`;
+        return `${cfg.nameZh} · 第 ${resumableBattle.round} 輪・${phaseZh}`;
       })()
     : '';
 
@@ -208,7 +247,7 @@ export const OnboardingGate: React.FC = () => {
               type="button"
               onClick={goBack}
               className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] flex items-center justify-center text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
-              aria-label={intent === 'one-minute' || intent === 'lessons' || intent === 'quiz' ? '返回首頁' : intent === 'rule-lookup' ? '返回首頁' : '返回上一題'}
+              aria-label={BACK_TO_NEWCOMER.includes(intent) ? '返回新手專區' : intent === 'confirm-practice' ? '返回上一頁' : '返回首頁'}
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
@@ -219,6 +258,8 @@ export const OnboardingGate: React.FC = () => {
             <div className="text-sm font-black truncate">
               {intent === 'menu'
                 ? '40K 新手對戰助手'
+                : intent === 'newcomer'
+                  ? '新手專區'
                 : intent === 'pick-owned'
                   ? '選你要組的陣營'
                   : intent === 'confirm-practice'
@@ -262,7 +303,7 @@ export const OnboardingGate: React.FC = () => {
       {/* Main Content */}
       <main
         className={`relative flex-1 w-full mx-auto px-5 flex flex-col justify-between gap-6 ${
-          intent === 'menu' || intent === 'one-minute' || intent === 'lessons' || intent === 'quiz' ? 'py-4' : 'py-6'
+          intent === 'menu' || intent === 'newcomer' || intent === 'one-minute' || intent === 'lessons' || intent === 'quiz' ? 'py-4' : 'py-6'
         } ${intent === 'rule-lookup' ? 'max-w-3xl' : intent === 'one-minute' ? 'demo-main' : intent === 'lessons' ? 'lesson-main' : 'max-w-lg'}`}
       >
         {intent === 'menu' ? (
@@ -273,164 +314,42 @@ export const OnboardingGate: React.FC = () => {
                   你現在想做什麼？
                 </h1>
                 <div aria-hidden="true" className="gd-rule" />
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  雙方輪流行動，各動一次算 1 輪，打完 5 輪後任務分數高的人獲勝。請準備模型、一把六面骰和英吋量尺。
-                </p>
-                <details data-testid="onboarding-what-to-bring" className="text-sm">
-                  <summary className="min-h-[44px] py-3 font-bold cursor-pointer">第一次開打要準備什麼？</summary>
-                  <ul className="pb-2 space-y-1 leading-relaxed text-[var(--text-muted)]">
-                    <li>• 兩個人，各一支軍隊。還沒買模型，可以先用紙片或瓶蓋代替。</li>
-                    <li>• 六面骰：一把，10 到 20 顆比較順手。</li>
-                    <li>• 有「英吋」刻度的捲尺，移動和射程都用它量。</li>
-                    <li>• 一張桌子，加上幾個書本或盒子當地形。</li>
-                    <li>• 這支手機：記分數、血量，也會告訴你每一步做什麼。</li>
-                  </ul>
-                </details>
               </div>
 
               <div className="space-y-3.5">
-                {isFirstVisit && (
-                  <button
-                    type="button"
-                    data-testid="onboarding-one-minute"
-                    onClick={() => setIntent('one-minute')}
-                    className={`w-full min-h-[92px] text-left rounded-2xl p-4 ${LIT_CARD}`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-base font-black flex items-center gap-2">
-                        <Dices className="w-5 h-5 shrink-0" />
-                        第一次聽說？先玩 1 分鐘
-                      </span>
-                      <ArrowRight className="w-5 h-5 shrink-0" />
-                    </div>
-                    <p className="text-sm mt-1.5 opacity-95 leading-snug">
-                      不用模型，不用懂規則，手機幫你擲骰子。
-                    </p>
-                  </button>
-                )}
-
-                {/* 第一次來的人看得到的位置：接在 1 分鐘體驗後面 */}
-                <button
-                  type="button"
-                  data-testid="onboarding-lessons"
-                  onClick={() => setIntent('lessons')}
-                  className={`w-full min-h-[76px] text-left rounded-2xl p-4 ${PLAIN_CARD}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-base font-black flex items-center gap-2">
-                      <Eye className="w-5 h-5 text-[var(--faction-text)] shrink-0" />
-                      老手也常錯，你能猜對幾題？
-                    </span>
-                    <ArrowRight className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
-                  </div>
-                  <p className="text-sm mt-1 text-[var(--text-muted)] leading-snug">
-                    看圖猜打不打得到，不用先懂規則。
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  data-testid="onboarding-quiz"
-                  onClick={startQuiz}
-                  className={`w-full min-h-[76px] text-left rounded-2xl p-4 ${PLAIN_CARD}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-base font-black flex items-center gap-2">
-                      <Sparkles className="w-5 h-5 text-[var(--faction-text)] shrink-0" />
-                      你適合哪個陣營？
-                    </span>
-                    <ArrowRight className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
-                  </div>
-                  <p className="text-sm mt-1 text-[var(--text-muted)] leading-snug">6 題小測驗，從 29 個陣營裡挑出你的。</p>
-                </button>
-
-                {/* Primary Option 1 */}
-                <button
-                  type="button"
-                  data-testid="onboarding-owned-models"
-                  onClick={() => setIntent('pick-owned')}
-                  className={`w-full min-h-[92px] text-left rounded-2xl p-4 ${isFirstVisit ? PLAIN_CARD : LIT_CARD}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-base font-black">1. 用我手上的模型組軍隊</span>
-                    <ArrowRight className="w-5 h-5 shrink-0" />
-                  </div>
-                  <p className="text-sm mt-1.5 opacity-95 leading-snug">
-                    勾選你擁有的單位與人數，自動算分、白話糾錯，還有 500 分入門練習局。
-                  </p>
-                </button>
-
-                {/* Secondary Option 2 */}
-                <button
-                  type="button"
-                  data-testid="onboarding-preset-practice"
-                  onClick={() => setIntent('pick-preset')}
-                  className={`w-full min-h-[84px] text-left rounded-2xl p-4 ${PLAIN_CARD}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-base font-bold flex items-center gap-2">
-                      <Play className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
-                      2. 還沒有模型？先試玩一局
-                    </span>
-                    <ArrowRight className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
-                  </div>
-                  <p className="text-sm mt-1.5 text-[var(--text-muted)] leading-snug">
-                    軍隊和對手都幫你準備好，選個陣營就開打。桌上先拿紙片或瓶蓋代替模型也行。
-                  </p>
-                </button>
-
-                {/* Conditional Option 3 */}
                 {resumableBattle && (
-                  <button
-                    type="button"
-                    data-testid="onboarding-resume-battle"
+                  <HomeCard
+                    lit
+                    testId="onboarding-resume-battle"
+                    icon={Compass}
+                    titleZh="繼續上次對戰"
+                    noteZh={resumableMeta}
                     onClick={handleResume}
-                    className="w-full min-h-[78px] text-left rounded-2xl p-4 border border-[var(--faction-primary)]/50 bg-[var(--bg-surface-2)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-base font-bold flex items-center gap-2">
-                        <Compass className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
-                        3. 繼續上次對戰
-                      </span>
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--faction-soft)] text-[var(--faction-text)]">
-                        偵測到存檔
-                      </span>
-                    </div>
-                    <p className="text-sm mt-1 text-[var(--text-muted)]">{resumableMeta}</p>
-                  </button>
+                  />
                 )}
-
-                <button
-                  type="button"
-                  data-testid="onboarding-rule-lookup"
+                <HomeCard
+                  lit={isFirstVisit}
+                  testId="onboarding-newcomer"
+                  icon={Sparkles}
+                  titleZh="我是新手，帶我入門"
+                  noteZh="先玩 1 分鐘、找適合的陣營、打練習局。不用先有模型。"
+                  onClick={() => setIntent('newcomer')}
+                />
+                <HomeCard
+                  lit={!isFirstVisit && !resumableBattle}
+                  testId="onboarding-owned-models"
+                  icon={Swords}
+                  titleZh="組軍隊，開始對戰"
+                  noteZh="勾選手上的模型，自動算分。也可以直接用配好的軍隊。"
+                  onClick={() => setIntent('pick-owned')}
+                />
+                <HomeCard
+                  testId="onboarding-rule-lookup"
+                  icon={BookOpen}
+                  titleZh="查一條規則"
+                  noteZh="看不懂遊戲裡的詞？打字搜尋。"
                   onClick={() => setIntent('rule-lookup')}
-                  className="w-full min-h-[56px] text-left rounded-2xl px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
-                >
-                  <span className="text-base font-bold flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
-                    查一條規則
-                  </span>
-                  <span className="block text-xs mt-0.5 text-[var(--text-muted)]">
-                    看不懂遊戲裡的詞？打字搜尋
-                  </span>
-                </button>
-
-                {!isFirstVisit && (
-                  <button
-                    type="button"
-                    data-testid="onboarding-one-minute"
-                    onClick={() => setIntent('one-minute')}
-                    className="w-full min-h-[56px] text-left rounded-2xl px-4 py-2 border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer"
-                  >
-                    <span className="text-base font-bold flex items-center gap-2">
-                      <Dices className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
-                      1 分鐘體驗
-                    </span>
-                    <span className="block text-xs mt-0.5 text-[var(--text-muted)]">
-                      想介紹給朋友？不用模型就能玩
-                    </span>
-                  </button>
-                )}
+                />
               </div>
             </div>
 
@@ -454,10 +373,63 @@ export const OnboardingGate: React.FC = () => {
               <p className="text-xs text-[var(--text-muted)]">
                 {savedRosterCount > 0
                   ? `已偵測到 ${savedRosterCount} 份本機陣營軍表，所有選項皆不會覆蓋`
-                  : '隨時可從右上角 ⚙️ 設定重回「新手首頁」'}
+                  : '進去之後想回到這裡，按右上角的 ⚙️ 設定，再按「新手首頁」'}
               </p>
             </div>
           </>
+        ) : intent === 'newcomer' ? (
+          <div className="space-y-4" data-testid="onboarding-newcomer-zone">
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">照順序來就好，想跳過也可以。</p>
+            <div className="space-y-3">
+              <HomeCard
+                lit={isFirstVisit}
+                testId="onboarding-one-minute"
+                step={1}
+                titleZh="先玩 1 分鐘"
+                noteZh="不用模型，不用懂規則，手機幫你擲骰子。"
+                onClick={() => setIntent('one-minute')}
+              />
+              <HomeCard
+                testId="onboarding-quiz"
+                step={2}
+                titleZh="找到適合你的陣營"
+                noteZh="6 題小測驗，從 29 個陣營裡挑出你的。"
+                onClick={startQuiz}
+              />
+              <HomeCard
+                testId="onboarding-preset-practice"
+                step={3}
+                titleZh="打一場練習局"
+                noteZh="軍隊和對手都配好了，沒有模型就用紙片或瓶蓋代替。"
+                onClick={() => setIntent('pick-preset')}
+              />
+            </div>
+            <div className="space-y-3 pt-1">
+              <HomeCard
+                testId="onboarding-lessons"
+                icon={Eye}
+                titleZh="看圖猜規則"
+                noteZh="老手也常錯，你能猜對幾題？"
+                onClick={() => setIntent('lessons')}
+              />
+              <details
+                data-testid="onboarding-what-to-bring"
+                className="rounded-2xl border border-[var(--border-main)] px-4 text-sm"
+              >
+                <summary className="min-h-[48px] py-3.5 font-bold cursor-pointer">第一次開打要準備什麼？</summary>
+                <ul className="pb-3 space-y-1 leading-relaxed text-[var(--text-muted)]">
+                  <li>• 兩個人，各一支軍隊。還沒買模型，可以先用紙片或瓶蓋代替。</li>
+                  <li>• 六面骰：一把，10 到 20 顆比較順手。</li>
+                  <li>• 有「英吋」刻度的捲尺，移動和射程都用它量。</li>
+                  <li>• 一張桌子，加上幾個書本或盒子當地形。</li>
+                  <li>• 這支手機：記分數、血量，也會告訴你每一步做什麼。</li>
+                </ul>
+                <p className="pb-3 leading-relaxed text-[var(--text-muted)]">
+                  雙方輪流行動，各動一次算 1 輪，打完 5 輪後任務分數高的人獲勝。
+                </p>
+              </details>
+            </div>
+          </div>
         ) : intent === 'rule-lookup' ? (
           <GlossaryPage lookupOnly />
         ) : intent === 'lessons' ? (

@@ -111,8 +111,6 @@ test('P2 #3: Shared UI, core rules, and non-T\'au post-match debrief contain zer
   assert.equal(hudSrc.includes('武藝／FTGG'), false);
   const cardSrc = fs.readFileSync('src/components/Builder/UnitConfigCard.tsx', 'utf8');
   assert.ok(cardSrc.includes('datasheet.droneRule'));
-  const metaSrc = fs.readFileSync('src/components/Meta/MetaPage.tsx', 'utf8');
-  assert.ok(metaSrc.includes('已完成 11 版上線'));
 });
 
 test('P2 #4: Clean CK/IK stale armyRule fields, complete faction metadata, and MFM v1.6 / Meta terminology', () => {
@@ -129,15 +127,7 @@ test('P2 #4: Clean CK/IK stale armyRule fields, complete faction metadata, and M
     assert.ok(f.sourceLabel?.trim(), `${entry.id} missing top-level sourceLabel`);
   }
 
-  const byFaction = new Map(metaWeeklyRaw.winrates.map((w) => [w.faction, w]));
-  assert.equal(byFaction.get('Aeldari')?.factionZh, '艾達靈族');
-  assert.equal(byFaction.get('Adeptus Custodes')?.factionZh, '帝皇禁軍');
-  assert.equal(byFaction.get('Imperial Agents')?.factionZh, '帝國特勤');
-  assert.equal(byFaction.get("T'au Empire")?.codexVersion, '11E Faction Pack / MFM v1.6');
-  assert.equal(
-    metaWeeklyRaw.winrates.some((w) => /MFM v1\.4|11e Index/i.test(w.codexVersion)),
-    false
-  );
+  assert.equal(metaWeeklyRaw.lists.some((l) => /MFM v1\.4|11e Index/i.test(l.pointsVersion)), false);
 
   assert.equal(
     GLOSSARY_ENTRIES.some((e) => /MFM v1\.4/i.test(e.sourceLabel ?? '')),
@@ -157,7 +147,7 @@ test('P2 #5: Zero Simplified Chinese characters & hardened sitewide 29-faction a
     'src/components/SetupWizard/SetupWizardPage.tsx',
     'src/components/BattleHUD/BattleHudPage.tsx',
     'src/components/Builder/UnitConfigCard.tsx',
-    'src/components/Meta/MetaPage.tsx',
+    'src/components/Builder/ReferenceListsSection.tsx',
     'src/factions/chaos-daemons/glossary-tips.ts',
     'src/data/core-rules-11e.json',
     'src/data/meta-weekly.json',

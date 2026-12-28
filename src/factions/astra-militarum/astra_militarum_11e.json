@@ -1694,7 +1694,7 @@
           ],
           "turn": "your",
           "whenEn": "Reinforcements step from R2+.",
-          "whenZh": "第 2 回合起增援步驟。",
+          "whenZh": "第 2 輪起增援步驟。",
           "targetEn": "One TITANIC unit in Reserves.",
           "targetZh": "預備隊中的超重坦。",
           "effectEn": "Arrive wholly within 8\" of edge and >6\" from enemies.",
@@ -1815,7 +1815,7 @@
           "restrictionEn": "Militarum Tempestus Officer only.",
           "restrictionZh": "僅限暴風兵軍官。",
           "textEn": "In your first Movement phase, this unit can make an ingress move (Turn 1 Deep Strike!).",
-          "textZh": "第 1 回合我方移動階段即可直接深度打擊空降進場！",
+          "textZh": "第 1 輪我方移動階段即可直接深度打擊空降進場！",
           "eligibleUnitIds": [
             "am-militarum-tempestus-command-squad"
           ]

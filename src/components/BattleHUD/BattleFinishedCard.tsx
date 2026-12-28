@@ -31,7 +31,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
           <DieSkull className="w-16 h-16" />
         </span>
         <div>
-          <div className="text-sm font-bold text-[var(--text-muted)]">5 個回合都打完了，對局結束</div>
+          <div className="text-sm font-bold text-[var(--text-muted)]">5 輪都打完了，對局結束</div>
           <h2 className="mt-1 text-2xl font-black">{verdict}</h2>
         </div>
         <div className="grid grid-cols-2 gap-2.5">
@@ -99,7 +99,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
       </section>
       <details className="gd-plate rounded-2xl border border-[var(--border-main)] bg-[var(--bg-surface)]">
         <summary className="min-h-[44px] px-4 py-3 text-sm font-bold cursor-pointer">
-          分數不對？修改各回合分數
+          分數不對？修改各輪分數
         </summary>
         <div className="p-2">
           <ScoreboardPage embedded />

@@ -25,7 +25,7 @@ export const TeachingStagesPanel: React.FC<{
       </summary>
       <div className="px-3 pb-3 space-y-1.5">
         <p className="px-1 text-xs text-[var(--text-muted)] leading-relaxed">
-          建議第 1 回合只玩移動和射擊，第 2 回合起一次加一項。
+          建議第 1 輪只玩移動和射擊，第 2 輪起一次加一項。
         </p>
         {TEACHING_STAGES.map(({ id, labelZh, hintZh }) => (
           <SwitchRow

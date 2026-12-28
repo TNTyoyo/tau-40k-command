@@ -128,7 +128,7 @@ export const GateOfInfinityWidget: React.FC = () => {
               )}
             </div>
             <div className="text-[11px] text-[var(--text-muted)]">
-              對手近戰階段結束時，勾選未接戰單位收起進戰略預備隊；下個我方移動階段可空降進場（含第 1 回合）。
+              對手近戰階段結束時，勾選未接戰單位收起進戰略預備隊；下個我方移動階段可空降進場（含第 1 輪）。
             </div>
           </div>
         </div>
@@ -236,7 +236,7 @@ export const GateOfInfinityWidget: React.FC = () => {
         ) : (
           <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
-            小提醒：無限之門收起的單位下個我方移動階段即可空降（第 1 回合亦不例外）。
+            小提醒：無限之門收起的單位下個我方移動階段即可空降（第 1 輪亦不例外）。
           </span>
         )}
       </div>

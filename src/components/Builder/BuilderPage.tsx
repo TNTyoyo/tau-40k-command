@@ -34,6 +34,8 @@ export const BuilderPage: React.FC = () => {
     removedUnits,
     restoreRemovedUnit,
     restoreReplacedRoster,
+    friendBuild,
+    finishFriendBuild,
   } = useAppStore();
   const [filter, setFilter] = useState<PickFilter>('ALL');
   const fixRef = useRef<HTMLDivElement | null>(null);
@@ -131,10 +133,12 @@ export const BuilderPage: React.FC = () => {
   const handlePrimary = () => {
     if (isEmpty) {
       showToast('先勾選至少 1 個單位', 'info');
+      document.querySelector('[data-testid="pick-list"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else if (step === 'pick') {
       setBuilderStep('config');
     } else if (canStartBattle) {
-      startNewBattleWizard();
+      if (friendBuild) finishFriendBuild();
+      else startNewBattleWizard();
     } else {
       fixRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const next = blocking[0];
@@ -150,6 +154,25 @@ export const BuilderPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-4" data-testid="model-checklist-builder">
+      {friendBuild && (
+        <section
+          data-testid="friend-build-banner"
+          className="rounded-2xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] px-3 py-2.5 flex items-center justify-between gap-3"
+        >
+          <p className="min-w-0 text-sm leading-snug">
+            <b className="block">換朋友組軍隊</b>
+            組好會回到開打前的問題。你自己的軍表收好了，不會被改到。
+          </p>
+          <button
+            type="button"
+            data-testid="friend-build-cancel"
+            onClick={() => finishFriendBuild(false)}
+            className="min-h-[44px] px-2 shrink-0 text-sm font-bold underline underline-offset-4 cursor-pointer"
+          >
+            取消
+          </button>
+        </section>
+      )}
       <section className="gd-muster-head rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 space-y-2.5">
         <label className="flex items-center justify-between gap-3 text-sm font-bold">
           這場打多大？
@@ -349,7 +372,7 @@ export const BuilderPage: React.FC = () => {
               </>
             ) : canStartBattle ? (
               <>
-                下一步：選對手開戰 <ArrowRight className="w-5 h-5" />
+                {friendBuild ? '組好了，回去開打' : '下一步：選對手開戰'} <ArrowRight className="w-5 h-5" />
               </>
             ) : (
               `先處理上面 ${blocking.length || 1} 個提醒`

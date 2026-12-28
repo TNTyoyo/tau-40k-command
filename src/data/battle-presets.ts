@@ -291,7 +291,7 @@ export const SECONDARY_OBJECTIVE_CATALOG: SecondaryObjectiveMeta[] = [
   },
   {
     name: '固守要塞 (Defend Stronghold)',
-    conditionZh: '第 2 回合起，我方控制自己的本陣據點。',
+    conditionZh: '第 2 輪起，我方控制自己的本陣據點。',
     myTurnVp: [],
     oppTurnVp: [3, 5],
     vpSummaryZh: '控制本陣據點 3 VP ／ 且我方部署區內沒有敵人 5 VP',
@@ -317,7 +317,7 @@ export const SECONDARY_OBJECTIVE_CATALOG: SecondaryObjectiveMeta[] = [
     myTurnVp: [5],
     oppTurnVp: [],
     vpSummaryZh: '5 VP',
-    freeRedraw: { when: 'round1', labelZh: '第 1 回合抽到：免費換一張', toDeck: true },
+    freeRedraw: { when: 'round1', labelZh: '第 1 輪抽到：免費換一張', toDeck: true },
   },
   {
     name: '中央地帶 (Centre Ground)',
@@ -348,7 +348,7 @@ export const SECONDARY_OBJECTIVE_CATALOG: SecondaryObjectiveMeta[] = [
     myTurnVp: [3, 5],
     oppTurnVp: [],
     vpSummaryZh: '1 支 3 VP ／ 2 支以上 5 VP',
-    freeRedraw: { when: 'round1', labelZh: '第 1 回合抽到：免費換一張', toDeck: true },
+    freeRedraw: { when: 'round1', labelZh: '第 1 輪抽到：免費換一張', toDeck: true },
   },
   {
     name: '擊毀載具 (Bring It Down)',

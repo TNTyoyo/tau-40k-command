@@ -1,6 +1,6 @@
 import { PRACTICE_500_UNIT_IDS } from '../data/practice-500-lists.ts';
 import type { ArmyRoster, RosterUnit } from '../types/schema.ts';
-import { createDefaultRosterUnit } from './builder-engine.ts';
+import { createDefaultRosterUnit, evaluateRoster } from './builder-engine.ts';
 import { FACTION_CATALOG } from './faction-catalog.ts';
 import type { FactionConfig } from './faction-config.ts';
 import { attachUnattachedSupports } from './roster-attachments.ts';
@@ -72,6 +72,23 @@ export function getReadyRoster(cfg: FactionConfig, size: ReadyRosterSize): ArmyR
   const roster =
     small ?? structuredClone(size === '2000' ? cfg.defaultRoster : (cfg.starter1000Roster ?? cfg.defaultRoster));
   return attachUnattachedSupports(roster, cfg.baseline);
+}
+
+/**
+ * 分數最接近 points 的現成軍表。沿用自己那邊的規模，才不會一個 1,000 分、一個 500 分。
+ * 自選的軍表常常離上限很遠（例如 445 / 1,000），照規模配對手會一開始就輸一半。
+ */
+export function getClosestReadyRoster(
+  cfg: FactionConfig,
+  points: number,
+  battleSize: ArmyRoster['battleSize']
+): ArmyRoster {
+  const candidates = (['500', '1000', '2000'] as const).map((size) => {
+    const roster = getReadyRoster(cfg, size);
+    return { roster, gap: Math.abs(evaluateRoster(roster, cfg.baseline, cfg.validators).totalPoints - points) };
+  });
+  const best = candidates.reduce((a, b) => (b.gap < a.gap ? b : a));
+  return { ...best.roster, battleSize };
 }
 
 /** The ready-made size this list was loaded from, or null for the player's own list. */

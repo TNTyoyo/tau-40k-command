@@ -40,7 +40,7 @@ test('不能用的計謀，不管從哪裡按都不會扣 CP', () => {
     battle: { ...realBattle('dark-angels'), activeTurn: 'opponent', phase: 'movement', round: 1, myCp: 2 },
     battleUndoStack: [],
   });
-  assert.deepEqual(store().castStratagem(rapid), { ok: false, error: '第 1 回合不能用' });
+  assert.deepEqual(store().castStratagem(rapid), { ok: false, error: '第 1 輪不能用' });
   assert.equal(store().battle!.myCp, 2);
   assert.equal(store().battleUndoStack.length, 0);
 
