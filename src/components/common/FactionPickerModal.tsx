@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { Check, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
 import {
   FACTION_CATALOG,
@@ -134,6 +135,7 @@ export const FactionPickerModal: React.FC<FactionPickerModalProps> = ({
   const [search, setSearch] = useState('');
   const [activeGroup, setActiveGroup] = useState<'all' | FactionGroupId>('all');
 
+  useBackStep(isOpen, onClose);
   useEffect(() => {
     if (!isOpen) return;
     setShowPlanned(false);

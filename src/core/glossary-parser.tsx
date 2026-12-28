@@ -1,5 +1,6 @@
 import { GlossaryLessonLink } from '../components/Learn/LessonLink.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useBackStep } from './use-back-step.ts';
 import { AlertTriangle, ArrowLeft, Sparkles, X } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore.ts';
 import type { GlossaryEntry } from '../types/schema.ts';
@@ -163,6 +164,7 @@ export const GlossarySheet: React.FC<{
   const entry = trail.at(-1) ?? opened;
   const previous = trail.at(-2) ?? opened;
   const cardRef = useRef<HTMLDivElement>(null);
+  useBackStep(true, () => (trail.length > 0 ? setTrail((t) => t.slice(0, -1)) : onClose()));
   useEffect(() => {
     if (cardRef.current) cardRef.current.scrollTop = 0;
   }, [entry.id]);

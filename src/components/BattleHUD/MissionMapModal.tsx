@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { Map as MapIcon, Sparkles, Swords, X } from 'lucide-react';
 import {
   FORCE_DISPOSITION_MAP,
@@ -20,6 +21,7 @@ export const MissionMapModal: React.FC<MissionMapModalProps> = ({
   onClose,
   battle,
 }) => {
+  useBackStep(isOpen, onClose);
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {

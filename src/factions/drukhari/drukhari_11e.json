@@ -835,6 +835,7 @@
     },
     {
       "id": "drukhari-spectacle-of-spite",
+      "helpZh": "女巫每回合多一種強化",
       "nameEn": "Spectacle of Spite",
       "nameZh": "怨恨盛宴（2 DP · [WYCH CULT 互斥]・六大戰鬥藥劑！）",
       "dpCost": 2,

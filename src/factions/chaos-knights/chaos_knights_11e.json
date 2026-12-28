@@ -194,6 +194,7 @@
     },
     {
       "id": "ck-traitoris-lance",
+      "helpZh": "多選一種恐懼能力",
       "nameEn": "Traitoris Lance",
       "nameZh": "叛徒矛陣（恐懼典範）",
       "dpCost": 2,
@@ -1269,6 +1270,7 @@
     },
     {
       "id": "ck-iconoclast-fiefdom",
+      "helpZh": "帶盟友一起上場、搶據點",
       "nameEn": "Iconoclast Fiefdom",
       "nameZh": "破像領地（混沌凡人奴僕混編）",
       "dpCost": 1,

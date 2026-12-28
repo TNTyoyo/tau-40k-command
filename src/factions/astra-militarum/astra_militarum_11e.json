@@ -1363,6 +1363,7 @@
     },
     {
       "id": "am-armoured-infantry",
+      "helpZh": "坦克也能聽軍官指揮",
       "nameEn": "Armoured Infantry",
       "nameZh": "裝甲步兵團（11E 新分遣隊・2 DP・全軍官指揮裝甲＋輕甲散兵機動）",
       "dpCost": 2,
@@ -1568,6 +1569,7 @@
     },
     {
       "id": "am-steel-hammer",
+      "helpZh": "超重型坦克更強",
       "nameEn": "Steel Hammer",
       "nameZh": "鋼鐵巨鎚（11E 新分遣隊・2 DP・毒刃超重坦角色化＋貼臉爆破無減益）",
       "dpCost": 2,

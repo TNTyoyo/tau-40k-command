@@ -223,6 +223,7 @@
     },
     {
       "id": "ia-veiled-blade",
+      "helpZh": "刺客的招式能多用一次",
       "nameEn": "Veiled Blade Elimination Force",
       "nameZh": "隱刃刺殺特遣隊（1DP 刺客廳特化）",
       "dpCost": 1,

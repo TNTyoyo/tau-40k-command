@@ -1071,5 +1071,195 @@
     "opponent": "chaos-daemons",
     "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
     "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "186040748-1",
+    "level": "new",
+    "experience": "大學社團招新時被拉來，下週就要跟學長打第一場",
+    "goal": "5 分鐘內搞懂這遊戲在玩什麼，再決定要不要入坑",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "燈光很暗的地下室",
+    "network": "網路正常",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "aeldari",
+    "opponent": "space-wolves",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-2",
+    "level": "new",
+    "experience": "玩卡牌遊戲的人，想知道這個好不好上手",
+    "goal": "還沒選陣營，想靠這個網站決定玩哪一個",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "網路正常",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "還沒選，自己在網站上挑",
+    "opponent": "aeldari",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-3",
+    "level": "new",
+    "experience": "幫孩子買了入門盒的家長，要先學會才能陪他玩",
+    "goal": "打完後看戰報，想知道自己為什麼輸",
+    "personality": "怕按錯，一直找復原",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "orks",
+    "opponent": "adepta-sororitas",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-4",
+    "level": "new",
+    "experience": "玩鋼彈和塗裝，買戰鎚只為了塗，第一次想下場打",
+    "goal": "教旁邊的人玩，邊玩邊解釋",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "imperial-agents",
+    "opponent": "leagues-of-votann",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "186040748-5",
+    "level": "old",
+    "experience": "有五個陣營，常換軍隊測試",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "捷運上單手操作",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "dark-angels",
+    "opponent": "custodes",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "882991788-1",
+    "level": "new",
+    "experience": "路過模型店被展示桌吸引，什麼都還沒買，怕太貴太難",
+    "goal": "記錄次要任務並確認得分條件",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "網路正常",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "space-marines",
+    "opponent": "ultramarines",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "882991788-2",
+    "level": "new",
+    "experience": "看過戰鎚小說和動畫，認得角色，沒碰過規則",
+    "goal": "跟另一個也沒玩過的朋友，兩個人照著畫面打第一局",
+    "personality": "什麼都想自訂，討厭被引導",
+    "situation": "燈光很暗的地下室",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "tyranids",
+    "opponent": "drukhari",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "882991788-3",
+    "level": "new",
+    "experience": "退休後想找新嗜好，眼睛容易累，學得慢但很認真",
+    "goal": "從開局打完第一個完整回合",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "捷運上單手操作",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "tau",
+    "opponent": "custodes",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "直接用現成範本"
+  },
+  {
+    "id": "882991788-4",
+    "level": "new",
+    "experience": "玩過戰鎚的電玩，喜歡世界觀，不知道桌上要怎麼玩",
+    "goal": "打到一半接手朋友的手機繼續玩",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "網路正常",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "death-guard",
+    "opponent": "space-marines",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "882991788-5",
+    "level": "old",
+    "experience": "店家員工，每週帶新客人打體驗局",
+    "goal": "用手上現有的模型湊出一份合法軍表",
+    "personality": "專門嘗試奇怪的操作，看會不會壞",
+    "situation": "比賽計時中，剩 20 分鐘",
+    "network": "網路正常",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "necrons",
+    "opponent": "adeptus-mechanicus",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]

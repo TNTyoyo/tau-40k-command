@@ -227,6 +227,7 @@
     },
     {
       "id": "dg-champions-of-contagion",
+      "helpZh": "每回合可以換一種瘟疫效果",
       "nameEn": "Champions of Contagion",
       "nameZh": "瘟疫冠軍（每輪切瘟疫・雙領袖先手）",
       "dpCost": 2,
@@ -1446,6 +1447,7 @@
     },
     {
       "id": "dg-paragons-of-putrescence",
+      "helpZh": "角色的光環範圍更大",
       "nameEn": "Paragons of Putrescence",
       "nameZh": "腐敗典範（1 DP・角色光環 +3\"）",
       "dpCost": 1,

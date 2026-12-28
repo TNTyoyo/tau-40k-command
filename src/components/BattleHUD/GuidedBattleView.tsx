@@ -1,3 +1,4 @@
+import { getPlainScoring } from '../../core/mission-plain.ts';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { canUnitDeepStrike } from '../../core/builder-engine.ts';
 import {
@@ -288,7 +289,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       ? getAttackingUnits(battle, activeRoster, factionConfig.baseline, 'ranged')
       : [];
   const halfShot = shooters.filter((u) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline) > 0);
-  const notShotCount = shooters.filter((u) => !u.hasShot).length;
+  // 只打了一把武器的隊伍也算還沒打完，和清單上的「已射擊 0/9 隊」對得起來
+  const notShotCount = shooters.filter((u) => !u.hasShot || halfShot.includes(u)).length;
 
   // Sideways phones only show about 280px: skip the score bar and land on what to do now
   const stepTopRef = useRef<HTMLDivElement>(null);
@@ -479,6 +481,47 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const renderMission = (owner: 'mine' | 'opponent') => {
     const mission = owner === 'mine' ? myMission : oppMission;
     if (!mission) return null;
+    if (isSimplified) {
+      const { setupZh, nowZh } = getPlainScoring(mission, battle.round);
+      return (
+        <div data-testid={`guided-mission-${owner}`} className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2">
+          <div className="text-sm font-bold">
+            {isSinglePhone ? `${owner === 'mine' ? side.mine : side.opponent}` : owner === 'mine' ? '你' : '對手'}這回合怎麼得分
+          </div>
+          {isRound1PrimaryLocked(battle) && battle.round === 1 ? (
+            <p className="text-sm">這副任務牌第 1 回合還不算分，先往據點移動。</p>
+          ) : nowZh.length === 0 ? (
+            <p className="text-sm">第 {battle.round} 回合還沒有分數可拿，先往據點移動。</p>
+          ) : (
+            nowZh.map(({ whenZh, itemsZh }) => (
+              <div key={whenZh} className="space-y-1">
+                <div className="text-xs font-bold text-[var(--faction-text)]">{whenZh}</div>
+                <ul className="space-y-1 text-sm leading-relaxed">
+                  {itemsZh.map((item) => (
+                    <li key={item}>• {item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
+          {setupZh.map((line) => (
+            <p key={line} className="text-sm leading-relaxed">{line}</p>
+          ))}
+          <details className="text-xs">
+            <summary className="min-h-[44px] py-3 font-bold text-[var(--text-muted)] cursor-pointer">
+              任務「{mission.nameZh}」完整條件
+            </summary>
+            <ul className="pb-1 space-y-1 leading-relaxed">
+              {mission.scoringBulletsZh.map((line) => (
+                <li key={line}>• {line}</li>
+              ))}
+              {mission.actionZh && <li className="text-[var(--text-muted)]">動作：{mission.actionZh}</li>}
+            </ul>
+          </details>
+          {owner === 'mine' && mission.actionZh && activeStep === 'command' && <ActionHowTo />}
+        </div>
+      );
+    }
     return (
       <div data-testid={`guided-mission-${owner}`} className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-1.5">
         <div className="text-sm font-bold">
@@ -1457,7 +1500,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                       : '完成，下一步'}
               {activeStep === 'shooting' && notShotCount > 0 && (
                 <span data-testid="guided-not-shot" className="block text-xs font-bold leading-tight">
-                  還有 {notShotCount} 隊沒射擊
+                  還有 {notShotCount} 隊沒打完
                 </span>
               )}
             </span>

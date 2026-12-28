@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { Calculator, X } from 'lucide-react';
 import { formatKeywordZh, KeywordPill, RuleText } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
@@ -148,6 +149,7 @@ export const LookupSheet: React.FC<{
   footer?: React.ReactNode;
   children: React.ReactNode;
 }> = ({ title, subtitle, testId, onClose, footer, children }) => {
+  useBackStep(true, onClose);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();

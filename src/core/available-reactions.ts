@@ -142,7 +142,8 @@ function getAbilityReactions(view: ActiveBattleState, cpTaught: boolean): Reacti
     const key = `${source.nameEn}|${source.textEn}|${source.textZh}`;
     const item = found.get(key) ?? {
       id: source.id,
-      nameZh: `${prefixZh}${source.nameZh ?? source.nameEn}`,
+      // 名字後面括號裡的速記（「敵進 8" 走 D6"」）下面都有完整說明，新手看了只會更亂
+      nameZh: `${prefixZh}${(source.nameZh ?? source.nameEn).replace(/（[^）]*）$/, '')}`,
       strat: null,
       kindZh: prefixZh ? '強化' : '部隊能力',
       checkZh: '下面寫的時機、距離和次數。',

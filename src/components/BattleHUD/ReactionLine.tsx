@@ -109,13 +109,23 @@ export const ReactionLine: React.FC<{ battle: ActiveBattleState }> = ({ battle }
           <summary className="min-h-[44px] py-2 flex items-center gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <Zap className="w-4 h-4 shrink-0 text-[var(--accent-gold)]" />
             <span className="min-w-0 flex-1">
-              <b className="block">
-                {ownerZh === '你' ? '你現在' : ownerZh}可以反應：{items[0].nameZh}
-                {items.length > 1 && <span className="whitespace-nowrap"> 等 {items.length} 個</span>}
-              </b>
-              <span className="block text-xs text-[var(--text-muted)]">
-                {cp !== null && `${ownerZh}有 ${cp} CP・`}條件請自行確認
-              </span>
+              {cp === null ? (
+                // 簡化模式：先說「可以不管」，招式名稱點開再看
+                <>
+                  <b className="block">{ownerZh}有 {items.length} 個部隊能力，這時候剛好能用</b>
+                  <span className="block text-xs text-[var(--text-muted)]">第一次玩可以先跳過，想用再點開看</span>
+                </>
+              ) : (
+                <>
+                  <b className="block">
+                    {ownerZh === '你' ? '你現在' : ownerZh}可以反應：{items[0].nameZh}
+                    {items.length > 1 && <span className="whitespace-nowrap"> 等 {items.length} 個</span>}
+                  </b>
+                  <span className="block text-xs text-[var(--text-muted)]">
+                    {ownerZh}有 {cp} CP・條件請自行確認
+                  </span>
+                </>
+              )}
               {noteZh && <span className="block text-xs">{noteZh}</span>}
             </span>
             <span aria-hidden="true">▾</span>

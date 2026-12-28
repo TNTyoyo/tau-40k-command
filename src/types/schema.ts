@@ -251,6 +251,8 @@ export interface Stratagem {
 }
 
 export interface Detachment {
+  /** 新手看的一句話：這個分遣隊幫你什麼。程式從規則文字猜不準時才寫 */
+  helpZh?: string;
   id: string;
   nameEn: string;
   nameZh?: string;

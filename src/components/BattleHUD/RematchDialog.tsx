@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { X } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState } from '../../types/schema.ts';
@@ -12,6 +13,7 @@ export const RematchDialog: React.FC<{
 }> = ({ battle, saveReport, onClose }) => {
   const { startRematch, archiveCurrentBattle, showToast } = useAppStore();
 
+  useBackStep(true, onClose);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();

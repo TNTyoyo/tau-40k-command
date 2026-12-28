@@ -91,7 +91,7 @@ export const DetachmentSection: React.FC<{
               '例外：這個規模可以超過上限，改帶一個 3 DP 的，但不能再搭別的。'}
           </p>
           <div className="flex items-center gap-1 text-xs text-[var(--text-muted)] leading-relaxed">
-            <span>分遣隊是全軍共用的打法，決定多一條規則、可選的強化和計謀。看每個分遣隊下面的說明，挑一個像你軍隊的就好，點別的就會換過去。</span>
+            <span>分遣隊是全軍共用的打法。每個下面都寫了它幫你什麼，挑一個你喜歡的就好。DP 夠就能多選幾個一起用；不夠時，點新的會換掉現在選的。</span>
             <RuleHintPopover
               title="分遣隊點數 (DP)"
               summaryZh="11 版允許混搭多個分遣隊，總 DP 不可超過規模上限（1,000 分 2 DP／2,000 分 3 DP；1,000 分可特例單選 1 個 3 DP 分遣隊），同互斥標籤限擇一。"
@@ -117,13 +117,15 @@ export const DetachmentSection: React.FC<{
                     {det.dpCost} DP
                   </span>
                 </span>
-                {focus && <span className="block text-xs font-bold text-[var(--faction-text)]">幫助：{focus}</span>}
-                <span
-                  data-testid={`det-plain-impact-${det.id}`}
-                  className="block text-xs text-[var(--text-muted)] leading-relaxed"
-                >
-                  {plain(getDetachmentPlainImpact(det))}
-                </span>
+                {focus && <span className="block text-sm font-bold text-[var(--faction-text)]">幫助：{focus}</span>}
+                {selected && (
+                  <span
+                    data-testid={`det-plain-impact-${det.id}`}
+                    className="block text-xs text-[var(--text-muted)] leading-relaxed"
+                  >
+                    {plain(getDetachmentPlainImpact(det))}
+                  </span>
+                )}
               </>
             );
             return (
@@ -151,14 +153,18 @@ export const DetachmentSection: React.FC<{
                     className="w-full min-h-[44px] p-3 text-left space-y-1 cursor-pointer"
                   >
                     {body}
-                    {pick && (pick.blockedZh || (active.length > 0 && pick.removed.length === 0)) && (
+                    {pick && (pick.blockedZh || active.length > 0) && (
                       <span data-testid={`detachment-note-${det.id}`} className="block text-xs font-bold text-amber-600">
-                        {pick.blockedZh ? `不能選：${pick.blockedZh}` : '可以和現在選的一起用'}
+                        {pick.blockedZh
+                          ? `不能選：${pick.blockedZh}`
+                          : pick.removed.length > 0
+                            ? `選了會換掉「${pick.removed.map(plainName).join('」「')}」`
+                            : '可以和現在選的一起用'}
                       </span>
                     )}
                   </button>
                 )}
-                <RuleDetails title={`完整規則：${det.ruleNameZh ?? det.ruleName}`}>
+                <RuleDetails title={`完整規則：${(det.ruleNameZh ?? det.ruleName).replace(/\s*（[^）]*）$/, '')}`}>
                   <RuleText text={det.ruleTextZh ?? det.ruleText} />
                 </RuleDetails>
               </div>

@@ -8,15 +8,20 @@ export interface QuickTargetTemplate {
   invuln?: string;
   wounds: number;
   models: number;
+  /** 給 [ANTI] 用；同一張牌可能是載具也可能是怪獸，擲骰卡上可以再改 */
+  keywords: string[];
 }
 
 /** Stand-ins for an opponent who does not use this app: round numbers, not any faction's datasheet. */
 export const QUICK_TARGET_TEMPLATES: QuickTargetTemplate[] = [
-  { id: 'infantry', nameZh: '輕／標準步兵', toughness: 4, save: '3+', wounds: 2, models: 5 },
-  { id: 'elite', nameZh: '重裝精銳／終結者', toughness: 5, save: '2+', invuln: '4+', wounds: 3, models: 5 },
-  { id: 'medium-vehicle', nameZh: '中型載具／無畏', toughness: 10, save: '2+', wounds: 12, models: 1 },
-  { id: 'heavy-vehicle', nameZh: '重型載具／大怪獸', toughness: 12, save: '3+', wounds: 16, models: 1 },
+  { id: 'infantry', nameZh: '輕／標準步兵', toughness: 4, save: '3+', wounds: 2, models: 5, keywords: ['INFANTRY'] },
+  { id: 'elite', nameZh: '重裝精銳／終結者', toughness: 5, save: '2+', invuln: '4+', wounds: 3, models: 5, keywords: ['INFANTRY'] },
+  { id: 'medium-vehicle', nameZh: '中型載具／無畏', toughness: 10, save: '2+', wounds: 12, models: 1, keywords: ['VEHICLE'] },
+  { id: 'heavy-vehicle', nameZh: '重型載具／大怪獸', toughness: 12, save: '3+', wounds: 16, models: 1, keywords: ['VEHICLE'] },
 ];
+
+export const getQuickTargetKeywords = (unitId: string): string[] =>
+  QUICK_TARGET_TEMPLATES.find((t) => `quick-target-${t.id}` === unitId)?.keywords ?? [];
 
 export const QUICK_TARGET_NAME_MAX = 20;
 

@@ -565,3 +565,39 @@ export function createDefaultRosterUnit(unit: UnitDatasheet): RosterUnit {
     selectedDrones: [],
   };
 }
+
+/** 讓某一位當戰帥（或沒有人當）時，軍表還有幾個錯誤；「還沒指定戰帥」不算 */
+function countErrorsWithWarlord(roster: ArmyRoster, faction: FactionBaselineData, instanceId: string | null): number {
+  const units = roster.units.map((u) => ({ ...u, isWarlord: u.instanceId === instanceId }));
+  return evaluateRoster({ ...roster, units }, faction).issues.filter(
+    (i) => i.severity === 'error' && i.code !== 'NO_WARLORD'
+  ).length;
+}
+
+/**
+ * 替玩家挑戰帥：各陣營「誰不能當、誰一定要當」都在自己的驗證裡，這裡只比誰當了錯誤最少。
+ * 沒有人能當就回傳 undefined，不硬塞一個會被說違規的。
+ */
+export function findWarlordCandidate(roster: ArmyRoster, faction: FactionBaselineData): string | undefined {
+  const roles = new Map(faction.units.map((u) => [u.id, u.role]));
+  let best: string | undefined;
+  let fewest = countErrorsWithWarlord(roster, faction, null) + 1;
+  for (const u of roster.units) {
+    const role = roles.get(u.unitId);
+    if (role !== 'Character' && role !== 'Epic Hero') continue;
+    const errors = countErrorsWithWarlord(roster, faction, u.instanceId);
+    if (errors < fewest) {
+      best = u.instanceId;
+      fewest = errors;
+    }
+  }
+  return best;
+}
+
+/** 剛加進角色時用：沒有戰帥就挑一位；現在這位不能當、換人就沒事，才換。 */
+export function pickWarlordAfterAdding(roster: ArmyRoster, faction: FactionBaselineData): string | undefined {
+  const current = roster.units.find((u) => u.isWarlord)?.instanceId;
+  const best = findWarlordCandidate(roster, faction);
+  if (!current || !best) return current ?? best;
+  return countErrorsWithWarlord(roster, faction, best) < countErrorsWithWarlord(roster, faction, current) ? best : current;
+}

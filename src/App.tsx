@@ -1,5 +1,6 @@
 import { version as siteVersion } from '../package.json';
 import React, { useEffect, useRef, useState } from 'react';
+import { useBackStep } from './core/use-back-step.ts';
 import {
   AlertTriangle,
   BarChart3,
@@ -141,6 +142,7 @@ export function App() {
   const [newVersion, setNewVersion] = useState(false);
   useEffect(() => watchForNewVersion(() => setNewVersion(true)), []);
   const [confirmFactoryResetOpen, setConfirmFactoryResetOpen] = useState(false);
+  useBackStep(confirmFactoryResetOpen, () => setConfirmFactoryResetOpen(false));
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
   const settingsMenuRef = useRef<HTMLDivElement | null>(null);
 
