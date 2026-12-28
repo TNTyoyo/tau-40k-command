@@ -289,7 +289,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       ? getAttackingUnits(battle, activeRoster, factionConfig.baseline, 'ranged')
       : [];
   const halfShot = shooters.filter((u) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline) > 0);
-  const notShotCount = shooters.filter((u) => !u.hasShot).length;
+  // 只打了一把武器的隊伍也算還沒打完，和清單上的「已射擊 0/9 隊」對得起來
+  const notShotCount = shooters.filter((u) => !u.hasShot || halfShot.includes(u)).length;
 
   // Sideways phones only show about 280px: skip the score bar and land on what to do now
   const stepTopRef = useRef<HTMLDivElement>(null);
@@ -1499,7 +1500,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                       : '完成，下一步'}
               {activeStep === 'shooting' && notShotCount > 0 && (
                 <span data-testid="guided-not-shot" className="block text-xs font-bold leading-tight">
-                  還有 {notShotCount} 隊沒射擊
+                  還有 {notShotCount} 隊沒打完
                 </span>
               )}
             </span>

@@ -12,7 +12,7 @@ import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
-import { countCrits, countPasses, rerollDice, rollDice, rollExpression, rollIgnoredWounds, type TrayCheck, type TrayDie } from '../../core/dice-tray.ts';
+import { countCrits, countPasses, rerollDice, rollDice, rollExpression, rollIgnoredWounds, splitDiceToRoll, type TrayCheck, type TrayDie } from '../../core/dice-tray.ts';
 import { describeTargetZh, getAntiKeywords, matchesTarget } from '../../core/weapon-keywords.ts';
 import { getOpponentLiveUnits, getQuickTargetKeywords } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
@@ -442,11 +442,12 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       planInput &&
       buildDiceCoachPlan({
         ...planInput,
+        hitDice: hitDiceCount ?? undefined,
         actualHits: actualHits ?? undefined,
         actualWounds: actualWounds ?? undefined,
         actualFailedSaves: actualFailedSaves ?? undefined,
       }),
-    [planInput, actualHits, actualWounds, actualFailedSaves]
+    [planInput, hitDiceCount, actualHits, actualWounds, actualFailedSaves]
   );
 
   const effects = plan?.effects;
@@ -566,7 +567,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               setHasCover(!hasCover);
             }, show: true },
           { label: '目標有隱匿 Stealth', testId: 'dice-toggle-stealth', on: targetHasStealth, toggle: () => setTargetHasStealth((v) => !v), show: targetHasStealth || !oppTarget || oppTarget.stealth },
-          { label: '在一半射程內', testId: 'dice-toggle-half-range', on: withinHalfRange, toggle: () => setWithinHalfRange((v) => !v), show: hasWeaponKeyword('RAPID FIRE') || hasWeaponKeyword('MELTA') },
+          { label: '在一半射程內', testId: 'dice-toggle-half-range', on: withinHalfRange, toggle: () => { setWithinHalfRange((v) => !v); setHitDiceCount(null); }, show: hasWeaponKeyword('RAPID FIRE') || hasWeaponKeyword('MELTA') },
           { label: '這回合移動不超過 3"', testId: 'dice-toggle-stationary', on: moved3OrLess, toggle: () => setMoved3OrLess((v) => !v), show: hasWeaponKeyword('HEAVY') },
           { label: 'FTGG 引導', testId: 'dice-toggle-guided', on: isGuided, toggle: () => setIsGuided((v) => !v), show: isTau && armyRulesOn },
           { label: '標記光無視掩體', testId: 'dice-toggle-markerlight', on: observerHasMarkerlight, toggle: () => setObserverHasMarkerlight((v) => !v), show: isTau && armyRulesOn && isGuided },
@@ -629,13 +630,15 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   // Nothing got through: the remaining steps have no dice, so the attack can end here
   const nothingLeft =
     !needsTarget && !unitDone && stepIdx < 3 && [plan?.carried.hits, plan?.carried.wounds, failedSaves][stepIdx] === 0;
+  const hitsCapped = Boolean(plan) && !plan!.attackRoll && !plan!.effects.torrent;
   const rollCounters = [
     {
       question: '剛才命中幾顆？',
       name: '命中數',
       actual: actualHits,
       value: plan?.carried.hits ?? 0,
-      max: Infinity,
+      // 顆數能在上面改的才擋；攻擊數要擲的和自動命中的改用下面的提醒，免得擋到別的規則多給的攻擊
+      max: hitsCapped ? plan!.maxHits : Infinity,
       set: (v: number) => {
         clearTraysFrom(0);
         setActualHits(v);
@@ -696,7 +699,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   // 擲得比平均差才提醒「指揮重擲」。豁免是對手擲的，只有共用手機時才在這裡提醒對方
   const averageOf = (actual: { hits?: number; wounds?: number }) =>
-    planInput ? buildDiceCoachPlan({ ...planInput, actualHits: actual.hits, actualWounds: actual.wounds }).carried : null;
+    planInput ? buildDiceCoachPlan({ ...planInput, hitDice: hitDiceCount ?? undefined, actualHits: actual.hits, actualWounds: actual.wounds }).carried : null;
   /** 用手機擲的，重擲也在手機上按，數字會自己改 */
   const rerollSteps = (tray: unknown, passZh: string, byHandZh: string) =>
     tray
@@ -762,7 +765,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     );
 
     if (stepIdx === 0) {
-      const fixedCount = hitDiceCount ?? plan.suggestedAttackCount;
+      const fixedCount = plan.suggestedAttackCount;
       const rollAttacks = () => {
         const attacks = plan.attackRoll ? plan.attackRoll.dice.map((d) => rollExpression(d)) : [];
         const total = plan.attackRoll ? attacks.reduce((a, b) => a + b, plan.attackRoll.plus) : fixedCount;
@@ -801,7 +804,12 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           options={options(
             <>
               {!plan.attackRoll && !hitTray && (
-                <TrayStepper labelZh="有的模型打不到，改成擲幾顆" value={fixedCount} min={1} max={120} onChange={setHitDiceCount} />
+                <TrayStepper labelZh="改成擲幾顆（例如有的模型打不到）" value={fixedCount} min={1} max={120} onChange={(v) => {
+                  setHitDiceCount(v);
+                  // 骰子變少了，命中數不能比骰子多
+                  const most = (plan.maxHits / fixedCount) * v;
+                  if (actualHits !== null && actualHits > most) rollCounters[0].set(most);
+                }} />
               )}
               {modRow('hit')}
             </>,
@@ -833,8 +841,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     }
 
     if (stepIdx === 1) {
-      const auto = Math.min(autoWounds, plan.carried.hits);
-      const toRoll = plan.carried.hits - auto;
+      const { toRoll, skipped: auto } = splitDiceToRoll(plan.carried.hits, autoWounds);
       if (plan.carried.hits === 0) return null;
       const crits = woundTray ? countCrits(woundTray, woundCheck.critNeeded!) : 0;
       return (
@@ -872,8 +879,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     }
 
     if (currentStep.isUnmodifiableFail || plan.carried.wounds === 0) return null;
-    const cannotBlock = Math.min(unblockable, plan.carried.wounds);
-    const toSave = plan.carried.wounds - cannotBlock;
+    const { toRoll: toSave, skipped: cannotBlock } = splitDiceToRoll(plan.carried.wounds, unblockable);
     return (
       <DiceTray
         key="save"
@@ -907,6 +913,14 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   };
 
   /** 傷害是骰子、或對手有不知痛時，也可以用手機擲 */
+  // 上面大字的顆數要和按鈕、實體骰一致：不用擲的先扣掉
+  const skippedDice =
+    plan && stepIdx === 1
+      ? splitDiceToRoll(plan.carried.hits, autoWounds)
+      : plan && stepIdx === 2 && !currentStep?.isUnmodifiableFail
+        ? splitDiceToRoll(plan.carried.wounds, unblockable)
+        : { toRoll: 0, skipped: 0 };
+
   const rollDamage = () => {
     if (!plan || !activeWeaponEntry) return;
     if (askIgnoredWounds) {
@@ -926,6 +940,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       }`
     );
   };
+
+  const hitsNoteZh =
+    stepIdx !== 0 || !plan || actualHits === null || actualHits < plan.maxHits
+      ? ''
+      : hitsCapped
+        ? hitTray || actualHits === 0
+          ? ''
+          : `最多就是 ${plan.maxHits} 顆。有規則多給骰子的話，先在上面「要改顆數」加。`
+        : actualHits > plan.maxHits
+          ? `這把最多命中 ${plan.maxHits} 顆，確定有別的規則多給攻擊嗎？`
+          : '';
 
   const renderActualCounter = () => {
     const c = rollCounters[stepIdx];
@@ -993,6 +1018,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             </button>
           )}
         </div>
+        {hitsNoteZh && (
+          <p data-testid="dice-hits-note" className="w-full text-[13px] font-bold text-[var(--status-warn-text)]">{hitsNoteZh}</p>
+        )}
         {zeroGuess && (
           <button
             type="button"
@@ -1257,8 +1285,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               <div className="rounded-xl bg-[var(--bg-inset)] p-3 text-center">
                 <div className="text-xs font-bold text-[var(--text-muted)]">{currentStep.diceCaptionZh ?? '要擲'}</div>
                 <div className="font-display text-2xl font-black tabular-nums mt-0.5 text-[var(--text-main)]">
-                  {currentStep.diceCountLabel}
+                  {skippedDice.skipped > 0 ? `${skippedDice.toRoll} 顆` : currentStep.diceCountLabel}
                 </div>
+                {skippedDice.skipped > 0 && (
+                  <div data-testid="dice-skipped" className="text-xs font-bold text-[var(--text-muted)]">
+                    另外 {skippedDice.skipped} 顆{stepIdx === 1 ? '直接致傷' : '不能擋'}
+                  </div>
+                )}
               </div>
               <div className="rounded-xl border border-[var(--faction-primary)]/60 bg-[var(--faction-soft)] p-3 text-center">
                 <div className="text-xs font-bold text-[var(--faction-text)]">{currentStep.thresholdCaptionZh ?? '成功門檻'}</div>

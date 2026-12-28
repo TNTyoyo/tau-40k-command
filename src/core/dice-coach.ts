@@ -108,6 +108,8 @@ export interface DiceCoachInput {
   /** 目標的關鍵字（整支部隊的都算），給 [ANTI] 用；不知道就不給 */
   targetKeywords?: string[];
   /** Actual dice results entered by player during tabletop play (optional override for next step's dice count). */
+  /** 玩家改過的命中骰顆數（例如有的模型打不到）；攻擊數固定的武器才用得到 */
+  hitDice?: number;
   actualHits?: number;
   actualWounds?: number;
   actualFailedSaves?: number;
@@ -140,6 +142,8 @@ export interface DiceCoachPlan {
   suggestedAttackCount: number;
   /** 每把武器的攻擊數要先擲骰時（例如 D6）才有，給擲骰器用；數字固定就是 null */
   attackRoll: { dice: string[]; plus: number } | null;
+  /** 照這把武器的規則，最多可能命中幾顆（連擊多出來的也算） */
+  maxHits: number;
   /** 給擲骰器用：擲出 6 或暴擊時會多發生什麼 */
   effects: { torrent: boolean; lethal: boolean; sustained: string; devastating: boolean; critWoundNeeded: number };
   damagePerHitLabel: string;
@@ -221,8 +225,10 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
 
   let diceCountLabel: string;
   let suggestedAttackCount: number;
+  let fullAttackCount = 0;
   if (isFixedNumeric) {
-    suggestedAttackCount = (parseInt(baseAtkExpr, 10) + bonusPerWeapon) * count;
+    fullAttackCount = (parseInt(baseAtkExpr, 10) + bonusPerWeapon) * count;
+    suggestedAttackCount = input.hitDice ?? fullAttackCount;
     diceCountLabel = `${suggestedAttackCount} 顆`;
   } else {
     suggestedAttackCount = Math.max(1, Math.round(calc.expectedAttacks));
@@ -235,6 +241,11 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
         dice: Array.from({ length: count }, () => attackDice).flat(),
         plus: (bonusPerWeapon + (/^\d+$/.test(baseAtkExpr) ? parseInt(baseAtkExpr, 10) : 0)) * count,
       };
+
+  const mostDice = attackRoll
+    ? attackRoll.dice.reduce((sum, d) => sum + getDamageRange(d).max, attackRoll.plus)
+    : suggestedAttackCount;
+  const maxHits = mostDice * (sustained ? 1 + getDamageRange(sustained).max : 1);
 
   // Step 1: Hit
   const hitReminders: string[] = [];
@@ -340,7 +351,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   }
 
   // Averages are carried on unrounded: rounding every step drifts away from the real average
-  const hitsExact = input.actualHits ?? Math.max(0, calc.expectedHits);
+  const hitsExact = input.actualHits ?? Math.max(0, calc.expectedHits) * (fullAttackCount > 0 ? suggestedAttackCount / fullAttackCount : 1);
   const woundInputCount = Math.round(hitsExact);
   const woundStep: DiceCoachStep = {
     id: 'wound',
@@ -453,6 +464,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     ignoresCoverNegatedByStealth: calc.ignoresCoverNegatedByStealth,
     suggestedAttackCount,
     attackRoll,
+    maxHits,
     effects: { torrent: isTorrent, lethal: isLethal, sustained, devastating: isDevastating, critWoundNeeded },
     damagePerHitLabel,
     damageRange,

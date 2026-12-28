@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createBackStack } from '../src/core/use-back-step.ts';
 import { createDefaultRosterUnit, evaluateRoster, findWarlordCandidate, pickWarlordAfterAdding } from '../src/core/builder-engine.ts';
 import { buildDiceCoachPlan, TARGET_PRESETS } from '../src/core/dice-coach.ts';
-import { countCrits, countPasses, isTrayPass, rerollableFails, rerollDice, rollDice, rollExpression, rollIgnoredWounds } from '../src/core/dice-tray.ts';
+import { countCrits, countPasses, isTrayPass, rerollableFails, rerollDice, rollDice, rollExpression, rollIgnoredWounds, splitDiceToRoll } from '../src/core/dice-tray.ts';
 import { FACTION_CATALOG, getFactionConfig } from '../src/core/faction-registry.ts';
 import { calculateQuickAttack11e } from '../src/core/math-engine.ts';
 import { getPlainScoring } from '../src/core/mission-plain.ts';
@@ -319,4 +319,44 @@ test('擲骰卡：命中、致傷、豁免和傷害都能用手機擲，手動�
   for (const s of ['clearTraysFrom(0);\n        setActualHits(v)', 'clearTraysFrom(1);\n        setActualWounds(v)', 'clearTraysFrom(2);\n        setActualFailedSaves(v)', 'dice-tray-damage']) {
     assert.ok(sheet.includes(s), s);
   }
+});
+
+test('擲骰卡：直接致傷或不能擋的骰子不算進「要擲」的大字', () => {
+  assert.deepEqual(splitDiceToRoll(3, 2), { toRoll: 1, skipped: 2 });
+  assert.deepEqual(splitDiceToRoll(3, 5), { toRoll: 0, skipped: 3 });
+  assert.deepEqual(splitDiceToRoll(4, 0), { toRoll: 4, skipped: 0 });
+  const sheet = read('components/BattleHUD/DiceStepCoachSheet.tsx');
+  assert.ok(sheet.includes('skippedDice.skipped > 0 ? `${skippedDice.toRoll} 顆` : currentStep.diceCountLabel'));
+});
+
+test('只打了一把武器的隊伍也算「還沒打完」，和清單的「已射擊」隊數一致', () => {
+  const view = read('components/BattleHUD/GuidedBattleView.tsx');
+  assert.ok(view.includes('!u.hasShot || halfShot.includes(u)'));
+  assert.ok(!view.includes('隊沒射擊\n'));
+});
+
+test('命中數不能比骰子多：21 顆骰最多 21 顆命中，連擊才會更多', () => {
+  const at = (attacks: string, keywords: string[], hitDice?: number) =>
+    buildDiceCoachPlan({
+      weapon: weapon(keywords, { attacks }), weaponCount: 7, targetToughness: 4, targetSave: 4, targetWounds: 1,
+      targetModels: 1, hasCover: false, hitDice,
+    });
+  assert.equal(at('3', ['ANTI-INFANTRY 4+']).maxHits, 21);
+  assert.equal(at('3', ['SUSTAINED HITS 1']).maxHits, 42);
+  assert.equal(at('3', ['SUSTAINED HITS D3']).maxHits, 84);
+  assert.equal(at('D6', []).maxHits, 42);
+  const sheet = read('components/BattleHUD/DiceStepCoachSheet.tsx');
+  assert.ok(sheet.includes('max: hitsCapped ? plan!.maxHits : Infinity'));
+});
+
+test('改了要擲的顆數，上面的大字和平均值跟著改', () => {
+  const at = (hitDice?: number) =>
+    buildDiceCoachPlan({
+      weapon: weapon([], { attacks: '2' }), weaponCount: 10, targetToughness: 4, targetSave: 4, targetWounds: 1,
+      targetModels: 1, hasCover: false, hitDice,
+    });
+  assert.equal(at().steps[0].diceCountLabel, '20 顆');
+  assert.equal(at(6).steps[0].diceCountLabel, '6 顆');
+  assert.equal(at(6).maxHits, 6);
+  assert.equal(at(6).carried.hits, Math.round((6 * at().carried.hits) / 20));
 });

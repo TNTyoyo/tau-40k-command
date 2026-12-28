@@ -67,3 +67,9 @@ export function rollIgnoredWounds(damage: number, feelNoPain: number, rng: Rng =
   for (let i = 0; i < damage; i++) if (rollDie(6, rng) >= feelNoPain) ignored++;
   return ignored;
 }
+
+/** 這一步有幾顆不用擲（致命命中直接致傷、毀滅創傷不能擋），剩下幾顆才要擲。 */
+export function splitDiceToRoll(total: number, skipped: number): { toRoll: number; skipped: number } {
+  const skip = Math.min(Math.max(skipped, 0), total);
+  return { toRoll: total - skip, skipped: skip };
+}
