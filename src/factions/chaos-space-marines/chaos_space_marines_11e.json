@@ -2333,6 +2333,7 @@
     },
     {
       "id": "csm-nightmare-hunt",
+      "helpZh": "打得更準更痛、削弱對手、撐久一點",
       "nameEn": "Nightmare Hunt",
       "nameZh": "噩夢獵殺（互斥 NIGHTMARE・恐懼獵手）",
       "dpCost": 2,
@@ -3153,6 +3154,7 @@
     },
     {
       "id": "csm-murdertalon-raiders",
+      "helpZh": "打得更準更痛、撐久一點",
       "nameEn": "Murdertalon Raiders",
       "nameZh": "殺戮利爪劫掠團（1 DP・互斥 NIGHTMARE）",
       "dpCost": 1,

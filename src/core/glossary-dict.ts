@@ -994,6 +994,8 @@ const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
   ['ANTI-MONSTER/VEHICLE ', '反怪獸／載具 '],
   ['ANTI-CHARACTER ', '反角色 '],
   ['ANTI-CHAOS ', '反混沌 '],
+  ['ANTI-DAEMON ', '反惡魔 '],
+  ['ANTI-WALKER ', '反步行機甲 '],
   ['ANTI-TYRANIDS ', '反泰倫蟲族 '],
   ['ANTI-PSYKER ', '反靈能 '],
   ['ANTI-VEHICLE ', '反載具 '],

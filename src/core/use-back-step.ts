@@ -1,31 +1,76 @@
 import { useEffect, useRef } from 'react';
 
 const MARK = 'gateBackStep';
-const isMarked = () => Boolean((window.history.state as Record<string, unknown> | null)?.[MARK]);
+
+/** 只用到這幾樣，測試可以換成假的 */
+export interface BackHistory {
+  readonly state: unknown;
+  pushState(state: unknown, title: string): void;
+  back(): void;
+}
 
 /**
- * 手機的返回鍵和網站的「←」做同一件事。
- * 不在首頁時多放一筆瀏覽紀錄，返回鍵只會用掉它；回到首頁就收走，讓返回鍵照常離開網站。
+ * 手機的返回鍵：有視窗開著時，關掉最上面那一個；都沒有了才離開網站。
+ * 整個網站共用「一筆」多放的瀏覽紀錄，返回鍵只會用掉它；視窗用 ✕ 關掉時也會收走，不會越積越多。
  */
-export function useBackStep(canGoBack: boolean, onBack: () => void): void {
+export function createBackStack(history: BackHistory, later: (fn: () => void) => void) {
+  const steps: { run: () => void }[] = [];
+  let retracting = false;
+  const isMarked = () => Boolean((history.state as Record<string, unknown> | null)?.[MARK]);
+  const sync = () => {
+    if (retracting) return;
+    if (steps.length > 0 && !isMarked()) {
+      history.pushState({ ...(history.state as object | null), [MARK]: true }, '');
+    } else if (steps.length === 0 && isMarked()) {
+      retracting = true;
+      history.back();
+    }
+  };
+  return {
+    sync,
+    add(run: () => void): () => void {
+      const step = { run };
+      steps.push(step);
+      sync();
+      return () => {
+        steps.splice(steps.indexOf(step), 1);
+        // 關一個、開下一個常常是同一下，等全部換好再決定要不要收走那筆紀錄
+        later(sync);
+      };
+    },
+    onPop() {
+      if (retracting) {
+        // 這是我們自己收走的，不是玩家按返回；等待期間可能又開了新的視窗
+        retracting = false;
+        sync();
+        return;
+      }
+      if (isMarked()) return;
+      steps[steps.length - 1]?.run();
+      later(sync);
+    },
+  };
+}
+
+let shared: ReturnType<typeof createBackStack> | undefined;
+function getBackStack() {
+  if (!shared) {
+    shared = createBackStack(window.history, (fn) => window.setTimeout(fn, 0));
+    window.addEventListener('popstate', shared.onPop);
+  }
+  return shared;
+}
+
+/** active 時，手機的返回鍵改成執行 onBack（關視窗、回上一步）。後開的先關。 */
+export function useBackStep(active: boolean, onBack: () => void): void {
   const latest = useRef(onBack);
   latest.current = onBack;
   useEffect(() => {
-    if (!canGoBack) {
-      if (isMarked()) window.history.back();
+    const stack = getBackStack();
+    if (!active) {
+      stack.sync();
       return;
     }
-    const arm = () => {
-      if (!isMarked()) window.history.pushState({ ...window.history.state, [MARK]: true }, '');
-    };
-    arm();
-    const onPop = () => {
-      if (isMarked()) return;
-      // 先補一筆；如果這一步就回到首頁，上面的分支會把它收走
-      arm();
-      latest.current();
-    };
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, [canGoBack]);
+    return stack.add(() => latest.current());
+  }, [active]);
 }

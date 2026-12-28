@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import {
   ChevronDown,
   ChevronUp,
@@ -55,6 +56,7 @@ export const OpponentUnitsDrawer: React.FC<OpponentUnitsDrawerProps> = ({
     [oppSlot]
   );
 
+  useBackStep(isOpen, onClose);
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {

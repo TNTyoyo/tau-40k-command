@@ -1,4 +1,5 @@
 import type { WeaponProfile } from '../types/schema.ts';
+import { applyTargetKeywords, getCritWoundNeeded, getKeywordAmount } from './weapon-keywords.ts';
 
 export interface AttackCalcInput {
   weapon: WeaponProfile;
@@ -17,6 +18,8 @@ export interface AttackCalcInput {
   rerollHits: 'none' | 'ones' | 'all';
   rerollWounds: 'none' | 'ones' | 'all';
   extraKeywords?: string[]; // e.g., Mont'ka LETHAL HITS or Kauyon SUSTAINED HITS 2
+  /** 目標的關鍵字，給 [ANTI] 和「致命命中：步兵」這類能力用；不知道就不給 */
+  targetKeywords?: string[];
 }
 
 export interface AttackCalcOutput {
@@ -72,7 +75,7 @@ function getKwNum(kws: string[], prefix: string): number {
 }
 
 export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutput {
-  const kws = [...input.weapon.keywords, ...(input.extraKeywords ?? [])];
+  const kws = applyTargetKeywords([...input.weapon.keywords, ...(input.extraKeywords ?? [])], input.targetKeywords);
   const activeTags: string[] = [];
 
   const isMelee =
@@ -89,10 +92,12 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
   const ignoresCoverNegatedByStealth = rawIgnoresCover && targetStealthActive;
   const effectiveIgnoresCover = rawIgnoresCover && !targetStealthActive;
   const effectiveHasCover = !isMelee && (input.hasCover || targetStealthActive);
-  const sustainedX = getKwNum(kws, 'SUSTAINED HITS');
-  const rapidFireX = getKwNum(kws, 'RAPID FIRE');
+  // 可能是骰子，例如 [SUSTAINED HITS D3]，平均就用骰子的平均
+  const sustainedX = expectedDiceValue(getKeywordAmount(kws, 'SUSTAINED HITS') || '0');
+  const rapidFireX = expectedDiceValue(getKeywordAmount(kws, 'RAPID FIRE') || '0');
   const meltaX = getKwNum(kws, 'MELTA');
   const blastX = getKwNum(kws, 'BLAST');
+  const cleaveX = getKwNum(kws, 'CLEAVE');
 
   const rawSkillMatch = input.weapon.skill.match(/(\d)/);
   let skillNum = rawSkillMatch ? parseInt(rawSkillMatch[1], 10) : 4;
@@ -132,6 +137,12 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
     bonusAtk += b;
     activeTags.push(`BLAST +${b}`);
   }
+  // 24.06：這把的攻擊全打同一個目標時才有
+  if (cleaveX > 0 && input.targetModels >= 5) {
+    const c = Math.floor(input.targetModels / 5) * cleaveX;
+    bonusAtk += c;
+    activeTags.push(`CLEAVE +${c}`);
+  }
 
   const bonusDmg = meltaX > 0 && input.withinHalfRange ? meltaX : 0;
   if (bonusDmg > 0) activeTags.push(`MELTA +${bonusDmg}傷`);
@@ -141,7 +152,10 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
   if (isTwinLinked) activeTags.push('TWIN-LINKED');
 
   const expectedAttacks = (expectedDiceValue(input.weapon.attacks) + bonusAtk) * Math.max(1, input.weaponCount);
-  const woundNeeded = getWoundRollNeeded(input.weapon.strength, input.targetToughness);
+  // 24.03：對的目標，未修正擲到 Y+ 就是暴擊致傷，一定成功
+  const critWoundNeeded = getCritWoundNeeded(kws, input.targetKeywords);
+  const woundNeeded = Math.min(getWoundRollNeeded(input.weapon.strength, input.targetToughness), critWoundNeeded);
+  if (critWoundNeeded < 6) activeTags.push(`ANTI ${critWoundNeeded}+`);
   const saveAfterAp = input.targetSave - input.weapon.ap;
   const effectiveSave = Math.min(saveAfterAp, input.targetInvuln ?? 7);
 
@@ -167,7 +181,8 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
   const baseW = Math.max(0, (7 - woundNeeded) / 6);
   const pWound =
     rrWound === 'all' ? baseW + (1 - baseW) * baseW : rrWound === 'ones' ? baseW + (1 / 6) * baseW : baseW;
-  const pCritW = rrWound === 'all' ? (1 / 6) * (2 - baseW) : rrWound === 'ones' ? (1 / 6) * (7 / 6) : 1 / 6;
+  const critW = (7 - critWoundNeeded) / 6;
+  const pCritW = rrWound === 'all' ? critW * (2 - baseW) : rrWound === 'ones' ? critW * (7 / 6) : critW;
 
   const autoWounds = isLethal ? expectedAttacks * pCritHit : 0;
   const hitsRollingWound = Math.max(0, expectedHits - autoWounds);

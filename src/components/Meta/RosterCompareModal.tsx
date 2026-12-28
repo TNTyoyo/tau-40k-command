@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { ArrowLeftRight, X } from 'lucide-react';
 import {
   TACTICAL_ROLE_META,
@@ -16,6 +17,7 @@ export const RosterCompareModal: React.FC<RosterCompareModalProps> = ({
   onClose,
   onLoadReference,
 }) => {
+  useBackStep(true, onClose);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();

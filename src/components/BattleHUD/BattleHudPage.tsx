@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
 import { ClassicPhaseBasics } from './ClassicPhaseBasics.tsx';
 import {
@@ -165,6 +166,8 @@ export const BattleHudPage: React.FC = () => {
   const [missionModalOpen, setMissionModalOpen] = useState(false);
 
   // Close battle more-actions dropdown or confirmation modals on outside click / Escape
+  useBackStep(confirmResetOpen, () => setConfirmResetOpen(false));
+  useBackStep(confirmEndOpen, () => setConfirmEndOpen(false));
   useEffect(() => {
     if (!battleMoreOpen && !confirmResetOpen && !confirmEndOpen) return;
     const onPointerDown = (e: MouseEvent) => {

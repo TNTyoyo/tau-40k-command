@@ -4,6 +4,7 @@ import {
   expectedDiceValue,
   getWoundRollNeeded,
 } from './math-engine.ts';
+import { applyTargetKeywords, describeTargetZh, getAntiKeywords, getCritWoundNeeded, getKeywordAmount, matchesTarget } from './weapon-keywords.ts';
 
 export interface TargetPreset {
   id: string;
@@ -14,6 +15,7 @@ export interface TargetPreset {
   invuln?: number;
   wounds: number;
   models: number;
+  keywords: string[];
 }
 
 export const TARGET_PRESETS: TargetPreset[] = [
@@ -25,6 +27,7 @@ export const TARGET_PRESETS: TargetPreset[] = [
     save: 5,
     wounds: 1,
     models: 10,
+    keywords: ['INFANTRY'],
   },
   {
     id: 'space-marine',
@@ -34,6 +37,7 @@ export const TARGET_PRESETS: TargetPreset[] = [
     save: 3,
     wounds: 2,
     models: 5,
+    keywords: ['INFANTRY'],
   },
   {
     id: 'heavy-elite',
@@ -44,6 +48,7 @@ export const TARGET_PRESETS: TargetPreset[] = [
     invuln: 4,
     wounds: 3,
     models: 5,
+    keywords: ['INFANTRY'],
   },
   {
     id: 'vehicle-monster',
@@ -53,6 +58,7 @@ export const TARGET_PRESETS: TargetPreset[] = [
     save: 3,
     wounds: 12,
     models: 1,
+    keywords: ['VEHICLE'],
   },
 ];
 
@@ -99,6 +105,8 @@ export interface DiceCoachInput {
   withinHalfRange?: boolean;
   moved3OrLess?: boolean;
   extraKeywords?: string[];
+  /** 目標的關鍵字（整支部隊的都算），給 [ANTI] 用；不知道就不給 */
+  targetKeywords?: string[];
   /** Actual dice results entered by player during tabletop play (optional override for next step's dice count). */
   actualHits?: number;
   actualWounds?: number;
@@ -130,6 +138,10 @@ export interface DiceCoachPlan {
   effectiveSave: number;
   ignoresCoverNegatedByStealth: boolean;
   suggestedAttackCount: number;
+  /** 每把武器的攻擊數要先擲骰時（例如 D6）才有，給擲骰器用；數字固定就是 null */
+  attackRoll: { dice: string[]; plus: number } | null;
+  /** 給擲骰器用：擲出 6 或暴擊時會多發生什麼 */
+  effects: { torrent: boolean; lethal: boolean; sustained: string; devastating: boolean; critWoundNeeded: number };
   damagePerHitLabel: string;
   /** Possible damage of one unsaved attack (Melta already included). */
   damageRange: { min: number; max: number };
@@ -161,7 +173,8 @@ function getKwNum(kws: string[], prefix: string): number {
  * strictly aligned with Warhammer 40,000 11th Edition & Balance Update v1.7.
  */
 export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
-  const kws = [...input.weapon.keywords, ...(input.extraKeywords ?? [])];
+  const allKws = [...input.weapon.keywords, ...(input.extraKeywords ?? [])];
+  const kws = applyTargetKeywords(allKws, input.targetKeywords);
   const isMelee =
     input.weapon.type === 'melee' || input.weapon.range.trim().toLowerCase() === 'melee';
   const count = Math.max(1, input.weaponCount);
@@ -171,10 +184,11 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   const isTwinLinked = hasKw(kws, 'TWIN-LINKED');
   const isHeavy = hasKw(kws, 'HEAVY');
   const isHazardous = hasKw(kws, 'HAZARDOUS');
-  const sustainedX = getKwNum(kws, 'SUSTAINED HITS');
-  const rapidFireX = getKwNum(kws, 'RAPID FIRE');
+  const sustained = getKeywordAmount(kws, 'SUSTAINED HITS');
+  const rapidFire = input.withinHalfRange ? getKeywordAmount(kws, 'RAPID FIRE') : '';
   const meltaX = getKwNum(kws, 'MELTA');
   const blastX = getKwNum(kws, 'BLAST');
+  const cleaveX = getKwNum(kws, 'CLEAVE');
 
   const calc = calculateQuickAttack11e({
     weapon: input.weapon,
@@ -193,13 +207,17 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     rerollHits: 'none',
     rerollWounds: 'none',
     extraKeywords: input.extraKeywords,
+    targetKeywords: input.targetKeywords,
   });
 
   const baseAtkExpr = input.weapon.attacks.trim().toUpperCase();
-  const isFixedNumeric = /^\d+$/.test(baseAtkExpr);
+  // 半距內的 [RAPID FIRE D6+3] 也要擲骰才知道多幾顆
+  const rapidIsRandom = rapidFire !== '' && !/^\d+$/.test(rapidFire);
+  const attackDice = [baseAtkExpr, ...(rapidIsRandom ? [rapidFire] : [])].filter((e) => !/^\d+$/.test(e));
+  const isFixedNumeric = attackDice.length === 0;
   const bonusPerWeapon =
-    (rapidFireX > 0 && input.withinHalfRange ? rapidFireX : 0) +
-    (blastX > 0 && input.targetModels >= 5 ? Math.floor(input.targetModels / 5) * blastX : 0);
+    (rapidFire && !rapidIsRandom ? parseInt(rapidFire, 10) : 0) +
+    Math.floor(input.targetModels / 5) * (blastX + cleaveX);
 
   let diceCountLabel: string;
   let suggestedAttackCount: number;
@@ -209,24 +227,33 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   } else {
     suggestedAttackCount = Math.max(1, Math.round(calc.expectedAttacks));
     const bonusSuffix = bonusPerWeapon > 0 ? ` + ${bonusPerWeapon * count}` : '';
-    diceCountLabel = `${count}×(${baseAtkExpr})${bonusSuffix}`;
+    diceCountLabel = `${count}×(${rapidIsRandom ? `${baseAtkExpr}+${rapidFire}` : baseAtkExpr})${bonusSuffix}`;
   }
+  const attackRoll = isFixedNumeric
+    ? null
+    : {
+        dice: Array.from({ length: count }, () => attackDice).flat(),
+        plus: (bonusPerWeapon + (/^\d+$/.test(baseAtkExpr) ? parseInt(baseAtkExpr, 10) : 0)) * count,
+      };
 
   // Step 1: Hit
   const hitReminders: string[] = [];
-  if (bonusPerWeapon > 0) {
-    if (rapidFireX > 0 && input.withinHalfRange) {
-      hitReminders.push(`速射 [Rapid Fire ${rapidFireX}] 半距內已自動加攻擊骰`);
+  if (bonusPerWeapon > 0 || rapidIsRandom) {
+    if (rapidFire) {
+      hitReminders.push(`速射 [Rapid Fire ${rapidFire}] 半距內已自動加攻擊骰`);
     }
     if (blastX > 0 && input.targetModels >= 5) {
       hitReminders.push(`爆炸 [Blast] 目標 ${input.targetModels} 模，已自動加攻擊骰`);
+    }
+    if (cleaveX > 0 && input.targetModels >= 5) {
+      hitReminders.push(`劈斬 [Cleave ${cleaveX}] 目標 ${input.targetModels} 模，已自動加攻擊骰（這把的攻擊全打同一個目標才有）`);
     }
   }
   if (isLethal) {
     hitReminders.push('致命命中 [Lethal Hits]：擲出 6 直接跳過致傷，視為成功致傷！');
   }
-  if (sustainedX > 0) {
-    hitReminders.push(`連擊命中 [Sustained Hits ${sustainedX}]：每顆 6 額外多 +${sustainedX} 顆命中！`);
+  if (sustained) {
+    hitReminders.push(`連擊命中 [Sustained Hits ${sustained}]：每顆 6 額外多 +${sustained} 顆命中！`);
   }
   if (calc.ignoresCoverNegatedByStealth) {
     hitReminders.push('v1.7 規則 24.18：目標具 [隱匿 Stealth]，[無視掩體] 直接無效，維持 BS -1！');
@@ -273,7 +300,13 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   };
 
   // Step 2: Wound
-  const woundNeeded = getWoundRollNeeded(input.weapon.strength, input.targetToughness);
+  const baseWoundNeeded = getWoundRollNeeded(input.weapon.strength, input.targetToughness);
+  // 24.03：對的目標，未修正擲到 Y+ 就是暴擊致傷，不管韌性多高
+  const critWoundNeeded = getCritWoundNeeded(kws, input.targetKeywords);
+  const woundNeeded = Math.min(baseWoundNeeded, critWoundNeeded);
+  const usedAnti = getAntiKeywords(kws).find(
+    (a) => a.value === critWoundNeeded && matchesTarget(a.target, input.targetKeywords ?? [])
+  );
   const s = input.weapon.strength;
   const t = input.targetToughness;
   let woundRelationZh = '';
@@ -283,12 +316,24 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   else if (s * 2 <= t) woundRelationZh = `力量 S${s} 不到目標韌性 T${t} 一半，6+ 致傷`;
   else woundRelationZh = `力量 S${s} 小於目標韌性 T${t}，5+ 致傷`;
 
+  const antiHelps = usedAnti && critWoundNeeded < baseWoundNeeded;
+  if (antiHelps) woundRelationZh = `${woundRelationZh}。但這把剋${describeTargetZh(usedAnti.target)}，改成 ${woundNeeded}+ 就致傷`;
+  const critZh = critWoundNeeded < 6 ? `${critWoundNeeded} 以上` : '6 ';
+
   const woundReminders: string[] = [];
+  if (usedAnti) {
+    woundReminders.push(
+      `反${describeTargetZh(usedAnti.target)} [Anti] ${critWoundNeeded}+：骰面擲出 ${critWoundNeeded} 以上就是暴擊致傷，一定成功${antiHelps ? '' : '（本來的門檻就不比它難）'}。`
+    );
+  }
   if (isTwinLinked) {
     woundReminders.push('雙聯 [Twin-linked]：沒致傷成功的骰子可全部重擲一次！');
   }
   if (isDevastating) {
-    woundReminders.push('毀滅創傷 [Devastating Wounds]：擲出 6 直接變致命傷，對手不能擲豁免！');
+    woundReminders.push(`毀滅創傷 [Devastating Wounds]：擲出 ${critZh}直接變致命傷，對手不能擲豁免！`);
+  }
+  if (hasKw(kws, 'LANCE')) {
+    woundReminders.push('長矛 [Lance]：這隊這回合有衝鋒的話，致傷骰 +1。上面的門檻還沒算進去。');
   }
   if (isLethal) {
     woundReminders.push('提示：命中階段擲出的 6 已自動算致傷，不用再擲這一步！');
@@ -325,7 +370,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     saveReminders.push(`已改用較佳的無敵豁免 ${input.targetInvuln}++（無視 AP 貫穿）。`);
   }
   if (isDevastating) {
-    saveReminders.push('毀滅創傷 [Devastating Wounds]：剛才致傷擲出 6 的不能擋，對手只擲其他幾顆。填「沒擋下」時，把這些 6 也算進去。');
+    saveReminders.push(`毀滅創傷 [Devastating Wounds]：剛才致傷擲出 ${critZh}的不能擋，對手只擲其他幾顆。填「沒擋下」時，把這幾顆也算進去。`);
   }
 
   const saveStep: DiceCoachStep = {
@@ -407,6 +452,8 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     effectiveSave,
     ignoresCoverNegatedByStealth: calc.ignoresCoverNegatedByStealth,
     suggestedAttackCount,
+    attackRoll,
+    effects: { torrent: isTorrent, lethal: isLethal, sustained, devastating: isDevastating, critWoundNeeded },
     damagePerHitLabel,
     damageRange,
     carried: { hits: woundInputCount, wounds: saveInputCount, failedSaves: failedSaveCount },

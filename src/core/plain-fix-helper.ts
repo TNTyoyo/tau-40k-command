@@ -7,7 +7,7 @@ import type {
   ForceDispositionId,
   ValidationIssue,
 } from '../types/schema.ts';
-import { evaluateRoster, isUnitEligibleForEnhancements, pickDetachment, type RosterSummary } from './builder-engine.ts';
+import { evaluateRoster, findWarlordCandidate, isUnitEligibleForEnhancements, pickDetachment, pickWarlordAfterAdding, type RosterSummary } from './builder-engine.ts';
 import { findEnhancement } from './enhancement-stats.ts';
 import { plainName } from './roll-reminders.ts';
 import { findUnattachedSupports, getLeadOptions, getRosterUnitLabels } from './roster-attachments.ts';
@@ -96,10 +96,8 @@ export function buildPlainValidationFixes(
     const id = `${issue.code}-${idx}`;
 
     if (issue.code === 'NO_WARLORD') {
-      const firstEligible = roster.units.find((ru) => {
-        const ds = unitMap.get(ru.unitId);
-        return ds && (ds.role === 'Character' || ds.role === 'Epic Hero');
-      });
+      const candidateId = findWarlordCandidate(roster, faction);
+      const firstEligible = roster.units.find((ru) => ru.instanceId === candidateId);
       if (firstEligible) {
         const ds = unitMap.get(firstEligible.unitId);
         const name = ds?.nameZh ?? ds?.nameEn ?? '角色';
@@ -331,6 +329,26 @@ export function buildPlainValidationFixes(
       }
     }
 
+    // 現在的戰帥不能當，換一位就沒事：給一顆按鈕，不只丟一句違規
+    if (issue.severity === 'error' && issue.code.includes('WARLORD')) {
+      const betterId = pickWarlordAfterAdding(roster, faction);
+      const better = roster.units.find((ru) => ru.instanceId === betterId);
+      const ds = better && !better.isWarlord ? unitMap.get(better.unitId) : undefined;
+      if (ds) {
+        items.push({
+          id,
+          severity: 'error',
+          code: issue.code,
+          titleZh: '戰帥要換人',
+          reasonZh: calm(issue.messageZh),
+          actionLabelZh: `改由「${ds.nameZh ?? ds.nameEn}」當戰帥`,
+          actionType: 'SET_WARLORD',
+          targetInstanceId: betterId,
+        });
+        continue;
+      }
+    }
+
     if (issue.severity === 'error' || issue.code === 'NO_DETACHMENT') {
       items.push({
         id,
@@ -393,13 +411,26 @@ const FOCUS: [string, RegExp][] = [
   ['搶據點', /據點|OC|戰線/],
 ];
 
+/** 上面都沒對到才看這些，免得每張卡都寫一長串 */
+const MORE_FOCUS: [string, RegExp][] = [
+  ['打得更準更痛', /命中|致傷|重擲|連擊|力量 S \+|穿透|AP|BS|WS|戰術準則|毀滅準則|突擊準則/],
+  ['削弱對手', /震撼|震懾|致命傷|受染|戰鬥震懾/],
+  ['開戰前先站好位置', /滲透|斥候/],
+  ['帶盟友一起上場', /混編|盟軍|可編入/],
+  ['多拿點數和資源', /CP|痛苦標記|命運骰|產出點數|YP|奇蹟|強化數量/],
+];
+
 /** What the detachment rule helps with, so nobody has to compare ten rule texts to pick one. */
-export function getDetachmentFocusZh(detachment: Pick<Detachment, 'ruleTextZh' | 'ruleText'>): string {
+export function getDetachmentFocusZh(detachment: Pick<Detachment, 'ruleTextZh' | 'ruleText' | 'helpZh'>): string {
+  if (detachment.helpZh) return detachment.helpZh;
   const text = detachment.ruleTextZh ?? detachment.ruleText ?? '';
-  return FOCUS.filter(([, re]) => re.test(text))
-    .slice(0, 3)
-    .map(([zh]) => zh)
-    .join('、');
+  // 讓對手的骰子 -1 是防守，不是打得更準
+  const defence = /(命中|致傷)(擲骰)? ?-1/;
+  const pick = (list: [string, RegExp][], t: string) => list.filter(([, re]) => re.test(t)).map(([zh]) => zh);
+  const main = pick(FOCUS, text);
+  if (main.length === 0 && defence.test(text)) main.push('撐久一點');
+  if (main.length === 0) main.push(...pick(MORE_FOCUS, text));
+  return main.slice(0, 3).join('、');
 }
 
 /** One-line beginner-friendly impact summary for a Force Disposition. */

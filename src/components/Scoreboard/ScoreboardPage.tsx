@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import {
   AlertTriangle,
   Check,
@@ -65,6 +66,8 @@ export const ScoreboardPage: React.FC<ScoreboardPageProps> = ({ embedded = false
   const [editingOpponent, setEditingOpponent] = useState(false);
   const [customOppDraft, setCustomOppDraft] = useState('');
 
+  useBackStep(confirmResetOpen, () => setConfirmResetOpen(false));
+  useBackStep(confirmEndOpen, () => setConfirmEndOpen(false));
   useEffect(() => {
     if (!confirmEndOpen && !confirmResetOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {

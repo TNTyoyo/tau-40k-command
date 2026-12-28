@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { createPortal } from 'react-dom';
 import { Eye, X } from 'lucide-react';
 import { GLOSSARY_LESSONS, type LessonGroupId } from '../../data/newcomer-lessons.ts';
@@ -7,6 +8,7 @@ import { NewcomerLessons } from './NewcomerLessons.tsx';
 /** 在規則說明裡放一顆按鈕，蓋上一層看圖練習，關掉就回到原本的地方 */
 export const LessonLink: React.FC<{ group: LessonGroupId; lesson?: string; labelZh: string }> = ({ group, lesson, labelZh }) => {
   const [open, setOpen] = useState(false);
+  useBackStep(open, () => setOpen(false));
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {

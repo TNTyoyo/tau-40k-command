@@ -1,8 +1,9 @@
 import { LessonLink } from '../Learn/LessonLink.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useBackStep } from '../../core/use-back-step.ts';
 import { describeEstimateZh, estimateLosses, getDamageDistribution } from '../../core/damage-estimate.ts';
 import { getFeelNoPain, removeIgnoredWounds } from '../../core/feel-no-pain.ts';
-import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Swords, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Dices, Swords, X } from 'lucide-react';
 import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
 import { getRollReminders } from '../../core/roll-reminders.ts';
 import { applyAttacksToGroup } from '../../core/battle-engine.ts';
@@ -11,7 +12,9 @@ import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
-import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
+import { countCrits, countPasses, rerollDice, rollDice, rollExpression, rollIgnoredWounds, type TrayCheck, type TrayDie } from '../../core/dice-tray.ts';
+import { describeTargetZh, getAntiKeywords, matchesTarget } from '../../core/weapon-keywords.ts';
+import { getOpponentLiveUnits, getQuickTargetKeywords } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { resolveUnitLoadout } from '../../core/wargear-engine.ts';
 import { addResolvedWeapon, countUnresolvedWeapons, getDefaultWeaponId, getFightableWeapons, getResolvedIds, getShootableWeapons, isPistol, mustPickOneMelee } from '../../core/weapon-marks.ts';
@@ -19,6 +22,7 @@ import { getGuideForShot } from '../../factions/tau/ftgg-engine.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import type { ActiveBattleState, ArmyRoster, FactionBaselineData, LiveUnitState } from '../../types/schema.ts';
 import { CommandRerollHint } from './CommandRerollHint.tsx';
+import { DiceTray, TrayStepper } from './DiceTray.tsx';
 import { WeaponNotes, WeaponStatRow } from '../common/WeaponStatRow.tsx';
 
 interface DiceStepCoachSheetProps {
@@ -175,6 +179,36 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [actualFailedSaves, setActualFailedSaves] = useState<number | null>(null);
   const [damageRolls, setDamageRolls] = useState<Record<number, number>>({});
   const [ignoredWounds, setIgnoredWounds] = useState<number>(0);
+  /** 用手機擲傷害時，說明擲出什麼 */
+  const [damageNoteZh, setDamageNoteZh] = useState('');
+  const clearDamage = () => {
+    setDamageRolls({});
+    setIgnoredWounds(0);
+    setDamageNoteZh('');
+  };
+
+  // 用手機擲的骰子；自己擲實體骰的人不會用到
+  const [hitTray, setHitTray] = useState<{ dice: TrayDie[]; extras: number[]; attacks: number[] } | null>(null);
+  const [woundTray, setWoundTray] = useState<TrayDie[] | null>(null);
+  const [saveTray, setSaveTray] = useState<TrayDie[] | null>(null);
+  /** 致命命中：命中擲出 6 的，直接致傷。毀滅創傷：暴擊致傷的，不能擋 */
+  const [autoWounds, setAutoWounds] = useState(0);
+  const [unblockable, setUnblockable] = useState(0);
+  const [hitDiceCount, setHitDiceCount] = useState<number | null>(null);
+  const [rollMods, setRollMods] = useState({ hit: 0, wound: 0 });
+  /** 對手沒有正式兵牌時，玩家自己說目標是不是載具、怪獸…… */
+  const [targetIs, setTargetIs] = useState<Record<string, boolean>>({});
+  const clearTraysFrom = (step: 0 | 1 | 2) => {
+    if (step === 0) {
+      setHitTray(null);
+      setAutoWounds(0);
+    }
+    if (step <= 1) {
+      setWoundTray(null);
+      setUnblockable(0);
+    }
+    setSaveTray(null);
+  };
 
   const defaultWeaponIdFor = (unit: LiveUnitState | undefined) =>
     getDefaultWeaponId(
@@ -193,11 +227,16 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     setActualHits(null);
     setActualWounds(null);
     setActualFailedSaves(null);
-    setDamageRolls({});
-    setIgnoredWounds(0);
+    clearDamage();
+    clearTraysFrom(0);
+    setHitDiceCount(null);
+    setRollMods({ hit: 0, wound: 0 });
+    setTargetIs({});
     setStepIdx(0);
   };
 
+  // 和左下角的按鈕做同一件事：先回上一步，在第一步才關掉
+  useBackStep(isOpen, () => (stepIdx > 0 ? setStepIdx(stepIdx - 1) : onClose()));
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -217,8 +256,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       setActualHits(null);
       setActualWounds(null);
       setActualFailedSaves(null);
-      setDamageRolls({});
-      setIgnoredWounds(0);
+      clearDamage();
+      clearTraysFrom(0);
+      setHitDiceCount(null);
+      setRollMods({ hit: 0, wound: 0 });
     }
   }, [isOpen, mode, selectedUnitId]);
 
@@ -281,6 +322,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         wounds: selectedOpp.woundsPerModel,
         feelNoPain: null,
         stealth: false,
+        // 不是正式兵牌，只知道大概是什麼
+        keywords: getQuickTargetKeywords(selectedOpp.unitId),
+        keywordsKnown: false,
       };
     }
     if (!oppSlot) return null;
@@ -299,6 +343,14 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       findEnhancement(baseline, selectedOpp.enhancementId)
     );
     const fnp = Math.min(getFeelNoPain(ds) ?? 7, stats.fnp ?? 7);
+    // 帶隊角色和被帶的小隊是同一支部隊，關鍵字要合起來看（19.03）
+    const keywords = targetGroupOf(selectedOpp).flatMap((u) => {
+      const sheet = baseline.units.find((x) => x.id === u.unitId);
+      const picked = oppSlot.rosterSnapshot.units.find((x) => x.instanceId === u.instanceId);
+      if (!sheet) return [];
+      const own = picked ? resolveUnitLoadout(sheet, picked, oppSlot.factionId).effectiveKeywords : sheet.keywords;
+      return [...own, ...sheet.factionKeywords];
+    });
     return {
       toughness: stats.t,
       save: parseInt(stats.sv, 10) || 7,
@@ -306,6 +358,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       wounds: selectedOpp.woundsPerModel,
       feelNoPain: fnp < 7 ? fnp : null,
       stealth: (loadout?.effectiveKeywords ?? ds.keywords).some((k) => k.toUpperCase() === 'STEALTH'),
+      keywords,
+      keywordsKnown: true,
     };
   }, [oppSlot, selectedOpp, mode]);
   const effectiveTarget = {
@@ -317,6 +371,15 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       ? targetGroupOf(selectedOpp).reduce((n, u) => n + u.currentModels, 0)
       : targetPreset.models,
   };
+
+  const baseKeywords = oppTarget?.keywords ?? targetPreset.keywords;
+  const targetKeywords = oppTarget?.keywordsKnown
+    ? baseKeywords
+    : [
+        ...baseKeywords.filter((k) => targetIs[k] !== false),
+        ...Object.keys(targetIs).filter((k) => targetIs[k]),
+      ];
+  const targetKeywordKey = [...new Set(targetKeywords)].sort().join('|');
 
   // Units with the STEALTH keyword start with the toggle on; the player can still change it
   useEffect(() => {
@@ -346,6 +409,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       targetWounds: effectiveTarget.wounds,
       targetModels: effectiveTarget.models,
       targetFeelNoPain: oppTarget?.feelNoPain ?? undefined,
+      targetKeywords: targetKeywordKey.split('|'),
       hasCover: mode === 'melee' ? false : hasCover,
       targetHasStealth: mode === 'melee' ? false : targetHasStealth,
       isGuided: isTau && armyRulesOn && mode === 'ranged' ? isGuided : false,
@@ -362,6 +426,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     effectiveTarget.wounds,
     effectiveTarget.models,
     oppTarget?.feelNoPain,
+    targetKeywordKey,
     mode,
     hasCover,
     targetHasStealth,
@@ -383,6 +448,52 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       }),
     [planInput, actualHits, actualWounds, actualFailedSaves]
   );
+
+  const effects = plan?.effects;
+  const hitCheck: TrayCheck = {
+    need: parseInt(plan?.effectiveSkill ?? '', 10) || 7,
+    modifier: rollMods.hit,
+    critNeeded: 6,
+  };
+  const woundCheck: TrayCheck = {
+    need: plan?.woundNeeded ?? 7,
+    modifier: rollMods.wound,
+    critNeeded: effects?.critWoundNeeded ?? 6,
+  };
+  const saveCheck: TrayCheck = { need: plan?.effectiveSave ?? 7 };
+
+  const fillHits = (tray: NonNullable<typeof hitTray>) => {
+    setHitTray(tray);
+    setAutoWounds(effects?.lethal ? countCrits(tray.dice, 6) : 0);
+    setActualHits(countPasses(tray.dice, hitCheck) + tray.extras.reduce((a, b) => a + b, 0));
+    setActualWounds(null);
+    setActualFailedSaves(null);
+    clearDamage();
+    clearTraysFrom(1);
+  };
+  const fillWounds = (dice: TrayDie[]) => {
+    setWoundTray(dice);
+    setUnblockable(effects?.devastating ? countCrits(dice, woundCheck.critNeeded!) : 0);
+    setActualWounds(countPasses(dice, woundCheck) + autoWounds);
+    setActualFailedSaves(null);
+    clearDamage();
+    clearTraysFrom(2);
+  };
+  const fillSaves = (dice: TrayDie[]) => {
+    setSaveTray(dice);
+    setActualFailedSaves(dice.length - countPasses(dice, saveCheck) + unblockable);
+    clearDamage();
+  };
+  // 擲完才改掩體、目標種類或 ±1，已經擲出的骰子重新判定
+  useEffect(() => {
+    if (hitTray) fillHits(hitTray);
+  }, [hitCheck.need, hitCheck.modifier]);
+  useEffect(() => {
+    if (woundTray) fillWounds(woundTray);
+  }, [woundCheck.need, woundCheck.modifier, woundCheck.critNeeded]);
+  useEffect(() => {
+    if (saveTray) fillSaves(saveTray);
+  }, [saveCheck.need]);
 
   if (!isOpen) return null;
 
@@ -426,7 +537,27 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     !rollAgain && availableWeapons.length > 0 && storedIds.length > 0 && weaponsLeft(storedIds) === 0;
   const hasWeaponKeyword = (kw: string) =>
     Boolean(activeWeaponEntry?.profile.keywords.some((k) => k.toUpperCase().startsWith(kw)));
-  const modifiers =
+  // 只有不知道對手是什麼的時候才問；有正式兵牌就自動判斷
+  const antiConditions = oppTarget?.keywordsKnown
+    ? []
+    : [...new Set(getAntiKeywords(activeWeaponEntry?.profile.keywords ?? []).map((a) => a.target))].filter((t) => !t.startsWith('NON-'));
+  const antiModifiers = antiConditions.map((cond) => {
+    const on = matchesTarget(cond, targetKeywords);
+    return {
+      label: `目標是${describeTargetZh(cond)}`,
+      testId: `dice-toggle-anti-${cond.toLowerCase().replace('/', '-')}`,
+      on,
+      toggle: () => {
+        const names = cond.split('/');
+        setTargetIs((prev) => ({
+          ...prev,
+          ...(on ? Object.fromEntries(names.map((n) => [n, false])) : { [names[0]]: true }),
+        }));
+      },
+      show: true,
+    };
+  });
+  const situational =
     mode === 'melee'
       ? []
       : [
@@ -440,6 +571,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           { label: 'FTGG 引導', testId: 'dice-toggle-guided', on: isGuided, toggle: () => setIsGuided((v) => !v), show: isTau && armyRulesOn },
           { label: '標記光無視掩體', testId: 'dice-toggle-markerlight', on: observerHasMarkerlight, toggle: () => setObserverHasMarkerlight((v) => !v), show: isTau && armyRulesOn && isGuided },
         ].filter((m) => m.show);
+  const modifiers = [...antiModifiers, ...situational];
 
   const rangeInches = parseInt(activeWeaponEntry?.profile.range ?? '', 10);
   const halfRangeZh = `「一半射程」：${
@@ -505,11 +637,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       value: plan?.carried.hits ?? 0,
       max: Infinity,
       set: (v: number) => {
+        clearTraysFrom(0);
         setActualHits(v);
         setActualWounds(null);
         setActualFailedSaves(null);
-        setDamageRolls({});
-        setIgnoredWounds(0);
+        clearDamage();
       },
     },
     {
@@ -520,10 +652,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       // Only limit by numbers the player really entered, never by our pre-filled averages
       max: actualHits ?? Infinity,
       set: (v: number) => {
+        clearTraysFrom(1);
         setActualWounds(v);
         setActualFailedSaves(null);
-        setDamageRolls({});
-        setIgnoredWounds(0);
+        clearDamage();
       },
     },
     {
@@ -533,9 +665,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       value: plan?.carried.failedSaves ?? 0,
       max: actualWounds ?? actualHits ?? Infinity,
       set: (v: number) => {
+        clearTraysFrom(2);
         setActualFailedSaves(v);
-        setDamageRolls({});
-        setIgnoredWounds(0);
+        clearDamage();
       },
     },
   ];
@@ -565,6 +697,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   // 擲得比平均差才提醒「指揮重擲」。豁免是對手擲的，只有共用手機時才在這裡提醒對方
   const averageOf = (actual: { hits?: number; wounds?: number }) =>
     planInput ? buildDiceCoachPlan({ ...planInput, actualHits: actual.hits, actualWounds: actual.wounds }).carried : null;
+  /** 用手機擲的，重擲也在手機上按，數字會自己改 */
+  const rerollSteps = (tray: unknown, passZh: string, byHandZh: string) =>
+    tray
+      ? { howZh: `花完點數，在上面點 1 顆沒${passZh}的，再按「重擲選的 1 顆」。`, afterZh: '現在點 1 顆骰子重擲。' }
+      : { howZh: `挑 1 顆沒${passZh}的重擲。`, afterZh: byHandZh };
   const renderRerollHint = () => {
     if (!plan || !planInput || !currentStep) return null;
     const sharedPhone = battle.dualViewMode === 'single-phone';
@@ -575,13 +712,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       if (actualHits >= Math.min(averageOf({})!.hits, plan.suggestedAttackCount)) return null;
       return (
         <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
-          titleZh="命中比平均少，" howZh="挑 1 顆沒命中的重擲。" afterZh="重擲命中了，就按＋加 1 顆。" />
+          titleZh="命中比平均少，" {...rerollSteps(hitTray, '命中', '重擲命中了，就按＋加 1 顆。')} />
       );
     }
     if (stepIdx === 1 && actualWounds !== null && actualWounds < averageOf({ hits })!.wounds) {
       return (
         <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
-          titleZh="致傷比平均少，" howZh="挑 1 顆沒致傷的重擲。" afterZh="重擲致傷了，就按＋加 1 顆。"
+          titleZh="致傷比平均少，" {...rerollSteps(woundTray, '致傷', '重擲致傷了，就按＋加 1 顆。')}
           checkZh={hasWeaponKeyword('TWIN-LINKED') ? '那顆還沒重擲過。這把是雙聯，已經用雙聯重擲過的骰不能再重擲。' : undefined} />
       );
     }
@@ -589,7 +726,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       if (actualFailedSaves <= averageOf({ hits, wounds })!.failedSaves) return null;
       return (
         <CommandRerollHint revealKey={rerollKey} battle={battle} by="opponent" targetInstanceId={selectedOpp.instanceId}
-          titleZh="擋下的比平均少，" howZh="挑 1 顆沒擋下的重擲。" afterZh="重擲擋下了，就按 − 減 1 顆。"
+          titleZh="擋下的比平均少，" {...rerollSteps(saveTray, '擋下', '重擲擋下了，就按 − 減 1 顆。')}
           checkZh="那顆真的有擲過豁免，而且還沒重擲過。直接變致命傷、不能擋的不能重擲。" />
       );
     }
@@ -603,6 +740,191 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       );
     }
     return null;
+  };
+
+  const renderDiceTray = () => {
+    if (!plan || !currentStep || !effects || stepIdx > 2) return null;
+    const modRow = (which: 'hit' | 'wound') => (
+      <TrayStepper
+        labelZh={`別的規則讓${which === 'hit' ? '命中' : '致傷'}骰加減（最多 1）`}
+        value={rollMods[which]}
+        min={-1}
+        max={1}
+        signed
+        onChange={(v) => setRollMods((m) => ({ ...m, [which]: v }))}
+      />
+    );
+    const options = (children: React.ReactNode, titleZh: string) => (
+      <details className="text-[13px]">
+        <summary className="min-h-[44px] py-3 font-bold text-[var(--text-muted)] cursor-pointer">{titleZh}</summary>
+        <div className="space-y-2 pb-1">{children}</div>
+      </details>
+    );
+
+    if (stepIdx === 0) {
+      const fixedCount = hitDiceCount ?? plan.suggestedAttackCount;
+      const rollAttacks = () => {
+        const attacks = plan.attackRoll ? plan.attackRoll.dice.map((d) => rollExpression(d)) : [];
+        const total = plan.attackRoll ? attacks.reduce((a, b) => a + b, plan.attackRoll.plus) : fixedCount;
+        return { attacks, total };
+      };
+      if (effects.torrent) {
+        // 自動命中，只有攻擊數要擲
+        if (!plan.attackRoll) return null;
+        return (
+          <DiceTray
+            key="torrent"
+            dice={null}
+            check={hitCheck}
+            passZh="命中"
+            markCrits={false}
+            rollZh={`用手機擲攻擊數（${currentStep.diceCountLabel}）`}
+            onRoll={() => rollCounters[0].set(rollAttacks().total)}
+            onReroll={() => undefined}
+          />
+        );
+      }
+      const extrasFor = (dice: TrayDie[], prev?: { dice: TrayDie[]; extras: number[] }) =>
+        dice.map((d, i) =>
+          !effects.sustained || d.value < 6 ? 0 : prev && prev.dice[i] === d ? prev.extras[i] : rollExpression(effects.sustained)
+        );
+      const crits = hitTray ? countCrits(hitTray.dice, 6) : 0;
+      const extra = hitTray?.extras.reduce((a, b) => a + b, 0) ?? 0;
+      return (
+        <DiceTray
+          key="hit"
+          dice={hitTray?.dice ?? null}
+          check={hitCheck}
+          passZh="命中"
+          markCrits={effects.lethal || Boolean(effects.sustained)}
+          rollZh={plan.attackRoll ? '用手機擲（先擲攻擊數，再擲命中）' : `用手機擲 ${fixedCount} 顆`}
+          options={options(
+            <>
+              {!plan.attackRoll && !hitTray && (
+                <TrayStepper labelZh="有的模型打不到，改成擲幾顆" value={fixedCount} min={1} max={120} onChange={setHitDiceCount} />
+              )}
+              {modRow('hit')}
+            </>,
+            plan.attackRoll || hitTray ? '有規則加減命中？' : '要改顆數，或有規則加減命中？'
+          )}
+          summaryZh={
+            hitTray
+              ? [
+                  hitTray.attacks.length > 0 ? `攻擊數擲出 ${hitTray.attacks.join('、')}，共 ${hitTray.dice.length} 顆。` : '',
+                  extra > 0
+                    ? `${actualHits} 顆命中（含連擊多出的 ${extra} 顆）。`
+                    : `${countPasses(hitTray.dice, hitCheck)} 顆命中。`,
+                  effects.lethal && crits > 0 ? `其中 ${crits} 顆是 6，直接致傷。` : '',
+                ].join('')
+              : undefined
+          }
+          onRoll={() => {
+            const { attacks, total } = rollAttacks();
+            const dice = rollDice(total);
+            fillHits({ dice, extras: extrasFor(dice), attacks });
+          }}
+          onReroll={(picked) => {
+            if (!hitTray) return;
+            const dice = rerollDice(hitTray.dice, picked);
+            fillHits({ ...hitTray, dice, extras: extrasFor(dice, hitTray) });
+          }}
+        />
+      );
+    }
+
+    if (stepIdx === 1) {
+      const auto = Math.min(autoWounds, plan.carried.hits);
+      const toRoll = plan.carried.hits - auto;
+      if (plan.carried.hits === 0) return null;
+      const crits = woundTray ? countCrits(woundTray, woundCheck.critNeeded!) : 0;
+      return (
+        <DiceTray
+          key="wound"
+          dice={woundTray}
+          check={woundCheck}
+          passZh="致傷"
+          markCrits={effects.devastating}
+          rollZh={toRoll > 0 ? `用手機擲 ${toRoll} 顆` : `不用擲，直接算 ${auto} 顆致傷`}
+          rerollNoteZh={hasWeaponKeyword('TWIN-LINKED') ? '這把是雙聯，沒致傷的可以重擲。' : undefined}
+          beforeRoll={
+            <>
+              {effects.lethal &&
+                (hitTray ? (
+                  auto > 0 && <p className="text-sm font-bold">命中有 {auto} 顆是 6，直接致傷，剩下 {toRoll} 顆要擲。</p>
+                ) : (
+                  <TrayStepper labelZh="命中時擲出幾顆 6？（直接致傷，不用擲）" value={auto} max={plan.carried.hits} onChange={setAutoWounds} />
+                ))}
+            </>
+          }
+          summaryZh={
+            woundTray
+              ? [
+                  `${countPasses(woundTray, woundCheck) + auto} 顆致傷${auto > 0 ? `（含直接致傷的 ${auto} 顆）` : ''}。`,
+                  effects.devastating && crits > 0 ? `其中 ${crits} 顆是毀滅創傷，對手不能擋。` : '',
+                ].join('')
+              : undefined
+          }
+          options={toRoll > 0 && options(modRow('wound'), '有規則加減致傷？')}
+          onRoll={() => fillWounds(rollDice(toRoll))}
+          onReroll={(picked) => woundTray && fillWounds(rerollDice(woundTray, picked))}
+        />
+      );
+    }
+
+    if (currentStep.isUnmodifiableFail || plan.carried.wounds === 0) return null;
+    const cannotBlock = Math.min(unblockable, plan.carried.wounds);
+    const toSave = plan.carried.wounds - cannotBlock;
+    return (
+      <DiceTray
+        key="save"
+        dice={saveTray}
+        check={saveCheck}
+        passZh="擋下"
+        markCrits={false}
+        rollZh={toSave > 0 ? `對手同意的話，幫他擲 ${toSave} 顆` : `不用擲，${cannotBlock} 顆都不能擋`}
+        beforeRoll={
+          effects.devastating &&
+          (woundTray ? (
+            cannotBlock > 0 && <p className="text-sm font-bold">有 {cannotBlock} 顆是毀滅創傷，不能擋，對手只擲 {toSave} 顆。</p>
+          ) : (
+            <TrayStepper
+              labelZh={`致傷時擲出幾顆 ${woundCheck.critNeeded === 6 ? '6' : `${woundCheck.critNeeded} 以上`}？（對手不能擋）`}
+              value={cannotBlock}
+              max={plan.carried.wounds}
+              onChange={setUnblockable}
+            />
+          ))
+        }
+        summaryZh={
+          saveTray
+            ? `擋下 ${countPasses(saveTray, saveCheck)} 顆，沒擋下 ${saveTray.length - countPasses(saveTray, saveCheck) + cannotBlock} 顆${cannotBlock > 0 ? `（含不能擋的 ${cannotBlock} 顆）` : ''}。`
+            : undefined
+        }
+        onRoll={() => fillSaves(rollDice(toSave))}
+        onReroll={(picked) => saveTray && fillSaves(rerollDice(saveTray, picked))}
+      />
+    );
+  };
+
+  /** 傷害是骰子、或對手有不知痛時，也可以用手機擲 */
+  const rollDamage = () => {
+    if (!plan || !activeWeaponEntry) return;
+    if (askIgnoredWounds) {
+      const ignored = rollIgnoredWounds(failedSaves, feelNoPain!);
+      setIgnoredWounds(ignored);
+      setDamageNoteZh(`不知痛擲了 ${failedSaves} 顆，擋掉 ${ignored} 點。`);
+      return;
+    }
+    const base = activeWeaponEntry.profile.damage;
+    const bonus = damageRange.max - getDamageRange(base).max;
+    const rolled = Array.from({ length: failedSaves }, () => rollExpression(base) + bonus);
+    const ignored = rolled.map((d) => (feelNoPain === null ? 0 : rollIgnoredWounds(d, feelNoPain)));
+    setDamageRolls(Object.fromEntries(rolled.map((d, i) => [i, d - ignored[i]])));
+    setDamageNoteZh(
+      `${damageIsRandom ? `傷害擲出 ${rolled.join('、')}。` : ''}${
+        feelNoPain === null ? '' : `不知痛擋掉 ${ignored.reduce((a, b) => a + b, 0)} 點。`
+      }`
+    );
   };
 
   const renderActualCounter = () => {
@@ -954,6 +1276,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             </p>
 
             {/* What to enter comes first, so small screens never hide it below the notes */}
+            {renderDiceTray()}
             {renderActualCounter()}
             {renderRerollHint()}
 
@@ -964,11 +1287,32 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                     <b>對手有不知痛 {feelNoPain}+：</b>每扣 1 點血之前，對手先擲 1 顆 D6，{feelNoPain} 以上那點就不扣。{getTeachingStages(battle).cp && '不知痛的骰不能用「指揮重擲」。'}
                   </p>
                 )}
-                {estimateZh && (
+                {estimateZh && !damageNoteZh && !(damagePerAttackEntered && damageList.every((d) => d != null)) && (
                   <p data-testid="dice-coach-estimate" className="rounded-xl border border-[var(--faction-primary)]/50 px-3 py-2 text-sm font-bold leading-relaxed">
                     {estimateZh}。
                     <span className="block text-xs font-normal text-[var(--text-muted)]">這是估計，還沒扣血。</span>
                   </p>
+                )}
+                {(askIgnoredWounds || (damagePerAttackEntered && failedSaves > 0)) && (
+                  <>
+                    <button
+                      type="button"
+                      data-testid="dice-tray-damage"
+                      onClick={rollDamage}
+                      className="w-full min-h-[48px] rounded-xl border border-[var(--faction-primary)] bg-[var(--faction-soft)] px-3 text-sm font-black inline-flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <Dices className="w-5 h-5 shrink-0" />
+                      {damageNoteZh ? '全部重來' : `用手機擲${damageIsRandom ? '傷害' : ''}${damageIsRandom && feelNoPain !== null ? '和' : ''}${feelNoPain !== null ? '不知痛' : ''}`}
+                    </button>
+                    {damageNoteZh && (
+                      <p data-testid="dice-tray-damage-note" className="text-sm font-bold">
+                        {damageNoteZh}
+                        {damagePerAttackEntered && (
+                          <span className="block text-xs font-normal text-[var(--text-muted)]">只重擲其中一顆的話，擲完改下面那一格。</span>
+                        )}
+                      </p>
+                    )}
+                  </>
                 )}
                 {askIgnoredWounds && (
                   <div className="flex items-center justify-between gap-2">
@@ -1005,9 +1349,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                           key={i}
                           value={d ?? ''}
                           aria-label={`第 ${i + 1} 顆傷害`}
-                          onChange={(e) =>
-                            setDamageRolls((prev) => ({ ...prev, [i]: Number(e.target.value) }))
-                          }
+                          onChange={(e) => {
+                            setDamageNoteZh('');
+                            setDamageRolls((prev) => ({ ...prev, [i]: Number(e.target.value) }));
+                          }}
                           className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2 text-sm font-bold text-[var(--text-main)]"
                         >
                           <option value="" disabled>

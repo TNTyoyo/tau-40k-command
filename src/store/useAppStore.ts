@@ -24,7 +24,7 @@ import {
   syncTopLevelToPlayerSlots,
   type CreateDualPlayerBattleInput,
 } from '../core/battle-engine.ts';
-import { CORE_RULES, createDefaultRosterUnit, evaluateRoster } from '../core/builder-engine.ts';
+import { CORE_RULES, createDefaultRosterUnit, evaluateRoster, pickWarlordAfterAdding } from '../core/builder-engine.ts';
 import { createSampleDebriefReport, OBSERVER_KEY_UNIT_IDS } from '../core/debrief-engine.ts';
 import {
   clampFxDuration,
@@ -812,20 +812,28 @@ export const useAppStore = create<AppStoreState>()(
         set((s) => ({
           roster: { ...s.roster, selectedDetachmentIds: detachmentIds, updatedAt: new Date().toISOString() },
         })),
-      addUnitToRoster: (unit) =>
-        set((s) => {
-          const ru = createDefaultRosterUnit(unit);
-          if ((unit.role === 'Character' || unit.role === 'Epic Hero') && !s.roster.units.some((u) => u.isWarlord)) {
-            ru.isWarlord = true;
-          }
-          return {
-            roster: {
-              ...s.roster,
-              units: [...s.roster.units, ru],
-              updatedAt: new Date().toISOString(),
-            },
-          };
-        }),
+      addUnitToRoster: (unit) => {
+        const before = get().roster;
+        const faction = getFactionById(before.factionId);
+        const added: ArmyRoster = {
+          ...before,
+          units: [...before.units, createDefaultRosterUnit(unit)],
+          updatedAt: new Date().toISOString(),
+        };
+        if (unit.role !== 'Character' && unit.role !== 'Epic Hero') {
+          set({ roster: added });
+          return;
+        }
+        const warlordId = pickWarlordAfterAdding(added, faction);
+        set({
+          roster: { ...added, units: added.units.map((u) => ({ ...u, isWarlord: u.instanceId === warlordId })) },
+        });
+        const previous = before.units.find((u) => u.isWarlord);
+        if (previous && previous.instanceId !== warlordId) {
+          const sheet = faction.units.find((u) => u.id === added.units.find((x) => x.instanceId === warlordId)?.unitId);
+          get().showToast(`戰帥改成「${sheet?.nameZh ?? sheet?.nameEn}」，這樣才符合規則`, 'info');
+        }
+      },
       removeUnitFromRoster: (instanceId, offerUndo = false) => {
         const before = get().roster;
         const removed = describeRemovedUnit(before, instanceId);
