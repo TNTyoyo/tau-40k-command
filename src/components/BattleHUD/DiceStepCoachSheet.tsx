@@ -5,7 +5,7 @@ import { describeEstimateZh, estimateLosses, getDamageDistribution } from '../..
 import { getFeelNoPain, removeIgnoredWounds } from '../../core/feel-no-pain.ts';
 import { ArrowLeft, ArrowRight, CheckCircle2, Crosshair, Dices, Swords, X } from 'lucide-react';
 import { applyEnhancementStats, findEnhancement } from '../../core/enhancement-stats.ts';
-import { getRollReminders } from '../../core/roll-reminders.ts';
+import { getRollReminders, getUsedStratagemReminders, getWargearNotes, wargearIgnoresCover } from '../../core/roll-reminders.ts';
 import { applyAttacksToGroup } from '../../core/battle-engine.ts';
 import { buildDiceCoachPlan, getDamageRange, scaleWeaponCountToSurvivors, TARGET_PRESETS, type DiceCoachInput } from '../../core/dice-coach.ts';
 import { getFactionConfig } from '../../core/faction-registry.ts';
@@ -158,6 +158,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [stepIdx, setStepIdx] = useState<number>(0);
   const [rollAgain, setRollAgain] = useState<boolean>(false);
   const stepsRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const modifiersRef = useRef<HTMLDivElement>(null);
   // 同一個目標這回合記得玩家的選擇，不用每次攻擊都重點一次
   const coverByTarget = useRef(new Map<string, boolean>());
@@ -287,8 +288,19 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     [selectedLiveUnit, roster, faction, mode]
   );
 
-  const activeWeaponEntry =
-    availableWeapons.find((w) => w.profile.id === selectedWeaponId) ?? availableWeapons[0];
+  const myNotes = (u: LiveUnitState) => getWargearNotes(roster, faction, u);
+  const pickedWeapon = availableWeapons.find((w) => w.profile.id === selectedWeaponId) ?? availableWeapons[0];
+  const activeWeaponEntry = useMemo(
+    () =>
+      pickedWeapon &&
+      mode === 'ranged' &&
+      selectedLiveUnit &&
+      !pickedWeapon.profile.keywords.some((k) => k.toUpperCase() === 'IGNORES COVER') &&
+      wargearIgnoresCover(selectedLiveUnit, battle.liveUnits, faction, myNotes)
+        ? { ...pickedWeapon, profile: { ...pickedWeapon.profile, keywords: [...pickedWeapon.profile.keywords, 'IGNORES COVER'] } }
+        : pickedWeapon,
+    [pickedWeapon, mode, selectedLiveUnit, battle.liveUnits, faction, roster]
+  );
 
   const isTau = battle.factionId === 'tau';
   const armyRulesOn = getTeachingStages(battle).armyRules;
@@ -499,6 +511,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   if (!isOpen) return null;
 
   const reminders = [
+    ...getUsedStratagemReminders(battle, mode),
     ...getRollReminders({
       role: 'attack',
       mode,
@@ -506,6 +519,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       unit: selectedLiveUnit,
       units: battle.liveUnits,
       detachmentIds: armyRulesOn ? battle.selectedDetachmentIds : [],
+      notesOf: myNotes,
     }),
     ...(oppSlot
       ? getRollReminders({
@@ -515,6 +529,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           unit: selectedOpp,
           units: oppArmy,
           detachmentIds: armyRulesOn ? oppSlot.selectedDetachmentIds : [],
+          notesOf: (u) => getWargearNotes(oppSlot.rosterSnapshot, getFactionConfig(oppSlot.factionId).baseline, u),
         }).map((r) => ({ ...r, labelZh: `對手的${r.labelZh}` }))
       : []),
   ];
@@ -682,8 +697,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const isEstimate = rollCounters[stepIdx]?.actual === null && !exactHits;
   // An average that rounds to 0 is not a result: ask before the attack is thrown away
   const zeroGuess = nothingLeft && isEstimate;
+  const guessing = isEstimate && !unitDone && !needsTarget && !nothingLeft && !(stepIdx === 2 && currentStep?.isUnmodifiableFail);
   const stepLabel = (verb: string) => {
     const c = rollCounters[stepIdx];
+    // 對手完全擋不了：不用擲，也就沒有「平均」
+    if (stepIdx === 2 && currentStep?.isUnmodifiableFail && isEstimate) return `${c.value} 顆都擋不了，下一步`;
     return isEstimate ? `照平均 ${c.value} 顆算，下一步` : `${verb} ${c?.value} 顆，下一步`;
   };
   const nextLabels = [
@@ -1035,12 +1053,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     );
   };
 
+  const diceTray = renderDiceTray();
+  // 沒擲過就把「擲骰」放在底部固定列：小螢幕要往下捲才看得到骰子，新手會一路按平均值過去
+  const showRollButton = guessing && diceTray !== null;
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="逐步擲骰教學卡"
       data-testid="dice-step-coach-sheet"
+      ref={sheetRef}
       className="fixed inset-0 z-50 flex flex-col bg-[var(--bg-page)] text-[var(--text-main)] overflow-hidden"
     >
       {/* Top Header */}
@@ -1221,6 +1244,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
               已先幫你勾「有掩體」。有模型完全沒被擋到、又不是站在地形裡的步兵／野獸／蟲群，就點一下取消。
             </p>
           )}
+          {mode === 'ranged' && moved3OrLess && hasWeaponKeyword('HEAVY') && (
+            <p data-testid="dice-heavy-preset" className="text-xs font-bold leading-relaxed text-[var(--text-main)]">
+              已先當成這隊沒什麼移動，命中比較容易。這回合移動超過 3" 就點一下取消。
+            </p>
+          )}
           <details data-testid="dice-cover-why" className="text-xs leading-relaxed text-[var(--text-muted)]">
             <summary className="py-1.5 font-bold cursor-pointer">怎樣才算有掩體？</summary>
             <p>
@@ -1309,7 +1337,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             </p>
 
             {/* What to enter comes first, so small screens never hide it below the notes */}
-            {renderDiceTray()}
+            {diceTray}
             {renderActualCounter()}
             {renderRerollHint()}
 
@@ -1490,7 +1518,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           className="min-h-[52px] px-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold text-[var(--text-main)] inline-flex items-center gap-1 cursor-pointer shrink-0"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>{stepIdx > 0 ? '上一步' : '關閉'}</span>
+          <span className={showRollButton ? 'sr-only' : undefined}>{stepIdx > 0 ? '上一步' : '關閉'}</span>
         </button>
         <button
           type="button"
@@ -1523,7 +1551,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             });
             onClose();
           }}
-          className="flex-1 min-h-[52px] rounded-2xl px-4 gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          data-guess={guessing || undefined}
+          className={`flex-1 min-h-[52px] rounded-2xl px-3 font-black inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+            // 還沒擲骰時，亮的是上面的「用手機擲」，免得一路按到底都沒擲
+            guessing
+              ? 'border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--text-main)] text-sm'
+              : 'text-base gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)]'
+          }`}
         >
           {canApplyDamage && damagePreview && <CheckCircle2 className="w-5 h-5 shrink-0" />}
           <span>
@@ -1535,10 +1569,27 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                 ? zeroGuess
                   ? ['先填你命中幾顆', '先填你致傷幾顆', '先填沒擋下幾顆'][stepIdx]
                   : ['0 顆命中，結束攻擊', '0 顆致傷，結束攻擊', '全部擋下，結束攻擊'][stepIdx]
-                : nextLabels[stepIdx]}
+                : showRollButton
+                  ? `照平均 ${rollCounters[stepIdx].value} 顆算`
+                  : nextLabels[stepIdx]}
           </span>
-          {!needsTarget && !unitDone && stepIdx < 3 && !nothingLeft && <ArrowRight className="w-5 h-5" />}
+          {!needsTarget && !unitDone && stepIdx < 3 && !nothingLeft && !showRollButton && <ArrowRight className="w-5 h-5" />}
         </button>
+        {showRollButton && (
+          <button
+            type="button"
+            data-testid="dice-coach-roll-btn"
+            onClick={() => {
+              const roll = sheetRef.current?.querySelector<HTMLButtonElement>('[data-testid="dice-tray-roll"]');
+              roll?.click();
+              stepsRef.current?.scrollIntoView({ block: 'start' });
+            }}
+            className="flex-1 min-h-[52px] rounded-2xl px-3 gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Dices className="w-5 h-5 shrink-0" />
+            <span className="whitespace-nowrap">{stepIdx === 2 ? '幫對手擲' : '用手機擲'}</span>
+          </button>
+        )}
       </footer>
     </div>
   );

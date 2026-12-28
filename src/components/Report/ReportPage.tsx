@@ -195,7 +195,7 @@ const Muster: React.FC<{ name: string; left: number; total: number; fallen?: str
     {fallen && (
       <p className="text-sm leading-relaxed text-[var(--text-muted)]">
         <b className="text-[var(--text-main)]">陣亡：</b>
-        {fallen.length > 0 ? fallen.join('、') : '沒有登記'}
+        {fallen.length > 0 ? fallen.join('、') : '沒有整隊陣亡'}
       </p>
     )}
   </div>

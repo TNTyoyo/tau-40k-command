@@ -1293,7 +1293,7 @@ export const BattleHudPage: React.FC = () => {
                       >
                         <Crown className="w-3 h-3 shrink-0" />
                         <span>
-                          來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每戰輪限 1 次）
+                          來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每輪限 1 次）
                         </span>
                       </span>
                     ) : canClaimWarlordBonusCp && warlordBonusClaimedThisRound && warlordCpAbility ? (
@@ -1303,7 +1303,7 @@ export const BattleHudPage: React.FC = () => {
                       >
                         <Crown className="w-3 h-3 shrink-0 opacity-70" />
                         <span>
-                          來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本戰輪 +1 CP 已領 ✓）
+                          來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本輪 +1 CP 已領 ✓）
                         </span>
                       </span>
                     ) : isWarlordDestroyed && warlordCpAbility ? (
@@ -1521,7 +1521,7 @@ export const BattleHudPage: React.FC = () => {
                         >
                           <Crown className="w-3 h-3 shrink-0" />
                           <span>
-                            來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每戰輪限 1 次）
+                            來源：核心 +1 ＋ 戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」+1（每輪限 1 次）
                           </span>
                         </span>
                       ) : canClaimWarlordBonusCp && warlordBonusClaimedThisRound && warlordCpAbility ? (
@@ -1531,7 +1531,7 @@ export const BattleHudPage: React.FC = () => {
                         >
                           <Crown className="w-3 h-3 shrink-0 opacity-70" />
                           <span>
-                            來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本戰輪 +1 CP 已領 ✓）
+                            來源：核心 +1（戰帥「{warlordLiveUnit.nameZh} · {warlordCpAbility.nameZh}」本輪 +1 CP 已領 ✓）
                           </span>
                         </span>
                       ) : isWarlordDestroyed && warlordCpAbility ? (

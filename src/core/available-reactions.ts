@@ -236,7 +236,9 @@ export function getDefenderReactions(battle: ActiveBattleState): DefenderReactio
   const emptyZh = (() => {
     if (used.length > 0) return `${who}沒有別的反應可用${cpNoteZh}`;
     if (view.phase === 'command' && cpTaught && !isCommandCpClaimed(battle)) return '領完指揮點，再看要不要反應';
-    if (YOU_STILL_ROLL.includes(view.phase)) return `${who || '現在'}沒有可用的反應${cpNoteZh}，被打中時照樣擲骰擋`;
+    if (YOU_STILL_ROLL.includes(view.phase)) {
+      return `${who || '現在'}沒有可用的反應${cpNoteZh}，被打中時照樣擲骰擋${view.phase === 'fight' ? '，貼著敵人的也能還手' : ''}`;
+    }
     return `${who}這階段不用做事${cpNoteZh}`;
   })();
   const endOnes = items.filter(atPhaseEnd).map((i) => `「${i.nameZh}」`);

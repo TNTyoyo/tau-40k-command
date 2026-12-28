@@ -373,7 +373,7 @@ export const OnboardingGate: React.FC = () => {
               <p className="text-xs text-[var(--text-muted)]">
                 {savedRosterCount > 0
                   ? `已偵測到 ${savedRosterCount} 份本機陣營軍表，所有選項皆不會覆蓋`
-                  : '隨時可從右上角 ⚙️ 設定重回「新手首頁」'}
+                  : '進去之後想回到這裡，按右上角的 ⚙️ 設定，再按「新手首頁」'}
               </p>
             </div>
           </>

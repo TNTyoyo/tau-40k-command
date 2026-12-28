@@ -607,12 +607,21 @@ html[data-theme="parchment"] .text-gray-400 {
   .app-shell:has(.guided-action-bar) { padding-bottom: 6.5rem; }
 }
 
-/* Phone held sideways: only the tab bar stays on screen, everything else scrolls */
+/* Phone held sideways: the tab bar and the next-step bar share one row, everything else scrolls */
 @media (max-height: 480px) and (orientation: landscape) and (max-width: 1023px) {
-  .guided-action-bar,
   .builder-sticky { position: static !important; }
-  .guided-action-bar { border-radius: 1rem; }
+  /* 橫放時很矮：頁籤放左半邊、「下一步」放右半邊，同一排，不用捲就按得到 */
+  .guided-action-bar {
+    left: 45% !important;
+    right: 0.75rem !important;
+    bottom: max(0.65rem, env(safe-area-inset-bottom)) !important;
+    padding: 0.25rem !important;
+    border-radius: 1rem;
+    border: 1px solid var(--border-strong);
+  }
   .guided-action-bar::after { display: none; }
+  .guided-action-bar button { min-height: 44px !important; font-size: 0.875rem !important; }
+  body:has(.guided-action-bar) .floating-dock { width: calc(45% - 1.25rem); margin-inline: 0; }
   .app-shell:has(.guided-action-bar) { padding-bottom: 5rem; }
   .guided-step-top { scroll-margin-top: 4rem; }
   .floating-dock button { min-height: 40px !important; flex-direction: row !important; gap: 0.4rem; padding-block: 0; }

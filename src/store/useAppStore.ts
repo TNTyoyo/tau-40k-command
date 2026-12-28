@@ -282,7 +282,7 @@ interface AppStoreState {
   // Battle & Setup actions
   startNewBattleWizard: () => void;
   /** 共用一支手機時，讓朋友在這裡組自己的軍隊；自己的軍表先收起來 */
-  startFriendBuild: (factionId: string) => void;
+  startFriendBuild: (factionId: string, resume?: boolean) => void;
   /** 收回自己的軍表。朋友有選單位就設成對手，keep=false 是取消 */
   finishFriendBuild: (keep?: boolean) => void;
   startQuickBattle: () => void;
@@ -1003,10 +1003,12 @@ export const useAppStore = create<AppStoreState>()(
       },
 
       friendBuild: null,
-      startFriendBuild: (factionId) => {
+      startFriendBuild: (factionId, resume = false) => {
         const cur = get();
         if (cur.friendBuild) return;
         const mine = cur.roster;
+        // 組到一半回去過：接著組那一份，不從 0 開始
+        const half = resume && cur.opponentRoster?.factionId === factionId ? cur.opponentRoster : null;
         const friendBuild = {
           myFactionId: cur.activeFactionId,
           savedRosters: { ...cur.rostersByFaction, [mine.factionId]: mine },
@@ -1015,10 +1017,10 @@ export const useAppStore = create<AppStoreState>()(
         set({
           friendBuild,
           rostersByFaction: {},
-          roster: { ...createEmptyRoster(getFactionConfig(factionId)), battleSize: mine.battleSize },
+          roster: half ?? { ...createEmptyRoster(getFactionConfig(factionId)), battleSize: mine.battleSize },
           replacedRoster: null,
           removedUnits: [],
-          builderStep: 'pick',
+          builderStep: half ? 'config' : 'pick',
           builderOpenUnitId: null,
           activeTab: 'builder',
         });

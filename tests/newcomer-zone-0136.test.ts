@@ -12,8 +12,9 @@ Object.assign(globalThis, { localStorage: storage, window: { localStorage: stora
 
 const { useAppStore } = await import('../src/store/useAppStore.ts');
 const { getFactionConfig } = await import('../src/core/faction-registry.ts');
-const { getClosestReadyRoster, getReadyRoster } = await import('../src/core/ready-rosters.ts');
-const { evaluateRoster } = await import('../src/core/builder-engine.ts');
+const { createEmptyRoster, getClosestReadyRoster, getReadyRoster } = await import('../src/core/ready-rosters.ts');
+const { CORE_RULES, createDefaultRosterUnit, evaluateRoster } = await import('../src/core/builder-engine.ts');
+const { getGlossaryEntriesForFaction } = await import('../src/core/glossary-dict.ts');
 const { roundsZh } = await import('../src/core/mission-plain.ts');
 const { createBackStack } = await import('../src/core/use-back-step.ts');
 const { PRIMARY_MISSIONS_11E } = await import('../src/data/mission-deck-11e.ts');
@@ -180,4 +181,126 @@ test('一輪是雙方各動一次：帶號碼的一律說「輪」，不說「�
     'components/Onboarding/OnboardingGate.tsx', 'core/battle-engine.ts', 'core/round-score.ts', 'core/report-summary.ts',
     'core/debrief-engine.ts', 'core/undo-label.ts', 'core/reaction-bar.ts', 'store/useAppStore.ts',
   ]) assert.doesNotMatch(read(f), /第 ?(\d|\$?\{[^}]*\}) ?回合|\d 個回合|>\s*R\{/, f);
+});
+
+// ---- 試玩找到的 ----
+
+test('10 個核心計謀在規則詞典都查得到，用英文或常見別稱也行', () => {
+  const entries = getGlossaryEntriesForFaction('tau');
+  const find = (q: string) => entries.find((e) => e.terms.some((t) => t.toLowerCase().includes(q.toLowerCase())))?.terms[0];
+  assert.equal(find('Overwatch'), '火力警戒');
+  assert.equal(find('警戒射擊'), '火力警戒');
+  assert.equal(find('Tank Shock'), '猛烈衝擊');
+  for (const s of CORE_RULES.coreStratagems) {
+    const entry = entries.find((e) => e.id === `stratagem-${s.id}`);
+    assert.ok(entry?.coreRule.includes(s.effectZh), s.nameZh);
+    assert.ok(entry.plainZh.includes(`${s.cp} CP`), s.nameZh);
+  }
+});
+
+const { getScoutMoves } = await import('../src/core/scout-moves.ts');
+const { getWargearNotes, getRollReminders, getUsedStratagemReminders, wargearIgnoresCover } = await import('../src/core/roll-reminders.ts');
+const { getSecondaryVpOptions } = await import('../src/core/secondary-deck.ts');
+const { getSecondaryObjectiveMeta } = await import('../src/data/battle-presets.ts');
+const { buildLiveUnitsFromRoster, createBattleFromRoster } = await import('../src/core/battle-engine.ts');
+
+/** 找出選了就會附帶某段規則的裝備，組成只有那一隊的軍表 */
+function rosterWithNote(factionId: string, note: RegExp) {
+  const { baseline } = getFactionConfig(factionId);
+  for (const ds of baseline.units) {
+    for (const opt of ds.wargearOptions) {
+      const choice = opt.choices.find((c) => note.test(c.grantsAbilityNoteZh ?? ''));
+      if (!choice) continue;
+      const unit = createDefaultRosterUnit(ds);
+      const picked =
+        opt.scope === 'unit-wide'
+          ? { ...unit, unitWideChoices: { ...unit.unitWideChoices, [opt.id]: choice.id } }
+          : {
+              ...unit,
+              modelSelections: unit.modelSelections.map((m, i) => (i === 0 ? { ...m, choices: { ...m.choices, [opt.id]: choice.id } } : m)),
+            };
+      return { baseline, ds, roster: { ...createEmptyRoster(getFactionConfig(factionId)), units: [picked] } };
+    }
+  }
+  throw new Error(`${factionId} 沒有這種裝備`);
+}
+
+test('裝了讓整隊無視掩體的裝備，擲骰卡直接算進去，不用玩家自己記', () => {
+  const { baseline, roster } = rosterWithNote('adeptus-mechanicus', /IGNORES COVER/);
+  const [unit] = buildLiveUnitsFromRoster(roster, baseline);
+  const notesOf = (u: typeof unit) => getWargearNotes(roster, baseline, u);
+  assert.ok(notesOf(unit).some((n) => n.includes('IGNORES COVER')), '這隊真的選到了那個裝備');
+  assert.equal(wargearIgnoresCover(unit, [unit], baseline, notesOf), true);
+  const reminders = getRollReminders({ role: 'attack', mode: 'ranged', baseline, unit, units: [unit], detachmentIds: [], notesOf });
+  assert.equal(reminders.length, 0, '算進去了就不再提醒');
+  assert.equal(wargearIgnoresCover(unit, [unit], baseline, () => []), false);
+});
+
+test('開打前提醒斥候先動：整隊都有才算，強化給的也算', () => {
+  const { baseline } = getFactionConfig('astra-militarum');
+  const scout = getFactionConfig('tau').baseline.units.find((u) => u.abilities.some((a) => /^Scouts 7"/.test(a.nameEn)))!;
+  const tau = { ...createEmptyRoster(getFactionConfig('tau')), units: [createDefaultRosterUnit(scout)] };
+  const [live] = buildLiveUnitsFromRoster(tau, getFactionConfig('tau').baseline);
+  assert.deepEqual(getScoutMoves([live], getFactionConfig('tau').baseline).map((m) => m.inches), [7]);
+
+  const enh = baseline.detachments.flatMap((d) => d.enhancements).find((e) => /急進先鋒/.test(e.nameZh ?? ''))!;
+  const plain = baseline.units.filter((u) => !u.abilities.some((a) => /^Scouts/.test(a.nameEn)));
+  const leader = plain.find((u) => u.keywords.some((k) => k.toUpperCase() === 'CHARACTER'))!;
+  const squad = plain.find((u) => u.keywords.some((k) => k.toUpperCase() === 'BATTLELINE'))!;
+  const units = buildLiveUnitsFromRoster(
+    { ...createEmptyRoster(getFactionConfig('astra-militarum')), units: [createDefaultRosterUnit(squad), createDefaultRosterUnit(leader)] },
+    baseline
+  );
+  const led = [units[0], { ...units[1], attachedToInstanceId: units[0].instanceId }];
+  assert.deepEqual(getScoutMoves(led, baseline), []);
+  const withEnh = [led[0], { ...led[1], enhancementId: enh.id }];
+  assert.deepEqual(getScoutMoves(withEnh, baseline).map((m) => m.inches), [6]);
+});
+
+test('固守要塞第 1 輪不能得分，第 2 輪起才出現得分按鈕', () => {
+  const { baseline } = getFactionConfig('tau');
+  const roster = getReadyRoster(getFactionConfig('tau'), 500);
+  const battle = { ...createBattleFromRoster(roster, baseline), activeTurn: 'opponent' as const };
+  const card = getSecondaryObjectiveMeta('固守要塞 (Defend Stronghold)')!;
+  assert.deepEqual(getSecondaryVpOptions({ ...battle, round: 1 }, card), []);
+  assert.deepEqual(getSecondaryVpOptions({ ...battle, round: 2 }, card), [3, 5]);
+});
+
+test('這階段用過的計謀會列在擲骰卡上，換階段就不列', () => {
+  const { baseline } = getFactionConfig('tau');
+  const roster = getReadyRoster(getFactionConfig('tau'), 500);
+  const base = createBattleFromRoster(roster, baseline);
+  const battle = {
+    ...base,
+    round: 1,
+    activeTurn: 'opponent' as const,
+    phase: 'shooting' as const,
+    logs: [{ id: 'x', at: '', round: 1, turn: 'opponent' as const, phase: 'shooting' as const, message: '發動「煙霧彈」 (-1 CP)' }],
+  };
+  assert.deepEqual(getUsedStratagemReminders(battle as never, 'ranged').map((r) => r.labelZh), ['剛用的計謀「煙霧彈」']);
+  assert.deepEqual(getUsedStratagemReminders({ ...battle, phase: 'charge' } as never, 'ranged'), []);
+});
+
+test('朋友組到一半回去過，再按「繼續改」會接著同一份', () => {
+  const s = useAppStore.getState();
+  s.setActiveFactionId('tau');
+  useAppStore.setState({ friendBuild: null, roster: getReadyRoster(getFactionConfig('tau'), 500) });
+  useAppStore.getState().startFriendBuild('orks');
+  const orks = getFactionConfig('orks').baseline.units[0];
+  useAppStore.getState().addUnitToRoster(orks);
+  useAppStore.getState().finishFriendBuild();
+  assert.equal(useAppStore.getState().opponentRoster?.units.length, 1);
+  useAppStore.getState().startFriendBuild('orks', true);
+  assert.equal(useAppStore.getState().roster.units.length, 1);
+  assert.equal(useAppStore.getState().roster.factionId, 'orks');
+  useAppStore.getState().finishFriendBuild(false);
+  assert.equal(useAppStore.getState().roster.factionId, 'tau');
+  useAppStore.getState().startFriendBuild('orks');
+  assert.equal(useAppStore.getState().roster.units.length, 0, '沒說要接著改就從頭開始');
+  useAppStore.getState().finishFriendBuild(false);
+});
+
+test('參考軍表的份數看玩家自己的陣營，沒有的陣營不顯示入口', () => {
+  assert.match(readFileSync('src/components/Builder/PickStep.tsx', 'utf8'), /getFactionConfig\(roster\.factionId\)\.metaLists\.length/);
+  assert.equal(getFactionConfig('adepta-sororitas').metaLists.length, 0);
 });

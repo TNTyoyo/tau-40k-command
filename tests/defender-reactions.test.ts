@@ -127,7 +127,7 @@ test('沒有反應時的一句話：移動和衝鋒是「不用做事」，射�
   assert.equal(say('movement'), '太空死靈這階段不用做事');
   assert.equal(say('charge'), '太空死靈這階段不用做事');
   assert.equal(say('shooting'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋');
-  assert.equal(say('fight'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋');
+  assert.equal(say('fight'), '太空死靈沒有可用的反應，被打中時照樣擲骰擋，貼著敵人的也能還手');
   // 只差點數時要說原因
   const poor = getDefenderReactions(sharedBattle(rosterOf('necrons'), rosterOf('tau'), { oppCp: 0 }))!;
   assert.equal(poor.emptyZh, '鈦帝國這階段不用做事（只剩 0 CP，不夠用計謀）');

@@ -32,6 +32,7 @@ import { plainName } from '../../core/roll-reminders.ts';
 import { getOpponentLiveUnits } from '../../core/quick-targets.ts';
 import { getFactionArmyRuleWidgets, getFactionConfig } from '../../core/faction-registry.ts';
 import { getDeepStrikeDetachments, isLedUnitAlive } from '../../core/formation-engine.ts';
+import { getScoutMoves } from '../../core/scout-moves.ts';
 import { RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { getSecondaryVpOptions, hasDrawnSecondariesThisTurn } from '../../core/secondary-deck.ts';
 import { getSaveLabels } from '../../core/save-labels.ts';
@@ -40,7 +41,7 @@ import { getSecondaryObjectiveMeta } from '../../data/battle-presets.ts';
 import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
-import type { ActiveBattleState, ArmyRoster, PhaseId, RoundScore } from '../../types/schema.ts';
+import type { LiveUnitState, ActiveBattleState, ArmyRoster, PhaseId, RoundScore } from '../../types/schema.ts';
 import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
 import { CpEditSheet } from './CpEditSheet.tsx';
@@ -408,6 +409,16 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const hasInfantry = mySheets.some((d) => d.keywords.some((k) => k.toUpperCase() === 'INFANTRY'));
   const grantedDeepStrike = getDeepStrikeDetachments(factionConfig.baseline, activeRoster).flatMap((d) => d.grantsDeepStrikeToUnitIds ?? []);
   const hasDeepStrike = mySheets.some((d) => canUnitDeepStrike(d) || grantedDeepStrike.includes(d.id));
+  const scoutsOf = (units: LiveUnitState[], factionId: string) => getScoutMoves(units, getFactionConfig(factionId).baseline);
+  const scoutSides =
+    activeStep !== 'deploy'
+      ? []
+      : [
+          { label: side.mine, mine: true, moves: scoutsOf(battle.liveUnits, battle.factionId) },
+          { label: side.opponent, mine: false, moves: oppSlot ? scoutsOf(getOpponentLiveUnits(battle), oppSlot.factionId) : [] },
+        ]
+          .filter((x) => x.moves.length > 0)
+          .sort((a, b) => Number(b.mine === battle.goingFirst) - Number(a.mine === battle.goingFirst));
   const armyRules =
     !stages.armyRules || activeStep === 'scoring'
       ? []
@@ -714,9 +725,26 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                 <span>有 <RuleText text="深打 (Deep Strike)" /> 標籤的單位可先放預備隊，第 2 輪起離敵 &gt; 8&quot; 空降。</span>
               </li>
               )}
-              <li className="flex gap-2.5">
+              {scoutSides.length > 0 && (
+              <li className="flex gap-2.5" data-testid="deploy-scouts">
                 <span className="w-6 h-6 rounded-full bg-[var(--bg-inset)] text-[var(--faction-text)] text-xs font-black flex items-center justify-center shrink-0">{hasDeepStrike ? 3 : 2}</span>
-                <span>全部放好就開始第 1 輪，由<b>{battle.goingFirst ? side.mine : side.opponent}{firstTurnSlot && !isSinglePhone ? `（${firstTurnSlot.factionNameZh}）` : ''}</b>先手（First Turn）。</span>
+                <div className="min-w-0 space-y-1">
+                  <p>
+                    全部放好後，有<TermLink id="scouts">斥候 (Scouts)</TermLink>的部隊先動一次，停下時要離敵人超過 8"。
+                    {scoutSides.length > 1 ? '先手那邊先動。' : ''}
+                  </p>
+                  {scoutSides.map(({ label, moves }) => (
+                    <p key={label} className="text-xs text-[var(--text-muted)]">
+                      <b className="text-[var(--text-main)]">{label}：</b>
+                      {moves.map((m) => `${m.nameZh}最多 ${m.inches}"${m.noteZh ? `（${m.noteZh}）` : ''}`).join('、')}
+                    </p>
+                  ))}
+                </div>
+              </li>
+              )}
+              <li className="flex gap-2.5">
+                <span className="w-6 h-6 rounded-full bg-[var(--bg-inset)] text-[var(--faction-text)] text-xs font-black flex items-center justify-center shrink-0">{2 + Number(hasDeepStrike) + Number(scoutSides.length > 0)}</span>
+                <span>{scoutSides.length > 0 ? '接著' : '全部放好就'}開始第 1 輪，由<b>{battle.goingFirst ? side.mine : side.opponent}{firstTurnSlot && !isSinglePhone ? `（${firstTurnSlot.factionNameZh}）` : ''}</b>先手（First Turn）。</span>
               </li>
             </ol>
             {measureHint}
@@ -809,15 +837,16 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             </button>
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
               {!isCpClaimedThisTurn && '直接按下一步也會自動領。'}
+              {!isCpClaimedThisTurn && oppCpGain > 1 && `${side.opponent}的戰帥也會多給 1 CP。`}
               {includeWarlordBonusNow && warlordLive && warlordCpAbility
-                ? `來源：核心 +1 ＋ 戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」+1（每戰輪限 1 次）`
+                ? `來源：核心 +1 ＋ 戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」+1（每輪限 1 次）`
                 : bonusCpEligible && cpClaimedThisRound && warlordLive && warlordCpAbility
-                  ? `來源：核心 +1（戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」本戰輪 +1 CP 已領 ✓）`
+                  ? `來源：核心 +1（戰帥「${warlordLive.nameZh} · ${warlordCpAbility.nameZh}」本輪 +1 CP 已領 ✓）`
                   : isWarlordDestroyed && warlordCpAbility
                     ? `戰帥已陣亡，不獲得 ${warlordCpAbility.nameZh} +1 CP（v1.7）`
                     : warlordLive && !warlordCpAbility
                       ? `戰帥（${warlordLive.nameZh}）不具戰略指揮官能力，無額外 +1 CP`
-                      : 'v1.7 規則：只有戰帥具備「戰略指揮官／對應能力」且未陣亡時，戰輪開始才會額外獲得 +1 CP。'}
+                      : 'v1.7 規則：只有戰帥具備「戰略指揮官／對應能力」且未陣亡時，每一輪開始才會額外獲得 +1 CP。'}
             </p>
 
             <p className="text-xs text-[var(--text-muted)] leading-relaxed">
@@ -1496,10 +1525,13 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                         ? `完成計分，換${side.opponent}回合`
                         : `完成計分，換${side.mine}回合`
                   : activeStep === 'command' && secondariesNotDrawn && drawSkippedTurn === turnKey
-                    ? '不抽牌，直接下一步'
+                    ? '不抽，下一步'
                     : halfShot.length > 0 && shootSkippedTurn === turnKey
                       ? '剩下的不打，下一步'
                       : '完成，下一步'}
+              {activeStep === 'command' && secondariesNotDrawn && drawSkippedTurn === turnKey && (
+                <span className="block text-xs font-bold leading-tight">次要任務還沒抽</span>
+              )}
               {activeStep === 'shooting' && notShotCount > 0 && (
                 <span data-testid="guided-not-shot" className="block text-xs font-bold leading-tight">
                   還有 {notShotCount} 隊沒打完

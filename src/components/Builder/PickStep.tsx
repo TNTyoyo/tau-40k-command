@@ -151,7 +151,7 @@ export const PickStep: React.FC<{
   const fitIds = fits?.factionId === roster.factionId ? fits.ids : null;
   const [search, setSearch] = useState('');
   const [referenceOpen, setReferenceOpen] = useState(false);
-  const referenceCount = getFactionConfig(faction.id).metaLists.length;
+  const referenceCount = getFactionConfig(roster.factionId).metaLists.length;
   const [manageOpen, setManageOpen] = useState(false);
   const [showLegends, setShowLegends] = useState(false);
   const [openHintId, setOpenHintId] = useState<string | null>(null);
@@ -531,7 +531,7 @@ export const PickStep: React.FC<{
         )}
       </section>
 
-      <section className="space-y-2">
+      <section data-testid="pick-list" className="space-y-2 scroll-mt-40">
         {grouped
           ? groups.map((g) => {
               const open = openGroups.has(g.id);

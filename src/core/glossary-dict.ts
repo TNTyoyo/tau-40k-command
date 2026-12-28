@@ -1,3 +1,4 @@
+import coreRulesRaw from '../data/core-rules-11e.json' with { type: 'json' };
 import glossaryRaw from '../data/glossary.json' with { type: 'json' };
 import type { GlossaryEntry } from '../types/schema.ts';
 import { getFactionCatalogEntry } from './faction-catalog.ts';
@@ -10,6 +11,25 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = (
   ...entry,
   coreRule: plainPendingText(entry.coreRule ?? entry.exactRule ?? ''),
   exactRule: plainPendingText(entry.exactRule ?? entry.coreRule ?? ''),
+}));
+
+/** 對照紙本或朋友口中的別稱，查得到同一條 */
+const STRATAGEM_ALIASES: Record<string, string[]> = {
+  'core-overwatch': ['警戒射擊'],
+  'core-grenades': ['手榴彈 (Grenade)'],
+  'core-tank-shock': ['Tank Shock'],
+  'core-counter-offensive': ['Counter-offensive'],
+};
+
+/** 10 個核心計謀也查得到。內容直接取自計謀資料，不另外抄一份 */
+const STRATAGEM_ENTRIES: GlossaryEntry[] = coreRulesRaw.coreStratagems.map((s) => ({
+  id: `stratagem-${s.id}`,
+  terms: [s.nameZh, s.nameEn, ...(STRATAGEM_ALIASES[s.id] ?? [])],
+  category: 'core',
+  searchOnly: true,
+  plainZh: `核心計謀，花 ${s.cp} CP。什麼時候用：${s.whenZh}`,
+  coreRule: `選：${s.targetZh}效果：${s.effectZh}`,
+  is11eChanged: false,
 }));
 
 const LINKED_ENTRIES = GLOSSARY_ENTRIES.filter((entry) => !entry.searchOnly);
@@ -43,7 +63,7 @@ export function getGlossaryTipForFaction(
 export function getGlossaryEntriesForFaction(factionId: string): GlossaryEntry[] {
   const parentId = getFactionCatalogEntry(factionId)?.extends;
   const hidden = findFactionConfig(factionId)?.hiddenGlossaryEntryIds ?? [];
-  return GLOSSARY_ENTRIES.filter(
+  return [...GLOSSARY_ENTRIES, ...STRATAGEM_ENTRIES].filter(
     (entry) =>
       !hidden.includes(entry.id) &&
       (!entry.factionId ||

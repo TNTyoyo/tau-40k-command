@@ -133,6 +133,7 @@ export const BuilderPage: React.FC = () => {
   const handlePrimary = () => {
     if (isEmpty) {
       showToast('先勾選至少 1 個單位', 'info');
+      document.querySelector('[data-testid="pick-list"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else if (step === 'pick') {
       setBuilderStep('config');
     } else if (canStartBattle) {
