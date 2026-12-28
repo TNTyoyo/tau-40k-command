@@ -1736,5 +1736,62 @@
     "opponent": "chaos-daemons",
     "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
     "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "810787463-1",
+    "level": "new",
+    "experience": "退休後想找新嗜好，眼睛容易累，學得慢但很認真",
+    "goal": "記錄次要任務並確認得分條件",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "燈光很暗的地下室",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "death-guard",
+    "opponent": "thousand-sons",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "810787463-2",
+    "level": "new",
+    "experience": "看過戰鎚小說和動畫，認得角色，沒碰過規則",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "orks",
+    "opponent": "genestealer-cults",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "810787463-3",
+    "level": "old",
+    "experience": "店家員工，每週帶新客人打體驗局",
+    "goal": "算錯分數，想改回來",
+    "personality": "怕按錯，一直找復原",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "tyranids",
+    "opponent": "chaos-daemons",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
   }
 ]

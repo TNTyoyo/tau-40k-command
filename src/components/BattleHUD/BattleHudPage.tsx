@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { CLASSIC_FIGHT_STEPS } from '../../core/fight-steps';
 import { useBackStep } from '../../core/use-back-step.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
 import { ChargeRollList } from './ChargeRollList.tsx';
@@ -1972,13 +1973,7 @@ export const BattleHudPage: React.FC = () => {
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {(
-                    [
-                      ['fgt-1', '① 集結 3"', '所有接戰單位先向最近敵軍移動最多 3"'],
-                      ['fgt-2', '② 交替作戰', '衝鋒方先打，接著雙方輪流選單位進行近戰攻擊'],
-                      ['fgt-3', '③ 重整 3"', '打完後向最近敵軍或據點移動最多 3" 搶點'],
-                    ] as const
-                  ).map(([key, title, desc]) => {
+                  {CLASSIC_FIGHT_STEPS.map(([key, title, desc]) => {
                     const done = Boolean(checkedSteps[key]);
                     return (
                       <button

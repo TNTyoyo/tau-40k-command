@@ -1,4 +1,5 @@
 import { getPlainScoring, roundsZh } from '../../core/mission-plain.ts';
+import { CONSOLIDATE_BODY, PILE_IN_BODY } from '../../core/fight-steps';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { canUnitDeepStrike } from '../../core/builder-engine.ts';
 import {
@@ -1006,7 +1007,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       const subSteps = [
         {
           title: '第 1 小步：全體集結 (Pile In)',
-          body: '已經貼到敵人（離敵人 2" 內）的隊伍，每個模型可以再往最近的敵人靠近最多 3"，讓後排也打得到。',
+          body: PILE_IN_BODY,
         },
         {
           title: '第 2 小步：交替作戰 (Fight)',
@@ -1014,7 +1015,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
         },
         {
           title: '第 3 小步：全體重整 (Consolidate)',
-          body: '全部打完後，存活單位可再向最近敵人或據點移動最多 3"，搶穩據點。',
+          body: CONSOLIDATE_BODY,
         },
       ];
       return (
