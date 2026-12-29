@@ -30,11 +30,12 @@ test('詞典用「不知痛」和舊寫法都查得到', () => {
   const glossary = JSON.parse(fs.readFileSync('src/data/glossary.json', 'utf8'));
   const list = Array.isArray(glossary) ? glossary : (glossary.terms ?? Object.values(glossary));
   const entry = (list as { id?: string; terms?: string[] }[]).find((e) => e.id === 'feel-no-pain');
-  assert.equal(entry?.terms?.[0], '不知痛');
+  assert.deepEqual(entry?.terms?.slice(0, 2), ['不知痛', 'Feel No Pain']);
   assert.ok(entry?.terms?.includes('無懼傷痛') && entry.terms.includes('FNP'));
 });
 
 test('開戰前按「幫我們擲骰」後會捲到結果', () => {
   const src = fs.readFileSync('src/components/SetupWizard/SetupWizardPage.tsx', 'utf8');
-  assert.match(src, /#quick-ask-sides \[data-testid="quick-roll-result"\]'\)\s*\?\.scrollIntoView/);
+  assert.match(src, /quick-roll-result"\]'\)\]\s*\.pop\(\)\s*\?\.scrollIntoView/);
+  assert.match(src, /scroll-mb-40/);
 });
