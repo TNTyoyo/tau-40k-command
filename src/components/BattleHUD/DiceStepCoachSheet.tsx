@@ -12,7 +12,7 @@ import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
-import { countCrits, countPasses, rerollDice, rollDice, rollExpression, rollIgnoredWounds, splitDiceToRoll, type TrayCheck, type TrayDie } from '../../core/dice-tray.ts';
+import { commandRerollRange, countCrits, countPasses, rerollDice, rollDice, rollExpression, rollIgnoredWounds, splitDiceToRoll, type TrayCheck, type TrayDie } from '../../core/dice-tray.ts';
 import { describeTargetZh, getAntiKeywords, matchesTarget } from '../../core/weapon-keywords.ts';
 import { getOpponentLiveUnits, getQuickTargetKeywords } from '../../core/quick-targets.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
@@ -120,6 +120,8 @@ export function getAllShotWeaponIds(
   return getCoachWeapons(liveUnit, roster, faction, 'ranged').map((w) => w.profile.id);
 }
 
+const totalCp = (b: ActiveBattleState) => b.myCp + b.oppCp;
+
 export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   isOpen,
   mode,
@@ -182,6 +184,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const [ignoredWounds, setIgnoredWounds] = useState<number>(0);
   /** 用手機擲傷害時，說明擲出什麼 */
   const [damageNoteZh, setDamageNoteZh] = useState('');
+  /** 花了「指揮重擲」的那一步，和花之前的數字；之後只能差 1 顆 */
+  const [commandReroll, setCommandReroll] = useState<{ step: number; before: number; done: boolean; damage: Record<number, number>; cpLeft: number } | null>(null);
   const clearDamage = () => {
     setDamageRolls({});
     setIgnoredWounds(0);
@@ -223,6 +227,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     );
 
   const resetRolls = () => {
+    setCommandReroll(null);
     // 換單位、武器或目標，距離就不同了
     setWithinHalfRange(false);
     setActualHits(null);
@@ -250,6 +255,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   // 關掉時也清空：不然下次打開的瞬間，門檻一變，上一次的骰子會被重新判定成這一次的結果
   useEffect(() => {
     setStepIdx(0);
+    setCommandReroll(null);
     setRollAgain(false);
     setHasCover(coverFor(selectedOppId));
     setWithinHalfRange(false);
@@ -507,6 +513,15 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     if (isOpen && saveTray) fillSaves(saveTray);
   }, [saveCheck.need]);
 
+  // 回到前面重擲，後面的數字會清掉，這次的重擲也跟著不算
+  // 按「復原」把點數拿回來也一樣
+  const rerollGone =
+    commandReroll !== null &&
+    (totalCp(battle) > commandReroll.cpLeft || (commandReroll.step === 3 ? Object.keys(damageRolls).length === 0 : [actualHits, actualWounds, actualFailedSaves][commandReroll.step] === null));
+  useEffect(() => {
+    if (rerollGone) setCommandReroll(null);
+  }, [rerollGone]);
+
   if (!isOpen) return null;
 
   const reminders = [
@@ -614,6 +629,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const damageList = askIgnoredWounds
     ? removeIgnoredWounds(rawDamageList as number[], Math.min(ignoredWounds, failedSaves))
     : rawDamageList;
+  // 指揮重擲改過的那一顆；其他的都鎖住
+  const damageBefore = commandReroll?.step === 3 ? commandReroll.damage : null;
+  const rerolledDamage = damageBefore ? rawDamageList.map((_, i) => i).find((i) => damageRolls[i] !== damageBefore[i]) : undefined;
   const damageReady = failedSaves > 0 && damageList.every((d) => d !== undefined);
   const damagePreview =
     selectedOpp && damageReady ? applyAttacksToGroup(oppArmy, selectedOpp.instanceId, damageList as number[]) : null;
@@ -720,10 +738,16 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   /** 用手機擲的，重擲也在手機上按，數字會自己改 */
   const rerollSteps = (tray: unknown, passZh: string, byHandZh: string) =>
     tray
-      ? { howZh: `花完點數，在上面點 1 顆沒${passZh}的，再按「重擲選的 1 顆」。`, afterZh: '現在點 1 顆骰子重擲。' }
-      : { howZh: `挑 1 顆沒${passZh}的重擲。`, afterZh: byHandZh };
+      ? { howZh: `只能重擲 1 顆。花完點數，在上面點 1 顆沒${passZh}的。別的規則要重擲的先擲完。`, afterZh: '現在點 1 顆骰子重擲。' }
+      : { howZh: `只能挑 1 顆沒${passZh}的重擲。`, afterZh: byHandZh };
+  const rerollHere = commandReroll?.step === stepIdx ? commandReroll : null;
+  const trayReroll = rerollHere ? (rerollHere.done ? ('done' as const) : ('ready' as const)) : undefined;
+  const startCommandReroll = () =>
+    setCommandReroll({ step: stepIdx, before: [actualHits, actualWounds, actualFailedSaves][stepIdx] ?? 0, done: false, damage: damageRolls, cpLeft: totalCp(useAppStore.getState().battle ?? battle) });
+  /** 骰盤上重擲完：是用指揮重擲的，就鎖起來 */
+  const finishTrayReroll = () => setCommandReroll((r) => (r?.step === stepIdx ? { ...r, done: true } : r));
   const renderRerollHint = () => {
-    if (!plan || !planInput || !currentStep) return null;
+    if (!plan || !planInput || !currentStep || rerollHere) return null;
     const sharedPhone = battle.dualViewMode === 'single-phone';
     const rerollKey = [stepIdx, actualHits, actualWounds, actualFailedSaves, ...Object.values(damageRolls)].join('-');
     const hits = actualHits ?? undefined;
@@ -731,13 +755,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     if (stepIdx === 0 && actualHits !== null && !currentStep.isAutoSuccess) {
       if (actualHits >= Math.min(averageOf({})!.hits, plan.suggestedAttackCount)) return null;
       return (
-        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+        <CommandRerollHint onUsed={startCommandReroll} revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
           titleZh="命中比平均少，" {...rerollSteps(hitTray, '命中', '重擲命中了，就按＋加 1 顆。')} />
       );
     }
     if (stepIdx === 1 && actualWounds !== null && actualWounds < averageOf({ hits })!.wounds) {
       return (
-        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+        <CommandRerollHint onUsed={startCommandReroll} revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
           titleZh="致傷比平均少，" {...rerollSteps(woundTray, '致傷', '重擲致傷了，就按＋加 1 顆。')}
           checkZh={hasWeaponKeyword('TWIN-LINKED') ? '那顆還沒重擲過。這把是雙聯，已經用雙聯重擲過的骰不能再重擲。' : undefined} />
       );
@@ -745,7 +769,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     if (stepIdx === 2 && sharedPhone && selectedOpp && oppSlot && actualFailedSaves !== null && !currentStep.isUnmodifiableFail) {
       if (actualFailedSaves <= averageOf({ hits, wounds })!.failedSaves) return null;
       return (
-        <CommandRerollHint revealKey={rerollKey} battle={battle} by="opponent" targetInstanceId={selectedOpp.instanceId}
+        <CommandRerollHint onUsed={startCommandReroll} revealKey={rerollKey} battle={battle} by="opponent" targetInstanceId={selectedOpp.instanceId}
           titleZh="擋下的比平均少，" {...rerollSteps(saveTray, '擋下', '重擲擋下了，就按 − 減 1 顆。')}
           checkZh="那顆真的有擲過豁免，而且還沒重擲過。直接變致命傷、不能擋的不能重擲。" />
       );
@@ -755,7 +779,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       const average = (damageRange.min + damageRange.max) / 2;
       if (!Object.values(damageRolls).some((d) => d < average)) return null;
       return (
-        <CommandRerollHint revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
+        <CommandRerollHint onUsed={startCommandReroll} revealKey={rerollKey} battle={battle} by="mine" targetInstanceId={selectedLiveUnit?.instanceId}
           titleZh="有傷害擲得比平均低，" howZh="挑 1 顆傷害骰重擲。" afterZh="把那一顆改成新的傷害。" />
       );
     }
@@ -764,6 +788,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
 
   const renderDiceTray = () => {
     if (!plan || !currentStep || !effects || stepIdx > 2) return null;
+    // 自己擲實體骰、花了指揮重擲：不能再用手機整組重擲
+    if (rerollHere && ![hitTray, woundTray, saveTray][stepIdx]) return null;
     const modRow = (which: 'hit' | 'wound') => (
       <TrayStepper
         labelZh={`別的規則讓${which === 'hit' ? '命中' : '致傷'}骰加減（最多 1）`}
@@ -813,6 +839,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
       return (
         <DiceTray
           key="hit"
+          commandReroll={trayReroll}
           dice={hitTray?.dice ?? null}
           check={hitCheck}
           passZh="命中"
@@ -852,6 +879,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             if (!hitTray) return;
             const dice = rerollDice(hitTray.dice, picked);
             fillHits({ ...hitTray, dice, extras: extrasFor(dice, hitTray) });
+            finishTrayReroll();
           }}
         />
       );
@@ -890,7 +918,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           }
           options={toRoll > 0 && options(modRow('wound'), '有規則加減致傷？')}
           onRoll={() => fillWounds(rollDice(toRoll))}
-          onReroll={(picked) => woundTray && fillWounds(rerollDice(woundTray, picked))}
+          freeReroll={hasWeaponKeyword('TWIN-LINKED')}
+          commandReroll={trayReroll}
+          onReroll={(picked) => {
+            if (!woundTray) return;
+            fillWounds(rerollDice(woundTray, picked));
+            finishTrayReroll();
+          }}
         />
       );
     }
@@ -924,7 +958,12 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             : undefined
         }
         onRoll={() => fillSaves(rollDice(toSave))}
-        onReroll={(picked) => saveTray && fillSaves(rerollDice(saveTray, picked))}
+        commandReroll={trayReroll}
+        onReroll={(picked) => {
+          if (!saveTray) return;
+          fillSaves(rerollDice(saveTray, picked));
+          finishTrayReroll();
+        }}
       />
     );
   };
@@ -973,7 +1012,17 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     const c = rollCounters[stepIdx];
     if (!currentStep || !c) return null;
     // 骰子多的武器才出現 ±5，不用一直按
-    const manyDice = (plan?.suggestedAttackCount ?? 0) >= 10;
+    const manyDice = (plan?.suggestedAttackCount ?? 0) >= 10 && !rerollHere;
+    // 用過指揮重擲：骰盤上擲的就不能手動改，自己擲的只能差 1 顆
+    const sustainedMax = stepIdx === 0 && effects?.sustained ? getDamageRange(effects.sustained).max : 0;
+    const inTray = [hitTray, woundTray, saveTray][stepIdx] !== null;
+    const range = !rerollHere
+      ? { min: 0, max: c.max }
+      : inTray
+        ? { min: c.value, max: c.value }
+        : commandRerollRange(rerollHere.before, stepIdx === 2 ? -1 : 1, sustainedMax);
+    const low = range.min;
+    const high = Math.min(c.max, range.max);
     const btnClass =
       'min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-lg font-black cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed';
     return (
@@ -991,7 +1040,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             <button
               type="button"
               aria-label={`${c.name}減 5`}
-              disabled={c.value <= 0}
+              disabled={c.value <= low}
               onClick={() => c.set(Math.max(0, c.value - 5))}
               className={btnClass}
             >
@@ -1001,7 +1050,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           <button
             type="button"
             aria-label={`減少${c.name}`}
-            disabled={c.value <= 0}
+            disabled={c.value <= low}
             onClick={() => c.set(Math.max(0, c.value - 1))}
             className={btnClass}
           >
@@ -1017,7 +1066,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
           <button
             type="button"
             aria-label={`增加${c.name}`}
-            disabled={c.value >= c.max}
+            disabled={c.value >= high}
             onClick={() => c.set(Math.min(c.max, c.value + 1))}
             className={btnClass}
           >
@@ -1027,7 +1076,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             <button
               type="button"
               aria-label={`${c.name}加 5`}
-              disabled={c.value >= c.max}
+              disabled={c.value >= high}
               onClick={() => c.set(Math.min(c.max, c.value + 5))}
               className={btnClass}
             >
@@ -1035,6 +1084,11 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             </button>
           )}
         </div>
+        {rerollHere && !inTray && (
+          <p data-testid="dice-reroll-limit" className="w-full rounded-lg border border-[var(--accent-gold)]/60 bg-[var(--accent-gold-bg)] px-2.5 py-2 text-sm font-bold leading-relaxed">
+            指揮重擲只重擲 1 顆，所以最多{stepIdx === 2 ? '少' : '多'} {high - low} 顆{sustainedMax > 0 ? '（含連擊）' : ''}。重擲還是沒過，就不用改。
+          </p>
+        )}
         {hitsNoteZh && (
           <p data-testid="dice-hits-note" className="w-full text-[13px] font-bold text-[var(--status-warn-text)]">{hitsNoteZh}</p>
         )}
@@ -1353,7 +1407,12 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                     <span className="block text-xs font-normal text-[var(--text-muted)]">這是估計，還沒扣血。</span>
                   </p>
                 )}
-                {(askIgnoredWounds || (damagePerAttackEntered && failedSaves > 0)) && (
+                {rerollHere && (
+                  <p data-testid="dice-reroll-limit" className="rounded-lg border border-[var(--accent-gold)]/60 bg-[var(--accent-gold-bg)] px-2.5 py-2 text-sm font-bold leading-relaxed">
+                    指揮重擲只能改 1 顆傷害。改了一顆，其他就鎖住。
+                  </p>
+                )}
+                {!rerollHere && (askIgnoredWounds || (damagePerAttackEntered && failedSaves > 0)) && (
                   <>
                     <button
                       type="button"
@@ -1409,11 +1468,12 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
                           key={i}
                           value={d ?? ''}
                           aria-label={`第 ${i + 1} 顆傷害`}
+                          disabled={rerolledDamage !== undefined && rerolledDamage !== i}
                           onChange={(e) => {
                             setDamageNoteZh('');
                             setDamageRolls((prev) => ({ ...prev, [i]: Number(e.target.value) }));
                           }}
-                          className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2 text-sm font-bold text-[var(--text-main)]"
+                          className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] px-2 text-sm font-bold text-[var(--text-main)] disabled:opacity-40"
                         >
                           <option value="" disabled>
                             第 {i + 1} 顆

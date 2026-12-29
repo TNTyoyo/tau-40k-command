@@ -6,7 +6,6 @@ import {
   BookOpen,
   Bug,
   ChevronDown,
-  Compass,
   FileText,
   History,
   Moon,
@@ -327,10 +326,16 @@ export function App() {
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
                 type="button"
-                onClick={() => setActiveTab('builder')}
-                className="flex items-center gap-2 min-w-0 cursor-pointer text-left shrink-0"
+                data-testid="header-home"
+                aria-label="回新手首頁"
+                title="回新手首頁"
+                onClick={openOnboardingHome}
+                className="flex items-center gap-2 min-w-[44px] min-h-[44px] justify-center cursor-pointer text-left shrink-0"
               >
-                <CommandEmblem />
+                <span className="flex flex-col items-center gap-0.5">
+                  <CommandEmblem />
+                  <span className="sm:hidden text-[11px] leading-none font-bold text-[var(--text-muted)]">首頁</span>
+                </span>
                 <div className="min-w-0 hidden sm:block">
                   <div className="flex items-center gap-1.5">
                     <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
@@ -673,23 +678,6 @@ export function App() {
                           羊皮紙亮色
                         </button>
                       </div>
-                    </div>
-
-                    {/* 4. Return to Beginner Onboarding Home */}
-                    <div className="pt-2 border-t border-[var(--border-main)]">
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-testid="open-onboarding-home"
-                        onClick={() => {
-                          setSettingsMenuOpen(false);
-                          openOnboardingHome();
-                        }}
-                        className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[var(--faction-primary)]/40 bg-[var(--faction-soft)] text-left flex items-center gap-2 text-xs font-bold text-[var(--text-main)] hover:border-[var(--faction-primary)] cursor-pointer transition"
-                      >
-                        <Compass className="w-4 h-4 text-[var(--faction-text)] shrink-0" />
-                        <span>返回新手首頁（重新選擇開始方式）</span>
-                      </button>
                     </div>
 
                     {/* 5. Faction Ritual FX Toggle */}

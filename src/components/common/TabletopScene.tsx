@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FIGURE_SIZE, OBJECTIVE_MARKER_RADIUS, type P2, type SceneModel, type TableScene } from '../../core/tabletop.ts';
 import {
-  boxFaces, circlePoints, createProjector, mixCamera, VIEW_H, VIEW_W, wallFaces,
+  boxFaces, circlePoints, createProjector, mixCamera, orbitCamera, overviewCamera, VIEW_H, VIEW_W, wallFaces,
   type Camera, type Face, type Projector, type V3,
 } from '../../core/tabletop-view.ts';
 
@@ -155,6 +155,10 @@ function useGlide(camera: Camera, models: SceneModel[]) {
   return { camera: shown.camera, models: models.map((m) => ({ ...m, ...(({ x, y }) => ({ x, y }))(shown.models.find((o) => o.id === m.id) ?? m) })) };
 }
 
+const NO_TURN = { yaw: 0, pitch: 0 };
+/** 手指或滑鼠移動 1 px 轉幾度 */
+const DEG_PER_PX = 0.45;
+
 export const TabletopScene: React.FC<{
   scene: TableScene;
   camera: Camera;
@@ -166,9 +170,22 @@ export const TabletopScene: React.FC<{
   /** 剛倒下的模型 */
   falling?: string[];
   tags?: { unit: string; textZh: string; below?: boolean }[];
+  /** 可以拖曳轉視角；從模型的眼睛看時要關掉，不然看到的就不是他看到的 */
+  orbit?: boolean;
   className?: string;
-}> = ({ scene, camera: goalCamera, label, hideId, colors, rays = [], falling = [], tags = [], className = '' }) => {
-  const { camera, models } = useGlide(goalCamera, scene.models);
+}> = ({ scene, camera: goalCamera, label, hideId, colors, rays = [], falling = [], tags = [], orbit = true, className = '' }) => {
+  const [overview, setOverview] = useState(false);
+  const [turn, setTurn] = useState(NO_TURN);
+  const drag = useRef<{ id: number; x: number; y: number; turning: boolean } | null>(null);
+  const goalKey = JSON.stringify(goalCamera);
+  // 換下一步或換視角時，回到替玩家安排好的方向
+  useEffect(() => setTurn(NO_TURN), [goalKey]);
+  const glided = useGlide(orbit && overview ? overviewCamera(scene) : goalCamera, scene.models);
+  const { models } = glided;
+  const turned = orbit && (turn.yaw !== 0 || turn.pitch !== 0);
+  const camera = useMemo(() => (turned ? orbitCamera(glided.camera, turn.yaw, turn.pitch) : glided.camera), [glided.camera, turned, turn]);
+  const rotate = (yaw: number, pitch: number) =>
+    setTurn((t) => ({ yaw: (t.yaw + yaw) % 360, pitch: Math.max(-70, Math.min(70, t.pitch + pitch)) }));
   const pr = useMemo(() => createProjector(camera), [camera]);
   const colorOf = (m: SceneModel) => (m.team === 'me' ? colors?.me ?? 'var(--faction-primary)' : colors?.foe ?? 'var(--tt-foe)');
   const strip = (a: V3, b: V3, w: number) => {
@@ -214,7 +231,26 @@ export const TabletopScene: React.FC<{
   const ground = pr.polygon([[-70, -70, 0], [70, -70, 0], [70, 90, 0], [-70, 90, 0]]);
   const objective = scene.objective;
   return (
-    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} role="img" aria-label={label} className={`tt-scene ${className}`}>
+    <div
+      className={`tt-wrap ${className}`}
+      data-orbit={orbit || undefined}
+      onPointerDown={orbit ? (e) => {
+        if (e.button !== 0 || (e.target as Element).closest('button')) return;
+        // 手指要先往左右移才算轉視角；直接上下滑是在捲頁面
+        drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, turning: e.pointerType !== 'touch' };
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } : undefined}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (d?.id !== e.pointerId) return;
+        if (!d.turning && Math.abs(e.clientX - d.x) < 6) return;
+        rotate(-(e.clientX - d.x) * DEG_PER_PX, (e.clientY - d.y) * DEG_PER_PX);
+        drag.current = { id: d.id, x: e.clientX, y: e.clientY, turning: true };
+      }}
+      onPointerUp={() => { drag.current = null; }}
+      onPointerCancel={() => { drag.current = null; }}
+    >
+    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} role="img" aria-label={label} className="tt-scene">
       <rect width={VIEW_W} height={VIEW_H} className="tt-sky" />
       {ground && <polygon points={ground} className="tt-mat" />}
       {[-18, -12, -6, 0, 6, 12, 18, 24, 30].flatMap((v) => [
@@ -251,5 +287,21 @@ export const TabletopScene: React.FC<{
         return <text key={unit} x={Math.max(24, Math.min(VIEW_W - 24, x))} y={Math.min(VIEW_H - 6, Math.max(15, y - 5))} textAnchor="middle" className="tt-tag">{textZh}</text>;
       })}
     </svg>
+      {orbit && (
+        <div className="tt-tools">
+          <span aria-hidden="true">{turned || overview ? '' : '拖曳可轉視角'}</span>
+          <button
+            type="button"
+            data-testid="scene-view"
+            onClick={() => {
+              setTurn(NO_TURN);
+              setOverview(!turned && !overview);
+            }}
+          >
+            {turned || overview ? '回原視角' : '看全局'}
+          </button>
+        </div>
+      )}
+    </div>
   );
 };

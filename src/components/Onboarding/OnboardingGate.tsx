@@ -25,6 +25,7 @@ import { getDefaultPracticeOpponentId } from '../../core/ready-rosters.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { GlossaryPage } from '../Glossary/GlossaryPage.tsx';
 import { CommandEmblem, Embers, Skyline } from '../common/GrimArt.tsx';
+import { GameInBrief } from './GameInBrief.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 import { NewcomerLessons } from '../Learn/NewcomerLessons.tsx';
 import { FactionQuiz, QUIZ_START, type QuizState } from './FactionQuiz.tsx';
@@ -315,6 +316,7 @@ export const OnboardingGate: React.FC = () => {
                 </h1>
                 <div aria-hidden="true" className="gd-rule" />
               </div>
+              {isFirstVisit && <GameInBrief />}
 
               <div className="space-y-3.5">
                 {resumableBattle && (
@@ -373,12 +375,14 @@ export const OnboardingGate: React.FC = () => {
               <p className="text-xs text-[var(--text-muted)]">
                 {savedRosterCount > 0
                   ? `已偵測到 ${savedRosterCount} 份本機陣營軍表，所有選項皆不會覆蓋`
-                  : '進去之後想回到這裡，按右上角的 ⚙️ 設定，再按「新手首頁」'}
+                  : '進去之後想回到這裡，按左上角的盾牌「首頁」'}
               </p>
             </div>
           </>
         ) : intent === 'newcomer' ? (
           <div className="space-y-4" data-testid="onboarding-newcomer-zone">
+            {/* 第一次來的人在首頁剛看過 */}
+            {!isFirstVisit && <GameInBrief />}
             <p className="text-sm text-[var(--text-muted)] leading-relaxed">照順序來就好，想跳過也可以。</p>
             <div className="space-y-3">
               <HomeCard

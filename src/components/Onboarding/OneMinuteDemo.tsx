@@ -48,6 +48,24 @@ const Battlefield: React.FC<{ state: DemoState }> = ({ state }) => {
   );
 };
 
+/** 一格是一個人，格子裡剩多少顏色就是他剩多少血 */
+const HealthBar: React.FC<{ who: 'me' | 'foe'; label: string; color: string; models: number; each: number; left: number; alive: number }> = ({ who, label, color, models, each, left, alive }) => (
+  <div className="demo-hp" data-testid={`one-minute-hp-${who}`} data-left={left}>
+    <div className="flex items-baseline justify-between gap-2">
+      <span className="min-w-0 truncate">{label}</span>
+      <span className="shrink-0">剩 {alive} 個</span>
+    </div>
+    <div role="img" aria-label={`${label}：剩 ${alive} 個，血量 ${left}／${models * each}`} className="demo-hp-bar">
+      {Array.from({ length: models }, (_, i) => (
+        <i key={i}>
+          <b style={{ width: `${(Math.max(0, Math.min(each, left - i * each)) / each) * 100}%`, background: color }} />
+        </i>
+      ))}
+    </div>
+    <span className="block text-xs font-semibold text-[var(--text-muted)]">血量 {left}／{models * each}</span>
+  </div>
+);
+
 const PIPS: Record<number, [number, number][]> = {
   1: [[12, 12]],
   2: [[7, 7], [17, 17]],
@@ -161,15 +179,9 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
 
   return (
     <div ref={topRef} className="demo-play flex-1" data-testid="one-minute-play" data-step={state.step}>
-      <div className="demo-count flex flex-wrap justify-between gap-x-3 text-sm font-bold">
-        <span className="inline-flex items-center gap-1.5">
-          <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="7" cy="7" r="6" fill={accentOf(state.me.factionId)} /></svg>
-          你：{state.me.factionZh} {myModels(state)} 個
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="7" cy="7" r="6" fill={accentOf(state.foe.factionId)} /></svg>
-          對手：{state.foe.factionZh} {foeModels(state)} 個
-        </span>
+      <div className="demo-count grid grid-cols-2 gap-x-4 text-sm font-bold">
+        <HealthBar who="me" label={`你：${state.me.factionZh}`} color={accentOf(state.me.factionId)} models={state.me.models} each={state.me.wounds} left={state.myWounds} alive={myModels(state)} />
+        <HealthBar who="foe" label={`對手：${state.foe.factionZh}`} color={accentOf(state.foe.factionId)} models={state.foe.models} each={state.foe.wounds} left={state.foeWounds} alive={foeModels(state)} />
       </div>
       <Battlefield state={state} />
 
