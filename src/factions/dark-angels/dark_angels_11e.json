@@ -734,7 +734,7 @@
           "nameZh": "暗影守望者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次，任一階段承受致命傷時可召喚守望者：本單位對致命傷具 FNP 4+。",
+          "textZh": "每場戰鬥一次，任一階段承受致命傷時可召喚守望者：本單位對致命傷具不知痛 4+。",
           "oncePerBattle": true
         },
         {
@@ -1005,7 +1005,7 @@
               "id": "da-deathwing-knights-opt1-1",
               "labelEn": "Watcher in the Dark",
               "labelZh": "黑暗看守者",
-              "grantsAbilityNoteZh": "黑暗看守者：每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。"
+              "grantsAbilityNoteZh": "黑暗看守者：每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具不知痛 4+。"
             }
           ]
         },
@@ -1114,7 +1114,7 @@
           "nameZh": "黑暗看守者",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。",
+          "textZh": "每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具不知痛 4+。",
           "oncePerBattle": true
         }
       ],
@@ -1349,7 +1349,7 @@
               "id": "da-deathwing-terminator-squad-opt1-1",
               "labelEn": "Watcher in the Dark",
               "labelZh": "黑暗看守者",
-              "grantsAbilityNoteZh": "黑暗看守者：每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。"
+              "grantsAbilityNoteZh": "黑暗看守者：每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具不知痛 4+。"
             }
           ]
         },
@@ -1534,7 +1534,7 @@
           "nameZh": "黑暗看守者",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具 FNP 4+。",
+          "textZh": "每場戰鬥一次，任一階段致命傷分配到本單位時可召喚守望者：本階段內全隊對致命傷具不知痛 4+。",
           "oncePerBattle": true
         }
       ],
@@ -1693,7 +1693,7 @@
           "nameZh": "靈能兜帽",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位對靈能攻擊與致命傷具 FNP 4+。"
+          "textZh": "本單位對靈能攻擊與致命傷具不知痛 4+。"
         },
         {
           "id": "da-ez-engulf",
@@ -2147,7 +2147,7 @@
           "nameZh": "靈盾頭盔",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位對靈能攻擊與致命傷具 FNP 3+。"
+          "textZh": "本單位對靈能攻擊與致命傷具不知痛 3+。"
         }
       ],
       "leaderTargets": [
@@ -2349,7 +2349,7 @@
           "nameZh": "無所遁形",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方阿斯塔特單位對靈能攻擊與致命傷具 FNP 5+。"
+          "textZh": "6\" 內友方阿斯塔特單位對靈能攻擊與致命傷具不知痛 5+。"
         },
         {
           "id": "da-lion-eljonson-supreme-commander",

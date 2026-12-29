@@ -64,7 +64,7 @@ export const DEATH_GUARD_FACTION_CONFIG: FactionConfig = {
       if (hasMortarion) {
         reminders.push({
           unitName: '莫塔里安 6" 反應技',
-          note: '對手移入 8" 內可發動反應移動 5"，或遭射擊後觸發友軍反擊！自身常駐 5+ 無懼傷痛。',
+          note: '對手移入 8" 內可發動反應移動 5"，或遭射擊後觸發友軍反擊！自身常駐 5+ 不知痛。',
         });
       }
       if (hasBlightspawn) {

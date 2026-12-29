@@ -1201,7 +1201,7 @@
         {
           "id": "ba-mephiston-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -1583,7 +1583,7 @@
         {
           "id": "ba-dcc-fnp",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -1936,7 +1936,7 @@
         {
           "id": "ba-dccj-fnp",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -2213,7 +2213,7 @@
         {
           "id": "ba-dcd-fnp",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -2711,7 +2711,7 @@
         {
           "id": "ba-dcm-fnp",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -3122,7 +3122,7 @@
         {
           "id": "ba-dcj-fnp",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -3242,7 +3242,7 @@
         {
           "id": "ba-lem-fnp",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"

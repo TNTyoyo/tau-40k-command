@@ -331,7 +331,7 @@
           "targetEn": "That unit or a friendly JUMP PACK unit within 3\".",
           "targetZh": "受創單位或 3\" 內跳躍背包修女。",
           "effectEn": "FNP 5+ vs mortal wounds (also projects a 3\" aura if used on a JUMP PACK unit).",
-          "effectZh": "獲得對致命傷 5+ 無懼傷痛（若用於跳躍背包單位，同時賦予 3\" 內友軍）！",
+          "effectZh": "獲得對致命傷 5+ 不知痛（若用於跳躍背包單位，同時賦予 3\" 內友軍）！",
           "isCounterPlay": true
         },
         {
@@ -472,7 +472,7 @@
           "restrictionEn": "CANONESS or PALATINE model only.",
           "restrictionZh": "僅限修女長或帕拉丁。",
           "textEn": "The bearer has a Save characteristic of 2+ and Feel No Pain 5+.",
-          "textZh": "持有者護甲提升為 2+ 並獲無懼傷痛 5+。",
+          "textZh": "持有者護甲提升為 2+ 並獲不知痛 5+。",
           "eligibleUnitIds": [
             "as-canoness",
             "as-canoness-jump-pack",
@@ -723,7 +723,7 @@
           "targetEn": "That ADEPTA SORORITAS unit.",
           "targetZh": "該修女單位。",
           "effectEn": "FNP 6+ vs mortal wounds (FNP 5+ if Righteous).",
-          "effectZh": "對致命傷無懼傷痛 6+（正義狀態升級 5+）。",
+          "effectZh": "對致命傷不知痛 6+（正義狀態升級 5+）。",
           "isCounterPlay": true
         },
         {
@@ -934,7 +934,7 @@
           "id": "as-st-ph-purity-of-suffering",
           "detachmentId": "as-penitent-host",
           "nameEn": "Purity of Suffering",
-          "nameZh": "苦難之純（4+ 無懼傷痛）",
+          "nameZh": "苦難之純（4+ 不知痛）",
           "cp": 1,
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
@@ -948,7 +948,7 @@
           "targetEn": "One PENITENT unit.",
           "targetZh": "1 支贖罪者單位。",
           "effectEn": "PENITENT models gain Feel No Pain 4+.",
-          "effectZh": "獲得無懼傷痛 4+！",
+          "effectZh": "獲得不知痛 4+！",
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
@@ -1265,7 +1265,7 @@
           "targetEn": "That Celestian Sacresants unit.",
           "targetZh": "該聖潔衛隊。",
           "effectEn": "Feel No Pain 5+ against mortal wounds until end of phase.",
-          "effectZh": "本階段對致命傷無懼傷痛 5+。",
+          "effectZh": "本階段對致命傷不知痛 5+。",
           "isCounterPlay": true,
           "targetKeywords": [
             "CELESTIAN",
@@ -1631,7 +1631,7 @@
           "nameZh": "生命守護",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位仍有 Geminae Superia 時，Celestine 具 FNP 4+。"
+          "textZh": "本單位仍有 Geminae Superia 時，Celestine 具不知痛 4+。"
         },
         {
           "id": "as-ab-miraculous-int",
@@ -1789,7 +1789,7 @@
           "nameZh": "英勇之心聖像（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方修女會單位具 FNP 6+。"
+          "textZh": "6\" 內友方修女會單位具不知痛 6+。"
         },
         {
           "id": "as-triumph-of-st-katherine-petals-of-the-bloody-rose",
@@ -2061,7 +2061,7 @@
         {
           "id": "as-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -2652,7 +2652,7 @@
               "id": "as-canoness-opt3-2",
               "labelEn": "Null rod",
               "labelZh": "虛無之杖",
-              "grantsAbilityNoteZh": "虛無之杖：所屬單位對致命傷與靈能攻擊具 FNP 4+。"
+              "grantsAbilityNoteZh": "虛無之杖：所屬單位對致命傷與靈能攻擊具不知痛 4+。"
             }
           ]
         }
@@ -2706,7 +2706,7 @@
           "nameZh": "虛無之杖",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "所屬單位對致命傷與靈能攻擊具 FNP 4+。"
+          "textZh": "所屬單位對致命傷與靈能攻擊具不知痛 4+。"
         },
         {
           "id": "as-canoness-rod-of-office",
@@ -3179,10 +3179,10 @@
         {
           "id": "as-ab-medicus",
           "nameEn": "Medicus Ministorum",
-          "nameZh": "國教醫術（全隊 5+ 無懼傷痛＋每輪復活）",
+          "nameZh": "國教醫術（全隊 5+ 不知痛＋每輪復活）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊具 FNP 5+。"
+          "textZh": "帶領部隊時，全隊具不知痛 5+。"
         },
         {
           "id": "as-hospitaller-sacred-healing",
@@ -4924,7 +4924,7 @@
           "nameZh": "虛無化儀式",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "全隊對靈能攻擊與致命傷具 FNP 4+。"
+          "textZh": "全隊對靈能攻擊與致命傷具不知痛 4+。"
         },
         {
           "id": "as-celestian-insidiants-virtue-of-intolerance",
@@ -6551,7 +6551,7 @@
         {
           "id": "as-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -6632,7 +6632,7 @@
         {
           "id": "as-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -8686,7 +8686,7 @@
         {
           "id": "as-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -8962,7 +8962,7 @@
         {
           "id": "as-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"

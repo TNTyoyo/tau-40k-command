@@ -17,9 +17,9 @@
         "Purge the Foe"
       ],
       "ruleName": "Knights of Legend",
-      "ruleNameZh": "傳奇騎士（全軍 6+ 無懼傷痛 ＋ 指揮階段自回 1 血）",
+      "ruleNameZh": "傳奇騎士（全軍 6+ 不知痛 ＋ 指揮階段自回 1 血）",
       "ruleText": "IMPERIAL KNIGHTS models from your army have the Feel No Pain 6+ ability. In addition, at the start of your Command phase, each IMPERIAL KNIGHTS model from your army regains 1 lost wound.",
-      "ruleTextZh": "全軍帝國騎士模型常駐獲得 [無懼傷痛 6+]；且我方指揮階段開始時，每名帝國騎士模型自動回復 1 點已損失生命！",
+      "ruleTextZh": "全軍帝國騎士模型常駐獲得 [不知痛 6+]；且我方指揮階段開始時，每名帝國騎士模型自動回復 1 點已損失生命！",
       "helpZh": "每台騎士每回合回一點血，也有機會擋掉傷害",
       "enhancements": [
         {
@@ -285,7 +285,7 @@
           "targetEn": "One targeted TITANIC IMPERIAL KNIGHTS unit.",
           "targetZh": "被鎖定的 1 名泰坦騎士",
           "effectEn": "Until end of phase, models have Feel No Pain 6+.",
-          "effectZh": "本階段獲得 [無懼傷痛 6+]！",
+          "effectZh": "本階段獲得 [不知痛 6+]！",
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
@@ -1179,7 +1179,7 @@
           "targetEn": "That Imperial Knights unit.",
           "targetZh": "承受致命傷的帝國騎士",
           "effectEn": "Feel No Pain 5+ against mortal wounds.",
-          "effectZh": "本階段對致命傷獲得 [無懼傷痛 5+]！",
+          "effectZh": "本階段對致命傷獲得 [不知痛 5+]！",
           "isCounterPlay": true
         }
       ]
@@ -4303,7 +4303,7 @@
           "nameZh": "離子神盾（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具 FNP 6+。"
+          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具不知痛 6+。"
         },
         {
           "id": "ik-knight-castellan-titan-hunter",
@@ -4539,7 +4539,7 @@
           "nameZh": "離子神盾（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具 FNP 6+。"
+          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具不知痛 6+。"
         },
         {
           "id": "ik-knight-valiant-thundershock",

@@ -1006,6 +1006,7 @@
   {
     "id": "feel-no-pain",
     "terms": [
+      "不知痛",
       "無懼傷痛",
       "Feel No Pain",
       "FNP"
@@ -1041,7 +1042,7 @@
       "Mortal Wounds"
     ],
     "category": "core",
-    "plainZh": "直接扣血且溢出傷害會傳給小隊下一個人，護甲與無敵豁免都不能擋（僅無懼傷痛可擋）。",
+    "plainZh": "直接扣血且溢出傷害會傳給小隊下一個人，護甲與無敵豁免都不能擋（僅不知痛可擋）。",
     "coreRule": "每 1 點致命傷直接對目標單位造成 1 點傷害且不可被護甲／無敵豁免抵擋，逐點依序分配給模型。",
     "is11eChanged": false,
     "tableExampleZh": "例如：手榴彈造成 3 點致命傷，對手無法擲一般護甲或無敵豁免（僅 [Feel No Pain] 可試著抵擋），溢出也會傳給下一位隊員。"
@@ -1381,7 +1382,7 @@
     ],
     "category": "tau",
     "factionId": "tau",
-    "plainZh": "鈦帝國精神領袖種姓：能額外產出 CP 並賦予小隊 5+ 無懼傷痛（但不可與遠見同隊）。",
+    "plainZh": "鈦帝國精神領袖種姓：能額外產出 CP 並賦予小隊 5+ 不知痛（但不可與遠見同隊）。",
     "coreRule": "具 [以太] 關鍵字的單位適用種姓編制互斥限制（不可與遠見指揮官編入同一軍隊）。",
     "is11eChanged": false
   },
@@ -1534,7 +1535,7 @@
     "coreRule": "具 [靈能者] 關鍵字的模型適用靈能攻擊與靈能異能規則，並會成為具備 [反靈能 X+] 武器或抗靈能能力的有效目標。",
     "is11eChanged": false,
     "factionTips": {
-      "adeptus-custodes": "靜默修女對靈能攻擊享 FNP 3+（6\" 內禁軍享 FNP 5+），且處決者巨劍具備 [反靈能 5+] 與 [毀滅創傷]！"
+      "adeptus-custodes": "靜默修女對靈能攻擊享不知痛 3+（6\" 內禁軍享不知痛 5+），且處決者巨劍具備 [反靈能 5+] 與 [毀滅創傷]！"
     },
     "sourceLabel": "11 版核心關鍵字",
     "updatedAt": "2026-11-30"
@@ -1585,11 +1586,11 @@
     ],
     "category": "faction",
     "factionId": "adeptus-custodes",
-    "plainZh": "帝皇禁軍全軍常駐防禦規則：友軍禁軍單位對所有「致命傷」享有 5+ 無懼傷痛 (FNP 5+)！",
-    "coreRule": "所有友軍 [帝皇禁軍] (ADEPTUS CUSTODES) 單位對致命傷 (Mortal Wounds) 享有 [無懼傷痛 5+] (Feel No Pain 5+)。",
+    "plainZh": "帝皇禁軍全軍常駐防禦規則：友軍禁軍單位對所有「致命傷」享有 5+ 不知痛！",
+    "coreRule": "所有友軍 [帝皇禁軍] (ADEPTUS CUSTODES) 單位對致命傷 (Mortal Wounds) 享有 [不知痛 5+] (Feel No Pain 5+)。",
     "is11eChanged": false,
     "factionTips": {
-      "adeptus-custodes": "面對毀滅創傷、爆裂物、猛烈衝擊或靈能致命傷時別忘了擲 5+ FNP 減傷。"
+      "adeptus-custodes": "面對毀滅創傷、爆裂物、猛烈衝擊或靈能致命傷時別忘了擲 5+ 不知痛減傷。"
     },
     "sourceLabel": "11 版帝皇禁軍官方聖典（2026.10 App v2.8.1）",
     "updatedAt": "2026-11-30"
@@ -1620,8 +1621,8 @@
     ],
     "category": "faction",
     "factionId": "adeptus-custodes",
-    "plainZh": "靜默修女抗靈能規則：自身對靈能攻擊 FNP 3+，並讓 6\" 內友軍禁軍對靈能攻擊享 FNP 5+！",
-    "coreRule": "具備此能力的靜默修女模型對靈能攻擊享有 [無懼傷痛 3+] (FNP 3+)，並提供 6\" 光環令範圍內友軍 [帝皇禁軍] 單位對靈能攻擊享有 [無懼傷痛 5+] (FNP 5+)。",
+    "plainZh": "靜默修女抗靈能規則：自身對靈能攻擊不知痛 3+，並讓 6\" 內友軍禁軍對靈能攻擊享不知痛 5+！",
+    "coreRule": "具備此能力的靜默修女模型對靈能攻擊享有 [不知痛 3+]，並提供 6\" 光環令範圍內友軍 [帝皇禁軍] 單位對靈能攻擊享有 [不知痛 5+]。",
     "is11eChanged": false,
     "factionTips": {
       "adeptus-custodes": "對抗千子、灰騎士或靈族靈能火力時，將靜默修女站位在主力禁軍 6\" 內即可撐起抗靈能防護傘。"
@@ -2066,7 +2067,7 @@
       "Psychic"
     ],
     "category": "weapon",
-    "plainZh": "靈能攻擊／能力標籤：受靈能防禦（如靜默修女深淵之女 FNP 3+/5+）與靈能增幅分遣隊影響。",
+    "plainZh": "靈能攻擊／能力標籤：受靈能防禦（如靜默修女深淵之女不知痛 3+/5+）與靈能增幅分遣隊影響。",
     "coreRule": "具 [靈能] (PSYCHIC) 關鍵字的武器或技能被視為靈能攻擊，適用所有針對靈能攻擊的增益（如靈能怪幫 +S）與抗性。",
     "is11eChanged": false,
     "sourceLabel": "Warhammer 40,000 第 11 版核心規則",
@@ -2461,8 +2462,8 @@
     ],
     "category": "faction",
     "factionId": "dark-angels",
-    "plainZh": "暗黑天使基因原體「雄獅・萊恩艾爾莊森」(385 pts)：11 版 v1.7 體質為 T10、W16、2+/4++；「帝皇之盾」改為遭 S > T 攻擊致傷 -1，且每場限一次階段可開啟 3+ 無敵豁免（已移除守望者常駐 4+ 無懼傷痛），每回合仍能額外替自己開 1 項戰術準則！",
-    "coreRule": "Lion El'Jonson 在 11 版具「Master Strategist」（額外啟動 1 項 Combat Doctrine）與「Primarch of the First Legion」（指揮階段三選二：傳送再部署／6\" 近戰重骰 1／6\" 抗靈能與致命傷 5+ FNP）。",
+    "plainZh": "暗黑天使基因原體「雄獅・萊恩艾爾莊森」(385 pts)：11 版 v1.7 體質為 T10、W16、2+/4++；「帝皇之盾」改為遭 S > T 攻擊致傷 -1，且每場限一次階段可開啟 3+ 無敵豁免（已移除守望者常駐 4+ 不知痛），每回合仍能額外替自己開 1 項戰術準則！",
+    "coreRule": "Lion El'Jonson 在 11 版具「Master Strategist」（額外啟動 1 項 Combat Doctrine）與「Primarch of the First Legion」（指揮階段三選二：傳送再部署／6\" 近戰重骰 1／6\" 抗靈能與致命傷 5+ 不知痛）。",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 11E Dark Angels Faction Pack & Balance Update v1.7 (2026-12-09)",
     "updatedAt": "2026-12-09"
@@ -2967,7 +2968,7 @@
     ],
     "category": "faction",
     "factionId": "tyranids",
-    "plainZh": "泰倫蟲族的標誌性巨獸火力網：外分泌重砲蟲（命中標記讓全軍重擲命中 1）、暴君重砲巨獸（MFM v1.6 升級破裂巨砲 +20 分，每場 1 次把對手重武器傷害歸 0）、惡念腦獸（6\" 內敵軍命中 -1）與諾恩使者（開局指定據點後直接獲得 OC15＋5+ 無懼傷痛）！",
+    "plainZh": "泰倫蟲族的標誌性巨獸火力網：外分泌重砲蟲（命中標記讓全軍重擲命中 1）、暴君重砲巨獸（MFM v1.6 升級破裂巨砲 +20 分，每場 1 次把對手重武器傷害歸 0）、惡念腦獸（6\" 內敵軍命中 -1）與諾恩使者（開局指定據點後直接獲得 OC15＋5+ 不知痛）！",
     "coreRule": "MFM v1.6 載具/巨獸裝備加價：暴君重砲巨獸 (Tyrannofex) 改裝酸液噴灑 +10 分、破裂巨砲 (Rupture Cannon) +20 分；搭配「壓碎蜂擁 (Crusher Stampede)」分遣隊可讓巨獸負傷越重打越準！",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Tyranids Faction Pack (GW MFM v1.6)",
@@ -3007,7 +3008,7 @@
     "category": "faction",
     "factionId": "necrons",
     "plainZh": "11 版太空死靈最強編組特色：6 位死靈術士 (CRYPTEK) 在 MFM v1.6 皆標註為「輔助領袖 (SUPPORT)」，可與 1 位王朝貴族／皇家典獄官「同時雙重附掛」在同一隊死靈戰士或不朽者上！",
-    "coreRule": "常見雙附掛黃金組合：①相位傳送霸主＋先知歐里坎（20 死靈戰士全隊 4+ 無敵豁免＋穿牆推進 6\"）；②風暴霸主伊莫特克＋電漿術士（10 特斯拉不朽者 5+ 爆擊連擊 2）；③科技術士附掛 6 冥工幽靈（全隊 5+ 無懼傷痛）。",
+    "coreRule": "常見雙附掛黃金組合：①相位傳送霸主＋先知歐里坎（20 死靈戰士全隊 4+ 無敵豁免＋穿牆推進 6\"）；②風暴霸主伊莫特克＋電漿術士（10 特斯拉不朽者 5+ 爆擊連擊 2）；③科技術士附掛 6 冥工幽靈（全隊 5+ 不知痛）。",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Necrons Faction Pack (GW MFM v1.6)",
     "updatedAt": "2026-12-02"
@@ -3091,7 +3092,7 @@
     ],
     "category": "faction",
     "factionId": "necrons",
-    "plainZh": "太空死靈最具代表性的重裝核心：冥工幽靈（T6 4W 4++）、冥工復生獸（3\" 復生 +D3）、末日方舟（靜止獲得 [毀滅創傷] 的遠程毀滅砲）、巨石（傳送步兵登場）與被禁錮的星神碎片（活體死靈金屬傷害折半＋4++＋5+ 無懼傷痛）！",
+    "plainZh": "太空死靈最具代表性的重裝核心：冥工幽靈（T6 4W 4++）、冥工復生獸（3\" 復生 +D3）、末日方舟（靜止獲得 [毀滅創傷] 的遠程毀滅砲）、巨石（傳送步兵登場）與被禁錮的星神碎片（活體死靈金屬傷害折半＋4++＋5+ 不知痛）！",
     "coreRule": "「星碎軍械庫 (Starshatter Arsenal)」讓載具與騎乘單位獲 [突擊] 並於據點敵軍命中 +1；「冥工宮廷 (Canoptek Court)」讓術士與冥工造物於掌控區域全重擲命中；「災厄萬神殿 (Pantheon of Woe)」為星神碎片專屬分遣隊！",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Necrons Faction Pack (GW MFM v1.6)",
@@ -3274,7 +3275,7 @@
     ],
     "category": "faction",
     "factionId": "adepta-sororitas",
-    "plainZh": "國教修女會的聖徒領袖與 11 版四大「輔助領袖 (SUPPORT)」：高階修女長・莫文瓦爾（最高統帥必為戰帥，帶典範戰甲全重擲命中與致傷）、活聖人・聖潔萊斯汀（陣亡 2+ 復活），以及可與修女長／帕拉丁「雙重附掛」的救護修女 (5+ FNP＋復活)、聖像修女 (2+/4++)、傳道修女 (奇蹟骰自動變 6) 與教條修女！",
+    "plainZh": "國教修女會的聖徒領袖與 11 版四大「輔助領袖 (SUPPORT)」：高階修女長・莫文瓦爾（最高統帥必為戰帥，帶典範戰甲全重擲命中與致傷）、活聖人・聖潔萊斯汀（陣亡 2+ 復活），以及可與修女長／帕拉丁「雙重附掛」的救護修女 (5+ 不知痛＋復活)、聖像修女 (2+/4++)、傳道修女 (奇蹟骰自動變 6) 與教條修女！",
     "coreRule": "11 版 MFM v1.6 明確將救護修女 (Hospitaller)、聖像修女 (Imagifier)、傳道修女 (Dialogus) 與教條修女 (Dogmata) 歸類為 SUPPORT 輔助領袖，可與 1 位主領袖同隊附掛戰鬥修女／主宰先鋒／聖潔衛隊！",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Adepta Sororitas Faction Pack (GW MFM v1.6)",
@@ -4140,7 +4141,7 @@
     "category": "faction",
     "factionId": "imperial-agents",
     "plainZh": "帝國四大刺客皆為具獨行特工 (Lone Operative) 的頂尖特工，且在宣告戰鬥編制前可發動「暗影指派 (Shadow Assignment)」，針對對手陣容免費將軍表中的刺客替換為另一名點數 ≤ 原刺客的帝國刺客！",
-    "coreRule": "四大刺客分工：卡利杜斯 (Callidus · 100分) 12\" 敵計謀 +1 CP 增費＋每回合重部署；文迪卡爾 (Vindicare · 110分) 超遠程破無敵狙殺角色；埃弗索 (Eversor · 100分) 極速 9\" 突進暴走清步兵；庫萊蘇斯 (Culexus · 85分) 反靈能 2+ FNP 與逼戰震！注意：刺客不可擔任戰帥 (Warlord)。",
+    "coreRule": "四大刺客分工：卡利杜斯 (Callidus · 100分) 12\" 敵計謀 +1 CP 增費＋每回合重部署；文迪卡爾 (Vindicare · 110分) 超遠程破無敵狙殺角色；埃弗索 (Eversor · 100分) 極速 9\" 突進暴走清步兵；庫萊蘇斯 (Culexus · 85分) 反靈能 2+ 不知痛與逼戰震！注意：刺客不可擔任戰帥 (Warlord)。",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Imperial Agents Faction Pack (GW MFM v1.6)",
     "updatedAt": "2026-12-06"
@@ -4172,7 +4173,7 @@
     ],
     "category": "faction",
     "factionId": "ultramarines",
-    "plainZh": "11 版基因原體基里曼大幅升級為 W16 / OC4 / 5+ 無懼傷痛，且「聖典著者」讓 12\" 內友軍額外獲得第二項作戰準則、6\" 內友軍重擲命中 1 與致傷 1；11 版終結者卡爾加則自帶深打與「雷鷹空降 (Thunderhawk Insertion)」賦予 1 隊友軍深打！",
+    "plainZh": "11 版基因原體基里曼大幅升級為 W16 / OC4 / 5+ 不知痛，且「聖典著者」讓 12\" 內友軍額外獲得第二項作戰準則、6\" 內友軍重擲命中 1 與致傷 1；11 版終結者卡爾加則自帶深打與「雷鷹空降 (Thunderhawk Insertion)」賦予 1 隊友軍深打！",
     "coreRule": "基里曼必須擔任戰帥 (Supreme Commander)，於友軍步兵 3\" 內享有獨行特工保護，且首次陣亡時「命運鎧甲」擲 3+ 可於階段結束滿 6 血復活重返戰場！",
     "is11eChanged": true,
     "sourceLabel": "Warhammer 40,000 第 11 版 Codex: Space Marines / Ultramarines (GW MFM v1.6)",

@@ -66,7 +66,7 @@ export const ADEPTA_SORORITAS_FACTION_CONFIG: FactionConfig = {
       if (hasSacresants) {
         reminders.push({
           unitName: '聖潔衛隊（盾牆 -1 致傷）',
-          note: '有領袖附掛時敵方對其致傷 -1（且自帶 4+ 無敵盾）；搭配救護修女更能提供 5+ 無懼傷痛並每輪復活倒下修女！',
+          note: '有領袖附掛時敵方對其致傷 -1（且自帶 4+ 無敵盾）；搭配救護修女更能提供 5+ 不知痛並每輪復活倒下修女！',
         });
       }
       if (hasCelestine) {

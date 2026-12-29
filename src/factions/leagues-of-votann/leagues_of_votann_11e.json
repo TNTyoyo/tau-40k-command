@@ -1980,7 +1980,7 @@
         {
           "id": "lov-berehk-stornbrow-feel-no-pain-4",
           "nameEn": "Feel No Pain 4+",
-          "nameZh": "無懼傷痛 4+",
+          "nameZh": "不知痛 4+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：4+ 則不失去。"
@@ -2712,7 +2712,7 @@
           "nameZh": "鞏固（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊具 FNP 5+。"
+          "textZh": "帶領部隊時，全隊具不知痛 5+。"
         },
         {
           "id": "lov-grimnyr-grimnyrs-regard",
@@ -3393,7 +3393,7 @@
         {
           "id": "lov-hearthkyn-warriors-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -4197,7 +4197,7 @@
         {
           "id": "lov-cthonian-beserks-feel-no-pain-4",
           "nameEn": "Feel No Pain 4+",
-          "nameZh": "無懼傷痛 4+",
+          "nameZh": "不知痛 4+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：4+ 則不失去。"

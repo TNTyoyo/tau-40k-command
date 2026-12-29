@@ -197,7 +197,7 @@
       "categoryZh": "裝備策略",
       "whenZh": "對手射擊或近戰階段。",
       "targetZh": "1 個戰鬥服單位。",
-      "effectZh": "獲得無懼傷痛 [Feel No Pain] 6+。"
+      "effectZh": "獲得不知痛 [Feel No Pain] 6+。"
     },
     "strat-retal-shortened-blade": {
       "nameZh": "短劍突襲",
@@ -453,7 +453,7 @@
       },
       "abilitiesZh": {
         "ab-eth-cp": "你的指揮階段擲 D6，4+ 額外獲得 1 CP。",
-        "ab-eth-fnp": "領軍時，所領單位獲得無懼傷痛 [Feel No Pain] 5+。"
+        "ab-eth-fnp": "領軍時，所領單位獲得不知痛 [Feel No Pain] 5+。"
       }
     },
     "tau-kroot-flesh-shaper": {
@@ -464,7 +464,7 @@
       },
       "abilitiesZh": {
         "ab-kfs-sustain": "儀式屠宰：領軍時，所領單位近戰武器獲得 [連擊 1]。",
-        "ab-kfs-feast": "饗宴儀式：領軍時所領單位獲得無懼傷痛 6+；若於近戰階段消滅至少 1 支敵方單位，整場戰鬥改為獲得無懼傷痛 5+。"
+        "ab-kfs-feast": "饗宴儀式：領軍時所領單位獲得不知痛 6+；若於近戰階段消滅至少 1 支敵方單位，整場戰鬥改為獲得不知痛 5+。"
       }
     },
     "tau-kroot-war-shaper": {
@@ -853,7 +853,7 @@
         "w-bs-fists": "重裝碾壓"
       },
       "abilitiesZh": {
-        "ab-bs-fnp": "強化護甲：對致命傷享有 4+ 無懼傷痛。",
+        "ab-bs-fnp": "強化護甲：對致命傷享有 4+ 不知痛。",
         "ab-bs-wss": "武器支援系統：選配後遠程攻擊可無視任何命中擲骰修正。"
       }
     },

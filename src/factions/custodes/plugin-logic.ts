@@ -15,10 +15,10 @@ export const CUSTODES_LOGIC_PLUGIN: FactionPlugin = {
     const upperKws = [...unit.keywords, ...unit.factionKeywords].map((k) => k.toUpperCase());
     const defenseBadges: string[] = [];
     if (upperKws.includes('ADEPTUS CUSTODES') && !upperKws.includes('ANATHEMA PSYKANA')) {
-      defenseBadges.push('帝皇之盾：致命傷 FNP 5+');
+      defenseBadges.push('帝皇之盾：致命傷不知痛 5+');
     }
     if (upperKws.includes('ANATHEMA PSYKANA')) {
-      defenseBadges.push('深淵之女：靈能 FNP 3+（6" 光環友軍禁軍 5+）');
+      defenseBadges.push('深淵之女：靈能不知痛 3+（6" 光環友軍禁軍 5+）');
     }
     return {
       ...base,

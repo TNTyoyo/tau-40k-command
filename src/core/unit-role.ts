@@ -49,7 +49,7 @@ export function describeUnitRoleZh(unit: UnitDatasheet, factionId: string): stri
   else if (unit.role === 'Battleline') what = '主力部隊';
   else if (has('TRANSPORT')) what = '運兵載具';
   else if (has('MONSTER')) what = '大型怪獸';
-  else if (has('WALKER')) what = '步行機';
+  else if (has('WALKER')) what = '步行機甲';
   else if (has('VEHICLE')) what = '載具';
   else if (has('MOUNTED')) what = '騎乘部隊';
   else if (has('BATTLESUIT')) what = '戰鬥服';

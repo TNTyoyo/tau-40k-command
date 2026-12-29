@@ -65,8 +65,8 @@ export const GSC_FACTION_CONFIG: FactionConfig = {
       }
       if (hasAberrants) {
         reminders.push({
-          unitName: '畸變巨力體／憎惡體（T6 + FNP 5+ ＋ 受傷 -1 致傷）',
-          note: '畸變巨力體帶 5+ 無懼傷痛，被力量高於韌性武器打中時對手致傷檢定 -1！',
+          unitName: '畸變巨力體／憎惡體（T6 + 不知痛 5+ ＋ 受傷 -1 致傷）',
+          note: '畸變巨力體帶 5+ 不知痛，被力量高於韌性武器打中時對手致傷檢定 -1！',
         });
       }
       if (hasLocus) {

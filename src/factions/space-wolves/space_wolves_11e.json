@@ -120,7 +120,7 @@
           "targetEn": "That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.",
           "targetZh": "該步兵／騎乘單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
-          "effectZh": "該單位對致命傷獲得 5+ 無懼傷痛。",
+          "effectZh": "該單位對致命傷獲得 5+ 不知痛。",
           "isCounterPlay": true,
           "targetKeywords": [
             "INFANTRY",
@@ -839,7 +839,7 @@
         {
           "id": "sw-bj-fnp",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -1767,7 +1767,7 @@
         {
           "id": "sw-murderfang-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -2416,7 +2416,7 @@
         {
           "id": "sw-ulrik-the-slayer-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -4277,7 +4277,7 @@
         {
           "id": "sw-wulfen-dreadnought-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"

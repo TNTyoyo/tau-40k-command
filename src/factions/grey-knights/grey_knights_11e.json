@@ -525,7 +525,7 @@
           "targetEn": "One targeted GREY KNIGHTS PSYKER unit.",
           "targetZh": "該被指定灰騎士靈能單位。",
           "effectEn": "Gain Feel No Pain 5+ against attacks with unmodified Damage 1.",
-          "effectZh": "本階段對基礎傷害 1 的攻擊獲得 5+ 無懼傷痛。",
+          "effectZh": "本階段對基礎傷害 1 的攻擊獲得 5+ 不知痛。",
           "phaseTurns": {
             "shooting": "opponent"
           }
@@ -924,7 +924,7 @@
           "targetEn": "That GREY KNIGHTS PSYKER VEHICLE.",
           "targetZh": "該靈能載具。",
           "effectEn": "Gain Feel No Pain 4+ against mortal wounds until end of phase.",
-          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。",
+          "effectZh": "本階段對致命傷獲 4+ 不知痛。",
           "targetKeywords": [
             "VEHICLE"
           ]
@@ -1297,7 +1297,7 @@
           "targetEn": "That PALADIN SQUAD unit.",
           "targetZh": "該聖騎士小隊。",
           "effectEn": "Your unit has Feel No Pain 4+ against mortal wounds.",
-          "effectZh": "本階段對致命傷獲 4+ 無懼傷痛。",
+          "effectZh": "本階段對致命傷獲 4+ 不知痛。",
           "targetKeywords": [
             "PALADIN SQUAD"
           ]
@@ -2512,7 +2512,7 @@
           "nameZh": "神聖靈能兜帽",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊對靈能攻擊具 FNP 4+。"
+          "textZh": "帶領部隊時，全隊對靈能攻擊具不知痛 4+。"
         },
         {
           "id": "gk-lib-halo",
@@ -5707,7 +5707,7 @@
           "nameZh": "真銀神盾（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "完全在 6\" 內的友方灰騎士單位對致命傷具 FNP 6+。"
+          "textZh": "完全在 6\" 內的友方灰騎士單位對致命傷具不知痛 6+。"
         }
       ],
       "maxCopies": 6,

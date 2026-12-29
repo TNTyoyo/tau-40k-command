@@ -15,5 +15,5 @@ export const DARK_ANGELS_GLOSSARY_TIPS: Record<string, string> = {
   'inner-circle':
     '死翼騎士招牌技能：每次受攻擊傷害 -1（最低 1），配合巨石之怒 S > T 致傷 -1，是 11 版最硬的據點守衛。',
   'primarch-of-the-first':
-    '11 版雄獅指揮階段可三選二：傳送再部署、6" 近戰重骰 1、或 6" 友軍對靈能與致命傷 5+ 無懼傷痛。',
+    '11 版雄獅指揮階段可三選二：傳送再部署、6" 近戰重骰 1、或 6" 友軍對靈能與致命傷 5+ 不知痛。',
 };

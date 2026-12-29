@@ -169,7 +169,7 @@ export const SynapseShadowWidget: React.FC = () => {
         <div className="pt-1 border-t border-[var(--border-main)] text-[11px] text-[var(--text-muted)]">
           {isInvasionFleet && (
             <span>
-              ✦ <b>入侵艦隊</b>：別忘「急速再生 (1 CP)」於突觸內升級 <b>5+ 無懼傷痛</b>，「無盡蟲海 (1 CP)」可一次復活 2 隊突觸內小蟲 D3+3 名！
+              ✦ <b>入侵艦隊</b>：別忘「急速再生 (1 CP)」於突觸內升級 <b>5+ 不知痛</b>，「無盡蟲海 (1 CP)」可一次復活 2 隊突觸內小蟲 D3+3 名！
             </span>
           )}
           {isSubterranean && (

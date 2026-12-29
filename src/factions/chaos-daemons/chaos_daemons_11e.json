@@ -93,7 +93,7 @@
           "restrictionEn": "NURGLE LEGIONES DAEMONICA model only.",
           "restrictionZh": "僅限納垢惡魔角色",
           "textEn": "Bearer gains Feel No Pain 5+.",
-          "textZh": "裝備者獲得【無懼傷痛 5+ (Feel No Pain 5+)】（大不淨者必帶神裝）。",
+          "textZh": "裝備者獲得【不知痛 5+ (Feel No Pain 5+)】（大不淨者必帶神裝）。",
           "eligibleUnitIds": [
             "cd-great-unclean-one",
             "cd-poxbringer",
@@ -668,7 +668,7 @@
           "restrictionEn": "TZEENTCH model only.",
           "restrictionZh": "僅限奸奇惡魔角色",
           "textEn": "Friendly TZEENTCH units within 6\" gain Feel No Pain 4+ against Psychic attacks and mortal wounds.",
-          "textZh": "光環（6\"）：奸奇友軍對靈能與致命傷享 4+ 無懼傷痛。",
+          "textZh": "光環（6\"）：奸奇友軍對靈能與致命傷享 4+ 不知痛。",
           "eligibleUnitIds": [
             "cd-lord-of-change",
             "cd-changecaster",
@@ -2285,7 +2285,7 @@
         {
           "id": "cd-rotigus-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -2751,7 +2751,7 @@
           "nameZh": "血仇黃銅項圈",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "持有者對靈能攻擊與致命傷具 FNP 3+。"
+          "textZh": "持有者對靈能攻擊與致命傷具不知痛 3+。"
         }
       ],
       "wargearOptions": [],
@@ -3943,7 +3943,7 @@
         {
           "id": "cd-great-unclean-one-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -5869,7 +5869,7 @@
         {
           "id": "cd-poxbringer-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -6257,7 +6257,7 @@
           "nameZh": "吞噬能量（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊對致命傷與靈能攻擊具 FNP 4+。"
+          "textZh": "帶領部隊時，全隊對致命傷與靈能攻擊具不知痛 4+。"
         },
         {
           "id": "cd-contorted-epitome-horrible-fascination",
@@ -8572,7 +8572,7 @@
           "nameZh": "恐虐項圈",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "持有者對靈能攻擊具 FNP 3+。"
+          "textZh": "持有者對靈能攻擊具不知痛 3+。"
         },
         {
           "id": "cd-flesh-hounds-hunters-from-the-warp",
@@ -9212,7 +9212,7 @@
         {
           "id": "cd-soul-grinder-scuttling-walker",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般或突進移動時，可越過友方怪獸／載具模型與高度 4\" 以下的地形。"

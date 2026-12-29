@@ -180,7 +180,7 @@ export const HarbingersOfDreadWidget: React.FC = () => {
       {isInfernal && (
         <div className="text-[11px] font-bold text-[#FECACA] bg-[#991B1B]/20 border border-[#EF4444]/45 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
           <Flame className="w-3.5 h-3.5 text-[#F87171] shrink-0" />
-          煉獄矛陣 (Malefic Surge)：指揮階段可讓單位檢定 Ld（失敗扣 D3 致命傷）取得賦能標記，三選一爆發：+3&quot; M ／ 致命或連擊 1 ／ 5++ 或 6+ FNP！
+          煉獄矛陣 (Malefic Surge)：指揮階段可讓單位檢定 Ld（失敗扣 D3 致命傷）取得賦能標記，三選一爆發：+3&quot; M ／ 致命或連擊 1 ／ 5++ 或 6+ 不知痛！
         </div>
       )}
     </section>

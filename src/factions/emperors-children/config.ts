@@ -52,7 +52,7 @@ export const EC_FACTION_CONFIG: FactionConfig = {
       const reminders: { unitName: string; note: string }[] = [
         {
           unitName: '防禦計謀提醒（厭憎之甲 AP-1 / 黑暗王子 4+ 抗致命傷）',
-          note: '對手集火時可留 1 CP 開「厭憎之甲 (AP 惡化 1)」或「黑暗王子庇護 (6+ FNP / 致命傷 4+ FNP)」保住關鍵主力！',
+          note: '對手集火時可留 1 CP 開「厭憎之甲 (AP 惡化 1)」或「黑暗王子庇護 (6+ 不知痛 / 致命傷 4+ 不知痛)」保住關鍵主力！',
         },
       ];
       let hasDpw = false;
@@ -73,8 +73,8 @@ export const EC_FACTION_CONFIG: FactionConfig = {
       }
       if (hasLucius) {
         reminders.push({
-          unitName: '永恆者盧修斯（5+ FNP ＋ 單走獨行＆先攻！）',
-          note: '盧修斯自帶 5+ 無懼傷痛；單走時享有獨行特工且近戰階段常駐「先攻 Fights First」！',
+          unitName: '永恆者盧修斯（5+ 不知痛 ＋ 單走獨行＆先攻！）',
+          note: '盧修斯自帶 5+ 不知痛；單走時享有獨行特工且近戰階段常駐「先攻 Fights First」！',
         });
       }
       if (hasFulgrim) {

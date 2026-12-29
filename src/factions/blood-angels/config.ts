@@ -97,7 +97,7 @@ export const BLOOD_ANGELS_FACTION_CONFIG: FactionConfig = {
       if (hasDc) {
         reminders.push({
           unitName: '死亡連 (Death Company)',
-          note: '全隊常駐 6+ 無懼傷痛；死亡連無畏受射擊時可觸發「狂怒驅策」狂湧移動 D6+2" 逼近敵軍！',
+          note: '全隊常駐 6+ 不知痛；死亡連無畏受射擊時可觸發「狂怒驅策」狂湧移動 D6+2" 逼近敵軍！',
         });
       }
       return reminders;

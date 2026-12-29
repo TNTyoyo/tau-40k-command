@@ -17,9 +17,9 @@
         "Purge the Foe"
       ],
       "ruleName": "Malefic Surge",
-      "ruleNameZh": "惡意湧動（過 Ld 檢定賦能：+3\" M ／ 致命或連擊 1 ／ 5++ 或 6+ FNP！）",
+      "ruleNameZh": "惡意湧動（過 Ld 檢定賦能：+3\" M ／ 致命或連擊 1 ／ 5++ 或 6+ 不知痛！）",
       "ruleText": "In your Command phase, CHAOS KNIGHTS units can make a Malefic Surge (Ld test; fail = D3 MW) to become Empowered and spend it for +3\" Move, [LETHAL HITS]/[SUSTAINED HITS 1], or 5++ / FNP 6+.",
-      "ruleTextZh": "我方指揮階段可發動「惡意湧動」（測 Ld，失敗扣 D3 致命傷）獲得賦能標記，單回合三選一爆發：①移動 +3\"、②射擊或近戰 [致命命中]/[連擊 1]、③防禦 5++ 或 6+ FNP！",
+      "ruleTextZh": "我方指揮階段可發動「惡意湧動」（測 Ld，失敗扣 D3 致命傷）獲得賦能標記，單回合三選一爆發：①移動 +3\"、②射擊或近戰 [致命命中]/[連擊 1]、③防禦 5++ 或 6+ 不知痛！",
       "helpZh": "每回合可冒一點扣血的險，換走更遠、打更痛或更耐打",
       "enhancements": [
         {
@@ -316,7 +316,7 @@
           "targetEn": "One targeted CHAOS KNIGHTS unit.",
           "targetZh": "被鎖定的混沌騎士",
           "effectEn": "Feel No Pain 6+ (5+ against Battle-shocked models).",
-          "effectZh": "本階段獲 [無懼傷痛 6+]（對震懾敵軍升為 5+）！",
+          "effectZh": "本階段獲 [不知痛 6+]（對震懾敵軍升為 5+）！",
           "isCounterPlay": true
         },
         {
@@ -940,7 +940,7 @@
           "targetEn": "That CHAOS KNIGHTS unit.",
           "targetZh": "承受致命傷的混沌騎士",
           "effectEn": "Feel No Pain 5+ vs mortal wounds.",
-          "effectZh": "本階段對致命傷獲 [無懼傷痛 5+]！",
+          "effectZh": "本階段對致命傷獲 [不知痛 5+]！",
           "isCounterPlay": true
         },
         {
@@ -1159,7 +1159,7 @@
           "targetEn": "That Knight Tyrant unit.",
           "targetZh": "該暴君騎士",
           "effectEn": "Feel No Pain 5+ vs mortal wounds.",
-          "effectZh": "本階段對致命傷獲 [無懼傷痛 5+]！",
+          "effectZh": "本階段對致命傷獲 [不知痛 5+]！",
           "isCounterPlay": true,
           "targetKeywords": [
             "KNIGHT TYRANT"
@@ -1233,7 +1233,7 @@
           "targetEn": "That War Dog unit.",
           "targetZh": "被鎖定的戰犬",
           "effectEn": "Unit has Feel No Pain 5+.",
-          "effectZh": "本階段近戰獲得 [無懼傷痛 5+]！",
+          "effectZh": "本階段近戰獲得 [不知痛 5+]！",
           "isCounterPlay": true
         },
         {
@@ -2837,7 +2837,7 @@
           "nameZh": "煉獄神盾（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方戰犬具 FNP 6+。"
+          "textZh": "6\" 內友方戰犬具不知痛 6+。"
         },
         {
           "id": "ck-knight-tyrant-bastion-of-corruption",

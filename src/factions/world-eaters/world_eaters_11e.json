@@ -280,7 +280,7 @@
           "targetEn": "That WORLD EATERS CHARACTER unit.",
           "targetZh": "該角色單位。",
           "effectEn": "Gain Feel No Pain 4+ against mortal wounds.",
-          "effectZh": "對致命傷獲得 4+ 無懼傷痛！",
+          "effectZh": "對致命傷獲得 4+ 不知痛！",
           "isCounterPlay": true,
           "targetKeywords": [
             "CHARACTER"
@@ -357,7 +357,7 @@
           "restrictionEn": "WORLD EATERS MONSTER model only.",
           "restrictionZh": "僅限吞世者怪獸。",
           "textEn": "+1 Toughness and Feel No Pain 5+.",
-          "textZh": "耐力 T +1 且獲得 5+ 無懼傷痛！",
+          "textZh": "耐力 T +1 且獲得 5+ 不知痛！",
           "eligibleUnitIds": [
             "we-daemon-prince",
             "we-daemon-prince-wings"
@@ -482,7 +482,7 @@
           "targetEn": "One targeted JAKHALS/GOREMONGERS unit.",
           "targetZh": "該受擊豺狼／血徒小隊。",
           "effectEn": "Gain FNP 6+ (or FNP 5+ within 6\" of Monster / 9\" of Titanic).",
-          "effectZh": "獲得 6+ 無懼傷痛（在怪獸 6\"／泰坦 9\" 內改為 5+ 無懼傷痛）！",
+          "effectZh": "獲得 6+ 不知痛（在怪獸 6\"／泰坦 9\" 內改為 5+ 不知痛）！",
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
@@ -4041,7 +4041,7 @@
         {
           "id": "we-chaos-spawn-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -5879,7 +5879,7 @@
         {
           "id": "we-ab-def-scut",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"

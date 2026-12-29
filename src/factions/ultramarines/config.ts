@@ -74,7 +74,7 @@ export const ULTRAMARINES_FACTION_CONFIG: FactionConfig = {
       }
       if (hasGuilliman) {
         reminders.push({
-          unitName: '羅伯特·基里曼（11 版：W16 / 2+ / 4++ / 5+ 無懼傷痛 ＋ 獨行護衛保護）',
+          unitName: '羅伯特·基里曼（11 版：W16 / 2+ / 4++ / 5+ 不知痛 ＋ 獨行護衛保護）',
           note: '基里曼在友軍步兵 3" 內享獨行特工保護，且首次陣亡時「命運鎧甲」擲 3+ 可於階段結束原地復活並帶回 6 點生命值！',
         });
       }

@@ -682,7 +682,7 @@
       "ruleName": "Unquestioning Fanaticism",
       "ruleNameZh": "盲目狂熱 (Unquestioning Fanaticism)",
       "ruleText": "For each ACOLYTE HYBRIDS, HYBRID METAMORPHS and NEOPHYTE HYBRIDS unit led by a CHARACTER, re-roll Advance and Charge rolls. If that CHARACTER is a MAGUS, PRIMUS or ACOLYTE ICONWARD, it has Feel No Pain 3+ while leading.",
-      "ruleTextZh": "由角色帶領的侍僧、變形體與新兵小隊皆可重擲突進與衝鋒骰；且賢者 (MAGUS)、大長老 (PRIMUS) 與旗手 (ICONWARD) 帶隊時自身獲 3+ 無懼傷痛！",
+      "ruleTextZh": "由角色帶領的侍僧、變形體與新兵小隊皆可重擲突進與衝鋒骰；且賢者 (MAGUS)、大長老 (PRIMUS) 與旗手 (ICONWARD) 帶隊時自身獲 3+ 不知痛！",
       "helpZh": "有角色帶的步兵，突進和衝鋒可以重擲",
       "enhancements": [
         {
@@ -2108,7 +2108,7 @@
         {
           "id": "gsc-abominant-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -2374,7 +2374,7 @@
           "nameZh": "虔誠樞紐（5+++／變形體 4+++）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊具 FNP 5+；所屬單位為混種變形者 (Hybrid Metamorphs) 時改為 FNP 4+。"
+          "textZh": "帶領部隊時，全隊具不知痛 5+；所屬單位為混種變形者 (Hybrid Metamorphs) 時改為不知痛 4+。"
         },
         {
           "id": "gsc-ab-ico-summon",
@@ -2743,7 +2743,7 @@
           "nameZh": "護衛",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，同單位的其他角色模型具 FNP 4+。"
+          "textZh": "帶領部隊時，同單位的其他角色模型具不知痛 4+。"
         }
       ],
       "wargearOptions": [],
@@ -4507,7 +4507,7 @@
         {
           "id": "gsc-hybrid-metamorphs-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -4686,7 +4686,7 @@
         {
           "id": "gsc-aberrants-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"

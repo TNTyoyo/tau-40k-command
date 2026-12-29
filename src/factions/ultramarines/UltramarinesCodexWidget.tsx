@@ -77,7 +77,7 @@ export const UltramarinesCodexWidget: React.FC = () => {
           </div>
           <p className="leading-snug">
             <b>聖典著者 (Author of the Codex)：</b>12&quot; 內友軍可於指揮階段額外獲得 1 項準則；
-            <b>第十三軍團原體：</b>6&quot; 內友軍攻擊重擲命中 1 與致傷 1（具 5+ FNP、W16 OC4）。
+            <b>第十三軍團原體：</b>6&quot; 內友軍攻擊重擲命中 1 與致傷 1（具 5+ 不知痛、W16 OC4）。
           </p>
         </div>
 

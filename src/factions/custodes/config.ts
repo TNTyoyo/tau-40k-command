@@ -71,7 +71,7 @@ export const CUSTODES_FACTION_CONFIG: FactionConfig = {
       if (hasCustodes) {
         reminders.push({
           unitName: '帝皇禁軍全軍',
-          note: '帝皇之盾：對致命傷享 FNP 5+；對手近戰開始可發動【卡普塔里斯 (-1 命中)】或【達卡塔萊】',
+          note: '帝皇之盾：對致命傷享不知痛 5+；對手近戰開始可發動【卡普塔里斯 (-1 命中)】或【達卡塔萊】',
         });
       }
       return reminders;

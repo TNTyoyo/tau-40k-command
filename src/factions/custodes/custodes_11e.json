@@ -11,7 +11,7 @@
   "armyRuleNameEn": "Martial Ka'tah & Custodes Army Rules",
   "armyRuleNameZh": "武藝型態 (Martial Ka'tah) 與禁軍軍團規則",
   "armyRuleTextEn": "At the start of your Command phase, all friendly ADEPTUS CUSTODES units with this ability become Readied. While Readied, a unit may trigger one of the 6 Ka'tah stances at its designated phase (consuming Readied). Friendly Custodes units also benefit from Aegis of the Emperor (FNP 5+ vs Mortal Wounds), Aquila Commander (+1 CP if Warlord), Daughters of the Abyss (Anathema Psykana FNP 3+ / 6\" aura FNP 5+ vs Psychic), and Anathema Psykana detachment restrictions.",
-  "armyRuleTextZh": "我方指揮階段開始時，所有具備此能力的友軍 [帝皇禁軍] 單位進入「就緒 (Readied)」狀態；就緒期間可於對應階段發動 6 種武藝型態之一（發動後消耗就緒）。全軍另享有「帝皇之盾 (致命傷 FNP 5+)」、「天鷹指揮官 (戰帥每戰輪 +1 CP)」、「深淵之女 (靈能 FNP 3+/5+)」與「靜默修女編組」規則。",
+  "armyRuleTextZh": "我方指揮階段開始時，所有具備此能力的友軍 [帝皇禁軍] 單位進入「就緒 (Readied)」狀態；就緒期間可於對應階段發動 6 種武藝型態之一（發動後消耗就緒）。全軍另享有「帝皇之盾 (致命傷不知痛 5+)」、「天鷹指揮官 (戰帥每戰輪 +1 CP)」、「深淵之女 (靈能不知痛 3+/5+)」與「靜默修女編組」規則。",
   "armyRules": [
     {
       "id": "cust-rule-katah",
@@ -25,7 +25,7 @@
       "nameEn": "Aegis of the Emperor",
       "nameZh": "帝皇之盾 (Aegis of the Emperor)",
       "textEn": "Friendly ADEPTUS CUSTODES units have the Feel No Pain 5+ ability against Mortal Wounds.",
-      "textZh": "友軍 [帝皇禁軍] 單位對致命傷 (Mortal Wounds) 享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+      "textZh": "友軍 [帝皇禁軍] 單位對致命傷 (Mortal Wounds) 享有 [不知痛 5+] (Feel No Pain 5+)。"
     },
     {
       "id": "cust-rule-aquila-commander",
@@ -39,7 +39,7 @@
       "nameEn": "Daughters of the Abyss",
       "nameZh": "深淵之女 (Daughters of the Abyss)",
       "textEn": "Models with this ability have Feel No Pain 3+ against Psychic Attacks, and while a friendly ADEPTUS CUSTODES unit is within 6\" of this unit, models in that unit have Feel No Pain 5+ against Psychic Attacks.",
-      "textZh": "[靜默修女] 對靈能攻擊享有 [無懼傷痛 3+] (FNP 3+)，並提供 6\" 光環令範圍內的友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+] (FNP 5+)。"
+      "textZh": "[靜默修女] 對靈能攻擊享有 [不知痛 3+]，並提供 6\" 光環令範圍內的友軍 [帝皇禁軍] 對靈能攻擊享有 [不知痛 5+]。"
     },
     {
       "id": "cust-rule-anathema-psykana",
@@ -1781,7 +1781,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-trajann-aquila",
@@ -1827,7 +1827,7 @@
         {
           "id": "cust-trajann-valoris-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -1955,7 +1955,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-bc-swift-onslaught",
@@ -2218,7 +2218,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-sc-aquila",
@@ -2443,7 +2443,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-sca-aquila",
@@ -2630,7 +2630,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-scd-aquila",
@@ -2790,7 +2790,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-cg-impenetrable",
@@ -2934,7 +2934,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-sg-stand-vigil",
@@ -3150,7 +3150,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-wd-living-fortress",
@@ -3373,7 +3373,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-al-slayer",
@@ -3542,7 +3542,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "Feel No Pain 5+ against Mortal Wounds.",
-          "textZh": "對致命傷享有 [無懼傷痛 5+] (Feel No Pain 5+)。"
+          "textZh": "對致命傷享有 [不知痛 5+] (Feel No Pain 5+)。"
         },
         {
           "id": "ab-cust-vp-quicksilver",
@@ -3650,7 +3650,7 @@
           "nameZh": "深淵之女",
           "type": "faction",
           "textEn": "Feel No Pain 3+ vs Psychic Attacks; 6\" aura grants friendly ADEPTUS CUSTODES Feel No Pain 5+ vs Psychic Attacks.",
-          "textZh": "對靈能攻擊享有 [無懼傷痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+]。"
+          "textZh": "對靈能攻擊享有 [不知痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [不知痛 5+]。"
         },
         {
           "id": "ab-cust-pros-purity",
@@ -3756,7 +3756,7 @@
           "nameZh": "深淵之女",
           "type": "faction",
           "textEn": "Feel No Pain 3+ vs Psychic Attacks; 6\" aura grants friendly ADEPTUS CUSTODES Feel No Pain 5+ vs Psychic Attacks.",
-          "textZh": "對靈能攻擊享有 [無懼傷痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [無懼傷痛 5+]。"
+          "textZh": "對靈能攻擊享有 [不知痛 3+]，並提供 6\" 光環令友軍 [帝皇禁軍] 對靈能攻擊享有 [不知痛 5+]。"
         },
         {
           "id": "ab-cust-ws-sanctified",
@@ -3951,7 +3951,7 @@
           "nameZh": "深淵之女",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對靈能攻擊具 FNP 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具 FNP 5+（光環）。"
+          "textZh": "對靈能攻擊具不知痛 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具不知痛 5+（光環）。"
         }
       ],
       "leaderTargets": [
@@ -4033,7 +4033,7 @@
           "nameZh": "深淵之女",
           "type": "faction",
           "textEn": "Feel No Pain 3+ vs Psychic Attacks; Psychic Null (Aura 6\": friendly ADEPTUS CUSTODES gain FNP 5+ vs Psychic Attacks).",
-          "textZh": "對靈能攻擊 FNP 3+；6\" 內友軍禁軍對靈能攻擊享 FNP 5+。"
+          "textZh": "對靈能攻擊不知痛 3+；6\" 內友軍禁軍對靈能攻擊享不知痛 5+。"
         },
         {
           "id": "ab-cust-vig-parry",
@@ -4191,7 +4191,7 @@
           "nameZh": "深淵之女",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對靈能攻擊具 FNP 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具 FNP 5+（光環）。"
+          "textZh": "對靈能攻擊具不知痛 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具不知痛 5+（光環）。"
         }
       ],
       "transportCapacity": 12,
@@ -4298,7 +4298,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-aquilon-gauntlets-martial-katah",
@@ -4453,7 +4453,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-aquilon-talons-martial-katah",
@@ -4589,7 +4589,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-venatari-destroyers-martial-katah",
@@ -4727,7 +4727,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-venatari-lances-martial-katah",
@@ -4929,7 +4929,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-gyrfalcon-jetbikes-martial-katah",
@@ -5132,7 +5132,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "transportCapacity": 8,
@@ -5329,7 +5329,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -5511,7 +5511,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -5665,7 +5665,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -5860,7 +5860,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-contemptor-achillus-martial-katah",
@@ -5981,7 +5981,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-contemptor-galatus-martial-katah",
@@ -6225,7 +6225,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-telemon-dreadnought-martial-katah",
@@ -6359,7 +6359,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -6507,7 +6507,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "transportCapacity": 12,
@@ -6636,7 +6636,7 @@
         {
           "id": "cust-leg-valerian-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -6655,7 +6655,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-leg-valerian-aquila-commander",
@@ -6764,7 +6764,7 @@
         {
           "id": "cust-leg-aleya-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -6791,7 +6791,7 @@
           "nameZh": "深淵之女",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對靈能攻擊具 FNP 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具 FNP 5+（光環）。"
+          "textZh": "對靈能攻擊具不知痛 3+；6\" 內友方帝皇禁軍單位對靈能攻擊具不知痛 5+（光環）。"
         }
       ],
       "leaderTargets": [
@@ -6988,7 +6988,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "transportCapacity": 6,
@@ -7165,7 +7165,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-leg-venerable-contemptor-martial-katah",
@@ -7276,7 +7276,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         }
       ],
       "sourceLabel": "Codex: Adeptus Custodes 第 11 版（GW MFM v1.7 (2026-12-09) / App v2.9.0）",
@@ -7374,7 +7374,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-leg-pyrithite-spears-martial-katah",
@@ -7491,7 +7491,7 @@
           "nameZh": "帝皇之盾",
           "type": "faction",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "對致命傷具 FNP 5+。"
+          "textZh": "對致命傷具不知痛 5+。"
         },
         {
           "id": "cust-leg-sagittarum-martial-katah",

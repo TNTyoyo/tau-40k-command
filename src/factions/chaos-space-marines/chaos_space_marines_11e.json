@@ -314,7 +314,7 @@
           "restrictionEn": "HERETIC ASTARTES SLAANESH model only.",
           "restrictionZh": "僅限色孽模型。",
           "textEn": "Feel No Pain 5+. After passing Dark Pact and hitting an enemy, that enemy takes a Battle-shock test.",
-          "textZh": "獲得 5+ 無懼傷痛；契約通過並命中敵軍後，迫使一個受擊敵單位進行戰鬥震撼檢定。"
+          "textZh": "獲得 5+ 不知痛；契約通過並命中敵軍後，迫使一個受擊敵單位進行戰鬥震撼檢定。"
         },
         {
           "id": "csm-enh-orbs-of-unlife",
@@ -692,7 +692,7 @@
           "restrictionEn": "CHAOS LORD model only.",
           "restrictionZh": "僅限混沌領主模型。",
           "textEn": "+1 Wounds and Feel No Pain 5+.",
-          "textZh": "裝備者血量 W +1 且獲得 5+ 無懼傷痛。",
+          "textZh": "裝備者血量 W +1 且獲得 5+ 不知痛。",
           "eligibleUnitIds": [
             "csm-chaos-lord",
             "csm-chaos-lord-in-terminator-armour",
@@ -1125,7 +1125,7 @@
           "restrictionEn": "HERETIC ASTARTES model only.",
           "restrictionZh": "僅限叛變阿斯塔特模型。",
           "textEn": "Command phase: grant one VEHICLE within 12\" Feel No Pain 6+.",
-          "textZh": "指揮階段賦予 12\" 內 1 輛友軍載具 6+ 無懼傷痛。"
+          "textZh": "指揮階段賦予 12\" 內 1 輛友軍載具 6+ 不知痛。"
         },
         {
           "id": "csm-enh-invigorated-mechatendrils",
@@ -1462,7 +1462,7 @@
           "targetEn": "One non-DAMNED unit.",
           "targetZh": "1 個非受詛者單位。",
           "effectEn": "Gain Feel No Pain 5+ this phase.",
-          "effectZh": "本階段獲得 5+ 無懼傷痛！"
+          "effectZh": "本階段獲得 5+ 不知痛！"
         },
         {
           "id": "csm-strat-siegecraft",
@@ -3726,7 +3726,7 @@
         {
           "id": "csm-fabius-bile-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -4010,7 +4010,7 @@
         {
           "id": "csm-huron-blackheart-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -7356,7 +7356,7 @@
           "nameZh": "突變護衛",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位有叛徒歐格林時，單位內角色模型具 FNP 4+。"
+          "textZh": "本單位有叛徒歐格林時，單位內角色模型具不知痛 4+。"
         },
         {
           "id": "csm-traitor-enforcer-invuln-note",
@@ -8685,7 +8685,7 @@
         {
           "id": "csm-ab-fnp-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -9212,7 +9212,7 @@
         {
           "id": "csm-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -14312,7 +14312,7 @@
         {
           "id": "csm-ab-scuttling",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"

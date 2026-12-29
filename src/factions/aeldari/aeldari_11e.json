@@ -963,12 +963,12 @@
         {
           "id": "ae-enh-seer-ward",
           "nameEn": "Runes of Warding",
-          "nameZh": "守護符文（4+ FNP 抗致命／靈能）",
+          "nameZh": "守護符文（4+ 不知痛抗致命／靈能）",
           "points": 25,
           "restrictionEn": "ASURYANI PSYKER only",
           "restrictionZh": "僅限方舟靈能者",
           "textEn": "Unit gains FNP 4+ vs Mortal Wounds, Psychic, Devastating Wounds.",
-          "textZh": "全隊對致命傷／靈能／毀滅創傷獲得 4+ 無懼傷痛！",
+          "textZh": "全隊對致命傷／靈能／毀滅創傷獲得 4+ 不知痛！",
           "detachmentId": "aeldari-seer-council",
           "eligibleUnitIds": [
             "ae-farseer",
@@ -1459,7 +1459,7 @@
         {
           "id": "ae-st-aw-wards",
           "nameEn": "Layered Wards",
-          "nameZh": "層疊結界（抗致命 5+ FNP）",
+          "nameZh": "層疊結界（抗致命 5+ 不知痛）",
           "cp": 1,
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
@@ -1468,7 +1468,7 @@
           "targetEn": "1 AELDARI VEHICLE",
           "targetZh": "1 輛艾達載具",
           "effectEn": "FNP 5+ against mortal wounds.",
-          "effectZh": "獲得 5+ 無懼傷痛抵抗致命傷！",
+          "effectZh": "獲得 5+ 不知痛抵抗致命傷！",
           "detachmentId": "aeldari-armoured-warhost",
           "phases": [
             "command",
@@ -2533,7 +2533,7 @@
         {
           "id": "ae-st-er-yriel",
           "nameEn": "Yriel's Example",
-          "nameZh": "伊里爾表率（近戰 5+ FNP）",
+          "nameZh": "伊里爾表率（近戰 5+ 不知痛）",
           "cp": 1,
           "categoryEn": "Epic Deed",
           "categoryZh": "史詩壯舉",
@@ -2542,7 +2542,7 @@
           "targetEn": "1 non-Wraith INFANTRY",
           "targetZh": "非冥骨步兵",
           "effectEn": "Unit gains FNP 5+.",
-          "effectZh": "本階段獲得 5+ 無懼傷痛！",
+          "effectZh": "本階段獲得 5+ 不知痛！",
           "detachmentId": "aeldari-eldritch-raiders",
           "phases": [
             "fight"

@@ -529,12 +529,12 @@
           "id": "am-enh-hoe-indomitable-steed",
           "detachmentId": "am-hammer-of-the-emperor",
           "nameEn": "Indomitable Steed",
-          "nameZh": "不屈鐵騎（6+ 無懼傷痛）",
+          "nameZh": "不屈鐵騎（6+ 不知痛）",
           "points": 15,
           "restrictionEn": "VEHICLE OFFICER only.",
           "restrictionZh": "僅限載具軍官。",
           "textEn": "Bearer gains Feel No Pain 6+.",
-          "textZh": "持有者獲得 6+ 無懼傷痛。",
+          "textZh": "持有者獲得 6+ 不知痛。",
           "eligibleUnitIds": [
             "am-rogal-dorn-commander",
             "am-leman-russ-commander"
@@ -1098,7 +1098,7 @@
           "targetEn": "One INFANTRY or MOUNTED unit.",
           "targetZh": "1 支步兵或騎兵。",
           "effectEn": "FNP 6+ and -1 to Hit if closest eligible target.",
-          "effectZh": "獲 6+ 無懼傷痛，若為最近目標則敵軍命中 -1。",
+          "effectZh": "獲 6+ 不知痛，若為最近目標則敵軍命中 -1。",
           "isCounterPlay": true,
           "targetKeywords": [
             "INFANTRY",
@@ -1452,12 +1452,12 @@
           "id": "am-enh-ai-omnissian-unguents",
           "detachmentId": "am-armoured-infantry",
           "nameEn": "Omnissian Unguents (Aura)",
-          "nameZh": "萬機神聖油（3\" 5+ 無懼傷痛）",
+          "nameZh": "萬機神聖油（3\" 5+ 不知痛）",
           "points": 35,
           "restrictionEn": "TECH-PRIEST ENGINSEER only.",
           "restrictionZh": "僅限引擎先知。",
           "textEn": "Friendly ARMOURED SKIRMISHER units within 3\" gain Feel No Pain 5+!",
-          "textZh": "3\" 內輕甲裝甲散兵獲得 5+ 無懼傷痛！",
+          "textZh": "3\" 內輕甲裝甲散兵獲得 5+ 不知痛！",
           "eligibleUnitIds": [
             "am-tech-priest-enginseer"
           ]
@@ -1926,7 +1926,7 @@
           "restrictionEn": "Commissar model only.",
           "restrictionZh": "僅限政委。",
           "textEn": "This model has Feel No Pain 4+.",
-          "textZh": "政委獲得 4+ 無懼傷痛。",
+          "textZh": "政委獲得 4+ 不知痛。",
           "isUpgrade": true,
           "maxCopies": 3,
           "eligibleUnitIds": [
@@ -3288,7 +3288,7 @@
         {
           "id": "am-lord-marshal-dreir-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -3411,7 +3411,7 @@
         {
           "id": "am-nork-deddog-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -3422,7 +3422,7 @@
           "nameZh": "歐格林保鑣",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "同單位的軍官模型具 FNP 4+。"
+          "textZh": "同單位的軍官模型具不知痛 4+。"
         },
         {
           "id": "am-nork-deddog-thunderous-head-butt",
@@ -5922,7 +5922,7 @@
           "nameZh": "煉金解毒劑",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "所屬單位對致命傷具 FNP 6+。"
+          "textZh": "所屬單位對致命傷具不知痛 6+。"
         },
         {
           "id": "am-krieg-command-squad-regimental-standard",
@@ -7455,7 +7455,7 @@
           "nameZh": "惡意結界（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊對靈能攻擊具 FNP 4+。"
+          "textZh": "帶領部隊時，全隊對靈能攻擊具不知痛 4+。"
         },
         {
           "id": "am-ab-psy-barrier",
@@ -7959,7 +7959,7 @@
         {
           "id": "am-ogryn-bodyguard-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -7970,7 +7970,7 @@
           "nameZh": "歐格林保鑣",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "同單位的軍官模型具 FNP 4+。"
+          "textZh": "同單位的軍官模型具不知痛 4+。"
         },
         {
           "id": "am-ogryn-bodyguard-brute-shield",
@@ -11258,7 +11258,7 @@
         {
           "id": "am-bullgryn-squad-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -11361,7 +11361,7 @@
         {
           "id": "am-ogryn-squad-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"

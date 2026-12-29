@@ -62,7 +62,7 @@
           "restrictionEn": "NECRONS model only.",
           "restrictionZh": "僅限死靈模型。",
           "textEn": "Bearer gains Feel No Pain 4+!",
-          "textZh": "裝備者獲得 4+ 無懼傷痛！"
+          "textZh": "裝備者獲得 4+ 不知痛！"
         },
         {
           "id": "nec-enh-nether-realm-casket",
@@ -2768,7 +2768,7 @@
         {
           "id": "nec-illuminor-szeras-feel-no-pain-4",
           "nameEn": "Feel No Pain 4+",
-          "nameZh": "無懼傷痛 4+",
+          "nameZh": "不知痛 4+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：4+ 則不失去。"
@@ -3044,7 +3044,7 @@
           "nameZh": "虛石力場產生器（光環）",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "持有者 6\" 內友方死靈單位對致命傷與靈能攻擊具 FNP 5+。"
+          "textZh": "持有者 6\" 內友方死靈單位對致命傷與靈能攻擊具不知痛 5+。"
         }
       ],
       "preGameTags": [
@@ -3139,7 +3139,7 @@
         {
           "id": "nec-ctan-deceiver-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -3287,7 +3287,7 @@
         {
           "id": "nec-ctan-nightbringer-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -3460,7 +3460,7 @@
         {
           "id": "nec-ctan-void-dragon-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -4183,7 +4183,7 @@
               "id": "nec-lokhust-lord-opt2-1",
               "labelEn": "Nanoscarab amulet",
               "labelZh": "奈米聖甲蟲護符",
-              "grantsAbilityNoteZh": "奈米聖甲蟲護符：持有者具 FNP 5+。"
+              "grantsAbilityNoteZh": "奈米聖甲蟲護符：持有者具不知痛 5+。"
             },
             {
               "id": "nec-lokhust-lord-opt2-2",
@@ -4217,7 +4217,7 @@
           "nameZh": "奈米聖甲蟲護符",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "持有者具 FNP 5+。"
+          "textZh": "持有者具不知痛 5+。"
         },
         {
           "id": "nec-lokhust-lord-resurrection-orb",
@@ -5144,7 +5144,7 @@
           "nameZh": "復生儀式",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊具 FNP 5+。"
+          "textZh": "帶領部隊時，全隊具不知痛 5+。"
         },
         {
           "id": "nec-technomancer-technomancer",
@@ -6208,7 +6208,7 @@
           "nameZh": "束縛造物",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "與秘術師 (CRYPTEK) 同單位時，該秘術師具 FNP 4+。"
+          "textZh": "與秘術師 (CRYPTEK) 同單位時，該秘術師具不知痛 4+。"
         },
         {
           "id": "nec-cryptothralls-systematic-vigour",
@@ -7734,7 +7734,7 @@
         {
           "id": "nec-canoptek-reanimator-feel-no-pain-4",
           "nameEn": "Feel No Pain 4+",
-          "nameZh": "無懼傷痛 4+",
+          "nameZh": "不知痛 4+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：4+ 則不失去。"
@@ -7866,7 +7866,7 @@
               "id": "nec-canoptek-spyders-opt2-1",
               "labelEn": "Fabricator claw array",
               "labelZh": "製造者爪陣",
-              "grantsAbilityNoteZh": "製造者爪陣：持有者 6\" 內友方死靈載具具 FNP 6+。"
+              "grantsAbilityNoteZh": "製造者爪陣：持有者 6\" 內友方死靈載具具不知痛 6+。"
             }
           ]
         },
@@ -7887,7 +7887,7 @@
               "id": "nec-canoptek-spyders-opt3-1",
               "labelEn": "Gloom prism",
               "labelZh": "幽暗稜鏡",
-              "grantsAbilityNoteZh": "幽暗稜鏡：持有者 6\" 內友方死靈單位對致命傷與靈能攻擊具 FNP 5+。"
+              "grantsAbilityNoteZh": "幽暗稜鏡：持有者 6\" 內友方死靈單位對致命傷與靈能攻擊具不知痛 5+。"
             }
           ]
         }
@@ -7915,7 +7915,7 @@
           "nameZh": "製造者爪陣（光環）",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "持有者 6\" 內友方死靈載具具 FNP 6+。"
+          "textZh": "持有者 6\" 內友方死靈載具具不知痛 6+。"
         },
         {
           "id": "nec-canoptek-spyders-gloom-prism",
@@ -7923,7 +7923,7 @@
           "nameZh": "幽暗稜鏡（光環）",
           "type": "wargear",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "持有者 6\" 內友方死靈單位對致命傷與靈能攻擊具 FNP 5+。"
+          "textZh": "持有者 6\" 內友方死靈單位對致命傷與靈能攻擊具不知痛 5+。"
         },
         {
           "id": "nec-canoptek-spyders-canoptek-swarm",
@@ -9087,7 +9087,7 @@
         {
           "id": "nec-transcendent-ctan-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -9403,7 +9403,7 @@
           "nameZh": "復生節點（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本工事 6\" 內友方死靈步兵單位具 FNP 6+。"
+          "textZh": "本工事 6\" 內友方死靈步兵單位具不知痛 6+。"
         },
         {
           "id": "nec-ab-ancient-cover",
