@@ -488,6 +488,8 @@ async function main() {
     for (const u of table.of(side).filter((x) => x.charged && alive(x)).slice(0, 2)) {
       const row = act.id('charge-unit').filter({ hasText: u.nameZh }).first();
       if (!(await row.count())) { log(act.who, where, 'stuck', `衝鋒頁找不到「${u.nameZh}」`, 'charge-row'); continue; }
+      // 領袖和小隊合成一列，前一隊已經一起記過就不用再擲
+      if ((await row.getAttribute('data-result')) === 'charged') continue;
       await act.tap(row.locator('button').first(), `衝鋒：選 ${u.nameZh}`);
       await act.tap(act.id('charge-roll'), '衝鋒擲 2D6');
       await act.tap(act.id('charge-success'), '記下衝到了');
