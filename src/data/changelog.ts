@@ -9,7 +9,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '0.13.8',
-    date: null,
+    date: '2026-12-30',
     highlights: [
       '新的「小遭遇戰」：沒有模型也能玩。選一支軍隊，雙方各 2 隊、打 3 輪，手機幫你擲骰、當你的對手，每一步都有建議。在新手專區第 2 步。',
       '衝鋒可以用手機擲 2D6 了：點要衝的隊伍、擲骰，就看到最多衝多遠、多遠內的敵人衝得到；用自己的骰子也能填總和。',
