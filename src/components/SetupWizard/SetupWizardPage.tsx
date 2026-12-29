@@ -756,7 +756,7 @@ export const SetupWizardPage: React.FC = () => {
           </p>
         </section>
 
-        <section id="quick-ask-sides" className={cardClass}>
+        <section id="quick-ask-sides" className={`${cardClass} scroll-mt-20`}>
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-black">3. 誰進攻、誰先動？</h2>
             <button
@@ -770,6 +770,10 @@ export const SetupWizardPage: React.FC = () => {
                 setRollFirstTurn(first);
                 setFirstTurn(first.winner);
                 setPicked((v) => ({ ...v, attacker: true, first: true }));
+                // 橫放手機時底部按鈕列會蓋住擲骰結果，擲完把這一題捲到畫面上方
+                requestAnimationFrame(() =>
+                  document.getElementById('quick-ask-sides')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                );
               }}
               className="min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >
