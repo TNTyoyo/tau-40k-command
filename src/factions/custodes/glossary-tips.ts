@@ -10,7 +10,7 @@ export const CUSTODES_GLOSSARY_TIPS: Record<string, string> = {
   charge:
     '搭配「恐懼軍團 (Dread Host)」分遣隊可全軍重擲衝鋒擲骰，大幅提升深打後衝鋒成功率。',
   'feel-no-pain':
-    '所有友軍禁軍單位天生透過「帝皇之盾 (Aegis of the Emperor)」對致命傷享有 FNP 5+；搭配靜默修女 6" 光環對靈能攻擊也享 FNP 5+！',
+    '所有友軍禁軍單位天生透過「帝皇之盾 (Aegis of the Emperor)」對致命傷享有不知痛 5+；搭配靜默修女 6" 光環對靈能攻擊也享不知痛 5+！',
   'deep-strike':
     '「恐懼軍團」的 2 CP 計謀「莫伊萊德斯金光」可保護剛深打進場的單位免於火力警戒並使敵方命中 -1。',
   'lethal-hits':

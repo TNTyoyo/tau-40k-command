@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "dg-virulent-vectorium",
+      "appliesTo": ["*"],
       "nameEn": "Virulent Vectorium",
       "nameZh": "劇毒病媒軍團（新手推薦・黏點染疫）",
       "dpCost": 3,
@@ -93,7 +94,7 @@
           "restrictionEn": "DEATH GUARD model only.",
           "restrictionZh": "僅限死亡守衛模型。",
           "textEn": "Bearer gains Feel No Pain 5+.",
-          "textZh": "裝備者獲得 5+ 無懼傷痛！"
+          "textZh": "裝備者獲得 5+ 不知痛！"
         }
       ],
       "stratagems": [
@@ -850,6 +851,7 @@
     },
     {
       "id": "dg-shamblerot-vectorium",
+      "appliesTo": ["POXWALKERS"],
       "nameEn": "Shamblerot Vectorium",
       "nameZh": "蹣跚腐潮軍團（行屍海・免費增援）",
       "dpCost": 2,
@@ -1229,6 +1231,7 @@
     },
     {
       "id": "dg-contagion-engines",
+      "appliesTo": ["FOETID BLOAT-DRONE", "n:Helbrute", "n:Hauler"],
       "nameEn": "Contagion Engines",
       "nameZh": "瘟疫引擎（1 DP・無人機／疫砲車突擊）",
       "dpCost": 1,
@@ -1344,6 +1347,7 @@
     },
     {
       "id": "dg-flyblown-host",
+      "appliesTo": ["PLAGUE MARINES"],
       "nameEn": "Flyblown Host",
       "nameZh": "蠅群大軍（1 DP・瘟疫陸戰隊滲透）",
       "dpCost": 1,
@@ -1454,6 +1458,7 @@
     },
     {
       "id": "dg-paragons-of-putrescence",
+      "appliesTo": ["CHARACTER"],
       "nameEn": "Paragons of Putrescence",
       "nameZh": "腐敗典範（1 DP・角色光環 +3\"）",
       "dpCost": 1,
@@ -1707,7 +1712,7 @@
         {
           "id": "dg-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -4673,7 +4678,7 @@
         {
           "id": "dg-ab-spawn-fnp",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -4875,7 +4880,7 @@
           "nameZh": "沉默護衛",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "由角色帶領時，該角色具 FNP 4+。"
+          "textZh": "由角色帶領時，該角色具不知痛 4+。"
         },
         {
           "id": "dg-ab-death-approaches",
@@ -4963,7 +4968,7 @@
         {
           "id": "dg-poxwalkers-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -6166,7 +6171,7 @@
         {
           "id": "dg-defiler-scuttling-walker",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"

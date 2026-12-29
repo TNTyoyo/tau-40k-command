@@ -1024,7 +1024,7 @@ const PARAMETERIZED_PREFIX_ZH: [string, string][] = [
   ['ANTI-FLY ', '反飛行 '],
   ['ANTI-TITANIC ', '反泰坦 '],
   ['SCOUTS ', '斥候 '],
-  ['FEEL NO PAIN ', '無懼傷痛 '],
+  ['FEEL NO PAIN ', '不知痛 '],
 ];
 
 export function formatRoleZh(role: string): string {

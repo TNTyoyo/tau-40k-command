@@ -8,6 +8,7 @@
   "detachments": [
     {
       "id": "ik-freeblade-company",
+      "appliesTo": ["*"],
       "nameEn": "Freeblade Company",
       "nameZh": "自由之刃戰團",
       "dpCost": 3,
@@ -16,9 +17,9 @@
         "Purge the Foe"
       ],
       "ruleName": "Knights of Legend",
-      "ruleNameZh": "傳奇騎士（全軍 6+ 無懼傷痛 ＋ 指揮階段自回 1 血）",
+      "ruleNameZh": "傳奇騎士（全軍 6+ 不知痛 ＋ 指揮階段自回 1 血）",
       "ruleText": "IMPERIAL KNIGHTS models from your army have the Feel No Pain 6+ ability. In addition, at the start of your Command phase, each IMPERIAL KNIGHTS model from your army regains 1 lost wound.",
-      "ruleTextZh": "全軍帝國騎士模型常駐獲得 [無懼傷痛 6+]；且我方指揮階段開始時，每名帝國騎士模型自動回復 1 點已損失生命！",
+      "ruleTextZh": "全軍帝國騎士模型常駐獲得 [不知痛 6+]；且我方指揮階段開始時，每名帝國騎士模型自動回復 1 點已損失生命！",
       "helpZh": "每台騎士每回合回一點血，也有機會擋掉傷害",
       "enhancements": [
         {
@@ -207,6 +208,7 @@
     },
     {
       "id": "ik-questoris-companions",
+      "appliesTo": ["*"],
       "nameEn": "Questoris Companions",
       "nameZh": "任務騎士同伴團",
       "dpCost": 2,
@@ -283,7 +285,7 @@
           "targetEn": "One targeted TITANIC IMPERIAL KNIGHTS unit.",
           "targetZh": "被鎖定的 1 名泰坦騎士",
           "effectEn": "Until end of phase, models have Feel No Pain 6+.",
-          "effectZh": "本階段獲得 [無懼傷痛 6+]！",
+          "effectZh": "本階段獲得 [不知痛 6+]！",
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
@@ -403,6 +405,7 @@
     },
     {
       "id": "ik-valourstrike-lance",
+      "appliesTo": ["*"],
       "nameEn": "Valourstrike Lance",
       "nameZh": "英勇打擊矛陣",
       "dpCost": 2,
@@ -585,6 +588,7 @@
     },
     {
       "id": "ik-gate-warden-lance",
+      "appliesTo": ["*"],
       "nameEn": "Gate Warden Lance",
       "nameZh": "城門守望矛陣",
       "dpCost": 2,
@@ -774,6 +778,7 @@
     },
     {
       "id": "ik-spearhead-at-arms",
+      "appliesTo": ["ARMIGER"],
       "nameEn": "Spearhead-at-Arms",
       "nameZh": "侍從先鋒矛陣",
       "dpCost": 2,
@@ -957,6 +962,7 @@
     },
     {
       "id": "ik-dominus-foebreakers",
+      "appliesTo": ["DOMINUS"],
       "nameEn": "Dominus Foebreakers",
       "nameZh": "統御級破敵重砲團",
       "dpCost": 1,
@@ -1173,13 +1179,14 @@
           "targetEn": "That Imperial Knights unit.",
           "targetZh": "承受致命傷的帝國騎士",
           "effectEn": "Feel No Pain 5+ against mortal wounds.",
-          "effectZh": "本階段對致命傷獲得 [無懼傷痛 5+]！",
+          "effectZh": "本階段對致命傷獲得 [不知痛 5+]！",
           "isCounterPlay": true
         }
       ]
     },
     {
       "id": "ik-throne-bonded-outriders",
+      "appliesTo": ["ARMIGER"],
       "nameEn": "Throne-bonded Outriders",
       "nameZh": "王座羈絆先驅騎團",
       "dpCost": 1,
@@ -4296,7 +4303,7 @@
           "nameZh": "離子神盾（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具 FNP 6+。"
+          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具不知痛 6+。"
         },
         {
           "id": "ik-knight-castellan-titan-hunter",
@@ -4532,7 +4539,7 @@
           "nameZh": "離子神盾（光環）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具 FNP 6+。"
+          "textZh": "6\" 內友方侍從騎士 (ARMIGER) 單位具不知痛 6+。"
         },
         {
           "id": "ik-knight-valiant-thundershock",

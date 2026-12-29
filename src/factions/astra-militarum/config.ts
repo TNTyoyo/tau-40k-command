@@ -70,7 +70,7 @@ export const ASTRA_MILITARUM_FACTION_CONFIG: FactionConfig = {
       if (hasBullgryn) {
         reminders.push({
           unitName: '盾牌歐格林（肌肉高牆）',
-          note: '全傷 -1（最低 1）＋4+ 無敵盾＋6+ 無懼傷痛，切記扣減單發傷害！',
+          note: '全傷 -1（最低 1）＋4+ 無敵盾＋6+ 不知痛，切記扣減單發傷害！',
         });
       }
       return reminders;

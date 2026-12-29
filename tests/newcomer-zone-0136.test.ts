@@ -39,7 +39,7 @@ test('首頁平常只有 3 個選擇，入門用的都收進新手專區', () =>
   assert.match(menu, /\{resumableBattle && \(\s*<HomeCard\s+lit\s+testId="onboarding-resume-battle"/);
   const zone = gate.slice(gate.indexOf('onboarding-newcomer-zone'), gate.indexOf('<GlossaryPage lookupOnly'));
   assert.deepEqual([...zone.matchAll(/testId="([\w-]+)"\s+step=\{(\d)\}/g)].map((m) => `${m[2]} ${m[1]}`), [
-    '1 onboarding-one-minute', '2 onboarding-quiz', '3 onboarding-preset-practice',
+    '1 onboarding-one-minute', '2 onboarding-skirmish', '3 onboarding-quiz', '4 onboarding-preset-practice',
   ]);
   assert.match(zone, /onboarding-lessons/);
   assert.match(zone, /onboarding-what-to-bring/);

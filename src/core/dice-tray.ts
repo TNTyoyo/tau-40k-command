@@ -24,6 +24,25 @@ export function rerollDice(dice: TrayDie[], picked: ReadonlySet<number>, rng: Rn
   return dice.map((d, i) => (picked.has(i) && !d.rerolled ? { value: rollDie(6, rng), rerolled: true } : d));
 }
 
+/**
+ * 花了「指揮重擲」之後的狀態。一次擲好幾顆時只能挑 1 顆重擲（核心規則 15.02），
+ * ready＝點數花了、還沒挑；done＝那一顆擲完了，其他骰子都鎖住。
+ */
+export type CommandReroll = 'ready' | 'done';
+
+/** 點一顆骰子之後選了哪些：指揮重擲只留最後點的那一顆，擲完就不能再選 */
+export function pickDie(picked: ReadonlySet<number>, i: number, commandReroll?: CommandReroll): Set<number> {
+  if (commandReroll === 'done') return new Set();
+  const next = commandReroll ? new Set([...picked].filter((p) => p === i)) : new Set(picked);
+  if (!next.delete(i)) next.add(i);
+  return next;
+}
+
+/** 自己擲實體骰、用按鈕改數字時：重擲 1 顆最多讓好結果多 1，連擊再加上它多給的命中 */
+export function commandRerollRange(before: number, better: 1 | -1, sustained = 0): { min: number; max: number } {
+  return better === 1 ? { min: before, max: before + 1 + sustained } : { min: Math.max(0, before - 1), max: before };
+}
+
 export interface TrayCheck {
   /** 門檻，例如 4 代表 4+ */
   need: number;

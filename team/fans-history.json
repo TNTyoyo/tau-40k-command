@@ -1736,5 +1736,119 @@
     "opponent": "chaos-daemons",
     "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
     "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "810787463-1",
+    "level": "new",
+    "experience": "退休後想找新嗜好，眼睛容易累，學得慢但很認真",
+    "goal": "記錄次要任務並確認得分條件",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "燈光很暗的地下室",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "death-guard",
+    "opponent": "thousand-sons",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "810787463-2",
+    "level": "new",
+    "experience": "看過戰鎚小說和動畫，認得角色，沒碰過規則",
+    "goal": "用完教學關，再自己開一局",
+    "personality": "急性子，不讀說明，直接亂點",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "orks",
+    "opponent": "genestealer-cults",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "810787463-3",
+    "level": "old",
+    "experience": "店家員工，每週帶新客人打體驗局",
+    "goal": "算錯分數，想改回來",
+    "personality": "怕按錯，一直找復原",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "tyranids",
+    "opponent": "chaos-daemons",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "1392189305-1",
+    "level": "new",
+    "experience": "只玩過手遊，沒耐心看字，靠圖和顏色判斷",
+    "goal": "比較兩份軍表再決定帶哪份",
+    "personality": "很謹慎，每個字都看完才按",
+    "situation": "捷運上單手操作",
+    "network": "網路正常",
+    "device": {
+      "name": "一般手機",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1
+    },
+    "faction": "leagues-of-votann",
+    "opponent": "custodes",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "1392189305-2",
+    "level": "new",
+    "experience": "看過兩部影片，還沒打過一局",
+    "goal": "教旁邊的人玩，邊玩邊解釋",
+    "personality": "愛挑錯字和用詞不一致",
+    "situation": "同時在跟朋友聊天，常忘記做到哪",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "chaos-knights",
+    "opponent": "adepta-sororitas",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "1392189305-3",
+    "level": "old",
+    "experience": "社團老師，一次要帶六個學生",
+    "goal": "只想看看這個 App 值不值得留下",
+    "personality": "愛追問為什麼，不接受只有結論",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "aeldari",
+    "opponent": "imperial-knights",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]

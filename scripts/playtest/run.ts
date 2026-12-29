@@ -483,7 +483,19 @@ async function main() {
     // ---- 衝鋒 ----
     const ct = await act.text(); act.ask('衝鋒階段', ct, Q.charge); if (round === 1) await act.snap('charge');
     const er = ct.match(/接戰範圍（(\d)["”] 內）/)?.[1] ?? ct.match(/(\d)["”] 接戰範圍/)?.[1]; if (er) engage.add(er);
-    table.charge(side); await Promise.all(both.map(next));
+    table.charge(side);
+    // 衝到的那幾隊在自己手機上擲骰、記成功；用手機擲出的點數不影響桌上的結果
+    for (const u of table.of(side).filter((x) => x.charged && alive(x)).slice(0, 2)) {
+      const row = act.id('charge-unit').filter({ hasText: u.nameZh }).first();
+      if (!(await row.count())) { log(act.who, where, 'stuck', `衝鋒頁找不到「${u.nameZh}」`, 'charge-row'); continue; }
+      // 領袖和小隊合成一列，前一隊已經一起記過就不用再擲
+      if ((await row.getAttribute('data-result')) === 'charged') continue;
+      await act.tap(row.locator('button').first(), `衝鋒：選 ${u.nameZh}`);
+      await act.tap(act.id('charge-roll'), '衝鋒擲 2D6');
+      await act.tap(act.id('charge-success'), '記下衝到了');
+      if (!(await act.state()).units(side).some((l: any) => l.nameZh === u.nameZh && l.hasCharged)) log(act.who, where, 'mismatch', `「${u.nameZh}」記了衝到，存檔裡卻沒有`, 'charge-mark');
+    }
+    await Promise.all(both.map(next));
 
     // ---- 近戰 ----
     await Promise.all(both.map(async (p) => { if (await p.guided()) await next(p); }));

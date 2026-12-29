@@ -23,6 +23,7 @@
   "detachments": [
     {
       "id": "bt-vow-sworn-crusaders",
+      "appliesTo": ["*"],
       "nameEn": "Vow-Sworn Crusaders",
       "nameZh": "誓言十字軍（新手推薦・聖殿誓言）",
       "dpCost": 2,
@@ -229,6 +230,7 @@
     },
     {
       "id": "bt-fist-of-the-god-emperor",
+      "appliesTo": ["CRUSADER SQUAD"],
       "nameEn": "Fist of the God-Emperor",
       "nameZh": "神皇之拳（十字軍大隊）",
       "dpCost": 1,
@@ -368,6 +370,7 @@
     },
     {
       "id": "bt-marshals-household",
+      "appliesTo": ["SWORD BRETHREN SQUAD"],
       "nameEn": "Marshal's Household",
       "nameZh": "元帥親衛（劍衛兄弟會）",
       "dpCost": 1,
@@ -813,7 +816,7 @@
         {
           "id": "bt-chaplain-grimaldus-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"

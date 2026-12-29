@@ -581,7 +581,7 @@ export const SetupWizardPage: React.FC = () => {
     );
     const rollLine = (roll: { a: number; b: number; winner: 'A' | 'B' } | null, resultZh: string) =>
       roll && (
-        <p role="status" data-testid="quick-roll-result" className="text-sm font-bold">
+        <p role="status" data-testid="quick-roll-result" className="text-sm font-bold scroll-mb-40">
           🎲 我擲 {roll.a}、對手擲 {roll.b}：{roll.winner === 'A' ? '我' : '對手'}
           {resultZh}
         </p>
@@ -770,6 +770,12 @@ export const SetupWizardPage: React.FC = () => {
                 setRollFirstTurn(first);
                 setFirstTurn(first.winner);
                 setPicked((v) => ({ ...v, attacker: true, first: true }));
+                // 橫放手機時底部按鈕列會蓋住第二行結果；看得到就不捲（nearest）
+                requestAnimationFrame(() =>
+                  [...document.querySelectorAll('#quick-ask-sides [data-testid="quick-roll-result"]')]
+                    .pop()
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+                );
               }}
               className="min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >

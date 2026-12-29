@@ -44,6 +44,7 @@ const LessonPicture: React.FC<{ lesson: Lesson; revealed: boolean }> = ({ lesson
         scene={l.scene!}
         camera={eye || cameras.table}
         hideId={eye ? l.shooter : undefined}
+        orbit={!eye}
         rays={rays}
         tags={eye ? [] : [{ unit: 'mine', textZh: '你' }, { unit: 'pal', textZh: '你的另一隊', below: true }, { unit: 'target', textZh: '對手' }]}
         label={`${l.titleZh}：${eye ? '從你的模型看出去' : '從桌邊看'}`}

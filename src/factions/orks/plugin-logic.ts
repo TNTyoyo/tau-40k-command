@@ -29,9 +29,9 @@ export const ORKS_LOGIC_PLUGIN: FactionPlugin = {
       unit.id === 'ork-hunta-rig' ||
       unit.id === 'ork-kill-rig'
     ) {
-      defenseBadges.push('無懼傷痛 FNP 5+');
+      defenseBadges.push('不知痛 5+');
     } else if (unit.id === 'ork-beastboss' || unit.id === 'ork-beast-snagga-boyz') {
-      defenseBadges.push('野獸獵手：無懼傷痛 FNP 6+');
+      defenseBadges.push('野獸獵手：不知痛 6+');
     }
 
     return {

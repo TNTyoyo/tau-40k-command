@@ -270,6 +270,7 @@
     },
     {
       "id": "aeldari-aspect-host",
+      "appliesTo": ["ASPECT WARRIORS", "ASPECT WARRIOR", "AVATAR OF KHAINE"],
       "nameEn": "Aspect Host",
       "nameZh": "支派戰士戰幫（3 DP・全軍支派重擲命中 1 或致傷 1）",
       "dpCost": 3,
@@ -491,6 +492,7 @@
     },
     {
       "id": "aeldari-windrider-host",
+      "appliesTo": ["ASURYANI & MOUNTED", "n:Vyper"],
       "nameEn": "Windrider Host",
       "nameZh": "御風戰幫（2 DP・噴射機車戰線化＋上下場預備隊）",
       "dpCost": 2,
@@ -714,6 +716,7 @@
     },
     {
       "id": "aeldari-spirit-conclave",
+      "appliesTo": ["WRAITH CONSTRUCT"],
       "nameEn": "Spirit Conclave",
       "nameZh": "靈魂議會（2 DP・冥骨衛士戰線化＋靈能復仇標記）",
       "dpCost": 2,
@@ -960,12 +963,12 @@
         {
           "id": "ae-enh-seer-ward",
           "nameEn": "Runes of Warding",
-          "nameZh": "守護符文（4+ FNP 抗致命／靈能）",
+          "nameZh": "守護符文（4+ 不知痛抗致命／靈能）",
           "points": 25,
           "restrictionEn": "ASURYANI PSYKER only",
           "restrictionZh": "僅限方舟靈能者",
           "textEn": "Unit gains FNP 4+ vs Mortal Wounds, Psychic, Devastating Wounds.",
-          "textZh": "全隊對致命傷／靈能／毀滅創傷獲得 4+ 無懼傷痛！",
+          "textZh": "全隊對致命傷／靈能／毀滅創傷獲得 4+ 不知痛！",
           "detachmentId": "aeldari-seer-council",
           "eligibleUnitIds": [
             "ae-farseer",
@@ -1149,6 +1152,7 @@
     },
     {
       "id": "aeldari-guardian-battlehost",
+      "appliesTo": ["GUARDIANS", "n:Dire Avengers", "SUPPORT WEAPON", "n:War Walker"],
       "nameEn": "Guardian Battlehost",
       "nameZh": "防衛者戰幫（2 DP・據點防衛者／復仇者／步行者 +1 命中）",
       "dpCost": 2,
@@ -1399,6 +1403,7 @@
     },
     {
       "id": "aeldari-armoured-warhost",
+      "appliesTo": ["VEHICLE"],
       "nameEn": "Armoured Warhost",
       "nameZh": "裝甲戰幫（1 DP・全載具遠程 [突擊 ASSAULT]）",
       "dpCost": 1,
@@ -1454,7 +1459,7 @@
         {
           "id": "ae-st-aw-wards",
           "nameEn": "Layered Wards",
-          "nameZh": "層疊結界（抗致命 5+ FNP）",
+          "nameZh": "層疊結界（抗致命 5+ 不知痛）",
           "cp": 1,
           "categoryEn": "Battle Tactic",
           "categoryZh": "戰鬥戰術",
@@ -1463,7 +1468,7 @@
           "targetEn": "1 AELDARI VEHICLE",
           "targetZh": "1 輛艾達載具",
           "effectEn": "FNP 5+ against mortal wounds.",
-          "effectZh": "獲得 5+ 無懼傷痛抵抗致命傷！",
+          "effectZh": "獲得 5+ 不知痛抵抗致命傷！",
           "detachmentId": "aeldari-armoured-warhost",
           "phases": [
             "command",
@@ -1522,6 +1527,7 @@
     },
     {
       "id": "aeldari-ghosts-of-the-webway",
+      "appliesTo": ["HARLEQUINS"],
       "nameEn": "Ghosts of the Webway",
       "nameZh": "網道幽靈（2 DP・小丑劇團戰線 OC 2＋衝鋒穿敵）",
       "dpCost": 2,
@@ -1738,6 +1744,7 @@
     },
     {
       "id": "aeldari-serpents-brood",
+      "appliesTo": ["HARLEQUINS"],
       "nameEn": "Serpent's Brood",
       "nameZh": "巨蛇之嗣（2 DP・小丑下車／載具騎乘全武器連擊 1）",
       "dpCost": 2,
@@ -1945,6 +1952,7 @@
     },
     {
       "id": "aeldari-fateful-performance",
+      "appliesTo": ["HARLEQUINS"],
       "nameEn": "Fateful Performance",
       "nameZh": "命運演出（1 DP · [ACROBATIC 互斥]・小丑衝鋒穿敵）",
       "dpCost": 1,
@@ -2060,6 +2068,7 @@
     },
     {
       "id": "aeldari-twilight-flickers",
+      "appliesTo": ["HARLEQUINS"],
       "nameEn": "Twilight Flickers",
       "nameZh": "暮光閃影（1 DP · [ACROBATIC 互斥]・全小丑隱匿）",
       "dpCost": 1,
@@ -2173,6 +2182,7 @@
     },
     {
       "id": "aeldari-corsair-coterie",
+      "appliesTo": ["ANHRATHE"],
       "nameEn": "Corsair Coterie",
       "nameZh": "星盜密會（2 DP・據點陷阱 2+ D3 致命傷＋星盜黏點）",
       "dpCost": 2,
@@ -2389,6 +2399,7 @@
     },
     {
       "id": "aeldari-eldritch-raiders",
+      "appliesTo": ["*"],
       "nameEn": "Eldritch Raiders",
       "nameZh": "秘術劫掠者（2 DP・全軍突進照衝＋星盜遊俠重擲突進）",
       "dpCost": 2,
@@ -2522,7 +2533,7 @@
         {
           "id": "ae-st-er-yriel",
           "nameEn": "Yriel's Example",
-          "nameZh": "伊里爾表率（近戰 5+ FNP）",
+          "nameZh": "伊里爾表率（近戰 5+ 不知痛）",
           "cp": 1,
           "categoryEn": "Epic Deed",
           "categoryZh": "史詩壯舉",
@@ -2531,7 +2542,7 @@
           "targetEn": "1 non-Wraith INFANTRY",
           "targetZh": "非冥骨步兵",
           "effectEn": "Unit gains FNP 5+.",
-          "effectZh": "本階段獲得 5+ 無懼傷痛！",
+          "effectZh": "本階段獲得 5+ 不知痛！",
           "detachmentId": "aeldari-eldritch-raiders",
           "phases": [
             "fight"
@@ -2610,6 +2621,7 @@
     },
     {
       "id": "aeldari-path-of-the-outcast",
+      "appliesTo": ["n:Rangers", "n:Shroud Runners"],
       "nameEn": "Path of the Outcast",
       "nameZh": "流亡者之道（1 DP・遊俠／匿蹤摩托狙擊強化）",
       "dpCost": 1,

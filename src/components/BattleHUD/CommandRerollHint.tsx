@@ -23,7 +23,9 @@ export const CommandRerollHint: React.FC<{
   checkZh?: string;
   /** 給了就會在玩家停手後把提示捲進畫面；數字一變就重新等 */
   revealKey?: string;
-}> = ({ battle, by, targetInstanceId, titleZh, howZh, afterZh, checkZh = '這顆骰還沒重擲過。', revealKey }) => {
+  /** 成功花掉 CP 之後 */
+  onUsed?: () => void;
+}> = ({ battle, by, targetInstanceId, titleZh, howZh, afterZh, checkZh = '這顆骰還沒重擲過。', revealKey, onUsed }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   // 等玩家按完 −／＋ 再捲，不然按鈕會在手指下面跑掉
   useEffect(() => {
@@ -76,6 +78,7 @@ export const CommandRerollHint: React.FC<{
                   : `「指揮重擲」：${res.error ?? '現在不能用'}`,
                 res.ok ? 'success' : 'warn'
               );
+              if (res.ok) onUsed?.();
             }}
             className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] font-black cursor-pointer"
           >

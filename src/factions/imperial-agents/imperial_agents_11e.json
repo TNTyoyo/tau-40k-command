@@ -35,6 +35,7 @@
   "detachments": [
     {
       "id": "ia-imperialis-fleet",
+      "appliesTo": ["*"],
       "nameEn": "Imperialis Fleet",
       "nameZh": "帝國艦隊（主力全能）",
       "dpCost": 2,
@@ -224,6 +225,7 @@
     },
     {
       "id": "ia-veiled-blade",
+      "appliesTo": ["OFFICIO ASSASSINORUM"],
       "nameEn": "Veiled Blade Elimination Force",
       "nameZh": "隱刃刺殺特遣隊（1DP 刺客廳特化）",
       "dpCost": 1,
@@ -346,7 +348,7 @@
           "targetEn": "1 CHARACTER unit",
           "targetZh": "1 名角色 (CHARACTER) 單位",
           "effectEn": "Add 1 to Toughness this phase; Eversor Assassin also gains Feel No Pain 4+.",
-          "effectZh": "本階段耐力 T +1；若為艾弗索刺客額外獲 4+ 無懼傷痛！",
+          "effectZh": "本階段耐力 T +1；若為艾弗索刺客額外獲 4+ 不知痛！",
           "phaseTurns": {
             "shooting": "opponent"
           },
@@ -444,6 +446,7 @@
     },
     {
       "id": "ia-ordo-hereticus",
+      "appliesTo": ["ADEPTUS ARBITES", "INQUISITOR", "n:Inquisitorial Agents", "ORDO HERETICUS"],
       "nameEn": "Ordo Hereticus, Purgation Force",
       "nameZh": "異端審判庭・淨化部隊",
       "dpCost": 2,
@@ -581,7 +584,7 @@
           "targetEn": "1 unit on objective",
           "targetZh": "1 支位於據點範圍內之友軍步兵單位",
           "effectEn": "Friendly INFANTRY unit on objective gains Feel No Pain 5+ until end of phase.",
-          "effectZh": "據點內我方步兵本階段獲得 5+ 無懼傷痛！",
+          "effectZh": "據點內我方步兵本階段獲得 5+ 不知痛！",
           "phaseTurns": {
             "shooting": "opponent"
           },
@@ -650,6 +653,7 @@
     },
     {
       "id": "ia-ordo-malleus",
+      "appliesTo": ["INQUISITOR", "n:Inquisitorial Agents", "ORDO MALLEUS"],
       "nameEn": "Ordo Malleus, Daemon Hunters",
       "nameZh": "惡魔審判庭・獵魔部隊",
       "dpCost": 2,
@@ -865,6 +869,7 @@
     },
     {
       "id": "ia-ordo-xenos",
+      "appliesTo": ["DEATHWATCH"],
       "nameEn": "Ordo Xenos, Alien Hunters",
       "nameZh": "異星審判庭・獵異部隊",
       "dpCost": 2,
@@ -919,7 +924,7 @@
           "restrictionEn": "AGENTS OF THE IMPERIUM model only.",
           "restrictionZh": "僅限帝國特勤角色",
           "textEn": "Bearer gains Feel No Pain 4+.",
-          "textZh": "裝備者獲得【無懼傷痛 4+ (Feel No Pain 4+)】！"
+          "textZh": "裝備者獲得【不知痛 4+ (Feel No Pain 4+)】！"
         },
         {
           "id": "ia-enh-ox-anath",
@@ -1636,7 +1641,7 @@
           "nameZh": "憎惡之物",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本模型對靈能攻擊具 FNP 2+。"
+          "textZh": "本模型對靈能攻擊具不知痛 2+。"
         },
         {
           "id": "ia-culexus-assassin-soulless-horror",
@@ -2368,7 +2373,7 @@
         {
           "id": "ia-watch-captain-artemis-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"

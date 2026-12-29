@@ -10,16 +10,13 @@ import {
   moveUp,
   myModels,
   startDemo,
-  type DemoRoll,
   type DemoState,
 } from '../../core/one-minute-demo.ts';
 import { shoulderCamera, tableCamera } from '../../core/tabletop-view.ts';
 import { getDemoScene } from '../../data/one-minute-table.ts';
 import { TabletopScene } from '../common/TabletopScene.tsx';
+import { accentOf, DiceRow, HealthBar, primaryClass, secondaryClass, useTapGuard } from './DemoParts.tsx';
 import { getOneMinuteSquads, ONE_MINUTE_SIDES, type OneMinuteSide } from '../../data/one-minute-sides.ts';
-
-const accentOf = (factionId: string) =>
-  FACTION_CATALOG.find((f) => f.id === factionId)?.accentColor ?? 'var(--faction-primary)';
 
 /** 決定去哪、看結果時坐在桌邊看；開槍時站到那一隊身後看過去 */
 const Battlefield: React.FC<{ state: DemoState }> = ({ state }) => {
@@ -48,47 +45,10 @@ const Battlefield: React.FC<{ state: DemoState }> = ({ state }) => {
   );
 };
 
-const PIPS: Record<number, [number, number][]> = {
-  1: [[12, 12]],
-  2: [[7, 7], [17, 17]],
-  3: [[6.5, 6.5], [12, 12], [17.5, 17.5]],
-  4: [[7, 7], [17, 7], [7, 17], [17, 17]],
-  5: [[7, 7], [17, 7], [12, 12], [7, 17], [17, 17]],
-  6: [[7, 6], [17, 6], [7, 12], [17, 12], [7, 18], [17, 18]],
-};
-
-const DiceRow: React.FC<{ roll: DemoRoll }> = ({ roll }) => (
-  <div>
-    <div className="flex items-baseline justify-between gap-2 text-sm">
-      <span className="font-bold">
-        {roll.labelZh}
-        <span className="ml-1.5 text-xs font-semibold text-[var(--text-muted)]">{roll.need} 以上算過</span>
-      </span>
-      <span className="font-black text-[var(--faction-text)] shrink-0">過 {roll.successes} 顆</span>
-    </div>
-    <div aria-hidden="true" className="mt-1.5 flex flex-wrap gap-1">
-      {roll.values.map((v, i) => (
-        <svg key={i} viewBox="0 0 24 24" className="demo-die" data-miss={v < roll.need || undefined} style={{ animationDelay: `${(i % 7) * 25}ms` }}>
-          <rect x="1" y="1" width="22" height="22" rx="4" />
-          {PIPS[v].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.1" />)}
-        </svg>
-      ))}
-    </div>
-  </div>
-);
-
-const primaryClass =
-  'w-full min-h-[52px] rounded-2xl gd-lit gd-cta bg-[var(--faction-primary)] text-[var(--faction-on-primary)] text-base font-black inline-flex items-center justify-center gap-1.5 cursor-pointer';
-const secondaryClass =
-  'min-h-[48px] w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm font-bold text-[var(--text-main)] inline-flex items-center justify-center gap-1.5 cursor-pointer hover:border-[var(--faction-primary)] transition';
-
-/** 連點兩下時，第二下不會跳過剛擲出來的結果 */
-const TAP_GAP_MS = 450;
-
-export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => void; onLearn: () => void }> = ({ onTryPractice, onLearn }) => {
+export const OneMinuteDemo: React.FC<{ onSkirmish: () => void; onTryPractice: (factionId: string) => void; onLearn: () => void }> = ({ onSkirmish, onTryPractice, onLearn }) => {
   const [side, setSide] = useState<OneMinuteSide | null>(null);
   const [state, setState] = useState<DemoState | null>(null);
-  const lastTap = useRef(0);
+  const act = useTapGuard();
   const topRef = useRef<HTMLDivElement>(null);
   const rollCount = useRef(0);
 
@@ -97,12 +57,6 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
     topRef.current?.closest('[data-testid=onboarding-gate]')?.scrollTo({ top: 0 });
   }, [state]);
 
-  const act = (fn: () => void) => {
-    const now = Date.now();
-    if (now - lastTap.current < TAP_GAP_MS) return;
-    lastTap.current = now;
-    fn();
-  };
   const begin = (next: OneMinuteSide) => {
     const { me, foe } = getOneMinuteSquads(next);
     setSide(next);
@@ -149,8 +103,13 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
     setState(advanceDemo(from));
   });
   const practice = (
-    <button type="button" data-testid="one-minute-practice" onClick={() => onTryPractice(side.id)} className={won ? primaryClass : secondaryClass}>
-      用{state.me.factionZh}試玩完整的一局 <ArrowRight className="w-4 h-4 shrink-0" />
+    <button type="button" data-testid="one-minute-practice" onClick={() => onTryPractice(side.id)} className={secondaryClass}>
+      有桌子和朋友？用{state.me.factionZh}打一局
+    </button>
+  );
+  const skirmish = (
+    <button type="button" data-testid="one-minute-skirmish" onClick={onSkirmish} className={won ? primaryClass : secondaryClass}>
+      再來一場大的：2 隊打 2 隊 <ArrowRight className="w-4 h-4 shrink-0" />
     </button>
   );
   const again = (
@@ -161,15 +120,9 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
 
   return (
     <div ref={topRef} className="demo-play flex-1" data-testid="one-minute-play" data-step={state.step}>
-      <div className="demo-count flex flex-wrap justify-between gap-x-3 text-sm font-bold">
-        <span className="inline-flex items-center gap-1.5">
-          <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="7" cy="7" r="6" fill={accentOf(state.me.factionId)} /></svg>
-          你：{state.me.factionZh} {myModels(state)} 個
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <svg viewBox="0 0 14 14" className="w-3.5 h-3.5 shrink-0" aria-hidden="true"><circle cx="7" cy="7" r="6" fill={accentOf(state.foe.factionId)} /></svg>
-          對手：{state.foe.factionZh} {foeModels(state)} 個
-        </span>
+      <div className="demo-count grid grid-cols-2 gap-x-4 text-sm font-bold">
+        <HealthBar testId="one-minute-hp-me" label={`你：${state.me.factionZh}`} color={accentOf(state.me.factionId)} models={state.me.models} each={state.me.wounds} left={state.myWounds} alive={myModels(state)} />
+        <HealthBar testId="one-minute-hp-foe" label={`對手：${state.foe.factionZh}`} color={accentOf(state.foe.factionId)} models={state.foe.models} each={state.foe.wounds} left={state.foeWounds} alive={foeModels(state)} />
       </div>
       <Battlefield state={state} />
 
@@ -195,11 +148,12 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
       {done && (
         <div className="demo-more space-y-2">
           <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
-            {won ? again : practice}
+            {won ? again : skirmish}
             <button type="button" data-testid="one-minute-switch" onClick={() => act(() => { setSide(null); setState(null); })} className={secondaryClass}>
               換一隊
             </button>
           </div>
+          {practice}
           <button type="button" data-testid="one-minute-learn" onClick={onLearn} className={secondaryClass}>
             老手也常錯的規則，你能猜對幾題？
           </button>
@@ -235,7 +189,7 @@ export const OneMinuteDemo: React.FC<{ onTryPractice: (factionId: string) => voi
             </button>
           </>
         )}
-        {done && (won ? practice : again)}
+        {done && (won ? skirmish : again)}
       </div>
     </div>
   );

@@ -78,7 +78,7 @@ export const NECRONS_FACTION_CONFIG: FactionConfig = {
       if (hasCtan) {
         reminders.push({
           unitName: '星神碎片（活體死靈金屬）',
-          note: '所有命中傷害減半＋4+ 無敵豁免＋5+ 無懼傷痛，切記確認對手武器單發傷害折半！',
+          note: '所有命中傷害減半＋4+ 無敵豁免＋5+ 不知痛，切記確認對手武器單發傷害折半！',
         });
       }
       return reminders;

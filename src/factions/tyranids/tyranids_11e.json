@@ -31,6 +31,7 @@
   "detachments": [
     {
       "id": "tyr-invasion-fleet",
+      "appliesTo": ["*"],
       "nameEn": "Invasion Fleet",
       "nameZh": "入侵艦隊（新手推薦・超級適應）",
       "dpCost": 3,
@@ -53,7 +54,7 @@
           "restrictionEn": "TYRANIDS model only.",
           "restrictionZh": "僅限泰倫模型。",
           "textEn": "Feel No Pain 5+ (becomes 4+ once wounded!).",
-          "textZh": "常駐 5+ 無懼傷痛；一旦失血則永久升級為 4+ 無懼傷痛！"
+          "textZh": "常駐 5+ 不知痛；一旦失血則永久升級為 4+ 不知痛！"
         },
         {
           "id": "tyr-enh-alien-cunning",
@@ -109,7 +110,7 @@
           "targetEn": "One TYRANIDS unit.",
           "targetZh": "1 個泰倫單位。",
           "effectEn": "Feel No Pain 6+ (5+ if within Synapse Range!).",
-          "effectZh": "獲得 6+ 無懼傷痛（位於突觸網路內升級為 5+ 無懼傷痛！）。",
+          "effectZh": "獲得 6+ 不知痛（位於突觸網路內升級為 5+ 不知痛！）。",
           "phaseTurns": {
             "shooting": "opponent"
           }
@@ -213,6 +214,7 @@
     },
     {
       "id": "tyr-subterranean-assault",
+      "appliesTo": ["*"],
       "nameEn": "Subterranean Assault",
       "nameZh": "地底突襲（地洞傳送・全軍重擲 1）",
       "dpCost": 3,
@@ -405,6 +407,7 @@
     },
     {
       "id": "tyr-crusher-stampede",
+      "appliesTo": ["MONSTER"],
       "nameEn": "Crusher Stampede",
       "nameZh": "巨獸奔踏（全巨獸・受傷更猛）",
       "dpCost": 2,
@@ -624,6 +627,7 @@
     },
     {
       "id": "tyr-vanguard-onslaught",
+      "appliesTo": ["*"],
       "nameEn": "Vanguard Onslaught",
       "nameZh": "先鋒猛攻（滲透伏擊・推進即衝）",
       "dpCost": 2,
@@ -828,6 +832,7 @@
     },
     {
       "id": "tyr-assimilation-swarm",
+      "appliesTo": ["HARVESTER"],
       "nameEn": "Assimilation Swarm",
       "nameZh": "同化蟲群（收割再生・無限回血）",
       "dpCost": 2,
@@ -986,7 +991,7 @@
           "targetEn": "One HARVESTER unit.",
           "targetZh": "1 個收割者單位。",
           "effectEn": "5+ FNP (4+ FNP if on controlled objective!).",
-          "effectZh": "獲得 5+ 無懼傷痛（站我控據點升級為 4+！）。",
+          "effectZh": "獲得 5+ 不知痛（站我控據點升級為 4+！）。",
           "phaseTurns": {
             "shooting": "opponent"
           },
@@ -1036,6 +1041,7 @@
     },
     {
       "id": "tyr-synaptic-nexus",
+      "appliesTo": ["SYNAPSE"],
       "nameEn": "Synaptic Nexus",
       "nameZh": "突觸樞紐（靈能軍團・三輪突觸指令）",
       "dpCost": 2,
@@ -1243,6 +1249,7 @@
     },
     {
       "id": "tyr-unending-swarm",
+      "appliesTo": ["ENDLESS MULTITUDE"],
       "nameEn": "Unending Swarm",
       "nameZh": "無盡蟲潮（百隻小蟲・受擊湧進）",
       "dpCost": 1,
@@ -1452,6 +1459,7 @@
     },
     {
       "id": "tyr-ambush-predators",
+      "appliesTo": ["DEATHLEAPER", "LICTOR", "n:Neurolictor"],
       "nameEn": "Ambush Predators",
       "nameZh": "伏擊掠食者（1 DP・利克特深打）",
       "dpCost": 1,
@@ -1576,6 +1584,7 @@
     },
     {
       "id": "tyr-talons-of-the-norn-queen",
+      "appliesTo": ["n:Norn"],
       "nameEn": "Talons of the Norn Queen",
       "nameZh": "諾恩蟲后之爪（1 DP・諾恩巨獸強化）",
       "dpCost": 1,
@@ -1662,7 +1671,7 @@
           "targetEn": "That Norn Assimilator.",
           "targetZh": "該諾恩同化者。",
           "effectEn": "Gain 4+ FNP against mortal wounds.",
-          "effectZh": "獲得對致命傷 4+ 無懼傷痛。",
+          "effectZh": "獲得對致命傷 4+ 不知痛。",
           "targetKeywords": [
             "NORN ASSIMILATOR",
             "NORN EMISSARY"
@@ -1691,6 +1700,7 @@
     },
     {
       "id": "tyr-warrior-bioform-onslaught",
+      "appliesTo": ["TYRANID WARRIORS", "n:Tyranid Prime"],
       "nameEn": "Warrior Bioform Onslaught",
       "nameZh": "武士生物猛攻（1 DP・泰倫武士 5++ 戰線）",
       "dpCost": 1,
@@ -2138,7 +2148,7 @@
         {
           "id": "tyr-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -5803,10 +5813,10 @@
         {
           "id": "tyr-ab-guardian-org",
           "nameEn": "Guardian Organism",
-          "nameZh": "護衛生物（賦予領袖 5+ 無懼傷痛）",
+          "nameZh": "護衛生物（賦予領袖 5+ 不知痛）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "由角色帶領時，該角色具 FNP 5+。"
+          "textZh": "由角色帶領時，該角色具不知痛 5+。"
         }
       ]
     },
@@ -7672,7 +7682,7 @@
           "nameZh": "單一使命（據點 OC 15＋5+++／目標全重擲！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "第一戰輪開始時擇一，持續整場：選一個敵軍，本模型攻擊它可重擲命中與致傷；或選一個據點，本模型在其範圍內時具 FNP 5+ 且 OC 為 15。"
+          "textZh": "第一戰輪開始時擇一，持續整場：選一個敵軍，本模型攻擊它可重擲命中與致傷；或選一個據點，本模型在其範圍內時具不知痛 5+ 且 OC 為 15。"
         },
         {
           "id": "tyr-norn-assimilator-harpoon-barbs",
@@ -7847,7 +7857,7 @@
           "nameZh": "單一使命（據點 OC 15＋5+++／目標全重擲！）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "第一戰輪開始時擇一，持續整場：選一個敵軍，本模型攻擊它可重擲命中與致傷；或選一個據點，本模型在其範圍內時具 FNP 5+ 且 OC 為 15。"
+          "textZh": "第一戰輪開始時擇一，持續整場：選一個敵軍，本模型攻擊它可重擲命中與致傷；或選一個據點，本模型在其範圍內時具不知痛 5+ 且 OC 為 15。"
         },
         {
           "id": "tyr-norn-emissary-unnatural-resilience",
@@ -7855,7 +7865,7 @@
           "nameZh": "異常韌性",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本模型對致命傷具 FNP 4+。"
+          "textZh": "本模型對致命傷具不知痛 4+。"
         }
       ]
     },
@@ -7939,7 +7949,7 @@
         {
           "id": "tyr-psychophage-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"

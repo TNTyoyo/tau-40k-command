@@ -162,6 +162,7 @@ export function tableCamera(scene: TableScene, pitch = 36, yaw = 0): Camera {
     }),
     ...scene.areas.flatMap((a) => a.poly.map((p) => [p[0], p[1], 0] as V3)),
     ...scene.walls.flatMap((w) => [[w.a[0], w.a[1], w.heights[0]], [w.b[0], w.b[1], w.heights[w.heights.length - 1]]] as V3[]),
+    ...(scene.objectives ?? []).flatMap((o) => circlePoints(o.at[0], o.at[1], 3.8, 8)),
     ...(scene.objective ? circlePoints(scene.objective[0], scene.objective[1], 3.8, 8) : []),
   ];
   const lo = [0, 1].map((i) => Math.min(...pts.map((p) => p[i])));
@@ -194,6 +195,27 @@ export function shoulderCamera(from: SceneModel[], to: SceneModel[]): Camera {
     fov: 52,
   };
 }
+
+const RAD = Math.PI / 180;
+/** 太低會鑽進桌面，太高站著的模型會看不懂 */
+const PITCH_MIN = 8;
+const PITCH_MAX = 72;
+
+/** 繞著正在看的那一點轉：yaw 左右、pitch 高低（度） */
+export function orbitCamera(camera: Camera, yaw: number, pitch: number): Camera {
+  const v = sub(camera.eye, camera.look);
+  const r = Math.hypot(...v) || 1;
+  const now = Math.asin(v[2] / r) / RAD;
+  const el = Math.max(Math.min(PITCH_MIN, now), Math.min(Math.max(PITCH_MAX, now), now + pitch)) * RAD;
+  const az = Math.atan2(v[1], v[0]) + yaw * RAD;
+  return {
+    ...camera,
+    eye: [camera.look[0] + r * Math.cos(el) * Math.cos(az), camera.look[1] + r * Math.cos(el) * Math.sin(az), camera.look[2] + r * Math.sin(el)],
+  };
+}
+
+/** 從高處看整張桌子 */
+export const overviewCamera = (scene: TableScene): Camera => tableCamera(scene, 62, -12);
 
 const mixV = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 export const mixCamera = (a: Camera, b: Camera, t: number): Camera => ({

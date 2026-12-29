@@ -78,7 +78,7 @@ export const DRUKHARI_FACTION_CONFIG: FactionConfig = {
       }
       if (hasTalos) {
         reminders.push({
-          unitName: '塔洛斯（近戰賦能 2+ 死前反擊＋5+ 無懼傷痛）',
+          unitName: '塔洛斯（近戰賦能 2+ 死前反擊＋5+ 不知痛）',
           note: '塔洛斯 T7 3+/5+++ 極耐打，近戰開始賦能後陣亡 2+ 必反擊！',
         });
       }

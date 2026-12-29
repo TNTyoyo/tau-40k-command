@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "csm-veterans-of-the-long-war",
+      "appliesTo": ["!DAMNED"],
       "nameEn": "Veterans of the Long War",
       "nameZh": "漫長戰爭老兵（新手推薦・仇恨焦點）",
       "dpCost": 2,
@@ -279,6 +280,7 @@
     },
     {
       "id": "csm-pactbound-zealots",
+      "appliesTo": ["!EPIC HERO"],
       "nameEn": "Pactbound Zealots",
       "nameZh": "契約狂熱者（四神印記・5+ 爆擊）",
       "dpCost": 3,
@@ -312,7 +314,7 @@
           "restrictionEn": "HERETIC ASTARTES SLAANESH model only.",
           "restrictionZh": "僅限色孽模型。",
           "textEn": "Feel No Pain 5+. After passing Dark Pact and hitting an enemy, that enemy takes a Battle-shock test.",
-          "textZh": "獲得 5+ 無懼傷痛；契約通過並命中敵軍後，迫使一個受擊敵單位進行戰鬥震撼檢定。"
+          "textZh": "獲得 5+ 不知痛；契約通過並命中敵軍後，迫使一個受擊敵單位進行戰鬥震撼檢定。"
         },
         {
           "id": "csm-enh-orbs-of-unlife",
@@ -463,6 +465,7 @@
     },
     {
       "id": "csm-renegade-raiders",
+      "appliesTo": ["*"],
       "nameEn": "Renegade Raiders",
       "nameZh": "叛變劫掠者（突擊槍火・據點穿甲）",
       "dpCost": 2,
@@ -644,6 +647,7 @@
     },
     {
       "id": "csm-creations-of-bile",
+      "appliesTo": ["INFANTRY & !DAMNED"],
       "nameEn": "Creations of Bile",
       "nameZh": "拜爾造物（實驗強化・步兵狂潮）",
       "dpCost": 2,
@@ -688,7 +692,7 @@
           "restrictionEn": "CHAOS LORD model only.",
           "restrictionZh": "僅限混沌領主模型。",
           "textEn": "+1 Wounds and Feel No Pain 5+.",
-          "textZh": "裝備者血量 W +1 且獲得 5+ 無懼傷痛。",
+          "textZh": "裝備者血量 W +1 且獲得 5+ 不知痛。",
           "eligibleUnitIds": [
             "csm-chaos-lord",
             "csm-chaos-lord-in-terminator-armour",
@@ -877,6 +881,7 @@
     },
     {
       "id": "csm-hurons-marauders",
+      "appliesTo": ["INFANTRY"],
       "nameEn": "Huron's Marauders",
       "nameZh": "休倫劫掠團（紅海盜・黑心統御）",
       "dpCost": 2,
@@ -1098,6 +1103,7 @@
     },
     {
       "id": "csm-soulforged-warpack",
+      "appliesTo": ["DAEMON & VEHICLE"],
       "nameEn": "Soulforged Warpack",
       "nameZh": "魂鑄戰群（惡魔引擎・契約超載）",
       "dpCost": 2,
@@ -1119,7 +1125,7 @@
           "restrictionEn": "HERETIC ASTARTES model only.",
           "restrictionZh": "僅限叛變阿斯塔特模型。",
           "textEn": "Command phase: grant one VEHICLE within 12\" Feel No Pain 6+.",
-          "textZh": "指揮階段賦予 12\" 內 1 輛友軍載具 6+ 無懼傷痛。"
+          "textZh": "指揮階段賦予 12\" 內 1 輛友軍載具 6+ 不知痛。"
         },
         {
           "id": "csm-enh-invigorated-mechatendrils",
@@ -1285,6 +1291,7 @@
     },
     {
       "id": "csm-fellhammer-siege-host",
+      "appliesTo": ["!DAMNED"],
       "nameEn": "Fellhammer Siege-Host",
       "nameZh": "落錘攻城軍（鋼鐵勇士・遠程減傷）",
       "dpCost": 2,
@@ -1455,7 +1462,7 @@
           "targetEn": "One non-DAMNED unit.",
           "targetZh": "1 個非受詛者單位。",
           "effectEn": "Gain Feel No Pain 5+ this phase.",
-          "effectZh": "本階段獲得 5+ 無懼傷痛！"
+          "effectZh": "本階段獲得 5+ 不知痛！"
         },
         {
           "id": "csm-strat-siegecraft",
@@ -1480,6 +1487,7 @@
     },
     {
       "id": "csm-deceptors",
+      "appliesTo": ["n:Legionaries", "n:Cultist Mob"],
       "nameEn": "Deceptors",
       "nameZh": "欺詐者（阿爾法軍團・先遣滲透）",
       "dpCost": 2,
@@ -1715,6 +1723,7 @@
     },
     {
       "id": "csm-dread-talons",
+      "appliesTo": ["*"],
       "nameEn": "Dread Talons",
       "nameZh": "恐懼利爪（午夜領主・震撼威懾）",
       "dpCost": 2,
@@ -1910,6 +1919,7 @@
     },
     {
       "id": "csm-chaos-cult",
+      "appliesTo": ["DAMNED"],
       "nameEn": "Chaos Cult",
       "nameZh": "混沌邪教（凡人海・絕望契約）",
       "dpCost": 2,
@@ -2111,6 +2121,7 @@
     },
     {
       "id": "csm-cult-of-the-arkifane",
+      "appliesTo": ["VEHICLE", "n:Lord Discordant", "n:Vashtorr"],
       "nameEn": "Cult of the Arkifane",
       "nameZh": "奧秘鑄主邪教（瓦什托爾・魂鑄 5++）",
       "dpCost": 2,
@@ -2344,6 +2355,7 @@
     },
     {
       "id": "csm-nightmare-hunt",
+      "appliesTo": ["*"],
       "nameEn": "Nightmare Hunt",
       "nameZh": "噩夢獵殺（互斥 NIGHTMARE・恐懼獵手）",
       "dpCost": 2,
@@ -2546,6 +2558,7 @@
     },
     {
       "id": "csm-renegade-warband",
+      "appliesTo": ["*"],
       "nameEn": "Renegade Warband",
       "nameZh": "叛徒戰幫（棄絕邪神・血仇目標）",
       "dpCost": 2,
@@ -2734,6 +2747,7 @@
     },
     {
       "id": "csm-warpstrike-champions",
+      "appliesTo": ["TERMINATOR", "n:Obliterators", "n:Mutilators"],
       "nameEn": "Warpstrike Champions",
       "nameZh": "亞空間突擊冠軍（終結者／毀滅者瞬移）",
       "dpCost": 2,
@@ -2957,6 +2971,7 @@
     },
     {
       "id": "csm-cabal-of-chaos",
+      "appliesTo": ["PSYKER & !DAEMON", "DAEMON PRINCE & !KHORNE"],
       "nameEn": "Cabal of Chaos",
       "nameZh": "混沌秘社（1 DP・靈能／惡魔王親）",
       "dpCost": 1,
@@ -3059,6 +3074,7 @@
     },
     {
       "id": "csm-devotees-of-destruction",
+      "appliesTo": ["n:Havocs", "n:Obliterators"],
       "nameEn": "Devotees of Destruction",
       "nameZh": "毀滅信徒（1 DP・重砲手／毀滅者）",
       "dpCost": 1,
@@ -3169,6 +3185,7 @@
     },
     {
       "id": "csm-murdertalon-raiders",
+      "appliesTo": ["FLY & INFANTRY"],
       "nameEn": "Murdertalon Raiders",
       "nameZh": "殺戮利爪劫掠團（1 DP・互斥 NIGHTMARE）",
       "dpCost": 1,
@@ -3709,7 +3726,7 @@
         {
           "id": "csm-fabius-bile-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -3993,7 +4010,7 @@
         {
           "id": "csm-huron-blackheart-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -7339,7 +7356,7 @@
           "nameZh": "突變護衛",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位有叛徒歐格林時，單位內角色模型具 FNP 4+。"
+          "textZh": "本單位有叛徒歐格林時，單位內角色模型具不知痛 4+。"
         },
         {
           "id": "csm-traitor-enforcer-invuln-note",
@@ -8668,7 +8685,7 @@
         {
           "id": "csm-ab-fnp-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -9195,7 +9212,7 @@
         {
           "id": "csm-ab-fnp-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -14295,7 +14312,7 @@
         {
           "id": "csm-ab-scuttling",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"

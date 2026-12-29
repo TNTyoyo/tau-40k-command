@@ -52,6 +52,7 @@
   "detachments": [
     {
       "id": "sm-gladius-task-force",
+      "appliesTo": ["*"],
       "nameEn": "Gladius Task Force",
       "nameZh": "短劍特遣隊（新手推薦）",
       "dpCost": 3,
@@ -74,7 +75,7 @@
           "restrictionEn": "ADEPTUS ASTARTES model only.",
           "restrictionZh": "限星際戰士角色",
           "textEn": "The bearer has a Save characteristic of 2+ and the Feel No Pain 5+ ability.",
-          "textZh": "裝備者獲得 2+ 護甲豁免與 5+ 無懼傷痛 (Feel No Pain 5+)。"
+          "textZh": "裝備者獲得 2+ 護甲豁免與 5+ 不知痛 (Feel No Pain 5+)。"
         },
         {
           "id": "enh-sm-adept-of-the-codex",
@@ -120,7 +121,7 @@
           "restrictionEn": "ANCIENT model only.",
           "restrictionZh": "限旗手 (ANCIENT)",
           "textEn": "Add 1 to the bearer's OC and improve Leadership by 1, and the bearer has Feel No Pain 5+. Once per battle, the bearer's unit gains +1 Attacks to melee weapons.",
-          "textZh": "裝備者 OC +1、領導力改善 1 並獲 5+ 無懼傷痛；每場限 1 次，使所屬單位近戰武器攻擊次數 +1。",
+          "textZh": "裝備者 OC +1、領導力改善 1 並獲 5+ 不知痛；每場限 1 次，使所屬單位近戰武器攻擊次數 +1。",
           "eligibleUnitIds": [
             "sm-ancient",
             "sm-ancient-terminator",
@@ -259,6 +260,7 @@
     },
     {
       "id": "sm-assault-brethren",
+      "appliesTo": ["*"],
       "nameEn": "Assault Brethren",
       "nameZh": "突擊兄弟會",
       "dpCost": 1,
@@ -382,6 +384,7 @@
     },
     {
       "id": "sm-tactical-brethren",
+      "appliesTo": ["*"],
       "nameEn": "Tactical Brethren",
       "nameZh": "戰術兄弟會",
       "dpCost": 1,
@@ -510,6 +513,7 @@
     },
     {
       "id": "sm-devastator-brethren",
+      "appliesTo": ["*"],
       "nameEn": "Devastator Brethren",
       "nameZh": "毀滅兄弟會",
       "dpCost": 1,
@@ -614,6 +618,7 @@
     },
     {
       "id": "sm-terminator-storm-force",
+      "appliesTo": ["TERMINATOR"],
       "nameEn": "Terminator Storm Force",
       "nameZh": "終結者風暴打擊群",
       "dpCost": 1,
@@ -735,6 +740,7 @@
     },
     {
       "id": "sm-tacticus-attack-force",
+      "appliesTo": ["TACTICUS"],
       "nameEn": "Tacticus Attack Force",
       "nameZh": "戰術甲突擊群",
       "dpCost": 1,
@@ -895,6 +901,7 @@
     },
     {
       "id": "sm-tacticus-firestorm-force",
+      "appliesTo": ["TACTICUS"],
       "nameEn": "Tacticus Firestorm Force",
       "nameZh": "戰術甲火網群",
       "dpCost": 1,
@@ -1052,6 +1059,7 @@
     },
     {
       "id": "sm-phobos-shadow-force",
+      "appliesTo": ["PHOBOS", "n:Scout Squad"],
       "nameEn": "Phobos Shadow Force",
       "nameZh": "恐懼甲暗影部隊",
       "dpCost": 1,
@@ -1173,6 +1181,7 @@
     },
     {
       "id": "sm-phobos-shock-force",
+      "appliesTo": ["PHOBOS"],
       "nameEn": "Phobos Shock Force",
       "nameZh": "恐懼甲震懾部隊",
       "dpCost": 1,
@@ -1298,6 +1307,7 @@
     },
     {
       "id": "sm-gravis-linebreaker-force",
+      "appliesTo": ["GRAVIS"],
       "nameEn": "Gravis Linebreaker Force",
       "nameZh": "重甲破陣群",
       "dpCost": 1,
@@ -1411,6 +1421,7 @@
     },
     {
       "id": "sm-gravis-siege-force",
+      "appliesTo": ["GRAVIS"],
       "nameEn": "Gravis Siege Force",
       "nameZh": "重甲圍城群",
       "dpCost": 1,
@@ -1524,6 +1535,7 @@
     },
     {
       "id": "sm-stormlance-task-force",
+      "appliesTo": ["MOUNTED", "SPEEDER"],
       "nameEn": "Stormlance Task Force",
       "nameZh": "風暴長槍特遣隊",
       "dpCost": 1,
@@ -1651,6 +1663,7 @@
     },
     {
       "id": "sm-ironclad-champions",
+      "appliesTo": ["DREADNOUGHT"],
       "nameEn": "Ironclad Champions",
       "nameZh": "鐵甲冠軍（無畏機甲）",
       "dpCost": 1,
@@ -1769,6 +1782,7 @@
     },
     {
       "id": "sm-gauntlet-task-force",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Gauntlet Task Force",
       "nameZh": "鐵拳特遣隊（機械化）",
       "dpCost": 1,
@@ -1922,6 +1936,7 @@
     },
     {
       "id": "sm-ironstorm-spearhead",
+      "appliesTo": ["VEHICLE & !WALKER"],
       "nameEn": "Ironstorm Spearhead",
       "nameZh": "鐵風暴矛頭（裝甲）",
       "dpCost": 1,
@@ -2041,7 +2056,7 @@
           "targetEn": "That VEHICLE unit.",
           "targetZh": "該友軍載具單位。",
           "effectEn": "Until the end of the phase, models in your unit have Feel No Pain 5+ against mortal wounds.",
-          "effectZh": "直到本階段結束，該載具對致命傷享有 5+ 無懼傷痛。",
+          "effectZh": "直到本階段結束，該載具對致命傷享有 5+ 不知痛。",
           "isCounterPlay": true,
           "targetKeywords": [
             "VEHICLE"
@@ -3860,7 +3875,7 @@
           "nameZh": "狂熱堅忍",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位對致命傷具 FNP 4+。"
+          "textZh": "本單位對致命傷具不知痛 4+。"
         },
         {
           "id": "sm-chaplain-terminator-relic-shield",
@@ -4272,7 +4287,7 @@
           "nameZh": "靈能兜帽（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位對靈能攻擊具 FNP 4+。"
+          "textZh": "本單位對靈能攻擊具不知痛 4+。"
         },
         {
           "id": "sm-librarian-veil-of-time",
@@ -4479,7 +4494,7 @@
           "nameZh": "靈能兜帽（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位對靈能攻擊具 FNP 4+。"
+          "textZh": "本單位對靈能攻擊具不知痛 4+。"
         },
         {
           "id": "libp-shroud",
@@ -4661,7 +4676,7 @@
           "nameZh": "靈能兜帽（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位對靈能攻擊具 FNP 4+。"
+          "textZh": "本單位對靈能攻擊具不知痛 4+。"
         },
         {
           "id": "sm-librarian-terminator-might-of-heroes",
@@ -6235,7 +6250,7 @@
         {
           "id": "sm-lieutenant-combi-weapon-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -16450,7 +16465,7 @@
         {
           "id": "sm-caanok-var-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -16607,7 +16622,7 @@
         {
           "id": "sm-iron-father-feirros-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -16884,7 +16899,7 @@
         {
           "id": "sm-vulkan-hestan-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -16919,7 +16934,7 @@
           "nameZh": "尋覓者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "首次設置到戰場時選一個據點；在其範圍內時，本模型 OC 為 10、領導力為 5+，並具 FNP 4+。"
+          "textZh": "首次設置到戰場時選一個據點；在其範圍內時，本模型 OC 為 10、領導力為 5+，並具不知痛 4+。"
         },
         {
           "id": "vulk-forge",
@@ -17322,7 +17337,7 @@
         {
           "id": "sm-captain-titus-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -17685,7 +17700,7 @@
           "nameZh": "地獄火兜帽（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "本單位對靈能攻擊與致命傷具 FNP 4+。"
+          "textZh": "本單位對靈能攻擊與致命傷具不知痛 4+。"
         },
         {
           "id": "sm-chief-librarian-tigurius-prescience",
@@ -17823,7 +17838,7 @@
           "nameZh": "老兵護衛",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "附掛部隊時，同單位其他角色模型具 FNP 4+。"
+          "textZh": "附掛部隊時，同單位其他角色模型具不知痛 4+。"
         },
         {
           "id": "sm-kaius-konorius-calgars-champion",
@@ -18101,7 +18116,7 @@
         {
           "id": "sm-roboute-guilliman-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"

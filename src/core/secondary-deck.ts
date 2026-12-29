@@ -182,3 +182,9 @@ export function dropRetiredSecondaries(b: ActiveBattleState): ActiveBattleState 
       : {}),
   };
 }
+
+/** 手上的卡一行列完：抽完 2 張時，第二張常在畫面下面，新手會漏看。 */
+export function getHandTitleZh(owner: string, hand: string[]): string {
+  const names = hand.map((name) => name.replace(/ \(.*/, '')).join('、');
+  return `${owner}的次要任務（${hand.length} 張）${names ? `：${names}` : ''}`;
+}

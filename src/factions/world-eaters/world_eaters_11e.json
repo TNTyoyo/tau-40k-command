@@ -31,6 +31,7 @@
   "detachments": [
     {
       "id": "we-berzerker-warband",
+      "appliesTo": ["*"],
       "nameEn": "Berzerker Warband",
       "nameZh": "狂戰士戰幫（新手推薦・2 DP・全軍近戰 +1 A）",
       "dpCost": 2,
@@ -217,6 +218,7 @@
     },
     {
       "id": "we-vessels-of-wrath",
+      "appliesTo": ["CHARACTER & !EPIC HERO"],
       "nameEn": "Vessels of Wrath",
       "nameZh": "怒火容器（1 DP・角色近戰劈斬／AP +1）",
       "dpCost": 1,
@@ -278,7 +280,7 @@
           "targetEn": "That WORLD EATERS CHARACTER unit.",
           "targetZh": "該角色單位。",
           "effectEn": "Gain Feel No Pain 4+ against mortal wounds.",
-          "effectZh": "對致命傷獲得 4+ 無懼傷痛！",
+          "effectZh": "對致命傷獲得 4+ 不知痛！",
           "isCounterPlay": true,
           "targetKeywords": [
             "CHARACTER"
@@ -333,6 +335,7 @@
     },
     {
       "id": "we-cult-of-blood",
+      "appliesTo": ["JAKHALS", "GOREMONGERS", "MONSTER", "TITANIC"],
       "nameEn": "Cult of Blood",
       "nameZh": "鮮血教派（2 DP・豺狼／血徒戰線海）",
       "dpCost": 2,
@@ -354,7 +357,7 @@
           "restrictionEn": "WORLD EATERS MONSTER model only.",
           "restrictionZh": "僅限吞世者怪獸。",
           "textEn": "+1 Toughness and Feel No Pain 5+.",
-          "textZh": "耐力 T +1 且獲得 5+ 無懼傷痛！",
+          "textZh": "耐力 T +1 且獲得 5+ 不知痛！",
           "eligibleUnitIds": [
             "we-daemon-prince",
             "we-daemon-prince-wings"
@@ -479,7 +482,7 @@
           "targetEn": "One targeted JAKHALS/GOREMONGERS unit.",
           "targetZh": "該受擊豺狼／血徒小隊。",
           "effectEn": "Gain FNP 6+ (or FNP 5+ within 6\" of Monster / 9\" of Titanic).",
-          "effectZh": "獲得 6+ 無懼傷痛（在怪獸 6\"／泰坦 9\" 內改為 5+ 無懼傷痛）！",
+          "effectZh": "獲得 6+ 不知痛（在怪獸 6\"／泰坦 9\" 內改為 5+ 不知痛）！",
           "isCounterPlay": true,
           "phaseTurns": {
             "shooting": "opponent"
@@ -754,6 +757,7 @@
     },
     {
       "id": "we-goretrack-onslaught",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Goretrack Onslaught",
       "nameZh": "血跡突擊（2 DP・互斥 ONSLAUGHT・下車 +1 衝鋒＋長槍）",
       "dpCost": 2,
@@ -943,6 +947,7 @@
     },
     {
       "id": "we-possessed-slaughterband",
+      "appliesTo": ["POSSESSED"],
       "nameEn": "Possessed Slaughterband",
       "nameZh": "附魔屠戮幫（2 DP・八重魔專屬血湧）",
       "dpCost": 2,
@@ -1157,6 +1162,7 @@
     },
     {
       "id": "we-brazen-engines",
+      "appliesTo": ["DAEMON & VEHICLE"],
       "nameEn": "Brazen Engines",
       "nameZh": "青銅惡魔引擎（1 DP・互斥 ONSLAUGHT・惡魔載具恐嚇）",
       "dpCost": 1,
@@ -1290,6 +1296,7 @@
     },
     {
       "id": "we-butchers-of-khorne",
+      "appliesTo": ["TERMINATOR"],
       "nameEn": "Butchers of Khorne",
       "nameZh": "恐虐屠夫終結者（1 DP・終結者免費額外賜福！）",
       "dpCost": 1,
@@ -4034,7 +4041,7 @@
         {
           "id": "we-chaos-spawn-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -5872,7 +5879,7 @@
         {
           "id": "we-ab-def-scut",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"

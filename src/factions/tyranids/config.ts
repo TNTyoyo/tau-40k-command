@@ -59,7 +59,7 @@ export const TYRANIDS_FACTION_CONFIG: FactionConfig = {
       }
       reminders.push({
         unitName: '突觸網路防禦與亞空間陰影',
-        note: '對手指揮階段計分前是釋放「亞空間陰影」搶分的最佳時機！突觸內 1 CP「急速再生」直接給 5+ 無懼傷痛。',
+        note: '對手指揮階段計分前是釋放「亞空間陰影」搶分的最佳時機！突觸內 1 CP「急速再生」直接給 5+ 不知痛。',
       });
       if (hasMaleceptor) {
         reminders.push({

@@ -65,6 +65,8 @@ export interface DemoRoll {
   values: number[];
   need: number;
   successes: number;
+  /** 第幾顆是用指揮重擲換過的 */
+  rerolled?: number;
 }
 
 export interface DemoState {

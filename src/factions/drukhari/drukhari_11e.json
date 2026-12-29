@@ -244,6 +244,7 @@
     },
     {
       "id": "drukhari-skysplinter-assault",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Skysplinter Assault",
       "nameZh": "破空突擊（2 DP・下車遠程 [無視掩體]＋近戰 [長矛]！）",
       "dpCost": 2,
@@ -630,6 +631,7 @@
     },
     {
       "id": "drukhari-kabalite-cartel",
+      "appliesTo": ["KABAL", "BLADES FOR HIRE"],
       "nameEn": "Kabalite Cartel",
       "nameZh": "陰謀團財閥（2 DP · [KABAL 互斥]・懸賞契約＋3 痛苦！）",
       "dpCost": 2,
@@ -839,6 +841,7 @@
     },
     {
       "id": "drukhari-spectacle-of-spite",
+      "appliesTo": ["WYCH CULT"],
       "nameEn": "Spectacle of Spite",
       "nameZh": "怨恨盛宴（2 DP · [WYCH CULT 互斥]・六大戰鬥藥劑！）",
       "dpCost": 2,
@@ -1043,6 +1046,7 @@
     },
     {
       "id": "drukhari-covenite-coterie",
+      "appliesTo": ["HAEMONCULUS COVENS"],
       "nameEn": "Covenite Coterie",
       "nameZh": "血伶密會（2 DP · [COVENS 互斥]・全血伶 S>T 時 -1 致傷！）",
       "dpCost": 2,
@@ -1257,6 +1261,7 @@
     },
     {
       "id": "drukhari-kabalite-agonysts",
+      "appliesTo": ["KABAL", "BLADES FOR HIRE"],
       "nameEn": "Kabalite Agonysts",
       "nameZh": "陰謀苦痛者（1 DP · [KABAL 互斥]・遠程對非大物連擊 1！）",
       "dpCost": 1,
@@ -1371,6 +1376,7 @@
     },
     {
       "id": "drukhari-exhibition-of-slaughter",
+      "appliesTo": ["WYCH CULT"],
       "nameEn": "Exhibition of Slaughter",
       "nameZh": "屠戮展演（1 DP · [WYCH CULT 互斥]・女巫近戰對非大物致命命中！）",
       "dpCost": 1,
@@ -1480,6 +1486,7 @@
     },
     {
       "id": "drukhari-tools-of-torment",
+      "appliesTo": ["HAEMONCULUS COVENS"],
       "nameEn": "Tools of Torment",
       "nameZh": "折磨之器（1 DP · [COVENS 互斥]・克羅諾斯／塔洛斯 S>T 減傷致！）",
       "dpCost": 1,
@@ -1785,7 +1792,7 @@
         {
           "id": "dr-lady-malys-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -2404,7 +2411,7 @@
         {
           "id": "dr-haemonculus-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -6097,7 +6104,7 @@
         {
           "id": "dr-cronos-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -6356,7 +6363,7 @@
         {
           "id": "dr-talos-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"

@@ -38,6 +38,7 @@
   "detachments": [
     {
       "id": "ts-grand-coven",
+      "appliesTo": ["PSYKER"],
       "nameEn": "Grand Coven",
       "nameZh": "大巫會（新手推薦・3 DP・同源巫術三選一）",
       "dpCost": 3,
@@ -122,7 +123,7 @@
           "targetEn": "One THOUSAND SONS unit.",
           "targetZh": "1 支千子單位。",
           "effectEn": "Enemy Psychic attacks become [HAZARDOUS] and unit gains FNP 4+ vs Psychic.",
-          "effectZh": "敵方靈能攻擊變 [危險] 且我方對靈能獲 4+ 無懼傷痛！",
+          "effectZh": "敵方靈能攻擊變 [危險] 且我方對靈能獲 4+ 不知痛！",
           "isCounterPlay": true
         },
         {
@@ -232,6 +233,7 @@
     },
     {
       "id": "ts-rubricae-phalanx",
+      "appliesTo": ["RUBRICAE"],
       "nameEn": "Rubricae Phalanx",
       "nameZh": "紅字軍團方陣（2 DP・皆為塵土 D1 護甲 +1）",
       "dpCost": 2,
@@ -429,6 +431,7 @@
     },
     {
       "id": "ts-hexwarp-thrallband",
+      "appliesTo": ["PSYKER"],
       "nameEn": "Hexwarp Thrallband",
       "nameZh": "咒縛奴役幫（2 DP・魔法洪流區域 +1 致傷）",
       "dpCost": 2,
@@ -815,6 +818,7 @@
     },
     {
       "id": "ts-warpforged-cabal",
+      "appliesTo": ["VEHICLE"],
       "nameEn": "Warpforged Cabal",
       "nameZh": "亞空間鑄造秘會（2 DP・千子載具重擲命中致傷傷害！）",
       "dpCost": 2,
@@ -1011,6 +1015,7 @@
     },
     {
       "id": "ts-warpmeld-pact",
+      "appliesTo": ["MUTANT"],
       "nameEn": "Warpmeld Pact",
       "nameZh": "亞空間融合契約（2 DP・互斥 MUTANT・奸角獸戰線海）",
       "dpCost": 2,
@@ -1062,7 +1067,7 @@
           "restrictionEn": "TZAANGOR SHAMAN model only.",
           "restrictionZh": "僅限奸角獸薩滿。",
           "textEn": "Feel No Pain 4+ and Wounds becomes 5.",
-          "textZh": "獲得 4+ 無懼傷痛且生命值升為 5W！",
+          "textZh": "獲得 4+ 不知痛且生命值升為 5W！",
           "eligibleUnitIds": [
             "ts-tzaangor-shaman"
           ]
@@ -1222,6 +1227,7 @@
     },
     {
       "id": "ts-ritual-of-regeneration",
+      "appliesTo": ["PSYKER & !MONSTER"],
       "nameEn": "Ritual of Regeneration",
       "nameZh": "再生儀式（11E 新・1 DP・施法成功回 D3 血！）",
       "dpCost": 1,
@@ -1295,7 +1301,7 @@
           "targetEn": "That TS Psyker unit.",
           "targetZh": "該千子靈能單位。",
           "effectEn": "Feel No Pain 5+ against mortal wounds.",
-          "effectZh": "對致命傷獲得 5+ 無懼傷痛！",
+          "effectZh": "對致命傷獲得 5+ 不知痛！",
           "isCounterPlay": true,
           "targetKeywords": [
             "PSYKER"
@@ -1347,6 +1353,7 @@
     },
     {
       "id": "ts-sekhetar-cohort",
+      "appliesTo": ["SEKHETAR ROBOTS"],
       "nameEn": "Sekhetar Cohort",
       "nameZh": "塞赫塔機械隊（11E 新・1 DP・機器人全靈能攻擊！）",
       "dpCost": 1,
@@ -1460,6 +1467,7 @@
     },
     {
       "id": "ts-servants-of-change",
+      "appliesTo": ["MUTANT"],
       "nameEn": "Servants of Change",
       "nameZh": "萬變之僕（11E 新・1 DP・互斥 MUTANT・奸角獸戰線）",
       "dpCost": 1,
@@ -4488,7 +4496,7 @@
         {
           "id": "ts-chaos-spawn-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -4635,7 +4643,7 @@
         {
           "id": "ts-mutalith-vortex-beast-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -6769,7 +6777,7 @@
         {
           "id": "ts-ab-tdef-scut",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"

@@ -70,7 +70,7 @@ export const GREY_KNIGHTS_FACTION_CONFIG: FactionConfig = {
       if (hasLib) {
         reminders.push({
           unitName: '兄弟會智庫館長小隊',
-          note: '「魂火光環」敵軍必須 18" 內才能瞄準本隊，並具對靈能 4+ 無懼傷痛！',
+          note: '「魂火光環」敵軍必須 18" 內才能瞄準本隊，並具對靈能 4+ 不知痛！',
         });
       }
       return reminders;

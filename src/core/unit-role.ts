@@ -15,12 +15,14 @@ export const estimateWeaponOutput = (w: WeaponProfile): number =>
 
 const bestOutput = (weapons: WeaponProfile[]) => Math.max(0, ...weapons.map(estimateWeaponOutput));
 
+const defaultLoadout = (unit: UnitDatasheet, factionId: string) =>
+  resolveUnitLoadout(unit, createDefaultRosterUnit(unit), factionId);
+
 /**
  * Whether the unit as it comes hits harder in melee, counting how many models carry each weapon.
  * A thunder hammer only the sergeant may swap to must not send a rifle squad charging in.
  */
-function fightsBetterThanItShoots(unit: UnitDatasheet, factionId: string): boolean {
-  const loadout = resolveUnitLoadout(unit, createDefaultRosterUnit(unit), factionId);
+function fightsBetterThanItShoots(loadout: ReturnType<typeof defaultLoadout>): boolean {
   const total = (list: { weapon: WeaponProfile; equippedCount: number }[]) =>
     Math.max(0, ...list.map((e) => estimateWeaponOutput(e.weapon) * e.equippedCount));
   return total(loadout.meleeWeapons) > total(loadout.rangedWeapons) * 2;
@@ -32,7 +34,11 @@ export function describeUnitRoleZh(unit: UnitDatasheet, factionId: string): stri
   const toughness = Number(unit.stats.t) || 0;
   const wounds = Number(unit.stats.w) || 0;
   const move = parseInt(unit.stats.m, 10) || 0;
-  const reach = Math.max(0, ...unit.rangedWeapons.map((w) => parseInt(w.range, 10) || 0));
+  const farthest = (weapons: WeaponProfile[]) => Math.max(0, ...weapons.map((w) => parseInt(w.range, 10) || 0));
+  const loadout = defaultLoadout(unit, factionId);
+  // 選配的槍不算：沒換裝備就上場的人，手上沒有那把
+  const carried = loadout.rangedWeapons.filter((e) => e.equippedCount > 0).map((e) => e.weapon);
+  const reach = farthest(carried);
   const shoot = bestOutput(unit.rangedWeapons);
   const melee = bestOutput(unit.meleeWeapons);
 
@@ -43,7 +49,7 @@ export function describeUnitRoleZh(unit: UnitDatasheet, factionId: string): stri
   else if (unit.role === 'Battleline') what = '主力部隊';
   else if (has('TRANSPORT')) what = '運兵載具';
   else if (has('MONSTER')) what = '大型怪獸';
-  else if (has('WALKER')) what = '步行機';
+  else if (has('WALKER')) what = '步行機甲';
   else if (has('VEHICLE')) what = '載具';
   else if (has('MOUNTED')) what = '騎乘部隊';
   else if (has('BATTLESUIT')) what = '戰鬥服';
@@ -51,9 +57,11 @@ export function describeUnitRoleZh(unit: UnitDatasheet, factionId: string): stri
   else if (has('INFANTRY')) what = '步兵';
 
   let job = '不靠武器輸出，主要提供支援';
-  if (shoot > 0 && melee > 0) {
+  if (shoot > 0 && carried.length === 0) {
+    job = `${melee > 0 ? '只能近戰' : '不能射擊'}，加裝遠程武器後才能射（最遠 ${farthest(unit.rangedWeapons)}"）`;
+  } else if (shoot > 0 && melee > 0) {
     if (shoot > melee * 2) job = `主要靠射擊，最遠 ${reach}"`;
-    else if (melee > shoot * 2 && fightsBetterThanItShoots(unit, factionId)) job = '主要靠衝上去近戰';
+    else if (melee > shoot * 2 && fightsBetterThanItShoots(loadout)) job = '主要靠衝上去近戰';
     else job = `能射也能打近戰，最遠射 ${reach}"`;
   } else if (shoot > 0) job = `只靠射擊，最遠 ${reach}"`;
   else if (melee > 0) job = '只能近戰，要靠近才有用';

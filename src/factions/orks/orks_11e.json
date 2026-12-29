@@ -45,6 +45,7 @@
   "detachments": [
     {
       "id": "orks-war-horde",
+      "appliesTo": ["*"],
       "nameEn": "War Horde",
       "nameZh": "戰爭部落",
       "dpCost": 3,
@@ -235,6 +236,7 @@
     },
     {
       "id": "orks-green-tide",
+      "appliesTo": ["INFANTRY"],
       "nameEn": "Green Tide",
       "nameZh": "綠色狂潮",
       "dpCost": 1,
@@ -356,6 +358,7 @@
     },
     {
       "id": "orks-bully-boyz",
+      "appliesTo": ["n:Meganobz", "n:Nobz"],
       "nameEn": "Bully Boyz",
       "nameZh": "惡霸老大團",
       "dpCost": 1,
@@ -481,6 +484,7 @@
     },
     {
       "id": "orks-runt-swarm",
+      "appliesTo": ["n:Gretchin"],
       "nameEn": "Runt Swarm",
       "nameZh": "屁精大群",
       "dpCost": 1,
@@ -606,6 +610,7 @@
     },
     {
       "id": "orks-shoota-boyz",
+      "appliesTo": ["INFANTRY"],
       "nameEn": "Shoota Boyz",
       "nameZh": "射擊小子幫",
       "dpCost": 1,
@@ -729,6 +734,7 @@
     },
     {
       "id": "orks-taktikal-brigade",
+      "appliesTo": ["=Boyz", "=Kommandos", "=Stormboyz"],
       "nameEn": "Taktikal Brigade",
       "nameZh": "戰術旅團",
       "dpCost": 1,
@@ -847,6 +853,7 @@
     },
     {
       "id": "orks-wreckas",
+      "appliesTo": ["n:Breaka Boyz", "n:Flash Gitz", "n:Tankbustas"],
       "nameEn": "Wreckas",
       "nameZh": "爆破拆遷隊",
       "dpCost": 1,
@@ -965,6 +972,7 @@
     },
     {
       "id": "orks-da-big-hunt",
+      "appliesTo": ["BEAST SNAGGA"],
       "nameEn": "Da Big Hunt",
       "nameZh": "大狩獵",
       "dpCost": 1,
@@ -1080,6 +1088,7 @@
     },
     {
       "id": "orks-madcap-meks",
+      "appliesTo": ["n:Big Mek", "n:Mek Gun", "n:Morkanaut", "n:Wazbom Blastajet"],
       "nameEn": "Madcap Meks",
       "nameZh": "瘋狂技霸團",
       "dpCost": 1,
@@ -1163,6 +1172,7 @@
     },
     {
       "id": "orks-dread-mob",
+      "appliesTo": ["WALKER & !TITANIC"],
       "nameEn": "Dread Mob",
       "nameZh": "鐵罐機甲團",
       "dpCost": 1,
@@ -1278,6 +1288,7 @@
     },
     {
       "id": "orks-blitz-brigade",
+      "appliesTo": ["WAGON"],
       "nameEn": "Blitz Brigade",
       "nameZh": "閃擊戰車旅",
       "dpCost": 1,
@@ -1390,6 +1401,7 @@
     },
     {
       "id": "orks-kult-of-speed",
+      "appliesTo": ["n:Warbikers", "SPEED FREEKS"],
       "nameEn": "Kult of Speed",
       "nameZh": "速度狂教派",
       "dpCost": 1,
@@ -1505,6 +1517,7 @@
     },
     {
       "id": "orks-flyboyz",
+      "appliesTo": ["AIRCRAFT", "n:Deffkopta"],
       "nameEn": "Flyboyz",
       "nameZh": "飛行小子隊",
       "dpCost": 1,
@@ -1625,6 +1638,7 @@
     },
     {
       "id": "orks-brute-bosses",
+      "appliesTo": ["WARBOSS"],
       "nameEn": "Brute Bosses",
       "nameZh": "蠻力老大幫",
       "dpCost": 1,
@@ -1750,6 +1764,7 @@
     },
     {
       "id": "orks-wurrband",
+      "appliesTo": ["PSYKER"],
       "nameEn": "Wurrband",
       "nameZh": "靈能怪幫",
       "dpCost": 1,
@@ -2296,7 +2311,7 @@
         {
           "id": "moz-fnp",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -3239,7 +3254,7 @@
         {
           "id": "bb-fnp",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -3433,7 +3448,7 @@
         {
           "id": "bbsq-fnp",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -9456,7 +9471,7 @@
         {
           "id": "hrig-fnp",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -9668,7 +9683,7 @@
         {
           "id": "krig-fnp",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"

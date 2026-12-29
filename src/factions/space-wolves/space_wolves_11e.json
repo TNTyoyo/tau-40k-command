@@ -23,6 +23,7 @@
   "detachments": [
     {
       "id": "sw-saga-of-the-great-wolf",
+      "appliesTo": ["!MONSTER & !VEHICLE"],
       "nameEn": "Saga of the Great Wolf",
       "nameZh": "巨狼傳奇（新手推薦・準則聯動）",
       "dpCost": 2,
@@ -119,7 +120,7 @@
           "targetEn": "That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.",
           "targetZh": "該步兵／騎乘單位。",
           "effectEn": "See the official 11th Edition rules for the full wording.",
-          "effectZh": "該單位對致命傷獲得 5+ 無懼傷痛。",
+          "effectZh": "該單位對致命傷獲得 5+ 不知痛。",
           "isCounterPlay": true,
           "targetKeywords": [
             "INFANTRY",
@@ -243,6 +244,7 @@
     },
     {
       "id": "sw-champions-of-fenris",
+      "appliesTo": ["INFANTRY & CHARACTER"],
       "nameEn": "Champions of Fenris",
       "nameZh": "芬里斯冠軍（反衝鋒・終結者）",
       "dpCost": 1,
@@ -404,6 +406,7 @@
     },
     {
       "id": "sw-saga-of-the-beastslayer",
+      "appliesTo": ["BLOOD CLAWS", "THUNDERWOLF CAVALRY", "WULFEN"],
       "nameEn": "Saga of the Beastslayer",
       "nameZh": "屠獸者傳奇（血爪・雷狼・狼人）",
       "dpCost": 1,
@@ -836,7 +839,7 @@
         {
           "id": "sw-bj-fnp",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -1764,7 +1767,7 @@
         {
           "id": "sw-murderfang-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -2413,7 +2416,7 @@
         {
           "id": "sw-ulrik-the-slayer-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -4274,7 +4277,7 @@
         {
           "id": "sw-wulfen-dreadnought-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"

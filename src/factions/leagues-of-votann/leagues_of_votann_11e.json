@@ -31,6 +31,7 @@
   "detachments": [
     {
       "id": "lov-hearthband",
+      "appliesTo": ["*"],
       "nameEn": "Hearthband",
       "nameZh": "爐衛戰團（3 DP・[HEARTHBAND 互斥]・打最近目標重擲致傷 1＋爐衛／卡爾 AP +1！）",
       "dpCost": 3,
@@ -225,6 +226,7 @@
     },
     {
       "id": "lov-needgaard-oathband",
+      "appliesTo": ["*"],
       "nameEn": "Needgaârd Oathband",
       "nameZh": "需求守衛誓約團（2 DP・殲滅敵軍立刻 +1 YP・最穩新手萬金油！）",
       "dpCost": 2,
@@ -415,6 +417,7 @@
     },
     {
       "id": "lov-brandfast-oathband",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Brandfast Oathband",
       "nameZh": "堅盾誓約團（2 DP・運輸車 6\" 內步兵射擊全獲連擊 1！）",
       "dpCost": 2,
@@ -626,6 +629,7 @@
     },
     {
       "id": "lov-delve-assault-shift",
+      "appliesTo": ["BESERKS"],
       "nameEn": "Dêlve Assault Shift",
       "nameZh": "深掘突擊班組（2 DP・克蘇尼亞狂戰士變戰線＋全隊獲得深度打擊！）",
       "dpCost": 2,
@@ -822,6 +826,7 @@
     },
     {
       "id": "lov-hearthfyre-arsenal",
+      "appliesTo": ["BRÔKHYR", "IRONKIN STEELJACKS", "ARKANYST EVALUATOR"],
       "nameEn": "Hearthfyre Arsenal",
       "nameZh": "爐火軍械庫（2 DP・鐵匠／記憶智者控場外點產 YP＋花 1YP 重擲命中 1！）",
       "dpCost": 2,
@@ -1023,6 +1028,7 @@
     },
     {
       "id": "lov-mercenary-oathband",
+      "appliesTo": ["*"],
       "nameEn": "Mercenary Oathband",
       "nameZh": "傭兵誓約團（2 DP・指揮階段花 3 YP 自由主動切換雙姿態！）",
       "dpCost": 2,
@@ -1229,6 +1235,7 @@
     },
     {
       "id": "lov-persecution-prospect",
+      "appliesTo": ["HERNKYN"],
       "nameEn": "Persecution Prospect",
       "nameZh": "追獵勘探隊（2 DP・游擊標記敵軍「受襲／壓制」減速 -2\"M/-2 衝鋒！）",
       "dpCost": 2,
@@ -1422,6 +1429,7 @@
     },
     {
       "id": "lov-armoured-trailblazers",
+      "appliesTo": ["SAGITAUR"],
       "nameEn": "Armoured Trailblazers",
       "nameZh": "裝甲開路先鋒（1 DP・11E 新增・全軍射手座裝甲車獲斥候 6\"！）",
       "dpCost": 1,
@@ -1533,6 +1541,7 @@
     },
     {
       "id": "lov-farseekers",
+      "appliesTo": ["HERNKYN"],
       "nameEn": "Farseekers",
       "nameZh": "遠尋先遣隊（1 DP・11E 新增・赫恩親族 12\" 內射擊命中 +1！）",
       "dpCost": 1,
@@ -1646,6 +1655,7 @@
     },
     {
       "id": "lov-hearthguard-covenant",
+      "appliesTo": ["KÂHL", "EINHYR CHAMPION", "EINHYR HEARTHGUARD", "ÛTHAR THE DESTINED"],
       "nameEn": "Hearthguard Covenant",
       "nameZh": "爐衛盟約（1 DP・11E 新增・[HEARTHBAND 互斥]・埃因赫爐衛專屬）",
       "dpCost": 1,
@@ -1970,7 +1980,7 @@
         {
           "id": "lov-berehk-stornbrow-feel-no-pain-4",
           "nameEn": "Feel No Pain 4+",
-          "nameZh": "無懼傷痛 4+",
+          "nameZh": "不知痛 4+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：4+ 則不失去。"
@@ -2702,7 +2712,7 @@
           "nameZh": "鞏固（靈能）",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "帶領部隊時，全隊具 FNP 5+。"
+          "textZh": "帶領部隊時，全隊具不知痛 5+。"
         },
         {
           "id": "lov-grimnyr-grimnyrs-regard",
@@ -3383,7 +3393,7 @@
         {
           "id": "lov-hearthkyn-warriors-feel-no-pain-6",
           "nameEn": "Feel No Pain 6+",
-          "nameZh": "無懼傷痛 6+",
+          "nameZh": "不知痛 6+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：6+ 則不失去。"
@@ -4187,7 +4197,7 @@
         {
           "id": "lov-cthonian-beserks-feel-no-pain-4",
           "nameEn": "Feel No Pain 4+",
-          "nameZh": "無懼傷痛 4+",
+          "nameZh": "不知痛 4+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：4+ 則不失去。"

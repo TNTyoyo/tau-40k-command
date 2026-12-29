@@ -130,7 +130,7 @@
           "isCounterPlay": true,
           "targetZh": "1 隊帝皇之子單位",
           "effectEn": "Feel No Pain 6+ (4+ against mortal wounds).",
-          "effectZh": "本階段獲得 6+ 無懼傷痛（對致命傷更升至 4+ FNP）！",
+          "effectZh": "本階段獲得 6+ 不知痛（對致命傷更升至 4+ 不知痛）！",
           "whenZh": "任一階段（分配攻擊／致命傷後）",
           "whenEn": "任一階段（分配攻擊／致命傷後）",
           "targetEn": "1 隊帝皇之子單位",
@@ -473,6 +473,7 @@
     },
     {
       "id": "ec-court-of-the-phoenician",
+      "appliesTo": ["EMPEROR'S CHILDREN"],
       "nameEn": "Court of the Phoenician",
       "nameZh": "鳳凰宮廷",
       "dpCost": 2,
@@ -680,6 +681,7 @@
     },
     {
       "id": "ec-mercurial-host",
+      "appliesTo": ["EMPEROR'S CHILDREN"],
       "nameEn": "Mercurial Host",
       "nameZh": "水銀疾速戰幫",
       "dpCost": 2,
@@ -894,6 +896,7 @@
     },
     {
       "id": "ec-peerless-bladesmen",
+      "appliesTo": ["EMPEROR'S CHILDREN"],
       "nameEn": "Peerless Bladesmen",
       "nameZh": "無雙劍士團",
       "dpCost": 2,
@@ -1108,6 +1111,7 @@
     },
     {
       "id": "ec-rapid-evisceration",
+      "appliesTo": ["TRANSPORT"],
       "nameEn": "Rapid Evisceration",
       "nameZh": "疾速開膛裝甲團",
       "dpCost": 2,
@@ -1320,6 +1324,7 @@
     },
     {
       "id": "ec-slaaneshs-chosen",
+      "appliesTo": ["CHARACTER"],
       "nameEn": "Slaanesh's Chosen",
       "nameZh": "色孽天選者",
       "dpCost": 1,
@@ -1553,6 +1558,7 @@
     },
     {
       "id": "ec-elegant-brutes",
+      "appliesTo": ["TERMINATOR"],
       "nameEn": "Elegant Brutes",
       "nameZh": "優雅暴徒（終結者特化）",
       "dpCost": 1,
@@ -1678,6 +1684,7 @@
     },
     {
       "id": "ec-frenzied-host",
+      "appliesTo": ["INFRACTORS", "TORMENTORS"],
       "nameEn": "Frenzied Host",
       "nameZh": "狂熱戰幫（戰線步兵特化）",
       "dpCost": 1,
@@ -1791,6 +1798,7 @@
     },
     {
       "id": "ec-spectacle-of-slaughter",
+      "appliesTo": ["FLAWLESS BLADES"],
       "nameEn": "Spectacle of Slaughter",
       "nameZh": "屠戮奇觀（無瑕劍客特化）",
       "dpCost": 1,
@@ -2178,7 +2186,7 @@
         {
           "id": "ec-lucius-the-eternal-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -2221,7 +2229,7 @@
           "nameZh": "值得一戰的對手",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
-          "textZh": "攻擊角色、怪獸或步行機 (WALKER) 單位可重擲命中與致傷。"
+          "textZh": "攻擊角色、怪獸或步行機甲 (WALKER) 單位可重擲命中與致傷。"
         },
         {
           "id": "ec-lucius-the-eternal-duellists-hubris",
@@ -4425,7 +4433,7 @@
         {
           "id": "ec-chaos-spawn-feel-no-pain-5",
           "nameEn": "Feel No Pain 5+",
-          "nameZh": "無懼傷痛 5+",
+          "nameZh": "不知痛 5+",
           "type": "core",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每次將失去 1 點生命值時擲 D6：5+ 則不失去。"
@@ -5307,7 +5315,7 @@
         {
           "id": "ec-defiler-scuttling-walker",
           "nameEn": "Scuttling Walker",
-          "nameZh": "攀爬步行機",
+          "nameZh": "攀爬步行機甲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "一般、突進或撤退移動時，可穿越模型（巨神除外）與地形，可經過但不可停在敵方接戰範圍；亡命脫逃測試自動通過。"
