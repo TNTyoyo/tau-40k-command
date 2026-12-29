@@ -36,5 +36,5 @@ test('詞典用「不知痛」和舊寫法都查得到', () => {
 
 test('開戰前按「幫我們擲骰」後會捲到結果', () => {
   const src = fs.readFileSync('src/components/SetupWizard/SetupWizardPage.tsx', 'utf8');
-  assert.match(src, /getElementById\('quick-ask-sides'\)\?\.scrollIntoView/);
+  assert.match(src, /#quick-ask-sides \[data-testid="quick-roll-result"\]'\)\s*\?\.scrollIntoView/);
 });

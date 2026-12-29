@@ -581,7 +581,7 @@ export const SetupWizardPage: React.FC = () => {
     );
     const rollLine = (roll: { a: number; b: number; winner: 'A' | 'B' } | null, resultZh: string) =>
       roll && (
-        <p role="status" data-testid="quick-roll-result" className="text-sm font-bold">
+        <p role="status" data-testid="quick-roll-result" className="text-sm font-bold scroll-mt-20">
           🎲 我擲 {roll.a}、對手擲 {roll.b}：{roll.winner === 'A' ? '我' : '對手'}
           {resultZh}
         </p>
@@ -756,7 +756,7 @@ export const SetupWizardPage: React.FC = () => {
           </p>
         </section>
 
-        <section id="quick-ask-sides" className={`${cardClass} scroll-mt-20`}>
+        <section id="quick-ask-sides" className={cardClass}>
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-black">3. 誰進攻、誰先動？</h2>
             <button
@@ -770,9 +770,11 @@ export const SetupWizardPage: React.FC = () => {
                 setRollFirstTurn(first);
                 setFirstTurn(first.winner);
                 setPicked((v) => ({ ...v, attacker: true, first: true }));
-                // 橫放手機時底部按鈕列會蓋住擲骰結果，擲完把這一題捲到畫面上方
+                // 橫放手機時底部按鈕列會蓋住擲骰結果，把第一行結果捲到上方，兩行才都看得到
                 requestAnimationFrame(() =>
-                  document.getElementById('quick-ask-sides')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  document
+                    .querySelector('#quick-ask-sides [data-testid="quick-roll-result"]')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 );
               }}
               className="min-h-[44px] px-3 rounded-xl border border-[var(--border-strong)] text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
