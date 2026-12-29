@@ -40,6 +40,10 @@ export interface TableScene {
   walls: SceneWall[];
   areas: SceneArea[];
   objective?: P2;
+  /** 有好幾個據點時用這個；held 是誰站住了 */
+  objectives?: { at: P2; held?: 'me' | 'foe' }[];
+  /** 桌子的邊：x 從 -x 到 x，y 從 0 到 depth */
+  board?: { x: number; depth: number };
 }
 
 export const FIGURE_SIZE: Record<FigureKind, { base: number; body: number; height: number }> = {

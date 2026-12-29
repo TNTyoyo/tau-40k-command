@@ -162,6 +162,7 @@ export function tableCamera(scene: TableScene, pitch = 36, yaw = 0): Camera {
     }),
     ...scene.areas.flatMap((a) => a.poly.map((p) => [p[0], p[1], 0] as V3)),
     ...scene.walls.flatMap((w) => [[w.a[0], w.a[1], w.heights[0]], [w.b[0], w.b[1], w.heights[w.heights.length - 1]]] as V3[]),
+    ...(scene.objectives ?? []).flatMap((o) => circlePoints(o.at[0], o.at[1], 3.8, 8)),
     ...(scene.objective ? circlePoints(scene.objective[0], scene.objective[1], 3.8, 8) : []),
   ];
   const lo = [0, 1].map((i) => Math.min(...pts.map((p) => p[i])));

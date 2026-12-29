@@ -16,7 +16,7 @@ test('首頁有「查一條規則」入口，按下後在首頁內顯示詞典',
 
 test('查規則畫面有自己的標題，返回鍵回首頁而非選陣營', () => {
   assert.match(source, /intent === 'rule-lookup'\s*\?\s*'查一條規則'/);
-  assert.match(source, /BACK_TO_NEWCOMER: readonly GateIntent\[\] = \['one-minute', 'quiz', 'pick-preset', 'lessons'\]/);
+  assert.match(source, /BACK_TO_NEWCOMER: readonly GateIntent\[\] = \['one-minute', 'skirmish', 'quiz', 'pick-preset', 'lessons'\]/);
   assert.match(source, /BACK_TO_NEWCOMER\.includes\(intent\) \? 'newcomer' : 'menu'/);
 });
 

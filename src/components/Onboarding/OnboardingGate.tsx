@@ -30,6 +30,7 @@ import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
 import { NewcomerLessons } from '../Learn/NewcomerLessons.tsx';
 import { FactionQuiz, QUIZ_START, type QuizState } from './FactionQuiz.tsx';
 import { OneMinuteDemo } from './OneMinuteDemo.tsx';
+import { SkirmishDemo } from './SkirmishDemo.tsx';
 
 const PHASE_LABEL_ZH: Record<string, string> = {
   command: '指揮階段',
@@ -46,7 +47,7 @@ const BEGINNER_PICKS: Record<string, string> = {
 };
 
 /** 從新手專區進去的畫面，返回時回新手專區 */
-const BACK_TO_NEWCOMER: readonly GateIntent[] = ['one-minute', 'quiz', 'pick-preset', 'lessons'];
+const BACK_TO_NEWCOMER: readonly GateIntent[] = ['one-minute', 'skirmish', 'quiz', 'pick-preset', 'lessons'];
 
 const HOME_LOOKUP_KEY = 'home-rule-lookup';
 const readHomeLookup = (): string | null => {
@@ -62,7 +63,7 @@ const LIT_CARD =
 const PLAIN_CARD =
   'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--faction-primary)] transition cursor-pointer';
 
-type GateIntent = 'menu' | 'newcomer' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup' | 'one-minute' | 'lessons' | 'quiz';
+type GateIntent = 'menu' | 'newcomer' | 'pick-owned' | 'pick-preset' | 'confirm-practice' | 'rule-lookup' | 'one-minute' | 'skirmish' | 'lessons' | 'quiz';
 
 /** 首頁和新手專區共用的大按鈕：一句標題、一句說明 */
 const HomeCard: React.FC<{
@@ -269,6 +270,8 @@ export const OnboardingGate: React.FC = () => {
                       ? '查一條規則'
                       : intent === 'one-minute'
                         ? '1 分鐘體驗'
+                        : intent === 'skirmish'
+                          ? '小遭遇戰'
                         : intent === 'lessons'
                           ? '看圖猜規則'
                           : intent === 'quiz'
@@ -304,8 +307,8 @@ export const OnboardingGate: React.FC = () => {
       {/* Main Content */}
       <main
         className={`relative flex-1 w-full mx-auto px-5 flex flex-col justify-between gap-6 ${
-          intent === 'menu' || intent === 'newcomer' || intent === 'one-minute' || intent === 'lessons' || intent === 'quiz' ? 'py-4' : 'py-6'
-        } ${intent === 'rule-lookup' ? 'max-w-3xl' : intent === 'one-minute' ? 'demo-main' : intent === 'lessons' ? 'lesson-main' : 'max-w-lg'}`}
+          intent === 'menu' || intent === 'newcomer' || intent === 'one-minute' || intent === 'skirmish' || intent === 'lessons' || intent === 'quiz' ? 'py-4' : 'py-6'
+        } ${intent === 'rule-lookup' ? 'max-w-3xl' : intent === 'one-minute' || intent === 'skirmish' ? 'demo-main' : intent === 'lessons' ? 'lesson-main' : 'max-w-lg'}`}
       >
         {intent === 'menu' ? (
           <>
@@ -394,15 +397,22 @@ export const OnboardingGate: React.FC = () => {
                 onClick={() => setIntent('one-minute')}
               />
               <HomeCard
-                testId="onboarding-quiz"
+                testId="onboarding-skirmish"
                 step={2}
+                titleZh="打一場小遭遇戰"
+                noteZh="2 隊打 2 隊，會走位、開槍和近戰。對手由手機操作。"
+                onClick={() => setIntent('skirmish')}
+              />
+              <HomeCard
+                testId="onboarding-quiz"
+                step={3}
                 titleZh="找到適合你的陣營"
                 noteZh="6 題小測驗，從 29 個陣營裡挑出你的。"
                 onClick={startQuiz}
               />
               <HomeCard
                 testId="onboarding-preset-practice"
-                step={3}
+                step={4}
                 titleZh="打一場練習局"
                 noteZh="軍隊和對手都配好了，沒有模型就用紙片或瓶蓋代替。"
                 onClick={() => setIntent('pick-preset')}
@@ -440,9 +450,12 @@ export const OnboardingGate: React.FC = () => {
           <NewcomerLessons />
         ) : intent === 'one-minute' ? (
           <OneMinuteDemo
+            onSkirmish={() => setIntent('skirmish')}
             onLearn={() => setIntent('lessons')}
             onTryPractice={(factionId) => askPractice(factionId, 'pick-preset')}
           />
+        ) : intent === 'skirmish' ? (
+          <SkirmishDemo onTryPractice={(factionId) => askPractice(factionId, 'pick-preset')} onQuiz={startQuiz} />
         ) : intent === 'quiz' ? (
           <FactionQuiz
             state={quiz}

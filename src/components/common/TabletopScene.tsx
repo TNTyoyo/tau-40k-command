@@ -169,11 +169,13 @@ export const TabletopScene: React.FC<{
   rays?: SceneRay[];
   /** 剛倒下的模型 */
   falling?: string[];
-  tags?: { unit: string; textZh: string; below?: boolean }[];
+  tags?: { unit: string; textZh: string; below?: boolean; hot?: boolean }[];
   /** 可以拖曳轉視角；從模型的眼睛看時要關掉，不然看到的就不是他看到的 */
   orbit?: boolean;
+  /** 地上的編號，對應下面的按鈕 */
+  spots?: { at: P2; label: string; hot?: boolean }[];
   className?: string;
-}> = ({ scene, camera: goalCamera, label, hideId, colors, rays = [], falling = [], tags = [], orbit = true, className = '' }) => {
+}> = ({ scene, camera: goalCamera, label, hideId, colors, rays = [], falling = [], tags = [], spots = [], orbit = true, className = '' }) => {
   const [overview, setOverview] = useState(false);
   const [turn, setTurn] = useState(NO_TURN);
   const drag = useRef<{ id: number; x: number; y: number; turning: boolean } | null>(null);
@@ -228,8 +230,20 @@ export const TabletopScene: React.FC<{
   });
   drawn.sort((a, b) => b.depth - a.depth);
 
-  const ground = pr.polygon([[-70, -70, 0], [70, -70, 0], [70, 90, 0], [-70, 90, 0]]);
-  const objective = scene.objective;
+  const { board } = scene;
+  const rect = (x0: number, y0: number, x1: number, y1: number) => pr.polygon([[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]]);
+  const ground = board ? rect(-board.x, 0, board.x, board.depth) : rect(-70, -70, 70, 90);
+  const grid = board
+    ? [
+        ...[-12, -6, 0, 6, 12].map((v) => strip([v, 0, 0], [v, board.depth, 0], 0.03)),
+        ...[5, 11, 17].map((v) => strip([-board.x, v, 0], [board.x, v, 0], 0.03)),
+      ]
+    : [-18, -12, -6, 0, 6, 12, 18, 24, 30].flatMap((v) => [
+        strip([v - 6, -12, 0], [v - 6, 36, 0], 0.03),
+        strip([-30, v, 0], [30, v, 0], 0.03),
+      ]);
+  const objectives: NonNullable<TableScene['objectives']> = [...(scene.objective ? [{ at: scene.objective }] : []), ...(scene.objectives ?? [])];
+  const teamColor = { me: colors?.me ?? 'var(--faction-primary)', foe: colors?.foe ?? 'var(--tt-foe)' };
   return (
     <div
       className={`tt-wrap ${className}`}
@@ -253,19 +267,25 @@ export const TabletopScene: React.FC<{
     <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} role="img" aria-label={label} className="tt-scene">
       <rect width={VIEW_W} height={VIEW_H} className="tt-sky" />
       {ground && <polygon points={ground} className="tt-mat" />}
-      {[-18, -12, -6, 0, 6, 12, 18, 24, 30].flatMap((v) => [
-        strip([v - 6, -12, 0], [v - 6, 36, 0], 0.03),
-        strip([-30, v, 0], [30, v, 0], 0.03),
-      ]).map((d, i) => d && <polygon key={i} points={d} className="tt-grid" />)}
+      {grid.map((d, i) => d && <polygon key={i} points={d} className="tt-grid" />)}
       {scene.areas.map((a, i) => {
         const d = pr.polygon(a.poly.map((p) => [p[0], p[1], 0] as V3));
         return d && <polygon key={i} points={d} className="tt-area" data-kind={a.kind} />;
       })}
-      {objective && [3 + OBJECTIVE_MARKER_RADIUS, OBJECTIVE_MARKER_RADIUS].map((r, i) => {
-        const d = pr.polygon(circlePoints(objective[0], objective[1], r));
-        return d && <polygon key={i} points={d} className={i ? 'tt-marker' : 'tt-ring'} />;
-      })}
+      {objectives.flatMap(({ at, held }, n) => [3 + OBJECTIVE_MARKER_RADIUS, OBJECTIVE_MARKER_RADIUS].map((r, i) => {
+        const d = pr.polygon(circlePoints(at[0], at[1], r));
+        return d && <polygon key={`${n}-${i}`} points={d} className={i ? 'tt-marker' : 'tt-ring'} style={held && { fill: teamColor[held], stroke: i ? undefined : teamColor[held] }} data-held={held} />;
+      }))}
       {drawn.map((d) => d.node)}
+      {spots.map(({ at, label: text, hot }) => {
+        const p = pr.point([at[0], at[1], 0]);
+        return p && (
+          <g key={text} className="tt-spot" data-hot={hot || undefined}>
+            <circle cx={p.x} cy={p.y} r="10" />
+            <text x={p.x} y={p.y + 4.6} textAnchor="middle">{text}</text>
+          </g>
+        );
+      })}
       {rays.map((r, i) => {
         const a = pr.point([r.from[0], r.from[1], 1]);
         const b = pr.point([r.to[0], r.to[1], 1]);
@@ -277,14 +297,14 @@ export const TabletopScene: React.FC<{
           </g>
         );
       })}
-      {tags.map(({ unit, textZh, below }) => {
+      {tags.map(({ unit, textZh, below, hot }) => {
         const mine = shown.filter((m) => m.unit === unit);
         if (!mine.length) return null;
         const at = mine.map((m) => pr.point([m.x, m.y, below ? 0 : FIGURE_SIZE[m.fig].height + 0.2])).filter((p) => p !== null);
         if (!at.length) return null;
         const x = at.reduce((n, p) => n + p.x, 0) / at.length;
         const y = below ? Math.max(...at.map((p) => p.y)) + 28 : Math.min(...at.map((p) => p.y));
-        return <text key={unit} x={Math.max(24, Math.min(VIEW_W - 24, x))} y={Math.min(VIEW_H - 6, Math.max(15, y - 5))} textAnchor="middle" className="tt-tag">{textZh}</text>;
+        return <text key={unit} x={Math.max(24, Math.min(VIEW_W - 24, x))} y={Math.min(VIEW_H - 6, Math.max(15, y - 5))} textAnchor="middle" className="tt-tag" data-hot={hot || undefined}>{textZh}</text>;
       })}
     </svg>
       {orbit && (

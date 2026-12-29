@@ -516,6 +516,11 @@ html[data-theme="dark"] .tt-scene { --tt-mat: #353b31; --tt-sky: #1d232b; --tt-w
 .tt-model .tt-line { fill: none; stroke-width: 3; }
 .tt-model .tt-shade { fill: #000; opacity: 0.2; stroke: none; }
 .tt-model[data-down] { opacity: 0.55; }
+.tt-tag[data-hot] { fill: #ffe08a; }
+.tt-spot circle { fill: rgb(11 13 16 / 0.8); stroke: #fff; stroke-width: 1.4; }
+.tt-spot text { font-size: 13px; font-weight: 900; fill: #fff; }
+.tt-spot[data-hot] circle { fill: #ffe08a; stroke: #14161a; }
+.tt-spot[data-hot] text { fill: #14161a; }
 .tt-ray line { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
 .tt-ray[data-tone="ok"] line { stroke: #7fe08a; }
 .tt-ray[data-tone="part"] line { stroke: #ffd257; stroke-dasharray: 9 5; }
@@ -542,19 +547,25 @@ html[data-theme="dark"] .tt-scene { --tt-mat: #353b31; --tt-sky: #1d232b; --tt-w
 .demo-field { max-height: 38dvh; }
 /* 血條：一格一個人 */
 .demo-hp { min-width: 0; }
+.demo-squads { display: grid; gap: 0.25rem 0.75rem; }
 .demo-hp-bar { display: flex; gap: 2px; height: 14px; margin-block: 0.2rem; }
 .demo-hp-bar > i { flex: 1; min-width: 0; overflow: hidden; border-radius: 2px; background: var(--bg-inset); box-shadow: inset 0 0 0 1px var(--border-strong); }
 .demo-hp-bar b { display: block; height: 100%; transition: width 420ms ease-out; }
 .demo-die { width: 26px; height: 26px; animation: demo-tumble 340ms ease-out backwards; }
 .demo-die rect { fill: var(--faction-primary); stroke: var(--gd-iron); stroke-width: 1; }
+.demo-die[data-rerolled] rect { stroke: var(--accent-gold); stroke-width: 2.5; }
 .demo-die circle { fill: var(--faction-on-primary); }
 .demo-die[data-miss] rect { fill: transparent; stroke: var(--text-muted); stroke-dasharray: 3 2; }
 .demo-die[data-miss] circle { fill: var(--text-muted); }
 @keyframes demo-tumble { from { opacity: 0; transform: translateY(-14px) rotate(-150deg) scale(0.7); } }
 @media (max-height: 600px) { .demo-field { max-height: 26dvh; } }
+/* 小遭遇戰的字和按鈕比較多：直式小螢幕或大字體時，戰場讓出空間 */
+@media (max-width: 599px) { .demo-long > .demo-field { max-height: max(8rem, calc(100dvh - 34rem)); } }
+@media (max-height: 700px) { .demo-long .demo-die { width: 21px; height: 21px; } }
 /* 手機橫放：左邊戰場，右邊說明和骰子 */
 @media (min-width: 600px) and (max-height: 500px) {
   .demo-main { max-width: 52rem; }
+  .demo-squads { grid-template-columns: 1fr 1fr; }
   .demo-play { display: grid; grid-template-columns: 2fr 3fr; grid-template-rows: auto auto auto 1fr; gap: 0.5rem 1rem; }
   .demo-play > .demo-field { grid-area: 2 / 1 / 5 / 2; max-height: 52dvh; align-self: start; }
   .demo-play > .demo-count { grid-area: 1 / 1 / 2 / 3; }
