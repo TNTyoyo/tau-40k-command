@@ -9,7 +9,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '0.13.9',
-    date: null,
+    date: '2026-12-30',
     highlights: [
       '按「復原」後會寫出復原了什麼，例如「已復原：對手「星際戰士連長」扣 1 血」。',
       '參考軍表的「來源」連結和詞典上方的分類按鈕變高，比較好按。',
