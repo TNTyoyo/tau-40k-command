@@ -1850,5 +1850,100 @@
     "opponent": "imperial-knights",
     "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
     "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "1623315402-1",
+    "level": "new",
+    "experience": "玩過戰鎚的電玩，喜歡世界觀，不知道桌上要怎麼玩",
+    "goal": "5 分鐘內搞懂這遊戲在玩什麼，再決定要不要入坑",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "手機剩 8% 電，只想快點完成",
+    "network": "網路正常",
+    "device": {
+      "name": "手機橫放",
+      "width": 844,
+      "height": 390,
+      "fontScale": 1
+    },
+    "faction": "chaos-space-marines",
+    "opponent": "imperial-knights",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "1623315402-2",
+    "level": "new",
+    "experience": "玩跑團的人，喜歡角色故事，看到一堆數字會怕",
+    "goal": "還沒選陣營，想靠這個網站決定玩哪一個",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "在家慢慢玩，時間很多",
+    "network": "載入後立刻斷線，全程離線",
+    "device": {
+      "name": "手機加大字體",
+      "width": 390,
+      "height": 844,
+      "fontScale": 1.3
+    },
+    "faction": "還沒選，自己在網站上挑",
+    "opponent": "chaos-space-marines",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "1623315402-3",
+    "level": "new",
+    "experience": "玩歷史兵棋的人，懂量距離和擲骰，完全不懂戰鎚用語",
+    "goal": "看到不懂的名詞就點開，看能不能一路看懂",
+    "personality": "只在乎速度，討厭多餘的動畫",
+    "situation": "燈光很暗的地下室",
+    "network": "網路正常",
+    "device": {
+      "name": "筆電",
+      "width": 1366,
+      "height": 768,
+      "fontScale": 1
+    },
+    "faction": "world-eaters",
+    "opponent": "genestealer-cults",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "直接用現成範本"
+  },
+  {
+    "id": "1623315402-4",
+    "level": "new",
+    "experience": "陪伴侶來店裡，對方在打，自己沒事先看看",
+    "goal": "臨時查一條規則，30 秒內要找到答案",
+    "personality": "重視氣氛和陣營風格",
+    "situation": "捷運上單手操作",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "blood-angels",
+    "opponent": "ultramarines",
+    "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "1623315402-5",
+    "level": "new",
+    "experience": "只打過一場教學局，規則忘了大半",
+    "goal": "把 1000 分的軍表擴充到 2000 分",
+    "personality": "專門嘗試奇怪的操作，看會不會壞",
+    "situation": "店裡很吵，對手在等你",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "ultramarines",
+    "opponent": "grey-knights",
+    "tech": "很熟，會自己找捷徑和設定",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]
