@@ -185,8 +185,9 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
               <button
                 key={id}
                 type="button"
+                data-testid={`glossary-cat-${id}`}
                 onClick={() => setCat(id)}
-                className={`px-3 py-1.5 rounded border font-bold cursor-pointer ${
+                className={`min-h-[40px] px-3 py-1.5 rounded border font-bold cursor-pointer ${
                   effectiveCat === id
                     ? id === '11e-change'
                       ? 'border-red-500 bg-red-600 text-white'

@@ -41,7 +41,8 @@ import { getFixedOrderPair, getSideLabels } from '../../core/side-labels.ts';
 import { getSecondaryObjectiveMeta } from '../../data/battle-presets.ts';
 import { getEffectivePrimaryMissions } from '../../data/mission-deck-11e.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
-import { useAppStore } from '../../store/useAppStore.ts';
+import { UNDONE_TOAST_MS, useAppStore } from '../../store/useAppStore.ts';
+import { getUndoneViewMessage } from '../../core/undo-label.ts';
 import type { LiveUnitState, ActiveBattleState, ArmyRoster, PhaseId, RoundScore } from '../../types/schema.ts';
 import { ActionTally, getActionTasks } from './ActionTally.tsx';
 import { BattleShockList } from './BattleShockList.tsx';
@@ -183,7 +184,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       return;
     }
     moveView(undoPlan.to, false);
-    showToast('已復原上一步操作', 'info', 2000);
+    showToast(getUndoneViewMessage(undoPlan.to, spot), 'info', UNDONE_TOAST_MS);
   };
   const [diceCoachOpen, setDiceCoachOpen] = useState<boolean>(false);
   const [diceCoachMode, setDiceCoachMode] = useState<'ranged' | 'melee'>('ranged');

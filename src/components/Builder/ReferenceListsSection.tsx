@@ -222,10 +222,11 @@ export const ReferenceListsSection: React.FC<{ onLoaded: () => void }> = ({ onLo
                       href={safeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--accent-cyan)] hover:underline font-semibold"
+                      data-testid="reference-source"
+                      className="inline-flex items-center gap-1 min-h-[40px] text-[var(--accent-cyan)] hover:underline font-semibold"
                     >
                       來源：{entry.sourceName ?? '參考出處'}
-                      <ExternalLink className="w-3 h-3" />
+                      <ExternalLink className="w-3 h-3 shrink-0" />
                     </a>
                   ) : (
                     <span className="font-semibold">來源：{entry.sourceName ?? '參考出處'}</span>

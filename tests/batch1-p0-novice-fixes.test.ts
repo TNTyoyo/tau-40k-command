@@ -86,7 +86,7 @@ test('Batch 1 P0 (1.2): Fresh store and first faction switch start with an empty
     path.resolve('src/components/common/FactionPickerModal.tsx'),
     'utf8'
   );
-  assert.ok(pickerSrc.includes('切換 · {FACTION_CATALOG.length} 陣營'));
+  assert.ok(pickerSrc.includes('切換<span className="header-faction-count"> · {FACTION_CATALOG.length} 陣營</span>'));
 });
 
 test('Batch 1 P0 (1.3): 清空重選 always leaves a way back', () => {

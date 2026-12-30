@@ -1,4 +1,5 @@
 import type { ActiveBattleState, LiveUnitState, PhaseId } from '../types/schema.ts';
+import type { ViewSpot } from './guided-spot.ts';
 import { getOpponentLiveUnits } from './quick-targets.ts';
 import { getSideLabels } from './side-labels.ts';
 import { getTeachingStages } from './teaching-stages.ts';
@@ -83,4 +84,91 @@ export function describeUndoableChange(prev: ActiveBattleState, next: ActiveBatt
     (k) => prev[k] !== next[k] && JSON.stringify(prev[k]) !== JSON.stringify(next[k])
   );
   return resourceChanged ? '已更新陣營規則' : null;
+}
+
+/** 會影響比分或擲骰、但不值得另外跳提示的標記；復原時才說 */
+const UNIT_MARKS = [
+  ['hasMoved', '已移動'],
+  ['hasShot', '已射擊'],
+  ['hasCharged', '衝到了'],
+  ['chargeFailed', '沒衝到'],
+  ['hasFought', '已近戰'],
+  ['isBattleShocked', '戰鬥震懾'],
+  ['hasPerformedAction', '已做任務動作'],
+] as const satisfies readonly (readonly [keyof LiveUnitState, string])[];
+
+const WHERE_ZH: Partial<Record<LiveUnitState['deploymentStatus'], string>> = {
+  board: '上場',
+  'strategic-reserves': '放進戰略預備隊',
+  'deep-strike': '改成深打待命',
+};
+
+const SCORE_ZH = [
+  ['myPrimary', 'mine', '主要分'],
+  ['mySecondary', 'mine', '次要分'],
+  ['oppPrimary', 'opponent', '主要分'],
+  ['oppSecondary', 'opponent', '次要分'],
+] as const;
+
+const nameUnits = (units: LiveUnitState[], side: string) =>
+  `${side}「${units[0].nameZh}」${units.length > 1 ? `等 ${units.length} 隊` : ''}`;
+
+function describeMarks(prev: LiveUnitState[], next: LiveUnitState[], side: string): string | null {
+  const before = new Map(prev.map((u) => [u.instanceId, u]));
+  const pairs = next.flatMap((u) => {
+    const old = before.get(u.instanceId);
+    return old ? [{ old, now: u }] : [];
+  });
+  for (const [key, zh] of UNIT_MARKS) {
+    const changed = pairs.filter(({ old, now }) => Boolean(old[key]) !== Boolean(now[key])).map(({ now }) => now);
+    if (changed.length) return `${nameUnits(changed, side)}${changed[0][key] ? '標記' : '取消'}「${zh}」`;
+  }
+  const moved = pairs.filter(({ old, now }) => old.deploymentStatus !== now.deploymentStatus).map(({ now }) => now);
+  const where = moved.length ? WHERE_ZH[moved[0].deploymentStatus] : undefined;
+  return where ? `${nameUnits(moved, side)}${where}` : null;
+}
+
+/** 輪到哪一位玩家，不管現在手機是給誰看 */
+const turnOwner = (b: ActiveBattleState) => ((b.viewingPlayer ?? 'A') === 'A') === (b.activeTurn === 'mine');
+
+function describeUndone(prev: ActiveBattleState, next: ActiveBattleState): string | null {
+  const side = getSideLabels(next);
+  if (!prev.isFinished && next.isFinished) return '結束對戰';
+  if (prev.round !== next.round || turnOwner(prev) !== turnOwner(next)) {
+    return `換到第 ${next.round} 輪${next.activeTurn === 'mine' ? side.mine : side.opponent}回合`;
+  }
+  // 共用手機換人看時，「我方」和「對手」整組對調，不能拿來比
+  if ((prev.viewingPlayer ?? 'A') !== (next.viewingPlayer ?? 'A')) return null;
+  if (prev.phase !== next.phase) return `切到${PHASE_ZH[next.phase]}階段`;
+  const known = describeUndoableChange(prev, next);
+  if (known === '已更新陣營規則') return '陣營規則的變更';
+  if (known) return known.replace(/血量已更新$/, '的血量變動');
+
+  for (const now of next.roundScores ?? []) {
+    const old = prev.roundScores?.find((r) => r.round === now.round);
+    const hit = old && SCORE_ZH.find(([key]) => old[key] !== now[key]);
+    if (old && hit) return `第 ${now.round} 輪${side[hit[1]]}${hit[2]} ${old[hit[0]]} → ${now[hit[0]]}`;
+  }
+  const marks =
+    describeMarks(prev.liveUnits, next.liveUnits, side.mine) ??
+    describeMarks(getOpponentLiveUnits(prev), getOpponentLiveUnits(next), side.opponent);
+  if (marks) return marks;
+  const cards = (b: ActiveBattleState) => JSON.stringify([b.activeSecondaries, b.secondaryDeckState]);
+  return cards(prev) !== cards(next) ? '次要任務的變更' : null;
+}
+
+const UNDONE_ZH = '已復原上一步操作';
+
+/** 按「復原」之後的提示：prev 是退回去的樣子，next 是按之前的樣子。說不出來就用通用的句子。 */
+export function getUndoneMessage(prev: ActiveBattleState, next: ActiveBattleState): string {
+  const what = describeUndone(prev, next);
+  return what ? `已復原：${what}` : UNDONE_ZH;
+}
+
+/** 同上，但那一步只換了引導畫面（部署、近戰小步驟、計分頁），不在對戰存檔裡 */
+export function getUndoneViewMessage(back: ViewSpot, now: ViewSpot): string {
+  if (back.deploy) return '已復原：部署完成';
+  if (now.deploy) return '已復原：回到部署';
+  if (now.scoring) return '已復原：換到計分頁';
+  return `已復原：換到近戰第 ${now.fight + 1} 步「${['全體集結', '交替作戰', '全體重整'][now.fight]}」`;
 }
