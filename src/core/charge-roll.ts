@@ -102,3 +102,7 @@ export function getChargeReminders(input: {
   }
   return out;
 }
+
+/** 花 CP 重擲之後按了「復原」：那一筆扣點會從帳本消失，骰子也要跟著退回去。 */
+export const isPaymentUndone = (ledgerId: string, ledger: { id: string }[]): boolean =>
+  !ledger.some((entry) => entry.id === ledgerId);

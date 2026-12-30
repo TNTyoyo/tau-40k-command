@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   changesChargeRoll,
   chargeInches,
   ENGAGEMENT_INCHES,
   getChargeReminders,
   getChargeUnits,
+  isPaymentUndone,
   markCharge,
   mentionsChargeReroll,
   rollCharge,
@@ -40,6 +41,15 @@ export const ChargeRollList: React.FC<{
   const [ownDice, setOwnDice] = useState(false);
   const [rerolling, setRerolling] = useState(false);
   const [modifier, setModifier] = useState(0);
+  /** 花 CP 重擲前的點數，按「復原」時放回去 */
+  const [paid, setPaid] = useState<{ ledgerId: string; before: Roll }>();
+  const undone = paid !== undefined && isPaymentUndone(paid.ledgerId, battle.cpLedger);
+  useEffect(() => {
+    if (!undone) return;
+    setRoll(paid.before);
+    setRerolling(false);
+    setPaid(undefined);
+  }, [undone]);
 
   const groups = getChargeUnits(battle.liveUnits);
   const guard = (fn: () => void) => () => (touchLocked ? showTouchLockedToast() : fn());
@@ -48,6 +58,7 @@ export const ChargeRollList: React.FC<{
     setOwnDice(false);
     setRerolling(false);
     setModifier(0);
+    setPaid(undefined);
   };
   const record = (group: ChargeUnit, result: ChargeUnit['result']) => {
     updateBattleWithUndo((b) => ({ ...b, liveUnits: markCharge(b.liveUnits, group, result) }));
@@ -69,6 +80,12 @@ export const ChargeRollList: React.FC<{
     setRoll(undefined);
     setRerolling(true);
     setOwnDice(true);
+  };
+
+  const commandReroll = () => {
+    const entry = useAppStore.getState().battle?.cpLedger[0];
+    if (entry && roll) setPaid({ ledgerId: entry.id, before: roll });
+    reroll();
   };
 
   const renderPanel = (group: ChargeUnit) => {
@@ -205,7 +222,7 @@ export const ChargeRollList: React.FC<{
                   howZh="兩顆要一起重擲，不能只挑一顆。"
                   afterZh={roll.dice ? '已經幫你重擲。' : '把新的總和填進來。'}
                   checkZh="剛擲完、還沒移動；這隊沒有在震懾中，這階段也沒用過別的計謀。"
-                  onUsed={reroll}
+                  onUsed={commandReroll}
                 />
               </>
             )}
