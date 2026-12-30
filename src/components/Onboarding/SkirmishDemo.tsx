@@ -149,16 +149,22 @@ export const SkirmishDemo: React.FC<{ onTryPractice: (factionId: string) => void
   const won = done && getSkirmishOutcome(now) === 'win';
   const choose = (c: SkirmishChoice) => act(() => setGame({ ...game, now: run(now, c), step: game.step + 1 }));
   const many = copy.choices.filter((c) => c.noteZh).length > 1;
+  const quiz = (
+    <button type="button" data-testid="skirmish-quiz" onClick={onQuiz} className={won ? primaryClass : secondaryClass}>
+      找到適合你的陣營 <ArrowRight className="w-4 h-4 shrink-0" />
+    </button>
+  );
 
   return (
-    <div ref={topRef} className="demo-play demo-long flex-1" data-testid="skirmish-play" data-phase={now.phase} data-turn={now.turn} data-round={now.round}>
+    <div ref={topRef} className="demo-box flex-1 flex flex-col">
+    <div className="demo-play demo-long flex-1" data-testid="skirmish-play" data-phase={now.phase} data-turn={now.turn} data-round={now.round}>
       <div className="demo-count space-y-1.5 text-sm font-bold">
-        <div className="flex items-center justify-between gap-2">
+        <div className="demo-status flex items-center justify-between gap-2">
           <span data-testid="skirmish-round">第 {now.round}／{SKIRMISH_ROUNDS} 輪・{copy.stageZh}</span>
           <span data-testid="skirmish-score" className="font-black tabular-nums">你 {now.score.me}：{now.score.foe} 對手</span>
           <span data-testid="skirmish-cp" className="text-[var(--text-muted)]">指揮點 {now.cp}</span>
         </div>
-        <div className="grid grid-cols-2 gap-x-4 text-xs">
+        <div className="demo-armies text-xs">
           <Squads squads={now.squads.filter((q) => q.side === 'me')} />
           <Squads squads={now.squads.filter((q) => q.side === 'foe')} />
         </div>
@@ -183,7 +189,8 @@ export const SkirmishDemo: React.FC<{ onTryPractice: (factionId: string) => void
       )}
 
       {done ? (
-        <div className="demo-actions space-y-2 sticky bottom-0">
+        <div className="demo-actions demo-end space-y-2">
+          {won && quiz}
           <button type="button" data-testid="skirmish-again" onClick={() => play(match)} className={won ? secondaryClass : primaryClass}>
             <RotateCcw className="w-4 h-4 shrink-0" /> 再打一場
           </button>
@@ -195,12 +202,10 @@ export const SkirmishDemo: React.FC<{ onTryPractice: (factionId: string) => void
               擺上桌打一局
             </button>
           </div>
-          <button type="button" data-testid="skirmish-quiz" onClick={onQuiz} className={won ? primaryClass : secondaryClass}>
-            找到適合你的陣營 <ArrowRight className="w-4 h-4 shrink-0" />
-          </button>
+          {!won && quiz}
         </div>
       ) : (
-        <div className={`demo-actions select-none sticky bottom-0 ${many ? 'grid grid-cols-2 gap-2' : 'space-y-2'}`} data-testid="skirmish-choices">
+        <div className={`demo-actions select-none sticky bottom-0 ${many ? 'demo-many grid grid-cols-2 gap-2' : 'space-y-2'}`} data-testid="skirmish-choices">
           {copy.choices.map((c, i) => (
             <button
               key={`${game.step}-${i}`}
@@ -211,11 +216,12 @@ export const SkirmishDemo: React.FC<{ onTryPractice: (factionId: string) => void
               className={`${c.best ? primaryClass : secondaryClass} flex-col !gap-0.5 px-2 py-2 ${many && !c.noteZh ? 'col-span-2' : ''}`}
             >
               <span className={c.noteZh ? 'text-base font-black' : ''}>{c.action.kind === 'move' ? `${NUMBERS[i]}. ` : ''}{c.labelZh}</span>
-              {c.noteZh && <span className={`text-xs font-semibold leading-snug ${c.best ? 'opacity-90' : 'text-[var(--text-muted)]'}`}>{c.noteZh}</span>}
+              {c.noteZh && <span className={`demo-note text-xs font-semibold leading-snug ${c.best ? 'opacity-90' : 'text-[var(--text-muted)]'}`}>{c.noteZh}</span>}
             </button>
           ))}
         </div>
       )}
+    </div>
     </div>
   );
 };

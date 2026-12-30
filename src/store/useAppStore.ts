@@ -37,7 +37,7 @@ import { numberBattleUnits } from '../core/formation-engine.ts';
 import { recordMatchTrend } from '../core/match-trend.ts';
 import { addQuickTarget, removeQuickTarget, renameQuickTarget } from '../core/quick-targets.ts';
 import { createRematchBattle, getRematchSource } from '../core/rematch.ts';
-import { describeUndoableChange } from '../core/undo-label.ts';
+import { describeUndoableChange, getUndoneMessage } from '../core/undo-label.ts';
 import {
   canDiscardForCp,
   discardSecondary,
@@ -134,6 +134,7 @@ function healFriendBuild(saved: unknown): FriendBuild | null {
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
 const UNDO_TOAST_MS = 4000;
+export const UNDONE_TOAST_MS = 3000;
 const SAVED_UNDO_STEPS = 3;
 const REMOVED_TOAST_MS = 6000;
 const REMOVED_UNITS_LIMIT = 10;
@@ -1217,10 +1218,12 @@ export const useAppStore = create<AppStoreState>()(
           get().showTouchLockedToast();
           return;
         }
-        if (get().battleUndoStack.length === 0) return;
+        const now = get().battle;
+        const [back] = get().battleUndoStack;
+        if (!back) return;
         undoOffered = false;
         get().undoBattleStep();
-        get().showToast('已復原上一步操作', 'info', 2000);
+        get().showToast(now ? getUndoneMessage(back, now) : '已復原上一步操作', 'info', UNDONE_TOAST_MS);
       },
 
       startRematch: (mode) => {

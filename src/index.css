@@ -644,6 +644,23 @@ html[data-theme="parchment"] .text-gray-400 {
   min-height: 44px;
 }
 
+/* 頂列：字放大時先讓出不重要的字，陣營名要完整。容器查詢的 rem 會跟著字級走，一般的 @media 不會 */
+.header-row { container-type: inline-size; container-name: header-row; }
+@container header-row (max-width: 53rem) {
+  @media (min-width: 1024px) { .header-brand { display: none; } }
+}
+@container header-row (max-width: 36rem) { .header-brand { display: none; } }
+@container header-row (max-width: 23rem) { .header-faction { padding-block: 0; line-height: 1.2; } }
+@container header-row (max-width: 22rem) { .header-faction-count { display: none; } }
+@container header-row (max-width: 19rem) { .header-faction-deco { display: none; } }
+@container header-row (max-width: 17rem) { .header-deco { display: none; } }
+@container header-row (max-width: 46rem) {
+  @media (min-width: 1024px) {
+    .header-faction-count, .header-faction-deco { display: none; }
+    .header-faction { padding-block: 0; }
+  }
+}
+
 /* 句子裡的詞條只有一行字高：把按得到的範圍往外擴，不撐開行距 */
 .term-hit {
   position: relative;
@@ -652,4 +669,11 @@ html[data-theme="parchment"] .text-gray-400 {
   content: '';
   position: absolute;
   inset: -7px -4px;
+}
+/* 上下兩行都有詞條時，下面那個往上擴的範圍會蓋住上面的字：自己的字永遠疊在最上層，點到哪個字就開哪個 */
+.term-hit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }

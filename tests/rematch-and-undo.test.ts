@@ -140,16 +140,17 @@ test('舊存檔沒有開局編組時，仍保留誰帶誰', () => {
 test('高風險操作的提示都帶復原鈕，按下就回到操作前', async () => {
   const unit = battle().liveUnits[0].instanceId;
   const foe = battle().players!.B.liveUnits[0].instanceId;
-  const steps: [string, () => void][] = [
-    ['切回我方回合', () => store().switchToMyTurn()],
-    ['切至對手回合', () => store().switchToOpponentTurn()],
-    ['切階段', () => store().setPhaseDirect('fight')],
-    ['CP', () => store().adjustCp('mine', 1, 'x')],
-    ['扣血', () => store().adjustUnitWounds(unit, -1)],
-    ['對手扣血', () => store().adjustOpponentUnitWounds(foe, -1)],
-    ['陣營資源', () => store().addFtggSpot(unit, '目標', false)],
+  const nameOf = (list: { instanceId: string; nameZh: string }[], id: string) => list.find((u) => u.instanceId === id)!.nameZh;
+  const steps: [string, () => void, string][] = [
+    ['切回我方回合', () => store().switchToMyTurn(), '換到第 1 輪我方回合'],
+    ['切至對手回合', () => store().switchToOpponentTurn(), '換到第 2 輪對手回合'],
+    ['切階段', () => store().setPhaseDirect('fight'), '切到近戰階段'],
+    ['CP', () => store().adjustCp('mine', 1, 'x'), '我方 CP 0 → 1'],
+    ['扣血', () => store().adjustUnitWounds(unit, -1), `我方「${nameOf(battle().liveUnits, unit)}」扣 1 血`],
+    ['對手扣血', () => store().adjustOpponentUnitWounds(foe, -1), `對手「${nameOf(battle().players!.B.liveUnits, foe)}」扣 1 血`],
+    ['陣營資源', () => store().addFtggSpot(unit, '目標', false), '陣營規則的變更'],
   ];
-  for (const [name, run] of steps) {
+  for (const [name, run, undone] of steps) {
     const before = structuredClone(battle());
     const depth = store().battleUndoStack.length;
     run();
@@ -158,7 +159,7 @@ test('高風險操作的提示都帶復原鈕，按下就回到操作前', async
     store().undoLastAction();
     assert.deepEqual(battle(), before, name);
     assert.equal(store().battleUndoStack.length, depth, name);
-    assert.equal(store().toast?.message, '已復原上一步操作');
+    assert.equal(store().toast?.message, `已復原：${undone}`, name);
     assert.equal(store().toast?.action, undefined);
     run();
     await tick();

@@ -321,7 +321,7 @@ export function App() {
       <div className={`app-shell min-h-screen ${homeOpen ? 'hidden' : 'flex'} flex-col pb-32 lg:pb-6`}>
         {/* Clean De-cluttered Single-Row Top Header */}
         <header className="gd-header sticky top-0 z-40 pt-[var(--safe-top)] border-b border-[var(--border-main)] bg-[var(--bg-page)]/90 backdrop-blur-xl no-print">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+          <div className="header-row max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
             {/* Brand + Faction Picker Trigger */}
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
@@ -336,7 +336,7 @@ export function App() {
                   <CommandEmblem />
                   <span className="sm:hidden text-[11px] leading-none font-bold text-[var(--text-muted)]">首頁</span>
                 </span>
-                <div className="min-w-0 hidden sm:block">
+                <div className="header-brand min-w-0 hidden sm:block">
                   <div className="flex items-center gap-1.5">
                     <span className="font-hud font-black text-sm sm:text-base tracking-tight text-[var(--text-main)] truncate">
                       40K對戰助手
@@ -406,7 +406,7 @@ export function App() {
                       : 'border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  <Wrench className="w-3.5 h-3.5 shrink-0" />
+                  <Wrench className="header-deco w-3.5 h-3.5 shrink-0" />
                   <span className="sm:hidden">
                     {currentTab === 'report' ? '戰報' : '工具'}
                   </span>
@@ -418,7 +418,7 @@ export function App() {
                         : '工具／戰報'}
                   </span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                    className={`header-deco w-3.5 h-3.5 shrink-0 transition-transform ${
                       moreMenuOpen ? 'rotate-180' : ''
                     }`}
                   />
