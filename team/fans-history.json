@@ -2002,5 +2002,62 @@
     "opponent": "space-wolves",
     "tech": "孫子幫忙開好網頁才會用，只敢按寫著字的大按鈕",
     "army": "直接用現成範本"
+  },
+  {
+    "id": "2069299496-1",
+    "level": "new",
+    "experience": "幫孩子買了入門盒的家長，要先學會才能陪他玩",
+    "goal": "打完後看戰報，想知道自己為什麼輸",
+    "personality": "愛比較，常拿其他 App 對照",
+    "situation": "燈光很暗的地下室",
+    "network": "中途斷線再恢復",
+    "device": {
+      "name": "平板",
+      "width": 820,
+      "height": 1180,
+      "fontScale": 1
+    },
+    "faction": "imperial-knights",
+    "opponent": "thousand-sons",
+    "tech": "習慣紙本規則書和紙筆，第一次用這種工具，常漏看畫面下方還有東西",
+    "army": "先載入範本，再照手上的模型換掉幾隊"
+  },
+  {
+    "id": "2069299496-2",
+    "level": "new",
+    "experience": "朋友丟連結過來，只知道是打仗的模型，名詞全都不懂",
+    "goal": "第一次換一個完全不熟的陣營",
+    "personality": "容易挫折，卡兩次就想關掉",
+    "situation": "店裡很吵，對手在等你",
+    "network": "中途重新整理頁面",
+    "device": {
+      "name": "大手機",
+      "width": 430,
+      "height": 932,
+      "fontScale": 1
+    },
+    "faction": "drukhari",
+    "opponent": "death-guard",
+    "tech": "一般會用，常見的 App 都沒問題",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
+  },
+  {
+    "id": "2069299496-3",
+    "level": "old",
+    "experience": "每週打兩場，準備參加比賽",
+    "goal": "記錄次要任務並確認得分條件",
+    "personality": "安靜，不抱怨，但會默默放棄",
+    "situation": "小孩在旁邊，一直被打斷",
+    "network": "很慢的 3G",
+    "device": {
+      "name": "小螢幕手機",
+      "width": 360,
+      "height": 640,
+      "fontScale": 1
+    },
+    "faction": "orks",
+    "opponent": "leagues-of-votann",
+    "tech": "平常只用手機打電話和傳訊息，很少開網頁，看不懂圖示",
+    "army": "從零自己選單位、配裝備和強化，不用一鍵範本"
   }
 ]
