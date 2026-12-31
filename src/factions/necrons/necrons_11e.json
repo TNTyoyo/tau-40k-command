@@ -2886,7 +2886,7 @@
         {
           "id": "nec-ab-ancient-collector",
           "nameEn": "Ancient Collector",
-          "nameZh": "遠古收藏家（黏點＋奪舍替換）",
+          "nameZh": "遠古收藏家",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "帶領部隊時，你的指揮階段結束時，若在你控制的據點範圍內，該據點持續由你控制，直到對手在某階段結束時的控制力高於你。"
@@ -4043,7 +4043,7 @@
         {
           "id": "nec-ab-united-destruction",
           "nameEn": "United In Destruction",
-          "nameZh": "毀滅同心（全隊近戰致命命中＋衝鋒撞傷）",
+          "nameZh": "毀滅同心",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "帶領部隊時，全隊近戰武器具 [LETHAL HITS]。"
@@ -5808,7 +5808,7 @@
         {
           "id": "nec-ab-self-destruction",
           "nameEn": "Self-destruction",
-          "nameZh": "自爆干擾（距靈巫 6\" 內獲 OC 1！）",
+          "nameZh": "自爆干擾",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "近戰階段開始時若接戰，可消滅本單位一個模型，並選一個與其接戰的敵軍擲 D6（載具 +1）：2-5 造成 D3、6+ 造成 3 點致命傷。"
@@ -8437,7 +8437,7 @@
         {
           "id": "nec-ab-quantum-invader",
           "nameEn": "Quantum Invader",
-          "nameZh": "量子入侵（R1 降落＋近戰結束接回上車！）",
+          "nameZh": "量子入侵",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "可在你的第一、二或三個移動階段的增援步驟進場，不受任務規則限制。"

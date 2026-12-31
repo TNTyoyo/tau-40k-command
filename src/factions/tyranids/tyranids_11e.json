@@ -3443,7 +3443,7 @@
         {
           "id": "tyr-ab-spawn-termagants",
           "nameEn": "Spawn Termagants",
-          "nameZh": "孵化槍蟲（每回合復活 D3+3 槍蟲＋6\" 致命光環）",
+          "nameZh": "孵化槍蟲",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "你的指揮階段，選 6\" 內一個友方刀蟲 (Termagants) 單位，復活最多 D3+3 個模型。同一單位每階段限一次。"
@@ -5894,7 +5894,7 @@
         {
           "id": "tyr-ab-foul-spores",
           "nameEn": "Foul Spores (Aura)",
-          "nameZh": "毒霧掩護光環（6\" 掩體＋步兵隱匿！）",
+          "nameZh": "毒霧掩護光環",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "6\" 內友方泰倫單位被遮蔽：敵軍射擊時，距其超過 12\" 的被遮蔽單位具隱匿 (Stealth)（光環）。"
@@ -8628,7 +8628,7 @@
         {
           "id": "tyr-ab-hive-def",
           "nameEn": "Hive Defences",
-          "nameZh": "蟲巢防禦（免費警戒射擊＋孵化穆克孢子）",
+          "nameZh": "蟲巢防禦",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "可用 0 CP 對本模型使用「火力警戒 (Fire Overwatch)」，即使本回合已對其他單位使用過；本模型每回合限一次。",

@@ -118,7 +118,7 @@
           "id": "am-enh-ca-drill-commander",
           "detachmentId": "am-combined-arms",
           "nameEn": "Drill Commander",
-          "nameZh": "操練指揮官（靜止 5+ 爆擊）",
+          "nameZh": "操練指揮官",
           "points": 20,
           "restrictionEn": "OFFICER model only.",
           "restrictionZh": "僅限軍官模型。",
@@ -2030,7 +2030,7 @@
       "id": "am-designation-force",
       "appliesTo": ["n:Scout Sentinel", "INFANTRY & SMOKE"],
       "nameEn": "Designation Force",
-      "nameZh": "標定部隊（1 DP・互斥 RECON・哨兵滲透＋12\" 照明標定）",
+      "nameZh": "標定部隊（1 DP・互斥 RECON）",
       "dpCost": 1,
       "exclusiveTag": "RECON",
       "unlockedDispositions": [
@@ -3548,7 +3548,7 @@
         {
           "id": "am-ab-one-man-army",
           "nameEn": "One-man Army",
-          "nameZh": "一人軍隊（敵射友軍免費反擊＋射後溜 6\"）",
+          "nameZh": "一人軍隊",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "每回合一次，對手射擊階段，敵軍以 3\" 內友方軍團單位為目標射擊後，本模型可對該敵軍還擊射擊（須為合格目標）。",
@@ -9195,7 +9195,7 @@
         {
           "id": "am-ab-cat-jungle",
           "nameEn": "Jungle Fighters",
-          "nameZh": "叢林戰士（衝鋒近戰 S+1、AP 改善 1）",
+          "nameZh": "叢林戰士",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "本回合衝鋒或被衝鋒時，近戰攻擊致傷 +1。"
@@ -9535,7 +9535,7 @@
         {
           "id": "am-ab-dr-screen",
           "nameEn": "Screening Line",
-          "nameZh": "偵騎警戒線（敵停 9\" 內反應移 6\"）",
+          "nameZh": "偵騎警戒線",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "對手移動階段，敵軍在 8\" 內結束移動時，若本單位未接戰，可進行最多 6\" 的一般移動。",
@@ -13312,7 +13312,7 @@
         {
           "id": "am-ab-shoot-sharp",
           "nameEn": "Shoot Sharp and Scarper",
-          "nameZh": "打了就跑（射後再移 6\"！）",
+          "nameZh": "打了就跑",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "你的射擊階段射擊後，若未接戰，可進行一般移動；這麼做則本回合不可宣告衝鋒。"
@@ -18788,7 +18788,7 @@
         {
           "id": "am-ab-man-barrage",
           "nameEn": "Furious Barrage",
-          "nameZh": "狂怒齊射（命中 5+ 敵軍震懾）",
+          "nameZh": "狂怒齊射",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "你的射擊階段射擊後，選一個被命中的敵軍單位（限風暴鷹火箭命中，怪獸與載具除外）：直到你的下個射擊階段，該單位 OC -1（最低 1）。"
@@ -19419,7 +19419,7 @@
         {
           "id": "am-ab-cyc-boom",
           "nameEn": "Demolition Charges",
-          "nameZh": "遙控自爆（6\" 內 2+ D3 致命傷）",
+          "nameZh": "遙控自爆",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "本模型或敵軍結束移動時若敵軍在 3\" 內，本模型被消滅（不擲殉爆），改擲 D6：2-5 對該敵軍造成 D3、6 造成 D6 點致命傷。",

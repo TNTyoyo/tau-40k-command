@@ -4289,7 +4289,7 @@
         {
           "id": "admech-ab-ss-line",
           "nameEn": "Line-breakers",
-          "nameZh": "衝鋒破陣（接戰 4+ 致命傷，近戰線 +2 骰！）",
+          "nameZh": "衝鋒破陣",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "結束衝鋒移動時選一個接戰敵軍，每個與其接戰的模型擲 D6（衝鋒前在友方機械修會主力單位 6\" 內則 +2）：每個 4+ 造成 1 點致命傷。"
