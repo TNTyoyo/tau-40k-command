@@ -9,7 +9,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '0.13.11',
-    date: null,
+    date: '2027-01-01',
     highlights: [
       '共用一支手機時，近戰打到一半切換玩家視角再切回來，會留在原本那一小步，不再跳回「1.集結」。',
       '領袖和他帶的小隊，在射擊和近戰清單合成一列，隊數和打勾一起算；擲骰還是可以分開，只打了一部分會寫還剩誰。',
