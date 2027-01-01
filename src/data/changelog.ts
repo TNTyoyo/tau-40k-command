@@ -9,7 +9,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '0.13.10',
-    date: null,
+    date: '2027-01-01',
     highlights: [
       '衝鋒用「指揮重擲」後按「復原」，指揮點和骰子會一起退回去。',
       '逐步教學按下一步後，上一步的「復原」提示會收掉，不會誤退到換階段。',
