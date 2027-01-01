@@ -614,6 +614,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     return lu[actedKey] ? `✓ ${actedLabel}` : '';
   };
 
+  // 合隊的角色和小隊各自記錄，按鈕要寫清楚標的是誰
+  const isJoined = aliveUnits.some(
+    (u) => u !== selectedLiveUnit && (u.attachedToInstanceId === selectedLiveUnit?.instanceId || u.instanceId === selectedLiveUnit?.attachedToInstanceId)
+  );
   const currentStep = needsTarget || unitDone ? undefined : plan?.steps[stepIdx];
   // Step 4: one damage value per unsaved attack; random damage must be entered by the player
   const failedSaves = plan?.carried.failedSaves ?? 0;
@@ -1557,7 +1561,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             }}
             className="w-full min-h-[44px] rounded-xl border border-[var(--border-main)] text-sm font-bold text-[var(--text-muted)] cursor-pointer"
           >
-            {selectedLiveUnit[actedKey] ? `✓ ${actedLabel}，點一下取消` : `不用擲了，標記這隊${actedLabel}`}
+            {selectedLiveUnit[actedKey] ? `✓ ${actedLabel}，點一下取消` : `不用擲了，標記${isJoined ? `「${selectedLiveUnit.nameZh}」` : '這隊'}${actedLabel}`}
           </button>
         )}
 

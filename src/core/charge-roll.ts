@@ -4,15 +4,12 @@ import { rollDie, type Rng } from './dice-tray.ts';
 import { findEnhancement } from './enhancement-stats.ts';
 import { usedThisPhase } from './reaction-bar.ts';
 import { plainName, type RollReminder } from './roll-reminders.ts';
+import { groupAttachedUnits, type UnitGroup } from './unit-groups.ts';
 
 /** 接戰範圍：衝鋒結束時要停在敵人這麼近的地方才算成功 */
 export const ENGAGEMENT_INCHES = 2;
 
-export interface ChargeUnit {
-  /** 編在一起的一組，第一個是主隊 */
-  members: LiveUnitState[];
-  id: string;
-  nameZh: string;
+export interface ChargeUnit extends UnitGroup {
   result?: 'charged' | 'failed';
 }
 
@@ -21,16 +18,14 @@ export function getChargeUnits(units: LiveUnitState[]): ChargeUnit[] {
   const onBoard = units.filter(
     (u) => u.deploymentStatus === 'board' && u.currentModels > 0 && !u.embarkedInInstanceId && !u.isFortification
   );
-  const isRoot = (u: LiveUnitState) => !onBoard.some((x) => x.instanceId === u.attachedToInstanceId);
-  return onBoard.filter(isRoot).map((root) => {
-    const members = [root, ...onBoard.filter((u) => u.attachedToInstanceId === root.instanceId)];
-    return {
-      members,
-      id: root.instanceId,
-      nameZh: members.map((u) => u.nameZh).join('＋'),
-      result: members.some((u) => u.hasCharged) ? 'charged' : members.some((u) => u.chargeFailed) ? 'failed' : undefined,
-    };
-  });
+  return groupAttachedUnits(onBoard).map((group) => ({
+    ...group,
+    result: group.members.some((u) => u.hasCharged)
+      ? 'charged'
+      : group.members.some((u) => u.chargeFailed)
+        ? 'failed'
+        : undefined,
+  }));
 }
 
 /** 把結果記在整組身上；undefined 是取消記錄 */

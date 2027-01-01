@@ -1,3 +1,5 @@
+import type { LiveUnitState } from '../src/types/schema.ts';
+import { getActingGroups } from '../src/core/unit-groups.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -331,7 +333,10 @@ test('擲骰卡：直接致傷或不能擋的骰子不算進「要擲」的大�
 
 test('只打了一把武器的隊伍也算「還沒打完」，和清單的「已射擊」隊數一致', () => {
   const view = read('components/BattleHUD/GuidedBattleView.tsx');
-  assert.ok(view.includes('!u.hasShot || halfShot.includes(u)'));
+  assert.ok(view.includes("shooters.filter((g) => g.status !== 'done').length"));
+  const gun = { instanceId: 'a', nameZh: 'a', deploymentStatus: 'board', currentModels: 1, hasShot: true } as LiveUnitState;
+  assert.equal(getActingGroups([gun], [gun], 'hasShot', () => 1)[0].status, 'partial');
+  assert.equal(getActingGroups([gun], [gun], 'hasShot', () => 0)[0].status, 'done');
   assert.ok(!view.includes('隊沒射擊\n'));
 });
 

@@ -32,8 +32,8 @@ export const ActionTally: React.FC<{ battle: ActiveBattleState; withSecondaries:
         const n = battle.actionTally?.[`${battle.viewingPlayer ?? 'A'}:${t.id}`] ?? 0;
         return (
           <div key={t.id} className="space-y-1">
-            <div className="flex items-center justify-between gap-2">
-              <span className="min-w-0 text-sm font-bold">{t.nameZh}：做了幾次？</span>
+            <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+              <span className="flex-1 min-w-[6.5rem] text-sm font-bold">{t.nameZh}：做了幾次？</span>
               <span className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"

@@ -43,12 +43,13 @@ export const UnitWoundPanel: React.FC<UnitWoundPanelProps> = ({
           return (
             <div
               key={u.instanceId}
-              className={`relative isolate flex items-center justify-between gap-2 ${dead ? 'opacity-60' : ''}`}
+              className={`relative isolate flex flex-wrap items-center justify-end gap-x-2 gap-y-1 ${dead ? 'opacity-60' : ''}`}
             >
               <HitFlash
                 total={dead ? 0 : (u.currentModels - 1) * u.woundsPerModel + u.currentModelWounds}
               />
-              <div className="min-w-0">
+              {/* 放不下就讓按鈕換到下一行，名稱不擠成直條。「按錯」鈕隱藏時也佔位，所以換行不會跳動 */}
+              <div className="flex-1 min-w-[6.5rem]">
                 <div className={`text-sm font-semibold ${dead ? 'line-through' : ''}`}>
                   {u.nameZh}
                 </div>

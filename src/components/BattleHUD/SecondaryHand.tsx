@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   canDiscardForCp,
   canRedrawFree,
@@ -10,6 +10,7 @@ import {
   hasDrawnSecondariesThisTurn,
   SECONDARY_CARDS_PER_TURN,
 } from '../../core/secondary-deck.ts';
+import { scrollDeltaToShow } from '../../core/scroll-to-show.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { getSecondaryObjectiveMeta, type SecondaryObjectiveMeta } from '../../data/battle-presets.ts';
@@ -41,11 +42,20 @@ function whenZh(meta: SecondaryObjectiveMeta, side: { mine: string; opponent: st
 }
 
 /** Players with the real card deck draw from it, then tell the app which cards came up. */
-const PhysicalCards: React.FC<{ battle: ActiveBattleState }> = ({ battle }) => {
+const PhysicalCards: React.FC<{ battle: ActiveBattleState; open: boolean; onToggle: (open: boolean) => void }> = ({
+  battle,
+  open,
+  onToggle,
+}) => {
   const setHeldSecondary = useAppStore((s) => s.setHeldSecondary);
   const used = battle.secondaryDeckState?.used ?? [];
   return (
-    <details data-testid="secondary-physical" className="text-xs">
+    <details
+      data-testid="secondary-physical"
+      open={open}
+      onToggle={(e) => onToggle(e.currentTarget.open)}
+      className="text-xs"
+    >
       <summary className="min-h-[44px] py-3 font-bold cursor-pointer text-[var(--text-muted)]">
         用實體卡抽？點你抽到的卡
       </summary>
@@ -85,21 +95,58 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
   const discardSecondaryForCp = useAppStore((s) => s.discardSecondaryForCp);
   const showToast = useAppStore((s) => s.showToast);
 
+  const [physicalOpen, setPhysicalOpen] = useState(false);
+
   const stages = getTeachingStages(battle);
   const side = getSideLabels(battle);
   const hand = battle.activeSecondaries;
   const isTactical = (battle.secondaryMode ?? 'tactical') === 'tactical';
   const isMyTurn = battle.activeTurn === 'mine';
-  if (!stages.secondaries || (scoring && hand.length === 0)) return null;
-
   const mustDraw = !scoring && isTactical && !hasDrawnSecondariesThisTurn(battle);
+
+  // 剛抽完就把兩張卡都移進畫面：共用手機或卡片字多時，第二張原本會壓在底部按鈕下面
+  const boxRef = useRef<HTMLDivElement>(null);
+  const wasMustDraw = useRef(mustDraw);
+  useEffect(() => {
+    const justDrew = wasMustDraw.current && !mustDraw;
+    wasMustDraw.current = mustDraw;
+    const box = boxRef.current;
+    const cards = box?.querySelectorAll('[data-testid="secondary-card"]');
+    if (!justDrew || physicalOpen || !box || !cards?.length) return;
+    const delta = scrollDeltaToShow({
+      top: box.getBoundingClientRect().top,
+      bottom: cards[cards.length - 1].getBoundingClientRect().bottom,
+      viewTop: document.querySelector('.gd-header')?.getBoundingClientRect().bottom ?? 0,
+      viewBottom: document.querySelector('.guided-action-bar')?.getBoundingClientRect().top ?? window.innerHeight,
+    });
+    if (delta > 0) window.scrollBy({ top: delta, behavior: 'instant' as ScrollBehavior });
+  }, [mustDraw, physicalOpen]);
+
+  if (!stages.secondaries || (scoring && hand.length === 0)) return null;
+  // 抽好之後先看兩張卡；還在點實體卡時留在原位，清單才不會從手指下移開
+  const physicalCards = !scoring && isTactical && (
+    <PhysicalCards battle={battle} open={physicalOpen} onToggle={setPhysicalOpen} />
+  );
+  const physicalFirst = mustDraw || physicalOpen;
+  const todos = scoring
+    ? []
+    : hand.flatMap((name) => {
+        const meta = getSecondaryObjectiveMeta(name);
+        const redraw = isTactical && canRedrawFree(battle, name) ? meta?.freeRedraw?.labelZh : undefined;
+        return meta && (meta.drawnZh || meta.actionZh || redraw) ? [{ name, meta, redraw }] : [];
+      });
   const discardGivesCp = stages.cp && canDiscardForCp(battle);
 
   return (
-    <div className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2" data-testid="guided-secondary-hand">
+    <div ref={boxRef} className="rounded-xl bg-[var(--bg-inset)] p-3 space-y-2" data-testid="guided-secondary-hand">
       <div className="text-sm font-bold" data-testid="secondary-hand-title">
         {getHandTitleZh(side.mine === '我方' ? '我' : side.mine, hand)}
       </div>
+      {!scoring && !mustDraw && hand.length > 0 && (
+        <p data-testid="secondary-where-to-score" className="text-[13px] leading-relaxed text-[var(--text-muted)]">
+          現在不用記分，回合結束的「計分」步驟再記。
+        </p>
+      )}
       {mustDraw && (
         <button
           type="button"
@@ -110,7 +157,7 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
           抽 {SECONDARY_CARDS_PER_TURN} 張次要任務
         </button>
       )}
-      {!scoring && isTactical && <PhysicalCards battle={battle} />}
+      {physicalFirst && physicalCards}
 
       {hand.map((name) => {
         const meta = getSecondaryObjectiveMeta(name);
@@ -137,23 +184,9 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
               </p>
             )}
             {!scoring && (
-              <>
-                <p data-testid="secondary-terms" className="text-sm font-bold">
-                  得分：{getSecondaryVpSummaryZh(battle, meta)}。{whenZh(meta, side)}。
-                </p>
-                {meta.drawnZh && <p><b>抽到時：</b>{meta.drawnZh}</p>}
-                {meta.actionZh && <p><b>動作：</b>{meta.actionZh}</p>}
-                {isTactical && canRedrawFree(battle, name) && (
-                  <button
-                    type="button"
-                    data-testid="secondary-free-redraw"
-                    onClick={() => replaceSecondary(name, 'free')}
-                    className={quietButton}
-                  >
-                    {meta.freeRedraw?.labelZh}
-                  </button>
-                )}
-              </>
+              <p data-testid="secondary-terms" className="text-sm font-bold">
+                得分：{getSecondaryVpSummaryZh(battle, meta)}。{whenZh(meta, side)}。
+              </p>
             )}
             {scoring && (
               <div className="flex flex-wrap gap-1.5">
@@ -192,7 +225,31 @@ export const SecondaryHand: React.FC<{ battle: ActiveBattleState; scoring: boole
         );
       })}
 
+      {/* 兩張卡的條件先列完，再寫各自要先做的事；不然第二張會被推到畫面外 */}
+      {todos.map(({ name, meta, redraw }) => (
+        <div
+          key={name}
+          data-testid="secondary-todo"
+          className="space-y-1.5 border-t border-[var(--border-main)] pt-2 text-xs leading-relaxed"
+        >
+          <div className="text-sm font-semibold">「{name.replace(/ \(.*/, '')}」要先知道</div>
+          {meta.drawnZh && <p><b>抽到時：</b>{meta.drawnZh}</p>}
+          {meta.actionZh && <p><b>動作：</b>{meta.actionZh}</p>}
+          {redraw && (
+            <button
+              type="button"
+              data-testid="secondary-free-redraw"
+              onClick={() => replaceSecondary(name, 'free')}
+              className={quietButton}
+            >
+              {redraw}
+            </button>
+          )}
+        </div>
+      ))}
+
       {!scoring && hand.some((name) => getSecondaryObjectiveMeta(name)?.actionZh) && <ActionHowTo />}
+      {!physicalFirst && physicalCards}
 
       {!scoring && isTactical && !mustDraw && hand.length > 0 && (
         <details data-testid="secondary-swap" className="text-xs leading-relaxed text-[var(--text-muted)]">
