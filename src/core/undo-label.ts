@@ -1,3 +1,4 @@
+import { groupAttachedUnits } from './unit-groups.ts';
 import type { ActiveBattleState, LiveUnitState, PhaseId } from '../types/schema.ts';
 import type { ViewSpot } from './guided-spot.ts';
 import { getOpponentLiveUnits } from './quick-targets.ts';
@@ -110,8 +111,11 @@ const SCORE_ZH = [
   ['oppSecondary', 'opponent', '次要分'],
 ] as const;
 
-const nameUnits = (units: LiveUnitState[], side: string) =>
-  `${side}「${units[0].nameZh}」${units.length > 1 ? `等 ${units.length} 隊` : ''}`;
+/** 合隊算一隊，和畫面上的清單一致 */
+const nameUnits = (units: LiveUnitState[], side: string) => {
+  const groups = groupAttachedUnits(units);
+  return `${side}「${groups[0].nameZh}」${groups.length > 1 ? `等 ${groups.length} 隊` : ''}`;
+};
 
 function describeMarks(prev: LiveUnitState[], next: LiveUnitState[], side: string): string | null {
   const before = new Map(prev.map((u) => [u.instanceId, u]));

@@ -70,6 +70,7 @@ import { ReactionLine } from './ReactionLine.tsx';
 import { DiceStepCoachSheet, getAttackingUnits, getAllShotWeaponIds, getShotWeaponsLeft } from './DiceStepCoachSheet.tsx';
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { ChargeRollList } from './ChargeRollList.tsx';
+import { getActingGroups } from '../../core/unit-groups.ts';
 import { PhaseUnitList } from './PhaseUnitList.tsx';
 import { ScoreEditSheet } from './ScoreEditSheet.tsx';
 import { ActionHowTo, SecondaryHand } from './SecondaryHand.tsx';
@@ -287,14 +288,23 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     (battle.secondaryMode ?? 'tactical') === 'tactical' &&
     !hasDrawnSecondariesThisTurn(battle);
 
+  const shotWeaponsLeft = (u: LiveUnitState) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline);
+  const actingGroups = (mode: 'ranged' | 'melee') =>
+    getActingGroups(
+      battle.liveUnits,
+      getAttackingUnits(battle, activeRoster, factionConfig.baseline, mode),
+      mode === 'melee' ? 'hasFought' : 'hasShot',
+      mode === 'ranged' ? shotWeaponsLeft : undefined
+    );
+
   // A unit that fired some of its guns is easy to leave half done; ask once before moving on
   const shooters =
     battle.phase === 'shooting' && battle.activeTurn === 'mine' && !inDeployStep
-      ? getAttackingUnits(battle, activeRoster, factionConfig.baseline, 'ranged')
+      ? actingGroups('ranged')
       : [];
-  const halfShot = shooters.filter((u) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline) > 0);
-  // 只打了一把武器的隊伍也算還沒打完，和清單上的「已射擊 0/9 隊」對得起來
-  const notShotCount = shooters.filter((u) => !u.hasShot || halfShot.includes(u)).length;
+  const halfShot = shooters.filter((g) => g.status === 'partial');
+  // 只打了一部分的隊伍也算還沒打完，和清單上的「已射擊 0/9 隊」對得起來
+  const notShotCount = shooters.filter((g) => g.status !== 'done').length;
 
   // Sideways phones only show about 280px: skip the score bar and land on what to do now
   const stepTopRef = useRef<HTMLDivElement>(null);
@@ -605,18 +615,24 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
     updateLiveUnit(instanceId, mode === 'melee' ? { hasFought: acted } : { hasShot: acted });
   const renderActingUnits = (mode: 'ranged' | 'melee') => (
     <PhaseUnitList
-      units={getAttackingUnits(battle, activeRoster, factionConfig.baseline, mode)}
+      groups={actingGroups(mode)}
       actedKey={mode === 'melee' ? 'hasFought' : 'hasShot'}
       onRoll={(id) => openDiceCoach(mode, id)}
-      onToggleActed={(id, acted) => markActed(mode, id, acted)}
-      weaponsLeft={
-        mode === 'ranged' ? (u) => getShotWeaponsLeft(u, activeRoster, factionConfig.baseline) : undefined
+      onToggleActed={(units, acted) =>
+        asOneStep(() => units.forEach((u) => markActed(mode, u.instanceId, acted)))
       }
-      onSkipRest={(u) =>
-        updateLiveUnit(u.instanceId, {
-          hasShot: true,
-          resolvedWeaponIds: getAllShotWeaponIds(u, activeRoster, factionConfig.baseline),
-        })
+      weaponsLeft={mode === 'ranged' ? shotWeaponsLeft : undefined}
+      onSkipRest={(units) =>
+        asOneStep(() =>
+          units.forEach((u) =>
+            mode === 'ranged' && shotWeaponsLeft(u) > 0
+              ? updateLiveUnit(u.instanceId, {
+                  hasShot: true,
+                  resolvedWeaponIds: getAllShotWeaponIds(u, activeRoster, factionConfig.baseline),
+                })
+              : markActed(mode, u.instanceId, true)
+          )
+        )
       }
     />
   );
@@ -1107,9 +1123,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       const testPrefix = isMine ? `guided-score-${kind}` : `guided-score-opp-${kind}`;
       return (
         <div
-          className={`rounded-xl bg-[var(--bg-inset)] p-3 flex items-center justify-between gap-2 ${locked ? 'opacity-60' : ''}`}
+          className={`rounded-xl bg-[var(--bg-inset)] p-3 flex flex-wrap items-center justify-end gap-x-2 gap-y-1 ${locked ? 'opacity-60' : ''}`}
         >
-          <div className="min-w-0">
+          <div className="flex-1 min-w-[6.5rem]">
             <div className="text-sm font-bold">
               {owner}
               {label}
@@ -1309,9 +1325,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   data-testid={`guided-switch-player-${slotId}`}
                   onClick={() => {
                     if (!isViewing) {
+                      // 只是換人看，回合沒變：近戰小步和計分頁都留在原地
                       switchViewingPlayer(slotId);
-                      setInScoringStep(false);
-                      setFightSubStep(0);
                       scrollToTopInstant();
                       showToast(`已切換視角：玩家 ${slotId}（${slot.factionNameZh}）`, 'info');
                     }
