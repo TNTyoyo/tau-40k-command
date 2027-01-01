@@ -8534,7 +8534,7 @@
         {
           "id": "ch-guard",
           "nameEn": "Command Squad",
-          "nameZh": "指揮護衛（須配連長）",
+          "nameZh": "指揮護衛",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "以本單位為目標的攻擊致傷 -1。"

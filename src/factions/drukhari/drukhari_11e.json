@@ -92,7 +92,7 @@
         {
           "id": "dr-enh-rr-cunning",
           "nameEn": "Labyrinthine Cunning",
-          "nameZh": "迷宮詭計（指揮階段拿 CP）",
+          "nameZh": "迷宮詭計",
           "points": 25,
           "restrictionEn": "ARCHON only",
           "restrictionZh": "僅限執政官",
@@ -1488,7 +1488,7 @@
       "id": "drukhari-tools-of-torment",
       "appliesTo": ["HAEMONCULUS COVENS"],
       "nameEn": "Tools of Torment",
-      "nameZh": "折磨之器（1 DP · [COVENS 互斥]・克羅諾斯／塔洛斯 S>T 減傷致！）",
+      "nameZh": "折磨之器（1 DP · [COVENS 互斥]）",
       "dpCost": 1,
       "unlockedDispositions": [
         "Take and Hold"

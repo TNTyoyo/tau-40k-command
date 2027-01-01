@@ -3058,7 +3058,7 @@
         {
           "id": "dg-ab-pestilent-fallout",
           "nameEn": "Pestilent Fallout (Psychic)",
-          "nameZh": "惡疫沉降（全武器持續命中 1）",
+          "nameZh": "惡疫沉降",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "你的射擊階段射擊後，選一個被瘟疫之風命中的敵方步兵單位；直到對手下個回合結束移動 -2\"（靈能）。"

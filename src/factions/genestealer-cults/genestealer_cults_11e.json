@@ -237,7 +237,7 @@
       "id": "gsc-biosanctic-broodsurge",
       "appliesTo": ["ABERRANTS", "BIOPHAGUS", "PURESTRAIN GENESTEALERS"],
       "nameEn": "Biosanctic Broodsurge",
-      "nameZh": "聖血基因浪潮（2 DP・畸變體／純種衝鋒 +1 與衝鋒近戰 +1A！）",
+      "nameZh": "聖血基因浪潮（2 DP）",
       "dpCost": 2,
       "unlockedDispositions": [
         "Take and Hold"
@@ -1883,7 +1883,7 @@
         {
           "id": "gsc-ab-pri-dema",
           "nameEn": "Cult Demagogue",
-          "nameZh": "教派煽動家（全隊攻擊命中 +1！）",
+          "nameZh": "教派煽動家",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "帶領部隊時，全隊攻擊可重擲命中。"
@@ -2124,7 +2124,7 @@
         {
           "id": "gsc-ab-abo-chosen",
           "nameEn": "The Chosen One",
-          "nameZh": "天選巨獸（畸變體 4+ 死前反擊＋5+++）",
+          "nameZh": "天選巨獸",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "帶領部隊時，模型被近戰消滅且尚未戰鬥時擲 D6：4+ 可在攻擊方結束後戰鬥，之後才移除。"
@@ -4803,7 +4803,7 @@
         {
           "id": "gsc-ab-psg-swift",
           "nameEn": "Swift and Deadly",
-          "nameZh": "迅捷致命（滲透＋突進後仍可衝鋒！）",
+          "nameZh": "迅捷致命",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "突進後的回合仍可宣告衝鋒。"

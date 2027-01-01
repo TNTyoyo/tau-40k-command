@@ -3112,7 +3112,7 @@
         {
           "id": "cd-ab-epi",
           "nameEn": "Tally of Pestilence",
-          "nameZh": "疫病點算（領軍瘟疫行者獲 4++ 無敵豁免 · 殲滅敵軍賺 +1 CP）",
+          "nameZh": "疫病點算",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "累計納垢惡魔軍團消滅的敵方模型數；你的指揮階段開始時達 7 以上則獲得 1 CP 並歸零。"
@@ -3510,7 +3510,7 @@
         {
           "id": "cd-ab-masq",
           "nameEn": "The Eternal Dance",
-          "nameZh": "永恆之舞（獨行特工 · 6\" 內指定敵軍令色孽近戰致傷 +1 或敵軍致傷 -1）",
+          "nameZh": "永恆之舞",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "近戰階段開始時選 6\" 內一個敵軍；本階段內友方色孽惡魔軍團近戰攻擊它致傷 +1，且它的近戰攻擊致傷 -1。"
@@ -5192,7 +5192,7 @@
         {
           "id": "cd-ab-skm",
           "nameEn": "Devastating Charge",
-          "nameZh": "毀滅衝鋒（率領血碾騎士近戰獲 [毀滅創傷]）",
+          "nameZh": "毀滅衝鋒",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "所屬單位結束衝鋒移動時，每個接戰敵軍須進行戰鬥震懾測試。"
@@ -5999,7 +5999,7 @@
         {
           "id": "cd-ab-sbp",
           "nameEn": "Jolly Gutpipes",
-          "nameZh": "歡快腸笛（率領瘟疫行者每回合三選一：近戰被命中 -1／+2\"M／敵戰震 -1）",
+          "nameZh": "歡快腸笛",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "帶領部隊時，全隊移動 +1\"，並可重擲突進擲骰。"
@@ -6517,7 +6517,7 @@
         {
           "id": "cd-ab-tw",
           "nameEn": "Tranceweaver",
-          "nameZh": "迷醉先攻（率領色孽魔姬獲 [先攻] 與陣亡反打）",
+          "nameZh": "迷醉先攻",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "攻擊命中擲 1 可重擲；目標在據點範圍內則可重擲命中。"
@@ -8691,7 +8691,7 @@
         {
           "id": "cd-ab-fl",
           "nameEn": "Bounding Leaps",
-          "nameZh": "彈跳飛躍（M9\" 飛行 ＋ 4++ ＋ 撤退仍可射擊的必中噴火小組）",
+          "nameZh": "彈跳飛躍",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "撤退後的回合仍可射擊。"
@@ -8787,7 +8787,7 @@
         {
           "id": "cd-ab-scr",
           "nameEn": "Slashing Dive",
-          "nameZh": "俯衝斬擊（M14\" 飛行飛越敵軍 4+ 炸致命傷 ＋ 4+ 反載具／怪獸）",
+          "nameZh": "俯衝斬擊",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "你的移動階段一般移動後，選一個被飛越的敵軍，每個模型擲 D6：每個 4+ 造成 1 點致命傷。"

@@ -1549,7 +1549,12 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             type="button"
             data-testid="dice-mark-acted"
             aria-pressed={Boolean(selectedLiveUnit[actedKey])}
-            onClick={() => onMarkActed(selectedLiveUnit.instanceId, !selectedLiveUnit[actedKey])}
+            onClick={() => {
+              const acted = !selectedLiveUnit[actedKey];
+              onMarkActed(selectedLiveUnit.instanceId, acted);
+              // 這顆鈕是「不擲了」：標好就收掉卡片，取消標記才留著
+              if (acted) onClose();
+            }}
             className="w-full min-h-[44px] rounded-xl border border-[var(--border-main)] text-sm font-bold text-[var(--text-muted)] cursor-pointer"
           >
             {selectedLiveUnit[actedKey] ? `✓ ${actedLabel}，點一下取消` : `不用擲了，標記這隊${actedLabel}`}

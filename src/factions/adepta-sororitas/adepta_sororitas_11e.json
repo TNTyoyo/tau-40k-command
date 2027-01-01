@@ -2201,7 +2201,7 @@
         {
           "id": "as-ab-auto-tapestry",
           "nameEn": "Auto-Tapestry of the Emperor's Judgement",
-          "nameZh": "帝皇審判織錦（全隊近戰 [毀滅創傷]）",
+          "nameZh": "帝皇審判織錦",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "帶領部隊且仍有 Aestred Thurga 時，全隊武器具 [DEVASTATING WOUNDS]。"
@@ -3304,7 +3304,7 @@
         {
           "id": "as-ab-litany-deeds",
           "nameEn": "Litany of Deeds",
-          "nameZh": "聖蹟禱詞（全隊 2+ 護甲／4+ 無敵）",
+          "nameZh": "聖蹟禱詞",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "本模型 12\" 內的修女會單位或模型被消滅而獲得奇蹟骰時，可重擲該骰。"

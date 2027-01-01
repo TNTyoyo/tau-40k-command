@@ -1065,7 +1065,7 @@
         {
           "id": "ae-st-seer-truth",
           "nameEn": "Unshrouded Truth (Fate 3)",
-          "nameZh": "揭露真相（命運骰 3・傳送深打！）",
+          "nameZh": "揭露真相",
           "cp": 1,
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
@@ -7232,7 +7232,7 @@
         {
           "id": "ae-ab-cvr-sc",
           "nameEn": "Reavers of the Void",
-          "nameZh": "虛空掠奪者（斥候 7\"）",
+          "nameZh": "虛空掠奪者",
           "type": "datasheet",
           "textEn": "See the official 11th Edition datasheet for the full wording.",
           "textZh": "攻擊命中擲 1 可重擲；目標在據點範圍內則可重擲命中。"

@@ -1194,6 +1194,8 @@ export const useAppStore = create<AppStoreState>()(
           const isPlainStep =
             get().hudViewMode === 'guided' && (before.phase !== after.phase || before.round !== after.round);
           if (!isPlainStep) get().showToast(label, 'info', UNDO_TOAST_MS);
+          // 換了步驟就收掉上一個提示，不然它的「復原」退掉的是換步驟
+          else if (get().toast?.action === 'undo') get().dismissToast();
         } else if (!undoOffered && get().toast?.action === 'undo') {
           // Its button would now undo this newer change instead of the one it names
           get().dismissToast();
