@@ -17,12 +17,16 @@ export interface AttackCalcInput {
   moved3OrLess: boolean; // 11e HEAVY
   rerollHits: 'none' | 'ones' | 'all';
   rerollWounds: 'none' | 'ones' | 'all';
+  /** 命中骰、致傷骰的加減（±1）；掩體改的是 BS，另外算 */
+  hitModifier?: number;
+  woundModifier?: number;
   extraKeywords?: string[]; // e.g., Mont'ka LETHAL HITS or Kauyon SUSTAINED HITS 2
   /** 目標的關鍵字，給 [ANTI] 和「致命命中：步兵」這類能力用；不知道就不給 */
   targetKeywords?: string[];
 }
 
 export interface AttackCalcOutput {
+  /** 改過的 BS／WS，還沒算命中骰的加減 */
   effectiveSkill: string;
   hitRatePct: number;
   woundNeeded: number;
@@ -55,6 +59,10 @@ export function getWoundRollNeeded(strength: number, toughness: number): number 
   if (strength * 2 <= toughness) return 6;
   return 5;
 }
+
+/** 骰面 1 一定失敗、6 一定成功，所以加減之後門檻只會在 2 到 6 之間 */
+export const withRollModifier = (need: number, modifier = 0): number =>
+  modifier ? Math.min(6, Math.max(2, need - modifier)) : need;
 
 function hasKw(kws: string[], target: string): boolean {
   const u = target.toUpperCase();
@@ -154,7 +162,10 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
   const expectedAttacks = (expectedDiceValue(input.weapon.attacks) + bonusAtk) * Math.max(1, input.weaponCount);
   // 24.03：對的目標，未修正擲到 Y+ 就是暴擊致傷，一定成功
   const critWoundNeeded = getCritWoundNeeded(kws, input.targetKeywords);
-  const woundNeeded = Math.min(getWoundRollNeeded(input.weapon.strength, input.targetToughness), critWoundNeeded);
+  const woundNeeded = Math.min(
+    withRollModifier(getWoundRollNeeded(input.weapon.strength, input.targetToughness), input.woundModifier),
+    critWoundNeeded
+  );
   if (critWoundNeeded < 6) activeTags.push(`ANTI ${critWoundNeeded}+`);
   const saveAfterAp = input.targetSave - input.weapon.ap;
   const effectiveSave = Math.min(saveAfterAp, input.targetInvuln ?? 7);
@@ -162,7 +173,7 @@ export function calculateQuickAttack11e(input: AttackCalcInput): AttackCalcOutpu
   let pHit = 1;
   let pCritHit = 0;
   if (!isTorrent) {
-    const base = Math.max(0, (7 - skillNum) / 6);
+    const base = Math.max(0, (7 - withRollModifier(skillNum, input.hitModifier)) / 6);
     const crit = 1 / 6;
     if (input.rerollHits === 'ones') {
       pHit = base + (1 / 6) * base;

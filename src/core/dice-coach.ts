@@ -3,6 +3,7 @@ import {
   calculateQuickAttack11e,
   expectedDiceValue,
   getWoundRollNeeded,
+  withRollModifier,
 } from './math-engine.ts';
 import { applyTargetKeywords, describeTargetZh, getAntiKeywords, getCritWoundNeeded, getKeywordAmount, matchesTarget } from './weapon-keywords.ts';
 
@@ -104,6 +105,9 @@ export interface DiceCoachInput {
   observerHasMarkerlight?: boolean;
   withinHalfRange?: boolean;
   moved3OrLess?: boolean;
+  /** 命中骰、致傷骰的加減（玩家自己選的，最多 ±1）。掩體改的是 BS，不算在這裡 */
+  hitModifier?: number;
+  woundModifier?: number;
   extraKeywords?: string[];
   /** 目標的關鍵字（整支部隊的都算），給 [ANTI] 用；不知道就不給 */
   targetKeywords?: string[];
@@ -136,6 +140,8 @@ export interface DiceCoachStep {
 export interface DiceCoachPlan {
   isMelee: boolean;
   effectiveSkill: string;
+  /** 命中骰、致傷骰面要擲到幾：掩體、反○○ 和 ±1 都算進去了。畫面和擲骰器都用這兩個 */
+  hitNeeded: number;
   woundNeeded: number;
   effectiveSave: number;
   ignoresCoverNegatedByStealth: boolean;
@@ -153,6 +159,11 @@ export interface DiceCoachPlan {
   carried: { hits: number; wounds: number; failedSaves: number };
   steps: [DiceCoachStep, DiceCoachStep, DiceCoachStep, DiceCoachStep];
 }
+
+const modifierZh = (what: string, need: number, before: number, modifier = 0) =>
+  modifier
+    ? `別的規則讓${what}骰${modifier > 0 ? '加' : '減'} 1，${need === before ? `門檻還是 ${need}+` : `所以骰面 ${need}+ 就算過`}。`
+    : '';
 
 function hasKw(kws: string[], target: string): boolean {
   const u = target.toUpperCase();
@@ -210,9 +221,14 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     moved3OrLess: Boolean(input.moved3OrLess),
     rerollHits: 'none',
     rerollWounds: 'none',
+    hitModifier: input.hitModifier,
+    woundModifier: input.woundModifier,
     extraKeywords: input.extraKeywords,
     targetKeywords: input.targetKeywords,
   });
+
+  const skillNeeded = parseInt(calc.effectiveSkill, 10);
+  const hitNeeded = isTorrent || !skillNeeded ? 7 : withRollModifier(skillNeeded, input.hitModifier);
 
   const baseAtkExpr = input.weapon.attacks.trim().toUpperCase();
   // 半距內的 [RAPID FIRE D6+3] 也要擲骰才知道多幾顆
@@ -304,8 +320,8 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     titleEn: 'Hit Roll',
     diceCountLabel,
     ...(isTorrent ? { diceCaptionZh: isFixedNumeric ? '攻擊數（不用擲）' : '攻擊數', thresholdCaptionZh: '命中' } : {}),
-    thresholdLabel: isTorrent ? '自動命中' : calc.effectiveSkill,
-    plainExplainZh: hitExplainZh,
+    thresholdLabel: isTorrent ? '自動命中' : hitNeeded < 7 ? `${hitNeeded}+` : calc.effectiveSkill,
+    plainExplainZh: hitExplainZh + (isTorrent ? '' : modifierZh('命中', hitNeeded, skillNeeded, input.hitModifier)),
     remindersZh: hitReminders,
     isAutoSuccess: isTorrent,
   };
@@ -314,7 +330,8 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   const baseWoundNeeded = getWoundRollNeeded(input.weapon.strength, input.targetToughness);
   // 24.03：對的目標，未修正擲到 Y+ 就是暴擊致傷，不管韌性多高
   const critWoundNeeded = getCritWoundNeeded(kws, input.targetKeywords);
-  const woundNeeded = Math.min(baseWoundNeeded, critWoundNeeded);
+  const unmodifiedWound = Math.min(baseWoundNeeded, critWoundNeeded);
+  const woundNeeded = calc.woundNeeded;
   const usedAnti = getAntiKeywords(kws).find(
     (a) => a.value === critWoundNeeded && matchesTarget(a.target, input.targetKeywords ?? [])
   );
@@ -328,7 +345,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   else woundRelationZh = `力量 S${s} 小於目標韌性 T${t}，5+ 致傷`;
 
   const antiHelps = usedAnti && critWoundNeeded < baseWoundNeeded;
-  if (antiHelps) woundRelationZh = `${woundRelationZh}。但這把剋${describeTargetZh(usedAnti.target)}，改成 ${woundNeeded}+ 就致傷`;
+  if (antiHelps) woundRelationZh = `${woundRelationZh}。但這把剋${describeTargetZh(usedAnti.target)}，改成 ${critWoundNeeded}+ 就致傷`;
   const critZh = critWoundNeeded < 6 ? `${critWoundNeeded} 以上` : '6 ';
 
   const woundReminders: string[] = [];
@@ -360,7 +377,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
     titleEn: 'Wound Roll',
     diceCountLabel: `${woundInputCount} 顆`,
     thresholdLabel: `${woundNeeded}+`,
-    plainExplainZh: `${woundRelationZh}。拿剛才命中的那幾顆，擲致傷骰；沒過的移開。`,
+    plainExplainZh: `${woundRelationZh}。${modifierZh('致傷', woundNeeded, unmodifiedWound, input.woundModifier)}拿剛才命中的那幾顆，擲致傷骰；沒過的移開。`,
     remindersZh: woundReminders,
   };
 
@@ -459,6 +476,7 @@ export function buildDiceCoachPlan(input: DiceCoachInput): DiceCoachPlan {
   return {
     isMelee,
     effectiveSkill: isTorrent ? 'AUTO' : calc.effectiveSkill,
+    hitNeeded,
     woundNeeded,
     effectiveSave,
     ignoresCoverNegatedByStealth: calc.ignoresCoverNegatedByStealth,

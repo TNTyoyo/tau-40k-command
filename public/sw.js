@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'tau-tactical-command-v10';
+const CACHE_VERSION = 'tau-tactical-command-v11';
 const PRECACHE_URLS = [
   './manifest.json',
   './icon.svg',
@@ -9,19 +9,24 @@ const PRECACHE_URLS = [
 // Some hosts send "Vary: Origin", which would make cached module scripts never match.
 // Only ever read our own version: a leftover cache could hold an index.html from an older build
 const MATCH = { ignoreVary: true, cacheName: CACHE_VERSION };
+// A server that answers this late counts as down when an offline copy is at hand
+const PAGE_TIMEOUT_MS = 4000;
 const isHashedAsset = (url) => url.pathname.includes('/assets/');
 
 // Stores index.html only after every hashed JS/CSS file it needs is cached, so an offline
 // start never gets a page whose script is missing. Then drops files from older builds.
 async function cacheAppShell(indexResponse) {
+  // A redirected page is somebody else's (a Wi-Fi sign-in page, for example)
+  if (!indexResponse.ok || indexResponse.type !== 'basic' || indexResponse.redirected) throw new Error('not our page');
   const cache = await caches.open(CACHE_VERSION);
   const html = await indexResponse.clone().text();
   const assets = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map(
     (m) => new URL(m[1], self.registration.scope).href
   );
+  if (!assets.some((href) => href.endsWith('.js'))) throw new Error('not our page');
   await Promise.all(
     assets.map(async (href) => {
-      if (!(await cache.match(href, MATCH))) await cache.add(href);
+      if (!(await cache.match(href, MATCH))) await cache.add(href); // rejects on an error status
     })
   );
   await cache.put('./index.html', indexResponse);
@@ -37,7 +42,6 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(CACHE_VERSION);
       await cache.addAll(PRECACHE_URLS);
       const index = await fetch('./index.html', { cache: 'no-cache' });
-      if (!index.ok) throw new Error('index.html unavailable');
       await cacheAppShell(index);
       await self.skipWaiting();
     })()
@@ -55,6 +59,18 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// The newest page when the server answers properly; the offline copy when it is unreachable,
+// failing (5xx) or silent. A late answer still refreshes the offline copy for next time.
+async function openPage(req, event) {
+  const network = fetch(req);
+  event.waitUntil(network.then((res) => cacheAppShell(res.clone())).catch(() => {}));
+  const offline = await caches.match('./index.html', MATCH);
+  if (!offline) return network;
+  const late = new Promise((done) => setTimeout(() => done(null), PAGE_TIMEOUT_MS));
+  const res = await Promise.race([network, late]).catch(() => null);
+  return res && res.status < 500 ? res : offline;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -66,16 +82,7 @@ self.addEventListener('fetch', (event) => {
 
   // Navigation requests: network-first with offline index.html fallback
   if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.ok && res.type === 'basic') {
-            event.waitUntil(cacheAppShell(res.clone()).catch(() => {}));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html', MATCH))
-    );
+    event.respondWith(openPage(req, event));
     return;
   }
 

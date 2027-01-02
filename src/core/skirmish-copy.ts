@@ -1,8 +1,8 @@
 import {
-  bestCharge, bestShot, canReroll, chargeChance, chargeNeed, chargeTargets, closest, currentSquad, expectFight, expectShots,
+  bestCharge, bestShot, canReroll, controlAt, chargeChance, chargeNeed, chargeTargets, closest, currentSquad, expectFight, expectShots,
   fightTargets, getSkirmishOutcome, isWipeout, modelsOf, moveOptions, nodeOf, planShots, POINTS_PER_OBJECTIVE, saveNeed, shootTargets,
   SKIRMISH_ROUNDS, squadOf, woundNeed,
-  type MoveReason, type SkirmishEvent, type SkirmishSquad, type SkirmishState, type SquadId,
+  type MoveOption, type MoveReason, type SkirmishEvent, type SkirmishSquad, type SkirmishState, type SquadId,
 } from './skirmish.ts';
 import { nodeNameZh, SKIRMISH_OBJECTIVES, type SkirmishNode } from '../data/skirmish-table.ts';
 
@@ -42,17 +42,21 @@ function placeZh(q: SkirmishSquad, node: SkirmishNode): string {
 function eventZh(s: SkirmishState, e: SkirmishEvent): string {
   switch (e.kind) {
     case 'moved':
-      return `${e.moves.map(({ id, node }) => {
+      return `${e.moves.map(({ id, node, short }) => {
         const q = squadOf(s, id);
-        return `${squadZh(q)}${node ? `走到${placeZh(q, node)}` : '留在原地'}`;
+        return `${squadZh(q)}${node ? `${short ? '往' : '走到'}${placeZh(q, node)}${short ? '前進' : ''}` : '留在原地'}`;
       }).join('，')}。`;
     case 'charged': {
       const total = `${e.dice[0]}＋${e.dice[1]}＝${e.dice[0] + e.dice[1]}`;
-      return `${squadZh(squadOf(s, e.from))}衝鋒，擲出 ${total}，要 ${e.need}：${e.ok ? '衝到了！' : '不夠遠，留在原地。'}`;
+      return `${squadZh(squadOf(s, e.from))}衝鋒，${e.rerolled ? '重擲出' : '擲出'} ${total}，要 ${e.need}：${e.ok ? '衝到了！' : '不夠遠，留在原地。'}`;
     }
     default: {
       const [from, to] = [squadZh(squadOf(s, e.from)), squadZh(squadOf(s, e.to))];
       if (e.left === 0) return `${from}把${to}全打倒了！`;
+      // 一個人不只 1 滴血時，不說清楚會覺得扣的血和倒下的人數對不起來
+      const each = squadOf(s, e.to).woundsEach;
+      const why = e.lost > 0 && each > 1 ? `${to}扣 ${e.lost} 滴血，每人有 ${each} 滴：` : '';
+      if (why) return e.killed ? `${why}倒下 ${e.killed} 個，還剩 ${e.left} 個。` : `${why}還沒有人倒下。`;
       return e.killed ? `${from}打倒${to} ${e.killed} 個，還剩 ${e.left} 個。` : `${from}沒有打倒任何人。`;
     }
   }
@@ -65,6 +69,8 @@ const MOVE_ADVICE: Record<MoveReason, (where: string) => string> = {
   charge: (w) => `${w}，等一下比較容易衝到敵人。`,
   shoot: (w) => `${w}，這裡打得到敵人。`,
   cover: (w) => `${w}，比較不會被打。`,
+  closer: (w) => `${w}，這次走不到，先靠近一點。`,
+  none: (w) => `${w}，現在去哪裡都差不多。`,
 };
 
 function moveNote(node: SkirmishNode | null, q: SkirmishSquad): string {
@@ -82,14 +88,15 @@ function moveCopy(s: SkirmishState, q: SkirmishSquad): SkirmishCopy {
   const stay = options.find((o) => !o.node)!;
   if (!shown.includes(stay)) shown[MAX_MOVES - 1] = stay;
   const best = options[0];
+  const nameOf = (o: MoveOption) => (o.node ? `${o.short ? '往' : ''}${nodeNameZh(o.node)}` : '留在原地');
   return {
     stageZh: '移動',
     nowZh: `${squadZh(q)}要去哪？最多走 ${q.move} 吋。`,
-    adviceZh: MOVE_ADVICE[best.reason](best.node ? nodeNameZh(best.node) : '留在原地'),
+    adviceZh: MOVE_ADVICE[best.reason](nameOf(best)),
     choices: shown.map((o) => ({
       action: { kind: 'move', id: q.id, node: o.node },
-      labelZh: o.node ? nodeNameZh(o.node) : '留在原地',
-      noteZh: moveNote(o.node, q),
+      labelZh: nameOf(o),
+      noteZh: o.short ? `走 ${q.move} 吋，還沒到` : moveNote(o.node, q),
       best: o === best,
     })),
   };
@@ -169,7 +176,7 @@ function attackCopy(s: SkirmishState): SkirmishCopy {
   const adviceZh = again.length ? '擲得比平均差，花 1 點指揮點重擲。' : undefined;
   const next = (labelZh: string): SkirmishChoice => ({ action: { kind: 'roll' }, labelZh, noteZh: again.length ? '不重擲' : undefined, best: !again.length });
   if (a.stage === 'apply') {
-    return { stageZh, happenedZh: `${a.pending} 發沒擋下。`, nowZh: '每一發扣 1 滴血。', adviceZh, choices: [...again, next(`扣 ${a.pending} 滴血`)] };
+    return { stageZh, happenedZh: `${a.pending} 發沒擋下。`, nowZh: to.woundsEach > 1 ? `每一發扣 1 滴血，每人有 ${to.woundsEach} 滴。` : '每一發扣 1 滴血，扣到就倒下。', adviceZh, choices: [...again, next(`扣 ${a.pending} 滴血`)] };
   }
   if (a.pending === 0) {
     return { stageZh, happenedZh: a.stage === 'wound' ? '一發都沒打中。' : '沒有一發打得傷。', nowZh: '要重擲 1 顆，還是算了？', adviceZh, choices: [...again, next('算了')] };
@@ -188,6 +195,24 @@ function attackCopy(s: SkirmishState): SkirmishCopy {
   return to.side === 'me'
     ? { stageZh, happenedZh: `${squadZh(from)}有 ${a.pending} 發打得傷你的${roleZh(to)}。`, nowZh: `換你擲護甲，${saveZh}。`, choices: [next(`擲護甲 ${a.pending} 顆`)] }
     : { stageZh, happenedZh: `${a.pending} 發打得傷。`, nowZh: `換對手擲護甲，${saveZh}。`, adviceZh, choices: [...again, next(`看對手擲 ${a.pending} 顆`)] };
+}
+
+/** 花了 1 點之後先講結果；沒過的時候不說，看起來像沒反應 */
+function rerolledZh(s: SkirmishState): string {
+  const row = s.rolls.find((r) => r.rerolled !== undefined);
+  if (!row) return '';
+  const value = row.values[row.rerolled!];
+  return `重擲出 ${value}，${value >= row.need ? '過了！' : '還是沒過。'}`;
+}
+
+/** 有人拿 0 分時說原因：人數一樣、對手比較多、還是沒人站上去 */
+function whyNoPointsZh(s: SkirmishState): string {
+  const counts = SKIRMISH_OBJECTIVES.map((o) => ({ nameZh: o.nameZh, ...controlAt(s, o.at) }));
+  const tied = counts.filter((c) => c.me > 0 && c.me === c.foe);
+  if (tied.length) return `${tied.map((c) => c.nameZh).join('、')}兩邊人數一樣，那裡誰都沒分。`;
+  if (s.gained!.me > 0) return '';
+  const beaten = counts.find((c) => c.me > 0);
+  return beaten ? `${beaten.nameZh}對手的人比較多，你沒分。` : '你沒有人站在據點上，所以沒分。';
 }
 
 const FOE_NOW = {
@@ -214,18 +239,21 @@ function endCopy(s: SkirmishState): SkirmishCopy {
 /** 這一刻畫面上要講的話和可以按的按鈕 */
 export function getSkirmishCopy(s: SkirmishState): SkirmishCopy {
   if (s.phase === 'over') return endCopy(s);
-  const happenedZh = s.event ? eventZh(s, s.event) : undefined;
+  const happenedZh = s.event ? `${rerolledZh(s)}${eventZh(s, s.event)}` : undefined;
   if (s.phase === 'round-end') {
     const g = s.gained!;
     const last = s.round >= SKIRMISH_ROUNDS || isWipeout(s);
     return {
       stageZh: '算分',
       happenedZh,
-      nowZh: `第 ${s.round} 輪結束，看誰站住據點，一個 ${POINTS_PER_OBJECTIVE} 分。你拿 ${g.me} 分，對手拿 ${g.foe} 分。`,
+      nowZh: `第 ${s.round} 輪結束，看誰站住據點，一個 ${POINTS_PER_OBJECTIVE} 分。你拿 ${g.me} 分，對手拿 ${g.foe} 分。${whyNoPointsZh(s)}`,
       choices: [{ action: { kind: 'next' }, labelZh: last ? '看結果' : `開始第 ${s.round + 1} 輪`, best: true }],
     };
   }
-  if (s.attack) return attackCopy(s);
+  if (s.attack) {
+    const copy = attackCopy(s);
+    return { ...copy, happenedZh: `${rerolledZh(s)}${copy.happenedZh}` };
+  }
   if (s.charge) {
     const { dice, need } = s.charge;
     return {
@@ -237,7 +265,8 @@ export function getSkirmishCopy(s: SkirmishState): SkirmishCopy {
   }
   const q = currentSquad(s)!;
   if (q.side === 'foe') {
-    const [nowZh, labelZh] = FOE_NOW[s.phase];
+    const [usualZh, labelZh] = FOE_NOW[s.phase];
+    const nowZh = s.round === 1 && s.turn === s.first && s.phase === 'move' ? '這場對手先動。先看他怎麼走。' : usualZh;
     return { stageZh: s.turn === 'foe' ? `對手${STAGE[s.phase]}` : STAGE[s.phase], happenedZh, nowZh, choices: [{ action: { kind: 'foe' }, labelZh, best: true }] };
   }
   const copy = { move: moveCopy, shoot: shootCopy, charge: chargeCopy, fight: fightCopy }[s.phase](s, q);

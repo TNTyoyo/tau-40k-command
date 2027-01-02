@@ -41,20 +41,27 @@ export interface ReactionOption {
   blockedZh?: string;
 }
 
-/** Each player can use the same Stratagem only once per phase (15.01). */
-export function usedThisPhase(battle: ActiveBattleState, strat: Stratagem): boolean {
+/** This player's log lines about using the Stratagem; only the newest 50 lines of a battle are kept. */
+function getUses(battle: ActiveBattleState, strat: Stratagem) {
   const name = `發動「${strat.nameZh ?? strat.nameEn}」`;
   const viewer = battle.viewingPlayer ?? 'A';
-  return battle.logs.some(
-    (l) =>
-      l.round === battle.round &&
-      l.turn === battle.activeTurn &&
-      l.phase === battle.phase &&
-      // On a shared phone "opponent's turn" means a different player depending on who is on screen
-      (l.by === undefined || l.by === viewer) &&
-      l.message.startsWith(name)
+  // On a shared phone "opponent's turn" means a different player depending on who is on screen
+  return battle.logs.filter((l) => (l.by === undefined || l.by === viewer) && l.message.startsWith(name));
+}
+
+/** Each player can use the same Stratagem only once per phase (15.01). */
+export function usedThisPhase(battle: ActiveBattleState, strat: Stratagem): boolean {
+  return getUses(battle, strat).some(
+    (l) => l.round === battle.round && l.turn === battle.activeTurn && l.phase === battle.phase
   );
 }
+
+export const spentKey = (battle: ActiveBattleState, strat: Stratagem) => `${battle.viewingPlayer ?? 'A'}:${strat.id}`;
+
+/** 整場限一次的用掉了沒。更新前開打的對戰沒有 spentStratagems，改看對戰紀錄。 */
+const usedThisBattle = (battle: ActiveBattleState, strat: Stratagem): boolean =>
+  Boolean(strat.oncePerBattle) &&
+  (Boolean(battle.spentStratagems?.includes(spentKey(battle, strat))) || getUses(battle, strat).length > 0);
 
 /**
  * Why a Stratagem cannot be used right now, in the player's words; undefined when it can.
@@ -73,6 +80,7 @@ export function getStratagemBlockZh(
   const targets = alive.filter((u) => u.deploymentStatus === 'board' && !u.embarkedInInstanceId);
   const keywordsOf = (u: LiveUnitState) => unitMap.get(u.unitId)?.keywords.map((k) => k.toUpperCase()) ?? [];
 
+  if (usedThisBattle(battle, strat)) return '已經用過，整場只能用一次';
   if (usedThisPhase(battle, strat)) return '這個階段已經用過';
   if (strat.id === RAPID_INGRESS_ID && battle.round === 1) return '第 1 輪不能用';
   if (strat.id === RAPID_INGRESS_ID && !hasReserves) return '你沒有預備隊';

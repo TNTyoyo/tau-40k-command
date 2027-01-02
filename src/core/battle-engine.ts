@@ -505,301 +505,149 @@ export function changePhaseActionMarks(battle: ActiveBattleState, nextPhase: Pha
   };
 }
 
+/**
+ * Runs a reset for both players. Each army rule keeps its data in the view of the player it belongs to,
+ * so a shared phone (showing one player at a time) would otherwise skip whoever is not on screen.
+ */
+function forBothPlayers(
+  battle: ActiveBattleState,
+  reset: (view: ActiveBattleState) => ActiveBattleState
+): ActiveBattleState {
+  const shown = reset(battle);
+  if (!shown.players) return shown;
+  const other = (shown.viewingPlayer ?? 'A') === 'A' ? 'B' : 'A';
+  const hidden = reset(switchBattleViewingPlayer(shown, other));
+  return {
+    ...shown,
+    logs: hidden.logs,
+    players: { ...shown.players, [other]: syncTopLevelToPlayerSlots(hidden).players![other] },
+  };
+}
+
+/** Choices that only last one phase. */
+function clearPhaseLocks(view: ActiveBattleState): ActiveBattleState {
+  switch (view.factionId) {
+    case 'aeldari':
+      return { ...view, battleFocus: clearBattleFocusPhaseLocks(view.battleFocus) };
+    case 'drukhari':
+      return { ...view, powerFromPain: clearEmpoweredUnitsOnPhaseChange(view.powerFromPain) };
+    case 'emperors-children':
+      return { ...view, thrillSeekers: clearTargetedEnemiesThisPhase(view.thrillSeekers) };
+    default:
+      return view;
+  }
+}
+
+/** One player's side of a turn change; `view.activeTurn` already says whose turn begins. */
+function resetForNewTurn(view: ActiveBattleState, isNewRound: boolean): ActiveBattleState {
+  const next: ActiveBattleState = {
+    ...clearPhaseLocks(view),
+    ftgg: { spottedTargets: [], guidedUnitIds: [] },
+    // isBattleShocked intentionally NOT cleared (11th Edition rule!)
+    liveUnits: view.liveUnits.map((u) => ({
+      ...u,
+      stratagemLockedThisPhase: false,
+      hasMoved: false,
+      hasShot: false,
+      hasCharged: false,
+      chargeFailed: false,
+      hasPerformedAction: false,
+    })),
+  };
+  const { factionId, round } = next;
+  if (factionId === 'orks') return tickWaaaghOnTurnSwitch(next);
+  if (isNewRound && factionId === 'world-eaters') {
+    return { ...next, blessingsOfKhorne: resetBlessingsForNewRound(next.blessingsOfKhorne, round) };
+  }
+  if (isNewRound && factionId === 'aeldari') {
+    return { ...next, battleFocus: resetBattleFocusForNewRound(next.battleFocus, round) };
+  }
+  if (next.activeTurn !== 'mine') return next;
+  if (factionId === 'adeptus-custodes') return readyAllKatahUnits(next, getFactionById(factionId), false);
+  if (isSpaceMarinesFamily(factionId)) return expireCombatDoctrineOnMyCommandStart(next);
+  if (factionId === 'astra-militarum') {
+    return { ...next, voiceOfCommand: clearAllGuardOrdersOnMyCommandStart(next.voiceOfCommand, round) };
+  }
+  if (factionId === 'thousand-sons') {
+    return { ...next, cabalRituals: resetCabalRitualsForNewTurn(next.cabalRituals, round) };
+  }
+  return next;
+}
+
+/** Every way of ending a turn goes through here, so none of them can forget a reset. */
+function beginNextTurn(current: ActiveBattleState, describeZh: (battle: ActiveBattleState, round: number) => string): ActiveBattleState {
+  const battle = clearPhaseActionMarks(current);
+  if (isFinalTurn(battle)) return finishBattle(battle);
+  const activeTurn = battle.activeTurn === 'mine' ? 'opponent' : 'mine';
+  // The round ends with the turn of whoever went second
+  const isNewRound = (battle.activeTurn === 'mine') !== battle.goingFirst;
+  const round = isNewRound ? Math.min(5, battle.round + 1) : battle.round;
+  return forBothPlayers(
+    {
+      ...battle,
+      round,
+      activeTurn,
+      phase: 'command',
+      phaseMarks: undefined,
+      savedFtgg: undefined,
+      logs: [
+        {
+          id: `log-turn-${Date.now()}`,
+          timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
+          round,
+          turn: activeTurn,
+          phase: 'command',
+          message: describeZh(battle, round),
+        },
+        ...battle.logs.slice(0, 49),
+      ],
+    },
+    (view) => resetForNewTurn(view, isNewRound)
+  );
+}
+
 export function advanceBattlePhase(current: ActiveBattleState): ActiveBattleState {
   if (current.isFinished) return current;
-  const battle = clearPhaseActionMarks(current);
-  if (battle.phase === PHASE_ORDER[PHASE_ORDER.length - 1] && isFinalTurn(battle)) {
-    return finishBattle(battle);
+  const idx = PHASE_ORDER.indexOf(current.phase);
+  if (idx >= PHASE_ORDER.length - 1) {
+    return beginNextTurn(
+      current,
+      (b, round) => `進入第 ${round} 輪 — ${getTurnOwnerZh(b, b.activeTurn === 'mine' ? 'opponent' : 'mine')}回合`
+    );
   }
-  const idx = PHASE_ORDER.indexOf(battle.phase);
-  // Clear 11e per-phase stratagem locks and FTGG state on phase transition
-  const unlockedUnits = battle.liveUnits.map((u) => ({
-    ...u,
-    stratagemLockedThisPhase: false,
-  }));
-  const clearedFtgg =
-    battle.phase === 'shooting'
-      ? { spottedTargets: [], guidedUnitIds: [] }
-      : battle.ftgg;
-
-  if (idx < PHASE_ORDER.length - 1) {
-    const nextPhase = PHASE_ORDER[idx + 1];
-    const moved = changePhaseActionMarks(current, nextPhase);
-    return {
+  const nextPhase = PHASE_ORDER[idx + 1];
+  const moved = changePhaseActionMarks(current, nextPhase);
+  return forBothPlayers(
+    {
       ...moved,
       phase: nextPhase,
-      ftgg: nextPhase === 'shooting' ? moved.ftgg : clearedFtgg,
-      battleFocus:
-        battle.factionId === 'aeldari'
-          ? clearBattleFocusPhaseLocks(battle.battleFocus)
-          : battle.battleFocus,
-      powerFromPain:
-        battle.factionId === 'drukhari'
-          ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
-          : battle.powerFromPain,
-      thrillSeekers:
-        battle.factionId === 'emperors-children'
-          ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
-          : battle.thrillSeekers,
-    };
-  }
-
-  // End of Fight phase -> switch turn or advance battle round
-  const isEndOfRound =
-    (battle.goingFirst && battle.activeTurn === 'opponent') ||
-    (!battle.goingFirst && battle.activeTurn === 'mine');
-
-  const nextTurn: 'mine' | 'opponent' = battle.activeTurn === 'mine' ? 'opponent' : 'mine';
-  const nextRound = isEndOfRound ? Math.min(5, battle.round + 1) : battle.round;
-
-  // Reset per-turn action flags, NOTE: isBattleShocked intentionally NOT cleared (11th Edition rule!)
-  const nextTurnUnits = unlockedUnits.map((u) => ({
-    ...u,
-    hasMoved: false,
-    hasShot: false,
-    hasCharged: false,
-    chargeFailed: false,
-    hasPerformedAction: false,
-  }));
-
-  const nextState: ActiveBattleState = {
-    ...battle,
-    round: nextRound,
-    activeTurn: nextTurn,
-    phase: 'command',
-    phaseMarks: undefined,
-    savedFtgg: undefined,
-    liveUnits: nextTurnUnits,
-    ftgg: { spottedTargets: [], guidedUnitIds: [] },
-    battleFocus:
-      battle.factionId === 'aeldari'
-        ? clearBattleFocusPhaseLocks(battle.battleFocus)
-        : battle.battleFocus,
-    powerFromPain:
-      battle.factionId === 'drukhari'
-        ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
-        : battle.powerFromPain,
-    thrillSeekers:
-      battle.factionId === 'emperors-children'
-        ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
-        : battle.thrillSeekers,
-    logs: [
-      {
-        id: `log-turn-${Date.now()}`,
-        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
-        round: nextRound,
-        turn: nextTurn,
-        phase: 'command',
-        message: `進入第 ${nextRound} 輪 — ${getTurnOwnerZh(battle, nextTurn)}回合`,
-      },
-      ...battle.logs.slice(0, 49),
-    ],
-  };
-
-  let resolvedState = nextState;
-  if (resolvedState.factionId === 'adeptus-custodes' && nextTurn === 'mine') {
-    resolvedState = readyAllKatahUnits(resolvedState, getFactionById(resolvedState.factionId), false);
-  }
-  if (resolvedState.factionId === 'orks') {
-    resolvedState = tickWaaaghOnTurnSwitch(resolvedState);
-  }
-  if (isSpaceMarinesFamily(resolvedState.factionId) && nextTurn === 'mine') {
-    resolvedState = expireCombatDoctrineOnMyCommandStart(resolvedState);
-  }
-  if (resolvedState.factionId === 'astra-militarum' && nextTurn === 'mine') {
-    resolvedState = {
-      ...resolvedState,
-      voiceOfCommand: clearAllGuardOrdersOnMyCommandStart(
-        resolvedState.voiceOfCommand,
-        nextRound
-      ),
-    };
-  }
-  if (resolvedState.factionId === 'world-eaters' && nextRound > battle.round) {
-    resolvedState = {
-      ...resolvedState,
-      blessingsOfKhorne: resetBlessingsForNewRound(resolvedState.blessingsOfKhorne, nextRound),
-    };
-  }
-  if (resolvedState.factionId === 'thousand-sons' && nextTurn === 'mine') {
-    resolvedState = {
-      ...resolvedState,
-      cabalRituals: resetCabalRitualsForNewTurn(resolvedState.cabalRituals, nextRound),
-    };
-  }
-  if (resolvedState.factionId === 'aeldari' && nextRound > battle.round) {
-    resolvedState = {
-      ...resolvedState,
-      battleFocus: resetBattleFocusForNewRound(resolvedState.battleFocus, nextRound),
-    };
-  }
-  return resolvedState;
+      ftgg:
+        nextPhase === 'shooting'
+          ? moved.ftgg
+          : current.phase === 'shooting'
+            ? { spottedTargets: [], guidedUnitIds: [] }
+            : current.ftgg,
+    },
+    clearPhaseLocks
+  );
 }
 
 /**
  * One-click transition from Opponent Turn directly back to My Turn (Command Phase).
  * If I went first, switching from Opponent Turn to My Turn advances the Battle Round by +1 (max 5).
- * If Opponent went first, switching to My Turn stays in the same Battle Round.
- * Preserves 11e Battle-shock state (never auto-cleared).
  */
 export function switchToMyTurn(current: ActiveBattleState): ActiveBattleState {
   if (current.activeTurn === 'mine') return current;
-  if (isFinalTurn(current)) return finishBattle(current);
-
-  const battle = clearPhaseActionMarks(current);
-  const nextRound = battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
-  const nextTurnUnits = battle.liveUnits.map((u) => ({
-    ...u,
-    stratagemLockedThisPhase: false,
-    hasMoved: false,
-    hasShot: false,
-    hasCharged: false,
-    chargeFailed: false,
-    hasPerformedAction: false,
-  }));
-
-  let nextState: ActiveBattleState = {
-    ...battle,
-    round: nextRound,
-    activeTurn: 'mine',
-    phase: 'command',
-    phaseMarks: undefined,
-    savedFtgg: undefined,
-    liveUnits: nextTurnUnits,
-    ftgg: { spottedTargets: [], guidedUnitIds: [] },
-    battleFocus:
-      battle.factionId === 'aeldari'
-        ? clearBattleFocusPhaseLocks(battle.battleFocus)
-        : battle.battleFocus,
-    powerFromPain:
-      battle.factionId === 'drukhari'
-        ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
-        : battle.powerFromPain,
-    thrillSeekers:
-      battle.factionId === 'emperors-children'
-        ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
-        : battle.thrillSeekers,
-    logs: [
-      {
-        id: `log-switch-myturn-${Date.now()}`,
-        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
-        round: nextRound,
-        turn: 'mine',
-        phase: 'command',
-        message: `一鍵切回${getTurnOwnerZh(battle, 'mine')}回合 — 第 ${nextRound} 輪指揮階段`,
-      },
-      ...battle.logs.slice(0, 49),
-    ],
-  };
-
-  if (nextState.factionId === 'adeptus-custodes') {
-    nextState = readyAllKatahUnits(nextState, getFactionById(nextState.factionId), false);
-  }
-  if (nextState.factionId === 'orks') {
-    nextState = tickWaaaghOnTurnSwitch(nextState);
-  }
-  if (isSpaceMarinesFamily(nextState.factionId)) {
-    nextState = expireCombatDoctrineOnMyCommandStart(nextState);
-  }
-  if (nextState.factionId === 'astra-militarum') {
-    nextState = {
-      ...nextState,
-      voiceOfCommand: clearAllGuardOrdersOnMyCommandStart(nextState.voiceOfCommand, nextRound),
-    };
-  }
-  if (nextState.factionId === 'world-eaters' && nextRound > battle.round) {
-    nextState = {
-      ...nextState,
-      blessingsOfKhorne: resetBlessingsForNewRound(nextState.blessingsOfKhorne, nextRound),
-    };
-  }
-  if (nextState.factionId === 'thousand-sons') {
-    nextState = {
-      ...nextState,
-      cabalRituals: resetCabalRitualsForNewTurn(nextState.cabalRituals, nextRound),
-    };
-  }
-  if (nextState.factionId === 'aeldari' && nextRound > battle.round) {
-    nextState = {
-      ...nextState,
-      battleFocus: resetBattleFocusForNewRound(nextState.battleFocus, nextRound),
-    };
-  }
-  return nextState;
+  return beginNextTurn(current, (b, round) => `一鍵切回${getTurnOwnerZh(b, 'mine')}回合 — 第 ${round} 輪指揮階段`);
 }
 
 /**
  * One-click transition from My Turn directly to Opponent Turn (Command Phase).
- * If Opponent went first (goingFirst === false), ending My Turn advances the Battle Round by +1 (max 5).
- * If I went first (goingFirst === true), switching to Opponent Turn stays in the same Battle Round.
- * Preserves 11e Battle-shock state (never auto-cleared).
+ * If Opponent went first, ending My Turn advances the Battle Round by +1 (max 5).
  */
 export function switchToOpponentTurn(current: ActiveBattleState): ActiveBattleState {
   if (current.activeTurn === 'opponent') return current;
-  if (isFinalTurn(current)) return finishBattle(current);
-
-  const battle = clearPhaseActionMarks(current);
-  const nextRound = !battle.goingFirst ? Math.min(5, battle.round + 1) : battle.round;
-  const nextTurnUnits = battle.liveUnits.map((u) => ({
-    ...u,
-    stratagemLockedThisPhase: false,
-    hasMoved: false,
-    hasShot: false,
-    hasCharged: false,
-    chargeFailed: false,
-    hasPerformedAction: false,
-  }));
-
-  let nextState: ActiveBattleState = {
-    ...battle,
-    round: nextRound,
-    activeTurn: 'opponent',
-    phase: 'command',
-    phaseMarks: undefined,
-    savedFtgg: undefined,
-    liveUnits: nextTurnUnits,
-    ftgg: { spottedTargets: [], guidedUnitIds: [] },
-    battleFocus:
-      battle.factionId === 'aeldari'
-        ? clearBattleFocusPhaseLocks(battle.battleFocus)
-        : battle.battleFocus,
-    powerFromPain:
-      battle.factionId === 'drukhari'
-        ? clearEmpoweredUnitsOnPhaseChange(battle.powerFromPain)
-        : battle.powerFromPain,
-    thrillSeekers:
-      battle.factionId === 'emperors-children'
-        ? clearTargetedEnemiesThisPhase(battle.thrillSeekers)
-        : battle.thrillSeekers,
-    logs: [
-      {
-        id: `log-switch-oppturn-${Date.now()}`,
-        timestamp: new Date().toLocaleTimeString('zh-TW', { hour12: false }),
-        round: nextRound,
-        turn: 'opponent',
-        phase: 'command',
-        message: `一鍵切至${getTurnOwnerZh(battle, 'opponent')}回合 — 第 ${nextRound} 輪指揮階段`,
-      },
-      ...battle.logs.slice(0, 49),
-    ],
-  };
-
-  if (nextState.factionId === 'orks') {
-    nextState = tickWaaaghOnTurnSwitch(nextState);
-  }
-  if (nextState.factionId === 'world-eaters' && nextRound > battle.round) {
-    nextState = {
-      ...nextState,
-      blessingsOfKhorne: resetBlessingsForNewRound(nextState.blessingsOfKhorne, nextRound),
-    };
-  }
-  if (nextState.factionId === 'aeldari' && nextRound > battle.round) {
-    nextState = {
-      ...nextState,
-      battleFocus: resetBattleFocusForNewRound(nextState.battleFocus, nextRound),
-    };
-  }
-  return nextState;
+  return beginNextTurn(current, (b, round) => `一鍵切至${getTurnOwnerZh(b, 'opponent')}回合 — 第 ${round} 輪指揮階段`);
 }
 
 /**

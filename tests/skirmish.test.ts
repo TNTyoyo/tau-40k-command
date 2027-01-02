@@ -6,7 +6,7 @@ import { getSkirmishCopy, type SkirmishChoice } from '../src/core/skirmish-copy.
 import {
   acceptCharge, bestCharge, canReroll, chargeAt, chargeChance, chargeNeed, closest, commandReroll, controlAt, currentSquad, fightWith, figuresOf,
   foeActs, getSkirmishOutcome, getSkirmishScene, holderOf, isEngaged, modelsOf, moveOptions, moveSquad, nextRound, planShots, reachable,
-  rollNext, rollRest, saveNeed, shootAt, shootTargets, squadOf, startSkirmish, woundNeed,
+  rollNext, rollRest, saveNeed, shootAt, shootTargets, spotOf, squadOf, startSkirmish, woundNeed,
   type SkirmishState, type SquadId,
 } from '../src/core/skirmish.ts';
 import { baseRadius, gapBetween, type P2 } from '../src/core/tabletop.ts';
@@ -20,7 +20,7 @@ const seeded = (seed: number): Rng => () => {
 const faces = (...list: number[]): Rng => () => ((list.length > 1 ? list.shift()! : list[0]) - 0.5) / 6;
 const start = (i = 0) => {
   const { me, foe } = getSkirmishUnits(SKIRMISH_MATCHES[i]);
-  return startSkirmish(me, foe);
+  return startSkirmish(me, foe, SKIRMISH_MATCHES[i].setup);
 };
 const put = (s: SkirmishState, at: Partial<Record<SquadId, P2>>, more: Partial<SkirmishState> = {}): SkirmishState => ({
   ...s, ...more, squads: s.squads.map((q) => (at[q.id] ? { ...q, pos: at[q.id]! } : q)),
@@ -236,4 +236,84 @@ test('小遭遇戰：不是輪到你、或選不合法的目標時，什麼都�
   assert.ok(shootTargets(s, squadOf(s, 'me0')).length >= 1);
   const [a, b] = figuresOf(squadOf(s, 'me0'));
   assert.ok(gapBetween(a, b) > 0);
+});
+
+/** 照建議和亂按各打幾場，把走過的每個畫面交給 check */
+const everyScreen = (check: (s: SkirmishState, c: ReturnType<typeof getSkirmishCopy>) => void) => {
+  for (let i = 0; i < SKIRMISH_MATCHES.length; i++) for (let g = 0; g < 14; g++) {
+    const rng = seeded(g * 101 + i);
+    play(i, rng, g % 2 ? advised : (c) => c[Math.floor(rng() * c.length)], (s) => check(s, getSkirmishCopy(s)));
+  }
+};
+
+test('小遭遇戰：沒有敵人貼著的隊伍，不會只剩「留在原地」可以按', () => {
+  let heading = 0;
+  everyScreen((s, c) => {
+    if (s.phase !== 'move' || s.turn !== 'me') return;
+    assert.ok(c.choices.length > 1, `第 ${s.round} 輪 ${c.nowZh}`);
+    for (const { action: a, labelZh } of c.choices) {
+      if (a.kind !== 'move' || !a.node || !labelZh.startsWith('往')) continue;
+      heading++;
+      const q = squadOf(s, a.id);
+      const to = squadOf(moveSquad(s, a.id, a.node), a.id).pos;
+      const walked = Math.hypot(to[0] - q.pos[0], to[1] - q.pos[1]);
+      assert.ok(walked > 0 && walked <= q.move + 1e-6, `最多走 ${q.move} 吋，走了 ${walked}`);
+      assert.deepEqual(spotOf(s, a.id, a.node), to, '桌上標的位置就是會走到的位置');
+    }
+  });
+  assert.ok(heading > 0, '試玩中真的遇得到');
+});
+
+test('小遭遇戰：移動建議的理由都是真的', () => {
+  const seen = new Set<string>();
+  everyScreen((s) => {
+    if (s.phase !== 'move' || s.turn !== 'me') return;
+    const q = currentSquad(s)!;
+    const [{ node, reason }] = moveOptions(s, q);
+    seen.add(reason);
+    const at = spotOf(s, q.id, node);
+    const after = put(s, { [q.id]: at });
+    const without = { ...s, squads: s.squads.filter((o) => o.id !== q.id) };
+    if (reason === 'shoot') assert.ok(shootTargets({ ...after, phase: 'shoot' }, squadOf(after, q.id)).length > 0, '說打得到就真的打得到');
+    if (reason === 'contest') assert.ok(SKIRMISH_OBJECTIVES.some((o) => holderOf(without, o.at) === 'foe' && !holderOf(after, o.at)), '這一隊過去，對手才從有分變沒分');
+    if (reason === 'take') assert.ok(SKIRMISH_OBJECTIVES.some((o) => holderOf(without, o.at) !== 'me' && holderOf(after, o.at) === 'me'));
+  });
+  assert.ok(seen.has('take'));
+});
+
+test('小遭遇戰：沒拿到分會說原因，和桌上的人數一樣', () => {
+  const end = (at: Partial<Record<SquadId, P2>>, gained: { me: number; foe: number }) =>
+    getSkirmishCopy(put(start(), at, { phase: 'round-end', gained })).nowZh;
+  const far = { foe0: nodeAt('foe', 'start-left'), foe1: nodeAt('foe', 'start-right') };
+  assert.match(end({ me0: nodeAt('me', 'centre'), foe0: nodeAt('foe', 'centre'), foe1: far.foe1 }, { me: 0, foe: 0 }), /中央據點兩邊人數一樣，那裡誰都沒分/);
+  assert.match(end(far, { me: 0, foe: 0 }), /你沒有人站在據點上/);
+  assert.doesNotMatch(end({ ...far, me0: nodeAt('me', 'left') }, { me: 5, foe: 0 }), /沒分/);
+  const s = put(start(), { me0: nodeAt('me', 'centre'), foe0: nodeAt('foe', 'centre'), foe1: far.foe1 }, { phase: 'round-end', gained: { me: 0, foe: 5 } });
+  s.squads = s.squads.map((q) => (q.id === 'me0' ? { ...q, wounds: 2 } : q));
+  assert.match(getSkirmishCopy(s).nowZh, /中央據點對手的人比較多，你沒分/);
+});
+
+test('小遭遇戰：扣的血和倒下的人數對得起來，指揮重擲會說結果', () => {
+  let [hits, rerolls] = [0, 0];
+  everyScreen((s, c) => {
+    const e = s.event;
+    if (e?.kind === 'attacked' && e.lost > 0 && e.left > 0 && squadOf(s, e.to).woundsEach > 1) {
+      hits++;
+      assert.match(c.happenedZh!, new RegExp(`扣 ${e.lost} 滴血，每人有 2 滴：`));
+    }
+    const row = s.rolls.find((r) => r.rerolled !== undefined);
+    if (row) {
+      rerolls++;
+      assert.match(c.happenedZh!, new RegExp(`^重擲出 ${row.values[row.rerolled!]}，${row.values[row.rerolled!] >= row.need ? '過了' : '還是沒過'}`));
+    }
+    if (e?.kind === 'charged' && e.rerolled) assert.match(c.happenedZh!, /重擲出/);
+  });
+  assert.ok(hits > 0 && rerolls > 0);
+});
+
+test('小遭遇戰：蟲群先動的那一場，第一個畫面就說清楚', () => {
+  const s = start(1);
+  assert.equal(s.turn, 'foe');
+  assert.match(getSkirmishCopy(s).nowZh, /這場對手先動/);
+  assert.equal(start(0).turn, 'me');
 });

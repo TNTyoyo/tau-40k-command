@@ -52,3 +52,7 @@ export function describeWaitingZh(group: ActingGroup, weaponsLeft: (u: LiveUnitS
     })
     .join('；');
 }
+
+/** 近戰下一個該打的：剛衝鋒的有先攻（Fights First），排在沒衝鋒的前面；都打完了就回到第一隊。 */
+export const findNextToFight = (units: LiveUnitState[]): LiveUnitState | undefined =>
+  units.find((u) => u.hasCharged && !u.hasFought) ?? units.find((u) => !u.hasFought) ?? units[0];

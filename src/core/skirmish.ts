@@ -21,9 +21,15 @@ export const POINTS_PER_OBJECTIVE = 5;
 /** 衝鋒擲 2D6，最遠 12 吋 */
 const CHARGE_MAX = 12;
 const GAP = 1.4;
-/** 對手常走次好的一步，也比較不敢衝，第一次玩的人才有機會。改這兩個數字前先看 tests/skirmish.test.ts 的勝率 */
+/** 對手常走次好的一步，也比較不敢衝，第一次玩的人才有機會。改這些數字前先看 tests/skirmish.test.ts 的勝率 */
 const FOE_SLIPS = 0.5;
 const FOE_CAUTION = 0.1;
+
+/** 每一場可以自己調的平衡；規則本身都一樣 */
+export interface SkirmishSetup {
+  foeFirst?: boolean;
+  foeSlips?: number;
+}
 
 export interface SkirmishWeapon {
   nameZh: string;
@@ -84,9 +90,10 @@ export interface Charge {
 }
 
 export type SkirmishEvent =
-  | { kind: 'moved'; moves: { id: SquadId; node: SkirmishNode | null }[] }
-  | { kind: 'attacked'; from: SquadId; to: SquadId; melee: boolean; killed: number; left: number }
-  | { kind: 'charged'; from: SquadId; to: SquadId; need: number; dice: [number, number]; ok: boolean };
+  /** short：往那裡走，但還沒走到 */
+  | { kind: 'moved'; moves: { id: SquadId; node: SkirmishNode | null; short?: boolean }[] }
+  | { kind: 'attacked'; from: SquadId; to: SquadId; melee: boolean; lost: number; killed: number; left: number }
+  | { kind: 'charged'; from: SquadId; to: SquadId; need: number; dice: [number, number]; ok: boolean; rerolled?: boolean };
 
 export interface SkirmishState {
   round: number;
@@ -95,6 +102,9 @@ export interface SkirmishState {
   squads: SkirmishSquad[];
   /** 你的指揮點 */
   cp: number;
+  /** 每一輪誰先動 */
+  first: SkirmishSide;
+  foeSlips: number;
   /** 同一個計謀每階段只能用一次 */
   rerollUsed: boolean;
   attack: Attack | null;
@@ -116,7 +126,12 @@ const enemiesOf = (s: SkirmishState, q: SkirmishSquad) => s.squads.filter((e) =>
 
 const fresh = (): SkirmishSquad['done'] => ({ move: false, shoot: false, charge: false, fight: false });
 
-export function startSkirmish(me: SkirmishUnit[], foe: SkirmishUnit[]): SkirmishState {
+export function startSkirmish(
+  me: SkirmishUnit[],
+  foe: SkirmishUnit[],
+  { foeFirst = false, foeSlips = FOE_SLIPS }: SkirmishSetup = {}
+): SkirmishState {
+  const first: SkirmishSide = foeFirst ? 'foe' : 'me';
   const build = (side: SkirmishSide) => (u: SkirmishUnit, i: number): SkirmishSquad => ({
     ...u,
     id: `${side}${i}` as SquadId,
@@ -129,7 +144,9 @@ export function startSkirmish(me: SkirmishUnit[], foe: SkirmishUnit[]): Skirmish
   });
   return settle({
     round: 1,
-    turn: 'me',
+    turn: first,
+    first,
+    foeSlips,
     phase: 'move',
     squads: [...me.map(build('me')), ...foe.map(build('foe'))],
     cp: 1,
@@ -211,6 +228,7 @@ function fits(s: SkirmishState, q: SkirmishSquad, to: P2, charging = false): boo
   });
 }
 
+const nodeAtObjective = (node: SkirmishNode): P2 => SKIRMISH_OBJECTIVES.find((o) => o.id === node)!.at;
 const same = (a: P2, b: P2) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.05;
 export const nodeOf = (q: SkirmishSquad): SkirmishNode | null => SKIRMISH_NODES.find((n) => same(nodeAt(q.side, n), q.pos)) ?? null;
 
@@ -221,6 +239,30 @@ export const reachable = (s: SkirmishState, q: SkirmishSquad): SkirmishNode[] =>
     const d = Math.hypot(to[0] - q.pos[0], to[1] - q.pos[1]);
     return d > 0.05 && d <= q.move + 1e-6 && fits(s, q, to);
   });
+
+/**
+ * 每個位置都太遠時（衝鋒後會停在兩個位置中間），可以朝據點走到走不動為止；
+ * 不然沒有敵人在身邊的隊伍也只能留在原地。
+ */
+export const headable = (s: SkirmishState, q: SkirmishSquad): SkirmishNode[] =>
+  isEngaged(s, q) || reachable(s, q).length > 0
+    ? []
+    : SKIRMISH_OBJECTIVES.map((o) => o.id).filter((n) => !same(nodeAt(q.side, n), q.pos) && fits(s, q, walkTo(q, n)));
+
+/** 朝這個位置走，最多走到移動力為止 */
+export function walkTo(q: SkirmishSquad, node: SkirmishNode): P2 {
+  const to = nodeAt(q.side, node);
+  const [dx, dy] = [to[0] - q.pos[0], to[1] - q.pos[1]];
+  const part = Math.min(1, q.move / (Math.hypot(dx, dy) || 1));
+  return [q.pos[0] + dx * part, q.pos[1] + dy * part];
+}
+
+/** 選了這個位置之後，前排中央會站在哪裡 */
+export function spotOf(s: SkirmishState, id: SquadId, node: SkirmishNode | null): P2 {
+  const q = squadOf(s, id);
+  if (!node) return q.pos;
+  return headable(s, q).includes(node) ? walkTo(q, node) : nodeAt(q.side, node);
+}
 
 // ── 擲骰門檻和預估 ─────────────────────────────────────
 
@@ -298,7 +340,7 @@ export const fightTargets = (s: SkirmishState, q: SkirmishSquad) => enemiesOf(s,
 
 // ── 建議：玩家的提示和對手的決定用同一套 ─────────────────────
 
-export type MoveReason = 'take' | 'contest' | 'charge' | 'shoot' | 'cover' | 'hold';
+export type MoveReason = 'take' | 'contest' | 'charge' | 'shoot' | 'cover' | 'hold' | 'closer' | 'none';
 
 /** 站在這裡值多少；reason 是最主要的理由 */
 export function rateSpot(s: SkirmishState, q: SkirmishSquad, to: P2): { value: number; reason: MoveReason } {
@@ -311,7 +353,8 @@ export function rateSpot(s: SkirmishState, q: SkirmishSquad, to: P2): { value: n
     if (holderOf(without, o.at) === q.side) continue;
     const holder = holderOf(next, o.at);
     if (holder === q.side) parts.push([same(to, q.pos) ? 'hold' : 'take', 6 * late]);
-    else if (controlAt(next, o.at)[q.side] > 0) parts.push(['contest', 3 * late]);
+    // 有沒有「擠」到，看的是這一隊站過去有沒有差，不是場上別的隊伍
+    else if (!holder && holderOf(without, o.at)) parts.push(['contest', 3 * late]);
   }
   const foes = enemiesOf(s, q);
   if (q.ranged) {
@@ -335,20 +378,30 @@ export function rateSpot(s: SkirmishState, q: SkirmishSquad, to: P2): { value: n
   const danger = q.role === 'shoot'
     ? Math.max(0, ...foes.filter((e) => e.role === 'fight').map((e) => chargeChance(chargeNeed(moved, e)))) * 1.2
     : 0;
-  const main = [...parts].sort((a, b) => b[1] - a[1])[0] ?? ['cover', 0];
+  // 值很小的不算理由：打不到、衝不到的時候，不能說「這裡打得到敵人」
+  const main = parts.filter((p) => p[1] >= 0.3).sort((a, b) => b[1] - a[1])[0] ?? ['none', 0];
   return { value: parts.reduce((n, p) => n + p[1], 0) - danger, reason: main[0] };
 }
 
+/** 朝還沒站住的據點走近，值一點點：沒有別的事好做才會選 */
+const CLOSER = 0.5;
+
 export interface MoveOption {
   node: SkirmishNode | null;
+  /** 往 node 走，但這次走不到 */
+  short?: boolean;
   value: number;
   reason: MoveReason;
 }
 /** 第一個是最推薦的；node 是 null 代表留在原地 */
-export const moveOptions = (s: SkirmishState, q: SkirmishSquad): MoveOption[] =>
-  [null, ...reachable(s, q)]
-    .map((node) => ({ node, ...rateSpot(s, q, node ? nodeAt(q.side, node) : q.pos) }))
-    .sort((a, b) => b.value - a.value);
+export const moveOptions = (s: SkirmishState, q: SkirmishSquad): MoveOption[] => [
+  ...[null, ...reachable(s, q)].map((node) => ({ node, ...rateSpot(s, q, node ? nodeAt(q.side, node) : q.pos) })),
+  ...headable(s, q).map((node): MoveOption => {
+    const { value, reason } = rateSpot(s, q, walkTo(q, node));
+    const open = holderOf(s, nodeAtObjective(node)) !== q.side;
+    return { node, short: true, value: value + (open ? CLOSER : 0), reason: reason === 'none' && open ? 'closer' : reason };
+  }),
+].sort((a, b) => b.value - a.value);
 
 export const bestShot = (s: SkirmishState, q: SkirmishSquad) =>
   [...shootTargets(s, q)].sort((a, b) => expectShots(s, q, b) / b.models - expectShots(s, q, a) / a.models)[0];
@@ -404,7 +457,7 @@ function settle(s: SkirmishState): SkirmishState {
     if (currentSquad(s)) return s;
     const next = NEXT[s.phase];
     if (next) s = { ...s, phase: next, rerollUsed: false, lastFighter: null };
-    else if (s.turn === 'me') s = beginTurn(s, 'foe');
+    else if (s.turn === s.first) s = beginTurn(s, other(s.turn));
     else return endRound(s);
   }
   return s;
@@ -456,9 +509,11 @@ const isMyMove = (s: SkirmishState, id: SquadId, phase: Phase) =>
 
 export function moveSquad(s: SkirmishState, id: SquadId, node: SkirmishNode | null): SkirmishState {
   const q = squadOf(s, id);
-  if (!isMyMove(s, id, 'move') || (node && !reachable(s, q).includes(node))) return s;
-  const moved = patch(clear(s), id, node ? { pos: nodeAt(q.side, node) } : {});
-  return settle(finish({ ...moved, event: { kind: 'moved', moves: [{ id, node }] } }, id, 'move'));
+  if (!isMyMove(s, id, 'move')) return s;
+  const short = node !== null && headable(s, q).includes(node);
+  if (node && !short && !reachable(s, q).includes(node)) return s;
+  const moved = patch(clear(s), id, { pos: spotOf(s, id, node) });
+  return settle(finish({ ...moved, event: { kind: 'moved', moves: [{ id, node, ...(short ? { short } : {}) }] } }, id, 'move'));
 }
 
 /** 選好目標就直接擲命中 */
@@ -487,7 +542,7 @@ function endAttack(s: SkirmishState, unsaved: number): SkirmishState {
   const wounds = Math.max(0, target.wounds - unsaved);
   const hit = patch(s, to, { wounds });
   const left = Math.ceil(wounds / target.woundsEach);
-  const event: SkirmishEvent = { kind: 'attacked', from, to, melee, killed: modelsOf(target) - left, left };
+  const event: SkirmishEvent = { kind: 'attacked', from, to, melee, lost: target.wounds - wounds, killed: modelsOf(target) - left, left };
   return settle(finish({ ...hit, attack: null, event }, from, melee ? 'fight' : 'shoot'));
 }
 
@@ -541,7 +596,7 @@ export function canReroll(s: SkirmishState): boolean {
 export function commandReroll(s: SkirmishState, rng: Rng = Math.random): SkirmishState {
   if (!canReroll(s)) return s;
   const paid = { ...s, cp: s.cp - 1, rerollUsed: true };
-  if (s.charge) return resolveCharge({ ...paid, charge: { ...s.charge, dice: [d6(rng), d6(rng)] } });
+  if (s.charge) return resolveCharge({ ...paid, charge: { ...s.charge, dice: [d6(rng), d6(rng)] } }, true);
   // 兩排骰子門檻不同時，挑比較容易過的那一排
   const row = s.rolls.filter((r) => r.successes < r.values.length).sort((a, b) => a.need - b.need)[0];
   const at = row.values.findIndex((v) => v < row.need);
@@ -565,12 +620,12 @@ export function chargeAt(s: SkirmishState, id: SquadId, target: SquadId | null, 
 /** 沒衝到，也不重擲 */
 export const acceptCharge = (s: SkirmishState) => (s.charge ? resolveCharge(s) : s);
 
-function resolveCharge(s: SkirmishState): SkirmishState {
+function resolveCharge(s: SkirmishState, rerolled = false): SkirmishState {
   const c = s.charge!;
   const ok = c.dice[0] + c.dice[1] >= c.need;
   const spot = ok ? chargeSpot(s, squadOf(s, c.from), squadOf(s, c.to)) : null;
   const moved = spot ? patch(s, c.from, { pos: spot, charged: true }) : s;
-  return settle(finish({ ...moved, charge: null, event: { kind: 'charged', ...c, ok } }, c.from, 'charge'));
+  return settle(finish({ ...moved, charge: null, event: { kind: 'charged', ...c, ok, ...(rerolled ? { rerolled } : {}) } }, c.from, 'charge'));
 }
 
 /** 對手的下一個動作，一次一件事 */
@@ -580,13 +635,13 @@ export function foeActs(s: SkirmishState, rng: Rng = Math.random): SkirmishState
   const now = clear(s);
   if (s.phase === 'move') {
     let next = now;
-    const moves: { id: SquadId; node: SkirmishNode | null }[] = [];
+    const moves: { id: SquadId; node: SkirmishNode | null; short?: boolean }[] = [];
     for (const f of now.squads.filter((o) => o.side === 'foe' && isAlive(o) && !isEngaged(now, o))) {
       const [best, second] = moveOptions(next, squadOf(next, f.id));
-      const { node } = second && rng() < FOE_SLIPS ? second : best;
-      if (node) next = patch(next, f.id, { pos: nodeAt('foe', node) });
+      const { node, short } = second && rng() < s.foeSlips ? second : best;
+      next = patch(next, f.id, { pos: spotOf(next, f.id, node) });
       next = finish(next, f.id, 'move');
-      moves.push({ id: f.id, node });
+      moves.push({ id: f.id, node, ...(short ? { short } : {}) });
     }
     return settle({ ...next, event: { kind: 'moved', moves } });
   }
@@ -605,5 +660,5 @@ export function nextRound(s: SkirmishState): SkirmishState {
   if (s.phase !== 'round-end') return s;
   const done = clear({ ...s, gained: null });
   if (s.round >= SKIRMISH_ROUNDS || isWipeout(s)) return { ...done, phase: 'over' };
-  return settle(beginTurn({ ...done, round: s.round + 1 }, 'me'));
+  return settle(beginTurn({ ...done, round: s.round + 1 }, s.first));
 }
