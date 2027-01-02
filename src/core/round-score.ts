@@ -49,3 +49,14 @@ export function planQuickVp(
     ? { field, value, warnZh: `第 ${battle.round} 輪${kindZh}分最多 ${roundVpCap(battle.round, field)}，只加了 ${value - cur}` }
     : { field, value };
 }
+
+/**
+ * 計分頁要換人時，這一方這一輪主要和次要都還是 0，很可能是忘了記，該問一聲。
+ * canScorePrimary：這張主要任務這一輪有沒有得分條件；本來就拿不到分的回合不問。
+ */
+export function shouldConfirmZeroScore(battle: ActiveBattleState, canScorePrimary: boolean): boolean {
+  if (!canScorePrimary || (battle.round === 1 && isRound1PrimaryLocked(battle))) return false;
+  const side = battle.activeTurn === 'mine' ? 'mine' : 'opponent';
+  const row = battle.roundScores.find((r) => r.round === battle.round);
+  return !row?.[scoreFieldFor(side, 'primary')] && !row?.[scoreFieldFor(side, 'secondary')];
+}

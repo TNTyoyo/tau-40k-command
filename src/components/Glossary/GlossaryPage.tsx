@@ -1,4 +1,4 @@
-import { GlossaryLessonLink } from '../Learn/LessonLink.tsx';
+import { GlossaryLessonLink, LessonLink } from '../Learn/LessonLink.tsx';
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, BookOpen, Search, Sparkles } from 'lucide-react';
 import { FACTION_CATALOG } from '../../core/faction-catalog.ts';
@@ -11,6 +11,7 @@ import {
   SITE_RULESET_DISPLAY_VERSION,
   SITE_RULESET_UPDATED_AT,
 } from '../../data/ruleset-meta.ts';
+import { searchGlossary } from '../../core/glossary-search.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
 import { ProvenanceBadge } from '../common/ProvenanceBadge.tsx';
 
@@ -49,47 +50,25 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
   const setQuery = setGlossarySearchQuery;
   const effectiveCat = noviceMode && cat === '11e-change' ? 'all' : cat;
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+  const { results, fromSentence } = useMemo(() => {
     const list = factionEntries.filter((entry) => {
-      if (effectiveCat === '11e-change' && !entry.is11eChanged) return false;
-      if (effectiveCat === 'faction' && entry.category !== 'tau' && entry.category !== 'faction') return false;
-      if (
-        effectiveCat !== 'all' &&
-        effectiveCat !== '11e-change' &&
-        effectiveCat !== 'faction' &&
-        entry.category !== effectiveCat
-      ) {
-        return false;
-      }
-      if (!q) return true;
-      const tip = (coreOnly ? null : getGlossaryTipForFaction(entry, activeFactionId)) ?? '';
-      return (
-        entry.terms.some((t) => t.toLowerCase().includes(q)) ||
-        entry.plainZh.toLowerCase().includes(q) ||
-        (entry.coreRule || entry.exactRule || '').toLowerCase().includes(q) ||
-        tip.toLowerCase().includes(q)
-      );
+      if (effectiveCat === '11e-change') return entry.is11eChanged;
+      if (effectiveCat === 'faction') return entry.category === 'tau' || entry.category === 'faction';
+      return effectiveCat === 'all' || entry.category === effectiveCat;
     });
-
-    if (q) {
-      // Exact term hits first, so searching "OC" or 據點 shows its own entry on top
-      const hit = (entry: (typeof list)[number]) =>
-        // Rare FAQ answers never push the basic rule down
-        Math.max(...entry.terms.map((t) => (t.toLowerCase() === q ? 2 : t.toLowerCase().includes(q) ? (/FAQ/.test(t) ? -1 : 1) : 0)));
-      return [...list].sort((a, b) => hit(b) - hit(a));
+    if (query.trim()) {
+      const found = searchGlossary(list, query, (entry) => (coreOnly ? undefined : getGlossaryTipForFaction(entry, activeFactionId)) ?? '');
+      // 分類是給詞條用的，選了分類就不混進看圖題
+      return effectiveCat === 'all' ? found : { ...found, results: found.results.filter((r) => r.kind === 'entry') };
     }
-    if (!prioritizeFaction || coreOnly) return list;
-
-    return [...list].sort((a, b) => {
-      const rank = (entry: (typeof list)[number]) => {
-        if (noviceMode && entry.searchOnly) return 3;
-        if (entry.factionId === activeFactionId) return 2;
-        if (getGlossaryTipForFaction(entry, activeFactionId)) return 1;
-        return 0;
-      };
-      return rank(b) - rank(a);
-    });
+    const rank = (entry: (typeof list)[number]) => {
+      if (noviceMode && entry.searchOnly) return 3;
+      if (entry.factionId === activeFactionId) return 2;
+      if (getGlossaryTipForFaction(entry, activeFactionId)) return 1;
+      return 0;
+    };
+    const sorted = !prioritizeFaction || coreOnly ? list : [...list].sort((a, b) => rank(b) - rank(a));
+    return { results: sorted.map((entry) => ({ kind: 'entry', entry }) as const), fromSentence: false };
   }, [factionEntries, query, effectiveCat, activeFactionId, prioritizeFaction, noviceMode, coreOnly]);
 
   const categoryButtons = (
@@ -133,7 +112,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜尋中/英文詞條（如 DP、累進稅、掩體）..."
+              placeholder="打規則名稱，或直接打一句問題"
               className="tac-input w-full pl-8 pr-3 py-1.5 text-sm"
             />
           </div>
@@ -217,7 +196,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
         </div>
       </section>
 
-      {filtered.length === 0 && (
+      {results.length === 0 && (
         <div data-testid="glossary-empty" className="tac-card p-4 space-y-3 text-sm leading-relaxed">
           <p>
             <b>找不到「{query.trim()}」。</b>換短一點的詞，或用武器卡上的英文找，例如「掩體」「AP」「Torrent」。
@@ -239,8 +218,31 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ lookupOnly = false }
           </div>
         </div>
       )}
+      {fromSentence && results.length > 0 && (
+        <p data-testid="glossary-from-sentence" className="px-1 text-sm leading-relaxed">
+          沒有一模一樣的，先列出這句話提到的規則。
+        </p>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {filtered.map((entry) => {
+        {results.map((result) => {
+          if (result.kind === 'lesson') {
+            const { lesson } = result;
+            return (
+              <article key={`lesson-${lesson.id}`} data-testid="glossary-lesson" className="tac-card p-4 space-y-2.5">
+                <div className="font-black text-base text-[var(--accent-gold)]">{lesson.titleZh}</div>
+                <div className="tac-inset p-2.5 text-xs font-semibold leading-relaxed">{lesson.rememberZh}</div>
+                <div className="space-y-0.5">
+                  <div className="text-[11px] font-bold text-[var(--text-muted)]">為什麼（核心規則 {lesson.rule}）</div>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                    例子：{[...(lesson.factsZh ?? []), lesson.askZh].join('；')}
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">{lesson.whyZh}</p>
+                </div>
+                <LessonLink group={lesson.group} lesson={lesson.id} labelZh={lesson.scene ? '看圖練習這條規則' : '練習這條規則'} />
+              </article>
+            );
+          }
+          const { entry } = result;
           const factionTip = coreOnly ? null : getGlossaryTipForFaction(entry, activeFactionId);
           return (
             <article key={entry.id} className="tac-card p-4 space-y-2.5">

@@ -59,7 +59,7 @@ import {
   type ViewSpot,
   type ViewStep,
 } from '../../core/guided-spot.ts';
-import { roundVpCap } from '../../core/round-score.ts';
+import { roundVpCap, shouldConfirmZeroScore } from '../../core/round-score.ts';
 import { ArmyRuleWidgetSlot } from './ArmyRuleWidgetSlot.tsx';
 import { BattleLookupRow } from './BattleLookupRow.tsx';
 import { PracticeOpponentPicker } from '../common/PracticeOpponentPicker.tsx';
@@ -196,6 +196,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const [cpEditOpen, setCpEditOpen] = useState<boolean>(false);
   const [drawSkippedTurn, setDrawSkippedTurn] = useState<string>('');
   const [shootSkippedTurn, setShootSkippedTurn] = useState<string>('');
+  const [zeroAskedTurn, setZeroAskedTurn] = useState<string>('');
 
   // Undoing "next player's turn" lands on the scoring step that button was pressed from
   const lastPhaseRef = useRef(battle.phase);
@@ -329,6 +330,14 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
       return;
     }
     if (inScoringStep) {
+      if (isZeroScore && zeroAskedTurn !== turnKey) {
+        setZeroAskedTurn(turnKey);
+        showToast('這回合 0 分嗎？再按一次確認', 'warn');
+        document
+          .querySelector(`[data-testid^="guided-score-${isMyTurn ? 'primary' : 'opp-primary'}-plus"]`)
+          ?.scrollIntoView({ block: 'center', behavior: 'instant' as ScrollBehavior });
+        return;
+      }
       setInScoringStep(false);
       setFightSubStep(0);
       if (battle.players) {
@@ -416,6 +425,8 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
   const missions = getEffectivePrimaryMissions(battle.missionSetup);
   const myMission = missions[viewingPlayer];
   const oppMission = missions[oppKey];
+  const turnMission = isMyTurn ? myMission : oppMission;
+  const isZeroScore = shouldConfirmZeroScore(battle, !turnMission || getPlainScoring(turnMission, battle.round).nowZh.length > 0);
   const hasMyWounds = battle.liveUnits.length > 0;
 
   const mySheets = factionConfig.baseline.units.filter((d) => battle.liveUnits.some((u) => u.unitId === d.id));
@@ -1535,7 +1546,9 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
                   ? '集結完成 → 交替作戰'
                   : '作戰完成 → 全體重整'
                 : activeStep === 'scoring'
-                  ? isFinalTurn(battle)
+                  ? isZeroScore && zeroAskedTurn === turnKey
+                    ? '確定 0 分，下一步'
+                    : isFinalTurn(battle)
                     ? '完成計分，看最終比分'
                     : isSinglePhone && isMyTurn && oppSlot
                       ? `完成計分，交棒給${side.opponent}`
