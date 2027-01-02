@@ -9,7 +9,7 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     version: '0.13.12',
-    date: null,
+    date: '2027-01-02',
     highlights: [
       '共用一支手機時，兩邊的陣營能力都會在該重設的時候重設，不會只重設畫面上那一方。',
       '「無畏英勇」等整場只能用一次的計謀，用過後會寫「已經用過，整場只能用一次」，對手的次數分開算。',
