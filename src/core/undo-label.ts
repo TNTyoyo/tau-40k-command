@@ -38,6 +38,9 @@ const FACTION_STATE_KEYS = [
   'assignedAgents',
 ] as const satisfies readonly (keyof ActiveBattleState)[];
 
+const factionRulesChanged = (prev: ActiveBattleState, next: ActiveBattleState): boolean =>
+  FACTION_STATE_KEYS.some((k) => prev[k] !== next[k] && JSON.stringify(prev[k]) !== JSON.stringify(next[k]));
+
 function woundsLeft(u: LiveUnitState): number {
   if (u.deploymentStatus === 'destroyed' || u.currentModels <= 0) return 0;
   return (u.currentModels - 1) * u.woundsPerModel + u.currentModelWounds;
@@ -81,10 +84,7 @@ export function describeUndoableChange(prev: ActiveBattleState, next: ActiveBatt
   const theirs = describeWounds(getOpponentLiveUnits(prev), getOpponentLiveUnits(next), side.opponent);
   if (theirs) return theirs;
 
-  const resourceChanged = FACTION_STATE_KEYS.some(
-    (k) => prev[k] !== next[k] && JSON.stringify(prev[k]) !== JSON.stringify(next[k])
-  );
-  return resourceChanged ? '已更新陣營規則' : null;
+  return factionRulesChanged(prev, next) ? '已更新陣營規則' : null;
 }
 
 /** 會影響比分或擲骰、但不值得另外跳提示的標記；復原時才說 */
@@ -135,6 +135,28 @@ function describeMarks(prev: LiveUnitState[], next: LiveUnitState[], side: strin
 /** 輪到哪一位玩家，不管現在手機是給誰看 */
 const turnOwner = (b: ActiveBattleState) => ((b.viewingPlayer ?? 'A') === 'A') === (b.activeTurn === 'mine');
 
+/** 退回之後剩多少，寫法和部隊卡一樣；舊存檔少了血量欄位就不寫數字 */
+function describeWoundsBack(back: LiveUnitState[], undone: LiveUnitState[], side: string): string | null {
+  const now = new Map(undone.map((u) => [u.instanceId, u]));
+  const changed = back.filter((u) => {
+    const other = now.get(u.instanceId);
+    return other && woundsLeft(other) !== woundsLeft(u);
+  });
+  if (changed.length === 0) return null;
+  if (changed.length > 1) return `${side} ${changed.length} 隊的血量`;
+  const [u] = changed;
+  const who = `${side}「${u.nameZh}」`;
+  if (woundsLeft(u) === 0) return `${who}回到陣亡`;
+  if (!Number.isFinite(woundsLeft(u))) return `${who}的血量`;
+  if (u.maxModels === 1) return `${who}回到剩 ${u.currentModelWounds} 血`;
+  const hurt = u.currentModelWounds < u.woundsPerModel ? `，受傷的那個剩 ${u.currentModelWounds} 血` : '';
+  return `${who}回到剩 ${u.currentModels} 個模型${hurt}`;
+}
+
+/**
+ * 數字（CP、血量、分數）寫退回之後是多少，和畫面上看到的一樣；其他動作寫退掉了什麼。
+ * 寫「CP 0 → 2」的話，玩家會以為現在是 2。
+ */
 function describeUndone(prev: ActiveBattleState, next: ActiveBattleState): string | null {
   const side = getSideLabels(next);
   if (!prev.isFinished && next.isFinished) return '結束對戰';
@@ -144,14 +166,23 @@ function describeUndone(prev: ActiveBattleState, next: ActiveBattleState): strin
   // 共用手機換人看時，「我方」和「對手」整組對調，不能拿來比
   if ((prev.viewingPlayer ?? 'A') !== (next.viewingPlayer ?? 'A')) return null;
   if (prev.phase !== next.phase) return `切到${PHASE_ZH[next.phase]}階段`;
-  const known = describeUndoableChange(prev, next);
-  if (known === '已更新陣營規則') return '陣營規則的變更';
-  if (known) return known.replace(/血量已更新$/, '的血量變動');
+  if (getTeachingStages(next).cp) {
+    const cp = [
+      ...(prev.myCp !== next.myCp ? [`${side.mine} CP 回到 ${prev.myCp}`] : []),
+      ...(prev.oppCp !== next.oppCp ? [`${side.opponent} CP 回到 ${prev.oppCp}`] : []),
+    ];
+    if (cp.length) return cp.join('、');
+  }
+  const wounds =
+    describeWoundsBack(prev.liveUnits, next.liveUnits, side.mine) ??
+    describeWoundsBack(getOpponentLiveUnits(prev), getOpponentLiveUnits(next), side.opponent);
+  if (wounds) return wounds;
+  if (factionRulesChanged(prev, next)) return '陣營規則的變更';
 
   for (const now of next.roundScores ?? []) {
     const old = prev.roundScores?.find((r) => r.round === now.round);
     const hit = old && SCORE_ZH.find(([key]) => old[key] !== now[key]);
-    if (old && hit) return `第 ${now.round} 輪${side[hit[1]]}${hit[2]} ${old[hit[0]]} → ${now[hit[0]]}`;
+    if (old && hit) return `第 ${now.round} 輪${side[hit[1]]}${hit[2]}回到 ${old[hit[0]]}`;
   }
   const marks =
     describeMarks(prev.liveUnits, next.liveUnits, side.mine) ??

@@ -135,6 +135,7 @@ export function healBattle(saved: unknown): ActiveBattleState | null {
     selectedDetachmentIds: list<string>(saved.selectedDetachmentIds, isText),
     preGameCheckedIds: list<string>(saved.preGameCheckedIds, isText),
     activeSecondaries: list<string>(saved.activeSecondaries, isText),
+    ...(saved.spentStratagems ? { spentStratagems: list<string>(saved.spentStratagems, isText) } : {}),
     round: Math.min(5, Math.max(1, Math.round(num(saved.round, 1)))),
     phase: (phases.includes(saved.phase as string) ? saved.phase : 'command') as ActiveBattleState['phase'],
     activeTurn: saved.activeTurn === 'opponent' ? 'opponent' : 'mine',

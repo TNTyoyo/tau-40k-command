@@ -40,28 +40,30 @@ test.beforeEach(() => {
   sharePhone();
 });
 
-test('復原的提示寫出復原了哪一隊、扣了多少血', () => {
+// 0.13.12 起，數字寫退回之後是多少：寫「扣 1 血」「0 → 5」有人看反
+test('復原的提示寫出復原了哪一隊、回到多少血', () => {
   const mine = battle().liveUnits[0];
   const foe = battle().players!.B.liveUnits[0];
-  assert.equal(undoneAfter(() => store().adjustUnitWounds(mine.instanceId, -2)), `已復原：鈦帝國「${mine.nameZh}」扣 2 血`);
-  assert.equal(undoneAfter(() => store().adjustOpponentUnitWounds(foe.instanceId, -1)), `已復原：星際戰士「${foe.nameZh}」扣 1 血`);
+  const back = (u: typeof foe) => (u.maxModels === 1 ? `回到剩 ${u.currentModelWounds} 血` : `回到剩 ${u.currentModels} 個模型`);
+  assert.equal(undoneAfter(() => store().adjustUnitWounds(mine.instanceId, -2)), `已復原：鈦帝國「${mine.nameZh}」回到剩 ${mine.currentModelWounds} 血`);
+  assert.equal(undoneAfter(() => store().adjustOpponentUnitWounds(foe.instanceId, -1)), `已復原：星際戰士「${foe.nameZh}」${back(foe)}`);
   useAppStore.setState({ battle: { ...battle(), dualViewMode: 'own-phone' } });
-  assert.equal(undoneAfter(() => store().adjustOpponentUnitWounds(foe.instanceId, -1)), `已復原：對手「${foe.nameZh}」扣 1 血`);
+  assert.equal(undoneAfter(() => store().adjustOpponentUnitWounds(foe.instanceId, -1)), `已復原：對手「${foe.nameZh}」${back(foe)}`);
 });
 
 test('復原的提示也說得出標記、回合分數和換階段', () => {
   const mine = battle().liveUnits[0];
   assert.equal(undoneAfter(() => store().updateLiveUnit(mine.instanceId, { hasShot: true })), `已復原：鈦帝國「${mine.nameZh}」標記「已射擊」`);
-  assert.equal(undoneAfter(() => store().updateRoundScore(1, 'myPrimary', 5)), '已復原：第 1 輪鈦帝國主要分 0 → 5');
+  assert.equal(undoneAfter(() => store().updateRoundScore(1, 'myPrimary', 5)), '已復原：第 1 輪鈦帝國主要分回到 0');
   assert.equal(undoneAfter(() => store().setPhaseDirect('charge')), '已復原：切到衝鋒階段');
 });
 
 test('多隊一起掉血、陣亡也寫得出來', () => {
   const now = structuredClone(battle());
   now.liveUnits[0].currentModels = 0;
-  assert.match(getUndoneMessage(battle(), now), /^已復原：鈦帝國「.+」陣亡$/);
+  assert.match(getUndoneMessage(battle(), now), /^已復原：鈦帝國「.+」回到剩 \d+ 血$/);
   now.liveUnits[1].currentModels = 0;
-  assert.match(getUndoneMessage(battle(), now), /^已復原：鈦帝國 2 隊的血量變動$/);
+  assert.match(getUndoneMessage(battle(), now), /^已復原：鈦帝國 2 隊的血量$/);
 });
 
 test('說不出是什麼時，用原本的句子', () => {

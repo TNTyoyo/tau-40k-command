@@ -246,6 +246,8 @@ export interface Stratagem {
   isCounterPlay?: boolean;
   /** 「對誰」寫得很明確時才標：隊上沒有任何一種，就一定用不了。拿不準的不標，留給玩家判斷 */
   targetKeywords?: string[];
+  /** 官方寫「once per battle」：每位玩家整場只能用一次 */
+  oncePerBattle?: true;
   /** 對象可以是剛陣亡或還在預備隊的部隊 */
   targetAnywhere?: boolean;
 }
@@ -926,6 +928,8 @@ export interface ActiveBattleState {
   oppCpDiscardRound?: number;
   /** Turns ("round-player") whose core Command phase CP was already claimed */
   cpClaimedTurns?: string[];
+  /** 整場限一次的計謀誰用掉了，寫成「A:計謀 id」；舊存檔沒有這一欄 */
+  spentStratagems?: string[];
   /** Set once the last turn of battle round 5 ends */
   isFinished?: boolean;
   /** Set when this battle was saved as a report; saving again updates that report */

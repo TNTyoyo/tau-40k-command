@@ -980,6 +980,7 @@
           "nameEn": "Regimental Reinforcements",
           "nameZh": "兵團增援（星界軍 3+ 復活進伏擊！）",
           "cp": 1,
+          "oncePerBattle": true,
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "phases": [

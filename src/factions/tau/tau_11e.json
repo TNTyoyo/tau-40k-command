@@ -567,6 +567,7 @@
           "detachmentId": "tau-kroot-hunting-pack",
           "nameEn": "JOIN THE HUNT",
           "cp": 2,
+          "oncePerBattle": true,
           "turn": "either",
           "phases": [
             "command",

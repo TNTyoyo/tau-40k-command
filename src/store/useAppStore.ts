@@ -2138,7 +2138,8 @@ export const useAppStore = create<AppStoreState>()(
         const isOngoing =
           activeBattle?.setupCompleted &&
           !activeBattle.isSample &&
-          !activeBattle.isFinished &&
+          // 打完還沒存戰報的也要留在結算，不然看起來像紀錄不見了
+          !(activeBattle.isFinished && activeBattle.isPracticePresetBattle) &&
           !activeBattle.archivedAt;
 
         const undoSteps = (Array.isArray(savedUndo) ? savedUndo : [])

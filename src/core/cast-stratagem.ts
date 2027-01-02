@@ -1,7 +1,7 @@
 import type { ActiveBattleState, Stratagem } from '../types/schema.ts';
 import { switchBattleViewingPlayer } from './battle-engine.ts';
 import { getFactionConfig } from './faction-registry.ts';
-import { getStratagemBlockZh } from './reaction-bar.ts';
+import { getStratagemBlockZh, spentKey } from './reaction-bar.ts';
 
 /** 誰用計謀：畫面上這一方，或另一方（共用手機時的防守方）。 */
 export type StratagemUser = 'mine' | 'opponent';
@@ -46,6 +46,7 @@ function payAndLog(cur: ActiveBattleState, strat: Stratagem, targetInstanceId?: 
   return {
     ...cur,
     myCp: nextCp,
+    ...(strat.oncePerBattle ? { spentStratagems: [...(cur.spentStratagems ?? []), spentKey(cur, strat)] } : {}),
     liveUnits: cur.liveUnits.map((u) =>
       u.instanceId === targetInstanceId ? { ...u, stratagemLockedThisPhase: true } : u
     ),

@@ -301,6 +301,7 @@
       "nameEn": "INSANE BRAVERY",
       "nameZh": "無畏英勇",
       "cp": 1,
+      "oncePerBattle": true,
       "turn": "your",
       "phases": [
         "command"

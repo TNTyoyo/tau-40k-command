@@ -169,6 +169,7 @@
           "nameEn": "Reinforcements!",
           "nameZh": "增援部隊！（滿編復活）",
           "cp": 2,
+          "oncePerBattle": true,
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略詭計",
           "phases": [

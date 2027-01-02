@@ -1,6 +1,6 @@
 import { getFactionConfig } from '../core/faction-registry.ts';
 import type { FigureKind } from '../core/tabletop.ts';
-import type { SkirmishUnit, SkirmishWeapon } from '../core/skirmish.ts';
+import type { SkirmishSetup, SkirmishUnit, SkirmishWeapon } from '../core/skirmish.ts';
 import type { WeaponProfile } from '../types/schema.ts';
 
 interface UnitRef {
@@ -31,6 +31,7 @@ export interface SkirmishMatch {
   me: [UnitRef, UnitRef];
   foeId: string;
   foe: [UnitRef, UnitRef];
+  setup?: SkirmishSetup;
 }
 
 /** 三場都是差不多分數的對打；每人控制力都是 2，所以可以說「比人數」 */
@@ -46,10 +47,12 @@ export const SKIRMISH_MATCHES: SkirmishMatch[] = [
   {
     id: 'tau',
     hookZh: '高科技槍兵',
-    introZh: '整排槍加上會肉搏的外星傭兵，要擋住衝過來的蟲群。',
+    introZh: '整排槍加上會肉搏的外星傭兵，要擋住先衝過來的蟲群。',
     me: [REFS.tauShoot, REFS.tauFight],
     foeId: 'tyranids',
     foe: [REFS.bugShoot, REFS.bugFight],
+    // 先開槍的話幾乎不會輸，所以讓蟲群先動，也很少走錯
+    setup: { foeFirst: true, foeSlips: 0.1 },
   },
   {
     id: 'tyranids',

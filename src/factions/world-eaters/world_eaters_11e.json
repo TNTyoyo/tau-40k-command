@@ -544,6 +544,7 @@
           "nameEn": "Brazen Idol",
           "nameZh": "青銅聖像切換",
           "cp": 2,
+          "oncePerBattle": true,
           "categoryEn": "Epic Deed",
           "categoryZh": "史詩壯舉",
           "phases": [

@@ -1340,6 +1340,7 @@
           "nameEn": "Unending Waves",
           "nameZh": "無盡波次",
           "cp": 2,
+          "oncePerBattle": true,
           "categoryEn": "Strategic Ploy",
           "categoryZh": "戰略計謀",
           "phases": [

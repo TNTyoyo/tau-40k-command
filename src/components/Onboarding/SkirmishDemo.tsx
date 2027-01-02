@@ -4,18 +4,17 @@ import { FACTION_CATALOG } from '../../core/faction-catalog.ts';
 import { getSkirmishCopy, roleZh, type SkirmishChoice } from '../../core/skirmish-copy.ts';
 import {
   acceptCharge, chargeAt, closest, commandReroll, currentSquad, fightWith, foeActs, getSkirmishOutcome, getSkirmishScene, modelsOf,
-  moveSquad, nextRound, rollNext, rollRest, shootAt, SKIRMISH_ROUNDS, squadOf, startSkirmish,
+  moveSquad, nextRound, rollNext, rollRest, shootAt, SKIRMISH_ROUNDS, spotOf, squadOf, startSkirmish,
   type SkirmishSquad, type SkirmishState,
 } from '../../core/skirmish.ts';
 import { shoulderCamera, tableCamera } from '../../core/tabletop-view.ts';
 import { getSkirmishUnits, SKIRMISH_MATCHES, type SkirmishMatch } from '../../data/skirmish-sides.ts';
-import { nodeAt } from '../../data/skirmish-table.ts';
 import { TabletopScene, type SceneRay } from '../common/TabletopScene.tsx';
 import { accentOf, DiceRow, HealthBar, primaryClass, secondaryClass, useTapGuard } from './DemoParts.tsx';
 
 const begin = (m: SkirmishMatch): SkirmishState => {
   const { me, foe } = getSkirmishUnits(m);
-  return startSkirmish(me, foe);
+  return startSkirmish(me, foe, m.setup);
 };
 
 function run(s: SkirmishState, { action: a }: SkirmishChoice): SkirmishState {
@@ -56,7 +55,7 @@ const Battlefield: React.FC<{ state: SkirmishState; start: SkirmishState; choice
     return [{ from, to, tone: best ? 'ok' as const : 'plain' as const, labelZh: `${gap.toFixed(1)}"` }];
   });
   const spots = choices.flatMap(({ action: a, best }, i) =>
-    a.kind === 'move' ? [{ at: a.node ? nodeAt('me', a.node) : squadOf(state, a.id).pos, label: NUMBERS[i], hot: best }] : []);
+    a.kind === 'move' ? [{ at: spotOf(state, a.id, a.node), label: NUMBERS[i], hot: best }] : []);
   const mine = state.squads.filter((q) => q.side === 'me').reduce((n, q) => n + modelsOf(q), 0);
   const theirs = state.squads.filter((q) => q.side === 'foe').reduce((n, q) => n + modelsOf(q), 0);
   return (

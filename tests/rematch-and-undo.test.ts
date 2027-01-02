@@ -141,13 +141,17 @@ test('高風險操作的提示都帶復原鈕，按下就回到操作前', async
   const unit = battle().liveUnits[0].instanceId;
   const foe = battle().players!.B.liveUnits[0].instanceId;
   const nameOf = (list: { instanceId: string; nameZh: string }[], id: string) => list.find((u) => u.instanceId === id)!.nameZh;
+  const back = (list: ReturnType<typeof battle>['liveUnits'], id: string) => {
+    const u = list.find((x) => x.instanceId === id)!;
+    return u.maxModels === 1 ? `回到剩 ${u.currentModelWounds} 血` : `回到剩 ${u.currentModels} 個模型`;
+  };
   const steps: [string, () => void, string][] = [
     ['切回我方回合', () => store().switchToMyTurn(), '換到第 1 輪我方回合'],
     ['切至對手回合', () => store().switchToOpponentTurn(), '換到第 2 輪對手回合'],
     ['切階段', () => store().setPhaseDirect('fight'), '切到近戰階段'],
-    ['CP', () => store().adjustCp('mine', 1, 'x'), '我方 CP 0 → 1'],
-    ['扣血', () => store().adjustUnitWounds(unit, -1), `我方「${nameOf(battle().liveUnits, unit)}」扣 1 血`],
-    ['對手扣血', () => store().adjustOpponentUnitWounds(foe, -1), `對手「${nameOf(battle().players!.B.liveUnits, foe)}」扣 1 血`],
+    ['CP', () => store().adjustCp('mine', 1, 'x'), `我方 CP 回到 ${battle().myCp}`],
+    ['扣血', () => store().adjustUnitWounds(unit, -1), `我方「${nameOf(battle().liveUnits, unit)}」${back(battle().liveUnits, unit)}`],
+    ['對手扣血', () => store().adjustOpponentUnitWounds(foe, -1), `對手「${nameOf(battle().players!.B.liveUnits, foe)}」${back(battle().players!.B.liveUnits, foe)}`],
     ['陣營資源', () => store().addFtggSpot(unit, '目標', false), '陣營規則的變更'],
   ];
   for (const [name, run, undone] of steps) {

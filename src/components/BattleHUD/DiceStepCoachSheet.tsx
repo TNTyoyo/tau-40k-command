@@ -12,6 +12,7 @@ import { getFactionConfig } from '../../core/faction-registry.ts';
 import { getAttachedUnitGroup, isLedUnitAlive } from '../../core/formation-engine.ts';
 import { KeywordPill, RuleText, TermLink } from '../../core/glossary-parser.tsx';
 import { hasUnverifiedStats, UNVERIFIED_UNIT_NOTE_ZH } from '../../core/pending-data.ts';
+import { findNextToFight } from '../../core/unit-groups.ts';
 import { commandRerollRange, countCrits, countPasses, rerollDice, rollDice, rollExpression, rollIgnoredWounds, splitDiceToRoll, type TrayCheck, type TrayDie } from '../../core/dice-tray.ts';
 import { describeTargetZh, getAntiKeywords, matchesTarget } from '../../core/weapon-keywords.ts';
 import { getOpponentLiveUnits, getQuickTargetKeywords } from '../../core/quick-targets.ts';
@@ -145,7 +146,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   const actedKey = mode === 'melee' ? 'hasFought' : 'hasShot';
   const actedLabel = mode === 'melee' ? '已近戰' : '已射擊';
 
-  const firstWaiting = aliveUnits.find((u) => !u[actedKey]) ?? aliveUnits[0];
+  const firstWaiting = mode === 'melee' ? findNextToFight(aliveUnits) : (aliveUnits.find((u) => !u.hasShot) ?? aliveUnits[0]);
 
   const [selectedUnitId, setSelectedUnitId] = useState<string>(firstWaiting?.instanceId ?? '');
   const [selectedWeaponId, setSelectedWeaponId] = useState<string>('');
@@ -434,6 +435,8 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
         isTau && armyRulesOn && mode === 'ranged' && isGuided ? observerHasMarkerlight : false,
       withinHalfRange: mode === 'ranged' ? withinHalfRange : false,
       moved3OrLess: mode === 'ranged' ? moved3OrLess : false,
+      hitModifier: rollMods.hit,
+      woundModifier: rollMods.wound,
     };
   }, [
     activeWeaponEntry,
@@ -453,6 +456,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     observerHasMarkerlight,
     withinHalfRange,
     moved3OrLess,
+    rollMods,
   ]);
   const plan = useMemo(
     () =>
@@ -468,14 +472,9 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   );
 
   const effects = plan?.effects;
-  const hitCheck: TrayCheck = {
-    need: parseInt(plan?.effectiveSkill ?? '', 10) || 7,
-    modifier: rollMods.hit,
-    critNeeded: 6,
-  };
+  const hitCheck: TrayCheck = { need: plan?.hitNeeded ?? 7, critNeeded: 6 };
   const woundCheck: TrayCheck = {
     need: plan?.woundNeeded ?? 7,
-    modifier: rollMods.wound,
     critNeeded: effects?.critWoundNeeded ?? 6,
   };
   const saveCheck: TrayCheck = { need: plan?.effectiveSave ?? 7 };
@@ -505,10 +504,10 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
   // 擲完才改掩體、目標種類或 ±1，已經擲出的骰子重新判定
   useEffect(() => {
     if (isOpen && hitTray) fillHits(hitTray);
-  }, [hitCheck.need, hitCheck.modifier]);
+  }, [hitCheck.need]);
   useEffect(() => {
     if (isOpen && woundTray) fillWounds(woundTray);
-  }, [woundCheck.need, woundCheck.modifier, woundCheck.critNeeded]);
+  }, [woundCheck.need, woundCheck.critNeeded]);
   useEffect(() => {
     if (isOpen && saveTray) fillSaves(saveTray);
   }, [saveCheck.need]);
@@ -608,10 +607,13 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
     rangeInches > 0 ? `這把槍射程 ${rangeInches}"，目標在 ${rangeInches / 2}" 內就勾。` : '目標在射程的一半以內就勾。'
   }${hasWeaponKeyword('MELTA') ? '勾了傷害會變高。' : '勾了會多擲幾顆。'}`;
 
+  // 近戰把剛衝鋒、還沒打的排最上面，和部隊清單的「剛衝鋒，先打」一致
+  const goesFirst = (lu: LiveUnitState) => mode === 'melee' && Boolean(lu.hasCharged) && !lu.hasFought;
+  const unitOptions = [...aliveUnits.filter(goesFirst), ...aliveUnits.filter((lu) => !goesFirst(lu))];
   const optionStatus = (lu: LiveUnitState) => {
     const left = mode === 'ranged' ? getShotWeaponsLeft(lu, roster, faction) : 0;
     if (left > 0) return `還有 ${left} 把沒打`;
-    return lu[actedKey] ? `✓ ${actedLabel}` : '';
+    return lu[actedKey] ? `✓ ${actedLabel}` : goesFirst(lu) ? '剛衝鋒，先打' : '';
   };
 
   // 合隊的角色和小隊各自記錄，按鈕要寫清楚標的是誰
@@ -1166,7 +1168,7 @@ export const DiceStepCoachSheet: React.FC<DiceStepCoachSheetProps> = ({
             aria-label="選擇攻擊單位"
             className="min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm font-bold text-[var(--text-main)]"
           >
-            {aliveUnits.map((lu) => (
+            {unitOptions.map((lu) => (
               <option key={lu.instanceId} value={lu.instanceId}>
                 {lu.nameZh}（{lu.currentModels}模）{optionStatus(lu)}
               </option>
