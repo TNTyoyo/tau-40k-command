@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
+import { moveLimitZh } from '../../core/move-kind.ts';
 import { describeWaitingZh, type ActingGroup } from '../../core/unit-groups.ts';
 import type { LiveUnitState } from '../../types/schema.ts';
 
@@ -27,6 +28,7 @@ export const PhaseUnitList: React.FC<{
       {groups.map((g) => {
         const done = g.status === 'done';
         const partial = g.status === 'partial';
+        const limitZh = actedKey === 'hasShot' && !done ? moveLimitZh(g.members, 'shooting') : undefined;
         return (
           <div
             key={g.id}
@@ -42,6 +44,11 @@ export const PhaseUnitList: React.FC<{
               {actedKey === 'hasFought' && g.status === 'todo' && g.members.some((u) => u.hasCharged) && (
                 <span data-testid="phase-unit-charged" className="block text-[13px] font-bold text-[var(--faction-text)]">
                   剛衝鋒，先打
+                </span>
+              )}
+              {limitZh && (
+                <span data-testid="phase-unit-limit" className="block text-[13px] font-bold text-[var(--status-warn-text)]">
+                  {limitZh}
                 </span>
               )}
               {partial && (

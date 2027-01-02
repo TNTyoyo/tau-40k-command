@@ -397,6 +397,9 @@ export interface ValidationIssue {
 export type TeachingStageId = 'cp' | 'armyRules' | 'secondaries';
 export type TeachingStages = Record<TeachingStageId, boolean>;
 
+/** 移動階段選的走法；stay 是原地不動 */
+export type MoveKind = 'normal' | 'advance' | 'fall-back' | 'stay';
+
 export interface LiveUnitState {
   instanceId: string;
   unitId: string;
@@ -416,6 +419,8 @@ export interface LiveUnitState {
   deploymentStatus: 'board' | 'strategic-reserves' | 'deep-strike' | 'destroyed';
   isBattleShocked: boolean; // 11e: does NOT auto-clear!
   hasMoved: boolean;
+  /** 這回合怎麼走的（換回合時清掉）；舊存檔和熟手清單沒有這一欄，只看 hasMoved */
+  moveKind?: MoveKind;
   hasShot: boolean;
   /** Already fought this Fight phase (cleared on every phase change, like hasShot) */
   hasFought?: boolean;

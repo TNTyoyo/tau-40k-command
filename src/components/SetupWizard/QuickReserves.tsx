@@ -15,22 +15,23 @@ export const QuickReserves: React.FC<{
   units: LiveUnitState[];
   roster: ArmyRoster | null;
   faction: FactionBaselineData | undefined;
-  overLimit: boolean;
+  /** 超過上限時要寫的話 */
+  overText?: string;
   onChange: (instanceId: string, status: Status) => void;
-}> = ({ owner, testId, units, roster, faction, overLimit, onChange }) => {
+}> = ({ owner, testId, units, roster, faction, overText, onChange }) => {
   const unitMap = new Map((faction?.units ?? []).map((u) => [u.id, u]));
   const labels = buildInstanceDisplayLabels(units);
   const rows = units.filter((u) => !u.attachedToInstanceId && !u.embarkedInInstanceId);
   const held = rows.filter((u) => u.deploymentStatus !== 'board').length;
   return (
-    <details data-testid={testId}>
+    <details data-testid={testId} className="scroll-mt-24">
       <summary className="min-h-[44px] py-2.5 text-sm font-bold cursor-pointer">
         {owner}的預備隊{held > 0 ? `（${held} 隊）` : ''}
       </summary>
       <div className="space-y-2">
-        {overLimit && (
+        {overText && (
           <p role="alert" className="text-xs font-bold text-[var(--status-warn-text)]">
-            預備隊放太多了，超過全軍分數的一半，請把幾隊改回場上。
+            {overText}。
           </p>
         )}
         {rows.map((u) => {

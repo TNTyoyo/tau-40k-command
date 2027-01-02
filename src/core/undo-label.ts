@@ -1,3 +1,4 @@
+import { moveKindZh } from './move-kind.ts';
 import { groupAttachedUnits } from './unit-groups.ts';
 import type { ActiveBattleState, LiveUnitState, PhaseId } from '../types/schema.ts';
 import type { ViewSpot } from './guided-spot.ts';
@@ -123,6 +124,12 @@ function describeMarks(prev: LiveUnitState[], next: LiveUnitState[], side: strin
     const old = before.get(u.instanceId);
     return old ? [{ old, now: u }] : [];
   });
+  const walked = pairs.filter(({ old, now }) => old.moveKind !== now.moveKind);
+  if (walked.length) {
+    const [{ old, now }] = walked;
+    const who = nameUnits(walked.map((p) => p.now), side);
+    return now.moveKind ? `${who}標記「${moveKindZh(now.moveKind)}」` : `${who}取消「${moveKindZh(old.moveKind!)}」`;
+  }
   for (const [key, zh] of UNIT_MARKS) {
     const changed = pairs.filter(({ old, now }) => Boolean(old[key]) !== Boolean(now[key])).map(({ now }) => now);
     if (changed.length) return `${nameUnits(changed, side)}${changed[0][key] ? '標記' : '取消'}「${zh}」`;

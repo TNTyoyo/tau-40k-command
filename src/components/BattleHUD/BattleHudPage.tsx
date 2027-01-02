@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { isMoveDone, moveDoneZh, toggleMoved } from '../../core/move-kind.ts';
 import { CLASSIC_FIGHT_STEPS } from '../../core/fight-steps';
 import { useBackStep } from '../../core/use-back-step.ts';
 import { getSideLabels } from '../../core/side-labels.ts';
@@ -409,11 +410,11 @@ export const BattleHudPage: React.FC = () => {
   // Toggle unit movement chip (Actions are declared in the Shooting phase, not Movement phase)
   const cycleMovementChip = (lu: (typeof activeBoardUnits)[number]) => {
     guardTouch(() => {
-      updateLiveUnit(lu.instanceId, { hasMoved: !lu.hasMoved });
+      updateLiveUnit(lu.instanceId, toggleMoved(lu));
     });
   };
 
-  const movedDoneCount = activeBoardUnits.filter((u) => u.hasMoved).length;
+  const movedDoneCount = activeBoardUnits.filter(isMoveDone).length;
   const shotDoneCount = activeBoardUnits.filter((u) => u.hasShot).length;
   const coach = factionConfig.phaseCoach;
 
@@ -1705,14 +1706,15 @@ export const BattleHudPage: React.FC = () => {
               {/* Unit Status Chips */}
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {activeBoardUnits.map((lu) => {
-                  const statusLabel = lu.hasMoved ? '已移 ✓' : '待移動';
+                  const moved = isMoveDone(lu);
+                  const statusLabel = lu.moveKind ? `${moveDoneZh(lu)} ✓` : moved ? '已移 ✓' : '待移動';
                   return (
                     <button
                       key={lu.instanceId}
                       type="button"
                       onClick={() => cycleMovementChip(lu)}
                       className={`min-h-[44px] px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer ${
-                        lu.hasMoved
+                        moved
                           ? 'border-[var(--status-ok-border)] bg-[var(--status-ok-bg)] text-[var(--status-ok-text)]'
                           : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
                       }`}
@@ -2393,7 +2395,7 @@ export const BattleHudPage: React.FC = () => {
                           key={field}
                           type="button"
                           onClick={() =>
-                            guardTouch(() => updateLiveUnit(lu.instanceId, { [field]: !lu[field] }))
+                            guardTouch(() => updateLiveUnit(lu.instanceId, field === 'hasMoved' ? toggleMoved(lu) : { [field]: !lu[field] }))
                           }
                           className={`min-h-[44px] px-3 py-1.5 rounded-xl border font-bold cursor-pointer ${
                             lu[field]

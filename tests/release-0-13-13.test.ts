@@ -108,3 +108,113 @@ test('C1 本來就拿不到主要分的回合不問', () => {
   useAppStore.setState({ battle: { ...battle(), round: 2 } });
   assert.equal(shouldConfirmZeroScore(battle(), true), true, '第 2 輪起照問');
 });
+
+const { groupAttachedUnits } = await import('../src/core/unit-groups.ts');
+const { markMove, moveLimitZh, moveDoneZh, isMoveDone, toggleMoved } = await import('../src/core/move-kind.ts');
+const { getUndoneMessage } = await import('../src/core/undo-label.ts');
+const { PHASE_MISTAKES } = await import('../src/data/phase-mistakes.ts');
+const { advanceBattlePhase } = await import('../src/core/battle-engine.ts');
+
+test('B3 領袖和小隊一起記走法，射擊和衝鋒頁只提醒那一隊', () => {
+  beginScoring('own-phone', 'A');
+  const [lead, squad] = battle().liveUnits;
+  useAppStore.setState({ battle: { ...battle(), liveUnits: battle().liveUnits.map((u) => (u === lead ? { ...u, attachedToInstanceId: squad.instanceId } : u)) } });
+  const groups = () => groupAttachedUnits(battle().liveUnits);
+  const led = groups().find((g) => g.members.length > 1)!;
+  const mark = (kind: Parameters<typeof markMove>[2]) =>
+    store().updateBattleWithUndo((b) => ({ ...b, liveUnits: markMove(b.liveUnits, led.members.map((u) => u.instanceId), kind) }));
+  const now = () => groups().find((g) => g.id === led.id)!.members;
+
+  mark('advance');
+  assert.ok(now().every((u) => u.hasMoved && u.moveKind === 'advance'));
+  assert.match(moveLimitZh(now(), 'shooting')!, /突進過：只有「突擊」武器能射/);
+  assert.match(moveLimitZh(now(), 'charge')!, /突進過：不能衝鋒/);
+  for (const g of groups()) if (g.id !== led.id) for (const p of ['shooting', 'charge'] as const) assert.equal(moveLimitZh(g.members, p), undefined, g.nameZh);
+
+  const undone = battle();
+  store().undoLastAction();
+  assert.ok(now().every((u) => !isMoveDone(u)), '按一次復原，整組一起退回');
+  assert.match(getUndoneMessage(battle(), undone) ?? '', /突進/);
+
+  mark('fall-back');
+  assert.match(moveLimitZh(now(), 'shooting')!, /撤退過：不能射擊/);
+  assert.match(moveLimitZh(now(), 'charge')!, /撤退過：不能衝鋒/);
+  for (const kind of ['normal', 'stay'] as const) {
+    mark(kind);
+    assert.ok(now().every(isMoveDone), kind);
+    for (const p of ['shooting', 'charge'] as const) assert.equal(moveLimitZh(now(), p), undefined, `${kind} ${p}`);
+  }
+  assert.ok(now().every((u) => !u.hasMoved), '原地不動不算移動過');
+});
+
+test('B3 走法留到射擊和衝鋒，換回合就清掉，兩邊都清', () => {
+  for (const mode of ['single-phone', 'own-phone'] as const) {
+    beginScoring(mode, 'A');
+    useAppStore.setState({ battle: { ...battle(), phase: 'movement' } });
+    store().updateBattleWithUndo((b) => ({ ...b, liveUnits: markMove(b.liveUnits, b.liveUnits.map((u) => u.instanceId), 'advance') }));
+    for (const phase of ['shooting', 'charge', 'fight']) {
+      useAppStore.setState({ battle: advanceBattlePhase(battle()) });
+      assert.equal(battle().phase, phase);
+      assert.ok(battle().liveUnits.every((u) => u.moveKind === 'advance'), phase);
+    }
+    store().handoffDualTurn();
+    const all = [...battle().liveUnits, ...Object.values(battle().players ?? {}).flatMap((p) => p?.liveUnits ?? [])];
+    assert.ok(all.every((u) => !isMoveDone(u)), mode);
+  }
+});
+
+test('B3 舊存檔只有「已移動」也照樣顯示；熟手清單再點一次就取消', () => {
+  const old = { ...battle().liveUnits[0], hasMoved: true };
+  delete old.moveKind;
+  assert.equal(moveDoneZh(old), '已移動');
+  assert.equal(moveLimitZh([old], 'charge'), undefined, '不知道怎麼走的就不亂提醒');
+  assert.deepEqual(toggleMoved({ ...old, moveKind: 'advance' }), { hasMoved: false, moveKind: undefined });
+  assert.deepEqual(toggleMoved({ ...old, hasMoved: false }), { hasMoved: true, moveKind: undefined });
+});
+
+test('B3 移動、射擊、衝鋒頁各有一行最常錯的，其他收在裡面', () => {
+  const view = read('src/components/BattleHUD/GuidedBattleView.tsx');
+  for (const phase of ['movement', 'shooting', 'charge'] as const) {
+    const m = PHASE_MISTAKES[phase]!;
+    assert.ok(m.topZh.length <= 18, `${m.topZh} 要放得進一行`);
+    assert.ok(m.moreZh.length > 0 && m.rule);
+    assert.ok(view.includes(`<CommonMistake phase="${phase}" />`), phase);
+  }
+  assert.match(PHASE_MISTAKES.movement!.topZh, /散開/);
+});
+
+test('衝鋒：離你幾吋就要擲幾以上，不能多算 2 吋（核心規則 11.02、11.04）', () => {
+  assert.doesNotMatch(read('src/components/BattleHUD/ChargeRollList.tsx'), /inches \+ ENGAGEMENT_INCHES/);
+});
+
+const { calculateReservesStatus, getReservesOverflow } = await import('../src/core/battle-engine.ts');
+
+test('C2 預備隊超過一半不能開打，並說至少要改幾隊回場上（核心規則 20.01）', () => {
+  beginScoring('own-phone', 'A');
+  const [lead, squad, ...rest] = battle().liveUnits;
+  const all = [{ ...lead, attachedToInstanceId: squad.instanceId, points: 100 }, { ...squad, points: 150 }, ...rest.slice(0, 3).map((u) => ({ ...u, points: 200 }))]
+    .map((u) => ({ ...u, deploymentStatus: 'strategic-reserves' as const }));
+  // 共 850 分，上限 500；帶隊的一組 250 分。改 2 隊（250＋200）剩 400 就夠
+  const over = getReservesOverflow(all, 1000)!;
+  assert.deepEqual([over.points, over.cap, over.bringBack], [850, 500, 2]);
+  assert.equal(over.textZh, '預備隊 850 分，最多 500 分，至少再改 2 隊回場上');
+
+  const fixed = all.map((u) => (u.points <= 150 || u === all[2] ? { ...u, deploymentStatus: 'board' as const } : u));
+  assert.equal(getReservesOverflow(fixed, 1000), null);
+  // 剛好一半可以
+  const half = all.map((u, i) => ({ ...u, points: i < 2 ? 50 : i === 2 ? 400 : 0 }));
+  assert.equal(getReservesOverflow(half, 1000), null);
+  assert.equal(calculateReservesStatus(half, 1000).totalExceeded, false);
+});
+
+test('C2 快速開始和完整設定的開打按鈕都會先檢查預備隊', () => {
+  const src = read('src/components/SetupWizard/SetupWizardPage.tsx');
+  const launch = src.slice(src.indexOf('const handleLaunchBattle ='), src.indexOf('startDualPlayerBattle({'));
+  assert.match(launch, /stopForReserves\(\)/);
+});
+
+test('C3 結果頁的退回按鈕說的是漏記分，不是沒打完', () => {
+  const src = read('src/components/BattleHUD/BattleFinishedCard.tsx');
+  assert.match(src, /漏記分了？回上一步/);
+  assert.doesNotMatch(src, /還沒打完，回上一步/);
+});

@@ -410,6 +410,8 @@ async function main() {
     await p.tap(p.id(guided ? 'guided-primary-next' : 'next-phase-cta'), '下一步');
     // 還有部隊沒射擊時 App 會先提醒一次，要再按一次才換階段
     if (guided && before === 'shooting' && (await p.state()).phase === 'shooting') await p.tap(p.id('guided-primary-next'), '剩下的不打，下一步');
+    // 這回合 0 分，App 會先問一聲，要再按一次才換人（連點兩下不算）
+    if (guided && (await p.id('guided-primary-next').innerText().catch(() => '')).includes('確定 0 分')) { await p.page.waitForTimeout(DOUBLE_TAP_MS); await p.tap(p.id('guided-primary-next'), '確定 0 分，下一步'); }
   };
 
   const veteran = async (when: string, round: number, turn: Side) => {

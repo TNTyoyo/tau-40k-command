@@ -93,7 +93,7 @@ export const BattleFinishedCard: React.FC<{ battle: ActiveBattleState }> = ({ ba
             className="w-full min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-inset)] text-sm font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
-            還沒打完，回上一步
+            漏記分了？回上一步
           </button>
         )}
       </section>

@@ -11,6 +11,7 @@ import {
   rollCharge,
   type ChargeUnit,
 } from '../../core/charge-roll.ts';
+import { moveLimitZh } from '../../core/move-kind.ts';
 import { getWargearNotes } from '../../core/roll-reminders.ts';
 import { getTeachingStages } from '../../core/teaching-stages.ts';
 import { useAppStore } from '../../store/useAppStore.ts';
@@ -176,8 +177,8 @@ export const ChargeRollList: React.FC<{
               </p>
               <p className="text-xl font-black">最多衝 {inches}&quot;</p>
               <p className="text-sm leading-relaxed">
-                衝完要停在敵人 {ENGAGEMENT_INCHES}&quot; 內才算成功，所以大約離你 <b>{inches + ENGAGEMENT_INCHES}&quot; 內</b>
-                的敵人衝得到。中間有地形要繞路，實際走的距離也算。
+                離你 <b>{inches}&quot; 內</b>的敵人才能選來衝，不能先扣掉 {ENGAGEMENT_INCHES}&quot;。衝完要停在他 {ENGAGEMENT_INCHES}&quot;
+                內才算成功；中間有地形要繞路，實際走的距離也算。
               </p>
             </div>
             <div className="flex items-center justify-between gap-2 text-sm">
@@ -238,6 +239,7 @@ export const ChargeRollList: React.FC<{
       <div className="text-xs font-bold text-[var(--text-muted)]">點要衝鋒的隊伍，一次一隊；不衝的不用點</div>
       {groups.map((group) => {
         const open = openId === group.id;
+        const limitZh = group.result ? undefined : moveLimitZh(group.members, 'charge');
         return (
           <div key={group.id} data-testid="charge-unit" data-result={group.result ?? ''} className="rounded-xl border border-[var(--border-main)] bg-[var(--bg-inset)]">
             <button
@@ -249,7 +251,14 @@ export const ChargeRollList: React.FC<{
               }}
               className="w-full min-h-[44px] px-3 py-2 flex items-center justify-between gap-2 text-left text-sm font-semibold cursor-pointer"
             >
-              <span>{group.nameZh}</span>
+              <span>
+                {group.nameZh}
+                {limitZh && (
+                  <span data-testid="charge-unit-limit" className="block text-[13px] font-bold text-[var(--status-warn-text)]">
+                    {limitZh}
+                  </span>
+                )}
+              </span>
               {group.result && (
                 <span className={`shrink-0 text-xs font-bold ${group.result === 'charged' ? 'text-emerald-500' : 'text-[var(--text-muted)]'}`}>
                   {RESULT_ZH[group.result]}

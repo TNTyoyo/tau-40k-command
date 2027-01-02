@@ -22,6 +22,7 @@ import {
 import {
   buildLiveUnitsFromRoster,
   calculateReservesStatus,
+  getReservesOverflow,
 } from '../../core/battle-engine.ts';
 import { CORE_RULES, evaluateRoster } from '../../core/builder-engine.ts';
 import {
@@ -464,7 +465,25 @@ export const SetupWizardPage: React.FC = () => {
   const preBattleA = useMemo(() => collectPreBattleUnits(roster), [roster]);
   const preBattleB = useMemo(() => collectPreBattleUnits(opponentRoster), [opponentRoster]);
 
+  /** 預備隊超過上限就不開打，帶玩家去改 */
+  const stopForReserves = (): boolean => {
+    const side = overflowA ? 'A' : overflowB ? 'B' : null;
+    if (!side) return false;
+    showToast(`${side === 'A' ? '你的' : '對手的'}${(overflowA ?? overflowB)!.textZh}`, 'warn');
+    setFormationTab(side);
+    if (flow === 'full') setStep(4);
+    // 等第 4 步畫出來再捲過去
+    window.setTimeout(() => {
+      const spot = document.querySelector(flow === 'quick' ? `[data-testid="quick-reserves-${side}"]` : '[data-testid="reserves-limit"]');
+      spot?.closest('[data-testid="quick-reserves-section"]')?.setAttribute('open', '');
+      if (flow === 'quick') spot?.setAttribute('open', '');
+      spot?.scrollIntoView({ block: flow === 'quick' ? 'start' : 'center', behavior: 'instant' as ScrollBehavior });
+    }, 0);
+    return true;
+  };
+
   const handleLaunchBattle = () => {
+    if (stopForReserves()) return;
     setRosterDisposition(effectiveDispA);
     startDualPlayerBattle({
       rosterA: { ...roster, selectedDisposition: effectiveDispA },
@@ -518,6 +537,8 @@ export const SetupWizardPage: React.FC = () => {
     ? CORE_RULES.battleSizes[opponentRoster.battleSize].pointsLimit
     : pointsLimitA;
   const reservesB = calculateReservesStatus(liveUnitsB, pointsLimitB);
+  const overflowA = getReservesOverflow(liveUnitsA, pointsLimitA);
+  const overflowB = opponentRoster ? getReservesOverflow(liveUnitsB, pointsLimitB) : null;
 
   const activeFormUnits = formationTab === 'A' ? liveUnitsA : liveUnitsB;
   const activeFormFaction = formationTab === 'A' ? cfgA.baseline : cfgB?.baseline;
@@ -836,7 +857,7 @@ export const SetupWizardPage: React.FC = () => {
           </details>
         </details>
 
-        <details className={cardClass} data-testid="quick-reserves-section" open={reservesA.totalExceeded || reservesB.totalExceeded || undefined}>
+        <details className={cardClass} data-testid="quick-reserves-section" open={Boolean(overflowA || overflowB) || undefined}>
           <summary className="min-h-[44px] flex items-center justify-between gap-2 cursor-pointer">
             <h2 className="text-base font-black">5. 有部隊先不上場嗎？</h2>
             <span className="text-sm font-bold shrink-0">{offBoardCount > 0 ? `${offBoardCount} 隊` : '全部上場'} ▾</span>
@@ -850,7 +871,7 @@ export const SetupWizardPage: React.FC = () => {
             units={liveUnitsA}
             roster={roster}
             faction={cfgA.baseline}
-            overLimit={reservesA.totalExceeded}
+            overText={overflowA?.textZh}
             onChange={(id, st) => handleDeploymentStatusChange('A', id, st)}
           />
           {liveUnitsB.length > 0 && (
@@ -860,7 +881,7 @@ export const SetupWizardPage: React.FC = () => {
               units={liveUnitsB}
               roster={opponentRoster}
               faction={cfgB?.baseline}
-              overLimit={reservesB.totalExceeded}
+              overText={overflowB?.textZh}
               onChange={(id, st) => handleDeploymentStatusChange('B', id, st)}
             />
           )}
@@ -1624,6 +1645,7 @@ export const SetupWizardPage: React.FC = () => {
 
             {/* Reserves 50% Limit Indicator */}
             <div
+              data-testid="reserves-limit"
               className={`rounded-xl border px-3.5 py-2 text-xs flex flex-wrap items-center justify-between gap-2 ${
                 activeFormReserves.totalExceeded
                   ? 'border-red-500/60 bg-red-500/12 text-red-300'
@@ -1638,7 +1660,7 @@ export const SetupWizardPage: React.FC = () => {
                 </b>
               </span>
               {activeFormReserves.totalExceeded && (
-                <span className="font-black text-red-300">超過 50% 上限！請改回場上部署</span>
+                <span className="font-black text-red-300">至少再改 {(formationTab === 'A' ? overflowA : overflowB)?.bringBack} 隊回場上</span>
               )}
             </div>
 

@@ -14,7 +14,7 @@ import type {
   Stratagem,
   UnitDatasheet,
 } from '../types/schema.ts';
-import { captureOpeningFormation, withUnitNumbers } from './formation-engine.ts';
+import { captureOpeningFormation, getAttachedUnitGroup, withUnitNumbers } from './formation-engine.ts';
 import {
   FORCE_DISPOSITION_MAP,
   getPrimaryMissionForPairing,
@@ -264,6 +264,25 @@ export function calculateReservesStatus(
     strategicExceeded: strategicPoints > strategicCap,
     totalExceeded: totalReservesPoints > totalReservesCap,
   };
+}
+
+/**
+ * 開打前的預備隊合計不能超過這場規模分數的一半（官方核心規則 20.01，2027-01-02 查）。
+ * 沒超過回 null；超過時說最少要改幾隊，帶隊的領袖和他的小隊算一隊。
+ */
+export function getReservesOverflow(
+  units: LiveUnitState[],
+  pointsLimit: number
+): { points: number; cap: number; bringBack: number; textZh: string } | null {
+  const { totalReservesPoints: points, totalReservesCap: cap, totalExceeded } = calculateReservesStatus(units, pointsLimit);
+  if (!totalExceeded) return null;
+  const held = units
+    .filter((u) => !u.attachedToInstanceId && (u.deploymentStatus === 'strategic-reserves' || u.deploymentStatus === 'deep-strike'))
+    .map((u) => getAttachedUnitGroup(u, units).reduce((n, x) => n + x.points, 0))
+    .sort((a, b) => b - a);
+  let bringBack = 0;
+  for (let left = points; left > cap && bringBack < held.length; bringBack += 1) left -= held[bringBack];
+  return { points, cap, bringBack, textZh: `預備隊 ${points} 分，最多 ${cap} 分，至少再改 ${bringBack} 隊回場上` };
 }
 
 export function getRelevantStratagems(
@@ -548,6 +567,7 @@ function resetForNewTurn(view: ActiveBattleState, isNewRound: boolean): ActiveBa
       ...u,
       stratagemLockedThisPhase: false,
       hasMoved: false,
+      moveKind: undefined,
       hasShot: false,
       hasCharged: false,
       chargeFailed: false,

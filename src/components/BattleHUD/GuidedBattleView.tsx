@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
-  Check,
   Crosshair,
   LogOut,
   Map as MapIcon,
@@ -71,6 +70,8 @@ import { DiceStepCoachSheet, getAttackingUnits, getAllShotWeaponIds, getShotWeap
 import { MissionMapModal } from './MissionMapModal.tsx';
 import { ChargeRollList } from './ChargeRollList.tsx';
 import { getActingGroups } from '../../core/unit-groups.ts';
+import { CommonMistake } from './CommonMistake.tsx';
+import { MoveList } from './MoveList.tsx';
 import { PhaseUnitList } from './PhaseUnitList.tsx';
 import { ScoreEditSheet } from './ScoreEditSheet.tsx';
 import { ActionHowTo, SecondaryHand } from './SecondaryHand.tsx';
@@ -909,37 +910,10 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <p className="text-base font-bold leading-relaxed">
               把單位往前推向目標據點，或躲進地形取得 <RuleText text="掩體 (Cover)" />。
             </p>
+            <CommonMistake phase="movement" />
           </div>
           <div className="space-y-2 pt-2 border-t border-[var(--border-main)] text-sm">
-            <div className="text-xs font-black tracking-wide text-[var(--text-muted)]">點選標記已移動的單位</div>
-            <div className="space-y-1.5 ">
-              {boardUnits.map((u) => {
-                const ds = unitMap.get(u.unitId);
-                const leaders = battle.liveUnits.filter(
-                  (l) => l.attachedToInstanceId === u.instanceId && l.currentModels > 0
-                );
-                return (
-                  <button
-                    key={u.instanceId}
-                    type="button"
-                    onClick={() => updateLiveUnit(u.instanceId, { hasMoved: !u.hasMoved })}
-                    className={`w-full min-h-[44px] px-3 rounded-xl border flex items-center justify-between gap-2 text-left cursor-pointer transition ${
-                      u.hasMoved
-                        ? 'border-emerald-500/50 bg-emerald-500/10 text-[var(--text-main)]'
-                        : 'border-[var(--border-main)] bg-[var(--bg-inset)] text-[var(--text-main)]'
-                    }`}
-                  >
-                    <span className="min-w-0 py-1.5 font-semibold">
-                      {[u, ...leaders].map((x) => x.nameZh).join('＋')}
-                    </span>
-                    <span className="text-xs font-mono-hud shrink-0 inline-flex items-center gap-1.5">
-                      <span className="text-[var(--text-muted)]">M {ds?.stats.m ?? '6"'}</span>
-                      {u.hasMoved && <Check className="w-4 h-4 text-emerald-500" />}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            <MoveList battle={battle} moveOf={(unitId) => unitMap.get(unitId)?.stats.m ?? '6"'} />
             <p data-testid="guided-advance-hint" className="rounded-xl bg-[var(--bg-inset)] px-3 py-2 text-xs leading-relaxed">
               <b>想走更遠？可以「突進 (Advance)」：</b>先擲 1D6，加到 <TermLink id="basic-m">M</TermLink> 上，最多走這麼遠。代價是這回合不能衝鋒、不能做動作，也只有{' '}
               <RuleText text="突擊 (Assault)" /> 武器能射擊。已經貼著敵人的單位不能突進。
@@ -980,6 +954,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <p className="text-base font-bold leading-relaxed">
               選一個看得見敵人的單位，開擲骰卡，照著擲就好。
             </p>
+            <CommonMistake phase="shooting" />
           </div>
           <div className="space-y-2.5 pt-2 border-t border-[var(--border-main)] text-sm leading-relaxed">
             {guidedArmyRules.map(({ id, guidedComponent: Guided }) => Guided && <Guided key={id} />)}
@@ -1008,6 +983,7 @@ export const GuidedBattleView: React.FC<GuidedBattleViewProps> = ({
             <p className="text-base font-bold leading-relaxed">
               想衝進去近戰的單位，在 11 版是「<strong>先擲 2D6，再選目標</strong>」。
             </p>
+            <CommonMistake phase="charge" />
           </div>
           <div className="space-y-2 pt-2 border-t border-[var(--border-main)] text-sm leading-relaxed">
             <ol className="space-y-2">
